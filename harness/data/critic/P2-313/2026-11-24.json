@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-313",
+  "commit": "02f5da02",
+  "sha": "02f5da02d4859ec3fd2bc835b112c1ea648e4c46",
+  "date": "2026-11-24",
+  "hash": "8e95b6058a571e4e",
+  "from": "harness/reports/critic/P2-313.md",
+  "imported": "2026-11-24T13:54:00.623Z",
+  "recorded": [
+    "kit_goods_rack",
+    "kit_goods_cartons"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "kit_goods_rack",
+      "scores": {
+        "shape": 5.5,
+        "size": 7,
+        "material": 4.5,
+        "wear": 3.5,
+        "detail": 4.5,
+        "mounting": 7,
+        "light": 5.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "the garment rail is a thin steel T-foot stand with hard-edged vertical slabs of colour; the hems are stepped blocks and the panels have no drape, fold or hanger (vd_cartons_1m, vd_rack_15m",
+        "size": "rail about 1.7 m high on a 0.18 m step, cloth hangs to the sill, right for a saree shop (p13d_shop_3m",
+        "material": "flat saturated primary colour with no weave, print, border or sheen; reads as plastic strips against the real saree stacks behind the glass (vd_rack_15m",
+        "wear": "no dust, fold crease, fade or sun bleach on any panel; the stand is clean white-grey (vd_cartons_1m",
+        "detail": "no hangers, no clips, no price tags, no pattern at 1 to 1.5 m; the pixel-stepped panel edges are visible at 1 m (vd_cartons_1m",
+        "mounting": "both feet rest on the shop step (builder's own STEP_BACK fix), nothing floats",
+        "light": "lit like a matte slab, no translucency in sun, the dark panels at 3 m show only a flat tint (p13d_shop_3m",
+        "game": "right trade, right place, right height; the same rack repeats at every cloth shop (front_hi shows three alike"
+      },
+      "note": "Average 5.38, under the 7.5 bar. Next: a printed saree texture with borders and fold shading, drape the cloth in two or three rails with uneven hems, hangers, dust and fade on the top edge"
+    },
+    {
+      "id": "kit_goods_cartons",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5.5,
+        "wear": 4,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 5.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "taped stack of boxes off square with seam tape and a label, reads right from 3 m (p13d_shop_3m); at 1 m the corners are razor sharp and every box is the same cube (vd_cartons_1m",
+        "size": "boxes 0.4 to 0.6 m on the step, person-scale",
+        "material": "bright saturated yellow-orange in the sun (p13d_walk_front, p13d_walk_along), one flat colour with no board texture, print or stain; real cartons are dull brown-grey",
+        "wear": "no crush, scuff, damp or rain stain, no torn tape end; boxes are pristine",
+        "detail": "tape and a blank white label only, no printing or brand mark, no strap",
+        "mounting": "stacks stand on the step (the P2-313 fix, p13d_walk_front), nothing floats",
+        "light": "lit as a plastic toy in sun, not as paper (p13d_walk_along",
+        "game": "right goods for phone, utensil and chemist shops"
+      },
+      "note": "Average 5.75, under the 7.5 bar. Next: cardboard texture with edge relief, duller colour, printed brand and arrows, crushed corners, softer bevel"
+    }
+  ]
+}

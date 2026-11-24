@@ -24,6 +24,12 @@ export interface ProfileView {
   wear: number;
   /** Shops on the street frontage of the ground floor. */
   shops: boolean;
+  /**
+   * (P2-313) A shop in every street bay of the ground floor: no house door or plain wall there, the stair door only in
+   * a long front, and a wall on a paved walking area counts as a street front (Chandni Chowk: shops "3 to 5 m wide,
+   * open fronts with shutters" on the main road and round the Lal Mandir court).
+   */
+  shopEvery: boolean;
   /** How often an upper bay is a balcony and how often a roof edge carries a parapet railing (0 to 1). */
   balcony: number;
   parapet: number;
@@ -93,7 +99,7 @@ export function viewOf(m: Merged, kind: 'area' | 'rule', palette: Readonly<Recor
   const freq = (k: string, d: number): number => (isObj(railings) && isObj(railings[k]) ? level((railings[k] as { frequency?: unknown }).frequency, d) : d);
   return {
     key: `${kind}:${m.id}`, kind, id: m.id, archetype: m.archetype, mix, floors, pmf: floorPmf(floors), setback, frontage: pair(getPath(v, 'buildings.frontage_m'), [6, 20]), colours,
-    wear: Math.min(1, Math.max(0, num(getPath(v, 'wear'), 0.4))), shops: /shop|shutter|market|stall|store/i.test(gf), balcony: freq('balcony_grilles', 0.5), parapet: freq('roof_parapets', 0.5),
+    wear: Math.min(1, Math.max(0, num(getPath(v, 'wear'), 0.4))), shops: /shop|shutter|market|stall|store/i.test(gf), shopEvery: /a shop in every street bay/i.test(gf), balcony: freq('balcony_grilles', 0.5), parapet: freq('roof_parapets', 0.5),
     continuous: setback[1] <= 1 || /every street frontage|shutter to shutter|wall to wall/i.test(gf),
   };
 }

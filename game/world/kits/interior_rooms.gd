@@ -56,9 +56,10 @@ const UPPER := {
 	"lutyens": {"home": 4.0, "office": 1.0, "dark": 0.5},
 }
 ## the goods a shop of each trade stacks on its step and the pavement (kit_goods.gd kinds; kit pieces goods_<kind>)
+## (P2-313: a cloth or tailor's shop of a kit with the garment rail shows its suits and saris at the step, two in three)
 const SPILL := {
 	"hardware": ["drums", "pipes", "cartons"], "dryfruit": ["sacks"], "utensils": ["cartons"], "phones": ["cartons"],
-	"cloth": ["cartons"], "chemist": ["cartons"], "bookshop": ["cartons"],
+	"cloth": ["rack", "rack", "cartons"], "chemist": ["cartons"], "bookshop": ["cartons"], "tailor": ["rack"],
 }
 ## room classes (the vertex colour green of a ROOM quad, kit_modules.gd)
 const SHOP := 0

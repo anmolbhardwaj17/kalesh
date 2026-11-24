@@ -30,7 +30,8 @@
    "faded_blue",
    "teal"
   ],
-  "balconies": "cantilever balconies and arched windows, bougainvillea on the balconies"
+  "balconies": "cantilever balconies and arched windows, bougainvillea on the balconies",
+  "ground_floor": "shops on every street frontage, a shop in every street bay behind a roll-down shutter rolled up by day; the stair door only in a long front"
  },
  "footpath": {
   "width_m": [
@@ -96,6 +97,7 @@
   "buildings.floors": "sheet chandni_chowk_main 'Buildings': 3 to 5 storeys",
   "buildings.colours": "sheet chandni_chowk_main 'Buildings': many facades painted in faded cream, pink, green and blue",
   "buildings.balconies": "sheet chandni_chowk_main 'Buildings': cantilever balconies, arched windows; 'Trees and planting': bougainvillea on balconies",
+  "buildings.ground_floor": "sheet chandni_chowk_main 'Buildings' (layout study: ground floor shops 3 to 5 m wide, open fronts with shutters) and owner photos 01 to 05 of 2026-11-14 (shops open by day along the redeveloped walk); P2-313",
   "footpath": "sheet chandni_chowk_main 'Footpaths': before redevelopment 1 to 1.5 m, broken, fully taken over by stalls; after about 2021 red sandstone paving, no kerbs on the central section; the game uses the old state as the baseline",
   "lamps": "sheet chandni_chowk_main 'Street lamps': tall double-arm sodium poles along the median at about 9 m; shops light the street with bare bulbs and neon",
   "boundaries": "sheet chandni_chowk_main 'Boundaries': iron median railing, shutters, metal barriers on the pedestrian side",

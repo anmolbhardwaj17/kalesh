@@ -56,9 +56,11 @@ const STEPS := {
 
 
 ## The vertex colour of a surface quad: r the layer, g the second layer (NONE for none), b the share of the second.
-## Flags ride in alpha: 1 tiling (UV in image repeats, the step and wall images), 2 lit by a bulkhead lamp at night.
-static func paint(first: int, second := NONE, share := 0.0, tiling := false, lamp := false) -> Color:
-	var flags := (1 if tiling else 0) + (2 if lamp else 0)
+## Flags ride in alpha: 1 tiling (UV in image repeats, the step and wall images), 2 lit by a bulkhead lamp at night,
+## 4 (P2-313) a shop's rolling shutter, the part let down under its drum: the kit shader's vertex() moves its foot and
+## its image with the shop's hours (surface_b.gdshaderinc shop_shut: up by day, down at night by trade).
+static func paint(first: int, second := NONE, share := 0.0, tiling := false, lamp := false, shutter := false) -> Color:
+	var flags := (1 if tiling else 0) + (2 if lamp else 0) + (4 if shutter else 0)
 	return Color8(first, second, roundi(clampf(share, 0.0, 1.0) * 255.0), flags)
 
 

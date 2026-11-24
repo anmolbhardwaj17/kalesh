@@ -2,7 +2,16 @@
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
-## Where it stopped (2026-11-22 02:00, stopped by the owner: "stop all work immediately, we'll continue later")
+## Where it stopped (2026-11-24 evening, fresh session for the log size, over 15 MB)
+
+- Merged since the last note: P2-310, P2-301, P2-312, P2-315 (snapshot carries dress tiles), P2-317 (play copy carries public/ models, PR 226). P2-311 merged as partial (PR 225, critic 6.63); its follow-up is P2-316.
+- P2-313 (Chowk shops open): round 1 FAIL, work and critic scores committed on branch task/P2-313-chowk-shops-open (02f5da02 plus the scores commit). Run round 2 there (the last round): brief with `task.mjs brief P2-313 --report harness/reports/verify_notes/P2-313_round1.md`. Pass line in the fail reason: rack and cartons critic 7.5 (now 5.56, 5.94), night step-foot white line and pools under shut shops, shop_gali_night_d2, kiosks open by day. On a second FAIL merge as partial with a fix task.
+- P2-316 (Red Fort stone): round 1 FAIL 6.88, branch task/P2-316-red-fort-stone in .worktrees/p316 (critic at 9554cb08). Round 2 is the last: brief with `--report harness/reports/verify_notes/P2-316_round1.md` and give the verifier's numbers as the pass line: stone hue 5 to 10 and value about 0.45 at 2, 10 and 30 m by patch check; salt or stain foot band; soot or lime under the merlons; lodge cornice wedge and ledge stub at 3 m; rf_wide_day 3 runs for the stray far block. Merge main into the branch first. It shares stylised_b.gd with P2-313, so run them one after the other.
+- P2-316 round 2 builder was started at 13:54 in .worktrees/p316 (task doing, attempt 2). If it is not running, `next` prints RESUME P2-316: look at `git -C .worktrees/p316 status --short`, make a fresh brief, and spawn the builder there with "continue this task from the current working tree" plus the pass line above. Clear the stale agents entry builder-P2-316 first.
+- Order: P2-316 round 2 (running), P2-313 round 2, P2-314 (limewash), P2-164, P2-163 (quiet-machine frame cost plus the load-time reruns), P2-307, P2-165, then P2-308. P2-318 (crash feel, owner 24 Nov) after the golden street.
+- Quick reds lately are load-time only (another project keeps load 10 to 40); judge them as load, re-measure in P2-163.
+
+## Earlier stop (2026-11-22 02:00, stopped by the owner: "stop all work immediately, we'll continue later")
 
 - P2-310 (owner early look fixes) was in progress, about 30 min in: its work is saved as a WIP commit ac1eacea on branch task/P2-310-owner-layout-fixes (the builder was starting the game side of the raised Chowk strip). Resume it from that branch with the same brief; nothing else was running.
 - Merged since the last note: P2-304 (tests once per tree, PR 219), P2-306 (snapshot reuse, PR 220). Added from the owner's early look: P2-310, P2-311 (Red Fort front and barricades), P2-312 (landmark haze in fly mode); his photos in harness/design/reference/owner/2026-11-22_early_look.
