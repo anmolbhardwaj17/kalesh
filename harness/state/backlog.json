@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T19:30:36.881Z",
+  "updated": "2026-11-24T19:56:17.535Z",
   "phases": [
     {
       "id": "P0",
@@ -15364,11 +15364,12 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-24T04:11:35.866Z",
-      "type": "bug"
+      "type": "bug",
+      "started": "2026-11-24T19:31:14.808Z"
     },
     {
       "id": "P2-315",
@@ -15658,14 +15659,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.795Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-24T17:29:52.294Z"
+      "started": "2026-11-24T17:29:52.294Z",
+      "done": "2026-11-24T19:55:50.516Z",
+      "summary": "Suspension per axle in the V2 vehicle: spring rates, bump and rebound dampers, preloaded travel, progressive bump stop, anti-roll bars from the roll gradient, Ackermann, wheel spin state; vehicle_body.gd split out; probes vehicle run bounce, circle, dive, spin and cost. Builder: replay fixture 0.0000000 m and m/s for car, auto, scooter, patrol_car; 92 old scenario numbers equal to main. Orchestrator self-check (car lane rule 2026-11-25) on the merged branch: godot tests 335 green (cap raised to 7 min, debug_server.gd trimmed to 600 lines), platform_susp ride 1.236 and 1.438 Hz settled under 1 cycle, roll 3.76 deg at 0.71 g, dive 2.64 deg, no tip at full lock, kerb 3 bottomed ticks, flyover 0 wheel-off; platform_susp_cost 0.0313 ms a car; car_accel and car_kerb ok; 0 console errors. Load time over 10 s once at load 11, passed on one rerun (noted flake).",
+      "commit": "fb38dc86"
     },
     {
       "id": "P2-326",
@@ -15686,13 +15690,14 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.795Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "started": "2026-11-24T19:56:17.535Z"
     },
     {
       "id": "P2-327",

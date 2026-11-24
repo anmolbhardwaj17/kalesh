@@ -11,15 +11,21 @@
 ##                           lock (full right lock radius at a held speed, opts.kmh, default 38), kerb (a one-sided
 ##                           0.15 m kerb at 40 km/h), flyover (the deck joints at 100 km/h), gali (the course gali's
 ##                           right angle corner with scripted inputs: wall clearance), stable (30 s full throttle on
-##                           the straight, then a slalom at 40 km/h: roll, lean, wheels down)
-##   cost {n}                n more vehicles (not the player) drive on the straight: cost per vehicle per tick (the
-##                           median physics iteration with them less without, over n; run it windowed at time scale 4)
+##                           the straight, then a slalom at 40 km/h: roll, lean, wheels down); P2-325 (the suspension,
+##                           game/debug/susp_routes.gd): bounce (a push at each axle at rest: ride and damped
+##                           frequency, damping, cycles to settle), circle (opts.radius 30 m at opts.kmh 52: roll,
+##                           lateral g, wheels down), dive (full brake from opts.kmh 100: pitch), spin (a hard launch,
+##                           then the handbrake: tread slip, locked ticks); kerb and flyover also count bottomed ticks
+##   cost {n, id}            n more vehicles (not the player; opts.id the tune or platform car they are, default the
+##                           player's car) drive on the straight: cost per vehicle per tick (the median physics
+##                           iteration with them less without, over n; run it windowed at time scale 4)
 ##   camrec {on}             records every drawn frame: camera height over the vehicle, camera inside geometry, a wall
 ##                           between the vehicle and the camera; {on: false} stops and answers the numbers
 extends Node
 
 const Course := preload("res://bench/physics/course.gd")
 const Routes := preload("res://debug/vehicle_routes.gd")
+const SuspRoutes := preload("res://debug/susp_routes.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const ACTIONS := ["throttle", "brake", "steer_left", "steer_right", "handbrake"]
@@ -65,7 +71,11 @@ func hook(a: Array) -> Dictionary:
 				return {"ok": false, "error": "vehicle(run): %s" % res.error}
 			return {"ok": true, "result": res}
 		"cost":
-			return {"ok": true, "result": await _cost(v, int(o.get("n", 16)))}
+			var cid := str(o.get("id", ""))
+			var cpath := "" if cid == "" else ("res://data/vehicles/%s.tres" % cid if ResourceLoader.exists("res://data/vehicles/%s.tres" % cid) else PlatformCars.path_of(cid))
+			if cid != "" and (not cid.is_valid_filename() or cpath == ""):
+				return {"ok": false, "error": "vehicle(cost): no tune or platform car %s" % cid}
+			return {"ok": true, "result": await _cost(v, int(o.get("n", 16)), cpath)}
 		"camrec":
 			if bool(o.get("on", false)):
 				_rec = true
@@ -198,6 +208,14 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			return await Routes.gali(self, v, o)
 		"stable":
 			return await Routes.stable(self, v, o)
+		"bounce":
+			return await SuspRoutes.bounce(self, v, o)
+		"circle":
+			return await SuspRoutes.circle(self, v, o)
+		"dive":
+			return await SuspRoutes.dive(self, v, o)
+		"spin":
+			return await SuspRoutes.spin(self, v, o)
 		"kerb":
 			var x: float = Course.SLAB_SIDE[0] - v.tune.half_track() + 0.25
 			var r: Dictionary = await _lane(v, "kerb", x, 30.0, -30.0, -105.0, 40.0)
@@ -210,7 +228,7 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			var first: float = deck_z0 - Course.DECK_SEG + 10.0
 			var last: float = deck_z0 - Course.DECK_SEG * (Course.DECK_SEGS - 1) - 10.0
 			return await _lane(v, "flyover", Course.FLYOVER_X, 140.0, first, last, 100.0)
-	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable)" % test}
+	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable, bounce, circle, dive, spin)" % test}
 
 
 ## Full throttle from rest on the straight, then full brake. `until`: "top" (until the speed stops growing) or a speed
@@ -338,6 +356,8 @@ func _lane(v: Node, name: String, x: float, z_start: float, z0: float, z1: float
 	var loss := []
 	var air_before := 0
 	var trace := []
+	var b0: int = v.bottomed
+	var b_win := -1
 	while t < 60 * 90:
 		var c := _hold(v, target)
 		var p := n.global_position
@@ -353,6 +373,7 @@ func _lane(v: Node, name: String, x: float, z_start: float, z0: float, z1: float
 			continue
 		if is_nan(entry_kmh):
 			entry_kmh = v.kmh()
+			b_win = v.bottomed
 		ticks += 1
 		max_roll = maxf(max_roll, absf(_roll_deg(n)))
 		min_kmh = minf(min_kmh, v.kmh())
@@ -373,12 +394,13 @@ func _lane(v: Node, name: String, x: float, z_start: float, z0: float, z1: float
 		"speedLossPct": snappedf(100.0 * (1.0 - min_kmh / target), 0.1), "allWheelsTicksPct": snappedf(100.0 * all_in / maxf(1.0, ticks), 0.1),
 		"minWheelsInContact": min_contacts, "maxLaneErrorM": snappedf(max_lat, 0.01),
 		"contactLoss": loss, "windowZ": [z0, z1], "lossTicksBefore": air_before, "trace": trace,
+		"bottomedTicks": int(v.bottomed) - (b_win if b_win >= 0 else b0), "bottomedBefore": maxi(0, b_win - b0),
 	}
 
 
 ## n more vehicles drive on the straight beside each other: the script time per vehicle and the physics iteration time
 ## per vehicle (the whole iteration with them, less the iteration with the player alone, over n).
-func _cost(v: Node, count: int) -> Dictionary:
+func _cost(v: Node, count: int, path: String = "") -> Dictionary:
 	await _stage(v, -250.0, 100.0)
 	var base := await _physics_ms(240)
 	var world := (v as Node3D).get_parent()
@@ -386,6 +408,8 @@ func _cost(v: Node, count: int) -> Dictionary:
 	for i in count:
 		var c: RigidBody3D = Vehicle.new()
 		c.is_player = false
+		if path != "":
+			c.tune_path = path
 		c.name = "CostCar%d" % i
 		c.position = Vector3(-200.0 + 12.0 * (i % 16), 0.0, 100.0 - 15.0 * int(i / 16))
 		world.add_child(c)
@@ -405,7 +429,7 @@ func _cost(v: Node, count: int) -> Dictionary:
 	var per_frame := (with - base) / maxf(1, count)
 	var script := us / maxf(1, count) / 1000.0
 	print("vehicle cost: %d cars, %.4f ms per car per tick (physics frame %.3f ms with them, %.3f ms without), script %.4f ms" % [count, per_frame, with, base, script])
-	return {"cars": count, "msPerCar": snappedf(per_frame, 0.0001), "scriptMsPerCar": snappedf(script, 0.0001),
+	return {"cars": count, "tune": path if path != "" else "res://data/vehicles/car.tres", "msPerCar": snappedf(per_frame, 0.0001), "scriptMsPerCar": snappedf(script, 0.0001),
 		"physicsFrameMs": snappedf(with, 0.001), "physicsFrameBaseMs": snappedf(base, 0.001)}
 
 

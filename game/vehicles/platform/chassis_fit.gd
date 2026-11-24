@@ -10,16 +10,19 @@
 ## ((2 pi f)^2 m); dampers from the damping ratios; the tyre in the arch at full bump; the outer and inner wheel lock
 ## from the turning circle (Ackermann share); brake force from the stop target and the mass; drag from the body's drag
 ## area; the gear table from the ratios and the torque curve.
-## Until the suspension and engine tasks land, the tune is the one vehicle.gd steps today: one spring stiffness from
-## the mean of the two axle rates (per kg of the whole car, with the hardpoints per axle set so the body sits level at
-## rest), one steer angle (the single track angle that gives the turning circle), a gear table (force share and top
-## speed per gear) and a linear drag matched at 120 km/h. Front is -Z, right is +X, up is +Y; the tune's origin is
+## The suspension per axle (P2-325, suspension.gd): preloaded springs whose wheel rate gives the ride frequency on the
+## whole corner the model's spring carries (the V2 body includes the unsprung mass), dampers from the damping ratios,
+## the travel from the ride position, the bump stop, anti-roll bars solved from the roll gradient (the spec's bar
+## rates give the front to rear share), the roll arm from the roll axis height, Ackermann from the spec's share. The
+## old single spring numbers (stiffness, compression, relaxation, travel) are still filled for the report. Until the
+## engine task lands: a gear table (force share and top speed per gear) and a linear drag matched at 120 km/h. Front is -Z, right is +X, up is +Y; the tune's origin is
 ## the centre of mass. Pure logic, unit tested (game/tests/test_chassis_fit.gd). No class_name: loaded by path.
 extends RefCounted
 
 const Tune := preload("res://vehicles/vehicle_tune.gd")
 const ChassisSpec := preload("res://vehicles/platform/chassis_spec.gd")
 const BodyNeeds := preload("res://vehicles/platform/body_needs.gd")
+const Susp := preload("res://vehicles/platform/suspension.gd")
 
 const G := 9.8
 ## One sim tick (SimClock): the brake caps are impulses per wheel and tick.
@@ -117,8 +120,6 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var rest := travel + REST_MARGIN_M
 	var droop_f := float(fr.travel_droop_m)
 	var droop_r := float(rr.travel_droop_m)
-	if sag_f < droop_f or sag_r < droop_r:
-		notes.append("droop is short of the spec until the preloaded springs land (front %.3f of %.3f m, rear %.3f of %.3f m)" % [sag_f, droop_f, sag_r, droop_r])
 	# dampers: c = 2 zeta sqrt(k m) for a corner of the V2 vehicle (a quarter of the whole mass on the mean spring)
 	var crit := 2.0 * sqrt(k_mean * M * 0.25)
 	var zb := (float(fr.damping_bump) + float(rr.damping_bump)) * 0.5
@@ -169,6 +170,23 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var shift_at := float(gb.shift_up_rpm) / redline
 	var peak := _peak_power(eng.torque_nm, float(eng.idle_rpm), redline)
 
+	# the suspension per axle (P2-325): wheel rates on the whole corner (the V2 body carries the unsprung mass too)
+	var load_f := axle_f * 0.5
+	var load_r := axle_r * 0.5
+	var wk_f := pow(TAU * float(fr.ride_hz), 2.0) * load_f
+	var wk_r := pow(TAU * float(rr.ride_hz), 2.0) * load_r
+	var cc_f := 2.0 * sqrt(wk_f * load_f)
+	var cc_r := 2.0 * sqrt(wk_r * load_r)
+	var rest_ax := maxf(bump_f, bump_r) + REST_MARGIN_M
+	var rl: Dictionary = chassis.roll
+	var roll := Susp.roll_share(M, G, y_cg, float(rl.axis_height_m), float(rl.deg_per_g), wk_f, wk_r, tf, tr,
+		float(fr.anti_roll_n_per_m), float(rr.anti_roll_n_per_m))
+	if roll.short:
+		notes.append("the springs alone roll less than %s degrees per g: no anti-roll bars" % rl.deg_per_g)
+	var stop_r: Dictionary = rr.get("bump_stop", stop)
+	var ack := float(st.ackermann)
+	var steer_lock := Susp.steer_for_outer(lock_outer, tf * 0.5, L, ack)
+
 	var t := Tune.new()
 	t.id = str(sheet.get("id", needs_in.get("id", "platform")))
 	t.mass = M
@@ -183,15 +201,16 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	t.linear_damp = linear_damp
 	var front_drives := layout != "rear"
 	var rear_drives := layout != "front"
-	var yf := r_tyre + rest - sag_f - y_cg
-	var yr := r_tyre + rest - sag_r - y_cg
+	# preloaded springs: every hardpoint sits rest_ax over its wheel centre at the ride position
+	var yf := r_tyre + rest_ax - y_cg
+	var yr := yf
 	t.wheels = [
 		[-tf * 0.5, yf, -x_cg, true, front_drives], [tf * 0.5, yf, -x_cg, true, front_drives],
 		[-tr * 0.5, yr, L - x_cg, false, rear_drives], [tr * 0.5, yr, L - x_cg, false, rear_drives],
 	]
 	t.radius = r_tyre
 	t.wheel_width = w_tyre
-	t.rest = rest
+	t.rest = rest_ax
 	t.stiffness = k_mean / M
 	t.compression = crit * zb / M
 	t.relaxation = crit * zr / M
@@ -201,7 +220,20 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	for k: String in ["grip_front", "grip_rear", "grip_handbrake", "side_front", "side_rear", "side_damp"]:
 		if ty.has(k):
 			t.set(k, float(ty[k]))
-	t.max_steer = lock_single
+	t.spring_rate = [wk_f, wk_f, wk_r, wk_r]
+	t.spring_preload = [load_f * G, load_f * G, load_r * G, load_r * G]
+	t.damp_bump = [cc_f * float(fr.damping_bump), cc_f * float(fr.damping_bump), cc_r * float(rr.damping_bump), cc_r * float(rr.damping_bump)]
+	t.damp_rebound = [cc_f * float(fr.damping_rebound), cc_f * float(fr.damping_rebound), cc_r * float(rr.damping_rebound), cc_r * float(rr.damping_rebound)]
+	t.travel_up = [bump_f, bump_f, bump_r, bump_r]
+	t.travel_down = [droop_f, droop_f, droop_r, droop_r]
+	t.stop_last = float(stop.last_m)
+	t.stop_rate_x = float(stop.rate_x)
+	t.anti_roll = [[0, 1, roll.front], [2, 3, roll.rear]]
+	t.roll_influence = roll.influence
+	t.ackermann = ack
+	t.pitch_influence = 1.0 - float((chassis.get("pitch", {}) as Dictionary).get("anti_dive", 0.0))
+	t.wheel_inertia = float(wh.mass_kg) * r_tyre * r_tyre * 0.8
+	t.max_steer = steer_lock
 	t.steer_rate = float(st.rate_rad_s)
 	t.steer_return = float(st.return_rad_s)
 	t.steer_cut_max = float(st.get("cut_max", t.steer_cut_max))
@@ -235,10 +267,17 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		},
 		"ride": {"sillClearanceM": sill, "comHeightM": snappedf(y_cg, 0.0001), "tuneRideHeightM": snappedf(t.ride_height(G), 0.0001),
 			"tyreRadiusM": r_tyre, "tyreWidthM": w_tyre, "boxBottomM": snappedf(t.box_y - t.box_half.y + y_cg, 0.0001)},
+		"axles": {
+			"front": _axle_p2325(wk_f, load_f, cc_f, fr, bump_f, droop_f, roll.front),
+			"rear": _axle_p2325(wk_r, load_r, cc_r, rr, bump_r, droop_r, roll.rear),
+			"restM": snappedf(rest_ax, 0.0001), "stopLastM": stop.last_m, "stopRateX": stop.rate_x, "rearStopSame": stop_r == stop,
+			"roll": {"degPerG": rl.deg_per_g, "axisHeightM": rl.axis_height_m, "rollInfluence": snappedf(roll.influence, 0.0001),
+				"pitchInfluence": snappedf(t.pitch_influence, 0.0001), "neededNmPerRad": roundf(roll.needed), "springsNmPerRad": roundf(roll.springs), "barFrontShare": snappedf(roll.frontShare, 0.0001)},
+		},
 		"arch": arch,
 		"steering": {"turningCircleM": st.turning_circle_m, "lockOuterRad": snappedf(lock_outer, 0.0001),
 			"lockInnerRad": snappedf(lock_inner, 0.0001), "lockInnerFullAckermannRad": snappedf(lock_inner_full, 0.0001),
-			"tuneMaxSteerRad": snappedf(lock_single, 0.0001)},
+			"tuneMaxSteerRad": snappedf(steer_lock, 0.0001), "singleTrackRad": snappedf(lock_single, 0.0001), "ackermann": ack},
 		"brakes": {"forceN": roundf(brake_n), "frontN": roundf(brake_n - brake_rear), "rearN": roundf(brake_rear),
 			"decelMs2": snappedf(decel, 0.001), "capPerWheelNs": snappedf(t.brake, 0.01), "handbrakeNs": snappedf(t.handbrake, 0.01)},
 		"drag": {"areaM2": n.drag_area_m2, "rolling": chassis.drag.rolling, "forceAtRefN": roundf(drag_n), "refKmh": DRAG_REF_KMH,
@@ -259,6 +298,16 @@ static func _axle_row(k: float, corner: float, s: Dictionary, sag: float, travel
 		"specHz": s.ride_hz, "tuneRideHz": snappedf(sqrt(k_mean / (axle_kg * 0.5)) / TAU, 0.0001),
 		"staticSagM": snappedf(sag, 0.0001), "bumpLeftM": snappedf(travel - sag, 0.0001), "droopM": snappedf(sag, 0.0001),
 		"specBumpM": s.travel_bump_m, "specDroopM": s.travel_droop_m,
+	}
+
+
+## One axle of the suspension per axle (P2-325): the wheel rate and the ride frequency it gives the whole corner, the
+## preload, the dampers and their ratios, the travel and the fitted anti-roll bar.
+static func _axle_p2325(k: float, corner_kg: float, crit: float, s: Dictionary, bump: float, droop: float, arb: float) -> Dictionary:
+	return {
+		"wheelRateNPerM": roundf(k), "cornerKg": snappedf(corner_kg, 0.1), "rideHz": snappedf(sqrt(k / corner_kg) / TAU, 0.0001),
+		"preloadN": roundf(corner_kg * G), "bumpNsPerM": roundf(crit * float(s.damping_bump)), "reboundNsPerM": roundf(crit * float(s.damping_rebound)),
+		"travelUpM": snappedf(bump, 0.0001), "travelDownM": droop, "antiRollNPerM": roundf(arb), "specAntiRollNPerM": s.anti_roll_n_per_m,
 	}
 
 

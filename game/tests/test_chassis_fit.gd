@@ -75,16 +75,16 @@ func test_fit_ladder_suv_with_mule() -> void:
 	var lock := float(rep.steering.lockOuterRad)
 	t.ok(lock >= 0.50 and lock <= 0.54, "outer wheel lock %.4f rad (0.50 to 0.54) from the 10.8 m circle" % lock)
 	t.ok(float(rep.steering.lockInnerRad) > lock, "the inner wheel turns more (Ackermann)")
-	# the tune vehicle.gd steps today: one stiffness from the mean rate, the body level and on its sill at rest
+	# the old single spring numbers stay in the tune for the report; the body level and on its sill at rest
 	t.near(tune.stiffness * tune.mass, (kf + kr) * 0.5, 2.0, "one stiffness from the mean rate")
 	t.near(tune.ride_height(), com, 0.0005, "the tune's ride height is the centre of mass height")
 	t.near(tune.box_y - tune.box_half.y + tune.ride_height(), 0.200, 0.0005, "the box bottom sits on the 0.200 m sill clearance")
 	for i in 4:
-		var sag := float(rep.springs.front.staticSagM if i < 2 else rep.springs.rear.staticSagM)
-		# the wheel centre at rest is at the tyre radius when the spring is compressed by its own sag
-		t.near(float(w[i][1]) - (tune.rest - sag) + tune.ride_height(), tune.radius, 0.0005, "wheel %d centre at the tyre radius at rest" % i)
-		t.ok(sag < tune.travel * 0.85, "wheel %d static sag %.3f m inside the travel %.3f m" % [i, sag, tune.travel])
-	t.ok(float(rep.springs.front.bumpLeftM) >= 0.10 - 1e-6 and float(rep.springs.rear.bumpLeftM) >= 0.11 - 1e-6, "the spec's bump travel is left above the sag")
+		# P2-325 preloaded springs: at rest each wheel sits at its ride position, `rest` under its hardpoint (no sag)
+		t.near(float(w[i][1]) - tune.rest + tune.ride_height(), tune.radius, 0.0005, "wheel %d centre at the tyre radius at rest" % i)
+		t.ok(float(tune.travel_up[i]) > 0.0 and float(tune.travel_down[i]) > 0.0, "wheel %d has bump and droop travel from its ride position" % i)
+	t.ok(float(tune.travel_up[0]) >= 0.10 - 1e-6 and float(tune.travel_up[2]) >= 0.11 - 1e-6, "the spec's bump travel from the ride position")
+	t.ok(tune.rest > float(tune.travel_up[2]), "the hardpoint sits above the wheel at full bump")
 	t.ok(tune.shift_at <= 1.0 - tune.fade_share + 1e-6, "shifts before the fade starts")
 	t.ok(tune.gears.size() == 6 and tune.gear_force.size() == 6, "a gear table of six from the ratios")
 	t.near(float(tune.gear_force[1]), 2.25 / 4.10, 0.0001, "second gear's force share is its ratio over first's")

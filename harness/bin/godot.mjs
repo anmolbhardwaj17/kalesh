@@ -378,9 +378,9 @@ async function main(argv) {
     const imp = runGodot(g.path, ['--headless', '--path', project, '--import'], { echo: false });
     if (judge('import', imp)) { process.stdout.write(imp.out); return 1; }
     // The timeout is the safety net if the runner dies before quit(). --quit-after counts frames, and a headless loop
-    // runs thousands a second while a test waits for engine frames (test_sim_clock.gd), so it is set far out. The run
+    // runs thousands a second while a test waits for engine frames (test_sim_clock.gd), so it is set far out. The cap is 7 minutes: the suite passed 3 minutes on a loaded machine once the car replay tests joined (P2-325). The run
     // only counts with the runner's own summary line: an engine that quits early must not read as a pass.
-    const r = runGodot(g.path, ['--headless', '--path', project, '-s', 'res://tests/run_tests.gd', '--quit-after', '50000000'], { timeoutMs: 180000 });
+    const r = runGodot(g.path, ['--headless', '--path', project, '-s', 'res://tests/run_tests.gd', '--quit-after', '50000000'], { timeoutMs: 420000 });
     if (!/^godot tests: \d+ passed, 0 failed$/m.test(r.out) && r.status === 0 && !r.timedOut) {
       console.log('godot test: FAIL (the runner never printed its summary line: it quit before every test ran)');
       return 1;
