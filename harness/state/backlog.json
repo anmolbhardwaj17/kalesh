@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T20:25:21.501Z",
+  "updated": "2026-11-24T20:25:25.952Z",
   "phases": [
     {
       "id": "P0",
@@ -15365,12 +15365,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T04:11:35.866Z",
       "type": "bug",
-      "started": "2026-11-24T19:31:14.808Z"
+      "started": "2026-11-24T19:31:14.808Z",
+      "done": "2026-11-24T20:25:25.937Z",
+      "summary": "Limewash near detail in lib_surface (lime uniform: brush grain, chalky cloud, horizontal drag, damp with a tide mark, flaking at the foot, faded per axis by pixel footprint). Verifier PASS at 899b9a13 under the one round rule: lm_jain_temple critic 7.44 (lowest lines 7), golden_pd01_audit ok with chowk_middle limewash 0.018 against 0.0105, typecheck and full tests green, quick 13/13, 0 console errors, p95 6.6 ms. Leftovers (door grain, flake spacing) on P2-308.",
+      "commit": "b723a6fa"
     },
     {
       "id": "P2-315",
