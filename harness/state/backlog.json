@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T16:37:41.622Z",
+  "updated": "2026-11-24T16:38:21.841Z",
   "phases": [
     {
       "id": "P0",
@@ -15449,7 +15449,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Car platform (RP-63, harness/design/VEHICLE_PLATFORM.md section 11): the car lane's damage reads the same contact this task shapes (point, normal, speed change, the other body) and never changes the crash response. Keep the contact of a traffic box readable from one place (which traffic body a struck collider belongs to). P2-346 (traffic and parked damage) waits for this task."
+      ],
       "created": "2026-11-24T12:48:34.033Z",
       "type": "system"
     },
