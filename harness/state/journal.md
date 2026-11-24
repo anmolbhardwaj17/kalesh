@@ -2609,3 +2609,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-25 00:28 replan RP-67 from note mmwv24xoj: applied: Car lane: own car tests only, no quick per task; logic tasks self-checked by the orchestrator; a car checkpoint verifier every 3 or 4 car tasks; look tasks keep a verifier (project rules and decisions.md)
 - 2026-11-25 00:28 mentor message mmwv24xoj handled (triage direction): Done. Car builders run only car tests; I recheck logic tasks myself; a full checkpoint every 3 or 4 car tasks; car looks keep a verifier.
 - 2026-11-25 00:40 added 1 tasks: P2-348
+- 2026-11-25 00:40 [P2-313] partial: Round 2 (last, fix target rule: merge what works): goods at walk-up range under 7.0 (rack 6.5 wear 5.5, cartons 6.81, kiosk stock 6.75 detail 5.5); interior slant smear moved to P2-320. Forced beside P2-311: the play copy and every later street task wait on this bake. (follow-up P2-348, lane main)
