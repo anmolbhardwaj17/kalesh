@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T09:54:24.092Z",
+  "updated": "2026-11-24T09:54:27.411Z",
   "phases": [
     {
       "id": "P0",
@@ -15228,7 +15228,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Verifier round 1: barricade line passes; the fort front fails from the forecourt: wall 33 m vs 21 m (dry moat not cut, deferral not accepted), barbican hides the gate arch at 30 to 60 m, stone saturated orange with no wear (lm_red_fort critic 5.69, wear 4), bastion stripes and dotted course lines, night wall glow without a source. Report harness/reports/verify_notes/P2-311_round1.md."
@@ -15245,7 +15245,16 @@
           "approach": "Round 2: cut the dry moat on the fort's own ground and rebake so the wall stands about 21 m over the forecourt; lower the barbican so the iwan arch reads from 30 to 60 m; retune the stone to the photos' muted red-brown with wear by cause; fix bastion UV stripes and course joints; night light from real sources",
           "at": "2026-11-24T06:38:03.807Z"
         }
-      ]
+      ],
+      "partial": {
+        "at": "2026-11-24T09:54:27.394Z",
+        "reason": "lm_red_fort critic 6.63 under 7.5 after 2 rounds (stone colour, wear, lodge window, night gate glow)",
+        "followup": "P2-316",
+        "lane": "main"
+      },
+      "summary": "Dry moat cut in the bake (wall 21 m over the forecourt), barbican at 10 m with niches, faceted bastions, gate door leaves, lodge doors, flag folds, floodlights at the barbican foot, people and a guard at the barricade opening. Verifier round 2: criteria 2 and 3 met, criterion 1 partial; npm test green, quick red on load time only at load 9 to 18.",
+      "done": "2026-11-24T09:54:27.394Z",
+      "commit": "81d2bf0d"
     },
     {
       "id": "P2-312",
