@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T20:26:43.666Z",
+  "updated": "2026-11-24T20:36:27.770Z",
   "phases": [
     {
       "id": "P0",
@@ -8090,13 +8090,16 @@
       "agent": "planner",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-15T16:18:06.441Z",
       "order": 260,
       "type": "planner",
-      "started": "2026-11-24T20:26:08.785Z"
+      "started": "2026-11-24T20:26:08.785Z",
+      "done": "2026-11-24T20:36:27.755Z",
+      "summary": "CONSOLIDATE: decisions.md 479,375 to 27,632 bytes (every entry 2026-11-19 onward kept, 13 word for word, the rest as title lines; full text in decisions_archive.md with a 465 line index), journal.md 479,531 to 28,886 (13 dated archive files, cmp identical), knowledge files all under 12 KB (world-and-map 172 KB to 11.5 KB) with knowledge_archive/ word for word; 10 contradiction pairs resolved and listed; honest ceiling of 2026-11-10 restated 2026-11-25; 0 em dashes; CLAUDE.md newclass line now defers to the light process mode line. decisions.md stays over 12 KB until the post sign-off CONSOLIDATE (noted in its header).",
+      "commit": "bc2c285f"
     },
     {
       "id": "P2-128",
