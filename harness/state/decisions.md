@@ -229,3 +229,6 @@ Decision: ladder_suv ackermann 0.5 (was 0.8). Why: 0.8 turned the inner wheel 7.
 
 ## 2026-11-25 Fewer repeat checks
 Anmol: "Do you think this report each and every time thing and verifying so much is good for the system or bad?" then "Oh man, that would be great. Let's do it." Decision: builders run only their task's tests and scenarios (no per-task `verify --quick`); logic, data, tooling and doc tasks are self-checked by the orchestrator; look tasks keep one verifier that reuses matching builder results; `verify --quick` runs as a checkpoint on main every 3 or 4 merged tasks, a red one makes a priority 1 fix task; layer rebuilds and bakes only when inputs changed, once at the end. Why: task medians went from 15 to 50 to 280 min, mostly from the same heavy checks run two or three times and queued on the game lock. Risk accepted: a fault can sit on main for up to 3 tasks before the checkpoint finds it.
+
+## 2026-11-25 P2-327 rpm-only shifts
+With the drivetrain, gears shift by rpm only (up at 3,900, down at 1,500, as ladder_suv says); at 100 km/h full throttle the car is in 3rd near 3,750 rpm. No part-throttle shift schedule yet (P2-342 drive feel). Why: the task says use the numbers as they are. The car cost over 0.0375 ms predates this task (0.048 without the drivetrain) and goes to P2-349.
