@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T10:49:31.478Z",
+  "updated": "2026-11-24T10:57:12.153Z",
   "phases": [
     {
       "id": "P0",
@@ -15399,7 +15399,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T10:49:18.244Z",
@@ -15411,7 +15411,10 @@
           "approach": "git archive game and public into the play copy so asset_images and vehicle_models find public/assets next to game/",
           "at": "2026-11-24T10:49:31.478Z"
         }
-      ]
+      ],
+      "done": "2026-11-24T10:57:12.063Z",
+      "summary": "playcopy.mjs archives game and public, so the copy has public/assets (manifest, models, textures) next to game/ and delivered vehicle models load instead of the box stand-in. Checked: playcopy.test 3/3; copy 95a0cb00 rebuilt with public/; a shot of the copy (p2317_playcopy_car, HARNESS_GODOT_PROJECT on the copy) shows the auto-rickshaw model and real parked cars, modelVehicles 1762 of 1764, console errors 0.",
+      "commit": "cab1a1ad"
     }
   ]
 }
