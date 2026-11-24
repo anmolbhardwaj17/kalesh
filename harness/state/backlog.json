@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T05:49:03.931Z",
+  "updated": "2026-11-24T06:16:29.513Z",
   "phases": [
     {
       "id": "P0",
@@ -15225,9 +15225,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Verifier round 1: barricade line passes; the fort front fails from the forecourt: wall 33 m vs 21 m (dry moat not cut, deferral not accepted), barbican hides the gate arch at 30 to 60 m, stone saturated orange with no wear (lm_red_fort critic 5.69, wear 4), bastion stripes and dotted course lines, night wall glow without a source. Report harness/reports/verify_notes/P2-311_round1.md."
+      ],
       "created": "2026-11-21T19:53:45.848Z",
       "type": "landmark",
       "started": "2026-11-24T04:51:27.031Z",
