@@ -2,7 +2,15 @@
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
-## Where it stopped (2026-11-24 evening, fresh session for the log size, over 15 MB)
+## Where it stopped (2026-11-25 05:20, fresh session for the log size, 16 MB)
+
+- Merged since the last note: P2-314 (limewash, PR 234), P2-325 (suspension, PR 233), P2-326 (running gear, PR 235), P2-327 (engine and gearbox, PR 236), P2-348 (Chowk goods, PR 237; closes partial P2-313 and P2-311). P2-270 dashboard agents fix (PR 232). P2-265 is done. Nothing is running; no agents registered.
+- New owner rule 2026-11-25 "Fewer repeat checks" (project rules GOLDEN STREET FIRST, decisions.md): builders run only their own tests and scenarios, no verify --quick; logic, data and tooling tasks are self-checked by the orchestrator; look tasks keep one verifier with no quick; `verify --quick` once every 3 or 4 merged tasks on main as a checkpoint. Count from here: 0 merged since the last checkpoint (car checkpoint 1 ran on 809a87cf: quick 12/13, the miss a load-time flake ok on rerun; car scenarios 7/8, the miss is platform_susp_cost).
+- Car lane next: P2-349 (car cost back under 0.0375 ms a car, 0.050 now; lead suspect P2-326 rig posing every tick) before P2-328 (exhaust). .worktrees/cars is detached at main 809a87cf: `git -C .worktrees/cars switch -c task/<id>-<slug> origin/main`.
+- Street lane: `next --lane main` prints P2-118 (mouse look, priority 1 bug) first; take the golden order unless it blocks the street: P2-320 (interior slant smear), P2-321, P2-164, P2-163, P2-307, P2-322, then P2-165, then P2-308.
+- Another project on this Mac (nezumi-game) runs its own tests and game at times and pushes load to 15 to 22: judge load-time reds as load, rerun once.
+
+## Earlier stop (2026-11-24 evening, fresh session for the log size, over 15 MB)
 
 - Merged since the last note: P2-310, P2-301, P2-312, P2-315 (snapshot carries dress tiles), P2-317 (play copy carries public/ models, PR 226). P2-311 merged as partial (PR 225, critic 6.63); its follow-up is P2-316.
 - P2-313 (Chowk shops open): round 1 FAIL, work and critic scores committed on branch task/P2-313-chowk-shops-open (02f5da02 plus the scores commit). Run round 2 there (the last round): brief with `task.mjs brief P2-313 --report harness/reports/verify_notes/P2-313_round1.md`. Pass line in the fail reason: rack and cartons critic 7.5 (now 5.56, 5.94), night step-foot white line and pools under shut shops, shop_gali_night_d2, kiosks open by day. On a second FAIL merge as partial with a fix task.
