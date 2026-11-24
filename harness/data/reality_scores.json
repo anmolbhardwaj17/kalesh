@@ -284,17 +284,17 @@
     },
     {
       "id": "plot_barricade",
-      "task": "P2-155",
-      "date": "2026-11-19",
+      "task": "P2-301",
+      "date": "2026-11-24",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-301",
+        "commit": "f70b350"
       },
       "sheet": "harness/reports/reality/plot_barricade.jpg",
       "refs": [
@@ -314,19 +314,19 @@
       },
       "view": "road",
       "why": {
-        "shape": "folding police barricade with feet",
-        "size": "unchanged since round 2; PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass",
-        "material": "painted steel with chips",
-        "wear": "yellow is clean, real ones are dusty and bent",
-        "detail": "bilingual Delhi Police board, hazard stripes",
-        "mounting": "unchanged since round 2; PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass",
-        "light": "no glow or reflective sheeting at night",
-        "game": "unchanged since round 2; PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass"
+        "shape": "yellow tubular frame with a sign panel and hazard end blocks, kicked out foot (plot_barricade__close",
+        "size": "Average 8.1, passes. Print is crisp and does not flicker. Next: grime in the low frame",
+        "material": "painted steel with chipped paint, printed panel",
+        "wear": "chips and dents on the frame, little dirt",
+        "detail": "Delhi Police in Hindi and English, black and yellow hazard blocks, a bent bar",
+        "mounting": "feet rest on the paving",
+        "light": "lit by the sun only, no night read",
+        "game": "instantly the Delhi police barricade"
       },
       "average": 8.06,
       "meets": true,
       "pass": true,
-      "notes": "unchanged since round 2; PASS 8.06. Raise wear: dust, bent bars and scrapes on the next pass",
+      "notes": "Average 8.1, passes. Print is crisp and does not flicker. Next: grime in the low frame",
       "status": "ok",
       "round": 2,
       "history": [
@@ -351,6 +351,23 @@
           "date": "2026-11-19",
           "scorer": "critic",
           "by": "verifier P2-155 3df9702",
+          "average": 8.06,
+          "pass": true,
+          "scores": {
+            "shape": 8.5,
+            "size": 8,
+            "material": 8,
+            "wear": 7,
+            "detail": 8.5,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 9
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
           "average": 8.06,
           "pass": true,
           "scores": {
@@ -2078,17 +2095,17 @@
     },
     {
       "id": "barricade_water_red",
-      "task": "P2-155",
-      "date": "2026-11-19",
+      "task": "P2-301",
+      "date": "2026-11-24",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-301",
+        "commit": "f70b350"
       },
       "sheet": "harness/reports/reality/barricade_water_red.jpg",
       "refs": [
@@ -2106,19 +2123,19 @@
       },
       "view": "road",
       "why": {
-        "shape": "arch, slots and chevron panel now match SV 03, but only 5 short slots (photo has taller, more slots), no side hand holes, chair-back read",
-        "size": "unchanged since round 2; Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes",
-        "material": "red plastic has no moulded sheen or edge roundness, flat orange",
-        "wear": "dust gradient at the foot reads, but as a smooth fade not scuffs or tyre marks",
-        "detail": "label strip and chevrons are faint at 2 m",
-        "mounting": "unchanged since round 2; Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes",
-        "light": "matte, no spec on the plastic at golden hour",
-        "game": "unchanged since round 2; Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes"
+        "shape": "arched top rail, six bars with white bands, embossed arrows and panel, scalloped foot (barricade_water_red__close",
+        "size": "Average 7.6, passes. The sticker is now a layer step proud and does not flicker. Next: a bigger embossed panel like Street View 03, mud at the foot",
+        "material": "moulded red plastic with a chalky foot",
+        "wear": "scuffed foot, faded paint, no mud or tyre marks",
+        "detail": "Delhi Traffic Police sticker, embossed arrows, white reflective bands",
+        "mounting": "stands flat on the paving with a shadow",
+        "light": "reads the same at night, no sheen on the plastic",
+        "game": "right prop for the roadside"
       },
       "average": 7.56,
       "meets": true,
       "pass": true,
-      "notes": "unchanged since round 2; Real step up. Next source: a Poly Haven or Sketchfab CC0 water barrier scan, or add 8 long slots, moulded rim and hand holes",
+      "notes": "Average 7.6, passes. The sticker is now a layer step proud and does not flicker. Next: a bigger embossed panel like Street View 03, mud at the foot",
       "status": "ok",
       "round": 1,
       "history": [
@@ -2126,6 +2143,23 @@
           "date": "2026-11-19",
           "scorer": "critic",
           "by": "verifier P2-155 3df9702",
+          "average": 7.56,
+          "pass": true,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
           "average": 7.56,
           "pass": true,
           "scores": {
@@ -2626,17 +2660,17 @@
     },
     {
       "id": "cc_median_fence",
-      "task": "P2-155",
-      "date": "2026-11-19",
+      "task": "P2-301",
+      "date": "2026-11-24",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-301",
+        "commit": "f70b350"
       },
       "sheet": "harness/reports/reality/cc_median_fence.jpg",
       "refs": [
@@ -2655,19 +2689,19 @@
       },
       "view": "road",
       "why": {
-        "shape": "posted mesh bays round a kerbed oval, mesh sags between posts, same as photos 03 and 06",
-        "size": "unchanged since round 2; PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside",
-        "material": "kerb and mesh good",
-        "wear": "kerb is too clean, no dust on the soil",
-        "detail": "bevel step on the kerb, post tops, sag",
-        "mounting": "kerb sits on the paving",
-        "light": "mesh shadow is thin at golden hour",
-        "game": "unchanged since round 2; PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside"
+        "shape": "chain link between slim posts round the planted bed (cc_median_fence__close, __q3",
+        "size": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
+        "material": "green coated mesh and posts",
+        "wear": "slightly leaning posts, no rust",
+        "detail": "diamond mesh with sag, post caps, shrubs behind",
+        "mounting": "posts stand in the soil of the bed on the kerb",
+        "light": "mesh throws a net shadow on the soil",
+        "game": "fits the median bed"
       },
       "average": 8,
       "meets": true,
       "pass": true,
-      "notes": "unchanged since round 2; PASS 8.0. Polish: darker soil and dust on the kerb, denser shrubs inside",
+      "notes": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
       "status": "ok",
       "round": 1,
       "history": [
@@ -2675,6 +2709,23 @@
           "date": "2026-11-19",
           "scorer": "critic",
           "by": "verifier P2-155 3df9702",
+          "average": 8,
+          "pass": true,
+          "scores": {
+            "shape": 8.5,
+            "size": 8,
+            "material": 8,
+            "wear": 7.5,
+            "detail": 8,
+            "mounting": 8.5,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
           "average": 8,
           "pass": true,
           "scores": {
@@ -3572,17 +3623,17 @@
     },
     {
       "id": "stall_tarp",
-      "task": "P2-160",
-      "date": "2026-11-22",
+      "task": "P2-301",
+      "date": "2026-11-24",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-160 3889ae0",
-      "commit": "3889ae0",
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
       "source": {
-        "report": "harness/data/critic/P2-160/2026-11-22.json",
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
         "role": "verifier",
-        "task": "P2-160",
-        "commit": "3889ae0"
+        "task": "P2-301",
+        "commit": "f70b350"
       },
       "sheet": "harness/reports/reality/stall_tarp.jpg",
       "refs": [
@@ -3602,39 +3653,22 @@
       },
       "view": "walkup",
       "why": {
-        "shape": "bamboo poles, scalloped blue tarp, plank table read as a Delhi pavement stall at 2 m (dress_close_stall, v_tea_c",
-        "size": "Average 7.5, passes. Next: dust on goods, a rounder sack and stool, a lit pool under the bulb",
-        "material": "weathered bamboo, patched tarp, plank table with grain and a gunny sack",
-        "wear": "tarp is patched and the poles weathered, the goods and the table carry no dust or splashes",
-        "detail": "printed Nashik crates of kinnow, an onion pile, a potato pile, a steel paraat, glasses and hanging sachet strips with print read as a fruit and veg trade at 2 m; the sack is a plain lathe cone and the red stool is faceted",
-        "mounting": "pole feet sit on stones with rope to the ground, table legs on the paving",
-        "light": "the hanging bulb lights up at night (v_stall_n) but casts no visible pool",
-        "game": "right trade for the market side, reads as a stall now"
+        "shape": "scalloped blue tarp on four bamboo poles, plank takht, rope ties (dress_close_stall, stall_tarp__close, __d2",
+        "size": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
+        "material": "weathered bamboo, blue sheet, plank table with grain",
+        "wear": "tarp creased and stained, goods and table carry no dust",
+        "detail": "sachet strips with print, kinnow crate, onion and potato piles, paraat, glasses; the sewn patches are now only a colour change of the sheet and barely read, ropes are thin crossed ribbons",
+        "mounting": "pole feet on stones, rope to the ground, table legs on the paving",
+        "light": "bulb lit at night but no pool of light",
+        "game": "right trade for the market side, reads at 2 m and at close range"
       },
       "average": 7.5,
       "meets": true,
       "pass": true,
-      "notes": "Average 7.5, passes. Next: dust on goods, a rounder sack and stool, a lit pool under the bulb",
+      "notes": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
       "status": "ok",
       "round": 5,
       "history": [
-        {
-          "date": "2026-11-19",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.56,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 8,
-            "material": 7.5,
-            "wear": 7.5,
-            "detail": 7.5,
-            "mounting": 7.5,
-            "light": 7.5,
-            "game": 7.5
-          }
-        },
         {
           "date": "2026-11-19",
           "scorer": "builder",
@@ -3711,6 +3745,23 @@
           "pass": false,
           "scores": {
             "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-22",
+          "scorer": "critic",
+          "by": "verifier P2-160 3889ae0",
+          "average": 7.5,
+          "pass": true,
+          "scores": {
+            "shape": 8,
             "size": 8,
             "material": 7.5,
             "wear": 7,
@@ -3875,17 +3926,17 @@
     },
     {
       "id": "handcart",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-301",
+      "date": "2026-11-24",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 045a1e7",
-      "commit": "045a1e7",
+      "by": "verifier P2-301 f70b350",
+      "commit": "f70b350",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20.json",
+        "report": "harness/data/critic/P2-301/2026-11-24.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "045a1e7"
+        "task": "P2-301",
+        "commit": "f70b350"
       },
       "sheet": "harness/reports/reality/handcart.jpg",
       "refs": [
@@ -3907,19 +3958,19 @@
       },
       "view": "walkup",
       "why": {
-        "shape": "flat deck, spoked wheels, handles and sacks as in photos 03 and 22",
-        "size": "real height against the figure",
-        "material": "green paint on teak, flat tone",
-        "wear": "clean paint, small chips only, no road grime",
-        "detail": "spokes and rim read at 2 m, deck boards plain",
-        "mounting": "wheels sit on the ground, no wheel sink",
-        "light": "night close board dark",
-        "game": "reads as a thela"
+        "shape": "green plank bed, two spoked iron wheels, raised handles with yellow wraps, two sacks (handcart__close, __d2",
+        "size": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
+        "material": "green paint chipped to wood, rusty iron wheels",
+        "wear": "paint chipped, no grease or stains on the bed",
+        "detail": "spokes, hubs and rims, handle wraps; the sacks are plain lumps and no night shot exists",
+        "mounting": "wheels and a back leg on the paving, handles up",
+        "light": "no night shot on the sheet",
+        "game": "right trade for Old Delhi, a cart a player can walk round"
       },
       "average": 7.5,
       "meets": true,
       "pass": true,
-      "notes": "Walk-up bar 7.5, average 7.5, passes at the line. Lowest 7: wear",
+      "notes": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
       "status": "ok",
       "round": 1,
       "history": [
@@ -3938,6 +3989,23 @@
             "mounting": 8,
             "light": 7.5,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 045a1e7",
+          "average": 7.5,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]
