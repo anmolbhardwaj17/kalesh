@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T03:29:53.869Z",
+  "updated": "2026-11-24T04:11:28.190Z",
   "phases": [
     {
       "id": "P0",
@@ -14894,7 +14894,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From the P2-265 verifier: 126 px by view (market_fp_n 33, market_fp_s 13, crossing_chowk 37, chowk_mouth_w 4, chowk_to_fort 3, to_lahori 4, fortside_to_market 16, stand 2, south_drive 14); 21 px unattributed loose blocks in market_fp_n and crossing_chowk: start from harness/reports/shimmer/report.json regions. Also: flat yellow board placeholder at the lamp post in market_fp_s.",
@@ -14903,7 +14903,10 @@
       "created": "2026-11-21T13:22:38.180Z",
       "type": "bug",
       "order": 40,
-      "started": "2026-11-24T02:23:03.052Z"
+      "started": "2026-11-24T02:23:03.052Z",
+      "done": "2026-11-24T04:11:28.170Z",
+      "summary": "Flicker on the golden views 459 px before, 16 after (9 dzire body, deferred; 7 gf_shop), so 7 outside vehicles; near shadows: 711 walk-up props within 30 m had none, now 0 (assertion in golden_pd01_audit, rule lk_prop_near_shadow enforced); owner view mmwqkzs65 kept as pd01c_owner_mmwqkzs65_day; clone flags 0 on cc_bollard_octagonal, bollard_striped, cc_planter_terracotta at 36 poses; 5 rebuilt kinds pass intake and the critic (stall_tarp 7.5, barricade_water_red 7.56, handcart 7.5, plot_barricade 8.06, cc_median_fence 8.0). Verifier PASS at f70b3507; golden_pd01_audit red on the older limewash fault (also red at 12d43cf1), fixed in P2-314. Dressing line printed, not judged (load 8 to 14): P2-163.",
+      "commit": "cb7a9f61"
     },
     {
       "id": "P2-302",
