@@ -1860,3 +1860,23 @@ By: orchestrator.
 Decision: we build cars ourselves on one vehicle platform: a shared chassis (wheelbase, track, ride height, suspension, engine power and torque, gearbox, wheels and tyres, exhaust) that follows the body put on it, and replaceable bodies built in code from parts (bumpers, bonnet, doors, boot, lamps, glass, mirrors) so each part can dent, crack, hang or fall off, and later be swapped as a modification. The engine works without visible inner parts. First car: a Scorpio-style SUV (owner pick). A Fable planner (one run, budget 58 to 59 at the owner's word) splits the work into parts and tasks now in the light slot; the golden street keeps the main builder. The car tasks then run as their own builder lane in a separate worktree (owner: a separate agent is fine), never touching the golden street files. The current V2 raycast vehicle (game/vehicles/vehicle.gd, tyre_model.gd) is the base to extend, not replace, unless the plan shows why. Replaces "Anmol gives only vehicles" for cars built on the platform; his delivered models stay as stand-ins until replaced.
 Why: owner 2026-11-24 (inbox mmwuw73bf): "Should we build the car on our own? All the cars can have same kind of chassis ... we can make it proper, like the wheels would be proper, the suspension would be proper ... later on car modifications ... I want damage ... if it hits somewhere, the bumper is damaged"; answers: "Scorpio-style SUV" and "i was thinking of running a seperate agent for it no issue sin tat, m plan was to have falble plann this at game level that cars building shuld be divied in what parts and how and all so we can build car on top of that that body will be replacable andsome chassis modidfcation will codme as well based on body change like wheelbbase, suspension engine prower and all, so fabl can plan all this into tasks first and then we can build after that".
 By: orchestrator.
+
+- 2026-11-24 Car platform plan (RP-63, Fable planner).
+Decision: a platform car is a chassis spec, a body pack and a build sheet fitted into the V2 tune; V2 is extended behind default-off fields; design in harness/design/VEHICLE_PLATFORM.md; tasks P2-323 to P2-347 in P2, lane cars, run by a second builder in .worktrees/cars (mode CAR LANE in the project rules). First car: Mahabali Bichhoo (parody of a Scorpio-style SUV), ids suv_bichhoo and veh_suv_bichhoo; the classic boxy shape unless the owner's photos show another year.
+Why: owner inbox mmwuw73bf and his answer that a separate agent is fine.
+By: orchestrator.
+
+- 2026-11-24 Body sources and fallback.
+Decision: a body pack may be built in code or imported from a model split into the same parts; the code-built Bichhoo has a gate (critic 7.0, no line under 6, 2 rounds), else it merges as a stand-in and P2-344 imports a model (his file, a bought one, or an AI 3D model).
+Why: owner inbox mmwuwisi5: "But do we have any alternative? For example, if the car body doesn't look high quality,".
+By: orchestrator.
+
+- 2026-11-24 Golden street fence for the car lane.
+Decision: no car lane edits to game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd or vehicle_set.json before P2-165; platform cars get the new shader vehicle_p (a copy of vehicle_b) and join traffic only with --platform-cars=on; P2-345 to P2-347 wait for the gate.
+Why: the street is being judged; a car lane edit must not move its numbers.
+By: orchestrator.
+
+- 2026-11-24 SUV feel numbers and damage scope.
+Decision: the SUV row in GAME.md (150 to 170 km/h, 0 to 100 in 11 to 13 s, 100 to 0 in 40 to 46 m) is a Claude call; platform cars get dents and falling parts now, other vehicles keep dents at RELEASE; P3-013 keeps props, fire and blasts and reads the platform's damage state.
+Why: the owner asked for bumper damage; the numbers come from published figures of the real class.
+By: orchestrator.
