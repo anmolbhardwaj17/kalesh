@@ -2567,3 +2567,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 22:07 [P2-344] edited: desc+
 - 2026-11-24 22:07 [P2-323] edited: desc+
 - 2026-11-24 22:10 [P2-323] start (attempt 1): Cars lane in the task tool: next, tag and partials know the lane cars
+- 2026-11-24 22:12 [P2-323] tagged: lane cars, look auto
