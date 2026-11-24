@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T02:21:55.519Z",
+  "updated": "2026-11-24T02:22:44.467Z",
   "phases": [
     {
       "id": "P0",
@@ -14897,7 +14897,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "From the P2-265 verifier: 126 px by view (market_fp_n 33, market_fp_s 13, crossing_chowk 37, chowk_mouth_w 4, chowk_to_fort 3, to_lahori 4, fortside_to_market 16, stand 2, south_drive 14); 21 px unattributed loose blocks in market_fp_n and crossing_chowk: start from harness/reports/shimmer/report.json regions. Also: flat yellow board placeholder at the lamp post in market_fp_s."
+        "From the P2-265 verifier: 126 px by view (market_fp_n 33, market_fp_s 13, crossing_chowk 37, chowk_mouth_w 4, chowk_to_fort 3, to_lahori 4, fortside_to_market 16, stand 2, south_drive 14); 21 px unattributed loose blocks in market_fp_n and crossing_chowk: start from harness/reports/shimmer/report.json regions. Also: flat yellow board placeholder at the lamp post in market_fp_s.",
+        "From P2-310 (2026-11-24): the NSM median neem trees read alike in a row in pd01_fortside_to_market_day (no copy and paste rule); vary trunk lean, crown size and species in the clone re-measure."
       ],
       "created": "2026-11-21T13:22:38.180Z",
       "type": "bug",
