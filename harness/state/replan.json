@@ -733,6 +733,78 @@
         "by": "orchestrator",
         "note": "Added P2-310, P2-311, P2-312 to the golden order (after P2-306, before P2-301, P2-164 and P2-165); photos in harness/design/reference/owner/2026-11-22_early_look"
       }
+    },
+    {
+      "id": "RP-61",
+      "msg": "mmwus9pz2",
+      "text": "Regarding the suggestion you gave to make it faster, yeah, let's do it.",
+      "at": "2026-11-24T14:22:14.556Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T14:22:14.556Z",
+        "by": "orchestrator",
+        "note": "Look tasks merge after one round at critic 7.0, no line under 6; leftovers to P2-308 (CLAUDE.md modes, decisions.md 2026-11-24)"
+      }
+    },
+    {
+      "id": "RP-62",
+      "msg": "mmwut76xz",
+      "text": "Now my concern is that I'll show you the shops. One second. [Image 4] If you see, bus stand is coming out of the footpath. [Image 5] Top looks too weird from angles. [Image 6] [Image 7] [Image 8] These boundary in this looks great, but I feel it should be covered from all sides, not just two side...",
+      "at": "2026-11-24T14:48:59.928Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T14:48:59.928Z",
+        "by": "orchestrator",
+        "note": "Three tasks added: P2-319 time picker (priority 1), P2-320 shop interiors and awning tops, P2-321 bus shelter and jaali ring; P2-320 and P2-321 now gate P2-165"
+      }
+    },
+    {
+      "id": "RP-63",
+      "msg": "mmwuw73bf",
+      "text": "What do you think? Should we build the car on our own? All the cars can have same kind of chassis and inner mechanics and all. Because if we build it from scratch on our own, we can make it proper, like the wheels would be proper, the suspension would be proper, and we can modulate each and every...",
+      "at": "2026-11-24T16:14:50.241Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T16:14:50.241Z",
+        "by": "orchestrator",
+        "note": "Own car platform decision (decisions.md 2026-11-24); Fable planner run (budget 58 to 59) spawned for the plan; car tasks run as their own builder lane"
+      }
+    },
+    {
+      "id": "RP-64",
+      "msg": "mmwuwisi5",
+      "text": "But do we have any alternative? For example, if the car body doesn't look high quality,",
+      "at": "2026-11-24T16:21:12.856Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T16:21:12.856Z",
+        "by": "orchestrator",
+        "note": "Planner told: body sources (code or imported parts), intake path, quality gate with fallback task"
+      }
+    },
+    {
+      "id": "RP-65",
+      "msg": "mmwuwlcch",
+      "text": "I still have some doubts. So the models I got from Tripo and all looked great. What it generated. But when it came to our game, they look very weird. Why is I'm talking about the models like Bittu, Danny, and Meena.",
+      "at": "2026-11-24T16:23:34.700Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T16:23:34.700Z",
+        "by": "orchestrator",
+        "note": "Added P2-322 lead model diagnosis and fix"
+      }
+    },
+    {
+      "id": "RP-66",
+      "msg": "mmwuxdafy",
+      "text": "Also, I feel I should decide if the car looks good and all rather than the score given by that person. They can give the score and all, that's okay, but if we want to switch to an imported model, that should be decision on me.",
+      "at": "2026-11-24T16:47:05.918Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T16:47:05.918Z",
+        "by": "orchestrator",
+        "note": "P2-341 and P2-344 notes, decisions.md: the switch is the owner's call"
+      }
     }
   ]
 }

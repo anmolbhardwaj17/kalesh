@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Agents now (owner 2026-11-14): who is working, one line each, shown on the dashboard overview page.
-//   node harness/bin/agents.mjs set <name> --lane <main|map|lane2|verify|verify2> --role <builder|verifier|helper> --task <id> --what "<one line>"
+//   node harness/bin/agents.mjs set <name> --lane <main|map|cars|lane2|verify|verify2> --role <builder|verifier|helper> --task <id> --what "<one line>"
 //   node harness/bin/agents.mjs clear <name>
 //   node harness/bin/agents.mjs list
 // File: harness/state/agents.json (live state, not committed): { agents: [{ name, lane, role, task, what, since }] }.
@@ -10,7 +10,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PATHS, nowISO } from './lib.mjs';
 
-export const LANES = ['main', 'map', 'lane2', 'verify', 'verify2'];
+export const LANES = ['main', 'map', 'cars', 'lane2', 'verify', 'verify2'];
+const OPTS = ['lane', 'role', 'task', 'what'];
 export const ROLES = ['builder', 'verifier', 'helper'];
 
 export function readAgents(file = PATHS.agents) {
@@ -59,9 +60,16 @@ export function parseArgs(argv) {
   return { pos, opts };
 }
 
+const usage = () => String(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8')).split('\n').slice(1, 6).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+
 function main(argv) {
   const { pos, opts } = parseArgs(argv);
   const [cmd, name] = pos;
+  const wrong = Object.keys(opts).filter((k) => !OPTS.includes(k) && k !== 'help');
+  if (wrong.length || opts.help !== undefined) { // a wrong flag prints the usage and exits non-zero; --help prints it and exits 0
+    (wrong.length ? console.error : console.log)(`${wrong.length ? `unknown option ${wrong.map((k) => `--${k}`).join(', ')}\n` : ''}${usage()}`);
+    return wrong.length ? 2 : 0;
+  }
   const list = readAgents();
   if (cmd === 'set') {
     const { list: next, agent } = setAgent(list, name, opts);
@@ -79,7 +87,7 @@ function main(argv) {
     for (const a of list) console.log(`${a.name}  ${a.role}  ${a.lane}  ${a.task}  ${a.what}  since ${a.since}`);
     return 0;
   }
-  console.log(String(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8')).split('\n').slice(1, 6).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.log(usage());
   return cmd ? 1 : 0;
 }
 

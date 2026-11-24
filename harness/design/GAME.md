@@ -221,13 +221,13 @@ A tag changes only with a decisions.md entry. Each phase plan checks this list a
 |---|---|---|
 | Handbrake turns, gap weaving, near-miss chains | SLICE | |
 | Horn as a verb (traffic and people react) | SLICE | |
-| Damage model (dents, smoke, disabled) | SLICE | Simple first: health and smoke; dents RELEASE |
+| Damage model (dents, smoke, disabled) | SLICE | Health and smoke for every vehicle. Cars built on the vehicle platform also get dents, scratches, cracked lamps and glass, parts that hang and fall, bent wheels (owner 2026-11-24: "I want damage and all as well in these cars"; harness/design/VEHICLE_PLATFORM.md section 11). Other vehicles: dents RELEASE |
 | Pursuit: call a barricade at the next junction (cop) | SLICE | Uses real junctions from the lane model |
 | PIT and ram takedowns | RELEASE | Cop and enemies |
 | Tailing at a distance (stay close, stay unseen) | RELEASE | Fixer and cop missions |
 | Carjacking | RELEASE | |
 | Passengers who talk and react | SLICE | Fares and story passengers |
-| Vehicle repair and customising | LATER | Puncture shops, auto paint |
+| Vehicle repair and customising | LATER | Puncture shops, auto paint. The vehicle platform keeps the hooks as data (build sheet, `repair()`: VEHICLE_PLATFORM.md section 12); the shop itself stays LATER |
 | Radio stations | RELEASE | Original music only |
 
 ### Police and wanted
@@ -362,6 +362,7 @@ Civilians can be hurt, with weight (owner, 2026-11-10).
 ### Vehicles and driving
 
 - Arcade handling, forgiving at speed, cars take a beating (vehicle health 1000; smoke under 300; disabled at 0).
+- Cars are built on our own vehicle platform (owner 2026-11-24): one chassis system as data, replaceable bodies made of named parts, damage per part, mod hooks. Design: harness/design/VEHICLE_PLATFORM.md. First car: a Scorpio-style SUV, the Mahabali Bichhoo.
 - The first car tune starts from the delhi-drive numbers kept in decisions.md ("KEEP ... car handling numbers"), measured by feel probes; the auto and scooter get their own tune.
 - Traffic follows lanes and signals with Delhi habits (honking, gap filling, buses pulling out), at light to medium density in the slice.
 
@@ -387,6 +388,7 @@ Vehicles (top speeds: decisions.md "Speeds and map size"; acceleration and braki
 | Auto | about 65 km/h | 0 to 40 km/h in 5 to 6 s | 60 to 0 in 18 to 22 m |
 | Scooter | about 90 km/h | 0 to 60 km/h in 5 to 6 s | 80 to 0 in 25 to 32 m |
 | Ordinary car, patrol car | about 140 km/h | 0 to 100 km/h in 10 to 12 s | 100 to 0 in 38 to 45 m |
+| SUV (the Bichhoo, the first car on the vehicle platform; Claude call 2026-11-24) | 150 to 170 km/h | 0 to 100 km/h in 11 to 13 s | 100 to 0 in 40 to 46 m |
 | Fast car (RELEASE) | 180 to 200 km/h | 0 to 100 km/h in 5 to 6 s | 100 to 0 in 34 to 40 m |
 
 Camera (owner: third person behind):

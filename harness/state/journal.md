@@ -2531,3 +2531,70 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 15:24 [P2-311] partial: lm_red_fort critic 6.63 under 7.5 after 2 rounds (stone colour, wear, lodge window, night gate glow) (follow-up P2-316, lane main)
 - 2026-11-24 15:25 [P2-316] start (attempt 1): Red Fort stone and close range finish: photo-matched red-brown at 2 to 30 m, wear by cause, lodge windows, lit gate face at night [zones red_fort_surroundings: layout study, blueprint and target frames ready]
 - 2026-11-24 15:38 mentor message mmwuj7cxl handled (triage answer): Now: P2-316, Red Fort stone colour, wear, lodge windows and night gate light. Then shop fronts (P2-313), limewash (P2-314), day/dusk/night (P2-164), frame cost (P2-163), balance (P2-307), then the judge and your sign-off notice (P2-165).
+- 2026-11-24 16:16 [P2-313] start (attempt 1): Chowk shop fronts open by day: shutters up with goods at the fronts on the raised walk (WORLD_LOGIC), from P2-310 [zones chandni_chowk_main: layout study, blueprint and target frames ready]
+- 2026-11-24 16:19 [P2-317] added from note mmwukntuw (triage broken): Play copy has no public/ folder: delivered vehicle models fall back to the yellow box stand-in in npm run play
+- 2026-11-24 16:19 mentor message mmwukntuw handled (triage broken): You are right, that is a bug. The play copy (npm run play) was built from game/ only, so it had no public/ folder with the delivered car models and fell back to the yellow box stand-in. The test runs use the full checkout, so they had the real cars. Fixing playcopy now so it carries public/ too.
+- 2026-11-24 16:19 [P2-317] start (attempt 1): Play copy has no public/ folder: delivered vehicle models fall back to the yellow box stand-in in npm run play [approach: git archive game and public into the play copy so asset_images and vehicle_models find public/assets next to game/]
+- 2026-11-24 16:27 [P2-317] done: playcopy.mjs archives game and public, so the copy has public/assets (manifest, models, textures) next to game/ and delivered vehicle models load instead of the box stand-in. Checked: playcopy.test 3/3; copy 95a0cb00 rebuilt with public/; a shot of the copy (p2317_playcopy_car, HARNESS_GODOT_PROJECT on the copy) shows the auto-rickshaw model and real parked cars, modelVehicles 1762 of 1764, console errors 0.
+- 2026-11-24 16:31 [P2-316] failed attempt 1: Verifier round 1: lm_red_fort critic 6.88 (material, wear, detail 6.5). Hue and saturation now match but value is about 0.2 too bright and hue about 8 degrees too orange (photo hue 5 to 8, value about 0.4), so it still reads salmon; foot band is a pale haze, soot or lime under merlons faint; lodge cornice wedge and ledge stub at 3 m; stray far block on the wall corner came back on 1 of 2 rf_wide runs (streaming race). Night light passes. Report harness/reports/verify_notes/P2-316_round1.md.
+- 2026-11-24 16:47 mentor message mmwuloa5f handled (triage answer): Now: Chowk shop fronts (P2-313) building; Red Fort stone (P2-316) round 2 next. The repeat fails: builders check their own work with a different, looser test than the verifier (Red Fort colour: hue at 45 m, then hue and saturation but not brightness), and the machine is shared with another project, which fails timing checks. Round 2 gets the verifier's exact numbers as the pass line.
+- 2026-11-24 18:18 [P2-318] added: Crash feel: traffic cars shove by mass instead of stopping the player dead; light street props knock over when hit hard enough (type system)
+- 2026-11-24 18:18 mentor message mmwuowfoz handled (triage answer): Right now traffic cars are fixed boxes and props are fixed walls, so you stop dead. Added P2-318: cars push each other by weight, and cones, barricades and light bollards fall when hit hard. It runs after the golden street tasks.
+- 2026-11-24 18:18 mentor message mmwuowlv6 handled (triage answer): Noted. Send the rest as you find them; each one becomes a task.
+- 2026-11-24 18:19 mentor message mmwuozdqj handled (triage answer): Yes, I handle the work. Only two things need you: restart the session when I say the log is full, and walk and sign the golden street when the red notice asks.
+- 2026-11-24 18:21 mentor message mmwup1oi4 handled (triage answer): Yes, the same /goal golden street prompt you used for this session. No copy of it is in the repo, so use your own saved copy.
+- 2026-11-24 19:24 [P2-313] failed attempt 1: Verifier round 1 FAIL at 02f5da02 (notes harness/reports/verify_notes/P2-313_round1.md). Pass line for round 2: kit_goods_rack and kit_goods_cartons each critic 7.5 or more, no line under 6 (now 5.56 and 5.94, wear 3.5 and 4). Rack: printed saree cloth with borders and fold shading, uneven drape, hangers, dust and fade, varied per shop. Cartons: dull brown-grey cardboard, edge relief, print and arrows, crushed corners, no yellow cast in sun. Night: remove the hard white line at the step foot of open shops and the pools under shut gali shops, or tie them to a real lamp. Restore shop_gali_night_d2 (a lit gali shop). Open cc_kiosk_sandstone kiosks by day. Interior room smear at slant angles now on the main walk at close range: limit it or list it with a fix task. Shops open by day, shut by trade at night, side by side, wide shot and respect rule already pass.
+- 2026-11-24 19:24 [P2-316] start (attempt 2): Red Fort stone and close range finish: photo-matched red-brown at 2 to 30 m, wear by cause, lodge windows, lit gate face at night [approach: Round 2 (last): hit the verifier's numbers by patch check at 2, 10 and 30 m (hue 5 to 10, value about 0.45), salt or stain foot band, soot or lime under the merlons, lodge cornice wedge and ledge stub, rf_wide_day 3 runs for the stray block] [zones red_fort_surroundings: layout study, blueprint and target frames ready]
+- 2026-11-24 19:35 mentor message mmwurp25h handled (triage answer): Go ahead. The P2-316 round 2 builder may stop with the session; its work stays in .worktrees/p316 and the new session resumes it.
+- 2026-11-24 19:45 mentor message mmwus0qgo handled (triage answer): Now: Red Fort stone round 2 (P2-316). Six tasks left before your sign-off. Latest verified build (up to the Red Fort front, 24 Nov): npm run play. Slow because look tasks need two rounds to reach the 7.5 bar and another project keeps the Mac busy.
+- 2026-11-24 19:52 replan RP-61 from note mmwus9pz2: applied: Look tasks merge after one round at critic 7.0, no line under 6; leftovers to P2-308 (CLAUDE.md modes, decisions.md 2026-11-24)
+- 2026-11-24 19:52 mentor message mmwus9pz2 handled (triage direction): Done. Look tasks now merge after one round when the critic gives 7.0 or more with no line under 6; the rest goes to the end polish pass. Red Fort and Chowk shops scored under 7, so their second round still runs.
+- 2026-11-24 20:18 added 3 tasks: P2-319, P2-320, P2-321
+- 2026-11-24 20:18 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314, P2-316, P2-320, P2-321
+- 2026-11-24 20:18 replan RP-62 from note mmwut76xz: applied: Three tasks added: P2-319 time picker (priority 1), P2-320 shop interiors and awning tops, P2-321 bus shelter and jaali ring; P2-320 and P2-321 now gate P2-165
+- 2026-11-24 20:18 mentor message mmwut76xz handled (triage direction): Got all five. P2-319: time of day picker (dawn, morning, afternoon, evening, night) in the play build, next after the Red Fort stone. P2-320: shop insides that slope down plus the odd awning tops, after the Chowk shops task. P2-321: bus shelter back on the footpath and the jaali closed on all sides. All before your sign-off.
+- 2026-11-24 21:35 [P2-319] start (attempt 1): Time of day picker in the play build: dawn, morning, afternoon, evening, night (owner 2026-11-24)
+- 2026-11-24 21:39 [P2-316] done: Red Fort stone photo-matched at 2 and 10 m (hue 6.5 to 9.4, value 0.40 to 0.43; 30 m 3 to 5 degrees warm through haze), salt tide line, matte soot under the merlons, one mitred plinth and chhajja per lodge range (wedge and stub gone), no stray far block in 3 of 3 wide runs, night not regressed. Verifier PASS at d60ee167 under the one-round rule: lm_red_fort critic 7.06 (wear 6); leftovers (tide line reads as cream squiggle, dark lodge face, cornice serration) on P2-308. Quick green, 0 console errors.
+- 2026-11-24 21:44 replan RP-63 from note mmwuw73bf: applied: Own car platform decision (decisions.md 2026-11-24); Fable planner run (budget 58 to 59) spawned for the plan; car tasks run as their own builder lane
+- 2026-11-24 21:44 mentor message mmwuw73bf handled (triage direction): Yes, good idea. Our physics car is already our own (springs, dampers, tyres); we add a shared chassis spec and bodies built from parts that dent and fall off. Fable plans it now as a separate agent, first car a Scorpio-style SUV; the car tasks then run in their own lane beside the street.
+- 2026-11-24 21:51 replan RP-64 from note mmwuwisi5: applied: Planner told: body sources (code or imported parts), intake path, quality gate with fallback task
+- 2026-11-24 21:51 mentor message mmwuwisi5 handled (triage direction): Yes. The platform takes a body from code or from a model file split into the same parts (a bought game-ready model, or an AI 3D model from your photos). If the code body is under 7.0 after 2 rounds, we switch to a model; chassis, damage and mods work the same either way.
+- 2026-11-24 21:53 added 1 tasks: P2-322
+- 2026-11-24 21:53 replan RP-65 from note mmwuwlcch: applied: Added P2-322 lead model diagnosis and fix
+- 2026-11-24 21:53 mentor message mmwuwlcch handled (triage direction): Likely causes: Tripo bakes light into the texture and our lighting lights it again; texture compression blurs it; animations made for another body bend their shoulders and arms oddly. P2-322 puts each lead side by side with the Tripo look and fixes the causes; the same lessons guard the car bodies.
+- 2026-11-24 22:07 added 25 tasks: P2-323, P2-324, P2-325, P2-326, P2-327, P2-328, P2-329, P2-330, P2-331, P2-332, P2-333, P2-334, P2-335, P2-336, P2-337, P2-338, P2-339, P2-340, P2-341, P2-342, P2-343, P2-344, P2-345, P2-346, P2-347
+- 2026-11-24 22:07 [P2-341] edited: desc+
+- 2026-11-24 22:07 [P2-344] edited: desc+
+- 2026-11-24 22:07 [P2-323] edited: desc+
+- 2026-11-24 22:10 [P2-323] start (attempt 1): Cars lane in the task tool: next, tag and partials know the lane cars
+- 2026-11-24 22:12 [P2-323] tagged: lane cars, look auto
+- 2026-11-24 22:12 [P2-324] tagged: lane cars, look auto
+- 2026-11-24 22:12 [P2-325] tagged: lane cars, look auto
+- 2026-11-24 22:12 [P2-326] tagged: lane cars, look auto
+- 2026-11-24 22:12 [P2-327] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-328] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-329] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-330] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-331] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-332] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-333] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-334] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-335] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-336] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-337] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-338] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-339] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-340] tagged: lane cars, look auto
+- 2026-11-24 22:13 [P2-341] tagged: lane cars, look auto
+- 2026-11-24 22:14 [P2-342] tagged: lane cars, look auto
+- 2026-11-24 22:14 [P2-343] tagged: lane cars, look auto
+- 2026-11-24 22:14 [P2-344] tagged: lane cars, look auto
+- 2026-11-24 22:14 [P2-345] tagged: lane cars, look auto
+- 2026-11-24 22:14 [P2-346] tagged: lane cars, look auto
+- 2026-11-24 22:14 [P2-347] tagged: lane cars, look auto
+- 2026-11-24 22:16 [P2-323] done: Lane cars in partials.mjs and agents.mjs (unknown flag exits 2), dashboard label; 25 car tasks P2-323 to P2-347 tagged lane cars; next --lane cars gives car tasks, next --lane main none. Self-check: tsc ok, vitest 194 files 2085 tests green (2 new partials cases, 1 agents case, fixture test).
+- 2026-11-24 22:17 mentor message mmwuxd7rm handled (triage answer): Yes, started. The car lane runs its own builder in plan order; P2-323 (the lane) is merged and P2-324 (the chassis) starts now.
+- 2026-11-24 22:17 replan RP-66 from note mmwuxdafy: applied: P2-341 and P2-344 notes, decisions.md: the switch is the owner's call
+- 2026-11-24 22:17 mentor message mmwuxdafy handled (triage direction): Agreed. The critic scores, you decide. If the body scores under 7 after 2 rounds, I put a red notice with shots and ask you: keep it or switch to an imported model. No switch without your yes.
+- 2026-11-24 22:17 [P2-324] start (attempt 1): Chassis spec as data and the fit: the ladder_suv chassis, a mule body, a drivable suv_mule
+- 2026-11-24 22:30 [P2-319] done: Pause menu (Esc or P) with a time of day row, five presets (dawn 06:00, morning 09:00, afternoon 14:00, evening 18:30, night 22:00), L cycles in play; a pick pins the clock; works without debug. Verifier PASS at dff8873e: time_of_day_picker real keys, five distinct looks read, controls help lists keys, 0 console errors, quick 17/18 (fly_mode load flake, passed alone). Shutters by the hour left to P2-313/P2-320; night road luma polish noted.

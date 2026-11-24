@@ -23,6 +23,8 @@ describe('partials.mjs inference', () => {
     expect(laneOf({ title: "The game's bake reads the final road map" })).toBe('map');
     expect(laneOf({ title: 'Area pass: ITO with Pragati Maidan' })).toBe('main');
     expect(laneOf({ title: 'Area pass: ITO', lane: 'map' })).toBe('map');
+    expect(laneOf({ title: 'Reel plates', lane: 'cars' })).toBe('cars'); // P2-323: explicit only, never inferred
+    expect(laneOf({ title: 'Cars: engine and gearbox' })).toBe('main');
     for (const t of ['Area pass: ITO with Pragati Maidan', 'Vehicles round 3: heavy vehicles detail, draw calls, paint',
       'Night street light follow-up: density of light sources', 'Golden street props placed by recipe from the asset library',
       'Shop interiors follow-up: grazing-angle streaks, glass reflection', 'Vegetation round 2: photo side by sides']) expect(isLookWork({ title: t }), t).toBe(true);
@@ -109,6 +111,50 @@ describe('task.mjs partial', () => {
     expect(nextId()).toBe('TASK P2-005  [P2] Reel scout with numbers');
     expect(run('next', '--lane', 'map').stdout.split('\n')[0]).toBe('TASK P2-002  [P2] Area pass: ITO with Pragati Maidan');
     expect(run('next', '--lane', 'main').stdout.split('\n')[0]).toBe('TASK P2-003  [P2] Connaught Place area follow-up: shop fronts and lights');
+  });
+
+  it('a counted partial in lane cars does not hold look work of lane main, and the reverse (P2-323)', () => {
+    const b = backlog();
+    b.tasks.push(task('P2-010', 'Vehicles: chassis data and the fit', { lane: 'cars', status: 'done' }), task('P2-011', 'Vehicles: suspension per axle', { lane: 'cars' }),
+      task('P2-012', 'Vehicles: the visible wheels and shader dressing', { lane: 'cars' }));
+    writeBacklog(b);
+    setStatus('P2-005', 'done');
+    expect(run('tag', 'P2-007', '--lane', 'cars').stdout).toContain('P2-007: lane cars');
+    // Partial in cars: main look work (P2-002) still goes out, cars look work (P2-012) is held.
+    expect(run('partial', 'P2-010', '--reason', 'r', '--followup', 'P2-011').stdout).toContain('lane cars');
+    expect(backlog().tasks.find((x) => x.id === 'P2-010').partial.lane).toBe('cars');
+    expect(run('next', '--lane', 'main').stdout.split('\n')[0]).toBe('TASK P2-002  [P2] Area pass: ITO with Pragati Maidan');
+    const cars = run('next', '--lane', 'cars').stdout;
+    expect(cars.split('\n')[0]).toBe('TASK P2-011  [P2] Vehicles: suspension per axle');
+    expect(cars).toContain('Held by an open partial (P2-129): P2-007, P2-012');
+    // Reverse: close it, open a partial in main; cars look work goes out, main look work is held.
+    expect(run('done', 'P2-010', '--summary', 's', '--no-reap').status).toBe(0);
+    expect(run('partial', 'P2-001', '--reason', 'r', '--followup', 'P2-003').status).toBe(0);
+    const cars2 = run('next', '--lane', 'cars').stdout;
+    expect(cars2.split('\n')[0]).toBe('TASK P2-011  [P2] Vehicles: suspension per axle');
+    expect(cars2).not.toContain('Held by an open partial');
+    expect(run('next', '--lane', 'main').stdout).toContain('Held by an open partial (P2-129): P2-002');
+    expect(run('next', '--lane', 'moon').status).toBe(2);
+  });
+
+  it('car tasks of VEHICLE_PLATFORM.md section 16 go to lane cars, none to lane main (P2-323)', () => {
+    const doc = fs.readFileSync(path.join(HERE, '..', 'design', 'VEHICLE_PLATFORM.md'), 'utf8');
+    const sec = doc.slice(doc.indexOf('## 16. Task map')).split(/\n## /)[0];
+    const ids = [...new Set(sec.match(/P2-3\d\d/g))].filter((i) => +i.slice(3) >= 323 && +i.slice(3) <= 347).sort();
+    expect(ids).toHaveLength(25);
+    const b = backlog();
+    b.tasks = [task('P2-002', 'Golden street signs follow-up', { priority: 4 }), ...ids.map((id, i) => task(id, `Car step ${i}: wheels`, { priority: 3 }))];
+    writeBacklog(b);
+    expect(run('next', '--lane', 'main').stdout.split('\n')[0]).toContain('P2-323'); // untagged, a title reads as main: why the tags matter
+    for (const id of ids) expect(run('tag', id, '--lane', 'cars').status).toBe(0);
+    expect(run('tag', 'P2-323', '--lane', 'moon').status).toBe(2);
+    expect(run('tag', 'P2-323').status).toBe(2);
+    expect(run('next', '--lane', 'cars').stdout.split('\n')[0]).toBe('TASK P2-323  [P2] Car step 0: wheels');
+    const main = run('next', '--lane', 'main').stdout;
+    expect(main.split('\n')[0]).toBe('TASK P2-002  [P2] Golden street signs follow-up');
+    for (const id of ids) expect(main).not.toContain(id);
+    expect(run('next').stdout.split('\n')[0]).toBe('TASK P2-323  [P2] Car step 0: wheels'); // no lane: the old behaviour, every lane
+    for (const id of ids) expect(run('show', id).stdout).toContain('"lane": "cars"');
   });
 
   it('a legacy partial is debt but holds nothing; one counted partial per lane unless chained or forced', () => {

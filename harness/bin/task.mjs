@@ -23,7 +23,7 @@ import { studyGate, loadStudyContext } from './studygate.mjs';
 const HELP = `Harness task CLI
 
   status [--json]                 Compact state: phase, counts, next task, inbox, blocked
-  next [--lane main|map|reel]     Print the next task to work on (of one lane with --lane), or a sentinel:
+  next [--lane main|map|reel|cars] Print the next task to work on (of one lane with --lane), or a sentinel:
                                     RESUME <id>                a task was left in progress
                                     PHASE_NEEDS_PLANNING <P>   active phase has no tasks, or its planned flag is false: spawn planner
                                     PHASE_GATE <P>             all tasks done: run the phase gate
@@ -49,7 +49,7 @@ const HELP = `Harness task CLI
   done <id> --summary "..." [--force-deps "reason"]
                                   Mark done, journal it (on a partial task: closes the partial). Same dependency rule as start
   deps-report                     Tasks closed (done or partial) while a dependency was still open, and tasks forced with --force-deps
-  partial <id> --reason "..." --followup <id> [--summary "..."] [--lane main|map|reel] [--legacy] [--force]
+  partial <id> --reason "..." --followup <id> [--summary "..."] [--lane main|map|reel|cars] [--legacy] [--force]
                                   A task merged below its bar (P2-129): status partial, not done. One counted partial per
                                   lane: while a lane has one, next holds new look, area and prop work of that lane (the
                                   follow-up and non-look tasks still go out). Gates fail while a partial is open. --legacy
@@ -57,7 +57,7 @@ const HELP = `Harness task CLI
                                   A second counted partial in a lane is refused unless it continues the first one's
                                   follow-up chain, or --force (recorded)
   partials [--all]                Open partials (debt) with their follow-up chains; --all adds closed ones
-  tag <id> [--lane main|map|reel|auto] [--look yes|no|auto]   Set a task's lane or look-work flag (else inferred from the title)
+  tag <id> [--lane main|map|reel|cars|auto] [--look yes|no|auto]   Set a task's lane or look-work flag (else inferred from the title)
   fail <id> --reason "..."        Back to todo with the reason (3rd failure => blocked)
   block <id> --reason "..."       Mark blocked
   unblock <id> [--note "..."]     Back to todo, attempts reset
@@ -501,7 +501,7 @@ switch (cmd) {
     const b = loadBacklog(); const t = taskById(b, args._[1]);
     const str = (v) => (v && v !== true ? String(v) : null);
     const lane = str(args.lane); const look = str(args.look);
-    if (!lane && !look) { console.error('tag <id> [--lane main|map|reel|auto] [--look yes|no|auto]'); process.exit(2); }
+    if (!lane && !look) { console.error('tag <id> [--lane main|map|reel|cars|auto] [--look yes|no|auto]'); process.exit(2); }
     if (lane) {
       if (lane === 'auto') delete t.lane; else if (LANES.includes(lane)) t.lane = lane;
       else { console.error(`unknown lane ${lane} (lanes: ${LANES.join(', ')}, auto)`); process.exit(2); }

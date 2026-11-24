@@ -166,6 +166,7 @@ Built in P1-019 (`game/world/streaming/`, `game/world/systems/`, `game/world/wor
 - Speeds (GAME.md): auto 65 km/h, car 140, fast car 180 to 200. The kept tune from the old game tops out at 106 km/h; the first driving phase retunes the gears to 140 (owner answer) and Anmol judges the feel at the playtest.
 - Built in P1-020: `game/vehicles/` and `game/data/vehicles/car.tres` (0 to 100 km/h 11.1 s, top 140 km/h, 100 to 0 in 41.5 m, full lock radius 6.9 m at 37 km/h); probes `vehicle(cmd, opts)` in docs/GAME_HOOKS.md, scenarios `car_*` and `chase_cam_floor` in the course scene (`load('course')`).
 - Colliders bridge deck joints (an open 4 cm joint drops a wheel ray, measured).
+- Vehicle platform (planned 2026-11-24, tasks P2-323 to P2-347, `harness/design/VEHICLE_PLATFORM.md`): the V2 vehicle is extended, not replaced. A platform car's tune is fitted from a chassis spec, a body pack and a build sheet (`game/data/vehicles/platform/`); suspension per axle in real units, a drivetrain with a torque curve, visible running gear, bodies from named parts (built in code or imported), damage per part. Old tunes step exactly as before.
 - Traffic follows lane centre lines (TR1). A traffic car becomes a physics vehicle only near the player or when hit, at most 16 at once.
 
 ### On foot and combat (F1, CB1)

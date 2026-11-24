@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Stable game copy to play (P4-073, reworked for Godot in P0-027). Builders edit game/ all the time, so a copy of the
 // project exported from a commit is what Anmol plays: it changes only when this script runs (after a verified commit, or
-// the dashboard's "Refresh" button). A copy is `git archive <sha> game` unpacked into harness/reports/play/<sha>/game/ and
+// the dashboard's "Refresh" button). A copy is `git archive <sha> game public` unpacked into harness/reports/play/<sha>/ (P2-317: public/ holds the delivered models) and
 // imported once by the pinned Godot (headless), then npm run play opens it in a window. The gitignored full tile set is
 // cloned in from the main checkout when its bake hash is the one the commit's game/world/tiles.hash names (tileset.mjs),
 // else the copy stops with "rebake: npm run bake -- pilot".
@@ -140,7 +140,8 @@ async function buildCopy(sha, dest, { staleFrame = false } = {}) {
   fs.rmSync(tmp, { recursive: true, force: true });
   fs.mkdirSync(tmp, { recursive: true });
   try {
-    execFileSync('git', ['archive', '--format=tar', '-o', tar, sha, 'game'], { cwd: ROOT });
+    // P2-317: public/ (delivered vehicle models, textures, manifest) sits next to game/; without it the copy draws box stand-ins
+    execFileSync('git', ['archive', '--format=tar', '-o', tar, sha, 'game', 'public'], { cwd: ROOT });
     execFileSync('tar', ['-xf', tar, '-C', tmp]);
     if (!fs.existsSync(path.join(tmp, 'game', 'project.godot'))) throw new Error(`commit ${sha} has no game/project.godot`);
     // the baked tiles are gitignored: the copy gets the full set from the main checkout when it is the one the commit expects (P1-018)

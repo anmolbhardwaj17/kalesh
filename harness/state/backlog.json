@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T09:55:37.830Z",
+  "updated": "2026-11-24T17:00:10.234Z",
   "phases": [
     {
       "id": "P0",
@@ -4167,7 +4167,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Anmol 2026-11-13 cannot make animations in Blender: the auto seat, scooter ride and speed vault clips are builder work now, not art requests (cards removed). Build them in Godot as authored poses and short keyframed clips on the UAL rig (IK for hands on the handlebar and wheel, feet on the floor board), or from free CC0 clips where they exist. Never ask the owner for animation files."
+        "Anmol 2026-11-13 cannot make animations in Blender: the auto seat, scooter ride and speed vault clips are builder work now, not art requests (cards removed). Build them in Godot as authored poses and short keyframed clips on the UAL rig (IK for hands on the handlebar and wheel, feet on the floor board), or from free CC0 clips where they exist. Never ask the owner for animation files.",
+        "Car platform (RP-63): on platform cars doors open through the assembler (open(id, amount), hinge pivots and door handle and seat mounts from the body pack: VEHICLE_PLATFORM.md section 7, task P2-329). Use those instead of new door code."
       ],
       "created": "2026-11-13T08:00:55.449Z",
       "type": "system",
@@ -7574,7 +7575,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Car platform (RP-63, 2026-11-24): dents, scratches, cracked lamps and glass, hanging and falling parts, wheel and engine damage and smoke for platform cars are built in the car lane (P2-336, P2-337, P2-338; traffic and parked cars P2-346). This task keeps breakable and pushable props, explosions, fire on cars and hit marks, and reads vehicle health and damage_state() from the platform instead of building a second damage model."
+      ],
       "created": "2026-11-15T12:09:40.980Z",
       "type": "system",
       "order": 80,
@@ -9397,7 +9400,9 @@
         "P2-312",
         "P2-313",
         "P2-314",
-        "P2-316"
+        "P2-316",
+        "P2-320",
+        "P2-321"
       ],
       "agent": "orchestrator",
       "priority": 1,
@@ -15115,7 +15120,8 @@
         "From P2-160 verifier (2026-11-22): market electric poles and kit_cables spans (after P2-290 passes the pole); PD-01 neem and shrub clone flags (34 of 72 walk poses); D1 median trees and litter; signage per plot; Chowk side lines at 4 to 5 m off the fronts; tea stall sign back is a flat black panel (grey back); stall dust, rounder sack and stool; a glow pool under the stall bulb; dressing line 0.65 ms is noise-limited at the Chowk mouth (0.589 to 0.705 clean).",
         "From the P2-301 verifier (2026-11-24): NSM median neem trees read as identical copies (forked trunk, same height and lean; clone flags tree 17 and bush 9 of 36 poses); lib:cc_kiosk_sandstone clone-flagged in 2 of 36 Chowk poses; stall_tarp sewn patches barely read.",
         "Orchestrator read of pd01c_owner_mmwqkzs65_day (2026-11-24): the raised Chowk median's side face reads as stretched wood grain at the right edge (near camera); check its material and UVs. The view has no people or vendors: confirm life is on in the judge views (P2-164/P2-165), not only in audit shots.",
-        "From the P2-312 verifier (2026-11-24): in fly mode faint pale far-silhouette blobs float over the void past the streamed ring (p2312_lotus_temple_10km, India Gate sweep at 250 to 450 m); the hero landmark goes dark to pale a bit fast between 130 and 250 m up."
+        "From the P2-312 verifier (2026-11-24): in fly mode faint pale far-silhouette blobs float over the void past the streamed ring (p2312_lotus_temple_10km, India Gate sweep at 250 to 450 m); the hero landmark goes dark to pale a bit fast between 130 and 250 m up.",
+        "From P2-316 (merged at critic 7.06, wear 6): Red Fort salt tide line reads as a cream painted squiggle at 2 to 30 m (lower contrast, feather the top edge, drop the cream, break into stains); lodge shaded face near black at 15:00 (luma 0.09); cornice underside serrated at 10 m and pixel grain on 2 m stone; stone hue at 30 m 3 to 5 degrees orange through haze. Report harness/reports/verify_notes/P2-316_round2.md"
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -15308,10 +15314,16 @@
       "priority": 2,
       "kind": "feature",
       "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "attempts": 1,
+      "notes": [
+        "attempt 1 failed: Verifier round 1 FAIL at 02f5da02 (notes harness/reports/verify_notes/P2-313_round1.md). Pass line for round 2: kit_goods_rack and kit_goods_cartons each critic 7.5 or more, no line under 6 (now 5.56 and 5.94, wear 3.5 and 4). Rack: printed saree cloth with borders and fold shading, uneven drape, hangers, dust and fade, varied per shop. Cartons: dull brown-grey cardboard, edge relief, print and arrows, crushed corners, no yellow cast in sun. Night: remove the hard white line at the step foot of open shops and the pools under shut gali shops, or tie them to a real lamp. Restore shop_gali_night_d2 (a lit gali shop). Open cc_kiosk_sandstone kiosks by day. Interior room smear at slant angles now on the main walk at close range: limit it or list it with a fix task. Shops open by day, shut by trade at night, side by side, wide shot and respect rule already pass."
+      ],
       "created": "2026-11-24T02:21:31.435Z",
-      "type": "area"
+      "type": "area",
+      "started": "2026-11-24T10:46:36.821Z",
+      "zones": [
+        "chandni_chowk_main"
+      ]
     },
     {
       "id": "P2-314",
@@ -15371,15 +15383,875 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
+      "status": "done",
+      "attempts": 2,
+      "notes": [
+        "attempt 1 failed: Verifier round 1: lm_red_fort critic 6.88 (material, wear, detail 6.5). Hue and saturation now match but value is about 0.2 too bright and hue about 8 degrees too orange (photo hue 5 to 8, value about 0.4), so it still reads salmon; foot band is a pale haze, soot or lime under merlons faint; lodge cornice wedge and ledge stub at 3 m; stray far block on the wall corner came back on 1 of 2 rf_wide runs (streaming race). Night light passes. Report harness/reports/verify_notes/P2-316_round1.md."
+      ],
+      "created": "2026-11-24T09:54:09.022Z",
+      "type": "landmark",
+      "started": "2026-11-24T13:54:51.335Z",
+      "zones": [
+        "red_fort_surroundings"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Round 2 (last): hit the verifier's numbers by patch check at 2, 10 and 30 m (hue 5 to 10, value about 0.45), salt or stain foot band, soot or lime under the merlons, lodge cornice wedge and ledge stub, rf_wide_day 3 runs for the stray block",
+          "at": "2026-11-24T13:54:51.335Z"
+        }
+      ],
+      "done": "2026-11-24T16:09:21.242Z",
+      "summary": "Red Fort stone photo-matched at 2 and 10 m (hue 6.5 to 9.4, value 0.40 to 0.43; 30 m 3 to 5 degrees warm through haze), salt tide line, matte soot under the merlons, one mitred plinth and chhajja per lodge range (wedge and stub gone), no stray far block in 3 of 3 wide runs, night not regressed. Verifier PASS at d60ee167 under the one-round rule: lm_red_fort critic 7.06 (wear 6); leftovers (tide line reads as cream squiggle, dark lodge face, cornice serration) on P2-308. Quick green, 0 console errors.",
+      "commit": "b4887211"
+    },
+    {
+      "id": "P2-317",
+      "phase": "P2",
+      "title": "Play copy has no public/ folder: delivered vehicle models fall back to the yellow box stand-in in npm run play",
+      "desc": "From owner note mmwukntuw (2026-11-24): \"We're in our latest build, why don't you put these cars which you are using for testing, like this black color car you are using for testing, right? Why are we not putting it in main one? There I see a yellow boxy car.\".",
+      "accept": [
+        "The fault of owner note mmwukntuw (2026-11-24) is reproduced first (a test or scenario fails on the old build), then the same check passes, with its number",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-24T10:49:18.244Z",
+      "type": "bug",
+      "started": "2026-11-24T10:49:31.478Z",
+      "approaches": [
+        {
+          "attempt": 1,
+          "approach": "git archive game and public into the play copy so asset_images and vehicle_models find public/assets next to game/",
+          "at": "2026-11-24T10:49:31.478Z"
+        }
+      ],
+      "done": "2026-11-24T10:57:12.063Z",
+      "summary": "playcopy.mjs archives game and public, so the copy has public/assets (manifest, models, textures) next to game/ and delivered vehicle models load instead of the box stand-in. Checked: playcopy.test 3/3; copy 95a0cb00 rebuilt with public/; a shot of the copy (p2317_playcopy_car, HARNESS_GODOT_PROJECT on the copy) shows the auto-rickshaw model and real parked cars, modelVehicles 1762 of 1764, console errors 0.",
+      "commit": "cab1a1ad"
+    },
+    {
+      "id": "P2-318",
+      "phase": "P2",
+      "title": "Crash feel: traffic cars shove by mass instead of stopping the player dead; light street props knock over when hit hard enough",
+      "desc": "Owner 2026-11-24 (inbox mmwuowfoz): hitting a smaller car stops the player instantly; pillars and bollards should fall when hit hard. Cause found: traffic cars are kinematic boxes (game/ai/traffic_solid.gd), so they act like walls of infinite mass; props are StaticBody3D (game/world/props/prop_placer.gd). Want: a contact between the player and a traffic body trades momentum by mass (a car shunts an auto or bike, a bus barely moves) with a short skid, and the traffic body recovers to its lane; each prop kind gets a break speed (cone and plastic barricade low, steel barricade middle, stone bollard and heritage lamp only at high speed or never) above which it becomes a rigid body for a few seconds, then sleeps and respawns out of view. Keep the p95 12 ms budget. Fits the GAME.md damage model (SLICE).",
+      "accept": [
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Car platform (RP-63, harness/design/VEHICLE_PLATFORM.md section 11): the car lane's damage reads the same contact this task shapes (point, normal, speed change, the other body) and never changes the crash response. Keep the contact of a traffic box readable from one place (which traffic body a struck collider belongs to). P2-346 (traffic and parked damage) waits for this task."
+      ],
+      "created": "2026-11-24T12:48:34.033Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-319",
+      "phase": "P2",
+      "title": "Time of day picker in the play build: dawn, morning, afternoon, evening, night (owner 2026-11-24)",
+      "desc": "Owner mmwut76xz: 'in this play latest build, I should have an option to change the time of the day as well. Give me 3-4 options like morning, dawn, afternoon, evening, night.' Add a small in-game picker (pause menu row plus a hotkey that cycles, shown in the controls help) with five presets: dawn about 6:00, morning 9:00, afternoon 14:00, evening (dusk) 18:30, night 22:00, using the existing time of day system (the ?time= query and the sky, sun, lamps and shutters follow it). Works in the play copy (npm run play), not only with ?debug=1. Light process: small UI task.",
+      "accept": [
+        "In the play copy, the picker switches to each of the five presets and the sky, sun, street lamps and shop shutters follow (one eye-level shot per preset at the Chowk crossing, read)",
+        "The hotkey and the menu row are listed in the controls help; no console errors; verify --quick green apart from load-time only reds",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-24T14:48:46.469Z",
+      "type": "system",
+      "started": "2026-11-24T16:05:23.166Z",
+      "done": "2026-11-24T17:00:10.216Z",
+      "summary": "Pause menu (Esc or P) with a time of day row, five presets (dawn 06:00, morning 09:00, afternoon 14:00, evening 18:30, night 22:00), L cycles in play; a pick pins the clock; works without debug. Verifier PASS at dff8873e: time_of_day_picker real keys, five distinct looks read, controls help lists keys, 0 console errors, quick 17/18 (fly_mode load flake, passed alone). Shutters by the hour left to P2-313/P2-320; night road luma polish noted.",
+      "commit": "dff8873e"
+    },
+    {
+      "id": "P2-320",
+      "phase": "P2",
+      "title": "Chowk shop fronts: interiors that slope down at an angle and awning tops that look wrong from the side (owner 2026-11-24)",
+      "desc": "Owner mmwut76xz, photos in harness/design/reference/owner/2026-11-24_shops (interior_slopes_a/b/c, awning_tops_weird). (1) 'Some shops look like they are going down. The inside thing looks like it's going a little down.' Likely cause: the open shop's inside is a flat photo card (game/world/kits/interior_images.gd) whose own camera perspective does not match the player's view, so shelves and floor seem to tilt down; the photos also smear into stretched streaks at the edges. Fix with real depth: a box room with floor, back wall and side walls (or interior mapping with a correct vanishing point at the player's eye), shelves and goods that keep straight verticals and a level floor from any angle at 1.5 to 6 m. (2) 'Top looks too weird from angles': the black wedge boxes over the awnings and the saw-tooth sunshade tops read as odd shapes from the side and below; give them a real build (frame, sloped tin or cloth with thickness, end caps) as in the dated Chowk photos. Do after P2-313 (same files).",
+      "accept": [
+        "Owner views re-shot at the same spots (the three interior photos and the awning one), side by side with his photos: shelves vertical, floor level, no smear; awning tops read as real awnings from the side and below",
+        "Critic score on the shop front through reality.mjs critic: 7.0 or more, no line under 6 (one round rule, decisions 2026-11-24)",
+        "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default",
+        "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date",
+        "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives"
+      ],
+      "deps": [
+        "P2-313"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T14:48:46.471Z",
+      "type": "owner"
+    },
+    {
+      "id": "P2-321",
+      "phase": "P2",
+      "title": "Bus shelter platform sits out over the kerb, and the red jaali bed is fenced on two sides only (owner 2026-11-24)",
+      "desc": "Owner mmwut76xz, photos in harness/design/reference/owner/2026-11-24_shops. (1) bus_stand_off_footpath: 'bus stand is coming out of the footpath': the DTC shelter's raised base slab overhangs the kerb into the carriageway near the Red Fort forecourt; keep the shelter and its plinth fully on the footpath, set back from the kerb face (placement rule in the dressing bake, check every bus shelter on the golden street). (2) jaali_two_sides: 'These boundary looks great, but I feel it should be covered from all sides, not just two sides': the red sandstone jaali screens around the planted bed run on two sides only; close the ring on all sides with a gap only where a path needs one. Placement only, no map moves.",
+      "accept": [
+        "Every bus shelter on the golden street stands fully on its footpath (a bake check lists overhangs: 0), owner view re-shot and read",
+        "Every jaali bed on the golden street is closed on all sides (shot of the owner's spot plus one other), no console errors",
+        "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default",
+        "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date",
+        "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T14:48:46.472Z",
+      "type": "owner"
+    },
+    {
+      "id": "P2-322",
+      "phase": "P2",
+      "title": "Lead models look weird in game but great in Tripo: side by side diagnosis and fix for Bittu, Meera and Danny (owner 2026-11-24)",
+      "desc": "Owner mmwuwlcch: 'the models I got from Tripo and all looked great. What it generated. But when it came to our game, they look very weird. Why is. I'm talking about the models like Bittu, Danny, and Meena.' Shoot each lead in the game and render the same .glb in a neutral viewer (Tripo-like studio light, same camera, T-pose and idle) side by side, then name and fix the causes one by one. Suspects from the build path (tools/characters/lead_build.mjs, build_leads.gd, lead_retarget.gd): (1) Tripo bakes light and shadow into the albedo, and our stylised B material plus the sun, grade and tone map light it again, so faces look dirty, flat or plastic; (2) VRAM compression and mip levels blur the 1 to 2K atlas; (3) clips from the Universal Animation Library mannequin aimed at the mannequin's limbs, on a body with other proportions, give odd shoulders, elbows and hands (the Danny shoulder hump history); (4) fused clothes and fingers from text to 3D deform badly at joints; (5) the mesh LODs drop face detail too early. Each fix measured on the side by side; lessons go into VEHICLE_PLATFORM.md 'Body sources and fallback' for imported car bodies.",
+      "accept": [
+        "A side by side sheet per lead: the neutral viewer render and the game at 2 m and 6 m, day and dusk, idle and walking; each named cause marked present or not with its evidence",
+        "The causes found are fixed or listed with a fix task, and the after sheet is read: faces and clothes read like the viewer at 2 m in daylight",
+        "No console errors; verify --quick green apart from load-time only reds",
+        "The question or request is put to the owner through the dashboard or the terminal with the options, the recommendation and what happens by default",
+        "The owner's words are recorded verbatim (task.mjs inbox-add) and acknowledged, and the decision is written to decisions.md with the date",
+        "No other task waits for the answer: work goes on with the default and the answer is applied when it arrives"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:23:30.725Z",
+      "type": "owner"
+    },
+    {
+      "id": "P2-323",
+      "phase": "P2",
+      "title": "Cars lane in the task tool: next, tag and partials know the lane cars",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Replan RP-63 (owner 2026-11-24: a separate agent builds the cars). The task tool knows the lanes main, map and reel only (harness/bin/partials.mjs LANES; harness/bin/agents.mjs has its own list). Without a cars lane, `task.mjs next` would hand car tasks to the golden street builder, and an open partial of lane main holds every car task that reads as look work. Add the lane `cars` to both lists, so `next --lane cars`, `tag --lane cars` and `agents.mjs set --lane cars` work and a partial in one lane never holds the other. Then tag every task of harness/design/VEHICLE_PLATFORM.md section 16 with `task.mjs tag <id> --lane cars`. Small and mechanical: the light slot may run it (one test file at a time, vitest with 1 worker). No game run. The car tasks are P2-323 to P2-347.",
+      "accept": [
+        "`node harness/bin/task.mjs next --lane cars` prints the first open car task, and `next --lane main` prints no task of VEHICLE_PLATFORM.md section 16 (both outputs pasted; a fixture test covers both)",
+        "A counted partial in lane cars does not hold a look task of lane main, and the reverse (2 new cases in harness/bin/partials.test.mjs, green)",
+        "`agents.mjs set x --lane cars --role builder --task <id>` is accepted, and all 25 car tasks show lane cars in `task.mjs show` (the list pasted)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.794Z",
+      "model": "sonnet",
+      "type": "tooling",
+      "started": "2026-11-24T16:40:33.886Z",
+      "lane": "cars",
+      "done": "2026-11-24T16:46:23.868Z",
+      "summary": "Lane cars in partials.mjs and agents.mjs (unknown flag exits 2), dashboard label; 25 car tasks P2-323 to P2-347 tagged lane cars; next --lane cars gives car tasks, next --lane main none. Self-check: tsc ok, vitest 194 files 2085 tests green (2 new partials cases, 1 agents case, fixture test).",
+      "commit": "7e29e77e"
+    },
+    {
+      "id": "P2-324",
+      "phase": "P2",
+      "title": "Chassis spec as data and the fit: the ladder_suv chassis, a mule body, a drivable suv_mule",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 1 to 3 and 14. Build in game/vehicles/platform/: chassis_spec.gd (loads and validates game/data/vehicles/platform/chassis/<id>.json), the reader of a body's `needs` block, and chassis_fit.gd (pure logic: chassis + needs + sheet gives a vehicle_tune resource and a report dictionary; errors have names). Data: chassis/ladder_suv.json with the section 2 values; bodies/mule_suv.json (needs only: wheelbase 2.680, tracks 1.450 and 1.450, sill clearance 0.200, body 820 kg with its centre 0.95 m up and 1.30 m behind the front axle, box 1.82 by 1.20 by 4.40 m, drag area 1.2 m2, arch radius 0.42); cars/suv_mule.json. Until the suspension and engine tasks land, the fit fills the tune fields vehicle.gd has today (one stiffness from the mean rate, a gear table from the ratios). The body drawn is the plain box body sized from the needs. `SpawnPins.vehicle_tune` resolves platform car ids, so `--vehicle=suv_mule` and `vehicle('use', {id: 'suv_mule'})` work. Do not change how vehicle.gd steps in this task.",
+      "accept": [
+        "Unit tests (game/tests/test_chassis_fit.gd) for ladder_suv with mule_suv: wheelbase 2.680 m and tracks 1.450 m to 1 mm, total mass 1,870 kg within 1 kg, centre of mass 0.66 to 0.72 m up, front axle share 0.52 to 0.56, spring rates 27 to 29.5 kN/m front and 31 to 34 kN/m rear, outer wheel lock 0.50 to 0.54 rad from the 10.8 m turning circle",
+        "Swap test: the same chassis fitted to a second needs block (wheelbase 2.750, tracks 1.520, body 970 kg) moves the hardpoints to those numbers, keeps each axle's ride frequency within 3 percent and raises the brake force with the mass within 2 percent; a wheelbase of 3.10 m fails with the error `fit_wheelbase_out_of_range`",
+        "Scenario `platform_fit` (scene course, input only): at rest all 4 wheels touch, the sill clearance reads 0.195 to 0.205 m, the static sag is inside the travel, and a full throttle run reaches 100 km/h (time printed, 9 to 16 s for now)",
+        "`--vehicle=suv_mule` starts the city scene in it (shot `platform_fit_city.png` read: a box body on four wheels under the chase view), and `car_accel`, `auto_top` and `scooter_top` pass unchanged",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
       "status": "doing",
       "attempts": 1,
       "notes": [],
-      "created": "2026-11-24T09:54:09.022Z",
-      "type": "landmark",
-      "started": "2026-11-24T09:55:37.830Z",
-      "zones": [
-        "red_fort_surroundings"
-      ]
+      "created": "2026-11-24T16:37:10.794Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars",
+      "started": "2026-11-24T16:47:15.688Z"
+    },
+    {
+      "id": "P2-325",
+      "phase": "P2",
+      "title": "Suspension per axle in the V2 vehicle: real rates, bump stops, anti-roll bars, Ackermann",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 2, 3 and 13. Extend game/vehicles/vehicle_tune.gd and vehicle.gd behind fields that default to the old behaviour: per wheel spring rate (N/m), bump and rebound dampers (N s/m), travel up and down from the loaded ride position (preloaded springs), a progressive bump stop over the last 25 mm, an anti-roll bar force per axle from the left to right travel difference, the roll share solved from the roll gradient, Ackermann steering, and a spin state per wheel (it locks under the handbrake and spins up on a hard launch; the rig and the sound read it). chassis_fit.gd fills the new fields. A tune without them must step exactly as before: first record a replay fixture on main (600 ticks of one fixed input script for car, auto, scooter and patrol_car: end pose and speed). New probe `vehicle('run', {test: 'bounce'})`. Time box: one tuning round and one test round.",
+      "accept": [
+        "Replay test: car, auto, scooter and patrol_car end within 0.001 m and 0.001 m/s of the fixture recorded before the change, and `car_accel`, `car_brake`, `car_lock`, `car_kerb`, `auto_tip`, `scooter_stable` print numbers equal to main's to 2 decimals (pasted side by side)",
+        "Scenario `platform_susp` (course, suv_mule), bounce probe: body bounce 1.15 to 1.35 Hz at the front and 1.35 to 1.55 Hz at the rear, settled within 2 cycles",
+        "Steady circle of 30 m radius at 52 km/h (0.7 g): roll 3.0 to 5.0 degrees with all four wheels down; braking from 100 km/h: dive 1.5 to 3.0 degrees; a full lock turn at 60 km/h on flat ground never tips the car",
+        "The course kerb at 40 km/h with suv_mule: roll under 8 degrees and fewer than 6 bottomed ticks; the flyover joints: 0 wheel-off ticks outside the joint window",
+        "Cost: `vehicle('cost')` with 16 mules reads 0.0375 ms a vehicle per tick or less (load printed)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-324"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.795Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-326",
+      "phase": "P2",
+      "title": "Visible running gear: wheels, brakes, arms, springs and the rear axle move with the physics",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 4, 9, 10 and 14. Build game/vehicles/platform/rig/ in code, in the vehicle_b vertex format (colour in COLOR, class and occlusion in UV2; the rim is the metal class until the platform shader brings class 11): per wheel a hub node (moved by the suspension, steered), a spinning wheel (tyre with sidewall bulge and shoulder blocks, a rim from a list of 2 designs, a brake disc) and a knuckle with caliper that does not spin; front lower and upper arms that pivot at the frame; springs and dampers that stretch between their two mounts; one rear axle beam between the rear hubs with a prop shaft; one static frame mesh (rails, cross members, engine and gearbox lump, tank). Arms, springs and frame hide past 25 m and cast no shadow. Also make the car bay scene `carbay` (game/scenes/carbay/, a concrete pad with a collider, the game's light, a 1.7 m reference figure) with the fixed views of section 10, and the debug hook `car` (game/debug/car_probe.gd): `view`, `rig` (drawn against physics positions), `stats` (triangles and draw calls), `block` (a block under one wheel or under the frame, then the car settles by physics). Find 2 dated public photos of a ladder frame SUV's wheel and underside with reality.mjs refs-find and keep them under harness/design/reference/reality/veh_running_gear/.",
+      "accept": [
+        "Shots `bay_wheel_fl`, `bay_under` and `bay_side` at ride height, with a 0.10 m block under the front left wheel, and with the frame on a block so the wheels hang: in all three the drawn hub is within 3 mm of the physics wheel and the drawn spring length within 5 mm of the physics length (`car('rig')` pasted); a loaded tyre touches the ground with gap and sink under 5 mm (support check: all wheels rest on the ground)",
+        "At full lock the inner front wheel is turned 2 to 6 degrees more than the outer (printed and seen in `bay_front`); at 40 km/h the wheels turn with the road speed within 2 percent, and the rear wheels stop turning within 0.2 s under the handbrake",
+        "`car('stats')` in `bay_front34`: one wheel 1,800 triangles or less, the running gear without wheels 4,500 or less, the bare chassis 18 draw calls or less",
+        "The verifier reads `bay_wheel_fl` and `bay_under` (close shots, 1 to 3 m) beside the two photos: tyre, rim, disc, caliper, arms, coil, axle beam and frame rails are each recognisable, and no part floats or crosses another at ride, full bump or full droop",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-325"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.795Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-327",
+      "phase": "P2",
+      "title": "Engine and gearbox: torque curve, ratios, clutch slip, drag and rpm",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 2, 5 and 13. Build game/vehicles/platform/drivetrain.gd (pure logic, unit tested) and use it from drive_input.gd and vehicle.gd when a tune has a drivetrain block: engine speed from the driven wheels through gear and final drive, clutch slip below the launch speed (the engine holds about 1,400 rpm), wheel force from the torque curve, shifts by rpm with a 0.3 s pause, engine braking, real aerodynamic drag from the body's drag area and rolling resistance (linear damping is 0 for these tunes), the drive layout share. `vehicle('info')` adds rpm, gear and load. A tune with no drivetrain block keeps the old gear table and steps as before (the replay test of the suspension task still passes). Use the ladder_suv numbers as they are: no gear by gear tuning.",
+      "accept": [
+        "Unit tests: torque at the 6 curve points within 1 N m; wheel force in 1st gear at 2,000 rpm and full throttle 10,940 N within 1 percent (300 x 4.10 x 3.73 x 0.88 / 0.369); engine speed at 100 km/h in 4th 2,682 rpm within 1 percent",
+        "Scenario `platform_engine` (course, suv_mule, input only): 0 to 100 km/h in 11.0 to 13.5 s, top speed 155 to 172 km/h, the 1st to 2nd shift drops the engine from about 3,900 to 2,050 to 2,250 rpm, and the engine never reads over 4,500 or under 750 rpm while moving",
+        "Foot off at 100 km/h on the flat: 85 to 92 km/h after 5 s; the course's 6 percent ramp entered at 100 km/h with full throttle: under 5 km/h lost",
+        "Cost with 16 mules still 0.0375 ms a vehicle per tick or less (load printed); the replay test for car, auto, scooter and patrol_car is green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-324"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.795Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-328",
+      "phase": "P2",
+      "title": "Exhaust: tailpipe, haze and heat, and the engine note from a loop bank",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 4 and 5 and STYLE_BIBLE.md \"Weapons, combat and effects\" (vehicle effects). Picture: a pipe mesh along the frame from the engine lump to the body's exhaust exit mount with a silencer and a tip; a thin haze at idle, a dark puff on a hard throttle from low rpm (diesel), heat shimmer behind the tip only in the afternoon and golden light; each effect under 5 percent of the frame, no shadow, 24 particles or fewer. Sound: tools/audio/engine_synth.mjs writes 8 placeholder loops (idle, low, mid, high, each on and off load) under game/audio/placeholder/ from the engine's cylinder count, fuel and rpm; game/vehicles/platform/engine_audio.gd cross-fades and pitches them by rpm and load on the player's car only, with a dip at each shift. Register the 8 real loops with `node harness/bin/assets.mjs sfx-add` (ids sfx_engine_d22_*, each with prompt text). Nothing waits for them. Add `car('audio')` to the car probe.",
+      "accept": [
+        "`car('audio')` sampled 5 times through the `platform_engine` run: loop pitch follows the engine rpm within 3 percent, never more than 2 loops audible at once, no gap over 20 ms at a shift, and full load reads 6 to 10 dB over idle on the bus meter",
+        "Shots `bay_rear34` at idle and 0.3 s after a hard throttle (the puff is visible, and gone within 2 s), and `bay_under` at ride, full bump and full droop: the pipe runs from the engine lump to the tip and crosses no part in any of the three",
+        "Cost: the effect under 0.05 ms of GPU time in `bay_rear34` (perf window on a quiet machine, load printed) and the audio script under 0.02 ms a tick",
+        "The 8 sfx cards are listed by `assets.mjs list` (pasted), each with a prompt, and the game runs on the placeholder loops with no console error",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-327",
+        "P2-326"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.795Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-329",
+      "phase": "P2",
+      "title": "Body pack: the part contract, the assembler and the platform shader",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 6 (the contract), 7, 8 (Format), 9 and 14. The platform must not care where a body's meshes come from (owner 2026-11-24: \"But do we have any alternative? For example, if the car body doesn't look high quality\"). Build in game/vehicles/platform/: body_pack.gd (the pack: needs, named parts with up to 4 levels, classes, mount kind with pivot, axis and limits, the damage setup per part, named mounts, two convex hulls, source) with the check `body_pack_check`; assembler.gd (a pack on a fitted chassis gives the player's car: one merged body mesh and one glass mesh from level 0, the rig of the running gear task, the hulls as the collision shape in place of the box, `mount(name)`, `part_node(id)` that makes one part its own node about its hinge and hides it in the merged mesh through the part mask, `open(id, amount)` for doors, bonnet and tailgate). Shaders game/vehicles/shaders/vehicle_p.gdshader and vehicle_p_glass.gdshader: copies of vehicle_b and vehicle_glass at this commit plus CUSTOM0 (part id, dent weight, edge nearness, spare), a part mask that removes a part's vertices, classes 9 (second paint) and 11 (rim) with their colours, and lamp states (low, high, brake, reverse, hazard). Dents come in a later task. Fixture pack `mule_suv` built by simple code: chamfered boxes, one per part of the section 7 table that a five door SUV has, each with its part id, CUSTOM0 and hinge pivot. Do not edit vehicle_b.gdshader or vehicle_models.gd. Add `car('open')` to the car probe.",
+      "accept": [
+        "`body_pack_check` passes on mule_suv and fails with a named reason on 4 broken fixtures: a missing bonnet, a pivot outside its part, a part over its triangle budget, an invalid class (unit test)",
+        "In `carbay` the mule body sits on the chassis (shots `bay_front34`, `bay_side`, `bay_rear34` read): arch centre to wheel centre under 5 mm, 24 draw calls or less with all parts on, the two hulls within 4 cm of the body surface (max distance printed), and the old box collider is gone for this car",
+        "`car('open', {part, amount})` for the 4 doors, the bonnet and the tailgate (shots at 0, 0.5 and 1): the hinge edge moves under 5 mm, the merged mesh shows no second copy of the part, and shut again the car is back to its merged draw calls",
+        "Lamp states at night in `bay_rear34` and `bay_front34`: brake lamps with the brake pedal, the reverse lamp in reverse, low beam from the night global; no lamp glows by day (4 shots read)",
+        "Existing vehicles draw the same: `vehicle_street_cp` differs from main in under 0.5 percent of its pixels",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-326"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.795Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-330",
+      "phase": "P2",
+      "title": "Versions of a body pack: the traffic mesh with its LOD chain, the parked bands, the far proxy",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 9 and the header of game/vehicles/vehicle_models.gd (the model dictionary and LOD_KEYS). Build game/vehicles/platform/pack_models.gd: from a body pack on a fitted chassis make the same dictionary a delivered model answers (`traffic` with mesh LODs at the LOD_KEYS distances and the wheels merged in, `parked`, `body`, the `bands` close, near, mid and far with the glass folded into one surface for mid and far, `wheels`, meta dims and paintRef), all levels in one vertex buffer. It is not registered in vehicle_models.gd or vehicle_set.json: that waits for the golden street gate. The bay draws its own test row: `car('row', {parked: 40, traffic: 16})` and the view `bay_row`, the parked ones through MultiMesh bands with paint and wear per instance.",
+      "accept": [
+        "Unit test on the mule_suv dictionary: traffic level 0 at 8,000 triangles or less, level 1 at 3,000, level 2 at 900, the far proxy at 250; one vertex buffer; each level has fewer indices than the one before; the keys match a delivered model's",
+        "`bay_row` with 40 parked and 16 traffic bodies: 2 draw calls per traffic body and 1 per parked band past 35 m (printed), and the row costs 0.4 ms of GPU time or less (perf window on a quiet machine, load printed)",
+        "Shots at 10, 30, 70 and 160 m (`bay_lod_10` to `bay_lod_160`): at each distance the outline differs from level 0 in under 3 percent of its pixels, with no hole and no black gap",
+        "Five paints and three wear levels in one shot of the row read as paint and dust, not as flat colour (verifier)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-329"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.796Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-331",
+      "phase": "P2",
+      "title": "Body loft kit: a smooth skin from side, top and front profiles, rebuilt per level",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 8 (steps 1 to 3 and 7, and the numbers table). This is the base of every body built in code, and the biggest risk of the platform, so it is proven on a plain test body first. Build game/vehicles/platform/body/loft.gd (pure, unit tested): the profile schema (JSON polylines in metres for the side lines, the top view lines, and corner radii and side lean per station), cross-sections with a fixed point count, the skin as a quad grid with its own (u, v) coordinates and normals from the surface, feature lines as two rows 8 mm apart, and levels made by building again with fewer stations and points. Build the audit `node tools/vehicles/audit.mjs <body>` (a headless script, geometry only): outline overlap against the profiles in side, front and top view, the largest angle between neighbouring faces on smooth skin, slivers, triangles per level, coplanar faults (game/world/props/prop_finish.gd `faults`). Add a stripe debug material and the views `bay_zebra_side` and `bay_zebra_front34`. Fixture: `test_saloon`, a three box saloon skin from made-up profiles with a curved roof, sides that lean in and a rounded nose. Skin only, no panels. Write the profile schema with one short example into VEHICLE_PLATFORM.md section 8.",
+      "accept": [
+        "Audit of test_saloon: outline overlap 0.97 side, 0.96 front, 0.95 top or more; the largest face angle on smooth skin 12 degrees or less at the player level; 0 slivers (no edge under 4 mm, no triangle thinner than 1 to 30); 0 coplanar faults",
+        "Stripe shots `bay_zebra_side` and `bay_zebra_front34` at 1600 px: the verifier finds the stripes unbroken over the whole skin, with no kink and no facet, and the two feature lines crisp",
+        "Levels: player skin 14,000 to 18,000 triangles, traffic 4,000 to 5,000, level 1 1,400 to 2,000, level 2 400 to 600; outline overlap of each against the player level 0.98, 0.96 and 0.93 or more",
+        "All levels build in under 150 ms (printed) and are cached per body id",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-329"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.796Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-332",
+      "phase": "P2",
+      "title": "Panel cutter: shut lines, gaps, rolled edges, wheel arches, glass openings, part ids",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 7 and 8 (steps 4 and 5, Format). Build game/vehicles/platform/body/panels.gd: cut lines in the skin's (u, v) coordinates; grid lines moved onto the cuts; the skin split into parts; each border pulled in 2 mm (a 4 mm gap, 6 mm at bumpers) and rolled inward 7 mm with a 3 mm radius; dark inner faces; wheel arches as circles cut in the side with a lip flared out 12 to 25 mm and a dark liner; glass openings above the belt line with glass parts set in 4 mm and a 15 mm rubber edge; recess regions for lamps and the grille left for the part builders; CUSTOM0 written per vertex (part id, dent weight, edge nearness). The output is the parts of a body pack. Fixture: test_saloon gets cut lines for bonnet, 4 doors, boot, 2 wings, 2 quarters, roof and both bumpers; the pack passes `body_pack_check` and assembles on the ladder_suv chassis. Extend the audit with the gap and edge checks.",
+      "accept": [
+        "Audit of test_saloon: every panel gap 3 to 5 mm wide and 6 mm deep or more (bumper gaps 5 to 7 mm), every border rolled (2 rows), 0 open edges without a flange, 0 coplanar faults, 0 slivers; triangles inside the loft task's bands plus 15 percent",
+        "Close shots (1 to 3 m) `bay_gap_door` and `bay_wheel_fl`: the verifier reads the shut lines as soft dark lines of even width; the arch lip stands 12 to 25 mm proud (printed); the liner lets no light through to the far side (pixel check on a white backdrop)",
+        "Each door, the bonnet and the boot opened with `car('open')`: an open part shows an edge 6 mm thick or more, and through the swing no triangle crosses the body by more than 3 mm (overlap check at 5 angles)",
+        "CUSTOM0 unit test: every vertex has a valid part id; dent weight is 0 on glass and within 3 cm of a hinge; edge nearness is 1 on a border and 0 past 4 cm",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-331"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.796Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-333",
+      "phase": "P2",
+      "title": "Part builders 1: glass, lamp units, the grille, plates with text",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 7 and 8 (step 6, Format) and STYLE_BIBLE.md \"Vehicles\". Build shared builders in game/vehicles/platform/body/parts/, each driven by data (outline, size, mount) so any body can use them: glass panes (screen, rear, door, quarter) with a rubber edge, tinted and see-through; lamp units (a clear lens over a bowl with a bulb or projector, 4 cm or more deep, for head, tail, fog and indicator lamps) that also give the lamp mount for the headlight pool; a grille (frame and slats in a recess); number plates with text from one small shared sheet (256 by 64 px, made in code: an invented Delhi style plate and a parody badge word mark, never a real brand mark). Find 2 dated public photos of SUV head and tail lamps with reality.mjs refs-find. Fixture: test_saloon with all of these fitted.",
+      "accept": [
+        "test_saloon with 8 glass panes, head, tail, fog and indicator units, a grille and two plates passes `body_pack_check`; triangles: a head lamp unit 600 or less, a tail unit 400, the grille 800, all glass 1,200 (printed)",
+        "Close shots (1 to 3 m) `bay_lamp_fl` and a tail lamp, day and night, beside the two photos: the verifier sees a lens over a bowl with a bulb or projector and real depth; at night the head lamps glow and the pool light sits within 2 cm of the lamp mount",
+        "Glass: the far window shows through the near one in `bay_side` and the cabin shows in `bay_cabin`; the rubber edge is 15 mm; a 20 frame shimmer scan of `bay_front34` finds 10 flipping pixels or fewer",
+        "Plates read at 3 m in `bay_front` and `bay_rear`; the sheet holds no real brand mark (verifier reads the sheet image)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-332"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.796Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-334",
+      "phase": "P2",
+      "title": "Part builders 2: bumpers, mirrors, handles, wipers, cladding, the interior tub",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 7, 8 (step 6) and 9. Build shared builders in game/vehicles/platform/body/parts/, each driven by data: bumpers as their own small lofts across the width (a cross-section swept along the car's width with the nose's plan curve); mirrors on stalks with a fold pivot; door handles; wipers; side cladding, arch flares and a footstep; roof rails; the interior tub (dashboard, steering wheel, five seats with headrests, door cards, floor, parcel shelf) in the interior class, with a 300 triangle version for the traffic level. The pack mounts for seats, steering wheel, driver's eye and door handles come from here. Fixture: test_saloon with all of these fitted.",
+      "accept": [
+        "test_saloon passes `body_pack_check`; triangles: each bumper 1,500 or less, a mirror 300, the interior 3,500, and the whole player body without wheels 31,000 or less (printed)",
+        "`bay_cabin` and `bay_chase`: through the glass the dash, wheel and seats read as an interior, not a dark box (verifier); the traffic level interior is 300 triangles or less and still reads as seats at 6 m (one shot)",
+        "A 1.7 m reference figure placed at the driver's seat mount has its head 6 to 14 cm under the roof and its hands within 5 cm of the wheel (printed, one shot)",
+        "Bumper gaps to the body 5 to 7 mm (audit); a mirror folds about its pivot with `car('open', {part: 'mirror_l'})` (2 shots); in `bay_front34` and `bay_rear34` the verifier finds no floating or crossing part",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-333"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.796Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-335",
+      "phase": "P2",
+      "title": "Imported body intake: a model file split into named parts, pivoted, mounted, classed, with levels",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 6 (\"Source B\", the ten steps). Owner 2026-11-24 (inbox mmwuwisi5): \"But do we have any alternative? For example, if the car body doesn't look high quality\". This is the alternative: a body pack made from a model file (one the owner buys or provides, or an AI 3D model made from his photos), so the chassis, damage and mods work on it unchanged. Add a body mode to tools/vehicles/build.mjs (`node tools/vehicles/build.mjs --body <id>`): scale and axes and brand strip as today; classes per material; a parts map tools/vehicles/bodies/<id>.parts.json that picks parts by node or material name, or cuts a fused mesh with boxes and planes (triangles on a cut are split, each cut edge gets a 6 mm dark flange); pivots and mounts from the map or worked out; the file's wheels removed (platform wheels go in the arches); messy glass replaced by clean panes; CUSTOM0 written; levels per part with locked borders, then the far proxy; needs measured from the mesh; one .glb pack with nodes part_<id>_l0 to _l3 and the pack data in the scene extras. body_pack.gd loads it. Fixtures: (1) the owner's delivered file assets_inbox/vehicles_raw/2022_mahindra_scorpio-n.glb (CC-BY 4.0, 1.35 M triangles, gitignored; one model at a time, the machine load rule) as pack `suv_n_import`; (2) the test_saloon skin exported as one fused mesh, to prove the cut path. If the delivered file has no separate door or bonnet objects, cut it with the map and say so in the report.",
+      "accept": [
+        "Pack `suv_n_import` passes `body_pack_check`: bonnet, 4 doors, tailgate, 2 bumpers, windscreen, 2 head and 2 tail lamps at least, each with a pivot; needs within 1 percent of the real figures (wheelbase 2.750 m, length 4.662 m); player level 31,000 triangles or less, then 8,000, 3,000, 900 and 250",
+        "In `carbay` on the ladder_suv chassis fitted to 2.750 m (shots `bay_front34`, `bay_side`, `bay_rear34` read): platform wheels sit in the arches with the centre under 10 mm off; every door, the bonnet and the tailgate open about a sensible hinge (shots); no brand mark in `bay_front` and `bay_rear` at 1600 px",
+        "The fused fixture is cut into 8 parts by the map: every cut edge has the 6 mm flange, the gaps read as lines in `bay_gap_door`, 0 open edges without a flange (audit)",
+        "The CUSTOM0 unit test of the panel task passes on both packs, and at level 1 no gap over 3 mm opens between parts (audit)",
+        "The source's credit and licence are in the pack and in game/data/credits.json, and two runs of the tool give the same file hash (printed twice)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-330",
+        "P2-332"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.796Z",
+      "model": "opus",
+      "type": "tooling",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-336",
+      "phase": "P2",
+      "title": "Dents: reading the hit, the dent field in the platform shader, scratches and chips",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 11 (the hit, dents, scratches and chips, saved) and GAME.md \"Vehicles and driving\". Owner 2026-11-24: \"I want damage and all as well in these cars ... if it hits somewhere, the bumper is damaged\". Build game/vehicles/platform/damage/: impact.gd (the platform vehicle reads its contacts each tick: point, normal, the other body, and the change of its own speed across the step; nothing under 4 km/h; one function others read; it never changes the crash response, which is P2-318's); dent_field.gd (pure: add, merge within 0.6 of a radius, cap at 16, pack); in vehicle_p.gdshader 16 dents as uniform arrays on the car's own material: vertices pushed along the dent's direction scaled by dent weight and the part's cap, the normal bent to match, crumple noise inside the dent, streaks along the car for a side scrape, primer and bare metal where the crumple is deep and at panel edges, pale scuffs on plastic; health loss of 6 points per km/h of speed change above 10. `damage_state()` and `apply_damage_state()`. `car('hit', {...})` for unit shots. Use the test_saloon body. Find 2 dated public photos of dented cars. No mesh is edited and the collision hulls do not change.",
+      "accept": [
+        "Scenario `platform_crash_wall` (course, input only, into the wall on the flyover lane): at 30 and at 60 km/h a dent shows on the nose within 1 tick of the contact, the 60 km/h dent is at least twice as deep as the 30 km/h one and never past its part's cap; health falls by 105 to 135 at 30 km/h and 270 to 330 at 60 km/h; a 3 km/h touch leaves no dent and no loss",
+        "Shots `bay_front34`, `bay_side` and a close shot (1 to 3 m) after the head-on hit and after a side scrape along a wall (`platform_scrape`), beside the two photos: the verifier reads bent metal with creases and chipped paint, streaks along the car for the scrape, and no mark on glass or lamps",
+        "Unit tests: 17 hits keep 16 dents (the two nearest merge); a hit within 0.6 of a radius deepens the old dent; depth never passes the part cap; glass vertices move 0 mm",
+        "Cost: 16 dents add under 0.03 ms of GPU time in `bay_chase` (perf window on a quiet machine, load printed) and reading contacts adds under 0.005 ms a tick",
+        "`damage_state()` then `apply_damage_state()` on a fresh car: `bay_front34` differs in under 0.5 percent of its pixels, and the packed state is under 400 bytes",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-334"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.797Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-337",
+      "phase": "P2",
+      "title": "Breaking parts: cracked glass and lamps, parts that hang and then fall",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 7 (the part table) and 11 (glass and lamps, hanging and falling parts, saved). Build game/vehicles/platform/damage/part_state.gd and debris.gd: two bits per glass and lamp part (fine, cracked, gone or dead) drawn by the platform shaders (crack lines from the hit point; a dead lamp has no glow and its pool light is off); a hold from 1 to 0 for every part that can come off, lowered by hits near it; under 0.5 the part becomes its own node (assembler `part_node`) and swings on its hinge or last clip with a damped spring driven by the car's motion; at 0 it falls as a rigid piece with a box collider that fades after 30 s; at most 12 loose pieces in the world. Rules of the table: a bumper hangs from one end then falls; a bonnet with a broken latch lifts with speed and flies off above 90 km/h; a loose door swings in turns; the windscreen cracks and stays; other glass cracks then is gone with one burst of 24 shards or fewer; plates hang by one screw. Use the test_saloon body. The state joins `damage_state()`.",
+      "accept": [
+        "Scenario `platform_crash_parts` (course, input only): three head-on hits at 50 km/h: after the first the front bumper hangs (hold under 0.5, turned 5 to 20 degrees) and a head lamp is cracked; after the second that lamp is dead (no glow and no pool light in the night shot); after the third the bumper lies on the ground as a rigid piece within 6 m",
+        "Bonnet with a broken latch: 0 degrees under 40 km/h, 10 to 35 degrees at 70 km/h, off above 90 km/h; a loose door opens 10 to 50 degrees in a hard turn and shuts under hard braking (a shot of each state)",
+        "Glass: a door pane cracks and is then gone, the windscreen cracks and stays, crack lines start at the hit point (`bay_cabin`, `bay_front` read)",
+        "Limits: a 13th loose piece removes the oldest; each fades after 30 s; with no part loose the car is back to its merged draw calls; the hanging part maths costs under 0.01 ms a tick (printed)",
+        "A car saved with a hanging bumper and a dead lamp loads the same: `bay_front34` differs in under 0.5 percent of its pixels",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-336"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.797Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-338",
+      "phase": "P2",
+      "title": "Wheel and engine damage: bent alignment, punctures, sag, smoke, a dead engine",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 11 (wheels and running gear, saved) and GAME.md \"Vehicles and driving\" (health 1,000, smoke under 300, disabled at 0). Build game/vehicles/platform/damage/wheel_damage.gd: a hard hit on a wheel bends its toe by up to 3 degrees and its camber by up to 6 (the tyre step uses the bent angle, so the car pulls and the driver holds the wheel against it; the rig shows the lean); a puncture (the corner 35 mm lower, 0.55 of the grip, four times the rolling drag, a flat tyre mesh); a bent spring (the corner sags 30 mm). Engine health: hits on the nose take it 1.5 times faster; under 300 grey smoke from the bonnet edge, under 150 black smoke and 0.6 of the power, at 0 the engine stops. Smoke is 24 particles a car, at most 3 smoking cars drawn, no shadow. No fire and no blast (P3-013). The state joins `damage_state()`; `repair()` clears all damage.",
+      "accept": [
+        "Scenario `platform_pull` (course straight, input only, hands off at 60 km/h over 100 m): an undamaged car drifts under 0.2 m; after a kerb strike at 50 km/h has bent the front left toe (1 to 2 degrees, printed) it drifts 1 to 4 m to that side, and a held steer of 3 to 10 percent keeps it straight",
+        "Puncture: the corner sits 30 to 40 mm lower (printed and seen in `bay_side`), the top speed falls by 20 percent or more, the car pulls toward the flat, and the drawn tyre is the flat mesh",
+        "Engine: under 300 grey smoke, under 150 black smoke and 0 to 100 km/h takes at least 1.4 times as long, at 0 the engine stops and the car rolls to a halt (a shot of each state by day and at night); smoke is 24 particles or fewer and under 0.05 ms of GPU time (perf window, load printed)",
+        "A wheel bent 6 degrees leans 5 to 7 degrees in `bay_front`, and no rig part crosses another",
+        "The wheel and engine state round trips through `damage_state()`, and `repair()` returns every number of this task to stock (unit test)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-336",
+        "P2-326"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.797Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-339",
+      "phase": "P2",
+      "title": "Bichhoo SUV references: the photo board, the dimension sheet, the traced profiles",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 8 (step 1 and the profile schema) and 10. The first platform car is a Scorpio-style SUV (owner 2026-11-24), parody make Mahabali, name Bichhoo, body id suv_bichhoo, no real brand mark. The owner said he will give reference photos: the request is card `portrait_car_suv_bichhoo_ref`, and his photos land in harness/design/reference/owner/cars/suv_bichhoo/ (this folder is not published; read it by absolute path in the main checkout). If photos are there, use them and trace the model year they show. If not, never wait: find 8 or more dated public photos of the classic shape on Delhi roads with `reality.mjs refs-find` and `refs-add` (kind veh_suv_bichhoo) and trace those. Write: harness/design/reference/cars/suv_bichhoo/BOARD.md (each photo with angle, date, source, licence); the `needs` block of game/data/vehicles/platform/bodies/suv_bichhoo.json as the dimension sheet (start for the classic shape: 4.456 by 1.820 by 1.995 m, wheelbase 2.680 m, tyres 235/65 R17, about 1,870 kg; give the source of each number); the traced profiles in the loft schema (side lines, top lines, lean and radii, 9 or more stations), the cut lines of the parts, the lamp and grille outlines, the arch circles; the badge word mark as text. Add the kind to the asset library (`node harness/bin/asset_library.mjs add`, class vehicle). No game run: the light slot may take this task (the audit is geometry only).",
+      "accept": [
+        "BOARD.md lists 8 or more photos that cover front, rear, both sides, both three quarter views, a wheel and the dashboard, each dated 2015 or later with source and licence, and says whether the owner's photos were used",
+        "The dimension sheet gives length, width, height, wheelbase, both tracks, both overhangs, clearance and tyre size, each with its source; the traced side profile laid over the side photo stays within 2 percent of the car's length at 12 marked points (overlay image harness/reports/cars/suv_bichhoo/trace_side.jpg read by the verifier), and the same for the front",
+        "The profile file builds a skin in the loft kit with no error, and the audit prints an outline overlap of 0.93 side, 0.92 front and 0.90 top or more",
+        "The request card for the owner's photos is listed by `assets.mjs list` with its prompt, and the name and badge hold no real brand mark"
+      ],
+      "deps": [
+        "P2-331"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "art",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.797Z",
+      "model": "opus",
+      "type": "art",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-340",
+      "phase": "P2",
+      "title": "Bichhoo SUV shell: the lofted skin and its panels from the traced profiles",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 7, 8 and 10, and harness/design/reference/cars/suv_bichhoo/BOARD.md with its photos. Build game/vehicles/platform/body/bodies/suv_bichhoo.gd on the loft kit and the panel cutter from the traced profiles: the skin, then bonnet, 4 doors, the tailgate with the hinge the photos show, wings, quarters, roof, sills, pillars, the arches and the glass openings. Shape only, in plain grey paint: lamps, grille, bumpers and trim are the next task. Fix shape faults in the profile data, not with extra geometry. Time box: one shape round and one check round, then report the numbers. No library score is given here: the independent judge scores the car in the details task.",
+      "accept": [
+        "Audit of suv_bichhoo: outline overlap 0.93 side, 0.92 front, 0.90 top or more; length, width, height, wheelbase, tracks, overhangs and clearance within 2 percent of the dimension sheet; smooth skin face angle 12 degrees or less; 0 slivers; 0 coplanar faults; panel gaps 3 to 5 mm",
+        "Stripe shots `bay_zebra_side` and `bay_zebra_front34`: the verifier finds no kink on the bonnet, doors, roof and quarters",
+        "Side by side sheets of `bay_side`, `bay_front`, `bay_rear`, `bay_front34`, `bay_rear34` and close shots (1 to 3 m) of a shut line and an arch, each beside its reference photo: the verifier marks 10 named shape features (nose and bonnet, windscreen angle, roof line, belt line, arches, tail, tailgate, pillars, glass outline, stance) as right or wrong, and 9 or more are right",
+        "On the ladder_suv chassis all wheels rest on the ground (support check), each arch sits over its wheel within 5 mm with 25 mm to spare at full bump (printed); triangles of skin and panels 16,000 or less on the player's car and 4,500 or less at traffic level 0",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-339",
+        "P2-334"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.797Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-341",
+      "phase": "P2",
+      "title": "Bichhoo SUV details and finish: lamps, grille, bumpers, cladding, rims, interior, paint, with the critic gate",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 6 (the quality gate), 7, 9 and 10, and the photo board. Fit the shell with the part builders as the photos show: head, tail, fog and indicator lamp units, the grille, both bumpers, cladding and arch flares, footstep, mirrors, handles, wipers, roof rails, the interior, plates and the Bichhoo badge; two rim designs (steel and alloy); the paint list `suv` of game/data/vehicles/vehicle_set.json (read only) with light wear. Write game/data/vehicles/platform/cars/suv_bichhoo.json so `--vehicle=suv_bichhoo` drives it. The verifier scores kind veh_suv_bichhoo as an independent critic (recorded with `reality.mjs critic`); the builder never scores it. QUALITY GATE (owner 2026-11-24: \"if the car body doesn't look high quality\"): at most 2 rounds. A mean of 7.0 or more with no line under 6 merges, and the fallback task (the Bichhoo from an imported model) is skipped with the score as the reason; rows under 7.5 go as a note to the task that puts the Bichhoo in traffic. Under 7.0, or a line under 6, after round 2: stop polishing, merge the code body as the stand-in with `task.mjs partial --followup <the fallback task>` and start the fallback. Ids: the fallback task is P2-344, the task that puts the Bichhoo in traffic is P2-345.",
+      "accept": [
+        "Independent critic for veh_suv_bichhoo (library score recorded, not a builder self-score): mean of the 8 lines 7.0 or more and no line under 6, read from `bay_front34`, `bay_rear34`, `bay_side`, `bay_chase`, `bay_lamp_fl`, `bay_wheel_fl` by day and `bay_front34`, `bay_rear34` at night, each beside its reference photo",
+        "Close shots (1 to 3 m) from the front, the side and the rear: lamps with depth, grille, bumpers, cladding, handles and mirrors in place, plates readable, the badge reads Bichhoo with no real brand mark, wear light",
+        "Budgets: the player's car 40,000 triangles and 24 draw calls or less; traffic level 0 8,000 triangles or less; `bay_row` with 40 parked and 16 traffic Bichhoos 0.4 ms of GPU time or less (perf window on a quiet machine, load printed)",
+        "`body_pack_check` and the whole surface audit pass; all wheels rest on the ground and the roof stands at 1.995 m within 2 percent beside the 1.7 m figure (support check)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-340"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-24 (mmwuxdafy): the owner decides if the car looks good, the critic score is advice. If the code body is under critic 7.0 after 2 rounds, merge it as a stand-in and put a red dashboard notice with day and dusk shots and side by sides asking the owner: keep the code body or switch to an imported model. Never start P2-344 without his yes."
+      ],
+      "created": "2026-11-24T16:37:10.797Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-342",
+      "phase": "P2",
+      "title": "Bichhoo drive feel: tuned to its numbers, the chase view fitted, the street drive",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 2, 3 and 13 and GAME.md \"Movement and camera feel\" (the SUV row). Tune the Bichhoo on the ladder_suv chassis through the chassis and body data only (tyre grip numbers, damping ratios, roll gradient, brake share, steer rates): no special case in code. The body's camera hints set the chase view for a 2.0 m tall car. Add the course scenarios `suv_accel`, `suv_top`, `suv_brake`, `suv_lock`, `suv_kerb`, `suv_flyover` (copies of the car ones with `vehicle('use', {id: 'suv_bichhoo'})`). New to play for the owner: the street drive play script harness/verify/scripts/suv_street_drive.js in the city scene (spawn pin chandni_bollards_nsm, `--vehicle=suv_bichhoo`, inputs only): drive Netaji Subhash Marg south 300 m, brake for the crossing, clip a bollard or barricade at 25 to 40 km/h, drive on. Reading the golden street is fine; changing its files is not. Time box: one tuning round and one test round, then report the numbers and what to try next. Write the measured numbers into docs/ARCHITECTURE.md.",
+      "accept": [
+        "Course probes (input only): 0 to 100 km/h in 11.0 to 13.0 s, top speed 150 to 170 km/h, 100 to 0 in 40 to 46 m, turning circle 10.5 to 11.5 m at walking speed, kerb at 40 km/h under 8 degrees of roll, 0 wheel-off ticks on the flyover outside the joint window",
+        "Body motion: roll 3 to 5 degrees at 0.7 g, dive 1.5 to 3 degrees under full braking, squat 1 to 2.5 degrees at launch (printed, and seen in 3 chase shots); a full lock turn at any speed up to 80 km/h on flat ground never tips it; a handbrake turn of 90 degrees at 50 km/h ends within 25 degrees of the aim in 5 of 5 runs",
+        "Chase view: `chase_cam_floor` with the Bichhoo: in every drawn frame of the whole run the view point is 0.5 m or more over the car and a road point 30 m ahead is on screen; a 5-run flakecheck is green",
+        "The street drive `suv_street_drive` passes with inputs only: the end shot shows a dent on the nose and a loose or cracked part, health is between 600 and 1,000, and p95 frame time is 12 ms or less (perf window on a quiet machine, load printed). The report gives the owner's command: `npm run play -- --vehicle=suv_bichhoo --spawn=chandni_bollards_nsm`",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-341",
+        "P2-327",
+        "P2-328",
+        "P2-337",
+        "P2-338"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.797Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-343",
+      "phase": "P2",
+      "title": "Build sheet: the mod hooks as data (paint, rims, bumpers, ride height, engine stage)",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 3 and 12. Owner 2026-11-24: \"later on car modifications and all as well\". Hooks only, as data: no shop and no screen (GAME.md keeps customising LATER; DEFERRED.md has the row). Build game/vehicles/platform/build_sheet.gd: the sheet (paint main, second and finish, glass tint; rim design, colour and size; tyre profile; a variant per part slot; ride height minus 60 to plus 60 mm; springs soft, stock or firm; engine stage 0 to 3 with torque times 1.0, 1.12, 1.25, 1.4 and a louder exhaust; exhaust tip; plate text), its validation with named reasons, `fit` reading it after the body, and a round trip through JSON and the save dictionary. Give the Bichhoo one extra variant, a bull bar front bumper, as its own part. Add `car('sheet', {...})` to the car probe and three presets in game/data/vehicles/platform/cars/: stock; lifted (plus 50 mm, steel rims, bull bar, second paint black); lowered (minus 50 mm, gun metal alloys, matt black, tint 0.6).",
+      "accept": [
+        "Unit tests: a sheet round trips through JSON and the save dictionary; 6 refusals with named reasons (ride height 80 mm, engine stage 4, a tyre that does not fit the arch, an unknown part variant, an unknown rim, a paint that is not a colour)",
+        "The three presets on the Bichhoo in `carbay` (shots `bay_front34` and `bay_side` of each): sill clearance reads 0.200, 0.250 and 0.150 m within 5 mm, rims and paints differ as set, and the bull bar is its own part that dents and falls by the breaking parts rules (one hit shot)",
+        "Engine stage 2 against stock on the course: 0 to 100 km/h quicker by 12 to 22 percent and the exhaust 2 to 5 dB louder; stage 0 repeats the drive feel task's numbers within 1 percent",
+        "The fit report lists what each sheet changed (mass, clearance, rates, torque) and `body_pack_check` passes for all three presets",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-342"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.798Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-344",
+      "phase": "P2",
+      "title": "Fallback, only if the code body failed its gate: the Bichhoo body from an imported model",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 6 (\"Body sources and fallback\"). Owner 2026-11-24 (inbox mmwuwisi5): \"But do we have any alternative? For example, if the car body doesn't look high quality\". RUN THIS TASK ONLY IF the details task left the code-built Bichhoo under critic 7.0, or with a line under 6, after 2 rounds. If it passed, skip this task with the score as the reason. Make the body pack suv_bichhoo with the imported body intake instead. Input, first one that exists: (1) a model the owner uploaded for this (card model_car_suv_bichhoo: register it when this task starts, with the ask of section 6: a .glb or .fbx with doors, bonnet, tailgate, bumpers, glass and lamps as separate objects or materials, 30,000 to 300,000 triangles, a licence that allows a free public game); (2) an AI 3D model he made from his photo set; (3) with nothing from him, the file he already gave, assets_inbox/vehicles_raw/2022_mahindra_scorpio-n.glb (CC-BY 4.0), so this task never waits. Write the parts map, run the intake, fit the chassis to the file's real numbers, keep the code body's part variants where they fit (bull bar, rims). The code body stays as the stand-in until this passes. At most 2 rounds. Ids: the details task with the gate is P2-341, the imported body intake is P2-335.",
+      "accept": [
+        "The imported pack suv_bichhoo passes `body_pack_check`; its needs are within 2 percent of the dimension sheet, or the report says which numbers moved to the file's and the fit follows them",
+        "Independent critic for veh_suv_bichhoo (library score recorded, not a builder self-score): mean 7.0 or more, no line under 6, the same views and photos as the details task; close shots (1 to 3 m) front, side and rear show no brand mark",
+        "Budgets: the player's car 40,000 triangles and 24 draw calls or less, traffic level 0 8,000 or less, `bay_row` 0.4 ms of GPU time or less (perf window, load printed); all wheels rest on the ground (support check)",
+        "Damage and mods work unchanged on it: `platform_crash_wall` and `platform_crash_parts` pass with this body and the three sheet presets apply",
+        "The source's licence and credit are in the pack and in game/data/credits.json",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-341",
+        "P2-335"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-24 (mmwuxdafy): starts only on the owner's word ('switch to an imported model'), never on the critic score alone."
+      ],
+      "created": "2026-11-24T16:37:10.798Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-345",
+      "phase": "P2",
+      "title": "After the golden gate: the Bichhoo joins the traffic and parked sets, cost measured on the street",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files before P2-165 is done (this task waits for it; DEFERRED.md has the row). Read harness/design/VEHICLE_PLATFORM.md sections 9 and 14. Until now platform cars are picked for traffic and parking only with `--platform-cars=on`. Make it the default: game/vehicles/vehicle_models.gd answers a platform car id with the pack_models dictionary (as it does for the code-built bus and truck); game/data/vehicles/vehicle_set.json gets the Bichhoo (models entry with make Mahabali, name Bichhoo, paints suv; a weight in the traffic car mixes and in parked suv); the delivered model_veh_scorpio_n goes to weight 0 if the platform Bichhoo passed its critic gate. VehicleSet.warm loads it on the main thread. Measure on the golden street only (the Red Fort crossing corridor, x 0.660 to 0.740 km, y 4.620 to 4.800 km) with the scenarios `golden_pd01_vehicle_cost_traffic` and `golden_pd01_vehicle_cost_parked`. Fix the rows under 7.5 that the details task noted here, where a street view shows them.",
+      "accept": [
+        "`golden_pd01_vehicle_cost_traffic` and `golden_pd01_vehicle_cost_parked`: the vehicles line stays at 0.4 ms or less and vehicle draw calls are no more than 2 percent over main's (both runs pasted, perf window on a quiet machine, load printed); p95 frame time 12 ms or less",
+        "Three fixed golden views named in GOLDEN_STREET.md at the time (day), re-shot with a Bichhoo in traffic and one parked: the verifier finds it at the same fidelity as its neighbours, all wheels resting on the ground (support check), and close shots (1 to 3 m) of the parked one read as the real vehicle",
+        "The boot warm of the vehicle set grows by under 150 ms (printed before and after), and 8 of 8 boots at rajpath_india_gate reach the game",
+        "`--platform-cars=off` gives the old set back (one A/B shot pair), and the Bichhoo's library score is a critic's, not a builder self-score",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-341",
+        "P2-330",
+        "P2-165"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.798Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-346",
+      "phase": "P2",
+      "title": "After the golden gate: traffic and parked platform cars take damage (promote on hit, four dents, parts drop)",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files before P2-165 is done. It waits for P2-165 (it changes traffic files the golden street uses) and for P2-318 (crash feel decides how a struck traffic car moves; this task only reads that contact). DEFERRED.md has the row. Read harness/design/VEHICLE_PLATFORM.md section 11 (\"Light enough for traffic\"). An undamaged traffic or parked car keeps the plain material and costs nothing extra. On its first hit a platform car moves to the damage variant of the platform shader, which takes 4 dents, the part bits and the scratch seed as per-instance values (10 of the 16 the engine allows; about 4,096 instances may use such a material, so only damaged cars do). A parked car leaves its MultiMesh band for this (its instance is hidden there). Traffic parts do not hang: past their hold they drop as loose pieces (the world cap of 12). At most 24 damaged cars at once; their records live in a ring of 64 keyed by traffic id or parking spot while the tile is loaded. Delivered models cannot be damaged (no part ids) and stay as they are. Measure on the golden street corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km).",
+      "accept": [
+        "Before any hit: `golden_pd01_vehicle_cost_traffic` and `_parked` read the same draw calls as before this task and a frame cost within the noise of two runs (pasted)",
+        "Scenario `suv_street_hits` (city, input only): the player hits a parked Bichhoo at 30 km/h and a moving one at 25 km/h: each shows a dent within 0.15 m of the contact point in the next frame, a struck bumper drops as a loose piece on a harder second hit, and after driving 100 m away and back the parked one is still dented (shots)",
+        "With 24 damaged cars in view (a debug fill): 2 draw calls per damaged car as before, under 0.1 ms of GPU time and 0.02 ms of script a tick added (perf window on a quiet machine, load printed); a 25th hit car replaces the oldest record",
+        "`golden_pd01_solid` passes, and unit tests cover the ring (64 records, oldest out) and the per-instance packing of 4 dents",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-345",
+        "P2-337",
+        "P2-318"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.798Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
+    },
+    {
+      "id": "P2-347",
+      "phase": "P2",
+      "title": "After the golden gate: one shader body for vehicle_b and vehicle_p",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files before P2-165 is done. It waits for P2-165, because it changes vehicle_b.gdshader, which every traffic and parked vehicle of the golden street uses. DEFERRED.md has the row. vehicle_p.gdshader began as a copy of vehicle_b so the car lane never touched the golden street's shader; now the paint, wear, lamp and class code exists twice. Move the shared body into game/vehicles/shaders/vehicle_body.gdshaderinc (the pattern of surface_b.gdshaderinc and kit_b.gdshader) with defines for the platform parts (CUSTOM0, part mask, dents, second paint and rim, lamp states) and for the damage variant with per-instance values. vehicle_b must draw exactly as before and must gain no per-instance value. The same for the two glass shaders. Golden street corridor for the checks: x 0.660 to 0.740 km, y 4.620 to 4.800 km.",
+      "accept": [
+        "`vehicle_street_cp`, `vehicle_street_cc` and two fixed golden views with traffic differ from the shots taken before this task in under 0.5 percent of their pixels each (4 pairs read)",
+        "`golden_pd01_vehicle_cost_traffic` and `_parked` within 0.02 ms of the run before this task (perf window on a quiet machine, load printed)",
+        "The paint, wear and lamp code exists once: the three vehicle shaders are wrappers of 30 lines or fewer over the include, and vehicle_b declares no per-instance value (grep counts pasted)",
+        "The Bichhoo's `bay_front34` and a dented `bay_front34` differ in under 0.5 percent of their pixels from before",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-345"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T16:37:10.799Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars"
     }
   ]
 }
