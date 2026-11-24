@@ -1880,3 +1880,8 @@ By: orchestrator.
 Decision: the SUV row in GAME.md (150 to 170 km/h, 0 to 100 in 11 to 13 s, 100 to 0 in 40 to 46 m) is a Claude call; platform cars get dents and falling parts now, other vehicles keep dents at RELEASE; P3-013 keeps props, fire and blasts and reads the platform's damage state.
 Why: the owner asked for bumper damage; the numbers come from published figures of the real class.
 By: orchestrator.
+
+- 2026-11-24 Time of day picker (P2-319).
+Decision: the pause menu (Esc or P) has a time of day row with five presets (dawn 06:00, morning 09:00, afternoon 14:00, evening 18:30, night 22:00) and L steps through them in play. A pick sets the day clock to the hour and pins it there (the clock stands still until another pick or a --time run), so the owner can look round at that light. The menu holds the sim while open. It is an autoload in every build, not a debug feature.
+Why: owner note mmwut76xz asked for 3 or 4 time options in the play build; a clock that kept running from the picked hour would drift out of the chosen look in a few minutes (one game hour every two minutes).
+By: builder.
