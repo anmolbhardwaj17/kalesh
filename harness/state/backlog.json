@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T19:56:17.535Z",
+  "updated": "2026-11-24T20:25:21.501Z",
   "phases": [
     {
       "id": "P0",
@@ -15125,7 +15125,8 @@
         "From the P2-301 verifier (2026-11-24): NSM median neem trees read as identical copies (forked trunk, same height and lean; clone flags tree 17 and bush 9 of 36 poses); lib:cc_kiosk_sandstone clone-flagged in 2 of 36 Chowk poses; stall_tarp sewn patches barely read.",
         "Orchestrator read of pd01c_owner_mmwqkzs65_day (2026-11-24): the raised Chowk median's side face reads as stretched wood grain at the right edge (near camera); check its material and UVs. The view has no people or vendors: confirm life is on in the judge views (P2-164/P2-165), not only in audit shots.",
         "From the P2-312 verifier (2026-11-24): in fly mode faint pale far-silhouette blobs float over the void past the streamed ring (p2312_lotus_temple_10km, India Gate sweep at 250 to 450 m); the hero landmark goes dark to pale a bit fast between 130 and 250 m up.",
-        "From P2-316 (merged at critic 7.06, wear 6): Red Fort salt tide line reads as a cream painted squiggle at 2 to 30 m (lower contrast, feather the top edge, drop the cream, break into stains); lodge shaded face near black at 15:00 (luma 0.09); cornice underside serrated at 10 m and pixel grain on 2 m stone; stone hue at 30 m 3 to 5 degrees orange through haze. Report harness/reports/verify_notes/P2-316_round2.md"
+        "From P2-316 (merged at critic 7.06, wear 6): Red Fort salt tide line reads as a cream painted squiggle at 2 to 30 m (lower contrast, feather the top edge, drop the cream, break into stains); lodge shaded face near black at 15:00 (luma 0.09); cornice underside serrated at 10 m and pixel grain on 2 m stone; stone hue at 30 m 3 to 5 degrees orange through haze. Report harness/reports/verify_notes/P2-316_round2.md",
+        "From P2-314 verifier (critic 7.44 at 899b9a1): Jain temple door panels flat brown slabs, add wood grain (v_jain_face); limewash flakes at the foot fewer and too large and evenly spaced at 20 m, red limewash a little uniform (v_jain_graze)."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
