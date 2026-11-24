@@ -868,3 +868,5 @@
 {"id":"mmwuwlcch","ts":"2026-11-24T16:22:53.634Z","text":"I still have some doubts. So the models I got from Tripo and all looked great. What it generated. But when it came to our game, they look very weird. Why is  I'm talking about the models like Bittu, Danny, and Meena.","source":"terminal"}
 {"id":"mmwuxd7rm","ts":"2026-11-24T16:44:34.066Z","text":"Are we going to start working on this, building this car thing? I guess we can run a different agent just to build the cars, whatever plan we have. Build in that order.","source":"terminal"}
 {"id":"mmwuxdafy","ts":"2026-11-24T16:44:37.534Z","text":"Also, I feel I should decide if the car looks good and all rather than the score given by that person. They can give the score and all, that's okay, but if we want to switch to an imported model, that should be decision on me.","source":"terminal"}
+{"id":"mmwuy8mnk","ts":"2026-11-24T17:08:59.696Z","text":"Regarding the car thing that I mentioned, is it a good idea what we are doing? Building it on our own?","source":"terminal"}
+{"id":"mmwuyap14","ts":"2026-11-24T17:10:36.088Z","text":"okay cool, keep going with the plan","source":"terminal"}

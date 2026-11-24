@@ -347,8 +347,11 @@ func state() -> Dictionary:
 	var block := get_tree().get_first_node_in_group("world_stream")
 	# P2-183: fly mode (game/camera/fly_mode.gd)
 	var fly := get_node_or_null("/root/FlyMode")
+	var pause := get_node_or_null("/root/PauseMenu")
 	return {
 		"fly": fly.info() if fly != null else null,
+		# P2-319: the pause menu and its time of day picker (game/ui/pause_menu.gd)
+		"pause": pause.info() if pause != null else null,
 		"scene": id, "level": id, "milestone": null, "player": player, "camera": camera, "hud": _hud_on,
 		"world": block.info() if block != null else null,
 		# P2-200: the grey test's building key, place labels and map key (null outside the grey world)
