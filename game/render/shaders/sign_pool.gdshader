@@ -10,6 +10,7 @@ shader_type spatial;
 render_mode blend_add, depth_draw_never, depth_test_disabled, cull_disabled, unshaded, shadows_disabled, fog_disabled;
 
 global uniform float kit_night;
+global uniform float kit_shut;
 uniform vec3 tint = vec3(1.0, 0.78, 0.5);
 uniform float gain = 0.7;
 uniform float wall_gain = 0.45;
@@ -30,6 +31,8 @@ float hash12(vec2 p) {
 	return fract((p3.x + p3.y) * p3.z);
 }
 
+#include "res://render/shaders/shop_hours.gdshaderinc"
+
 void vertex() {
 	lit = 1.0;
 	if (vertical_cells == 1) {
@@ -37,6 +40,10 @@ void vertex() {
 		float v2 = hash12(floor(o.xz * 4.0) * 0.23 + vec2(floor(o.y * 2.0) * 1.7, 3.1));
 		int cell = int(v2 * 8.0 * 0.9999) % 8;
 		lit = cell % 2 == 0 ? 1.0 : 0.0;
+	} else if (kit_night > 0.001 && board_dark(MODEL_MATRIX[3].xyz, INSTANCE_CUSTOM.a)) {
+		// (P2-313 round 2) a shut shop's front board is dark, and so is its light on the pavement and the wall, and its
+		// tube lights: no pool under a shut shutter with no lamp lit over it
+		lit = 0.0;
 	}
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	halo = COLOR.r < 0.5 ? 1.0 : 0.0;
@@ -58,6 +65,11 @@ void fragment() {
 	vec3 n = normalize(wn);
 	float d = dot(surf - here, n);
 	float side = length((surf - here) - n * d);
+	// (P2-313 round 2) the way the surface behind faces, from the depth buffer: the ground pool lights only what lies
+	// flat (a walk, a step's tread), never the riser of a shop step or a wall foot at its height (the hard white line
+	// along the step foot of the Chowk's open shops at night)
+	vec3 sn = cross(dFdx(surf), dFdy(surf));
+	float flat_k = smoothstep(0.55, 0.8, abs(sn.y) / max(length(sn), 1e-6));
 	float a;
 	if (halo > 0.5) {
 		// the halo round a lamp's globe: a soft core and a faint skirt, hidden by anything nearer the camera (a person, a
@@ -80,7 +92,7 @@ void fragment() {
 		float across = 1.0 - pow(abs(UV.x * 2.0 - 1.0), 2.0);
 		float out_ = smoothstep(0.0, 0.12, UV.y) * pow(1.0 - clamp(UV.y, 0.0, 1.0), 1.6);
 		float on = smoothstep(-0.11, -0.06, d * sign(n.y)) * (1.0 - smoothstep(0.16, 0.26, d * sign(n.y))) * (1.0 - smoothstep(0.35, 0.6, side));
-		a = across * out_ * gain * on;
+		a = across * out_ * gain * on * flat_k;
 	} else {
 		// the spill on the wall: round, soft, reaching what stands up to a metre out (boards, awning, shutter drum)
 		vec2 c = UV * 2.0 - 1.0;

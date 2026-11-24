@@ -127,7 +127,9 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 				out += 1
 		var codes := 0
 		for q in u2:
-			if q.x < 0.0 or roundi(q.x) > M.SURF or q.y < 0.0 or roundi(q.y) > 3 or fposmod(q.x, 1.0) > M.ROUGH_PACK + 1e-4 or fposmod(q.y, 1.0) > M.ROUGH_PACK + 1e-4:
+			# (a mode is 0 to 3, plus SPILL_FLAG on the goods out front, P2-313)
+			var md := roundi(q.y) - (int(M.SPILL_FLAG) if roundi(q.y) >= int(M.SPILL_FLAG) else 0)
+			if q.x < 0.0 or roundi(q.x) > M.SURF or q.y < 0.0 or md > 3 or fposmod(q.x, 1.0) > M.ROUGH_PACK + 1e-4 or fposmod(q.y, 1.0) > M.ROUGH_PACK + 1e-4:
 				codes += 1
 		t.ok(bad == 0 and out == 0, "%s: every vertex finite and inside the bay frame (%d bad, %d out)" % [id, bad, out])
 		t.ok(codes == 0, "%s: every part code and colour mode known (%d not)" % [id, codes])

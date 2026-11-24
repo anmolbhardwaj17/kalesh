@@ -805,6 +805,18 @@
         "by": "orchestrator",
         "note": "P2-341 and P2-344 notes, decisions.md: the switch is the owner's call"
       }
+    },
+    {
+      "id": "RP-67",
+      "msg": "mmwv24xoj",
+      "text": "Yes, actually, right. The car lane should run its own car test. For the point that you mentioned regarding no separate verifier for car logic task, I'm not sure about that. You think what's best for us?",
+      "at": "2026-11-24T18:58:30.198Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T18:58:30.198Z",
+        "by": "orchestrator",
+        "note": "Car lane: own car tests only, no quick per task; logic tasks self-checked by the orchestrator; a car checkpoint verifier every 3 or 4 car tasks; look tasks keep a verifier (project rules and decisions.md)"
+      }
     }
   ]
 }

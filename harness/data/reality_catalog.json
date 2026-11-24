@@ -1,9 +1,9 @@
 {
   "_doc": "Reality match catalog (P2-069, tools/reality/catalog.mjs; do not edit by hand, run node harness/bin/reality.mjs catalog). Every visible object kind the game draws, found from the code and the baked data: id, name, kind, status (present, or missing: the owner asked for it and the game does not draw it yet), defs (file, line, symbol), usage (instances in the pilot, by area, tiles; estimated for kit pieces from the module placements and the kit shares; runtime for things placed while playing), visibility (a rough rank), sweep (in the shot sweep list), refs (dated reference photos, harness/data/reality_refs.json). Scores: harness/data/reality_scores.json. outside_areas: in the pilot but outside the 11 area outlines.",
   "generated": "2026-11-24",
-  "bakeHash": "04cc68c23c79de",
+  "bakeHash": "0b934d119da605",
   "tiles": 389,
-  "count": 254,
+  "count": 255,
   "kinds": {
     "street_prop": 45,
     "plot_edge": 14,
@@ -11,7 +11,7 @@
     "kit_module": 13,
     "sign": 21,
     "kit_piece": 12,
-    "goods": 4,
+    "goods": 5,
     "infra": 76,
     "street_light": 3,
     "road_furniture": 6,
@@ -2548,18 +2548,18 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 180,
+          "line": 183,
           "symbol": "sink \"shop\""
         }
       ],
       "usage": {
-        "count": 21454,
+        "count": 22117,
         "areas": {
-          "outside_areas": 13536,
-          "chandni_chowk_galis": 4126,
+          "outside_areas": 13642,
+          "chandni_chowk_galis": 4270,
           "paharganj_station": 1554,
+          "chandni_chowk_main": 1144,
           "gb_road_ajmeri_gate": 1074,
-          "chandni_chowk_main": 731,
           "janpath": 182,
           "red_fort_surroundings": 110,
           "cp_outer_circle": 88,
@@ -2571,15 +2571,15 @@
           -4795.3
         ],
         "byKit": {
-          "bazaar": 14210,
-          "gali": 1177,
-          "hardware": 1661,
-          "office": 2801,
+          "bazaar": 14700,
+          "gali": 1244,
+          "hardware": 1665,
+          "office": 2903,
           "market": 184,
           "hotel": 1421
         }
       },
-      "visibility": 1073,
+      "visibility": 1106,
       "sweep": true,
       "refs": [
         {
@@ -2629,20 +2629,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 181,
+          "line": 184,
           "symbol": "sink \"door\""
         }
       ],
       "usage": {
-        "count": 38800,
+        "count": 38338,
         "areas": {
-          "outside_areas": 31360,
-          "chandni_chowk_galis": 3811,
+          "outside_areas": 31269,
+          "chandni_chowk_galis": 3762,
           "paharganj_station": 1673,
           "gb_road_ajmeri_gate": 641,
-          "chandni_chowk_main": 539,
           "janpath": 232,
           "ito": 230,
+          "chandni_chowk_main": 217,
           "red_fort_surroundings": 128,
           "jantar_mantar": 104,
           "cp_outer_circle": 82
@@ -2653,17 +2653,17 @@
           -4783.5
         ],
         "byKit": {
-          "bazaar": 10373,
-          "gali": 11857,
-          "hardware": 1670,
-          "office": 8939,
+          "bazaar": 10003,
+          "gali": 11821,
+          "hardware": 1666,
+          "office": 8887,
           "colonnade": 161,
           "lutyens": 4052,
           "market": 76,
           "hotel": 1672
         }
       },
-      "visibility": 1940,
+      "visibility": 1917,
       "sweep": true,
       "refs": [
         {
@@ -2710,23 +2710,23 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 182,
+          "line": 185,
           "symbol": "sink \"plain\""
         }
       ],
       "usage": {
-        "count": 40178,
+        "count": 40119,
         "areas": {
-          "outside_areas": 37306,
-          "chandni_chowk_galis": 765,
+          "outside_areas": 37297,
+          "chandni_chowk_galis": 762,
           "ito": 715,
           "janpath": 519,
           "jantar_mantar": 261,
           "paharganj_station": 163,
           "cp_outer_circle": 139,
           "gb_road_ajmeri_gate": 110,
-          "chandni_chowk_main": 101,
-          "red_fort_surroundings": 99
+          "red_fort_surroundings": 99,
+          "chandni_chowk_main": 54
         },
         "tiles": 338,
         "at": [
@@ -2734,14 +2734,14 @@
           -4783.8
         ],
         "byKit": {
-          "gali": 12788,
-          "office": 17351,
+          "gali": 12761,
+          "office": 17319,
           "hardware": 1397,
           "colonnade": 82,
           "lutyens": 8560
         }
       },
-      "visibility": 2009,
+      "visibility": 2006,
       "sweep": false,
       "refs": []
     },
@@ -2757,7 +2757,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 183,
+          "line": 186,
           "symbol": "sink \"gate\""
         }
       ],
@@ -2798,7 +2798,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 184,
+          "line": 187,
           "symbol": "sink \"colonnade\""
         }
       ],
@@ -2833,7 +2833,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 185,
+          "line": 188,
           "symbol": "sink \"arcade\""
         }
       ],
@@ -2877,19 +2877,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 186,
+          "line": 189,
           "symbol": "sink \"window\""
         }
       ],
       "usage": {
-        "count": 366948,
+        "count": 366983,
         "areas": {
-          "outside_areas": 307871,
-          "chandni_chowk_galis": 29793,
+          "outside_areas": 307911,
+          "chandni_chowk_galis": 29952,
           "paharganj_station": 9961,
           "ito": 5471,
           "gb_road_ajmeri_gate": 5003,
-          "chandni_chowk_main": 4476,
+          "chandni_chowk_main": 4312,
           "janpath": 1628,
           "red_fort_surroundings": 1432,
           "jantar_mantar": 879,
@@ -2901,17 +2901,17 @@
           -4805.9
         ],
         "byKit": {
-          "bazaar": 91863,
+          "bazaar": 91895,
           "gali": 121211,
           "hardware": 11064,
-          "office": 94886,
+          "office": 94889,
           "colonnade": 1480,
           "lutyens": 36096,
           "market": 203,
           "hotel": 10145
         }
       },
-      "visibility": 18347,
+      "visibility": 18349,
       "sweep": false,
       "refs": []
     },
@@ -2929,17 +2929,17 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 187,
+          "line": 190,
           "symbol": "sink \"balcony\""
         }
       ],
       "usage": {
-        "count": 196503,
+        "count": 196529,
         "areas": {
-          "outside_areas": 152937,
-          "chandni_chowk_galis": 30799,
+          "outside_areas": 152977,
+          "chandni_chowk_galis": 30822,
           "paharganj_station": 6902,
-          "chandni_chowk_main": 3139,
+          "chandni_chowk_main": 3102,
           "gb_road_ajmeri_gate": 2122,
           "red_fort_surroundings": 349,
           "ito": 97,
@@ -2953,13 +2953,13 @@
           -4790
         ],
         "byKit": {
-          "bazaar": 71469,
+          "bazaar": 71495,
           "gali": 112227,
           "hardware": 4542,
           "hotel": 8265
         }
       },
-      "visibility": 9825,
+      "visibility": 9826,
       "sweep": true,
       "refs": [
         {
@@ -2993,7 +2993,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 188,
+          "line": 191,
           "symbol": "sink \"jharokha\""
         }
       ],
@@ -3037,19 +3037,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 189,
+          "line": 192,
           "symbol": "sink \"blank\""
         }
       ],
       "usage": {
-        "count": 155431,
+        "count": 155452,
         "areas": {
-          "outside_areas": 131394,
-          "chandni_chowk_galis": 11650,
+          "outside_areas": 131348,
+          "chandni_chowk_galis": 11711,
           "ito": 2560,
           "paharganj_station": 2497,
           "gb_road_ajmeri_gate": 2326,
-          "chandni_chowk_main": 2036,
+          "chandni_chowk_main": 2042,
           "janpath": 1096,
           "cp_outer_circle": 731,
           "jantar_mantar": 693,
@@ -3061,17 +3061,17 @@
           -4792.3
         ],
         "byKit": {
-          "bazaar": 34899,
+          "bazaar": 34917,
           "gali": 33845,
           "hardware": 12427,
-          "office": 62842,
+          "office": 62845,
           "colonnade": 1291,
           "lutyens": 7664,
           "market": 310,
           "hotel": 2153
         }
       },
-      "visibility": 7772,
+      "visibility": 7773,
       "sweep": false,
       "refs": []
     },
@@ -3086,23 +3086,23 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 190,
+          "line": 193,
           "symbol": "sink \"strip\""
         }
       ],
       "usage": {
-        "count": 259935,
+        "count": 259941,
         "areas": {
-          "outside_areas": 236375,
+          "outside_areas": 236379,
           "ito": 10533,
           "janpath": 4993,
           "jantar_mantar": 3005,
           "cp_outer_circle": 2224,
           "paharganj_station": 1275,
           "gb_road_ajmeri_gate": 730,
-          "chandni_chowk_main": 453,
+          "chandni_chowk_main": 449,
           "red_fort_surroundings": 189,
-          "chandni_chowk_galis": 158
+          "chandni_chowk_galis": 164
         },
         "tiles": 277,
         "at": [
@@ -3110,7 +3110,7 @@
           -4806.3
         ],
         "byKit": {
-          "office": 259935
+          "office": 259941
         }
       },
       "visibility": 12997,
@@ -3128,7 +3128,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 191,
+          "line": 194,
           "symbol": "sink \"glass\""
         }
       ],
@@ -3170,18 +3170,18 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 192,
+          "line": 195,
           "symbol": "sink \"parapet\""
         }
       ],
       "usage": {
-        "count": 76254,
+        "count": 76343,
         "areas": {
-          "outside_areas": 61581,
-          "chandni_chowk_galis": 6884,
+          "outside_areas": 61613,
+          "chandni_chowk_galis": 6940,
           "paharganj_station": 3405,
           "gb_road_ajmeri_gate": 1379,
-          "chandni_chowk_main": 1025,
+          "chandni_chowk_main": 1026,
           "janpath": 625,
           "ito": 531,
           "jantar_mantar": 315,
@@ -3194,17 +3194,17 @@
           -4783.5
         ],
         "byKit": {
-          "bazaar": 19701,
-          "gali": 23403,
+          "bazaar": 19775,
+          "gali": 23405,
           "hardware": 2846,
-          "office": 20694,
+          "office": 20707,
           "colonnade": 500,
           "lutyens": 6062,
           "market": 194,
           "hotel": 2854
         }
       },
-      "visibility": 3813,
+      "visibility": 3817,
       "sweep": false,
       "refs": []
     },
@@ -3226,19 +3226,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 193,
+          "line": 196,
           "symbol": "sink \"board\""
         }
       ],
       "usage": {
-        "count": 5402,
+        "count": 5580,
         "estimated": true,
         "areas": {
-          "outside_areas": 3409,
-          "chandni_chowk_galis": 1039,
-          "paharganj_station": 391,
-          "gb_road_ajmeri_gate": 270,
-          "chandni_chowk_main": 184,
+          "outside_areas": 3442,
+          "chandni_chowk_galis": 1077,
+          "paharganj_station": 392,
+          "chandni_chowk_main": 289,
+          "gb_road_ajmeri_gate": 271,
           "janpath": 46,
           "red_fort_surroundings": 28,
           "cp_outer_circle": 22,
@@ -3257,7 +3257,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 540,
+      "visibility": 558,
       "sweep": true,
       "refs": [
         {
@@ -3296,19 +3296,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 194,
+          "line": 197,
           "symbol": "sink \"board_tilt\""
         }
       ],
       "usage": {
-        "count": 2581,
+        "count": 2668,
         "estimated": true,
         "areas": {
-          "outside_areas": 1628,
-          "chandni_chowk_galis": 496,
+          "outside_areas": 1646,
+          "chandni_chowk_galis": 515,
           "paharganj_station": 187,
-          "gb_road_ajmeri_gate": 129,
-          "chandni_chowk_main": 88,
+          "chandni_chowk_main": 138,
+          "gb_road_ajmeri_gate": 130,
           "janpath": 22,
           "red_fort_surroundings": 13,
           "cp_outer_circle": 11,
@@ -3325,7 +3325,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 258,
+      "visibility": 267,
       "sweep": false,
       "refs": []
     },
@@ -3344,19 +3344,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 195,
+          "line": 198,
           "symbol": "sink \"board_lamp\""
         }
       ],
       "usage": {
-        "count": 2010,
+        "count": 2077,
         "estimated": true,
         "areas": {
-          "outside_areas": 1268,
-          "chandni_chowk_galis": 387,
+          "outside_areas": 1281,
+          "chandni_chowk_galis": 401,
           "paharganj_station": 146,
+          "chandni_chowk_main": 107,
           "gb_road_ajmeri_gate": 101,
-          "chandni_chowk_main": 68,
           "janpath": 17,
           "red_fort_surroundings": 10,
           "cp_outer_circle": 8,
@@ -3372,7 +3372,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 201,
+      "visibility": 208,
       "sweep": false,
       "refs": []
     },
@@ -3392,19 +3392,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 196,
+          "line": 199,
           "symbol": "sink \"flex\""
         }
       ],
       "usage": {
-        "count": 4610,
+        "count": 4726,
         "estimated": true,
         "areas": {
-          "outside_areas": 2909,
-          "chandni_chowk_galis": 887,
-          "paharganj_station": 334,
-          "gb_road_ajmeri_gate": 231,
-          "chandni_chowk_main": 157,
+          "outside_areas": 2915,
+          "chandni_chowk_galis": 912,
+          "paharganj_station": 332,
+          "chandni_chowk_main": 244,
+          "gb_road_ajmeri_gate": 230,
           "janpath": 39,
           "red_fort_surroundings": 24,
           "cp_outer_circle": 19,
@@ -3421,7 +3421,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 461,
+      "visibility": 473,
       "sweep": false,
       "refs": []
     },
@@ -3442,19 +3442,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 197,
+          "line": 200,
           "symbol": "sink \"glow\""
         }
       ],
       "usage": {
-        "count": 5945,
+        "count": 6128,
         "estimated": true,
         "areas": {
-          "outside_areas": 3751,
-          "chandni_chowk_galis": 1143,
+          "outside_areas": 3780,
+          "chandni_chowk_galis": 1183,
           "paharganj_station": 431,
+          "chandni_chowk_main": 317,
           "gb_road_ajmeri_gate": 298,
-          "chandni_chowk_main": 203,
           "janpath": 50,
           "red_fort_surroundings": 30,
           "cp_outer_circle": 24,
@@ -3472,7 +3472,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 595,
+      "visibility": 613,
       "sweep": false,
       "refs": []
     },
@@ -3492,20 +3492,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 198,
+          "line": 201,
           "symbol": "sink \"vboard\""
         }
       ],
       "usage": {
-        "count": 90311,
+        "count": 90323,
         "estimated": true,
         "areas": {
-          "outside_areas": 75771,
-          "chandni_chowk_galis": 7332,
+          "outside_areas": 75784,
+          "chandni_chowk_galis": 7372,
           "paharganj_station": 2452,
-          "ito": 1346,
+          "ito": 1347,
           "gb_road_ajmeri_gate": 1231,
-          "chandni_chowk_main": 1102,
+          "chandni_chowk_main": 1061,
           "janpath": 401,
           "red_fort_surroundings": 352,
           "jantar_mantar": 216,
@@ -3522,7 +3522,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 9031,
+      "visibility": 9032,
       "sweep": true,
       "refs": [
         {
@@ -3562,20 +3562,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 199,
+          "line": 202,
           "symbol": "sink \"band\""
         }
       ],
       "usage": {
-        "count": 128088,
+        "count": 128099,
         "estimated": true,
         "areas": {
-          "outside_areas": 107466,
-          "chandni_chowk_galis": 10400,
+          "outside_areas": 107479,
+          "chandni_chowk_galis": 10455,
           "paharganj_station": 3477,
           "ito": 1910,
           "gb_road_ajmeri_gate": 1746,
-          "chandni_chowk_main": 1562,
+          "chandni_chowk_main": 1505,
           "janpath": 568,
           "red_fort_surroundings": 500,
           "jantar_mantar": 307,
@@ -3593,7 +3593,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 12809,
+      "visibility": 12810,
       "sweep": false,
       "refs": []
     },
@@ -3613,20 +3613,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 200,
+          "line": 203,
           "symbol": "sink \"upflex\""
         }
       ],
       "usage": {
-        "count": 36036,
+        "count": 36040,
         "estimated": true,
         "areas": {
-          "outside_areas": 30235,
-          "chandni_chowk_galis": 2926,
+          "outside_areas": 30239,
+          "chandni_chowk_galis": 2941,
           "paharganj_station": 978,
           "ito": 537,
           "gb_road_ajmeri_gate": 491,
-          "chandni_chowk_main": 440,
+          "chandni_chowk_main": 423,
           "janpath": 160,
           "red_fort_surroundings": 141,
           "jantar_mantar": 86,
@@ -3663,20 +3663,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 201,
+          "line": 204,
           "symbol": "sink \"upboards\""
         }
       ],
       "usage": {
-        "count": 138904,
+        "count": 138919,
         "estimated": true,
         "areas": {
-          "outside_areas": 116541,
-          "chandni_chowk_galis": 11278,
+          "outside_areas": 116558,
+          "chandni_chowk_galis": 11338,
           "paharganj_station": 3771,
           "ito": 2071,
           "gb_road_ajmeri_gate": 1894,
-          "chandni_chowk_main": 1694,
+          "chandni_chowk_main": 1632,
           "janpath": 616,
           "red_fort_surroundings": 542,
           "jantar_mantar": 333,
@@ -3693,7 +3693,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 13890,
+      "visibility": 13892,
       "sweep": false,
       "refs": []
     },
@@ -3714,20 +3714,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 202,
+          "line": 205,
           "symbol": "sink \"blade\""
         }
       ],
       "usage": {
-        "count": 182137,
+        "count": 182156,
         "estimated": true,
         "areas": {
-          "outside_areas": 152814,
-          "chandni_chowk_galis": 14788,
+          "outside_areas": 152835,
+          "chandni_chowk_galis": 14867,
           "paharganj_station": 4944,
           "ito": 2716,
           "gb_road_ajmeri_gate": 2483,
-          "chandni_chowk_main": 2222,
+          "chandni_chowk_main": 2140,
           "janpath": 808,
           "red_fort_surroundings": 711,
           "jantar_mantar": 436,
@@ -3745,7 +3745,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 18214,
+      "visibility": 18216,
       "sweep": false,
       "refs": []
     },
@@ -3765,7 +3765,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 203,
+          "line": 206,
           "symbol": "sink \"cables\""
         },
         {
@@ -3775,15 +3775,15 @@
         }
       ],
       "usage": {
-        "count": 269401,
+        "count": 269430,
         "estimated": true,
         "areas": {
-          "outside_areas": 226029,
-          "chandni_chowk_galis": 21873,
+          "outside_areas": 226061,
+          "chandni_chowk_galis": 21990,
           "paharganj_station": 7313,
           "ito": 4017,
           "gb_road_ajmeri_gate": 3673,
-          "chandni_chowk_main": 3286,
+          "chandni_chowk_main": 3166,
           "janpath": 1195,
           "red_fort_surroundings": 1051,
           "jantar_mantar": 645,
@@ -3800,7 +3800,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 26940,
+      "visibility": 26943,
       "sweep": false,
       "refs": [
         {
@@ -3848,7 +3848,6 @@
     {
       "status": "present",
       "variants": [
-        "bazaar",
         "gali",
         "hotel",
         "market",
@@ -3860,27 +3859,26 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 204,
+          "line": 207,
           "symbol": "sink \"shutpaint\""
         }
       ],
       "usage": {
-        "count": 16155,
+        "count": 3435,
         "estimated": true,
         "areas": {
-          "outside_areas": 10192,
-          "chandni_chowk_galis": 3107,
-          "paharganj_station": 1170,
-          "gb_road_ajmeri_gate": 809,
-          "chandni_chowk_main": 550,
-          "janpath": 137,
-          "red_fort_surroundings": 83,
-          "cp_outer_circle": 66,
-          "jantar_mantar": 40
+          "outside_areas": 2119,
+          "chandni_chowk_galis": 663,
+          "paharganj_station": 241,
+          "chandni_chowk_main": 178,
+          "gb_road_ajmeri_gate": 167,
+          "janpath": 28,
+          "red_fort_surroundings": 17,
+          "cp_outer_circle": 14,
+          "jantar_mantar": 8
         },
         "tiles": 0,
         "shares": {
-          "bazaar": 0.9,
           "gali": 1,
           "hotel": 0.8,
           "market": 0.3,
@@ -3888,7 +3886,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 1616,
+      "visibility": 344,
       "sweep": true,
       "refs": [
         {
@@ -3927,20 +3925,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 209,
+          "line": 212,
           "symbol": "sink \"stack\""
         }
       ],
       "usage": {
-        "count": 184129,
+        "count": 184153,
         "estimated": true,
         "areas": {
-          "outside_areas": 154485,
-          "chandni_chowk_galis": 14950,
+          "outside_areas": 154510,
+          "chandni_chowk_galis": 15030,
           "paharganj_station": 4998,
           "ito": 2745,
-          "gb_road_ajmeri_gate": 2510,
-          "chandni_chowk_main": 2246,
+          "gb_road_ajmeri_gate": 2511,
+          "chandni_chowk_main": 2164,
           "janpath": 817,
           "red_fort_surroundings": 719,
           "jantar_mantar": 441,
@@ -3957,7 +3955,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 18413,
+      "visibility": 18415,
       "sweep": false,
       "refs": []
     },
@@ -3976,21 +3974,21 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 210,
+          "line": 213,
           "symbol": "sink \"enamel\""
         }
       ],
       "usage": {
-        "count": 9378,
+        "count": 9249,
         "estimated": true,
         "areas": {
-          "outside_areas": 7580,
-          "chandni_chowk_galis": 921,
+          "outside_areas": 7544,
+          "chandni_chowk_galis": 908,
           "paharganj_station": 404,
           "gb_road_ajmeri_gate": 155,
-          "chandni_chowk_main": 130,
           "janpath": 56,
-          "ito": 56,
+          "ito": 55,
+          "chandni_chowk_main": 52,
           "red_fort_surroundings": 31,
           "jantar_mantar": 25,
           "cp_outer_circle": 20
@@ -4005,7 +4003,7 @@
         },
         "on": "gf_door"
       },
-      "visibility": 938,
+      "visibility": 925,
       "sweep": false,
       "refs": []
     },
@@ -4026,21 +4024,21 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 211,
+          "line": 214,
           "symbol": "sink \"small\""
         }
       ],
       "usage": {
-        "count": 18707,
+        "count": 18523,
         "estimated": true,
         "areas": {
-          "outside_areas": 15120,
-          "chandni_chowk_galis": 1837,
-          "paharganj_station": 807,
-          "gb_road_ajmeri_gate": 309,
-          "chandni_chowk_main": 260,
+          "outside_areas": 15108,
+          "chandni_chowk_galis": 1818,
+          "paharganj_station": 808,
+          "gb_road_ajmeri_gate": 310,
           "janpath": 112,
           "ito": 111,
+          "chandni_chowk_main": 105,
           "red_fort_surroundings": 62,
           "jantar_mantar": 50,
           "cp_outer_circle": 40
@@ -4057,7 +4055,7 @@
         },
         "on": "gf_door"
       },
-      "visibility": 1871,
+      "visibility": 1852,
       "sweep": false,
       "refs": []
     },
@@ -4070,7 +4068,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 212,
+          "line": 215,
           "symbol": "sink \"grille_fold\""
         }
       ],
@@ -4093,7 +4091,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 213,
+          "line": 216,
           "symbol": "sink \"grille_door\""
         }
       ],
@@ -4124,24 +4122,24 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 214,
+          "line": 217,
           "symbol": "sink \"notice\""
         }
       ],
       "usage": {
-        "count": 18564,
+        "count": 18529,
         "estimated": true,
         "areas": {
-          "outside_areas": 17237,
-          "chandni_chowk_galis": 353,
+          "outside_areas": 17225,
+          "chandni_chowk_galis": 352,
           "ito": 330,
           "janpath": 240,
           "jantar_mantar": 121,
           "paharganj_station": 75,
           "cp_outer_circle": 64,
           "gb_road_ajmeri_gate": 51,
-          "chandni_chowk_main": 47,
-          "red_fort_surroundings": 46
+          "red_fort_surroundings": 46,
+          "chandni_chowk_main": 25
         },
         "tiles": 0,
         "shares": {
@@ -4155,7 +4153,7 @@
         },
         "on": "gf_plain"
       },
-      "visibility": 1856,
+      "visibility": 1853,
       "sweep": false,
       "refs": []
     },
@@ -4175,24 +4173,24 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 215,
+          "line": 218,
           "symbol": "sink \"wallsign\""
         }
       ],
       "usage": {
-        "count": 16274,
+        "count": 16243,
         "estimated": true,
         "areas": {
-          "outside_areas": 15111,
-          "chandni_chowk_galis": 310,
-          "ito": 290,
+          "outside_areas": 15100,
+          "chandni_chowk_galis": 309,
+          "ito": 289,
           "janpath": 210,
           "jantar_mantar": 106,
           "paharganj_station": 66,
           "cp_outer_circle": 56,
           "gb_road_ajmeri_gate": 45,
-          "chandni_chowk_main": 41,
-          "red_fort_surroundings": 40
+          "red_fort_surroundings": 40,
+          "chandni_chowk_main": 22
         },
         "tiles": 0,
         "shares": {
@@ -4205,7 +4203,7 @@
         },
         "on": "gf_plain"
       },
-      "visibility": 1627,
+      "visibility": 1624,
       "sweep": false,
       "refs": []
     },
@@ -4224,24 +4222,24 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 216,
+          "line": 219,
           "symbol": "sink \"wallboards\""
         }
       ],
       "usage": {
-        "count": 11918,
+        "count": 11895,
         "estimated": true,
         "areas": {
-          "outside_areas": 11066,
-          "chandni_chowk_galis": 227,
+          "outside_areas": 11058,
+          "chandni_chowk_galis": 226,
           "ito": 212,
           "janpath": 154,
           "jantar_mantar": 77,
           "paharganj_station": 48,
           "cp_outer_circle": 41,
           "gb_road_ajmeri_gate": 33,
-          "chandni_chowk_main": 30,
-          "red_fort_surroundings": 29
+          "red_fort_surroundings": 29,
+          "chandni_chowk_main": 16
         },
         "tiles": 0,
         "shares": {
@@ -4253,7 +4251,7 @@
         },
         "on": "gf_plain"
       },
-      "visibility": 1192,
+      "visibility": 1190,
       "sweep": false,
       "refs": []
     },
@@ -4274,19 +4272,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 217,
+          "line": 220,
           "symbol": "sink \"overboard\""
         }
       ],
       "usage": {
-        "count": 9056,
+        "count": 9318,
         "estimated": true,
         "areas": {
-          "outside_areas": 5714,
-          "chandni_chowk_galis": 1742,
-          "paharganj_station": 656,
-          "gb_road_ajmeri_gate": 453,
-          "chandni_chowk_main": 309,
+          "outside_areas": 5748,
+          "chandni_chowk_galis": 1799,
+          "paharganj_station": 655,
+          "chandni_chowk_main": 482,
+          "gb_road_ajmeri_gate": 452,
           "janpath": 77,
           "red_fort_surroundings": 46,
           "cp_outer_circle": 37,
@@ -4304,7 +4302,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 906,
+      "visibility": 932,
       "sweep": false,
       "refs": []
     },
@@ -4319,21 +4317,21 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 218,
+          "line": 221,
           "symbol": "sink \"goods_drums\""
         }
       ],
       "usage": {
-        "count": 498,
+        "count": 500,
         "estimated": true,
         "areas": {
-          "outside_areas": 314,
+          "outside_areas": 308,
           "chandni_chowk_galis": 96,
-          "paharganj_station": 36,
-          "gb_road_ajmeri_gate": 25,
-          "chandni_chowk_main": 17,
+          "paharganj_station": 35,
+          "chandni_chowk_main": 26,
+          "gb_road_ajmeri_gate": 24,
           "janpath": 4,
-          "red_fort_surroundings": 3,
+          "red_fort_surroundings": 2,
           "cp_outer_circle": 2,
           "jantar_mantar": 1
         },
@@ -4358,21 +4356,21 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 218,
+          "line": 221,
           "symbol": "sink \"goods_pipes\""
         }
       ],
       "usage": {
-        "count": 498,
+        "count": 500,
         "estimated": true,
         "areas": {
-          "outside_areas": 314,
+          "outside_areas": 308,
           "chandni_chowk_galis": 96,
-          "paharganj_station": 36,
-          "gb_road_ajmeri_gate": 25,
-          "chandni_chowk_main": 17,
+          "paharganj_station": 35,
+          "chandni_chowk_main": 26,
+          "gb_road_ajmeri_gate": 24,
           "janpath": 4,
-          "red_fort_surroundings": 3,
+          "red_fort_surroundings": 2,
           "cp_outer_circle": 2,
           "jantar_mantar": 1
         },
@@ -4402,19 +4400,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 218,
+          "line": 221,
           "symbol": "sink \"goods_cartons\""
         }
       ],
       "usage": {
-        "count": 3813,
+        "count": 3927,
         "estimated": true,
         "areas": {
-          "outside_areas": 2405,
-          "chandni_chowk_galis": 733,
+          "outside_areas": 2422,
+          "chandni_chowk_galis": 758,
           "paharganj_station": 276,
+          "chandni_chowk_main": 203,
           "gb_road_ajmeri_gate": 191,
-          "chandni_chowk_main": 130,
           "janpath": 32,
           "red_fort_surroundings": 20,
           "cp_outer_circle": 16,
@@ -4431,7 +4429,7 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 763,
+      "visibility": 785,
       "sweep": false,
       "refs": []
     },
@@ -4447,20 +4445,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 218,
+          "line": 221,
           "symbol": "sink \"goods_sacks\""
         }
       ],
       "usage": {
-        "count": 2176,
+        "count": 2262,
         "estimated": true,
         "areas": {
-          "outside_areas": 1373,
-          "chandni_chowk_galis": 418,
-          "paharganj_station": 158,
-          "gb_road_ajmeri_gate": 109,
-          "chandni_chowk_main": 74,
-          "janpath": 18,
+          "outside_areas": 1395,
+          "chandni_chowk_galis": 437,
+          "paharganj_station": 159,
+          "chandni_chowk_main": 117,
+          "gb_road_ajmeri_gate": 110,
+          "janpath": 19,
           "red_fort_surroundings": 11,
           "cp_outer_circle": 9,
           "jantar_mantar": 5
@@ -4472,7 +4470,46 @@
         },
         "on": "gf_shop"
       },
-      "visibility": 435,
+      "visibility": 452,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [
+        "bazaar"
+      ],
+      "id": "kit_goods_rack",
+      "name": "Goods rack (kit piece)",
+      "kind": "goods",
+      "defs": [
+        {
+          "file": "game/world/kits/kit_modules.gd",
+          "line": 221,
+          "symbol": "sink \"goods_rack\""
+        }
+      ],
+      "usage": {
+        "count": 6174,
+        "estimated": true,
+        "areas": {
+          "outside_areas": 3808,
+          "chandni_chowk_galis": 1192,
+          "paharganj_station": 434,
+          "chandni_chowk_main": 319,
+          "gb_road_ajmeri_gate": 300,
+          "janpath": 51,
+          "red_fort_surroundings": 31,
+          "cp_outer_circle": 25,
+          "jantar_mantar": 15
+        },
+        "tiles": 0,
+        "shares": {
+          "bazaar": 0.42
+        },
+        "on": "gf_shop"
+      },
+      "visibility": 1235,
       "sweep": false,
       "refs": []
     },
@@ -4490,20 +4527,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 219,
+          "line": 226,
           "symbol": "sink \"stair\""
         }
       ],
       "usage": {
-        "count": 19834,
+        "count": 19838,
         "estimated": true,
         "areas": {
-          "outside_areas": 16767,
-          "chandni_chowk_galis": 1487,
+          "outside_areas": 16762,
+          "chandni_chowk_galis": 1494,
           "ito": 327,
           "paharganj_station": 319,
           "gb_road_ajmeri_gate": 297,
-          "chandni_chowk_main": 260,
+          "chandni_chowk_main": 261,
           "janpath": 140,
           "cp_outer_circle": 93,
           "jantar_mantar": 88,
@@ -4518,7 +4555,7 @@
         },
         "on": "up_blank"
       },
-      "visibility": 1983,
+      "visibility": 1984,
       "sweep": true,
       "refs": [
         {
@@ -4550,22 +4587,22 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 220,
+          "line": 227,
           "symbol": "sink \"tank\""
         }
       ],
       "usage": {
-        "count": 17066,
+        "count": 17087,
         "estimated": true,
         "areas": {
-          "outside_areas": 13782,
-          "chandni_chowk_galis": 1541,
+          "outside_areas": 13790,
+          "chandni_chowk_galis": 1553,
           "paharganj_station": 762,
           "gb_road_ajmeri_gate": 309,
-          "chandni_chowk_main": 229,
+          "chandni_chowk_main": 230,
           "janpath": 140,
           "ito": 119,
-          "jantar_mantar": 70,
+          "jantar_mantar": 71,
           "red_fort_surroundings": 60,
           "cp_outer_circle": 53
         },
@@ -4582,7 +4619,7 @@
         },
         "on": "roof_parapet"
       },
-      "visibility": 1707,
+      "visibility": 1709,
       "sweep": true,
       "refs": [
         {
@@ -4621,19 +4658,19 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 221,
+          "line": 228,
           "symbol": "sink \"rail\""
         }
       ],
       "usage": {
-        "count": 32989,
+        "count": 33031,
         "estimated": true,
         "areas": {
-          "outside_areas": 26641,
-          "chandni_chowk_galis": 2978,
+          "outside_areas": 26658,
+          "chandni_chowk_galis": 3003,
           "paharganj_station": 1473,
           "gb_road_ajmeri_gate": 597,
-          "chandni_chowk_main": 443,
+          "chandni_chowk_main": 444,
           "janpath": 270,
           "ito": 230,
           "jantar_mantar": 136,
@@ -4651,7 +4688,7 @@
         },
         "on": "roof_parapet"
       },
-      "visibility": 3299,
+      "visibility": 3303,
       "sweep": false,
       "refs": []
     },
@@ -4673,20 +4710,20 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 222,
+          "line": 229,
           "symbol": "sink \"ac\""
         }
       ],
       "usage": {
-        "count": 100173,
+        "count": 100184,
         "estimated": true,
         "areas": {
-          "outside_areas": 84046,
-          "chandni_chowk_galis": 8133,
+          "outside_areas": 84057,
+          "chandni_chowk_galis": 8177,
           "paharganj_station": 2719,
           "ito": 1494,
           "gb_road_ajmeri_gate": 1366,
-          "chandni_chowk_main": 1222,
+          "chandni_chowk_main": 1177,
           "janpath": 444,
           "red_fort_surroundings": 391,
           "jantar_mantar": 240,
@@ -4705,7 +4742,7 @@
         },
         "on": "up_window"
       },
-      "visibility": 10017,
+      "visibility": 10018,
       "sweep": true,
       "refs": [
         {
@@ -4737,7 +4774,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 223,
+          "line": 230,
           "symbol": "sink \"awning\""
         }
       ],
@@ -4779,7 +4816,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 224,
+          "line": 231,
           "symbol": "sink \"vsign\""
         }
       ],
@@ -4802,7 +4839,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 225,
+          "line": 232,
           "symbol": "sink \"wall\""
         }
       ],
@@ -4825,7 +4862,7 @@
       "defs": [
         {
           "file": "game/world/kits/kit_modules.gd",
-          "line": 226,
+          "line": 233,
           "symbol": "sink \"gate_pier\""
         }
       ],
@@ -7667,12 +7704,12 @@
         "areas": {
           "outside_areas": 12115,
           "ito": 280,
-          "chandni_chowk_galis": 227,
+          "chandni_chowk_galis": 228,
           "janpath": 200,
           "paharganj_station": 96,
           "jantar_mantar": 75,
           "cp_outer_circle": 43,
-          "chandni_chowk_main": 42,
+          "chandni_chowk_main": 41,
           "gb_road_ajmeri_gate": 37,
           "red_fort_surroundings": 31,
           "india_gate_kartavya_path": 27,
@@ -7728,12 +7765,12 @@
       "usage": {
         "count": 8360,
         "areas": {
-          "outside_areas": 7695,
-          "chandni_chowk_galis": 217,
+          "outside_areas": 7696,
+          "chandni_chowk_galis": 218,
           "ito": 156,
           "janpath": 85,
           "paharganj_station": 75,
-          "chandni_chowk_main": 32,
+          "chandni_chowk_main": 30,
           "cp_outer_circle": 29,
           "jantar_mantar": 27,
           "gb_road_ajmeri_gate": 27,

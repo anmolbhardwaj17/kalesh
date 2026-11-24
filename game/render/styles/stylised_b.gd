@@ -128,6 +128,13 @@ func light_environment(env: Environment, sync := true) -> void:
 	super(env, sync)
 	# lit sign boards of the area kits and their pavement pools (P2-048: the project global kit_night)
 	RenderingServer.global_shader_parameter_set("kit_night", 0.0 if off.has("lights") else clampf(light.night, 0.0, 1.0))
+	# the shop hours (P2-313, the project global kit_shut, shop_hours.gdshaderinc shop_shut): open from the morning
+	# through the golden hour and the dusk, shutting through the evening (night 0.75 at dusk to 1, the late trades open);
+	# round 2: from first light kit_shut is 1 plus the dawn left (2 at first light), the early trades' state, and the
+	# bazaar opens shop by shop through the morning (the time picker's dawn showed the night's late shops open)
+	var shut_night := clampf((float(light.night) - 0.75) / 0.25, 0.0, 1.0)
+	var shut_dawn := _dawn_weight()
+	RenderingServer.global_shader_parameter_set("kit_shut", shut_night if shut_night >= shut_dawn else 1.0 + shut_dawn)
 	_room_light()
 	if not _lean():
 		return

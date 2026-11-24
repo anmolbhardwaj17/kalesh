@@ -2494,49 +2494,32 @@
     },
     {
       "id": "cc_kiosk_sandstone",
-      "task": "P2-160",
-      "date": "2026-11-21",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-160 e0e4bd0",
-      "commit": "e0e4bd0",
-      "source": {
-        "report": "harness/data/critic/P2-160/2026-11-21.json",
-        "role": "verifier",
-        "task": "P2-160",
-        "commit": "e0e4bd0"
-      },
+      "task": "P2-313",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "78d8a9db",
       "sheet": "harness/reports/reality/cc_kiosk_sandstone.jpg",
       "refs": [
         "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
         "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg"
       ],
       "scores": {
-        "shape": 8,
-        "size": 8,
-        "material": 8,
-        "wear": 7.5,
-        "detail": 8,
+        "shape": 7,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
         "mounting": 7.5,
-        "light": 7.5,
-        "game": 8
+        "light": 6.5,
+        "game": 7
       },
-      "view": "walkup",
-      "why": {
-        "shape": "cornice, canopy, sill and plinth read at 3 m (dress_pd01_chowk_mouth_w",
-        "size": "Average 7.8, passes. Next: dust at the plinth, a stain under the canopy",
-        "material": "ribbed green shutter and sandstone courses",
-        "wear": "rust chips sit in the shutter ribs, the stone is clean",
-        "detail": "ribs, sill, cornice courses",
-        "mounting": "plinth sits on the paving, no contact dirt",
-        "light": "no glow at night",
-        "game": "Average 7.8, passes. Next: dust at the plinth, a stain under the canopy"
-      },
-      "average": 7.81,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 7.8, passes. Next: dust at the plinth, a stain under the canopy",
-      "status": "ok",
+      "average": 6.81,
+      "meets": false,
+      "pass": false,
+      "notes": "round 2: open by day, shutter rolled into its box, counter front, booth 0.7 m deep with steel shelves of packets and bottles, packet strips, tins on the ledge, tube light; stock in tinted paint reads as blocks at 1 m (p13d5_kiosk_1m, p13d3_kiosk_3m)",
+      "status": "redo",
       "round": 1,
       "history": [
         {
@@ -2587,6 +2570,23 @@
             "detail": 8,
             "mounting": 8,
             "light": 8,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-160 e0e4bd0",
+          "average": 7.81,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 7.5,
+            "detail": 8,
+            "mounting": 7.5,
+            "light": 7.5,
             "game": 8
           }
         }
@@ -5271,6 +5271,132 @@
             "detail": 7,
             "mounting": 7,
             "light": 7,
+            "game": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_goods_rack",
+      "task": "P2-313",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "78d8a9db",
+      "sheet": "harness/reports/reality/kit_goods_rack.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.56,
+      "meets": false,
+      "pass": false,
+      "notes": "round 2: waterfall stand with castors and two sloped arms, 8 kurtas on hangers (yoke embroidery, sleeves, price tag), 5 gathered sari falls with side borders and pallu; shader print per garment (buti, stripes, check, block print, bandhani), zari border, weave grain, sun bleach, dust, fold creases, colours turned per shop. Still faceted folds, no translucency (p13d3_rack_1m, p13d4_sari_1m, p13d3_shop_3m)",
+      "status": "redo",
+      "round": 3,
+      "history": [
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.88,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5,
+            "wear": 4,
+            "detail": 5,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-313 02f5da0",
+          "average": 5.56,
+          "pass": false,
+          "scores": {
+            "shape": 5.5,
+            "size": 7,
+            "material": 4.5,
+            "wear": 3.5,
+            "detail": 4.5,
+            "mounting": 7,
+            "light": 5.5,
+            "game": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "kit_goods_cartons",
+      "task": "P2-313",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "78d8a9db",
+      "sheet": "harness/reports/reality/kit_goods_cartons.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "average": 6.88,
+      "meets": false,
+      "pass": false,
+      "notes": "round 2: kraft board grids with chamfered edges, bulged faces, pressed corners; shader fibre, flutes, scuffed pale edges, damp foot and tide line, dust on tops, worn block print, arrows, paper label with barcode; packing tape with a lifting end, a blue strap; dull brown-grey, no yellow cast (p13d2_cartons_1m, p13d5_walk_front)",
+      "status": "redo",
+      "round": 3,
+      "history": [
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.25,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-313 02f5da0",
+          "average": 5.94,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5.5,
+            "wear": 4,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 5.5,
             "game": 7
           }
         }
