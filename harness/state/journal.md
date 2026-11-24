@@ -2529,3 +2529,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 15:24 [P2-316] added: Red Fort stone and close range finish: photo-matched red-brown at 2 to 30 m, wear by cause, lodge windows, lit gate face at night (type landmark)
 - 2026-11-24 15:24 [P2-165] deps now: P2-161, P2-162, P2-164, P2-139, P2-265, P2-292, P2-307, P2-163, P2-301, P2-310, P2-311, P2-312, P2-313, P2-314, P2-316
 - 2026-11-24 15:24 [P2-311] partial: lm_red_fort critic 6.63 under 7.5 after 2 rounds (stone colour, wear, lodge window, night gate glow) (follow-up P2-316, lane main)
+- 2026-11-24 15:25 [P2-316] start (attempt 1): Red Fort stone and close range finish: photo-matched red-brown at 2 to 30 m, wear by cause, lodge windows, lit gate face at night [zones red_fort_surroundings: layout study, blueprint and target frames ready]
