@@ -2593,3 +2593,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 22:14 [P2-346] tagged: lane cars, look auto
 - 2026-11-24 22:14 [P2-347] tagged: lane cars, look auto
 - 2026-11-24 22:16 [P2-323] done: Lane cars in partials.mjs and agents.mjs (unknown flag exits 2), dashboard label; 25 car tasks P2-323 to P2-347 tagged lane cars; next --lane cars gives car tasks, next --lane main none. Self-check: tsc ok, vitest 194 files 2085 tests green (2 new partials cases, 1 agents case, fixture test).
+- 2026-11-24 22:17 mentor message mmwuxd7rm handled (triage answer): Yes, started. The car lane runs its own builder in plan order; P2-323 (the lane) is merged and P2-324 (the chassis) starts now.
