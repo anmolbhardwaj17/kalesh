@@ -23,13 +23,26 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
 
-## The fort's sandstone (round 2, the critic: "one saturated orange"): the dusty, muted red-brown of the dated photos
-## (pd01_day_p2 2023-11-29 reads #a26c5f to #b47a63 through the haze, hue 12 to 17; pd01_day_p1), its weathered dark
-## foot and its lighter dressed trim. The albedo sits a little redder than the photo: the afternoon sun and the haze
-## warm it about 8 degrees toward orange on screen. The wear is drawn by the library stone (material_library.gd LANDMARK_STONE_OPTS red_fort).
-const RED := Color("#915c51")
-const RED_DARK := Color("#6a4239")
-const RED_LIGHT := Color("#a26e5f")
+## The fort's sandstone (P2-316; round 2's albedo was tuned by a hue read at 45 m through haze and still drew a
+## saturated terracotta at 2 to 30 m, hue 15 to 18 and saturation 0.58 to 0.76 on screen). Tuned instead by a patch check
+## of the dated photos' stone at walking range (2025-02-15 walls at 10 to 30 m, 2022-12-25 and 2026-04-03: hue 5 to 19,
+## median about 12, saturation 0.34 to 0.49, value 0.35 to 0.62) against the game's stone at 2, 10 and 30 m at 15:00:
+## the afternoon sun and the grade warm the albedo about 10 degrees and raise its saturation by two thirds, so the
+## albedo sits cooler and greyer than the photo (a dusty mauve red-brown; first try #805e5a read hue 16.5, sat 0.48). Its dressed trim a shade lighter; RED_DARK is the
+## dark of a recess (the foot's damp is the stone's weathering: material_library.gd LANDMARK_STONE_OPTS red_fort).
+## Round 2 (the verifier: value 0.2 too bright and 8 degrees too orange, hue 5 to 8, value 0.35 to 0.42 in the photo):
+## matched by hue, saturation and value at 2, 10 and 30 m (rf_barbican_2m, _10m, _30m at 15:00), a dark mauve albedo
+## that the warm sun and grade turn red-brown: 2 m hue 6, sat 0.44, value 0.41; 10 m hue 9, sat 0.43, value 0.43. At
+## 30 m the afternoon haze (fog 0.0026, a buff fog colour) adds about 8 degrees of hue (fog off: 30 m reads as 2 m).
+const RED := Color("#533b41")
+const RED_DARK := Color("#3c2b30")
+const RED_LIGHT := Color("#5d444c")
+## The colour of a face's foot (its first 3 to 4 m): on level 0 the stone itself, whose weathering draws the rising
+## damp; on the far levels (no weathering there) a shade toward RED_DARK, so the foot still reads darker from afar.
+static func foot_col(lod: int) -> Color:
+	return RED if lod == 0 else RED.lerp(RED_DARK, 0.5)
+
+
 ## The barbican's crest over its own ground (m): pd01_day_p2 shows it a little over half the city wall's 21 m from
 ## 110 m out; a crest of 10 m lets the gate's face and the head of its iwan show over it from the forecourt as there.
 const BARBICAN_H := 10.0
@@ -240,9 +253,14 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 	var passage := Parts.pointed_arch(7.0 * s, 8.0 * s, 4.0 * s, 8 if lod <= 1 else 4)
 	var was := m.collide
 	m.collide = false
+	# (P2-316: the face and the towers give the stone their foot and crest, for its weathering by cause)
+	m._foot = (m.xf * Vector3.ZERO).y
+	m._top = (m.xf * Vector3(0, H, 0)).y
 	m.push(Transform3D(Basis.IDENTITY, Vector3(0, -0.6, cz)))
 	m.extrude(Parts.wall_with_opening(W - tr, H + 0.6, passage), D * 0.5 - cz, red)
 	m.pop()
+	m._foot = NAN
+	m._top = NAN
 	m.collide = was
 	var bz := (cz + D * 0.5) * 0.5
 	for xs in [-1.0, 1.0]:
@@ -251,10 +269,12 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 	# the face between the towers (the towers' sides cut it at about this half width)
 	var face_x := tx - tr * 0.85
 	if lod <= 2:
-		# the iwan: a tall recessed pointed arch round the passage with a white marble edge, the passage dark
+		# the iwan: a tall recessed pointed arch round the passage, the passage dark
 		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, cz)))
 		# (its head about 20 m up, a row of arch panels between it and the string course: the face over a 21 m wall)
-		Parts.blind_arch(m, 0.0, 0.0, 12.5 * s, 14.5 * s, 6.0 * s, mini(lod, 1), Parts.MARBLE_SHADE, RED_DARK, 0.25)
+		# (its ring in the dressed red trim, P2-316: in marble it read as a pale ring from 60 to 110 m and lit up as a
+		# bright ring at night; the dated photos show the face's arch in the red stone)
+		Parts.blind_arch(m, 0.0, 0.0, 12.5 * s, 14.5 * s, 6.0 * s, mini(lod, 1), RED_LIGHT, RED_DARK, 0.25)
 		m.pop()
 		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, cz - 0.06)))
 		m.extrude(passage, 0.02, Color("#2a1f1a"), true)
@@ -278,8 +298,12 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 	var th := wall + TOWER_OVER * s
 	for xs in [-1.0, 1.0]:
 		var tc := Vector3(xs * tx, 0, fz + tr * 0.9)
-		m.ngon(tc + Vector3(0, -0.6, 0), tr, 8, 0.0, 3.6, RED_DARK, PI / 8.0)
+		m._foot = (m.xf * Vector3.ZERO).y
+		m._top = (m.xf * Vector3(0, th, 0)).y
+		m.ngon(tc + Vector3(0, -0.6, 0), tr, 8, 0.0, 3.6, foot_col(lod), PI / 8.0)
 		m.ngon(tc + Vector3(0, -0.6, 0), tr * 0.97, 8, 3.6, th + 0.6, red, PI / 8.0)
+		m._foot = NAN
+		m._top = NAN
 		if m.collide:
 			m.solid(tc + Vector3(0, th * 0.5, 0), Vector3(tr * 1.6, th, tr * 1.6))
 		if lod <= 1:

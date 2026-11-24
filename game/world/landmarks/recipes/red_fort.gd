@@ -59,34 +59,8 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	for k in gates.size():
 		m.use("gate%d" % k)
 		Gate.gate(m, gates[k], lod)
-	# the fort's own buildings round its gates and outside its wall go into the lightest part so far (each part stays
-	# under the hero rule's 25,000 triangles), a group of buildings that touch one another into one part: the mesh
-	# finish runs part by part, and two touching buildings in two parts flickered where their walls and roofs meet
-	# (P2-301, the Lahori Gate view)
-	var names: Array = m.part_names()
-	var blocks: Array = kit.get("blocks", [])
-	for group: Array in _touching(blocks):
-		var best := ""
-		for n: String in names:
-			# (never a gate's part: its box places the gate's floodlights, red_fort_ground.gd `floods`)
-			if not n.begins_with("gate") and (best == "" or m.count(n) < m.count(best)):
-				best = n
-		# a group round a gate (its barbican, guard rooms) goes in with the gate, whose foot it meets
-		var gk := _gate_of(blocks, group, gates)
-		if gk >= 0:
-			best = "gate%d" % gk
-		m.use(best if best != "" else "blocks")
-		for k: int in group:
-			var b: Dictionary = blocks[k]
-			var bk := Gate.barbican_of(b, gates)
-			if bk >= 0:
-				Barbican.barbican(m, b, gates[bk], lod)
-			elif Gate.outside(b, runs, gates):
-				# a ticket or security room out on the forecourt or the Lal Qila ground (P2-311: not a rampart block)
-				Ground.lodge(m, b, lod)
-			else:
-				_block(m, b, lod)
-	# the dry moat's retaining wall, each stretch in the part of the wall beside it (P2-311 round 2)
+	# the dry moat's retaining wall, each stretch in the part of the wall beside it (P2-311 round 2); drawn before the
+	# buildings, so the lightest part they go into counts it (P2-316: lodge windows took a part over 25,000 triangles)
 	var mids: Array = walked.mids
 	var part_at := func(p: Vector2) -> String:
 		var near := INF
@@ -98,15 +72,68 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 				name = e[1]
 		return name
 	Ground.moat_walls(m, kit, runs, lod, part_at)
-	_lights(m, kit, gates, lod, part_at)
-	return {"heightM": city_h, "heightPart": "the crest of the city side wall (merlons excluded)"}
+	# the fort's own buildings round its gates and outside its wall go into the lightest part so far (each part stays
+	# under the hero rule's 25,000 triangles), a group of buildings that touch one another into one part: the mesh
+	# finish runs part by part, and two touching buildings in two parts flickered where their walls and roofs meet
+	# (P2-301, the Lahori Gate view)
+	var names: Array = m.part_names()
+	var blocks: Array = kit.get("blocks", [])
+	# (the biggest groups first, by the length of their outlines: the parts fill evenly, P2-316)
+	var groups := _touching(blocks)
+	var size := {}
+	for gi in groups.size():
+		var len := 0.0
+		for k: int in groups[gi]:
+			var ring: Array = blocks[k].ring
+			for i in ring.size():
+				len += Vector2(float(ring[i][0]), float(ring[i][1])).distance_to(Vector2(float(ring[(i + 1) % ring.size()][0]), float(ring[(i + 1) % ring.size()][1])))
+		size[gi] = len
+	var order := range(groups.size())
+	order.sort_custom(func(a: int, b: int) -> bool: return size[a] > size[b] or (size[a] == size[b] and a < b))
+	for gi: int in order:
+		var group: Array = groups[gi]
+		var best := ""
+		for n: String in names:
+			# (never a gate's part: its box places the gate's floodlights, red_fort_ground.gd `gate_lamps`)
+			if not n.begins_with("gate") and (best == "" or m.count(n) < m.count(best)):
+				best = n
+		# a group round a gate (its barbican, guard rooms) goes in with the gate, whose foot it meets
+		var gk := _gate_of(blocks, group, gates)
+		if gk >= 0:
+			best = "gate%d" % gk
+		m.use(best if best != "" else "blocks")
+		# touching rooms out on the ground stand as one range: one plinth and one chhajja band round them all, at the
+		# level of the highest (P2-316 round 2: each room's own, 13 cm apart, ended in a stub and a wedge at the joint)
+		var rooms: Array = []
+		for k: int in group:
+			var b: Dictionary = blocks[k]
+			if Gate.barbican_of(b, gates) < 0 and Gate.outside(b, runs, gates):
+				rooms.append(b)
+		var room_foot := Ground.lodge_range(m, rooms, lod)
+		for k: int in group:
+			var b: Dictionary = blocks[k]
+			var bk := Gate.barbican_of(b, gates)
+			if bk >= 0:
+				Barbican.barbican(m, b, gates[bk], lod)
+			elif Gate.outside(b, runs, gates):
+				# a ticket or security room out on the forecourt or the Lal Qila ground (P2-311: not a rampart block)
+				Ground.lodge(m, b, lod, room_foot)
+			else:
+				_block(m, b, lod)
+	var lamps := _lights(m, kit, gates, lod, part_at)
+	return {"heightM": city_h, "heightPart": "the crest of the city side wall (merlons excluded)", "lamps": lamps}
 
 
-## The floodlights of the gates (P2-311 round 2, the verifier: "the wall is a flat red glow with no light source"): the
-## look lights a part named gate<k> from two lamps on its west side (stylised_b.gd `_floodlight`, game/world/systems/
-## landmarks.gd LIT). Where both lamps stand on the forecourt the recipe draws them there (red_fort_ground.gd `floods`);
-## where one would stand in the moat the part is renamed fortgate<k>, so it is not floodlit (a light with no lamp).
-static func _lights(m: KitMesh, kit: Dictionary, gates: Array, lod: int, part_at: Callable) -> void:
+## The floodlights of the gates (P2-311 round 2, the verifier: "the wall is a flat red glow with no light source"):
+## the look lights a part named gate<k> (game/world/systems/landmarks.gd LIT) from the lamps its recipe draws
+## (P2-316: the recipe's `lamps`, stylised_b.gd `_floodlight`). A row of ground floods on the forecourt lights the
+## barbican's face, and floods in the courtyard behind it light the gate's face over its crest (night photo
+## pd01_night_p1: the barbican lit from its foot, the gate's face and towers lit too; round 2's two lamps on the
+## forecourt reached the gate's face 50 m on through the barbican, a glow with no lamp). Where a forecourt lamp would
+## stand in the moat the part is renamed fortgate<k>, so it is not floodlit (a light with no lamp). Returns
+## {part: [lamp]} for the build's `lamps`.
+static func _lights(m: KitMesh, kit: Dictionary, gates: Array, lod: int, part_at: Callable) -> Dictionary:
+	var out := {}
 	for k in gates.size():
 		var name := "gate%d" % k
 		if not m.parts.has(name):
@@ -117,21 +144,33 @@ static func _lights(m: KitMesh, kit: Dictionary, gates: Array, lod: int, part_at
 			for v: Vector3 in (m.parts[name][key] as KitMesh.Surf).v:
 				lo = lo.min(v)
 				hi = hi.max(v)
-		var c := (lo + hi) * 0.5
+		var ground := float(gates[k].y)
+		var lamps := Ground.gate_lamps(lo, hi, ground, gates[k], _barbican_ring(kit, gates, k))
 		var ok := true
-		for side: float in [-1.0, 1.0]:
-			var p := Vector2(lo.x - Ground.FLOOD_OUT, c.z + side * (hi.z - lo.z) * Ground.FLOOD_SPREAD)
-			if Ground.in_moat(kit, p):
+		for l: Dictionary in lamps:
+			if Ground.in_moat(kit, Vector2(l.p.x, l.p.z)):
 				ok = false
 		if ok:
 			var keep := m.part
-			m.use(str(part_at.call(Vector2(lo.x, c.z))))
 			if lod == 0:
-				Ground.floods(m, lo, hi, float(gates[k].y), lod)
+				# the forecourt's lamps go with the wall beside them, the courtyard's with the gate
+				for l: Dictionary in lamps:
+					m.use(name if l.court else str(part_at.call(Vector2(lo.x, (lo.z + hi.z) * 0.5))))
+					Ground.lamp(m, l)
 			m.use(keep)
+			out[name] = lamps
 		else:
 			m.parts["fortgate%d" % k] = m.parts[name]
 			m.parts.erase(name)
+	return out
+
+
+## The footprint (x, z) of gate k's barbican, empty when it has none.
+static func _barbican_ring(kit: Dictionary, gates: Array, k: int) -> PackedVector2Array:
+	for b: Dictionary in kit.get("blocks", []):
+		if Gate.barbican_of(b, gates) == k:
+			return Gate._poly(b.ring)
+	return PackedVector2Array()
 
 
 ## The blocks in groups that touch (footprints within TOUCH_M of each other), each group in the blocks' order.
@@ -266,9 +305,8 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 	var fb := b.y - sink
 	var ta := a.y + ha
 	var tb := b.y + hb
-	var dark := RED_DARK
 	var red := RED
-	# the outer face: the soot-darkened foot, then the face leaning back to the top
+	# the outer face: its foot (drawn in two quads: the batter's lean starts over it), then the face leaning back to the top
 	var foot := 4.0 if lod <= 1 else 0.0
 	var oa0 := a + o * OUT_FOOT
 	var ob0 := b + o * OUT_FOOT
@@ -278,10 +316,15 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 	var ob1: Vector3 = lean.call(b, hb, foot)
 	var oat: Vector3 = lean.call(a, ha, ha)
 	var obt: Vector3 = lean.call(b, hb, hb)
-	var lower := dark if foot > 0.0 else red
-	_wall_quad(m, Vector3(oa0.x, fa, oa0.z), Vector3(ob0.x, fb, ob0.z), Vector3(ob1.x, b.y + foot, ob1.z), Vector3(oa1.x, a.y + foot, oa1.z), o, lower)
+	# (P2-316: the face in one stone from foot to crest, its foot and crest given to the stone, which draws the rising
+	# damp with a ragged, feathered top and the runs from the merlons: a dark foot band of its own read hard-edged)
+	m._foot = minf(a.y, b.y)
+	m._top = minf(ta, tb)
+	_wall_quad(m, Vector3(oa0.x, fa, oa0.z), Vector3(ob0.x, fb, ob0.z), Vector3(ob1.x, b.y + foot, ob1.z), Vector3(oa1.x, a.y + foot, oa1.z), o, Gate.foot_col(lod))
 	if foot > 0.0:
 		_wall_quad(m, Vector3(oa1.x, a.y + foot, oa1.z), Vector3(ob1.x, b.y + foot, ob1.z), Vector3(obt.x, tb, obt.z), Vector3(oat.x, ta, oat.z), o, red)
+	m._foot = NAN
+	m._top = NAN
 	# inner face, top walk, the ends where the run stops at a road
 	var ia := a - o * IN_FACE
 	var ib := b - o * IN_FACE
@@ -410,7 +453,7 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 		# own worn sandstone ("lodge": material_library.gd LANDMARK_LODGE) and a browner, weathered red
 		m.use(m.part, "lodge")
 		# the plinth a hand proud of the walls with a lighter top; the walls start on it
-		var plinth := Geometry2D.offset_polygon(poly, 0.25)
+		var plinth := Geometry2D.offset_polygon(poly, 0.25, Geometry2D.JOIN_MITER)
 		if plinth.size() == 1:
 			m.prism(plinth[0], y0, foot, LODGE_DARK, LODGE_LIGHT.darkened(0.05))
 		else:
@@ -419,9 +462,15 @@ static func _block(m: KitMesh, b: Dictionary, lod: int) -> void:
 	elif lod <= 1:
 		# (the face's contact grime from the ground, not from the dark foot's top: red_fort_barbican.gd)
 		m._foot = (m.xf * Vector3(0, float(b.base), 0)).y
-		m.prism(poly, y0, foot, RED_DARK, Color(0, 0, 0, 0), false)
-		m.prism(poly, foot, top, RED, RED_LIGHT.darkened(0.12))
+		m._top = (m.xf * Vector3(0, top, 0)).y
+		if lod == 0:
+			# (one prism: the lower one's cap met the face in its plane at the seam and drew a dotted joint at 2 m)
+			m.prism(poly, y0, top, RED, RED_LIGHT.darkened(0.12))
+		else:
+			m.prism(poly, y0, foot, Gate.foot_col(lod), Color(0, 0, 0, 0), false)
+			m.prism(poly, foot, top, RED, RED_LIGHT.darkened(0.12))
 		m._foot = NAN
+		m._top = NAN
 	else:
 		m.prism(poly, y0, top, RED, RED_LIGHT.darkened(0.12))
 	if lod >= 3:

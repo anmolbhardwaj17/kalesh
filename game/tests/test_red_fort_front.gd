@@ -245,19 +245,51 @@ func test_the_floodlit_gate_has_its_lamps() -> void:
 	t.ok(l0.parts.has(name), "the Lahori Gate's part is %s, the one the look floodlights (landmarks.gd LIT)" % name)
 	if not l0.parts.has(name):
 		return
-	# the look puts its two lamps 6 m off the part's box on the west, 0.3 of its depth either side of its middle, 0.4 m up
-	var lo := Vector3(INF, INF, INF)
-	var hi := -lo
-	for k: String in l0.parts[name]:
-		for v: Vector3 in (l0.parts[name][k][Mesh.ARRAY_VERTEX] as PackedVector3Array):
-			lo = lo.min(v)
-			hi = hi.max(v)
-	var c := (lo + hi) * 0.5
-	for side: float in [-1.0, 1.0]:
-		var p := Vector3(lo.x - 6.0, 0.4, c.z + side * (hi.z - lo.z) * 0.3)
+	# P2-316: the look lights the part from the lamps its recipe returns (kit_build `lamps`, stylised_b.gd
+	# `_floodlight`): each stands where a lens is drawn; the forecourt's floods reach short of the gate's face (they lit
+	# it through the barbican, a glow with no lamp), and floods in the courtyard light the face over the barbican's crest
+	var lamps: Array = (r.get("lamps", {}) as Dictionary).get(name, [])
+	t.ok(lamps.size() >= 3, "the Lahori Gate's part has its lamps (%d)" % lamps.size())
+	var court := 0
+	for l: Dictionary in lamps:
+		var p: Vector3 = l.p
 		var near := INF
 		for part: String in l0.parts:
 			if (l0.parts[part] as Dictionary).has("glow"):
 				for v: Vector3 in (l0.parts[part]["glow"][Mesh.ARRAY_VERTEX] as PackedVector3Array):
-					near = minf(near, Vector2(v.x, v.z).distance_to(Vector2(p.x, p.z)))
+					near = minf(near, v.distance_to(p))
 		t.ok(near < 1.5, "a lamp's lens stands %.2f m from where the look lights the gate from (%.0f, %.0f)" % [near, p.x, p.z])
+		var front: Vector2 = gates[lit].front
+		if l.court:
+			court += 1
+			t.ok((l.at as Vector3).y > float(gates[lit].y) + Gate.BARBICAN_H + 2.0, "a courtyard lamp aims at the gate's face over the barbican's crest (%.1f m)" % (l.at as Vector3).y)
+		else:
+			t.ok(Vector2(p.x, p.z).distance_to(front) - float(l.range) > 5.0, "a forecourt lamp's reach (%.0f m) ends short of the gate's face (%.0f m off)" % [float(l.range), Vector2(p.x, p.z).distance_to(front)])
+	t.ok(court >= 2, "the gate's face is lit from the courtyard in front of it (%d lamps)" % court)
+
+
+## P2-316: the fort's faces give the stone their foot and their crest (kit_mesh.gd `_top`: UV.x is 1 plus the piece's
+## height over its foot), so lib_surface `weather` draws the damp at the foot and the runs from the merlons; the dark
+## foot band of its own is gone on level 0 (no RED_DARK face from the ground up on the wall's outer faces).
+func test_the_wall_faces_carry_their_foot_and_crest() -> void:
+	var lm := _baked()
+	if lm.is_empty():
+		t.ok(false, "the baked Red Fort is there")
+		return
+	var r := KitBuild.build(lm)
+	var l0: Dictionary = r.levels[0]
+	var framed := 0
+	var tall := 0.0
+	for part: String in l0.parts:
+		if not (l0.parts[part] as Dictionary).has("matte"):
+			continue
+		var a: Array = l0.parts[part]["matte"]
+		var uv: Variant = a[Mesh.ARRAY_TEX_UV]
+		if not uv is PackedVector2Array:
+			continue
+		for u: Vector2 in (uv as PackedVector2Array):
+			if u.x > 1.01:
+				framed += 1
+				tall = maxf(tall, u.x - 1.0)
+	t.ok(framed > 1000, "the fort's stone faces carry their crest (%d vertices)" % framed)
+	t.ok(tall > 20.0 and tall < 45.0, "the tallest face runs %.1f m from its foot to its crest (the wall over the moat's bed)" % tall)

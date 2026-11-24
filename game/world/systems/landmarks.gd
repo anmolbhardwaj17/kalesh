@@ -241,23 +241,36 @@ func _attach(id: String) -> void:
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]
+				# the lamps its recipe drew for it: the look lights it from them (stylised_b.gd `_floodlight`, P2-316)
+				var lamps: Dictionary = r.get("lamps", {})
+				if lamps.has(part):
+					mi.set_meta("lamps", lamps[part])
 			else:
 				mi.name = "LM_%s_%s_l%d" % [id, part, lod]
 			mi.mesh = mesh
 			# a part's distance is measured to the middle of its box: a long one (a stretch of the Red Fort's wall, a
 			# wedge of the Connaught Place ring) starts its ranges later by half its width, so its near end keeps detail
+			# (every part of a level then switches with the landmark's longest one, P2-316: below)
 			var box := mesh.get_aabb()
-			_set_range(mi, ranges, lod, Vector2(box.size.x, box.size.z).length() * 0.5 if box.size.length() > 120.0 else 0.0)
+			mi.set_meta("reach", Vector2(box.size.x, box.size.z).length() * 0.5 if box.size.length() > 120.0 else 0.0)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod <= 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			# the far levels of a floodlit part stay lit at night (landmark_haze.gdshader floodlit, P2-106)
 			if lod > 0 and part in LIT:
 				mi.set_instance_shader_parameter("floodlit", 1.0)
 			mi.set_meta("wear", WEAR.get(str(r.recipe), 0.1))
 			mi.set_meta("landmark", id)
-			mi.set_meta("begin", mi.visibility_range_begin)
 			mi.visible = shown
 			root.add_child(mi)
 			row.append(mi)
+		# every part of a level switches with the landmark's longest one (P2-316): a small part (a gate) between long ones
+		# (the wall's stretches, which start their ranges later by half their width) went to its far level 500 m before
+		# them and drew in the haze material, unhazed against the wall beside it (the Red Fort's Delhi Gate from 600 m)
+		var reach := 0.0
+		for mi: MeshInstance3D in row:
+			reach = maxf(reach, float(mi.get_meta("reach")))
+		for mi: MeshInstance3D in row:
+			_set_range(mi, ranges, lod, reach)
+			mi.set_meta("begin", mi.visibility_range_begin)
 		e.nodes.append(row)
 	e.body = _colliders(root, r.get("colliders", []))
 	e.built = true

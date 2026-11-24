@@ -32,10 +32,17 @@ static func barbican(m: KitMesh, b: Dictionary, g: Dictionary, lod: int) -> void
 	if lod <= 1:
 		# (both pieces stand on the ground for the stone's contact grime: the face above the dark foot started its own
 		# seam 3 m up, a pale band of grime and dust across the face, round 1's "ghost band")
+		# (P2-316: and its crest, for the stone's weathering by cause; the foot no darker band of its own)
 		m._foot = (m.xf * Vector3(0, float(b.base), 0)).y
-		m.prism(poly, y0, foot, RED_DARK, Color(0, 0, 0, 0), false)
-		m.prism(poly, foot, top, RED, RED_LIGHT.darkened(0.12))
+		m._top = (m.xf * Vector3(0, top, 0)).y
+		if lod == 0:
+			# (one prism: the lower one's cap met the face in its plane at the seam and drew a dotted joint at 2 m)
+			m.prism(poly, y0, top, RED, RED_LIGHT.darkened(0.12))
+		else:
+			m.prism(poly, y0, foot, Gate.foot_col(lod), Color(0, 0, 0, 0), false)
+			m.prism(poly, foot, top, RED, RED_LIGHT.darkened(0.12))
 		m._foot = NAN
+		m._top = NAN
 	else:
 		m.prism(poly, y0, top, RED, RED_LIGHT.darkened(0.12))
 	if lod >= 3:
