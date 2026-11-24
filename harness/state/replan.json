@@ -769,6 +769,18 @@
         "by": "orchestrator",
         "note": "Own car platform decision (decisions.md 2026-11-24); Fable planner run (budget 58 to 59) spawned for the plan; car tasks run as their own builder lane"
       }
+    },
+    {
+      "id": "RP-64",
+      "msg": "mmwuwisi5",
+      "text": "But do we have any alternative? For example, if the car body doesn't look high quality,",
+      "at": "2026-11-24T16:21:12.856Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-24T16:21:12.856Z",
+        "by": "orchestrator",
+        "note": "Planner told: body sources (code or imported parts), intake path, quality gate with fallback task"
+      }
     }
   ]
 }
