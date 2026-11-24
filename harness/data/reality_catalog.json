@@ -1,6 +1,6 @@
 {
   "_doc": "Reality match catalog (P2-069, tools/reality/catalog.mjs; do not edit by hand, run node harness/bin/reality.mjs catalog). Every visible object kind the game draws, found from the code and the baked data: id, name, kind, status (present, or missing: the owner asked for it and the game does not draw it yet), defs (file, line, symbol), usage (instances in the pilot, by area, tiles; estimated for kit pieces from the module placements and the kit shares; runtime for things placed while playing), visibility (a rough rank), sweep (in the shot sweep list), refs (dated reference photos, harness/data/reality_refs.json). Scores: harness/data/reality_scores.json. outside_areas: in the pilot but outside the 11 area outlines.",
-  "generated": "2026-11-23",
+  "generated": "2026-11-24",
   "bakeHash": "1f848d59826d3c",
   "tiles": 389,
   "count": 254,
@@ -29,7 +29,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 339,
+          "line": 348,
           "symbol": "prop \"gate\""
         }
       ],
@@ -98,7 +98,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 341,
+          "line": 350,
           "symbol": "prop \"gate_light\""
         }
       ],
@@ -122,7 +122,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 343,
+          "line": 352,
           "symbol": "prop \"guard_hut\""
         }
       ],
@@ -162,7 +162,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 345,
+          "line": 354,
           "symbol": "prop \"booth\""
         }
       ],
@@ -215,7 +215,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 347,
+          "line": 356,
           "symbol": "prop \"stand_sign\""
         }
       ],
@@ -276,7 +276,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 351,
+          "line": 360,
           "symbol": "prop \"barricade\""
         },
         {
@@ -553,7 +553,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 355,
+          "line": 364,
           "symbol": "prop \"work_sign\""
         }
       ],
@@ -582,7 +582,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 359,
+          "line": 368,
           "symbol": "prop \"earth_heap\""
         }
       ],
@@ -611,7 +611,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 362,
+          "line": 371,
           "symbol": "prop \"pipes\""
         }
       ],
@@ -640,7 +640,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 367,
+          "line": 376,
           "symbol": "prop \"trench\""
         }
       ],
@@ -669,7 +669,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 371,
+          "line": 380,
           "symbol": "prop \"sand_heap\""
         }
       ],
@@ -693,7 +693,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 373,
+          "line": 382,
           "symbol": "prop \"bricks\""
         }
       ],
@@ -717,7 +717,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 376,
+          "line": 385,
           "symbol": "prop \"rebar\""
         }
       ],
@@ -741,7 +741,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 380,
+          "line": 389,
           "symbol": "prop \"mixer\""
         }
       ],
@@ -765,7 +765,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 385,
+          "line": 394,
           "symbol": "prop \"site_hut\""
         }
       ],
@@ -789,7 +789,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 389,
+          "line": 398,
           "symbol": "prop \"cement_bags\""
         }
       ],
@@ -813,7 +813,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 392,
+          "line": 401,
           "symbol": "prop \"pit\""
         }
       ],
@@ -837,7 +837,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 396,
+          "line": 405,
           "symbol": "prop \"site_gate\""
         }
       ],
@@ -860,7 +860,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 400,
+          "line": 409,
           "symbol": "prop \"island\""
         }
       ],
@@ -891,7 +891,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 412,
+          "line": 421,
           "symbol": "prop \"bins\""
         }
       ],
@@ -948,7 +948,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 419,
+          "line": 428,
           "symbol": "prop \"generator\""
         }
       ],
@@ -996,7 +996,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 425,
+          "line": 434,
           "symbol": "prop \"fuel_canopy\""
         }
       ],
@@ -1025,7 +1025,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 427,
+          "line": 436,
           "symbol": "prop \"fuel_kiosk\""
         }
       ],
@@ -1077,7 +1077,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 105,
+          "line": 114,
           "symbol": "wall \"compound\""
         }
       ],
@@ -1143,7 +1143,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 105,
+          "line": 114,
           "symbol": "wall \"sandstone\""
         }
       ],
@@ -1172,7 +1172,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 107,
+          "line": 116,
           "symbol": "wall \"railing\""
         },
         {
@@ -1259,7 +1259,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 109,
+          "line": 118,
           "symbol": "wall \"fort_fence\""
         }
       ],
@@ -1288,7 +1288,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 109,
+          "line": 118,
           "symbol": "wall \"temple_railing\""
         }
       ],
@@ -1317,7 +1317,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 111,
+          "line": 120,
           "symbol": "wall \"hedge\""
         }
       ],
@@ -1347,7 +1347,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 113,
+          "line": 122,
           "symbol": "wall \"chain\""
         }
       ],
@@ -1405,7 +1405,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 115,
+          "line": 124,
           "symbol": "wall \"canal_edge\""
         }
       ],
@@ -1434,7 +1434,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 117,
+          "line": 126,
           "symbol": "wall \"site_mesh\""
         }
       ],
@@ -1458,7 +1458,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 117,
+          "line": 126,
           "symbol": "wall \"site_sheet\""
         }
       ],
@@ -1482,7 +1482,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 119,
+          "line": 128,
           "symbol": "wall \"strip\""
         }
       ],
@@ -1512,7 +1512,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 121,
+          "line": 130,
           "symbol": "wall \"strip_narrow\""
         }
       ],
@@ -1541,24 +1541,55 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 123,
+          "line": 132,
           "symbol": "wall \"strip_chowk\""
         }
       ],
       "usage": {
-        "count": 88,
+        "count": 101,
         "areas": {
-          "chandni_chowk_main": 88
+          "chandni_chowk_main": 101
         },
         "tiles": 6,
         "at": [
-          62.2,
-          -4366.5
+          206.6,
+          -4392.1
         ]
       },
-      "visibility": 528,
+      "visibility": 606,
       "sweep": false,
-      "refs": []
+      "refs": [
+        {
+          "file": "harness/design/reference/owner/2026-11-22_early_look/10_photo_chowk_bollards_raised_footpath_tactile.png",
+          "date": "2025-10",
+          "basis": "owner",
+          "author": "Google Street View, sent by the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 10, the Chowk by Lal Qila: the raised walk, its grey sett band and the bollards (Street View Oct 2025; local only)",
+          "crop": [
+            0,
+            0.5,
+            0.35,
+            0.78
+          ],
+          "task": "P2-310"
+        },
+        {
+          "file": "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg",
+          "date": "2026-11-18",
+          "basis": "owner",
+          "author": "the owner",
+          "lic": "owner reference, local only (never committed or put in the game)",
+          "title": "owner photo 06, Chandni Chowk: the shop-front walk along the left row with its bollard line (local only)",
+          "crop": [
+            0,
+            0.3,
+            0.4,
+            1
+          ],
+          "task": "P2-310"
+        }
+      ]
     },
     {
       "status": "present",
@@ -1569,7 +1600,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 125,
+          "line": 134,
           "symbol": "wall \"band_kerb\""
         }
       ],
@@ -1901,7 +1932,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 516,
+          "line": 525,
           "symbol": "vehicle \"erick\" (stand-in parts)"
         }
       ],
@@ -2031,7 +2062,7 @@
         }
       ],
       "usage": {
-        "count": 2963,
+        "count": 2962,
         "areas": {
           "chandni_chowk_galis": 1498,
           "red_fort_surroundings": 435,
@@ -2039,7 +2070,7 @@
           "cp_inner_circle": 164,
           "ito": 164,
           "cp_outer_circle": 154,
-          "chandni_chowk_main": 117,
+          "chandni_chowk_main": 116,
           "janpath": 92,
           "gb_road_ajmeri_gate": 85,
           "outside_areas": 42,
@@ -2052,7 +2083,7 @@
           -2988.3
         ]
       },
-      "visibility": 17778,
+      "visibility": 17772,
       "sweep": false,
       "refs": []
     },
@@ -2065,7 +2096,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 516,
+          "line": 525,
           "symbol": "vehicle \"scrap\" (stand-in parts)"
         }
       ],
@@ -2095,7 +2126,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 516,
+          "line": 525,
           "symbol": "vehicle \"cycle_rick\" (stand-in parts)"
         }
       ],
@@ -2123,7 +2154,7 @@
       "defs": [
         {
           "file": "game/world/plots/plot_kit.gd",
-          "line": 516,
+          "line": 525,
           "symbol": "vehicle \"police_van\" (stand-in parts)"
         }
       ],
@@ -7220,15 +7251,15 @@
         }
       ],
       "usage": {
-        "count": 11869,
+        "count": 11876,
         "areas": {
-          "outside_areas": 10543,
+          "outside_areas": 10553,
           "ito": 466,
           "india_gate_kartavya_path": 214,
-          "chandni_chowk_galis": 137,
+          "chandni_chowk_galis": 136,
           "janpath": 131,
           "jantar_mantar": 103,
-          "red_fort_surroundings": 74,
+          "red_fort_surroundings": 72,
           "cp_outer_circle": 66,
           "gb_road_ajmeri_gate": 64,
           "paharganj_station": 40,
@@ -7241,7 +7272,7 @@
           -3888.5
         ]
       },
-      "visibility": 7121,
+      "visibility": 7126,
       "sweep": true,
       "refs": [
         {
@@ -7292,9 +7323,9 @@
         }
       ],
       "usage": {
-        "count": 4328,
+        "count": 4334,
         "areas": {
-          "outside_areas": 3466,
+          "outside_areas": 3472,
           "india_gate_kartavya_path": 470,
           "janpath": 361,
           "cp_outer_circle": 27,
@@ -7302,13 +7333,13 @@
           "jantar_mantar": 1,
           "ito": 1
         },
-        "tiles": 255,
+        "tiles": 254,
         "at": [
           -376.7,
           -1157.7
         ]
       },
-      "visibility": 2597,
+      "visibility": 2600,
       "sweep": false,
       "refs": []
     },
@@ -7331,14 +7362,14 @@
         }
       ],
       "usage": {
-        "count": 5781,
+        "count": 5780,
         "areas": {
-          "outside_areas": 5194,
+          "outside_areas": 5197,
           "ito": 272,
           "chandni_chowk_galis": 94,
           "janpath": 82,
           "paharganj_station": 65,
-          "chandni_chowk_main": 35,
+          "chandni_chowk_main": 31,
           "gb_road_ajmeri_gate": 17,
           "cp_outer_circle": 11,
           "cp_inner_circle": 9,
@@ -7351,7 +7382,7 @@
           -1128.5
         ]
       },
-      "visibility": 3469,
+      "visibility": 3468,
       "sweep": false,
       "refs": []
     },
@@ -7589,17 +7620,17 @@
         }
       ],
       "usage": {
-        "count": 8318,
+        "count": 8372,
         "areas": {
-          "outside_areas": 7632,
+          "outside_areas": 7690,
           "ito": 203,
           "chandni_chowk_galis": 121,
           "janpath": 95,
           "jantar_mantar": 84,
-          "red_fort_surroundings": 62,
+          "red_fort_surroundings": 61,
           "paharganj_station": 51,
           "cp_outer_circle": 28,
-          "chandni_chowk_main": 20,
+          "chandni_chowk_main": 17,
           "gb_road_ajmeri_gate": 17,
           "india_gate_kartavya_path": 5
         },
@@ -7609,7 +7640,7 @@
           -1072.5
         ]
       },
-      "visibility": 4991,
+      "visibility": 5023,
       "sweep": false,
       "refs": []
     },
@@ -7632,7 +7663,7 @@
         }
       ],
       "usage": {
-        "count": 13177,
+        "count": 13175,
         "areas": {
           "outside_areas": 12115,
           "ito": 280,
@@ -7640,8 +7671,8 @@
           "janpath": 200,
           "paharganj_station": 96,
           "jantar_mantar": 75,
-          "chandni_chowk_main": 44,
           "cp_outer_circle": 43,
+          "chandni_chowk_main": 42,
           "gb_road_ajmeri_gate": 37,
           "red_fort_surroundings": 31,
           "india_gate_kartavya_path": 27,
@@ -7653,7 +7684,7 @@
           -3903.5
         ]
       },
-      "visibility": 7906,
+      "visibility": 7905,
       "sweep": true,
       "refs": [
         {
@@ -7695,18 +7726,18 @@
         }
       ],
       "usage": {
-        "count": 8305,
+        "count": 8360,
         "areas": {
-          "outside_areas": 7646,
+          "outside_areas": 7695,
           "chandni_chowk_galis": 217,
           "ito": 156,
           "janpath": 85,
           "paharganj_station": 75,
+          "chandni_chowk_main": 32,
           "cp_outer_circle": 29,
-          "chandni_chowk_main": 29,
           "jantar_mantar": 27,
           "gb_road_ajmeri_gate": 27,
-          "red_fort_surroundings": 11,
+          "red_fort_surroundings": 14,
           "cp_inner_circle": 3
         },
         "tiles": 347,
@@ -7715,7 +7746,7 @@
           -3911.5
         ]
       },
-      "visibility": 4983,
+      "visibility": 5016,
       "sweep": false,
       "refs": []
     },
@@ -7738,18 +7769,18 @@
         }
       ],
       "usage": {
-        "count": 2717,
+        "count": 2854,
         "areas": {
-          "outside_areas": 2534,
+          "outside_areas": 2657,
           "ito": 46,
           "chandni_chowk_galis": 42,
           "janpath": 28,
           "paharganj_station": 20,
-          "red_fort_surroundings": 15,
+          "red_fort_surroundings": 20,
+          "chandni_chowk_main": 15,
           "cp_outer_circle": 9,
           "jantar_mantar": 8,
           "gb_road_ajmeri_gate": 8,
-          "chandni_chowk_main": 6,
           "cp_inner_circle": 1
         },
         "tiles": 325,
@@ -7758,7 +7789,7 @@
           -1129.5
         ]
       },
-      "visibility": 1630,
+      "visibility": 1712,
       "sweep": false,
       "refs": []
     },

@@ -4870,44 +4870,31 @@
       "id": "wall_strip_chowk",
       "task": "P2-310",
       "date": "2026-11-24",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-310 12d43cf",
-      "commit": "12d43cf",
-      "source": {
-        "report": "harness/data/critic/P2-310/2026-11-24.json",
-        "role": "verifier",
-        "task": "P2-310",
-        "commit": "12d43cf"
-      },
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "0305a088",
       "sheet": "harness/reports/reality/wall_strip_chowk.jpg",
-      "refs": [],
+      "refs": [
+        "harness/design/reference/owner/2026-11-22_early_look/10_photo_chowk_bollards_raised_footpath_tactile.png",
+        "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg"
+      ],
       "scores": {
         "shape": 7.5,
         "size": 8,
-        "material": 7,
-        "wear": 6,
-        "detail": 7,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
         "mounting": 7.5,
         "light": 7.5,
         "game": 7.5
       },
-      "why": {
-        "shape": "15 cm sandstone step with the tactile strip along the shop fronts reads as the raised walk (p10_walk_close, p08_chowk_n",
-        "size": "step height and strip width in scale",
-        "material": "sandstone step and slabs have relief, the tactile strip reads as a dark flat band, not a raised-bar tile",
-        "wear": "step and strip are clean, no grime, dust, chewing-gum, litter or edge chips, unlike owner photo 10",
-        "detail": "bars on the tactile strip are only visible very close, no cracks, no worn corners",
-        "mounting": "sits on the slabs, the bollards stand on the paving along the step",
-        "light": "takes sun and shade, no glow needed",
-        "game": "right place and logic, bare of the shop spill the photo shows; no reference photo is registered for the kind (refs is empty in reality_scores"
-      },
-      "average": 7.25,
-      "meets": false,
+      "average": 7.5,
+      "meets": true,
       "pass": false,
-      "notes": "Average 7.25, under 7.5, fails. Next: wear on the step edge and strip, a reference photo row, some shop spill",
-      "status": "redo",
-      "round": 2,
+      "notes": "round 2: grey sett band per owner photo 10 (was a dark bar grating), step stone in jointed kit_stone with chipped arris and grime film, walk top with lip grime, gum, spill at the fronts, chipped slab corners, a cement patch now and then (p10r2_walk_close, walk_front). Fronts still mostly shuttered, no goods on the walk.",
+      "status": "unverified",
+      "round": 3,
       "history": [
         {
           "date": "2026-11-23",
@@ -4925,8 +4912,53 @@
             "light": 7,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-310 12d43cf",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 7.5
+          }
         }
       ]
+    },
+    {
+      "id": "veg_bush_oleander",
+      "task": "P2-310",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "0305a088",
+      "sheet": "harness/reports/reality/veg_bush_oleander.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7.5,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "average": 7.19,
+      "meets": false,
+      "pass": false,
+      "notes": "round 2: leaves at half size on shrub cards, round 5 cm blooms in clusters with a dark eye (were square pink cells read as shards at 2 to 3 m, pd01c_median_sv06_day, pd01c_median_wall_day)",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

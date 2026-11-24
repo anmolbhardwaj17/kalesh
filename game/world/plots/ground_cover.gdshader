@@ -31,9 +31,13 @@ const int L_PAVER = 4;
 #include "res://render/materials/material_lib.gdshaderinc"
 
 varying vec3 wpos;
+// the vertex colour: the Chowk's raised shop-front walk marks its top with alpha 0.5 and r the metres in from its
+// step / 4 (game/world/plots/plot_walk_kit.gd, P2-310); every other mesh here is opaque white or its flat tint
+varying vec4 v_c;
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_c = COLOR;
 }
 
 float vn(vec2 p) {
@@ -296,6 +300,34 @@ void fragment() {
 		// dust settles in the joints and along the fronts
 		col = mix(col, col * 0.7 + lin(vec3(0.5, 0.44, 0.38)) * 0.12, jm * 0.85);
 		rough = 0.86 - polish * 0.08;
+		// the raised shop-front walk (P2-310 round 2, owner photo 10; the critic read it clean: no grime, gum, spill or
+		// chipped edges): dust and grit driven against the lip of its step, the shops' spill along the fronts (washing
+		// water dried in tide marks, oil and ghee, goods dragged out), black gum trodden flat where people wait, slab
+		// corners chipped with dust in the breaks, a broken slab patched in grey cement now and then
+		if (abs(v_c.a - 0.5) < 0.1) {
+			float ds = v_c.r * 4.0;
+			vec3 grime = lin(vec3(0.36, 0.31, 0.27));
+			float lip = 1.0 - smoothstep(0.04, 0.12 + 0.3 * fb(xz * 0.7 + 3.0), ds - 0.25 + (n1 - 0.5) * 0.08);
+			col = mix(col, col * 0.5 + grime * 0.16, lip * 0.85);
+			float spill = smoothstep(0.42, 0.62, fb(xz * 0.45 + 61.0) + (n1 - 0.5) * 0.15) * (1.0 - smoothstep(0.6, 2.0, build_d + (n1 - 0.5) * 0.5));
+			float tide = (1.0 - smoothstep(0.0, 0.035, abs(fb(xz * 0.45 + 61.0) - 0.52))) * spill;
+			col = mix(col, col * lin(vec3(0.72, 0.68, 0.62)), spill * 0.65);
+			col = mix(col, col * 0.72, tide * 0.5 * near);
+			rough = mix(rough, 0.62, spill * 0.5);
+			vec2 gc = floor(xz / 0.11);
+			vec2 gf = fract(xz / 0.11) - 0.5 - (vec2(h12(gc + 21.0), h12(gc + 22.0)) - 0.5) * 0.4;
+			float gfp = max(gfw.x, gfw.y) / 0.11;
+			float gum = step(0.955, h12(gc + 23.0)) * (1.0 - smoothstep(0.12 + 0.12 * h12(gc + 24.0) - gfp, 0.2 + 0.12 * h12(gc + 24.0) + gfp, length(gf) + (vn(xz * 53.0) - 0.5) * 0.1));
+			gum *= near * (1.0 - smoothstep(0.3, 0.6, gfp));
+			col = mix(col, lin(vec3(0.19, 0.17, 0.16)) * (0.8 + 0.4 * h12(gc + 25.0)), gum * 0.85);
+			vec4 pwb = lib_pieces_f(xz, vec2(0.6, 0.6), 0.05, 0.5, gfw);
+			float chip = pwb.x * (1.0 - pw.x) * smoothstep(0.58, 0.72, vn(xz * 7.0 + 13.0)) * pfw;
+			col = mix(col, col * 0.66 + grime * 0.12, chip * 0.8);
+			float patched = step(0.975, h12(pw.zw + 41.0)) * pfw;
+			vec3 cement = lin(vec3(0.47, 0.455, 0.43)) * (0.8 + 0.35 * fb(xz * 3.0 + 5.0)) * (1.0 - 0.25 * smoothstep(0.55, 0.75, vn(xz * 4.0 + 9.0)));
+			col = mix(col, cement, patched * 0.85);
+			jm = max(jm, chip * 0.6);
+		}
 	} else if (kind == 10) {
 		// the Lahori Gate approach (blueprint golden F4, target day_p2, where the grey stone reads most): grey stone flags
 		// in bays framed by red-pink sandstone courses every 6 m, worn and patched

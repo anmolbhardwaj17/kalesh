@@ -198,10 +198,27 @@ const LANDMARK_WOOD := {"tone": Color("#ffffff"), "tone2": Color("#cfc2b0"), "us
 const PLOT_KEYS := {"matte": "kit_masonry", "metal": "kit_metal", "paint": "kit_paint", "satin": "kit_satin", "glass": "kit_glass"}
 
 
-## The plots' stand-in materials (plot_dress.gd): PLOT_KEYS, and `render`, a copy of the masonry with PLOT_RENDER.
+## The plots' stand-in materials (plot_dress.gd): PLOT_KEYS, `render`, a copy of the masonry with PLOT_RENDER, and the
+## Chowk walk's `walk_stone` and `walk_tactile` (tag_walk, P2-310).
 static func tag_plots(materials: Dictionary) -> void:
 	tag_kit(materials, PLOT_KEYS)
 	materials["render"] = tag((materials["matte"] as Material).duplicate(), "kit_masonry", PLOT_RENDER.duplicate())
+	tag_walk(materials)
+
+
+## The Chowk's raised walk (P2-310 round 2, owner photo 10; the critic: "step and strip clean, no grime or edge chips"):
+## its red sandstone step in 0.9 m stones, chipped and knocked on the arris, grimed in patches (`walk_stone`), and its
+## tactile band of grey granite setts about 10 cm square in dark joints, dusty and grimed (`walk_tactile`, owner photo
+## 10). Both tinted by the vertex colour.
+const WALK_STONE := {"piece": [0.9, 0.3], "joint": 0.005, "wear": 0.95, "age": [4.0, 0.0, 0.0, 0.85]}
+const WALK_TACTILE := {"piece": [0.1, 0.1], "joint": 0.012, "wear": 0.9, "rough": 0.92, "age": [4.0, 0.0, 0.0, 0.9]}
+
+
+static func tag_walk(materials: Dictionary) -> void:
+	if not materials.has("matte"):
+		return
+	materials["walk_stone"] = tag((materials["matte"] as Material).duplicate(), "kit_stone", WALK_STONE.duplicate(true))
+	materials["walk_tactile"] = tag((materials["matte"] as Material).duplicate(), "kit_stone", WALK_TACTILE.duplicate(true))
 
 
 static func tag_kit(materials: Dictionary, keys := KIT_KEYS) -> void:

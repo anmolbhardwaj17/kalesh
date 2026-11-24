@@ -19,9 +19,16 @@ const Layers := preload("res://world/kits/layers.gd")
 const WALK_H := 0.15
 const STEP_D := 0.25
 const TACTILE_IN := 1.2
-const TACTILE_W := 0.3
-## Grey cement tactile tiles (the owner's photo), the bars a shade darker with their own shadow line.
-const TILE := Color("#7b7c76")
+const TACTILE_W := 0.4
+## The tactile line (P2-310 round 2; grey bars on grey read as a drain grating at eye level): as the owner's photo 10
+## shows it, a band of small grey granite setts about 10 cm square (the "walk_tactile" surface draws them, each its own
+## tone in dark joints), their rough heads standing a centimetre proud of the slabs.
+const TILE := Color("#726f69")
+const SETT_UP := 0.01
+## The top's vertex colour: alpha 0.5 marks the walk to the Chowk's ground shader (ground_cover.gdshader), r the metres
+## in from the step / R_SCALE (its lip grime, the spill at the fronts).
+const MARK_A := 0.5
+const R_SCALE := 4.0
 
 ## The live walk bodies (body RID -> true): a probe of the tiles' own ground leaves them out (world_stream.gd ground_at
 ## tiles_only), as it leaves out the landmark kits and the dressing; people and wheels stand on them.
@@ -31,12 +38,11 @@ static var live := {}
 ## The walk from its pairs `pts` (tile metres, the ground under each point): the step stone along the step line (a
 ## darker red sandstone), its paved top into `top` (the "slab_chowk" quads of plot_kit: the Chowk's own surface of
 ## ground_cover.gdshader, surface 3, its slabs whatever the cover under it) back to the back points (under
-## the fronts' walls), the tactile line (a band of tiles a layer proud of the top with four raised bars along it) and
+## the fronts' walls), the tactile line (a band of grey setts a centimetre proud of the top) and
 ## ramps down at both ends (a gali mouth, a corner). Its top stands WALK_H over the ground of each point.
 static func strip_chowk(s: Geo.Sink, top: RefCounted, pts0: PackedVector3Array) -> void:
 	var pts := _settled(pts0)
-	var stone := Kit.SAND_RED.darkened(0.32)
-	var white := Color(1, 1, 1)
+	var stone := Kit.SAND_RED.darkened(0.4)
 	var up := Vector3(0, WALK_H, 0)
 	var n_pairs := pts.size() / 2
 	for k in range(1, n_pairs):
@@ -49,20 +55,19 @@ static func strip_chowk(s: Geo.Sink, top: RefCounted, pts0: PackedVector3Array) 
 			continue
 		var t := d.normalized()
 		var n := Vector3(-t.z, 0, t.x)
-		top.quad_up(a + n * STEP_D + up, b + n * STEP_D + up, bb + up, ab + up, white)
+		# (the corners in order a, b, bb, ab: quad_up keeps each corner's colour with its point)
+		_top_quad(top, [a + n * STEP_D + up, b + n * STEP_D + up, bb + up, ab + up], [STEP_D, STEP_D, _depth(b, bb), _depth(a, ab)])
 		# every other piece a layer wider and taller: neighbours never share a face at the joint (P2-076)
 		var o := Layers.STEP if k % 2 == 0 else 0.0
 		var sc := STEP_D * 0.5
-		Dress._seg_box(s, "matte", stone, a + n * sc, b + n * sc, STEP_D + 2.0 * o, -0.12, WALK_H + Layers.STEP + o, 0.02)
+		Dress._seg_box(s, "walk_stone", stone, a + n * sc, b + n * sc, STEP_D + 2.0 * o, -0.12, WALK_H + Layers.STEP + o, 0.02)
 		# the tactile line where the walk is deep enough to hold it
 		if minf(_depth(a, ab), _depth(b, bb)) < TACTILE_IN + TACTILE_W:
 			continue
 		# on the top where it runs (the top leans with the ground from the step to the back)
 		var ta := _on_top(a, ab, TACTILE_IN, n)
 		var tb := _on_top(b, bb, TACTILE_IN, n)
-		Dress._seg_box(s, "matte", TILE, ta, tb, TACTILE_W + 2.0 * o, WALK_H - 0.02, WALK_H + Layers.STEP + o)
-		for bar: float in [-0.105, -0.035, 0.035, 0.105]:
-			Dress._seg_box(s, "matte", TILE.darkened(0.08), ta + n * bar, tb + n * bar, 0.035, WALK_H, WALK_H + 3.0 * Layers.STEP + o)
+		Dress._seg_box(s, "walk_tactile", TILE, ta, tb, TACTILE_W + 2.0 * o, WALK_H - 0.02, WALK_H + SETT_UP + o)
 	# ramps down at both ends, as deep as the walk there
 	if n_pairs < 2:
 		return
@@ -75,7 +80,16 @@ static func strip_chowk(s: Geo.Sink, top: RefCounted, pts0: PackedVector3Array) 
 		if dd.length() < 0.02:
 			continue
 		var t := dd.normalized()
-		top.quad_up(e0 + up, eb + up, eb + t * 1.2, e0 + t * 1.2, white)
+		_top_quad(top, [e0 + up, eb + up, eb + t * 1.2, e0 + t * 1.2], [0.0, _depth(e0, eb), _depth(e0, eb), 0.0])
+
+
+## One quad of the walk's top (corners counter-clockwise or not: quad_up winds it up), each corner marked with its
+## metres in from the step (MARK_A, R_SCALE).
+static func _top_quad(top: RefCounted, p: Array, d: Array) -> void:
+	var c := []
+	for k in 4:
+		c.append(Color(clampf(float(d[k]) / R_SCALE, 0.0, 1.0), 1.0, 1.0, MARK_A))
+	top.quad_up_c(p[0], p[1], p[2], p[3], c)
 
 
 ## The pairs with each back point's height held within a 3 percent fall of its step's (a back point lies under a

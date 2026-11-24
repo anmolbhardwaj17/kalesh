@@ -59,6 +59,15 @@ class Quads:
 		else:
 			quad(a, b, cc, d, Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(cc.x, cc.z), Vector2(d.x, d.z), col)
 
+	## quad_up with a colour per corner (`cols` in the order a b cc d), kept with its corner whichever way it winds.
+	func quad_up_c(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, cols: Array) -> void:
+		var base := c.size()
+		quad_up(a, b, cc, d, Color(1, 1, 1))
+		var flip := (b - a).cross(d - a).y < 0.0
+		var order := [0, 3, 2, 1] if flip else [0, 1, 2, 3]
+		for k in 4:
+			c[base + k] = cols[order[k]]
+
 	func empty() -> bool:
 		return v.is_empty()
 

@@ -246,7 +246,7 @@ func test_chowk_walk_is_raised_tactile_and_solid() -> void:
 	for k: String in s.batches:
 		for v: Vector3 in s.batches[k].verts:
 			hi = maxf(hi, v.y)
-	t.ok(hi > Walk.WALK_H + 0.008 and hi < Walk.WALK_H + 0.03, "the tactile bars stand a few millimetres over the top (%.3f)" % hi)
+	t.ok(hi > Walk.WALK_H + 0.008 and hi < Walk.WALK_H + 0.03, "the tactile setts stand about a centimetre over the top (%.3f)" % hi)
 	var solids: Array = Walk.walk_solids(pts)
 	t.ok(solids.size() == 2, "one collider box per piece (%d)" % solids.size())
 	var xf: Transform3D = solids[0][0]
