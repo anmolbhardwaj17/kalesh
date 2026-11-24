@@ -2541,3 +2541,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 18:18 [P2-318] added: Crash feel: traffic cars shove by mass instead of stopping the player dead; light street props knock over when hit hard enough (type system)
 - 2026-11-24 18:18 mentor message mmwuowfoz handled (triage answer): Right now traffic cars are fixed boxes and props are fixed walls, so you stop dead. Added P2-318: cars push each other by weight, and cones, barricades and light bollards fall when hit hard. It runs after the golden street tasks.
 - 2026-11-24 18:18 mentor message mmwuowlv6 handled (triage answer): Noted. Send the rest as you find them; each one becomes a task.
+- 2026-11-24 18:19 mentor message mmwuozdqj handled (triage answer): Yes, I handle the work. Only two things need you: restart the session when I say the log is full, and walk and sign the golden street when the red notice asks.
