@@ -15,9 +15,12 @@ const LandmarkModel := preload("res://world/landmarks/landmark_model.gd")
 const LandmarkSlots := preload("res://world/landmark_slots.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const HAZE_SHADER := preload("res://world/landmarks/landmark_haze.gdshader")
+const HAZE_FAR_SHADER := preload("res://world/landmarks/landmark_haze_far.gdshader")
 const JALI_SHADER := preload("res://world/landmarks/jali.gdshader")
+const Haze := preload("res://world/landmarks/landmark_haze.gd")
 ## The haze ceiling of the skyline material (landmark_haze.gdshader): past the distance where the scene fog reaches
-## it, a landmark stays a pale silhouette. Level 0 keeps the look's own materials and fog.
+## it, a landmark stays a pale silhouette from the street; it lets go high up and far off (P2-312, landmark_haze.gd).
+## Level 0 keeps the look's own materials and fog.
 const HAZE_CAP := 0.7
 const HAZE_EVERY_S := 0.5
 
@@ -49,8 +52,12 @@ var _mutex := Mutex.new()
 var _results := {}
 var _since := 0.0
 var _haze_since := 1e9
-## The skyline material of levels 1 to 3 and the far landmarks (named so the style runner keeps it).
+## The skyline material of levels 1 and 2 (named so the style runner keeps it), and of the far level and the far
+## landmarks of the backdrop (the same with a fade into what is behind them at full haze, P2-312).
 var haze: ShaderMaterial = null
+var haze_far: ShaderMaterial = null
+var _world_env: Environment = null
+var _density := -1.0
 var _we: Node = null
 
 
@@ -90,12 +97,11 @@ func setup(tile_index: RefCounted, build := true) -> void:
 				opts["course_yaw"] = deg_to_rad(float(lm.yaw) if lm.get("yaw") != null else 270.0)
 		set["matte"] = lib.tag((materials["matte"] as Material).duplicate(), "kit_stone", opts)
 		_recipe_mats[recipe] = set
-	haze = ShaderMaterial.new()
-	haze.shader = HAZE_SHADER
-	haze.resource_name = "landmark_haze"
-	# (the push back along the view ray of the far levels, P2-076: the shimmer check draws it too)
-	haze.set_meta("depth_push_m", 0.004)
-	haze.set_shader_parameter("cap", HAZE_CAP)
+	haze = _haze_material(HAZE_SHADER, "landmark_haze")
+	haze_far = _haze_material(HAZE_FAR_SHADER, "landmark_haze_far")
+	# blended: drawn after the look's full-screen heat shimmer pass (priority 0, it copies the screen before the
+	# transparent pass and paints it all back), like the lamp halos (street_lamps.gd)
+	haze_far.render_priority = 1
 	for lm: Dictionary in index.landmarks:
 		if not KitBuild.has_recipe(lm):
 			continue
@@ -111,6 +117,22 @@ func setup(tile_index: RefCounted, build := true) -> void:
 			continue
 		var copy: Dictionary = lm.duplicate(true)
 		e.task = WorkerThreadPool.add_task(_build_on_worker.bind(id, copy), false, "landmark %s" % id)
+
+
+func _haze_material(shader: Shader, rname: String) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = shader
+	m.resource_name = rname
+	# (the push back along the view ray of the far levels, P2-076: the shimmer check draws it too)
+	m.set_meta("depth_push_m", 0.004)
+	m.set_shader_parameter("cap", HAZE_CAP)
+	m.set_shader_parameter("cap_high_from", Haze.CAP_HIGH_FROM)
+	m.set_shader_parameter("cap_high_to", Haze.CAP_HIGH_TO)
+	m.set_shader_parameter("cap_far_from", Haze.CAP_FAR_FROM)
+	m.set_shader_parameter("cap_far_to", Haze.CAP_FAR_TO)
+	m.set_shader_parameter("fade_from", Haze.FADE_FROM)
+	m.set_shader_parameter("fade_to", Haze.FADE_TO)
+	return m
 
 
 func _ready() -> void:
@@ -141,6 +163,8 @@ func _process(delta: float) -> void:
 	if _haze_since >= HAZE_EVERY_S:
 		_haze_since = 0.0
 		_follow_fog()
+	# (P2-312) the density every frame, from the camera that draws: fly mode thins its own copy of the haze as it climbs
+	_follow_density()
 	_since += delta
 	if _since >= CAP_EVERY_S:
 		_since = 0.0
@@ -195,7 +219,7 @@ func _attach(id: String) -> void:
 			keys.sort()
 			for k: String in keys:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
-				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" else haze)
+				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" else (haze if lod < 3 else haze_far))
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]
@@ -308,7 +332,7 @@ func _far_silhouettes() -> void:
 		arr[Mesh.ARRAY_COLOR] = cols
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		mesh.surface_set_material(0, haze)
+		mesh.surface_set_material(0, haze_far)
 		var mi := MeshInstance3D.new()
 		mi.name = "LM_far_%s" % f.id
 		mi.mesh = mesh
@@ -334,9 +358,24 @@ func _follow_fog() -> void:
 			env = (_we as WorldEnvironment).environment
 	if env == null:
 		return
+	_world_env = env
 	var c := env.fog_light_color * env.fog_light_energy
-	haze.set_shader_parameter("fog_color", Color(c.r, c.g, c.b))
-	haze.set_shader_parameter("fog_density", env.fog_density if env.fog_enabled else 0.0)
+	for m: ShaderMaterial in [haze, haze_far]:
+		m.set_shader_parameter("fog_color", Color(c.r, c.g, c.b))
+	_follow_density()
+
+
+## The skyline fog density is the drawing camera's (its own Environment, else the world's): the engine fogs the city
+## with that camera's, and the haze ceiling is worked out against it (P2-312: it was the world's, so from the air a
+## landmark took the street haze up close and kept its ceiling far off).
+func _follow_density() -> void:
+	if haze == null or not is_inside_tree():
+		return
+	var d := Haze.camera_density(get_viewport().get_camera_3d(), _world_env)
+	if not is_equal_approx(d, _density):
+		_density = d
+		haze.set_shader_parameter("fog_density", d)
+		haze_far.set_shader_parameter("fog_density", d)
 
 
 ## Keeps the cap on heroes at full detail: a hero past the cap shows level 1 where it would show level 0.
@@ -441,6 +480,26 @@ func report(eye: Vector3) -> Dictionary:
 			"worship": bool(lm.get("worship", false)), "combatArena": false if bool(lm.get("worship", false)) else null,
 		})
 	return {"ready": building().is_empty(), "building": building(), "shown": shown, "landmarks": out, "far": far_nodes.size()}
+
+
+## The skyline haze against the scene fog the current camera draws with (P2-312, city('kit', {hazeAt})): the material's
+## density and ceiling, the camera's own fog density (a camera Environment, e.g. fly mode's, wins over the world's), and
+## for each entry of `at` ([distance m, camera height over the landmark's foot m], or a distance alone: height 0) the
+## fog a far level gets and the fog the city gets at that distance.
+func haze_report(at: Array) -> Dictionary:
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var scene_d := Haze.camera_density(cam, _world_env)
+	var mat_d := float(haze.get_shader_parameter("fog_density"))
+	var cap := float(haze.get_shader_parameter("cap"))
+	var out := []
+	for q: Variant in at:
+		var m := float(q[0]) if q is Array else float(q)
+		var hm := float(q[1]) if q is Array and (q as Array).size() > 1 else 0.0
+		out.append({"distanceM": m, "heightM": hm, "scene": snappedf(Haze.scene_fog(m, scene_d), 0.0001),
+			"landmark": snappedf(Haze.landmark_fog(m, hm, mat_d, cap), 0.0001), "cap": snappedf(Haze.cap_at(m, hm, cap), 0.0001),
+			"farAlpha": snappedf(Haze.far_alpha(Haze.landmark_fog(m, hm, mat_d, cap)), 0.0001)})
+	return {"materialDensity": mat_d, "cap": cap, "sceneDensity": scene_d, "cameraEnv": cam != null and cam.environment != null,
+		"camera": [cam.global_position.x, cam.global_position.y, cam.global_position.z] if cam != null else null, "at": out}
 
 
 func info() -> Dictionary:

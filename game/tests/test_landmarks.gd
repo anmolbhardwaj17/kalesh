@@ -7,6 +7,11 @@ const LandmarkSlots := preload("res://world/landmark_slots.gd")
 const TileIndex := preload("res://world/streaming/tile_index.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const TEST_TILES := "res://world/test_tiles/"
+const Haze := preload("res://world/landmarks/landmark_haze.gd")
+const FlyMode := preload("res://camera/fly_mode.gd")
+const HAZE_SHADER := "res://world/landmarks/landmark_haze.gdshader"
+const HAZE_FAR_SHADER := "res://world/landmarks/landmark_haze_far.gdshader"
+const HAZE_INC := "res://world/landmarks/landmark_haze.gdshaderinc"
 
 var t
 var tree: SceneTree
@@ -79,3 +84,76 @@ func test_the_landmark_file_and_pins_of_the_test_block() -> void:
 				found += 1
 				t.ok(str(p.id).begins_with("lm:") and p.has("tier") and p.has("mode"), "landmark pin %s has its tier and mode" % p.id)
 	t.ok(found > 0, "the test block has landmark pins (%d)" % found)
+
+
+## P2-312 (owner 2026-11-22): from the air a far landmark fades with the city at 2, 5 and 10 km, and up close it takes
+## no more haze than the city. Fly mode draws with its own thinned haze (fly_mode.gd haze_scale).
+func test_landmark_haze_follows_the_city_from_the_air() -> void:
+	var cap := 0.7
+	for street_d: float in [0.0026, 0.0034, 0.0042]:
+		var d := street_d * FlyMode.haze_scale(800.0)
+		for m: float in [600.0, 1260.0, 2000.0, 5000.0, 10000.0]:
+			t.near(Haze.landmark_fog(m, 790.0, d, cap), Haze.scene_fog(m, d), 1e-6, "800 m up, %d m off, density %.4f: the landmark's fog is the city's" % [int(m), street_d])
+			t.near(Haze.fog_distance_scale(m, 790.0, d, cap), 1.0, 1e-6, "800 m up: the engine fog reads the true distance (%d m)" % int(m))
+	# the old skyline haze (the world's street density, cap 0.7) was 0.7 at 10 km where the city's was 0.993
+	var fly_d := 0.0026 * FlyMode.haze_scale(800.0)
+	t.less(absf(Haze.landmark_fog(10000.0, 790.0, fly_d, cap) - Haze.scene_fog(10000.0, fly_d)), 0.001, "10 km from the air: lost in the haze like the city")
+
+
+func test_landmark_haze_street_ceiling() -> void:
+	var cap := 0.7
+	var d := 0.0026
+	t.near(Haze.landmark_fog(300.0, 1.7, d, cap), Haze.scene_fog(300.0, d), 1e-6, "street, 300 m: the scene fog (under the ceiling, no jump at the level switch)")
+	t.near(Haze.landmark_fog(2500.0, 1.7, d, cap), cap, 1e-6, "street, 2.5 km: the ceiling keeps the hero over the city")
+	t.near(Haze.landmark_fog(2500.0, 120.0, d, cap), cap, 1e-6, "120 m up (the fly places' height), 2.5 km: still the ceiling")
+	t.ok(Haze.landmark_fog(7000.0, 1.7, d, cap) > 0.8, "street, 7 km: the ceiling lets go with distance (%.3f)" % Haze.landmark_fog(7000.0, 1.7, d, cap))
+	t.near(Haze.landmark_fog(10000.0, 1.7, d, cap), Haze.scene_fog(10000.0, d), 1e-6, "street, 10 km: no ceiling left")
+	t.near(Haze.landmark_fog(2500.0, 450.0, d, cap), Haze.scene_fog(2500.0, d), 1e-6, "450 m up: no ceiling")
+	for m: float in [500.0, 1000.0, 2500.0, 6000.0]:
+		for hm: float in [1.7, 200.0, 300.0]:
+			var lf := Haze.landmark_fog(m, hm, d, cap)
+			t.ok(lf <= Haze.scene_fog(m, d) + 1e-6, "never hazier than the city (%d m, %d m up)" % [int(m), int(hm)])
+			# the shader's fog distance gives the engine's fog exactly that amount
+			t.near(Haze.scene_fog(m * Haze.fog_distance_scale(m, hm, d, cap), d), lf, 1e-4, "the shortened fog distance gives the ceiling (%d m, %d m up)" % [int(m), int(hm)])
+	t.near(Haze.fog_distance_scale(5000.0, 1.7, 0.0, cap), 1.0, 1e-6, "no fog: nothing to scale")
+
+
+func test_landmark_haze_shader_matches() -> void:
+	var main: String = (load(HAZE_SHADER) as Shader).code
+	var far: String = (load(HAZE_FAR_SHADER) as Shader).code
+	var code := FileAccess.get_file_as_string(HAZE_INC)
+	t.ok(main.find(HAZE_INC) >= 0 and far.find(HAZE_INC) >= 0 and far.find("#define FAR_FADE") >= 0, "both skyline shaders are the one body, the far one with the fade")
+	for c: String in [main, far, code]:
+		t.ok(c.find("fog_disabled") < 0 and c.find("FOG =") < 0, "the skyline takes the engine's own fog (colour, aerial perspective, sun scatter)")
+	t.ok(main.find("blend_mix") < 0 and far.find("blend_mix") >= 0 and far.find("depth_draw_always") >= 0, "levels 1 and 2 opaque; the far level blended with depth writes")
+	for k: String in ["cap_high_from = %.1f" % Haze.CAP_HIGH_FROM, "cap_high_to = %.1f" % Haze.CAP_HIGH_TO, "cap_far_from = %.1f" % Haze.CAP_FAR_FROM,
+			"cap_far_to = %.1f" % Haze.CAP_FAR_TO, "fade_from = %s" % str(Haze.FADE_FROM), "fade_to = %s" % str(Haze.FADE_TO)]:
+		t.ok(code.find(k) >= 0, "shader default %s" % k)
+	t.ok(code.find("MAIN_CAM_INV_VIEW_MATRIX") >= 0, "the fog distance moves only in the main camera's passes (shadows cast the true shape)")
+
+
+func test_landmark_far_fade() -> void:
+	var cap := 0.7
+	t.near(Haze.far_alpha(Haze.landmark_fog(2500.0, 1.7, 0.0042, cap)), 1.0, 1e-6, "street, dawn haze, 2.5 km: the silhouette stays whole")
+	t.near(Haze.far_alpha(Haze.landmark_fog(5400.0, 1.7, 0.0026, cap)), 1.0, 1e-6, "street, 5.4 km (Qutub on the backdrop): whole")
+	t.ok(Haze.far_alpha(Haze.landmark_fog(10000.0, 1.7, 0.0026, cap)) < 0.01, "street, 10 km: gone into the sky")
+	var fly_d := 0.0026 * FlyMode.haze_scale(800.0)
+	t.near(Haze.far_alpha(Haze.landmark_fog(2150.0, 790.0, fly_d, cap)), 1.0, 1e-6, "800 m up, 2 km: whole")
+	t.ok(Haze.far_alpha(Haze.landmark_fog(5050.0, 790.0, fly_d, cap)) < 0.5, "800 m up, 5 km: mostly faded")
+	t.ok(Haze.far_alpha(Haze.landmark_fog(10000.0, 790.0, fly_d, cap)) < 0.05, "800 m up, 10 km: gone")
+
+
+func test_landmark_haze_density_is_the_drawing_cameras() -> void:
+	var world := Environment.new()
+	world.fog_enabled = true
+	world.fog_density = 0.0026
+	var cam := Camera3D.new()
+	t.near(Haze.camera_density(cam, world), 0.0026, 1e-9, "a camera with no Environment draws with the world's")
+	var own := world.duplicate() as Environment
+	own.fog_density = 0.0026 * FlyMode.haze_scale(800.0)
+	cam.environment = own
+	t.near(Haze.camera_density(cam, world), own.fog_density, 1e-9, "fly mode's own thinned Environment wins")
+	own.fog_enabled = false
+	t.near(Haze.camera_density(cam, world), 0.0, 1e-9, "fog off: no haze")
+	t.near(Haze.camera_density(null, null), 0.0, 1e-9, "no camera and no world: no haze")
+	cam.free()

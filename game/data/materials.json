@@ -139,6 +139,7 @@
     "res://vehicles/shaders/vehicle_glass.gdshader": "vehicle_glass",
     "res://characters/rig/lead_look.gdshader": "character_lead",
     "res://world/landmarks/landmark_haze.gdshader": "landmark_far",
+    "res://world/landmarks/landmark_haze_far.gdshader": "landmark_far",
     "res://world/landmarks/jali.gdshader": "landmark_jali",
     "res://render/shaders/lamp_head.gdshader": "emit_lamp_head",
     "res://render/shaders/lamp_halo.gdshader": "emit_lamp_halo",
