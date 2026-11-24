@@ -131,3 +131,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 02:19 [P2-327] start (attempt 1): Engine and gearbox: torque curve, ratios, clutch slip, drag and rpm
 - 2026-11-25 04:03 mentor message mmwv9tbcv handled (triage answer): Fair. Right now both builders are in their final checks. The street one is rebuilding placement data (15 min so far), the car one is measuring its cost. Both should report within the hour, then merges go fast.
 - 2026-11-25 04:05 mentor message mmwv9vvw2 handled (triage answer): Mixed. Checks catch real faults, but we run the same heavy checks two or three times per task. Proposed: keep eyes on look tasks, batch the full quick run every few tasks, waiting on his yes.
+- 2026-11-25 04:07 replan RP-68 from note mmwv9y8jl: applied: Project rules and decisions.md: fewer repeat checks; both running builders told to skip verify --quick
+- 2026-11-25 04:07 mentor message mmwv9y8jl handled (triage direction): Done. Builders now run only their own tests, logic tasks get no verifier, look tasks keep one, and the full check runs on main every 3 or 4 merges.
