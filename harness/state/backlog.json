@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T20:48:45.143Z",
+  "updated": "2026-11-24T20:48:49.185Z",
   "phases": [
     {
       "id": "P0",
@@ -16151,7 +16151,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-326: at full lock the front arm legs dip up to 2.6 cm into the inner tyre sidewall at ride and 4 cm in bump (counted in test_rig): fix with geometry or a steering stop before the street drive."
+      ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
       "type": "system",
