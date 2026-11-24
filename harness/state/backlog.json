@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T16:47:15.688Z",
+  "updated": "2026-11-24T17:00:10.234Z",
   "phases": [
     {
       "id": "P0",
@@ -15473,12 +15473,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T14:48:46.469Z",
       "type": "system",
-      "started": "2026-11-24T16:05:23.166Z"
+      "started": "2026-11-24T16:05:23.166Z",
+      "done": "2026-11-24T17:00:10.216Z",
+      "summary": "Pause menu (Esc or P) with a time of day row, five presets (dawn 06:00, morning 09:00, afternoon 14:00, evening 18:30, night 22:00), L cycles in play; a pick pins the clock; works without debug. Verifier PASS at dff8873e: time_of_day_picker real keys, five distinct looks read, controls help lists keys, 0 console errors, quick 17/18 (fly_mode load flake, passed alone). Shutters by the hour left to P2-313/P2-320; night road luma polish noted.",
+      "commit": "dff8873e"
     },
     {
       "id": "P2-320",
