@@ -9,11 +9,13 @@
 ##   kit {visible, at: [x, z]}  the parts kit landmarks (P2-007, game/world/systems/landmarks.gd): {ready, building,
 ##                            shown, far, landmarks: [{id, tier, recipe, source kit|model, built, pos, registryHeightM,
 ##                            heightM, heightPart, topM, heightErrPct, triangles per level, parts, colliders, ranges,
-##                            distance, level, worship, combatArena}]}; `visible` shows or hides them all first
+##                            distance, level, worship, combatArena}]}; `visible` shows or hides them all first;
+##                            `hazeAt: [m]` adds haze: the skyline fog against the camera's scene fog (P2-312)
 ##   geo {places: [{id, lat, lon}]}  where the game's projection puts each place: [{id, x, z}] (the world frame of the
 ##                            loaded tile index: offset + geo_to_world, game/geo/world_frame.gd)
 ##   screen {points: [[x, y, z]]}  where the current camera draws each world point: {size: [w, h], points: [{x, y,
 ##                            front}]} (pixels from the top left; front false when the point is behind the camera)
+##   pixels {rects: [[x, y, w, h]]}  the mean sRGB colour and luma of each screen rectangle in the next drawn frame
 ##   mirror                   every node under the scene's World root: a negative scale or a mirrored basis (local or
 ##                            global), every MultiMesh instance and every streamed collider body (server bodies, no
 ##                            node) with a mirrored basis: {nodes, instances, bodies, bad}
@@ -75,6 +77,8 @@ func hook(a: Array) -> Dictionary:
 		return {"ok": true, "result": _mirror(city)}
 	if cmd == "screen":
 		return _screen(o)
+	if cmd == "pixels":
+		return await _pixels(o)
 	# P2-155: the material audit of the view also runs in a scene with no streamed city (the props test street)
 	if city == null and cmd == "materials":
 		return await _materials(o)
@@ -109,7 +113,10 @@ func hook(a: Array) -> Dictionary:
 				eye2 = Vector3(float(o.at[0]), 0.0, float(o.at[1]))
 			elif cam2 != null:
 				eye2 = cam2.global_position
-			return {"ok": true, "result": city.landmarks.report(eye2)}
+			var rep: Dictionary = city.landmarks.report(eye2)
+			if o.get("hazeAt") is Array:
+				rep["haze"] = city.landmarks.haze_report(o.hazeAt)
+			return {"ok": true, "result": rep}
 		"geo":
 			var out := []
 			for p: Variant in o.get("places", []):
@@ -307,6 +314,29 @@ func _screen(o: Dictionary) -> Dictionary:
 		var s := cam.unproject_position(w)
 		out.append({"x": s.x, "y": s.y, "front": not cam.is_position_behind(w)})
 	return {"ok": true, "result": {"size": [size.x, size.y], "points": out}}
+
+
+## The mean colour of screen rectangles in the next drawn frame (P2-312): {size, rects: [{rect, rgb (sRGB 0..1), luma}]}.
+func _pixels(o: Dictionary) -> Dictionary:
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	if img == null or img.is_empty():
+		return {"ok": false, "error": "city(pixels): the viewport gave no image (headless?)"}
+	var out := []
+	for q: Variant in o.get("rects", []):
+		if not (q is Array) or (q as Array).size() != 4:
+			return {"ok": false, "error": "city(pixels, {rects: [[x, y, w, h]]}): every rect is four pixel numbers"}
+		var r := Rect2i(int(q[0]), int(q[1]), maxi(int(q[2]), 1), maxi(int(q[3]), 1)).intersection(Rect2i(0, 0, img.get_width(), img.get_height()))
+		var sum := Vector3.ZERO
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				var c := img.get_pixel(x, y)
+				sum += Vector3(c.r, c.g, c.b)
+		var n := maxf(float(r.get_area()), 1.0)
+		var m := sum / n
+		out.append({"rect": [r.position.x, r.position.y, r.size.x, r.size.y], "rgb": [snappedf(m.x, 0.0001), snappedf(m.y, 0.0001), snappedf(m.z, 0.0001)],
+			"luma": snappedf(0.2126 * m.x + 0.7152 * m.y + 0.0722 * m.z, 0.0001)})
+	return {"ok": true, "result": {"size": [img.get_width(), img.get_height()], "rects": out}}
 
 
 func _mirror(city: Node) -> Dictionary:

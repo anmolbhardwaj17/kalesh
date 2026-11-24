@@ -1,0 +1,136 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-301",
+  "commit": "f70b3507",
+  "sha": "f70b350735f90c1c83265b5191669bbbc0736388",
+  "date": "2026-11-24",
+  "hash": "fbceb191110e3008",
+  "from": "harness/reports/critic/P2-301.md",
+  "imported": "2026-11-24T04:11:27.014Z",
+  "recorded": [
+    "stall_tarp",
+    "barricade_water_red",
+    "handcart",
+    "plot_barricade",
+    "cc_median_fence"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "stall_tarp",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "scalloped blue tarp on four bamboo poles, plank takht, rope ties (dress_close_stall, stall_tarp__close, __d2",
+        "material": "weathered bamboo, blue sheet, plank table with grain",
+        "wear": "tarp creased and stained, goods and table carry no dust",
+        "detail": "sachet strips with print, kinnow crate, onion and potato piles, paraat, glasses; the sewn patches are now only a colour change of the sheet and barely read, ropes are thin crossed ribbons",
+        "mounting": "pole feet on stones, rope to the ground, table legs on the paving",
+        "light": "bulb lit at night but no pool of light",
+        "game": "right trade for the market side, reads at 2 m and at close range"
+      },
+      "note": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods"
+    },
+    {
+      "id": "barricade_water_red",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "arched top rail, six bars with white bands, embossed arrows and panel, scalloped foot (barricade_water_red__close",
+        "material": "moulded red plastic with a chalky foot",
+        "wear": "scuffed foot, faded paint, no mud or tyre marks",
+        "detail": "Delhi Traffic Police sticker, embossed arrows, white reflective bands",
+        "mounting": "stands flat on the paving with a shadow",
+        "light": "reads the same at night, no sheen on the plastic",
+        "game": "right prop for the roadside"
+      },
+      "note": "Average 7.6, passes. The sticker is now a layer step proud and does not flicker. Next: a bigger embossed panel like Street View 03, mud at the foot"
+    },
+    {
+      "id": "handcart",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "green plank bed, two spoked iron wheels, raised handles with yellow wraps, two sacks (handcart__close, __d2",
+        "material": "green paint chipped to wood, rusty iron wheels",
+        "wear": "paint chipped, no grease or stains on the bed",
+        "detail": "spokes, hubs and rims, handle wraps; the sacks are plain lumps and no night shot exists",
+        "mounting": "wheels and a back leg on the paving, handles up",
+        "light": "no night shot on the sheet",
+        "game": "right trade for Old Delhi, a cart a player can walk round"
+      },
+      "note": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed"
+    },
+    {
+      "id": "plot_barricade",
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7,
+        "detail": 8.5,
+        "mounting": 8,
+        "light": 7.5,
+        "game": 9
+      },
+      "why": {
+        "shape": "yellow tubular frame with a sign panel and hazard end blocks, kicked out foot (plot_barricade__close",
+        "material": "painted steel with chipped paint, printed panel",
+        "wear": "chips and dents on the frame, little dirt",
+        "detail": "Delhi Police in Hindi and English, black and yellow hazard blocks, a bent bar",
+        "mounting": "feet rest on the paving",
+        "light": "lit by the sun only, no night read",
+        "game": "instantly the Delhi police barricade"
+      },
+      "note": "Average 8.1, passes. Print is crisp and does not flicker. Next: grime in the low frame"
+    },
+    {
+      "id": "cc_median_fence",
+      "scores": {
+        "shape": 8.5,
+        "size": 8,
+        "material": 8,
+        "wear": 7.5,
+        "detail": 8,
+        "mounting": 8.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "chain link between slim posts round the planted bed (cc_median_fence__close, __q3",
+        "material": "green coated mesh and posts",
+        "wear": "slightly leaning posts, no rust",
+        "detail": "diamond mesh with sag, post caps, shrubs behind",
+        "mounting": "posts stand in the soil of the bed on the kerb",
+        "light": "mesh throws a net shadow on the soil",
+        "game": "fits the median bed"
+      },
+      "note": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh"
+    }
+  ]
+}
