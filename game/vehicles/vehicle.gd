@@ -17,6 +17,7 @@ const Tyre := preload("res://vehicles/tyre_model.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitGeo := preload("res://scenes/standin/geo.gd")
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 ## How far below the wheel ray a settle looks for ground after place().
 ## What the body collides with: the world (1), vehicles (2) and characters on foot (4).
 const MASK := 7
@@ -96,7 +97,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	if not _built:
-		setup(load(tune_path) as Tune)
+		# a .tres tune, or a platform car's build sheet fitted into one (P2-324)
+		setup(PlatformCars.tune_at(tune_path) as Tune)
 	if is_player:
 		add_to_group("player")
 	# every vehicle, driven or not: PlayerMode looks here for a door to get in by (P1-022)
@@ -275,8 +277,8 @@ func _build_body(t: Tune) -> Array:
 	glass.roughness = 0.25
 	var h := t.box_half
 	# the drawn body starts a little above the collision box bottom, so the wheels show under it
-	var bottom := t.box_y - h.y + 0.12
-	var lower_h := (h.y * 2.0 - 0.12) * 0.55
+	var bottom := t.box_y - h.y + t.body_lift
+	var lower_h := (h.y * 2.0 - t.body_lift) * 0.55
 	var body := MeshInstance3D.new()
 	body.name = "Body"
 	var bm := BoxMesh.new()
@@ -288,7 +290,7 @@ func _build_body(t: Tune) -> Array:
 	var cabin := MeshInstance3D.new()
 	cabin.name = "Cabin"
 	var cm := BoxMesh.new()
-	var cab_h := h.y * 2.0 - 0.12 - lower_h
+	var cab_h := h.y * 2.0 - t.body_lift - lower_h
 	cm.size = Vector3(h.x * 2.0 * 0.9, cab_h, h.z * 2.0 * 0.5)
 	cm.material = glass
 	cabin.mesh = cm

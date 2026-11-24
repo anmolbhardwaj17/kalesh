@@ -4,6 +4,7 @@
 extends RefCounted
 
 const PATH := "res://data/spawn_pins.json"
+const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 ## Vehicle names of a pin to their tune files (game/data/vehicles/).
 const VEHICLES := {
 	"car": "res://data/vehicles/car.tres",
@@ -13,14 +14,18 @@ const VEHICLES := {
 }
 
 
-## The tune of a --vehicle kind (P2-289), or "" for "" and an unknown kind (a log line: the pin's vehicle applies).
+## The tune of a --vehicle kind (P2-289), or "" for "" and an unknown kind (a log line: the pin's vehicle applies). A
+## platform car id (P2-324, game/data/vehicles/platform/cars/<id>.json) answers its build sheet, fitted when loaded.
 static func vehicle_tune(kind: String) -> String:
 	if kind == "":
 		return ""
-	if not VEHICLES.has(kind):
-		print("game: unknown --vehicle=%s (kinds: %s), the spawn pin's vehicle applies" % [kind, ", ".join(VEHICLES.keys())])
-		return ""
-	return VEHICLES[kind]
+	if VEHICLES.has(kind):
+		return VEHICLES[kind]
+	var sheet := PlatformCars.path_of(kind)
+	if sheet != "":
+		return sheet
+	print("game: unknown --vehicle=%s (kinds: %s, platform cars: %s), the spawn pin's vehicle applies" % [kind, ", ".join(VEHICLES.keys()), ", ".join(PlatformCars.ids())])
+	return ""
 
 
 ## The parsed file: {default, pins: {id: {name, lat, lon, headingDeg, vehicle}}}, or {} when it cannot be read.
