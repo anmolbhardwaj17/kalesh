@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T19:10:48.242Z",
+  "updated": "2026-11-24T19:12:04.943Z",
   "phases": [
     {
       "id": "P0",
@@ -15234,7 +15234,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "partial",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Verifier round 1: barricade line passes; the fort front fails from the forecourt: wall 33 m vs 21 m (dry moat not cut, deferral not accepted), barbican hides the gate arch at 30 to 60 m, stone saturated orange with no wear (lm_red_fort critic 5.69, wear 4), bastion stripes and dotted course lines, night wall glow without a source. Report harness/reports/verify_notes/P2-311_round1.md."
@@ -15256,11 +15256,14 @@
         "at": "2026-11-24T09:54:27.394Z",
         "reason": "lm_red_fort critic 6.63 under 7.5 after 2 rounds (stone colour, wear, lodge window, night gate glow)",
         "followup": "P2-316",
-        "lane": "main"
+        "lane": "main",
+        "closedAt": "2026-11-24T19:12:04.943Z",
+        "closeSummary": "Closed: its follow-up P2-316 (Red Fort stone and close range) merged at critic 7.06 under the one round rule; leftovers on P2-308."
       },
       "summary": "Dry moat cut in the bake (wall 21 m over the forecourt), barbican at 10 m with niches, faceted bastions, gate door leaves, lodge doors, flag folds, floodlights at the barbican foot, people and a guard at the barricade opening. Verifier round 2: criteria 2 and 3 met, criterion 1 partial; npm test green, quick red on load time only at load 9 to 18.",
       "done": "2026-11-24T09:54:27.394Z",
-      "commit": "81d2bf0d"
+      "commit": "81d2bf0d",
+      "closed": "2026-11-24T19:12:04.943Z"
     },
     {
       "id": "P2-312",
