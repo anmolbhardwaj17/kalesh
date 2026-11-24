@@ -2596,3 +2596,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 22:17 mentor message mmwuxd7rm handled (triage answer): Yes, started. The car lane runs its own builder in plan order; P2-323 (the lane) is merged and P2-324 (the chassis) starts now.
 - 2026-11-24 22:17 replan RP-66 from note mmwuxdafy: applied: P2-341 and P2-344 notes, decisions.md: the switch is the owner's call
 - 2026-11-24 22:17 mentor message mmwuxdafy handled (triage direction): Agreed. The critic scores, you decide. If the body scores under 7 after 2 rounds, I put a red notice with shots and ask you: keep it or switch to an imported model. No switch without your yes.
+- 2026-11-24 22:17 [P2-324] start (attempt 1): Chassis spec as data and the fit: the ladder_suv chassis, a mule body, a drivable suv_mule
