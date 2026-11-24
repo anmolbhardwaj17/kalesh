@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T11:01:10.161Z",
+  "updated": "2026-11-24T12:48:34.033Z",
   "phases": [
     {
       "id": "P0",
@@ -15417,6 +15417,26 @@
       "done": "2026-11-24T10:57:12.063Z",
       "summary": "playcopy.mjs archives game and public, so the copy has public/assets (manifest, models, textures) next to game/ and delivered vehicle models load instead of the box stand-in. Checked: playcopy.test 3/3; copy 95a0cb00 rebuilt with public/; a shot of the copy (p2317_playcopy_car, HARNESS_GODOT_PROJECT on the copy) shows the auto-rickshaw model and real parked cars, modelVehicles 1762 of 1764, console errors 0.",
       "commit": "cab1a1ad"
+    },
+    {
+      "id": "P2-318",
+      "phase": "P2",
+      "title": "Crash feel: traffic cars shove by mass instead of stopping the player dead; light street props knock over when hit hard enough",
+      "desc": "Owner 2026-11-24 (inbox mmwuowfoz): hitting a smaller car stops the player instantly; pillars and bollards should fall when hit hard. Cause found: traffic cars are kinematic boxes (game/ai/traffic_solid.gd), so they act like walls of infinite mass; props are StaticBody3D (game/world/props/prop_placer.gd). Want: a contact between the player and a traffic body trades momentum by mass (a car shunts an auto or bike, a bus barely moves) with a short skid, and the traffic body recovers to its lane; each prop kind gets a break speed (cone and plastic barricade low, steel barricade middle, stone bollard and heritage lamp only at high speed or never) above which it becomes a rigid body for a few seconds, then sleeps and respawns out of view. Keep the p95 12 ms budget. Fits the GAME.md damage model (SLICE).",
+      "accept": [
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-24T12:48:34.033Z",
+      "type": "system"
     }
   ]
 }
