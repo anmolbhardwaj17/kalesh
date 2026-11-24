@@ -5133,46 +5133,45 @@
       "id": "lm_red_fort",
       "task": "P2-316",
       "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-316 round 2",
-      "commit": "c4553ba5",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-316 d60ee16",
+      "commit": "d60ee16",
+      "source": {
+        "report": "harness/data/critic/P2-316/2026-11-24_2.json",
+        "role": "verifier",
+        "task": "P2-316",
+        "commit": "d60ee16"
+      },
       "sheet": "harness/reports/reality/lm_red_fort.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
-        "size": 7,
-        "material": 7.5,
-        "wear": 7,
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
         "detail": 7,
-        "mounting": 7,
+        "mounting": 7.5,
         "light": 7,
         "game": 7
+      },
+      "why": {
+        "shape": "towers, faceted bastions, barbican, merlons and arch niches read as in the photos; the lodge cornice wedge and ledge stub are gone (rf_lodge_win_3m_day, rf_gate_mid_day",
+        "size": "wall 21 m, merlons and niches at real size, window 1.2 m (rf_barbican_10m_day, rf_lodge_win_3m_day",
+        "material": "patch check hue 6.5 sat 0.45 value 0.40 at 2 m and hue 8 to 9 sat 0.42 value 0.41 to 0.43 at 10 m, in the photo's range (hue 6 to 7.5, value 0.34 to 0.44); at 30 m hue 13 to 15, value 0.46 to 0.51 through haze, a little orange; 2 m stone shows a pixel grain (rf_barbican_2m_day, rf_barbican_30m_day",
+        "wear": "soot under the merlons is now visible at 10 m (rf_barbican_10m_day) and runs read; but the salt tide line is a bright cream torn-edge squiggle, hard against the dark stone, ends abruptly and reads as painted paper at 2 m and as a pale wiggle across the whole wall at 10 and 30 m (rf_barbican_2m_day, rf_barbican_10m_day",
+        "detail": "joints clean, lodge window with sill, frame, casements, bars and glass (rf_lodge_win_3m_day); the cornice underside is serrated at 10 m (rf_barbican_10m_day",
+        "mounting": "no stray far block in 3 of 3 rf_wide_day runs, sits on its footprint (rf_wide_day",
+        "light": "gate face lit by floods at night, no glow, arch ring soft (rf_gate_mid_night); the lodge's shaded face at 3 m at 15:00 is near black, luma 0.09 (rf_lodge_3m_day",
+        "game": "front reads as the Lahori Gate from the forecourt, stone now dark red-brown not salmon, tide line is the one thing a player notices"
       },
       "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "Stone by hue, sat and value patch at 2/10/30 m: 2 m 6.0/0.44/0.41, 10 m 8.6/0.43/0.43, 30 m 14.0/0.40/0.48 (haze adds 9 deg; fog off 5.0/0.47/0.40). Tide mark and frayed salt crust at the damp top, neutral matte soot under the merlons with streaks past the string course, lodge range plinth and chhajja mitred and joined.",
+      "notes": "Average 7.19, over the 7.0 merge line, under 7.5. Lowest line 6 (wear). P2-308: soften the tide line (lower contrast, feathered top, no cream, break it into patches), serrated cornice underside, the lodge shade at 3 m",
       "status": "redo",
-      "round": 7,
+      "round": 8,
       "history": [
-        {
-          "date": "2026-11-24",
-          "scorer": "builder",
-          "by": "builder P2-311",
-          "average": 6.13,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 6,
-            "material": 6,
-            "wear": 5,
-            "detail": 6,
-            "mounting": 7,
-            "light": 6,
-            "game": 6
-          }
-        },
         {
           "date": "2026-11-24",
           "scorer": "critic",
@@ -5253,6 +5252,23 @@
             "material": 6.5,
             "wear": 6.5,
             "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder P2-316 round 2",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7,
             "mounting": 7,
             "light": 7,
             "game": 7
