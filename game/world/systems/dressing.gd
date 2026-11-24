@@ -21,6 +21,8 @@ const NODES_PER_STEP := 4
 ## Metres from the camera within which a prop casts the sun's shadow (rule lk_prop_near_shadow): a kind whose nearest
 ## level ends nearer than this casts from its second level too.
 const NEAR_SHADOW_M := 30.0
+## The kinds that cast before the rule (P2-013 to P2-160): a debug rule only (set_shadow_rule), for the before count.
+const OLD_SHADOW_KINDS := ["cc_kiosk_sandstone", "stall_tarp", "tea_stall", "bus_stop", "police_booth", "cc_lamp_heritage"]
 ## Level bands: cells of CELL_M m, chosen again when the camera has moved REBAND_M (TILES_PER_TICK tiles a frame), with
 ## HYST_M of hysteresis at a level's end. A cell past its kind's last level end draws nothing.
 const CELL_M := 8.0
@@ -74,6 +76,8 @@ var _open_bodies: Array[RID] = []
 var see_through := {}
 ## Live tiles with banded groups (tile key -> part), the tiles waiting for a band pass and where the camera was.
 var _banded := {}
+## The shadow rule the props draw with: "near" (the game's) or "big" (debug only, set_shadow_rule).
+var shadow_rule := "near"
 var _band_queue := []
 var _band_from := Vector3(INF, INF, INF)
 var _band_passes := 0
@@ -213,15 +217,9 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		# the level is chosen per cell (tick); the node only stops past the tile's reach of its kind's last level
 		mi.visibility_range_end = float(ends[ends.size() - 1]) + 180.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
-		# the nearest level casts (every kind: rule lk_prop_near_shadow), unless the kind's own SHADOW says its near
-		# level never does; the far levels never cast
-		var sh: Array = kd.get("shadow", [true])
-		# a level casts when it begins inside NEAR_SHADOW_M (and a cell more: a level is chosen per CELL_M cell, so a
-		# prop at the edge of a nearer cell can draw with the next level)
-		var begin := 0.0 if lod == 0 else float(ends[lod - 1]) * LEVEL_SCALE
-		var cast := begin < NEAR_SHADOW_M + CELL_M and (sh.is_empty() or bool(sh[0]))
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if _casts(g.kind, kd, lod) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.set_meta("prop_kind", g.kind)
+		mi.set_meta("prop_lod", lod)
 		root.add_child(mi)
 		part.nodes.append(mi)
 		g["mi"] = mi
@@ -516,6 +514,33 @@ func info() -> Dictionary:
 	var shade := near_shadow()
 	return {"tiles": live, "props": props, "life": life, "lifeKinds": _life_kinds, "nodes": nodes, "drawnNodes": drawn_nodes, "bodies": bodies, "kinds": kinds.size(), "lights": lit, "bakeHash": bake_hash, "drawnByLod": drawn, "bandPasses": _band_passes,
 		"nearCast": shade.cast, "nearNoShadow": shade.none, "nearNoShadowKinds": shade.kinds}
+
+
+## Whether a kind's level casts the sun's shadow. Rule lk_prop_near_shadow: the nearest level of every kind casts,
+## unless the kind's own SHADOW says its near level never does; a level casts when it begins inside NEAR_SHADOW_M (and
+## a cell more: a level is chosen per CELL_M cell, so a prop at the edge of a nearer cell can draw with the next level);
+## the far levels never cast. Under the debug rule "big" (set_shadow_rule) only OLD_SHADOW_KINDS' nearest level casts.
+func _casts(kind: String, kd: Dictionary, lod: int) -> bool:
+	if shadow_rule == "big":
+		return lod == 0 and kind in OLD_SHADOW_KINDS
+	var ends: Array = kd.lod_m
+	var sh: Array = kd.get("shadow", [true])
+	var begin := 0.0 if lod == 0 else float(ends[lod - 1]) * LEVEL_SCALE
+	return begin < NEAR_SHADOW_M + CELL_M and (sh.is_empty() or bool(sh[0]))
+
+
+## (debug, P2-301) Draws the props under a shadow rule: "near" (the game's, rule lk_prop_near_shadow) or "big" (the rule
+## before P2-160, the owner's note mmwqkzs65: only the big kinds cast), so the golden audit counts both in one session
+## (stream('dressing', {shadowRule}), game/debug/stream_probe.gd). Answers near_shadow() under it.
+func set_shadow_rule(rule: String) -> Dictionary:
+	shadow_rule = "big" if rule == "big" else "near"
+	for n: Node in root.get_children():
+		if n is MultiMeshInstance3D and n.has_meta("prop_kind") and n.has_meta("prop_lod") and kinds.has(n.get_meta("prop_kind")):
+			var c := _casts(str(n.get_meta("prop_kind")), kinds[n.get_meta("prop_kind")], int(n.get_meta("prop_lod")))
+			(n as MultiMeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if c else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var out := near_shadow()
+	out["rule"] = shadow_rule
+	return out
 
 
 ## The check of rule lk_prop_near_shadow (P2-302): the props drawn within NEAR_SHADOW_M of the camera, how many by a level

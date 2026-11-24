@@ -60,6 +60,18 @@ func test_a_tile_draws_its_kinds_solid_and_counts_its_life() -> void:
 		if kind == "bollard_striped":
 			t.ok(mi.position == tile.origin, "the tile's MultiMesh sits at the tile origin")
 			t.ok(mi.multimesh == null, "%s: no MultiMesh drawn before a band pass (an empty level is no draw call)" % mi.name)
+	# (P2-301) the debug rule of the golden audit's before count: only the big kinds' nearest level casts (the rule
+	# before P2-160), then back to the game's rule
+	var lod0 := func(kind: String) -> MultiMeshInstance3D:
+		for n: Node in part.nodes:
+			if str(n.get_meta("prop_kind")) == kind and int(n.get_meta("prop_lod")) == 0:
+				return n as MultiMeshInstance3D
+		return null
+	sys.set_shadow_rule("big")
+	t.ok(lod0.call("bollard_striped").cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and lod0.call("stall_tarp").cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+		"the old rule: the bollard's near level casts nothing, the stall's does")
+	sys.set_shadow_rule("near")
+	t.ok(lod0.call("bollard_striped").cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and sys.shadow_rule == "near", "back on the game's rule the bollard's near level casts again")
 	for g: Dictionary in part.banded:
 		if str(g.kind) == "bollard_striped":
 			bollards = (g.mms[0] as MultiMesh).instance_count

@@ -10,7 +10,7 @@
   "files": [
     "game/assets/library/cc_median_fence/cc_median_fence.glb"
   ],
-  "sha256": "e8b35e7acaa57eacb8ad0abab752926dcb483f03f78c8148835bc161e48eb255",
+  "sha256": "1a6ed6adf36e4f49ba2f1b3430c7f96ec4446cf1da574d5d050ead568d1e70d0",
   "measured": {
     "tris": [
       116,
@@ -25,6 +25,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-18T22:51:38.324Z",
+  "date": "2026-11-24T02:37:48.451Z",
   "report": "harness/reports/intake/cc_median_fence.json"
 }

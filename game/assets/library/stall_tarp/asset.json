@@ -10,14 +10,14 @@
   "files": [
     "game/assets/library/stall_tarp/stall_tarp.glb"
   ],
-  "sha256": "e7d683eb13e62380c15e3b7515aa3a543421f6bf995f9feb254c90da9e222c11",
+  "sha256": "700fcdce09985108b762915c36f8786d11c9ba61db69bf636137bff371d10972",
   "measured": {
     "tris": [
-      1989,
-      318,
+      1937,
+      326,
       86
     ],
-    "texelDensity": 1101,
+    "texelDensity": 1100,
     "materials": [
       "wood_plank",
       "plastic_moulded",
@@ -29,6 +29,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-21T17:25:47.671Z",
+  "date": "2026-11-24T02:53:01.885Z",
   "report": "harness/reports/intake/stall_tarp.json"
 }
