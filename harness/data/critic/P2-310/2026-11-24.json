@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-310",
+  "commit": "12d43cf1",
+  "sha": "12d43cf1fcc225fbb074109ca78156dd929f0e11",
+  "date": "2026-11-24",
+  "hash": "c9229a511f1ac1a2",
+  "from": "harness/reports/critic/P2-310.md",
+  "imported": "2026-11-24T00:22:51.059Z",
+  "recorded": [
+    "lal_qila_road_sign",
+    "wall_strip_chowk"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lal_qila_road_sign",
+      "scores": {
+        "shape": 8,
+        "size": 7.5,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 8,
+        "mounting": 7,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "blue board with a white arrow, rounded corners, two posts, reads as a Delhi direction board (w_board_back",
+        "size": "board about 0.9 m tall and slightly small next to the fence posts",
+        "material": "painted tin with a plain grey back (w_board_far), face clean and flat",
+        "wear": "the face is clean, no stickers, rust or fade at 6 m, the back has only light rust",
+        "detail": "Hindi, English, Punjabi and Urdu lines with the arrow, legible at 15 m",
+        "mounting": "stands on the forecourt side beyond the railing, not on the kerb as in the Street View photo",
+        "light": "matt, takes the sun and the shade of the tree correctly",
+        "game": "names the Red Fort, arrow points east to the fort as in the real place"
+      },
+      "note": "Average 7.56, passes. Next: stickers and fade on the face, move it to the kerb side of the railing"
+    },
+    {
+      "id": "wall_strip_chowk",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "15 cm sandstone step with the tactile strip along the shop fronts reads as the raised walk (p10_walk_close, p08_chowk_n",
+        "size": "step height and strip width in scale",
+        "material": "sandstone step and slabs have relief, the tactile strip reads as a dark flat band, not a raised-bar tile",
+        "wear": "step and strip are clean, no grime, dust, chewing-gum, litter or edge chips, unlike owner photo 10",
+        "detail": "bars on the tactile strip are only visible very close, no cracks, no worn corners",
+        "mounting": "sits on the slabs, the bollards stand on the paving along the step",
+        "light": "takes sun and shade, no glow needed",
+        "game": "right place and logic, bare of the shop spill the photo shows; no reference photo is registered for the kind (refs is empty in reality_scores"
+      },
+      "note": "Average 7.25, under 7.5, fails. Next: wear on the step edge and strip, a reference photo row, some shop spill"
+    }
+  ]
+}

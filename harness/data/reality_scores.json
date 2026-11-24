@@ -4804,60 +4804,129 @@
     {
       "id": "lal_qila_road_sign",
       "task": "P2-310",
-      "date": "2026-11-23",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-310",
-      "commit": "209dec81",
+      "date": "2026-11-24",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-310 12d43cf",
+      "commit": "12d43cf",
+      "source": {
+        "report": "harness/data/critic/P2-310/2026-11-24.json",
+        "role": "verifier",
+        "task": "P2-310",
+        "commit": "12d43cf"
+      },
       "sheet": "harness/reports/reality/lal_qila_road_sign.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg"
       ],
       "scores": {
         "shape": 8,
-        "size": 8,
-        "material": 8,
+        "size": 7.5,
+        "material": 7.5,
         "wear": 7,
         "detail": 8,
-        "mounting": 8,
-        "light": 8,
+        "mounting": 7,
+        "light": 7.5,
         "game": 8
       },
-      "average": 7.88,
+      "view": "walkup",
+      "why": {
+        "shape": "blue board with a white arrow, rounded corners, two posts, reads as a Delhi direction board (w_board_back",
+        "size": "board about 0.9 m tall and slightly small next to the fence posts",
+        "material": "painted tin with a plain grey back (w_board_far), face clean and flat",
+        "wear": "the face is clean, no stickers, rust or fade at 6 m, the back has only light rust",
+        "detail": "Hindi, English, Punjabi and Urdu lines with the arrow, legible at 15 m",
+        "mounting": "stands on the forecourt side beyond the railing, not on the kerb as in the Street View photo",
+        "light": "matt, takes the sun and the shade of the tree correctly",
+        "game": "names the Red Fort, arrow points east to the fort as in the real place"
+      },
+      "average": 7.56,
       "meets": true,
-      "pass": false,
-      "notes": "road_sign's passed board build with the Red Fort face in four scripts (Hindi, English, Punjabi, Urdu), arrow to the fort; one board for the southbound approach on the east kerb (shot p01_board_close). Wear is road_sign's recipe; the face has no stickers yet.",
-      "status": "unverified",
+      "pass": true,
+      "notes": "Average 7.56, passes. Next: stickers and fade on the face, move it to the kerb side of the railing",
+      "status": "ok",
       "round": 1,
-      "history": []
+      "history": [
+        {
+          "date": "2026-11-23",
+          "scorer": "builder",
+          "by": "builder P2-310",
+          "average": 7.88,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 8,
+            "wear": 7,
+            "detail": 8,
+            "mounting": 8,
+            "light": 8,
+            "game": 8
+          }
+        }
+      ]
     },
     {
       "id": "wall_strip_chowk",
       "task": "P2-310",
-      "date": "2026-11-23",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-310",
-      "commit": "209dec81",
+      "date": "2026-11-24",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-310 12d43cf",
+      "commit": "12d43cf",
+      "source": {
+        "report": "harness/data/critic/P2-310/2026-11-24.json",
+        "role": "verifier",
+        "task": "P2-310",
+        "commit": "12d43cf"
+      },
       "sheet": "harness/reports/reality/wall_strip_chowk.jpg",
       "refs": [],
       "scores": {
-        "shape": 8,
+        "shape": 7.5,
         "size": 8,
         "material": 7,
         "wear": 6,
         "detail": 7,
-        "mounting": 8,
-        "light": 7,
-        "game": 7
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "15 cm sandstone step with the tactile strip along the shop fronts reads as the raised walk (p10_walk_close, p08_chowk_n",
+        "size": "step height and strip width in scale",
+        "material": "sandstone step and slabs have relief, the tactile strip reads as a dark flat band, not a raised-bar tile",
+        "wear": "step and strip are clean, no grime, dust, chewing-gum, litter or edge chips, unlike owner photo 10",
+        "detail": "bars on the tactile strip are only visible very close, no cracks, no worn corners",
+        "mounting": "sits on the slabs, the bollards stand on the paving along the step",
+        "light": "takes sun and shade, no glow needed",
+        "game": "right place and logic, bare of the shop spill the photo shows; no reference photo is registered for the kind (refs is empty in reality_scores"
       },
       "average": 7.25,
       "meets": false,
       "pass": false,
-      "notes": "The Chowk's raised shop-front walk: 15 cm sandstone step stone, the Chowk's slabs on top, a grey tactile line with four bars 1.2 m in, ramps at breaks, bollards on the paving along the step (shots p10_walk_front, p10_walk_close; owner Street View photo of the Chowk). Step stone and tactile tiles carry little wear yet.",
+      "notes": "Average 7.25, under 7.5, fails. Next: wear on the step edge and strip, a reference photo row, some shop spill",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-23",
+          "scorer": "builder",
+          "by": "builder P2-310",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     }
   ]
 }
