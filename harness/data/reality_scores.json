@@ -2495,32 +2495,49 @@
     {
       "id": "cc_kiosk_sandstone",
       "task": "P2-348",
-      "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "bc2c285f",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-348 0e23684",
+      "commit": "0e23684",
+      "source": {
+        "report": "harness/data/critic/P2-348/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-348",
+        "commit": "0e23684"
+      },
       "sheet": "harness/reports/reality/cc_kiosk_sandstone.jpg",
       "refs": [
         "harness/design/reference/owner/chandni_chowk_main/03_centre_line_planters_bollards.jpg",
         "harness/design/reference/owner/chandni_chowk_main/07_2026-11-18_157.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 7,
+        "shape": 7.5,
+        "size": 7.5,
         "material": 7,
         "wear": 6.5,
-        "detail": 7.5,
-        "mounting": 7,
+        "detail": 7,
+        "mounting": 7.5,
         "light": 7,
-        "game": 7.5
+        "game": 8
       },
-      "average": 7.06,
+      "view": "walkup",
+      "why": {
+        "shape": "sandstone cabin with a green lintel board, three shelves, counter, clock (p48v_kiosk_1m, p48v_kiosk_3m",
+        "size": "counter at hip height, shelves reachable",
+        "material": "sandstone courses with relief and rust patina on the lintel",
+        "wear": "lintel stains only, the cabin sides are clean at 1 m",
+        "detail": "printed packet boxes in mixed heights, Devanagari labels, price board, jars with coloured lids, folded newspaper; jars still read a little toy-like",
+        "mounting": "sits on the paving with a real shadow",
+        "light": "sun and shade read right",
+        "game": "right Chowk kiosk, readable stock"
+      },
+      "average": 7.25,
       "meets": false,
       "pass": false,
-      "notes": "P2-348: printed stock from kiosk_stock.png: biscuit, rusk, tea, soap boxes at mixed heights with printed sides, back rows, PET bottles with labels and caps, toffee jars with ribbed lids, chips packs on pegs on a string, sachet strips on wire hooks, papers, hand written price card; 1980 tris LOD0 (p48c_kiosk_1m, p48c_kiosk_3m)",
+      "notes": "Average 7.19. Next: soot on the eave, wear on the counter edge, camouflage-like jar print replaced",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -2605,6 +2622,23 @@
             "mounting": 7.5,
             "light": 6.5,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]
@@ -5296,29 +5330,45 @@
     {
       "id": "kit_goods_rack",
       "task": "P2-348",
-      "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "bc2c285f",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-348 0e23684",
+      "commit": "0e23684",
+      "source": {
+        "report": "harness/data/critic/P2-348/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-348",
+        "commit": "0e23684"
+      },
       "sheet": "harness/reports/reality/kit_goods_rack.jpg",
       "refs": [],
       "scores": {
         "shape": 7,
-        "size": 7,
+        "size": 7.5,
         "material": 7,
-        "wear": 6.5,
-        "detail": 7,
+        "wear": 6,
+        "detail": 7.5,
         "mounting": 7,
-        "light": 7,
-        "game": 7
+        "light": 6.5,
+        "game": 7.5
       },
-      "average": 6.94,
+      "why": {
+        "shape": "two garments on a steel rail with real hangers, uneven hems and a drape that follows the fold (p48v_rack_3m); at 1 m the stripe panel top is still a straight hard cut (p48v_rack_1m",
+        "size": "rail about 1.7 m on the step, kurta length right for a cloth shop",
+        "material": "printed dots and stripes with a yellow triangle border and a soft shade, no weave or sheen at 1 m",
+        "wear": "a faint lighter top edge only, no dust line, no crease, no sun bleach strong enough to read at 1 m (p48v_rack_1m",
+        "detail": "hangers, paper price tags, border bands, two different prints (p48v_rack_3m, p48v_rack_top",
+        "mounting": "stand feet rest on the step",
+        "light": "matte, a little translucency at the hem in the sun, panels still do not glow against the sky",
+        "game": "right goods, right trade"
+      },
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "P2-348: smooth drape, shaped set-in sleeves, each kurta turned on a visible chrome hook and hanger, placket; a print per garment (bandhani, stripes, check, chikan, plain slub); shoulder dust, sun fade on fold crowns and above the cover line, creases (p48c_rack_1m, p48b_rack_3m)",
+      "notes": "Average 7.00. Next: dust and fade on the shoulders, one more print, a crease or two",
       "status": "redo",
-      "round": 4,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-24",
@@ -5370,35 +5420,68 @@
             "light": 6,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
         }
       ]
     },
     {
       "id": "kit_goods_cartons",
       "task": "P2-348",
-      "date": "2026-11-24",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "bc2c285f",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-348 0e23684",
+      "commit": "0e23684",
+      "source": {
+        "report": "harness/data/critic/P2-348/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-348",
+        "commit": "0e23684"
+      },
       "sheet": "harness/reports/reality/kit_goods_cartons.jpg",
       "refs": [],
       "scores": {
         "shape": 7,
-        "size": 7,
+        "size": 7.5,
         "material": 7,
-        "wear": 7,
-        "detail": 7,
+        "wear": 6.5,
+        "detail": 7.5,
         "mounting": 7,
-        "light": 7,
-        "game": 7
+        "light": 6.5,
+        "game": 7.5
       },
-      "average": 7,
+      "why": {
+        "shape": "stack off square, open flap box on top, one crushed top, sloped lids (p48v_cartons_3m); the bevel is still a hard faceted chamfer at 1 m (p48e_cartons_1m",
+        "size": "boxes 0.4 to 0.6 m on the step",
+        "material": "dull tan board with brown edge and printed arrows, blue strap, tape; surface smooth",
+        "wear": "damp stain band along the lower third, tape ends; no torn tape or scuff",
+        "detail": "printed arrows and lettering, labels, strap, tape (p48e_cartons_1m",
+        "mounting": "stacks sit on the step",
+        "light": "lit as paper but the lids are a touch plastic",
+        "game": "right goods for phone and utensil shops"
+      },
+      "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "P2-348: 5 to 11 mm rounds varied per box, crushed corners with a buckle, front dents, an opened box with flaps up and newsprint inside, damp tide stains, water ring, hand marks, torn tape end curling (p48c_cartons_1m, p48c_cartons_3m)",
+      "notes": "Average 7.06. Next: scuffed corners, one torn tape end, softer bevel",
       "status": "redo",
-      "round": 4,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-24",
@@ -5448,6 +5531,23 @@
             "detail": 7,
             "mounting": 7,
             "light": 6.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
             "game": 7
           }
         }
