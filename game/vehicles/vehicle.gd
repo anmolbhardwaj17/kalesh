@@ -356,7 +356,7 @@ func _step(dt: float) -> void:
 	var com := xf.origin
 	var v := linear_velocity
 	var w := angular_velocity
-	input.update(tune, v.dot(-b.z) * 3.6, dt)
+	input.update(tune, v.dot(-b.z) * 3.6, dt, DriveInput.driven_ms(wheel_spin, _drives, tune.radius, _axle_mode))
 	var inv_i := get_inverse_inertia_tensor()
 	var inv_mass := 1.0 / mass
 	var space := get_world_3d().direct_space_state
@@ -450,7 +450,7 @@ func _step(dt: float) -> void:
 		var brk := input.brake
 		if hb and not front:
 			brk = maxf(brk, tune.handbrake)
-		var eng := input.engine if _drives[i] == 1 else 0.0
+		var eng := (input.engine_front if front else input.engine) if _drives[i] == 1 else 0.0
 		var fi := Tyre.forward_impulse(eng, brk, f.dot(vel), Tyre.inv_mass_along(inv_mass, inv_i, r, f), braked, dt)
 		var grip := tune.grip_front if front else (tune.grip_handbrake if hb else tune.grip_rear)
 		var cap := susp_force[i] * dt * grip
@@ -480,7 +480,8 @@ func _step(dt: float) -> void:
 		var tilt := up.cross(Vector3.UP).dot(fa)
 		var i_roll := 1.0 / maxf(1e-6, fa.dot(inv_i * fa))
 		sum_t += fa * (i_roll * (tune.roll_stiffness * tilt - tune.roll_damping * w.dot(fa)) * dt)
-	apply_central_impulse(sum_j)
+	# a platform drivetrain's air drag and rolling resistance (P2-327; zero for a hand written tune)
+	apply_central_impulse(sum_j + input.drag_impulse(v, -b.z, contacts > 0, mass, dt))
 	apply_torque_impulse(sum_t)
 
 

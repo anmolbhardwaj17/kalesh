@@ -408,13 +408,13 @@ func _teleport(where: Variant) -> bool:
 		return false
 	if where is Array and (where.size() == 3 or where.size() == 4):
 		var city := get_tree().get_first_node_in_group("world_stream")
-		# P2-032: a fourth number is the vehicle's compass heading (radians), so a staged drive starts along its lane
+		# P2-032: a fourth number is the vehicle's compass heading (radians), so a staged drive starts along its lane (P2-327: place() too)
 		var h := float(where[3]) if where.size() == 4 else NAN
 		if city != null:
 			if not await city.teleport(p, Vector3(float(where[0]), float(where[1]), float(where[2])), h):
 				return false
 		elif p.has_method("place"):
-			p.place(float(where[0]), float(where[2]))
+			p.place(float(where[0]), float(where[2]), h)
 		else:
 			p.global_position = Vector3(float(where[0]), float(where[1]), float(where[2]))
 		_events().emit_event("teleport", {"pos": where})

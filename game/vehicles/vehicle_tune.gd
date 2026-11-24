@@ -124,6 +124,11 @@ extends Resource
 @export var handbrake := 60.0
 ## With no pedal below this speed the brakes hold the car (it does not roll away on a slope).
 @export var park_kmh := 2.0
+## The platform drivetrain (P2-327, game/vehicles/platform/drivetrain.gd: the torque curve, ratios, clutch slip, shifts
+## by rpm, engine braking, real drag), written by the fit; empty (every hand written tune) drives the gear table above.
+## Its keys: idle_rpm, redline_rpm, launch_rpm, torque_nm, engine_brake_nm, ratios, reverse, final_drive, efficiency,
+## shift_up_rpm, shift_down_rpm, shift_time_s, layout, front_share, radius_m, drag_area_m2, rolling.
+@export var drivetrain: Dictionary = {}
 
 @export_group("Health")
 ## Data only for now (GAME.md "Vehicles and driving"): smoke under smoke_at, disabled at 0.
@@ -174,5 +179,5 @@ func to_dict() -> Dictionary:
 		"stiffness": stiffness, "compression": compression, "relaxation": relaxation, "gripFront": grip_front, "gripRear": grip_rear,
 		"maxSteer": max_steer, "engineN": engine, "gearForce": gear_force, "gearTopKmh": gears, "brake": brake, "health": health,
 		"body": body, "cameraView": camera_view, "rollStiffness": roll_stiffness, "leanMaxDeg": snappedf(rad_to_deg(lean_max), 0.1),
-		"axleSprings": axle_springs(), "ackermann": ackermann,
+		"axleSprings": axle_springs(), "ackermann": ackermann, "drivetrain": not drivetrain.is_empty(), "linearDamp": linear_damp,
 	}
