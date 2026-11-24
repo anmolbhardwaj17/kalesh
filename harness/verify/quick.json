@@ -634,6 +634,18 @@
         "city_access_gps",
         "golden_pd01_solid"
       ]
+    },
+    {
+      "path": "game/ui/pause_menu.gd",
+      "scenarios": [
+        "time_of_day_picker"
+      ]
+    },
+    {
+      "path": "game/core/time_presets.gd",
+      "scenarios": [
+        "time_of_day_picker"
+      ]
     }
   ]
 }
