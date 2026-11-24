@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T16:46:23.889Z",
+  "updated": "2026-11-24T16:46:52.105Z",
   "phases": [
     {
       "id": "P0",
@@ -16067,7 +16067,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-24 (mmwuxdafy): the owner decides if the car looks good, the critic score is advice. If the code body is under critic 7.0 after 2 rounds, merge it as a stand-in and put a red dashboard notice with day and dusk shots and side by sides asking the owner: keep the code body or switch to an imported model. Never start P2-344 without his yes."
+      ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
       "type": "vehicle",
