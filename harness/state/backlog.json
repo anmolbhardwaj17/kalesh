@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T13:54:08.452Z",
+  "updated": "2026-11-24T13:54:51.335Z",
   "phases": [
     {
       "id": "P0",
@@ -15377,16 +15377,23 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "attempt 1 failed: Verifier round 1: lm_red_fort critic 6.88 (material, wear, detail 6.5). Hue and saturation now match but value is about 0.2 too bright and hue about 8 degrees too orange (photo hue 5 to 8, value about 0.4), so it still reads salmon; foot band is a pale haze, soot or lime under merlons faint; lodge cornice wedge and ledge stub at 3 m; stray far block on the wall corner came back on 1 of 2 rf_wide runs (streaming race). Night light passes. Report harness/reports/verify_notes/P2-316_round1.md."
       ],
       "created": "2026-11-24T09:54:09.022Z",
       "type": "landmark",
-      "started": "2026-11-24T09:55:37.830Z",
+      "started": "2026-11-24T13:54:51.335Z",
       "zones": [
         "red_fort_surroundings"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Round 2 (last): hit the verifier's numbers by patch check at 2, 10 and 30 m (hue 5 to 10, value about 0.45), salt or stain foot band, soot or lime under the merlons, lodge cornice wedge and ledge stub, rf_wide_day 3 runs for the stray block",
+          "at": "2026-11-24T13:54:51.335Z"
+        }
       ]
     },
     {
