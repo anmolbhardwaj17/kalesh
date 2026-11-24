@@ -226,3 +226,6 @@ Why: Anmol 2026-11-25 asked why car tasks take 40 to 90 minutes; quick is 13 min
 
 ## 2026-11-25 P2-326 ladder_suv Ackermann 0.5
 Decision: ladder_suv ackermann 0.5 (was 0.8). Why: 0.8 turned the inner wheel 7.8 degrees more than the outer at full lock; a real road car is 2 to 6 degrees, 0.5 gives 4.5, the turning circle is unchanged. By: builder P2-326.
+
+## 2026-11-25 Fewer repeat checks
+Anmol: "Do you think this report each and every time thing and verifying so much is good for the system or bad?" then "Oh man, that would be great. Let's do it." Decision: builders run only their task's tests and scenarios (no per-task `verify --quick`); logic, data, tooling and doc tasks are self-checked by the orchestrator; look tasks keep one verifier that reuses matching builder results; `verify --quick` runs as a checkpoint on main every 3 or 4 merged tasks, a red one makes a priority 1 fix task; layer rebuilds and bakes only when inputs changed, once at the end. Why: task medians went from 15 to 50 to 280 min, mostly from the same heavy checks run two or three times and queued on the game lock. Risk accepted: a fault can sit on main for up to 3 tasks before the checkpoint finds it.
