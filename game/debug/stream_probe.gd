@@ -188,6 +188,13 @@ func hook(a: Array) -> Dictionary:
 			if o.has("atlas") and int(o.atlas) > 0:
 				SB.set_shadow_atlas(int(o.atlas))
 			return {"ok": true, "result": {"quality": SB._shadow_q, "atlas": SB._shadow_atlas}}
+		"dressing":
+			# P2-301: the street props' shadow rule for the golden audit's before and after count ({shadowRule: near or
+			# big}, dressing.gd set_shadow_rule); answers the near shadow count under it
+			var dr: Variant = city.get("dressing")
+			if dr == null:
+				return {"ok": false, "error": "stream(dressing): this city has no street dressing"}
+			return {"ok": true, "result": dr.set_shadow_rule(str(o.get("shadowRule", "near")))}
 		"lamps":
 			var lamps: Node = null
 			if get_tree().current_scene != null:
@@ -195,7 +202,7 @@ func hook(a: Array) -> Dictionary:
 			if lamps == null or not lamps.has_method("set_ab"):
 				return {"ok": false, "error": "stream(lamps): no street lamps in this scene (the stylised B look of the city makes them)"}
 			return {"ok": true, "result": lamps.set_ab(o)}
-	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps, shadow)" % cmd}
+	return {"ok": false, "error": "stream(cmd, opts): unknown cmd '%s' (info, path, record, probe, mem, holes, precision, layers, lamps, shadow, dressing)" % cmd}
 
 
 # ---------------------------------------------------------------- the scripted drive

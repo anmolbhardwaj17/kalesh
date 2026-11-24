@@ -114,7 +114,8 @@ static func _frame(m: PM, lod: int) -> void:
 	for c: Vector3 in [Vector3(-HX, HF, ZF), Vector3(HX, HF, ZF), Vector3(-HX, HB, ZB), Vector3(HX, HB, ZB)]:
 		# a bamboo pole, a little bent, set straight on the paving
 		var lean := Vector3(0.02 if c.x > 0.0 else -0.015, 0.0, 0.01)
-		m.tube(PackedVector3Array([Vector3(c.x, 0.0, c.z), Vector3(c.x, c.y * 0.5, c.z) + lean, Vector3(c.x, c.y + 0.06, c.z)]), 0.035, sides, true)
+		# (P2-301: the top ends inside the beam; 6 cm over it, it came up through the sheet and flickered there)
+		m.tube(PackedVector3Array([Vector3(c.x, 0.0, c.z), Vector3(c.x, c.y * 0.5, c.z) + lean, Vector3(c.x, c.y, c.z)]), 0.035, sides, true)
 		if lod == 0:
 			# the nodes of the bamboo
 			for y: float in [0.7, 1.55]:
@@ -133,7 +134,7 @@ static func _frame(m: PM, lod: int) -> void:
 		m.use("plastic_moulded", ROPE)
 		for c: Vector3 in [Vector3(-HX, HF, ZF), Vector3(HX, HF, ZF), Vector3(-HX, HB, ZB), Vector3(HX, HB, ZB)]:
 			m.push(Transform3D(Basis.IDENTITY, c + Vector3(0.0, -0.05, 0.0)))
-			m.prism(6, 0.042, 0.042, 0.0, 0.08, 0.0, true, 0.0, false)
+			m.prism(6, 0.052, 0.052, 0.0, 0.08, 0.0, true, 0.0, false)
 			m.pop()
 
 
@@ -153,12 +154,11 @@ static func _takht(m: PM, lod: int) -> void:
 static func _tarp(m: PM, lod: int) -> void:
 	m.use("plastic_moulded", BLUE)
 	var nx: int = [10, 4, 1][lod]
-	var nz: int = [6, 3, 1][lod]
+	var nz: int = [6, 4, 1][lod]
 	var pts := _tarp_grid(nx, nz, lod)
 	for j in nz:
 		for i in nx:
-			# the torn back corner (east): no tarp there
-			if lod == 0 and j == nz - 1 and i == nx - 1:
+			if _torn(i, j, nx, nz, lod):
 				continue
 			var u := (float(i) + 0.5) / nx
 			var v := (float(j) + 0.5) / nz
@@ -167,6 +167,11 @@ static func _tarp(m: PM, lod: int) -> void:
 			# the dried water stain in the lowest part of the sag
 			var low := clampf(1.0 - Vector2((u - 0.5) * 2.4, (v - 0.55) * 2.2).length(), 0.0, 1.0)
 			col = col.lerp(STAIN, low * 0.45)
+			# the patches sewn on (P2-301: the sheet's own cells in the patch's colour; as a second sheet 4 mm over a
+			# sagging grid they cut through it at the creases and flickered)
+			var patch := _patch(i, j, lod)
+			if patch.a > 0.0:
+				col = patch.lerp(STAIN, low * 0.25)
 			# creases and grime: each quad a shade off its neighbours
 			col = col.darkened(0.07 * absf(sin(float(i) * 3.7 + float(j) * 5.3)))
 			m.tint(col)
@@ -188,72 +193,88 @@ static func _tarp(m: PM, lod: int) -> void:
 			m.face([a1, b1, b + Vector3(0.0, -db, -0.015) + wb, a + Vector3(0.0, -da, -0.015) + wa], Vector3.FORWARD)
 	if lod > 0:
 		return
-	# the patches, a layer step over the sheet
-	for p: Array in PATCHES:
-		var c0: Vector2i = p[0]
-		var cw: Vector2i = p[1]
-		m.tint(p[2])
-		var corner := func(fu: float, fv: float) -> Vector3:
-			return _bilerp(pts, float(c0.x) + fu * cw.x, float(c0.y) + fv * cw.y) + Vector3(0.0, 0.004, 0.0)
-		var k := 2
-		for jj in k:
-			for ii in k:
-				var f0 := 0.08 + 0.84 * float(ii) / k
-				var f1 := 0.08 + 0.84 * float(ii + 1) / k
-				var g0 := 0.1 + 0.8 * float(jj) / k
-				var g1 := 0.1 + 0.8 * float(jj + 1) / k
-				_quad(m, corner.call(f0, g0), corner.call(f1, g0), corner.call(f1, g1), corner.call(f0, g1))
 	# the ropes: from the front corners down to the poles, ties from the grommets round the front beam, the back
 	# corners down to the stones
 	m.use("plastic_moulded", ROPE)
 	for sx: float in [-1.0, 1.0]:
 		var top: Vector3 = pts[0][0 if sx < 0.0 else nx]
-		m.tube(PackedVector3Array([top + Vector3(0.0, -0.3, -0.03), Vector3(sx * HX, 1.6, ZF - 0.03)]), 0.005, 3, false)
+		# (into the pole's middle: ending on its skin, the rope lay along it and flickered)
+		_cord(m, PackedVector3Array([top + Vector3(0.0, -0.3, -0.03), Vector3(sx * HX + (0.01 if sx > 0.0 else -0.008), 1.6, ZF)]), 0.01)
 	for i: int in TIES:
+		# from the grommet under the hem round the beam, up through the sheet behind the beam and back over the sheet
+		# to the grommet (P2-301: each run a layer step clear of the beam and the sheet)
 		var g: Vector3 = pts[0][i]
 		var bm := Vector3(g.x, HF, ZF - 0.04)
-		m.tube(PackedVector3Array([g + Vector3(0.0, -0.02, -0.02), bm + Vector3(0.0, -0.045, -0.035), bm + Vector3(0.0, -0.04, 0.035), bm + Vector3(0.0, 0.035, 0.03), g + Vector3(0.0, 0.01, 0.0)]), 0.0045, 3, false)
+		_cord(m, PackedVector3Array([g + Vector3(0.0, -0.03, -0.006), bm + Vector3(0.0, -0.045, -0.04), bm + Vector3(0.0, -0.045, 0.04), bm + Vector3(0.0, 0.02, 0.045), bm + Vector3(0.0, 0.07, 0.0), g + Vector3(0.0, 0.014, 0.0)]), 0.009)
 	for k in 2:
-		var corner: Vector3 = pts[nz][0] if k == 0 else pts[nz - 1][nx]
+		# (the back east corner is torn: its rope holds the side hem before the tear)
+		var corner: Vector3 = pts[nz][0] if k == 0 else pts[nz - 3][nx]
 		var st: Vector3 = STONE_AT[k]
-		m.tube(PackedVector3Array([corner + Vector3(0.0, -0.01, 0.0), st + Vector3(0.0, 0.12, 0.0)]), 0.005, 3, false)
+		_cord(m, PackedVector3Array([corner + Vector3(0.0, -0.01, 0.0), st + Vector3(0.0, 0.12, 0.0)]), 0.01)
 
 
-## The tarp's points: (nx + 1) by (nz + 1) over the beams, the sag with its creases.
+## The tarp's points: (nx + 1) by (nz + 1) over the beams, the sag with its creases. P2-301: a row of points lies on
+## each of the front and back beams and a column on each side beam (levels 0 and 1), 15 mm over the pole's top, and
+## the sag runs between them: the sheet rests on its frame. (The old grid sagged across the beams too, and they came up
+## through the sheet near the poles and flickered there.) The overhang beyond the beams does not sag.
 static func _tarp_grid(nx: int, nz: int, lod: int) -> Array:
-	var x0 := -HX - 0.2
-	var x1 := HX + 0.2
-	var z0 := ZF - 0.12
-	var z1 := ZB + 0.12
+	var xs := _lines(-HX - 0.2, -HX - 0.04, HX + 0.04, HX + 0.2, nx, lod < 2)
+	var zs := _lines(ZF - 0.12, ZF - 0.04, ZB + 0.04, ZB + 0.12, nz, true)
+	var zf := ZF - 0.04
+	var zb := ZB + 0.04
 	var pts := []
 	for j in nz + 1:
 		var row := []
+		var z: float = zs[j]
 		var v := float(j) / nz
+		var tv := clampf((z - zf) / (zb - zf), 0.0, 1.0)
 		for i in nx + 1:
+			var x: float = xs[i]
 			var u := float(i) / nx
-			var y := lerpf(HF, HB, v) + 0.045
+			var tu := clampf((x + HX + 0.04) / (2.0 * HX + 0.08), 0.0, 1.0)
+			var y := HF + (HB - HF) * (z - zf) / (zb - zf) + 0.045
 			# sag between the beams (front and back) and between the side beams, creases running to the ties
-			var s := 0.26 * sin(PI * v) * (0.35 + 0.65 * sin(PI * u))
-			s += 0.018 * sin(u * 31.0 + v * 7.0) * sin(PI * v)
+			var s := 0.26 * sin(PI * tv) * sin(PI * tu)
+			s += 0.018 * sin(u * 31.0 + v * 7.0) * sin(PI * tv) * sin(PI * tu)
 			if lod == 2:
 				s = 0.0
-			# the torn corner's neighbours droop
-			if lod == 0 and i >= nx - 1 and j >= nz - 1:
-				s += 0.08
-			row.append(Vector3(lerpf(x0, x1, u), y - s, lerpf(z0, z1, v)))
+			# the torn corner's inner point droops into the tear
+			if lod == 0 and i == nx - 2 and j == nz - 2:
+				s += 0.06
+			row.append(Vector3(x, y - s, z))
 		pts.append(row)
 	return pts
 
 
-## A point of the grid at fractional cell (i, j).
-static func _bilerp(pts: Array, fi: float, fj: float) -> Vector3:
-	var i := clampi(int(fi), 0, (pts[0] as Array).size() - 2)
-	var j := clampi(int(fj), 0, pts.size() - 2)
-	var u := fi - i
-	var v := fj - j
-	var a: Vector3 = (pts[j][i] as Vector3).lerp(pts[j][i + 1], u)
-	var b: Vector3 = (pts[j + 1][i] as Vector3).lerp(pts[j + 1][i + 1], u)
-	return a.lerp(b, v)
+## The n + 1 grid lines from a to d: on b and c (the beams) when `beams`, the rest spread evenly between them.
+static func _lines(a: float, b: float, c: float, d: float, n: int, beams: bool) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	if not beams or n < 3:
+		for k in n + 1:
+			out.append(lerpf(a, d, float(k) / n))
+		return out
+	out.append(a)
+	for k in n - 1:
+		out.append(lerpf(b, c, float(k) / (n - 2)))
+	out.append(d)
+	return out
+
+
+## The torn back corner (east, level 0): the corner cell over the crossing beams and the overhang beside it.
+static func _torn(i: int, j: int, nx: int, nz: int, lod: int) -> bool:
+	return lod == 0 and i >= nx - 2 and j >= nz - 2
+
+
+## The colour of a patch sewn over cell (i, j), or a clear colour.
+static func _patch(i: int, j: int, lod: int) -> Color:
+	if lod > 0:
+		return Color(0, 0, 0, 0)
+	for p: Array in PATCHES:
+		var c0: Vector2i = p[0]
+		var cw: Vector2i = p[1]
+		if i >= c0.x and i < c0.x + cw.x and j >= c0.y and j < c0.y + cw.y:
+			return p[2]
+	return Color(0, 0, 0, 0)
 
 
 ## A quad of the sheet as two triangles facing up.
@@ -289,7 +310,7 @@ static func _stool(m: PM) -> void:
 static func _bulb(m: PM) -> void:
 	var c: Vector3 = LIGHTS[0]
 	m.use("plastic_moulded", Color("#222222"))
-	m.tube(PackedVector3Array([Vector3(c.x, HF + 0.02, ZF - 0.04), Vector3(c.x + 0.01, c.y + 0.12, c.z)]), 0.003, 3, false)
+	_cord(m, PackedVector3Array([Vector3(c.x, HF + 0.02, ZF - 0.04), Vector3(c.x + 0.01, c.y + 0.12, c.z)]), 0.006)
 	m.push(Transform3D(Basis.IDENTITY, c + Vector3(0.0, 0.06, 0.0)))
 	m.prism(6, 0.016, 0.016, 0.0, 0.05, 0.0, true)
 	m.pop()
@@ -312,7 +333,11 @@ static func _goods(m: PM, lod: int) -> void:
 		if int(hp[6]) == 1:
 			_crate(m, hx + 0.02, hz + 0.02, 0.17, lod)
 			# the heap fills the crate to its brim and crowns over it
-			_heap(m, Vector3(0.0, 0.135, 0.0), hx + 0.016, hz + 0.016, float(hp[5]) - 0.125, hp[0], 0.95, lod, k)
+			# (P2-301: its rim a centimetre over the slats' tops when it crowns, else under them: level with them, the
+			# two flickered)
+			var crown := float(hp[5]) >= 0.19
+			var base := 0.135 if crown else 0.12
+			_heap(m, Vector3(0.0, base, 0.0), hx + 0.016, hz + 0.016, float(hp[5]) - base + 0.01, hp[0], 0.95, lod, k)
 		else:
 			if lod == 0 and k == 2:
 				# the jute sheet under the onions, its corners folded under
@@ -342,11 +367,13 @@ static func _goods(m: PM, lod: int) -> void:
 		var designs: Array = st[1]
 		var y0 := HF - 0.05
 		m.use("plastic_moulded", ROPE)
-		m.tube(PackedVector3Array([Vector3(x, HF + 0.02, ZF - 0.06), Vector3(x, y0 - 0.14 * designs.size(), ZF - 0.07)]), 0.0025, 3, false)
+		# (P2-301: the string behind the pouches, clear of their turned corners, and drawn as two crossed ribbons: a thin
+		# closed tube in this kind's two sided plastic met its own back faces at every edge and flickered)
+		_cord(m, PackedVector3Array([Vector3(x, HF + 0.02, ZF - 0.055), Vector3(x, y0 - 0.14 * designs.size(), ZF - 0.055)]), 0.005)
 		m.use("print_sign")
 		for j in designs.size():
 			var turn := 0.3 * sin(float(j) * 2.2 + x * 7.0)
-			_pouch(m, Vector3(x, y0 - 0.14 * j - 0.07, ZF - 0.075), turn, int(designs[j]))
+			_pouch(m, Vector3(x, y0 - 0.14 * j - 0.07, ZF - 0.08), turn, int(designs[j]))
 	# the open gunny sack of onions on the paving at the takht's east front, its mouth rolled down
 	m.use("plastic_moulded", JUTE)
 	m.push(Transform3D(Basis(Vector3.UP, 0.5), Vector3(0.98, 0.0, -0.8)))
@@ -358,6 +385,19 @@ static func _goods(m: PM, lod: int) -> void:
 	m.push(Transform3D(Basis(Vector3.UP, 0.4), Vector3(0.62, 0.0, 0.22)))
 	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.2, 0.01), Vector2(0.25, 0.14), Vector2(0.22, 0.34), Vector2(0.1, 0.44), Vector2(0.0, 0.5)]), 7, true)
 	m.pop()
+
+
+## A cord along `pts`, `w` wide: two ribbons crossed along each run (P2-301: this kind's plastic is two sided for the
+## tarp, and a thin closed tube drawn so meets its own back faces at its edges and flickers; a ribbon is one surface).
+static func _cord(m: PM, pts: PackedVector3Array, w: float) -> void:
+	for i in pts.size() - 1:
+		var a := pts[i]
+		var b := pts[i + 1]
+		var d := (b - a).normalized()
+		var side := d.cross(Vector3.FORWARD if absf(d.z) < 0.9 else Vector3.UP).normalized()
+		for k in 2:
+			var o := side.rotated(d, PI * 0.25 + PI * 0.5 * k) * (w * 0.5)
+			m.face([a - o, a + o, b + o, b - o])
 
 
 ## A heap of produce with its base rectangle (half sizes hx, hz) at `c` in the frame, `h` high at its crown: a lumpy

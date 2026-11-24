@@ -8,6 +8,7 @@ const Kinds := preload("res://world/props/prop_kinds.gd")
 const PropLib := preload("res://world/props/prop_library.gd")
 const Placer := preload("res://world/props/prop_placer.gd")
 const Lib := preload("res://render/materials/material_library.gd")
+const Finish := preload("res://world/props/prop_finish.gd")
 
 var t: RefCounted
 var tree: SceneTree
@@ -140,6 +141,28 @@ func test_baked_and_cut_kinds_draw_their_maps() -> void:
 			t.ok(found, "%s: the panel draws its cut map" % id)
 	t.ok(baked >= 3, "the baked kinds' levels (%d)" % baked)
 	t.ok(Lib.variant("LIB_BAKE").code.replace("#define LIB_BAKE\n#define LIB_BASIS\n", "") == Lib.SURFACE.code, "the bake variant is the library shader with its layer defined")
+
+
+## P2-301, WORLD_LOGIC.md "Coplanar layers": no level of a kind has two faces within a layer step (4 mm) in one plane
+## (prop_finish.gd; the exporter refuses them), except the kinds on its debt list, which must still have one (a kind
+## that is clean leaves the list).
+func test_builds_have_no_faces_within_a_layer_step() -> void:
+	for id: String in Kinds.IDS:
+		var info := Kinds.info(id)
+		if not bool(info.code):
+			continue
+		var both := Finish.two_sided(info.opts)
+		var faults := 0
+		var first := ""
+		for lod in (info.lod_m as Array).size():
+			var f := Finish.faults((Kinds.script_of(id).call("build", lod) as RefCounted).call("mesh"), both, Finish.GAP, 1)
+			if not f.is_empty() and first == "":
+				first = "level %d: %s" % [lod, Finish.describe(f[0])]
+			faults += f.size()
+		if Finish.DEBT.has(id):
+			t.ok(faults > 0, "%s: on the mesh finish debt list (%s) and still has a fault; clean now, so take it off" % [id, Finish.DEBT[id]])
+		else:
+			t.ok(faults == 0, "%s: no two faces within %.0f mm in one plane (%s)" % [id, Finish.GAP * 1000.0, first])
 
 
 func test_the_placer_draws_one_multimesh_per_kind_and_level() -> void:

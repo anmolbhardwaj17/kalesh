@@ -11,6 +11,7 @@ extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
 const PH := preload("res://world/props/prop_high.gd")
+const PF := preload("res://world/props/prop_finish.gd")
 const SOURCE := "code_model"
 const LOD_M := [30.0, 90.0, 230.0]
 const SHADOW := [true, true, false]
@@ -33,6 +34,7 @@ const WHEEL_Z := 0.6
 const GREEN := Color("#2f6040")
 const YELLOW := Color("#c9a233")
 const JUTE := Color("#8f7a58")
+const HANDLE_R := 0.028
 
 
 static func build(lod: int) -> PM:
@@ -56,11 +58,17 @@ static func _draw(m: PM, lod: int) -> PM:
 	return m
 
 
+## The handle on side `sz`: the beam's end run on as a pipe, rising a little to the hand.
+static func _handle(sz: float) -> PackedVector3Array:
+	var z := sz * 0.45
+	return PackedVector3Array([Vector3(DX0 + 0.02, DECK_Y - 0.08, z), Vector3(DX0 - 0.25, DECK_Y - 0.07, z * 0.97), Vector3(HX, DECK_Y - 0.04, z * 0.92)])
+
+
 static func _deck(m: PM, lod: int) -> void:
 	var e := 0.006 if lod == 0 else 0.0
 	m.use("wood_plank")
 	if lod == 2:
-		m.box(Vector3(DX0, DECK_Y - 0.04, -0.5), Vector3(DX1, DECK_Y, 0.5))
+		m.box(Vector3(DX0, DECK_Y - 0.035, -0.5), Vector3(DX1, DECK_Y, 0.5))
 	else:
 		for k in 7:
 			var z0 := -0.5 + k * 0.143
@@ -71,19 +79,23 @@ static func _deck(m: PM, lod: int) -> void:
 		var z := sz * 0.45
 		m.box(Vector3(DX0, DECK_Y - 0.13, z - 0.04), Vector3(DX1, DECK_Y - 0.035, z + 0.04), e)
 		var n: int = [6, 4, 3][lod]
-		m.tube(PackedVector3Array([Vector3(DX0 + 0.02, DECK_Y - 0.08, z), Vector3(DX0 - 0.25, DECK_Y - 0.07, z * 0.97), Vector3(HX, DECK_Y - 0.04, z * 0.92)]), 0.028, n, true)
+		m.tube(_handle(sz), HANDLE_R, n, true)
 		if lod < 2:
 			# the side rail
 			m.box(Vector3(DX0 + 0.02, DECK_Y, z + sz * 0.02), Vector3(DX1 - 0.02, DECK_Y + 0.07, z + sz * 0.05), e)
 	if lod < 2:
+		# the cross bearers, two layer steps under the beams' tops (P2-301: flush, the two tops flickered through the
+		# gaps between the planks, and one step still did in the scan from 20 m)
 		for x: float in [DX0 + 0.1, WHEEL_X, DX1 - 0.1]:
-			m.box(Vector3(x - 0.04, DECK_Y - 0.12, -0.5), Vector3(x + 0.04, DECK_Y - 0.035, 0.5), e)
+			m.box(Vector3(x - 0.04, DECK_Y - 0.12, -0.5), Vector3(x + 0.04, DECK_Y - 0.035 - 2.0 * PF.LIFT, 0.5), e)
 	if lod == 0:
-		# yellow bands on the handles, where hands go
+		# yellow bands on the handles, where hands go: a sleeve on the handle's own line, a layer step over its pipe
+		# (P2-301: on a line of its own, 2 mm over the pipe, the two crossed and flickered)
 		m.tint(YELLOW)
 		for sz: float in [-1.0, 1.0]:
-			var z := sz * 0.45 * 0.94
-			m.tube(PackedVector3Array([Vector3(HX + 0.04, DECK_Y - 0.043, z), Vector3(HX + 0.3, DECK_Y - 0.055, z * 1.01)]), 0.03, 6, true)
+			var a := _handle(sz)[1]
+			var b := _handle(sz)[2]
+			m.tube(PackedVector3Array([b.lerp(a, 0.15), b.lerp(a, 0.85)]), HANDLE_R + PF.LIFT / cos(PI / 6.0), 6, true)
 		m.tint(GREEN)
 	# the prop leg under the handle end: a stick from the beam ends to the paving
 	m.use("metal_painted_dark")

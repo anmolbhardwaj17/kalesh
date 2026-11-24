@@ -10,6 +10,7 @@
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
+const PF := preload("res://world/props/prop_finish.gd")
 const SOURCE := "code_model"
 const LOD_M := [25.0, 70.0, 160.0]
 const SHADOW := [true, true, false]
@@ -72,7 +73,7 @@ static func build(lod: int) -> PM:
 		var slot := (2.0 * x_in - 4.0 * BAR_W) / 5.0
 		for b in 4:
 			var cx := -x_in + slot * (b + 1) + BAR_W * (b + 0.5)
-			var top := slot_top(cx) + 0.01
+			var top := slot_top(cx) + 0.04
 			var hw := BAR_W * 0.5
 			var f := slot * 0.3 if lod == 0 else 0.0
 			var bar := PackedVector2Array([Vector2(cx - hw - f, BASE_Y - 0.02), Vector2(cx + hw + f, BASE_Y - 0.02)])
@@ -83,8 +84,8 @@ static func build(lod: int) -> PM:
 				bar.append_array(PackedVector2Array([Vector2(cx - hw - f * 0.08, BASE_Y + f * 0.7), Vector2(cx - hw - f * 0.35, BASE_Y + f * 0.25)]))
 			else:
 				bar.append_array(PackedVector2Array([Vector2(cx + hw, top), Vector2(cx - hw, top)]))
-			# (a hair inside the frame's faces, so the two never fight where they overlap)
-			m.slab(bar, -FRAME_Z + 0.002, FRAME_Z - 0.002, e * 0.4, true, true, -FRAME_K, FRAME_K)
+			# (a layer step inside the frame's faces, so the two never fight where they overlap; P2-301: 2 mm flickered)
+			m.slab(bar, -FRAME_Z + PF.LIFT, FRAME_Z - PF.LIFT, e * 0.4, true, true, -FRAME_K, FRAME_K)
 	else:
 		var plate := PackedVector2Array([Vector2(-L, BASE_Y - 0.02), Vector2(L, BASE_Y - 0.02)])
 		for k in 5:
@@ -113,30 +114,31 @@ static func build(lod: int) -> PM:
 		m.lathe(PackedVector2Array([Vector2(0.032, -0.005), Vector2(0.032, 0.014), Vector2(0.026, 0.02), Vector2(0.0, 0.021)]), 10, true)
 		m.pop()
 	if lod < 2:
-		# the force's sticker on the crown, both faces
+		# the force's sticker on the crown, both faces, a layer step proud of it (P2-301: at 1.2 mm it flickered, 32 px
+		# over the golden views)
 		m.use("print_sign")
 		for sz: float in [-1.0, 1.0]:
 			var y0 := 1.076
 			var y1 := 1.106
-			var z0 := FRAME_Z + FRAME_K * y0 + 0.0012
-			var z1 := FRAME_Z + FRAME_K * y1 + 0.0012
+			var z0 := FRAME_Z + FRAME_K * y0 + PF.LIFT
+			var z1 := FRAME_Z + FRAME_K * y1 + PF.LIFT
 			var r := 0.19 * sz
 			m.picture(Vector3(-r, y0, sz * z0), Vector3(r, y0, sz * z0), Vector3(r, y1, sz * z1), Vector3(-r, y1, sz * z1), Vector3(0, -FRAME_K, sz).normalized())
 		# white reflective bands round the posts and the bars at 0.85 m, both faces
 		# (white moulded-in reflective strips: the barrier's own plastic, tinted white, so they age with it)
 		m.use("plastic_moulded", TAPE)
 		var slot2 := (2.0 * x_in - 4.0 * BAR_W) / 5.0
-		# (x from, x to, how far the face is set in: the bars stand 2 mm behind the frame's faces)
+		# (x from, x to, how far the face is set in: the bars stand a layer step behind the frame's faces)
 		var xs: Array[Vector3] = [Vector3(-L + 0.012, -x_in - 0.004, 0.0), Vector3(x_in + 0.004, L - 0.012, 0.0)]
 		for b in 4:
 			var cx := -x_in + slot2 * (b + 1) + BAR_W * (b + 0.5)
-			xs.append(Vector3(cx - BAR_W * 0.5 + 0.004, cx + BAR_W * 0.5 - 0.004, 0.002))
+			xs.append(Vector3(cx - BAR_W * 0.5 + 0.004, cx + BAR_W * 0.5 - 0.004, PF.LIFT))
 		for sz: float in [-1.0, 1.0]:
 			for x: Vector3 in xs:
 				var ya := 0.82
 				var yb := 0.88
-				var za := sz * (FRAME_Z - x.z + FRAME_K * ya + 0.0015)
-				var zb := sz * (FRAME_Z - x.z + FRAME_K * yb + 0.0015)
+				var za := sz * (FRAME_Z - x.z + FRAME_K * ya + PF.LIFT)
+				var zb := sz * (FRAME_Z - x.z + FRAME_K * yb + PF.LIFT)
 				m.face([Vector3(x.x, ya, za), Vector3(x.y, ya, za), Vector3(x.y, yb, zb), Vector3(x.x, yb, zb)], Vector3(0, -FRAME_K, sz).normalized())
 	return m
 

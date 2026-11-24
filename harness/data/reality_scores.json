@@ -303,14 +303,14 @@
         "harness/design/reference/reality/plot_barricade/00.jpg"
       ],
       "scores": {
-        "shape": 8.5,
+        "shape": 8,
         "size": 8,
-        "material": 8,
+        "material": 7,
         "wear": 7,
-        "detail": 8.5,
+        "detail": 7,
         "mounting": 8,
-        "light": 7.5,
-        "game": 9
+        "light": 7,
+        "game": 7
       },
       "view": "road",
       "why": {
@@ -2112,14 +2112,14 @@
         "harness/design/reference/owner/netaji_subhash_marg/03_streetview_2025-10_162.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 8,
         "material": 7,
-        "wear": 7,
-        "detail": 7.5,
+        "wear": 6,
+        "detail": 7,
         "mounting": 8,
-        "light": 7.5,
-        "game": 8
+        "light": 7,
+        "game": 7
       },
       "view": "road",
       "why": {
@@ -2678,14 +2678,14 @@
         "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg"
       ],
       "scores": {
-        "shape": 8.5,
+        "shape": 7,
         "size": 8,
-        "material": 8,
-        "wear": 7.5,
-        "detail": 8,
-        "mounting": 8.5,
-        "light": 7.5,
-        "game": 8
+        "material": 7,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 8,
+        "light": 7,
+        "game": 7
       },
       "view": "road",
       "why": {
@@ -3642,14 +3642,14 @@
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
       ],
       "scores": {
-        "shape": 8,
+        "shape": 7,
         "size": 8,
-        "material": 7.5,
-        "wear": 7,
-        "detail": 7.5,
-        "mounting": 7.5,
+        "material": 6,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
         "light": 7,
-        "game": 7.5
+        "game": 7
       },
       "view": "walkup",
       "why": {
@@ -3949,12 +3949,12 @@
       "scores": {
         "shape": 8,
         "size": 8,
-        "material": 7.5,
+        "material": 7,
         "wear": 7,
-        "detail": 7.5,
-        "mounting": 7.5,
+        "detail": 7,
+        "mounting": 7,
         "light": 7,
-        "game": 7.5
+        "game": 7
       },
       "view": "walkup",
       "why": {

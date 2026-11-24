@@ -8,9 +8,12 @@
 ## (tools/assets/prop_faces.mjs writes them) and embedded in the model as the slot's albedo image.
 ##   godot --headless --path game -s <this file> -- <out dir> [id,id,...] [faces dir]
 ## Prints "EXPORT <id> <file> <tris per level>" per kind and "EXPORT_DONE <n>"; "EXPORT_FAIL <why>" on an error.
+## The mesh finish (P2-301, game/world/props/prop_finish.gd): a level with two faces within a layer step (4 mm) in one
+## plane is refused ("FINISH <id> <level> <pairs> <first>" names it; kinds on its DEBT list are written and named).
 extends SceneTree
 
 const Kinds := preload("res://world/props/prop_kinds.gd")
+const Finish := preload("res://world/props/prop_finish.gd")
 
 var _faces := ""
 
@@ -64,8 +67,16 @@ func export_kind(id: String, info: Dictionary, file: String) -> String:
 	var images: Dictionary = Kinds.script_of(id).get_script_constant_map().get("IMAGES", {})
 	var bake: Dictionary = info.get("bake", {})
 	var high_file := ""
+	var both := Finish.two_sided(info.opts)
 	for lod in lv.size():
 		var mesh: ArrayMesh = lv[lod].mesh()
+		# (P2-301) the mesh finish: no two faces within a layer step in one plane (WORLD_LOGIC.md "Coplanar layers")
+		var faults := Finish.faults(mesh, both)
+		if not faults.is_empty():
+			print("FINISH %s %d %d %s" % [id, lod, faults.size(), Finish.describe(faults[0])])
+			if not Finish.DEBT.has(id):
+				root.free()
+				return "level %d: %d pairs of faces within %.0f mm in one plane (the mesh finish, prop_finish.gd), the first %s" % [lod, faults.size(), Finish.GAP * 1000.0, Finish.describe(faults[0])]
 		if lod in (bake.get("lods", []) as Array):
 			# (P2-264) a baked level: its atlas (UV2) and its mesh for the baker, the high build once
 			var err := _unwrap(mesh, float(bake.get("texel", 0.01)))

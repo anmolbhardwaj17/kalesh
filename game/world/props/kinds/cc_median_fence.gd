@@ -8,6 +8,7 @@
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
+const PF := preload("res://world/props/prop_finish.gd")
 const SOURCE := "code_parametric"
 const BAY_M := 1.5
 const LOD_M := [20.0, 55.0, 120.0]
@@ -23,6 +24,10 @@ const COLLISION := {"shape": "box", "size": [1.5, 1.0, 0.06], "centre": [0.0, 0.
 const SEE_THROUGH := true
 const GREEN := Color("#2f6b3c")
 const PANEL_H := 0.9
+## The post pipe's radius (its foot flares to 24 mm), the tension wires' heights and radius (level 0).
+const POST_R := 0.024
+const WIRE_Y := [0.04, PANEL_H + 0.04]
+const WIRE_R := 0.003
 
 
 static func build(lod: int) -> PM:
@@ -32,8 +37,14 @@ static func build(lod: int) -> PM:
 	m.use("metal_painted", GREEN)
 	# the post: a round pipe on its start, 1.0 m, capped
 	m.lathe(PackedVector2Array([Vector2(0.024, 0.0), Vector2(0.021, 0.03), Vector2(0.021, 0.98), Vector2(0.012, 1.0), Vector2(0.0, 1.005)]) if lod == 0 else PackedVector2Array([Vector2(0.021, 0.0), Vector2(0.021, 1.0), Vector2(0.0, 1.0)]), 8 if lod == 0 else 4, true)
-	# the panel: columns of quads whose top sags toward mid bay and whose face bulges out a little
+	# the panel: columns of quads whose top sags toward mid bay and whose face bulges out a little. P2-301: it runs from
+	# this bay's post to the next one's (each pipe's outside, POST_R and a layer step clear: through the pipe its face met
+	# the pipe's edge and flickered) and between the tension wires (a step clear of each: their faces 1.5 mm off it did)
 	m.use("plot_fence", GREEN)
+	var xa := POST_R + PF.LIFT
+	var xb := BAY_M - POST_R - PF.LIFT
+	var ya := WIRE_Y[0] + (WIRE_R + PF.LIFT if lod == 0 else 0.0)
+	var yt := PANEL_H + 0.04 - (WIRE_R + PF.LIFT if lod == 0 else 0.0)
 	var cols := 6 if lod == 0 else (3 if lod == 1 else 1)
 	for k in cols:
 		var u0 := float(k) / cols
@@ -42,21 +53,24 @@ static func build(lod: int) -> PM:
 		for u: float in [u0, u1]:
 			var sag := sin(PI * u) * 0.02
 			var bulge := sin(PI * u) * 0.018
-			p.append([Vector3(u * BAY_M, 0.04, bulge * 0.5), Vector3(u * BAY_M, 0.04 + PANEL_H - sag, bulge)])
-		var a := m.vert(p[0][0], Vector3.FORWARD, Vector2(u0 * BAY_M, 0.0))
-		var b := m.vert(p[1][0], Vector3.FORWARD, Vector2(u1 * BAY_M, 0.0))
-		var c := m.vert(p[1][1], Vector3.FORWARD, Vector2(u1 * BAY_M, 1.0))
-		var d := m.vert(p[0][1], Vector3.FORWARD, Vector2(u0 * BAY_M, 1.0))
+			var x := lerpf(xa, xb, u)
+			p.append([Vector3(x, ya, bulge * 0.5), Vector3(x, yt - sag, bulge)])
+		var va := (ya - 0.04) / PANEL_H
+		var vb := (yt - 0.04) / PANEL_H
+		var a := m.vert(p[0][0], Vector3.FORWARD, Vector2(lerpf(xa, xb, u0), va))
+		var b := m.vert(p[1][0], Vector3.FORWARD, Vector2(lerpf(xa, xb, u1), va))
+		var c := m.vert(p[1][1], Vector3.FORWARD, Vector2(lerpf(xa, xb, u1), vb))
+		var d := m.vert(p[0][1], Vector3.FORWARD, Vector2(lerpf(xa, xb, u0), vb))
 		m.tri_i(a, b, c)
 		m.tri_i(a, c, d)
 	if lod == 0:
 		m.use("metal_painted", GREEN)
-		for y: float in [0.04, PANEL_H + 0.04]:
+		for y: float in WIRE_Y:
 			var w := PackedVector3Array()
 			for k in 5:
 				var u := float(k) / 4.0
 				var sag := sin(PI * u) * (0.02 if y > 0.5 else 0.0)
 				w.append(Vector3(u * BAY_M, y - sag, sin(PI * u) * (0.018 if y > 0.5 else 0.009)))
-			m.tube(w, 0.003, 3, false)
+			m.tube(w, WIRE_R, 3, false)
 	m.pop()
 	return m

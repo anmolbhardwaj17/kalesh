@@ -4,6 +4,7 @@
 // node_modules, and prints its path. The verifier runs verify.mjs and shoot.mjs from that folder, so its reports and
 // screenshots stay in .worktrees/verify/harness/reports and never touch the main checkout.
 // The full tile set (game/world/tiles/) is copied from the main checkout when it carries the commit's game/world/tiles.hash.
+// P2-315: the street dressing the builder regenerated there (dress.json, dress/) is cloned in too, after a consistency and bake hash check.
 // P2-306: the gitignored test inputs (data/pilot*, data/ual, the other data/ folders, harness/reports/map without its
 // pictures) are cloned from the main checkout too (snapinputs.mjs), so npm test in the snapshot runs the same tests as
 // in the main checkout; the last line says whether the builder's quick run covers the snapshot (freshreport --tree).
@@ -15,6 +16,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { ROOT, R } from './lib.mjs';
 import { provideTiles } from './tileset.mjs';
 import { provideInputs } from './snapinputs.mjs';
+import { provideDress } from './snapdress.mjs';
 
 const USAGE = 'Usage: node harness/bin/snapshot.mjs [<commit>] [--name <folder>]   (default HEAD into .worktrees/verify; --name verify2 for the lane 2 verifier)';
 const sh = (c, cwd = ROOT) => execSync(c, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -43,6 +45,10 @@ if (!fs.existsSync(nm)) fs.symlinkSync(R('node_modules'), nm, 'dir');
 const tiles = provideTiles(WT, ROOT);
 if (!tiles.ok) { console.log(`SNAPSHOT ${sha} at ${WT} STOPPED: ${tiles.reason}`); process.exit(1); }
 if (tiles.status !== 'none') console.log(`tiles: ${tiles.status} (${tiles.reason})`);
+// The street dressing (game/world/tiles/dress.json and dress/) is regenerated without a rebake, so the tile check above keeps
+// an older copy: clone the main checkout's dress when it is consistent and made for these tiles (P2-315, snapdress.mjs).
+const dress = provideDress(WT, ROOT);
+console.log(`dress: ${dress.status} (${dress.reason})${dress.status === 'refused' ? '  <-- the snapshot may lack the builder\'s dressing' : ''}`);
 // The gitignored test inputs (P2-306): without them the snapshot's npm test skipped or failed tests the builder's passed.
 const t0 = Date.now();
 const inputs = provideInputs(WT, ROOT);
