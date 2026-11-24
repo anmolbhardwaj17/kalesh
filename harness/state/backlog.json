@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T16:38:25.837Z",
+  "updated": "2026-11-24T16:38:29.272Z",
   "phases": [
     {
       "id": "P0",
@@ -4167,7 +4167,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Anmol 2026-11-13 cannot make animations in Blender: the auto seat, scooter ride and speed vault clips are builder work now, not art requests (cards removed). Build them in Godot as authored poses and short keyframed clips on the UAL rig (IK for hands on the handlebar and wheel, feet on the floor board), or from free CC0 clips where they exist. Never ask the owner for animation files."
+        "Anmol 2026-11-13 cannot make animations in Blender: the auto seat, scooter ride and speed vault clips are builder work now, not art requests (cards removed). Build them in Godot as authored poses and short keyframed clips on the UAL rig (IK for hands on the handlebar and wheel, feet on the floor board), or from free CC0 clips where they exist. Never ask the owner for animation files.",
+        "Car platform (RP-63): on platform cars doors open through the assembler (open(id, amount), hinge pivots and door handle and seat mounts from the body pack: VEHICLE_PLATFORM.md section 7, task P2-329). Use those instead of new door code."
       ],
       "created": "2026-11-13T08:00:55.449Z",
       "type": "system",
