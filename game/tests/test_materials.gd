@@ -170,6 +170,12 @@ func test_kit_stand_ins_are_library_kinds() -> void:
 	t.ok(Lib.id_of(ma) == "kit_structure" and ma != mb, "a tagged stand-in gets its library material, one per set of options")
 	t.near(float(ma.get_shader_parameter("wear")), 0.75, 1e-6, "with the wear it was tagged with")
 	t.ok(Lib.describe(st.material_for(Lib.tag(StandardMaterial3D.new(), "kit_stone"))).depth == "bump", "landmark stone has its depth layer")
+	# P2-314: the Lal Mandir's limewash carries its near layer (brush, damp, flaking at the foot) to the shader
+	var spec: Array = Lib.LANDMARK_SURFACE["jain_temple"]
+	var lw: ShaderMaterial = st.material_for(Lib.tag(StandardMaterial3D.new(), str(spec[0]), (spec[1] as Dictionary).duplicate()))
+	var lime: Variant = lw.get_shader_parameter("lime")
+	t.ok(lime is Vector4 and lime.x > 0.0 and lime.y > 0.0 and lime.z > 0.0, "the Lal Mandir limewash has its brush, damp and flaking layer: %s" % str(lime))
+	t.ok(Lib.surface("kit_limewash").get_shader_parameter("lime") == Vector4.ZERO, "a plain limewash keeps the layer off")
 	Lib.reset()
 
 

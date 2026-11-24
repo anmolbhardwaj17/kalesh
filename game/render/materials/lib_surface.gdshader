@@ -72,6 +72,13 @@ uniform vec4 render = vec4(0.0);
 // parapet (the merlons shed water through their gaps: soot-grey runs and pale lime runs a few metres long, a grimy film
 // just under the crest), w water stains (big soft patches a few metres across) and the odd replaced block
 uniform vec4 weather = vec4(0.0);
+// a limewashed or lime-painted wall up close (P2-314, the Lal Mandir; 0: off; kind 3, upright faces): x the strength
+// of the brush and the lime's chalky cloud (criss-cross strokes of a wide lime brush and a mottle at every scale the
+// screen can draw, each octave faded by the pixel's footprint, so a wall at 5 to 25 m keeps its grain: the noise
+// texture is mipped to its mean there), y the top of the damp over the foot in metres (rising damp from the washed
+// paving: the coat darker and richer, its top ragged), z the top of the band at the foot where the coat has flaked
+// off in patches (an older white coat or the grey lime plaster under it, a pale lifted rim), with contact_mode 1
+uniform vec4 lime = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 
@@ -88,6 +95,22 @@ varying vec3 v_bx;
 varying vec3 v_by;
 varying vec3 v_bz;
 #endif
+
+// hash value noise, one cell a unit (not the noise texture: that is mipped to its mean at a few metres)
+float lime_vn(vec2 q) {
+	vec2 i = floor(q);
+	vec2 f = fract(q);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(lib_hash(i), lib_hash(i + vec2(1.0, 0.0)), u.x), mix(lib_hash(i + vec2(0.0, 1.0)), lib_hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+// one octave of the lime's grain, cells `c` m (along, up), faded out where the pixel's footprint `f` nears a cell on
+// either axis: it only shows where the screen draws it a few pixels wide (no speckle, no shimmer). A long thin cell
+// survives a grazing view along the wall, where the footprint along it is large and the one up it small.
+float lime_oct(vec2 q, vec2 c, vec2 f) {
+	vec2 k = f / c;
+	return (lime_vn(q / c) - 0.5) * (1.0 - smoothstep(0.25, 0.6, max(k.x, k.y)));
+}
 
 void vertex() {
 	v_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -338,6 +361,53 @@ void fragment() {
 				col = mix(col, col * 0.62, max(lift, 0.0) * 0.6);
 				col = mix(col, cement, flake * 0.9);
 				h += -(pore * 0.0012 + pit * 0.002 + cj * 0.004 + flake * 0.0015) + max(lift, 0.0) * 0.0008;
+			}
+			if (lime.x > 0.0 && wall) {
+				// limewash up close (P2-314: the Lal Mandir's north face in the afternoon shade, along the Chowk at a grazing
+				// angle, read 0.006 to 0.011 near detail against 0.0105: the noise texture is mipped to its mean there)
+				// the lime's chalky cloud at every scale the screen can draw, 1.5 to 12 cm
+				float cloud = lime_oct(p + 3.1, vec2(0.015), fwp) + lime_oct(p + 7.7, vec2(0.03), fwp) * 0.9
+					+ lime_oct(p + 1.3, vec2(0.06), fwp) * 0.8 + lime_oct(p + 5.9, vec2(0.12), fwp) * 0.6;
+				// the brush: a wide lime brush worked in crossing strokes a hand long and two fingers wide (turned
+				// 40 degrees each way, their footprint turned with them), and the horizontal drag of the last pass, long
+				// and thin, which is what a view along the wall still draws
+				const float bc = 0.766;
+				const float bs = 0.643;
+				vec2 q1 = vec2(p.x * bc + p.y * bs, p.y * bc - p.x * bs);
+				vec2 q2 = vec2(p.x * bc - p.y * bs, p.y * bc + p.x * bs);
+				vec2 fr = vec2(fwp.x * bc + fwp.y * bs, fwp.y * bc + fwp.x * bs);
+				float xw = smoothstep(0.35, 0.65, lib_fbm(p * 1.3 + 151.0));
+				float stroke = mix(lime_oct(q1 + 11.0, vec2(0.22, 0.022), fr), lime_oct(q2 + 13.0, vec2(0.22, 0.022), fr), xw);
+				float drag = lime_oct(p + 17.0, vec2(0.45, 0.018), fwp) + lime_oct(p + 19.0, vec2(0.9, 0.045), fwp) * 0.8;
+				col *= 1.0 + lime.x * (cloud * 0.9 + stroke * 0.8 + drag * 0.9);
+				h += (stroke + drag * 0.5) * 0.0005;
+				if (contact_mode == 1) {
+					float hl = max(v_l.y, 0.0);
+					// rising damp from the washed paving: the coat darker and richer under a ragged top that wanders
+					// along the wall, a dark tide mark at the top where the water stops, blotchy inside
+					if (lime.y > 0.0) {
+						float dtop = lime.y * (0.7 + 0.6 * lib_fbm(vec2(pa.x * 0.7, 3.0) + 37.0)) + lime_oct(vec2(p.x, 0.5), vec2(0.09, 1.0), fwp) * 0.08;
+						float damp = (1.0 - smoothstep(dtop - 0.12, dtop + 0.01, hl)) * (0.75 + 0.5 * (lime_oct(p + 23.0, vec2(0.05), fwp) + lime_oct(p + 29.0, vec2(0.16, 0.08), fwp)));
+						col = mix(col, col * vec3(0.66, 0.62, 0.62), clamp(damp, 0.0, 1.0) * 0.8);
+						float tide = (1.0 - smoothstep(0.006, 0.03, abs(hl - dtop - 0.005))) * (0.6 + 0.4 * lib_vn(vec2(p.x * 4.0, 1.0)));
+						col = mix(col, col * 0.6 + LIB_GRIME * 0.4, tide * 0.55);
+						r = mix(r, 0.97, damp * 0.4);
+					}
+					// the coat flaked off at the foot in patches a palm to a forearm across, more of it lower down: an older
+					// white coat under it, or the grey lime plaster where both have gone, with a pale lifted rim
+					if (lime.z > 0.0) {
+						float fl = lib_fbm(pa * 2.4 + 301.0) + lime_oct(pa + 31.0, vec2(0.04), fwp) * 0.12;
+						float thr = mix(0.55, 0.74, smoothstep(0.0, lime.z, hl));
+						float band = 1.0 - smoothstep(lime.z * 0.8, lime.z, hl);
+						float off = smoothstep(thr, thr + 0.012, fl) * band;
+						float rim = (smoothstep(thr - 0.03, thr - 0.01, fl) * band - off);
+						vec3 under = mix(vec3(0.3, 0.28, 0.24), vec3(0.15, 0.14, 0.12), smoothstep(0.3, 0.55, lib_fbm(pa * 3.7 + 307.0)));
+						under *= 1.0 + lime_oct(p + 37.0, vec2(0.02), fwp) * 0.6;
+						col = mix(col, col * 1.2 + 0.012, max(rim, 0.0) * 0.4);
+						col = mix(col, under, off * 0.9);
+						h += -off * 0.0012 + max(rim, 0.0) * 0.0006;
+					}
+				}
 			}
 		} else if (kd == 4 || kd == 9) {
 			// painted metal, plastic and rubber: an even coat, chips down to the primer or the steel (tone2) where it is

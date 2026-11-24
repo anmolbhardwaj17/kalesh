@@ -4758,64 +4758,31 @@
     },
     {
       "id": "lm_jain_temple",
-      "task": "P2-298",
-      "date": "2026-11-21",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-298 404cd7c",
-      "commit": "404cd7c",
-      "source": {
-        "report": "harness/data/critic/P2-298/2026-11-21_2.json",
-        "role": "verifier",
-        "task": "P2-298",
-        "commit": "404cd7c"
-      },
+      "task": "P2-314",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-314",
+      "commit": "d11f07dd",
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
         "shape": 8,
         "size": 8,
         "material": 7,
-        "wear": 7,
+        "wear": 7.5,
         "detail": 7.5,
         "mounting": 7.5,
         "light": 7.5,
         "game": 8
       },
-      "why": {
-        "shape": "two storey hall, arches with carved jali in several patterns and panelled doors, twin spires, name plate, steps (fe_mandir_chowk, v_mandir_a",
-        "size": "arches 3 m, doors 2.7 m, steps 15 cm",
-        "material": "jali now stars, rounds and diamond grids per arch, but the red render is still one even blotch and the door boards are flat brown blocks without grain at 2 m (fe_mandir_close, v_mandir_b",
-        "wear": "soot over the niches, damp at the foot, flaked patches on the steps, but the upper wall at 2.5 m is almost clean and the paint coat does not fade towards the parapet",
-        "detail": "raised-panel doors with brass studs, a name plate, bracket stones; the plate text is tiny and the door has no hinge straps or carved lintel",
-        "mounting": "steps, plinth and railing rest on the Chowk stone, no gap (v_mandir_a",
-        "light": "sunlit face reads warm, the arch voids are lit, doors read as deep brown not black",
-        "game": "clear landmark at the Chowk end"
-      },
-      "average": 7.56,
+      "average": 7.63,
       "meets": true,
-      "pass": true,
-      "notes": "the front now reads as a real mandir at 1 to 3 m and 10 m; remaining gap is the uniform render and plain wood",
-      "status": "ok",
+      "pass": false,
+      "notes": "limewash brush and chalky cloud kept at 5 to 25 m and along the Chowk (audit 0.011 to 0.018 at pd01c_chowk_middle); damp with a tide mark on the plinth; coat flaked at the foot, the flakes a touch even in rhythm at 20 m",
+      "status": "unverified",
       "round": 6,
       "history": [
-        {
-          "date": "2026-11-20",
-          "scorer": "builder",
-          "by": "builder P2-275",
-          "average": 6.5,
-          "pass": false,
-          "scores": {
-            "shape": 6,
-            "size": 7,
-            "material": 6,
-            "wear": 5,
-            "detail": 6,
-            "mounting": 8,
-            "light": 7,
-            "game": 7
-          }
-        },
         {
           "date": "2026-11-20",
           "scorer": "builder",
@@ -4898,6 +4865,23 @@
             "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-298 404cd7c",
+          "average": 7.56,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
             "game": 8
           }
         }

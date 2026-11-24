@@ -129,8 +129,9 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	var ag: Variant = opts.get("age", s.get("age", [0.0, 0.0, 0.0, 0.0]))
 	m.set_shader_parameter("age", ag if ag is Vector4 else Vector4(float(ag[0]), float(ag[1]), float(ag[2]), float(ag[3])))
 	# its marks and a carved star (`marks`: kick band, salt line, hand band, tyre rub; `carve`: P2-155 round 3)
-	# (`render`: painted render up close, P2-298; `weather`: a monument's stone weathered by cause, P2-316)
-	for u: String in ["marks", "carve", "render", "weather"]:
+	# (`render`: painted render up close, P2-298; `weather`: a monument's stone weathered by cause, P2-316; `lime`: a
+	# limewashed wall's brush, damp and flaking at the foot, P2-314)
+	for u: String in ["marks", "carve", "render", "weather", "lime"]:
 		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
 		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
 	m.set_shader_parameter("detail", _detail)
@@ -197,7 +198,10 @@ const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5],
 ## Round 2 (the critic: "the same soft blotch on every wall", soot and damp faint at 2.5 m): every 3.4 m bay its own
 ## coat (`render`: tone 16 percent, a hue shift), pores and pits in the render, the coat faded chalky from about 4 m to
 ## the parapet where the sun has it; longer, darker runs and a heavier grime film.
-const LANDMARK_SURFACE := {"jain_temple": ["kit_limewash", {"wear": 0.65, "contact": 1, "age": [1.0, 0.0, 0.85, 0.6], "marks": [0.0, 0.45, 0.0, 0.0], "render": [3.4, 0.16, 1.0, 9.0]}]}
+## P2-314 (the audit: its north face in the afternoon shade, seen along the Chowk, read 0.006 to 0.011 near detail
+## against 0.0105): the lime's brush and chalky cloud at every scale the screen draws, damp up to about 0.9 m on the
+## plinth with a tide mark, and the red coat flaked off in patches low on the plinth (`lime`).
+const LANDMARK_SURFACE := {"jain_temple": ["kit_limewash", {"wear": 0.65, "contact": 1, "age": [1.0, 0.0, 0.85, 0.6], "marks": [0.0, 0.45, 0.0, 0.0], "render": [3.4, 0.16, 1.0, 9.0], "lime": [0.3, 0.9, 0.55, 0.0]}]}
 ## The Lal Qila metro lodge (P2-298 round 2, the critic: "flat saturated orange blocks, almost no wear; toy-like at
 ## 1.5 m"): the fort's coursed sandstone (kit_stone), worn harder than the fort far off: more block tone, cracks and
 ## chipped arrises (wear), runs from the chhajja and the merlons (`age` z) and the city's grime film low down (`age` w).
