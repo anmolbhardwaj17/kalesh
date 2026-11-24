@@ -335,7 +335,112 @@ export function billboardFlexSvg({ w = 2048, h = 1024 } = {}) {
     .replace(`width="${w}" height="${h}" viewBox`, `width="${Math.round(w * 1.03125)}" height="${Math.round(h * 1.03125)}" viewBox`);
 }
 
+/** (P2-348) The Chowk kiosk's stock, 1024 x 1024 (the critic at P2-313: plain coloured cuboids and octagon jars, no
+ * print, label or lid). An Old Delhi paan and general kiosk as in the dated Chowk photos (2019 to 2026): biscuit, rusk,
+ * tea, soap and toothpaste cartons, chips pillow packs on a string, sachet strips hanging from the lintel, toffee jars
+ * on the ledge, soft drink and water bottles, the day's papers and a price card. Invented names in the trade's own
+ * scripts (Hindi first, English on the packets that carry it), never a real brand. Laid out (px):
+ *   box fronts      8 cells 128 x 192 at y 0..192
+ *   pillow packs    8 cells 128 x 192 at y 192..384
+ *   sachet strips   8 strips 64 x 512 at x 0..512, y 384..896 (8 sachets of 64 x 64 each)
+ *   jar contents    4 cells 128 x 256 at x 512..1024, y 384..640
+ *   bottle labels   4 cells 128 x 128 at x 512..1024, y 640..768
+ *   papers, price   256 x 128 each at x 512..768 and 768..1024, y 768..896
+ *   box sides       8 cells 128 x 128 at y 896..1024 (the same box's side print: small text, a barcode) */
+export const KIOSK_BOXES = [['#f1c64a', '#b3221a', 'ग्लूकोज़', 'BISCUITS', '₹10'], ['#1d2f6b', '#f0e6d0', 'क्रीम', 'CREAM', '₹20'],
+  ['#b3261e', '#f6d47a', 'रस्क', 'TOAST', '₹30'], ['#7a1416', '#e8c060', 'चाय पत्ती', 'STRONG', '₹50'], ['#1f7a3a', '#f4efe0', 'नीम साबुन', 'SOAP', '₹25'],
+  ['#efeee8', '#c4261d', 'दंत मंजन', 'DANT', '₹15'], ['#5b2a7a', '#f2a03a', 'अगरबत्ती', 'ROSE', '₹10'], ['#e36a1a', '#fff3d0', 'नमकीन', 'MIXTURE', '₹20']];
+export function kioskStockSvg({ w = 1024, h = 1024 } = {}) {
+  let out = `<rect width="${w}" height="${h}" fill="#4a4038"/>`;
+  // the box fronts: the name over a picture of the goods, a band, the price in a burst
+  KIOSK_BOXES.forEach(([bg, fg, hi, en, price], i) => {
+    const x = i * 128;
+    out += `<g><rect x="${x}" y="0" width="128" height="192" fill="${bg}"/>`
+      + `<rect x="${x}" y="120" width="128" height="26" fill="${fg}" opacity="0.85"/>`
+      + fitLine('mukta_b', hi, { x: x + 64, y: 44, maxW: 112, size: 34, attrs: `fill="${fg}"` }).svg
+      + fitLine('anton', en, { x: x + 64, y: 141, maxW: 104, size: 22, attrs: `fill="${bg}"`, track: 2 }).svg
+      + (i % 3 === 0 ? `<ellipse cx="${x + 46}" cy="90" rx="30" ry="22" fill="#d9a560"/><ellipse cx="${x + 70}" cy="94" rx="30" ry="22" fill="#c98f48"/>`
+        + `<circle cx="${x + 60}" cy="88" r="2.5" fill="#8a5a28"/><circle cx="${x + 76}" cy="96" r="2.5" fill="#8a5a28"/>`
+        : i % 3 === 1 ? `<circle cx="${x + 64}" cy="88" r="28" fill="${fg}" opacity="0.9"/><circle cx="${x + 64}" cy="88" r="18" fill="${bg}" opacity="0.5"/>`
+          : `<path d="M ${x + 22} 104 Q ${x + 64} 50 ${x + 106} 104 Z" fill="${fg}" opacity="0.8"/>`)
+      + `<circle cx="${x + 104}" cy="172" r="17" fill="#f6d10e"/>` + fitLine('oswald', price, { x: x + 104, y: 179, maxW: 30, size: 18, attrs: 'fill="#b3141a"' }).svg
+      + fitLine('hind', 'नेट वज़न 100 ग्राम', { x: x + 50, y: 178, maxW: 70, size: 11, attrs: `fill="${fg}"` }).svg + '</g>';
+    // its side: the maker's address and the ingredients in small print, a barcode, the batch stamp
+    const sy = 896;
+    out += `<g><rect x="${x}" y="${sy}" width="128" height="128" fill="${bg}"/><rect x="${x + 8}" y="${sy + 10}" width="112" height="62" fill="#f4f1e8" opacity="0.92"/>`;
+    for (let r = 0; r < 6; r++) out += `<rect x="${x + 14}" y="${sy + 16 + r * 9}" width="${60 + ((i * 7 + r * 13) % 40)}" height="4" fill="#3a3a3a" opacity="0.7"/>`;
+    for (let b = 0; b < 22; b++) out += `<rect x="${x + 14 + b * 3.2}" y="${sy + 84}" width="${(b * 5 + i) % 3 === 0 ? 2.2 : 1.2}" height="26" fill="#111"/>`;
+    out += fitLine('mukta_b', hi, { x: x + 100, y: sy + 104, maxW: 44, size: 16, attrs: `fill="${fg}"` }).svg + '</g>';
+  });
+  // the pillow packs: printed film, a chip picture, the name, a price, the crimped seals and the film's sheen
+  const PACKS = [['#1e56b0', '#f6d10e', 'CHIPS', 'क्लासिक नमक', '₹10'], ['#2f8a3a', '#fff3d0', 'CHIPS', 'खट्टा मीठा', '₹10'], ['#ef7d14', '#3a1a08', 'मसाला मंच', 'MASALA', '₹20'],
+    ['#f3c419', '#b3141a', 'भुजिया', 'NAMKEEN', '₹10'], ['#c8221c', '#f6d10e', 'चटपटा', 'CRUNCHO', '₹5'], ['#6b2a8a', '#f2e6ff', 'WAFERS', 'टमाटर', '₹10'],
+    ['#138a8a', '#fff', 'PUFFS', 'मक्का', '₹5'], ['#c0247a', '#fff3d0', 'RINGS', 'चीज़', '₹10']];
+  PACKS.forEach(([bg, fg, a, b, price], i) => {
+    const x = i * 128;
+    const y = 192;
+    out += `<g><rect x="${x}" y="${y}" width="128" height="192" fill="${bg}"/>`
+      + `<rect x="${x}" y="${y}" width="128" height="18" fill="#b9bcc0"/><rect x="${x}" y="${y + 174}" width="128" height="18" fill="#b9bcc0"/>`;
+    for (let c = 0; c < 16; c++) out += `<rect x="${x + c * 8}" y="${y}" width="3" height="18" fill="#7d8186"/><rect x="${x + c * 8}" y="${y + 174}" width="3" height="18" fill="#7d8186"/>`;
+    for (let k = 0; k < 5; k++) out += `<ellipse cx="${x + 34 + (k % 3) * 28}" cy="${y + 112 + Math.floor(k / 3) * 22 - (k % 2) * 6}" rx="22" ry="14" fill="#e9b94a" transform="rotate(${(k * 37) % 60 - 30} ${x + 34 + (k % 3) * 28} ${y + 112})"/>`;
+    out += fitLine(/[a-z]/i.test(a) ? 'anton' : 'mukta_b', a, { x: x + 64, y: y + 62, maxW: 110, size: 36, attrs: `fill="${fg}"` }).svg
+      + fitLine(/[a-z]/i.test(b) ? 'oswald' : 'mukta_b', b, { x: x + 64, y: y + 86, maxW: 104, size: 20, attrs: `fill="${fg}"` }).svg
+      + fitLine('oswald', price, { x: x + 104, y: y + 166, maxW: 36, size: 20, attrs: `fill="${fg}"` }).svg
+      + `<rect x="${x + 10}" y="${y + 18}" width="10" height="156" fill="#ffffff" opacity="0.28"/><rect x="${x + 110}" y="${y + 18}" width="8" height="156" fill="#000000" opacity="0.18"/></g>`;
+  });
+  // the sachet strips: eight sachets a strip joined by a perforation, crimped round each
+  const SACHETS = [['#1a1a1a', '#e2b64a', 'शैम्पू', '₹2'], ['#d94a8a', '#fff', 'शैम्पू', '₹1'], ['#4a2a18', '#f0d8a8', 'कॉफ़ी', '₹2'], ['#2050c0', '#fff', 'WASHO', '₹2'],
+    ['#2a7a3a', '#f4efe0', 'इलायची', '₹1'], ['#c42020', '#f6d10e', 'सौंफ', '₹1'], ['#e8b820', '#7a1416', 'तेल', '₹2'], ['#e07a20', '#fff', 'चाय', '₹3']];
+  SACHETS.forEach(([bg, fg, name, price], i) => {
+    const x = i * 64;
+    for (let s = 0; s < 8; s++) {
+      const y = 384 + s * 64;
+      out += `<rect x="${x}" y="${y}" width="64" height="64" fill="${bg}"/><rect x="${x}" y="${y}" width="64" height="7" fill="${bg}" opacity="0.6"/>`;
+      for (let c = 0; c < 8; c++) out += `<rect x="${x + c * 8 + 2}" y="${y}" width="2" height="6" fill="#000" opacity="0.3"/><rect x="${x + c * 8 + 2}" y="${y + 58}" width="2" height="6" fill="#000" opacity="0.3"/>`;
+      out += `<rect x="${x}" y="${y + 63}" width="64" height="1.5" fill="#ffffff" opacity="0.5"/>`
+        + fitLine(/[a-z]/i.test(name) ? 'anton' : 'mukta_b', name, { x: x + 32, y: y + 34, maxW: 54, size: 20, attrs: `fill="${fg}"` }).svg
+        + fitLine('oswald', price, { x: x + 32, y: y + 54, maxW: 30, size: 13, attrs: `fill="${fg}"` }).svg
+        + `<rect x="${x + 4}" y="${y + 8}" width="5" height="48" fill="#fff" opacity="0.2"/>`;
+    }
+  });
+  // the jars' contents seen through the clear plastic: toffees in twists, orange balls, white mints, round biscuits
+  let s = 7;
+  const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  const JARS = [['#3a2a20', (x, y) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="${['#d62a1e', '#f2c21b', '#2a6ad0', '#2f9a3a', '#f08a1c', '#e8e2d0'][Math.floor(r() * 6)]}"/>`
+      + `<path d="M ${x - 11} ${y} l -6 -5 l 0 10 Z M ${x + 11} ${y} l 6 -5 l 0 10 Z" fill="#e0e0e0" opacity="0.8"/>`],
+    ['#5a2a10', (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#f08a1c"/><circle cx="${x - 3}" cy="${y - 3}" r="3" fill="#ffd9a0" opacity="0.7"/>`],
+    ['#6a6458', (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#f2efe6"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#c8c2b0" stroke-width="1.5"/>`],
+    ['#4a3018', (x, y) => `<ellipse cx="${x}" cy="${y}" rx="15" ry="6" fill="#c9924a"/><ellipse cx="${x}" cy="${y - 2}" rx="13" ry="3" fill="#dcae6a"/>`]];
+  JARS.forEach(([bg, piece], i) => {
+    const x0 = 512 + i * 128;
+    out += `<g><rect x="${x0}" y="384" width="128" height="256" fill="${bg}"/>`;
+    for (let k = 0; k < 90; k++) out += piece(x0 + 8 + r() * 112, 400 + r() * 236);
+    // the jar's clear wall: a bright streak, a soft milky film and a thread ring at the neck
+    out += `<rect x="${x0}" y="384" width="128" height="256" fill="#dfe8ea" opacity="0.14"/><rect x="${x0 + 22}" y="396" width="10" height="236" fill="#ffffff" opacity="0.45"/>`
+      + `<rect x="${x0 + 92}" y="396" width="5" height="236" fill="#ffffff" opacity="0.22"/><rect x="${x0}" y="384" width="128" height="10" fill="#cfd8da" opacity="0.6"/></g>`;
+  });
+  // the bottle labels: cola, orange, lemon soda and water
+  const LABELS = [['#2a1408', '#c8221c', '#fff', 'COLA'], ['#f08a12', '#1e56b0', '#fff', 'ORANGE'], ['#c8d84a', '#2f8a3a', '#fff', 'नींबू सोडा'], ['#cfe0e8', '#1e56b0', '#fff', 'पानी']];
+  LABELS.forEach(([liquid, band, fg, name], i) => {
+    const x = 512 + i * 128;
+    out += `<g><rect x="${x}" y="640" width="128" height="128" fill="${liquid}"/><rect x="${x}" y="676" width="128" height="52" fill="${band}"/>`
+      + fitLine(/[a-z]/i.test(name) ? 'anton' : 'mukta_b', name, { x: x + 64, y: 712, maxW: 110, size: 28, attrs: `fill="${fg}"` }).svg
+      + `<rect x="${x + 18}" y="640" width="8" height="128" fill="#ffffff" opacity="0.35"/></g>`;
+  });
+  // the day's papers folded in a stack (their edges and the top paper's masthead) and the hand written price card
+  out += '<g><rect x="512" y="768" width="256" height="128" fill="#d9d4c4"/>';
+  for (let k = 0; k < 14; k++) out += `<rect x="512" y="${808 + k * 6}" width="256" height="2" fill="#8a8678" opacity="0.6"/>`;
+  out += '<rect x="512" y="768" width="256" height="40" fill="#eeeadc"/>' + fitLine('mukta_b', 'दैनिक समाचार', { x: 600, y: 800, maxW: 160, size: 30, attrs: 'fill="#1b1b1b"' }).svg
+    + '<rect x="700" y="776" width="60" height="26" fill="#a8a294"/></g>'
+    + '<g><rect x="768" y="768" width="256" height="128" fill="#f2efe4"/>'
+    + fitLine('kalam', 'ठंडा पानी ₹20', { x: 896, y: 818, maxW: 230, size: 40, attrs: 'fill="#1b3d8f"' }).svg
+    + fitLine('kalam', 'चिप्स ₹10  बिस्कुट ₹10', { x: 896, y: 870, maxW: 236, size: 30, attrs: 'fill="#b3141a"' }).svg + '</g>';
+  return svg(w, h, out + grime(0, 0, 1024, 384, 'gk1', 0.18) + grime(512, 768, 512, 128, 'gk2', 0.3)
+    + scuffs([[40, 60, 70, 4], [300, 140, 50, -6], [700, 30, 60, 3], [900, 120, 40, -8]], '#ffffff', 0.3));
+}
+
 export const STREET_FACES = {
+  'kiosk_stock.png': kioskStockSvg,
   'sign_post_face.png': signPostSvg,
   'electric_pole_posters.png': polePostersSvg,
   'electric_box_face.png': electricBoxSvg,
