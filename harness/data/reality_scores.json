@@ -5009,6 +5009,34 @@
           }
         }
       ]
+    },
+    {
+      "id": "lm_red_fort",
+      "task": "P2-311",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-311",
+      "commit": "b3385ed2",
+      "sheet": "harness/reports/reality/lm_red_fort.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 6,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.13,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-311 front: gate on its registry pad (49 m), towers with domed chhatris, gallery of 7 white domes with minarets, flag; barbican at half the wall with red domed corner chhatris and the grass bank; forecourt rooms as low lodges. Gaps: the wall stands 33 m over the forecourt (moat not cut; the photo shows 21 m), stone more saturated than the photo, little wear on the barbican, flag static",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

@@ -2,15 +2,15 @@
 ## the river side to 33 m on the city side (en.wikipedia 'Red Fort', registry edit lm_0003), with its batter, a
 ## soot-darkened foot, a string course, a row of blind arches under the parapet, merlons (kanguras), round bastions
 ## along it (a chhatri on the corner ones), and the gates the map draws (the Lahori Gate on Netaji Subhash Marg, the
-## Delhi Gate): an iwan with a pointed arch between two octagonal towers crowned with chhatris, the gallery of small
-## white domed chhatris between them, two slender pinnacles and the national flag (the area sheet
-## harness/design/areas/red_fort_surroundings.md, board photos 1, 5, 9, 13, 14, 16). The fort's own buildings stay in
+## Delhi Gate), their barbicans and the lodges out on the open ground, built by red_fort_gate.gd (P2-311: each gate
+## on its own footprint, the barbican at its own height, read from the dated photos of the front). The fort's own buildings stay in
 ## the tile massing (they are behind the walls). Parts: the wall in six stretches of about the same length, one per gate with the buildings round it (8 at most).
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
+const Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
 
 const SECTORS := 6
 ## Two of the fort's buildings closer than this (m) touch: they go into one part (P2-301).
@@ -32,20 +32,27 @@ const CORNER_DEG := 25.0
 
 
 static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dictionary:
-	var gates := _gates(kit)
+	# the gates from their own footprints (red_fort_gate.gd, P2-311)
+	var gates := Gate.frames(kit)
 	var city_h := 0.0
-	# the wall goes into SECTORS parts of about the same length (the parts stay under the hero rule's 25,000 triangles)
-	var total := 0.0
+	# the city wall's runs; a run that stands in front of a gate is its barbican, built from its block at its own
+	# height (P2-311: at the wall's 33 m it hid the Lahori Gate from the forecourt)
+	var runs := []
 	for run: Dictionary in kit.get("walls", []):
-		total += _length(run)
-	var walked := {"m": 0.0, "total": maxf(1.0, total)}
-	for run: Dictionary in kit.get("walls", []):
-		_run(m, run, gates, lod, walked)
 		for h in run.h:
 			city_h = maxf(city_h, float(h))
+		if Gate.barbican_run(run, gates) < 0:
+			runs.append(run)
+	# the wall goes into SECTORS parts of about the same length (the parts stay under the hero rule's 25,000 triangles)
+	var total := 0.0
+	for run: Dictionary in runs:
+		total += _length(run)
+	var walked := {"m": 0.0, "total": maxf(1.0, total)}
+	for run: Dictionary in runs:
+		_run(m, run, gates, lod, walked)
 	for k in gates.size():
 		m.use("gate%d" % k)
-		_gate(m, gates[k], lod)
+		Gate.gate(m, gates[k], lod)
 	# the fort's own buildings round its gates and outside its wall go into the lightest part so far (each part stays
 	# under the hero rule's 25,000 triangles), a group of buildings that touch one another into one part: the mesh
 	# finish runs part by part, and two touching buildings in two parts flickered where their walls and roofs meet
@@ -63,7 +70,15 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 			best = "gate%d" % gk
 		m.use(best if best != "" else "blocks")
 		for k: int in group:
-			_block(m, blocks[k], lod)
+			var b: Dictionary = blocks[k]
+			var bk := Gate.barbican_of(b, gates)
+			if bk >= 0:
+				Gate.barbican(m, b, gates[bk], lod)
+			elif Gate.outside(b, runs, gates):
+				# a ticket or security room out on the forecourt or the Lal Qila ground (P2-311: not a rampart block)
+				Gate.lodge(m, b, lod)
+			else:
+				_block(m, b, lod)
 	return {"heightM": city_h, "heightPart": "the crest of the city side wall (merlons excluded)"}
 
 
@@ -119,42 +134,6 @@ static func _rings_touch(a: PackedVector2Array, b: PackedVector2Array) -> bool:
 			if Geometry2D.get_closest_point_to_segment(p, a[i], a[(i + 1) % a.size()]).distance_to(p) < TOUCH_M:
 				return true
 	return false
-
-
-## The gates: centre on the wall line, the wall's direction and outward normal there, its ground and wall height.
-static func _gates(kit: Dictionary) -> Array:
-	var out := []
-	for g: Dictionary in kit.get("gates", []):
-		var ring: Array = g.ring
-		var cx := 0.0
-		var cz := 0.0
-		for q: Array in ring:
-			cx += float(q[0])
-			cz += float(q[1])
-		var gc := Vector2(cx, cz) / maxf(1.0, ring.size())
-		var best := INF
-		var hit := {}
-		for run: Dictionary in kit.get("walls", []):
-			var pts: Array = run.pts
-			for i in pts.size() - 1:
-				var a := Vector2(float(pts[i][0]), float(pts[i][2]))
-				var b := Vector2(float(pts[i + 1][0]), float(pts[i + 1][2]))
-				var q := Geometry2D.get_closest_point_to_segment(gc, a, b)
-				var d := q.distance_to(gc)
-				if d < best:
-					best = d
-					hit = {"at": q, "dir": (b - a).normalized(), "h": float(run.h[i]), "y": float(pts[i][1])}
-		if hit.is_empty() or best > 40.0:
-			continue
-		var dir: Vector2 = hit.dir
-		var n := Vector2(dir.y, -dir.x)
-		var at: Vector2 = hit.at
-		if n.dot(at) < 0.0:
-			n = -n
-		var big := str(g.get("name", "")).contains("Lahori")
-		var s := 1.0 if big else 0.85
-		out.append({"at": at, "dir": dir, "out": n, "h": hit.h, "y": float(g.get("base", hit.y)), "scale": s, "half": 17.0 * s + 2.0, "name": str(g.get("name", ""))})
-	return out
 
 
 static func _near_gate(p: Vector2, gates: Array) -> bool:
@@ -335,77 +314,6 @@ static func _bastion(m: KitMesh, p: Vector3, h: float, out2: Vector2, corner: bo
 		Parts.merlons(m, pa, pb, o, minf(1.4, pa.distance_to(pb)), 2.0, 0.8, maxi(lod, 1), Parts.RED)
 	if corner:
 		Parts.chhatri(m, c + Vector3(0, top, 0), 3.8, 8.5, lod, Parts.RED, Parts.RED_LIGHT, 8, true)
-
-
-## A gate of the fort: the iwan between two octagonal towers with chhatris, the gallery of small white domes, two
-## pinnacles and the flag. Built in a frame whose -z is the outward normal and x runs along the wall.
-static func _gate(m: KitMesh, g: Dictionary, lod: int) -> void:
-	var s: float = g.scale
-	var out: Vector2 = g.out
-	var at: Vector2 = g.at
-	var yaw := atan2(-out.x, -out.y)
-	m.push(Transform3D(Basis(Vector3.UP, yaw), Vector3(at.x, float(g.y), at.y) + Vector3(out.x, 0, out.y) * 2.0))
-	var H: float = float(g.h) + 1.0
-	var W := 30.0 * s
-	var D := 22.0 * s
-	var red := Parts.RED
-	# the gate block with the passage through it (a pointed arch) and its foot
-	var passage := Parts.pointed_arch(7.0 * s, 8.0 * s, 4.0 * s, 8 if lod <= 1 else 4)
-	var was := m.collide
-	m.collide = false
-	m.push(Transform3D(Basis.IDENTITY, Vector3(0, -0.6, -D * 0.5)))
-	m.extrude(Parts.wall_with_opening(W, H + 0.6, passage), D, red)
-	m.pop()
-	m.collide = was
-	for xs in [-1.0, 1.0]:
-		m.solid(Vector3(xs * (W * 0.25 + 1.75 * s), H * 0.5, 0), Vector3(W * 0.5 - 3.5 * s, H, D))
-	m.solid(Vector3(0, (H + 12.0 * s) * 0.5, 0), Vector3(7.0 * s, H - 12.0 * s, D))
-	if lod <= 2:
-		# the iwan: a tall recessed pointed arch round the passage, with a white marble edge
-		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, -D * 0.5)))
-		Parts.blind_arch(m, 0.0, 0.0, 13.0 * s, 14.0 * s, 6.5 * s, mini(lod, 1), Parts.MARBLE_SHADE, Parts.RED_DARK, 0.25)
-		m.pop()
-		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, -D * 0.5 - 0.06)))
-		m.extrude(passage, 0.02, Color("#2a1f1a"), true)
-		m.pop()
-	if lod <= 1:
-		# merlons along the front top edge between the towers
-		Parts.merlons(m, Vector3(-W * 0.5 + 6.0 * s, H, -D * 0.5 + 0.6), Vector3(W * 0.5 - 6.0 * s, H, -D * 0.5 + 0.6), Vector3(0, 0, -1), 1.3, 1.9, 0.8, lod, red)
-	# the two octagonal towers, standing forward of the face, each crowned with a chhatri
-	var tr := 6.2 * s
-	var th := H + 4.0 * s
-	for xs in [-1.0, 1.0]:
-		var tc := Vector3(xs * (W * 0.5 - tr * 0.55), 0, -D * 0.5 - tr * 0.35)
-		m.ngon(tc + Vector3(0, -0.6, 0), tr, 8, 0.0, 3.6, Parts.RED_DARK, PI / 8.0)
-		m.ngon(tc + Vector3(0, -0.6, 0), tr * 0.97, 8, 3.6, th + 0.6, red, PI / 8.0)
-		if m.collide:
-			m.solid(tc + Vector3(0, th * 0.5, 0), Vector3(tr * 1.6, th, tr * 1.6))
-		if lod <= 1:
-			for f in [0.45, 0.8]:
-				m.ngon(tc + Vector3(0, th * f, 0), tr * 1.02, 8, 0.0, 0.5, Parts.RED_LIGHT, PI / 8.0)
-			for k in 3:
-				# blind arches on the three outward faces of the octagon
-				var a := -PI * 0.5 + (k - 1) * PI / 4.0
-				var fb := Basis(Vector3.UP, -a - PI * 0.5)
-				var fp := tc + Vector3(cos(a), 0, sin(a)) * tr * 0.92
-				m.push(Transform3D(fb, fp + Vector3(0, th * 0.55, 0)))
-				Parts.blind_arch(m, 0.0, 0.0, 2.6 * s, 3.4 * s, 1.6 * s, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.12)
-				m.pop()
-		Parts.chhatri(m, tc + Vector3(0, th, 0), 4.8 * s, 10.0 * s, lod, red, Parts.RED_LIGHT, 8, true)
-	# the gallery of small white domed chhatris over the iwan, the two pinnacles and the flag
-	var gy := H
-	m.box(Vector3(0, gy + 1.3 * s, -D * 0.5 + 2.4 * s), Vector3(15.0 * s, 2.6 * s, 4.0 * s), red)
-	var count := 7 if lod <= 1 else (4 if lod == 2 else 0)
-	for k in count:
-		var x := -6.6 * s + 13.2 * s * k / float(count - 1)
-		Parts.chhatri(m, Vector3(x, gy + 2.6 * s, -D * 0.5 + 2.4 * s), 1.15 * s, 4.4 * s, maxi(lod, 1), Parts.RED_LIGHT, Parts.MARBLE, 4, true)
-	for xs in ([-1.0, 1.0] if lod <= 2 else []):
-		var pc := Vector3(xs * 8.4 * s, gy, -D * 0.5 + 2.0 * s)
-		m.cyl(pc, 0.7 * s, 8.5 * s, Parts.seg(lod, 12), Parts.MARBLE_SHADE, 0.75)
-		Parts.onion_dome(m, pc + Vector3(0, 8.5 * s, 0), 0.75 * s, 1.6 * s, maxi(lod, 1), Parts.MARBLE)
-	if g.name.contains("Lahori"):
-		Parts.flag(m, Vector3(0, gy + 2.6 * s, -D * 0.5 + 5.5 * s), 13.0, 4.5, lod, PI * 0.5)
-	m.pop()
 
 
 ## A building of the fort round a gate (the barbican, a guard room): its footprint in the fort's stone to its height,
