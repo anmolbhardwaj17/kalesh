@@ -2611,3 +2611,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-25 00:40 added 1 tasks: P2-348
 - 2026-11-25 00:40 [P2-313] partial: Round 2 (last, fix target rule: merge what works): goods at walk-up range under 7.0 (rack 6.5 wear 5.5, cartons 6.81, kiosk stock 6.75 detail 5.5); interior slant smear moved to P2-320. Forced beside P2-311: the play copy and every later street task wait on this bake. (follow-up P2-348, lane main)
 - 2026-11-25 00:42 [P2-311] partial closed: Closed: its follow-up P2-316 (Red Fort stone and close range) merged at critic 7.06 under the one round rule; leftovers on P2-308.
+- 2026-11-25 00:42 [P2-270] start (attempt 1): Dashboard shows no agents or live shots: agents.mjs writes harness/state/agents.json, the dashboard reads the state tree copy
