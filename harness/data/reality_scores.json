@@ -4758,81 +4758,47 @@
     },
     {
       "id": "lm_jain_temple",
-      "task": "P2-298",
-      "date": "2026-11-21",
+      "task": "P2-314",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-298 404cd7c",
-      "commit": "404cd7c",
+      "by": "verifier P2-314 899b9a1",
+      "commit": "899b9a1",
       "source": {
-        "report": "harness/data/critic/P2-298/2026-11-21_2.json",
+        "report": "harness/data/critic/P2-314/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-298",
-        "commit": "404cd7c"
+        "task": "P2-314",
+        "commit": "899b9a1"
       },
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
-        "shape": 8,
-        "size": 8,
+        "shape": 7.5,
+        "size": 8.5,
         "material": 7,
         "wear": 7,
-        "detail": 7.5,
+        "detail": 7,
         "mounting": 7.5,
-        "light": 7.5,
+        "light": 7,
         "game": 8
       },
       "why": {
-        "shape": "two storey hall, arches with carved jali in several patterns and panelled doors, twin spires, name plate, steps (fe_mandir_chowk, v_mandir_a",
-        "size": "arches 3 m, doors 2.7 m, steps 15 cm",
-        "material": "jali now stars, rounds and diamond grids per arch, but the red render is still one even blotch and the door boards are flat brown blocks without grain at 2 m (fe_mandir_close, v_mandir_b",
-        "wear": "soot over the niches, damp at the foot, flaked patches on the steps, but the upper wall at 2.5 m is almost clean and the paint coat does not fade towards the parapet",
-        "detail": "raised-panel doors with brass studs, a name plate, bracket stones; the plate text is tiny and the door has no hinge straps or carved lintel",
-        "mounting": "steps, plinth and railing rest on the Chowk stone, no gap (v_mandir_a",
-        "light": "sunlit face reads warm, the arch voids are lit, doors read as deep brown not black",
-        "game": "clear landmark at the Chowk end"
+        "shape": "arched jaali bays, cream surrounds, stepped door, plinth band all read as the Lal Mandir north face; arches are faceted polygons at 1.5 m (v_jain_face",
+        "size": "bays, door and steps person-scale, the wall runs long enough to read as a temple (v_jain_graze",
+        "material": "limewash now has brush grain and cloud, no longer flat, but one saturated red-orange with the same mottle everywhere, a little painted rather than plastered (v_jain_face",
+        "wear": "damp tide band and flaking at the foot show along the whole wall; the flake patches are few and read as large light blobs rather than a scatter of small ones (v_jain_graze",
+        "detail": "jaali lattice, brass studs and a plaque at 2 m; door panels are flat brown slabs with no grain (v_jain_face",
+        "mounting": "steps and plinth sit on the grey walk with no gap or float; the foot soil is a plain darker band (v_jain_graze",
+        "light": "lit and shaded correctly in the afternoon shade, wall stays readable, no blow-out; the shaded wall shows less of the grain than the sunny one (v_jain_graze",
+        "game": "right place, right scale, the Chowk reads as Old Delhi from the walk (pd01c_chowk_walk_day"
       },
-      "average": 7.56,
-      "meets": true,
-      "pass": true,
-      "notes": "the front now reads as a real mandir at 1 to 3 m and 10 m; remaining gap is the uniform render and plain wood",
-      "status": "ok",
+      "average": 7.44,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.44 over the 7.0 pass line, no line under 6. What kept it under 7.5: door wood grain, smaller scattered flakes, a less uniform red",
+      "status": "redo",
       "round": 6,
       "history": [
-        {
-          "date": "2026-11-20",
-          "scorer": "builder",
-          "by": "builder P2-275",
-          "average": 6.5,
-          "pass": false,
-          "scores": {
-            "shape": 6,
-            "size": 7,
-            "material": 6,
-            "wear": 5,
-            "detail": 6,
-            "mounting": 8,
-            "light": 7,
-            "game": 7
-          }
-        },
-        {
-          "date": "2026-11-20",
-          "scorer": "builder",
-          "by": "builder P2-275 round 2",
-          "average": 6.63,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 7,
-            "material": 6,
-            "wear": 5,
-            "detail": 6,
-            "mounting": 8,
-            "light": 7,
-            "game": 7
-          }
-        },
         {
           "date": "2026-11-20",
           "scorer": "critic",
@@ -4898,6 +4864,40 @@
             "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-21",
+          "scorer": "critic",
+          "by": "verifier P2-298 404cd7c",
+          "average": 7.56,
+          "pass": true,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder P2-314",
+          "average": 7.63,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7.5,
             "game": 8
           }
         }

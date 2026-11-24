@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-314",
+  "commit": "899b9a13",
+  "sha": "899b9a1362384301575e530e6ef1620ff4114335",
+  "date": "2026-11-25",
+  "hash": "8c320ae28a1e1f74",
+  "from": "harness/reports/critic/P2-314.md",
+  "imported": "2026-11-24T20:25:13.508Z",
+  "recorded": [
+    "lm_jain_temple"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_jain_temple",
+      "scores": {
+        "shape": 7.5,
+        "size": 8.5,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 8
+      },
+      "why": {
+        "shape": "arched jaali bays, cream surrounds, stepped door, plinth band all read as the Lal Mandir north face; arches are faceted polygons at 1.5 m (v_jain_face",
+        "size": "bays, door and steps person-scale, the wall runs long enough to read as a temple (v_jain_graze",
+        "material": "limewash now has brush grain and cloud, no longer flat, but one saturated red-orange with the same mottle everywhere, a little painted rather than plastered (v_jain_face",
+        "wear": "damp tide band and flaking at the foot show along the whole wall; the flake patches are few and read as large light blobs rather than a scatter of small ones (v_jain_graze",
+        "detail": "jaali lattice, brass studs and a plaque at 2 m; door panels are flat brown slabs with no grain (v_jain_face",
+        "mounting": "steps and plinth sit on the grey walk with no gap or float; the foot soil is a plain darker band (v_jain_graze",
+        "light": "lit and shaded correctly in the afternoon shade, wall stays readable, no blow-out; the shaded wall shows less of the grain than the sunny one (v_jain_graze",
+        "game": "right place, right scale, the Chowk reads as Old Delhi from the walk (pd01c_chowk_walk_day"
+      },
+      "note": "Average 7.44 over the 7.0 pass line, no line under 6. What kept it under 7.5: door wood grain, smaller scattered flakes, a less uniform red"
+    }
+  ]
+}
