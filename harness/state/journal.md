@@ -2565,3 +2565,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 22:07 added 25 tasks: P2-323, P2-324, P2-325, P2-326, P2-327, P2-328, P2-329, P2-330, P2-331, P2-332, P2-333, P2-334, P2-335, P2-336, P2-337, P2-338, P2-339, P2-340, P2-341, P2-342, P2-343, P2-344, P2-345, P2-346, P2-347
 - 2026-11-24 22:07 [P2-341] edited: desc+
 - 2026-11-24 22:07 [P2-344] edited: desc+
+- 2026-11-24 22:07 [P2-323] edited: desc+

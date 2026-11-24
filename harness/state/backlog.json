@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T16:37:37.647Z",
+  "updated": "2026-11-24T16:37:41.622Z",
   "phases": [
     {
       "id": "P0",
@@ -15548,7 +15548,7 @@
       "id": "P2-323",
       "phase": "P2",
       "title": "Cars lane in the task tool: next, tag and partials know the lane cars",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Replan RP-63 (owner 2026-11-24: a separate agent builds the cars). The task tool knows the lanes main, map and reel only (harness/bin/partials.mjs LANES; harness/bin/agents.mjs has its own list). Without a cars lane, `task.mjs next` would hand car tasks to the golden street builder, and an open partial of lane main holds every car task that reads as look work. Add the lane `cars` to both lists, so `next --lane cars`, `tag --lane cars` and `agents.mjs set --lane cars` work and a partial in one lane never holds the other. Then tag every task of harness/design/VEHICLE_PLATFORM.md section 16 with `task.mjs tag <id> --lane cars`. Small and mechanical: the light slot may run it (one test file at a time, vitest with 1 worker). No game run.",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Replan RP-63 (owner 2026-11-24: a separate agent builds the cars). The task tool knows the lanes main, map and reel only (harness/bin/partials.mjs LANES; harness/bin/agents.mjs has its own list). Without a cars lane, `task.mjs next` would hand car tasks to the golden street builder, and an open partial of lane main holds every car task that reads as look work. Add the lane `cars` to both lists, so `next --lane cars`, `tag --lane cars` and `agents.mjs set --lane cars` work and a partial in one lane never holds the other. Then tag every task of harness/design/VEHICLE_PLATFORM.md section 16 with `task.mjs tag <id> --lane cars`. Small and mechanical: the light slot may run it (one test file at a time, vitest with 1 worker). No game run. The car tasks are P2-323 to P2-347.",
       "accept": [
         "`node harness/bin/task.mjs next --lane cars` prints the first open car task, and `next --lane main` prints no task of VEHICLE_PLATFORM.md section 16 (both outputs pasted; a fixture test covers both)",
         "A counted partial in lane cars does not hold a look task of lane main, and the reverse (2 new cases in harness/bin/partials.test.mjs, green)",
