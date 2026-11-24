@@ -2605,3 +2605,4 @@ One line per event, written by task.mjs (start, done, fail, phase changes, inbox
 - 2026-11-24 22:59 [P2-325] start (attempt 1): Suspension per axle in the V2 vehicle: real rates, bump stops, anti-roll bars, Ackermann
 - 2026-11-25 00:22 mentor message mmwv1x99n handled (triage answer): Shops round 2 is on its final check; the car platform has 23 tasks left, about 2 to 3 days of nonstop running. Slowness comes from one game run at a time, look rounds and long checks.
 - 2026-11-25 00:22 mentor message mmwv1xfx2 handled (triage answer): Two builders only. The other entries are their own background test runs, which queue on one lock.
+- 2026-11-25 00:24 mentor message mmwv203zo handled (triage answer): Explained where the time goes with measured numbers and offered three speedups; waiting on his pick.
