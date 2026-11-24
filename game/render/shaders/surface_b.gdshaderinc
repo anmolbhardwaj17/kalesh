@@ -46,6 +46,9 @@ uniform vec3 kit_shell_colour = vec3(0.78, 0.7, 0.58);
 // atlas fractions; columns and count), and the night (project global, set by the look: glow boxes and lamps emit)
 uniform sampler2D kit_signs : source_color, filter_linear_mipmap_anisotropic;
 global uniform float kit_night;
+// (P2-313) the shop hours (project global, stylised_b.gd light_environment): 0 while shops are open, rising through the
+// evening to 1 at night, and 1 at dawn before they open
+global uniform float kit_shut;
 // signs on shell walls (P2-048 fix round 3): how thickly the kit's streets carry boards on walls with no modules (the
 // side lanes and back walls of the galis, Paharganj and GB Road are wall to wall boards, Connaught Place has few), and
 // the share of those boards that are lit boxes
@@ -372,6 +375,28 @@ float part_rough(vec4 a, vec4 b, vec4 c, bool vert) {
 	}
 	return mix(kr, 1.0, clamp(w * wear_scale, 0.0, 1.0) * kk * 0.3 * (vert ? 1.0 : 0.5));
 }
+
+// (P2-313) A shop's hours (kit_modules.gd _shop, kit_goods.gd): how far down its rolling shutter is, 0 as the module
+// was built (rolled up by day) to 1 down to the step, from its bay's place, its trade (the room code in the custom data:
+// interior_rooms.gd encode, ROOMS order) and kit_shut. Each shop closes at its own point of the evening; SHOP_LATE is the
+// share of a trade still open at night (the bazaars stay lit into the night, owner photo 02 and the layout study: about
+// half the shops open, sweets, tea and chemists nearly all, hardware and offices few); a few shops stay shut on any day.
+// The goods out front go in with the shutter. Same numbers for the shutter (kit_surf_b) and the goods (kit_b).
+const float SHOP_LATE[14] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4 };
+const float SHUT_TOP = 2.33;
+const float SHUT_FOOT = 0.18;
+float shop_shut(vec3 o, float custom_a) {
+	vec2 c = floor(o.xz * 4.0);
+	float h1 = hash12(c * 0.71 + vec2(11.3, 4.7));
+	float h2 = hash12(c * 0.43 + vec2(2.9, 17.1));
+	float h3 = hash12(c * 0.29 + vec2(23.5, 8.3));
+	int room = custom_a >= 2.0 ? int(floor(custom_a * 0.5)) - 1 : -1;
+	float late = (room >= 0 && room < 14) ? SHOP_LATE[room] : 0.2;
+	float day = step(h1, 0.04);
+	float t0 = 0.05 + 0.85 * h2;
+	float night = step(late, h3) * smoothstep(t0, t0 + 0.05, kit_shut);
+	return max(day, night);
+}
 #endif
 
 void vertex() {
@@ -392,6 +417,26 @@ void vertex() {
 		float v2 = hash12(floor(o.xz * 4.0) * 0.23 + vec2(floor(o.y * 2.0) * 1.7, 3.1));
 		k_a = INSTANCE_CUSTOM;
 		k_b = vec4(UV2.x, UV2.y, v1, v2);
+#ifdef KIT_SURF
+		// (P2-313) the part of a shop's rolling shutter let down under its drum (kit_surfaces.gd paint flag 4): its foot
+		// drops to the step and its top takes the image's upper ribs as the shop shuts (the foot's v is the image's 0.97)
+		if ((int(COLOR.a * 255.0 + 0.5) & 4) != 0) {
+			float sh = shop_shut(o, INSTANCE_CUSTOM.a);
+			if (UV.y > 0.965) {
+				VERTEX.y = mix(VERTEX.y, SHUT_FOOT, sh);
+			} else {
+				k_uv.y = mix(UV.y, 0.97 - min((SHUT_TOP - SHUT_FOOT) / 1.75, 0.94), sh);
+			}
+		}
+#else
+		// (P2-313) goods out front (module_mesh.gd SPILL_FLAG on the colour mode) go in when the shop is shut
+		if (UV2.y >= 7.5) {
+			k_b.y -= 8.0;
+			if (shop_shut(o, INSTANCE_CUSTOM.a) > 0.5) {
+				VERTEX = vec3(0.0);
+			}
+		}
+#endif
 	}
 #ifdef KIT_SURF
 	k_rough = part_rough(k_a, k_b, COLOR, abs(NORMAL.y) < 0.7);

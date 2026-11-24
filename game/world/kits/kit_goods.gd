@@ -33,7 +33,14 @@ static func _pipe(m: M, x0: float, x1: float, y: float, z: float, r: float, n :=
 ## real shapes with their own shading. `kind`: drums (oil and grease drums, a bucket stack), pipes (a rack of pipe
 ## lengths on two bearers, coils leaning on it), cartons (taped cartons stacked off square), sacks (jute sacks lying
 ## in a pile, one standing open).
+## (P2-313) Everything stands on the shop's own step (y 0.18, z 0 to 0.55, kit_modules.gd _shop): the walk outside sits
+## 0.1 to 0.3 m off the module's ground, so goods laid on the pavement past the step floated or sank. The stacks below
+## were drawn 0.48 m further out and are moved back onto the step as a whole (shapes kept).
+const STEP_BACK := 0.48
+
+
 static func goods(m: M, kind: String) -> void:
+	var first := m.v.size()
 	match kind:
 		"drums":
 			m.paint(M.IRON, M.OWN, Color(0.1, 0.27, 0.5))
@@ -136,3 +143,95 @@ static func goods(m: M, kind: String) -> void:
 			# what it holds: a heap of red chillies or turmeric
 			m.paint(M.IRON, M.OWN, Color(0.6, 0.14, 0.08))
 			_cyl(m, Vector3(0.95, 0.6, 0.72), 0.23, 0.1, 8)
+		"rack":
+			_rack(m)
+	if kind != "rack":
+		for i in range(first, m.v.size()):
+			var q: Vector3 = m.v[i]
+			q.z -= STEP_BACK
+			m.v[i] = q
+
+
+## (P2-313) A cloth shop's display at its step (Chandni Chowk main road, owner photos 01 to 05 and the layout study:
+## suits, kurtas and saris shown at the shop mouth): a steel garment rail standing on the step left of the entry with
+## kurtas hung one behind the other facing the street (a waterfall display), and saris and dupattas hung in long falls
+## from a rod across the right of the opening under the shutter drum. Everything stands on the step (y 0.18, z 0 to
+## 0.55, kit_modules.gd _shop), so it sits on the shop's own threshold wherever the walk outside is.
+static func _rack(m: M) -> void:
+	var y0 := 0.18
+	var zr := 0.36
+	var top := 1.86
+	# the rail: two uprights on cross feet, the top bar (galvanised steel, a little dull)
+	m.paint(M.IRON, M.OWN, Color(0.62, 0.63, 0.64))
+	for x: float in [-1.2, -0.3]:
+		m.bar(Vector3(x, y0, zr), Vector3(x, top, zr), 0.028)
+		m.bar(Vector3(x - 0.16, y0 + 0.015, zr), Vector3(x + 0.16, y0 + 0.015, zr), 0.025)
+		m.bar(Vector3(x, y0 + 0.015, zr - 0.15), Vector3(x, y0 + 0.015, zr + 0.15), 0.025)
+	m.bar(Vector3(-1.22, top, zr), Vector3(-0.28, top, zr), 0.024)
+	# kurtas and suits facing the street on the rail: shoulders on a hanger, a body hanging in soft folds that flare a
+	# little to the hem, an embroidered yoke and a border at the hem; each one 13 cm to the right of and 4 cm behind the
+	# one before (its folds and sleeves stay clear of the body in front), so the front one shows whole and the rest a
+	# strip each. Dyed cloth of the Chowk's suit shops: deep, not toy bright.
+	var cols := [Color(0.4, 0.12, 0.15), Color(0.6, 0.46, 0.2), Color(0.12, 0.28, 0.24), Color(0.78, 0.74, 0.66),
+		Color(0.18, 0.2, 0.34), Color(0.6, 0.38, 0.42), Color(0.28, 0.34, 0.2)]
+	var trims := [Color(0.78, 0.62, 0.3), Color(0.45, 0.1, 0.1), Color(0.8, 0.66, 0.34), Color(0.55, 0.16, 0.2)]
+	for i in 6:
+		var cx := -1.06 + 0.13 * float(i)
+		var z := zr + 0.2 - 0.04 * float(i)
+		var c: Color = cols[i % cols.size()]
+		var tr: Color = trims[i % trims.size()]
+		var hem := 0.78 + 0.05 * float((i * 3) % 3)
+		var sh := 0.21
+		var neck := 0.06
+		var ys := top - 0.08
+		# the hanger hook over the bar
+		m.paint(M.IRON, M.OWN, Color(0.55, 0.55, 0.56))
+		m.box(Vector3(cx - 0.004, ys, zr), Vector3(cx + 0.004, top + 0.03, z), false, false)
+		# the shoulders and yoke (a trapezoid from the neck out to the shoulder points), its embroidery a layer in front
+		m.paint(M.CLOTH, M.OWN, c)
+		m.both(Vector3(cx - sh, ys - 0.07, z), Vector3(cx + sh, ys - 0.07, z), Vector3(cx + neck, ys, z), Vector3(cx - neck, ys, z))
+		m.paint(M.CLOTH, M.OWN, tr)
+		m.both(Vector3(cx - 0.09, ys - 0.2, z + 0.004), Vector3(cx + 0.09, ys - 0.2, z + 0.004), Vector3(cx + neck, ys - 0.01, z + 0.004), Vector3(cx - neck, ys - 0.01, z + 0.004))
+		# the body in four folds, then its hem border (the same folds a layer in front)
+		var hw := sh + 0.035
+		_drape(m, cx - sh, cx + sh, cx - hw, cx + hw, hem, ys - 0.07, z, 4, 0.022, c)
+		_drape(m, cx - hw, cx + hw, cx - hw - 0.004, cx + hw + 0.004, hem - 0.06, hem + 0.002, z + 0.004, 4, 0.022, tr.darkened(0.15))
+		# the sleeves, hanging straight at the sides in front of the folds
+		m.paint(M.CLOTH, M.OWN, c.darkened(0.12))
+		for sd: float in [-1.0, 1.0]:
+			var sx := cx + sd * (sh - 0.035)
+			m.both(Vector3(sx - 0.045, ys - 0.62, z + 0.03), Vector3(sx + 0.045, ys - 0.62, z + 0.03), Vector3(sx + 0.05, ys - 0.07, z + 0.03), Vector3(sx - 0.05, ys - 0.07, z + 0.03))
+	# saris and dupattas: a rod on two hooks under the drum across the right of the opening, the cloth hanging from it in
+	# pleated falls of different lengths, each with its woven border at the foot and its fold over the rod
+	var yr := 2.22
+	m.paint(M.IRON, M.OWN, Color(0.4, 0.4, 0.41))
+	m.bar(Vector3(0.3, yr, 0.42), Vector3(1.22, yr, 0.42), 0.02)
+	for x: float in [0.32, 1.2]:
+		m.bar(Vector3(x, yr, 0.33), Vector3(x, yr, 0.43), 0.012)
+	var falls := [[0.36, 0.21, 0.95, Color(0.54, 0.16, 0.26), Color(0.66, 0.54, 0.28)], [0.58, 0.2, 1.25, Color(0.66, 0.42, 0.16), Color(0.4, 0.12, 0.12)],
+		[0.79, 0.2, 0.85, Color(0.14, 0.32, 0.27), Color(0.64, 0.54, 0.3)], [1.0, 0.19, 1.12, Color(0.3, 0.17, 0.33), Color(0.72, 0.66, 0.54)]]
+	var fi := 0
+	for f: Array in falls:
+		var x0: float = f[0]
+		var w: float = f[1]
+		var yb: float = yr - float(f[2])
+		# alternate falls a layer apart where their folds meet
+		var z := 0.45 + 0.012 * float(fi % 2)
+		_drape(m, x0, x0 + w, x0 - 0.01, x0 + w + 0.01, yb + 0.08, yr - 0.03, z, 3, 0.02, f[3])
+		_drape(m, x0 - 0.01, x0 + w + 0.01, x0 - 0.012, x0 + w + 0.012, yb, yb + 0.082, z + 0.004, 3, 0.02, f[4])
+		# the fold over the rod: the cloth's turn at the top, a little darker
+		m.paint(M.CLOTH, M.OWN, (f[3] as Color).darkened(0.25))
+		m.both(Vector3(x0, yr - 0.035, z + 0.003), Vector3(x0 + w, yr - 0.035, z + 0.003), Vector3(x0 + w, yr + 0.012, z - 0.02), Vector3(x0, yr + 0.012, z - 0.02))
+		fi += 1
+
+
+## (P2-313) Cloth hanging in `n` soft vertical folds: from xa0..xa1 at the top (y1) to xb0..xb1 at the foot (y0), the
+## fold lines alternating between z and z + depth, the strips turned away from the light a little darker, both sides.
+static func _drape(m: M, xa0: float, xa1: float, xb0: float, xb1: float, y0: float, y1: float, z: float, n: int, depth: float, c: Color) -> void:
+	for k in n:
+		var t0 := float(k) / n
+		var t1 := float(k + 1) / n
+		var za := z + (depth if k % 2 == 1 else 0.0)
+		var zb := z + (depth if k % 2 == 0 else 0.0)
+		m.paint(M.CLOTH, M.OWN, c if k % 2 == 0 else c.darkened(0.14))
+		m.both(Vector3(lerpf(xb0, xb1, t0), y0, za), Vector3(lerpf(xb0, xb1, t1), y0, zb), Vector3(lerpf(xa0, xa1, t1), y1, zb), Vector3(lerpf(xa0, xa1, t0), y1, za))

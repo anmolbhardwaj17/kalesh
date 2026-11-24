@@ -101,7 +101,7 @@
         "case": "title",
         "plain": false
       },
-      "shares": {"board": 0.25, "stair": 0.2, "tank": 0.25, "roof_rail": 0.5, "ac": 0.3, "board_tilt": 0.12, "board_lamp": 0.12, "flex": 0.18, "glow": 0.3, "vboard": 0.35, "band": 0.3, "stack": 0.7, "enamel": 0.3, "small": 0.35, "notice": 0.55, "wallsign": 0.4, "upflex": 0.1, "upboards": 0.45, "blade": 0.55, "shutpaint": 0.9, "cables": 0.85, "wallboards": 0.5, "overboard": 0.4, "goods_drums": 0, "goods_pipes": 0, "goods_cartons": 0.2, "goods_sacks": 0.12},
+      "shares": {"board": 0.25, "stair": 0.2, "tank": 0.25, "roof_rail": 0.5, "ac": 0.3, "board_tilt": 0.12, "board_lamp": 0.12, "flex": 0.18, "glow": 0.3, "vboard": 0.35, "band": 0.3, "stack": 0.7, "enamel": 0.3, "small": 0.35, "notice": 0.55, "wallsign": 0.4, "upflex": 0.1, "upboards": 0.45, "blade": 0.55, "shutpaint": 0, "cables": 0.85, "wallboards": 0.5, "overboard": 0.4, "goods_drums": 0, "goods_pipes": 0, "goods_cartons": 0.2, "goods_sacks": 0.12, "goods_rack": 0.42},
       "tex": {
         "render": {"patch": 0.7, "crack": 0.45, "tone": 0.1},
         "brick": {"w": 46, "h": 14, "mortar": "#b8ab94", "c": ["#8b5e45", "#7d4f39", "#96664b", "#6f4632"]},

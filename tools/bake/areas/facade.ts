@@ -21,6 +21,8 @@ export const MODULE_H = 3.2;
 export const PARAPET_H = 1.0;
 /** A bay narrower than this carries no module (m). */
 export const MIN_BAY_W = 1.3;
+/** (P2-313) In a profile with a shop in every street bay, the least bays of a street front that takes the stair door. */
+export const STAIR_DOOR_BAYS = 4;
 
 export type Exposure = 'street' | 'open' | 'hidden';
 
@@ -60,6 +62,10 @@ export function facadeOf(shell: GenShell, plan: BuildingPlan, view: ProfileView 
   const gf = spec.gf.map(([p, w]) => [shops || p !== 'gf_shop' ? p : 'gf_plain', w] as const);
   const up = spec.up.map(([p, w]) => [p, p === 'up_balcony' || p === 'up_jharokha' ? w * balcony : w] as const);
   const parapetShare = view ? Math.min(1, view.parapet + 0.3) : 0.8;
+  // (P2-313) a shop in every street bay: the draws stay as they are (so nothing else shifts), a door or plain wall drawn
+  // on a street wall becomes a shop, and the building's stair door goes only into a front of STAIR_DOOR_BAYS or more
+  // (only a type that has shops at all: a bank, an office or a block of flats on the street keeps its own front)
+  const every = (view ? view.shopEvery : false) && spec.gf.some(([p]) => p === 'gf_shop');
   let door = false;
   for (const w of shell.walls) {
     // the draws of a wall are made whatever it shows, so a neighbour that hides it does not shift the rest
@@ -87,7 +93,8 @@ export function facadeOf(shell: GenShell, plan: BuildingPlan, view: ProfileView 
           // a type that stands back behind a lawn shows its ground floor to the open ground too (the first to go over the budget)
           if (ex !== 'street' && !spec.setBack) continue;
           let part = col.gf;
-          if (!door && c === Math.floor(w.bays / 2) && part !== 'gf_colonnade' && part !== 'gf_arcade') {
+          if (every && ex === 'street' && (part === 'gf_door' || part === 'gf_plain')) part = 'gf_shop';
+          if (!door && c === Math.floor(w.bays / 2) && part !== 'gf_colonnade' && part !== 'gf_arcade' && !(every && ex === 'street' && w.bays < STAIR_DOOR_BAYS)) {
             part = 'gf_door';
             door = true;
           }

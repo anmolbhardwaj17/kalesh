@@ -40,8 +40,10 @@ const RECIPES := {
 		"up_window": ["window", {"shutters": true, "cornice": true}], "up_blank": ["blank", {"cornice": true}],
 		"up_balcony": ["balcony", {"solid": true}], "roof_parapet": ["parapet", {"balustrade": true}],
 	},
+	# (P2-313) Chandni Chowk's shops stand open by day, the shutter rolled up into its drum (the layout study and owner
+	# photos 01 to 05); the kit shader lets it down at night by the shop's trade (surface_b.gdshaderinc shop_shut)
 	"bazaar": {
-		"gf_shop": ["shop", {"awning": true, "shutter": 0.22, "goods": 0}], "gf_door": ["door", {"studs": true}],
+		"gf_shop": ["shop", {"awning": true, "shutter": 0.06, "goods": 0}], "gf_door": ["door", {"studs": true}],
 		"up_window": ["window", {"chhajja": true, "grille": true}], "up_balcony": ["balcony", {"railing": true}],
 		"up_blank": ["blank", {"pipe": true, "wires": true}], "roof_parapet": ["parapet", {}],
 	},
@@ -112,6 +114,7 @@ const PIECES := {
 	"goods_pipes": {"from": ["gf_shop"], "share": "goods_pipes", "column": false, "slot": "spill"},
 	"goods_cartons": {"from": ["gf_shop"], "share": "goods_cartons", "column": false, "slot": "spill"},
 	"goods_sacks": {"from": ["gf_shop"], "share": "goods_sacks", "column": false, "slot": "spill"},
+	"goods_rack": {"from": ["gf_shop"], "share": "goods_rack", "column": false, "slot": "spill"},
 	"stair": {"from": ["up_blank"], "share": "stair", "column": true},
 	"tank": {"from": ["roof_parapet"], "share": "tank", "column": true},
 	"rail": {"from": ["roof_parapet"], "share": "roof_rail", "column": true},
@@ -215,7 +218,11 @@ static func sink(design: String, o: Dictionary, kit: String) -> M:
 		"wallsign": P._wallsign(m)
 		"wallboards": P._wallboards(m, kit)
 		"overboard": P._overboard(m, kit)
-		"goods_drums", "goods_pipes", "goods_cartons", "goods_sacks": Goods.goods(m, design.trim_prefix("goods_"))
+		"goods_drums", "goods_pipes", "goods_cartons", "goods_sacks", "goods_rack":
+			# (P2-313) goods out front are the shop's: the kit shader takes them in with the shutter (module_mesh.gd spill)
+			m.spill = true
+			Goods.goods(m, design.trim_prefix("goods_"))
+			m.spill = false
 		"stair": F._stair(m, o)
 		"tank": P._tank(m, o)
 		"rail": P._rail(m, o)
@@ -324,6 +331,8 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	if down > 0.0:
 		var dh := top * down
 		var vh := minf(dh / 1.75, 0.88)
+		# (P2-313) flagged: the kit shader lets it down to the step at night (or on a shop shut for the day) by trade
+		m.paint(M.SURF, M.OWN, Surf.paint(Surf.SHUTTER_SHUT, Surf.NONE, 0.0, false, false, true))
 		m.front(-w + 0.02, top - 0.22 - dh, w - 0.02, top - 0.22, 0.3, Rect2(0.03, 0.97 - vh, 0.94, vh))
 	m.face = false
 	# the threshold step: worn stone or cement (the owner's step image, tiling at 0.9 m), bevelled, its foot in the dirt

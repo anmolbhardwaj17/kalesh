@@ -79,6 +79,10 @@ const SOFT_MIN := 0.15
 const SOFT_E := 0.018
 const GROUND_H := 0.5
 const GROUND_SPAN := 0.75
+## (P2-313) goods a shop puts out at its step (kit_goods.gd): while true, quads carry SPILL_FLAG on their colour mode
+## (UV2.y), and the kit shader's vertex() takes them in when the shop's shutter is down (surface_b.gdshaderinc)
+var spill := false
+const SPILL_FLAG := 8.0
 
 
 ## (P2-104) a part's roughness rides in the fraction of UV2: x = code + its wear share * ROUGH_PACK, y = mode + its
@@ -159,7 +163,7 @@ func quad(a: Vector3, b: Vector3, cc: Vector3, d: Vector3, uvs: PackedVector2Arr
 	else:
 		uv.append_array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 	var r := part_rough(code, col)
-	var p := Vector2(code + r.y * ROUGH_PACK, mode + r.x * ROUGH_PACK)
+	var p := Vector2(code + r.y * ROUGH_PACK, mode + r.x * ROUGH_PACK + (SPILL_FLAG if spill else 0.0))
 	levels.append(FINE if fine else (FACE if face else RELIEF))
 	uv2.append_array([p, p, p, p])
 	idx.append_array([base, base + 2, base + 1, base, base + 3, base + 2])

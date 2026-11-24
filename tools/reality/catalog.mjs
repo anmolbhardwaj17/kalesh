@@ -119,7 +119,7 @@ export const pretty = (s) => s.replace(/^(plot|kit|infra|veg|lm|veh|lamp)_/, '')
 // Which base bays a kit piece goes on (buildings.gd shares, P2-048), to estimate its count from the placements.
 const PIECE_BASE = {
   board: 'gf_shop', board_tilt: 'gf_shop', board_lamp: 'gf_shop', flex: 'gf_shop', glow: 'gf_shop', shutpaint: 'gf_shop', overboard: 'gf_shop',
-  goods_drums: 'gf_shop', goods_pipes: 'gf_shop', goods_cartons: 'gf_shop', goods_sacks: 'gf_shop', grille_fold: 'gf_shop', awning: 'gf_shop',
+  goods_drums: 'gf_shop', goods_pipes: 'gf_shop', goods_cartons: 'gf_shop', goods_sacks: 'gf_shop', goods_rack: 'gf_shop', grille_fold: 'gf_shop', awning: 'gf_shop',
   enamel: 'gf_door', small: 'gf_door', notice: 'gf_plain', wallsign: 'gf_plain', grille_door: 'gf_door', wallboards: 'gf_plain',
   vboard: 'up_window', band: 'up_window', stack: 'up_window', upflex: 'up_window', upboards: 'up_window', blade: 'up_window', cables: 'up_window', ac: 'up_window', vsign: 'up_window',
   stair: 'up_blank', tank: 'roof_parapet', rail: 'roof_parapet', roof_rail: 'roof_parapet', wall: 'gf_plain', gate_pier: 'gf_gate',

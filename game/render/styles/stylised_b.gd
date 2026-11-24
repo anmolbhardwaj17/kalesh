@@ -128,6 +128,9 @@ func light_environment(env: Environment, sync := true) -> void:
 	super(env, sync)
 	# lit sign boards of the area kits and their pavement pools (P2-048: the project global kit_night)
 	RenderingServer.global_shader_parameter_set("kit_night", 0.0 if off.has("lights") else clampf(light.night, 0.0, 1.0))
+	# the shop hours (P2-313, the project global kit_shut, surface_b.gdshaderinc shop_shut): open from the morning
+	# through the golden hour and the dusk, shutting through the evening (night 0.75 at dusk to 1), shut at dawn
+	RenderingServer.global_shader_parameter_set("kit_shut", maxf(clampf((float(light.night) - 0.75) / 0.25, 0.0, 1.0), _dawn_weight()))
 	_room_light()
 	if not _lean():
 		return

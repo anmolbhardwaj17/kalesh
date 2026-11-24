@@ -237,6 +237,10 @@ kit_night={
 "type": "float",
 "value": 0.0
 }
+kit_shut={
+"type": "float",
+"value": 0.0
+}
 kit_room_day={
 "type": "vec3",
 "value": Vector3(0.24, 0.21, 0.16)

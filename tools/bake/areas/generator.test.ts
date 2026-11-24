@@ -101,6 +101,7 @@ describe('floor distribution of a profile', () => {
     expect(old.colours[1]!.rgb).toBe(0x6f94c4);
     expect(old.continuous).toBe(true);
     expect(old.shops).toBe(true);
+    expect(old.shopEvery).toBe(false);
     expect(view('area:work').continuous).toBe(false);
     expect(view('rule:park').mix).toEqual([]);
   });
@@ -531,6 +532,30 @@ describe('shells and facade placements', () => {
     expect([g.xform[2], g.xform[10]]).toEqual([0, -1]);
     expect(packData(0xaabbcc, 1)).toBe(0xaabbccff);
     expect(facadeOf(sh, { ...p, worship: true }, view('area:old'), spec, look, { tx: 0, tz: 0 })).toEqual([]);
+  });
+
+  it('puts a shop in every street bay where the profile says so: the same draws, the stair door only in a long front (P2-313)', () => {
+    const every = { ...view('area:old'), shopEvery: true };
+    const look = (w: { nz: number }) => (w.nz < -0.5 ? 'street' : 'hidden') as 'street' | 'open' | 'hidden';
+    const gf = (i: { module: string; cls: number }) => i.cls === 0;
+    for (const [len, door] of [[9, false], [12, true]] as const) {
+      const p = plan();
+      const sh = buildShell('way/2', rect(0, 0, len, 9), p, 3, flat, flat)!;
+      const spec = TYPES[p.type];
+      const before = facadeOf(sh, p, view('area:old'), spec, look, { tx: 0, tz: 0 });
+      const after = facadeOf(sh, p, every, spec, look, { tx: 0, tz: 0 });
+      // one instance for one instance: only street ground floor parts change, and only into shops or the stair door
+      expect(after.map((i) => i.xform)).toEqual(before.map((i) => i.xform));
+      expect(after.filter((i) => !gf(i)).map((i) => i.module)).toEqual(before.filter((i) => !gf(i)).map((i) => i.module));
+      const parts = after.filter(gf).map((i) => i.module.split('.')[1]);
+      expect(parts.filter((x) => x === 'gf_door')).toHaveLength(door ? 1 : 0);
+      expect(parts.every((x) => x === 'gf_shop' || x === 'gf_door')).toBe(true);
+    }
+    // a type with no shops keeps its own front
+    const p = { ...plan(), type: 'office_slab' as const };
+    const sh = buildShell('way/3', rect(0, 0, 12, 9), p, 3, flat, flat)!;
+    const kept = (v: ReturnType<typeof view>) => facadeOf(sh, p, v, TYPES.office_slab, look, { tx: 0, tz: 0 }).map((i) => i.module);
+    expect(kept(every)).toEqual(kept(view('area:old')));
   });
 });
 

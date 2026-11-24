@@ -97,6 +97,8 @@ export interface ParcelPlan {
 
 /** Road classes that make a seam for the blend band. */
 const SEAM_CLASS = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary']);
+/** (P2-313) How far out a paved walking area makes a wall a street front where every street bay is a shop (m). */
+export const WALK_FRONT_M = 6;
 const now = (): number => (globalThis as unknown as { performance: { now(): number } }).performance.now();
 
 /** Part one: the parcels. */
@@ -384,6 +386,9 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
     const sh = shellOf.get(p.id);
     if (!sh) continue;
     const bp = plans.get(p.id) as BuildingPlan;
+    // (P2-313) where every street bay is a shop, a wall on a paved walking area close by is a street front too (the
+    // Chowk's fronts round the Lal Mandir court)
+    const walkFront = views.get(bp.profile)?.shopEvery === true && TYPES[bp.type].gf.some(([part]) => part === 'gf_shop');
     const look = (w: Wall): Exposure => {
       let best: Exposure = 'hidden';
       for (const s of w.len > 10 ? [0.5, 0.2, 0.8] : [0.5]) {
@@ -399,6 +404,10 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
             break;
           }
           if (flags & F_OUT) break;
+          if (walkFront && flags & F_WALK && d <= WALK_FRONT_M) {
+            got = 'street';
+            break;
+          }
           if (index.hit(x, z)) {
             got = d >= 6 ? 'open' : 'hidden';
             break;

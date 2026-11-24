@@ -5224,6 +5224,62 @@
           }
         }
       ]
+    },
+    {
+      "id": "kit_goods_rack",
+      "task": "P2-313",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "65770f10",
+      "sheet": "harness/reports/reality/kit_goods_rack.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5,
+        "wear": 4,
+        "detail": 5,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 5.88,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-313 garment rail and hung saris at a cloth shop's step: right place and size, sits on the step; cloth is flat colour with only fold shading, no print or weave, no wear or dust; reads toy bright at 3 m (p13d_shop_3m)",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "kit_goods_cartons",
+      "task": "P2-313",
+      "date": "2026-11-24",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "65770f10",
+      "sheet": "harness/reports/reality/kit_goods_cartons.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.25,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-313: moved back onto the shop step; it floated 0.1 to 0.3 m over the Chowk walk before (p13d_walk_front)",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }
