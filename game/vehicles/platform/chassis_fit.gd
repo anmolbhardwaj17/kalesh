@@ -14,8 +14,11 @@
 ## whole corner the model's spring carries (the V2 body includes the unsprung mass), dampers from the damping ratios,
 ## the travel from the ride position, the bump stop, anti-roll bars solved from the roll gradient (the spec's bar
 ## rates give the front to rear share), the roll arm from the roll axis height, Ackermann from the spec's share. The
-## old single spring numbers (stiffness, compression, relaxation, travel) are still filled for the report. Until the
-## engine task lands: a gear table (force share and top speed per gear) and a linear drag matched at 120 km/h. Front is -Z, right is +X, up is +Y; the tune's origin is
+## old single spring numbers (stiffness, compression, relaxation, travel) are still filled for the report.
+## The drivetrain (P2-327, drivetrain.gd): the tune's `drivetrain` block carries the engine, the gearbox, the drive
+## layout, the tyre radius, the body's drag area and the rolling resistance, and the vehicle drives through it with
+## real drag, so linear_damp is 0. The old gear table (force share and top speed per gear) and the linear drag matched
+## at 120 km/h are still worked out for the report. Front is -Z, right is +X, up is +Y; the tune's origin is
 ## the centre of mass. Pure logic, unit tested (game/tests/test_chassis_fit.gd). No class_name: loaded by path.
 extends RefCounted
 
@@ -23,6 +26,7 @@ const Tune := preload("res://vehicles/vehicle_tune.gd")
 const ChassisSpec := preload("res://vehicles/platform/chassis_spec.gd")
 const BodyNeeds := preload("res://vehicles/platform/body_needs.gd")
 const Susp := preload("res://vehicles/platform/suspension.gd")
+const Drivetrain := preload("res://vehicles/platform/drivetrain.gd")
 
 const G := 9.8
 ## One sim tick (SimClock): the brake caps are impulses per wheel and tick.
@@ -198,7 +202,10 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	t.paint = Color.html(str(sheet.get("paint", "#8d9095")))
 	t.camera_view = str(sheet.get("camera_view", "wide"))
 	t.inertia = _inertia(M, m_ch, u, m_body + m_sheet, BodyNeeds.box(n), Vector2(b_x, b_y), Vector2(ch_x, ch_y), Vector2(x_cg, y_cg), L, (tf + tr) * 0.5, r_tyre)
-	t.linear_damp = linear_damp
+	# the drivetrain gives real drag and rolling resistance (P2-327): no linear damping on top
+	t.linear_damp = 0.0
+	t.drivetrain = Drivetrain.block(eng, gb, chassis.drive, r_tyre, float(n.drag_area_m2), float(chassis.drag.rolling))
+	var train: RefCounted = Drivetrain.from_block(t.drivetrain)
 	var front_drives := layout != "rear"
 	var rear_drives := layout != "front"
 	# preloaded springs: every hardpoint sits rest_ax over its wheel centre at the ride position
@@ -281,7 +288,11 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		"brakes": {"forceN": roundf(brake_n), "frontN": roundf(brake_n - brake_rear), "rearN": roundf(brake_rear),
 			"decelMs2": snappedf(decel, 0.001), "capPerWheelNs": snappedf(t.brake, 0.01), "handbrakeNs": snappedf(t.handbrake, 0.01)},
 		"drag": {"areaM2": n.drag_area_m2, "rolling": chassis.drag.rolling, "forceAtRefN": roundf(drag_n), "refKmh": DRAG_REF_KMH,
-			"linearDamp": snappedf(linear_damp, 0.00001)},
+			"linearDampMatched": snappedf(linear_damp, 0.00001), "linearDamp": 0.0, "model": "drivetrain"},
+		"drivetrain": {"layout": layout, "frontShare": t.drivetrain.front_share, "launchRpm": t.drivetrain.launch_rpm,
+			"wheelForce1st2000N": roundf(train.wheel_force(train.torque_at(2000.0), 1)),
+			"rpmAt100KmhPerGear": _rpm_at(train, 100.0 / 3.6, ratios.size()),
+			"topSpeedKmh": snappedf(train.top_speed_kmh(M), 0.1)},
 		"engineFit": {"meanTorqueNm": snappedf(t_mean, 0.1), "peakPowerKw": snappedf(peak.x / 1000.0, 0.1), "peakPowerRpm": peak.y,
 			"engineNPerDrivenWheel": roundf(t.engine), "driven": driven, "shiftAt": snappedf(shift_at, 0.0001), "gears": gear_rows},
 		"notes": notes,
@@ -292,6 +303,14 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	}
 	t.set_meta("platform_fit", report)
 	return {"ok": true, "error": "", "errors": [], "tune": t, "report": report}
+
+
+## The engine speed at a road speed (m/s) in each gear, clutch in (the report).
+static func _rpm_at(train: RefCounted, ms: float, n: int) -> Array:
+	var out := []
+	for g in range(1, n + 1):
+		out.append(roundf(train.gear_rpm(g, ms)))
+	return out
 
 
 ## A rim size "17 x 7" as (diameter, width) in inches; 17 by 7 when it does not read.

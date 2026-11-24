@@ -1,0 +1,118 @@
+// P2-327: the engine and gearbox of the vehicle platform on the course, input only (vehicle('run') presses the InputMap
+// actions; staging is place() the way teleport does). suv_mule (the ladder_suv chassis: the d22_130 diesel, a six speed
+// box, rear drive, the mule_suv body's 1.2 m2 drag area), the ladder_suv numbers used as they are.
+//  - engine: full throttle from rest on the straight: 0 to 100 km/h in 11.0 to 13.5 s; top speed 155 to 172 km/h (the
+//    measured acceleration in the last gear fitted to zero, the straight is 2.5 km); the 1st to 2nd shift drops the
+//    engine from about 3,900 rpm to 2,050 to 2,250 rpm; the engine never reads over 4,500 or under 750 rpm while moving.
+//  - coast: foot off at 100 km/h on the flat: 85 to 92 km/h after 5 s.
+//  - ramp: the course's north ramp (6 percent) entered at 100 km/h, full throttle over its grade: under 5 km/h lost.
+//  - vehicle('info') carries rpm, gear and load.
+// Then shots with real inputs (D.input; staged with teleport as the other platform shots are): the launch with the
+// clutch slipping, the climb of the ramp at speed, and the car at speed on the straight; each logs the engine readout.
+const S = window.__sim;
+const D = S.D;
+await D.load('course');
+const used = await D.vehicle('use', { id: 'suv_mule' });
+D.timeScale(4);
+await S.frames(2);
+const problems = [];
+const run = async (test, o = {}) => {
+  const r = await D.vehicle('run', { test, ...o });
+  const { trace, ...short } = r || {};
+  S.log(`suv_mule ${test}`, short);
+  if (trace) S.log(`suv_mule ${test} trace`, trace);
+  return r || {};
+};
+if (!used || !used.tune || used.tune.id !== 'suv_mule' || !used.tune.drivetrain) problems.push(`vehicle('use') drives ${used && used.tune && used.tune.id} without a drivetrain`);
+if (used && used.tune && used.tune.linearDamp !== 0) problems.push(`suv_mule has linear damping ${used.tune.linearDamp} (want 0: real drag)`);
+const e = await run('engine');
+if (!(e.zeroTo100S >= 11.0 && e.zeroTo100S <= 13.5)) problems.push(`0 to 100 km/h in ${e.zeroTo100S} s (want 11.0 to 13.5)`);
+if (!(e.topSpeedKmh >= 155 && e.topSpeedKmh <= 172)) problems.push(`top speed ${e.topSpeedKmh} km/h (want 155 to 172; reached ${e.reachedKmh} on the straight, computed ${e.computedTopKmh})`);
+const s12 = (e.shifts || []).find((s) => s.from === 1 && s.to === 2);
+if (!s12) problems.push('no 1st to 2nd shift');
+else {
+  if (!(s12.rpmBefore >= 3800 && s12.rpmBefore <= 4000)) problems.push(`1 to 2 shifted at ${s12.rpmBefore} rpm (want about 3,900)`);
+  for (const k of ['rpmAtShift', 'rpmEngaged']) if (!(s12[k] >= 2050 && s12[k] <= 2250)) problems.push(`1 to 2 ${k} ${s12[k]} rpm (want 2,050 to 2,250)`);
+}
+if (!(e.maxRpmMoving <= 4500)) problems.push(`the engine read ${e.maxRpmMoving} rpm while moving (want 4,500 or less)`);
+if (!(e.minRpmMoving >= 750)) problems.push(`the engine read ${e.minRpmMoving} rpm while moving (want 750 or more)`);
+if (!(e.launchRpm >= 1300 && e.launchRpm <= 1500)) problems.push(`the launch held ${e.launchRpm} rpm (want about 1,400: the clutch slips)`);
+const c = await run('coast', { kmh: 100 });
+if (!(c.liftKmh >= 99.5 && c.liftKmh <= 102)) problems.push(`the coast lifted at ${c.liftKmh} km/h (want 100)`);
+if (!(c.afterKmh >= 85 && c.afterKmh <= 92)) problems.push(`foot off from ${c.liftKmh} km/h: ${c.afterKmh} km/h after 5 s (want 85 to 92)`);
+if (!(c.minRpm >= 750 && c.maxRpm <= 4500)) problems.push(`coast rpm ${c.minRpm} to ${c.maxRpm}`);
+const r = await run('ramp', { kmh: 100 });
+if (!r.finished) problems.push('the ramp run did not reach the end of the grade');
+if (!(r.entryKmh >= 98 && r.entryKmh <= 102)) problems.push(`entered the ramp at ${r.entryKmh} km/h (want 100)`);
+if (!(r.lostKmh < 5)) problems.push(`lost ${r.lostKmh} km/h on the 6 percent grade (want under 5)`);
+if (!(r.minRpm >= 750 && r.maxRpm <= 4500)) problems.push(`ramp rpm ${r.minRpm} to ${r.maxRpm}`);
+D.timeScale(1);
+
+// shots, real inputs only; each is taken with the sim held and the camera placed for the eye
+const info = async (label) => {
+  const i = await D.vehicle('info');
+  S.log(`${label} info`, { kmh: i.kmh, gear: i.gear, rpm: i.rpm, load: i.load, engine: i.engine });
+  return i;
+};
+const stopNow = async () => {
+  D.input('throttle', 0);
+  D.input('steer', 0);
+  D.input('brake', 1);
+  // signed: the brake pedal at a standstill backs the car, so let go as soon as it is down to a crawl
+  await S.until(() => D.state().player.speed < 0.4, { sim: 20, label: 'stopped' });
+  D.input('brake', 0);
+};
+const shotAt = async (name, side, up, ahead, look = 0.7) => {
+  await D.hold({ at: D.clock().t });
+  await S.until(() => D.hold().paused, { sim: 1, label: `hold for ${name}` });
+  const pl = D.state().player;
+  const h = pl.heading;
+  const fx = Math.sin(h);
+  const fz = -Math.cos(h);
+  const rx = -fz;
+  const rz = fx;
+  const i = await info(name);
+  await D.setCamera({ pos: [pl.pos[0] + rx * side + fx * ahead, pl.pos[1] + up, pl.pos[2] + rz * side + fz * ahead], target: [pl.pos[0], pl.pos[1] + look, pl.pos[2]] });
+  await D.frames(3);
+  await S.shot(name);
+  await D.setCamera(null);
+  await D.hold({ release: true });
+  return i;
+};
+const infos = {};
+try {
+// the launch: full throttle from rest, the clutch slipping at about 1,400 rpm, the body squatting
+await D.teleport([0.5, 0, 60, 0]);
+await S.waitSim(1.0);
+D.input('throttle', 1);
+await S.waitSim(0.5);
+infos.launch = await shotAt('platform_engine_launch', -5.0, 1.0, 1.0, 0.6);
+if (!(infos.launch.engine && infos.launch.engine.slipping)) problems.push(`the launch shot reads no clutch slip (${JSON.stringify(infos.launch.engine)})`);
+for (const k of ['rpm', 'gear', 'load']) if (infos.launch[k] === null || infos.launch[k] === undefined) problems.push(`vehicle('info') has no ${k}`);
+await stopNow();
+// the climb: south toward the north flyover ramp at full throttle, on its 6 percent grade
+await D.teleport([100, 0, -700, Math.PI]);
+await S.waitSim(1.0);
+D.input('throttle', 1);
+await S.until(() => D.state().player.pos[2] > -380, { sim: 40, label: 'on the ramp grade' });
+infos.ramp = await shotAt('platform_engine_ramp', -6.0, 1.6, -3.0, 0.8);
+if (!(infos.ramp.kmh > 90)) problems.push(`the ramp shot runs at ${infos.ramp.kmh} km/h (want about 100)`);
+await stopNow();
+// at speed on the straight, from behind and to the side
+await D.teleport([0.5, 0, 100, 0]);
+await S.waitSim(1.0);
+D.input('throttle', 1);
+await S.until(() => D.state().player.speed * 3.6 > 130, { sim: 60, label: 'up to 130 km/h' });
+infos.speed = await shotAt('platform_engine_speed', -3.0, 1.5, -8.0, 0.8);
+await stopNow();
+} catch (err) {
+  problems.push(`shots: ${String(err && err.message || err).slice(0, 300)}`);
+}
+const sum = {
+  zeroTo100S: e.zeroTo100S, topSpeedKmh: e.topSpeedKmh, reachedKmh: e.reachedKmh, computedTopKmh: e.computedTopKmh,
+  shift12: s12 && [s12.rpmBefore, s12.rpmAtShift, s12.rpmEngaged], rpmMoving: [e.minRpmMoving, e.maxRpmMoving], launchRpm: e.launchRpm,
+  coast: [c.liftKmh, c.afterKmh, c.gear], ramp: [r.entryKmh, r.minKmh, r.exitKmh, r.lostKmh],
+  shots: Object.fromEntries(Object.entries(infos).map(([k, i]) => [k, [i.kmh, i.gear, i.rpm, i.load]])),
+  shifts: (e.shifts || []).map((x) => [x.from, x.to, x.atKmh, x.rpmBefore, x.rpmAtShift, x.rpmEngaged]), topFit: e.topFit,
+};
+return problems.length ? S.failed(problems.join('; '), sum) : S.ok(sum);

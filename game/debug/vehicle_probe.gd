@@ -2,7 +2,8 @@
 ## of the debug server, made on its first call. The feel probes drive the player's vehicle with the InputMap actions
 ## (Input.action_press, the way a player's keys do) and measure in sim ticks; they stage the vehicle with place() the
 ## way teleport does. Run in the course scene (scene id `course`, game/scenes/course/).
-##   info                    the player vehicle: tune, speed, heading, gear, contacts, health, script cost, camera view
+##   info                    the player vehicle: tune, speed, heading, gear, contacts, health, script cost, camera view;
+##                           a drivetrain tune (P2-327) adds rpm, load and engine {rpm, gear, load, torqueNm, ...}
 ##   use {id}                the player drives another vehicle (game/data/vehicles/<id>.tres: car, auto, scooter,
 ##                           patrol_car; or a platform car, game/data/vehicles/platform/cars/<id>.json, P2-324), made
 ##                           where the old one stands; the chase camera takes it in its tune's view
@@ -16,6 +17,9 @@
 ##                           frequency, damping, cycles to settle), circle (opts.radius 30 m at opts.kmh 52: roll,
 ##                           lateral g, wheels down), dive (full brake from opts.kmh 100: pitch), spin (a hard launch,
 ##                           then the handbrake: tread slip, locked ticks); kerb and flyover also count bottomed ticks
+##                           P2-327 (the drivetrain, game/debug/engine_routes.gd): engine (full throttle on the straight:
+##                           0 to 100, the shifts, the rpm range, the top speed), coast (foot off from opts.kmh 100 for
+##                           5 s), ramp (the north flyover ramp at opts.kmh 100 with full throttle over its grade)
 ##   cost {n, id}            n more vehicles (not the player; opts.id the tune or platform car they are, default the
 ##                           player's car) drive on the straight: cost per vehicle per tick (the median physics
 ##                           iteration with them less without, over n; run it windowed at time scale 4)
@@ -26,6 +30,7 @@ extends Node
 const Course := preload("res://bench/physics/course.gd")
 const Routes := preload("res://debug/vehicle_routes.gd")
 const SuspRoutes := preload("res://debug/susp_routes.gd")
+const EngineRoutes := preload("res://debug/engine_routes.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const ACTIONS := ["throttle", "brake", "steer_left", "steer_right", "handbrake"]
@@ -88,11 +93,14 @@ func hook(a: Array) -> Dictionary:
 
 func info(v: Node) -> Dictionary:
 	var cam := get_viewport().get_camera_3d()
+	var eng: Dictionary = v.input.engine_info()
 	return {
 		"tune": v.tune.to_dict(), "kmh": snappedf(v.kmh(), 0.01), "heading": v.heading, "gear": v.input.gear,
 		"contacts": v.contact_count(), "health": v.health, "settled": v.is_settled(), "edgeRetries": v.edge_retries,
 		"scriptUsPerTick": snappedf(float(v.cpu_us) / maxf(1.0, v.cpu_ticks), 0.01),
 		"camera": {"view": cam.view, "lookingBack": cam.looking_back, "fov": cam.fov} if cam != null and "view" in cam else null,
+		# the drivetrain (P2-327): null for a tune that drives the gear table
+		"rpm": eng.get("rpm"), "load": eng.get("load"), "engine": eng if not eng.is_empty() else null,
 	}
 
 
@@ -216,6 +224,12 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			return await SuspRoutes.dive(self, v, o)
 		"spin":
 			return await SuspRoutes.spin(self, v, o)
+		"engine":
+			return await EngineRoutes.engine(self, v, o)
+		"coast":
+			return await EngineRoutes.coast(self, v, o)
+		"ramp":
+			return await EngineRoutes.ramp(self, v, o)
 		"kerb":
 			var x: float = Course.SLAB_SIDE[0] - v.tune.half_track() + 0.25
 			var r: Dictionary = await _lane(v, "kerb", x, 30.0, -30.0, -105.0, 40.0)
@@ -228,7 +242,7 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			var first: float = deck_z0 - Course.DECK_SEG + 10.0
 			var last: float = deck_z0 - Course.DECK_SEG * (Course.DECK_SEGS - 1) - 10.0
 			return await _lane(v, "flyover", Course.FLYOVER_X, 140.0, first, last, 100.0)
-	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable, bounce, circle, dive, spin)" % test}
+	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable, bounce, circle, dive, spin, engine, coast, ramp)" % test}
 
 
 ## Full throttle from rest on the straight, then full brake. `until`: "top" (until the speed stops growing) or a speed
