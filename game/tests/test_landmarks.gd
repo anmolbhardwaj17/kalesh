@@ -12,6 +12,8 @@ const FlyMode := preload("res://camera/fly_mode.gd")
 const HAZE_SHADER := "res://world/landmarks/landmark_haze.gdshader"
 const HAZE_FAR_SHADER := "res://world/landmarks/landmark_haze_far.gdshader"
 const HAZE_INC := "res://world/landmarks/landmark_haze.gdshaderinc"
+const HAZE_AIR_SHADER := "res://world/landmarks/landmark_haze_air.gdshader"
+const HAZE_AIR_FAR_SHADER := "res://world/landmarks/landmark_haze_air_far.gdshader"
 
 var t
 var tree: SceneTree
@@ -119,17 +121,55 @@ func test_landmark_haze_street_ceiling() -> void:
 
 
 func test_landmark_haze_shader_matches() -> void:
-	var main: String = (load(HAZE_SHADER) as Shader).code
-	var far: String = (load(HAZE_FAR_SHADER) as Shader).code
+	var street: String = (load(HAZE_SHADER) as Shader).code
+	var street_far: String = (load(HAZE_FAR_SHADER) as Shader).code
+	var air: String = (load(HAZE_AIR_SHADER) as Shader).code
+	var air_far: String = (load(HAZE_AIR_FAR_SHADER) as Shader).code
 	var code := FileAccess.get_file_as_string(HAZE_INC)
-	t.ok(main.find(HAZE_INC) >= 0 and far.find(HAZE_INC) >= 0 and far.find("#define FAR_FADE") >= 0, "both skyline shaders are the one body, the far one with the fade")
-	for c: String in [main, far, code]:
-		t.ok(c.find("fog_disabled") < 0 and c.find("FOG =") < 0, "the skyline takes the engine's own fog (colour, aerial perspective, sun scatter)")
-	t.ok(main.find("blend_mix") < 0 and far.find("blend_mix") >= 0 and far.find("depth_draw_always") >= 0, "levels 1 and 2 opaque; the far level blended with depth writes")
+	for c: String in [street, street_far, air, air_far]:
+		t.ok(c.find(HAZE_INC) >= 0, "every skyline shader is the one body")
+	# (P2-312 round 2) the street keeps its own fog in the fog light colour: the engine's fog toward the low sun is near
+	# white and washed the street heroes out; the air passes take the engine's fog
+	for c: String in [street, street_far]:
+		t.ok(c.find("#define STREET") >= 0 and c.find("fog_disabled") >= 0, "the street passes draw their own fog")
+	for c: String in [air, air_far]:
+		t.ok(c.find("#define AIR") >= 0 and c.find("fog_disabled") < 0, "the air passes take the engine's own fog (colour, aerial perspective, sun scatter)")
+		t.ok(c.find("blend_mix") >= 0 and c.find("depth_draw_always") >= 0, "the air passes blend over the street ones, with depth writes")
+	t.ok(street.find("blend_mix") < 0 and street_far.find("blend_mix") >= 0 and street_far.find("depth_draw_always") >= 0, "levels 1 and 2 opaque from the street; the far level blended with depth writes")
+	t.ok(street_far.find("#define FAR_FADE") >= 0 and air_far.find("#define FAR_FADE") >= 0 and street.find("FAR_FADE") < 0 and air.find("FAR_FADE") < 0, "only the far shaders fade")
+	t.ok(code.find("FOG = vec4(fog_color, min(f, cap))") >= 0, "the street fog is the P2-106 one: the fog light colour, at most the ceiling")
 	for k: String in ["cap_high_from = %.1f" % Haze.CAP_HIGH_FROM, "cap_high_to = %.1f" % Haze.CAP_HIGH_TO, "cap_far_from = %.1f" % Haze.CAP_FAR_FROM,
-			"cap_far_to = %.1f" % Haze.CAP_FAR_TO, "fade_from = %s" % str(Haze.FADE_FROM), "fade_to = %s" % str(Haze.FADE_TO)]:
+			"cap_far_to = %.1f" % Haze.CAP_FAR_TO, "fade_from = %s" % str(Haze.FADE_FROM), "fade_to = %s" % str(Haze.FADE_TO), "reach_m = %.1f" % Haze.REACH_M]:
 		t.ok(code.find(k) >= 0, "shader default %s" % k)
-	t.ok(code.find("MAIN_CAM_INV_VIEW_MATRIX") >= 0, "the fog distance moves only in the main camera's passes (shadows cast the true shape)")
+	t.ok(code.find("MAIN_CAM_INV_VIEW_MATRIX") >= 0, "the blend runs only in the main camera's passes (shadows cast the street shape)")
+
+
+## P2-312 round 2: the share of the air pass. None from the street up to 3 km (the street pass alone, as P2-106), all of
+## it high up or far off, and a smooth ramp between.
+func test_landmark_haze_air_share() -> void:
+	for m: float in [300.0, 1000.0, 2300.0, 2600.0, 2900.0]:
+		t.near(Haze.air_weight(m, 1.7, m), 0.0, 1e-9, "street, %d m: the street haze alone" % int(m))
+		t.near(Haze.air_weight(m, 120.0, m), 0.0, 1e-9, "120 m up (the fly places), %d m: the street haze alone" % int(m))
+	t.near(Haze.air_weight(2500.0, 450.0, 2500.0), 1.0, 1e-9, "450 m up: the air pass alone")
+	t.near(Haze.air_weight(10000.0, 1.7, 10000.0), 1.0, 1e-9, "street, 10 km: the air pass alone")
+	var w := Haze.air_weight(2500.0, 300.0, 2500.0)
+	t.ok(w > 0.3 and w < 0.7, "300 m up: half way (%.3f)" % w)
+	var last := 0.0
+	for hm: float in [0.0, 150.0, 200.0, 250.0, 300.0, 350.0, 400.0, 450.0, 800.0]:
+		var a := Haze.air_weight(2500.0, hm, 2500.0)
+		t.ok(a >= last, "the air share only grows with height (%d m: %.3f)" % [int(hm), a])
+		last = a
+	# a far shape: the air pass (alpha air * fa) over the street pass leaves 1 - air of the street pass and air * (1 - fa)
+	# of the background at every share (no see-through mid band)
+	for air: float in [0.0, 0.25, 0.5, 0.75, 0.99, 1.0]:
+		for fa: float in [0.0, 0.4, 1.0]:
+			var ab := air * fa
+			var asf := Haze.street_far_alpha(air, fa)
+			t.ok(asf >= 0.0 and asf <= 1.0 + 1e-6, "street far alpha in range (air %.2f, fade %.1f: %.3f)" % [air, fa, asf])
+			t.near((1.0 - ab) * asf, 1.0 - air, 1e-4, "street share 1 - air (air %.2f, fade %.1f)" % [air, fa])
+			t.near((1.0 - ab) * (1.0 - asf), air * (1.0 - fa), 1e-4, "background share air x (1 - fade) (air %.2f, fade %.1f)" % [air, fa])
+	t.near(Haze.street_fog(2500.0, 0.0026, 0.7), 0.7, 1e-9, "street pass, 2.5 km: the ceiling")
+	t.near(Haze.street_fog(300.0, 0.0026, 0.7), Haze.scene_fog(300.0, 0.0026), 1e-9, "street pass, 300 m: the scene fog")
 
 
 func test_landmark_far_fade() -> void:
