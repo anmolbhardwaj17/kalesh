@@ -9,8 +9,11 @@
 ## - A gate stands on its own footprint (the Lahori Gate's is the registry pad, harness/data/landmarks/red_fort.json
 ##   `pad`): its front on the footprint's outer edge, as wide as that edge. It was placed on the wall point nearest its
 ##   middle, which for the Lahori Gate was a corner of the barbican's courtyard, 16 m off its pad.
-## - The barbican (a fort block standing in front of a gate) is a block of its own height, half the city wall's (the
-##   photo's ratio), never a wall run at the city wall's 33 m, which hid the whole gate from the forecourt.
+## - The barbican (a fort block standing in front of a gate) is a block of its own height, about 10 m over the forecourt
+##   (round 2: the photo's crest under half the wall's 21 m, so the gate's face and the top of its iwan show over it from
+##   the forecourt), never a wall run at the city wall's height, which hid the whole gate.
+## - The city wall rises out of the dry moat (round 2, tools/bake/landmarks/moat.ts): its crest stands about 21 m over the
+##   forecourt, and the gate rises over that crest as in the photo (its face 8.5 m, its towers 10 m).
 ## - The fort's small buildings out on the forecourt and the Lal Qila ground (ticket and security rooms) are low
 ##   sandstone lodges, never 11 m crenellated rampart blocks.
 ## Gate frames: x along the wall, -z the outward normal, y up from the gate's ground.
@@ -18,11 +21,23 @@ extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
+const Fill := preload("res://world/landmarks/parts_fill.gd")
 
-## The barbican's crest over its ground as a share of the city wall's: 11 to 12 m against the 21 m the wall shows
-## over the forecourt in pd01_day_p2. The game's wall keeps the registry's 33 m (the moat is not cut), so the barbican
-## follows the ratio and the gate shows over it as in the photo.
-const BARBICAN_SHARE := 0.5
+## The fort's sandstone (round 2, the critic: "one saturated orange"): the dusty, muted red-brown of the dated photos
+## (pd01_day_p2 2023-11-29 reads #a26c5f to #b47a63 through the haze, hue 12 to 17; pd01_day_p1), its weathered dark
+## foot and its lighter dressed trim. The albedo sits a little redder than the photo: the afternoon sun and the haze
+## warm it about 8 degrees toward orange on screen. The wear is drawn by the library stone (material_library.gd LANDMARK_STONE_OPTS red_fort).
+const RED := Color("#915c51")
+const RED_DARK := Color("#6a4239")
+const RED_LIGHT := Color("#a26e5f")
+## The barbican's crest over its own ground (m): pd01_day_p2 shows it a little over half the city wall's 21 m from
+## 110 m out; a crest of 10 m lets the gate's face and the head of its iwan show over it from the forecourt as there.
+const BARBICAN_H := 10.0
+## The grass bank behind the barbican's front parapet rises this far over its roof (m): a low green band in the photos.
+const BANK_RISE := 2.5
+## The gate's face and its towers over the city wall's crest (m), read from pd01_day_p2 against the wall's 21 m.
+const FACE_OVER := 8.5
+const TOWER_OVER := 10.0
 ## A wall run or block stands in front of a gate when no point lies more than this far behind its front line (m) and
 ## all lie within its half width plus REACH_M of the front's middle.
 const FRONT_SLACK_M := 4.0
@@ -36,14 +51,11 @@ const LODGE_H := 3.6
 const LODGE := Color("#855246")
 const LODGE_DARK := Color("#683b2e")
 const LODGE_LIGHT := Color("#956353")
-const GRASS := Color("#6c7642")
-const GRASS_DRY := Color("#857f50")
-const EARTH := Color("#76604a")
 
 
 ## The gates of the kit, each read from its own footprint: {front (the middle of its outer edge), c (its middle), at
 ## (= front, what the wall runs keep clear of), dir (along the wall), out (outward normal), w, d, h (the city wall's
-## height there), y (its ground), scale, half (wall pieces this near `at` are left to the gate), name, ring}.
+## crest over the gate's ground), y (its ground), scale, half (wall pieces this near `at` are left to the gate), name, ring}.
 static func frames(kit: Dictionary) -> Array:
 	var out := []
 	for g: Dictionary in kit.get("gates", []):
@@ -85,15 +97,19 @@ static func frames(kit: Dictionary) -> Array:
 		var w := maxf(30.0 * s, fa.distance_to(fb))
 		var d := maxf(18.0 * s, depth)
 		out.append({"front": front, "c": front - n * d * 0.5, "at": front, "dir": (fb - fa).normalized(), "out": n, "w": w, "d": d,
-			"h": _wall_h(kit, front), "y": float(g.get("base", 0.0)), "scale": s, "half": maxf(w * 0.5 + 2.0, 17.0 * s + 2.0), "name": name, "ring": ring})
+			"h": _crest(kit, front, {"front": front, "out": n, "w": w}) - float(g.get("base", 0.0)), "y": float(g.get("base", 0.0)), "scale": s, "half": maxf(w * 0.5 + 2.0, 17.0 * s + 2.0), "name": name, "ring": ring})
 	return out
 
 
-## The city wall's height at p: the nearest wall piece's (33 m on the city side when none is near).
-static func _wall_h(kit: Dictionary, p: Vector2) -> float:
+## The city wall's crest at p (landmark frame): the nearest city wall piece's ground plus its height there (21 m over
+## the ground outside the moat on the city side when none is near; the bake gives a piece in the moat its depth on top).
+static func _crest(kit: Dictionary, p: Vector2, gate: Dictionary) -> float:
 	var best := 60.0
-	var h := 33.0
+	var top := 21.0
 	for run: Dictionary in kit.get("walls", []):
+		# (not the gate's own barbican: it stands on the forecourt in front of the gate)
+		if barbican_run(run, [gate]) >= 0:
+			continue
 		var pts: Array = run.pts
 		for i in pts.size() - 1:
 			var a := Vector2(float(pts[i][0]), float(pts[i][2]))
@@ -101,8 +117,8 @@ static func _wall_h(kit: Dictionary, p: Vector2) -> float:
 			var dd := Geometry2D.get_closest_point_to_segment(p, a, b).distance_to(p)
 			if dd < best:
 				best = dd
-				h = maxf(float(run.h[i]), float(run.h[i + 1]))
-	return h
+				top = maxf(float(pts[i][1]) + float(run.h[i]), float(pts[i + 1][1]) + float(run.h[i + 1]))
+	return top
 
 
 static func _poly(ring: Array) -> PackedVector2Array:
@@ -212,16 +228,15 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 	var W: float = g.w
 	var D: float = g.d
 	var wall: float = g.h
-	var red := Parts.RED
+	var red := RED
 	var tr := 7.0 * s
 	var tx := W * 0.5 - tr * 0.92
 	# the towers' fronts on the footprint's outer edge, the face between them set back half a tower (pd01_day_p1)
 	var fz := -D * 0.5
 	var cz := fz + tr * 0.5
-	# the face 8 m over the wall's crest, the towers 10 m: pd01_day_p2 shows them 5.5 and 7 m over a wall that stands
-	# 21 m over the forecourt; the game's wall stands its full 33 m (the moat is not cut), so the gate keeps the photo's
-	# proportion to it (times 1.45)
-	var H := wall + 8.0 * s
+	# the face and the towers over the wall's crest as pd01_day_p2 shows them (the wall about 21 m over the forecourt
+	# since the moat is cut, round 2)
+	var H := wall + FACE_OVER * s
 	var passage := Parts.pointed_arch(7.0 * s, 8.0 * s, 4.0 * s, 8 if lod <= 1 else 4)
 	var was := m.collide
 	m.collide = false
@@ -238,40 +253,45 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 	if lod <= 2:
 		# the iwan: a tall recessed pointed arch round the passage with a white marble edge, the passage dark
 		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, cz)))
-		Parts.blind_arch(m, 0.0, 0.0, 14.0 * s, 17.0 * s, 7.5 * s, mini(lod, 1), Parts.MARBLE_SHADE, Parts.RED_DARK, 0.25)
+		# (its head about 20 m up, a row of arch panels between it and the string course: the face over a 21 m wall)
+		Parts.blind_arch(m, 0.0, 0.0, 12.5 * s, 14.5 * s, 6.0 * s, mini(lod, 1), Parts.MARBLE_SHADE, RED_DARK, 0.25)
 		m.pop()
 		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, cz - 0.06)))
 		m.extrude(passage, 0.02, Color("#2a1f1a"), true)
 		m.pop()
 	if lod <= 1:
+		_leaves(m, 7.0 * s, 7.8 * s, cz, lod)
 		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, cz)))
 		# a row of arch panels over the iwan (the face's upper tier, pd01_day_p1)
 		var k := -2
 		while k <= 2:
-			Parts.blind_arch(m, k * 4.2 * s, H - 10.0 * s, 3.0 * s, 4.0 * s, 1.5 * s, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.1)
+			Parts.blind_arch(m, k * 4.2 * s, H - 8.2 * s, 3.0 * s, 3.2 * s, 1.4 * s, lod, RED_LIGHT, RED_DARK, 0.1)
 			k += 1
 		m.pop()
-		# the string course and the merlons along the face's top between the towers
-		m.box(Vector3(0, H - 3.0 * s, cz - 0.2), Vector3(face_x * 2.0, 0.45, 0.4), Parts.RED_LIGHT, 0.0, false, false)
+		# the string course and the merlons along the face's top between the towers (trim in the plain dressed stone:
+		# in the wall's coursed stone its joints ran on through it and it read as a ghost band, round 1)
+		m.use(m.part, "lodge")
+		m.box(Vector3(0, H - 3.0 * s, cz - 0.2), Vector3(face_x * 2.0, 0.45, 0.4), RED_LIGHT, 0.0, false, false)
+		m.use(m.part)
 		Parts.merlons(m, Vector3(-face_x, H, cz + 0.6), Vector3(face_x, H, cz + 0.6), Vector3(0, 0, -1), 1.3, 1.9, 0.8, lod, red)
 	# the two octagonal towers, standing forward of the face, each crowned with a domed chhatri
-	var th := wall + 10.0 * s
+	var th := wall + TOWER_OVER * s
 	for xs in [-1.0, 1.0]:
 		var tc := Vector3(xs * tx, 0, fz + tr * 0.9)
-		m.ngon(tc + Vector3(0, -0.6, 0), tr, 8, 0.0, 3.6, Parts.RED_DARK, PI / 8.0)
+		m.ngon(tc + Vector3(0, -0.6, 0), tr, 8, 0.0, 3.6, RED_DARK, PI / 8.0)
 		m.ngon(tc + Vector3(0, -0.6, 0), tr * 0.97, 8, 3.6, th + 0.6, red, PI / 8.0)
 		if m.collide:
 			m.solid(tc + Vector3(0, th * 0.5, 0), Vector3(tr * 1.6, th, tr * 1.6))
 		if lod <= 1:
 			for yy: float in [th * 0.45, th - 9.0 * s, th - 1.6 * s]:
-				m.ngon(tc + Vector3(0, yy, 0), tr * 1.0, 8, 0.0, 0.45, Parts.RED_LIGHT, PI / 8.0)
+				m.ngon(tc + Vector3(0, yy, 0), tr * 1.0, 8, 0.0, 0.45, RED_LIGHT, PI / 8.0)
 			for k in 3:
 				# two tiers of blind arches on the three faces that look out
 				var a := -PI * 0.5 + (k - 1) * PI / 4.0
 				var fp := tc + Vector3(cos(a), 0, sin(a)) * tr * 0.92
 				m.push(Transform3D(Basis(Vector3.UP, -a - PI * 0.5), fp))
-				Parts.blind_arch(m, 0.0, th - 8.4 * s, 3.0 * s, 4.4 * s, 1.7 * s, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.12)
-				Parts.blind_arch(m, 0.0, th * 0.5, 3.0 * s, 6.0 * s, 1.9 * s, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.12)
+				Parts.blind_arch(m, 0.0, th - 8.4 * s, 3.0 * s, 4.4 * s, 1.7 * s, lod, RED_LIGHT, RED_DARK, 0.12)
+				Parts.blind_arch(m, 0.0, th * 0.45 + 0.6, 3.0 * s, 5.0 * s, 1.8 * s, lod, RED_LIGHT, RED_DARK, 0.12)
 				m.pop()
 			# the parapet's merlons round the tower's top
 			var ring := KitMesh.ngon_poly(tc, tr * 0.9, 8, PI / 8.0)
@@ -280,11 +300,81 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 				var pb := ring[(k + 1) % 8]
 				var mid := (pa + pb) * 0.5 - Vector2(tc.x, tc.z)
 				Parts.merlons(m, Vector3(pa.x, th, pa.y), Vector3(pb.x, th, pb.y), Vector3(mid.x, 0, mid.y).normalized(), 1.3, 1.7, 0.7, lod, red)
-		Parts.chhatri(m, tc + Vector3(0, th, 0), 5.4 * s, 11.0 * s, lod, red, Parts.RED_LIGHT, 8, true)
+		Parts.chhatri(m, tc + Vector3(0, th, 0), 5.4 * s, 11.0 * s, lod, red, RED_LIGHT, 8, true)
 	_gallery(m, H, cz, s, lod)
 	if str(g.name).contains("Lahori"):
 		# the mast on the gate's roof just behind the gallery, the flag flying over its domes
-		Parts.flag(m, Vector3(0, H, cz + 6.4 * s), 14.0, 4.5, lod, PI * 0.5)
+		_flag(m, Vector3(0, H, cz + 6.4 * s), 14.0, 4.5, lod, PI * 0.5)
+	m.pop()
+
+
+## The gate's two leaves standing open against the sides of the passage (round 1: "no door leaves in the gate"):
+## heavy boards in the dark oiled teak of old fort doors, battens across them and iron bosses. Gate frame; `w` the
+## passage's width, `h` the leaves' height, `z0` where the passage starts.
+static func _leaves(m: KitMesh, w: float, h: float, z0: float, lod: int) -> void:
+	var keep := m.part
+	var lw := w * 0.5 - 0.1
+	for xs: float in [-1.0, 1.0]:
+		var x := xs * (w * 0.5 - 0.2)
+		m.use(keep, "wood")
+		m.box(Vector3(x, h * 0.5, z0 + 0.8 + lw * 0.5), Vector3(0.22, h, lw), Color("#5a4232"), 0.0, false, false)
+		if lod > 0:
+			continue
+		for k in 5:
+			m.box(Vector3(x - xs * 0.13, 0.6 + (h - 1.2) * k / 4.0, z0 + 0.8 + lw * 0.5), Vector3(0.05, 0.2, lw - 0.2), Color("#4a3628"), 0.0, false, false)
+		m.use(keep, "metal")
+		for r in 4:
+			for c in 3:
+				m.box(Vector3(x - xs * 0.135, 1.1 + (h - 2.2) * r / 3.0, z0 + 1.2 + (lw - 0.8) * c / 2.0), Vector3(0.04, 0.09, 0.09), Color("#2d2a27"), 0.0, false, false)
+	m.use(keep)
+
+
+## The national flag on its mast (round 1: "accept a static flag only if it reads as cloth"): the cloth flies from the
+## mast in soft folds that grow toward the fly and sag a little, its three bands and the chakra on both faces. `c` the
+## mast's foot, `h` its height, `w` the flag's length; `yaw` turns the fly.
+static func _flag(m: KitMesh, c: Vector3, h: float, w: float, lod: int, yaw := 0.0) -> void:
+	m.cyl(c, maxf(0.08, h * 0.006), h, Parts.seg(lod, 8), Color("#d9d6cf"), 0.6)
+	if lod >= 3:
+		return
+	var fh := w * 2.0 / 3.0
+	var cols := [Color("#f08a2c"), Color("#eeebe3"), Color("#1d7a1a")]
+	var nx := 10 if lod <= 1 else 4
+	m.push(Transform3D(Basis(Vector3.UP, yaw), c + Vector3(0, h - fh, 0)))
+	var at := func(u: float, v: float) -> Vector3:
+		# along the fly: the fold's swing grows from the hoist, the cloth sags toward the fly
+		var x := 0.1 + u * w * 0.97
+		return Vector3(x, v * fh - 0.35 * u * u * fh * (1.0 - v * 0.4), sin(u * TAU * 1.6 + 0.4) * 0.32 * u)
+	for k in 3:
+		var v0 := (2 - k) / 3.0
+		var v1 := (3 - k) / 3.0
+		for i in nx:
+			var u0 := float(i) / nx
+			var u1 := float(i + 1) / nx
+			var a: Vector3 = at.call(u0, v0)
+			var b: Vector3 = at.call(u1, v0)
+			var cc: Vector3 = at.call(u1, v1)
+			var d: Vector3 = at.call(u0, v1)
+			# a fold turned from the light is a shade darker (the cloth's own shading on a static flag)
+			var col: Color = (cols[k] as Color).darkened(0.12 * (0.5 + 0.5 * cos(u0 * TAU * 1.6 + 0.4)) * u0)
+			m.quad(a, b, cc, d, col)
+			m.quad(b, a, d, cc, col)
+	if lod == 0:
+		var mid: Vector3 = at.call(0.5, 0.5)
+		var nb: Vector3 = (at.call(0.53, 0.5) - at.call(0.47, 0.5)).normalized()
+		var navy := Color("#1f3a8a")
+		for side: float in [-1.0, 1.0]:
+			var nrm := Vector3(-nb.z, 0, nb.x) * side
+			var ring := []
+			for k in 16:
+				var an := TAU * k / 16.0
+				ring.append(mid + nb * cos(an) * fh * 0.13 + Vector3(0, sin(an) * fh * 0.13, 0) + nrm * 0.012)
+			for k in 16:
+				var p0: Vector3 = ring[k]
+				var p1: Vector3 = ring[(k + 1) % 16]
+				if (p0 - mid).cross(p1 - mid).dot(nrm) >= 0.0:
+					m.tri(mid + nrm * 0.012, p0, p1, navy)
+				else:
+					m.tri(mid + nrm * 0.012, p1, p0, navy)
 	m.pop()
 
 
@@ -295,8 +385,8 @@ static func _gallery(m: KitMesh, H: float, fz: float, s: float, lod: int) -> voi
 	var gd := 4.6 * s
 	var gz := fz + 3.3 * s
 	var ah := 3.9 * s
-	m.box(Vector3(0, H + 0.4 * s, gz), Vector3(gw + 1.2 * s, 0.8 * s, gd + 1.0 * s), Parts.RED)
-	m.box(Vector3(0, H + 0.8 * s + ah * 0.5, gz), Vector3(gw, ah, gd), Parts.RED_LIGHT)
+	m.box(Vector3(0, H + 0.4 * s, gz), Vector3(gw + 1.2 * s, 0.8 * s, gd + 1.0 * s), RED)
+	m.box(Vector3(0, H + 0.8 * s + ah * 0.5, gz), Vector3(gw, ah, gd), RED_LIGHT)
 	var count := 7 if lod <= 1 else (4 if lod == 2 else 0)
 	if lod <= 1:
 		m.push(Transform3D(Basis.IDENTITY, Vector3(0, H + 1.05 * s, gz - gd * 0.5)))
@@ -316,222 +406,8 @@ static func _gallery(m: KitMesh, H: float, fz: float, s: float, lod: int) -> voi
 	for xs in [-1.0, 1.0]:
 		var pc := Vector3(xs * (gw * 0.5 + 0.9 * s), H, gz)
 		var mh := 12.5 * s
-		m.cyl(pc, 0.75 * s, mh * 0.8, Parts.seg(lod, 12), Parts.RED_LIGHT, 0.8)
+		m.cyl(pc, 0.75 * s, mh * 0.8, Parts.seg(lod, 12), RED_LIGHT, 0.8)
 		if lod <= 1:
 			for f: float in [0.36, 0.62]:
 				m.cyl(pc + Vector3(0, mh * f, 0), 0.75 * s * (1.0 - 0.2 * f) + 0.08, 0.3 * s, Parts.seg(lod, 12), Parts.MARBLE_SHADE, 1.0)
 		Parts.chhatri(m, pc + Vector3(0, mh * 0.8, 0), 0.9 * s, mh * 0.2 + 0.6, lod, Parts.MARBLE_SHADE, Parts.MARBLE, 6, true)
-
-
-## The barbican: the block in the fort's stone to half the city wall's height, its soot-dark foot, a string course,
-## merlons along every edge, blind arches on the long faces, a round bastion with a red domed chhatri where its
-## outline rounds a corner (the front corners), and on the Lahori Gate's the grass bank behind its front parapet
-## (pd01_day_p1, p2).
-static func barbican(m: KitMesh, b: Dictionary, g: Dictionary, lod: int) -> void:
-	var poly := _poly(b.ring)
-	if poly.size() < 3:
-		return
-	var y0 := float(b.base) - 0.6
-	var top := float(b.top) + float(g.h) * BARBICAN_SHARE
-	var foot := float(b.base) + 3.0
-	if lod <= 1:
-		m.prism(poly, y0, foot, Parts.RED_DARK, Color(0, 0, 0, 0), false)
-		m.prism(poly, foot, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
-	else:
-		m.prism(poly, y0, top, Parts.RED, Parts.RED_LIGHT.darkened(0.12))
-	if lod >= 3:
-		return
-	var area := KitMesh._area(poly)
-	for k in poly.size():
-		var a2 := poly[k]
-		var b2 := poly[(k + 1) % poly.size()]
-		var len := a2.distance_to(b2)
-		if len < 3.0:
-			continue
-		var d := (b2 - a2) / len
-		var o2 := Vector2(d.y, -d.x) if area > 0.0 else Vector2(-d.y, d.x)
-		var o := Vector3(o2.x, 0, o2.y)
-		Parts.merlons(m, Vector3(a2.x, top, a2.y) - o * 0.45, Vector3(b2.x, top, b2.y) - o * 0.45, o, 1.4, 2.0, 0.8, lod, Parts.RED)
-		if lod <= 1:
-			m.box(Vector3((a2.x + b2.x) * 0.5, top - 4.0, (a2.y + b2.y) * 0.5) + o * 0.12, Vector3(len, 0.4, 0.3), Parts.RED_LIGHT, atan2(-d.y, d.x), false, false)
-		if lod == 0 and len > 8.0:
-			var basis := Basis(Vector3.UP, atan2(-d.y, d.x))
-			if (basis * Vector3(0, 0, -1)).dot(o) < 0.0:
-				basis = Basis(Vector3.UP, atan2(-d.y, d.x) + PI)
-			var n := int(len / 6.5)
-			for i in n:
-				var p := a2.lerp(b2, (i + 0.5) / float(n))
-				m.push(Transform3D(basis, Vector3(p.x, top - 7.5, p.y)))
-				Parts.blind_arch(m, 0.0, 0.0, 2.4, 2.4, 1.4, lod, Parts.RED_LIGHT, Parts.RED_DARK, 0.08)
-				m.pop()
-	for arc: Dictionary in arcs(poly):
-		_bastion(m, arc.c, clampf(float(arc.r) * 1.15, 4.5, 7.0), float(b.base), top + 1.2, lod)
-	# (the bank only where a dated photo shows it: the Lahori Gate's barbican)
-	if str(g.name).contains("Lahori"):
-		_bank(m, poly, g, top, lod)
-
-
-## The rounded corners of an outline: runs of three or more edges shorter than 3.5 m, each as {c: middle, r: radius}.
-static func arcs(poly: PackedVector2Array) -> Array:
-	var n := poly.size()
-	var out := []
-	var start := -1
-	for i in n:
-		if poly[i].distance_to(poly[(i + 1) % n]) >= 3.5:
-			start = i
-			break
-	if start < 0:
-		return out
-	var run := PackedVector2Array()
-	for k in range(1, n + 1):
-		var i := (start + k) % n
-		var j := (i + 1) % n
-		if k < n and poly[i].distance_to(poly[j]) < 3.5:
-			if run.is_empty():
-				run.append(poly[i])
-			run.append(poly[j])
-			continue
-		if run.size() >= 4:
-			var c := Vector2.ZERO
-			for p in run:
-				c += p
-			c /= float(run.size())
-			var r := 0.0
-			for p in run:
-				r += p.distance_to(c)
-			out.append({"c": c, "r": r / float(run.size())})
-		run = PackedVector2Array()
-	return out
-
-
-## A round bastion at c (x, z) from the ground to `top`, merlons round its crest and a domed chhatri on it.
-static func _bastion(m: KitMesh, c2: Vector2, r: float, base: float, top: float, lod: int) -> void:
-	var c := Vector3(c2.x, base, c2.y)
-	var h := top - base
-	var s := Parts.seg(lod, 20)
-	m.lathe(PackedVector2Array([Vector2(r, -0.6), Vector2(r, 3.0), Vector2(r, 3.0), Vector2(r * 0.92, h), Vector2(r * 0.92, h), Vector2(0, h)]), s, c,
-		Parts.RED, PackedColorArray([Parts.RED_DARK, Parts.RED_DARK, Parts.RED, Parts.RED, Parts.RED_LIGHT.darkened(0.12), Parts.RED_LIGHT.darkened(0.12)]))
-	if m.collide:
-		m.solid(c + Vector3(0, h * 0.5 - 0.3, 0), Vector3(r * 1.6, h + 0.6, r * 1.6))
-	if lod <= 1:
-		m.cyl(c + Vector3(0, h - 4.0, 0), r * 0.98, 0.4, s, Parts.RED_LIGHT, 1.0, false)
-	var count := 12
-	for k in count:
-		var a0 := TAU * k / count
-		var a1 := TAU * (k + 0.55) / count
-		var pa := c + Vector3(cos(a0) * r * 0.84, h, sin(a0) * r * 0.84)
-		var pb := c + Vector3(cos(a1) * r * 0.84, h, sin(a1) * r * 0.84)
-		var o := Vector3(cos((a0 + a1) * 0.5), 0, sin((a0 + a1) * 0.5))
-		Parts.merlons(m, pa, pb, o, minf(1.3, pa.distance_to(pb)), 1.8, 0.7, maxi(lod, 1), Parts.RED)
-	Parts.chhatri(m, c + Vector3(0, h, 0), r * 0.62, r * 1.5, lod, Parts.RED, Parts.RED_LIGHT, 8, true)
-
-
-## The grass bank behind the barbican's front parapet, across the middle half of the gate's width: it rises from the
-## roof at the front to 6 m at its back, where the courtyard in front of the gate begins (the green band the photos
-## show between the barbican's crest and the gate). On the first 10 m strip of solid barbican past the courtyard.
-static func _bank(m: KitMesh, poly: PackedVector2Array, g: Dictionary, top: float, lod: int) -> void:
-	if lod >= 3:
-		return
-	var f: Vector2 = g.front
-	var n: Vector2 = g.out
-	var along := Vector2(-n.y, n.x)
-	var half := float(g.w) * 0.25
-	var d0 := -1.0
-	var d := 2.0
-	while d < 60.0 and d0 < 0.0:
-		var ok := true
-		for dd: float in [0.0, 5.0, 10.5]:
-			for t: float in [-1.0, 0.0, 1.0]:
-				if not Geometry2D.is_point_in_polygon(f + n * (d + dd) + along * half * t, poly):
-					ok = false
-		if ok:
-			d0 = d
-		d += 1.0
-	if d0 < 0.0:
-		return
-	var rise := 6.0
-	var db := d0 + 0.5
-	var df := d0 + 10.0
-	var up := Vector3(n.x, 2.0, n.y).normalized()
-	# the slope on a grid whose corners take their own shade of grass, dry grass or worn earth (patches that blend,
-	# never stripes); its back an earth face down to the roof
-	var cols := 4 if lod <= 1 else 1
-	var rows := 2 if lod <= 1 else 1
-	var grid := []
-	for j in rows + 1:
-		var line := []
-		for i in cols + 1:
-			var t := -1.0 + 2.0 * i / cols
-			var r := float(j) / rows
-			var p := f + n * lerpf(df, db, r) + along * half * t
-			var hh := fposmod(sin(float(i) * 12.9898 + float(j) * 78.233) * 43758.5453, 1.0)
-			var col := GRASS.lerp(GRASS_DRY, hh)
-			if j == 0:
-				col = col.lerp(EARTH, 0.35)
-			line.append({"p": Vector3(p.x, top + 0.05 + (rise - 0.05) * r, p.y), "c": col})
-		grid.append(line)
-	for j in rows:
-		for i in cols:
-			var q := [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
-			_qc(m, q[0].p, q[1].p, q[2].p, q[3].p, up, q[0].c, q[1].c, q[2].c, q[3].c)
-	for i in cols:
-		var p0: Vector3 = grid[rows][i].p
-		var p1: Vector3 = grid[rows][i + 1].p
-		_q(m, p0, p1, Vector3(p1.x, top, p1.z), Vector3(p0.x, top, p0.z), Vector3(-n.x, 0, -n.y), EARTH)
-	for t: float in [-1.0, 1.0]:
-		var a := f + n * df + along * half * t
-		var b := f + n * db + along * half * t
-		var side := Vector3(along.x, 0, along.y) * t
-		var p := [Vector3(a.x, top + 0.05, a.y), Vector3(b.x, top + rise, b.y), Vector3(b.x, top, b.y)]
-		if (p[1] - p[0]).cross(p[2] - p[0]).dot(side) >= 0.0:
-			m.tri(p[0], p[1], p[2], EARTH)
-		else:
-			m.tri(p[0], p[2], p[1], EARTH)
-
-
-## A lodge on the open ground outside the fort (a ticket or security room): a single storey of worn sandstone on a
-## plinth, a chhajja band, a plain parapet with its coping and blind arch bays on the long faces. Not drawn far off (level 2 on).
-static func lodge(m: KitMesh, b: Dictionary, lod: int) -> void:
-	if lod >= 2:
-		return
-	var poly := _poly(b.ring)
-	if poly.size() < 3:
-		return
-	var keep := m.part
-	m.use(keep, "lodge")
-	var y0 := float(b.base) - 1.0
-	var foot := float(b.top) + 0.5
-	var top := foot + LODGE_H
-	var plinth := Geometry2D.offset_polygon(poly, 0.25)
-	if plinth.size() == 1:
-		m.prism(plinth[0], y0, foot, LODGE_DARK, LODGE_LIGHT.darkened(0.05))
-	else:
-		m.prism(poly, y0, foot, LODGE_DARK, Color(0, 0, 0, 0))
-	m.prism(poly, foot, top, LODGE, LODGE_LIGHT.darkened(0.12))
-	var area := KitMesh._area(poly)
-	for k in poly.size():
-		var a2 := poly[k]
-		var b2 := poly[(k + 1) % poly.size()]
-		var len := a2.distance_to(b2)
-		if len < 2.5:
-			continue
-		var d := (b2 - a2) / len
-		var o2 := Vector2(d.y, -d.x) if area > 0.0 else Vector2(-d.y, d.x)
-		var o := Vector3(o2.x, 0, o2.y)
-		# a plain parapet with its coping (kanguras on 47 small rooms cost the fort's parts 27,000 triangles)
-		var yaw := atan2(-d.y, d.x)
-		var mid := Vector3((a2.x + b2.x) * 0.5, top, (a2.y + b2.y) * 0.5)
-		m.box(mid + Vector3(0, 0.35, 0) - o * 0.12, Vector3(len, 0.7, 0.24), LODGE, yaw, false, false)
-		m.box(mid + Vector3(0, 0.74, 0) - o * 0.12, Vector3(len + 0.08, 0.08, 0.34), LODGE_LIGHT, yaw, false, false)
-		m.box(Vector3((a2.x + b2.x) * 0.5, top - 0.9, (a2.y + b2.y) * 0.5) + o * 0.3, Vector3(len, 0.22, 0.6), LODGE_LIGHT, atan2(-d.y, d.x), false, false)
-		if lod == 0 and len > 6.0:
-			var lb := Basis(Vector3.UP, atan2(-d.y, d.x))
-			if (lb * Vector3(0, 0, -1)).dot(o) < 0.0:
-				lb = Basis(Vector3.UP, atan2(-d.y, d.x) + PI)
-			var na := maxi(1, int(len / 3.6))
-			for i in na:
-				var pa := a2.lerp(b2, (i + 0.5) / float(na))
-				m.push(Transform3D(lb, Vector3(pa.x, foot + 0.15, pa.y)))
-				Parts.blind_arch(m, 0.0, 0.0, 1.8, 1.9, 0.8, lod, LODGE_LIGHT, Parts.SHADOW, 0.07)
-				m.pop()
-	m.use(keep)

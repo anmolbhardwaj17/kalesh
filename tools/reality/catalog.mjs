@@ -293,7 +293,9 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
     use.add(`lm:${l.id}`, l.pos[0], l.pos[2], l.tile);
     add({ id: `lm_${l.id}`, name: `Landmark: ${l.name}`, kind: 'landmark', defs: [{ file: recipes.includes(l.id) ? `game/world/landmarks/recipes/${l.id}.gd` : shared ? `game/world/landmarks/recipes/${shared}.gd` : 'game/world/landmarks/kit_build.gd', line: 1, symbol: recipes.includes(l.id) || shared ? 'recipe' : 'generic massing' }], usage: use.get(`lm:${l.id}`) });
   }
-  for (const r of recipes) if (!entries.some((e) => e.id === `lm_${r}`) && (recipeUse.get(r) ?? 0) <= 1) add({ id: `lm_${r}`, name: `Landmark part: ${pretty(r)}`, kind: 'landmark', defs: [{ file: `game/world/landmarks/recipes/${r}.gd`, line: 1, symbol: 'recipe' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'built with its landmark' } });
+  // (a recipe's own modules, red_fort_gate.gd and the like beside red_fort.gd, are parts of that landmark's object, P2-311)
+  const helper = (r) => recipes.some((o) => o !== r && r.startsWith(`${o}_`));
+  for (const r of recipes) if (!helper(r) && !entries.some((e) => e.id === `lm_${r}`) && (recipeUse.get(r) ?? 0) <= 1) add({ id: `lm_${r}`, name: `Landmark part: ${pretty(r)}`, kind: 'landmark', defs: [{ file: `game/world/landmarks/recipes/${r}.gd`, line: 1, symbol: 'recipe' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'built with its landmark' } });
 
   // ---- characters (the three leads, game/characters/rig/)
   const rig = G('characters/rig');

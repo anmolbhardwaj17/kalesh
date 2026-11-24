@@ -121,7 +121,10 @@
   "extent": {
     "wall_height_river_side_m": 18,
     "wall_height_city_side_m": 33,
-    "source": "en.wikipedia 'Red Fort' rev 1376896713, read 2026-11-13"
+    "moat_width_m": 22,
+    "moat_depth_m": 12,
+    "moat_source": "layout fact red_fort_surroundings wall_from_moat (a dry grass moat of 20 to 25 m on the west and south) and target photo pd01_day_p2 2023-11-29 (the wall about 21 m over the forecourt: 33 m from the bed less 12)",
+    "source": "en.wikipedia 'Red Fort' rev 1376896713, read 2026-11-13; moat: harness/design/areas/red_fort_surroundings_layout_facts.json wall_from_moat, satellite 2025"
   },
   "licence_notes": "Geometry ODbL (OpenStreetMap contributors). Facts from Wikidata, CC0. Photos are reference only, never shipped.",
   "art": {
@@ -134,6 +137,7 @@
   },
   "edits": [
     "lm_0003",
-    "lm_0014"
+    "lm_0014",
+    "lm_0044"
   ]
 }

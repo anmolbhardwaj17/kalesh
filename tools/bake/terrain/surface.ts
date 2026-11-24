@@ -194,6 +194,8 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
   // strip and a moat lie over ground, lawn and plot; a forecourt only over plain ground.
   const pieces = input.landmarks ?? [];
   const over = new Int32Array(ne).fill(-1);
+  // a drain in a moat's band (P2-311 round 2, the Red Fort's moat): its water triangles go down with the bed
+  const waterMoat = new Int32Array(ne).fill(-1);
   const lmStats = { pad: 0, forecourt: 0, wallbase: 0, moat: 0, walkway: 0, padVertices: 0, padPinnedByRoad: 0, moatBed: 0 };
   const padLevel = new Float64Array(nv).fill(NaN);
   if (pieces.length) {
@@ -233,7 +235,6 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
     };
     for (let e = 0; e < ne; e++) {
       const k = cls[e] as number;
-      if (k === C_WATER) continue;
       const a = tri[e * 3] as number;
       const b = tri[e * 3 + 1] as number;
       const c = tri[e * 3 + 2] as number;
@@ -241,6 +242,17 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
       const cz = ((vz[a] as number) + (vz[b] as number) + (vz[c] as number)) / 3;
       const list = cells.get((Math.floor(cx / PC) + 100000) * 262144 + (Math.floor(cz / PC) + 100000));
       if (!list) continue;
+      if (k === C_WATER) {
+        // (water keeps its own material; in a moat it only goes down with the bed)
+        for (const gi of list) {
+          const g = pieces[gi] as LandmarkGround;
+          const bx = boxes[gi] as { x0: number; x1: number; z0: number; z1: number };
+          if (g.cls !== 'moat' || cx < bx.x0 || cx > bx.x1 || cz < bx.z0 || cz > bx.z1 || !inRing(g.ring, cx, cz)) continue;
+          waterMoat[e] = gi;
+          break;
+        }
+        continue;
+      }
       // the list is in piece order: the first one that holds the centre wins
       for (const gi of list) {
         const g = pieces[gi] as LandmarkGround;
@@ -399,7 +411,8 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
     const moat = new Int32Array(nv);
     const depth = new Float64Array(nv);
     for (let e = 0; e < ne; e++) {
-      const g = (over[e] as number) >= 0 ? (pieces[over[e] as number] as LandmarkGround) : null;
+      const gi = (over[e] as number) >= 0 ? (over[e] as number) : (waterMoat[e] as number);
+      const g = gi >= 0 ? (pieces[gi] as LandmarkGround) : null;
       for (let i = 0; i < 3; i++) {
         const v = tri[e * 3 + i] as number;
         all[v] = (all[v] as number) + 1;
