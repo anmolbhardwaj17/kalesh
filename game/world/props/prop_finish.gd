@@ -22,7 +22,7 @@ const TWO_SIDED := ["plot_fence", "foliage_scan"]
 ## batch): the exporter still writes them and the test names them. None of their faults showed in the shimmer scan of
 ## the golden views (P2-301); a kind leaves this list once `faults` finds none at any level. Never add a kind here.
 const DEBT := {
-	"billboard_scaffold": "P2-308", "bus_stop": "P2-308", "cc_kiosk_sandstone": "P2-308", "cc_planter_terracotta": "P2-308",
+	"billboard_scaffold": "P2-308", "bus_stop": "P2-308", "cc_planter_terracotta": "P2-308",
 	"dustbin_street": "P2-308", "electric_box": "P2-308", "electric_pole": "P2-308", "kit_cables": "P2-308",
 	"lamp_street_pole": "P2-308", "parked_moto": "P2-308", "plot_bench": "P2-308", "police_booth": "P2-308",
 	"road_bollard": "P2-308", "sign_post": "P2-308", "tea_stall": "P2-308", "traffic_cone": "P2-308",

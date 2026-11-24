@@ -376,27 +376,11 @@ float part_rough(vec4 a, vec4 b, vec4 c, bool vert) {
 	return mix(kr, 1.0, clamp(w * wear_scale, 0.0, 1.0) * kk * 0.3 * (vert ? 1.0 : 0.5));
 }
 
-// (P2-313) A shop's hours (kit_modules.gd _shop, kit_goods.gd): how far down its rolling shutter is, 0 as the module
-// was built (rolled up by day) to 1 down to the step, from its bay's place, its trade (the room code in the custom data:
-// interior_rooms.gd encode, ROOMS order) and kit_shut. Each shop closes at its own point of the evening; SHOP_LATE is the
-// share of a trade still open at night (the bazaars stay lit into the night, owner photo 02 and the layout study: about
-// half the shops open, sweets, tea and chemists nearly all, hardware and offices few); a few shops stay shut on any day.
-// The goods out front go in with the shutter. Same numbers for the shutter (kit_surf_b) and the goods (kit_b).
-const float SHOP_LATE[14] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4 };
+// (P2-313) A shop's hours: shop_hours.gdshaderinc (shared with the sign pools, sign_pool.gdshader)
 const float SHUT_TOP = 2.33;
 const float SHUT_FOOT = 0.18;
-float shop_shut(vec3 o, float custom_a) {
-	vec2 c = floor(o.xz * 4.0);
-	float h1 = hash12(c * 0.71 + vec2(11.3, 4.7));
-	float h2 = hash12(c * 0.43 + vec2(2.9, 17.1));
-	float h3 = hash12(c * 0.29 + vec2(23.5, 8.3));
-	int room = custom_a >= 2.0 ? int(floor(custom_a * 0.5)) - 1 : -1;
-	float late = (room >= 0 && room < 14) ? SHOP_LATE[room] : 0.2;
-	float day = step(h1, 0.04);
-	float t0 = 0.05 + 0.85 * h2;
-	float night = step(late, h3) * smoothstep(t0, t0 + 0.05, kit_shut);
-	return max(day, night);
-}
+#include "res://render/shaders/shop_hours.gdshaderinc"
+#include "res://render/shaders/goods_b.gdshaderinc"
 #endif
 
 void vertex() {
@@ -436,6 +420,11 @@ void vertex() {
 				VERTEX = vec3(0.0);
 			}
 		}
+		// (P2-313 round 2) a shop's front board (a board part, not a vertical one) goes dark at night while its shop is
+		// shut (shop_hours.gdshaderinc board_dark): +16 on the colour mode tells the fragment
+		if (kit_night > 0.001 && UV2.x > 9.9 && UV2.x < 10.5 && int(COLOR.r * 255.0 + 0.5) != 4 && board_dark(o, INSTANCE_CUSTOM.a)) {
+			k_b.y += 16.0;
+		}
 #endif
 	}
 #ifdef KIT_SURF
@@ -468,6 +457,11 @@ void fragment() {
 	}
 	float k_code = k_b.x;
 	float k_mode = k_b.y;
+	// (P2-313 round 2) a shop's front board over a shut shop (vertex(): +16 on the mode): its light is off
+	bool k_dark = k_mode > 15.5;
+	if (k_dark) {
+		k_mode -= 16.0;
+	}
 	float k_var = k_b.z;
 	float k_var2 = k_b.w;
 #endif
@@ -761,7 +755,7 @@ void fragment() {
 			}
 			mask = t.a;
 			brick = L == 1;
-			if (L == 7 && !kit_shell && (k_uv.x != 0.0 || k_uv.y != 0.0)) {
+			if (L == 7 && !kit_shell && (k_uv.x != 0.0 || k_uv.y != 0.0) && k_uv.x < 100.0) {
 				// an awning's cloth (P2-082, kit_pieces.gd cloth_awning: UV in metres, u along the front, v down from the
 				// wall over the valance): stitched panels 0.9 m wide, stripes on some bays, tea and soot stains, the top
 				// bleached by the sun, dirt gathering toward the front edge (the valance is painted a shade darker)
@@ -847,6 +841,14 @@ void fragment() {
 				vec2 gq = tuv / vec2(1.4, 1.6);
 				emit = lit_window(fract(k_var2 + hash12(floor(gq) + 0.5) * 0.37), hash12(tint.rg * 97.0 + tint.b * 13.0), fract(gq), max((abs(tuv_dx.x) + abs(tuv_dy.x)) / 1.4, (abs(tuv_dx.y) + abs(tuv_dy.y)) / 1.6));
 			}
+			if (L == 7 && !kit_shell && k_uv.x >= 100.0) {
+				// (P2-313 round 2) a garment on a cloth shop's rail or rod (goods_b.gdshaderinc goods_cloth)
+				vec2 grm;
+				col = goods_cloth(base, k_uv, max(length(vec2(s_dkx.x, s_dky.x)), length(vec2(s_dkx.y, s_dky.y))), k_var, k_var2, grm);
+				rough = grm.x;
+				metal = grm.y;
+				mask *= 0.5;
+			}
 #ifndef KIT_SHELL
 		// (the module parts: iron, atlas, sign boards, rooms, close range surfaces; never on a shell)
 		} else if (code == 8) {
@@ -906,7 +908,7 @@ void fragment() {
 			} else if ((flags & 8) != 0) {
 				// the lamp head: a warm bulb under a dark shade, on at night only
 				col = vec3(0.05, 0.045, 0.04);
-				emit = vec3(1.0, 0.72, 0.42) * 7.0 * kit_night;
+				emit = vec3(1.0, 0.72, 0.42) * 7.0 * kit_night * (k_dark ? 0.0 : 1.0);
 				rough = 0.4;
 			} else if ((flags & 32) != 0) {
 				// a shop's tube light: milky white by day, a cool white light at night (P2-103: brightest down the middle
@@ -997,7 +999,10 @@ void fragment() {
 					// (exposure safe: a white flex sheet under its tubes stays a lit sheet with its print, never a white slab)
 					emit = min(col * 0.72 * (1.0 - 0.62 * clamp(k_uv.y, 0.0, 1.0)), vec3(0.5)) * kit_night * (1.0 - 0.45 * smoothstep(30.0, 85.0, length(VERTEX)));
 				}
-				bool lit_face = ((flags & 2) != 0 && (g8 != 4 || cell % 2 == 0)) || (flags & 4) != 0;
+				if (k_dark) {
+					emit = vec3(0.0);
+				}
+				bool lit_face = (((flags & 2) != 0 && (g8 != 4 || cell % 2 == 0)) || (flags & 4) != 0) && !k_dark;
 				if (!lit_face && (flags & 17) == 0) {
 					// an unlit board: its frame shades the edge (it stands off the wall), and at night it takes only the light
 					// of lamps and lit boards near it (sign_pool.gdshader spill), not a flat sky fill
@@ -1115,6 +1120,12 @@ void fragment() {
 				rough = mix(rough, 0.75, dust * 0.6);
 			}
 			emit = inside;
+		} else if (code == 11 && k_uv.x >= 400.0) {
+			// (P2-313 round 2) a carton's board at a shop's step (goods_b.gdshaderinc goods_carton)
+			col = goods_carton(base, k_uv, max(length(vec2(s_dkx.x, s_dky.x)), length(vec2(s_dkx.y, s_dky.y))), k_var, k_var2);
+			rough = 0.94;
+			sk = 3;
+			kg = 0.0;
 #ifdef KIT_SURF
 		} else if (code == 13) {
 			// a close range surface (P2-082): one of the owner's door, shutter, gate, step or wall images on a quad whose UV

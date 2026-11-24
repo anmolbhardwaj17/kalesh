@@ -1,0 +1,46 @@
+// A shop's hours (P2-313; kit_modules.gd _shop, kit_goods.gd): how far down its rolling shutter is, 0 as the module was
+// built (rolled up by day) to 1 down to the step, from its bay's place, its trade (the room code in the custom data:
+// interior_rooms.gd encode, ROOMS order) and kit_shut (0 by day to 1 at night; over 1 in the morning, 2 at first light).
+// Each shop closes at its own point of the evening; SHOP_LATE is the
+// share of a trade still open at night (the bazaars stay lit into the night, owner photo 02 and the layout study: about
+// half the shops open, sweets, tea and chemists nearly all, hardware and offices few); a few shops stay shut on any day.
+// The goods out front go in with the shutter, and (round 2) the shop's own front boards and their light on the
+// pavement go dark with it (surface_b.gdshaderinc board_dark, sign_pool.gdshader). One copy for the kit shaders and the
+// sign pools: the includer declares `global uniform float kit_shut` and `hash12` first.
+const float SHOP_LATE[14] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4 };
+// (round 2) the share of each trade already open at dawn (kit_shut over 1, stylised_b.gd light_environment): the tea
+// stalls and the halwais' morning fry, a chemist now and then, the hotel desks; the bazaar itself opens through the
+// morning (owner's time picker P2-319: at dawn round 1 showed the phone and cloth shops open as at night)
+const float SHOP_EARLY[14] = { 0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0 };
+
+// the shop room of a bay's custom data (its fourth float), or -1 (no room)
+int shop_room(float custom_a) {
+	return custom_a >= 2.0 ? int(floor(custom_a * 0.5)) - 1 : -1;
+}
+
+float shop_shut(vec3 o, float custom_a) {
+	vec2 c = floor(o.xz * 4.0);
+	float h1 = hash12(c * 0.71 + vec2(11.3, 4.7));
+	float h2 = hash12(c * 0.43 + vec2(2.9, 17.1));
+	float h3 = hash12(c * 0.29 + vec2(23.5, 8.3));
+	int room = shop_room(custom_a);
+	bool known = room >= 0 && room < 14;
+	float day = step(h1, 0.04);
+	float t0 = 0.05 + 0.85 * h2;
+	if (kit_shut > 1.0) {
+		// the morning: kit_shut 1 + how much of the dawn is left; each shop rolls its shutter up at its own point of it
+		float early = known ? SHOP_EARLY[room] : 0.2;
+		return max(day, step(early, h3) * smoothstep(t0, t0 + 0.05, kit_shut - 1.0));
+	}
+	float late = known ? SHOP_LATE[room] : 0.2;
+	float night = step(late, h3) * smoothstep(t0, t0 + 0.05, kit_shut);
+	return max(day, night);
+}
+
+// (round 2) a shop's front board (kit_modules.gd PIECES board_lamp, flex, glow: slot front, ground floor bays only) is
+// dark at night while its shop is shut: a lit board and its pool over a shut shutter had no shop behind them (verifier
+// P2-313 round 1, shop_gali_night_d2). Homes (5) and bays with no room keep their light.
+bool board_dark(vec3 o, float custom_a) {
+	int room = shop_room(custom_a);
+	return room >= 0 && room < 14 && room != 5 && shop_shut(o, custom_a) > 0.5;
+}

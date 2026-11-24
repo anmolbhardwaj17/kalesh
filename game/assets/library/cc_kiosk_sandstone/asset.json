@@ -10,12 +10,12 @@
   "files": [
     "game/assets/library/cc_kiosk_sandstone/cc_kiosk_sandstone.glb"
   ],
-  "sha256": "e8c529904e23d00e0d2694fe221b9d51fabbba24ca63b01e70fd09c51677ac54",
+  "sha256": "a4ee09c24ce60798c98c0cca51eb9d7aee1ad2b075db38a960afd2cf4bbd97a8",
   "measured": {
     "tris": [
-      1282,
-      202,
-      116
+      1956,
+      280,
+      158
     ],
     "texelDensity": "procedural",
     "materials": [
@@ -26,6 +26,6 @@
     "collision": "box",
     "scale": 1
   },
-  "date": "2026-11-20T22:09:57.196Z",
+  "date": "2026-11-24T17:41:11.264Z",
   "report": "harness/reports/intake/cc_kiosk_sandstone.json"
 }

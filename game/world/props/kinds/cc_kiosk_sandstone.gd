@@ -1,11 +1,13 @@
 ## Sandstone kiosk of the Chowk (P2-155, plan PD-01 no. 8; owner photos 03 and 07, 2026-11-14 and 18): a booth 2.0 by
 ## 1.5 m clad in the Chowk's red sandstone, 2.6 m to its parapet: a base course, raised panels on the sides and back,
 ## a chhajja (the sloping stone eave of old Delhi) on small brackets all round at 2.3 m, a flat roof slab with a
-## cornice. The front (-Z) is a steel rolling shutter between its guide channels under the shutter box, closed and
-## locked at the foot, with a stone counter ledge in front of it at 0.9 m. Kiosk owners paint the shutter; this one is
-## the grey green of the photos: its ribs rolled 18 mm deep, the paint chipped to rust in small flakes, dust in the
-## valleys, splash up from the paving; the stone dirty at its foot and streaked under the eave where the rain drips
-## (the library's painted metal and stone with their age).
+## cornice. (P2-313 round 2: the Chowk's kiosks are open by day, verifier round 1.) The front (-Z) is open: its steel
+## rolling shutter rolled up into the shutter box between its guide channels, a stone counter front to 0.86 m under a
+## stone counter ledge at 0.9 m, and behind it a booth 0.7 m deep: three steel shelves of packets, boxes and bottles on
+## the back wall, strips of snack packets hanging inside the lintel, toffee tins on the ledge, a tube light under the
+## ceiling (lit at night with the bulkhead lamp: the kiosk keeps a late trade). Kiosk owners paint the shutter; this one
+## is the grey green of the photos, its paint chipped to rust; the stone dirty at its foot and streaked under the eave
+## where the rain drips (the library's painted metal and stone with their age).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
@@ -14,7 +16,8 @@ const LOD_M := [30.0, 80.0, 200.0]
 const SHADOW := [true, true, true]
 const OPTS := {
 	"kit_stone": {"piece": [0.6, 0.3], "joint": 0.004, "wear": 0.55, "contact": 1, "age": [3.0, 0.35, 0.65, 0.6]},
-	"metal_painted": {"wear": 0.75, "contact": 1, "age": [5.0, 0.3, 0.6, 0.7]},
+	# (round 2: the shutter is rolled up and the stock on the shelves is painted too: a light age, no rust on packets)
+	"metal_painted": {"wear": 0.3, "contact": 1, "age": [2.0, 0.15, 0.3, 0.35]},
 	"emit_lamp_head": {"body": Color("#dcd8cc")},
 }
 ## (P2-160) The caged bulkhead lamp on the lintel over the shutter: lit at night, it lights the counter ledge and the
@@ -28,6 +31,12 @@ const TRIM := Color("#3a3d3a")
 const W := 1.0
 const D := 0.75
 const H := 2.3
+## (P2-313 round 2) the booth's depth behind the front, its side walls and the packet colours (Delhi kiosk stock: chips,
+## biscuits, soap, toffee, gutka strips: bright print on foil, a little faded in the shade)
+const BOOTH := 0.72
+const SIDE := 0.1
+const PACKS := [Color("#9c4a40"), Color("#b99a4e"), Color("#4a6488"), Color("#5a7a4e"), Color("#b87a44"), Color("#6e4a66"),
+	Color("#cdc8b8"), Color("#4a7a7c"), Color("#d6d2c6"), Color("#8a8478")]
 
 
 static func build(lod: int) -> PM:
@@ -36,10 +45,16 @@ static func build(lod: int) -> PM:
 	var e := 0.015 if lod == 0 else 0.0
 	# the body: base course, walls (the front wall is two piers and a lintel round the shutter opening)
 	m.box(Vector3(-W - 0.04, 0.0, -D - 0.04), Vector3(W + 0.04, 0.2, D + 0.04), e)
-	m.box(Vector3(-W, 0.2, -D + 0.06), Vector3(W, H + 0.14, D), e)
+	# the back of the booth, its side walls and ceiling (the booth itself is open to the front)
+	m.box(Vector3(-W, 0.2, -D + BOOTH), Vector3(W, H + 0.14, D), e)
+	for sx in [-1.0, 1.0]:
+		m.box(Vector3(-W if sx < 0 else W - SIDE, 0.2, -D + 0.1), Vector3(-W + SIDE if sx < 0 else W, H + 0.14, -D + BOOTH), e)
+	m.box(Vector3(-W + SIDE, 1.98, -D + 0.1), Vector3(W - SIDE, H + 0.14, -D + BOOTH), e, true, true)
 	for sx in [-1.0, 1.0]:
 		m.box(Vector3(sx * W - (0.22 if sx > 0 else 0.005), 0.2, -D), Vector3(sx * W + (0.005 if sx > 0 else 0.22), H, -D + 0.1), e)
 	m.box(Vector3(-W + 0.22, 1.98, -D), Vector3(W - 0.22, H, -D + 0.1), e)
+	# the counter front under the ledge
+	m.box(Vector3(-W + 0.22, 0.2, -D), Vector3(W - 0.22, 0.86, -D + 0.08), e)
 	if lod < 2:
 		# raised panels on the sides and back
 		for p: Array in [[Vector3.RIGHT, 0.0], [Vector3.LEFT, 0.0], [Vector3.BACK, -0.45], [Vector3.BACK, 0.45]]:
@@ -64,36 +79,17 @@ static func build(lod: int) -> PM:
 	if lod == 0:
 		for sx in [-0.7, 0.7]:
 			m.box(Vector3(sx - 0.05, 0.6, -D - 0.12), Vector3(sx + 0.05, 0.86, -D), 0.008)
-	# the shutter: corrugated slats between guide channels under its box, the bottom bar with two locks
+	# the shutter rolled up into its box over the opening, its guide channels down the piers
 	m.use("metal_painted", SHUTTER)
 	var sx0 := -W + 0.22
 	var sx1 := W - 0.22
 	var z := -D + 0.04
 	if lod == 0:
-		# the slats: 76 mm ribs, each a flat valley, a slope out, a flat crest 18 mm proud and a slope back (the rolled
-		# profile of a shutter slat, deep enough to cast its own shade line under the crest)
-		var y := 0.24
-		var rib := 0.076
-		var prof := [[0.0, 0.0], [0.012, 0.0], [0.024, 0.018], [0.05, 0.018], [0.062, 0.0], [rib, 0.0]]
-		while y + rib <= 1.9:
-			for k in prof.size() - 1:
-				var a: Array = prof[k]
-				var b: Array = prof[k + 1]
-				var ya := y + float(a[0])
-				var yb := y + float(b[0])
-				var za := z - float(a[1])
-				var zb := z - float(b[1])
-				var nrm := Vector3(0, zb - za, -(yb - ya)).normalized()
-				m.face([Vector3(sx0, ya, za), Vector3(sx1, ya, za), Vector3(sx1, yb, zb), Vector3(sx0, yb, zb)], nrm)
-			y += rib
-		m.box(Vector3(sx0, 0.2, z - 0.03), Vector3(sx1, 0.25, z), 0.006)
-		for lx in [-0.45, 0.45]:
-			m.box(Vector3(lx - 0.04, 0.22, z - 0.07), Vector3(lx + 0.04, 0.3, z - 0.03), 0.005)
 		for gx in [sx0, sx1]:
-			m.box(Vector3(gx - 0.03, 0.2, z - 0.035), Vector3(gx + 0.03, 1.98, z + 0.01), 0.005)
-	else:
-		m.face([Vector3(sx0, 0.2, z - 0.01), Vector3(sx1, 0.2, z - 0.01), Vector3(sx1, 1.98, z - 0.01), Vector3(sx0, 1.98, z - 0.01)], Vector3.FORWARD)
-	m.box(Vector3(sx0 - 0.03, 1.9, z - 0.13), Vector3(sx1 + 0.03, 1.98, z + 0.02), e * 0.5)
+			m.box(Vector3(gx - 0.03, 0.86, z - 0.035), Vector3(gx + 0.03, 1.84, z + 0.01), 0.005)
+	m.box(Vector3(sx0 - 0.03, 1.84, z - 0.15), Vector3(sx1 + 0.03, 1.98, z + 0.02), e * 0.5, true)
+	if lod < 2:
+		_booth(m, lod)
 	if lod < 2:
 		_bulkhead(m, lod)
 	return m
@@ -116,6 +112,75 @@ static func _bulkhead(m: PM, lod: int) -> void:
 	m.push(Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(c.x, c.y, wz - 0.025)))
 	m.lathe(PackedVector2Array([Vector2(0.0, 0.0), Vector2(0.046, 0.0), Vector2(0.048, 0.03), Vector2(0.036, 0.062), Vector2(0.0, 0.07)]), 10 if lod == 0 else 6, true)
 	m.pop()
+
+
+## (P2-313 round 2) The open booth's stock (the kind's three slots only: painted steel shelves, the stock in tinted
+## paint): three shelves on the back wall with rows of packets, boxes and
+## bottles, strips of snack packets hanging inside the lintel, a row of toffee tins on the ledge, a tube light under the
+## ceiling. The draws are fixed (one model for every kiosk), the colours from PACKS.
+static func _booth(m: PM, lod: int) -> void:
+	var zb := -D + BOOTH
+	var x0 := -W + SIDE + 0.01
+	var x1 := W - SIDE - 0.01
+	var k := 0
+	for sy: float in [1.02, 1.34, 1.66]:
+		m.use("metal_painted", Color("#5b5f5c"))
+		m.box(Vector3(x0, sy - 0.025, zb - 0.24), Vector3(x1, sy, zb), 0.0, true)
+		if lod > 0:
+			continue
+		# a row of stock on the shelf: boxes and packets standing, now and then a bottle
+		var x := x0 + 0.02
+		while x < x1 - 0.1:
+			var h := _h(k * 3 + int(sy * 10.0))
+			var wd := 0.11 + 0.09 * _h(k * 5 + 1)
+			var ht := 0.1 + 0.16 * _h(k * 7 + 2)
+			var dp := 0.08 + 0.1 * _h(k * 11 + 3)
+			if h < 0.22:
+				m.use("metal_painted", PACKS[(k + 3) % PACKS.size()])
+				m.push(Transform3D(Basis(), Vector3(x + 0.035, sy, zb - 0.12)))
+				m.prism(6, 0.032, 0.018, 0.0, ht + 0.08)
+				m.pop()
+				wd = 0.07
+			else:
+				m.use("metal_painted", PACKS[k % PACKS.size()])
+				m.box(Vector3(x, sy, zb - 0.04 - dp), Vector3(x + wd, sy + ht, zb - 0.04))
+			x += wd + 0.012
+			k += 1
+	if lod > 0:
+		return
+	# strips of snack packets hanging inside the lintel, each packet a little puffed and turned
+	for i in 5:
+		var cx := -0.56 + 0.28 * float(i)
+		var y := 1.93
+		for j in 4:
+			var c: Color = PACKS[(i * 3 + j * 5) % PACKS.size()]
+			m.use("metal_painted", c)
+			var tw := (_h(i * 13 + j) - 0.5) * 0.12
+			m.push(Transform3D(Basis(Vector3.UP, tw), Vector3(cx, y, -D + 0.16)))
+			m.box(Vector3(-0.055, -0.1, -0.01), Vector3(0.055, 0.0, 0.01), 0.0, true)
+			m.pop()
+			y -= 0.106
+	# toffee tins on the ledge with coloured lids
+	for i in 3:
+		var jx := -0.42 + 0.42 * float(i)
+		m.use("metal_painted", Color("#b9b6aa"))
+		m.push(Transform3D(Basis(), Vector3(jx, 0.93, -D - 0.16)))
+		m.prism(6, 0.06, 0.055, 0.0, 0.17)
+		m.use("metal_painted", PACKS[(i * 2 + 1) % PACKS.size()])
+		m.prism(6, 0.045, 0.045, 0.17, 0.2)
+		m.pop()
+	# the tube light under the ceiling, its batten
+	m.use("metal_painted", TRIM)
+	m.box(Vector3(-0.4, 1.94, -D + 0.24), Vector3(0.4, 1.98, -D + 0.28), 0.004)
+	m.use("emit_lamp_head")
+	m.push(Transform3D(Basis(Vector3.BACK, -PI * 0.5), Vector3(0.0, 1.927, -D + 0.26)))
+	m.prism(6, 0.013, 0.013, -0.38, 0.38, 0.0, true, 0.0, true, true)
+	m.pop()
+
+
+## A hash of an integer, 0..1 (the stock's fixed draws).
+static func _h(i: int) -> float:
+	return fposmod(sin(float(i) * 12.9898 + 1.3) * 43758.5453, 1.0)
 
 
 ## A sloping eave round the box at height y: out `reach` metres, dropping `drop`, a fascia under its edge.

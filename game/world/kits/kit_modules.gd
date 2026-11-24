@@ -318,8 +318,8 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	m.bevel_box(Vector3(w + 0.004, 0.3, 0.0), Vector3(1.5, top + 0.12, SHOP_PIER_Z), 0.025)
 	m.bevel_box(Vector3(-1.5, top + 0.12, 0.0), Vector3(1.5, top + 0.3, 0.3), 0.02)
 	m.paint(M.STONE, M.OWN, Color(0.5, 0.48, 0.44))
-	m.bevel_box(Vector3(-1.5, 0.0, 0.0), Vector3(-w - 0.004, 0.3, SHOP_PIER_Z + 0.04), 0.02)
-	m.bevel_box(Vector3(w + 0.004, 0.0, 0.0), Vector3(1.5, 0.3, SHOP_PIER_Z + 0.04), 0.02)
+	m.bevel_box(Vector3(-1.5, SHOP_FOOT_Y, 0.0), Vector3(-w - 0.004, 0.3, SHOP_PIER_Z + 0.04), 0.02)
+	m.bevel_box(Vector3(w + 0.004, SHOP_FOOT_Y, 0.0), Vector3(1.5, 0.3, SHOP_PIER_Z + 0.04), 0.02)
 	# the rolled shutter: its drum under the lintel (the housing band of the owner's shutter image on its face) and the
 	# part left down, ribbed and dented with its bottom rail and padlock hasps (the lower part of the image)
 	var down: float = o.get("shutter", 0.2)
@@ -337,7 +337,7 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	m.face = false
 	# the threshold step: worn stone or cement (the owner's step image, tiling at 0.9 m), bevelled, its foot in the dirt
 	m.paint(M.SURF, M.OWN, Surf.paint(int(Surf.STEPS.get(kit, Surf.STEP_STONE)), Surf.NONE, 0.0, true))
-	m.bevel_box(Vector3(-w, 0.0, 0.0), Vector3(w, 0.18, 0.55), 0.03, 0.9)
+	m.bevel_box(Vector3(-w, SHOP_FOOT_Y, 0.0), Vector3(w, 0.18, 0.55), 0.03, 0.9)
 	# the shop's tube lights, upright on the jambs under the shutter (goods out front are pieces: kit_goods.gd)
 	for t: Array in shop_tubes(o):
 		P.tube(m, t[0], t[1], t[2], t[3], t[4])
@@ -355,6 +355,11 @@ static func _shop(m: M, o: Dictionary, kit := "") -> void:
 	U._band(m, M.MODULE_H - 0.1, M.MODULE_H, 0.06)
 
 
+## (P2-313 round 2) The foot of a shop's threshold step and its pier plinths, under the module's ground: where the walk
+## outside lies lower than the bay (the Chowk's raised walk, 0.1 to 0.3 m), the step and plinths reach down to it
+## instead of standing over a pale gap (round 1: a light strip under every step by day, lit white at night); elsewhere
+## the part under the ground is never seen.
+const SHOP_FOOT_Y := -0.4
 ## How far the shop piers (P2-100) and the door frames stand out of the wall, in the module frame (z).
 const SHOP_PIER_Z := 0.26
 const DOOR_FRAME_Z := 0.2
