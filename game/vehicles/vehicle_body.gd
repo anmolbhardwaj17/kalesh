@@ -7,8 +7,21 @@ const Tune := preload("res://vehicles/vehicle_tune.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitGeo := preload("res://scenes/standin/geo.gd")
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+const Rig := preload("res://vehicles/platform/rig/rig.gd")
 ## Where the kit car bodies (Kit.car, width 1.74 m) put a wheel centre across: the drawn wheel sits there.
 const KIT_WHEEL_X := 0.81
+
+
+## The visible running gear of a platform car (P2-326, platform/rig/rig.gd) under lean, its hubs the wheel nodes; null
+## for any other tune. model_axle gets NAN per wheel (no model wheels).
+static func rig_for(lean: Node3D, t: Tune, model_axle: Array[Vector3]) -> RefCounted:
+	if not Rig.wants(t):
+		return null
+	var r := Rig.new()
+	r.build(lean, t)
+	for i in t.wheels.size():
+		model_axle.append(Vector3(NAN, NAN, NAN))
+	return r
 
 
 ## One wheel pivot per hardpoint under lean (named Wheel<i>): a delivered model's own wheel at its own axle, a bare
@@ -129,7 +142,7 @@ static func build(lean: Node3D, t: Tune, body_color: Color) -> Dictionary:
 	var bm := BoxMesh.new()
 	bm.size = Vector3(h.x * 2.0, lower_h, h.z * 2.0)
 	bm.material = paint
-	body.mesh = bm
+	body.mesh = bm if not Rig.wants(t) else notched(t, lower_h, bottom, paint)
 	body.position = Vector3(0, bottom + lower_h * 0.5, 0) - lean.position
 	lean.add_child(body)
 	var cabin := MeshInstance3D.new()
@@ -142,6 +155,44 @@ static func build(lean: Node3D, t: Tune, body_color: Color) -> Dictionary:
 	cabin.position = Vector3(0, bottom + lower_h + cab_h * 0.5, h.z * 0.12) - lean.position
 	lean.add_child(cabin)
 	return {"wheels": [], "model_id": mid}
+
+
+## The plain box body of a platform car (P2-326) with its wheel openings cut, so the running gear shows: the lower body
+## as boxes between the arches and one full length slab over them. Centred on the body node (lower_h tall from bottom).
+static func notched(t: Tune, lower_h: float, bottom: float, mat: Material) -> ArrayMesh:
+	var h := t.box_half
+	var half_w := t.radius + 0.07
+	var top := bottom + lower_h
+	var arch_top := bottom
+	var cuts := []
+	for w: Array in t.wheels:
+		var z := float(w[2])
+		if not cuts.has(z):
+			cuts.append(z)
+		var up := float(t.travel_up[0]) if not t.travel_up.is_empty() else t.travel
+		arch_top = maxf(arch_top, float(w[1]) - t.rest + t.radius + up + 0.03)
+	cuts.sort()
+	arch_top = minf(arch_top, top - 0.05)
+	var boxes := []
+	var z0 := -h.z
+	for z: float in cuts:
+		if z - half_w > z0:
+			boxes.append([Vector3(-h.x, bottom, z0), Vector3(h.x, arch_top, z - half_w)])
+		z0 = z + half_w
+	if z0 < h.z:
+		boxes.append([Vector3(-h.x, bottom, z0), Vector3(h.x, arch_top, h.z)])
+	boxes.append([Vector3(-h.x, arch_top, -h.z), Vector3(h.x, top, h.z)])
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var mid := Vector3(0, bottom + lower_h * 0.5, 0)
+	for b: Array in boxes:
+		var lo: Vector3 = b[0]
+		var hi: Vector3 = b[1]
+		var bm := BoxMesh.new()
+		bm.size = hi - lo
+		st.append_from(bm, 0, Transform3D(Basis.IDENTITY, (lo + hi) * 0.5 - mid))
+	st.set_material(mat)
+	return st.commit()
 
 
 ## The model wheel nearest a tune hardpoint on the same side ({} when there is none).

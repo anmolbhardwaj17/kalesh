@@ -5552,6 +5552,71 @@
           }
         }
       ]
+    },
+    {
+      "id": "veh_running_gear",
+      "task": "P2-326",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-326 17b3de9",
+      "commit": "17b3de9",
+      "source": {
+        "report": "harness/data/critic/P2-326/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-326",
+        "commit": "17b3de9"
+      },
+      "sheet": "harness/reports/reality/veh_running_gear.jpg",
+      "refs": [
+        "harness/design/reference/reality/veh_running_gear/add_00.jpg",
+        "harness/design/reference/reality/veh_running_gear/add_01.jpg"
+      ],
+      "scores": {
+        "shape": 6.5,
+        "size": 8,
+        "material": 5,
+        "wear": 3,
+        "detail": 6,
+        "mounting": 7.5,
+        "light": 6,
+        "game": 7
+      },
+      "why": {
+        "shape": "tyre, spoked rim, disc, caliper, arms, coils, beam and rails all read, but flat boxy rails and a plain lump engine",
+        "size": "dimensions from the fit, wheel to frame and figure scale right",
+        "material": "grey-box flat vertex colours, white rim not metal, no rubber or steel difference",
+        "wear": "no wear or dirt at all, planned for later car tasks",
+        "detail": "coil, caliper, prop shaft present; no brake lines, bushings, leaf or tie rod, plain tread",
+        "mounting": "0 mm hub and coil, 0 mm tyre gap; arm legs dip 2.6 cm into the inner tyre sidewall at full lock (4 cm in bump",
+        "light": "reads in sun, rig parts very dark under the car",
+        "game": "parts move with physics and give a visible suspension, the base for the body tasks"
+      },
+      "average": 6.13,
+      "meets": false,
+      "pass": false,
+      "notes": "grey-box stage as briefed",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-24",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 8,
+            "material": 5,
+            "wear": 3,
+            "detail": 6,
+            "mounting": 8,
+            "light": 6,
+            "game": 7
+          }
+        }
+      ]
     }
   ]
 }

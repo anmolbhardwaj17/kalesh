@@ -1837,6 +1837,26 @@
         ],
         "task": "P2-310"
       }
+    ],
+    "veh_running_gear": [
+      {
+        "file": "harness/design/reference/reality/veh_running_gear/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:The_tire_wheel_of_Toyota_HILUX_Z%22GR_SPORT%22_(3DF-GUN125-ATTHX(G)).jpg",
+        "date": "2022-02-23",
+        "basis": "exif",
+        "author": "Tokumeigakarinoaoshima",
+        "lic": "CC BY-SA 4.0",
+        "title": "The tire wheel of Toyota HILUX Z\"GR SPORT\" (3DF-GUN125-ATTHX(G)).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veh_running_gear/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Front_suspension_with_leaf_springs_and_part_of_steering_of_Toyota_Land_Cruiser_J60.jpg",
+        "date": "2022-11-11",
+        "basis": "exif",
+        "author": "Pittigrilli",
+        "lic": "CC BY-SA 4.0",
+        "title": "Front suspension with leaf springs and part of steering of Toyota Land Cruiser J60.jpg"
+      }
     ]
   }
 }

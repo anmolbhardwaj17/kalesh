@@ -166,7 +166,7 @@ func test_fit_fills_the_suspension_per_axle() -> void:
 	t.near(float(tn.travel_down[2]), 0.13, 1e-9, "rear droop 0.13 m from the ride position")
 	t.ok(float(tn.travel_up[0]) > 0.05 and float(tn.travel_up[0]) <= 0.10, "front bump travel %.3f m" % tn.travel_up[0])
 	t.ok(tn.anti_roll.size() == 2 and int(tn.anti_roll[0][0]) == 0 and int(tn.anti_roll[0][1]) == 1, "a bar per axle across the wheel pairs")
-	t.near(tn.ackermann, 0.8, 1e-9, "Ackermann share from the spec")
+	t.near(tn.ackermann, 0.5, 1e-9, "Ackermann share from the spec (P2-326: 0.5)")
 	t.near(tn.ride_height(), float(rep.mass.comHeightM), 0.0005, "ride height is the centre of mass height (no sag)")
 	t.near(float(rep.axles.roll.rollInfluence), tn.roll_influence, 1e-4, "the roll arm rides on the tune")
 	var r_out := Susp.ackermann(tn.max_steer, -0.725, tn.wheelbase(), tn.ackermann)
