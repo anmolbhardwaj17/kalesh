@@ -5,14 +5,16 @@
 // record `t.partial = { at, reason, followup, lane, legacy?, forced? }`; `task.mjs done <id>` closes it (closedAt).
 // - A partial counts as satisfied for dependencies (its code is merged and its follow-up usually depends on it), never for
 //   gates: the phase gate, gate --final and phase-done fail while it is open.
-// - One counted partial per lane (main, map, reel). While a lane has one, `next` holds new look, area and prop work of that
+// - One counted partial per lane (main, map, reel, cars). While a lane has one, `next` holds new look, area and prop work of that
 //   lane; the partial's follow-up and non-look tasks still go out. A follow-up that is itself merged partial continues the
 //   chain and does not count twice.
 // - Legacy partials (the 13 of the 2026-11-15 audit, decision "Audit plan") show as debt and gate the phase, but do not
 //   count against the lane limit: their follow-ups wait for the golden street gate.
 
 export const PARTIAL = 'partial';
-export const LANES = ['main', 'map', 'reel'];
+// `cars` (RP-63, P2-323): the car platform lane (VEHICLE_PLATFORM.md section 16). Never inferred from a title: car tasks carry
+// an explicit `lane: cars` (task.mjs tag), so a partial in one lane never holds look work of another.
+export const LANES = ['main', 'map', 'reel', 'cars'];
 /** Statuses that satisfy a dependency. Gates still need every task done or skipped. */
 export const DEP_OK = new Set(['done', 'skipped', PARTIAL]);
 

@@ -544,7 +544,7 @@ function signoffBlock() {
 }
 // Agents now: one line per running builder or verifier (harness/bin/agents.mjs), right below the sign-offs.
 const ROLE_WORD = { builder: 'Builder', verifier: 'Verifier', helper: 'Helper' };
-const LANE_WORD = { main: 'main lane', map: 'map lane', lane2: 'lane 2', verify: 'verify lane', verify2: 'verify lane 2' };
+const LANE_WORD = { main: 'main lane', map: 'map lane', cars: 'cars lane', lane2: 'lane 2', verify: 'verify lane', verify2: 'verify lane 2' };
 const spent = (t) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 60000)); return m < 1 ? 'just now' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
 function agentsBlock() {
   const list = S.agents || [];
