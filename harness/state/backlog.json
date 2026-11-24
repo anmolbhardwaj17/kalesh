@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T19:12:14.696Z",
+  "updated": "2026-11-24T19:30:36.881Z",
   "phases": [
     {
       "id": "P0",
@@ -13101,12 +13101,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-19T14:08:53.732Z",
       "type": "bug",
-      "started": "2026-11-24T19:12:14.696Z"
+      "started": "2026-11-24T19:12:14.696Z",
+      "done": "2026-11-24T19:30:36.863Z",
+      "summary": "One agents file for every process (statestore liveStateFile, PATHS.agents, no env or cwd fallback), agents.mjs where and a stray-copy warning, dashboard Commits read from the main checkout and show the git error instead of 'No commits yet'. Self-check: typecheck ok, vitest 210 files 2196 tests green, godot 326 of 327 (the one failure is test_module_size on debug_server.gd 601 lines, already on main, fixed in P2-325); agents_path.test fails before and passes after; rule one_live_state_path; overview shots p2270_overview_agents and _commits.",
+      "commit": "4508742b"
     },
     {
       "id": "P2-271",
