@@ -55,6 +55,8 @@ const SCENES := {
 	"course": "res://scenes/course/course.tscn",
 	# P2-155: the props test street (one of each asset library prop kind)
 	"props": "res://scenes/props/props_street.tscn",
+	# P2-326: the car bay (a platform car judged on a pad with a pit, its fixed views; debug hook car)
+	"carbay": "res://scenes/carbay/carbay.tscn",
 }
 
 ## The scene that streams the pilot city without a --tiles arg, and the tile set it takes then (CITY_TILES_FALLBACK when

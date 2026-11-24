@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-326",
+  "commit": "17b3de93",
+  "sha": "17b3de9300e509a7c5282174b6840c6e919aa6ad",
+  "date": "2026-11-25",
+  "hash": "1183ceef878945e2",
+  "from": "harness/reports/critic/P2-326.md",
+  "imported": "2026-11-24T20:48:31.239Z",
+  "recorded": [
+    "veh_running_gear"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_running_gear",
+      "scores": {
+        "shape": 6.5,
+        "size": 8,
+        "material": 5,
+        "wear": 3,
+        "detail": 6,
+        "mounting": 7.5,
+        "light": 6,
+        "game": 7
+      },
+      "why": {
+        "shape": "tyre, spoked rim, disc, caliper, arms, coils, beam and rails all read, but flat boxy rails and a plain lump engine",
+        "size": "dimensions from the fit, wheel to frame and figure scale right",
+        "material": "grey-box flat vertex colours, white rim not metal, no rubber or steel difference",
+        "wear": "no wear or dirt at all, planned for later car tasks",
+        "detail": "coil, caliper, prop shaft present; no brake lines, bushings, leaf or tie rod, plain tread",
+        "mounting": "0 mm hub and coil, 0 mm tyre gap; arm legs dip 2.6 cm into the inner tyre sidewall at full lock (4 cm in bump",
+        "light": "reads in sun, rig parts very dark under the car",
+        "game": "parts move with physics and give a visible suspension, the base for the body tasks"
+      },
+      "note": "grey-box stage as briefed"
+    }
+  ]
+}

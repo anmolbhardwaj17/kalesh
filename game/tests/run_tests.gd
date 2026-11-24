@@ -12,6 +12,7 @@ const SUITES := [
 	"res://tests/test_vehicle_models.gd",
 	"res://tests/test_chassis_fit.gd",
 	"res://tests/test_suspension.gd",
+	"res://tests/test_rig.gd",
 	"res://tests/test_on_foot.gd",
 	"res://tests/test_humanoid.gd",
 	"res://tests/test_locomotion.gd",
@@ -72,10 +73,10 @@ func _run_all() -> void:
 		gargs.stop_style_runner()
 	var passed := 0
 	var failed := 0
-	# GODOT_TEST_ONLY=<part of a suite path> runs only the matching suites (a quick loop on one suite)
-	var only := OS.get_environment("GODOT_TEST_ONLY")
+	# GODOT_TEST_ONLY=<part of a suite path>[,<another>] runs only the matching suites (a quick loop on a few suites)
+	var only := Array(OS.get_environment("GODOT_TEST_ONLY").split(",", false))
 	for path in SUITES:
-		if only != "" and not only in path:
+		if not only.is_empty() and not only.any(func(o: String) -> bool: return o.strip_edges() in path):
 			continue
 		var script: GDScript = load(path)
 		if script == null or not script.can_instantiate():

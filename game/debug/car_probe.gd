@@ -8,10 +8,22 @@
 ##                               the preloaded springs of P2-325: its compression from the ride position), the
 ##                               body's pitch and roll. With `at` it is staged there first (the course scene's ground).
 ##   cars                        the platform car ids and whether each one fits ({id: {ok, error}})
+## The car bay (P2-326, scene `carbay`, game/scenes/carbay/; the running gear of game/vehicles/platform/rig/):
+##   view {name, body}           a fixed bay view (bay_front, bay_side, bay_wheel_fl, bay_under, bay_chase, ...); body
+##                               true shows the drawn body, false the bare chassis (the bay's default)
+##   rig                         the drawn running gear against the physics, per wheel: the drawn hub and the physics
+##                               wheel centre (world) and their gap, the drawn coil length and the one the physics wheel
+##                               positions give, the tyre's gap to the ground under it (negative: sunk), the steer and
+##                               the drawn and physics spin
+##   stats                       triangles (one wheel, the running gear without wheels, per part) and draw calls of the
+##                               bare chassis, plus the frame's measured draw calls with the gear shown and hidden
+##   block {at, h, settleS}      a block of h m under a wheel (fl, fr, rl, rr), a stand of h m under the frame (frame),
+##                               or none; the car is staged at the bay and settles by physics, then the rig report
 extends Node
 
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const Tune := preload("res://vehicles/vehicle_tune.gd")
+const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
 
@@ -36,7 +48,31 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if v == null:
 				return {"ok": false, "error": "car(fit): no V2 vehicle in the group player"}
 			return {"ok": true, "result": await _fit(v, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars)" % cmd}
+		"view", "block":
+			var bay := get_tree().current_scene
+			if bay == null or not bay.has_method("view"):
+				return {"ok": false, "error": "car(%s): runs in the car bay (load('carbay'))" % cmd}
+			if cmd == "view":
+				var r: Dictionary = bay.view(str(o.get("name", "bay_front34")), o)
+				for i in 3:
+					await get_tree().process_frame
+				return {"ok": not r.has("error"), "result": r} if not r.has("error") else {"ok": false, "error": "car(view): %s" % r.error}
+			var b: Dictionary = bay.block(str(o.get("at", "none")), float(o.get("h", 0.10)))
+			if b.has("error"):
+				return {"ok": false, "error": "car(block): %s" % b.error}
+			var v0 := _vehicle()
+			await _settled(v0, float(o.get("settleS", 8.0)))
+			if bay.view_name != "":
+				bay.view(bay.view_name)
+			return {"ok": true, "result": {"block": b, "rig": rig_report(v0)}}
+		"rig", "stats":
+			var v := _vehicle()
+			if v == null or v.get("rig") == null:
+				return {"ok": false, "error": "car(%s): the player's vehicle has no running gear (a platform car draws it)" % cmd}
+			if cmd == "rig":
+				return {"ok": true, "result": rig_report(v)}
+			return {"ok": true, "result": await _stats(v)}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block)" % cmd}
 
 
 func _fit(v: Node, o: Dictionary) -> Dictionary:
@@ -103,6 +139,101 @@ func _fit(v: Node, o: Dictionary) -> Dictionary:
 		"pitchDeg": snappedf(rad_to_deg(asin(clampf(fwd.y, -1.0, 1.0))), 0.01), "rollDeg": snappedf(v.roll_deg(), 0.01),
 		"massKg": snappedf((v as RigidBody3D).mass, 0.01),
 	}
+
+
+## The drawn running gear against the physics (P2-326): per wheel the drawn hub against the physics wheel centre, the
+## drawn coil length against the one the physics wheel centres give, the tyre's gap to the ground under it.
+func rig_report(v: Node) -> Dictionary:
+	var rig: RefCounted = v.rig
+	var tune: Tune = v.tune
+	var xf := (v as Node3D).global_transform
+	var lean: Node3D = (v as Node3D).get_node("Lean")
+	var up := xf.basis.y.normalized()
+	var r_drawn: float = rig.tyre_radius()
+	var centres := PackedVector3Array()
+	var world := PackedVector3Array()
+	for i in v.wheel_count():
+		var w: Array = tune.wheels[i]
+		# the physics wheel centre: the hardpoint less the spring length, along the body's up (body frame)
+		var body := Vector3(float(w[0]), float(w[1]), float(w[2])) - Vector3(0, float(v.susp_len[i]), 0)
+		centres.append(body - lean.position)
+		world.append(xf * body)
+	var rows := []
+	var worst := {"hubMm": 0.0, "coilMm": 0.0, "tyreMm": 0.0}
+	var touching := 0
+	for i in v.wheel_count():
+		var hub: Vector3 = (rig.hubs[i] as Node3D).global_position
+		var hub_mm := hub.distance_to(world[i]) * 1000.0
+		var coil_d: float = rig.drawn_coil_len(i)
+		var coil_p: float = rig.physics_coil_len(i, centres)
+		var row := {"wheel": i, "drawnHub": _v(hub), "physicsHub": _v(world[i]), "hubErrMm": snappedf(hub_mm, 0.01),
+			"coilDrawnM": snappedf(coil_d, 0.0001), "coilPhysicsM": snappedf(coil_p, 0.0001),
+			"coilErrMm": snappedf(absf(coil_d - coil_p) * 1000.0, 0.01), "suspXM": snappedf(float(v.susp_x[i]), 0.0001),
+			"touches": v._hit[i] == 1, "steerDeg": snappedf(rad_to_deg((rig.hubs[i] as Node3D).basis.get_euler().y), 0.01),
+			"spinRadS": snappedf(float(v.wheel_spin[i]), 0.01), "drawnSpinRadS": snappedf(float(rig.drawn_rate[i]), 0.01),
+			"locked": v.wheel_locked[i] == 1}
+		if v._hit[i] == 1:
+			touching += 1
+			var g: Vector3 = v.wheel_hits[i]
+			var gap := ((hub - up * r_drawn) - g).dot(up) * 1000.0
+			row["tyreGapMm"] = snappedf(gap, 0.01)
+			worst.tyreMm = maxf(worst.tyreMm, absf(gap))
+		else:
+			_ray.from = hub
+			_ray.to = hub - up * 3.0
+			var hit := (v as Node3D).get_world_3d().direct_space_state.intersect_ray(_ray)
+			row["tyreGapMm"] = snappedf(((hub - up * r_drawn) - (hit.position as Vector3)).dot(up) * 1000.0, 0.01) if not hit.is_empty() else null
+		worst.hubMm = maxf(worst.hubMm, hub_mm)
+		worst.coilMm = maxf(worst.coilMm, absf(coil_d - coil_p) * 1000.0)
+		rows.append(row)
+	for k in worst:
+		worst[k] = snappedf(worst[k], 0.01)
+	var steer := []
+	for i: int in rig.L.front:
+		steer.append(absf(float(rows[i].steerDeg)))
+	return {"car": str(tune.id), "wheels": rows, "worst": worst, "wheelsTouching": touching, "tyreRadiusM": snappedf(r_drawn, 0.0001),
+		"steerInnerMinusOuterDeg": snappedf(steer.max() - steer.min(), 0.01) if steer.size() == 2 else null,
+		"kmh": snappedf(float(v.kmh()), 0.01), "rollDeg": snappedf(float(v.roll_deg()), 0.01)}
+
+
+func _stats(v: Node) -> Dictionary:
+	var rig: RefCounted = v.rig
+	var out: Dictionary = rig.stats()
+	await _frames(4)
+	var with := Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	(rig.root as Node3D).visible = false
+	await _frames(4)
+	var without := Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	(rig.root as Node3D).visible = true
+	await _frames(2)
+	out["frameDrawCalls"] = with
+	out["frameDrawCallsWithoutGear"] = without
+	out["frameGearDrawCalls"] = with - without
+	return out
+
+
+func _settled(v: Node, settle_s: float) -> void:
+	for i in 600:
+		await _tick()
+		if v.is_settled():
+			break
+	var still := 0
+	for i in int(settle_s * 60.0):
+		await _tick()
+		var rb := v as RigidBody3D
+		still = still + 1 if rb.linear_velocity.length() < 0.002 and rb.angular_velocity.length() < 0.002 else 0
+		if still >= 30:
+			break
+	await _frames(2)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+static func _v(p: Vector3) -> Array:
+	return [snappedf(p.x, 0.0001), snappedf(p.y, 0.0001), snappedf(p.z, 0.0001)]
 
 
 func _vehicle() -> Node:

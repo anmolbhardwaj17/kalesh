@@ -86,6 +86,8 @@ var _model_axle: Array[Vector3] = []
 ## The delivered model drawn for this vehicle ("" for the stand-in body).
 var model_id := ""
 var _lean_node: Node3D
+## The visible running gear of a platform car (P2-326, platform/rig/rig.gd); null for a hand written tune.
+var rig: RefCounted = null
 var _built := false
 var _stepped := false
 var _settling := false
@@ -198,7 +200,9 @@ func setup(t: Tune) -> void:
 		_drives[i] = 1 if w[4] else 0
 		_front[i] = 1 if float(w[2]) < 0.0 else 0
 		susp_len[i] = t.rest
-	_wheel_nodes = VehicleBody.wheels(_lean_node, t, _hard, model_wheels, model_id, _model_axle)
+	# a platform car draws its running gear: the rig's hubs are the wheel nodes (P2-326)
+	rig = VehicleBody.rig_for(_lean_node, t, _model_axle)
+	_wheel_nodes = rig.hubs if rig != null else VehicleBody.wheels(_lean_node, t, _hard, model_wheels, model_id, _model_axle)
 	_query.collision_mask = 1
 	_setup_axles(t)
 
@@ -587,4 +591,7 @@ func _update_wheels(dt: float) -> void:
 		if _steers[i] == 1 and tune.ackermann != 0.0:
 			st = Susp.ackermann(st, _hard[i].x, _ack[i], tune.ackermann)
 		var yaw := -st if _steers[i] == 1 else 0.0
-		node.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i])
+		if rig == null:
+			node.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i])
+		else:
+			rig.set_wheel(i, node.position, yaw, _spin[i], dt if i == _n - 1 else -1.0)
