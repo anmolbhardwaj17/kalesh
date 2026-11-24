@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { setAgent, clearAgent, parseArgs, readAgents } from './agents.mjs';
 
 describe('agents now (P2-050)', () => {
@@ -24,6 +24,24 @@ describe('agents now (P2-050)', () => {
     expect(() => setAgent([], 'a', { lane: 'moon' })).toThrow();
     expect(() => setAgent([], 'a', { role: 'boss' })).toThrow();
     expect(() => setAgent([], '  ', {})).toThrow();
+  });
+  it('accepts the cars lane (P2-323) and refuses a wrong flag with the usage and a non-zero exit', () => {
+    expect(setAgent([], 'car-builder', { lane: 'cars', role: 'builder', task: 'P2-324' }).agent.lane).toBe('cars');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agents-test-'));
+    const script = path.resolve(import.meta.dirname, 'agents.mjs');
+    const run = (...a) => spawnSync('node', [script, ...a], { env: { ...process.env, HARNESS_ROOT: root }, encoding: 'utf8' });
+    const ok = run('set', 'x', '--lane', 'cars', '--role', 'builder', '--task', 'P2-324');
+    expect(ok.status).toBe(0);
+    expect(ok.stdout).toContain('x set: builder, cars lane, P2-324');
+    const bad = run('set', 'x', '--lanes', 'cars');
+    expect(bad.status).toBe(2);
+    expect(bad.stderr).toContain('unknown option --lanes');
+    expect(bad.stderr).toContain('agents.mjs set <name> --lane <main|map|cars');
+    expect(run('set', 'x', '--lane', 'moon').status).toBe(1);
+    const help = run('--help');
+    expect(help.status).toBe(0);
+    expect(help.stdout).toContain('agents.mjs set');
+    fs.rmSync(root, { recursive: true, force: true });
   });
   it('clears by name and throws when missing', () => {
     const { list } = setAgent([], 'a', { task: 'T1' });
