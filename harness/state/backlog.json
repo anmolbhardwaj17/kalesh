@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-24T04:51:27.031Z",
+  "updated": "2026-11-24T05:05:47.307Z",
   "phases": [
     {
       "id": "P0",
@@ -15251,9 +15251,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Verifier round 1: fly haze fixed, but street golden-hour landmarks wash out (Rashtrapati Bhavan invisible at 2.3 to 2.9 km, Red Fort 2.5 km white) because the street ceiling now uses the engine fog; keep the old custom fog path for street cameras and blend to engine fog with height and distance; add a pixel contrast check. Report harness/reports/verify_notes/P2-312_round1.md."
+      ],
       "created": "2026-11-21T19:53:48.916Z",
       "type": "bug",
       "started": "2026-11-24T03:29:53.869Z"
