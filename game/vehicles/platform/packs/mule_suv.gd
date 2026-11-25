@@ -1,7 +1,8 @@
 ## The fixture body pack `mule_suv` (P2-329, harness/design/VEHICLE_PLATFORM.md sections 6 and 7): a five door SUV of
 ## chamfered boxes, one or a few per part of the section 7 table, inside the mule body's needs box (1.82 x 1.20 x
 ## 4.40 m, its bottom at the sill clearance, centred on the car's centre of mass along its length). It proves the
-## contract, the assembler and the platform shader before the lofted body (P2-330) exists; it is not the look.
+## contract, the assembler and the platform shader before the lofted body (P2-331) exists; it is not the look. Its
+## parts carry four levels and the pack one far proxy (P2-330: the traffic and parked versions, pack_models.gd).
 ## Each part carries its CUSTOM0 part id, dent weight (zero near hinges, on glass and lamps), edge nearness and lamp
 ## role, its mount (hinges with pivot on the hinge line's vertices, axis and limits) and its damage setup. The wheel
 ## openings are rectangles round the arch circle of the fit (the arch drawn round the wheel at full bump).
@@ -32,6 +33,10 @@ const GLASS_COL := Color(0.1, 0.12, 0.14)
 ## The shader's paint_ref for COL[PAINT] (its linear luminance).
 const PAINT_REF := 0.4479
 const R := 0.008
+## The parts left out of level 3 (the traffic mesh's level 2: small at 60 m and over).
+const DROP_L3 := ["handle", "wipers", "interior", "arch_liner", "ind_", "lamp_fog", "plate", "grille"]
+## The arch cladding keeps only its band over the arch at level 3 (it shapes the wheel opening's outline).
+const CLAD_L3_BOX := 1
 const BELT := 1.0
 ## Damage by part kind (section 7): max dent, how it breaks, how strongly it holds (N), mass (kg).
 const DAMAGE := {"bumper": [0.06, "hang_fall", 1500, 6.0], "bonnet": [0.12, "flap_fly", 3000, 14.0],
@@ -45,6 +50,8 @@ const DAMAGE := {"bumper": [0.06, "hang_fall", 1500, 6.0], "bonnet": [0.12, "fla
 
 var parts := {}
 var order: Array[String] = []
+## Where the quarter glass ends (pack z): the level 3 side glass runs to it.
+var side_glass_end := 0.0
 
 
 static func build(ctx: Dictionary) -> Dictionary:
@@ -61,6 +68,7 @@ func make(ctx: Dictionary) -> Dictionary:
 	var wb := float(n.wheelbase_m)
 	var F := -box.z * 0.5 - fz
 	var Rz := box.z * 0.5 - fz
+	side_glass_end = Rz - 0.205
 	var W := box.x * 0.5
 	var y0 := float(n.sill_clearance_m)
 	var top := y0 + box.y
@@ -141,15 +149,17 @@ func make(ctx: Dictionary) -> Dictionary:
 		[Vector3(-0.75, 0.45, 2.00), Vector3(0.75, 0.60, 2.45)], [Vector3(-0.75, 0.60, 2.38), Vector3(0.75, 1.15, 2.50)],
 		[Vector3(0.28, 0.93, 1.00), Vector3(0.62, 1.21, 1.035)]])
 
+	var far := _far(F, Rz, W, y0, top, roof0, rake)
 	var hulls := _hulls()
 	var mounts := _mounts(F, Rz, W, wb, cyf, cyr, n)
 	return {"id": "mule_suv", "source": {"kind": "code", "licence": "", "credit": ""}, "needs": n, "parts": parts,
-		"order": order, "mounts": mounts, "hulls": hulls, "paint_ref": PAINT_REF}
+		"order": order, "mounts": mounts, "hulls": hulls, "paint_ref": PAINT_REF, "far": far}
 
 
 ## One part of boxes: [lo, hi] or [lo, hi, lamp role] or [lo, hi, role, class], or {c, size, basis} for a turned box.
+## Four levels (P2-330, built again, never cut down): 0 the player's (chamfered, gridded for dents), 1 chamfered with
+## one quad a face (the traffic mesh), 2 plain boxes, 3 plain boxes with the small parts left out (DROP_L3).
 func _part(id: String, spec: Dictionary, boxes: Array) -> void:
-	var g := Geo.new()
 	var kind := BodyPack.kind_of(id)
 	if id == "glass_screen":
 		kind = "glass_screen"
@@ -159,29 +169,115 @@ func _part(id: String, spec: Dictionary, boxes: Array) -> void:
 	var cell := float(spec.get("cell", 0.15))
 	var cls := int(spec.get("cls", PAINT))
 	var mount: Dictionary = spec.mount
-	if str(mount.kind) == "hinge":
-		g.hinge_at = mount.pivot
-		g.hinge_axis = mount.axis
-	for bx: Variant in boxes:
-		if bx is Dictionary:
-			g.xf = Transform3D(bx.basis, bx.c)
-			g.set_paint(GLASS_COL if glass else COL[cls], cls, 1.0)
-			g.set_part(idx, 0.0 if glass else float(dm[0]) / 0.12, 0)
-			var h: Vector3 = (bx.size as Vector3) * 0.5
-			g.cbox(-h, h, 0.004 if glass else R, cell)
-			g.xf = Transform3D.IDENTITY
+	var levels := []
+	for lv in 4:
+		var g := Geo.new()
+		if str(mount.kind) == "hinge":
+			g.hinge_at = mount.pivot
+			g.hinge_axis = mount.axis
+		if lv == 3 and DROP_L3.any(func(k: String) -> bool: return id.begins_with(k)):
+			levels.append(g.arrays())
 			continue
-		var a: Array = bx
-		var role: int = int(a[2]) if a.size() > 2 else 0
-		var c := int(a[3]) if a.size() > 3 else cls
-		g.set_paint(GLASS_COL if glass else COL[c], c, 1.0 if c != DARK else 0.6)
-		var lamp := role > 0 or c in [HEAD, TAIL, AMBER]
-		g.set_part(idx, 0.0 if (glass or lamp) else float(dm[0]) / 0.12, role)
-		g.cbox(a[0], a[1], 0.004 if glass or (a[1] - a[0]).length() < 0.2 else R, cell)
-	var p := {"idx": idx, "glass": glass, "levels": [g.arrays()], "mount": mount, "hull": str(spec.get("hull", "")),
+		# level 3: each side's glass is one sheet from the front door's glass to the quarter glass's end (carried by the
+		# front door's glass; the rear door's and the quarter's are empty there)
+		if lv == 3 and (id.begins_with("glass_door_r") or id.begins_with("glass_quarter")):
+			levels.append(g.arrays())
+			continue
+		if lv == 3 and id.begins_with("glass_door_f"):
+			var a0: Array = boxes[0]
+			g.set_paint(GLASS_COL, cls, 1.0)
+			g.set_part(idx, 0.0, 0)
+			_pane(g, a0[0], Vector3((a0[1] as Vector3).x, (a0[1] as Vector3).y, side_glass_end), 1)
+			levels.append(g.arrays())
+			continue
+		for bi in boxes.size():
+			var bx: Variant = boxes[bi]
+			if lv == 3 and id.begins_with("clad_arch") and bi != CLAD_L3_BOX:
+				continue
+			if bx is Dictionary:
+				g.xf = Transform3D(bx.basis, bx.c)
+				g.set_paint(GLASS_COL if glass else COL[cls], cls, 1.0)
+				g.set_part(idx, 0.0 if glass else float(dm[0]) / 0.12, 0)
+				var h: Vector3 = (bx.size as Vector3) * 0.5
+				_box(g, -h, h, 0.004 if glass else R, cell, lv, glass)
+				g.xf = Transform3D.IDENTITY
+				continue
+			var a: Array = bx
+			var role: int = int(a[2]) if a.size() > 2 else 0
+			var c := int(a[3]) if a.size() > 3 else cls
+			g.set_paint(GLASS_COL if glass else COL[c], c, 1.0 if c != DARK else 0.6)
+			var lamp := role > 0 or c in [HEAD, TAIL, AMBER]
+			g.set_part(idx, 0.0 if (glass or lamp) else float(dm[0]) / 0.12, role)
+			_box(g, a[0], a[1], 0.004 if glass or (a[1] - a[0]).length() < 0.2 else R, cell, lv, glass)
+		levels.append(g.arrays())
+	var p := {"idx": idx, "glass": glass, "levels": levels, "mount": mount, "hull": str(spec.get("hull", "")),
 		"damage": {"dent_m": float(dm[0]), "breaks": str(dm[1]), "hold_n": float(dm[2]), "mass_kg": float(dm[3])}}
 	parts[id] = p
 	order.append(id)
+
+
+## A box at a level: chamfered and gridded (0), chamfered with one quad a face (1), plain (2 and 3). A pane of glass
+## from level 1 on is one sheet on its broad face (the glass draws both sides: a closed box is two or three layers of
+## see-through fragments), split 2 by 2 at level 1 so each level keeps fewer triangles than the one before.
+static func _box(g: Geo, lo: Vector3, hi: Vector3, r: float, cell: float, lv: int, glass := false) -> void:
+	if lv == 0:
+		g.cbox(lo, hi, r, cell)
+	elif glass:
+		_pane(g, lo, hi, 2 if lv == 1 else 1)
+	elif lv == 1:
+		g.cbox(lo, hi, r, 99.0)
+	else:
+		g.box(lo, hi)
+
+
+## A pane's sheet: the box's thinnest axis's outer face (the larger coordinate), n by n quads.
+static func _pane(g: Geo, lo: Vector3, hi: Vector3, n: int) -> void:
+	var sz := hi - lo
+	var a := 0 if sz.x <= sz.y and sz.x <= sz.z else (1 if sz.y <= sz.z else 2)
+	var u := (a + 1) % 3
+	var v := (a + 2) % 3
+	var nrm := Vector3.ZERO
+	nrm[a] = 1.0
+	for i in n:
+		for j in n:
+			var q := []
+			for k in 4:
+				var p := Vector3.ZERO
+				p[a] = (lo[a] + hi[a]) * 0.5
+				p[u] = lerpf(lo[u], hi[u], float(i + (1 if k == 1 or k == 2 else 0)) / n)
+				p[v] = lerpf(lo[v], hi[v], float(j + (1 if k >= 2 else 0)) / n)
+				q.append(p)
+			g.quad(q[0], q[1], q[2], q[3], nrm)
+
+
+## The far proxy (P2-330, one for the whole body): the lower body as two boxes (bumper line and sills) with its lamps as
+## flat lenses, the glasshouse a dark box under a thin painted roof, the roof rails and the mirrors. Pack space like the parts; part id 0 (never masked).
+func _far(F: float, Rz: float, W: float, y0: float, top: float, roof0: float, rake: float) -> Dictionary:
+	var g := Geo.new()
+	g.set_part(0, 0.0, 0)
+	g.set_paint(COL[PAINT], PAINT, 1.0)
+	g.box(Vector3(-W + 0.01, 0.26, F), Vector3(W - 0.01, 0.996, Rz))
+	g.box(Vector3(-W, y0, F + 0.3), Vector3(W, 0.4, Rz - 0.26))
+	var zf := 0.62
+	var zt := zf + (roof0 - BELT) * tan(rake)
+	g.set_paint(GLASS_COL, DARK, 1.0)
+	g.hexa([Vector3(-0.9, 0.996, zf), Vector3(0.9, 0.996, zf), Vector3(0.88, roof0, zt), Vector3(-0.88, roof0, zt),
+		Vector3(-0.9, 0.996, Rz), Vector3(0.9, 0.996, Rz), Vector3(0.88, roof0, Rz), Vector3(-0.88, roof0, Rz)])
+	g.set_paint(COL[PAINT], PAINT, 1.0)
+	g.box(Vector3(-0.89, roof0, zt), Vector3(0.89, top, Rz))
+	# the roof rails and the mirrors: they stand out of the outline (P2-330: under 3 percent of its pixels at 160 m)
+	g.set_paint(COL[TRIM], TRIM, 1.0)
+	for sx: float in [-1.0, 1.0]:
+		g.box(Vector3(sx * 0.74 - 0.02, top - 0.002, 1.0), Vector3(sx * 0.74 + 0.02, top + 0.05, Rz - 0.4))
+		g.box(Vector3(minf(sx * 1.10, sx * 0.892), 1.03, 0.72), Vector3(maxf(sx * 1.10, sx * 0.892), 1.15, 0.80))
+	for sx: float in [-1.0, 1.0]:
+		g.set_paint(COL[HEAD], HEAD, 1.0)
+		g.set_part(0, 0.0, 1)
+		g.quad(Vector3(sx * 0.6, 0.70, F - 0.004), Vector3(sx * 0.88, 0.70, F - 0.004), Vector3(sx * 0.88, 0.92, F - 0.004), Vector3(sx * 0.6, 0.92, F - 0.004), Vector3.FORWARD)
+		g.set_paint(COL[TAIL], TAIL, 1.0)
+		g.set_part(0, 0.0, 3)
+		g.quad(Vector3(sx * 0.7, 1.02, Rz + 0.004), Vector3(sx * 0.89, 1.02, Rz + 0.004), Vector3(sx * 0.89, 1.24, Rz + 0.004), Vector3(sx * 0.7, 1.24, Rz + 0.004), Vector3.BACK)
+	return g.arrays()
 
 
 ## A left part and its mirror (the `_l` / `fl` / `rl` id gets `_r` / `fr` / `rr`): x negated, a hinge axis reflected.

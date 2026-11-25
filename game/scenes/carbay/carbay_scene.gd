@@ -19,6 +19,11 @@ const Lib := preload("res://render/materials/material_library.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Geo := preload("res://scenes/standin/geo.gd")
 const ChaseCamera := preload("res://camera/chase_camera.gd")
+const Loft := preload("res://vehicles/platform/body/loft.gd")
+const Curve2 := preload("res://vehicles/platform/body/loft_curve.gd")
+const STRIPE := preload("res://vehicles/platform/body/stripe.gdshader")
+const BODY_SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
+const Row := preload("res://scenes/carbay/carbay_row.gd")
 
 const CAR := "suv_mule"
 ## The pit: half width across (the mule's tyres stand 0.61 m out), half length, depth.
@@ -51,6 +56,10 @@ var cam: Camera3D
 var chase: Camera3D
 var view_name := ""
 var _block: Node3D
+## The lofted skin on show (show_loft), in place of the car, on four axle stands.
+var loft_node: Node3D
+## The test row of a platform car's versions (P2-330, carbay_row.gd), made by make_row.
+var row: Node3D
 
 
 func _ready() -> void:
@@ -111,8 +120,19 @@ func player() -> RigidBody3D:
 func view(name: String, opts := {}) -> Dictionary:
 	if opts.has("body"):
 		set_body(bool(opts.body))
+	if loft_node != null:
+		var mi := loft_node.get_node("Skin") as MeshInstance3D
+		var zebra := name.begins_with("bay_zebra_") or bool(opts.get("zebra", false))
+		mi.material_override = _loft_mat(zebra)
 	var v := player()
 	view_name = name
+	if name.begins_with("bay_row") or name.begins_with("bay_lod_"):
+		if row == null:
+			return {"error": "no row: car('row') first"}
+		(row as Node3D).visible = true
+		return row.view(name, cam)
+	if row != null:
+		(row as Node3D).visible = false
 	var kit: RefCounted = v.get("body_kit")
 	if kit != null:
 		kit.set_zebra(name.begins_with("bay_zebra_"))
@@ -132,6 +152,87 @@ func view(name: String, opts := {}) -> Dictionary:
 	cam.look_at(at, Vector3.UP if absf((at - eye).normalized().y) < 0.995 else Vector3.FORWARD)
 	cam.current = true
 	return {"view": name, "eye": [eye.x, eye.y, eye.z], "target": [at.x, at.y, at.z], "fov": spec[2]}
+
+
+## The test row of a platform car's versions on the strip (carbay_row.gd): `parked` in MultiMesh bands, `traffic`
+## bodies with their mesh LODs. Answers the row's build report or {error}.
+func make_row(car: String, parked: int, traffic: int, copies := 0) -> Dictionary:
+	if row == null:
+		row = Row.new()
+		row.name = "Row"
+		add_child(row)
+	row.visible = true
+	return row.build(car, parked, traffic, copies)
+
+
+## Shows the lofted skin of a body (P2-331, game/vehicles/platform/body/loft.gd) where the car stands, at a level
+## (0 player, 1 traffic, 2 level 1, 3 level 2), on four axle stands under its sills; the car itself is hidden. The
+## stripe material in the bay_zebra_* views (or with zebra), the paint (vehicle_p) otherwise. An empty id puts the car
+## back. Answers the build {id, ok, errors, level, tris, stations, points, buildMs, levelMs, cached} or {error}.
+func show_loft(id: String, level := 0, zebra := false) -> Dictionary:
+	if loft_node != null:
+		remove_child(loft_node)
+		loft_node.free()
+		loft_node = null
+	var v := player()
+	v.visible = id == ""
+	if id == "":
+		return {"id": "", "shown": false}
+	var was_cached := Loft._cache.has(id)
+	var r := Loft.load_id(id)
+	if not r.ok:
+		v.visible = true
+		return {"error": "loft %s: %s" % [id, r.errors]}
+	var lv := clampi(level, 0, (r.levels as Array).size() - 1)
+	var a: Dictionary = r.levels[lv]
+	loft_node = Node3D.new()
+	loft_node.name = "Loft"
+	loft_node.transform = Transform3D(Basis(Vector3.UP, -float(v.heading)), v.foot_position())
+	var mi := MeshInstance3D.new()
+	mi.name = "Skin"
+	mi.mesh = Loft.mesh(a, null)
+	mi.material_override = _loft_mat(zebra or view_name.begins_with("bay_zebra_"))
+	loft_node.add_child(mi)
+	_stands(loft_node, r.prof)
+	add_child(loft_node)
+	return {"id": id, "ok": true, "level": Loft.LEVELS[lv].name, "tris": a.tris, "stations": a.stations, "points": a.points,
+		"buildMs": snappedf(float(r.ms), 0.01), "levelMs": snappedf(float(a.ms), 0.01), "cached": was_cached,
+		"levels": (r.levels as Array).map(func(l: Dictionary) -> int: return int(l.tris))}
+
+
+func _loft_mat(zebra: bool) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	if zebra:
+		m.shader = STRIPE
+		return m
+	m.shader = BODY_SHADER
+	m.set_shader_parameter("paint", Color("#8e9aa6"))
+	m.set_shader_parameter("paint_ref", Loft.PAINT_REF)
+	m.set_shader_parameter("wear", 0.0)
+	return m
+
+
+## Four axle stands under the skin's sills, a quarter of the length in from each end, their tops on the underside lip.
+func _stands(n: Node3D, prof: Dictionary) -> void:
+	var zf: float = prof.zf
+	var zr: float = prof.zr
+	var zs := PackedFloat32Array([lerpf(zf, zr, 0.22), lerpf(zf, zr, 0.78)])
+	var yb := Curve2.values_at(prof.lines.bottom, zs)
+	var ws := Curve2.values_at(prof.lines.w_sill, zs)
+	var m := PM.new()
+	m.use("metal_painted")
+	for i in 2:
+		for sx: float in [-1.0, 1.0]:
+			var x := sx * (ws[i] - 0.06)
+			m.box(Vector3(x - 0.07, 0.0, zs[i] - 0.09), Vector3(x + 0.07, 0.02, zs[i] + 0.09), 0.004, false, true)
+			m.box(Vector3(x - 0.025, 0.02, zs[i] - 0.025), Vector3(x + 0.025, yb[i] - 0.012, zs[i] + 0.025), 0.004, false, true)
+			m.box(Vector3(x - 0.05, yb[i] - 0.012, zs[i] - 0.04), Vector3(x + 0.05, yb[i] - 0.001, zs[i] + 0.04), 0.003, false, true)
+	var mesh := m.mesh()
+	mesh.surface_set_material(0, Lib.surface("metal_painted", {"tone": Color("#b8412c"), "wear": 0.5}))
+	var mi := MeshInstance3D.new()
+	mi.name = "Stands"
+	mi.mesh = mesh
+	n.add_child(mi)
 
 
 ## Puts a block under a wheel (fl, fr, rl, rr), a stand across the pit under the frame (frame), or none, and stages
