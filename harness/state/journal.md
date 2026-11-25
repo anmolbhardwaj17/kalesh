@@ -446,3 +446,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 03:33 [P2-441] start (attempt 1): Night light you can see: glare and bloom on the fort floodlights, visible fittings for every lit face inside the fort, light spill on the ground below lit walls (owner walk 2026-11-26)
 - 2026-11-26 03:38 [P2-341] edited: title, desc, accept
 - 2026-11-26 03:38 [P2-341] deps now: P2-344
+- 2026-11-26 03:38 [P2-344] edited: title, desc+, accept
