@@ -18,10 +18,9 @@ const VehicleBody := preload("res://vehicles/vehicle_body.gd")
 const Susp := preload("res://vehicles/platform/suspension.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const PlayerExtras := preload("res://vehicles/platform/player_extras.gd")
-## How far below the wheel ray a settle looks for ground after place().
 ## What the body collides with: the world (1), vehicles (2) and characters on foot (4).
 const MASK := 7
-const SETTLE_REACH := 60.0
+const SETTLE_REACH := 60.0  # how far below the wheel ray a settle looks for ground after place()
 const SETTLE_UP := 2.5
 
 @export var tune_path := "res://data/vehicles/car.tres"
@@ -89,6 +88,7 @@ var model_id := ""
 var _lean_node: Node3D
 ## The visible running gear of a platform car (P2-326, platform/rig/rig.gd); null for a hand written tune.
 var rig: RefCounted = null
+var body_kit: RefCounted = null  # a platform car's assembled body pack (P2-329, platform/assembler.gd; vehicle_body.gd)
 var extras: RefCounted = null  # the player's platform car only: exhaust and engine note (P2-328, platform/player_extras.gd)
 var _built := false
 var _stepped := false

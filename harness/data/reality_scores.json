@@ -5657,33 +5657,33 @@
     },
     {
       "id": "veh_running_gear",
-      "task": "P2-328",
+      "task": "P2-329",
       "date": "2026-11-25",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "fcb5aa92",
+      "commit": "cc5d3b13",
       "sheet": "harness/reports/reality/veh_running_gear.jpg",
       "refs": [
         "harness/design/reference/reality/veh_running_gear/add_00.jpg",
         "harness/design/reference/reality/veh_running_gear/add_01.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 5,
+        "shape": 7,
+        "size": 8,
+        "material": 6,
         "wear": 4,
         "detail": 6,
         "mounting": 7,
         "light": 6,
         "game": 6
       },
-      "average": 5.88,
+      "average": 6.25,
       "meets": false,
       "pass": false,
-      "notes": "P2-328 exhaust added to the running gear: log manifold on the block, down pipe, catalyst can, kick up over the rear axle, dull black silencer low behind the axle, tail and a 60 mm tip under the rear bumper; clears frame by 19.6 mm and moving parts by 24 mm at full bump. Pipe is clean metal, no rust or soot; no heat shield; hangers are plain blocks.",
+      "notes": "P2-329: running gear on vehicle_p: rims class 11 (alloy 0.6 grey, metal 0.85), road grime wear 0.1; tyres still read light grey-brown in the bay's low afternoon sun, frame flat",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-24",
@@ -5717,6 +5717,23 @@
             "mounting": 7.5,
             "light": 6,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.88,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5,
+            "wear": 4,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
           }
         }
       ]

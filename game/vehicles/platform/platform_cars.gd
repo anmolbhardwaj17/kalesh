@@ -56,7 +56,11 @@ static func build(id_or_path: String) -> Dictionary:
 		s["id"] = path.get_file().get_basename()
 	var needs: Dictionary = (body.needs as Dictionary).duplicate()
 	needs["id"] = str((body.body as Dictionary).get("id", sheet.get("body", "")))
-	return ChassisFit.fit(ch.spec, needs, s)
+	var r := ChassisFit.fit(ch.spec, needs, s)
+	# the body's pack (P2-329, body_pack.gd): the vehicle's assembler builds the drawn body and its hulls from it
+	if r.ok and str((body.body as Dictionary).get("pack", "")) != "":
+		(r.tune as Resource).set_meta("body_pack", str(body.body.pack))
+	return r
 
 
 ## The tune at a path: a .tres loads, a build sheet is fitted. A sheet that does not fit is an error and the vehicle

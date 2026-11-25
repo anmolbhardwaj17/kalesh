@@ -94,6 +94,13 @@ static func wheels(lean: Node3D, t: Tune, hard: PackedVector3Array, model_wheels
 static func build(lean: Node3D, t: Tune, body_color: Color) -> Dictionary:
 	var mid := ""
 	var col := body_color if body_color.a > 0.0 else t.paint
+	# a platform car whose body has a pack: the assembler draws it, its hulls replace the box (P2-329, the vehicle's
+	# body_kit, platform/assembler.gd)
+	# (loaded only then: a street with no platform car never loads the platform shaders)
+	if str(t.get_meta("body_pack", "")) != "":
+		var asm: GDScript = load("res://vehicles/platform/assembler.gd")
+		lean.get_parent().set("body_kit", asm.attach(lean.get_parent(), lean, t, col))
+		return {"wheels": [], "model_id": mid}
 	if t.model != "":
 		var m := VehicleModels.model(t.model)
 		if not m.is_empty():
