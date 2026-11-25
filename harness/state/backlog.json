@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T08:34:46.016Z",
+  "updated": "2026-11-25T08:38:52.179Z",
   "phases": [
     {
       "id": "P0",
@@ -15139,7 +15139,8 @@
         "P2-350 polish: day and night sweet-shop stand-in rooms differ (p50v_own_c vs p50n2_own_c) until the owner nets arrive; add floor dust and shelf wear when they do.",
         "P2-350 shot p50v_own_c: the red 'Janta Medical Store' board sits over a phone accessories room; the shop sign trade and the room trade should match (sign follows the room's trade).",
         "P2-353 polish: rust and dust on the pole shaft and insulator pins on the arm (p53v_pole_foot); per-run tint and dust on cable bundles, all runs flat black past 15 m (p53v_cross_road); lamp sheen on the lines at night (p53vn_pole_head). Dressing cost at pd01_market 0.624 to 0.711 ms against 0.65 in noisy windows: recheck in one quiet window (P2-163 or P2-307).",
-        "P2-359 polish: ground floors should step with the ground along a long wall (shellgen.ts groundY is the highest ground under the footprint; the 5_-18 north row stands 1.3 to 2.4 m up over painted shutters). Seam shot p59_seam_main: 'Dariba Sona Sansaar' jeweller board over a cloth room (sign trade follows the room)."
+        "P2-359 polish: ground floors should step with the ground along a long wall (shellgen.ts groundY is the highest ground under the footprint; the 5_-18 north row stands 1.3 to 2.4 m up over painted shutters). Seam shot p59_seam_main: 'Dariba Sona Sansaar' jeweller board over a cloth room (sign trade follows the room).",
+        "P2-362 polish: lettered room images carry their own shop name ('Chandni Mithai Ghar' inside, 'Chain Se Mithai Ghar' on the board); same name in both. In a 9-trade kit a glow or flex board of the lightest trade draws its painted board cell as a band on a flex sheet."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
