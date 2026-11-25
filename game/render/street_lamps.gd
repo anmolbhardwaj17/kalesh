@@ -59,25 +59,19 @@ const SHEEN_RANGE := 34.0
 const MAX_SHEEN := 4
 const RANGE_STEP := 5.0
 const SPOT_ANGLE := 74.0
-## The cone's angular falloff (spot_angle_attenuation; measured in round 3: a HIGHER value gathers the light under the
-## head, 1.0 and 0.7 lit the whole street evenly). At 1.8 the pool is about 5 m to half and under a tenth at 10 m, and
-## the faint skirt still reaches the reflection point of the sheen; past 2.4 the streak shortens to a blob at the foot.
-## SPOT_SPEC (light_specular): P2-105 dropped the P2-075 sheen (1.6 made up a wet streak on the asphalt; the owner
-## asked why the road was so shiny at night): a dry matte road keeps a faint highlight only. 0.9 on the rough road is
-## a broad dim lobe, no streak, and keeps the CP night view over the 0.15 mean luma floor (0.6 read 0.147).
-## P2-164: k 2.2 gathers the pool under the head (faint pools), spec 0.5 for a matte dry road (no broad sheen).
+## The cone's angular falloff (spot_angle_attenuation; a higher value gathers the light under the head: round 3 measured
+## 1.0 and 0.7 lighting the street evenly, past 2.4 a blob at the foot). SPOT_SPEC (light_specular): a dry matte road
+## keeps a faint highlight only (P2-105: 1.6 made a wet streak; P2-164: k 2.2 for the pools, spec 0.5, no broad sheen).
 const SPOT_K := 2.2
 const SPOT_SPEC := 0.5
-## The band over which a real light fades out and its decal fades in.
-const FADE_M := 18.0
+const FADE_M := 18.0  # the band over which a real light fades out and its decal fades in
 ## Decals for the heads past the lights, at most MAX_DECALS, gone by DECAL_M. A lit pole keeps NEAR_DECAL of its decal:
 ## the long throw along the carriageway that a round spot cone cannot give (round 3: round pools from above).
 const MAX_DECALS := 64
 const DECAL_M := 200.0
 const DECAL_E := 0.42
 const NEAR_DECAL := 0.4
-## Seconds between picks of which heads get lights and decals.
-const PICK_S := 0.2
+const PICK_S := 0.2  # seconds between picks of which heads get lights and decals
 ## The haze cone under a lit head (size, strength by area): off since P2-164 ("no cone shafts in clear air", tune cones).
 const CONE_H := 7.5
 const CONE_R := 3.2
@@ -149,6 +143,7 @@ var _pick_t := 0.0
 var _r := LIGHT_M
 ## the range of each lit head now (head index to metres, eased toward its role's range)
 var _range_now := {}
+var _reach := {}  # a blueprint mast's own light range (head index to metres; a crossing's mast, P2-164 round 2)
 ## how far the camera is inside the old city (0 out, 1 in; eased), and the look's ambient fill it scales
 var _canyon := 0.0
 var _env: Environment = null
@@ -332,6 +327,7 @@ func _build(c: Vector3) -> void:
 
 func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
 	_fixed.clear()
+	_reach.clear()
 	if fixed_from >= 0:
 		for i in range(fixed_from, feet.size()):
 			_fixed.append(i)
@@ -390,7 +386,11 @@ func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
 			hm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), head))
 			om.set_instance_transform(i, Transform3D(Basis(), head + Vector3.DOWN * 0.1))
 			_fixed.append(i)
-			_add_head(i, foot + arm, head, (Vector3.DOWN + arm * Place.MAST_TIP).normalized(), false, POLE_E, 0.0, Vector3(POOL_ALONG, POOL_ACROSS, foot.y - Place.MEDIAN_UP), true)
+			# its own tip, energy and reach (Place.fixed: [foot, out, out2, tip, gain, reach]; a crossing's mast, round 2)
+			var mo: Array = masts[m] if (masts[m] as Array).size() > 5 else [0, 0, 0, Place.MAST_TIP, 1.0, 0.0]
+			if float(mo[5]) > 0.0:
+				_reach[i] = float(mo[5])
+			_add_head(i, foot + arm, head, (Vector3.DOWN + arm * float(mo[3])).normalized(), false, POLE_E * float(mo[4]), 0.0, Vector3(POOL_ALONG, POOL_ACROSS, foot.y - Place.MEDIAN_UP), true)
 	_pick()
 
 
@@ -513,10 +513,10 @@ func _pick() -> void:
 		# its range by its place: a pole ahead whose streak on the road the camera can see reaches further
 		var want := _range[i]
 		if want <= 0.0:
-			want = float(tune.rangePool)
+			want = float(_reach.get(i, tune.rangePool))
 			if sheen < int(tune.sheen) and d >= 10.0 and d <= 60.0 and to.dot(fwd) > 0.35 * d:
 				sheen += 1
-				want = float(tune.rangeSheen)
+				want = maxf(want, float(tune.rangeSheen))
 		ranges[i] = move_toward(float(_range_now.get(i, want)), want, RANGE_STEP)
 	_range_now = ranges
 	# the set's radius: LIGHT_M, or closer when the cap is reached; eased so the fade band does not jump

@@ -40,7 +40,7 @@ const CLASSES := ["motorway", "trunk", "primary", "secondary", "tertiary", "uncl
 ## The lamp positions round `c`: {feet: [[foot (on the ground), out (unit, from the pole toward the road)]], walls:
 ## [[bracket foot on the wall, out (unit, from the wall toward the lane)]]}. `boxes` are old_boxes(); `stats` takes
 ## the count of lamps placed and of candidates left out, by reason.
-## `masts`: [[foot, out toward one carriageway, out toward the other]] of the zones' twin-arm masts (fixed()); a fixed
+## `masts`: [[foot, out toward one carriageway, out toward the other, tip, gain, reach]] of the zones' twin-arm masts (fixed()); a fixed
 ## zone's poles join `feet` from index `fixedFrom` on.
 static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, boxes: Array, stats: Dictionary) -> Dictionary:
 	var lanes: RefCounted = stream.lanes
@@ -128,7 +128,7 @@ static func zones_from(data: Dictionary, off: Vector2) -> Array:
 		for l: Dictionary in z.get("lamps", []):
 			var a: Array = l.at_km
 			var w := _km(Vector2(float(a[0]), float(a[1])), off)
-			lamps.append({"kind": str(l.kind), "at": Vector3(w.x, 0.0, w.y), "side": str(l.get("side", "east"))})
+			lamps.append({"kind": str(l.kind), "at": Vector3(w.x, 0.0, w.y), "side": str(l.get("side", "east")), "arms": float(l.get("arms_deg", NAN)), "tip": float(l.get("tip", MAST_TIP)), "gain": float(l.get("gain", 1.0)), "reach": float(l.get("reach_m", 0.0))})
 		out.append({"id": str(z.id), "rect": Rect2(Vector2(minf(p0.x, p1.x), minf(p0.y, p1.y)), (p1 - p0).abs()), "slide": float(z.get("slide_m", 6.0)), "lamps": lamps})
 	return out
 
@@ -145,7 +145,9 @@ static func in_zone(zones: Array, p: Vector3) -> bool:
 
 
 ## The zones' fixed lamps within RADIUS of `c`: a mast in the middle of the median between the nearest car lane on each
-## side (its arms toward both), a pole on the kerb outside the outermost car lane on its side. A place that is taken
+## side (its arms toward both), or at its own point with its arms along `arms` (a crossing's corner mast, _stand), a pole
+## on the kerb outside the outermost car lane on its side. A mast's entry: [foot, out, out2, tip, gain, reach (0: the
+## rig's)]. A place that is taken
 ## (is_free()) slides along the road, 1 m steps either way up to the zone's slide; none free: left out (stats.blocked).
 static func fixed(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, zones: Array, feet: Array, masts: Array, stats: Dictionary) -> void:
 	for z: Dictionary in zones:
@@ -158,12 +160,12 @@ static func fixed(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, zo
 			while not done and k <= int(z.slide) * 2:
 				var s := float(floori((k + 1) * 0.5)) * (1.0 if k % 2 == 1 else -1.0)
 				k += 1
-				var spot := _snap(stream, at, str(l.kind), str(l.side), s)
+				var spot := _snap(stream, at, str(l.kind), str(l.side), s) if is_nan(float(l.get("arms", NAN))) else _stand(stream, at, float(l.arms), s)
 				if spot.is_empty() or not is_free(space, spot.foot):
 					continue
 				done = true
 				if l.kind == "mast":
-					masts.append([spot.foot, spot.out, spot.out2])
+					masts.append([spot.foot, spot.out, spot.out2, float(l.get("tip", MAST_TIP)), float(l.get("gain", 1.0)), float(l.get("reach", 0.0))])
 					stats.masts += 1
 				else:
 					feet.append([spot.foot, spot.out])
@@ -230,6 +232,19 @@ static func _snap(stream: Node, at: Vector3, kind: String, side: String, s: floa
 	if not g.hit or absf(float(g.y) - road_y) > 1.2:
 		return {}
 	return {"foot": Vector3(foot.x, float(g.y), foot.z), "out": out, "out2": out2}
+
+
+## A mast that stands where its blueprint point is, off the carriageways (a crossing's corner, P2-164 round 2): its arms
+## along the compass bearing `arms` (degrees; 0 and 180 north and south), slid `s` metres across them; {} when the
+## ground is not there.
+static func _stand(stream: Node, at: Vector3, arms: float, s: float) -> Dictionary:
+	var a := deg_to_rad(arms)
+	var out := Vector3(sin(a), 0.0, -cos(a))
+	var p := at + Vector3.UP.cross(out) * s
+	var g: Dictionary = stream.ground_at(p.x, p.z, NAN, false, true)
+	if not g.hit:
+		return {}
+	return {"foot": Vector3(p.x, float(g.y), p.z), "out": out, "out2": -out}
 
 
 ## No world collider (a prop, a wall, a building, a vehicle's place) in the cylinder over `foot`.

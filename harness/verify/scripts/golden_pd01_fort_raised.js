@@ -3,6 +3,7 @@
 // is dark"): the wall circuit seen from that raised view and two more round it, so every stretch of the wall shows
 // whether it is washed. Shots pd01_fort_raised_<name>_<light>.png. Landmark frame: the fort's origin
 // game/world/tiles/landmarks.json red_fort pos [1749.264, 213.915, -4260.076]; the Lahori Gate at about local (-220, -40).
+// The tile wait is 120 sim seconds (P2-164 round 2: 40 s ran out once at a machine load of 9).
 // Use: node harness/bin/shoot.mjs --query "time=22" --hud off --script harness/verify/scripts/golden_pd01_fort_raised.js
 const S = window.__sim;
 const D = S.D;
@@ -20,7 +21,7 @@ await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 
 const hour = D.state().time ? D.state().time.hour : 22;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
 await D.teleport([O[0] - 400, 0, O[2] - 40]);
-await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 40, label: 'tiles attached' });
+await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 120, label: 'tiles attached' });
 for (const [name, pos, target] of VIEWS) {
   await D.setCamera({ pos, target });
   await S.waitSim(2);
