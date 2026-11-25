@@ -1028,6 +1028,18 @@
         "by": "orchestrator",
         "note": "Car builder told to put the raw Scorpio N on the Play buttons first, then return to the reduction fix"
       }
+    },
+    {
+      "id": "RP-86",
+      "msg": "mmwwhcj49",
+      "text": "You don't have to remove brand logos and all, man. We'll do that later, not right now. Put all the brand logos and all and put this in my play the latest build button.",
+      "at": "2026-11-25T18:51:51.450Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T18:51:51.450Z",
+        "by": "orchestrator",
+        "note": "suv_n_raw keeps real badges; strip before release recorded"
+      }
     }
   ]
 }

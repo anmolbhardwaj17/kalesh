@@ -399,3 +399,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 00:14 mentor message mmwwh32g3 handled (triage direction): Done as a rule: near traffic 15,000, the 2 or 3 closest cars full detail, measured before it ships. In the import levels now and in the traffic tasks.
 - 2026-11-26 00:15 replan RP-85 from note mmwwh45xr: applied: Car builder told to put the raw Scorpio N on the Play buttons first, then return to the reduction fix
 - 2026-11-26 00:15 mentor message mmwwh45xr handled (triage direction): Yes, top priority: the car builder now makes a full-detail Scorpio N (no cutting) drivable first, with two dashboard buttons (city and course); I merge it on its own as soon as it drives clean.
+- 2026-11-26 00:21 replan RP-86 from note mmwwhcj49: applied: suv_n_raw keeps real badges; strip before release recorded
+- 2026-11-26 00:21 mentor message mmwwhcj49 handled (triage direction): Done: the full-detail Scorpio N on your Play buttons keeps all its real logos and nameplates. Stripping waits until before release (noted).
