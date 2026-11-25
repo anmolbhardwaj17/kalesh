@@ -829,6 +829,18 @@
         "by": "orchestrator",
         "note": "Project rules and decisions.md: fewer repeat checks; both running builders told to skip verify --quick"
       }
+    },
+    {
+      "id": "RP-69",
+      "msg": "mmwvdyumb",
+      "text": "No, see, do you understand the problem? Regarding the sidewalls and all. Why can't we build ChatGPT images in that way? What I'm talking about. So it is always proper.",
+      "at": "2026-11-25T00:29:48.433Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T00:29:48.433Z",
+        "by": "orchestrator",
+        "note": "P2-350 folded rooms with per-face images added; art prompts per trade requested"
+      }
     }
   ]
 }

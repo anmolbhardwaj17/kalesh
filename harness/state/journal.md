@@ -146,3 +146,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 05:51 mentor message mmwvdp3nw handled (triage answer): No new images: your room images are already the fold pattern, and the back wall corners are measured for each one, so the code cuts and folds them.
 - 2026-11-25 05:56 mentor message mmwvdvhdg handled (triage answer): Yes from a sharp angle the side walls stretch. Proposed: photo only for the back wall, side walls built from real shelves and goods, floor from the tile material. Waits for your yes.
 - 2026-11-25 05:59 added 1 tasks: P2-350
+- 2026-11-25 05:59 replan RP-69 from note mmwvdyumb: applied: P2-350 folded rooms with per-face images added; art prompts per trade requested
+- 2026-11-25 05:59 mentor message mmwvdyumb handled (triage direction): Yes, understood: one straight-on image per wall, made for that wall, so nothing stretches. Task P2-350 added; the art-director writes the per-wall prompts for you.
