@@ -980,6 +980,18 @@
         "by": "orchestrator",
         "note": "Task added to remove the three models from vehicle_set.json; auto kept (owner's pick)"
       }
+    },
+    {
+      "id": "RP-82",
+      "msg": "mmwwe2g5y",
+      "text": "I hope we'll use the proper wheels now from these models that I've shared.",
+      "at": "2026-11-25T17:19:55.004Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T17:19:55.004Z",
+        "by": "orchestrator",
+        "note": "Import intake keeps the model's own wheels as the visual wheels (sent to the running P2-335/344 builder)"
+      }
     }
   ]
 }
