@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T04:30:40.547Z",
+  "updated": "2026-11-25T04:39:47.464Z",
   "phases": [
     {
       "id": "P0",
@@ -16610,6 +16610,30 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-25T04:30:40.546Z",
+      "model": "opus",
+      "type": "bug"
+    },
+    {
+      "id": "P2-358",
+      "phase": "P2",
+      "title": "Main red in Godot tests: exhaust_shimmer.gdshader not registered (test_materials) and test_streaming object count 3107 to 3010",
+      "desc": "Found by the P2-353 verifier on f36f300e (main plus P2-353): godot tests 360 passed, 2 failed. test_materials test_every_world_shader_is_registered: res://vehicles/platform/exhaust_shimmer.gdshader (P2-328) is not registered in the material registry. test_streaming test_build_and_dispose_on_the_test_block: object count 3107 before, 3010 after (limit 2 percent): check whether it is load-sensitive or a real dispose leak since P2-329 or P2-350. The P2-328 self-check ran only a filtered test list, so it missed the first.",
+      "accept": [
+        "Full Godot test suite green on main (godot tests N passed, 0 failed)",
+        "exhaust_shimmer registered the way the other world shaders are",
+        "test_streaming cause named (load or leak) with 3 runs",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T04:39:47.463Z",
       "model": "opus",
       "type": "bug"
     }

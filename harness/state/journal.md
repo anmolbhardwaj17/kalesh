@@ -189,3 +189,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 09:42 [P2-330] start (attempt 1): Versions of a body pack: the traffic mesh with its LOD chain, the parked bands, the far proxy
 - 2026-11-25 09:42 [P2-331] start (attempt 1): Body loft kit: a smooth skin from side, top and front profiles, rebuilt per level
 - 2026-11-25 10:00 added 1 tasks: P2-357
+- 2026-11-25 10:09 added 1 tasks: P2-358
