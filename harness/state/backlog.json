@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T16:49:30.503Z",
+  "updated": "2026-11-25T16:49:47.887Z",
   "phases": [
     {
       "id": "P0",
@@ -16266,8 +16266,8 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "From P2-339: ladder_suv ground clearance range 0.16 to 0.26 must widen to about 0.32 (traced sill 0.307) and its tyres become 255/60 R18 before suv_bichhoo fits. The 2022-on tailgate is top-hinged.",
         "attempt 1 failed: Round 1 (builder self-check, orchestrator read sheet_a): reads as a rounded estate, not a Scorpio N. Nose a rounded pillow sloping down where the photos show a tall upright square face and a high flat bonnet; tail with soap-bar corners; side glass band too shallow, belt too low; face angle 19.2 deg (aim 12); panel gaps 2.96 to 4.40 mm (need 3 to 5); bumper gaps 1.36 to 7.74 mm (end-face grid rows); skin 16,358 tris (aim 16,000); feature check 7 of 10."
@@ -16277,7 +16277,14 @@
       "type": "vehicle",
       "lane": "cars",
       "order": 40,
-      "started": "2026-11-25T16:16:32.727Z"
+      "started": "2026-11-25T16:49:47.887Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Second and last shape round, nose and tail first: the Scorpio N is tall and boxy. Raise and flatten the bonnet line to the photo's height, make the nose an upright square face (small belt and roof-edge radii, little side lean near the ends), square the tail top corners, deepen the side glass band (top at about w 4.85, no A-pillar coplanar fault), bring the loft face angle to 12 deg, fix the bumper top on short end faces landing between grid rows (panel_loft.gd top_k and the cap's first row) so bumper gaps sit at 5 to 7 mm and panel gaps at 3 to 5 mm, then trim to 16,000 player triangles. Judge the shape on the side by side sheets at the photo's camera height, not only on the overlap numbers.",
+          "at": "2026-11-25T16:49:47.887Z"
+        }
+      ]
     },
     {
       "id": "P2-341",
