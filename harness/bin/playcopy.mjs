@@ -87,21 +87,16 @@ export const GREY_COMMAND = 'npm run play -- --grey';
 /** Game (user) args that may be given before `--` on the play command line: they go after it. */
 /** The owner's Play button start (owner 2026-11-20: "it should open car, and meera in game"): Meera in a car on
  * Netaji Subhash Marg by the golden street. --lead is read by the game from P2-289 on; before that the game ignores it. */
-export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera' };
+export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera', vehicle: 'suv_n_raw' };
 /** Play choices the owner can copy (P2-289): the lead (--lead=bittu|meera|danny), the start pin (--spawn=<pin>, game/data/
  * spawn_pins.json) and the vehicle (--vehicle=car|auto|scooter|patrol_car or a platform car id such as suv_mule, else the
  * pin's). Shown on the dashboard. */
 export const PLAY_CHOICES = [
-  { label: 'Meera in a car on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
+  { label: 'Meera in the full-detail Scorpio N on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
+  { label: 'The platform test SUV (suv_mule) in the city', command: 'npm run play -- --vehicle=suv_mule' },
+  { label: 'The full-detail Scorpio N on the test course', command: 'npm run play -- --scene=course --vehicle=suv_n_raw' },
   { label: 'Bittu in his auto at the Janpath stand', command: 'npm run play -- --lead=bittu --spawn=cp_auto_stand' },
   { label: 'Danny on a scooter at the same start as Meera', command: 'npm run play -- --lead=danny --vehicle=scooter' },
-  // P2-420 (owner 2026-11-25): the platform test SUV, the boxy mule body on the ladder chassis (docs/DRIVE_THE_MULE.md).
-  // `id` and `button`: a one-click button beside Play on the dashboard (POST /api/play?choice=<id>, args from `args`).
-  { id: 'suv', button: 'Test SUV', label: 'The platform test SUV (suv_mule) in the city, same start as Meera', command: 'npm run play -- --vehicle=suv_mule', args: ['--vehicle=suv_mule'] },
-  { id: 'suv_course', button: 'Test SUV on the course', label: 'The platform test SUV on the test course (straight, kerb, flyover ramp, gali)', command: 'npm run play -- --scene=course --vehicle=suv_mule', args: ['--scene=course', '--vehicle=suv_mule'] },
-  // owner 2026-11-26: the full-detail Scorpio N (every triangle of his file, its own wheels) to get a feel of the car
-  { id: 'scorpio_raw', button: 'Scorpio N full detail', label: 'Scorpio N full detail (the whole 1.3 M triangle file on the platform chassis), same start as Meera', command: 'npm run play -- --vehicle=suv_n_raw', args: ['--vehicle=suv_n_raw'] },
-  { id: 'scorpio_raw_course', button: 'Scorpio N full detail on the course', label: 'Scorpio N full detail on the test course', command: 'npm run play -- --scene=course --vehicle=suv_n_raw', args: ['--scene=course', '--vehicle=suv_n_raw'] },
 ];
 
 /** The play args of a dashboard play button (P2-420): the `args` of the PLAY_CHOICES row with that id, or null for an
@@ -120,15 +115,19 @@ const GAME_KEYS = ['--lead=', '--vehicle=', '--spawn=', '--tiles=', '--style=', 
  * 2026-11-15); the grey test keeps the game's own start, Rafiq's stand in the auto (spawn_pins.json default).
  * Pure: {engine, game, grey}.
  */
-export function playArgs(extra, defaultSpawn = PLAY_START.spawn, defaultLead = PLAY_START.lead) {
+export function playArgs(extra, defaultSpawn = PLAY_START.spawn, defaultLead = PLAY_START.lead, defaultVehicle = PLAY_START.vehicle) {
   const engine = [], game = [];
   const sep = extra.indexOf('--');
   const before = sep < 0 ? extra : extra.slice(0, sep);
   if (sep >= 0) game.push(...extra.slice(sep + 1));
   for (const a of before) (GAME_FLAGS.has(a) || GAME_KEYS.some((k) => a.startsWith(k)) ? game : engine).push(a);
   const grey = game.includes('--grey');
+  const plain = !game.some((a) => /^--(lead|spawn|vehicle|scene)=/.test(a));
   if (!grey && !game.some((a) => a.startsWith('--spawn='))) game.push(`--spawn=${defaultSpawn}`);
   if (!grey && defaultLead && !game.some((a) => a.startsWith('--lead='))) game.push(`--lead=${defaultLead}`);
+  // owner 2026-11-26: the plain Play button opens the real game in the full-detail Scorpio N (suv_n_raw); a run that
+  // names a lead, start, vehicle or scene keeps its own vehicle
+  if (!grey && plain && defaultVehicle) game.push(`--vehicle=${defaultVehicle}`);
   return { engine, game, grey };
 }
 

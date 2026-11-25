@@ -28,7 +28,7 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'dres
  * road z 4..14 with one lane each way, a side road across at x 250..262 (the junction), a zebra across at x 180..184,
  * a doorway in front of the buildings at x 100..103. */
 const L = 520;
-function street(religious = false) {
+function street(religious = false, views: [number, number][] = []) {
   const g = makeGrid(-10, -30, L + 10, 40, 1);
   const cls = new Uint8Array(g.w * g.h);
   scanPolygon(g, [[-10, -30], [L + 10, -30], [L + 10, 40], [-10, 40]], (c) => { cls[c] = CL_OPEN; });
@@ -65,7 +65,7 @@ function street(religious = false) {
   const plans = [planOf(data, 'fixture', 'old_city', L, targets)];
   const dress: DressInput = {
     data, edges, plans, walkY: new Float32Array(g.w * g.h).fill(0.15), blocked, worship: [[50, 2, 60]],
-    valuesOf: () => ({ life: { pedestrians: 'high', parked_two_wheelers: 'medium', animals: { dogs: 'low' } } }), tileM: 250,
+    valuesOf: () => ({ life: { pedestrians: 'high', parked_two_wheelers: 'medium', animals: { dogs: 'low' } } }), tileM: 250, views,
   };
   const rules: Rules = { covers: { verge: 0 }, default: { cover: 'verge', wear: 0.5, frontage: 'open', wall: 'compound', green_edge: 'none', kerb_parking: null, two_wheelers: null, mix: { hatch: 1 } }, areas: {} };
   const inp = {
@@ -260,6 +260,30 @@ describe('the 500 m fixture street', () => {
       expect(cls[cellOf(g, p.x, p.z)] === CL_WALK || cls[cellOf(g, p.x, p.z)] === CL_OPEN).toBe(true);
       for (const l of lanes) expect(Math.abs(p.z - (l.pts[0]![2] as number))).toBeGreaterThanOrEqual(l.half);
     }
+  });
+});
+
+describe('fixed views keep their sightline (P2-307)', () => {
+  // the balance pass: an electric box 4.4 m and a tea stall 7.3 m from pd01_market_fp_n's eye hid a third of the
+  // traffic the view looks at (golden_pd01_life median 7 against 8 to 20); both kinds keep view_m off every view eye
+  it('gives the tall kerb kinds a view_m in the data', () => {
+    expect(DATA.kinds.electric_box?.view_m).toBeGreaterThanOrEqual(6);
+    expect(DATA.kinds.tea_stall?.view_m).toBeGreaterThanOrEqual(12);
+  });
+  it('lays no kind with a view_m nearer a view eye than it, and still lays them elsewhere', () => {
+    const eyes: [number, number][] = [[60, 2], [140, 2], [320, 2], [420, 2]];
+    const { plan } = street(false, eyes);
+    const placed = plan.dress ?? [];
+    const near = placed.filter((p) => {
+      const vm = DATA.kinds[p.k]?.view_m ?? 0;
+      return vm > 0 && eyes.some(([x, z]) => Math.hypot(p.x - x, p.z - z) < vm);
+    });
+    expect(near).toEqual([]);
+    const free = street(false, []).plan.dress ?? [];
+    const kept = (list: typeof placed) => list.filter((p) => (DATA.kinds[p.k]?.view_m ?? 0) > 0).length;
+    // the free street lays some within reach of those eyes, so the check could fail
+    expect(free.filter((p) => (DATA.kinds[p.k]?.view_m ?? 0) > 0 && eyes.some(([x, z]) => Math.hypot(p.x - x, p.z - z) < (DATA.kinds[p.k]?.view_m ?? 0))).length).toBeGreaterThan(0);
+    expect(kept(placed)).toBeGreaterThan(0);
   });
 });
 

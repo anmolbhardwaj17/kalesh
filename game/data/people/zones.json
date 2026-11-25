@@ -275,7 +275,7 @@
       ]
      ],
      "half": 1.2,
-     "n": 15,
+     "n": 19,
      "night": 2,
      "tags": [
       "shopper",
@@ -927,7 +927,7 @@
     },
     {
      "id": "mouth_mid",
-     "what": "people on the paving between the two halves of the Chowk at its mouth",
+     "what": "people on the paving between the two halves of the Chowk at its mouth (P2-307: 4, was 2; with chowk_s 19, was 15, the Chowk views read 33 or more against their floor 30)",
      "ring_km": [
       [
        0.6962,
@@ -946,7 +946,7 @@
        4.7798
       ]
      ],
-     "n": 2,
+     "n": 4,
      "night": 0,
      "groups": [
       1,
