@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T20:40:06.635Z",
+  "updated": "2026-11-25T20:40:28.981Z",
   "phases": [
     {
       "id": "P0",
@@ -18790,7 +18790,9 @@
       "kind": "feature",
       "status": "done",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Follow-up fix: harness/bin/tileset.test.mjs still expected the plain play args without the vehicle; updated (found by the P2-422 verifier's npm test), merged with P2-422."
+      ],
       "created": "2026-11-25T19:48:24.951Z",
       "model": "sonnet",
       "type": "tooling",
