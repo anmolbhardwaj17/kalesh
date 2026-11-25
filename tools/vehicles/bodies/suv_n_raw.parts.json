@@ -6,5 +6,6 @@
   "raw": true,
   "name": "Scorpio N, full detail",
   "erase": [],
-  "noPlateGuess": true
+  "noPlateGuess": true,
+  "fill": []
 }

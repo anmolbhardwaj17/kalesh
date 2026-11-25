@@ -33,7 +33,7 @@ export const PACK_DIR = path.join(ROOT, 'public/assets/vehicles/packs');
 export const REPORT_DIR = path.join(ROOT, 'harness/reports/cars/import');
 /** body_pack.gd CAR_TRIS: the whole body pack at level 0. */
 export const CAR_TRIS = 28300;
-const PRE_MAX = 260000;
+const PRE_MAX = 400000;
 const GLASS_COL = [0.0103, 0.0137, 0.0185];
 const HEAD = new Set([CLASS.head, CLASS.amber]);
 
@@ -50,6 +50,7 @@ export async function prepare(id, io) {
   if (doc.getRoot().listExtensionsUsed().some((e) => e.extensionName === 'KHR_materials_pbrSpecularGlossiness')) await doc.transform(metalRough());
   const cfg = { id, kind: 'suv', length: map.source.length_m, rot: map.source.rot || [0, 0, 0], drop: map.drop.length ? map.drop.join('|') : undefined, classes: map.classes, erase: map.erase, atlas: false, noPlateGuess: !!map.noPlateGuess };
   const flat = await flattenForProbe(doc, cfg);
+  fillMarks(flat.parts, map.fill || []);
   await colourAndAtlas(flat.parts, cfg);
   const wheels = wheelsOf(flat.parts, new RegExp(map.wheels.nodes, 'i'));
   const roles = Object.entries(map.roles || {}).map(([re, r]) => [new RegExp(re, 'i'), r]);
@@ -64,6 +65,62 @@ export async function prepare(id, io) {
   };
   const { buckets, stats } = assign(flat.parts, map, codeOf, roleOf);
   return { map, flat, wheels, buckets, stats, credit };
+}
+
+/**
+ * A mark pressed into a panel (a maker's mark stamped into the tailgate) smoothed away: map `fill` [{at, size, parts,
+ * ring_m}]. Each vertex of the matching parts inside the box takes the depth (z) the panel has at its height just
+ * left and right of the box (the nearest vertices in a ring ring_m wide, within 6 mm of its height), blended across
+ * by x, and the normal of the nearer side: a crease that runs across the car under the mark stays a crease. For marks
+ * on a face that looks along z (the ends of the car).
+ */
+export function fillMarks(parts, fills) {
+  for (const f of fills) {
+    const re = new RegExp(f.parts, 'i');
+    const lo = f.at.map((c, a) => c - f.size[a] / 2);
+    const hi = f.at.map((c, a) => c + f.size[a] / 2);
+    const ring = f.ring_m || 0.03;
+    const side = [[], []];
+    for (const p of parts) {
+      if (!re.test(p.label)) continue;
+      for (let i = 0; i < p.pos.length / 3; i++) {
+        const x = p.pos[i * 3];
+        const y = p.pos[i * 3 + 1];
+        const z = p.pos[i * 3 + 2];
+        if (y < lo[1] - 0.01 || y > hi[1] + 0.01 || z < lo[2] || z > hi[2]) continue;
+        const n = [p.nrm[i * 3], p.nrm[i * 3 + 1], p.nrm[i * 3 + 2]];
+        if (x < lo[0] && x >= lo[0] - ring) side[0].push([x, y, z, n]);
+        if (x > hi[0] && x <= hi[0] + ring) side[1].push([x, y, z, n]);
+      }
+    }
+    if (!side[0].length || !side[1].length) continue;
+    const near = (list, x0, y) => {
+      let best = null;
+      let bd = Infinity;
+      for (const q of list) {
+        if (Math.abs(q[1] - y) > 0.006) continue;
+        const d = Math.abs(q[0] - x0) + Math.abs(q[1] - y) * 4;
+        if (d < bd) { bd = d; best = q; }
+      }
+      return best;
+    };
+    for (const p of parts) {
+      if (!re.test(p.label)) continue;
+      for (let i = 0; i < p.pos.length / 3; i++) {
+        const x = p.pos[i * 3];
+        const y = p.pos[i * 3 + 1];
+        const z = p.pos[i * 3 + 2];
+        if (x < lo[0] || x > hi[0] || y < lo[1] || y > hi[1] || z < lo[2] || z > hi[2]) continue;
+        const l = near(side[0], lo[0], y);
+        const r = near(side[1], hi[0], y);
+        if (!l || !r) continue;
+        const t = Math.min(1, Math.max(0, (x - l[0]) / Math.max(1e-6, r[0] - l[0])));
+        p.pos[i * 3 + 2] = l[2] + (r[2] - l[2]) * t;
+        const n = t < 0.5 ? l[3] : r[3];
+        for (let k = 0; k < 3; k++) p.nrm[i * 3 + k] = n[k];
+      }
+    }
+  }
 }
 
 /** The parts preview: each part its own colour, side, top, front and rear, with the 0.1 m grid. */
@@ -208,7 +265,7 @@ export async function buildBody(id, opts = {}) {
   const groupOfPart = order.map(topOf);
   const group = new Int32Array(m.idx.length / 3);
   for (let t = 0; t < group.length; t++) group[t] = groupOfPart[partOfTri(m, m.idx, t)];
-  const hid = RAW ? { idx: m.idx } : stripHidden(m, group);
+  const hid = RAW ? { idx: m.idx } : stripHidden(m, group, true);
   m = compact(m, hid.idx);
   report.visible = m.idx.length / 3;
   const lv0 = byPart(m, m.idx, order.length);
@@ -230,8 +287,9 @@ export async function buildBody(id, opts = {}) {
   // levels: shares of each level's budget by part kind, simplified from the level before
   const B = map.budget;
   const weight = Object.fromEntries(order.map((p) => [p, budgetOf(p, map)]));
-  // a part's level 0 cap: its kind's budget, scaled by the pack's (a player car of 80,000 triangles, 2026-11-26)
-  const partBudget = (pid) => Math.round(budgetOf(pid, map) * (B.scale || 1));
+  // a part's level 0 cap: its kind's budget, scaled by the pack's (a player car of 80,000 triangles, 2026-11-26); the
+  // interior is never scaled (cut hard: the panels, lamps, grille and wheels get the extra triangles)
+  const partBudget = (pid) => Math.round(budgetOf(pid, map) * (pid.startsWith('interior') ? 1 : B.scale || 1));
   const levels = order.map(() => []);
   let prev = lv0;
   const isGlass = (pid) => pid.startsWith('glass_') || pid.startsWith('lens_');
@@ -243,9 +301,9 @@ export async function buildBody(id, opts = {}) {
     const mk = mounts[pid];
     const tail = pid.startsWith('lens_tail') || pid === 'lens_stop';
     return finishLevel(m, idx, {
-      id: pi + 1, dent: noDent ? 0 : Math.min(1, dmg.dent_m / 0.12), noFlange: RAW, noEdge: RAW, snap: RAW ? 1e4 : 1e3,
+      id: pi + 1, dent: noDent ? 0 : Math.min(1, dmg.dent_m / 0.12), noFlange: RAW, noEdge: RAW, snap: RAW ? 1e4 : 1e3, renormal: !RAW,
       hinge: mk.kind === 'hinge' ? { pivot: mk.pivot, axis: mk.axis } : null,
-      roleOf: (v) => m.v[v * STRIDE + 9], flange_m: map.flange_m,
+      roleOf: (v) => m.v[v * STRIDE + 9] % 64, cutOf: map.flange === 'cut' ? (v) => m.v[v * STRIDE + 9] >= 64 : null, flange_m: map.flange_m,
       classOf: (c) => (c === CLASS.glass ? (pid.startsWith('lens_') ? (tail ? CLASS.tail : CLASS.head) : 2) : c === CLASS.tyre ? CLASS.dark : c),
       colourOf: (c, col) => (c === CLASS.glass && !pid.startsWith('lens_') ? GLASS_COL : col),
     });
@@ -355,7 +413,7 @@ export async function buildBody(id, opts = {}) {
     credit: `Vehicle model "${credit.title || map.source.file}" by ${author || 'unknown'}${credit.source ? ` (${credit.source})` : ''}, changed: split into parts, simplified, repainted, badges and names removed`,
   };
   const data = {
-    id: map.body || id, map: id, source, needs: needs.needs, order, parts, mounts: packMounts, belt_y: map.belt_y || 1.0, car_tris: B.car || CAR_TRIS, raw: RAW,
+    id: map.body || id, map: id, source, needs: needs.needs, order, parts, mounts: packMounts, belt_y: map.belt_y || 1.0, car_tris: B.car || CAR_TRIS, raw: RAW, flange: map.flange || 'all', ...(map.glass_tint ? { glass_tint: map.glass_tint } : {}),
     paint_ref: paintN ? +(paintSum / paintN).toFixed(4) : 0.4,
     stats: { rawTriangles: flat.rawTris, visible: report.visible, levels: report.levels.map((l) => l.tris), far: report.far },
   };

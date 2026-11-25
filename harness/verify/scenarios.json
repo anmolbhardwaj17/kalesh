@@ -664,6 +664,19 @@
       "_note": "P2-344 perf. platform_row_cost with the imported Bichhoo (pack suv_bichhoo, its own wheels merged into the traffic levels): budget 0.4 ms in bay_row, the perf window method, the machine load printed."
     },
     {
+      "name": "platform_car_cost",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_car_cost.js",
+          "timeout": 300000,
+          "params": {"cars": ["suv_bichhoo_40k", "suv_bichhoo", "suv_n_raw"]}
+        }
+      ],
+      "_note": "2026-11-26. The frame cost of the player's car by its triangles in the car bay (bay_front34, D.perf 3 s each): the Bichhoo at the old 40,000 budget (suv_bichhoo_40k), at the new 80,000 (suv_bichhoo) and the full file (suv_n_raw). A same-session comparison; the caller prints the machine load."
+    },
+    {
       "name": "platform_exhaust_cost",
       "query": "light=afternoon",
       "steps": [

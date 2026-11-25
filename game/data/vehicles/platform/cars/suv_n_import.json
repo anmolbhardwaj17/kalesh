@@ -1,0 +1,11 @@
+{
+  "_doc": "Build sheet suv_n_import (P2-335): the imported body intake's fixture, the owner's Scorpio N file split into parts (tools/vehicles/bodies/suv_n_import.parts.json, the pack public/assets/vehicles/packs/suv_n_import.glb) on the ladder_suv chassis, judged in the car bay (vehicle('use', {id: 'suv_n_import'})). Its own wheels are drawn on the platform's wheel nodes.",
+  "id": "suv_n_import",
+  "name": "Scorpio N import (intake fixture)",
+  "chassis": "ladder_suv",
+  "body": "suv_n_import",
+  "extra_mass_kg": 0,
+  "paint": "#6f7478",
+  "camera_view": "wide",
+  "rim": "alloy_6"
+}

@@ -1,0 +1,35 @@
+{
+  "_doc": "Body test_saloon_fused (P2-335): an imported model through the body intake (node tools/vehicles/build.mjs --body test_saloon_fused; parts map tools/vehicles/bodies/test_saloon_fused.parts.json). The needs are measured from the file by the tool, which rewrites them.",
+  "id": "test_saloon_fused",
+  "name": "test_saloon_fused",
+  "draw": "import",
+  "pack": "test_saloon_fused",
+  "pack_source": {
+    "kind": "import",
+    "map": "test_saloon_fused",
+    "file": "public/assets/vehicles/packs/test_saloon_fused.glb",
+    "licence": "own work (Kalesh, code-built test body)",
+    "credit": "Vehicle model \"test_saloon fused fixture\" by Kalesh (made in code), changed: split into parts, simplified, repainted, badges and names removed"
+  },
+  "needs": {
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body test_saloon_fused (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table.",
+    "wheelbase_m": 2.68,
+    "track_front_m": 1.45,
+    "track_rear_m": 1.45,
+    "sill_clearance_m": 0.21,
+    "mass_kg": 950,
+    "mass_centre": {
+      "height_m": 0.95,
+      "behind_front_axle_m": 1.34
+    },
+    "box_m": [1.831, 1.151, 4.53],
+    "drag_area_m2": 0.837,
+    "arch_radius_m": 0.364,
+    "arch_centre_up_m": 0.001,
+    "tyre_radius_m": 0.33,
+    "tyre_width_m": 0.235,
+    "front_overhang_m": 0.925,
+    "rear_overhang_m": 0.925,
+    "exhaust_exit_m": [0.5, 0.2, 0.02]
+  }
+}
