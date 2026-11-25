@@ -3541,50 +3541,33 @@
     },
     {
       "id": "electric_pole",
-      "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
-      },
+      "task": "P2-353",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "29eba0b7",
       "sheet": "harness/reports/reality/electric_pole.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
         "harness/design/reference/reality/electric_box/add_01.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 8,
-        "material": 7.5,
+        "material": 7,
         "wear": 7.5,
-        "detail": 6.5,
+        "detail": 7.5,
         "mounting": 8,
-        "light": 7,
+        "light": 6.5,
         "game": 7.5
       },
-      "view": "walkup",
-      "why": {
-        "shape": "pole, box and posters read, but no cross arm or bundle at the head in the close head board, the photo shows a thick tangle",
-        "size": "real height against the figure",
-        "material": "grey concrete with posters, collar worn",
-        "wear": "grime, torn posters, rust at the box",
-        "detail": "close head board shows a box and one black loop only, nothing like the wire clusters and meters in the photo",
-        "mounting": "plinth collar sits on paving, shadow grounded",
-        "light": "night close board dark, lamp nearby only",
-        "game": "reads as an Indian pole but sparse at the top"
-      },
-      "average": 7.38,
+      "average": 7.44,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.19, under 7.5. Refs are Delhi (Street View 05, Old Delhi Bazaar). Next: cross arm with three insulators, a cable bundle coming off it, meter box with tape and cable ends, more posters",
+      "notes": "P2-353 first on the street: market kerb every 27 to 33 m facing the road, muff on the paving beside the bollard line, the cable runs meet its arms; two on the fort kerb hold the lines across the road (shots p53d_pole_foot, p53d_pole_head, p53d_fort_across)",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-19",
@@ -3633,6 +3616,23 @@
             "wear": 7.5,
             "detail": 7.5,
             "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 6.5,
+            "mounting": 8,
             "light": 7,
             "game": 7.5
           }
@@ -3708,18 +3708,12 @@
     },
     {
       "id": "kit_cables",
-      "task": "P2-156",
-      "date": "2026-11-20",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
-      "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
-        "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
-      },
+      "task": "P2-353",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "29eba0b7",
       "sheet": "harness/reports/reality/kit_cables.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
@@ -3729,30 +3723,19 @@
       "scores": {
         "shape": 7.5,
         "size": 7.5,
-        "material": 7.5,
+        "material": 7,
         "wear": 7,
-        "detail": 7.5,
-        "mounting": 7.5,
-        "light": 7,
+        "detail": 7,
+        "mounting": 8,
+        "light": 6.5,
         "game": 7.5
       },
-      "view": "road",
-      "why": {
-        "shape": "bundle of four strands with uneven sag, loop and pennant read at 15 m, but the Old Delhi photos show a dense tangle",
-        "size": "pole spacing and sag believable",
-        "material": "dark wire with some sheen, rust on the pole shaft",
-        "wear": "pole has rust and grime, the wires themselves are clean with no tape or dust",
-        "detail": "insulators, hanging loop, pennant and box at the pole read at close range",
-        "mounting": "bundle ends on the arms, sags correctly",
-        "light": "wires vanish at night, no lamp catches them",
-        "game": "reads as an Indian power line, not yet the Chandni Chowk tangle"
-      },
-      "average": 7.38,
+      "average": 7.25,
       "meets": false,
       "pass": false,
-      "notes": "owner 2026-11-20: 'the overhead wires can also be proceeded. They seem to be okay.' (critic 7.38 at 194709fb)",
-      "status": "ok",
-      "round": 4,
+      "notes": "P2-353 in the street: the 8 m bay sheared pole to pole on the market kerb (three runs, sag 1.4 to 1.7 times) and across the road; the coil hangs across the bay, the kite left the bay; ends on the pole clamps; night lines read as dark silhouettes only (shots p53d_*, p53n_*)",
+      "status": "redo",
+      "round": 5,
       "history": [
         {
           "date": "2026-11-19",
@@ -3804,9 +3787,25 @@
             "light": 7,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
         }
-      ],
-      "statusByHand": true
+      ]
     },
     {
       "id": "stall_tarp",

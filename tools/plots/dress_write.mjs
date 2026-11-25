@@ -36,8 +36,12 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     if (!s) { dropped++; continue; }
     const y = Number.isFinite(p.y) ? p.y : yAt(p.x, p.z);
     // a formal item (P2-310: a designed line, a blueprint place, the median) carries a 1 at its end: the walk shots'
-    // clone check leaves it out (tools/walk/io.mjs); the game reads the first six
-    s.rec.d.push(p.f ? [p.k, r2(p.x - s.ox), r3(y - s.oy), r2(p.z - s.oz), r3(p.yaw), r3(p.s), 1] : [p.k, r2(p.x - s.ox), r3(y - s.oy), r2(p.z - s.oz), r3(p.yaw), r3(p.s)]);
+    // clone check leaves it out (tools/walk/io.mjs); the game reads the first six, and a hung bay's span (P2-353: its
+    // chord over the bay and its vertical scale) as the eighth
+    const rec = [p.k, r2(p.x - s.ox), r3(y - s.oy), r2(p.z - s.oz), r3(p.yaw), r3(p.s)];
+    if (p.f || p.span) rec.push(1);
+    if (p.span) rec.push(p.span.map((v) => Math.round(v * 10000) / 10000));
+    s.rec.d.push(rec);
     kinds[p.k] = (kinds[p.k] ?? 0) + 1;
   }
   const lifeKinds = {};
@@ -59,7 +63,7 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     tiles[id] = [rec.d.length, rec.life.length];
   }
   fs.writeFileSync(path.join(tilesDir, 'dress.json'), JSON.stringify({
-    _doc: 'Street dressing by recipe and the seeded life points (P2-013, tools/plots/place_recipes.ts, dress_write.mjs). tiles: id -> [props, life points] of dress/<id>.json, whose d = library props [kind, x, y, z, yaw, scale, formal 1 or none] and life = [kind, x, y, z, yaw] (tile metres from the tile origin; yaw is Godot rotation.y of the kind\'s front, -Z). kinds: props per library kind; life: points per kind (person, vendor, dog, cow, pigeons, two_wheeler). game/world/systems/dressing.gd draws the props; the crowd system of P3 reads the life points.',
+    _doc: 'Street dressing by recipe and the seeded life points (P2-013, tools/plots/place_recipes.ts, dress_write.mjs). tiles: id -> [props, life points] of dress/<id>.json, whose d = library props [kind, x, y, z, yaw, scale, formal 1 or none, a hung bay\'s span [chord x, y, z over its bay, vertical scale] or none] and life = [kind, x, y, z, yaw] (tile metres from the tile origin; yaw is Godot rotation.y of the kind\'s front, -Z). kinds: props per library kind; life: points per kind (person, vendor, dog, cow, pigeons, two_wheeler). game/world/systems/dressing.gd draws the props; the crowd system of P3 reads the life points.',
     version: 1,
     bakeHash: index.bakeHash,
     kinds,
@@ -88,6 +92,10 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     // (P2-321) every prop of a kind with kerb_m (the bus shelters) too near a kerb or on the carriageway: want none
     overhangs: plan.dressOverhangs ?? [],
     // (P2-321) the medians' screened beds: the jaali ring round each, closed when laid equals want
+    // (P2-353) the electric poles and cable bays: counts, refusals by reason, each span's least clear height over a lane
+    wires: plan.dressWires ?? null,
+    // (P2-353) kinds laid under the critic bar for a builder's look only (DRESS_PREVIEW): never a counted result
+    preview: plan.dressPreview ?? [],
     screenRings: (plan.dressScreenRings ?? []).map((r) => ({ ...r, x: Math.round(r.x * 100) / 100, z: Math.round(r.z * 100) / 100 })),
     // (P2-160) props per kind in each golden street ring and place (the placement report reads it)
     byArea: (plan.dress ?? []).filter((p) => /^(pd01_|cc_main)/.test(p.area ?? '')).reduce((m, p) => { const a = (m[p.area] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
