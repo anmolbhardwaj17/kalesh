@@ -373,3 +373,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 22:29 replan RP-80 from note mmwwdc3f5: open
 - 2026-11-25 22:29 mentor message mmwwdc3f5 handled (triage direction): Agreed, switched: the Bichhoo body now comes from an imported model (P2-335 intake, P2-344), code body stopped. Target: source model 50k to 300k triangles; in game about 30k to 35k for the player car body plus wheels (40k cap), 8k for traffic, built down by the intake.
 - 2026-11-25 22:30 [P2-335] start (attempt 1): Imported body intake: a model file split into named parts, pivoted, mounted, classed, with levels
+- 2026-11-25 22:30 [P2-344] start (attempt 1): Fallback, only if the code body failed its gate: the Bichhoo body from an imported model [FORCED over open deps P2-341:todo, P2-335:doing: Owner 2026-11-25 chose the imported model over the code body; batched with P2-335 (the intake)]
