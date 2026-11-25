@@ -260,3 +260,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 15:36 [P2-389] tagged: lane main, look auto
 - 2026-11-25 15:36 [P2-390] tagged: lane main, look auto
 - 2026-11-25 15:36 [P2-391] tagged: lane main, look auto
+- 2026-11-25 15:36 order set: P2-365, P2-370, P2-371, P2-372, P2-373, P2-374, P2-375, P2-376, P2-377, P2-378, P2-379, P2-380, P2-381, P2-382, P2-383, P2-384, P2-385, P2-386, P2-387, P2-388, P2-389
