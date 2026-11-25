@@ -39,8 +39,7 @@ const FADE := 0.1
 const WEAR := {"red_fort": 0.35, "red_fort_interior": 0.3, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*).
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy"]
-## (P2-164) The far levels of a part a recipe washes with ground floods (build `flood`): the haze material's floodlit
-## wash per unit of the wash strength.
+## (P2-164) The haze material's floodlit wash on a floodlit part's far levels, per unit of the wash strength.
 const FLOOD_FAR := 2.6
 ## The surfaces of a floodlit part the wash lands on (P2-364: the barracks' lime and the palaces' marble too).
 const FLOOD_KEYS := ["matte", "plaster", "marble", "rubble"]
@@ -246,15 +245,17 @@ func _attach(id: String) -> void:
 			var mesh := ArrayMesh.new()
 			var keys: Array = parts[part].keys()
 			keys.sort()
+			# (P2-364 round 2) the fort's inside keeps the look's materials and fog to level 2 (the haze left it crisp, fi_wide)
+			var lib_far := (lm.kit as Dictionary).has("groups") and lod < 3
 			for k: String in keys:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
-				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" else (haze if lod < 3 else haze_far))
-			if lod == 0 and flood.has(part):
+				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" or lib_far else (haze if lod < 3 else haze_far))
+			if (lod == 0 or lib_far) and flood.has(part):
 				# the stone only (the "matte" surfaces, and the lime and marble of the fort's buildings, P2-364, a strength
 				# per surface when the recipe gives one, {key: strength, far}): the lodges, fittings and glass keep theirs
 				var fl: Variant = flood[part]
 				for key: String in FLOOD_KEYS:
-					var st := float((fl as Dictionary).get(key, 0.0)) if fl is Dictionary else float(fl)
+					var st := float((fl as Dictionary).get(key if lod == 0 else "far", 0.0)) if fl is Dictionary else float(fl)
 					if st > 0.0:
 						_flood_part(mesh, keys.find(key), st)
 			var mi := MeshInstance3D.new()
@@ -276,7 +277,7 @@ func _attach(id: String) -> void:
 			# the far levels of a floodlit part stay lit at night (landmark_haze.gdshader floodlit, P2-106)
 			if lod > 0 and part in LIT:
 				mi.set_instance_shader_parameter("floodlit", 1.0)
-			elif lod > 0 and flood.has(part):
+			elif lod > 0 and flood.has(part) and not lib_far:
 				# a washed wall's far levels: the haze's wash (0.3 of the stone a unit) scaled to about level 0's mean
 				var fl2: Variant = flood[part]
 				mi.set_instance_shader_parameter("floodlit", (float((fl2 as Dictionary).get("far", 0.0)) if fl2 is Dictionary else float(fl2)) * FLOOD_FAR)
@@ -292,9 +293,8 @@ func _attach(id: String) -> void:
 
 
 ## (P2-164) A floodlit part's stone at level 0 gets its own copy of the stand-in material, tagged with the ground floods'
-## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), so the look
-## draws it as the library stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the
-## part's stone.
+## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), the library
+## stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the part's stone.
 func _flood_part(mesh: ArrayMesh, i: int, strength: float) -> void:
 	if i < 0 or i >= mesh.get_surface_count():
 		return

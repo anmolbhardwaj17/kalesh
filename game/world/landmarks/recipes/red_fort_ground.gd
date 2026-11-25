@@ -26,9 +26,10 @@ const DAMP_M := 1.8
 ## The lodges: walls over the plinth (m), a single storey and its parapet; the fort's stone, dustier and lighter than
 ## round 1's dark brown (the verifier: "plain dark boxes"), as greyed as the fort's own (P2-316, red_fort_gate.gd RED).
 const LODGE_H := 3.6
-const LODGE := Color("#5b4547")
-const LODGE_DARK := Color("#473637")
-const LODGE_LIGHT := Color("#665052")
+## (P2-364: warmed and lifted with the fort's stone, red_fort_gate.gd LIFT)
+const LODGE := Color("#6a4e4b")
+const LODGE_DARK := Color("#543e3c")
+const LODGE_LIGHT := Color("#765a56")
 const DOOR_PAINT := Color("#4d5a4c")
 ## The forecourt's floodlights: 6 m out from the lit face, 0.3 of the part's depth either side of its middle (gate_lamps).
 const FLOOD_OUT := 6.0
@@ -176,7 +177,7 @@ static func gate_lamps(lo: Vector3, hi: Vector3, ground: float, g: Dictionary, b
 	var size := hi - lo
 	for side: float in [-1.0, 0.0, 1.0]:
 		var p := Vector3(lo.x - FLOOD_OUT, ground, c.z + side * size.z * FLOOD_SPREAD)
-		out.append({"p": p + Vector3(0, 0.55, 0), "at": Vector3(lo.x + 3.0, ground + 5.0, p.z), "range": FOOT_RANGE, "angle": 58.0, "energy": 8.5, "court": false, "foot": p})
+		out.append({"p": p + Vector3(0, 0.55, 0), "at": Vector3(lo.x + 3.0, ground + 5.0, p.z), "range": FOOT_RANGE, "angle": 58.0, "energy": 8.5 / Gate.LIFT, "court": false, "foot": p})
 	if barbican.size() < 3:
 		return out
 	var f: Vector2 = g.front
@@ -190,7 +191,7 @@ static func gate_lamps(lo: Vector3, hi: Vector3, ground: float, g: Dictionary, b
 			if not Geometry2D.is_point_in_polygon(q, barbican):
 				var p := Vector3(q.x, ground, q.y)
 				var t := Vector3(f.x, ground + face * 0.62, f.y) + Vector3(along.x, 0, along.y) * side * float(g.w) * 0.2
-				out.append({"p": p + Vector3(0, 0.55, 0), "at": t, "range": COURT_RANGE, "angle": 38.0, "energy": 9.0, "court": true, "foot": p})
+				out.append({"p": p + Vector3(0, 0.55, 0), "at": t, "range": COURT_RANGE, "angle": 38.0, "energy": 9.0 / Gate.LIFT, "court": true, "foot": p})
 				break
 			d += 1.0
 	return out

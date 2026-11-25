@@ -38,7 +38,8 @@ const CORNER_DEG := 25.0
 ## (P2-164) The city wall is floodlit at night as the real one is (night photo pd01_night_p1: the whole face washed warm
 ## from its foot, soft in the haze): its parts carry the wash (`flood` of the build, lib_surface `flood`, this
 ## strength), and a ground flood stands every FLOOD_EVERY_M metres along the outer foot (red_fort_ground.gd wall_flood).
-const FLOOD := 2.6
+## (P2-364: 2.6 on the darker stone; divided by the stone's lift so the night reads as before)
+const FLOOD := 2.6 / Gate.LIFT
 const FLOOD_EVERY_M := 30.0
 
 

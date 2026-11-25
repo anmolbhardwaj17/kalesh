@@ -43,6 +43,10 @@ const VIEWS = [
   // the Lahori Gate's flag from the Chowk's mouth on the crossing (its face to the street)
   ['fi_flag_chowk', 1352.6, -4304.6, 1.7, 1523.0, -4299.0, 41.5],
   ['fi_flag_100m', 1420.0, -4300.0, 1.7, 1523.0, -4299.0, 42.0],
+  // (owner 2026-11-25: "too dark in daytime ... almost dark purple") the Lahori Gate from the plaza at eye height and
+  // from 34 m up in front of it, as his two screenshots
+  ['fi_gate_plaza', 1430.0, -4318.0, 1.7, 1523.0, -4299.0, 16.0],
+  ['fi_gate_34m', 1468.0, -4326.0, 34.0, 1523.0, -4299.0, 20.0],
   // the owner's own view (his screenshot): 36 m over the west wall just north of the Lahori Gate, looking east inside
   V('fi_owner_gate', [-246, -95], 36.0, [-146, -80], 16.6),
 ];
@@ -81,9 +85,11 @@ for (const [name, x, z, h, tx, tz, th] of VIEWS) {
   if (only && !only.includes(name)) continue;
   await stage(name, x, z, h, tx, tz, th);
 }
-await D.setCamera(null);
 const kit = await D.city('kit');
+await D.setCamera(null);
 const inner = kit.landmarks.find((l) => l.id === 'red_fort_interior');
 out.interior = inner ? { triangles: inner.triangles, maxPartTriangles: inner.maxPartTriangles, parts: inner.parts, buildMs: inner.buildMs } : null;
+// (round 2) the level each of the fort's landmarks draws at the last view (the inside is three landmarks)
+out.levels = kit.landmarks.filter((l) => l.id.startsWith('red_fort')).map((l) => [l.id, l.level]);
 if (!inner) return S.failed('no red_fort_interior landmark in city(kit)', out);
 return S.ok(out);

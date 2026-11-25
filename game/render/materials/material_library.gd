@@ -191,7 +191,7 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## a shade of the stone, and the dust film as a shade of the stone too (`weather` w); the library's own film (`age` w)
 ## is off for it, as its fixed buff turned the dark stone olive.
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15},
-	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.0], "tone2": Color("#d5d6d8"),
+	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.0], "tone2": Color("#dad5d0"),
 		"weather": [1.8, 0.9, 0.9, 0.85]}}
 ## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
 ## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
