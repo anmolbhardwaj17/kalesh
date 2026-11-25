@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T10:10:59.322Z",
+  "updated": "2026-11-25T10:11:02.862Z",
   "phases": [
     {
       "id": "P0",
@@ -6682,7 +6682,8 @@
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
