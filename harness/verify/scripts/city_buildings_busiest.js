@@ -27,6 +27,9 @@ const LIBRARY = params.library || false;
 // or the sun's shadow setup (P2-265): {on: {quality, atlas}, off: {quality, atlas}} through stream('shadow'); the cost is on
 // minus off (the frame with `on` against the frame with `off`)
 const SHADOW = params.shadow || null;
+// or the heat shimmer pass (P2-356): {on, off} options of city('heat') (game/debug/heat_probe.gd): {shimmer: true} against
+// {shimmer: false} is the pass, {variant: 'now'} against {variant: 'before'} the cost of a change to its shader
+const HEAT = params.heat || null;
 const poses = params.poses || [
   { id: 'busiest_40m', tp: [1093.5, 222.2, -4316.2], pos: [1120, 262, -4280], target: [1090, 222, -4320] },
   { id: 'chandni_street', tp: [982.0, 223.3, -4321.0], pos: [992.2, 224.9, -4323.3], target: [939.9, 226.7, -4322.1] },
@@ -112,6 +115,7 @@ for (const p of poses) {
       loads.push(PW.load());
       for (const shown of r % 2 ? [false, true] : [true, false]) {
         if (SHADOW) await D.stream('shadow', shown ? SHADOW.on : SHADOW.off);
+        else if (HEAT) await D.city('heat', shown ? HEAT.on : HEAT.off);
         else if (LIBRARY) await D.city('materials', { detail: shown ? 1 : 0, only: 'detail' });
         else if (param) await D.stream('layers', { param: { [param.name]: shown ? param.on : param.off }, of: layers });
         else await D.stream('layers', shown ? { show: layers } : { hide: layers });
@@ -125,6 +129,7 @@ for (const p of poses) {
   } finally {
     await D.bench('ballast', { n: 0 });
     if (SHADOW) await D.stream('shadow', SHADOW.on);
+    else if (HEAT) await D.city('heat', HEAT.on);
     else if (LIBRARY) await D.city('materials', { detail: 1, only: 'detail' });
     else if (param) await D.stream('layers', { param: { [param.name]: param.on }, of: layers });
     else await D.stream('layers', { show: layers });

@@ -415,21 +415,33 @@ func decorate_environment(we: WorldEnvironment) -> void:
 	# a scene can opt out (the flat scaffold test ground: on its long plain edges the wobble read as broken geometry)
 	if we.get_meta("no_heat_shimmer", false):
 		return
+	var mi := make_shimmer(light.heat)
+	_shimmers.append([mi, mi.mesh.surface_get_material(0)])
+	we.get_parent().add_child.call_deferred(mi)
+
+
+## The heat shimmer node (a 2 x 2 quad the shader puts at the near plane) at a heat; shown from heat 0.3. Also made by
+## the debug hook city('heat', {add}) in a scene that opted out (game/debug/heat_probe.gd).
+static func make_shimmer(heat: float) -> MeshInstance3D:
 	var q := QuadMesh.new()
 	q.size = Vector2(2, 2)
 	var m := ShaderMaterial.new()
 	m.shader = SHIMMER_SHADER
-	m.set_shader_parameter("strength", light.heat)
+	m.set_shader_parameter("strength", heat)
+	# first in the transparent pass (P2-356): it repaints the screen from the opaque copy, so whatever blends before it
+	# vanishes (car glass did, in the views where the depth sort put it last); the exhaust shimmer shares the lowest
+	# priority and the far offset keeps this pass ahead of it
+	m.render_priority = Material.RENDER_PRIORITY_MIN
 	q.material = m
 	var mi := MeshInstance3D.new()
 	mi.name = "HeatShimmer"
 	mi.mesh = q
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.custom_aabb = AABB(Vector3(-1e5, -1e5, -1e5), Vector3(2e5, 2e5, 2e5))
+	mi.sorting_offset = -1.0e6
 	mi.set_meta("dressing", true)
-	mi.visible = light.heat >= 0.3
-	_shimmers.append([mi, m])
-	we.get_parent().add_child.call_deferred(mi)
+	mi.visible = heat >= 0.3
+	return mi
 
 
 ## The street lamps of the streamed city (P2-052, game/render/street_lamps.gd): one node per scene, which places itself
