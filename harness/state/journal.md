@@ -264,3 +264,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 15:36 order set: P2-366, P2-367, P2-368, P2-369
 - 2026-11-25 15:37 added 27 tasks: P2-392, P2-393, P2-394, P2-395, P2-396, P2-397, P2-398, P2-399, P2-400, P2-401, P2-402, P2-403, P2-404, P2-405, P2-406, P2-407, P2-408, P2-409, P2-410, P2-411, P2-412, P2-413, P2-414, P2-415, P2-416, P2-417, P2-418
 - 2026-11-25 15:37 [P2-392] skipped: Duplicate of P2-365 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:37 [P2-393] skipped: Duplicate of P2-366 (RP-73 plan added twice by mistake)
