@@ -865,6 +865,18 @@
         "by": "orchestrator",
         "note": "Chrome agent generating tex_room_*_net in ChatGPT"
       }
+    },
+    {
+      "id": "RP-72",
+      "msg": "mmwvenlb8",
+      "text": "I see this luteal planting and all that stuff. Do we need that? because then I can create for those as well. Plus, I want you to put this all the room related prompts on top. Of this to make thing. Also, I guess you need the night view for these as well, so give me prompt for that as well if need...",
+      "at": "2026-11-25T00:48:58.166Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T00:48:58.166Z",
+        "by": "orchestrator",
+        "note": "Art-director: room cards to top, 2026 look, 12 night cards"
+      }
     }
   ]
 }

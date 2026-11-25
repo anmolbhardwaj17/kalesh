@@ -156,3 +156,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 06:13 mentor message mmwvefzzi handled (triage direction): Yes. A Chrome agent is making the 12 room nets in your ChatGPT now, saving to Downloads and to assets_inbox; then the art reviewer checks them.
 - 2026-11-25 06:16 mentor message mmwvel3pb handled (triage answer): Fine. The 12 room net cards stay on the dashboard; P2-350 builds with stand-in walls meanwhile.
 - 2026-11-25 06:17 mentor message mmwvelp14 handled (triage answer): Fixed: the cards were on main but the dashboard reads the checkout, which was on the shop task's branch. All 12 show now; refresh the page.
+- 2026-11-25 06:18 replan RP-72 from note mmwvenlb8: applied: Art-director: room cards to top, 2026 look, 12 night cards
+- 2026-11-25 06:18 mentor message mmwvenlb8 handled (triage direction): Golden planting helps the street trees; Lutyens planting can wait. Room cards are being moved to the top, rewritten for a 2026 Delhi look, with a night prompt for each to paste in the same chat.
