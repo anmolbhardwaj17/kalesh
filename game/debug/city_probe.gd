@@ -16,6 +16,8 @@
 ##   screen {points: [[x, y, z]]}  where the current camera draws each world point: {size: [w, h], points: [{x, y,
 ##                            front}]} (pixels from the top left; front false when the point is behind the camera)
 ##   pixels {rects: [[x, y, w, h]]}  the mean sRGB colour and luma of each screen rectangle in the next drawn frame
+##   heat {add, shimmer, mask, flag, count}  the heat shimmer pass against vehicle glass (P2-356, game/debug/heat_probe.gd):
+##                            any scene; flat magenta glass and the shimmer's mask counted in the next drawn frame
 ##   mirror                   every node under the scene's World root: a negative scale or a mirrored basis (local or
 ##                            global), every MultiMesh instance and every streamed collider body (server bodies, no
 ##                            node) with a mirrored basis: {nodes, instances, bodies, bad}
@@ -79,6 +81,9 @@ func hook(a: Array) -> Dictionary:
 		return _screen(o)
 	if cmd == "pixels":
 		return await _pixels(o)
+	if cmd == "heat":
+		# the heat shimmer and vehicle glass checks (P2-356, heat_probe.gd), in any scene
+		return await _child("HeatProbe", "res://debug/heat_probe.gd").run(o)
 	# P2-155: the material audit of the view also runs in a scene with no streamed city (the props test street)
 	if city == null and cmd == "materials":
 		return await _materials(o)

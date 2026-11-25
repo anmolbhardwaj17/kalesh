@@ -96,6 +96,19 @@
       ]
     },
     {
+      "path": "game/render/shaders/shimmer.gdshader",
+      "scenarios": [
+        "shimmer_glass_bay",
+        "shimmer_glass"
+      ]
+    },
+    {
+      "path": "game/debug/heat_probe.gd",
+      "scenarios": [
+        "shimmer_glass_bay"
+      ]
+    },
+    {
       "path": "game/debug/fly_probe.gd",
       "scenarios": [
         "fly_mode"
