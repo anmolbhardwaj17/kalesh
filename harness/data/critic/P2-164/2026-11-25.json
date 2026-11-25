@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-164",
+  "commit": "04a37b51",
+  "sha": "04a37b51a9d88bcc643f919f5f424fd1edcae16c",
+  "date": "2026-11-25",
+  "hash": "5a73b1f6d4dda8cb",
+  "from": "harness/reports/critic/P2-164.md",
+  "imported": "2026-11-25T11:53:56.260Z",
+  "recorded": [
+    "lm_red_fort"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_red_fort",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "towers, bastions, merlons and arch niches read the same at night as by day (pd01_fort_raised_owner_night",
+        "size": "wall height and bastion size unchanged, the raised view shows real scale against the forecourt road (pd01_fort_raised_forecourt_night",
+        "material": "stone keeps its brick coursing under the wash, but the wash is a flat coral pink with little hue change along the wall (pd01_fort_raised_north_night",
+        "wear": "no wear read at night, the day salt line and soot are lost in the flat wash (pd01_fort_raised_owner_night",
+        "detail": "merlons, niches and the gate lodge window arches read at 40 to 200 m, far wall stretches are plain (pd01_fort_raised_north_night",
+        "mounting": "wall and bastions sit on the ground with no float, the base goes pitch black with no ground pool (pd01_fort_raised_owner_night",
+        "light": "the whole wall circuit is now washed from the gate to the far north end, soft in the haze at street level (pd01_south_drive_pools_night, pd01_market_fp_n_pools_night); but no visible fittings, no gradient up the wall, and the colour is pink more than the warm amber of the real floodlights",
+        "game": "reads as the fort from the street and from 36 m up, the dark blocks inside are P2-364 and not scored here"
+      },
+      "note": "Average 7.06, lowest line wear 6 (day lines carried from the P2-316 critic record, only light re-read for the night wash). Next: warm amber floodlight with a gradient up the wall, fittings at the base, ground pool along the foot"
+    }
+  ]
+}
