@@ -152,3 +152,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 06:00 [P2-328] start (attempt 1): Exhaust: tailpipe, haze and heat, and the engine note from a loop bank
 - 2026-11-25 06:02 replan RP-70 from note mmwve2k17: applied: Art cards: one unfolded room net per trade (tex_room_<trade>_net); P2-350 note
 - 2026-11-25 06:02 mentor message mmwve2k17 handled (triage direction): Got it: one image per shop, the whole room as an unfolded box (a cube net, plus-shaped). Art prompts switched to that; P2-350 cuts and folds it.
+- 2026-11-25 06:13 replan RP-71 from note mmwvefzzi: applied: Chrome agent generating tex_room_*_net in ChatGPT
+- 2026-11-25 06:13 mentor message mmwvefzzi handled (triage direction): Yes. A Chrome agent is making the 12 room nets in your ChatGPT now, saving to Downloads and to assets_inbox; then the art reviewer checks them.
