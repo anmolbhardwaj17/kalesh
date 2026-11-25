@@ -41,6 +41,8 @@ One line per gotcha. Detail and older lines: `harness/state/knowledge_archive/re
 - Live relight (P1-028): anything a style derives from `light` must be set again in `light_environment()` / `_relight_materials()`; a sky shader with fbm clouds must keep its cubemap pass cheap and set only moved uniforms; DayCycle preloads every key preset on its first call. Work set_night triggers runs on the next frame. (P2-052, P2-075)
 - Default look: with no `--style` GameArgs makes a stylised_b runner at boot (also under `godot -s`): a test that makes a runner must `stop()` it. Look proof sets of the default look need `--query "time=<h>"`. (P1-002)
 - Additive quads (coronas, pools, glows): use a real scene-depth test plus the surface normal from reconstructed position, fog_disabled with a manual far loss; a plane-only test shows through walls or lights risers. (P2-048, P2-075)
+- A zone's own lamps (game/data/street_lamps_fixed.json, P2-164): inside its box the rig skips lattice poles on car roads; tune and measure pools with `harness/verify/scripts/golden_pd01_pools.js` + `tools/look/pool_contrast.mjs` (stream('lamps', {tune, seen}) in one session; median shrubs have no collider, so `seen` also checks the drawn ground). (P2-164)
+- A landmark part's level 0 material is a tagged stand-in until the look swaps it (stylised_b material_for, Lib.surface(id, opts)): change its shader look through a library option in the tag (`flood`), never by setting uniforms on the stand-in. (P2-164)
 - Landmark haze: depth fog hides anything past about 1 km; P2-312 has two passes (street keeps its own capped fog, engine fog blends in from the air). (P2-007, P2-312)
 
 ## Props, dressing and asset library
