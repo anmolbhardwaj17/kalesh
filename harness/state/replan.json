@@ -961,6 +961,37 @@
         "by": "orchestrator",
         "note": "Added to P2-364 finishing run as a fix with a photo side by side"
       }
+    },
+    {
+      "id": "RP-80",
+      "msg": "mmwwdc3f5",
+      "text": "Owner chose an imported model for the Bichhoo body (P2-340 skipped): P2-341 details and P2-342 drive feel must hang on P2-344 (import) instead of the code shell; P2-333's lamp follow-up moves to the imported body; the planner rewires deps and acceptance.",
+      "at": "2026-11-25T16:59:55.340Z",
+      "status": "open"
+    },
+    {
+      "id": "RP-81",
+      "msg": "mmwwdpdxc",
+      "text": "then remove auto, ambassador, ambulance and honda city for now",
+      "at": "2026-11-25T17:10:35.684Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T17:10:35.684Z",
+        "by": "orchestrator",
+        "note": "Task added to remove the three models from vehicle_set.json; auto kept (owner's pick)"
+      }
+    },
+    {
+      "id": "RP-82",
+      "msg": "mmwwe2g5y",
+      "text": "I hope we'll use the proper wheels now from these models that I've shared.",
+      "at": "2026-11-25T17:19:55.004Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T17:19:55.004Z",
+        "by": "orchestrator",
+        "note": "Import intake keeps the model's own wheels as the visual wheels (sent to the running P2-335/344 builder)"
+      }
     }
   ]
 }
