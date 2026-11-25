@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T02:35:16.363Z",
+  "updated": "2026-11-25T02:45:25.853Z",
   "phases": [
     {
       "id": "P0",
@@ -16511,9 +16511,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Bisect (boot_title and hooks_contract, 2 runs at each of 809a87cf, 48ecb39f, 45da952b, a55a4162, 47601d08): no regression. The last green checkpoint commit 809a87cf now reads 10.8 to 12.1 s, the newest 47601d08 reads 6.4 to 9.5 s. Load time follows machine state (a car Godot run and another project at the same time), and the baseline sits at 9 to 10 s, close to the 10 s line: that is P2-163's load-time work."
+      ],
       "created": "2026-11-25T02:35:16.363Z",
       "model": "opus",
       "type": "bug"
