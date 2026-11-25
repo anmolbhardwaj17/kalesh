@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T20:28:48.722Z",
+  "updated": "2026-11-25T20:29:35.086Z",
   "phases": [
     {
       "id": "P0",
@@ -16427,11 +16427,12 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-24 (mmwuxdafy): starts only on the owner's word ('switch to an imported model'), never on the critic score alone.",
-        "start forced over open deps P2-341:todo, P2-335:doing: Owner 2026-11-25 chose the imported model over the code body; batched with P2-335 (the intake)"
+        "start forced over open deps P2-341:todo, P2-335:doing: Owner 2026-11-25 chose the imported model over the code body; batched with P2-335 (the intake)",
+        "attempt 1 failed: Round 1 (builder and orchestrator read the sheet and bay_close_side): reads as a Scorpio N from 5 m, but up close there are shards on the B-pillar and window frames, a crumpled patch where the tailgate mark was, black block shapes for the cabin behind the glass, and a creased rear quarter; critic, row cost and crash scenarios not run. Measured: the raw 1.3 M car costs the same as the 80k one in the bay (p95 7.40 vs 8.03 ms, CPU bound)."
       ],
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
