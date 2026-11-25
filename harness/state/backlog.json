@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T03:03:46.879Z",
+  "updated": "2026-11-25T03:04:11.750Z",
   "phases": [
     {
       "id": "P0",
@@ -15808,15 +15808,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-326 (critic veh_running_gear 6.13 at 17b3de9: wear 3, material 5): the running gear gets its metal, rubber and grime classes through the platform shader here; rescore veh_running_gear to 7.0 with no line under 6. Rim reads white until class 11; rig parts very dark against the sky in bay_under_ride."
       ],
       "created": "2026-11-24T16:37:10.795Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "started": "2026-11-25T03:04:11.750Z"
     },
     {
       "id": "P2-330",
