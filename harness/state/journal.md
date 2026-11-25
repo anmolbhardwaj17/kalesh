@@ -426,3 +426,64 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:46 mentor message mmwwkdq8l handled (triage answer): Right: exam (about 25 min), then the Red Fort colour fix lands, then the judge reviews the golden street (about an hour with its shots), then your sign-off request.
 - 2026-11-26 01:47 mentor message mmwwkex47 handled (triage answer): On it.
 - 2026-11-26 01:58 [P2-335] partial: C4 partly met: on the Scorpio file 84 of 1821 part border points open over 3 mm at level 1 (p50 0); everything else met (follow-up P2-344, lane cars)
+- 2026-11-26 01:59 [P2-344] failed attempt 1: Round 1 (builder and orchestrator read the sheet and bay_close_side): reads as a Scorpio N from 5 m, but up close there are shards on the B-pillar and window frames, a crumpled patch where the tailgate mark was, black block shapes for the cabin behind the glass, and a creased rear quarter; critic, row cost and crash scenarios not run. Measured: the raw 1.3 M car costs the same as the 80k one in the bay (p95 7.40 vs 8.03 ms, CPU bound).
+- 2026-11-26 01:59 [P2-344] start (attempt 2): Fallback, only if the code body failed its gate: the Bichhoo body from an imported model [approach: Round 2: since the bay showed the raw car costs no more than the 80k one, cut the player level gently (target 200k to 300k triangles, the body panels, window frames, pillars and trim layers locked) so no shading break appears at 1 m against the raw pack; keep traffic level 0 at 15k; rebuild the cabin from the file's interior, not blocks; fix the tailgate mark patch by erasing only the badge mesh; then run platform_row_cost_bichhoo, the crash scenarios and get an independent critic.] [FORCED over open deps P2-341:todo: P2-341 is the code body's details task, skipped path; owner chose the import]
+- 2026-11-26 02:10 added 1 tasks: P2-428
+- 2026-11-26 02:10 [P2-422] partial: Criterion 3 (Chhatta and Naubat items) not attempted; 11:00 hue 5.8 and 9.3 degrees off the morning photo (warm haze); critic Naubat 6.5, Diwan-i-Aam 6.94 (follow-up P2-428, lane main)
+- 2026-11-26 02:38 added 11 tasks: P2-429, P2-430, P2-431, P2-432, P2-433, P2-434, P2-435, P2-436, P2-437, P2-438, P2-439
+- 2026-11-26 02:40 [P2-165] partial: Judge verdict not final: 151 findings, mostly from walk views 180 m off the corridor with life off and without the market and Chowk views; re-judge on the golden scope after P2-429 to P2-436 (follow-up P2-429, lane main)
+- 2026-11-26 02:40 [P2-429] start (attempt 1): Judge packet for the golden corridor: life on, the ten fixed views, a corridor walk, every edge shot
+- 2026-11-26 03:02 mentor message mmwwn3fw9 handled (triage answer): The Red Fort's front is part of it (Lahori Gate, wall, flag, forecourt, floodlights, as seen from the crossing and Chandni Chowk). The fort's inside is separate landmark work (P2-428 still open), not part of this sign-off.
+- 2026-11-26 03:11 golden street sign-off recorded: install looks okay, so I think Golden Street is ready for sign up from my side. [asked to confirm: sign off now or after the fixes] Sign off now
+- 2026-11-26 03:11 added 5 tasks: P2-440, P2-441, P2-442, P2-443, P2-444
+- 2026-11-26 03:12 replan RP-89 from note mmwwnec6g: applied: Five walk notes added as P2-440 to P2-444; golden sign-off recorded
+- 2026-11-26 03:12 mentor message mmwwnec6g handled (triage direction): Signed off as you confirmed (recorded). Your five notes are now tasks P2-440 to P2-444 (moat, floodlight glare and ground spill, temple beacon, road patch, Chowk density); the judge's 151 findings sit in P2-429 to P2-439.
+- 2026-11-26 03:12 mentor message mmwwnexl9 handled (triage answer): Recorded: golden street signed off.
+- 2026-11-26 03:26 mentor message mmwwny1t9 handled (triage answer): Clearing will likely stop the two running agents (car round 2 and the judge-shots task), but their work is saved as commits and the handoff notes say exactly where to resume; the new session picks both up first.
+- 2026-11-26 03:31 [P2-429] done: judge.mjs --scope golden keeps the walk in the corridor (12 of 12 stops) and writes judgeScope; walk, board and edge jobs run with life on (market_fp_n 5 vehicles 29 people, south_drive 8 and 1, stand 14 and 21); 30 of 30 golden fixed views in the packet; b04 and b05 4 of 4 shots on a compound fallback pose; t01 starts on the nearest PD-01 road (80 frames); KG-S1 was baked, the brief's cause corrected. Checked: 4 test files 42 of 42 by the orchestrator, 16 fail on main; wrong flag exits 2; packet 2026-11-25_2 carries the scope.
+- 2026-11-26 03:32 [P2-445] added: Trim the look-judge instructions under the 6,144 byte cap and sit the judge exam again (type bug)
+- 2026-11-26 03:33 [P2-430] start (attempt 1): Corridor night fittings: twin-arm lamp masts, the forecourt masts, the fort wall floods
+- 2026-11-26 03:33 [P2-441] start (attempt 1): Night light you can see: glare and bloom on the fort floodlights, visible fittings for every lit face inside the fort, light spill on the ground below lit walls (owner walk 2026-11-26)
+- 2026-11-26 03:38 [P2-341] edited: title, desc, accept
+- 2026-11-26 03:38 [P2-341] deps now: P2-344
+- 2026-11-26 03:38 [P2-344] edited: title, desc+, accept
+- 2026-11-26 03:39 [P2-336] edited: desc
+- 2026-11-26 03:39 [P2-337] edited: desc
+- 2026-11-26 03:39 [P2-338] edited: desc
+- 2026-11-26 03:39 [P2-336] edited: accept
+- 2026-11-26 03:39 [P2-336] deps now: P2-334, P2-344
+- 2026-11-26 03:39 [P2-338] edited: accept
+- 2026-11-26 03:39 [P2-342] edited: desc, accept
+- 2026-11-26 03:39 [P2-342] deps now: P2-341, P2-327, P2-328, P2-337, P2-338, P2-344
+- 2026-11-26 03:39 [P2-343] edited: desc, accept
+- 2026-11-26 03:39 [P2-345] edited: desc+
+- 2026-11-26 03:39 [P2-345] deps now: P2-341, P2-330, P2-165, P2-344
+- 2026-11-26 03:40 added 9 tasks: P2-446, P2-447, P2-448, P2-449, P2-450, P2-451, P2-452, P2-453, P2-454
+- 2026-11-26 03:41 [P2-446] edited: accept
+- 2026-11-26 03:41 [P2-446] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-447] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-448] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-449] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-450] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-451] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-452] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-453] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-454] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-448] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-449] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-450] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-451] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-452] tagged: lane cars, look true
+- 2026-11-26 03:42 [P2-453] tagged: lane cars, look true
+- 2026-11-26 03:42 [P2-454] tagged: lane cars, look true
+- 2026-11-26 03:42 [P2-446] tagged: lane cars, look false
+- 2026-11-26 03:42 [P2-447] tagged: lane cars, look false
+- 2026-11-26 03:42 order set: P2-344, P2-446, P2-341, P2-336, P2-337, P2-338, P2-342, P2-343, P2-447, P2-448, P2-449, P2-450, P2-451, P2-452, P2-453, P2-345, P2-454, P2-346, P2-347
+- 2026-11-26 03:42 [P3-042] deps now: P2-165, P2-454
+- 2026-11-26 03:43 replan RP-80 done: Imported Bichhoo is the body: P2-344 acceptance rewritten to the 2026-11-26 budgets (player 200k to 300k, traffic level 0 15k) and P2-335's gap line; P2-341 re-aimed at the imported body's finish (lamps lit by night as P2-333's follow-up, paint, badge and plates), deps P2-344; damage P2-336 to P2-338, drive feel P2-342 and build sheet P2-343 run on the imported pack (deps on P2-344); six more imported cars added: P2-446 refs, P2-447 small car chassis, P2-448 to P2-453 one intake each, P2-454 into traffic after the golden gate. decisions.md 2026-11-26 'Car lane after the import'.
+- 2026-11-26 03:44 [P2-446] start (attempt 1): Six imported cars: photo boards, dimension sheets and licences (light slot, no game run)
+- 2026-11-26 03:54 mentor message mmwwoy3bg handled (triage answer): Two builders (street lane, car lane) plus the light slot job P2-446 (no game runs), as the modes allow. Offered to stop the light job.
+- 2026-11-26 03:55 replan RP-90 from note mmwwozclh: applied: CLAUDE.md Modes: LIGHT SLOT ends with P2-446; CAR LANE line says two builders max and one builder once the car work is built; decisions.md entry 2026-11-26
+- 2026-11-26 03:55 mentor message mmwwozclh handled (triage direction): Done. The three running now finish. After that at most two builders (street and car), no light slot. Once the car lane is built, one builder at a time.
+- 2026-11-26 04:02 [P2-446] done: Six body files with 16 sourced sheet fields each (unpublished ones null with where looked), 19 dated Commons photos via refs-add on six boards, all six raw files CC-BY 4.0 and usable (credit in each body file; Triber credits row with P2-452). Checked by the orchestrator: files parse, 0 numbers without source, boards and photos present, diff only these files. No game run.
+- 2026-11-26 04:13 [P2-455] added: Bichhoo finish after the import: the cabin behind the glass, shut lines, row cost and the Play button (type bug)

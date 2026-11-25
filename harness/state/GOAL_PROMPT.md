@@ -1,6 +1,37 @@
+# Goal prompt: after the golden street
+
+Paste the block below after `/goal` (saved 2026-11-26, after the golden sign-off).
+
+```
+Kalesh: finish the golden street fixes and the Bichhoo, then take the first district (PD-02, Chandni Chowk east half) to its zone gate, unattended. The golden street is signed (2026-11-26). Complete only when all of these are true and shown in the transcript:
+
+1. Resume the two saved tasks from their commits: P2-344, the Bichhoo from the imported Scorpio N, round 2 of 2 (.worktrees/cars, branch task/P2-335-344-bichhoo-import, commit 93ed699e). P2-429, the judge packet for the golden corridor (main checkout, branch task/P2-429-golden-judge-packet, commit e1d9767a). Read harness/state/GOAL_PROMPT.md "Where it stopped (2026-11-26 03:30 IST)" first.
+2. Bichhoo: P2-344 merged. Done, or partial with a follow-up. The player car is cut gently (200k to 300k triangles), clean at 1 m against suv_n_raw, with its own wheels. Traffic level 0 is 15k. The badges are stripped in the game pack. An independent critic score is recorded. The owner can drive it from the Play button.
+3. Golden street fixes merged:
+   - P2-429 to P2-436 (corridor night, dusk, life, market blocks, facade logic, shop fronts by the hour, trees);
+   - the owner's walk notes P2-440 to P2-444 (moat, floodlight glare and ground spill, temple beacon, road patch, Chowk density);
+   - P2-428 (Red Fort finish).
+   Then a golden-scope re-judge: the verdict is written, and every finding is fixed or listed with a fix task. A dashboard notice shows the owner the re-judged street with day, dusk and night shots. P2-437 to P2-439 (surroundings) may follow after.
+4. First district: P2-365, then PD-02 (P2-366, P2-370 to P2-375) built from its own study and targets (owner 2026-11-25: each district has its own look; only common props carry over). It runs to the PD-02 zone gate: the look-judge verdict in three lights, the measured cost, and a notice to the owner. The owner's sign-off comes every 3 districts, not per district.
+5. Car lane after the Bichhoo, per the plan: damage P2-336 to P2-338 (P2-337 with P2-338 as one run), then P2-342 drive feel, P2-343 build sheet. Import the other big cars (Dzire, Ertiga, Baleno, Eeco, Triber, Alto) through the intake with their own wheels, as planned in the backlog.
+
+How to work: Follow CLAUDE.md, its modes (one street builder plus one car builder; GOLDEN STREET FIRST, LIGHT PROCESS working rules; LIGHT SLOT), decisions.md and knowledge.md. First run node harness/bin/task.mjs status. Register every agent with agents.mjs set and clear it at hand-back. Opus for builders and planners, Sonnet for verifiers and small mechanical work. Fable only if Anmol raises the budget. Fix targets are a number in the task's own area, at most 2 rounds, then merge what works and list the rest with a fix task. Look tasks get one verifier; logic, data and tooling tasks are self-checked. verify --quick runs on main every 3 or 4 merges. Never change rules.json or brief_digest.json while a judge exam runs. The map is signed and locked: any road or block move goes to Anmol first as a notice with a recommended default. Quality bar: FIDELITY_BAR.md and OWNER_EYE.md, a frame that sits next to Watch Dogs 2 or GTA V, in stylised B. Builder self-scores never count; critic scores enter through node harness/bin/reality.mjs critic. Launch every builder, verifier and judge with the unchanged output of node harness/bin/task.mjs brief made just before launch. Read every shot yourself at about 1600 px before showing it; keepshot.mjs for shots that move the game forward; playcopy.mjs --verified after merges. Never wait for Anmol. One PR per task, merge commits only; never mention Claude or Anthropic in git. Record Anmol's messages first. Plain English, no em dashes. End every turn with node harness/bin/task.mjs status.
+```
+
 # Goal prompt: the golden street
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
+
+## Where it stopped (2026-11-26 03:30 IST)
+
+- GOLDEN STREET SIGNED by the owner 2026-11-26 ("install looks okay, so I think Golden Street is ready for sign up from my side" + "Sign off now"), recorded with stagesignoff golden. Notice N43 resolved. The /goal of the golden street is met.
+- Merged today: P2-364 Red Fort inside (partial), P2-333/334 car parts, P2-339 Bichhoo refs, P2-163/309 perf judge and baseline, P2-425 full-detail Scorpio N, P2-307 balance pass, P2-426 rules row and digest cap, P2-427 Play opens the Scorpio N, P2-422 one fort sandstone (partial), P2-335 import intake (partial), P2-165 gate (partial: judge exam passed 54/60 on _exam/2026-11-25_3; PD-01 verdict not final, 151 findings).
+- In flight at the handoff, saved as WIP commits (resume them: task.mjs next prints RESUME):
+  - P2-429 judge packet for the golden corridor (life on, the 30 fixed views, corridor walk, edges), main checkout, branch task/P2-429-golden-judge-packet, commit e1d9767a.
+  - P2-344 Bichhoo round 2 (player car cut gently to 200k to 300k, traffic 15k, fix pillar shards, tailgate patch, cabin), .worktrees/cars, branch task/P2-335-344-bichhoo-import, commit 93ed699e. Last round (2 of 2).
+- Next street work in order: P2-429, P2-430 to P2-433 (corridor night, dusk, life, market blocks), the owner's walk notes P2-440 to P2-444 (moat, floodlight glare and ground spill, temple beacon, road patch, Chowk density), P2-434 to P2-436, golden-scope re-judge; P2-437 to P2-439 surroundings after. P2-428 Red Fort finish. Districts (P2-365 on) now allowed per the owner's A to D calls (decisions.md "District speed-ups").
+- Modes: one street builder plus one car builder; dashboard runs from .worktrees/cars2 (detached at main) on port 4488; the Play button opens Meera in the full-detail Scorpio N (suv_n_raw, real badges, strip before release in DEFERRED.md).
+- Never edit rules.json or brief_digest.json while a judge exam runs (knowledge line).
 
 ## Where it stopped (2026-11-25 10:30 IST, fresh session for the log size, 34 MB)
 

@@ -11,10 +11,13 @@
 //   --step M          metres between stops (default 10)
 //   --start x,z       start the walk here (world metres) instead of a seeded spot
 //   --build <sha>     an old build (benchmark.mjs build <sha>): shot there, its own planting is checked
-//   --run <name>      the run folder harness/reports/walk/<name>/ (default <zone>_<build or current>_s<seed>)
+//   --run <name>      the run folder harness/reports/walk/<name>/ (default <zone>_<build or current>_s<seed>[_golden])
+//   --scope zone|golden   zone (default): anywhere in the zone; golden: only inside the zone's golden corridor
+//                     (blueprint golden.corridor, the corridor and the Chowk mouth; P2-429), for the golden sign-off
+//   --life            shoot with the street's life on (traffic and people: scenario walk_shots_life; the judge's runs)
 //   --plan            plan only: poses and the placement checks to walk.json, no game run
 //   --check           checks and sheets again on the shots of the run (no game run)
-// The game runs through verify (scenario walk_shots: off screen, under the heavy lock). Writes
+// The game runs through verify (scenario walk_shots, or walk_shots_life: off screen, under the heavy lock). Writes
 // harness/reports/walk/<run>/: shots/, walk.json (every shot: stop, pose, checks, flags), sheet_day.jpg, sheet_night.jpg.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,10 +27,11 @@ import { ROOT, parseArgs, checkCliArgs } from './lib.mjs';
 import { closeMatches } from './cliguard.mjs';
 import { HOURS } from '../../tools/benchmark/board.mjs';
 import { zoneRect, rasterize, walkStops, posesOf, jobOf, cloneCheck, inView, DISTANCES } from '../../tools/walk/walk.mjs';
+import { SCOPES, judgeScopeOf } from '../../tools/judge/packet.mjs';
 
-export const FLAGS = ['seed', 'stations', 'step', 'start', 'build', 'run', 'plan', 'check'];
+export const FLAGS = ['seed', 'stations', 'step', 'start', 'build', 'run', 'scope', 'life', 'plan', 'check'];
 export const LIGHTS = { day: HOURS.day, night: HOURS.night };
-export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split("\n").slice(6, 18).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split("\n").slice(6, 21).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 export const WALK_DIR = () => path.join(ROOT, 'harness', 'reports', 'walk');
 /** The scenario's job file (harness/verify/scenarios.json walk_shots reads it as window.__scriptData). */
 export const JOBS_FILE = () => path.join(WALK_DIR(), 'jobs.json');
@@ -39,7 +43,7 @@ const rel = (f) => path.relative(ROOT, f);
 /** The command line: {exit, text} to stop (0 for --help, 2 for a wrong flag, value, zone or stray word) or {exit: null,
  * o} with the options. zones: the zone list of zones.json. */
 export function checkArgs(argv, zones) {
-  const a = parseArgs(argv, { booleans: ['plan', 'check', 'help'] });
+  const a = parseArgs(argv, { booleans: ['plan', 'check', 'life', 'help'] });
   const zone = a._.shift();
   const c = checkCliArgs(a, [...FLAGS, 'help'], usage());
   if (c.exit !== null) return c;
@@ -54,7 +58,11 @@ export function checkArgs(argv, zones) {
     const v = Number(a[k]);
     return Number.isFinite(v) && v >= min ? v : NaN;
   };
-  const o = { zone: z, seed: num('seed', 1, 0), stations: num('stations', 12, 1), step: num('step', 10, 1), build: null, run: null, plan: !!a.plan, check: !!a.check, start: null };
+  const o = { zone: z, seed: num('seed', 1, 0), stations: num('stations', 12, 1), step: num('step', 10, 1), build: null, run: null, plan: !!a.plan, check: !!a.check, start: null, scope: 'zone', life: !!a.life };
+  if (a.scope !== undefined) {
+    if (!SCOPES.includes(String(a.scope))) return { exit: 2, text: `walkshots: --scope is ${SCOPES.join(' or ')}\n\n${usage()}` };
+    o.scope = String(a.scope);
+  }
   for (const k of ['seed', 'stations', 'step']) if (Number.isNaN(o[k]) || (k === 'stations' && !Number.isInteger(o[k]))) return { exit: 2, text: `walkshots: --${k} ${a[k]} is not a ${k === 'step' ? 'number of metres of at least 1' : 'whole number'}${k === 'stations' ? ' of at least 1' : ''}\n\n${usage()}` };
   if (a.start !== undefined) {
     const p = String(a.start).split(',').map(Number);
@@ -67,7 +75,7 @@ export function checkArgs(argv, zones) {
     o[k] = String(a[k]);
   }
   if (o.plan && o.check) return { exit: 2, text: `walkshots: --plan and --check do not go together\n\n${usage()}` };
-  o.run ||= `${z.id}_${o.build || 'current'}_s${o.seed}`;
+  o.run ||= `${z.id}_${o.build || 'current'}_s${o.seed}${o.scope === 'zone' ? '' : `_${o.scope}`}`;
   return { exit: null, o };
 }
 
@@ -83,19 +91,27 @@ export function shotList(stops, poses) {
   return out;
 }
 
-/** Plans a walk: the zone's world rectangle, the raster, the stops and poses, the placement records. */
+/** The parsed blueprint files of harness/data/blueprints (the golden studies live there). */
+export function readBlueprints(root = ROOT) {
+  const dir = path.join(root, 'harness', 'data', 'blueprints');
+  return (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.endsWith('.json') && !f.startsWith('_')).map((f) => readJ(path.join(dir, f), null)).filter(Boolean);
+}
+
+/** Plans a walk: the zone's world rectangle, the raster, the stops and poses (inside the scope's rectangles with
+ * --scope golden), the placement records. */
 export async function planWalk(o, gameDir) {
   const { loadWorld, loadPlacements, tileIndex } = await import('../../tools/walk/io.mjs');
   const idx = tileIndex(gameDir);
   if (!idx) throw new Error(`no baked tiles in ${rel(path.join(gameDir, 'world', 'tiles'))}`);
   const rect = zoneRect(o.zone, { size: idx.size ?? 250, offset: idx.offset ?? [0, 0] });
+  const scope = judgeScopeOf(o.scope || 'zone', { zone: o.zone, blueprints: o.scope === 'golden' ? readBlueprints() : [], offset: idx.offset ?? [0, 0] });
   const world = loadWorld(gameDir, rect, 100);
   const r = rasterize({ tiles: world.tiles, landmarks: world.landmarks, rect: { x0: rect.x0 - 100, z0: rect.z0 - 100, x1: rect.x1 + 100, z1: rect.z1 + 100 } });
-  const { stops, jumps } = walkStops(r, rect, { stations: o.stations, step: o.step, seed: o.seed, start: o.start });
+  const { stops, jumps } = walkStops(r, rect, { stations: o.stations, step: o.step, seed: o.seed, start: o.start, within: scope.rects });
   const items = loadPlacements(gameDir, rect, { origins: world.origins, size: world.size });
   const trees = items.filter((it) => it.cls === 'tree').map((it) => ({ x: it.x, y: it.y, z: it.z, h: it.h, r: it.spread * it.h }));
   const poses = Object.fromEntries(stops.map((s) => [s.i, posesOf(r, s, { seed: o.seed, trees })]));
-  return { rect, stops, jumps, poses, items, shots: shotList(stops, poses) };
+  return { rect, scope: { id: scope.id, rects: scope.rects }, stops, jumps, poses, items, shots: shotList(stops, poses) };
 }
 
 /** Runs every check on the shots of a plan. Returns the rows of walk.json. */
@@ -166,7 +182,11 @@ async function main() {
   const plan = await planWalk(o, gameDir);
   const label = `${o.zone.id} ${o.zone.name}, ${o.build ? `build ${o.build}` : 'current build'}, seed ${o.seed}`;
   console.log(`walk ${label}: ${plan.stops.length} stops ${o.step} m apart (${plan.jumps} fresh starts), ${plan.shots.length} shots planned, ${plan.items.length} placed plants and props near the zone (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
-  const meta = { run: o.run, zone: o.zone.id, name: o.zone.name, build: o.build, seed: o.seed, step: o.step, stations: o.stations, start: o.start, rect: plan.rect, created: new Date().toISOString(), stops: plan.stops, jumps: plan.jumps, poses: plan.poses };
+  const meta = { run: o.run, zone: o.zone.id, name: o.zone.name, build: o.build, seed: o.seed, step: o.step, stations: o.stations, start: o.start, rect: plan.rect, scope: plan.scope, life: !!o.life, created: new Date().toISOString(), stops: plan.stops, jumps: plan.jumps, poses: plan.poses };
+  if (plan.scope.rects) {
+    const { inRects } = await import('../../tools/judge/packet.mjs');
+    console.log(`scope ${plan.scope.id}: ${plan.stops.filter((st) => inRects(plan.scope.rects, st.x, st.z)).length} of ${plan.stops.length} stops inside ${plan.scope.rects.map((x) => `${x.id} (x ${x.x0} to ${x.x1}, z ${x.z0} to ${x.z1})`).join(' or ')}; stops ${plan.stops.map((st) => `${st.x},${st.z}`).join(' ')}`);
+  }
   let shootOk = true;
   let consoleErrors = null;
   if (!o.plan && !o.check) {
@@ -176,7 +196,7 @@ async function main() {
     const env = { ...process.env };
     if (o.build) env.HARNESS_GODOT_PROJECT = gameDir;
     const report = path.join(dir, 'shoot.json');
-    const r = spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'verify.mjs'), '--only', 'walk_shots', '--no-build', '--no-checks', '--jobs', '1', '--shots', path.join(dir, 'shots'), '--report', report], { cwd: ROOT, stdio: 'inherit', env });
+    const r = spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'verify.mjs'), '--only', o.life ? 'walk_shots_life' : 'walk_shots', '--no-build', '--no-checks', '--jobs', '1', '--shots', path.join(dir, 'shots'), '--report', report], { cwd: ROOT, stdio: 'inherit', env });
     const rep = readJ(report, null);
     shootOk = r.status === 0 && !!rep?.ok;
     consoleErrors = rep ? (rep.consoleErrors || []).length + Object.values(rep.scenarios || {}).reduce((n, s) => n + (s.errors || []).length, 0) : null;

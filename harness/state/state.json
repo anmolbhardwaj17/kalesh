@@ -1,8 +1,8 @@
 {
-  "currentTask": "P2-422",
-  "updated": "2026-11-25T19:50:05.050Z",
-  "lastTaskDone": "P2-427",
-  "tasksDoneSinceArtPass": 204,
+  "currentTask": null,
+  "updated": "2026-11-25T22:32:33.500Z",
+  "lastTaskDone": "P2-446",
+  "tasksDoneSinceArtPass": 206,
   "designSignoff": {
     "at": "2026-11-10T15:10:59.599Z",
     "quote": "yes, I sign off on this game design"
@@ -18,5 +18,9 @@
   "mapSignoff": {
     "at": "2026-11-18T22:52:46.167Z",
     "quote": "yes, sign off the grey stage: I sign the final map"
+  },
+  "goldenStreetSignoff": {
+    "at": "2026-11-25T21:41:34.170Z",
+    "quote": "install looks okay, so I think Golden Street is ready for sign up from my side. [asked to confirm: sign off now or after the fixes] Sign off now"
   }
 }

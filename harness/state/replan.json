@@ -967,7 +967,32 @@
       "msg": "mmwwdc3f5",
       "text": "Owner chose an imported model for the Bichhoo body (P2-340 skipped): P2-341 details and P2-342 drive feel must hang on P2-344 (import) instead of the code shell; P2-333's lamp follow-up moves to the imported body; the planner rewires deps and acceptance.",
       "at": "2026-11-25T16:59:55.340Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T22:13:19.111Z",
+        "by": "planner",
+        "note": "Imported Bichhoo is the body: P2-344 acceptance rewritten to the 2026-11-26 budgets (player 200k to 300k, traffic level 0 15k) and P2-335's gap line; P2-341 re-aimed at the imported body's finish (lamps lit by night as P2-333's follow-up, paint, badge and plates), deps P2-344; damage P2-336 to P2-338, drive feel P2-342 and build sheet P2-343 run on the imported pack (deps on P2-344); six more imported cars added: P2-446 refs, P2-447 small car chassis, P2-448 to P2-453 one intake each, P2-454 into traffic after the golden gate. decisions.md 2026-11-26 'Car lane after the import'.",
+        "tasks": [
+          "P2-341",
+          "P2-344",
+          "P2-336",
+          "P2-337",
+          "P2-338",
+          "P2-342",
+          "P2-343",
+          "P2-345",
+          "P3-042",
+          "P2-446",
+          "P2-447",
+          "P2-448",
+          "P2-449",
+          "P2-450",
+          "P2-451",
+          "P2-452",
+          "P2-453",
+          "P2-454"
+        ]
+      }
     },
     {
       "id": "RP-81",
@@ -1063,6 +1088,30 @@
         "at": "2026-11-25T19:51:00.151Z",
         "by": "orchestrator",
         "note": "P2-422 raised to priority 1 and started with the owner's note and side by side"
+      }
+    },
+    {
+      "id": "RP-89",
+      "msg": "mmwwnec6g",
+      "text": "[Images #31 moat in front of the fort; #32 fort inside at night; #33 temple at night; #34 Chandni Chowk west crossing, saved as harness/design/reference/owner/2026-11-26_golden_walk_31..34.png] Okay, these ditches in front of Redfort look so fake, so thin, so deep. That's not true. Also, there ar...",
+      "at": "2026-11-25T21:42:17.380Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T21:42:17.380Z",
+        "by": "orchestrator",
+        "note": "Five walk notes added as P2-440 to P2-444; golden sign-off recorded"
+      }
+    },
+    {
+      "id": "RP-90",
+      "msg": "mmwwozclh",
+      "text": "No, we can run for now, but after this, only two builders at a time. That too, until the card is built. After that, it will be one builder at a time only.",
+      "at": "2026-11-25T22:25:51.115Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T22:25:51.115Z",
+        "by": "orchestrator",
+        "note": "CLAUDE.md Modes: LIGHT SLOT ends with P2-446; CAR LANE line says two builders max and one builder once the car work is built; decisions.md entry 2026-11-26"
       }
     }
   ]

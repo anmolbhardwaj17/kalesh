@@ -10,7 +10,8 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const F := preload("res://world/landmarks/recipes/red_fort_facade.gd")
 
-const INSIDE := Color("#a8664f")
+## (P2-422: the fort's one stone, a shade lighter as the hall's inner face was; it was its own brighter orange)
+const INSIDE := F.RED_LIGHT
 const ROOF := Color("#a99786")
 
 

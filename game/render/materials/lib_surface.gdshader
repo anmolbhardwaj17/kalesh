@@ -88,6 +88,13 @@ uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 // the real ones are; their lamps are drawn by the recipe, red_fort_ground.gd `wall_flood`). x the strength (0 off), y
 // and z the foot and the top of the lit face in the mesh's own height (metres); emission only, gone by day (kit_night).
 uniform vec3 flood = vec3(0.0);
+// (P2-422) the day's bounce off the sunlit ground in front of a monument's face (the Red Fort's west faces in the
+// morning shade stood over a sunlit sandstone plaza and read value 0.41 against the dated photo's 0.52): the street's
+// fill (kit_room_day, stylised_b.gd) times this strength, on upright faces only (half the sky they see is the ground;
+// tops see none, and a soffit's bounce drew a flat olive band under the chhajjas with no shadow to hold it); 0 off,
+// gone at night.
+uniform float bounce = 0.0;
+global uniform vec3 kit_room_day;
 
 varying vec3 v_w;
 varying vec3 v_n;
@@ -744,6 +751,9 @@ void fragment() {
 		col = base * (0.94 + big * 0.12);
 	}
 	ALBEDO = lib_night(col);
+	if (bounce > 0.0 && kit_night < 0.99) {
+		EMISSION = col * kit_room_day * bounce * 0.5 * (1.0 - smoothstep(0.5, 0.85, abs(v_n.y))) * (1.0 - kit_night);
+	}
 	if (flood.x > 0.0 && kit_night > 0.01) {
 		// brightest a little over the foot, easing off toward the crest; upright faces take it, tops and soffits little;
 		// a slow swell along the wall where neighbouring floods overlap
@@ -752,7 +762,7 @@ void fragment() {
 		float face = 1.0 - smoothstep(0.5, 0.85, abs(v_n.y));
 		float swell = 0.8 + 0.4 * texture(lib_noise, v_w.xz * 0.013).r;
 		// warm white floods on red sandstone: the amber of the night photo (pd01_night_p1)
-		EMISSION = col * vec3(1.0, 0.64, 0.36) * flood.x * kit_night * rise * face * swell;
+		EMISSION += col * vec3(1.0, 0.64, 0.36) * flood.x * kit_night * rise * face * swell;
 	}
 	ROUGHNESS = r;
 	METALLIC = m;

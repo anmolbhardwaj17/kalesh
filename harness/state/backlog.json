@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T20:28:48.722Z",
+  "updated": "2026-11-25T22:43:46.196Z",
   "phases": [
     {
       "id": "P0",
@@ -3030,7 +3030,8 @@
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
         "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
         "Owner 2026-11-18 with 4 current photos (harness/design/target/PD-01/owner/owner_2026-11-18_chowk_156 to _159.jpg): Chandni Chowk today is red sandstone end to end, car free (cycle rickshaws, bikes and walkers only), planted central median, carved octagonal sandstone bollards, jaali screens, big terracotta planters, heritage lamp posts, lit heritage fronts at night. Build the Chowk from these, never asphalt. Netaji Subhash Marg is the separate road alongside the Red Fort.",
-        "Photo paths (moved, gitignored): harness/design/reference/owner/chandni_chowk_main/06 to 09_2026-11-18_*.jpg, listed in OWNER_PHOTOS.md with 01 to 05."
+        "Photo paths (moved, gitignored): harness/design/reference/owner/chandni_chowk_main/06 to 09_2026-11-18_*.jpg, listed in OWNER_PHOTOS.md with 01 to 05.",
+        "Look-judge PD-01 2026-11-25 boundary b03 (PD-08): no Jama Masjid in view toward PD-08, a generic park and a narrow lane, nothing marks the change (b03_out_day). The PD-01 surroundings buildings, roads and life are P2-437, P2-438, P2-439."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
@@ -5882,7 +5883,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-15: the same board (Dilli Hindustani Patrika) appears three times on one corner. Sign picks must not repeat within one facade or corner, and rarely within a street.",
-        "Audit plan 2026-11-15 (S18): owner uploads are checked on arrival and used in game only after a critic sees them in place (P2-153)."
+        "Audit plan 2026-11-15 (S18): owner uploads are checked on arrival and used in game only after a critic sees them in place (P2-153).",
+        "Look-judge PD-01 2026-11-25: basic boards, plain one-colour cards with one line of text, no logo, phone number or border (v02 Press Stationers, v13 one-word vertical blades). Off the golden corridor; check the corridor's boards when this runs."
       ],
       "created": "2026-11-14T17:20:37.299Z",
       "model": "sonnet",
@@ -6630,7 +6632,8 @@
       "attempts": 0,
       "notes": [
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
-        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
+        "Look-judge PD-01 2026-11-25: window interiors as flat cards of stripes and curtains, many lit to the same level (v04); a flat white lit card behind a grille (v10); a printed office picture behind blue curtains, flat grey glass with no reflection (v13); dark flat glass doors and a lit pink striped card with no room behind (v17). Off the golden corridor."
       ],
       "created": "2026-11-15T00:29:10.818Z",
       "type": "look"
@@ -9464,16 +9467,29 @@
       "agent": "orchestrator",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "Before the judge reviews the golden street: the look-judge changed after its passing exam (P2-139 misses folded in), so run one exam on a new packet (judge.mjs exam --good-from harness/reports/judge/_exam/2026-11-18_3), grade with the meaning pass at the 85 percent bar; zones.mjs final refuses until it passes. The PD-01 packet carries the scope block, so missing later things are 'later', not fails.",
-        "Gate needs P2-292 (solid traffic, vehicle GPU cost) done first: the owner will drive the street."
+        "Gate needs P2-292 (solid traffic, vehicle GPU cost) done first: the owner will drive the street.",
+        "Judge exam passed 2026-11-26 on the third packet (harness/reports/judge/_exam/2026-11-25_3): 43 of 60 automatic, 54 of 60 by meaning (90 percent; two weak catches, still 86.7 percent without them), 60 of 60 real photos. The six misses (pavement merging, dotted shadow, basic boards, imperfect streets, CP layout, paving direction) are listed with fixes in meaning.json.",
+        "Replan of the 2026-11-25 PD-01 judge run (not_final, 151 findings): fix tasks P2-429 (judge packet: life on, all 30 fixed frames, corridor walk, edges) and corridor P2-430 to P2-436 come before the next judge run; surroundings P2-437 to P2-439 sit behind them. A re-judge on the golden scope needs P2-429 first.",
+        "partial over the lane limit (--force), lane main already had P2-364"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 90,
       "type": "owner",
-      "started": "2026-11-25T19:36:34.095Z"
+      "started": "2026-11-25T19:36:34.095Z",
+      "partial": {
+        "at": "2026-11-25T21:10:18.559Z",
+        "reason": "Judge verdict not final: 151 findings, mostly from walk views 180 m off the corridor with life off and without the market and Chowk views; re-judge on the golden scope after P2-429 to P2-436",
+        "followup": "P2-429",
+        "lane": "main",
+        "forced": true
+      },
+      "summary": "Judge exam passed on the third packet (54 of 60 by meaning, 60 of 60 real photos). Look-judge verdict on PD-01 written: not final, 151 findings, all mapped to fix tasks P2-429 to P2-439 or notes on P2-308, P2-071, P2-092, P2-023, six later ones owned by P3 tasks. Red sign-off notice N43 up with eye-level day, dusk and night shots of the crossing (read) in the progress album; owner asked to sign or fix first.",
+      "done": "2026-11-25T21:10:18.559Z",
+      "commit": "5bfd3afc"
     },
     {
       "id": "P2-166",
@@ -12629,7 +12645,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "P2-429 (judge packet for the golden corridor) touches the same judge.mjs edge code: b04 and b05 poses and the unbaked neighbour for t01. Take one-line fixes in the same function there and note them here."
+      ],
       "created": "2026-11-18T07:13:13.602Z",
       "type": "tooling"
     },
@@ -15206,7 +15224,8 @@
         "P2-164 polish: night fort wall flat coral, wants warm amber with a gradient up the wall, fittings at the base and a ground pool along the foot (pd01_fort_raised_owner_night); blown white patch in a tree crown over a lamp (pd01_market_fp_n_pools_night); median trees around masts glow too green.",
         "P2-332 polish (cars): tan sliver of ground colour at the sill in the door shut line, gap 1 mm wider at the bottom (bay_gap_door); arch circle about 20 facets at 1 m (bay_wheel_fl); faint wing shading kink above the front door; face angle warnings player 12.87, traffic 22.18.",
         "From P2-163: stream_teleport connaught_place 2.48 s of sim against 2 s; boot 9.8 s against the 10 s line (load time).",
-        "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8."
+        "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8.",
+        "Look-judge PD-01 2026-11-25 (harness/data/judge/PD-01/2026-11-25.json), corridor gaps for the batch: median soil clean where owner photo 06 (2025-10) shows litter, cloth and debris (v31); the stand footpath meets the lane strip flush with no kerb or edge at the bay (v34); the brown sheds flanking the forecourt are flat boxes, the lawn strip one flat bright green band, the sand ground one flat beige (v28). Blockers and the rest went to P2-429 to P2-439."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -15268,14 +15287,17 @@
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-454"
       ],
       "agent": "builder",
       "priority": 4,
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-80: the imported Dzire (P2-448, sedan_desire) replaces the delivered model in traffic in P2-454, which prints the golden views' shimmer per vehicle body. If the Dzire count is 0 there, skip this task with that number."
+      ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
       "type": "bug"
@@ -16037,7 +16059,8 @@
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Critic: veh_lamp_head 6.19 (shape 5, wear 5), veh_lamp_tail 6.13 (wear 5, shape 5.5): three round bowls in a pod, toy-like beside the photos. Shimmer of bay_front34: 32 px whole view (22 on the older wheel mesh, P2-326), body exactly 10 with no margin. scenarios.json note for platform_cabin still says pack plus running gear.",
-        "partial over the lane limit (--force), lane cars already had P2-331"
+        "partial over the lane limit (--force), lane cars already had P2-331",
+        "RP-80: the follow-up P2-341 is re-aimed at the imported Bichhoo's own lamps (owner chose the import). When P2-341 passes, task.mjs done P2-333 closes this partial; the code lamp builders stay at critic 6.81 since no code body is planned."
       ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
@@ -16133,7 +16156,8 @@
       "status": "partial",
       "attempts": 1,
       "notes": [
-        "partial over the lane limit (--force), lane cars already had P2-331, P2-333"
+        "partial over the lane limit (--force), lane cars already had P2-331, P2-333",
+        "RP-80: its follow-up P2-344 carries the level 1 gap line (acceptance line 4). When P2-344 passes, task.mjs done P2-335 closes this partial."
       ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
@@ -16156,18 +16180,19 @@
       "id": "P2-336",
       "phase": "P2",
       "title": "Dents: reading the hit, the dent field in the platform shader, scratches and chips",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 11 (the hit, dents, scratches and chips, saved) and GAME.md \"Vehicles and driving\". Owner 2026-11-24: \"I want damage and all as well in these cars ... if it hits somewhere, the bumper is damaged\". Build game/vehicles/platform/damage/: impact.gd (the platform vehicle reads its contacts each tick: point, normal, the other body, and the change of its own speed across the step; nothing under 4 km/h; one function others read; it never changes the crash response, which is P2-318's); dent_field.gd (pure: add, merge within 0.6 of a radius, cap at 16, pack); in vehicle_p.gdshader 16 dents as uniform arrays on the car's own material: vertices pushed along the dent's direction scaled by dent weight and the part's cap, the normal bent to match, crumple noise inside the dent, streaks along the car for a side scrape, primer and bare metal where the crumple is deep and at panel edges, pale scuffs on plastic; health loss of 6 points per km/h of speed change above 10. `damage_state()` and `apply_damage_state()`. `car('hit', {...})` for unit shots. Use the test_saloon body. Find 2 dated public photos of dented cars. No mesh is edited and the collision hulls do not change.",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 11 (the hit, dents, scratches and chips, saved) and GAME.md \"Vehicles and driving\". Owner 2026-11-24: \"I want damage and all as well in these cars ... if it hits somewhere, the bumper is damaged\". Build game/vehicles/platform/damage/: impact.gd (the platform vehicle reads its contacts each tick: point, normal, the other body, and the change of its own speed across the step; nothing under 4 km/h; one function others read; it never changes the crash response, which is P2-318's); dent_field.gd (pure: add, merge within 0.6 of a radius, cap at 16, pack); in vehicle_p.gdshader 16 dents as uniform arrays on the car's own material: vertices pushed along the dent's direction scaled by dent weight and the part's cap, the normal bent to match, crumple noise inside the dent, streaks along the car for a side scrape, primer and bare metal where the crumple is deep and at panel edges, pale scuffs on plastic; health loss of 6 points per km/h of speed change above 10. `damage_state()` and `apply_damage_state()`. `car('hit', {...})` for unit shots. Use the imported suv_bichhoo pack (P2-344): its parts, pivots and damage channels come from the body intake and its parts map (tools/vehicles/bodies/suv_bichhoo.parts.json); a missing part or mount is added to the map, never to the mesh by hand. The test_saloon stays as the second fixture in the unit tests. Find 2 dated public photos of dented cars. No mesh is edited and the collision hulls do not change. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). Pillar: Filmi, never cheap.",
       "accept": [
         "Scenario `platform_crash_wall` (course, input only, into the wall on the flyover lane): at 30 and at 60 km/h a dent shows on the nose within 1 tick of the contact, the 60 km/h dent is at least twice as deep as the 30 km/h one and never past its part's cap; health falls by 105 to 135 at 30 km/h and 270 to 330 at 60 km/h; a 3 km/h touch leaves no dent and no loss",
         "Shots `bay_front34`, `bay_side` and a close shot (1 to 3 m) after the head-on hit and after a side scrape along a wall (`platform_scrape`), beside the two photos: the verifier reads bent metal with creases and chipped paint, streaks along the car for the scrape, and no mark on glass or lamps",
         "Unit tests: 17 hits keep 16 dents (the two nearest merge); a hit within 0.6 of a radius deepens the old dent; depth never passes the part cap; glass vertices move 0 mm",
-        "Cost: 16 dents add under 0.03 ms of GPU time in `bay_chase` (perf window on a quiet machine, load printed) and reading contacts adds under 0.005 ms a tick",
+        "Cost: 16 dents add under 0.05 ms of GPU time in bay_chase on the gentle-cut player body (200,000 to 300,000 triangles; perf window on a quiet machine, load printed) and reading contacts adds under 0.005 ms a tick",
         "`damage_state()` then `apply_damage_state()` on a fresh car: `bay_front34` differs in under 0.5 percent of its pixels, and the packed state is under 400 bytes",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
       ],
       "deps": [
-        "P2-334"
+        "P2-334",
+        "P2-344"
       ],
       "agent": "builder",
       "priority": 3,
@@ -16179,13 +16204,13 @@
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "order": 70
+      "order": 40
     },
     {
       "id": "P2-337",
       "phase": "P2",
       "title": "Breaking parts: cracked glass and lamps, parts that hang and then fall",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 7 (the part table) and 11 (glass and lamps, hanging and falling parts, saved). Build game/vehicles/platform/damage/part_state.gd and debris.gd: two bits per glass and lamp part (fine, cracked, gone or dead) drawn by the platform shaders (crack lines from the hit point; a dead lamp has no glow and its pool light is off); a hold from 1 to 0 for every part that can come off, lowered by hits near it; under 0.5 the part becomes its own node (assembler `part_node`) and swings on its hinge or last clip with a damped spring driven by the car's motion; at 0 it falls as a rigid piece with a box collider that fades after 30 s; at most 12 loose pieces in the world. Rules of the table: a bumper hangs from one end then falls; a bonnet with a broken latch lifts with speed and flies off above 90 km/h; a loose door swings in turns; the windscreen cracks and stays; other glass cracks then is gone with one burst of 24 shards or fewer; plates hang by one screw. Use the test_saloon body. The state joins `damage_state()`.",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 7 (the part table) and 11 (glass and lamps, hanging and falling parts, saved). Build game/vehicles/platform/damage/part_state.gd and debris.gd: two bits per glass and lamp part (fine, cracked, gone or dead) drawn by the platform shaders (crack lines from the hit point; a dead lamp has no glow and its pool light is off); a hold from 1 to 0 for every part that can come off, lowered by hits near it; under 0.5 the part becomes its own node (assembler `part_node`) and swings on its hinge or last clip with a damped spring driven by the car's motion; at 0 it falls as a rigid piece with a box collider that fades after 30 s; at most 12 loose pieces in the world. Rules of the table: a bumper hangs from one end then falls; a bonnet with a broken latch lifts with speed and flies off above 90 km/h; a loose door swings in turns; the windscreen cracks and stays; other glass cracks then is gone with one burst of 24 shards or fewer; plates hang by one screw. Use the imported suv_bichhoo pack (P2-344): its parts, pivots and damage channels come from the body intake and its parts map (tools/vehicles/bodies/suv_bichhoo.parts.json); a missing part or mount is added to the map, never to the mesh by hand. The test_saloon stays as the second fixture in the unit tests. The state joins `damage_state()`. Runs as one builder run with P2-338 (CAR LANE mode), each marked done on its own. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). Pillar: Filmi, never cheap.",
       "accept": [
         "Scenario `platform_crash_parts` (course, input only): three head-on hits at 50 km/h: after the first the front bumper hangs (hold under 0.5, turned 5 to 20 degrees) and a head lamp is cracked; after the second that lamp is dead (no glow and no pool light in the night shot); after the third the bumper lies on the ground as a rigid piece within 6 m",
         "Bonnet with a broken latch: 0 degrees under 40 km/h, 10 to 35 degrees at 70 km/h, off above 90 km/h; a loose door opens 10 to 50 degrees in a hard turn and shuts under hard braking (a shot of each state)",
@@ -16209,16 +16234,16 @@
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "order": 80
+      "order": 50
     },
     {
       "id": "P2-338",
       "phase": "P2",
       "title": "Wheel and engine damage: bent alignment, punctures, sag, smoke, a dead engine",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 11 (wheels and running gear, saved) and GAME.md \"Vehicles and driving\" (health 1,000, smoke under 300, disabled at 0). Build game/vehicles/platform/damage/wheel_damage.gd: a hard hit on a wheel bends its toe by up to 3 degrees and its camber by up to 6 (the tyre step uses the bent angle, so the car pulls and the driver holds the wheel against it; the rig shows the lean); a puncture (the corner 35 mm lower, 0.55 of the grip, four times the rolling drag, a flat tyre mesh); a bent spring (the corner sags 30 mm). Engine health: hits on the nose take it 1.5 times faster; under 300 grey smoke from the bonnet edge, under 150 black smoke and 0.6 of the power, at 0 the engine stops. Smoke is 24 particles a car, at most 3 smoking cars drawn, no shadow. No fire and no blast (P3-013). The state joins `damage_state()`; `repair()` clears all damage.",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 11 (wheels and running gear, saved) and GAME.md \"Vehicles and driving\" (health 1,000, smoke under 300, disabled at 0). Build game/vehicles/platform/damage/wheel_damage.gd: a hard hit on a wheel bends its toe by up to 3 degrees and its camber by up to 6 (the tyre step uses the bent angle, so the car pulls and the driver holds the wheel against it; the rig shows the lean); a puncture (the corner 35 mm lower, 0.55 of the grip, four times the rolling drag, the file's own tyre drawn flat, its bottom squashed 30 to 40 mm in the shader or a deformed copy); a bent spring (the corner sags 30 mm). Engine health: hits on the nose take it 1.5 times faster; under 300 grey smoke from the bonnet edge, under 150 black smoke and 0.6 of the power, at 0 the engine stops. Smoke is 24 particles a car, at most 3 smoking cars drawn, no shadow. No fire and no blast (P3-013). The state joins `damage_state()`; `repair()` clears all damage. Use the imported suv_bichhoo pack (P2-344): its parts, pivots and damage channels come from the body intake and its parts map (tools/vehicles/bodies/suv_bichhoo.parts.json); a missing part or mount is added to the map, never to the mesh by hand. The test_saloon stays as the second fixture in the unit tests. Runs as one builder run with P2-337 (CAR LANE mode), each marked done on its own. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). Pillar: Filmi, never cheap.",
       "accept": [
         "Scenario `platform_pull` (course straight, input only, hands off at 60 km/h over 100 m): an undamaged car drifts under 0.2 m; after a kerb strike at 50 km/h has bent the front left toe (1 to 2 degrees, printed) it drifts 1 to 4 m to that side, and a held steer of 3 to 10 percent keeps it straight",
-        "Puncture: the corner sits 30 to 40 mm lower (printed and seen in `bay_side`), the top speed falls by 20 percent or more, the car pulls toward the flat, and the drawn tyre is the flat mesh",
+        "Puncture: the corner sits 30 to 40 mm lower (printed and seen in `bay_side`), the top speed falls by 20 percent or more, the car pulls toward the flat, and the drawn tyre is the file's own tyre, flattened",
         "Engine: under 300 grey smoke, under 150 black smoke and 0 to 100 km/h takes at least 1.4 times as long, at 0 the engine stops and the car rolls to a halt (a shot of each state by day and at night); smoke is 24 particles or fewer and under 0.05 ms of GPU time (perf window, load printed)",
         "A wheel bent 6 degrees leans 5 to 7 degrees in `bay_front`, and no rig part crosses another",
         "The wheel and engine state round trips through `damage_state()`, and `repair()` returns every number of this task to stock (unit test)",
@@ -16239,7 +16264,7 @@
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "order": 90
+      "order": 60
     },
     {
       "id": "P2-339",
@@ -16318,17 +16343,19 @@
     {
       "id": "P2-341",
       "phase": "P2",
-      "title": "Bichhoo SUV details and finish: lamps, grille, bumpers, cladding, rims, interior, paint, with the critic gate",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 6 (the quality gate), 7, 9 and 10, and the photo board. Fit the shell with the part builders as the photos show: head, tail, fog and indicator lamp units, the grille, both bumpers, cladding and arch flares, footstep, mirrors, handles, wipers, roof rails, the interior, plates and the Bichhoo badge; two rim designs (steel and alloy); the paint list `suv` of game/data/vehicles/vehicle_set.json (read only) with light wear. Write game/data/vehicles/platform/cars/suv_bichhoo.json so `--vehicle=suv_bichhoo` drives it. The verifier scores kind veh_suv_bichhoo as an independent critic (recorded with `reality.mjs critic`); the builder never scores it. QUALITY GATE (owner 2026-11-24: \"if the car body doesn't look high quality\"): at most 2 rounds. A mean of 7.0 or more with no line under 6 merges, and the fallback task (the Bichhoo from an imported model) is skipped with the score as the reason; rows under 7.5 go as a note to the task that puts the Bichhoo in traffic. Under 7.0, or a line under 6, after round 2: stop polishing, merge the code body as the stand-in with `task.mjs partial --followup <the fallback task>` and start the fallback. Ids: the fallback task is P2-344, the task that puts the Bichhoo in traffic is P2-345.",
+      "title": "Bichhoo finish on the imported body: lamps lit by night, paint that changes, the Bichhoo badge and plates",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Re-aimed by replan RP-80 (owner 2026-11-25: \"I feel importing a 3D model would be a better idea rather than making it from scratch\"; the code shell P2-340 is skipped). Scope: the imported pack suv_bichhoo only (P2-344, made by node tools/vehicles/build.mjs --body suv_bichhoo from assets_inbox/vehicles_raw/2022_mahindra_scorpio-n.glb); views bay_lamp_fl, a tail lamp close shot, bay_front, bay_rear, bay_front34 and bay_rear34, by day and at night. Read harness/design/VEHICLE_PLATFORM.md sections 6, 7 and 10, and decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\". Three things on the file's own parts, no new body geometry: (1) the lamps. This task carries the lamp follow-up of P2-333 (code head lamp critic 6.81). The file's head, tail, fog and indicator lamps get their lamp roles (CUSTOM0 spare byte), a glossy lens, the low beam and tail glow at night only (kit_night), brake lamps on braking, the pool light at the lamp mount. (2) Paint: the file's body paint becomes the platform paint class, so any colour of the suv list of game/data/vehicles/vehicle_set.json (read only) applies, with light wear; glass, lamps, cladding, trim and tyres keep their own materials (owner 2026-11-25: \"i hoep these car can chnage colros as we need that so it looks random\"); the car file picks a colour by seed when none is set. (3) The Bichhoo word mark (make Mahabali) where the stripped badges were, on the bonnet and the tailgate, and invented Delhi plates front and rear from the shared plate sheet of P2-333; never a real mark. When this passes, run task.mjs done P2-333 to close its partial. The code lamp builders of P2-333 stay as they are (no code body is planned). Checks: this task's shots and scenarios plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). Pillar: Filmi, never cheap.",
       "accept": [
-        "Independent critic for veh_suv_bichhoo (library score recorded, not a builder self-score): mean of the 8 lines 7.0 or more and no line under 6, read from `bay_front34`, `bay_rear34`, `bay_side`, `bay_chase`, `bay_lamp_fl`, `bay_wheel_fl` by day and `bay_front34`, `bay_rear34` at night, each beside its reference photo",
-        "Close shots (1 to 3 m) from the front, the side and the rear: lamps with depth, grille, bumpers, cladding, handles and mirrors in place, plates readable, the badge reads Bichhoo with no real brand mark, wear light",
-        "Budgets: the player's car 40,000 triangles and 24 draw calls or less; traffic level 0 8,000 triangles or less; `bay_row` with 40 parked and 16 traffic Bichhoos 0.4 ms of GPU time or less (perf window on a quiet machine, load printed)",
-        "`body_pack_check` and the whole surface audit pass; all wheels rest on the ground and the roof stands at 1.995 m within 2 percent beside the 1.7 m figure (support check)",
-        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+        "Independent critic (the verifier, recorded with reality.mjs critic, never a builder self-score) for veh_lamp_head and veh_lamp_tail on the imported Bichhoo: each 7.0 or more with no line under 6, read in bay_lamp_fl and a tail lamp close shot (1 to 3 m), day and night, beside the two dated lamp photos of P2-333",
+        "Night: head and tail lamps glow at night and not by day, the brake lamps light on braking, and the low beam pool light sits within 2 cm of the lamp mount (printed); bay_front34 and bay_rear34 at night are read by the verifier",
+        "Paint: a 6-up sheet of bay_front34 in 6 colours of the suv list: the body panels take each colour, while glass, lamps, cladding, trim and tyres keep theirs (sheet read); unit test: 100 seeds give 5 or more colours",
+        "Badge and plates: the Bichhoo mark sits on the bonnet and the tailgate, and the invented plates read at 3 m in bay_front and bay_rear; no real brand mark at 1600 px (the verifier reads both shots)",
+        "body_pack_check passes after the finish, and the player level stays at 300,000 triangles or less and 24 draw calls or less (printed)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
       ],
       "deps": [
-        "P2-340"
+        "P2-344"
       ],
       "agent": "builder",
       "priority": 3,
@@ -16337,24 +16364,25 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-24 (mmwuxdafy): the owner decides if the car looks good, the critic score is advice. If the code body is under critic 7.0 after 2 rounds, merge it as a stand-in and put a red dashboard notice with day and dusk shots and side by sides asking the owner: keep the code body or switch to an imported model. Never start P2-344 without his yes.",
-        "From P2-333 round 2 (partial): head lamp critic 6.81 (octagon bowls read toy-like, night strip blown, flat lens gloss), tail 7.00. Bichhoo lamps: round projector lenses, a thinner soft light strip, glossier lens, uneven dust and scuffs. Score both lamps 7.0 or more."
+        "From P2-333 round 2 (partial): head lamp critic 6.81 (octagon bowls read toy-like, night strip blown, flat lens gloss), tail 7.00. Bichhoo lamps: round projector lenses, a thinner soft light strip, glossier lens, uneven dust and scuffs. Score both lamps 7.0 or more.",
+        "From the P2-344 verifier: at night the head lamps blow out to flat white blobs with black pixel holes and no projector detail (v2_bay_front34_night, v2_bay_lamp_fl_night). The lamp work here owns that: a lit projector, no blown blob."
       ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
       "type": "vehicle",
       "lane": "cars",
-      "order": 50
+      "order": 30
     },
     {
       "id": "P2-342",
       "phase": "P2",
       "title": "Bichhoo drive feel: tuned to its numbers, the chase view fitted, the street drive",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 2, 3 and 13 and GAME.md \"Movement and camera feel\" (the SUV row). Tune the Bichhoo on the ladder_suv chassis through the chassis and body data only (tyre grip numbers, damping ratios, roll gradient, brake share, steer rates): no special case in code. The body's camera hints set the chase view for a 2.0 m tall car. Add the course scenarios `suv_accel`, `suv_top`, `suv_brake`, `suv_lock`, `suv_kerb`, `suv_flyover` (copies of the car ones with `vehicle('use', {id: 'suv_bichhoo'})`). New to play for the owner: the street drive play script harness/verify/scripts/suv_street_drive.js in the city scene (spawn pin chandni_bollards_nsm, `--vehicle=suv_bichhoo`, inputs only): drive Netaji Subhash Marg south 300 m, brake for the crossing, clip a bollard or barricade at 25 to 40 km/h, drive on. Reading the golden street is fine; changing its files is not. Time box: one tuning round and one test round, then report the numbers and what to try next. Write the measured numbers into docs/ARCHITECTURE.md.",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 2, 3 and 13 and GAME.md \"Movement and camera feel\" (the SUV row). Tune the Bichhoo on the ladder_suv chassis through the chassis and body data only (tyre grip numbers, damping ratios, roll gradient, brake share, steer rates): no special case in code. The body's camera hints set the chase view for the 1.857 m tall body (to the top of its roof rails). Add the course scenarios `suv_accel`, `suv_top`, `suv_brake`, `suv_lock`, `suv_kerb`, `suv_flyover` (copies of the car ones with `vehicle('use', {id: 'suv_bichhoo'})`). New to play for the owner: the street drive play script harness/verify/scripts/suv_street_drive.js in the city scene (spawn pin chandni_bollards_nsm, `--vehicle=suv_bichhoo`, inputs only): drive Netaji Subhash Marg south 300 m, brake for the crossing, clip a bollard or barricade at 25 to 40 km/h, drive on. Reading the golden street is fine; changing its files is not. Time box: one tuning round and one test round, then report the numbers and what to try next. Write the measured numbers into docs/ARCHITECTURE.md. Replan RP-80: the body is the imported pack suv_bichhoo (P2-344) with the file's own wheels and the finish of P2-341. Before tuning, set the body's mass to the dimension sheet's kerb mass (2,000 kg; the pack's needs say 950 kg from the kind table). Read the P2-326 note on the arm legs against the file's own tyre. This drive also measures the gentle-cut player body in the city (decisions.md 2026-11-26: a busy street p95 over 10 ms brings the player level down). Checks: this task's scenarios plus the replay fixture; no verify --quick (car lane rule). Pillar: The city opens up.",
       "accept": [
         "Course probes (input only): 0 to 100 km/h in 11.0 to 13.0 s, top speed 150 to 170 km/h, 100 to 0 in 40 to 46 m, turning circle 10.5 to 11.5 m at walking speed, kerb at 40 km/h under 8 degrees of roll, 0 wheel-off ticks on the flyover outside the joint window",
         "Body motion: roll 3 to 5 degrees at 0.7 g, dive 1.5 to 3 degrees under full braking, squat 1 to 2.5 degrees at launch (printed, and seen in 3 chase shots); a full lock turn at any speed up to 80 km/h on flat ground never tips it; a handbrake turn of 90 degrees at 50 km/h ends within 25 degrees of the aim in 5 of 5 runs",
         "Chase view: `chase_cam_floor` with the Bichhoo: in every drawn frame of the whole run the view point is 0.5 m or more over the car and a road point 30 m ahead is on screen; a 5-run flakecheck is green",
-        "The street drive `suv_street_drive` passes with inputs only: the end shot shows a dent on the nose and a loose or cracked part, health is between 600 and 1,000, and p95 frame time is 12 ms or less (perf window on a quiet machine, load printed). The report gives the owner's command: `npm run play -- --vehicle=suv_bichhoo --spawn=chandni_bollards_nsm`",
+        "The street drive `suv_street_drive` passes with inputs only: the end shot shows a dent on the nose and a loose or cracked part, health is between 600 and 1,000, and p95 frame time is 10 ms or less with the gentle-cut player body (perf window on a quiet machine, load printed; over 10 ms the player level comes down and both cuts' numbers are printed). The report gives the owner's command: `npm run play -- --vehicle=suv_bichhoo --spawn=chandni_bollards_nsm`",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
@@ -16364,7 +16392,8 @@
         "P2-327",
         "P2-328",
         "P2-337",
-        "P2-338"
+        "P2-338",
+        "P2-344"
       ],
       "agent": "builder",
       "priority": 3,
@@ -16378,16 +16407,16 @@
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "order": 100
+      "order": 70
     },
     {
       "id": "P2-343",
       "phase": "P2",
       "title": "Build sheet: the mod hooks as data (paint, rims, bumpers, ride height, engine stage)",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 3 and 12. Owner 2026-11-24: \"later on car modifications and all as well\". Hooks only, as data: no shop and no screen (GAME.md keeps customising LATER; DEFERRED.md has the row). Build game/vehicles/platform/build_sheet.gd: the sheet (paint main, second and finish, glass tint; rim design, colour and size; tyre profile; a variant per part slot; ride height minus 60 to plus 60 mm; springs soft, stock or firm; engine stage 0 to 3 with torque times 1.0, 1.12, 1.25, 1.4 and a louder exhaust; exhaust tip; plate text), its validation with named reasons, `fit` reading it after the body, and a round trip through JSON and the save dictionary. Give the Bichhoo one extra variant, a bull bar front bumper, as its own part. Add `car('sheet', {...})` to the car probe and three presets in game/data/vehicles/platform/cars/: stock; lifted (plus 50 mm, steel rims, bull bar, second paint black); lowered (minus 50 mm, gun metal alloys, matt black, tint 0.6).",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md sections 3 and 12. Owner 2026-11-24: \"later on car modifications and all as well\". Hooks only, as data: no shop and no screen (GAME.md keeps customising LATER; DEFERRED.md has the row). Build game/vehicles/platform/build_sheet.gd: the sheet (paint main, second and finish, glass tint; rim design, colour and size; tyre profile; a variant per part slot; ride height minus 60 to plus 60 mm; springs soft, stock or firm; engine stage 0 to 3 with torque times 1.0, 1.12, 1.25, 1.4 and a louder exhaust; exhaust tip; plate text), its validation with named reasons, `fit` reading it after the body, and a round trip through JSON and the save dictionary. Give the Bichhoo one extra variant, a bull bar front bumper, as its own part. Add `car('sheet', {...})` to the car probe and three presets in game/data/vehicles/platform/cars/: stock; lifted (plus 50 mm, steel rims, bull bar, second paint black); lowered (minus 50 mm, gun metal alloys, matt black, tint 0.6). Replan RP-80: the Bichhoo body is the imported pack. The bull bar is a code part from the bumper builder of P2-334 on the pack's front mounts. The steel rim is the platform's code wheel (P2-326) sized to the file's tyre (255/60 R18); the file's own alloy wheel is the stock rim. The lifted preset needs the ladder_suv clearance range widened past the pack's 0.302 m sill. Checks: this task's scenarios and tests plus the replay fixture; no verify --quick (car lane rule). Pillar: Filmi, never cheap.",
       "accept": [
         "Unit tests: a sheet round trips through JSON and the save dictionary; 6 refusals with named reasons (ride height 80 mm, engine stage 4, a tyre that does not fit the arch, an unknown part variant, an unknown rim, a paint that is not a colour)",
-        "The three presets on the Bichhoo in `carbay` (shots `bay_front34` and `bay_side` of each): sill clearance reads 0.200, 0.250 and 0.150 m within 5 mm, rims and paints differ as set, and the bull bar is its own part that dents and falls by the breaking parts rules (one hit shot)",
+        "The three presets on the Bichhoo in carbay (shots bay_front34 and bay_side of each): sill clearance reads the pack's stock sill (0.302 m today), plus 50 mm and minus 50 mm, each within 5 mm; rims and paints differ as set, and the bull bar is its own part that dents and falls by the breaking parts rules (one hit shot)",
         "Engine stage 2 against stock on the course: 0 to 100 km/h quicker by 12 to 22 percent and the exhaust 2 to 5 dB louder; stage 0 repeats the drive feel task's numbers within 1 percent",
         "The fit report lists what each sheet changed (mass, clearance, rates, torque) and `body_pack_check` passes for all three presets",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
@@ -16405,18 +16434,19 @@
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "order": 80
     },
     {
       "id": "P2-344",
       "phase": "P2",
-      "title": "Fallback, only if the code body failed its gate: the Bichhoo body from an imported model",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 6 (\"Body sources and fallback\"). Owner 2026-11-24 (inbox mmwuwisi5): \"But do we have any alternative? For example, if the car body doesn't look high quality\". RUN THIS TASK ONLY IF the details task left the code-built Bichhoo under critic 7.0, or with a line under 6, after 2 rounds. If it passed, skip this task with the score as the reason. Make the body pack suv_bichhoo with the imported body intake instead. Input, first one that exists: (1) a model the owner uploaded for this (card model_car_suv_bichhoo: register it when this task starts, with the ask of section 6: a .glb or .fbx with doors, bonnet, tailgate, bumpers, glass and lamps as separate objects or materials, 30,000 to 300,000 triangles, a licence that allows a free public game); (2) an AI 3D model he made from his photo set; (3) with nothing from him, the file he already gave, assets_inbox/vehicles_raw/2022_mahindra_scorpio-n.glb (CC-BY 4.0), so this task never waits. Write the parts map, run the intake, fit the chassis to the file's real numbers, keep the code body's part variants where they fit (bull bar, rims). The code body stays as the stand-in until this passes. At most 2 rounds. Ids: the details task with the gate is P2-341, the imported body intake is P2-335.",
+      "title": "The Bichhoo body from the imported Scorpio N file: a gentle cut, the file's own cabin, the critic",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files. Read harness/design/VEHICLE_PLATFORM.md section 6 (\"Body sources and fallback\"). Owner 2026-11-24 (inbox mmwuwisi5): \"But do we have any alternative? For example, if the car body doesn't look high quality\". RUN THIS TASK ONLY IF the details task left the code-built Bichhoo under critic 7.0, or with a line under 6, after 2 rounds. If it passed, skip this task with the score as the reason. Make the body pack suv_bichhoo with the imported body intake instead. Input, first one that exists: (1) a model the owner uploaded for this (card model_car_suv_bichhoo: register it when this task starts, with the ask of section 6: a .glb or .fbx with doors, bonnet, tailgate, bumpers, glass and lamps as separate objects or materials, 30,000 to 300,000 triangles, a licence that allows a free public game); (2) an AI 3D model he made from his photo set; (3) with nothing from him, the file he already gave, assets_inbox/vehicles_raw/2022_mahindra_scorpio-n.glb (CC-BY 4.0), so this task never waits. Write the parts map, run the intake, fit the chassis to the file's real numbers, keep the code body's part variants where they fit (bull bar, rims). The code body stays as the stand-in until this passes. At most 2 rounds. Ids: the details task with the gate is P2-341, the imported body intake is P2-335. Replan RP-80 (2026-11-26): this is now the Bichhoo's body, not a fallback (owner 2026-11-25 chose the import; P2-340 skipped). Budgets follow decisions.md 2026-11-26 \"Player Bichhoo cut gently\": the player level 200,000 to 300,000 triangles with the panels, frames and trim locked; traffic level 0 15,000; the far levels unchanged. The damage and mod lines moved to P2-336, P2-337 and P2-343, which run on this pack; lamps, paint, badge and plates are P2-341. When this passes, run task.mjs done P2-335 (its level 1 gap line is carried here).",
       "accept": [
-        "The imported pack suv_bichhoo passes `body_pack_check`; its needs are within 2 percent of the dimension sheet, or the report says which numbers moved to the file's and the fit follows them",
-        "Independent critic for veh_suv_bichhoo (library score recorded, not a builder self-score): mean 7.0 or more, no line under 6, the same views and photos as the details task; close shots (1 to 3 m) front, side and rear show no brand mark",
-        "Budgets: the player's car 40,000 triangles and 24 draw calls or less, traffic level 0 8,000 or less, `bay_row` 0.4 ms of GPU time or less (perf window, load printed); all wheels rest on the ground (support check)",
-        "Damage and mods work unchanged on it: `platform_crash_wall` and `platform_crash_parts` pass with this body and the three sheet presets apply",
+        "The imported pack suv_bichhoo passes body_pack_check; its needs are within 2 percent of the dimension sheet (wheelbase 2.750 m, length 4.662 m), or the report says which numbers moved to the file's and the fit follows them",
+        "Independent critic for veh_suv_bichhoo (library score recorded, not a builder self-score): mean 7.0 or more and no line under 6, read from bay_front34, bay_rear34, bay_side, bay_chase, bay_lamp_fl and bay_wheel_fl by day and bay_front34 and bay_rear34 at night, each beside its reference photo; close shots (1 to 3 m) front, side and rear show no shards, holes, creases or block shapes behind the glass (the round 1 faults) and no brand mark",
+        "Budgets (decisions.md 2026-11-26): player level 200,000 to 300,000 triangles with its wheels and 24 draw calls or less, with no shading break at 1 m against suv_n_raw (close pair read); traffic level 0 15,000 or less, then 3,000, 900 and 250; platform_row_cost_bichhoo vehicles line 0.4 ms of GPU time or less (perf window, load printed); all wheels rest on the ground (support check)",
+        "At level 1 no gap over 3 mm opens between parts (audit, printed), which closes the partial of P2-335",
         "The source's licence and credit are in the pack and in game/data/credits.json",
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
@@ -16428,10 +16458,13 @@
       "priority": 3,
       "kind": "feature",
       "status": "doing",
-      "attempts": 1,
+      "attempts": 2,
       "notes": [
         "Owner 2026-11-24 (mmwuxdafy): starts only on the owner's word ('switch to an imported model'), never on the critic score alone.",
-        "start forced over open deps P2-341:todo, P2-335:doing: Owner 2026-11-25 chose the imported model over the code body; batched with P2-335 (the intake)"
+        "start forced over open deps P2-341:todo, P2-335:doing: Owner 2026-11-25 chose the imported model over the code body; batched with P2-335 (the intake)",
+        "attempt 1 failed: Round 1 (builder and orchestrator read the sheet and bay_close_side): reads as a Scorpio N from 5 m, but up close there are shards on the B-pillar and window frames, a crumpled patch where the tailgate mark was, black block shapes for the cabin behind the glass, and a creased rear quarter; critic, row cost and crash scenarios not run. Measured: the raw 1.3 M car costs the same as the 80k one in the bay (p95 7.40 vs 8.03 ms, CPU bound).",
+        "start forced over open deps P2-341:todo: P2-341 is the code body's details task, skipped path; owner chose the import",
+        "RP-80 rewrote the title and acceptance while round 2 ran (the builder had the old brief). The verifier judges the new text; it matches the round 2 approach, except that the damage and mods line moved to P2-336, P2-337 and P2-343."
       ],
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
@@ -16446,15 +16479,31 @@
             "P2-341:todo",
             "P2-335:doing"
           ]
+        },
+        {
+          "at": "2026-11-25T20:29:38.308Z",
+          "cmd": "start",
+          "reason": "P2-341 is the code body's details task, skipped path; owner chose the import",
+          "deps": [
+            "P2-341:todo"
+          ]
         }
       ],
-      "started": "2026-11-25T17:00:24.717Z"
+      "started": "2026-11-25T20:29:38.314Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Round 2: since the bay showed the raw car costs no more than the 80k one, cut the player level gently (target 200k to 300k triangles, the body panels, window frames, pillars and trim layers locked) so no shading break appears at 1 m against the raw pack; keep traffic level 0 at 15k; rebuild the cabin from the file's interior, not blocks; fix the tailgate mark patch by erasing only the badge mesh; then run platform_row_cost_bichhoo, the crash scenarios and get an independent critic.",
+          "at": "2026-11-25T20:29:38.314Z"
+        }
+      ],
+      "order": 10
     },
     {
       "id": "P2-345",
       "phase": "P2",
       "title": "After the golden gate: the Bichhoo joins the traffic and parked sets, cost measured on the street",
-      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files before P2-165 is done (this task waits for it; DEFERRED.md has the row). Read harness/design/VEHICLE_PLATFORM.md sections 9 and 14. Until now platform cars are picked for traffic and parking only with `--platform-cars=on`. Make it the default: game/vehicles/vehicle_models.gd answers a platform car id with the pack_models dictionary (as it does for the code-built bus and truck); game/data/vehicles/vehicle_set.json gets the Bichhoo (models entry with make Mahabali, name Bichhoo, paints suv; a weight in the traffic car mixes and in parked suv); the delivered model_veh_scorpio_n goes to weight 0 if the platform Bichhoo passed its critic gate. VehicleSet.warm loads it on the main thread. Measure on the golden street only (the Red Fort crossing corridor, x 0.660 to 0.740 km, y 4.620 to 4.800 km) with the scenarios `golden_pd01_vehicle_cost_traffic` and `golden_pd01_vehicle_cost_parked`. Fix the rows under 7.5 that the details task noted here, where a street view shows them.",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files before P2-165 is done (this task waits for it; DEFERRED.md has the row). Read harness/design/VEHICLE_PLATFORM.md sections 9 and 14. Until now platform cars are picked for traffic and parking only with `--platform-cars=on`. Make it the default: game/vehicles/vehicle_models.gd answers a platform car id with the pack_models dictionary (as it does for the code-built bus and truck); game/data/vehicles/vehicle_set.json gets the Bichhoo (models entry with make Mahabali, name Bichhoo, paints suv; a weight in the traffic car mixes and in parked suv); the delivered model_veh_scorpio_n goes to weight 0 if the platform Bichhoo passed its critic gate. VehicleSet.warm loads it on the main thread. Measure on the golden street only (the Red Fort crossing corridor, x 0.660 to 0.740 km, y 4.620 to 4.800 km) with the scenarios `golden_pd01_vehicle_cost_traffic` and `golden_pd01_vehicle_cost_parked`. Fix the rows under 7.5 that the details task noted here, where a street view shows them. Replan RP-80: the Bichhoo is the imported pack (P2-344) with the finish of P2-341; traffic level 0 is 15,000 triangles (decisions.md 2026-11-26). The six other imported cars join the sets in their own task after this one.",
       "accept": [
         "`golden_pd01_vehicle_cost_traffic` and `golden_pd01_vehicle_cost_parked`: the vehicles line stays at 0.4 ms or less and vehicle draw calls are no more than 2 percent over main's (both runs pasted, perf window on a quiet machine, load printed); p95 frame time 12 ms or less",
         "Three fixed golden views named in GOLDEN_STREET.md at the time (day), re-shot with a Bichhoo in traffic and one parked: the verifier finds it at the same fidelity as its neighbours, all wheels resting on the ground (support check), and close shots (1 to 3 m) of the parked one read as the real vehicle",
@@ -16465,7 +16514,8 @@
       "deps": [
         "P2-341",
         "P2-330",
-        "P2-165"
+        "P2-165",
+        "P2-344"
       ],
       "agent": "builder",
       "priority": 3,
@@ -16478,7 +16528,8 @@
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
       "type": "vehicle",
-      "lane": "cars"
+      "lane": "cars",
+      "order": 160
     },
     {
       "id": "P2-346",
@@ -16509,7 +16560,8 @@
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "order": 180
     },
     {
       "id": "P2-347",
@@ -16537,7 +16589,8 @@
       "created": "2026-11-24T16:37:10.799Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "order": 190
     },
     {
       "id": "P2-348",
@@ -18636,7 +18689,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "polish",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-26 (shots harness/design/reference/owner/2026-11-26_red_fort_colour_28..30.png): 'the inner walls also have color differences ... Some is very bright orange, some is a little dull ... Let's see the color difference side by side.' Cause: two stone materials, the wall and gate on the warmed red-brown (#644846 lifted) and the inside on red_fort_facade F.RED #9a5341 (brighter orange). Fix first: ONE shared red sandstone for every fort part (wall, gate, Naubat Khana, Diwan-i-Aam, pavilions, plinths) matched to dated photos, and deliver a side by side sheet of the owner's three views before and after with the measured colour of each surface beside the photo's. Runs before the judge's street verdict."
@@ -18647,7 +18700,16 @@
       "started": "2026-11-25T19:50:05.046Z",
       "zones": [
         "red_fort_surroundings"
-      ]
+      ],
+      "partial": {
+        "at": "2026-11-25T20:40:32.271Z",
+        "reason": "Criterion 3 (Chhatta and Naubat items) not attempted; 11:00 hue 5.8 and 9.3 degrees off the morning photo (warm haze); critic Naubat 6.5, Diwan-i-Aam 6.94",
+        "followup": "P2-428",
+        "lane": "main"
+      },
+      "summary": "One shared red sandstone for every Red Fort part (wall 5.2 and inside 5.5 hue on the built meshes, test), ground bounce on upright stone faces, night held. Owner's three views before and after beside dated photos: the bright orange pavilion now matches the wall. Verifier PASS on the partial round at d9c8017f: 13:00 and 16:00 gate within value and hue, landmark_heroes and landmark_street_haze ok, red_fort Godot tests 10/10, 0 console errors.",
+      "done": "2026-11-25T20:40:32.271Z",
+      "commit": "ac9668c0"
     },
     {
       "id": "P2-423",
@@ -18772,7 +18834,9 @@
       "kind": "feature",
       "status": "done",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Follow-up fix: harness/bin/tileset.test.mjs still expected the plain play args without the vehicle; updated (found by the P2-422 verifier's npm test), merged with P2-422."
+      ],
       "created": "2026-11-25T19:48:24.951Z",
       "model": "sonnet",
       "type": "tooling",
@@ -18780,6 +18844,780 @@
       "done": "2026-11-25T19:48:41.996Z",
       "summary": "PLAY_START vehicle suv_n_raw for the plain Play run; PLAY_CHOICES buttons removed; Bittu, Danny and named runs keep their own vehicle. Self-check: playcopy.test 7/7; dashboard restarted and read.",
       "commit": "ba729c66"
+    },
+    {
+      "id": "P2-428",
+      "phase": "P2",
+      "title": "Red Fort finish: Chhatta Chowk goods and boards, lamp-only vault, Naubat flood source, near stone dust and saturation, morning hue, night flood saturation",
+      "desc": "From P2-422 (one sandstone merged): criterion 3 not attempted (Chhatta stalls with real goods and lettered boards, the vault lit only by its bay lamps at night, the Naubat Khana face lit by a visible source); near stone saturation 0.58 to 0.66 against photos 0.30 to 0.49 (dust and desaturate the near layer); 11:00 gate hue 17.3 and 20.8 against the morning photo's 11.5 (cooler morning haze at the gate); night floods read strongly saturated orange-red (Moti Masjid sat 0.74). Critic P2-422: Naubat Khana 6.5 (light 5.5), Diwan-i-Aam 6.94.",
+      "accept": [
+        "Critic 7.0 or more, no line under 6, on lm_fort_chhatta_chowk, lm_fort_naubat_khana and lm_fort_diwan_i_aam",
+        "Near stone saturation within 0.1 of the dated photos at 3 m; 11:00 gate hue within 5 degrees of the morning photo; night flood stone under saturation 0.6",
+        "landmark_heroes and landmark_street_haze ok in a quiet window, 0 console errors",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "polish",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T20:40:06.634Z",
+      "model": "opus",
+      "type": "landmark"
+    },
+    {
+      "id": "P2-429",
+      "phase": "P2",
+      "title": "Judge packet for the golden corridor: life on, the ten fixed views, a corridor walk, every edge shot",
+      "desc": "From the PD-01 look-judge run of 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json, packet harness/reports/judge/PD-01/2026-11-25_1/, verdict not_final, 151 findings). Four harness causes, all checked by the planner: (1) Life off. The judge shoots through the walk_shots and benchmark_shots scenarios, query 'light=afternoon&spawn=cp_auto_stand', with no traffic=on or people=on; under --verify both are off (game/ai/people.gd wanted(), game/core/game_args.gd --traffic). So every corridor board view is empty: compare harness/reports/shots/pd01_stand_day.png (life on: 2 autos, a car, a person) with packet view v34 (one auto). This explains the empty findings in v28, v31, v34 to v37 and the 'later' traffic and people findings in v14, v28, v31. (2) Missing views. harness/bin/judge.mjs takes board views whose area is in the zone's area list; PD-01 resolves only red_fort_surroundings (share 0.55), so the 15 frames of pd01_market_fp_n, pd01_market_fp_s, pd01_crossing_chowk, pd01_chowk_mouth_w and pd01_chowk_to_fort (area chandni_chowk_main) never reached the judge. Those are the views with stalls, parked rows and the Chowk. (3) Walk outside the corridor. The seeded walk is 12 stops in one line; this run's stops all lie at world z -4512 to -4529, x 1176 to 1284 (game km y 4.98 to 4.99, x 0.55 to 0.66), about 180 m north of the golden corridor. So all 24 walk views v01 to v24 show untouched blocks. (4) Edges. Boundaries b04 (PD-10, tiles 3_-17 and 3_-18) and b05 (PD-S1, tiles 4_-19 and 4_-20) got no pose (P.boundarySite or P.poseAcross returned none: find which); the drive t01 to KG-S1 fails 'no road route' because KG-S1's tiles 3_-22 and 4_-22 are not in the bake (game/world/tiles/index.json), not because the road is missing. Fix: (a) the judge's walk and board jobs run with traffic=on and people=on, and settle long enough for the zone life to wake; (b) the golden fixed views of GOLDEN_STREET.md section 7 (all 30 frames in harness/data/benchmark.json) join the packet of PD-01 whatever the area share; (c) a golden scope option (for example --scope golden) confines the walk to the corridor, game km x 0.660 to 0.740, y 4.620 to 4.800 (world x 1281.6 to 1361.6, z -4332.8 to -4152.8) plus the Chowk mouth x 0.600 to 0.712, y 4.765 to 4.800, and writes the scope into the packet and the report, so the golden sign-off is judged on the corridor; the zone-wide walk stays the default for the zone-final verdict; (d) b04 and b05 shot (a fallback pose on the nearest walkable cell within 30 m of the line when the line has no road or footpath); a transition into a neighbour with no baked tiles is recorded as 'neighbour not baked' (blocksFinal false under the golden scope, true zone-wide) instead of 'no road route'. Overlaps P2-253 (cameras in crowns, walk height, b02 edge site): do not duplicate it; if a fix there is a one-line change in the same function, take it and note it on P2-253. Do not change harness/data/rules.json or brief_digest.json. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Life on: a judge --shoot of PD-01 runs every walk, board and edge job with traffic=on and people=on; the job log prints moving vehicles and people in view per board frame, and pd01_market_fp_n_day, pd01_south_drive_day and pd01_stand_day each show 1 or more of both (printed)",
+        "Views: the PD-01 packet holds all 30 frames of the ten fixed views of GOLDEN_STREET.md section 7 (30 of 30, counted by a test on packet.json)",
+        "Corridor walk: with the golden scope, 12 of 12 walk stops lie inside the corridor (world x 1281.6 to 1361.6, z -4332.8 to -4152.8) or the Chowk mouth (x 1221.6 to 1333.6, z -4332.8 to -4297.8), printed; the packet and report carry the scope; without the option the zone-wide walk is unchanged (test)",
+        "Edges: b04 and b05 shot, 4 frames each (out and in, day and night), or the cause printed with the fallback pose used; t01 reads 'neighbour not baked: KG-S1 tiles 3_-22, 4_-22' with blocksFinal false under the golden scope and true zone-wide (test)",
+        "Vitest unit tests on a scratch HARNESS_ROOT cover the area pick, the corridor rect and the unbaked neighbour, and fail on main before the fix (both outputs in the report)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.164Z",
+      "model": "opus",
+      "type": "tooling",
+      "started": "2026-11-25T21:10:56.385Z",
+      "done": "2026-11-25T22:01:37.494Z",
+      "summary": "judge.mjs --scope golden keeps the walk in the corridor (12 of 12 stops) and writes judgeScope; walk, board and edge jobs run with life on (market_fp_n 5 vehicles 29 people, south_drive 8 and 1, stand 14 and 21); 30 of 30 golden fixed views in the packet; b04 and b05 4 of 4 shots on a compound fallback pose; t01 starts on the nearest PD-01 road (80 frames); KG-S1 was baked, the brief's cause corrected. Checked: 4 test files 42 of 42 by the orchestrator, 16 fail on main; wrong flag exits 2; packet 2026-11-25_2 carries the scope.",
+      "commit": "640092a7"
+    },
+    {
+      "id": "P2-430",
+      "phase": "P2",
+      "title": "Corridor night fittings: twin-arm lamp masts, the forecourt masts, the fort wall floods",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json, packet harness/reports/judge/PD-01/2026-11-25_1/). Scope: the golden corridor only, game km x 0.660 to 0.740, y 4.620 to 4.800 (world x 1281.6 to 1361.6, z -4332.8 to -4152.8), the forecourt edge and the Chowk mouth; fixed views of GOLDEN_STREET.md section 7: pd01_fortside_to_market, pd01_stand, pd01_south_drive, pd01_to_lahori, pd01_top (day, dusk, night). Findings carried: single-arm plain poles where owner photo 01 (2025-10) has tall twin-arm masts (v31, v34, v37; v14 shows the same kind off the corridor); no lamp masts on the forecourt (v28, photos C1 2023-11-29 and C2 2024-11-06); forecourt paving near black, no lamp on at dusk and night (v29, v30); lamp heads buried in tree crowns lighting the leaves bright green (v32, v33, v36; v12 off the corridor shows the same rule); the fort wall at night one flat salmon wash with no light from below, no lit gate arches and a dark horizontal seam a third of the way up (v30 against photo C17 2023-05-08). Also the P2-308 lines from P2-164 polish: night fort wall flat coral, wants warm amber with a gradient up the wall, fittings at the base and a ground pool along the foot; blown white patch in a tree crown over a lamp; median trees around masts glow too green. Build one twin-arm mast kind (library, intake, critic) and place it by the existing street lamp rig rings; keep the heritage double-arm lantern posts of the Chowk as they are. Move a lamp along its footpath or trim the crown, never a road or block (map locked). Night light extras share the 0.8 ms line. Pillar: Filmi, never cheap.",
+      "accept": [
+        "The twin-arm mast kind scores 7.0 or more from a critic, no line under 6, close shot at 2 m beside owner photo 01 (2025-10); 0 single-arm poles left on the fort side, the median and the forecourt edge in pd01_fortside_to_market, pd01_stand, pd01_south_drive and pd01_to_lahori (count printed)",
+        "0 lamp heads within 1.0 m of a tree crown in the corridor (test over placed lamps and crown bounds); pd01_stand_night and pd01_fortside_to_market_dusk and _night show no green-lit crown and no blown patch (read, and crown max luma printed)",
+        "Pools: in pd01_south_drive_night and pd01_stand_night the carriageway within 5 m of each mast foot reads mean luma 0.10 to 0.35 and at least 2.0 times the mid-span luma between masts; the forecourt in pd01_to_lahori_dusk and _night is lit by its masts, mean luma 0.06 or more (printed per frame)",
+        "Fort wall in pd01_to_lahori_night beside photo C17 (2023-05-08): base over top luma 1.3 or more, the Lahori Gate arches lit, stone saturation under 0.6, the seam gone (flicker check 0 px in that view)",
+        "golden_pd01_frame_night: night light extras 0.8 ms or less and frame p95 10.0 ms or less (fail 12.0), load printed",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-430, then --compare P2-430; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.165Z",
+      "model": "opus",
+      "type": "look",
+      "started": "2026-11-25T22:03:04.909Z"
+    },
+    {
+      "id": "P2-431",
+      "phase": "P2",
+      "title": "Corridor grade by light: no one-tint dusk frames, a clear top view, no sunset band in the night sky",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: the grade, haze and sky of the golden corridor's fixed views (corridor game km x 0.660 to 0.740, y 4.620 to 4.800; GOLDEN_STREET.md section 7, all ten views in three lights). Findings carried: the day top view one sepia tint, sky, ground and roofs the same hue (v25); one pink haze over the whole dusk frame (v26, v32); pink-orange or orange dusk frames where sky, stone and paving share one tint (v29, v35, v38); a red-orange sunset band on the horizon under a black night sky at 22:00 (v16, shot off the corridor; the sky is shared, so it is checked in the west-facing corridor views). The dusk content frame is the owner's photo harness/design/reference/owner chandni_chowk_main 08 (2026-11-18) on the target board; there is no dated dusk photo of the crossing itself (P2-187 parked), so the dusk frames are compared to it and to the target board's dusk craft frames. Change the grade, haze tint and sky by hour only; materials stay. The Red Fort stone colour is P2-422 and P2-428's: keep it within 5 degrees of hue of today at 16:00. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Dusk (19:00), all ten fixed views: the mean hue of the sky, the upright walls and the ground differ by 20 degrees or more between at least two of the three regions, and each region's mean hue is within 12 degrees of the same region in the target board's dusk content frame (owner chandni_chowk_main 08); table printed per view, before and after",
+        "Day (15:00) pd01_top: ground and roof saturation 0.35 or less and sky hue at least 25 degrees from the ground hue (today one sepia); the nine eye-level day views move 0.03 or less in mean value (printed)",
+        "Night (22:00) pd01_crossing_chowk_night and pd01_fortside_to_market_night: the lowest 5 percent of the sky has saturation under 0.15 or a hue outside 0 to 45 degrees (no warm band), printed",
+        "Red Fort gate face at 16:00 from pd01_to_lahori_day within 5 degrees of hue and 0.05 of value of its value before the task (printed); landmark_street_haze ok",
+        "An independent critic scores the 30 frames for light and grade: 7.0 or more, no line under 6 (never a self-score)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-431, then --compare P2-431; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.165Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-432",
+      "phase": "P2",
+      "title": "Corridor life in the fixed views: the stand rank, the forecourt edges, the market kerb in the drive view",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: the golden corridor, game km x 0.660 to 0.740, y 4.620 to 4.800 (world x 1281.6 to 1361.6, z -4332.8 to -4152.8), views pd01_stand, pd01_to_lahori, pd01_south_drive and pd01_top (GOLDEN_STREET.md section 7). Shoot with life on (the judge fix of task #1; or traffic=on&people=on in the query). Findings carried: the M01 stand reads as one auto where owner photo 01 (2025-10) shows a line of green and yellow autos (v34, v35, v36: the rank of 7 is there, pd01_stand's camera stands in the free place between the rows and looks along the south row, so the first auto hides the rest); the forecourt empty where photo C1 (2023-11-29) shows parked cars and scaffold boards on its edges (v28); two identical red and three identical yellow Delhi Police barricades in one row (v28); no stalls, carts or parked vehicles along the market side in the driver view where owner photo 04 (2025-10) shows blue-tarp stalls under a big tree (v37); an empty Netaji Subhash Marg from above (v25). The people and traffic of the corridor are P2-161 and P2-162 and only need to be on in the shots. Fix by plot and dressing data (harness/data/plot_edges.json rings, dressing recipes) and, for the stand, either the rank's lay-out (a small lateral stagger, 0.2 to 0.5 m) or the view pose: if the pose moves, update GOLDEN_STREET.md section 7 and harness/data/benchmark.json together and keep the old frame for the compare. Smaller corridor items of the same views go to P2-308 (median litter v31, the flush stand footpath v34, flat forecourt sheds and lawn v28). Pillar: Filmi, never cheap.",
+      "accept": [
+        "pd01_stand_day, _dusk and _night: 5 or more autos of the rank visible (body centre inside the frame with a clear ray, counted), and golden_pd01_life still reads 6 to 8 autos at the stand",
+        "pd01_to_lahori_day: 4 or more parked cars and 2 or more scaffold or hoarding boards on the forecourt edges, read beside photo C1 (2023-11-29); 0 rows of 3 or more identical barricades in any of the ten fixed views (pattern check printed)",
+        "pd01_south_drive_day with life on: 10 or more parked two-wheelers, carts or stalls on the market side in frame (counted), read beside owner photo 04 (2025-10)",
+        "golden_pd01_life and golden_pd01_people ok by day; golden_pd01_vehicle_cost no more than 0.05 ms over its value on main before the task (both printed, load printed)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-432, then --compare P2-432; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-429"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.165Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-433",
+      "phase": "P2",
+      "title": "Market side blocks seen from the corridor read as the low red market; the Lal Mandir roof from above",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: the buildings seen from the golden corridor's ten fixed views within 150 m (corridor game km x 0.660 to 0.740, y 4.620 to 4.800, world x 1281.6 to 1361.6, z -4332.8 to -4152.8; GOLDEN_STREET.md sections 7 and 8, the blueprint harness/data/blueprints/chandni_chowk_main.json golden plots M1 to M6 and C1 to C4). Findings carried: grey concrete blocks of four to six storeys behind a stone wall on the market side where owner photo 03 (2025-10) shows low red-painted one and two storey blocks (v37, blocker); a plain red box with smeared text on its roof in the market block from 320 m, no parapet, tanks or roof detail (v25, v26, v27: the Lal Mandir recipe jain_temple from above, or a map building on its court). The bake reads the blueprint's restyle rings (Old Lajpat Rai Market low and red, the old fronts); widen or add rings so every block in view of the fixed views follows the photos. Heights and kits only: no footprint, road or block moves (map locked; any such need goes to the owner as a question, never into the work). The towers further out are task #9. One bake at the end, after merging main. Pillar: Filmi, never cheap.",
+      "accept": [
+        "In the 30 frames of the ten fixed views, 0 buildings over 4 storeys within 150 m of the camera (list of building ids, storeys and distance printed, before and after)",
+        "Market side fronts in pd01_south_drive_day and pd01_market_fp_s_day read red-painted or old peeling plaster: each front's wall hue within 15 degrees of owner photo 03 (2025-10) red, printed per front, read side by side",
+        "pd01_top_day, _dusk and _night: 0 lettered or board textures on any roof face in the corridor (test), the Lal Mandir roof shows its parapet, spires and fittings; an independent critic scores the top crop 7.0 or more, no line under 6",
+        "The placement report diff lists only heights, kits and restyle rings (0 footprints, roads or blocks moved); one bake, tile bytes and stream_teleport inside their lines (printed)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.165Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-434",
+      "phase": "P2",
+      "title": "Facade logic in the building kit: outside stairs clear of doors, boards the right way round and on shop floors",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). A shared system of the building kit, built once, measured on the golden corridor (game km x 0.660 to 0.740, y 4.620 to 4.800 plus the Chowk mouth; city_shop_boards live ring and the ten fixed views) and on the judge's fault views, re-shot at their cameras (harness/reports/walk/judge_PD-01_2026-11-25_1_s3394/walk.json poses; boundary poses in the packet). Findings carried, all outside the corridor but in the shared kit: the outside stair climbs across the wooden door or stands in front of a grille doorway (v07, v08, v10); the red outside stair climbs through the corrugated awning and lands inside the shop opening (b01_out_day); the Press Stationers board mirrored, text reads backwards (v08); shop boards and English blades up to the fifth and ninth floors of tall blocks (v03, v09, v15); the same AJMERI blade twice on one facade (v07); the Kesar Elaichi Traders board twice in one row (b02_in_day); a clinic board over a sari and steel pot shop (b01_out_day); a wall of boards with no shop under them (v10). The board census of P2-362 (city('boards'), game/debug/board_census.gd) is the tool for the trade and twin rules; extend it, do not fork it. Plain one-line board art (v02, v13) is P2-071's (the owner's sign photos), not this task's. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Stair census over the corridor's live ring and the fault views' tiles: 0 stair flights or stringers within 0.3 m of a door, a shop opening or an awning (count before and after printed)",
+        "Board census (city('boards')) on the corridor's live ring and at the fault views: 0 mirrored boards, 0 boards or blades above floor 2 over a shop, 0 boards whose trade differs from the room, 0 identical board texts twice within 10 fronts of one row (each count printed, before and after)",
+        "Re-shot at the judge's cameras, v07, v08, v10, v03, b01_out_day and b02_in_day read clean of those faults (shots named and read); city_shop_boards ok",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-434, then --compare P2-434; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.166Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-435",
+      "phase": "P2",
+      "title": "Shop fronts by the hour: open by day, lit from inside at night, sign light from the sign",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). A shared system (shop state by hour, shop glow and sign light), built once, measured on the golden corridor (game km x 0.660 to 0.740, y 4.620 to 4.800 plus the Chowk mouth; views pd01_market_fp_n, pd01_market_fp_s, pd01_crossing_chowk, pd01_chowk_mouth_w, pd01_south_drive, pd01_top) and on the judge's fault views re-shot at their cameras. Findings carried: white oval glows pasted on the facade round each vertical sign (v04, v05, v06, v12, v17, v18: blocker); the market front dark at dusk and night, no shop glow along it (v27, v39, from the corridor views; v38 dusk); every shutter down at midday (v08, v13, b02_in_day) and at night with no night bazaar (v04); the market front of shut office doors and dark glass where owner photos 03 and 04 (2025-10) show goods and stalls (v13); the sari shop at night a bright, evenly lit box showing its whole inside (b01_out_night); a noisy striped shutter texture with bright dashes (b01_out_night). Window and room cards (v04, v10, v11, v13, v17) are P2-092's and get a note there. Night light extras share the 0.8 ms line with the corridor night fittings. Pillar: Filmi, never cheap.",
+      "accept": [
+        "0 halo or glow decals on walls in the corridor's live ring (test); in pd01_market_fp_n_night and the re-shot v04 and v17 the wall round a lit blade falls off with no luma step over 0.08 between 10 cm rings (printed)",
+        "Shop census by hour in the corridor's live ring: 75 percent or more open from 10:00 to 20:00, and at 22:00 the share GOLDEN_STREET.md gives for night (one in three or as written), printed; v13 and b02_in_day re-shot at 15:00 show open fronts",
+        "pd01_south_drive_night and pd01_top_night: the market front at ground floor reads at least 2.0 times the luma of the facade above it (printed); a lit room is darker at its back than at its front, ratio 0.7 or less (b01_out_night re-shot)",
+        "golden_pd01_frame_night: night light extras 0.8 ms or less, frame p95 10.0 ms or less (fail 12.0), load printed; an independent critic scores the night market views 7.0 or more, no line under 6",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-435, then --compare P2-435; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.166Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-436",
+      "phase": "P2",
+      "title": "Corridor trees: layered neem and arjun crowns, fewer twins, soft leaf shadows",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: the tree kinds that stand in the golden corridor (game km x 0.660 to 0.740, y 4.620 to 4.800, the median D1 and both footpaths) and the corridor walk of task #1's golden scope; a shared vegetation kind, judged on the street. Findings carried: crowns are flat leaf cards in one umbrella layer, sky through the gaps, one green, flat on top, not the feathery neem of owner photo 06 (2025-10) (v01, v02, v07, v08, v11, v31); the same tree repeated, 32 of 50 to 56 of 74 trees with an identical twin in view, top mesh tree:arjun:0 17 of 19 (v03, v06, v09, v12, v15, v18, v21, v24); leaf and railing shadows with hard stair-stepped pixel edges (v07, b02_out_day). Also the P2-308 lines from P2-160 and P2-301: NSM median neem read as identical copies (forked trunk, same height and lean). Variation by seed (height, lean, crown mass, tint within the kind) plus one more crown build; shadow softness through the shadow filter or the crown's shadow level. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Neem and arjun crowns each score 7.0 or more from an independent critic, no line under 6, at 3 m and 15 m beside owner photo 06 (2025-10)",
+        "Clone check on the corridor walk (golden scope) and the ten fixed views: trees with an identical twin in view 30 percent or less, shrubs 30 percent or less (today up to 64 and 86 percent), printed per shot",
+        "Leaf and railing shadows in pd01_market_fp_n_day and the re-shot v07: no stair-step run over 2 px on a shadow edge (edge check printed)",
+        "city_vegetation_cost inside its line and golden_pd01_frame_day p95 10.0 ms or less (fail 12.0), load printed",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [
+        "P2-429"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.166Z",
+      "model": "opus",
+      "type": "prop"
+    },
+    {
+      "id": "P2-437",
+      "phase": "P2",
+      "title": "PD-01 surroundings: old city heights and fronts on the untouched blocks",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: the zone's untouched surroundings, outside the golden corridor (corridor game km x 0.660 to 0.740, y 4.620 to 4.800), on PD-01's tiles 2_-19, 2_-20, 3_-19, 3_-20; behind the corridor fixes. The judge's walk ran about 180 m north of the corridor (world z -4512 to -4529). Findings carried: 8 to 15 storey grey towers and four to six storey grey concrete blocks where the area board (2019 to 2026) and owner photos 03 and 05 (2025-10) show a 1 to 4 storey red-painted old city (v01, v02, v03, v04, v05, v06, v09, v12, v15, v18, v19, v21, v22, v23, v24); yellow-ochre plaster where the photos show red paint (v13); a cream balustrade with iron panels on the park edge where photo 01 shows the low red-painted wall (v14, v16, v20); a plain grey cracked compound wall (b02_out_day) and a cream to pink wall change at the PD-08 gate (b03_in_day); bare flat roofs with one black box (v03) and a bare dirt lot (v09); a thick plain plank awning and a black untextured underside (v20). Heights from the map where it has them, the area profile's cap otherwise, by restyle rings as task #5 does in the corridor. No footprint, road or block moves: a dirt lot stays a lot and gets lived-in ground (map locked; any such need goes to the owner as a question). The Jama Masjid cue at b03 is P2-023's. One bake at the end. Pillar: The city opens up.",
+      "accept": [
+        "On the four tiles outside the corridor: 0 buildings over 5 storeys and 80 percent or more at 1 to 4 storeys (storey histogram printed before and after); 0 footprints, roads or blocks moved (placement report diff)",
+        "0 cream balustrade or grey compound wall segments facing the fort ground or the old city lanes (kit census printed); 60 percent or more of flat roofs over 50 m2 carry tanks, dishes or lines",
+        "Re-shot at the judge's cameras, v03, v09, v14, v15, v20, b02_out_day and b03_in_day: an independent critic scores them 6.5 or more, no line under 5.5, read beside the area board",
+        "One bake; tile bytes and stream_teleport inside their lines (printed)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-430",
+        "P2-431",
+        "P2-432",
+        "P2-433",
+        "P2-434",
+        "P2-435",
+        "P2-436"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.166Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-438",
+      "phase": "P2",
+      "title": "PD-01 surroundings roads: markings, the junction crossing, lamp pools, clean ground decals",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: the roads of PD-01's tiles 2_-19, 2_-20, 3_-19, 3_-20 outside the golden corridor (game km x 0.660 to 0.740, y 4.620 to 4.800); behind the corridor fixes. The corridor's road kit (markings, the street lamp rig, the twin-arm masts of task #2 where the area has them) runs out to the rest of the zone. Findings carried: black carriageways and crossings with no lamp pool at 2 and 15 m at night (v04, v05, v06, v10, v11, v16, v22, v23, v24); a carriageway with no lane or centre line and one flat tone of asphalt (v19); the crossing a blank apron with no zebra, stop line or signal (v20); pasted ground decals with hard edges: a flat sand patch on the footpath (v02), a rust-brown blotch on the asphalt (v16), a smeared yellow blob in front of a cart (b01_in_day); speckle on 7.1 percent of blocks (v15); 0.35 percent of the frame flickering (v14). Signals and markings follow the lane model; no road moves (map locked). One bake at the end if markings are baked. Pillar: The city opens up.",
+      "accept": [
+        "Night walk of the zone (zone-wide scope, 22:00): 0 shots where the carriageway within 15 m of the camera reads mean luma under 0.04 (printed per shot)",
+        "Every carriageway over 6 m wide on the four tiles carries lane or edge lines, and every signal junction has a zebra, stop lines and signal heads: missing count 0 (census printed)",
+        "Walk shots of the zone: speckle under 0.07 and flicker under 0.0015 in every shot; the re-shot v02, v16 and b01_in_day show no hard-edged blotch decal (read)",
+        "One bake if needed; tile bytes and stream_teleport inside their lines (printed)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-430",
+        "P2-431",
+        "P2-432",
+        "P2-433",
+        "P2-434",
+        "P2-435",
+        "P2-436"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.167Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-439",
+      "phase": "P2",
+      "title": "PD-01 surroundings street life by recipe: parked kerbs, barricades only at closures, lived-in edges",
+      "desc": "Look-judge PD-01 2026-11-25 (report harness/data/judge/PD-01/2026-11-25.json). Scope: PD-01's tiles 2_-19, 2_-20, 3_-19, 3_-20 outside the golden corridor (game km x 0.660 to 0.740, y 4.620 to 4.800); behind the corridor fixes. The corridor's plot and dressing recipes (harness/data/plot_edges.json rings, dressing recipes of P2-013, task #4's stand and forecourt rules) run out to the zone's other roads at the area profile's numbers. Findings carried: road and footpaths empty of parked cars, autos, two-wheelers, carts and stalls where photos 03 and 05 (2025-10) show the kerb lined (v01, v02, v05, v07, v08, v11, v16, v17, v19, v21, v22, v23); the same red plastic barricade six or more times along both kerbs and on the median walk and footpaths with no closure to guard (v01, v07, v08, v10, v14); the same green and blue bin pair down the median (v08); kerb foot, road edge and wall base clean with no litter, dust band or damp (v01, v13). People and moving traffic off the corridor are P3-028 and P3-025 and stay later. Pillar: The city opens up.",
+      "accept": [
+        "Parked vehicles and stalls per 100 m of kerb on the four tiles within 20 percent of the area profile (printed per area); 0 placements in a lane, crossing or junction (test)",
+        "Barricades only where a closure rule puts them: 0 barricades on medians or footpaths away from a closure, 0 rows of 3 or more identical props in any walk shot (pattern check printed)",
+        "Zone-wide walk shots by day: 0 shots with an empty kerb over 40 m in view where the area profile has parking (read), re-shot v01, v07 and v13 read beside photos 03 and 05 (2025-10)",
+        "golden_pd01_vehicle_cost unchanged within 0.05 ms (the corridor's line), load printed",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-432",
+        "P2-437"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:08:48.167Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-440",
+      "phase": "P2",
+      "title": "Red Fort moat: a wide dry moat with grassy sloped banks, not a thin deep slot (owner walk 2026-11-26)",
+      "desc": "Owner after his golden walk (shot harness/design/reference/owner/2026-11-26_golden_walk_31.png): 'these ditches in front of Redfort look so fake, so thin, so deep. That's not true.' The real moat in front of the Lahori Gate and along the wall is a wide, shallow, dry moat with grassed sloping banks and a stone revetment on the wall side. Map locked: the moat line stays where the map has it; only its section changes.",
+      "accept": [
+        "Moat width, depth and bank slope from dated photos and the facts file, printed against the old section",
+        "Shots from the forecourt, from 14 m up and at the gate bridge beside dated photos, read; critic 7.0 or more, no line under 6",
+        "landmark_heroes ok, 0 console errors; nothing on the map moved",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The landmark stands at its registry position (north is up, -Z in the world) and its footprint matches the facts file within the stated tolerance (test)",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:41:58.307Z",
+      "model": "opus",
+      "type": "landmark"
+    },
+    {
+      "id": "P2-441",
+      "phase": "P2",
+      "title": "Night light you can see: glare and bloom on the fort floodlights, visible fittings for every lit face inside the fort, light spill on the ground below lit walls (owner walk 2026-11-26)",
+      "desc": "Owner (shots ..._32.png and the fort front at night): 'there are lights at night which you see, which are trying to glow the red fort. When I come in front of them, some glare and all should come ... Same thing I see inside the red fort as well. Some buildings are just lit up. You don't know where the light source is. Plus, if the buildings are lit up, the road just below it is not lit up at all. It should be lit up somewhere because of the reflection.' Every flood has a visible fitting with a glare halo when looked at; every lit wall throws a soft pool on the ground and road at its foot. Overlaps P2-430 (corridor night fittings) and P2-428 (Naubat flood source): this task owns the glare, the fitting and the ground spill for the whole fort and its forecourt; note the others.",
+      "accept": [
+        "Looking into a flood from 5 to 20 m shows a bloom or glare halo on the fitting (shot read, luma at the fitting)",
+        "Every lit fort face in the owner's views has a visible fitting in frame or within 20 m (list printed)",
+        "Ground and road at the foot of a lit wall at night at least 1.5 times the luma 10 m away (printed per site)",
+        "Frame p95 at the fort night views within 0.5 ms of before; 0 console errors",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-441, then --compare P2-441; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-25T21:41:58.308Z",
+      "model": "opus",
+      "type": "look",
+      "started": "2026-11-25T22:03:08.195Z"
+    },
+    {
+      "id": "P2-442",
+      "phase": "P2",
+      "title": "Aviation beacon: a blinking red light on the temple spire tips at night (owner walk 2026-11-26)",
+      "desc": "Owner (shot ..._33.png, the Gauri Shankar or Lal Mandir spires at the crossing): 'The tip of this temple should have a red dot light which should blink on and off like we see on those telecom towers.' A small red lamp on each spire finial, about 1 s on and 1 s off, visible at night from the crossing, off by day.",
+      "accept": [
+        "A red beacon on each spire tip blinks at night (two shots 1 s apart, luma on and off printed), off by day",
+        "It reads as a point light at 50 m and 200 m (shots read); 0 console errors",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:41:58.309Z",
+      "model": "sonnet",
+      "type": "prop"
+    },
+    {
+      "id": "P2-443",
+      "phase": "P2",
+      "title": "Odd dark road patch at the Chandni Chowk west crossing near the Central Baptist Church (owner walk 2026-11-26)",
+      "desc": "Owner (shot ..._34.png): 'this road patch out of nowhere on the side ... looks a little weird.' A dark asphalt polygon sticks out across the crossing with straight cut corners that follow no lane, kerb or footpath. Find what draws it (junction fill, a road decal or the ground mesh) and make the crossing surface follow its kerbs. Map locked: no road moves.",
+      "accept": [
+        "The crossing surface follows the kerb lines with no stray polygon (top shot before and after, read)",
+        "Junction tests pass; 0 console errors; nothing on the map moved",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:41:58.309Z",
+      "model": "opus",
+      "type": "map"
+    },
+    {
+      "id": "P2-444",
+      "phase": "P2",
+      "title": "Chandni Chowk density: more people and traffic on the Chowk and the crossing (owner walk 2026-11-26)",
+      "desc": "Owner: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.' Raise the people and vehicle counts on the Chowk and the crossing toward a dense weekday afternoon (dated photos), keeping the frame budget. Overlaps P2-432 (corridor life in the fixed views) and P2-439 (surroundings life): this task sets the new density numbers in GOLDEN_STREET.md section 6 with the owner's words and tunes them once.",
+      "accept": [
+        "People per 100 m and vehicles per minute on the Chowk and the crossing raised to the new targets from dated photos (before and after printed)",
+        "golden_pd01_life passes at the new numbers; frame p95 at the golden views under 12 ms in a quiet window; 0 console errors",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T21:41:58.309Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-445",
+      "phase": "P2",
+      "title": "Trim the look-judge instructions under the 6,144 byte cap and sit the judge exam again",
+      "desc": "From P2-429: the size test on .claude/agents/look-judge.md fails on main (7,761 bytes, cap 6,144) since P2-165 added text. Move detail into the judge's linked docs without losing a rule, then run judge.mjs exam and grade it, so the golden-scope re-judge after P2-430 to P2-436 runs on a passed exam. Do not edit harness/data/rules.json or brief_digest.json while the exam runs.",
+      "accept": [
+        "look-judge.md is 6,144 bytes or less and the size test passes",
+        "Every rule line that left the file is in a linked doc, listed in the report",
+        "judge.mjs exam --grade passes on the trimmed file",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:02:19.440Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-446",
+      "phase": "P2",
+      "title": "Six imported cars: photo boards, dimension sheets and licences (light slot, no game run)",
+      "desc": "Light slot task: data and references only, no game run, no bake, no shots of the game. Replan RP-80 (owner 2026-11-25: \"How long will this car thing take so that all these cars, traffic and all is real now and I can see them in the game?\"). The cars and their body ids: 2022 Maruti Suzuki Swift Dzire as sedan_desire (Maroota Swish Desire), 2022 Suzuki Ertiga as mpv_yatriga (Maroota Yatriga), 2022 Maruti Suzuki Baleno as hatch_balloono (Maroota Balloono), 2024 Maruti Suzuki Eeco as van_ekko (Maroota Ekko), Renault Triber as mpv_tribe (pick a parody make and name in the pattern of the set: a sound-alike, never the real mark), 2020 Maruti Suzuki Alto 800 as hatch_aalu (Maroota Aalu 800). Raw files in assets_inbox/vehicles_raw/ (gitignored; read only their glTF asset block, do not load them in the game). Model the work on P2-339 (harness/design/reference/cars/suv_bichhoo/BOARD.md and the sheet block of game/data/vehicles/platform/bodies/suv_bichhoo.json). Pillar: The city opens up.",
+      "accept": [
+        "For each of the six, game/data/vehicles/platform/bodies/<id>.json holds a sheet block: length, width, height, wheelbase, front and rear track, tyre size, kerb mass, power, torque and gear ratios where published, 0 to 100 km/h and braking where published, each number with its source and the date read; all six files parse (node check printed)",
+        "2 or more dated public photos per car (front three quarter and rear three quarter at least), added with reality.mjs refs-add and listed in harness/design/reference/cars/<id>/BOARD.md",
+        "The licence of each raw file is read from its glTF asset block and its source page (credits.json has rows for all but the Triber) and written into the body file: each allows a free public game, or the car is marked not usable with the reason",
+        "No game run and no bake: the change touches only the six body files, the six boards and their photos (git diff --stat pasted)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.924Z",
+      "model": "opus",
+      "type": "planner",
+      "lane": "cars",
+      "look": false,
+      "order": 20,
+      "started": "2026-11-25T22:14:32.203Z",
+      "done": "2026-11-25T22:32:33.445Z",
+      "summary": "Six body files with 16 sourced sheet fields each (unpublished ones null with where looked), 19 dated Commons photos via refs-add on six boards, all six raw files CC-BY 4.0 and usable (credit in each body file; Triber credits row with P2-452). Checked by the orchestrator: files parse, 0 numbers without source, boards and photos present, diff only these files. No game run.",
+      "commit": "45de5255"
+    },
+    {
+      "id": "P2-447",
+      "phase": "P2",
+      "title": "Small car chassis as data: mono_fwd (front drive) and van_rwd, with an engine per car",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80. Read harness/design/VEHICLE_PLATFORM.md sections 2, 3 and 5, game/data/vehicles/platform/chassis/ladder_suv.json and the sheets of the six cars (the reference task). The six imported cars (Dzire, Ertiga, Baleno, Triber, Alto 800 front drive; Eeco rear drive with the engine under the front seats) do not fit ladder_suv. Write two chassis files: mono_fwd (monocoque, engine in front, front drive; fit ranges that hold all five front drive sheets with 3 percent to spare, tyre radius down to the Alto 800's 145/80 R12) and van_rwd (the Eeco). If the drivetrain only drives the rear axle, add the driven axle as a chassis field (front or rear) on one code path, no special case per car. Each car's engine and gearbox is an engine entry picked by the car file (engine: <id>), from its sheet's public figures. A plain mule body on each (hatch_mule, van_mule, as suv_mule was made in P2-324) so the chassis drives before any import. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Pillar: The city opens up.",
+      "accept": [
+        "mono_fwd and van_rwd pass the chassis check, and the fit table of all six sheets (wheelbase, tracks, tyre radius, sill clearance against each range) is printed with every number inside its range",
+        "Scenario fwd_accel (course, input only, hatch_mule on mono_fwd with the Baleno engine): the drive torque reaches only the front wheels (per wheel numbers printed) and 0 to 100 km/h is within 15 percent of the Baleno sheet's figure; van_accel does the same for the Eeco on van_rwd with the rear wheels",
+        "Unit tests: the fit picks the engine the car file names; an unknown engine and a car outside the chassis range are refused with named reasons",
+        "Old tunes unchanged: car_accel, car_brake, auto_tip, scooter_stable and the Bichhoo on ladder_suv repeat within 1 percent (printed)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-342"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.924Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "cars",
+      "look": false,
+      "order": 90
+    },
+    {
+      "id": "P2-448",
+      "phase": "P2",
+      "title": "Imported car 1 of 6: 2022 Maruti Suzuki Swift Dzire as sedan_desire through the body intake, with its own wheels",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack sedan_desire (Maroota Swish Desire) from assets_inbox/vehicles_raw/2022_maruti_suzuki_swift_dzire.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/sedan_desire.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body sedan_desire, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/sedan_desire.json so --vehicle=sedan_desire drives it, the course scenarios sedan_desire_accel and sedan_desire_brake, and platform_row_cost_sedan_desire (a copy of platform_row_cost_bichhoo). It is the most common car in Delhi traffic and the taxi body, so it goes first and proves the intake on a small front drive car; write what the other five should copy in harness/state/knowledge/<area>.md. The delivered model_veh_dzire flickers inside its body (P3-042): check this pack for coplanar or overlapping body parts at the cause. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=sedan_desire. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Pack sedan_desire passes body_pack_check with bonnet, 4 doors, the boot lid, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+        "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+        "Independent critic for veh_sedan_desire (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+        "sedan_desire_accel and sedan_desire_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+        "platform_row_cost_sedan_desire (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-446",
+        "P2-447",
+        "P2-341"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.925Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars",
+      "look": true,
+      "order": 100
+    },
+    {
+      "id": "P2-449",
+      "phase": "P2",
+      "title": "Imported car 2 of 6: 2022 Suzuki Ertiga as mpv_yatriga through the body intake, with its own wheels",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack mpv_yatriga (Maroota Yatriga) from assets_inbox/vehicles_raw/2022_suzuki_ertiga.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/mpv_yatriga.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body mpv_yatriga, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/mpv_yatriga.json so --vehicle=mpv_yatriga drives it, the course scenarios mpv_yatriga_accel and mpv_yatriga_brake, and platform_row_cost_mpv_yatriga (a copy of platform_row_cost_bichhoo). A seven seat MPV and a common taxi body. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=mpv_yatriga. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Pack mpv_yatriga passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+        "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+        "Independent critic for veh_mpv_yatriga (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+        "mpv_yatriga_accel and mpv_yatriga_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+        "platform_row_cost_mpv_yatriga (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-446",
+        "P2-447",
+        "P2-448"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.925Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars",
+      "look": true,
+      "order": 110
+    },
+    {
+      "id": "P2-450",
+      "phase": "P2",
+      "title": "Imported car 3 of 6: 2022 Maruti Suzuki Baleno as hatch_balloono through the body intake, with its own wheels",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack hatch_balloono (Maroota Balloono) from assets_inbox/vehicles_raw/2022_maruti_suzuki_baleno.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/hatch_balloono.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body hatch_balloono, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/hatch_balloono.json so --vehicle=hatch_balloono drives it, the course scenarios hatch_balloono_accel and hatch_balloono_brake, and platform_row_cost_hatch_balloono (a copy of platform_row_cost_bichhoo). Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=hatch_balloono. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Pack hatch_balloono passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+        "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+        "Independent critic for veh_hatch_balloono (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+        "hatch_balloono_accel and hatch_balloono_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+        "platform_row_cost_hatch_balloono (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-446",
+        "P2-447",
+        "P2-448"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.925Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars",
+      "look": true,
+      "order": 120
+    },
+    {
+      "id": "P2-451",
+      "phase": "P2",
+      "title": "Imported car 4 of 6: 2024 Maruti Suzuki Eeco as van_ekko through the body intake, with its own wheels",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack van_ekko (Maroota Ekko) from assets_inbox/vehicles_raw/2024_maruti_suzuki_eeco.glb, on the van_rwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/van_ekko.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body van_ekko, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/van_ekko.json so --vehicle=van_ekko drives it, the course scenarios van_ekko_accel and van_ekko_brake, and platform_row_cost_van_ekko (a copy of platform_row_cost_bichhoo). The sliding side doors get a slide mount in the parts map (a track along the body and its travel, read from the file); if the assembler has no slide mount, add one on the hinge mount's code path (unit tested). Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=van_ekko. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Pack van_ekko passes body_pack_check with bonnet panel, 2 front doors, 2 sliding side doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+        "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+        "Independent critic for veh_van_ekko (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+        "van_ekko_accel and van_ekko_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+        "platform_row_cost_van_ekko (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-446",
+        "P2-447",
+        "P2-448"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.926Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars",
+      "look": true,
+      "order": 130
+    },
+    {
+      "id": "P2-452",
+      "phase": "P2",
+      "title": "Imported car 5 of 6: Renault Triber as mpv_tribe through the body intake, with its own wheels",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack mpv_tribe (the parody name the reference task picked) from assets_inbox/vehicles_raw/renault_triber.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/mpv_tribe.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body mpv_tribe, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/mpv_tribe.json so --vehicle=mpv_tribe drives it, the course scenarios mpv_tribe_accel and mpv_tribe_brake, and platform_row_cost_mpv_tribe (a copy of platform_row_cost_bichhoo). If the reference task marked its licence not usable, skip this task with that reason. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=mpv_tribe. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Pack mpv_tribe passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+        "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+        "Independent critic for veh_mpv_tribe (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+        "mpv_tribe_accel and mpv_tribe_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+        "platform_row_cost_mpv_tribe (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-446",
+        "P2-447",
+        "P2-448"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.926Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars",
+      "look": true,
+      "order": 140
+    },
+    {
+      "id": "P2-453",
+      "phase": "P2",
+      "title": "Imported car 6 of 6: 2020 Maruti Suzuki Alto 800 as hatch_aalu through the body intake, with its own wheels",
+      "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack hatch_aalu (Maroota Aalu 800) from assets_inbox/vehicles_raw/2020_maruti_suzuki_alto_800.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/hatch_aalu.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body hatch_aalu, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/hatch_aalu.json so --vehicle=hatch_aalu drives it, the course scenarios hatch_aalu_accel and hatch_aalu_brake, and platform_row_cost_hatch_aalu (a copy of platform_row_cost_bichhoo). The smallest car: 145/80 R12 tyres, so check the arch fit at full bump. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=hatch_aalu. Pillar: Filmi, never cheap.",
+      "accept": [
+        "Pack hatch_aalu passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+        "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+        "Independent critic for veh_hatch_aalu (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+        "hatch_aalu_accel and hatch_aalu_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+        "platform_row_cost_hatch_aalu (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-446",
+        "P2-447",
+        "P2-448"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.926Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars",
+      "look": true,
+      "order": 150
+    },
+    {
+      "id": "P2-454",
+      "phase": "P2",
+      "title": "After the golden gate: the six imported cars join the traffic and parked sets, cost measured on the street",
+      "desc": "Car lane task. It waits for P2-165 and P2-345 because it changes game/data/vehicles/vehicle_set.json and game/vehicles/vehicle_models.gd, which every traffic and parked car of the golden street uses (DEFERRED.md has the row). Replan RP-80 (owner 2026-11-25: \"How long will this car thing take so that all these cars, traffic and all is real now and I can see them in the game?\"). Follow P2-345 for the Bichhoo: vehicle_models.gd answers each platform car id with its pack models; vehicle_set.json gets sedan_desire, mpv_yatriga, hatch_balloono, van_ekko, mpv_tribe and hatch_aalu with make and name as their delivered rows (paints car, wear as today) and their weights in the traffic mixes and parked kinds; the delivered model_veh_dzire, model_veh_ertiga, model_veh_baleno, model_veh_eeco and model_veh_alto800 go to weight 0 (files and credits kept). Paint is random per car from the car list (owner 2026-11-25: \"i hoep these car can chnage colros as we need that so it looks random\"). VehicleSet.warm loads the packs on the main thread. Measure on the golden street only: the Red Fort crossing corridor, x 0.660 to 0.740 km, y 4.620 to 4.800 km, its fixed views (GOLDEN_STREET.md) and the scenarios golden_pd01_vehicle_cost_traffic and golden_pd01_vehicle_cost_parked. City-wide numbers are not this task's. Pillar: The city opens up.",
+      "accept": [
+        "golden_pd01_vehicle_cost_traffic and golden_pd01_vehicle_cost_parked: the vehicles line rises 0.5 ms or less over main's run (decisions.md 2026-11-26 target 0.3 to 0.5 ms), vehicle draw calls rise 5 percent or less, p95 frame time 12 ms or less (both runs pasted, perf window on a quiet machine, load printed)",
+        "Three fixed golden views by day and one at night, re-shot: each of the six cars is found in traffic or parked at the same fidelity as its neighbours with all wheels on the ground (support check), and close shots (1 to 3 m) of two parked ones read as the real vehicle (verifier reads the shots)",
+        "Unit test: 100 spawns of each car give 5 or more paints; the five delivered models are at weight 0 and --platform-cars=off gives the old set back (one A/B shot pair)",
+        "The boot warm of the vehicle set grows by under 300 ms (printed before and after) and 8 of 8 boots at rajpath_india_gate reach the game; the shimmer of the 10 golden views is printed per vehicle body (the Dzire count closes or updates P3-042)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-345",
+        "P2-165",
+        "P2-448",
+        "P2-449",
+        "P2-450",
+        "P2-451",
+        "P2-452",
+        "P2-453"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:10:48.926Z",
+      "model": "opus",
+      "type": "vehicle",
+      "lane": "cars",
+      "look": true,
+      "order": 170
+    },
+    {
+      "id": "P2-455",
+      "phase": "P2",
+      "title": "Bichhoo finish after the import: the cabin behind the glass, shut lines, row cost and the Play button",
+      "desc": "From the P2-344 round 2 verifier (critic veh_suv_bichhoo 6.69 REDO: light 5.5, detail 6.0; report harness/data/critic/P2-344/2026-11-26.json). Car lane, .worktrees/cars. (1) The cabin behind the glass reads as flat dark blocks at 1 to 3 m (bay_close_side_bichhoo, bay_close_rear_bichhoo, bay_chase): real seat shapes and shading from the file's interior, no striping or black blob on the rear glass. (2) Black slivers on the door shut lines, faceted lower front bumper, crumpled patch left of the tailgate mark (bay_close_front34_bichhoo, compare_close_*). (3) Night glass pure black (v2_bay_front34_night): glass picks up sky and street light. (4) Row cost platform_row_cost_bichhoo 0.73 ms against 0.4 (parked alone 0.578, traffic 0.397), measured at load 6.4 and 7.9: find the cost and measure in a quiet window. (5) The dashboard Play button cannot reach the Bichhoo: add a PLAY_CHOICES row with an id and args --vehicle=suv_bichhoo in harness/bin/playcopy.mjs and update harness/bin/tileset.test.mjs (stale since P2-427). (6) Print the level 1 gap audit (tools/vehicles/audit.mjs), which closes the partial of P2-335. Night head lamps (blown white blob, black pixel holes) are P2-341's lamp work. At most 2 rounds.",
+      "accept": [
+        "Independent critic for veh_suv_bichhoo: mean 7.0 or more, no line under 6, the views of P2-344 criterion 2 by day and night",
+        "Close shots at 1 to 3 m front, side and rear: seats and dash read as shapes behind the glass, no shut-line slivers, no facets or crumpled patch (read beside suv_n_raw)",
+        "platform_row_cost_bichhoo vehicles line 0.4 ms or less in a quiet window (load printed)",
+        "The dashboard Play page offers the Bichhoo and starts the game with --vehicle=suv_bichhoo (command and test printed); tileset.test.mjs passes",
+        "Level 1 audit prints no gap over 3 mm between parts",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T22:43:37.843Z",
+      "model": "opus",
+      "type": "bug"
     }
   ]
 }

@@ -1,0 +1,118 @@
+{
+  "_doc": "Body hatch_aalu (P2-446): the Maroota Aalu 800, parody of the 2020 Maruti Suzuki Alto 800 (2019 to 2023 facelift, BS6, 796 cc F8D three-cylinder). No real brand mark anywhere. Reference only so far: the dimension sheet with a source for every number, the licence of the raw file and the board harness/design/reference/cars/hatch_aalu/BOARD.md. The imported body (pack, needs) is written later by the body intake (node tools/vehicles/build.mjs --body hatch_aalu, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "hatch_aalu",
+  "name": "Maroota Aalu 800",
+  "make": "Maroota",
+  "model": "Aalu 800",
+  "draw": "import",
+  "real_car": "2020 Maruti Suzuki Alto 800 (2019 to 2023 facelift, BS6, 796 cc F8D three-cylinder)",
+  "stand_in": "model_veh_alto800",
+  "sheet": {
+    "_doc": "Dimension sheet (P2-446), the 2019 to 2023 Alto 800 facelift (the shape of the raw file). Not the 2022 Alto K10 and not the pre-2019 car (3430 mm). India-spec; no official Maruti page is still up, so the aggregators carry it.",
+    "length_m": {
+      "value": 3.445,
+      "source": "https://www.cardekho.com/overview/Maruti_Alto_800/Maruti_Alto_800_VXI_BSVI.htm (\"Length 3445 mm\"); https://www.autocarindia.com/car-news/2019-maruti-suzuki-alto-vs-rivals-specifications-comparison-412734 agrees",
+      "read": "2026-11-26"
+    },
+    "width_m": {
+      "value": 1.49,
+      "other": 1.515,
+      "source": "https://91wheels.com/news/2020-maruti-suzuki-alto-800-bs6-first-look-review (\"Width: 1490 mm\"). cardekho, autocarindia and carwale show 1515 mm; 1490 is taken as the body without mirrors and is checked against the raw file by the intake (P2-453)",
+      "read": "2026-11-26"
+    },
+    "height_m": {
+      "value": 1.475,
+      "source": "https://www.cardekho.com/overview/Maruti_Alto_800/Maruti_Alto_800_VXI_BSVI.htm (\"Height 1475 mm\"); autocarindia agrees",
+      "read": "2026-11-26"
+    },
+    "wheelbase_m": {
+      "value": 2.36,
+      "source": "same page (\"Wheel Base 2360 mm\"); autocarindia and 91wheels agree",
+      "read": "2026-11-26"
+    },
+    "track_front_m": {
+      "value": 1.295,
+      "source": "https://www.cardekho.com/overview/Maruti_Alto_800/Maruti_Alto_800_VXI_BSVI.htm (\"Front Tread 1295 mm\"); the 2016 to 2019 page agrees",
+      "read": "2026-11-26"
+    },
+    "track_rear_m": {
+      "value": 1.29,
+      "source": "same page (\"Rear Tread 1290 mm\")",
+      "read": "2026-11-26"
+    },
+    "ground_clearance_m": {
+      "value": 0.16,
+      "source": "https://91wheels.com/news/2020-maruti-suzuki-alto-800-bs6-first-look-review (\"Ground clearance: 160 mm\"); https://carwale.com/maruti-suzuki-cars/alto-800/std-o \"160 mm (unladen)\"",
+      "read": "2026-11-26"
+    },
+    "tyre": {
+      "value": "145/80 R12",
+      "radius_m": 0.268,
+      "width_m": 0.145,
+      "rim": "12 in steel",
+      "source": "https://www.cardekho.com/overview/Maruti_Alto_800/Maruti_Alto_800_VXI_BSVI.htm (\"Tyre Size 145/80 R12\", \"Wheel Size 12 Inch\", steel); carwale and zigwheels agree. Radius = (304.8 + 2 x 116) / 2 mm",
+      "read": "2026-11-26"
+    },
+    "kerb_mass_kg": {
+      "value": 762,
+      "range": [
+        732,
+        762
+      ],
+      "source": "https://www.cardekho.com/overview/Maruti_Alto_800/Maruti_Alto_800_VXI_BSVI.htm (\"Kerb Weight 762 kg\", VXI); https://carwale.com STD (O) 732 kg",
+      "read": "2026-11-26"
+    },
+    "power_kw": {
+      "value": 35.3,
+      "rpm": 6000,
+      "source": "https://www.cardekho.com/overview/Maruti_Alto_800/Maruti_Alto_800_VXI_BSVI.htm (\"Max Power 47.33bhp@6000rpm\" = 35.3 kW)",
+      "read": "2026-11-26"
+    },
+    "torque_nm": {
+      "value": 69,
+      "rpm": 3500,
+      "source": "same page (\"Max Torque 69Nm@3500rpm\")",
+      "read": "2026-11-26"
+    },
+    "gearbox": {
+      "value": "5-speed manual, front-wheel drive",
+      "source": "https://www.cardekho.com/overview/Maruti_Alto_800/Maruti_Alto_800_VXI_BSVI.htm",
+      "read": "2026-11-26"
+    },
+    "gear_ratios": {
+      "value": null,
+      "source": "not found: cardekho, carwale, zigwheels, autocarindia; a forum set for the Pakistani F10A Alto is not this car",
+      "read": "2026-11-26"
+    },
+    "zero_100_s": {
+      "value": null,
+      "source": "not found: https://www.autocarindia.com/car-reviews-amp/2019-maruti-suzuki-alto-review-test-drive-412662 (2019-05-10) gives no timings; a 2016 test of the older car (14.37 s) is not used",
+      "read": "2026-11-26"
+    },
+    "braking_m": {
+      "value": null,
+      "source": "not found: no published braking distance",
+      "read": "2026-11-26"
+    }
+  },
+  "licence": {
+    "_doc": "Licence of the raw model (P2-446 criterion 3), read 2026-11-26 from the glTF asset block of assets_inbox/vehicles_raw/2020_maruti_suzuki_alto_800.glb (main checkout, gitignored) and from its source page through the Sketchfab API (api.sketchfab.com/v3/models/<uid>, the data behind the page). The model shows a real car; the game uses only its shape: badges, names and logos are removed and the car carries its parody name.",
+    "raw_file": "assets_inbox/vehicles_raw/2020_maruti_suzuki_alto_800.glb",
+    "gltf_asset": {
+      "title": "2020 Maruti Suzuki Alto 800",
+      "author": "BHP3D (https://sketchfab.com/BHP3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2020-maruti-suzuki-alto-800-dad66ee4a05a4f51bd0b9bf64ba6d4ef"
+    },
+    "source_page": {
+      "url": "https://sketchfab.com/3d-models/2020-maruti-suzuki-alto-800-dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+      "licence": "CC Attribution (CC BY 4.0): \"Author must be credited. Commercial use is allowed.\"",
+      "downloadable": true,
+      "published": "2024-11-12",
+      "read": "2026-11-26"
+    },
+    "credits_row": "veh_alto800",
+    "credit": "Vehicle model \"2020 Maruti Suzuki Alto 800\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Aalu 800",
+    "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  }
+}

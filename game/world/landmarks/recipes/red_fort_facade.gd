@@ -8,12 +8,15 @@ extends RefCounted
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Ground := preload("res://world/landmarks/recipes/red_fort_ground.gd")
+const Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
 
-## The sandstone of the fort (red_fort_gate.gd) and the lime, marble and paint of its buildings, from the dated photos
-## (harness/design/reference/reality/lm_fort_*).
-const RED := Color("#9a5341")
-const RED_DARK := Color("#7a3f31")
-const RED_LIGHT := Color("#ad6650")
+## The sandstone of the fort and the lime, marble and paint of its buildings, from the dated photos
+## (harness/design/reference/reality/lm_fort_*). P2-422 (owner 2026-11-26, his shots 28 to 30: "the inner walls also
+## have color differences ... Some is very bright orange, some is a little dull"): the inside drew its own brighter
+## orange (#9a5341) beside the wall's red-brown; every part of the fort now takes the one stone of red_fort_gate.gd.
+const RED := Gate.RED
+const RED_DARK := Gate.RED_DARK
+const RED_LIGHT := Gate.RED_LIGHT
 const LIME := Color("#eee8da")
 const LIME_DIRTY := Color("#d8cdb3")
 ## (round 2: #f6f3ec read cream in the sun; the photos' marble is a cooler white)

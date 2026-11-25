@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-422",
+  "commit": "d9c8017f",
+  "sha": "d9c8017f8d28c23c9768d8c9fcc0cf83e053f916",
+  "date": "2026-11-26",
+  "hash": "b07d06e29a72909c",
+  "from": "harness/reports/critic/P2-422.md",
+  "imported": "2026-11-25T20:40:09.389Z",
+  "recorded": [
+    "lm_fort_naubat_khana",
+    "lm_fort_diwan_i_aam"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_fort_naubat_khana",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 5.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "block, arch, chhatris read in plan (pc_own29_t11_v",
+        "size": "three storeys beside the barrack (pc_own29_t11_v",
+        "material": "one shared red, now brick red not orange; saturation 0.42 to 0.70 against the photo's 0.30 (ov sheet row 2",
+        "wear": "clean block variation, no stains (ov sheet row 4",
+        "detail": "flat face at 10 m, no jali read (pc_own29_t11_v",
+        "mounting": "plinth on the lawn (pc_own29_t11_v",
+        "light": "night face and floods not re-read this round, still the P2-364 line",
+        "game": "recognisable landmark"
+      },
+      "note": "Average 6.4. Colour fixed; Naubat items of criterion 3 not attempted"
+    },
+    {
+      "id": "lm_fort_diwan_i_aam",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "open multifoil arcade (ov sheet row 4",
+        "size": "columns 3.5 m (ov sheet row 4",
+        "material": "same red as the wall, but 3 m saturation 0.64 against the photo's 0.37 (ov sheet row 4",
+        "wear": "block variation, no dust at column feet (ov sheet row 4",
+        "detail": "wedge steps, no plaster band (ov sheet row 4",
+        "mounting": "columns on the plinth (ov sheet row 4",
+        "light": "soft shade by day, night not re-read",
+        "game": "a place to walk into"
+      },
+      "note": "Average 7.0"
+    }
+  ]
+}

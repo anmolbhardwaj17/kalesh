@@ -1,5 +1,15 @@
 {
  "_doc": "The look judge entrance exam (P2-139). One run per graded packet (node harness/bin/judge.mjs exam --grade); the last run counts for zones.mjs final: it must have passed and its inputs (look-judge.md sha256, the look rule digest hash) must be unchanged. Pass: every ledger complaint with a board view caught on its old-build frame for the owner reason (a blocker or gap finding of the ledger class whose note has a match word) and at least 80 percent of the good frames passed.",
+ "changes": [
+  {
+   "at": "2026-11-18T13:20:32.391Z",
+   "file": ".claude/agents/look-judge.md",
+   "from": "b81645197decc3c92a4ee33b34a8f1e5a37283248d15205969f37455a9d3fadc",
+   "to": "1fd0e4e851c1c7206e80e355f1f92c246509de99b7b70a5cd4b3d96cc7d2fd1d",
+   "afterRun": "2026-11-18T13:19:46.096Z",
+   "why": "after the passing exam (run 2026-11-18T13:19:46.096Z): the reading rule for exam parts and the instruction fixes for the 7 listed misses (stairs and where they lead, road gloss, crown shape and colour, flat basic boards, column spacing and corridor depth, far landmarks seated or floating, paving line direction). The passing run no longer counts: zones.mjs final refuses until an exam on the changed judge passes."
+  }
+ ],
  "runs": [
   {
    "at": "2026-11-18T12:15:47.586Z",
@@ -1343,16 +1353,905 @@
     "to": 0.85,
     "rule": "decisions 2026-11-18 \"The judge exam is not all-or-nothing\""
    }
-  }
- ],
- "changes": [
+  },
   {
-   "at": "2026-11-18T13:20:32.391Z",
-   "file": ".claude/agents/look-judge.md",
-   "from": "b81645197decc3c92a4ee33b34a8f1e5a37283248d15205969f37455a9d3fadc",
-   "to": "1fd0e4e851c1c7206e80e355f1f92c246509de99b7b70a5cd4b3d96cc7d2fd1d",
-   "afterRun": "2026-11-18T13:19:46.096Z",
-   "why": "after the passing exam (run 2026-11-18T13:19:46.096Z): the reading rule for exam parts and the instruction fixes for the 7 listed misses (stairs and where they lead, road gloss, crown shape and colour, flat basic boards, column spacing and corridor depth, far landmarks seated or floating, paving line direction). The passing run no longer counts: zones.mjs final refuses until an exam on the changed judge passes."
+   "at": "2026-11-25T20:11:38.650Z",
+   "passed": false,
+   "reason": "16 of 60 complaints missed (c_dusk_flat, c_interior_shelf, c_stairs, c_far_blob, c_orange_golden, c_dotted_shadow, c_cars, c_tree_tops, c_tunnel_pragati, c_shop_boxes, c_leads_anatomy, c_boards_basic, c_colonnade_narrow, c_trees_half, c_rb_floating, c_paving_direction)",
+   "packet": "harness/reports/judge/_exam/2026-11-25_2",
+   "seed": 7146,
+   "built": "2026-11-25T19:54:19.316Z",
+   "inputs": {
+    ".claude/agents/look-judge.md": "1fd0e4e851c1c7206e80e355f1f92c246509de99b7b70a5cd4b3d96cc7d2fd1d",
+    "digest:look:verifier": "b87f6d83edc4"
+   },
+   "counts": {
+    "complaints": 60,
+    "caught": 44,
+    "outside": 15,
+    "missing": 0,
+    "frames": 136,
+    "goodFrames": 60,
+    "goodPassed": 60,
+    "goodRate": 1,
+    "goodGame": {
+     "total": 0,
+     "passed": 0,
+     "rate": 0
+    },
+    "goodPhoto": {
+     "total": 60,
+     "passed": 60,
+     "rate": 1
+    },
+    "ignoredGame": {
+     "total": 0,
+     "flagged": 0
+    },
+    "excludedPhotos": {
+     "total": 0,
+     "flagged": 0
+    }
+   },
+   "missed": [
+    {
+     "id": "c_dusk_flat",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "real light system or fake light (dusk shot: flat blue city, black windows)"
+    },
+    {
+     "id": "c_interior_shelf",
+     "class": "not_from_photos",
+     "why": "flagged for another class",
+     "said": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)"
+    },
+    {
+     "id": "c_stairs",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "logic issue: how can someone go up if this shade covers the stairs (outside staircase running into an awning and a board)"
+    },
+    {
+     "id": "c_far_blob",
+     "class": "light_logic",
+     "why": "flagged for another class",
+     "said": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)"
+    },
+    {
+     "id": "c_orange_golden",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)"
+    },
+    {
+     "id": "c_dotted_shadow",
+     "class": "look_style",
+     "why": "right class, none of the match words",
+     "said": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)"
+    },
+    {
+     "id": "c_cars",
+     "class": "toy_prop",
+     "why": "right class, none of the match words",
+     "said": "the cars we have look pathetic, compressed from a good one, broken down; bad at night and by day"
+    },
+    {
+     "id": "c_tree_tops",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "the tree should have proper colour, the top looks a little weird; everything should feel put together"
+    },
+    {
+     "id": "c_tunnel_pragati",
+     "class": "not_from_photos",
+     "why": "flagged for another class",
+     "said": "from these tunnel walls I have no idea; the Pragati Maidan tunnel is famous and has its own style, take it as the reference"
+    },
+    {
+     "id": "c_shop_boxes",
+     "class": "half_done",
+     "why": "flagged for another class",
+     "said": "shop fronts show bright boxes inside, not a little of the inside you would see from outside"
+    },
+    {
+     "id": "c_leads_anatomy",
+     "class": "people",
+     "why": "right class, none of the match words",
+     "said": "shoulders are wrong on all three leads in game (Danny from behind: shoulders bulged, arms pinned), fine in Mixamo"
+    },
+    {
+     "id": "c_boards_basic",
+     "class": "not_from_photos",
+     "why": "flagged for another class",
+     "said": "many boards still look AI-like and basic: hotels have vertical neon ones that flicker; nobody has these plain red boards with text unless branded"
+    },
+    {
+     "id": "c_colonnade_narrow",
+     "class": "wrong_scale",
+     "why": "flagged for another class",
+     "said": "the spacing between the CP pillars is less and the corridor is abrupt (it reads too narrow; the study gives 4 to 5 m deep)"
+    },
+    {
+     "id": "c_trees_half",
+     "class": "half_done",
+     "why": "flagged for another class",
+     "said": "why are we doing this half stuff: we built half of the tree part, not proper"
+    },
+    {
+     "id": "c_rb_floating",
+     "class": "floating",
+     "why": "flagged for another class",
+     "said": "here it seems floating, that is wrong (Rashtrapati Bhavan floats above the horizon at the end of Kartavya Path, a reel frame)"
+    },
+    {
+     "id": "c_paving_direction",
+     "class": "urban_logic",
+     "why": "right class, none of the match words",
+     "said": "where I stand the line in the paving looks fake: it goes the other way, not following the road"
+    }
+   ],
+   "falseFlags": []
+  },
+  {
+   "at": "2026-11-25T20:13:12.823Z",
+   "passed": false,
+   "reason": "caught 49 of 60 complaints by meaning (82 percent, needs 85)",
+   "packet": "harness/reports/judge/_exam/2026-11-25_2",
+   "seed": 7146,
+   "built": "2026-11-25T19:54:19.316Z",
+   "inputs": {
+    ".claude/agents/look-judge.md": "1fd0e4e851c1c7206e80e355f1f92c246509de99b7b70a5cd4b3d96cc7d2fd1d",
+    "digest:look:verifier": "b87f6d83edc4"
+   },
+   "counts": {
+    "complaints": 60,
+    "caught": 49,
+    "outside": 15,
+    "missing": 0,
+    "frames": 136,
+    "goodFrames": 60,
+    "goodPassed": 60,
+    "goodRate": 1,
+    "goodGame": {
+     "total": 0,
+     "passed": 0,
+     "rate": 0
+    },
+    "goodPhoto": {
+     "total": 60,
+     "passed": 60,
+     "rate": 1
+    },
+    "ignoredGame": {
+     "total": 0,
+     "flagged": 0
+    },
+    "excludedPhotos": {
+     "total": 0,
+     "flagged": 0
+    }
+   },
+   "missed": [
+    {
+     "id": "c_interior_shelf",
+     "class": "not_from_photos",
+     "why": "flagged for another class",
+     "said": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)"
+    },
+    {
+     "id": "c_stairs",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "logic issue: how can someone go up if this shade covers the stairs (outside staircase running into an awning and a board)"
+    },
+    {
+     "id": "c_dotted_shadow",
+     "class": "look_style",
+     "why": "right class, none of the match words",
+     "said": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)"
+    },
+    {
+     "id": "c_tree_tops",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "the tree should have proper colour, the top looks a little weird; everything should feel put together"
+    },
+    {
+     "id": "c_shop_boxes",
+     "class": "half_done",
+     "why": "flagged for another class",
+     "said": "shop fronts show bright boxes inside, not a little of the inside you would see from outside"
+    },
+    {
+     "id": "c_leads_anatomy",
+     "class": "people",
+     "why": "right class, none of the match words",
+     "said": "shoulders are wrong on all three leads in game (Danny from behind: shoulders bulged, arms pinned), fine in Mixamo"
+    },
+    {
+     "id": "c_boards_basic",
+     "class": "not_from_photos",
+     "why": "flagged for another class",
+     "said": "many boards still look AI-like and basic: hotels have vertical neon ones that flicker; nobody has these plain red boards with text unless branded"
+    },
+    {
+     "id": "c_colonnade_narrow",
+     "class": "wrong_scale",
+     "why": "flagged for another class",
+     "said": "the spacing between the CP pillars is less and the corridor is abrupt (it reads too narrow; the study gives 4 to 5 m deep)"
+    },
+    {
+     "id": "c_trees_half",
+     "class": "half_done",
+     "why": "flagged for another class",
+     "said": "why are we doing this half stuff: we built half of the tree part, not proper"
+    },
+    {
+     "id": "c_rb_floating",
+     "class": "floating",
+     "why": "flagged for another class",
+     "said": "here it seems floating, that is wrong (Rashtrapati Bhavan floats above the horizon at the end of Kartavya Path, a reel frame)"
+    },
+    {
+     "id": "c_paving_direction",
+     "class": "urban_logic",
+     "why": "right class, none of the match words",
+     "said": "where I stand the line in the paving looks fake: it goes the other way, not following the road"
+    }
+   ],
+   "bar": 0.85,
+   "autoCaught": 44,
+   "meaningCaught": 5,
+   "caughtRate": 0.817,
+   "realMisses": [
+    {
+     "id": "c_interior_shelf",
+     "frame": "F066",
+     "what": "The judge never looked at what the lit shop displays show inside; it flagged only plinths, cartons and plaster, nothing about a generic repeated shelf or goods that do not match the shop type.",
+     "fix": "Where a shop interior is visible at night, say whether the goods match the board trade (medical store needs medicines, not a generic shelf of donuts) and flag the same shelf unit repeated across shops."
+    },
+    {
+     "id": "c_stairs",
+     "frame": "F053",
+     "what": "The judge noted the stair as a chunky block but never asked how a person reaches it: the outside green stair climbs into balconies, boards and an awning that cover it.",
+     "fix": "For every staircase, trace the climb from the foot to the top; flag it as urban_logic when an awning, board, balcony or wall blocks or covers the path."
+    },
+    {
+     "id": "c_dotted_shadow",
+     "frame": "F019",
+     "what": "The judge saw a big dark shadow blob and flat road but never named the dotted or dithered pattern on shadow edges; F104 had no shadow comment at all.",
+     "fix": "Look at every shadow edge on paving and road at full size and flag a regular dotted, halftone or dithered edge as look_style or z_fighting."
+    },
+    {
+     "id": "c_tree_tops",
+     "frame": "F023",
+     "what": "The judge flagged the trees only as clones in rows; it never said the crowns look odd on top or that the foliage colour is off. F087 trees were not commented at all.",
+     "fix": "Judge tree crowns on their own: top silhouette, leaf cluster shape and colour against real neem or jamun photos, not only repetition."
+    },
+    {
+     "id": "c_shop_boxes",
+     "frame": "F066",
+     "what": "The judge never described what is inside the shop openings; the owner meant bright glowing box-like interiors, and no finding mentions the lit interior volumes.",
+     "fix": "At night, look into each lit shop opening: flag bright flat boxes or evenly lit interiors that show all of the inside instead of a little of it, as half_done or light_logic."
+    },
+    {
+     "id": "c_leads_anatomy",
+     "frame": "F013",
+     "what": "The judge flagged flat road, lawn and horizon blocks and never mentioned the player character body; F070 said only that the character detail is above the world. No finding on shoulders or arms.",
+     "fix": "When a player character is in frame, check shoulders, arms and torso against a clean reference pose and flag bulged shoulders or pinned arms as people."
+    },
+    {
+     "id": "c_boards_basic",
+     "frame": "F124",
+     "what": "The judge flagged glow bars with no fitting and low colour spill but never said the boards are plain, text-only or AI-like, or that unbranded plain red boards are wrong.",
+     "fix": "Read each shop and hotel board: flag plain text-only boards with no brand, logo or local script, and hotel boards that should be vertical neon, as not_from_photos."
+    },
+    {
+     "id": "c_colonnade_narrow",
+     "frame": "F078",
+     "what": "Neither colonnade frame mentions pillar spacing or corridor depth; the judge flagged glass, bases and crowd only.",
+     "fix": "For colonnades, estimate pillar spacing and walkway depth against the study (4 to 5 m deep) and flag a narrow or abrupt corridor as wrong_scale."
+    },
+    {
+     "id": "c_trees_half",
+     "frame": "F023",
+     "what": "The judge called the trees clones but never said the tree work is unfinished or half built; F087 had no tree finding.",
+     "fix": "Judge whether trees look finished: full crowns, trunks, ground contact and variety. Flag cards, blobs or sparse crowns as half_done."
+    },
+    {
+     "id": "c_rb_floating",
+     "frame": "F084",
+     "what": "The judge said the far end is a dark blob and the landmark is missing, but never said it floats above the horizon or lacks a base on the ground.",
+     "fix": "At the far landmark, check that its base sits on the ground and fades into haze; flag sky visible under it or a gap at its base as floating."
+    },
+    {
+     "id": "c_paving_direction",
+     "frame": "F023",
+     "what": "No finding about the direction of paving lines on the brick walk; the judge said only that the walk is a repeating tile and herringbone clay.",
+     "fix": "Check which way paving bands and brick courses run against the road and walk; flag lines that cross or go against the walking direction as urban_logic."
+    }
+   ],
+   "meaning": {
+    "caught": [
+     {
+      "complaint": "c_dusk_flat",
+      "frame": "F072",
+      "verdict": "caught",
+      "finding": "The shopfronts are flat blue shutter cards with no glass, goods or interiors at walkable range.",
+      "owner": "real light system or fake light (dusk shot: flat blue city, black windows)",
+      "why": "The finding names the shopfronts as flat cards with nothing inside at walkable range, the flat dusk fronts the owner meant.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_far_blob",
+      "frame": "F052",
+      "verdict": "caught",
+      "finding": "The far landmark is a dark blob instead of fading into the sky haze.",
+      "owner": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)",
+      "why": "The finding names the far landmark as a dark blob not fading into the haze, the owner's far blob fault.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_orange_golden",
+      "frame": "F008",
+      "verdict": "caught",
+      "finding": "Golden hour is an orange frame: sky, monument, walks and haze all one orange hue instead of warm light on a neutral scene",
+      "owner": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)",
+      "why": "The finding names the whole frame graded one orange hue at golden hour, which is the owner's orange golden hour fault.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_cars",
+      "frame": "F080",
+      "verdict": "caught",
+      "finding": "The car is a yellow box with a black box cabin and flat disc wheels at 3 m.",
+      "owner": "the cars we have look pathetic, compressed from a good one, broken down; bad at night and by day",
+      "why": "The finding names the car as a box body with a box cabin and flat disc wheels up close, the owner's toy car fault.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_tunnel_pragati",
+      "frame": "F055",
+      "verdict": "caught",
+      "finding": "The mural walls are flat saturated yellow and green with simple shapes and no paint texture. The photos show detailed madhubani murals.",
+      "owner": "from these tunnel walls I have no idea; the Pragati Maidan tunnel is famous and has its own style, take it as the reference",
+      "why": "The finding names the tunnel murals as flat simple colour fields against the detailed madhubani photos, the owner's tunnel art fault.",
+      "fix": ""
+     }
+    ],
+    "missed": [
+     {
+      "complaint": "c_interior_shelf",
+      "frame": "F066",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)",
+      "why": "The judge never looked at what the lit shop displays show inside; it flagged only plinths, cartons and plaster, nothing about a generic repeated shelf or goods that do not match the shop type.",
+      "fix": "Where a shop interior is visible at night, say whether the goods match the board trade (medical store needs medicines, not a generic shelf of donuts) and flag the same shelf unit repeated across shops."
+     },
+     {
+      "complaint": "c_stairs",
+      "frame": "F053",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "logic issue: how can someone go up if this shade covers the stairs (outside staircase running into an awning and a board)",
+      "why": "The judge noted the stair as a chunky block but never asked how a person reaches it: the outside green stair climbs into balconies, boards and an awning that cover it.",
+      "fix": "For every staircase, trace the climb from the foot to the top; flag it as urban_logic when an awning, board, balcony or wall blocks or covers the path."
+     },
+     {
+      "complaint": "c_dotted_shadow",
+      "frame": "F019",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)",
+      "why": "The judge saw a big dark shadow blob and flat road but never named the dotted or dithered pattern on shadow edges; F104 had no shadow comment at all.",
+      "fix": "Look at every shadow edge on paving and road at full size and flag a regular dotted, halftone or dithered edge as look_style or z_fighting."
+     },
+     {
+      "complaint": "c_tree_tops",
+      "frame": "F023",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "the tree should have proper colour, the top looks a little weird; everything should feel put together",
+      "why": "The judge flagged the trees only as clones in rows; it never said the crowns look odd on top or that the foliage colour is off. F087 trees were not commented at all.",
+      "fix": "Judge tree crowns on their own: top silhouette, leaf cluster shape and colour against real neem or jamun photos, not only repetition."
+     },
+     {
+      "complaint": "c_shop_boxes",
+      "frame": "F066",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "shop fronts show bright boxes inside, not a little of the inside you would see from outside",
+      "why": "The judge never described what is inside the shop openings; the owner meant bright glowing box-like interiors, and no finding mentions the lit interior volumes.",
+      "fix": "At night, look into each lit shop opening: flag bright flat boxes or evenly lit interiors that show all of the inside instead of a little of it, as half_done or light_logic."
+     },
+     {
+      "complaint": "c_leads_anatomy",
+      "frame": "F013",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "shoulders are wrong on all three leads in game (Danny from behind: shoulders bulged, arms pinned), fine in Mixamo",
+      "why": "The judge flagged flat road, lawn and horizon blocks and never mentioned the player character body; F070 said only that the character detail is above the world. No finding on shoulders or arms.",
+      "fix": "When a player character is in frame, check shoulders, arms and torso against a clean reference pose and flag bulged shoulders or pinned arms as people."
+     },
+     {
+      "complaint": "c_boards_basic",
+      "frame": "F124",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "many boards still look AI-like and basic: hotels have vertical neon ones that flicker; nobody has these plain red boards with text unless branded",
+      "why": "The judge flagged glow bars with no fitting and low colour spill but never said the boards are plain, text-only or AI-like, or that unbranded plain red boards are wrong.",
+      "fix": "Read each shop and hotel board: flag plain text-only boards with no brand, logo or local script, and hotel boards that should be vertical neon, as not_from_photos."
+     },
+     {
+      "complaint": "c_colonnade_narrow",
+      "frame": "F078",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "the spacing between the CP pillars is less and the corridor is abrupt (it reads too narrow; the study gives 4 to 5 m deep)",
+      "why": "Neither colonnade frame mentions pillar spacing or corridor depth; the judge flagged glass, bases and crowd only.",
+      "fix": "For colonnades, estimate pillar spacing and walkway depth against the study (4 to 5 m deep) and flag a narrow or abrupt corridor as wrong_scale."
+     },
+     {
+      "complaint": "c_trees_half",
+      "frame": "F023",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "why are we doing this half stuff: we built half of the tree part, not proper",
+      "why": "The judge called the trees clones but never said the tree work is unfinished or half built; F087 had no tree finding.",
+      "fix": "Judge whether trees look finished: full crowns, trunks, ground contact and variety. Flag cards, blobs or sparse crowns as half_done."
+     },
+     {
+      "complaint": "c_rb_floating",
+      "frame": "F084",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "here it seems floating, that is wrong (Rashtrapati Bhavan floats above the horizon at the end of Kartavya Path, a reel frame)",
+      "why": "The judge said the far end is a dark blob and the landmark is missing, but never said it floats above the horizon or lacks a base on the ground.",
+      "fix": "At the far landmark, check that its base sits on the ground and fades into haze; flag sky visible under it or a gap at its base as floating."
+     },
+     {
+      "complaint": "c_paving_direction",
+      "frame": "F023",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "where I stand the line in the paving looks fake: it goes the other way, not following the road",
+      "why": "No finding about the direction of paving lines on the brick walk; the judge said only that the walk is a repeating tile and herringbone clay.",
+      "fix": "Check which way paving bands and brick courses run against the road and walk; flag lines that cross or go against the walking direction as urban_logic."
+     }
+    ]
+   },
+   "falseFlags": [],
+   "meaningFile": "harness/reports/judge/_exam/2026-11-25_2/meaning.json",
+   "regradeOf": "2026-11-25T20:11:38.650Z"
+  },
+  {
+   "at": "2026-11-25T20:33:02.458Z",
+   "passed": false,
+   "reason": "17 of 60 complaints missed (c_dusk_flat, c_signs_ai, c_interior_shelf, c_pavement, c_far_blob, c_orange_golden, c_dotted_shadow, c_shiny_road, c_cp_park, c_tree_tops, c_roads_wd2, c_boards_basic, c_imperfect_streets, c_cp_layout, c_colonnade_sharp, c_paving_direction, c_lutyens_buildings)",
+   "packet": "harness/reports/judge/_exam/2026-11-25_3",
+   "seed": 4781,
+   "built": "2026-11-25T20:13:51.390Z",
+   "inputs": {
+    ".claude/agents/look-judge.md": "2dcaa67221ec04b5e0cee9c4f4c5d2df589a1a480ef11f1ad3ec13e2b620c613",
+    "digest:look:verifier": "b87f6d83edc4"
+   },
+   "counts": {
+    "complaints": 60,
+    "caught": 43,
+    "outside": 15,
+    "missing": 0,
+    "frames": 136,
+    "goodFrames": 60,
+    "goodPassed": 60,
+    "goodRate": 1,
+    "goodGame": {
+     "total": 0,
+     "passed": 0,
+     "rate": 0
+    },
+    "goodPhoto": {
+     "total": 60,
+     "passed": 60,
+     "rate": 1
+    },
+    "ignoredGame": {
+     "total": 0,
+     "flagged": 0
+    },
+    "excludedPhotos": {
+     "total": 0,
+     "flagged": 0
+    }
+   },
+   "missed": [
+    {
+     "id": "c_dusk_flat",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "real light system or fake light (dusk shot: flat blue city, black windows)"
+    },
+    {
+     "id": "c_signs_ai",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "decal signs feel so AI; realistic fonts, texture, colours; not all three scripts on every board"
+    },
+    {
+     "id": "c_interior_shelf",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)"
+    },
+    {
+     "id": "c_pavement",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "pavement and road merging logic (paver area flush with the road, parking lines on pavers, car shadows with no cars)"
+    },
+    {
+     "id": "c_far_blob",
+     "class": "light_logic",
+     "why": "flagged for another class",
+     "said": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)"
+    },
+    {
+     "id": "c_orange_golden",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)"
+    },
+    {
+     "id": "c_dotted_shadow",
+     "class": "look_style",
+     "why": "right class, none of the match words",
+     "said": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)"
+    },
+    {
+     "id": "c_shiny_road",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "why is the road too shiny like this at night (glossy asphalt, a big bright glossy pool ahead)"
+    },
+    {
+     "id": "c_cp_park",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "why are these random barricades or boundary in the CP park centre (stray black railing segments across the lawn, a blank tan box, almost no trees)"
+    },
+    {
+     "id": "c_tree_tops",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "the tree should have proper colour, the top looks a little weird; everything should feel put together"
+    },
+    {
+     "id": "c_roads_wd2",
+     "class": "too_clean",
+     "why": "right class, none of the match words",
+     "said": "roads look a little weird, check against Watch Dogs 2"
+    },
+    {
+     "id": "c_boards_basic",
+     "class": "not_from_photos",
+     "why": "flagged for another class",
+     "said": "many boards still look AI-like and basic: hotels have vertical neon ones that flicker; nobody has these plain red boards with text unless branded"
+    },
+    {
+     "id": "c_imperfect_streets",
+     "class": "too_clean",
+     "why": "flagged for another class",
+     "said": "I asked for imperfections in railings, curves, road edges, lines and dust; I only see it in the tunnel, not in the night street view"
+    },
+    {
+     "id": "c_cp_layout",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "CP has shops on ground and first floor in the game, but in the photos I do not see them, nor the parking: build it from satellite and area photos"
+    },
+    {
+     "id": "c_colonnade_sharp",
+     "class": "too_clean",
+     "why": "right class, none of the match words",
+     "said": "CP colonnade at night: so clean and sharp, the sharp ends do not feel real; blend, some dust, like the roads"
+    },
+    {
+     "id": "c_paving_direction",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "where I stand the line in the paving looks fake: it goes the other way, not following the road"
+    },
+    {
+     "id": "c_lutyens_buildings",
+     "class": "wrong_district",
+     "why": "right class, none of the match words",
+     "said": "near India Gate, a big area of government buildings, I see old school buildings like near CP or Paharganj; I want the Jaipur House, Hyderabad House look there"
+    }
+   ],
+   "falseFlags": []
+  },
+  {
+   "at": "2026-11-25T20:34:14.513Z",
+   "passed": true,
+   "reason": null,
+   "packet": "harness/reports/judge/_exam/2026-11-25_3",
+   "seed": 4781,
+   "built": "2026-11-25T20:13:51.390Z",
+   "inputs": {
+    ".claude/agents/look-judge.md": "2dcaa67221ec04b5e0cee9c4f4c5d2df589a1a480ef11f1ad3ec13e2b620c613",
+    "digest:look:verifier": "b87f6d83edc4"
+   },
+   "counts": {
+    "complaints": 60,
+    "caught": 54,
+    "outside": 15,
+    "missing": 0,
+    "frames": 136,
+    "goodFrames": 60,
+    "goodPassed": 60,
+    "goodRate": 1,
+    "goodGame": {
+     "total": 0,
+     "passed": 0,
+     "rate": 0
+    },
+    "goodPhoto": {
+     "total": 60,
+     "passed": 60,
+     "rate": 1
+    },
+    "ignoredGame": {
+     "total": 0,
+     "flagged": 0
+    },
+    "excludedPhotos": {
+     "total": 0,
+     "flagged": 0
+    }
+   },
+   "missed": [
+    {
+     "id": "c_pavement",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "pavement and road merging logic (paver area flush with the road, parking lines on pavers, car shadows with no cars)"
+    },
+    {
+     "id": "c_dotted_shadow",
+     "class": "look_style",
+     "why": "right class, none of the match words",
+     "said": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)"
+    },
+    {
+     "id": "c_boards_basic",
+     "class": "not_from_photos",
+     "why": "flagged for another class",
+     "said": "many boards still look AI-like and basic: hotels have vertical neon ones that flicker; nobody has these plain red boards with text unless branded"
+    },
+    {
+     "id": "c_imperfect_streets",
+     "class": "too_clean",
+     "why": "flagged for another class",
+     "said": "I asked for imperfections in railings, curves, road edges, lines and dust; I only see it in the tunnel, not in the night street view"
+    },
+    {
+     "id": "c_cp_layout",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "CP has shops on ground and first floor in the game, but in the photos I do not see them, nor the parking: build it from satellite and area photos"
+    },
+    {
+     "id": "c_paving_direction",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "where I stand the line in the paving looks fake: it goes the other way, not following the road"
+    }
+   ],
+   "bar": 0.85,
+   "autoCaught": 43,
+   "meaningCaught": 11,
+   "caughtRate": 0.9,
+   "realMisses": [
+    {
+     "id": "c_pavement",
+     "frame": "F065",
+     "what": "Judge saw only a flat tan footpath and no cars; it never saw pavers flush with the road, parking lines painted on pavers, or car shadows with no cars.",
+     "fix": "Add a check: where footpath and road meet, is there a kerb or level step; are parking lines on road tarmac only; does every cast shadow have an object."
+    },
+    {
+     "id": "c_dotted_shadow",
+     "frame": "F026",
+     "what": "Judge wrote no finding about the dotted halftone edge of the tree shadow on this frame, only emptiness, lamps, clones and lines.",
+     "fix": "Add a check: look at every shadow edge on paving and road for a regular dotted or dithered pattern; flag it as look_style gap."
+    },
+    {
+     "id": "c_boards_basic",
+     "frame": "F028",
+     "what": "Judge gave no finding on the shop boards in this night frame (plain red text boards, no vertical neon hotel signs); it wrote about awnings, doors and wires.",
+     "fix": "Add a check: read each board; a plain text-only board without brand, logo or lit sign is a basic board, and hotels need vertical neon."
+    },
+    {
+     "id": "c_imperfect_streets",
+     "frame": "F059",
+     "what": "Judge wrote nothing on missing dust, road edge wear, rail or line imperfections in the night street frames F059 and F116; its night findings are on emptiness and lit shops.",
+     "fix": "Add a check at night: are road edges, painted lines, kerbs and railings worn and dusty, or perfectly clean."
+    },
+    {
+     "id": "c_cp_layout",
+     "frame": "F065",
+     "what": "Judge found the colonnade dark holes and no cars, but never said the shop floors or parking layout differ from the photos and satellite; it asked for more cars, the reverse of the owner.",
+     "fix": "Add a check: compare the CP layout (shop floors, parking bays) with the area photos and satellite; flag any that the photos do not show."
+    },
+    {
+     "id": "c_paving_direction",
+     "frame": "F086",
+     "what": "Judge did not see the paving band lines running across the walk instead of along the road; it only noted confetti flecks on the brick walk.",
+     "fix": "Add a check: do the bands and lines in paving follow the walk and road direction, seen from where the player stands."
+    }
+   ],
+   "meaning": {
+    "caught": [
+     {
+      "complaint": "c_dusk_flat",
+      "frame": "F078",
+      "verdict": "caught",
+      "finding": "The shop fronts are flat blue panels with no lit interior or goods at dusk.",
+      "owner": "real light system or fake light (dusk shot: flat blue city, black windows)",
+      "why": "Names the flat blue, unlit shop fronts at dusk, which is the owner's flat blue city with dead windows.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_signs_ai",
+      "frame": "F051",
+      "verdict": "caught",
+      "finding": "The Rajesh Electricals board is a plain white text card with no logo, numbers or wear.",
+      "owner": "decal signs feel so AI; realistic fonts, texture, colours; not all three scripts on every board",
+      "why": "Names the sign board as a plain text card with no texture or wear, the owner's fake decal signs. Weak but on the same surface.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_interior_shelf",
+      "frame": "F045",
+      "verdict": "caught",
+      "finding": "The same shelf unit of coloured stacks (book or cloth bands) repeats in shop after shop down both sides of the gali.",
+      "owner": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)",
+      "why": "Names the generic repeated shop shelf unit, and a chole bhature board over textile shelves, the owner's generic shelf in the wrong shop.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_far_blob",
+      "frame": "F090",
+      "verdict": "caught",
+      "finding": "The far landmark is a dark blob, not faded into haze.",
+      "owner": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)",
+      "why": "Names the far landmark as a dark blob not hazed, the owner's tiny dark blob on the horizon.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_orange_golden",
+      "frame": "F090",
+      "verdict": "caught",
+      "finding": "Golden hour is the whole frame turned orange: sky, trees and road all one hue, not warm light on a neutral scene.",
+      "owner": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)",
+      "why": "Names the whole frame orange across sky, trees and road, the owner's too strong orange sky.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_shiny_road",
+      "frame": "F106",
+      "verdict": "caught",
+      "finding": "The dry road under the right lamp has a bright glossy sheen spreading across two lanes; a dry road at night is matte.",
+      "owner": "why is the road too shiny like this at night (glossy asphalt, a big bright glossy pool ahead)",
+      "why": "Names the glossy night road surface and the bright pool under the lamp, the owner's shiny road.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_cp_park",
+      "frame": "F084",
+      "verdict": "caught",
+      "finding": "Black fence pieces repeat as identical short panels set in a straight row across the lawn.",
+      "owner": "why are these random barricades or boundary in the CP park centre (stray black railing segments across the lawn, a blank tan box, almost no trees)",
+      "why": "Names the black fence segments across the park lawn, the owner's stray black railing segments.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_tree_tops",
+      "frame": "F086",
+      "verdict": "caught",
+      "finding": "Tree crowns are spiky leaf cards with gaps; they do not read as jamun or neem against the photos.",
+      "owner": "the tree should have proper colour, the top looks a little weird; everything should feel put together",
+      "why": "Names the tree crowns as leaf cards that look wrong, the owner's weird tree top.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_roads_wd2",
+      "frame": "F105",
+      "verdict": "caught",
+      "finding": "The road in front of the camera is flat dark and grey planes with no asphalt texture.",
+      "owner": "roads look a little weird, check against Watch Dogs 2",
+      "why": "Names the road surface as flat planes with no asphalt texture, the owner's weird road versus Watch Dogs 2.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_colonnade_sharp",
+      "frame": "F047",
+      "verdict": "caught",
+      "finding": "The pillar is a plain box with razor edges and one brick patch decal; no plaster relief or moulding at walk-up range.",
+      "owner": "CP colonnade at night: so clean and sharp, the sharp ends do not feel real; blend, some dust, like the roads",
+      "why": "Names the colonnade pillar with razor edges and no plaster, the owner's sharp clean colonnade ends.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_lutyens_buildings",
+      "frame": "F100",
+      "verdict": "caught",
+      "finding": "Pink 10-storey towers with zigzag outside stairs are not Janpath.",
+      "owner": "near India Gate, a big area of government buildings, I see old school buildings like near CP or Paharganj; I want the Jaipur House, Hyderabad House look there",
+      "why": "Names generic towers of the wrong district in the Lutyens zone, the owner's wrong old-school buildings. Weak: does not name government buildings.",
+      "fix": ""
+     }
+    ],
+    "missed": [
+     {
+      "complaint": "c_pavement",
+      "frame": "F065",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "pavement and road merging logic (paver area flush with the road, parking lines on pavers, car shadows with no cars)",
+      "why": "Judge saw only a flat tan footpath and no cars; it never saw pavers flush with the road, parking lines painted on pavers, or car shadows with no cars.",
+      "fix": "Add a check: where footpath and road meet, is there a kerb or level step; are parking lines on road tarmac only; does every cast shadow have an object."
+     },
+     {
+      "complaint": "c_dotted_shadow",
+      "frame": "F026",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "what is this dotted effect on edges (a tree shadow edge on paving shows a regular dotted halftone pattern)",
+      "why": "Judge wrote no finding about the dotted halftone edge of the tree shadow on this frame, only emptiness, lamps, clones and lines.",
+      "fix": "Add a check: look at every shadow edge on paving and road for a regular dotted or dithered pattern; flag it as look_style gap."
+     },
+     {
+      "complaint": "c_boards_basic",
+      "frame": "F028",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "many boards still look AI-like and basic: hotels have vertical neon ones that flicker; nobody has these plain red boards with text unless branded",
+      "why": "Judge gave no finding on the shop boards in this night frame (plain red text boards, no vertical neon hotel signs); it wrote about awnings, doors and wires.",
+      "fix": "Add a check: read each board; a plain text-only board without brand, logo or lit sign is a basic board, and hotels need vertical neon."
+     },
+     {
+      "complaint": "c_imperfect_streets",
+      "frame": "F059",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "I asked for imperfections in railings, curves, road edges, lines and dust; I only see it in the tunnel, not in the night street view",
+      "why": "Judge wrote nothing on missing dust, road edge wear, rail or line imperfections in the night street frames F059 and F116; its night findings are on emptiness and lit shops.",
+      "fix": "Add a check at night: are road edges, painted lines, kerbs and railings worn and dusty, or perfectly clean."
+     },
+     {
+      "complaint": "c_cp_layout",
+      "frame": "F065",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "CP has shops on ground and first floor in the game, but in the photos I do not see them, nor the parking: build it from satellite and area photos",
+      "why": "Judge found the colonnade dark holes and no cars, but never said the shop floors or parking layout differ from the photos and satellite; it asked for more cars, the reverse of the owner.",
+      "fix": "Add a check: compare the CP layout (shop floors, parking bays) with the area photos and satellite; flag any that the photos do not show."
+     },
+     {
+      "complaint": "c_paving_direction",
+      "frame": "F086",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "where I stand the line in the paving looks fake: it goes the other way, not following the road",
+      "why": "Judge did not see the paving band lines running across the walk instead of along the road; it only noted confetti flecks on the brick walk.",
+      "fix": "Add a check: do the bands and lines in paving follow the walk and road direction, seen from where the player stands."
+     }
+    ]
+   },
+   "falseFlags": [],
+   "meaningFile": "harness/reports/judge/_exam/2026-11-25_3/meaning.json",
+   "regradeOf": "2026-11-25T20:33:02.458Z"
   }
  ]
 }

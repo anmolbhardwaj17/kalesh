@@ -14,7 +14,8 @@ const Parts := preload("res://world/landmarks/parts.gd")
 const F := preload("res://world/landmarks/recipes/red_fort_facade.gd")
 const Fit := preload("res://world/landmarks/recipes/red_fort_fittings.gd")
 
-const PANEL := Color("#8e4a39")
+## (P2-422: a shade of the fort's one stone; it was its own brighter orange)
+static var PANEL: Color = F.RED.darkened(0.08)
 
 
 ## Builds the gatehouse on footprint `b`; `axis_deg` the compass bearing of the passage (west to east: 90).

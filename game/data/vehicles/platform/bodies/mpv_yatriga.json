@@ -1,0 +1,130 @@
+{
+  "_doc": "Body mpv_yatriga (P2-446): the Maroota Yatriga, parody of the 2022 Suzuki Ertiga (second generation, April 2022 facelift, 1.5 K15C Smart Hybrid petrol). No real brand mark anywhere. Reference only so far: the dimension sheet with a source for every number, the licence of the raw file and the board harness/design/reference/cars/mpv_yatriga/BOARD.md. The imported body (pack, needs) is written later by the body intake (node tools/vehicles/build.mjs --body mpv_yatriga, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "mpv_yatriga",
+  "name": "Maroota Yatriga",
+  "make": "Maroota",
+  "model": "Yatriga",
+  "draw": "import",
+  "real_car": "2022 Suzuki Ertiga (second generation, April 2022 facelift, 1.5 K15C Smart Hybrid petrol)",
+  "stand_in": "model_veh_ertiga",
+  "sheet": {
+    "_doc": "Dimension sheet (P2-446), second generation Ertiga (2018 on body, 2022 facelift, the shape of the raw file). Pages that give the 2025 update length (4435 mm) are not used. India-spec where published; export figures name their market.",
+    "length_m": {
+      "value": 4.395,
+      "source": "https://www.cardekho.com/maruti/maruti-ertiga-2015-2022-specifications.htm (\"Length 4395 mm\"); https://www.suzukiauto.co.za/cars/ertiga/specs agrees (South Africa)",
+      "read": "2026-11-26"
+    },
+    "width_m": {
+      "value": 1.735,
+      "source": "same two pages (\"Width 1735 mm\")",
+      "read": "2026-11-26"
+    },
+    "height_m": {
+      "value": 1.69,
+      "source": "same two pages (\"Height 1690 mm\")",
+      "read": "2026-11-26"
+    },
+    "wheelbase_m": {
+      "value": 2.74,
+      "source": "https://www.cardekho.com/maruti/maruti-ertiga-2015-2022-specifications.htm (\"Wheel Base 2740 mm\"); https://auto.suzuki.com.ph/models/ER/model-brochure/uploadedbrochure.pdf agrees (Philippines)",
+      "read": "2026-11-26"
+    },
+    "track_front_m": {
+      "value": 1.51,
+      "source": "https://www.cardekho.com/maruti/maruti-ertiga-2015-2022-specifications.htm (\"Front Tread 1510 mm\", second generation dimensions)",
+      "read": "2026-11-26"
+    },
+    "track_rear_m": {
+      "value": 1.52,
+      "source": "same page (\"Rear Tread 1520 mm\")",
+      "read": "2026-11-26"
+    },
+    "ground_clearance_m": {
+      "value": 0.18,
+      "source": "https://www.91wheels.com/cars/maruti/ertiga-2018-2022/specifications (\"Ground Clearance 180 mm\", India); suzukiauto.co.za and the Philippines brochure agree",
+      "read": "2026-11-26"
+    },
+    "tyre": {
+      "value": "185/65 R15",
+      "radius_m": 0.311,
+      "width_m": 0.185,
+      "rim": "15 in alloy",
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/ertiga/specifications (\"Tyre size 185/65 R15\", 15 in alloy wheels; same body); https://www.cardekho.com 2015 to 2022 page agrees. Radius = (381 + 2 x 120.25) / 2 mm",
+      "read": "2026-11-26"
+    },
+    "kerb_mass_kg": {
+      "value": 1150,
+      "range": [
+        1150,
+        1205
+      ],
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/ertiga/specifications (\"Kerb weight 1,150 kg (base) to 1,205 kg (top variant)\"); Wikipedia Suzuki_Ertiga 1,135 to 1,225 kg petrol",
+      "read": "2026-11-26"
+    },
+    "power_kw": {
+      "value": 75.8,
+      "rpm": 6000,
+      "source": "https://www.autocarindia.com/car-news/maruti-suzuki-ertiga-facelift-launched-at-rs-835-lakh-424061 (\"103 hp at 6,000 rpm\", 2022-04-15); Wikipedia: K15C 76 kW",
+      "read": "2026-11-26"
+    },
+    "torque_nm": {
+      "value": 136.8,
+      "rpm": 4400,
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/ertiga/specifications and the 2022-04-15 launch page (\"136.8 Nm at 4,400 rpm\")",
+      "read": "2026-11-26"
+    },
+    "gearbox": {
+      "value": "5-speed manual or 6-speed automatic, front-wheel drive",
+      "source": "https://www.autocarindia.com/car-news/maruti-suzuki-ertiga-facelift-launched-at-rs-835-lakh-424061",
+      "read": "2026-11-26"
+    },
+    "gear_ratios": {
+      "value": {
+        "ratios": [
+          3.909,
+          2.043,
+          1.407,
+          1.065,
+          0.769
+        ],
+        "reverse": 3.25,
+        "final": 4.353
+      },
+      "source": "https://www.suzuki.co.id/uploads/brochures/brosur-ertiga.pdf (\"Gear ratio ... Final gear ratio 4.353\"; Indonesia, K15B 5MT, same body; the India K15C 5MT and 6AT ratios were not found on cardekho, autocarindia, Wikipedia or 91wheels)",
+      "read": "2026-11-26"
+    },
+    "zero_100_s": {
+      "value": 13.9,
+      "source": "https://www.autocarindia.com/car-reviews-amp/2022-maruti-suzuki-ertiga-cng-review-peoples-champion-424152 (\"the petrol mode takes 13.9 secs\", 2022 facelift K15C, published 2022-06-24)",
+      "read": "2026-11-26"
+    },
+    "braking_m": {
+      "value": {
+        "from_100": 44.49,
+        "from_80": 27.39
+      },
+      "source": "https://zigwheels.com/reviews-advice/reviews/maruti-suzuki-ertiga-petrol-review-road-test/32861 (\"100-0kmph 44.49 metres\", \"80-0kmph 27.39 metres\"; the same body before the facelift, K15B petrol, published 2019-01-28; no braking figure was found for the 2022 car)",
+      "read": "2026-11-26"
+    }
+  },
+  "licence": {
+    "_doc": "Licence of the raw model (P2-446 criterion 3), read 2026-11-26 from the glTF asset block of assets_inbox/vehicles_raw/2022_suzuki_ertiga.glb (main checkout, gitignored) and from its source page through the Sketchfab API (api.sketchfab.com/v3/models/<uid>, the data behind the page). The model shows a real car; the game uses only its shape: badges, names and logos are removed and the car carries its parody name.",
+    "raw_file": "assets_inbox/vehicles_raw/2022_suzuki_ertiga.glb",
+    "gltf_asset": {
+      "title": "2022 Suzuki Ertiga",
+      "author": "BHP3D (https://sketchfab.com/BHP3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b"
+    },
+    "source_page": {
+      "url": "https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b",
+      "licence": "CC Attribution (CC BY 4.0): \"Author must be credited. Commercial use is allowed.\"",
+      "downloadable": true,
+      "published": "2023-12-29",
+      "read": "2026-11-26"
+    },
+    "credits_row": "veh_ertiga",
+    "credit": "Vehicle model \"2022 Suzuki Ertiga\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Yatriga",
+    "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  }
+}
