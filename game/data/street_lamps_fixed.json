@@ -1,0 +1,21 @@
+{
+ "_doc": "Street lamps placed from a zone's blueprint instead of the rig's lattice (P2-164; game/render/street_lamp_place.gd `fixed`, game/render/street_lamps.gd draws and lights them). Inside a zone's box_km the rig places no pole of its own on a car road. A `mast` is the library's twin-arm road lamp (lamp_street_pole, critic 7.63), stood in the middle of the median between the nearest car lane on each side, one arm over each carriageway; a `pole` is the rig's single-arm pole on the kerb outside the nearest car lane on its `side` (east or west), its arm over that lane. at_km is the blueprint point (km, final_network.json frame; x is a first guess the game snaps to the median or the kerb); a place a prop or a parked vehicle already takes slides along the road up to slide_m to the nearest free one.",
+ "zones": [
+  {
+   "id": "pd01",
+   "from": "harness/data/blueprints/chandni_chowk_main.json golden D1 (4 twin-arm masts on the median centre at y 4.635, 4.670, 4.705, 4.740) and F1 (the fort side footpath, every 35 m, offset from the median masts)",
+   "box_km": [0.675, 4.615, 0.735, 4.776],
+   "slide_m": 8.0,
+   "lamps": [
+    {"kind": "mast", "at_km": [0.6973, 4.635]},
+    {"kind": "mast", "at_km": [0.7026, 4.670]},
+    {"kind": "mast", "at_km": [0.7078, 4.705]},
+    {"kind": "mast", "at_km": [0.7131, 4.740]},
+    {"kind": "pole", "side": "east", "at_km": [0.7095, 4.6175]},
+    {"kind": "pole", "side": "east", "at_km": [0.7184, 4.6875], "_note": "the lattice point 4.6525 stands in the M01 auto rank (y 4.640 to 4.675, GOLDEN_STREET.md section 5): left out, the median masts at 4.635 and 4.670 light the rank"},
+    {"kind": "pole", "side": "east", "at_km": [0.7228, 4.7225]},
+    {"kind": "pole", "side": "east", "at_km": [0.7273, 4.7575], "_note": "slides off the subway shed [0.725, 4.757] if it stands there"}
+   ]
+  }
+ ]
+}

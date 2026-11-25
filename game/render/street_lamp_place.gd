@@ -16,6 +16,22 @@ const OLD_CELL := 45.0
 const RADIUS := 220.0
 ## Wall bracket lamps in galis and car-free streets (WORLD_LOGIC.md: deep galis are lit by their own lamps).
 const WALL_SPACING := 9.0
+## The library's twin-arm road lamp (P2-164): a zone's blueprint masts draw its model (street_lamps.gd) and are lit
+## from its LIGHTS, the two lens centres in its own frame (arms along its X); each head tipped MAST_TIP out (aim DOWN +
+## arm * MAST_TIP: the Netaji Subhash Marg median is up to 10 m wide, and a pole's 0.3 put the pool on its soil), its
+## pool on the road MEDIAN_UP under the median top the mast stands on (0.45 to 0.6 m).
+const MAST_KIND := "lamp_street_pole"
+const MAST_LIGHTS := [Vector3(1.75, 9.27, 0.0), Vector3(-1.75, 9.27, 0.0)]
+const MAST_TIP := 0.6
+const MEDIAN_UP := 0.5
+## Lamps a zone's blueprint places (P2-164): game/data/street_lamps_fixed.json. Inside a zone's box the lattice places
+## no pole on a car road; the zone's own masts and poles stand there instead (fixed()).
+const FIXED_PATH := "res://data/street_lamps_fixed.json"
+## A fixed lamp's place is free when a cylinder of this radius from FREE_FROM to FREE_TO metres over its foot meets no
+## world collider (layer 1: props, walls, buildings); the ground and the kerb lie under it.
+const FREE_R := 0.45
+const FREE_FROM := 0.35
+const FREE_TO := 3.2
 ## The car roads that get lamps (OSM classes; service roads, galis and paths get theirs from the area kits).
 const CLASSES := ["motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street",
 	"motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]
@@ -24,13 +40,16 @@ const CLASSES := ["motorway", "trunk", "primary", "secondary", "tertiary", "uncl
 ## The lamp positions round `c`: {feet: [[foot (on the ground), out (unit, from the pole toward the road)]], walls:
 ## [[bracket foot on the wall, out (unit, from the wall toward the lane)]]}. `boxes` are old_boxes(); `stats` takes
 ## the count of lamps placed and of candidates left out, by reason.
+## `masts`: [[foot, out toward one carriageway, out toward the other]] of the zones' twin-arm masts (fixed()); a fixed
+## zone's poles join `feet` from index `fixedFrom` on.
 static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, boxes: Array, stats: Dictionary) -> Dictionary:
 	var lanes: RefCounted = stream.lanes
 	var feet: Array = []
 	var taken := {}
-	for k in ["lamps", "wall", "inLane", "junction", "ground", "blocked", "near", "street", "sparse"]:
+	for k in ["lamps", "wall", "inLane", "junction", "ground", "blocked", "near", "street", "sparse", "zone", "masts", "fixed"]:
 		stats[k] = 0
 	var walls: Array = []
+	var zones := fixed_zones(stream)
 	for id: String in lanes.near(c.x, c.z, RADIUS):
 		var p: Dictionary = lanes.pieces[id]
 		if p.kind != "lane" or int(p.layer) != 0:
@@ -47,6 +66,9 @@ static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, bo
 			var cell := Vector2i(floori(q.x / 12.0), floori(q.z / 12.0))
 			if taken.has(cell):
 				stats.near += 1
+				continue
+			if in_zone(zones, q):
+				stats.zone += 1
 				continue
 			if old_at(boxes, q) and posmod(floori(q.x / OLD_CELL) + floori(q.z / OLD_CELL), 2) == 1:
 				stats.sparse += 1
@@ -74,9 +96,152 @@ static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, bo
 				continue
 			taken[cell] = true
 			feet.append([Vector3(q.x, float(g.y), q.z), s[1]])
+	var masts: Array = []
+	var lattice := feet.size()
+	fixed(stream, space, c, zones, feet, masts, stats)
 	stats.lamps = feet.size()
 	stats.wall = walls.size()
-	return {"feet": feet, "walls": walls}
+	return {"feet": feet, "walls": walls, "masts": masts, "fixedFrom": lattice}
+
+
+## The fixed lamp zones in world metres: [{rect: Rect2 (x, z), slide, lamps: [{kind, at: Vector3, side}]}]; empty
+## until the stream has its tile index (the km frame's offset).
+static func fixed_zones(stream: Node) -> Array:
+	var out: Array = []
+	if stream == null or stream.get("index") == null or not FileAccess.file_exists(FIXED_PATH):
+		return out
+	var off_a: Array = stream.index.raw.get("offset", [0.0, 0.0])
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(FIXED_PATH))
+	if not (data is Dictionary):
+		return out
+	return zones_from(data, Vector2(float(off_a[0]), float(off_a[1])))
+
+
+## The zones of a street_lamps_fixed.json `data` in world metres (the km frame's `off`, the tile index offset). Pure.
+static func zones_from(data: Dictionary, off: Vector2) -> Array:
+	var out: Array = []
+	for z: Dictionary in data.get("zones", []):
+		var b: Array = z.box_km
+		var p0 := _km(Vector2(float(b[0]), float(b[1])), off)
+		var p1 := _km(Vector2(float(b[2]), float(b[3])), off)
+		var lamps: Array = []
+		for l: Dictionary in z.get("lamps", []):
+			var a: Array = l.at_km
+			var w := _km(Vector2(float(a[0]), float(a[1])), off)
+			lamps.append({"kind": str(l.kind), "at": Vector3(w.x, 0.0, w.y), "side": str(l.get("side", "east"))})
+		out.append({"id": str(z.id), "rect": Rect2(Vector2(minf(p0.x, p1.x), minf(p0.y, p1.y)), (p1 - p0).abs()), "slide": float(z.get("slide_m", 6.0)), "lamps": lamps})
+	return out
+
+
+static func _km(km: Vector2, off: Vector2) -> Vector2:
+	return Vector2(km.x * 1000.0 + off.x, -(km.y * 1000.0) + off.y)
+
+
+static func in_zone(zones: Array, p: Vector3) -> bool:
+	for z: Dictionary in zones:
+		if (z.rect as Rect2).has_point(Vector2(p.x, p.z)):
+			return true
+	return false
+
+
+## The zones' fixed lamps within RADIUS of `c`: a mast in the middle of the median between the nearest car lane on each
+## side (its arms toward both), a pole on the kerb outside the outermost car lane on its side. A place that is taken
+## (is_free()) slides along the road, 1 m steps either way up to the zone's slide; none free: left out (stats.blocked).
+static func fixed(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, zones: Array, feet: Array, masts: Array, stats: Dictionary) -> void:
+	for z: Dictionary in zones:
+		for l: Dictionary in z.lamps:
+			var at: Vector3 = l.at
+			if Vector2(at.x - c.x, at.z - c.z).length() > RADIUS:
+				continue
+			var done := false
+			var k := 0
+			while not done and k <= int(z.slide) * 2:
+				var s := float(floori((k + 1) * 0.5)) * (1.0 if k % 2 == 1 else -1.0)
+				k += 1
+				var spot := _snap(stream, at, str(l.kind), str(l.side), s)
+				if spot.is_empty() or not is_free(space, spot.foot):
+					continue
+				done = true
+				if l.kind == "mast":
+					masts.append([spot.foot, spot.out, spot.out2])
+					stats.masts += 1
+				else:
+					feet.append([spot.foot, spot.out])
+				stats.fixed += 1
+			if not done:
+				stats.blocked += 1
+
+
+## Where a fixed lamp of `kind` near `at` stands, slid `s` metres along the road: {foot (on the ground), out (unit,
+## toward the road), out2 (a mast's other arm)}, or {} when no car lane is near or the ground is not there.
+static func _snap(stream: Node, at: Vector3, kind: String, side: String, s: float) -> Dictionary:
+	var lanes: RefCounted = stream.lanes
+	var cands: Array = []
+	for id: String in lanes.near(at.x, at.z, 18.0):
+		var pc: Dictionary = lanes.pieces[id]
+		if pc.kind != "lane" or int(pc.layer) != 0 or not ("car" in (pc.get("modes", ["car"]) as Array)):
+			continue
+		var q: Dictionary = lanes.closest_on(id, at.x, at.y, at.z)
+		if q.is_empty() or float(q.d) > 18.0:
+			continue
+		cands.append([q, float(pc.width)])
+	if cands.is_empty():
+		return {}
+	# the road's direction at the nearest lane (compass heading: east +X, north -Z) and the across unit
+	cands.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0].d) < float(b[0].d))
+	var h: float = cands[0][0].heading
+	var t := Vector3(sin(h), 0.0, -cos(h))
+	var across := Vector3.UP.cross(t)
+	var p := at + t * s
+	var foot := Vector3.INF
+	var out := Vector3.ZERO
+	var out2 := Vector3.ZERO
+	if kind == "mast":
+		# the nearest lane edge on either side of the point: the median between them
+		var best := [INF, INF]
+		var edge := [Vector3.ZERO, Vector3.ZERO]
+		for cw: Array in cands:
+			var q: Vector3 = cw[0].pos
+			var d := (q - p).dot(across)
+			var sd := 0 if d < 0.0 else 1
+			var gap := absf(d) - maxf(float(cw[1]), 2.5) * 0.5
+			if gap < float(best[sd]):
+				best[sd] = gap
+				edge[sd] = p + across * (d - signf(d) * maxf(float(cw[1]), 2.5) * 0.5)
+		if is_inf(float(best[0])) or is_inf(float(best[1])) or float(best[0]) < 0.8 or float(best[1]) < 0.8:
+			return {}
+		foot = ((edge[0] as Vector3) + (edge[1] as Vector3)) * 0.5
+		out = -across
+		out2 = across
+	else:
+		# the outermost car lane toward `side` (east +X, west -X): the pole stands 1.3 m off its edge
+		var sv := across * signf(across.x if absf(across.x) > 0.05 else 1.0) * (1.0 if side == "east" else -1.0)
+		var far := -INF
+		for cw: Array in cands:
+			var q: Vector3 = cw[0].pos
+			var d := (q - p).dot(sv)
+			if d > far:
+				far = d
+				foot = p + sv * (d + maxf(float(cw[1]), 2.5) * 0.5 + 1.3)
+		out = -sv
+	# from 4 m over the road there: the median top or the footpath, not a canopy or a deck
+	var road_y: float = (cands[0][0].pos as Vector3).y
+	var g: Dictionary = stream.ground_at(foot.x, foot.z, road_y + 4.0, true)
+	if not g.hit or absf(float(g.y) - road_y) > 1.2:
+		return {}
+	return {"foot": Vector3(foot.x, float(g.y), foot.z), "out": out, "out2": out2}
+
+
+## No world collider (a prop, a wall, a building, a vehicle's place) in the cylinder over `foot`.
+static func is_free(space: PhysicsDirectSpaceState3D, foot: Vector3) -> bool:
+	var cyl := CylinderShape3D.new()
+	cyl.radius = FREE_R
+	cyl.height = FREE_TO - FREE_FROM
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = cyl
+	q.collision_mask = 1
+	q.transform = Transform3D(Basis(), foot + Vector3.UP * (FREE_FROM + FREE_TO) * 0.5)
+	return space.intersect_shape(q, 1).is_empty()
 
 
 ## Galis and car-free streets (no pole fits): a bulb on a bracket on the nearest wall every WALL_SPACING metres,

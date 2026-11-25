@@ -228,3 +228,40 @@ static func glow_frame(cam: Transform3D, h: float) -> Transform3D:
 	var at := cam.origin - f * 3.0 + Vector3.UP * h
 	var to := cam.origin + f * 12.0 + Vector3.DOWN * 2.5
 	return Transform3D(Basis.looking_at((to - at).normalized(), f), at)
+
+
+## Colours (sRGB): warm white LED at about 4000 K and 3500 K, high pressure sodium (about 2000 K), a warm bulb (round 2:
+## the old sodium and bulb tones are less saturated; at full strength a light pavement went flat orange).
+const LED_4000 := Color(1.0, 0.84, 0.69)
+const LED_3500 := Color(1.0, 0.79, 0.6)
+const SODIUM := Color(1.0, 0.64, 0.36)
+const BULB := Color(1.0, 0.76, 0.52)
+
+
+## The colour of a lamp (sRGB) by area (P2-075): warm white LED (about 4000 K, some 3500 K) on every pole outside the
+## old city, so on the arterials, CP and Lutyens; in the old city the poles are warm white LED too, with about 1 in 8
+## still on its old sodium head (an accent, round 2: a third sodium washed the old streets orange), and the gali
+## brackets are part warm bulbs, part LED. `h` is the lamp's own 0..1 draw. Pure; tested in game/tests/test_style.gd.
+static func lamp_colour(old_city: bool, wall: bool, h: float) -> Color:
+	if old_city:
+		if wall:
+			return BULB if h < 0.4 else (LED_3500 if h < 0.75 else LED_4000)
+		return SODIUM if h < 0.12 else (LED_3500 if h < 0.55 else LED_4000)
+	if wall:
+		return LED_4000 if h < 0.6 else LED_3500
+	return LED_4000 if h < 0.7 else LED_3500
+
+
+## A pool decal under a head (moved from street_lamps.gd in P2-164): projected straight down on the ground under the
+## pool centre and on whatever stands there up to 6 m (kerbs, cars, wall bases), along the aim's level part (the road),
+## centred where the aim meets the ground. `pool` is [along, across, ground y].
+static func place_pool(dc: Decal, h: Vector3, a: Vector3, pool: Vector3, col: Color, energy: float) -> void:
+	var out := Vector3(a.x, 0.0, a.z).normalized()
+	var drop := maxf(h.y - pool.z, 1.0)
+	var centre := Vector3(h.x, pool.z, h.z) + out * (drop * Vector3(a.x, 0.0, a.z).length() / maxf(-a.y, 0.2))
+	var side := Vector3.UP.cross(out)
+	dc.transform = Transform3D(Basis(side, Vector3.UP, out), centre + Vector3.UP * 2.0)
+	dc.size = Vector3(pool.x, 8.0, pool.y)
+	dc.modulate = col
+	dc.emission_energy = energy
+	dc.visible = true

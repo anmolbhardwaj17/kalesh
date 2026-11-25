@@ -1,0 +1,37 @@
+{
+  "views": {
+    "pd01_crossing_chowk": {
+      "file": "pd01_crossing_chowk.png",
+      "at": "2026-11-25T09:56:07.219Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    },
+    "pd01_market_fp_n": {
+      "file": "pd01_market_fp_n.png",
+      "at": "2026-11-25T09:56:30.499Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    },
+    "pd01_fortside_to_market": {
+      "file": "pd01_fortside_to_market.png",
+      "at": "2026-11-25T09:56:53.791Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    },
+    "pd01_stand": {
+      "file": "pd01_stand.png",
+      "at": "2026-11-25T09:57:16.535Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    },
+    "pd01_chowk_mouth_w": {
+      "file": "pd01_chowk_mouth_w.png",
+      "at": "2026-11-25T09:57:39.423Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    }
+  },
+  "commit": "e5b13ae8",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-25T09:57:39.836Z"
+}
