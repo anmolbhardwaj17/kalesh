@@ -7,7 +7,8 @@
 ## heavy, the next clean, the next half).
 ## - build(car, parked, traffic, copies): makes the row (copies: that many more rows on the same spots, the GPU cost
 ##   probe's amplifier); show(on): shows or hides all of it (the cost A/B).
-## - view(name): bay_row (along the row from its south end), bay_row_near (the first parked cars close), bay_lod_<d> (one traffic body at d metres on the strip,
+## - view(name): bay_row (along the row from its south end), bay_row_near (the first parked cars close), bay_lod_side_<d>
+##   (the LOD subject from its left rear quarter at d metres, P2-334), bay_lod_<d> (one traffic body at d metres on the strip,
 ##   the chase camera's 70 degree field of view). The LOD subject stands alone at SUBJECT_Z, the row hidden.
 ## - draw_calls(viewport): the row's draw calls by kind (traffic bodies, each band), measured as a frame A/B.
 ## Coordinates: east +X, north -Z, metres; the cars face north. No class_name: loaded by path.
@@ -145,6 +146,21 @@ func view(name: String, cam: Camera3D) -> Dictionary:
 		cam.look_at(ROW_AT if name == "bay_row" else NEAR_AT, Vector3.UP)
 		cam.current = true
 		return {"view": name, "eye": [eye.x, eye.y, eye.z]}
+	if name.begins_with("bay_lod_side_"):
+		# P2-334: the subject from its left rear quarter at d metres, a standing person's eye height (the traffic
+		# level's interior through its side glass)
+		var ds := float(name.trim_prefix("bay_lod_side_"))
+		if not (ds > 0.0):
+			return {"error": "bay_lod_side_<metres>, not %s" % name}
+		show_row(false)
+		subject.visible = true
+		var dir := subject.transform.basis * Vector3(-0.86, 0.0, 0.5).normalized()
+		var at2 := subject.transform.origin + Vector3(0.0, 0.9, 0.0)
+		cam.fov = 50.0
+		cam.global_position = at2 + dir * ds + Vector3(0.0, 0.7, 0.0)
+		cam.look_at(at2, Vector3.UP)
+		cam.current = true
+		return {"view": name, "distanceM": snappedf(cam.global_position.distance_to(at2), 0.001)}
 	if name.begins_with("bay_lod_"):
 		var d := float(name.trim_prefix("bay_lod_"))
 		if not (d > 0.0):

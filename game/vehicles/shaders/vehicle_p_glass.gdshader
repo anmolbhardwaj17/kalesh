@@ -1,5 +1,11 @@
 // Platform car glass (P2-329): a copy of vehicle_glass.gdshader at 8c0cc623 plus the part mask of vehicle_p.gdshader
-// (CUSTOM0 part id; `part_hide` collapses a part drawn as its own node). The vehicle_glass notes follow.
+// (CUSTOM0 part id; `part_hide` collapses a part drawn as its own node), and the lamp lenses of the part builders
+// (P2-333, parts/lamp.gd): a vertex of class 5, 6 or 7 in UV2.x is a clear, red or amber lens: thin, clear and glossy
+// (the bowl and bulb behind it show), the red and amber tinted, lit by the lamp states of vehicle_p (the same
+// uniforms, CUSTOM0.a the lamp role) so a lit tail lamp's lens glows. A lens is never factory clean (P2-333 round 2,
+// the dated photos veh_lamp_head and veh_lamp_tail): a soft milky haze, a little yellowing on a clear lens, fine dust
+// specks in patches, all from object space noise (no textures); the specks fade out past 12 m.
+// The vehicle_glass notes follow.
 // Vehicle glass (P2-054): dark tinted, see-through to the interior, a reflective rim at grazing angles. A coloured
 // lens (a red tail lamp cover modelled as glass) keeps its colour. Never takes grime (STYLE_BIBLE.md "Vehicles").
 shader_type spatial;
@@ -8,8 +14,36 @@ render_mode blend_mix, cull_disabled, depth_draw_opaque;
 uniform vec4 tint : source_color = vec4(0.05, 0.065, 0.08, 0.6);
 global uniform float kit_night;
 uniform ivec4 part_hide = ivec4(0);
+uniform bool lamps_live = false;
+uniform float lamp_low = -1.0;
+uniform float lamp_high = 0.0;
+uniform float lamp_brake = 0.0;
+uniform float lamp_reverse = 0.0;
+uniform float lamp_hazard = 0.0;
+uniform float lamp_fog = 0.0;
+
+varying float v_cls;
+varying float v_role;
+varying vec3 v_pos;
+
+float hash3(vec3 p) {
+	p = fract(p * 0.3183099 + 0.1);
+	p *= 17.0;
+	return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+
+float vnoise(vec3 x) {
+	vec3 i = floor(x);
+	vec3 f = fract(x);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+		mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
 
 void vertex() {
+	v_cls = mod(UV2.x, 16.0);
+	v_role = round(CUSTOM0.a * 255.0);
+	v_pos = VERTEX;
 	int pid = int(round(CUSTOM0.r * 255.0));
 	if (pid > 0) {
 		int w = pid / 30;
@@ -20,15 +54,52 @@ void vertex() {
 	}
 }
 
+// A lens's own glow by its lamp role (a share of vehicle_p's lamp_light: the bowl behind carries the rest).
+float lens_on(float role) {
+	float low = lamp_low < 0.0 ? smoothstep(0.4, 0.6, kit_night) : lamp_low;
+	if (role < 0.5) {
+		return 0.0;
+	}
+	if (!lamps_live) {
+		return role > 2.5 && role < 3.5 ? kit_night : 0.0;
+	}
+	if (role < 1.5) return low;
+	if (role < 2.5) return lamp_high;
+	if (role < 3.5) return max(low * 0.6, lamp_brake);
+	if (role < 4.5) return lamp_reverse;
+	if (role < 5.5) return lamp_hazard * step(0.5, fract(TIME * 1.4));
+	return lamp_fog;
+}
+
 void fragment() {
-	vec3 c = pow(COLOR.rgb, vec3(2.2));
-	float mx = max(c.r, max(c.g, c.b));
-	float sat = mx > 0.001 ? (mx - min(c.r, min(c.g, c.b))) / mx : 0.0;
-	float f = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
-	ALBEDO = mix(tint.rgb, c * 0.75, sat);
-	ALPHA = clamp(mix(tint.a, 0.95, f) + sat * 0.2, 0.0, 1.0);
-	ROUGHNESS = 0.04;
-	METALLIC = 0.15;
-	SPECULAR = 0.9;
-	EMISSION = sat > 0.5 && c.r > c.g * 2.0 ? c * 0.8 * kit_night : vec3(0.0);
+	int lc = int(round(v_cls));
+	if (lc >= 5 && lc <= 7) {
+		vec3 lcol = pow(COLOR.rgb, vec3(2.2));
+		float f = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 4.0);
+		float on = lens_on(v_role);
+		// haze: a soft milky film, blotchy; a clear lens yellows a little with it
+		float haze = 0.035 + 0.045 * vnoise(v_pos * 30.0);
+		// dust specks (about 2 mm), sparse and only in patches, fading out with distance
+		float near = 1.0 - smoothstep(4.0, 9.0, length(VERTEX));
+		float patch = smoothstep(0.5, 0.8, vnoise(v_pos * 7.0 + 3.1));
+		float speck = smoothstep(0.86, 0.97, vnoise(v_pos * 480.0)) * patch * near;
+		vec3 film = lc == 5 ? vec3(0.62, 0.58, 0.48) : vec3(0.42, 0.36, 0.33);
+		ALBEDO = mix(lcol * (lc == 5 ? 0.25 : 0.55), film, clamp(haze + speck * 0.4, 0.0, 1.0));
+		ALPHA = clamp((lc == 5 ? 0.1 : 0.5) + f * 0.6 + haze * 0.5 + speck * 0.25, 0.0, 1.0);
+		ROUGHNESS = 0.03 + haze * 1.2 + speck * 0.4;
+		METALLIC = 0.0;
+		SPECULAR = 0.95;
+		EMISSION = lc == 5 ? vec3(1.0, 0.95, 0.85) * 0.25 * on : lcol * 0.9 * on;
+	} else {
+		vec3 c = pow(COLOR.rgb, vec3(2.2));
+		float mx = max(c.r, max(c.g, c.b));
+		float sat = mx > 0.001 ? (mx - min(c.r, min(c.g, c.b))) / mx : 0.0;
+		float f = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
+		ALBEDO = mix(tint.rgb, c * 0.75, sat);
+		ALPHA = clamp(mix(tint.a, 0.95, f) + sat * 0.2, 0.0, 1.0);
+		ROUGHNESS = 0.04;
+		METALLIC = 0.15;
+		SPECULAR = 0.9;
+		EMISSION = sat > 0.5 && c.r > c.g * 2.0 ? c * 0.8 * kit_night : vec3(0.0);
+	}
 }
