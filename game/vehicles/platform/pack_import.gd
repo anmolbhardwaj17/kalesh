@@ -10,6 +10,8 @@
 extends RefCounted
 
 const AssetImages := preload("res://core/asset_images.gd")
+const Plate := preload("res://vehicles/platform/body/parts/plate.gd")
+const Sheet := preload("res://vehicles/platform/body/parts/plate_sheet.gd")
 
 const DIR := "public/assets/vehicles/packs/"
 const VEC_KEYS := ["pivot", "axis", "pos", "dir", "at", "centre"]
@@ -60,6 +62,7 @@ static func load_pack(id: String) -> Dictionary:
 			var nm := "part_%s_l%d" % [pid, k]
 			levels.append(level(json, g.bin, int(by_name[nm])) if by_name.has(nm) else empty_level())
 		p.levels = levels
+	_marks(pack)
 	pack.far = level(json, g.bin, int(by_name.far)) if by_name.has("far") else empty_level()
 	var wheels := {}
 	for side: String in ["r", "l"]:
@@ -82,6 +85,26 @@ static func load_pack(id: String) -> Dictionary:
 	pack.hulls = hulls(pack)
 	_cache[id] = pack
 	return pack
+
+
+## The parody marks of the pack (P2-344 round 2: the file's real badges are erased and these sit where they were):
+## data `marks` [{id, cell (word | mark), on (the part it sits on), centre, dir, size [w, h], thick}] in pack space,
+## measured on the part's face by the intake. Each is a cut-out badge slab from parts/plate.gd on the plate sheet, its
+## own part mounted in the part under it; the pack then carries the sheet as its atlas.
+static func _marks(pack: Dictionary) -> void:
+	var marks: Variant = pack.get("marks")
+	if not (marks is Array) or (marks as Array).is_empty():
+		return
+	var order: Array = pack.order
+	for mk: Dictionary in marks:
+		var id := str(mk.id)
+		var idx := order.size() + 1
+		var r := Plate.build({"idx": idx, "centre": mk.centre, "dir": mk.dir, "size": mk.size, "thick": float(mk.get("thick", 0.002)),
+			"kind": "badge", "cell": str(mk.get("cell", "mark"))})
+		pack.parts[id] = {"idx": idx, "glass": false, "levels": r.levels, "mount": {"kind": "in", "parent": str(mk.on)}, "hull": "",
+			"damage": {"dent_m": 0.0, "breaks": "none", "hold_n": 9000.0, "mass_kg": 0.05}, "budget": 200}
+		order.append(id)
+	pack.atlas = Sheet.texture()
 
 
 ## An empty level in the pack's level format.

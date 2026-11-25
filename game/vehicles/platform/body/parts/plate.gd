@@ -4,7 +4,8 @@
 ## 16 m); the badge is the sheet's word mark on a 2 mm slab, cut out by the atlas alpha (UV2.x + 48: textured and cut),
 ## its sides on a clear texel so only the letters show near; class 3 (bright metal).
 ## spec: {idx, centre (pack space, the face's centre), dir (the face's outward normal, +-Z), size: [w, h] (m),
-##        thick (m), kind: plate | badge}. Answers {levels: [4 level arrays], tris}. Levels 1 and 2 an untextured
+##        thick (m), kind: plate | badge, cell: the sheet cell of a badge (badge: KHATARA, word: BICHHOO, mark: the
+##        Mahabali mark; P2-344 round 2)}. Answers {levels: [4 level arrays], tris}. Levels 1 and 2 an untextured
 ## slab, level 3 the same (the far proxy keeps the plate's white). No class_name: loaded by path.
 extends RefCounted
 
@@ -41,15 +42,16 @@ static func build(spec: Dictionary) -> Dictionary:
 		var hh := float(sz[1]) * 0.5
 		var t := float(spec.get("thick", 0.004))
 		var badge := str(spec.get("kind", "plate")) == "badge"
-		_slab(g, hw, hh, t, badge, lv == 0)
+		_slab(g, hw, hh, t, badge, lv == 0, str(spec.get("cell", "badge")))
 		levels.append(g.arrays())
 	return {"levels": levels, "tris": (levels[0].idx as PackedInt32Array).size() / 3}
 
 
 ## A closed slab from z -t to 0 (the face at z 0, facing +z in the builder's frame), its face mapped onto the sheet's
 ## cell when `tex`.
-static func _slab(g: Geo, hw: float, hh: float, t: float, badge: bool, tex: bool) -> void:
-	var cell := Sheet.uv_rect(Sheet.BADGE if badge else Sheet.PLATE)
+static func _slab(g: Geo, hw: float, hh: float, t: float, badge: bool, tex: bool, cell_name := "badge") -> void:
+	var cells := {"badge": Sheet.BADGE, "word": Sheet.WORD, "mark": Sheet.MARK}
+	var cell := Sheet.uv_rect(cells.get(cell_name, Sheet.BADGE) if badge else Sheet.PLATE)
 	var cls := CLS_METAL if badge else CLS_PLATE
 	var flag := (TEXTURED + (CUT if badge else 0)) if tex else 0
 	var col := COL_BADGE if badge else COL_PLATE

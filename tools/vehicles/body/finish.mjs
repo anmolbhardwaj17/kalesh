@@ -77,7 +77,8 @@ export function finishLevel(m, idx, opts) {
       const l = Math.hypot(m.v[o + 3], m.v[o + 4], m.v[o + 5]) || 1;
       nrm.push([m.v[o + 3] / l, m.v[o + 4] / l, m.v[o + 5] / l]);
       col.push([m.v[o + 6], m.v[o + 7], m.v[o + 8]]);
-      uv2.push([opts.classOf ? opts.classOf(m.v[o + 11] % 16) : m.v[o + 11] % 16, m.v[o + 12]]);
+      // opts.noAo (a gentle player level): no baked occlusion; per vertex occlusion on a cut surface draws dark wedges
+      uv2.push([opts.classOf ? opts.classOf(m.v[o + 11] % 16) : m.v[o + 11] % 16, opts.noAo ? 1 : m.v[o + 12]]);
       if (opts.colourOf) col[col.length - 1] = opts.colourOf(m.v[o + 11] % 16, col[col.length - 1]);
       role.push(opts.roleOf ? opts.roleOf(v) : 0);
       cut.push(opts.cutOf ? opts.cutOf(v) : true);
@@ -104,6 +105,30 @@ export function finishLevel(m, idx, opts) {
   // normals from the level's own surface (opts.renormal): each vertex averages the faces round its point (area
   // weighted) that face within 50 degrees of its own normal from the file, so the file's hard edges stay hard and a
   // simplified panel shades smooth instead of crumpled (the file's normals were made for many more triangles)
+  // opts.unify (a gentle player level, P2-344 round 2): the file's normals kept, but every copy of a point takes the
+  // mean of the copies within 30 degrees of it, so two triangles that meet at a point after the cut shade alike there
+  // (the file's corners left a hair apart in normal keep their own copies; a cut leaves neighbours on different ones)
+  if (opts.unify) {
+    const at = new Map();
+    for (let j = 0; j < nrm.length; j++) {
+      if (!at.has(keys[j])) at.set(keys[j], []);
+      at.get(keys[j]).push(j);
+    }
+    const COS30 = Math.cos((30 * Math.PI) / 180);
+    const fresh = nrm.map((n0, j) => {
+      const sum = [0, 0, 0];
+      for (const k of at.get(keys[j])) {
+        const n1 = nrm[k];
+        if (n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2] < COS30) continue;
+        sum[0] += n1[0];
+        sum[1] += n1[1];
+        sum[2] += n1[2];
+      }
+      const l = Math.hypot(...sum);
+      return l > 1e-12 ? sum.map((x) => x / l) : n0;
+    });
+    for (let j = 0; j < fresh.length; j++) nrm[j] = fresh[j];
+  }
   if (opts.renormal) {
     const fns = [];
     const at = new Map();
