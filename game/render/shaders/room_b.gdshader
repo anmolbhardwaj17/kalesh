@@ -3,7 +3,7 @@
 // ceiling over floor), lit for real: the sun through the opening with the shell's shadow round it, the lamps of the
 // street, the sky's fill only as far as it reaches in from the front (AO), and the shop's own tube light as emission
 // (the street's fill by day, the night net at night). The props of a stand-in room (interior_rooms.gd PROPS) sample
-// the old room photo through its pinhole. Vertex data: CUSTOM0 = the point over the room box (x 0 left to 1 right,
+// the old room photo through its pinhole, and so does every panel until the nets load after the city is ready (P2-355). Vertex data: CUSTOM0 = the point over the room box (x 0 left to 1 right,
 // y 0 ceiling to 1 floor, z 0 front to 1 back) and the panel + 8 * room; UV the room's width and height, UV2.x its depth
 // (metres).
 shader_type spatial;
@@ -36,8 +36,9 @@ void vertex() {
 	r_room = clamp(code / 8, 0, 15);
 	// metres in the room: across from the left wall, up from the floor, in from the front
 	r_m = vec3(r_h.x * UV.x, (1.0 - r_h.y) * UV.y, r_h.z * UV2.x);
-	// a stand-in room's props only: the owner's net draws its room whole
-	if (r_face == PROP && (net_flags[r_room] & 1) == 0) {
+	// a stand-in room's props only: the owner's net draws its room whole (until the nets load, P2-355, every room is
+	// drawn from its old photo, the stand-in's own source: its props stand)
+	if (r_face == PROP && room_nets_on > 0.5 && (net_flags[r_room] & 1) == 0) {
 		VERTEX = vec3(0.0);
 	}
 }
@@ -84,13 +85,15 @@ void fragment() {
 	int base = net_base[r_room];
 	vec3 day = vec3(0.2, 0.18, 0.16);
 	vec3 ngt = vec3(0.05, 0.045, 0.04);
-	if (r_face == PROP) {
+	if (r_face == PROP || room_nets_on < 0.5) {
+		// (the props of a stand-in room; and, P2-355, every panel while the nets still load after the city is ready: the
+		// old photo through its pinhole, which the stand-in net is unfolded from, so the room never shows blank)
 		if (kit_rooms_on > 0.5) {
 			vec2 iu = clamp(room_uv(r_h, room_back[r_room]), vec2(0.002), vec2(0.998));
 			day = texture(kit_rooms, vec3(iu, float(r_room))).rgb;
 			ngt = nt > 0.001 ? texture(kit_rooms, vec3(iu, float(r_room + ROOM_N))).rgb : vec3(0.0);
 		}
-	} else if (room_nets_on > 0.5 && base >= 0) {
+	} else if (base >= 0) {
 		vec2 u = net_uv(r_face, r_h);
 		day = texture(room_nets, vec3(u, float(base + part))).rgb;
 		ngt = nt > 0.001 ? texture(room_nets, vec3(u, float(base + 3 + part))).rgb : vec3(0.0);

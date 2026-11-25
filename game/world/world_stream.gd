@@ -316,6 +316,8 @@ func boot(car: Node3D) -> void:
 		await get_tree().process_frame
 	if buildings != null:
 		buildings.tick()
+		# (P2-355) the folded rooms' nets load from here, off the boot path
+		buildings.start_nets()
 	booted = true
 	load_ms = Time.get_ticks_msec() - _t0
 	if args != null:
@@ -354,6 +356,9 @@ func _exit_tree() -> void:
 	# (the close range surface images, P2-082, load the same way)
 	if buildings != null and buildings.lib != null and buildings.lib.surfaces != null:
 		buildings.lib.surfaces.finish()
+	# (and the folded rooms' nets, P2-350, which start once the city is ready, P2-355)
+	if buildings != null and buildings.lib != null and buildings.lib.nets != null:
+		buildings.lib.nets.finish()
 
 
 ## The streaming focus follows the node the player controls (the vehicle or the character on foot).

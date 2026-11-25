@@ -7,8 +7,9 @@
 ## attribute interpolated); the shell's other triangles stay as they were. Pure array work for a worker thread.
 extends RefCounted
 
-## a shell corner this close to the hole's plane is on it (the module frame puts the shell wall at z 0)
-const PLANE_M := 0.06
+## a shell corner this close to the hole's plane is on it (the module frame puts the shell wall at z 0; P2-355: two
+## Chowk bays of the city stand 7 and 9 cm off their wall)
+const PLANE_M := 0.1
 ## the shell face must look out with the hole (cosine)
 const FACING := 0.9
 ## the grid that finds the holes near a triangle (metres)
