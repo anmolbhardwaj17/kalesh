@@ -250,7 +250,7 @@ func _attach(id: String) -> void:
 			mi.mesh = mesh
 			# a part's distance is measured to the middle of its box: a long one (a stretch of the Red Fort's wall, a
 			# wedge of the Connaught Place ring) starts its ranges later by half its width, so its near end keeps detail
-			# (every part of a level then switches with the landmark's longest one, P2-316: below)
+			# (every part of every level then switches with the landmark's longest one, P2-316, P2-358: set_ranges)
 			var box := mesh.get_aabb()
 			mi.set_meta("reach", Vector2(box.size.x, box.size.z).length() * 0.5 if box.size.length() > 120.0 else 0.0)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod <= 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -262,18 +262,29 @@ func _attach(id: String) -> void:
 			mi.visible = shown
 			root.add_child(mi)
 			row.append(mi)
-		# every part of a level switches with the landmark's longest one (P2-316): a small part (a gate) between long ones
-		# (the wall's stretches, which start their ranges later by half their width) went to its far level 500 m before
-		# them and drew in the haze material, unhazed against the wall beside it (the Red Fort's Delhi Gate from 600 m)
-		var reach := 0.0
-		for mi: MeshInstance3D in row:
-			reach = maxf(reach, float(mi.get_meta("reach")))
-		for mi: MeshInstance3D in row:
-			_set_range(mi, ranges, lod, reach)
-			mi.set_meta("begin", mi.visibility_range_begin)
 		e.nodes.append(row)
+	set_ranges(e.nodes, ranges)
 	e.body = _colliders(root, r.get("colliders", []))
 	e.built = true
+
+
+## The visibility ranges of a landmark's levels: `rows` holds per level its MeshInstance3D per part, each with the meta
+## `reach` (half its width for a long part, whose distance is measured to its middle). Every part of every level switches
+## with the landmark's longest one (P2-316): a small part (a gate) between long ones (the wall's stretches) went to its
+## far level 500 m before them and drew in the haze material, unhazed against the wall beside it (the Red Fort's Delhi
+## Gate from 600 m). One reach for all levels (P2-358): a reach per level left a gap where a level's longest part was
+## shorter than the next one's: the Red Fort's level 0 parts (reach 589 m) ended 17 m before its level 1 parts (606 m)
+## began, so each part drew nothing for 17 m round 950 m. Answers the reach.
+static func set_ranges(rows: Array, ranges: Array) -> float:
+	var reach := 0.0
+	for row: Array in rows:
+		for mi: GeometryInstance3D in row:
+			reach = maxf(reach, float(mi.get_meta("reach", 0.0)))
+	for lod in rows.size():
+		for mi: GeometryInstance3D in rows[lod]:
+			_set_range(mi, ranges, lod, reach)
+			mi.set_meta("begin", mi.visibility_range_begin)
+	return reach
 
 
 ## The visibility range of level `lod`: from its begin to its end, cross-fading over a tenth of each distance.
