@@ -913,6 +913,18 @@
         "by": "orchestrator",
         "note": "P2-420 added and started"
       }
+    },
+    {
+      "id": "RP-76",
+      "msg": "mmww2v9t0",
+      "text": "Bro, I don't want a command like this. We have a button in dashboard, right? Play latest build. On click of it, I should get this.",
+      "at": "2026-11-25T12:06:33.250Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T12:06:33.250Z",
+        "by": "orchestrator",
+        "note": "P2-420 builder told: dashboard play choice for the test SUV"
+      }
     }
   ]
 }

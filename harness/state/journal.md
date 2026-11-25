@@ -334,3 +334,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 17:29 [P2-420] start (attempt 1): Owner can drive the platform car in the play build: --vehicle=suv_mule starts the city with the test SUV (owner 2026-11-25)
 - 2026-11-25 17:29 replan RP-75 from note mmww2kygy: applied: P2-420 added and started
 - 2026-11-25 17:29 mentor message mmww2kygy handled (triage direction): Yes: P2-420 is running now. It lets npm run play -- --vehicle=suv_mule start you in the city in the test SUV (suspension, chassis, engine, exhaust, the boxy stand-in body), plus the test course; I will send the exact commands when it merges.
+- 2026-11-25 17:36 replan RP-76 from note mmww2v9t0: applied: P2-420 builder told: dashboard play choice for the test SUV
+- 2026-11-25 17:36 mentor message mmww2v9t0 handled (triage direction): Got it: no command. The builder is adding a Test SUV choice next to Play latest build on the dashboard, one click starts you in the SUV.
