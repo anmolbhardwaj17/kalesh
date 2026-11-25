@@ -120,7 +120,8 @@ func player() -> RigidBody3D:
 	return car
 
 
-## Poses the bay camera for a fixed view (or makes the chase camera current for bay_chase). Answers the pose.
+## Poses the bay camera for a fixed view (or makes the chase camera current for bay_chase); opts {eye, target, fov} in
+## the car's frame pose it anywhere (the close views). Answers the pose.
 func view(name: String, opts := {}) -> Dictionary:
 	if opts.has("body"):
 		set_body(bool(opts.body))
@@ -157,6 +158,11 @@ func view(name: String, opts := {}) -> Dictionary:
 	if not VIEWS.has(name):
 		return {"error": "unknown view %s (%s, bay_chase)" % [name, ", ".join(VIEWS.keys())]}
 	var spec: Array = VIEWS[name]
+	# a custom pose in the car's frame (P2-335: the close views for brand marks), {eye, target, fov}
+	if opts.get("eye") is Array and opts.get("target") is Array:
+		var oe: Array = opts.eye
+		var ot: Array = opts.target
+		spec = [Vector3(float(oe[0]), float(oe[1]), float(oe[2])), Vector3(float(ot[0]), float(ot[1]), float(ot[2])), float(opts.get("fov", spec[2]))]
 	var foot: Vector3 = v.foot_position()
 	var h: float = v.heading
 	var frame := Transform3D(Basis(Vector3.UP, -h), foot)
@@ -166,7 +172,7 @@ func view(name: String, opts := {}) -> Dictionary:
 	cam.global_position = eye
 	cam.look_at(at, Vector3.UP if absf((at - eye).normalized().y) < 0.995 else Vector3.FORWARD)
 	cam.current = true
-	return {"view": name, "eye": [eye.x, eye.y, eye.z], "target": [at.x, at.y, at.z], "fov": spec[2]}
+	return {"view": name, "eye": [eye.x, eye.y, eye.z], "target": [at.x, at.y, at.z], "fov": spec[2], "custom": opts.get("eye") is Array}
 
 
 ## The test row of a platform car's versions on the strip (carbay_row.gd): `parked` in MultiMesh bands, `traffic`

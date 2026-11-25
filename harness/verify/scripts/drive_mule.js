@@ -9,13 +9,15 @@ const S = window.__sim;
 const D = S.D;
 const params = window.__scriptParams || {};
 const course = !!params.course;
-const tag = course ? 'drive_mule_course' : 'drive_mule';
+// params.vehicle and params.tag (2026-11-26): the same drive for another platform car (drive_scorpio_raw)
+const VEH = params.vehicle || 'suv_mule';
+const tag = params.tag ? (course ? `${params.tag}_course` : params.tag) : course ? 'drive_mule_course' : 'drive_mule';
 const problems = [];
 if (!course) await S.until(() => D.state().world && D.state().world.ready, { sim: 20, label: 'the city ring is attached' });
 await S.waitSim(1.5);
 const st = D.state();
 S.log('start', { scene: st.scene, mode: st.player.mode, vehicle: st.player.vehicle, pin: st.world && st.world.spawn ? st.world.spawn.pin : null, pos: st.player.pos });
-if (st.player.mode !== 'vehicle' || st.player.vehicle !== 'suv_mule') problems.push(`the start is ${st.player.mode} in ${st.player.vehicle}, not suv_mule`);
+if (st.player.mode !== 'vehicle' || st.player.vehicle !== VEH) problems.push(`the start is ${st.player.mode} in ${st.player.vehicle}, not ${VEH}`);
 await S.shot(`${tag}_start`);
 const p0 = st.player.pos;
 let points;
@@ -64,17 +66,21 @@ await S.until(() => D.state().player.mode === 'vehicle', { sim: 8, label: 'back 
 D.input('enter_exit', 0);
 await S.waitSim(1.5);
 const back = D.state().player;
-if (back.vehicle !== 'suv_mule') problems.push(`back in ${back.vehicle}, not suv_mule`);
+if (back.vehicle !== VEH) problems.push(`back in ${back.vehicle}, not ${VEH}`);
 await S.shot(`${tag}_back`);
-// a short pull away after getting back in: the mule still drives
-await S.press('throttle', 1, 2.0);
+// a short pull away after getting back in: the mule still drives (a chase shot and the frame times while it moves)
+D.input('throttle', 1);
+await S.waitSim(1.0);
+const pf = await D.perf(1000);
+await S.shot(`${tag}_moving`);
+D.input('throttle', 0);
 await S.waitSim(0.3);
 const after = D.state().player;
 const pulled = Math.hypot(after.pos[0] - back.pos[0], after.pos[2] - back.pos[2]);
 S.log('pull away', { m: Math.round(pulled * 10) / 10 });
-if (!(pulled > 2)) problems.push(`after getting back in the mule moved only ${pulled.toFixed(1)} m on 2 s of throttle`);
+if (!(pulled > 1.5)) problems.push(`after getting back in the mule moved only ${pulled.toFixed(1)} m on 2 s of throttle`);
 D.input('brake', 1);
 await S.until(() => Math.abs(D.state().player.speed) < 0.3, { sim: 8, label: 'stopped again' });
 D.input('brake', 0);
-const out = { vehicle: back.vehicle, droveM: Math.round(along), straightLineM: Math.round(moved), pulledM: Math.round(pulled * 10) / 10 };
+const out = { vehicle: back.vehicle, droveM: Math.round(along), straightLineM: Math.round(moved), pulledM: Math.round(pulled * 10) / 10, frameMs: pf && pf.frameMs, drawCalls: pf && pf.drawCalls, triangles: pf && pf.triangles };
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

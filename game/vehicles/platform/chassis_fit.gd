@@ -303,6 +303,10 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 			"exhaust": exhaust_block(chassis.get("exhaust", {}), eng, n, BodyNeeds.box(n))},
 	}
 	t.set_meta("platform_fit", report)
+	# the body's ends when its needs give the overhangs (an imported body, P2-335): the rig's frame stays inside them
+	if n.has("front_overhang_m") and n.has("rear_overhang_m"):
+		report.hardpoints["bodyFrontZ"] = snappedf(-x_cg - float(n.front_overhang_m), 0.0001)
+		report.hardpoints["bodyRearZ"] = snappedf(L - x_cg + float(n.rear_overhang_m), 0.0001)
 	return {"ok": true, "error": "", "errors": [], "tune": t, "report": report}
 
 

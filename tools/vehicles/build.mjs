@@ -25,6 +25,16 @@
 //  6. Written as nodes (COLOR_0 holds sRGB encoded colour: Godot keeps vertex colour in 8 bits, where linear darks band) body (LOD0 without wheels), lod0..lod2, far, wheel_<i>, all sharing one vertex buffer; the
 //     scene extras carry the parody name, kind, wheels, paint reference, stats and the CC-BY credit.
 // Prints a table row per model and writes tools/vehicles/stats.json.
+//
+// Body mode (P2-335, harness/design/VEHICLE_PLATFORM.md section 6 "Source B"): a model file into a platform body pack.
+//   node tools/vehicles/build.mjs --body <id>          the parts map tools/vehicles/bodies/<id>.parts.json -> the pack
+//                                                     public/assets/vehicles/packs/<body>.glb, the body file's needs and
+//                                                     pack name, the credit line body_<id> in game/data/credits.json;
+//                                                     prints the report and the pack's sha256
+//   node tools/vehicles/build.mjs --body <id> --view   only the parts preview (each part its colour, 0.1 m grid) in
+//                                                     harness/reports/cars/import/<id>_parts_{side,top,front,rear}.png
+//   node tools/vehicles/build.mjs --help              this usage; a flag it does not know prints it and exits 1
+// The steps are in tools/vehicles/body/intake.mjs.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -259,7 +269,7 @@ function computeNormals(pos, idx, nrm) {
  * into the cell); every vertex also gets its colour in COLOR (linear here): the factor times the texture blurred around
  * its uv, so LOD1 and beyond (and the shader past about 20 m) draw from vertex colour alone. Textures that tile
  * (uvs outside 0..1) are baked into the vertex colour only. */
-async function colourAndAtlas(parts, cfg) {
+export async function colourAndAtlas(parts, cfg) {
   const texId = new Map();
   const keyOf = (p) => {
     if (!texId.has(p.tex)) texId.set(p.tex, texId.size);
@@ -388,7 +398,7 @@ async function colourAndAtlas(parts, cfg) {
 }
 
 /** Lamps by where they sit and their colour: red (or the back) is a tail lamp, orange an indicator, the rest head. */
-function lampClass(p) {
+export function lampClass(p) {
   let r = 0;
   let g = 0;
   let b = 0;
@@ -409,7 +419,7 @@ function lampClass(p) {
 }
 
 // vertex layout after merging: pos 3, nrm 3, col 3 (linear), auv 2, cls 1, ao 1, wheel 1 (-1 none), double-sided 1
-const STRIDE = 15;
+export const STRIDE = 15;
 
 /** Step 3: one welded vertex buffer for all parts. */
 function merge(parts) {
@@ -495,14 +505,14 @@ function stripBadges(m, cfg) {
   return { idx: Uint32Array.from(out), n: drop.size };
 }
 
-function positionsOf(m) {
+export function positionsOf(m) {
   const n = m.v.length / STRIDE;
   const p = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) p.set([m.v[i * STRIDE], m.v[i * STRIDE + 1], m.v[i * STRIDE + 2]], i * 3);
   return p;
 }
 
-function attrsOf(m) {
+export function attrsOf(m) {
   const n = m.v.length / STRIDE;
   const a = new Float32Array(n * 10);
   for (let i = 0; i < n; i++) {
@@ -512,9 +522,9 @@ function attrsOf(m) {
   return a;
 }
 // normals, colour, atlas uv, class, wheel id
-const WEIGHTS = [0.25, 0.25, 0.25, 0.6, 0.6, 0.6, 2.0, 2.0, 1.0, 1.0];
+export const WEIGHTS = [0.25, 0.25, 0.25, 0.6, 0.6, 0.6, 2.0, 2.0, 1.0, 1.0];
 // past LOD0 the uv is not drawn: colour and class carry the look
-const WEIGHTS_FAR = [0.25, 0.25, 0.25, 1.0, 1.0, 1.0, 0, 0, 1.0, 1.0];
+export const WEIGHTS_FAR = [0.25, 0.25, 0.25, 1.0, 1.0, 1.0, 0, 0, 1.0, 1.0];
 
 /** Simplify to at most `target` triangles, raising the error cap until it fits; sloppy as the last step. */
 function simplify(m, idx, target, sloppy = false, permissive = false) {
@@ -581,7 +591,7 @@ function farProxy(m, lod2, target) {
   return la <= lb ? a : b;
 }
 
-function compact(m, idx) {
+export function compact(m, idx) {
   const used = new Int32Array(m.v.length / STRIDE).fill(-1);
   const verts = [];
   const out = new Uint32Array(idx.length);
@@ -611,16 +621,30 @@ function directions() {
   return out;
 }
 
-/** Step 3: drop triangles no ray escapes from; ambient occlusion per vertex from the same rays. */
-function stripHidden(m) {
+/** Step 3: drop triangles no ray escapes from; ambient occlusion per vertex from the same rays. With `group` (one
+ * value per triangle, the body intake P2-335: -1 for the body, g >= 0 for a part that opens) a triangle of group g is
+ * tested against group g's opaque triangles alone (a door as if it were off the car: its inner card stays) and a body
+ * triangle against the body's (what a shut door hides, the aperture and the shut faces, stays for the open door). */
+export function stripHidden(m, group = null) {
   const cls = (i) => m.v[i * STRIDE + 11];
   const nt = m.idx.length / 3;
-  const opaque = [];
-  for (let t = 0; t < nt; t++) if (cls(m.idx[t * 3]) !== CLASS.glass && cls(m.idx[t * 3]) < 32) opaque.push(m.idx[t * 3], m.idx[t * 3 + 1], m.idx[t * 3 + 2]);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(positionsOf(m), 3));
-  geo.setIndex(new THREE.BufferAttribute(Uint32Array.from(opaque), 1));
-  const bvh = new MeshBVH(geo);
+  const positions = positionsOf(m);
+  const bvhs = new Map();
+  const bvhOf = (g) => {
+    if (bvhs.has(g)) return bvhs.get(g);
+    const opaque = [];
+    for (let t = 0; t < nt; t++) {
+      if (group && group[t] !== g) continue;
+      if (cls(m.idx[t * 3]) !== CLASS.glass && cls(m.idx[t * 3]) < 32) opaque.push(m.idx[t * 3], m.idx[t * 3 + 1], m.idx[t * 3 + 2]);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setIndex(new THREE.BufferAttribute(Uint32Array.from(opaque.length ? opaque : [0, 0, 0]), 1));
+    const b = new MeshBVH(geo);
+    bvhs.set(g, b);
+    return b;
+  };
+  let bvh = bvhOf(group ? -1 : 0);
   const dirs = directions();
   const ray = new THREE.Ray();
   const EPS = 0.004;
@@ -673,6 +697,7 @@ function stripHidden(m) {
     const i0 = m.idx[t * 3];
     const i1 = m.idx[t * 3 + 1];
     const i2 = m.idx[t * 3 + 2];
+    if (group) bvh = bvhOf(group[t]);
     a.fromArray(m.v, i0 * STRIDE);
     b.fromArray(m.v, i1 * STRIDE);
     c.fromArray(m.v, i2 * STRIDE);
@@ -1047,8 +1072,29 @@ export function credits() {
   console.log(`credits: ${data.lines.filter((l) => String(l.id).startsWith('veh_')).length} vehicle lines in game/data/credits.json`);
 }
 
+const FLAGS = ['--credits', '--no-build', '--ingest', '--compress', '--body', '--view', '--help'];
+const USAGE = `usage: node tools/vehicles/build.mjs [ids] [--credits] [--no-build] [--ingest] [--compress]
+       node tools/vehicles/build.mjs --body <id> [--view]   (a model file into a platform body pack, P2-335)
+       node tools/vehicles/build.mjs --help`;
+
 async function main() {
   const args = process.argv.slice(2);
+  const bad = args.filter((a) => a.startsWith('-') && !FLAGS.includes(a));
+  if (args.includes('--help') || bad.length) {
+    if (bad.length) console.error(`unknown flag: ${bad.join(' ')}`);
+    console.log(USAGE);
+    process.exit(bad.length ? 1 : 0);
+  }
+  if (args.includes('--body')) {
+    const id = args[args.indexOf('--body') + 1];
+    if (!id || id.startsWith('--')) {
+      console.error('--body needs a body id');
+      console.log(USAGE);
+      process.exit(1);
+    }
+    const { runBody } = await import('./body/run.mjs');
+    process.exit(await runBody(id, { view: args.includes('--view') }));
+  }
   const ids = args.filter((a) => !a.startsWith('--'));
   await MeshoptSimplifier.ready;
   await MeshoptDecoder.ready;
@@ -1089,5 +1135,10 @@ function compressAtlases(files) {
   if (r.status !== 0) console.log(`compress_atlas failed (${r.status}): ${(r.stderr || '').split('\n').filter((l) => /ERROR/.test(l)).slice(0, 5).join(' | ')}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+// not awaited at the top level: the body mode imports modules that import this one back (an awaited main would hold
+// this module's evaluation open and the import would wait for it forever)
+if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => {
+  console.error(e.stack || e);
+  process.exit(1);
+});
 export const flattenForProbe = flatten;

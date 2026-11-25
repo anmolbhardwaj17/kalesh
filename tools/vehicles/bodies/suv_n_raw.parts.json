@@ -1,0 +1,10 @@
+{
+  "_doc": "Raw test pack, real badges kept by owner request 2026-11-26, strip before release. The full-detail Scorpio N (owner 2026-11-26: \"can u give me scorpio n 1m triangles one for now thats high priority so at least i get a feel, then we'll work on cutting down\"; \"You don't have to remove brand logos and all, man. We'll do that later\"): the intake fixture's map (the same parts, so the doors, bonnet and tailgate open) with `raw`: every triangle of the file kept, no simplification, no hidden part strip, no flanges, one level; the file's own normals, wheels, colours (textures baked into the vertex colour), badges and plates (`erase` empty, `noPlateGuess`). The owner's own test drive only: never in traffic, never shipped like this.",
+  "id": "suv_n_raw",
+  "extends": "suv_n_import",
+  "body": "suv_n_raw",
+  "raw": true,
+  "name": "Scorpio N, full detail",
+  "erase": [],
+  "noPlateGuess": true
+}

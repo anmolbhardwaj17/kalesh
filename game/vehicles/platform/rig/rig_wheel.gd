@@ -3,7 +3,7 @@
 ## face (the left wheel is built mirrored, never scaled negative), Y up, Z back; the wheel centre at the origin.
 ## - wheel(L, design, left): the tyre (a sidewall bulge, rounded shoulders with shoulder blocks), the rim (a design
 ##   from RIMS), the brake disc. It spins about X as one mesh, one draw call, at most 1,800 triangles.
-## - knuckle(L, left): the upright with its two ball joint studs on the steering axis and the brake caliper over the
+## - knuckle(L, left, caliper): the upright with its two ball joint studs on the steering axis and the brake caliper over the
 ##   disc's rear edge. It steers and rides with the hub and does not spin.
 ## No class_name: loaded by path.
 extends RefCounted
@@ -184,7 +184,7 @@ static func _steel(g: Geo, rim_r: float, rim_w: float) -> void:
 
 ## The front knuckle (the right one; `left` mirrors it): the upright between the ball joint studs on the steering axis,
 ## the caliper over the disc's rear edge on its bracket.
-static func knuckle(L: Dictionary, left: bool) -> Geo:
+static func knuckle(L: Dictionary, left: bool, caliper := true) -> Geo:
 	var g := Geo.new()
 	g.mirror = left
 	var bj := Layout.BJ
@@ -198,7 +198,10 @@ static func knuckle(L: Dictionary, left: bool) -> Geo:
 	g.set_paint(Color(0.42, 0.42, 0.43), Geo.CLS_METAL, 0.7)
 	g.tube(Vector3(0, -bj - 0.02, 0), Vector3(0, -bj + 0.024, 0), 0.014, 8)
 	g.tube(Vector3(0, bj - 0.024, 0), Vector3(0, bj + 0.02, 0), 0.014, 8)
-	# the caliper: a block over the rotor's rear edge, both sides of it, and its bracket to the upright
+	# the caliper: a block over the rotor's rear edge, both sides of it, and its bracket to the upright (an imported
+	# wheel brings its own caliper: P2-335)
+	if not caliper:
+		return g
 	g.set_paint(CALIPER, Geo.CLS_DARK, 0.75)
 	var c0 := dr - 0.05
 	var c1 := dr + 0.012
