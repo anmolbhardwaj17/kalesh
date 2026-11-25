@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T20:29:38.314Z",
+  "updated": "2026-11-25T20:34:20.798Z",
   "phases": [
     {
       "id": "P0",
@@ -9468,7 +9468,8 @@
       "attempts": 1,
       "notes": [
         "Before the judge reviews the golden street: the look-judge changed after its passing exam (P2-139 misses folded in), so run one exam on a new packet (judge.mjs exam --good-from harness/reports/judge/_exam/2026-11-18_3), grade with the meaning pass at the 85 percent bar; zones.mjs final refuses until it passes. The PD-01 packet carries the scope block, so missing later things are 'later', not fails.",
-        "Gate needs P2-292 (solid traffic, vehicle GPU cost) done first: the owner will drive the street."
+        "Gate needs P2-292 (solid traffic, vehicle GPU cost) done first: the owner will drive the street.",
+        "Judge exam passed 2026-11-26 on the third packet (harness/reports/judge/_exam/2026-11-25_3): 43 of 60 automatic, 54 of 60 by meaning (90 percent; two weak catches, still 86.7 percent without them), 60 of 60 real photos. The six misses (pavement merging, dotted shadow, basic boards, imperfect streets, CP layout, paving direction) are listed with fixes in meaning.json."
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 90,
