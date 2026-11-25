@@ -579,10 +579,8 @@ func _update_wheels(dt: float) -> void:
 		_lean_node.basis = Basis(Vector3.FORWARD, lean)
 	for i in _n:
 		var node := _wheel_nodes[i]
-		if not is_nan(_model_axle[i].x):
-			node.position = _model_axle[i] + Vector3(0, tune.rest - susp_len[i], 0)
-		else:
-			node.position = _hard[i] - Vector3(0, susp_len[i], 0) - _lean_node.position
+		# the rig places its hubs itself, only as far as the camera needs (P2-349)
+		var at := _model_axle[i] + Vector3(0, tune.rest - susp_len[i], 0) if not is_nan(_model_axle[i].x) else _hard[i] - Vector3(0, susp_len[i], 0) - _lean_node.position
 		if not _axle_mode:
 			wheel_spin[i] = fwd_speed / tune.radius
 		elif _hit[i] == 0 and input.handbrake and _front[i] == 0:
@@ -593,6 +591,6 @@ func _update_wheels(dt: float) -> void:
 			st = Susp.ackermann(st, _hard[i].x, _ack[i], tune.ackermann)
 		var yaw := -st if _steers[i] == 1 else 0.0
 		if rig == null:
-			node.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i])
+			node.transform = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i]), at)
 		else:
-			rig.set_wheel(i, node.position, yaw, _spin[i], dt if i == _n - 1 else -1.0)
+			rig.set_wheel(i, at, yaw, _spin[i], dt if i == _n - 1 else -1.0)

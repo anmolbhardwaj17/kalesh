@@ -18,6 +18,9 @@ const Wheel := preload("res://vehicles/platform/rig/rig_wheel.gd")
 const Parts := preload("res://vehicles/platform/rig/rig_parts.gd")
 const SHADER := preload("res://vehicles/shaders/vehicle_b.gdshader")
 const HIDE_M := 25.0
+## The farthest any part sits from the rig's root (metres): the margin of the pose levels.
+const REACH_M := 3.5
+enum { FULL, WHEELS, NONE }
 
 var L: Dictionary = {}
 var root: Node3D
@@ -42,6 +45,16 @@ var _yaw := PackedFloat32Array()
 var _angle := PackedFloat32Array()
 var _last_angle := PackedFloat32Array()
 var _mat: ShaderMaterial
+## The pose level (P2-349): force_level >= 0 fixes it (FULL, WHEELS, NONE), else level() picks it from the camera;
+## last_level is the one the last tick used. _dt is the sim time since the last pose.
+var force_level := -1
+var last_level := FULL
+var _dt := 0.0
+## The camera of this physics frame, shared by every rig (fetched once a frame).
+static var _view_frame := -1
+static var _view_ok := false
+static var _view_pos := Vector3.ZERO
+static var _view_planes: Array[Plane] = []
 
 
 ## True when the tune is a platform car (its fit report rides on it): it draws the running gear.
@@ -120,27 +133,66 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 
 ## One wheel's state for the next pose: its centre in the Lean frame, its steer (radians about up, positive turns
 ## left as Basis(UP) does) and its spin angle (radians about its axle, negative rolling forward). With dt >= 0 (the
-## last wheel of a tick) every part is posed.
+## last wheel of a tick) the rig is posed at the level the camera needs (level()).
 func set_wheel(i: int, lean_pos: Vector3, yaw: float, angle: float, dt := -1.0) -> void:
 	_pos[i] = lean_pos
 	_yaw[i] = yaw
 	_angle[i] = angle
 	if dt >= 0.0:
-		pose(dt)
+		_dt += dt
+		var lv := level()
+		last_level = lv
+		if lv != NONE:
+			pose(_dt, lv == WHEELS)
+			_dt = 0.0
 
 
-## Poses every part from the wheel states (dt: the sim step since the last pose, for the drawn spin rate).
-func pose(dt: float) -> void:
+## How much of the rig a tick poses (P2-349: posing every part of every car every tick cost about 0.02 ms a car):
+## FULL when the camera is within HIDE_M plus the rig's reach, WHEELS (hubs and wheels; the other parts are hidden
+## that far out) past it, NONE when the car is outside the camera's view by more than its reach. No camera (tests,
+## headless tools) poses FULL. force_level >= 0 fixes the level (the cost probe's A/B).
+func level() -> int:
+	if force_level >= 0:
+		return force_level
+	if root == null or not root.is_inside_tree():
+		return FULL
+	var f := Engine.get_physics_frames()
+	if f != _view_frame:
+		_view_frame = f
+		var cam := root.get_viewport().get_camera_3d()
+		_view_ok = cam != null
+		if _view_ok:
+			_view_pos = cam.global_position
+			_view_planes = cam.get_frustum()
+	if not _view_ok:
+		return FULL
+	var p := root.global_position
+	if p.distance_squared_to(_view_pos) <= (HIDE_M + REACH_M) * (HIDE_M + REACH_M):
+		return FULL
+	for pl: Plane in _view_planes:
+		if pl.distance_to(p) > REACH_M:
+			return NONE
+	return WHEELS
+
+
+## Drops the camera fetched this physics frame (a test that moves its camera within one frame).
+static func forget_view() -> void:
+	_view_frame = -1
+
+
+## Poses the parts from the wheel states (dt: the sim time since the last pose, for the drawn spin rate); wheels_only
+## poses the hubs and wheels and leaves the parts that hide past HIDE_M as they were.
+func pose(dt: float, wheels_only := false) -> void:
 	var rl: Array = L.rear
 	var bf := Layout.beam_frame(_pos[rl[0]], _pos[rl[1]]) if rl.size() == 2 else Transform3D.IDENTITY
 	for i in hubs.size():
-		var hub := hubs[i]
-		hub.position = _pos[i]
-		hub.basis = bf.basis if i in rl else Basis(Vector3.UP, _yaw[i])
+		hubs[i].transform = Transform3D(bf.basis if i in rl else Basis(Vector3.UP, _yaw[i]), _pos[i])
 		wheels[i].basis = Basis(Vector3.RIGHT, _angle[i])
 		if dt > 0.0:
 			drawn_rate[i] = -wrapf(_angle[i] - _last_angle[i], -PI, PI) / dt
 		_last_angle[i] = _angle[i]
+	if wheels_only:
+		return
 	for i: int in L.front:
 		var c: Dictionary = L.corners[i]
 		var p := Layout.front_pose(c, _pos[i])
