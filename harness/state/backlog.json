@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T02:45:29.678Z",
+  "updated": "2026-11-25T03:03:46.879Z",
   "phases": [
     {
       "id": "P0",
@@ -15776,14 +15776,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.795Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-25T00:30:05.109Z"
+      "started": "2026-11-25T00:30:05.109Z",
+      "done": "2026-11-25T03:03:46.848Z",
+      "summary": "Exhaust pipe in the frame mesh (clears moving parts by 24 mm at full bump), idle haze, a diesel puff gone in 1.3 s, afternoon heat shimmer, 8 synthesized engine loops cross-faded by rpm and load on the player's car (sfx_engine_d22_* cards for the real ones), car('audio') and car('exhaust'). Builder: pitch within 1.25 percent, 2 loops at most, 0 ms gap at shifts, full load 6.56 dB over idle, effects 0.032 ms GPU, audio 0.01 ms a tick. Orchestrator self-check on 091f2612: platform_engine, platform_exhaust, platform_rig, car_accel ok, godot tests 26 passed, 0 console errors; shots bay_rear34_puff and bay_under_exhaust_bump read.",
+      "commit": "f1f1756b"
     },
     {
       "id": "P2-329",
