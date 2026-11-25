@@ -17,6 +17,7 @@
 //      vehicles that stopped at a red, crept, jumped or set off early, horns at the green, the countdown of the signal
 //      heads against the phase each second, and by day the flow and the mix at the stand line of each carriageway;
 //   3. the cost of the traffic's tick (the `ai` line of the per-system budget, 1.0 ms).
+// P2-307: pd01_market_fp_n is judged over a whole signal cycle after the run (WHOLE_CYCLE below).
 // Shots <view>_life_<light> at the middle of each view's 30 s. params: {auto, seed, settle (60 s), full (false: no parked
 // part, no flow and mix checks: the dusk and night runs)}.
 const S = window.__sim;
@@ -34,6 +35,11 @@ const IN_VIEW = { day: [8, 20], dusk: [10, 24], night: [2, 8] };
 // pd01_south_drive looks at the stop line: counted over whole signal cycles with the red queue (decisions.md 2026-11-20)
 const IN_VIEW_BY_VIEW = { pd01_south_drive: { day: [8, 26], dusk: [10, 30] } };
 const inView = (name, light) => (IN_VIEW_BY_VIEW[name] || {})[light] || IN_VIEW[light];
+// P2-307 (decisions.md 2026-11-26): pd01_market_fp_n looks along the market footpath at the main road, whose red empties
+// its view; a 30 s window measured the phase it landed in, not the street. Its median is taken over one whole signal
+// cycle (cycleS of traffic('signals'), 72 s), sampled each second, at every light, in its own window after the 2 minute
+// run (the run's flow and mix stay 2 minutes); its 30 s numbers are still printed. Ranges stay those of row 9.
+const WHOLE_CYCLE = ['pd01_market_fp_n'];
 const PARKED = { twoWheelersPer100: [18, 30], row: [4, 10], carsPer100: [4, 10], standAutos: [6, 8], mouthRickshaws: [4, 10], official: [1, 2] };
 const MIX = { auto: [25, 35], two_wheeler: [30, 40], car: [15, 25], erick: [5, 15] };
 const FLOW = [30, 60];
@@ -132,10 +138,30 @@ for (const [name, x, z, heading, h] of VIEWS) {
     if (k === 15) await S.shot(`${name}_life_${light}`);
   }
   out.views[name] = { median: medianOf(seen), min: Math.min(...seen), max: Math.max(...seen), rollingMedian: medianOf(rolling) };
+  if (WHOLE_CYCLE.includes(name)) continue;
   need(within(out.views[name].median, inView(name, light)), `${name}: median ${out.views[name].median} traffic vehicles in view over 30 s (${Math.min(...seen)} to ${Math.max(...seen)}), want ${inView(name, light).join(' to ')} by ${light}`);
 }
-await D.setCamera(null);
 const end = await D.traffic('stats');
+// the views counted over a whole signal cycle (after the 2 minute run: its counters are read above)
+const cycleS = Math.round(Math.max(...(await D.traffic('signals')).signals.map((s) => s.cycleS || 0))) || 72;
+for (const [name, x, z, heading, h] of VIEWS.filter((v) => WHOLE_CYCLE.includes(v[0]))) {
+  const rad = (heading * Math.PI) / 180;
+  const g = await D.stream('probe', { x, z });
+  const y = g && g.hit ? g.colliderY : y0;
+  await D.setCamera({ pos: [x, y + h, z], target: [x + Math.sin(rad) * 40, y + h + 0.5, z - Math.cos(rad) * 40] });
+  const seen = [];
+  const rolling = [];
+  for (let k = 1; k <= cycleS; k++) {
+    await S.waitSim(1);
+    const v = await D.traffic('view', { reach: 120 });
+    seen.push(v.inView);
+    rolling.push(v.rolling);
+  }
+  const w30 = out.views[name];
+  out.views[name] = { median: medianOf(seen), min: Math.min(...seen), max: Math.max(...seen), rollingMedian: medianOf(rolling), cycleS, window30: w30 };
+  need(within(out.views[name].median, inView(name, light)), `${name}: median ${out.views[name].median} traffic vehicles in view over a whole ${cycleS} s signal cycle (${Math.min(...seen)} to ${Math.max(...seen)}), want ${inView(name, light).join(' to ')} by ${light}`);
+}
+await D.setCamera(null);
 const au = end.audit;
 const sig = end.signals.audit;
 const d = (k) => (au[k] || 0) - (before[k] || 0);
