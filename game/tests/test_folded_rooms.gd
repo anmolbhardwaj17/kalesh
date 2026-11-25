@@ -217,5 +217,42 @@ func test_the_chowk_shells_have_the_shop_walls() -> void:
 		print("    (no Chandni Chowk tile with folded shops here: the baked tiles are not in this checkout)")
 
 
+## (P2-355) The room nets cost the boot about 1 s (2.4 s of one thread beside the tiles and the room images): the city's
+## buildings system no longer starts them, the boot's wait for the images leaves them out, and they start once the city
+## is ready (world_stream.gd calls start_nets), on a few workers. Runs on its own library so the shared one is untouched.
+func test_the_room_nets_load_off_the_boot_path() -> void:
+	var keep: Variant = Buildings._lib
+	Buildings._lib = null
+	var holder := Node3D.new()
+	# (untyped: the calls below must also run on the code before P2-355, where they fail as asserts)
+	var b: Object = Buildings.new(holder, TileMesh.stand_ins())
+	var lib = Buildings.library()
+	var started: bool = lib.nets.pending() or lib.nets.texture != null
+	t.ok(not started, "the city's buildings system does not start the room net loads on the boot path")
+	var t0 := Time.get_ticks_msec()
+	while b.call("rooms_pending") and Time.get_ticks_msec() - t0 < 60000:
+		lib.poll_rooms()
+		lib.poll_surfaces()
+		await tree.process_frame
+	if b.has_method("start_nets"):
+		b.call("start_nets")
+		t.ok(lib.nets.pending() or lib.nets.texture != null, "start_nets starts them once the city is ready")
+		t.ok(not b.call("rooms_pending") and (b.call("rooms_pending", true) or lib.nets.texture != null),
+			"the boot's wait for the room images leaves the nets out; the reel rig's wait keeps them")
+	else:
+		t.ok(false, "the buildings system has start_nets (the nets start once the city is ready)")
+	t0 = Time.get_ticks_msec()
+	while lib.nets.pending() and Time.get_ticks_msec() - t0 < 60000:
+		lib.poll_nets()
+		await tree.process_frame
+	lib.poll_nets()
+	var info: Dictionary = lib.nets_info()
+	print("    nets %s in %d ms (array %d ms on the main thread), stand-ins %s" % ["loaded" if info.loaded else "not loaded", int(info.loadMs), int(info.get("pollMs", -1)), info.standin])
+	t.ok(lib.nets.texture != null and lib.nets.texture.get_layers() == lib.nets.trades.size() * 2 * Nets.PARTS,
+		"the nets arrive: %d trades, three layers a net, day and night" % lib.nets.trades.size())
+	holder.free()
+	Buildings._lib = keep
+
+
 static func _near(a: Color, b: Color, tol := 0.02) -> bool:
 	return absf(a.r - b.r) < tol and absf(a.g - b.g) < tol and absf(a.b - b.b) < tol

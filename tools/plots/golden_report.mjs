@@ -144,7 +144,9 @@ export function report({ metric, library, dressing, blueprint, oneRound = new Ma
   const jaali = (metric.screenRings || []).filter((r) => golden.has(r.area));
   const open = jaali.filter((r) => r.laid < r.want);
   out.checks.jaali = { beds: jaali.length, open: open.length, list: open, ok: Array.isArray(metric.screenRings) && jaali.length > 0 && open.length === 0 };
-  out.ok = out.checks.placeholders.ok && out.checks.candidates.ok && ringsOk && out.checks.audit.ok && out.checks.row8_handcarts.ok && out.checks.kerb.ok && out.checks.jaali.ok;
+  // (P2-353) a builder's preview lays kinds under the critic bar (DRESS_PREVIEW): never a counted result
+  out.checks.preview = { kinds: metric.preview || [], ok: !(metric.preview || []).length };
+  out.ok = out.checks.preview.ok && out.checks.placeholders.ok && out.checks.candidates.ok && ringsOk && out.checks.audit.ok && out.checks.row8_handcarts.ok && out.checks.kerb.ok && out.checks.jaali.ok;
   return out;
 }
 
@@ -177,6 +179,7 @@ function main() {
   console.log(`kerb: ${kb.checked} ${kb.kinds.join(', ')} on the golden street, overhangs: ${kb.overhangs}${kb.list.length ? ` (${kb.list.map((o) => `${o.k} ${o.area} (${o.x}, ${o.z}) ${o.clear} of ${o.want} m`).join('; ')})` : ''}; city-wide ${kb.city}: ${kb.ok ? 'ok' : 'OUT'}`);
   const jb = r.checks.jaali;
   console.log(`jaali beds: ${jb.beds} on the golden street, not closed all round: ${jb.open}${jb.list.length ? ` (${jb.list.map((b) => `${b.area} (${b.x}, ${b.z}) ${b.laid} of ${b.want}`).join('; ')})` : ''}: ${jb.ok ? 'ok' : 'OUT'}`);
+  if (!r.checks.preview.ok) console.log(`PREVIEW bake: ${r.checks.preview.kinds.join(', ')} laid under the critic bar for a builder's look (DRESS_PREVIEW); not a counted result`);
   console.log(`report: ${path.relative(ROOT, file)}`);
   return r.ok ? 0 : 1;
 }

@@ -316,6 +316,8 @@ func boot(car: Node3D) -> void:
 		await get_tree().process_frame
 	if buildings != null:
 		buildings.tick()
+		# (P2-355) the folded rooms' nets load from here, off the boot path
+		buildings.start_nets()
 	booted = true
 	load_ms = Time.get_ticks_msec() - _t0
 	if args != null:
@@ -346,27 +348,23 @@ func _spawn_on_pin(pin: Dictionary) -> Dictionary:
 	return sp
 
 
-## The room image loads (P2-056) run as a worker pool group: wait for them when the city goes, or a city freed before
-## they finish leaves the group unwaited (the engine reports leaked pool pages at exit).
+## The room image loads (P2-056), the close range surface images (P2-082) and the folded rooms' nets (P2-350, started
+## once the city is ready, P2-355) run as worker pool groups: wait for them when the city goes, or a city freed before
+## they finish leaves a group unwaited (the engine reports leaked pool pages at exit).
 func _exit_tree() -> void:
-	if buildings != null and buildings.lib != null and buildings.lib.rooms != null:
-		buildings.lib.rooms.finish()
-	# (the close range surface images, P2-082, load the same way)
-	if buildings != null and buildings.lib != null and buildings.lib.surfaces != null:
-		buildings.lib.surfaces.finish()
+	if buildings == null or buildings.lib == null:
+		return
+	for loader: Variant in [buildings.lib.rooms, buildings.lib.surfaces, buildings.lib.nets]:
+		if loader != null:
+			loader.finish()
 
 
 ## The streaming focus follows the node the player controls (the vehicle or the character on foot).
 func _process(_delta: float) -> void:
-	if infra != null:
-		infra.tick()
-	if buildings != null:
-		buildings.tick()
-	# parked model vehicles change distance bands as the camera moves (P2-096)
-	if plots != null:
-		plots.tick()
-	if dressing != null:
-		dressing.tick()
+	# (in this order; the plots' parked model vehicles change distance bands as the camera moves, P2-096)
+	for sys: Variant in [infra, buildings, plots, dressing]:
+		if sys != null:
+			sys.tick()
 	if not booted:
 		return
 	var p := fly_node if fly_node != null and is_instance_valid(fly_node) else get_tree().get_first_node_in_group("player") as Node3D

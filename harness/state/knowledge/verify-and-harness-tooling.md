@@ -29,6 +29,7 @@ One line per gotcha. Detail behind a short line: `harness/state/knowledge_archiv
 - `lookproof --approve` only after Anmol said yes. A play copy (P2-206) has no frame tiles unless its tiles_frame.hash matches: prove the grey flow with `--check-grey`.
 - GDScript: a loop variable over a literal array or a value read through an untyped var is Variant, so `:=` fails ("Cannot infer the type"). An engine virtual with another signature is a parse error that shows only on load: run `godotsmoke.mjs` after touching game/debug/.
 - Godot 4.7.2: project.godot must name "Jolt Physics" (DEFAULT is GodotPhysics3D). Headless keeps no MultiMesh buffer: test placements from bytes. Node names cannot hold a colon.
+- The Godot test runner (game/tests/run_tests.gd) waits two frames after each test, so what a test freed with queue_free is gone before the next: test_streaming's object count (3122 before, 3024 after) was 123 earlier frees still pending, the same at every load, not a leak. Every shader file under game/, debug ones too, needs a materials.json `shaders` or `not_world` row; a filtered GODOT_TEST_ONLY run misses it, so run the whole suite once before a merge. (P2-358)
 
 ## Verify, scenarios and the heavy lock
 - `verify.mjs --only X` runs typecheck and the whole npm test first (about 14 min) unless `checks FRESH` or `--no-checks` (use it with `--no-build` while the code still changes).

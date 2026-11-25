@@ -3575,17 +3575,17 @@
     },
     {
       "id": "electric_pole",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-353",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
+      "by": "verifier P2-353 f36f300",
+      "commit": "f36f300",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "report": "harness/data/critic/P2-353/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
+        "task": "P2-353",
+        "commit": "f36f300"
       },
       "sheet": "harness/reports/reality/electric_pole.jpg",
       "refs": [
@@ -3593,32 +3593,32 @@
         "harness/design/reference/reality/electric_box/add_01.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 8,
-        "material": 7.5,
-        "wear": 7.5,
-        "detail": 6.5,
-        "mounting": 8,
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
         "light": 7,
         "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "pole, box and posters read, but no cross arm or bundle at the head in the close head board, the photo shows a thick tangle",
-        "size": "real height against the figure",
-        "material": "grey concrete with posters, collar worn",
-        "wear": "grime, torn posters, rust at the box",
-        "detail": "close head board shows a box and one black loop only, nothing like the wire clusters and meters in the photo",
-        "mounting": "plinth collar sits on paving, shadow grounded",
-        "light": "night close board dark, lamp nearby only",
-        "game": "reads as an Indian pole but sparse at the top"
+        "shape": "tall round steel pole, arm and clamp plates, drop loops, feeder box at the foot, reads as the Netaji Subhash Marg pole of the 2025-10 Street View 05 (p53v_pole_foot, p53v_market_walk_s",
+        "size": "about 9 m, concrete muff 0.5 m, box at human scale, the line height clears the road (p53v_pole_foot, p53v_market_walk_n",
+        "material": "painted steel grey, soft; flat and a little clean at 2 m next to the photo's rusted shaft (p53v_pole_foot",
+        "wear": "stickers, fliers and a rust bloom on the muff, but the shaft stays unweathered (p53v_pole_foot",
+        "detail": "posters, clamps, red tape on the drop, the box, wires taped on; no insulator pins or crossarm bolts at 6 m (p53v_pole_head",
+        "mounting": "stands on the paving at the kerb line beside the bollards, the muff in the tiles with a shadow, the lines meet its clamps (p53v_pole_foot, p53v_pole_head",
+        "light": "right sun shadow by day, night pole reads as a dark mast under the lamp (p53vn_market_walk_s",
+        "game": "a Delhi kerb pole at the kerb, a landmark in the walk view and not in the way (p53v_market_walk_n"
       },
-      "average": 7.38,
+      "average": 7.31,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.19, under 7.5. Refs are Delhi (Street View 05, Old Delhi Bazaar). Next: cross arm with three insulators, a cable bundle coming off it, meter box with tape and cable ends, more posters",
+      "notes": "Average 7.3. Next: rust and dust on the shaft, insulator pins on the arm",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-19",
@@ -3668,6 +3668,40 @@
             "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 6.5,
+            "mounting": 8,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 6.5,
             "game": 7.5
           }
         }
@@ -3742,17 +3776,17 @@
     },
     {
       "id": "kit_cables",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-353",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
+      "by": "verifier P2-353 f36f300",
+      "commit": "f36f300",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "report": "harness/data/critic/P2-353/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
+        "task": "P2-353",
+        "commit": "f36f300"
       },
       "sheet": "harness/reports/reality/kit_cables.jpg",
       "refs": [
@@ -3763,30 +3797,30 @@
       "scores": {
         "shape": 7.5,
         "size": 7.5,
-        "material": 7.5,
-        "wear": 7,
-        "detail": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7.5,
-        "light": 7,
+        "light": 6.5,
         "game": 7.5
       },
       "view": "road",
       "why": {
-        "shape": "bundle of four strands with uneven sag, loop and pennant read at 15 m, but the Old Delhi photos show a dense tangle",
-        "size": "pole spacing and sag believable",
-        "material": "dark wire with some sheen, rust on the pole shaft",
-        "wear": "pole has rust and grime, the wires themselves are clean with no tape or dust",
-        "detail": "insulators, hanging loop, pennant and box at the pole read at close range",
-        "mounting": "bundle ends on the arms, sags correctly",
-        "light": "wires vanish at night, no lamp catches them",
-        "game": "reads as an Indian power line, not yet the Chandni Chowk tangle"
+        "shape": "a sagging bundle pole to pole with a spare coil and a slack drop, a few lines across the road as in the photo (p53v_pole_head, p53v_fort_across, p53v_cross_road",
+        "size": "bundle about 12 strands thick, sag 1.4 m in 30 m, over 5.8 m above the lane (p53v_market_walk_n, p53v_fort_across",
+        "material": "black twisted strands with soft shine, tape marks; flat black beyond 15 m (p53v_pole_head",
+        "wear": "dust is not visible, all runs the same black, no faded or sun-bleached strand (p53v_cross_road",
+        "detail": "coil, loops, tape and clamps at 6 m; the far bundles are a dark ribbon with nothing to read (p53v_pole_head, p53v_market_walk_n",
+        "mounting": "every bay ends on a pole clamp or a wall drop, no end in the air, sags hang vertical (p53v_pole_head, p53v_fort_across",
+        "light": "at night the lines are dark silhouettes with no sheen from the lamps (p53vn_pole_head",
+        "game": "wires frame the street and read as Delhi without hiding the path or the player (p53v_market_walk_n, p53v_fort_across"
       },
-      "average": 7.38,
+      "average": 7.13,
       "meets": false,
       "pass": false,
-      "notes": "owner 2026-11-20: 'the overhead wires can also be proceeded. They seem to be okay.' (critic 7.38 at 194709fb)",
-      "status": "ok",
-      "round": 4,
+      "notes": "Average 7.1. Next: lamp sheen at night, per-run tint and dust",
+      "status": "redo",
+      "round": 6,
       "history": [
         {
           "date": "2026-11-19",
@@ -3838,9 +3872,42 @@
             "light": 7,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 6.5,
+            "game": 7.5
+          }
         }
-      ],
-      "statusByHand": true
+      ]
     },
     {
       "id": "stall_tarp",

@@ -127,8 +127,7 @@ func prepare(tile: Dictionary) -> Variant:
 		var k := str(d[0])
 		if not kinds.has(k):
 			continue
-		var s := float(d[5])
-		var xf := Transform3D(Basis(Vector3.UP, float(d[4])).scaled(Vector3(s, s, s)), Vector3(float(d[1]), float(d[2]), float(d[3])))
+		var xf := record_xf(d)
 		if not by.has(k):
 			by[k] = []
 		(by[k] as Array).append(xf)
@@ -185,13 +184,18 @@ func prepare(tile: Dictionary) -> Variant:
 			mm.visible_instance_count = 0
 			mms.append(mm)
 			part.groups.append({"mm": mm, "kind": k, "lod": lod})
+		# a hung bay stretched pole to pole reaches as far as its chord (P2-353)
+		var reach0 := reach_of(kd)
+		var reach := reach0
+		for xf: Transform3D in xfs:
+			reach = reach.max(Vector3(reach0.x * xf.basis.x.length(), reach0.y * xf.basis.y.y, reach0.z * xf.basis.y.y))
 		var bands := PackedByteArray()
 		bands.resize(cells.size() / CELL_F)
 		bands.fill(254)
 		var ends := PackedFloat32Array(kd.lod_m)
 		for e in ends.size():
 			ends[e] = minf(ends[e] * (LEVEL_SCALE if e < ends.size() - 1 else 1.0), FAR_CAP_M)
-		part.banded.append({"kind": k, "mms": mms, "rows": buf, "cells": cells, "band": bands, "ends": ends, "reach": reach_of(kd)})
+		part.banded.append({"kind": k, "mms": mms, "rows": buf, "cells": cells, "band": bands, "ends": ends, "reach": reach})
 	for l: Array in rec.get("life", []):
 		part.life += 1
 		var lk := str(l[0])
@@ -414,6 +418,17 @@ func _band_part(part: Dictionary, cam: Vector3) -> void:
 			var mi: Variant = (g.mis as Array)[lod]
 			if mi != null and is_instance_valid(mi):
 				(mi as MultiMeshInstance3D).multimesh = mm if n > 0 else null
+
+
+## A record's transform: [kind, x, y, z, yaw, scale] turned and scaled; a hung bay (P2-353, its eighth field the chord
+## over the bay [x, y, z] and its vertical scale) sheared along its chord, its sag vertical and its width unscaled.
+static func record_xf(d: Array) -> Transform3D:
+	var s := float(d[5])
+	var b := Basis(Vector3.UP, float(d[4])).scaled(Vector3(s, s, s))
+	if d.size() > 7 and d[7] is Array and (d[7] as Array).size() == 4:
+		var sp: Array = d[7]
+		b = Basis(Vector3(float(sp[0]), float(sp[1]), float(sp[2])), Vector3(0.0, float(sp[3]), 0.0), b.z)
+	return Transform3D(b, Vector3(float(d[1]), float(d[2]), float(d[3])))
 
 
 ## How far a kind's model reaches from its instance origin at the largest recipe scale: x the radius on the ground

@@ -123,6 +123,9 @@ export interface PlanInput {
   roadDist: Float32Array;
   /** Distance (m) to the nearest building cell. */
   buildDist: Float32Array;
+  /** The highest building top per cell, world metres (NaN off the buildings; P2-353: a cable drop meets a wall under
+   * its roof). */
+  roofY?: Float32Array;
   /** Boundary runs of the open ground (left of travel is the ground). */
   runs: Run[];
   /** Boundary runs of the lawns (left of travel is the lawn). */
@@ -177,6 +180,8 @@ export interface DressInput {
   beds?: { ring: string; spec: import('../bake/areas/dressing.ts').BedSpec; count: number }[];
   /** The designed medians per ring (P2-310, dressing_fixed.ts layMedian). */
   medians?: { ring: string; spec: import('../bake/areas/dressing.ts').MedianSpec }[];
+  /** Kinds laid under the critic bar for a builder's look (DRESS_PREVIEW, P2-353): never a counted result. */
+  preview?: string[];
 }
 
 export interface Prop {
@@ -244,6 +249,10 @@ export interface Plan {
   /** The medians' screened beds and how many of their ring's screens were laid (P2-321): want every ring closed. */
   dressScreenRings?: import('../bake/areas/dressing_fixed.ts').ScreenRing[];
   dressBeds?: { area: string; ring: string | null; x: number; z: number; fenceM: number; plants: number }[];
+  /** The electric poles and cable bays laid (P2-353): counts, the spans refused by reason, each span's least clear
+   * height over a lane (m). */
+  dressPreview?: string[];
+  dressWires?: { poles: number; spans: number; refused: Record<string, number>; laneClearance: number[] };
   /** The raised front walks laid (P2-310): what stands on them is lifted to their top, nothing straddles their step. */
   raised?: import('./frontwalk.ts').RaisedIndex;
 }

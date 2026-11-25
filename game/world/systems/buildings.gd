@@ -69,7 +69,13 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	if lib.surfaces != null:
 		lib.surfaces.start()
 	folded_on = not "folded" in _style_off()
-	if folded_on and lib.nets != null:
+	# (P2-355) the folded rooms' nets start once the city is ready (start_nets): they cost the boot about 1 s
+
+
+## (P2-355) Starts the folded rooms' net loads (room_nets.gd), off the boot path: world_stream.gd calls it once the city
+## is ready. Until they arrive the rooms draw from the old room photos (room_b.gdshader).
+func start_nets() -> void:
+	if folded_on and lib != null and lib.nets != null:
 		lib.nets.start()
 
 
@@ -422,10 +428,11 @@ static func _style_off() -> PackedStringArray:
 	return str(args.get("style_off")).split(",") if args != null else PackedStringArray()
 
 
-## True while the room images load (the city waits for them before it reports ready, so shots show the rooms).
-func rooms_pending() -> bool:
+## True while the room and surface images load (the city waits for them before it reports ready, so shots show the
+## rooms); `nets` true also while the folded rooms' nets load (they start after the city is ready: the reel rig waits).
+func rooms_pending(nets := false) -> bool:
 	return lib != null and ((lib.rooms != null and lib.rooms.pending()) or (lib.surfaces != null and lib.surfaces.pending())
-		or (lib.nets != null and lib.nets.pending()))
+		or (nets and lib.nets != null and lib.nets.pending()))
 
 
 static func bay_hash(x: float, z: float, hy: int, salt: int) -> float:
