@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ROOT, R, readJSON, config, writeJSON, parseArgs, nowISO, git, treeHash, TREE_RULE } from './lib.mjs';
-import { GATE_DIR, FLAKE_RUNS, ensureAllCopy, retryFile, failedItems, changedSince, loadSharedPaths, sharedTouched, isMilestoneId } from './gatecheck.mjs';
+import { GATE_DIR, FLAKE_RUNS, ensureAllCopy, retryFile, failedItems, changedSince, loadSharedPaths, sharedTouched, isMilestoneId, unjudgedReason, unjudgedLines } from './gatecheck.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const phase = args._[0];
@@ -88,6 +88,7 @@ const mis = readJSON(path.join(dir, 'milestones.json'), null);
 const out = {};
 for (const it of items) {
   const [kind, name] = [it.id.split(':')[0], it.id.slice(it.id.indexOf(':') + 1)];
+  if (kind === 'boot') { const b = quick?.boot; const why = !b ? 'no boot in quick' : !b.ok ? (b.reason || 'boot failed') : unjudgedReason(b); out[it.id] = { kind: 'quick', ok: !why, reason: why }; continue; }
   if (kind === 'check') { const c = quick?.checks?.[name]; out[it.id] = { kind: 'quick', ok: !!c?.ok, reason: c?.ok ? null : 'not ok in quick' }; continue; }
   if (flaky.has(name)) {
     const row = flake?.table?.[kind === 'milestone' ? `milestone ${name}` : name];
@@ -95,9 +96,9 @@ for (const it of items) {
     continue;
   }
   const r = kind === 'milestone' ? mis?.milestones?.[name] : only?.scenarios?.[name];
-  // P2-108: a perf scenario that ran but not in a quiet window is not a pass either
-  const busy = r?.ok && r.perfWindow && r.perfWindow.clean === false;
-  out[it.id] = { kind: 'run', ok: !!r?.ok && !busy, reason: r ? (busy ? 'perf not judged again: not a quiet window' : r.ok ? null : String(r.reason || r.errors?.[0] || 'failed').slice(0, 200)) : 'did not run' };
+  // P2-108, P2-309: a perf scenario that ran but not in a quiet window (or with a line not judged) is not a pass either
+  const busy = r?.ok ? unjudgedReason(r) : null;
+  out[it.id] = { kind: 'run', ok: !!r?.ok && !busy, reason: r ? (busy ? `${busy} (again)` : r.ok ? null : String(r.reason || r.errors?.[0] || 'failed').slice(0, 200)) : 'did not run' };
 }
 // The light pass of a targeted run fails the whole report, not the scenario: a light FAIL on an item's shot fails the item.
 for (const rep of [only, mis]) for (const [shot, v] of Object.entries(rep?.visibility || {})) {
@@ -108,7 +109,7 @@ for (const rep of [only, mis]) for (const [shot, v] of Object.entries(rep?.visib
 const retry = {
   mode: 'gateretry', phase, startedAt, finishedAt: nowISO(), commit: git('rev-parse --short HEAD') || null, tree: treeHash(), treeRule: TREE_RULE,
   allReport: rel(allFile), allCommit: all.commit, allStartedAt: all.startedAt, flaky: [...flaky], items: out,
-  quick: quick ? { ok: !!quick.ok, failReason: quick.failReason || null, checks: quick.checks || {}, report: rel(path.join(dir, 'quick.json')) } : null,
+  quick: quick ? { ok: !!quick.ok, failReason: quick.failReason || null, checks: quick.checks || {}, boot: quick.boot ? { ok: !!quick.boot.ok, reason: quick.boot.reason || null, unjudged: quick.boot.unjudged || [] } : null, unjudged: unjudgedLines(quick), report: rel(path.join(dir, 'quick.json')) } : null,
   only: only ? { ok: !!only.ok, failReason: only.failReason || null } : null,
   milestones: mis ? { ids: milestoneIds, ok: !!mis.ok, failReason: mis.failReason || null, results: Object.fromEntries(Object.entries(mis.milestones || {}).map(([id, r]) => [id, { ok: !!r.ok, reason: r.reason || null }])) } : null,
   consoleErrors: { quick: quick?.consoleErrors?.length || 0, only: only?.consoleErrors?.length || 0, milestones: mis?.consoleErrors?.length || 0 },
@@ -116,7 +117,7 @@ const retry = {
 };
 // A milestone the run never reached counts as failing.
 if (retry.milestones) for (const id of milestoneIds) if (!retry.milestones.results[id]) retry.milestones.results[id] = { ok: false, reason: 'did not run' };
-retry.ok = Object.values(out).every((x) => x.ok) && !!retry.quick?.ok && !!retry.milestones && Object.values(retry.milestones.results).every((x) => x.ok) && !Object.values(retry.consoleErrors).some(Boolean);
+retry.ok = Object.values(out).every((x) => x.ok) && !!retry.quick?.ok && !retry.quick.unjudged.length && !!retry.milestones && Object.values(retry.milestones.results).every((x) => x.ok) && !Object.values(retry.consoleErrors).some(Boolean);
 writeJSON(retryFile(phase), retry);
 console.log(`\nGATERETRY ${phase}: ${retry.ok ? 'OK' : 'FAIL'}  report: ${rel(retryFile(phase))}`);
 for (const [id, x] of Object.entries(out)) console.log(`  ${id}: ${x.ok ? 'ok' : 'FAIL'}${x.kind === 'flake' ? ` (flakecheck ${x.pass}/${x.runs})` : x.reason ? ` ${x.reason}` : ''}`);
