@@ -356,3 +356,8 @@ By: builder P2-307.
 
 ## 2026-11-26 Player Bichhoo cut gently, not to 80k
 P2-344 round 1 measured the raw 1.3 M Scorpio N at p95 7.40 ms in the bay against 8.03 ms for the 80k cut (the scene is CPU bound; the GPU has room), while the 80k cut left shading shards on the pillars and window frames that the owner rejected the first time ("why does car look so shitty now"). Orchestrator call: the player's own car is cut gently, 200k to 300k triangles, with panels, frames and trim locked, so nothing breaks at 1 m; traffic level 0 stays 15k and the far levels stay. Measured again in the city before it ships; if a busy street p95 moves over 10 ms it comes down.
+
+## 2026-11-26 P2-422: one sandstone for the Red Fort, and a day ground bounce on its faces
+2026-11-26 P2-422: every part of the Red Fort (wall, gates, barbicans, and the buildings inside through red_fort_facade.gd) takes the one stone of red_fort_gate.gd (RED #6f4440, redder than P2-364's #644846, no blue over green); the inside's own orange (#9a5341) is gone, and its night wash is raised by the luminance ratio so the night holds. The library surface shader gets a `bounce` option (default 0, so no other material changes): the sunlit ground's light on a monument's upright faces by day (the street fill kit_room_day times the strength), set to 1.6 on the fort's stone.
+Why: the owner saw two stones side by side (2026-11-26 shots 28 to 30); the morning shade on the west faces read value 0.40 against the dated morning photo's 0.52, and in the real forecourt that shade is lit by the sunlit plaza in front of it. The alternative, a brighter albedo, would push the 16:00 face past the photo (0.68 and over) before the 11:00 shade moved enough.
+By: builder P2-422.
