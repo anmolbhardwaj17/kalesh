@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T21:08:48.167Z",
+  "updated": "2026-11-25T21:09:02.671Z",
   "phases": [
     {
       "id": "P0",
@@ -15207,7 +15207,8 @@
         "P2-164 polish: night fort wall flat coral, wants warm amber with a gradient up the wall, fittings at the base and a ground pool along the foot (pd01_fort_raised_owner_night); blown white patch in a tree crown over a lamp (pd01_market_fp_n_pools_night); median trees around masts glow too green.",
         "P2-332 polish (cars): tan sliver of ground colour at the sill in the door shut line, gap 1 mm wider at the bottom (bay_gap_door); arch circle about 20 facets at 1 m (bay_wheel_fl); faint wing shading kink above the front door; face angle warnings player 12.87, traffic 22.18.",
         "From P2-163: stream_teleport connaught_place 2.48 s of sim against 2 s; boot 9.8 s against the 10 s line (load time).",
-        "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8."
+        "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8.",
+        "Look-judge PD-01 2026-11-25 (harness/data/judge/PD-01/2026-11-25.json), corridor gaps for the batch: median soil clean where owner photo 06 (2025-10) shows litter, cloth and debris (v31); the stand footpath meets the lane strip flush with no kerb or edge at the bay (v34); the brown sheds flanking the forecourt are flat boxes, the lawn strip one flat bright green band, the sand ground one flat beige (v28). Blockers and the rest went to P2-429 to P2-439."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
