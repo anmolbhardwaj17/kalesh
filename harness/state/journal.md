@@ -422,3 +422,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:44 mentor message mmwwkaeqh handled (triage answer): The exam only checks the judge catches your kind of complaints before it grades the street. One more try is running with its instructions fixed (49 of 60 last time, needs 51). If it fails again, recommended: your own sign-off decides the golden street and the judge's findings go to the polish list.
 - 2026-11-26 01:45 mentor message mmwwkcie3 handled (triage answer): The exam is not about the golden street: it tests the judge's eye on all 60 of your past complaints from every area, so we know it sees what you see. Then it judges only the golden street.
 - 2026-11-26 01:46 mentor message mmwwkd20b handled (triage answer): Great, the exam carries on.
+- 2026-11-26 01:46 mentor message mmwwkdi88 handled (triage answer): About 20 to 25 minutes: each part takes 3 to 6 minutes, one after another; grading takes a minute.
