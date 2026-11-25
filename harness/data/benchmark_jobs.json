@@ -1,6 +1,6 @@
 {
   "_doc": "Benchmark board shot jobs (written by node harness/bin/benchmark.mjs shoot from harness/data/benchmark.json; do not edit). Read by harness/verify/scripts/benchmark_shots.js.",
-  "run": "judge_PD-01_2026-11-25_1",
+  "run": "judge_PD-01_2026-11-25_2",
   "build": null,
   "jobs": [
     {
@@ -80,6 +80,396 @@
         -4199.6
       ],
       "key": "pd01_top_night"
+    },
+    {
+      "id": "pd01_market_fp_n_day",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1306.5,
+        0,
+        -4187.8
+      ],
+      "target": [
+        1313.4,
+        0.5,
+        -4227.2
+      ],
+      "landmark": null,
+      "player": [
+        1304.08,
+        0,
+        -4174.01
+      ],
+      "key": "pd01_market_fp_n_day"
+    },
+    {
+      "id": "pd01_market_fp_n_dusk",
+      "hour": 19,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1306.5,
+        0,
+        -4187.8
+      ],
+      "target": [
+        1313.4,
+        0.5,
+        -4227.2
+      ],
+      "landmark": null,
+      "player": [
+        1304.08,
+        0,
+        -4174.01
+      ],
+      "key": "pd01_market_fp_n_dusk"
+    },
+    {
+      "id": "pd01_market_fp_n_night",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1306.5,
+        0,
+        -4187.8
+      ],
+      "target": [
+        1313.4,
+        0.5,
+        -4227.2
+      ],
+      "landmark": null,
+      "player": [
+        1304.08,
+        0,
+        -4174.01
+      ],
+      "key": "pd01_market_fp_n_night"
+    },
+    {
+      "id": "pd01_market_fp_s_day",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1323.8,
+        0,
+        -4287.8
+      ],
+      "target": [
+        1316.9,
+        0.5,
+        -4248.4
+      ],
+      "landmark": null,
+      "player": [
+        1326.22,
+        0,
+        -4301.59
+      ],
+      "key": "pd01_market_fp_s_day"
+    },
+    {
+      "id": "pd01_market_fp_s_dusk",
+      "hour": 19,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1323.8,
+        0,
+        -4287.8
+      ],
+      "target": [
+        1316.9,
+        0.5,
+        -4248.4
+      ],
+      "landmark": null,
+      "player": [
+        1326.22,
+        0,
+        -4301.59
+      ],
+      "key": "pd01_market_fp_s_dusk"
+    },
+    {
+      "id": "pd01_market_fp_s_night",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1323.8,
+        0,
+        -4287.8
+      ],
+      "target": [
+        1316.9,
+        0.5,
+        -4248.4
+      ],
+      "landmark": null,
+      "player": [
+        1326.22,
+        0,
+        -4301.59
+      ],
+      "key": "pd01_market_fp_s_night"
+    },
+    {
+      "id": "pd01_crossing_chowk_day",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1333.6,
+        0,
+        -4303.8
+      ],
+      "target": [
+        1293.7,
+        0.5,
+        -4306.6
+      ],
+      "landmark": null,
+      "player": [
+        1347.57,
+        0,
+        -4302.82
+      ],
+      "key": "pd01_crossing_chowk_day"
+    },
+    {
+      "id": "pd01_crossing_chowk_dusk",
+      "hour": 19,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1333.6,
+        0,
+        -4303.8
+      ],
+      "target": [
+        1293.7,
+        0.5,
+        -4306.6
+      ],
+      "landmark": null,
+      "player": [
+        1347.57,
+        0,
+        -4302.82
+      ],
+      "key": "pd01_crossing_chowk_dusk"
+    },
+    {
+      "id": "pd01_crossing_chowk_night",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1333.6,
+        0,
+        -4303.8
+      ],
+      "target": [
+        1293.7,
+        0.5,
+        -4306.6
+      ],
+      "landmark": null,
+      "player": [
+        1347.57,
+        0,
+        -4302.82
+      ],
+      "key": "pd01_crossing_chowk_night"
+    },
+    {
+      "id": "pd01_chowk_mouth_w_day",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1313.6,
+        0,
+        -4304.8
+      ],
+      "target": [
+        1273.7,
+        0.5,
+        -4307.6
+      ],
+      "landmark": null,
+      "player": [
+        1327.57,
+        0,
+        -4303.82
+      ],
+      "key": "pd01_chowk_mouth_w_day"
+    },
+    {
+      "id": "pd01_chowk_mouth_w_dusk",
+      "hour": 19,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1313.6,
+        0,
+        -4304.8
+      ],
+      "target": [
+        1273.7,
+        0.5,
+        -4307.6
+      ],
+      "landmark": null,
+      "player": [
+        1327.57,
+        0,
+        -4303.82
+      ],
+      "key": "pd01_chowk_mouth_w_dusk"
+    },
+    {
+      "id": "pd01_chowk_mouth_w_night",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1313.6,
+        0,
+        -4304.8
+      ],
+      "target": [
+        1273.7,
+        0.5,
+        -4307.6
+      ],
+      "landmark": null,
+      "player": [
+        1327.57,
+        0,
+        -4303.82
+      ],
+      "key": "pd01_chowk_mouth_w_night"
+    },
+    {
+      "id": "pd01_chowk_to_fort_day",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1281.6,
+        0,
+        -4306.8
+      ],
+      "target": [
+        1321.5,
+        0.5,
+        -4304
+      ],
+      "landmark": null,
+      "player": [
+        1267.63,
+        0,
+        -4307.78
+      ],
+      "key": "pd01_chowk_to_fort_day"
+    },
+    {
+      "id": "pd01_chowk_to_fort_dusk",
+      "hour": 19,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1281.6,
+        0,
+        -4306.8
+      ],
+      "target": [
+        1321.5,
+        0.5,
+        -4304
+      ],
+      "landmark": null,
+      "player": [
+        1267.63,
+        0,
+        -4307.78
+      ],
+      "key": "pd01_chowk_to_fort_dusk"
+    },
+    {
+      "id": "pd01_chowk_to_fort_night",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1281.6,
+        0,
+        -4306.8
+      ],
+      "target": [
+        1321.5,
+        0.5,
+        -4304
+      ],
+      "landmark": null,
+      "player": [
+        1267.63,
+        0,
+        -4307.78
+      ],
+      "key": "pd01_chowk_to_fort_night"
     },
     {
       "id": "pd01_to_lahori_day",

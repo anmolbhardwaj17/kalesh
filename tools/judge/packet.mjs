@@ -46,6 +46,65 @@ export function scopeOf({ zone, tasks = [], review = null }) {
   };
 }
 
+// ---------- judge scopes (P2-429) ----------
+
+/** What a packet judges: `zone` (the whole zone: the seeded walk anywhere in it; the default, and the only scope whose
+ * report can make a zone final) or `golden` (the golden corridor of the zone's blueprint study, `golden.corridor` of
+ * harness/data/blueprints/<area>.json, GOLDEN_STREET.md section 6: the walk stays inside it; the golden sign-off). */
+export const SCOPES = ['zone', 'golden'];
+const r1 = (v) => Math.round(v * 10) / 10;
+
+/** Block frame km (x east, y north) to world metres [x, z] (z south) with the tile index offset. */
+export const kmToWorld = ([x, y], offset = [0, 0]) => [r1(x * 1000 + offset[0]), r1(-y * 1000 + offset[1])];
+
+/** The golden study of a zone among parsed blueprint files ([{golden: {zone, corridor}}]), or null. */
+export function goldenOf(blueprints, zoneId) {
+  return (blueprints || []).map((b) => b?.golden).find((g) => g && g.zone === zoneId && g.corridor) || null;
+}
+
+/** The world rectangles of a golden corridor ({x: [km, km], y: [km, km], <name>: {x, y}}): the corridor first, then
+ * every named box beside it (the Chowk mouth), each {id, x0, z0, x1, z1}. */
+export function goldenRects(corridor, offset = [0, 0]) {
+  const box = (id, b) => {
+    const [ax, az] = kmToWorld([b.x[0], b.y[0]], offset), [bx, bz] = kmToWorld([b.x[1], b.y[1]], offset);
+    return { id, x0: Math.min(ax, bx), z0: Math.min(az, bz), x1: Math.max(ax, bx), z1: Math.max(az, bz) };
+  };
+  const ok = (b) => b && Array.isArray(b.x) && Array.isArray(b.y) && b.x.length === 2 && b.y.length === 2;
+  if (!ok(corridor)) return [];
+  return [box('corridor', corridor), ...Object.entries(corridor).filter(([k, v]) => k !== 'x' && k !== 'y' && ok(v)).map(([k, v]) => box(k, v))];
+}
+
+/** Is a world point inside one of the rectangles. */
+export const inRects = (rects, x, z) => (rects || []).some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1);
+
+/**
+ * The scope of a packet: {id, rects (null for zone), note, study}. golden needs the zone's golden study (throws without
+ * one). offset: the tile index offset.
+ */
+export function judgeScopeOf(id = 'zone', { zone, blueprints = [], offset = [0, 0] } = {}) {
+  if (!SCOPES.includes(id)) throw new Error(`no scope ${id} (${SCOPES.join(', ')})`);
+  if (id === 'zone') return { id, rects: null, study: null, note: `the whole zone ${zone?.id ?? '?'}: the walk goes anywhere in it; this is the scope of the zone-final verdict` };
+  const g = goldenOf(blueprints, zone?.id);
+  if (!g) throw new Error(`zone ${zone?.id} has no golden study (no blueprint with golden.zone ${zone?.id} and a corridor)`);
+  const rects = goldenRects(g.corridor, offset);
+  return { id, rects, study: g.study || null, note: `the golden corridor of ${zone.id} only (${rects.map((r) => `${r.id} x ${r.x0} to ${r.x1}, z ${r.z0} to ${r.z1}`).join('; ')}): the walk stays inside it. A golden report signs the corridor, never the zone (zone final needs a zone-wide report)` };
+}
+
+/** The golden fixed views of a zone on the board (GOLDEN_STREET.md section 7): every view <zone id in lower case without
+ * the dash>_<view>_<day|dusk|night>, e.g. pd01_stand_day for PD-01, whatever its area. */
+export function goldenViews(views, zoneId) {
+  const pre = `${String(zoneId || '').toLowerCase().replace(/[^a-z0-9]/g, '')}_`;
+  return (views || []).filter((v) => typeof v.id === 'string' && v.id.startsWith(pre) && /_(day|dusk|night)$/.test(v.id));
+}
+
+/** The board views of a packet: the views of the zone's areas, then the golden fixed views of a golden zone (P2-429:
+ * they join whatever the area share), each once, in board order, with `why` (area or golden). */
+export function packetBoardViews(views, areaIds, { zoneId = null, golden = false } = {}) {
+  const ids = new Set(areaIds || []);
+  const gold = new Set(golden ? goldenViews(views, zoneId).map((v) => v.id) : []);
+  return (views || []).filter((v) => ids.has(v.area) || gold.has(v.id)).map((v) => ({ ...v, why: ids.has(v.area) ? 'area' : 'golden' }));
+}
+
 /** An area counts for a zone when it covers this share of the zone's 25 m samples. */
 export const AREA_SHARE = 0.1;
 
@@ -142,6 +201,165 @@ export function poseAcross(r, site, dir = 'out', B = BOUNDARY) {
 /** The shot job of a pose (harness/verify/scripts/benchmark_shots.js), like walk.mjs jobOf with its own fov and settle. */
 export function poseJob(key, pose, hour, { fov = 60, settle = 2.5, pair = true } = {}) {
   return { key, hour, ground: true, eyeH: pose.eyeH, pos: [pose.cam[0], 0, pose.cam[2]], target: [pose.target[0], r2(pose.target[1] - pose.camGround - pose.eyeH), pose.target[2]], player: pose.player, pair, fov, settle };
+}
+
+// ---------- edge fallbacks (P2-429) ----------
+
+/** The fallback of a boundary view whose line has no standing spot near its middle: the nearest walkable cell within
+ * `reach` m of the shared line on the right side, at least `min` m from it, the first `tries` nearest tried for a clear
+ * line of sight. */
+export const FALLBACK = { reach: 30, min: 2, tries: 160 };
+/** Half widths (m) of a site's walls and the margin round its moat band when its compound is opened for a fallback. */
+export const SITE_OPEN = { wallHalf: 6, moatMargin: 3 };
+
+/** The shared line of a zone and a neighbour: [{a: [x, z], b: [x, z], n: [nx, nz]}] (n from the zone into the
+ * neighbour), every shared tile edge; a shared corner as a point segment; [] when they do not touch. */
+export function boundaryLine(zone, nb, { size = 250, offset = [0, 0] } = {}) {
+  const A = okTiles(zone), B = okTiles(nb);
+  const W = (tx, tz) => [r2(tx * size + offset[0]), r2(tz * size + offset[1])];
+  const out = [], corners = [];
+  for (const [ax, az] of A) for (const [bx, bz] of B) {
+    const dx = bx - ax, dz = bz - az;
+    if (Math.abs(dx) + Math.abs(dz) === 1) {
+      if (dx) { const x = dx > 0 ? ax + 1 : ax; out.push({ a: W(x, az), b: W(x, az + 1), n: [dx, 0] }); }
+      else { const z = dz > 0 ? az + 1 : az; out.push({ a: W(ax, z), b: W(ax + 1, z), n: [0, dz] }); }
+    } else if (Math.abs(dx) === 1 && Math.abs(dz) === 1) { const p = W(ax + (dx > 0 ? 1 : 0), az + (dz > 0 ? 1 : 0)); corners.push({ a: p, b: p, n: [dx / Math.SQRT2, dz / Math.SQRT2] }); }
+  }
+  return out.length ? out : corners;
+}
+
+/** The nearest point of a segment list to (x, z): {q: [x, z], d, side (metres along the segment's normal: below 0 on
+ * the zone's side, over 0 on the neighbour's), n}. */
+export function nearestOnLine(line, x, z) {
+  let best = null;
+  for (const sg of line || []) {
+    const [ax, az] = sg.a, [bx, bz] = sg.b;
+    const vx = bx - ax, vz = bz - az, L2 = vx * vx + vz * vz;
+    const t = L2 ? Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / L2)) : 0;
+    const q = [ax + vx * t, az + vz * t];
+    const d = Math.hypot(x - q[0], z - q[1]);
+    if (!best || d < best.d) best = { q, d, side: (x - q[0]) * sg.n[0] + (z - q[1]) * sg.n[1], n: sg.n };
+  }
+  return best;
+}
+
+/**
+ * The fallback view across a boundary line (P2-429): when poseAcross finds no standing spot round the middle of the
+ * line, the nearest walkable cell (open ground, footpath or road, not under a deck, with a player spot behind it) within
+ * `reach` m of any part of the shared line on the dir's side ('out': the zone's side, looking into the neighbour; 'in':
+ * the other way), looking across the nearest line point `across` m. The pose carries `fallback: {dist}`; null when no
+ * cell qualifies.
+ */
+export function fallbackAcross(r, site, line, dir = 'out', { B = BOUNDARY, F = FALLBACK } = {}) {
+  if (!line?.length) return null;
+  const s = dir === 'out' ? 1 : -1;
+  const g = r.grid;
+  const xs = line.flatMap((l) => [l.a[0], l.b[0]]), zs = line.flatMap((l) => [l.a[1], l.b[1]]);
+  const cand = [];
+  for (let z = Math.min(...zs) - F.reach; z <= Math.max(...zs) + F.reach; z += g.res) for (let x = Math.min(...xs) - F.reach; x <= Math.max(...xs) + F.reach; x += g.res) {
+    const c = cellAt(g, x, z);
+    if (c < 0 || !STAND.has(r.cls[c]) || covered(r, c)) continue;
+    const nl = nearestOnLine(line, x, z);
+    if (!nl || nl.d > F.reach || nl.d < F.min || nl.side * s > -F.min) continue;
+    cand.push({ x, z, nl, far: Math.hypot(x - site.point[0], z - site.point[1]) });
+  }
+  cand.sort((a, b) => a.nl.d - b.nl.d || a.far - b.far);
+  let best = null;
+  for (const k of cand.slice(0, F.tries)) {
+    const cg = surfaceAt(r, k.x, k.z);
+    if (cg == null) continue;
+    const n = [k.nl.n[0] * s, k.nl.n[1] * s];
+    const tx = k.nl.q[0] + n[0] * B.across, tz = k.nl.q[1] + n[1] * B.across;
+    const tg = surfaceAt(r, tx, tz) ?? cg;
+    const cam = [k.x, cg + B.eyeH, k.z], target = [tx, tg + B.tH, tz];
+    const h = headingOf(tx - k.x, tz - k.z);
+    const player = playerSpot(r, k.x, k.z, h);
+    if (!player) continue;
+    const blocked = sightBlocked(r, cam, target);
+    const pose = { dir, back: r2(k.nl.d), side: null, heading: h, cam: cam.map(r2), target: target.map(r2), camGround: r2(cg), eyeH: B.eyeH, player, blocked, fallback: { dist: r2(k.nl.d) } };
+    if (!best || blocked < best.blocked) best = pose;
+    if (blocked === 0) break;
+  }
+  return best;
+}
+
+/** Point in polygon ([[x, z], ...]), even-odd. */
+function inPoly(ring, x, z) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, zi] = ring[i], [xj, zj] = ring[j];
+    if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** The site landmarks (mode site) whose compound footprint holds a world point: [{id, name}]. */
+export function sitesAt(landmarks, x, z) {
+  return (landmarks || []).filter((l) => l?.mode === 'site' && Array.isArray(l.kit?.footprint) && Array.isArray(l.pos) && inPoly(l.kit.footprint.map(([a, b]) => [l.pos[0] + a, l.pos[2] + b]), x, z)).map((l) => ({ id: l.id, name: l.name || l.id }));
+}
+
+/** A band of quads (rings) along a polyline of [x, (y,) z] points, `half` m to each side. */
+function band(pts, half, closed = false) {
+  const p = (pts || []).map((q) => (q.length >= 3 ? [q[0], q[2]] : [q[0], q[1]]));
+  const out = [];
+  for (let i = 0; i + 1 < p.length + (closed ? 1 : 0); i++) {
+    const [ax, az] = p[i], [bx, bz] = p[(i + 1) % p.length];
+    const L = Math.hypot(bx - ax, bz - az);
+    if (!L) continue;
+    const nx = (-(bz - az) / L) * half, nz = ((bx - ax) / L) * half;
+    out.push([[ax + nx, az + nz], [bx + nx, bz + nz], [bx - nx, bz - nz], [ax - nx, az - nz]]);
+  }
+  return out;
+}
+
+/**
+ * The landmarks with every site compound opened (P2-429): a site's footprint (the whole compound, forecourt and lawns
+ * included) is not drawn as one block; its blocks, interior halls, gates, the walls as bands and the moat as a band are.
+ * Only for the boundary fallback: the walk and the normal poses keep the footprint as a block.
+ */
+export function openSites(landmarks, O = SITE_OPEN) {
+  return (landmarks || []).map((l) => {
+    if (l?.mode !== 'site' || !l.kit) return l;
+    const k = l.kit;
+    const rings = [
+      ...(k.blocks || []).map((b) => b?.ring), ...(k.interior || []).map((b) => b?.ring), ...(k.gates || []).map((b) => b?.ring),
+      ...(k.walls || []).flatMap((w) => band(w?.pts, O.wallHalf)),
+      ...(k.moat?.rings || []).flatMap((ring) => band(ring, (Number(k.moat.widthM) || 20) / 2 + O.moatMargin, true)),
+    ].filter((ring) => Array.isArray(ring) && ring.length > 2);
+    return { ...l, kit: { ...k, footprint: null, body: [], blocks: rings.map((ring) => ({ ring })) } };
+  });
+}
+
+/** The tiles of a zone with no baked game tile under them (`tileIds`: the ids of the tile index, world grid). */
+export function unbakedTiles(zone, tileIds, { size = 250, offset = [0, 0] } = {}) {
+  const have = new Set(tileIds || []);
+  return (zone?.tiles || []).filter((t) => {
+    const [tx, tz] = tileXZ(t);
+    if (![tx, tz].every(Number.isFinite)) return false;
+    const x0 = tx * size + offset[0], z0 = tz * size + offset[1];
+    const under = [];
+    for (let gx = Math.floor(x0 / size); gx <= Math.floor((x0 + size - 1e-6) / size); gx++) for (let gz = Math.floor(z0 / size); gz <= Math.floor((z0 + size - 1e-6) / size); gz++) under.push(`${gx}_${gz}`);
+    return !under.some((id) => have.has(id));
+  });
+}
+
+/** The road cell nearest (x, z) inside a rectangle (the whole raster when null): its cell centre [x, z] and how far,
+ * or null. For a drive end that lies more than DRIVE.search m from a road (inside a walled site). */
+export function nearestRoadIn(r, x, z, rect = null) {
+  const g = r.grid;
+  let best = null;
+  for (let j = 0; j < g.h; j++) {
+    const cz = g.z0 + (j + 0.5) * g.res;
+    if (rect && (cz < rect.z0 || cz >= rect.z1)) continue;
+    for (let i = 0; i < g.w; i++) {
+      if (r.cls[j * g.w + i] !== K.ROAD) continue;
+      const cx = g.x0 + (i + 0.5) * g.res;
+      if (rect && (cx < rect.x0 || cx >= rect.x1)) continue;
+      const d = Math.hypot(cx - x, cz - z);
+      if (!best || d < best.d) best = { at: [cx, cz], d };
+    }
+  }
+  return best ? { at: best.at, d: r2(best.d) } : null;
 }
 
 /** The transitions table of STAGE2_DISTRICTS.md: [{from, to, fromCode, toCode, crosses, change}]. */
@@ -431,10 +649,11 @@ export function finalBlocks(j, packet) {
   const logic = (j.logic || []).filter((l) => l.ok !== true).map((l) => l.heading);
   if (logic.length) why.push(`WORLD_LOGIC fails: ${logic.join(', ')}`);
   const bmap = new Map((j.boundaries || []).map((b) => [b.id, b]));
-  const bfail = (packet.boundaries || []).filter((b) => bmap.get(b.id)?.pass !== true).map((b) => `${b.id} (${b.neighbour})`);
+  // a neighbour that is not baked yet does not hold a golden scope verdict back (P2-429: blocksFinal false)
+  const bfail = (packet.boundaries || []).filter((b) => b.blocksFinal !== false && bmap.get(b.id)?.pass !== true).map((b) => `${b.id} (${b.neighbour})`);
   if (bfail.length) why.push(`boundary views not passed: ${bfail.join(', ')}`);
   const tmap = new Map((j.transitions || []).map((t) => [t.id, t]));
-  const tfail = (packet.transitions || []).filter((t) => tmap.get(t.id)?.pass !== true).map((t) => `${t.id} (${t.from} to ${t.to})`);
+  const tfail = (packet.transitions || []).filter((t) => t.blocksFinal !== false && tmap.get(t.id)?.pass !== true).map((t) => `${t.id} (${t.from} to ${t.to})`);
   if (tfail.length) why.push(`transition drives not passed: ${tfail.join(', ')}`);
   const miss = (packet.missing || []).filter((m) => m.blocksFinal).map((m) => m.what);
   if (miss.length) why.push(`inputs a final verdict needs are missing: ${miss.join('; ')}`);
@@ -474,13 +693,14 @@ export function makeReport({ key, compare, judgement, at }) {
     _doc: 'Look judge report (P2-136; format in harness/design/BENCHMARK.md "Look judge"). Written only by node harness/bin/judge.mjs record from the judge\'s compare.json and judgement.json. zones.mjs final reads zone, at, verdict, reasons, boundaries and transitions.',
     zone: key.zone, name: key.name, at, verdict: judgement.verdict, reasons: judgement.reasons,
     packet: key.packet, build: key.build, buildDirty: !!key.dirty, judge: key.inputs || {}, baseline: key.baseline || null,
+    judgeScope: key.judgeScope || { id: 'zone', rects: null },
     counts: { views: views.length, compared: views.filter((v) => v.closer !== null).length, closer, notCloser: views.filter((v) => v.closer === 'no').length, underBar: views.filter((v) => v.bar === false).length, findings: (judgement.findings || []).length },
     views,
     findings: judgement.findings || [],
     logic: (judgement.logic || []).map((l) => ({ heading: l.heading, ok: l.ok, answer: l.answer, ...(l.views ? { views: l.views } : {}) })),
     objects,
-    boundaries: (key.boundaries || []).map((b) => { const a = jb.get(b.id) || {}; return { id: b.id, neighbour: b.neighbour, name: b.name, shots: b.shots || 0, oneLevel: a.oneLevel ?? null, kitChange: a.kitChange ?? null, pass: b.shots ? a.pass === true : false, note: a.note || (b.shots ? null : 'not shot') }; }),
-    transitions: (key.transitions || []).map((t) => { const a = jt.get(t.id) || {}; return { id: t.id, from: t.from, to: t.to, crosses: t.crosses, other: t.other, frames: t.frames || 0, line: a.line ?? null, blend: a.blend ?? null, marker: a.marker ?? null, oneCity: a.oneCity ?? null, pass: t.frames ? a.pass === true : false, note: a.note || (t.frames ? null : 'no drive frames') }; }),
+    boundaries: (key.boundaries || []).map((b) => { const a = jb.get(b.id) || {}; return { id: b.id, neighbour: b.neighbour, name: b.name, shots: b.shots || 0, oneLevel: a.oneLevel ?? null, kitChange: a.kitChange ?? null, pass: b.shots ? a.pass === true : false, note: a.note || (b.shots ? null : b.notBaked ? `neighbour not baked: tiles ${b.notBaked.join(', ')}` : 'not shot'), ...(b.blocksFinal === false ? { blocksFinal: false } : {}) }; }),
+    transitions: (key.transitions || []).map((t) => { const a = jt.get(t.id) || {}; return { id: t.id, from: t.from, to: t.to, crosses: t.crosses, other: t.other, frames: t.frames || 0, line: a.line ?? null, blend: a.blend ?? null, marker: a.marker ?? null, oneCity: a.oneCity ?? null, pass: t.frames ? a.pass === true : false, note: a.note || (t.frames ? null : t.notBaked ? `neighbour not baked: tiles ${t.notBaked.join(', ')}` : 'no drive frames'), ...(t.blocksFinal === false ? { blocksFinal: false } : {}) }; }),
     missing: key.missing || [],
   };
 }

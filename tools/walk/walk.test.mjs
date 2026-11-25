@@ -63,6 +63,23 @@ describe('walk: stops and poses', () => {
     // the headings are seeded, not all the same
     expect(new Set(a.stops.map((s) => s.shotHeading)).size).toBe(10);
   });
+  it('P2-429: with `within` (the golden scope) every stop lies inside the rectangles; without it the walk is unchanged', () => {
+    const r = world();
+    const rect = { x0: 0, z0: 0, x1: 200, z1: 200 };
+    // the zone-wide walk of seed 3 as it was before the scope existed (pinned)
+    const before = [[100.5, 10.5], [103.13, 20.15], [101.97, 30.08], [100.16, 39.92], [98.57, 49.79], [96.68, 59.61], [98.4, 69.46], [100.35, 79.27], [101.99, 89.13], [103.89, 98.95]];
+    expect(walkStops(r, rect, { stations: 10, step: 10, seed: 3 }).stops.map((s) => [s.x, s.z])).toEqual(before);
+    expect(walkStops(r, rect, { stations: 10, step: 10, seed: 3, within: null })).toEqual(walkStops(r, rect, { stations: 10, step: 10, seed: 3 }));
+    // a corridor along the footpath's east half and a mouth on the road's south end, as the golden corridor and the Chowk mouth
+    const within = [{ x0: 120, z0: 90, x1: 200, z1: 110 }, { x0: 90, z0: 150, x1: 110, z1: 200 }];
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const w = walkStops(r, rect, { stations: 12, step: 10, seed, within });
+      expect(w.stops).toHaveLength(12);
+      for (const s of w.stops) expect(within.some((q) => s.x >= q.x0 && s.x < q.x1 && s.z >= q.z0 && s.z < q.z1), `seed ${seed} stop ${s.x},${s.z}`).toBe(true);
+    }
+    expect(() => walkStops(r, rect, { within: [{ x0: 10, z0: 10, x1: 20, z1: 20 }] })).toThrow(/inside the scope rectangles/);
+    expect(() => walkStops(r, rect, { within, start: [20, 100] })).toThrow(/outside the scope/);
+  });
   it('refuses a zone with no footpath or road, and a start off the paths', () => {
     const r = rasterize({ tiles: [{ origin: [0, 0, 0], meshes: [quad('lawn', 0, 0, 50, 50)] }], rect: { x0: 0, z0: 0, x1: 50, z1: 50 } });
     expect(() => walkStops(r, { x0: 0, z0: 0, x1: 50, z1: 50 }, { stations: 3 })).toThrow(/no footpath or road/);

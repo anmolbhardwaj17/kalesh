@@ -14,7 +14,7 @@ const ZONES = [{ id: 'RL-01', name: 'India Gate and the hexagon', tiles: ['0_0']
 
 describe('walkshots: command line', () => {
   it('usage is the header and names every flag', () => {
-    for (const f of ['--seed', '--stations', '--step', '--start', '--build', '--run', '--plan', '--check']) expect(usage()).toContain(f);
+    for (const f of ['--seed', '--stations', '--step', '--start', '--build', '--run', '--scope', '--life', '--plan', '--check']) expect(usage()).toContain(f);
     expect(checkArgs(['--help'], ZONES).exit).toBe(0);
   });
   it('refuses a wrong flag, a missing or unknown zone, a stray word and bad values with exit 2', () => {
@@ -31,6 +31,12 @@ describe('walkshots: command line', () => {
     expect(checkArgs(['RL-01', '--build'], ZONES).exit).toBe(2);
     expect(checkArgs(['RL-01', '--run', '../x'], ZONES).exit).toBe(2);
     expect(checkArgs(['RL-01', '--plan', '--check'], ZONES).exit).toBe(2);
+    expect(checkArgs(['RL-01', '--scope', 'street'], ZONES).exit).toBe(2);
+    expect(checkArgs(['RL-01', '--scope'], ZONES).exit).toBe(2);
+  });
+  it('P2-429: --scope golden names its run and --life picks the life scenario', () => {
+    expect(checkArgs(['RL-01'], ZONES).o).toMatchObject({ scope: 'zone', life: false, run: 'RL-01_current_s1' });
+    expect(checkArgs(['RL-01', '--scope', 'golden', '--life'], ZONES).o).toMatchObject({ scope: 'golden', life: true, run: 'RL-01_current_s1_golden' });
   });
   it('takes the defaults and the values', () => {
     const d = checkArgs(['RL-01'], ZONES).o;

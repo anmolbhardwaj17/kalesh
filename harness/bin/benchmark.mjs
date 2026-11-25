@@ -7,7 +7,8 @@
 //   views                                                 list and check the views (harness/data/benchmark.json)
 //   refs                                                  the shot list numbers: views per shot, frames on disk, waiting
 //   rules                                                 the rule register on the board: who checks each, not enforced
-//   shoot [--views a,b | --changed [<base>]] [--build <sha>] [--run <name>]   shoot (off screen, verify benchmark_shots)
+//   shoot [--views a,b | --changed [<base>]] [--build <sha>] [--run <name>] [--life]   shoot (off screen, verify
+//                                                         benchmark_shots; --life: traffic and people on, the judge's runs)
 //   changed [<base>] [--shoot] [--run <name>]             the views the changed files touch (default origin/main);
 //                                                         --shoot shoots them, runs auto and sheet: the verifier's views
 //   auto [--run <name>]                                   the scripted image checks -> <run>/auto.json
@@ -65,7 +66,7 @@ function opts(argv) {
 /** The flags of each command and how many plain words it takes (build <sha>, changed [<base>]). */
 export const COMMANDS = {
   views: { flags: [], words: 0 }, refs: { flags: [], words: 0 }, rules: { flags: [], words: 0 },
-  shoot: { flags: ['views', 'changed', 'build', 'run'], words: 0 },
+  shoot: { flags: ['views', 'changed', 'build', 'run', 'life'], words: 0 },
   changed: { flags: ['shoot', 'run'], words: 1 },
   auto: { flags: ['run'], words: 0 }, sheet: { flags: ['run'], words: 0 },
   critic: { flags: ['run', 'size', 'builds', 'skip', 'tag', 'unscored'], words: 0 },
@@ -76,7 +77,7 @@ export const COMMANDS = {
   status: { flags: [], words: 0 },
 };
 /** The usage: the header lines of this file. */
-export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 22).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 23).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 /** {exit, text} for a command line: 0 with the usage on --help or no command, 2 with the usage for an unknown command,
  * an unknown flag or a stray word, null to go on. */
 export function checkArgs(cmd, o) {
@@ -169,8 +170,9 @@ export function prepareBuild(sha) {
   return dst;
 }
 
-/** Shoots keys of one build into <run>/shots through verify (the heavy lock is verify's). */
-function shoot(run, viewIds, build) {
+/** Shoots keys of one build into <run>/shots through verify (the heavy lock is verify's). life: the street's life on
+ * (scenario benchmark_shots_life: traffic and people, P2-429). */
+function shoot(run, viewIds, build, life = false) {
   const dir = runDir(run);
   const shots = path.join(dir, 'shots');
   fs.mkdirSync(shots, { recursive: true });
@@ -178,7 +180,7 @@ function shoot(run, viewIds, build) {
   writeJ(FILES.jobs, { _doc: 'Benchmark board shot jobs (written by node harness/bin/benchmark.mjs shoot from harness/data/benchmark.json; do not edit). Read by harness/verify/scripts/benchmark_shots.js.', run, build: build || null, jobs });
   const env = { ...process.env };
   if (build) env.HARNESS_GODOT_PROJECT = prepareBuild(build);
-  const r = spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'verify.mjs'), '--only', 'benchmark_shots', '--no-build', '--no-checks', '--jobs', '1', '--shots', shots, '--report', path.join(dir, `shoot_${build || 'current'}.json`)], { cwd: ROOT, stdio: 'inherit', env });
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'verify.mjs'), '--only', life ? 'benchmark_shots_life' : 'benchmark_shots', '--no-build', '--no-checks', '--jobs', '1', '--shots', shots, '--report', path.join(dir, `shoot_${build || 'current'}.json`)], { cwd: ROOT, stdio: 'inherit', env });
   const meta = runMeta(run) || { run, created: new Date().toISOString(), builds: {} };
   meta.builds[build || 'current'] = [...new Set([...(meta.builds[build || 'current'] || []), ...viewIds])];
   meta.commit = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
@@ -262,8 +264,8 @@ async function main() {
       } else ids = data.views.map((v) => v.id);
       const run = o.run && o.run !== true ? String(o.run) : stamp();
       const build = o.build && o.build !== true ? String(o.build) : null;
-      console.log(`benchmark shoot: ${ids.length} views${build ? ` in build ${build}` : ''} -> ${rel(runDir(run))}`);
-      process.exit(shoot(run, ids, build));
+      console.log(`benchmark shoot: ${ids.length} views${build ? ` in build ${build}` : ''}${o.life ? ' with life on' : ''} -> ${rel(runDir(run))}`);
+      process.exit(shoot(run, ids, build, !!o.life));
       return;
     }
     case 'auto': {
