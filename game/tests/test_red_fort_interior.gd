@@ -59,30 +59,36 @@ func test_the_interior_keeps_the_hero_rule_and_is_lit_at_night() -> void:
 	if lm.is_empty():
 		t.ok(true, "no baked tiles in this checkout (skipped)")
 		return
-	var inside := KitBuild.interior_of(lm)
-	if inside.is_empty():
-		t.ok(false, "no interior")
-		return
-	var r := KitBuild.build(inside)
-	var levels: Array = r.levels
-	t.ok(levels.size() == 4, "four levels")
-	var l0: Dictionary = levels[0]
-	t.ok((l0.parts as Dictionary).size() <= 8, "at most 8 parts (%d)" % (l0.parts as Dictionary).size())
-	var most := 0
-	for n: String in l0.partTriangles:
-		most = maxi(most, int(l0.partTriangles[n]))
-	t.ok(most <= 25000, "no part over 25,000 triangles at level 0 (%d; all %d)" % [most, int(l0.triangles)])
-	t.ok(int(levels[3].triangles) < 2000, "the far level under 2,000 triangles (%d)" % int(levels[3].triangles))
-	var flood: Dictionary = r.get("flood", {})
+	var all := KitBuild.interiors_of(lm)
+	# (round 2) three landmarks: the palaces with the bazaar, the barracks, the works
+	t.ok(all.size() == 3, "the inside is three landmarks (%d)" % all.size())
+	var flood := {}
+	var lens := 0
+	for inside: Dictionary in all:
+		var r := KitBuild.build(inside)
+		var levels: Array = r.levels
+		t.ok(levels.size() == 4, "%s: four levels" % inside.id)
+		var l0: Dictionary = levels[0]
+		t.ok((l0.parts as Dictionary).size() <= 8, "%s: at most 8 parts (%d)" % [inside.id, (l0.parts as Dictionary).size()])
+		var most := 0
+		for n: String in l0.partTriangles:
+			most = maxi(most, int(l0.partTriangles[n]))
+		t.ok(most <= 25000, "%s: no part over 25,000 triangles at level 0 (%d; all %d)" % [inside.id, most, int(l0.triangles)])
+		t.ok(int(levels[3].triangles) < 2000, "%s: the far level under 2,000 triangles (%d)" % [inside.id, int(levels[3].triangles)])
+		t.ok(not (r.colliders as Array).is_empty(), "%s: the buildings collide (%d shapes)" % [inside.id, (r.colliders as Array).size()])
+		flood.merge(r.get("flood", {}))
+		# the floods' lenses and the lamps are drawn (the glow material) in the lit parts
+		for n: String in l0.parts:
+			if (l0.parts[n] as Dictionary).has("glow"):
+				lens += 1
 	var lit := 0
 	for n: String in flood:
 		if n.begins_with("palace") or n.begins_with("barrack"):
 			lit += 1
 	t.ok(lit >= 2, "the palaces and the barracks are washed at night (%s)" % [flood])
-	# the floods' lenses are drawn (the glow material) in the lit parts
-	var lens := 0
-	for n: String in l0.parts:
-		if (l0.parts[n] as Dictionary).has("glow"):
-			lens += 1
-	t.ok(lens >= 2, "the lit parts carry their floods' lenses (%d parts)" % lens)
-	t.ok(not (r.colliders as Array).is_empty(), "the buildings collide (%d shapes)" % (r.colliders as Array).size())
+	# (round 2, the critic: "night faces blown cream with no source") the marble and the lime take a fraction of the
+	# sandstone's wash
+	for n: String in flood:
+		var fl: Dictionary = flood[n]
+		t.ok(float(fl.get("marble", 0.0)) <= 0.5 and float(fl.get("plaster", 0.0)) <= 0.3, "%s: the marble and lime washed softly (%s)" % [n, fl])
+	t.ok(lens >= 2, "the lit parts carry their floods' lenses and lamps (%d parts)" % lens)

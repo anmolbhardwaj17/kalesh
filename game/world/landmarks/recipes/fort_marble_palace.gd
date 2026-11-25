@@ -8,14 +8,25 @@
 ## - `red`: the same in the fort's sandstone (Zafar Mahal in the Hayat Bakhsh tank);
 ## - `masjid`: the Moti Masjid, high red sandstone walls round a marble prayer hall with three bulbous domes;
 ## - `burj`: the Shahi Burj, an octagonal marble tower with a chhatri on the river wall.
+## Round 2 (the critic: "flat cream stone with no inlay, no pierced screens", "arch fans are chunky wedges", "at night
+## the marble is blown to yellow white with no lamp source"): each cusped arch is as deep as its pier (0.6 m), finer,
+## and opens on the hall behind it (floor, ceiling, its back wall with a carved jali window or the middle door); a
+## pietra dura panel at the foot of each pier; a jali in every blind niche; the marble a cooler white; a cast iron lamp
+## either side of the steps; the night wash a third of round 1's (red_fort_interior.gd FLOOD).
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const F := preload("res://world/landmarks/recipes/red_fort_facade.gd")
+const Fit := preload("res://world/landmarks/recipes/red_fort_fittings.gd")
 
 const ROOF := Color("#c9c2b3")
-const NICHE := Color("#c4bba8")
+const NICHE := Color("#9d988c")
+## The hall behind the arcade: its floor, ceiling and back wall in shade.
+const HALL_FLOOR := Color("#c9c6bc")
+const HALL_CEIL := Color("#d6d0c0")
+## Pietra dura: the inlaid flowers of the piers (carnelian, green jade, lapis).
+const INLAY := [Color("#9a3b2e"), Color("#4f6b3e"), Color("#3d4f78")]
 
 
 ## Builds the pavilion on footprint `b` in the current part. `spec`: style (marble, red, masjid, burj), h (the wall to
@@ -43,6 +54,15 @@ static func build(m: KitMesh, b: Dictionary, spec: Dictionary, lod: int) -> Dict
 	m.prism(pl[0] if pl.size() == 1 else p, y0 - 0.8, y1, F.RED, F.RED_LIGHT.darkened(0.06), false)
 	if lod <= 1 and not front.is_empty():
 		_steps(m, front, y0, plinth)
+		if lod == 0 and style == "marble" and float(front.len) > 6.0:
+			# (round 2) a cast iron lamp at either end of the steps, on the plinth
+			var fo: Vector2 = front.o
+			var fd: Vector2 = (front.b - front.a) / float(front.len)
+			var fm: Vector2 = (front.a + front.b) * 0.5 + fo * 0.9
+			var sw := minf(float(front.len) * 0.4, 8.0)
+			for sx: float in [-1.0, 1.0]:
+				var q := fm + fd * sx * (sw * 0.5 + 0.7)
+				Fit.lamp_post(m, Vector3(q.x, y1, q.y))
 	F.solids(m, p, y0 - 0.8, top + 1.0)
 	m.use(m.part, mat)
 	if style == "masjid":
@@ -55,7 +75,7 @@ static func build(m: KitMesh, b: Dictionary, spec: Dictionary, lod: int) -> Dict
 		var all := str(spec.get("arcade", "front")) == "all"
 		for s: Dictionary in sides:
 			var open := all or s == front
-			_side(m, s, y1, h, open, stone, style == "red", lod)
+			_side(m, s, y1, h, open, stone, style == "red", lod, all)
 		m.cap(p, top, ROOF)
 	# the chhajja under the parapet, the parapet and the corner chhatris
 	F.chhajja(m, p, top - 0.5, 0.9, stone.darkened(0.04), lod)
@@ -102,8 +122,11 @@ static func _steps(m: KitMesh, s: Dictionary, y0: float, plinth: float) -> void:
 		m.box(Vector3(c.x, y0 + hh * 0.5 - 0.2, c.y), Vector3(w, hh + 0.4, 0.34), F.RED_LIGHT, atan2(-d.y, d.x), false, false)
 
 
-## One side: an arcade of cusped arches (open, its back the hall's shaded inside) or blind cusped niches.
-static func _side(m: KitMesh, s: Dictionary, y: float, h: float, open: bool, stone: Color, red: bool, lod: int) -> void:
+## One side: an arcade of cusped arches (open, the hall behind) or blind cusped niches with a jali in each.
+## (round 2) An open arch is as deep as its pier; the middle bays open on the hall (its floor, ceiling and back wall
+## with a jali window, a door in the middle one), the end bays of an arcade on every side keep a shallow back with
+## a jali (two sides' halls would cross at a corner). A pietra dura panel at the foot of every pier.
+static func _side(m: KitMesh, s: Dictionary, y: float, h: float, open: bool, stone: Color, red: bool, lod: int, all := false) -> void:
 	var len: float = s.len
 	m.push(s.xf)
 	if len < F.MIN_SIDE:
@@ -115,15 +138,68 @@ static func _side(m: KitMesh, s: Dictionary, y: float, h: float, open: bool, sto
 	var bw := len / float(n)
 	var ow := minf(bw * 0.7, 3.0)
 	var spring := h * 0.52
-	var shape := F.cusped(ow, spring, ow * 0.62, 7, ow * 0.11) if lod == 0 else F.pointed(ow, spring, ow * 0.6, 3)
+	var rise := ow * 0.62
+	var shape := F.cusped(ow, spring, rise, 7, ow * 0.09, 3) if lod == 0 else F.pointed(ow, spring, ow * 0.6, 3)
 	var inside := stone.darkened(0.42) if open else (stone.darkened(0.12) if red else NICHE)
+	var pier := 0.6
+	var hall := 3.2
 	for i in n:
 		m.push(Transform3D(Basis.IDENTITY, Vector3(bw * i, y, 0)))
-		F.panel(m, bw, h, shape, 0.0 if open else 0.6, 3.2 if open else 0.28, stone, stone.darkened(0.06), inside, lod)
+		var deep := open and (not all or (i > 0 and i < n - 1))
+		var cx := bw * 0.5
+		if lod >= 1:
+			F.panel(m, bw, h, shape, 0.0 if open else 0.6, hall if open else 0.28, stone, stone.darkened(0.06), inside, lod)
+		elif open:
+			F.panel(m, bw, h, shape, 0.0, pier, stone, stone.darkened(0.05), Color(0, 0, 0, 0) if deep else stone.darkened(0.2), lod)
+			if deep:
+				var x0 := maxf(cx - ow * 0.5 - 0.6, 0.35 - bw * i)
+				var x1 := minf(cx + ow * 0.5 + 0.6, len - 0.35 - bw * i)
+				var ceil := minf(spring + rise + 0.45, h - 0.35)
+				Fit.room(m, x0, x1, 0.0, ceil, pier, hall, stone.darkened(0.04), HALL_FLOOR if not red else F.RED_LIGHT, HALL_CEIL if not red else F.RED_LIGHT.darkened(0.1), stone.darkened(0.08))
+				# in the back wall: the middle bay's door, else a cusped window with a jali
+				if i == n / 2:
+					Fit.door(m, cx, 0.0, 1.5, 2.6, hall, Color("#6a4a30"))
+				else:
+					var win := F.pointed(1.3, 1.6, 0.75, 3)
+					m.push(Transform3D(Basis.IDENTITY, Vector3(cx, 0.9, hall - 0.01)))
+					m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.005)))
+					m.face(win, Color("#2c2824"))
+					m.pop()
+					Fit.jali(m, win, 0.0, -0.02, stone.darkened(0.03), 1 if not red else 0, 8)
+					m.pop()
+			else:
+				var win := F.pointed(minf(ow - 0.5, 1.4), spring * 0.8, 0.8, 3)
+				m.push(Transform3D(Basis.IDENTITY, Vector3(cx, 0.4, pier - 0.02)))
+				Fit.jali(m, win, 0.0, 0.0, stone.darkened(0.03), 1, 8)
+				m.pop()
+		else:
+			F.panel(m, bw, h, shape, 0.6, 0.28, stone, stone.darkened(0.06), inside, lod)
+			if lod == 0:
+				# (round 2) a carved jali in the niche, a hand in front of its back
+				m.push(Transform3D(Basis.IDENTITY, Vector3(cx, 0.6, 0.22)))
+				Fit.jali(m, shape, 0.0, 0.0, stone.darkened(0.02), (i + 2) % 4, 10)
+				m.pop()
 		if lod == 0:
-			# the frame of the arch a hand proud, and in a blind niche a jali window
-			var wide := F.pointed(ow + 0.4, spring, ow * 0.62 + 0.3, 4)
-			F.arch_band(m, bw * 0.5, 0.0 if open else 0.6, _head(shape, spring), _head(wide, spring), 0.03, stone.lightened(0.05))
+			# the frame of the arch a hand proud
+			var wide := F.pointed(ow + 0.4, spring, rise + 0.3, 5)
+			F.arch_band(m, cx, 0.0 if open else 0.6, _head(shape, spring), _head(wide, spring), 0.03, stone.lightened(0.05))
+			if i > 0 and not red:
+				# pietra dura on the pier between this bay and the last: a framed panel with a flower spray
+				var pw := minf(bw - ow - 0.25, 0.7)
+				if pw > 0.25:
+					# a sunk frame, the field, and the spray: a flower of four petals round its heart, two leaves under it
+					Fit.rect(m, -pw * 0.5, 0.3, pw * 0.5, 1.55, -Fit.STEP, stone.darkened(0.14))
+					Fit.rect(m, -pw * 0.5 + 0.05, 0.35, pw * 0.5 - 0.05, 1.5, -Fit.STEP * 2.0, stone.lightened(0.03))
+					var c: Color = INLAY[i % INLAY.size()]
+					var fy := 1.05
+					for k in 4:
+						var a := PI * 0.5 * k
+						var q := Vector2(cos(a), sin(a)) * 0.055
+						Fit.rect(m, q.x - 0.04, fy + q.y - 0.04, q.x + 0.04, fy + q.y + 0.04, -Fit.STEP * 3.0, c)
+					Fit.rect(m, -0.025, fy - 0.025, 0.025, fy + 0.025, -Fit.STEP * 4.0, Color("#c9a24a"))
+					Fit.rect(m, -0.012, 0.6, 0.012, fy - 0.08, -Fit.STEP * 3.0, INLAY[1])
+					for sx: float in [-1.0, 1.0]:
+						Fit.rect(m, minf(0.0, sx * 0.13), 0.78 + 0.1 * (sx + 1.0), maxf(0.0, sx * 0.13), 0.84 + 0.1 * (sx + 1.0), -Fit.STEP * 3.0, INLAY[1])
 		m.pop()
 	m.pop()
 

@@ -16,8 +16,9 @@ const RED_DARK := Color("#7a3f31")
 const RED_LIGHT := Color("#ad6650")
 const LIME := Color("#eee8da")
 const LIME_DIRTY := Color("#d8cdb3")
-const MARBLE := Color("#f6f3ec")
-const MARBLE_SHADE := Color("#e2dccf")
+## (round 2: #f6f3ec read cream in the sun; the photos' marble is a cooler white)
+const MARBLE := Color("#eeede7")
+const MARBLE_SHADE := Color("#dcdad1")
 const DADO := Color("#b39a78")
 const SHADOW := Color("#3f342e")
 const DEEP := Color("#2b2522")
@@ -119,7 +120,7 @@ static func opening(w: float, h: float, round: bool, n := 6) -> PackedVector2Arr
 
 ## A wall panel `w` by `h` in the current frame (x from 0, y from 0, plane z = 0) with an opening (its outline from
 ## `shape`, centred at x = w / 2, its foot at `sill`) of `depth`: the panel round it, the reveal and the back wall. A
-## sill of 0 is a doorway or a verandah. `back` colours the back wall, `reveal` the reveal.
+## sill of 0 is a doorway or a verandah. `back` colours the back wall (clear: none), `reveal` the reveal.
 static func panel(m: KitMesh, w: float, h: float, shape: PackedVector2Array, sill: float, depth: float, wall: Color, reveal: Color, back: Color, lod: int) -> void:
 	if lod >= 2 or shape.size() < 3:
 		_quad(m, Vector3(0, 0, 0), Vector3(w, 0, 0), Vector3(w, h, 0), Vector3(0, h, 0), wall)
@@ -164,9 +165,11 @@ static func panel(m: KitMesh, w: float, h: float, shape: PackedVector2Array, sil
 	# the floor of a raised opening (the sill's top) and the back wall
 	if sill > 0.01:
 		_quad(m, Vector3(o[0].x, sill, 0), Vector3(o[o.size() - 1].x, sill, 0), Vector3(o[o.size() - 1].x, sill, depth), Vector3(o[0].x, sill, depth), reveal.darkened(0.1), Vector3.UP)
-	m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, depth)))
-	m.face(o, back)
-	m.pop()
+	# (P2-364 round 2) a clear `back` (alpha 0): no back wall, a room stands behind the opening (red_fort_fittings.gd)
+	if back.a > 0.0:
+		m.push(Transform3D(Basis.IDENTITY, Vector3(0, 0, depth)))
+		m.face(o, back)
+		m.pop()
 
 
 ## The colliders of a footprint from y0 to y1: one box per rectangle of `rects` (a cross of wings is its wings, so

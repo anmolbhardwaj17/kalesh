@@ -117,6 +117,7 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("rough", float(opts.get("rough", s.get("rough", 0.9))))
 	m.set_shader_parameter("metal", float(opts.get("metal", s.get("metal", 0.0))))
 	m.set_shader_parameter("wear", float(opts.get("wear", s.get("wear", 0.5))))
+	m.set_shader_parameter("hairline", float(opts.get("hairline", s.get("hairline", 1.0))))
 	var piece: Variant = opts.get("piece", s.get("piece", [0.3, 0.3]))
 	m.set_shader_parameter("piece", piece if piece is Vector2 else Vector2(float(piece[0]), float(piece[1])))
 	m.set_shader_parameter("joint", float(opts.get("joint", s.get("joint", 0.008))))
@@ -216,8 +217,10 @@ const LANDMARK_LODGE := {"wear": 0.85, "age": [1.0, 0.0, 0.8, 0.65]}
 ## Round 1 (the builder's shots): the lime's flaking (`lime`) drew dark squiggles over every wall and was dropped; the
 ## marble's film read buff at 2 m and was halved. The barracks' grey stone (FORT_RUBBLE) in small courses: the fort's
 ## 1.4 m blocks read as a sandstone wall at 2 m, the photos show coursed rubble a third that size.
-const FORT_LIME := {"wear": 0.6, "contact": 1, "age": [1.0, 0.0, 0.7, 0.35], "render": [3.0, 0.1, 1.0, 9.0]}
-const FORT_MARBLE := {"courses": [0.6, 1.2, 0.004, 0.0], "wear": 0.25, "age": [1.0, 0.0, 0.4, 0.15], "tone2": Color("#e4e0d6")}
+## Round 2 (the critic: "crack lines drawn like snake marks", "stains are soft blobs"): the lime's wear 0.6 to 0.3, which
+## halves its patches, and its hairline cracks a fifth as strong (`hairline`).
+const FORT_LIME := {"wear": 0.3, "hairline": 0.2, "contact": 1, "age": [1.0, 0.0, 0.7, 0.35], "render": [3.0, 0.1, 1.0, 9.0]}
+const FORT_MARBLE := {"courses": [0.6, 1.2, 0.004, 0.0], "wear": 0.25, "age": [1.0, 0.0, 0.4, 0.15], "tone2": Color("#e0dfd8")}
 const FORT_RUBBLE := {"courses": [0.3, 0.55, 0.01, 0.0], "wear": 0.8, "age": [1.0, 0.0, 0.8, 0.5], "tone2": Color("#9a9894")}
 
 

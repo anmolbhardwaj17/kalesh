@@ -65,6 +65,9 @@ uniform vec4 carve = vec4(0.0);
 // pores and pits in the render, w the height in metres over the foot where the sun has faded the coat chalky (with
 // contact_mode 1: the mesh's own height). With `piece.x` 1 m or more, a joint is cut in the render every piece.x.
 uniform vec4 render = vec4(0.0);
+// the strength of the plaster's hairline cracks (P2-364 round 2, the critic on the fort's lime: "crack lines drawn like
+// snake marks"; 1 as before)
+uniform float hairline = 1.0;
 // a monument's stone weathered by cause (P2-316, the Red Fort; 0: off). Only on a piece whose mesh gives its foot and
 // top (contact_mode 4, kit_mesh.gd `_top`: UV.x is 1 plus the piece's height over its foot), on its upright faces:
 // x the top of the damp band over the foot in metres (rising damp: the stone darker and duller, its top ragged and
@@ -324,7 +327,7 @@ void fragment() {
 			float patchy = smoothstep(0.6, 0.66, lib_fbm(p * 0.23 + 31.0)) * wear;
 			col = mix(col, base2, patchy * 0.6);
 			float hair = (1.0 - smoothstep(0.004, 0.02, abs(lib_fbm(p * 0.9 + 11.0) - 0.5))) * smoothstep(0.45, 0.7, big) * near * (0.4 + wear);
-			col *= 1.0 - hair * 0.4;
+			col *= 1.0 - hair * 0.4 * hairline;
 			chip = smoothstep(0.72, 0.78, lib_fbm(pa * 1.7 + 53.0)) * smoothstep(0.5, 0.9, wear + fine * 0.4) * near;
 			col = mix(col, base2 * 0.8 + 0.02, chip * 0.7);
 			h = (mid - 0.5) * 0.004 - hair * 0.002 - chip * 0.002;

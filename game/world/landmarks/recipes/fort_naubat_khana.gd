@@ -4,11 +4,15 @@
 ## the ground floor (the passage, open both ends) with a blind cusped arch either side, the first floor a row of
 ## cusped windows over a chhajja, the top floor a gallery of cusped openings framed in white lime, a white lime
 ## parapet and a small chhatri at each corner of the front. Its short sides blind arches in panels.
+## Round 2 (the critic: "the photo has carved panels, jali windows ... here the upper arches are dark voids"): a carved
+## sandstone jali in every window of the first floor and the gallery (red_fort_fittings.gd jali), and sunk panels in
+## frames over the blind arches either side of the iwan.
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const F := preload("res://world/landmarks/recipes/red_fort_facade.gd")
+const Fit := preload("res://world/landmarks/recipes/red_fort_fittings.gd")
 
 const PANEL := Color("#8e4a39")
 
@@ -108,6 +112,13 @@ static func _front(m: KitMesh, len: float, y: float, floors: Array, lod: int) ->
 			m.face(sh, PANEL.darkened(0.35))
 			m.pop()
 			F.arch_band(m, 0.0, 0.0, _head(sh, 2.6), _head(F.pointed(bw + 0.5, 2.6, bw * 0.55 + 0.35, 4), 2.6), 0.05, F.RED_LIGHT.lightened(0.08))
+			# (round 2) a sunk panel in its frame over the blind arch, and a smaller one over that
+			for k in 2:
+				var py := 4.95 + k * 0.95
+				var pw := bw + 0.3 - 0.6 * k
+				Fit.rect(m, -pw * 0.5, py, pw * 0.5, py + 0.8, -0.022, F.RED_LIGHT.lightened(0.04))
+				Fit.rect(m, -pw * 0.5 + 0.1, py + 0.1, pw * 0.5 - 0.1, py + 0.7, -0.022 - Fit.STEP * 2.0, PANEL)
+				Fit.rect(m, -0.12, py + 0.28, 0.12, py + 0.52, -0.022 - Fit.STEP * 3.0, F.RED_LIGHT.lightened(0.1))
 			m.pop()
 	# first floor: cusped windows over a chhajja; top floor: the white gallery
 	var y1 := y + g
@@ -142,6 +153,11 @@ static func _row(m: KitMesh, len: float, y: float, h: float, n: int, sill: float
 	for i in n:
 		m.push(Transform3D(Basis.IDENTITY, Vector3(bw * i, y, 0)))
 		F.panel(m, bw, h, shape, sill, 0.9, wall, wall.darkened(0.08), back, lod)
+		if lod == 0:
+			# (round 2) a carved sandstone jali in the window, half way in
+			m.push(Transform3D(Basis.IDENTITY, Vector3(bw * 0.5, sill, 0)))
+			Fit.jali(m, shape, 0.0, 0.45, F.RED_LIGHT.lightened(0.06), (i + n) % 4, 10)
+			m.pop()
 		m.pop()
 
 

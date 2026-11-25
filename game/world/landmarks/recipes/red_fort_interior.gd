@@ -6,10 +6,11 @@
 ## rules there (its floors, size and class), and built by the kind's recipe beside this one: the British barracks
 ## (fort_barrack.gd), the Diwan-i-Aam, the Naubat Khana, the marble palaces, the Moti Masjid and the Shahi Burj
 ## (fort_diwan_i_aam.gd, fort_naubat_khana.gd, fort_marble_palace.gd), Chhatta Chowk (fort_chhatta_chowk.gd) and the
-## ASI workshops, stores, posts, the canteen and a ruin (fort_workshop.gd). Built as a landmark of its own beside the
-## fort (kit_build.gd `interior_of`): the fort's 8 parts are full with its wall. Parts by group, each building into its
-## group's lightest part: 3 of palaces (floodlit at night as the real ones are), 4 of barracks (a softer wash), 1 of the
-## workshops (dark).
+## ASI workshops, stores, posts, the canteen and a ruin (fort_workshop.gd). Built as two landmarks beside the fort
+## (kit_build.gd `interiors_of`, the fort's 8 parts are full with its wall): the palaces, the bazaar and the works, and
+## the barracks. Parts by group (GROUPS), each building into the part of its group whose middle is nearest: the
+## palaces (washed at night by their ground floods), the barracks (a softer wash, lanterns at the doors), the workshops
+## (dark). The doors, windows, jali, rails, boards and lamps: red_fort_fittings.gd.
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
@@ -22,15 +23,26 @@ const Chhatta := preload("res://world/landmarks/recipes/fort_chhatta_chowk.gd")
 const Works := preload("res://world/landmarks/recipes/fort_workshop.gd")
 
 const DATA := "res://data/red_fort_interior.json"
-## The parts of each group (8 in all, the hero rule).
-const GROUPS := {"palace": 3, "barrack": 4, "works": 1}
-## The night wash of each group's parts (lib_surface `flood`, landmarks.gd).
-## (round 1: 1.8 blew the marble out white at 22:00)
-const FLOOD := {"palace": 1.25, "barrack": 0.9}
-## A part takes no more buildings once it holds this many triangles: the largest building (a long barrack, about
-## 9,500) still lands under the hero rule's 25,000.
-const PART_ROOM := 15400
-
+## The parts of each group. (Round 2) Three landmarks (kit_build.gd INTERIOR), each in the hero rule's 8 parts: the
+## palaces with the bazaar, the barracks and the works, each part the buildings round one place (`_parts`).
+const GROUPS := {"palace": 8, "barrack": 8, "works": 8}
+## (round 2) The level 0 triangles a metre of footprint outline of each kind about costs (its faces run along its
+## outline; measured with fort_interior_list.gd, a tenth added), so the buildings share the parts of their group before
+## any is built, the same at every level (`_parts`).
+const COST := {"victorian": 66.0, "lime": 45.0, "office": 45.0, "marble": 72.0, "red_pavilion": 70.0, "masjid": 28.0, "burj": 14.0, "diwan_i_aam": 44.0, "naubat_khana": 75.0, "chhatta_chowk": 70.0, "workshop": 10.0, "yard": 30.0, "canteen": 40.0, "post": 10.0, "ruin": 10.0}
+## A part takes a building while its estimated triangles stay under this (the hero rule's 25,000, a margin kept); a
+## building opens an empty part rather than join one whose middle is further than PART_NEW_M.
+const PART_CAP := 20000.0
+const PART_NEW_M := 70.0
+## The night wash of each group's parts per surface (lib_surface `flood`, landmarks.gd; `far` the far levels' wash).
+## (round 1: 1.8 blew the marble out white at 22:00; round 2, the critic: "night walls are overbright cream with
+## nothing lighting them", "the vault reads sunlit") The wash is the light of the ground floods drawn at the fronts,
+## kept to what they would throw: white marble and lime take a fraction of the sandstone's strength (their albedo is
+## three times the sandstone's), and the bazaar's lime inside the vault next to nothing: it is lit by its shops' bulbs.
+const FLOOD := {
+	"palace": {"matte": 1.1, "marble": 0.34, "plaster": 0.08, "far": 0.45},
+	"barrack": {"matte": 0.5, "plaster": 0.22, "far": 0.3},
+}
 static var _data := {}
 
 
@@ -94,39 +106,24 @@ static func _rule(b: Dictionary, area: float) -> String:
 
 
 static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dictionary:
-	var list := classify(kit)
-	var names := []
-	for g: String in GROUPS:
-		for k in int(GROUPS[g]):
-			names.append("%s%d" % [g, k])
+	# (round 2) the groups this landmark builds (kit_build.gd INTERIOR), all when the kit names none
+	var only: Array = kit.get("groups", GROUPS.keys())
+	var list := []
+	for row: Dictionary in classify(kit):
+		if str(row.group) in only:
+			list.append(row)
 	var tallest := 0.0
 	var seed := 0
-	var centres := {}
-	for g: String in GROUPS:
-		centres[g] = _cluster(list, g, int(GROUPS[g]))
+	var parts := _parts(list)
 	for row: Dictionary in list:
 		var b: Dictionary = row.b
 		var g: String = row.group
 		if lod >= 3 and float(row.area) < 1000.0:
 			continue
 		# (round 1, the cost check: parts filled lightest first spanned the whole fort, so every part kept level 0 to
-		# 350 m past its middle plus half the fort) the part of its group whose middle is nearest, while it has room
-		var c := _middle(b)
-		var order := range(int(GROUPS.get(g, 1)))
-		var mids: Array = centres[g]
-		order.sort_custom(func(i: int, j: int) -> bool: return c.distance_to(mids[i]) < c.distance_to(mids[j]))
-		# (none with room: the lightest of the group)
-		var best := ""
-		for k: int in order:
-			if m.count("%s%d" % [g, k]) < PART_ROOM:
-				best = "%s%d" % [g, k]
-				break
-		if best == "":
-			best = "%s0" % g
-			for k: int in order:
-				if m.count("%s%d" % [g, k]) < m.count(best):
-					best = "%s%d" % [g, k]
-		m.use(best, "matte")
+		# 350 m past its middle plus half the fort; round 2: a full part sent the next building to the nearest part with
+		# room, often across the fort, and the widest part, 943 m, set the reach of every part, landmarks.gd set_ranges)
+		m.use(str(parts[str(b.id)]), "matte")
 		var spec: Dictionary = row.spec
 		var front := {}
 		match str(row.kind):
@@ -162,6 +159,53 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	return {"heightM": 0.0, "heightPart": "the buildings inside the walls", "flood": flood}
 
 
+## The part of every building ({id: part name}), the same at every level: largest first, each building joins the
+## part whose middle (of the buildings it holds so far) is nearest and that has room for its estimated triangles
+## (COST by its outline, under PART_CAP); a part further off than PART_NEW_M loses to an empty one, so a part holds only
+## the buildings round one place; with no room left anywhere, the nearest part.
+static func _parts(list: Array) -> Dictionary:
+	var out := {}
+	for g: String in GROUPS:
+		var k_parts := int(GROUPS[g])
+		var sums := []
+		var counts := []
+		var load := []
+		for k in k_parts:
+			sums.append(Vector2.ZERO)
+			counts.append(0)
+			load.append(0.0)
+		for row: Dictionary in list:
+			if row.group != g:
+				continue
+			var c := _middle(row.b)
+			var ring: Array = row.b.get("ring", [])
+			var outline := 0.0
+			for i in ring.size():
+				var a: Array = ring[i]
+				var b2: Array = ring[(i + 1) % ring.size()]
+				outline += Vector2(float(a[0]), float(a[1])).distance_to(Vector2(float(b2[0]), float(b2[1])))
+			var cost := outline * float(COST.get(str(row.kind), 50.0))
+			var pick := -1
+			var best := INF
+			var nearest := 0
+			var nearest_d := INF
+			for k in k_parts:
+				var d := PART_NEW_M if int(counts[k]) == 0 else c.distance_to((sums[k] as Vector2) / float(counts[k]))
+				if int(counts[k]) > 0 and d < nearest_d:
+					nearest_d = d
+					nearest = k
+				if float(load[k]) + cost <= PART_CAP and d < best:
+					best = d
+					pick = k
+			if pick < 0:
+				pick = nearest
+			sums[pick] = (sums[pick] as Vector2) + c
+			counts[pick] = int(counts[pick]) + 1
+			load[pick] = float(load[pick]) + cost
+			out[str(row.b.id)] = "%s%d" % [g, pick]
+	return out
+
+
 ## The middle of a footprint (the mean of its ring).
 static func _middle(b: Dictionary) -> Vector2:
 	var c := Vector2.ZERO
@@ -169,39 +213,3 @@ static func _middle(b: Dictionary) -> Vector2:
 	for q: Array in ring:
 		c += Vector2(float(q[0]), float(q[1]))
 	return c / maxf(1.0, ring.size())
-
-
-## `k` middles for the buildings of group `g` (a few rounds of k-means from seeds spread along x + z, weighted by
-## floor area): the group's parts each hold the buildings round one middle, so a part's box stays small.
-static func _cluster(list: Array, g: String, k: int) -> Array:
-	var pts := []
-	for row: Dictionary in list:
-		if row.group == g:
-			pts.append([_middle(row.b), maxf(10.0, float(row.area))])
-	if pts.is_empty():
-		var none := []
-		for i in k:
-			none.append(Vector2.ZERO)
-		return none
-	pts.sort_custom(func(a: Array, b2: Array) -> bool: return (a[0] as Vector2).x + (a[0] as Vector2).y < (b2[0] as Vector2).x + (b2[0] as Vector2).y)
-	var mids := []
-	for i in k:
-		mids.append(pts[mini(pts.size() - 1, int((i + 0.5) * pts.size() / float(k)))][0])
-	for it in 8:
-		var sum := []
-		var wt := []
-		for i in k:
-			sum.append(Vector2.ZERO)
-			wt.append(0.0)
-		for p: Array in pts:
-			var best := 0
-			for i in k:
-				if (p[0] as Vector2).distance_to(mids[i]) < (p[0] as Vector2).distance_to(mids[best]):
-					best = i
-			sum[best] += (p[0] as Vector2) * float(p[1])
-			wt[best] += float(p[1])
-		for i in k:
-			if float(wt[i]) > 0.0:
-				mids[i] = (sum[i] as Vector2) / float(wt[i])
-	return mids
-
