@@ -402,3 +402,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 00:21 replan RP-86 from note mmwwhcj49: applied: suv_n_raw keeps real badges; strip before release recorded
 - 2026-11-26 00:21 mentor message mmwwhcj49 handled (triage direction): Done: the full-detail Scorpio N on your Play buttons keeps all its real logos and nameplates. Stripping waits until before release (noted).
 - 2026-11-26 00:41 added 1 tasks: P2-425
+- 2026-11-26 00:45 [P2-425] start (attempt 1): Owner test drive: the full-detail Scorpio N (1.35 M triangles, real badges) on the Play buttons
