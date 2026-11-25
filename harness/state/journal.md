@@ -166,3 +166,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 06:32 mentor message mmwvf5iip handled (triage answer): Yes please: 12 angles of one SUV listed in the terminal. Paste them here; I save them to harness/design/reference/owner/cars/suv_bichhoo (kept out of git) and the car tasks use them.
 - 2026-11-25 06:36 mentor message mmwvf4szr handled (triage answer): Yes, final: in the project rules on main and in decisions.md. It applies from the next car run after the exhaust task.
 - 2026-11-25 06:37 mentor message mmwvfb6vv handled (triage answer): Yes, final: in the project rules on main and in decisions.md. It applies from the next car run after the exhaust task.
+- 2026-11-25 06:41 mentor message mmwvfgwkp handled (triage answer): Saved all 14 to harness/design/reference/owner/cars/suv_bichhoo with a list; the SUV tasks will trace from them. Thanks.
