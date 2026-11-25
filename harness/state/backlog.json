@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T19:49:37.130Z",
+  "updated": "2026-11-25T19:49:40.384Z",
   "phases": [
     {
       "id": "P0",
@@ -18626,7 +18626,9 @@
       "kind": "polish",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-26 (shots harness/design/reference/owner/2026-11-26_red_fort_colour_28..30.png): 'the inner walls also have color differences ... Some is very bright orange, some is a little dull ... Let's see the color difference side by side.' Cause: two stone materials, the wall and gate on the warmed red-brown (#644846 lifted) and the inside on red_fort_facade F.RED #9a5341 (brighter orange). Fix first: ONE shared red sandstone for every fort part (wall, gate, Naubat Khana, Diwan-i-Aam, pavilions, plinths) matched to dated photos, and deliver a side by side sheet of the owner's three views before and after with the measured colour of each surface beside the photo's. Runs before the judge's street verdict."
+      ],
       "created": "2026-11-25T16:19:13.386Z",
       "model": "opus",
       "type": "landmark"
