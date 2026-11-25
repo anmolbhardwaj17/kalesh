@@ -34,6 +34,8 @@ function clip(poly, q) {
     if ((da <= 0) !== (db <= 0)) {
       const t = da / (da - db);
       const c = a.map((x, k) => (k < 9 ? x + (b[k] - x) * t : x));
+      // a corner made on a cut: its lamp role slot carries 64 (finish.mjs flanges only the edges between such corners)
+      c[11] = (c[11] % 64) + 64;
       const l = Math.hypot(c[3], c[4], c[5]) || 1;
       c[3] /= l; c[4] /= l; c[5] /= l;
       out.push(c);

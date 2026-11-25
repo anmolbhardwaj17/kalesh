@@ -1052,6 +1052,18 @@
         "by": "orchestrator",
         "note": "P2-427 merged: Play opens the full-detail Scorpio N; extra buttons removed"
       }
+    },
+    {
+      "id": "RP-88",
+      "msg": "mmwwjesoa",
+      "text": "[Images #28 #29 #30: Red Fort gate from 30 m up (outer walls), the barracks and a red pavilion at 10 m, a red pavilion with white domes beside marble halls at 11 m; saved as harness/design/reference/owner/2026-11-26_red_fort_colour_28..30.png] Redford Outer Walls looks very well, man. I clicked t...",
+      "at": "2026-11-25T19:51:00.151Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T19:51:00.151Z",
+        "by": "orchestrator",
+        "note": "P2-422 raised to priority 1 and started with the owner's note and side by side"
+      }
     }
   ]
 }

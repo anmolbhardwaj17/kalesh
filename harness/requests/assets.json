@@ -6802,6 +6802,27 @@
       "priority": 1,
       "batch": "A0-rooms-12-bookshop",
       "created": "2026-11-25T00:50:03.614Z"
+    },
+    {
+      "id": "model_car_suv_bichhoo",
+      "kind": "model",
+      "intent": "Optional better source for the Mahabali Bichhoo body (P2-344): a 2022-on Scorpio N style SUV model. The game already uses the Scorpio N file you gave; this card is only for a better one later.",
+      "prompt": "Only if you find a better model than the Scorpio N file already given. 1. Find a 2022 or newer Scorpio N model (.glb or .fbx). 2. It should have the doors, bonnet, tailgate, bumpers, glass and lamps as separate objects, or at least separate materials. 3. Between 30,000 and 300,000 triangles. 4. A licence that allows a free public game: CC0, CC-BY (we credit the author) or a bought licence that covers games. Real badges are fine, the game strips them. 5. Upload it on this card.",
+      "generate": "rigged .glb, humanoid skeleton, up to 25000 triangles and 3 materials",
+      "target": {
+        "out": "models/model_car_suv_bichhoo.glb",
+        "maxTriangles": 25000,
+        "maxMaterials": 3
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "flat",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B cars",
+      "created": "2026-11-25T17:31:58.384Z"
     }
   ]
 }

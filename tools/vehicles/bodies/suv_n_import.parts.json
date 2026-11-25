@@ -77,12 +77,12 @@
     },
     {
       "at": [
-        -0.51,
+        -0.5,
         0.745,
         2.2
       ],
       "size": [
-        0.2,
+        0.26,
         0.05,
         0.06
       ],
@@ -119,58 +119,58 @@
     },
     {
       "at": [
-        0.868,
+        0.872,
         0.375,
         -1.475
       ],
       "size": [
-        0.018,
+        0.03,
         0.07,
         0.075
       ],
-      "parts": "^wheel_rf",
+      "parts": "^wheel_rf[^|]*_wheel_rf\\.1_",
       "_why": "the maker's mark on a centre cap"
     },
     {
       "at": [
-        0.868,
+        0.872,
         0.375,
         1.275
       ],
       "size": [
-        0.018,
+        0.03,
         0.07,
         0.075
       ],
-      "parts": "^wheel_rf",
+      "parts": "^wheel_rf[^|]*_wheel_rf\\.1_",
       "_why": "the maker's mark on a centre cap"
     },
     {
       "at": [
-        -0.868,
+        -0.872,
         0.375,
         -1.475
       ],
       "size": [
-        0.018,
+        0.03,
         0.07,
         0.075
       ],
-      "parts": "^wheel_rf",
+      "parts": "^wheel_rf[^|]*_wheel_rf\\.1_",
       "_why": "the maker's mark on a centre cap"
     },
     {
       "at": [
-        -0.868,
+        -0.872,
         0.375,
         1.275
       ],
       "size": [
-        0.018,
+        0.03,
         0.07,
         0.075
       ],
-      "parts": "^wheel_rf",
+      "parts": "^wheel_rf[^|]*_wheel_rf\\.1_",
       "_why": "the maker's mark on a centre cap"
     }
   ],
@@ -620,7 +620,7 @@
       }
     },
     "interior": {
-      "budget": 1600
+      "budget": 2500
     }
   },
   "mounts": {
@@ -672,10 +672,10 @@
   },
   "budget": {
     "_doc": "Body triangles a level (the pack's levels 0 to 3 and the far proxy), the flanges in. Level 0 is the player's body: car is its cap (80,000 for the whole player car with its wheels and running gear since 2026-11-26, body_pack.gd CAR_TRIS_MAX), scale multiplies each part kind's budget (body_pack.gd BUDGETS) as its cap; the interior is held to 1,600. Levels 1 to 3 and far plus the four wheels of `wheel` stay within the traffic budgets 15,000 (since 2026-11-26), 3,000, 900 and 250. wheel: one drawn wheel at each level; caliper: its caliper at the player level (wheel and caliper 3,300 or less).",
-    "l0": 54000,
+    "l0": 59000,
     "car": 61000,
     "scale": 2.3,
-    "l1": 12800,
+    "l1": 11000,
     "l2": 2600,
     "l3": 720,
     "far": 120,
@@ -687,5 +687,30 @@
     ],
     "caliper": 280
   },
-  "steering": "^movsteer"
+  "steering": "^movsteer",
+  "flange": "cut",
+  "_flange": "Flanges only on the edges this map cuts (the wings from the front bumper): the file's doors, bonnet, tailgate and panels are its own finished objects (2026-11-26). A fused file (an AI model) leaves `flange` out: every open edge is flanged.",
+  "fill": [
+    {
+      "at": [
+        -0.01,
+        1.07,
+        2.26
+      ],
+      "size": [
+        0.15,
+        0.12,
+        0.12
+      ],
+      "parts": "^boot_primary",
+      "ring_m": 0.04,
+      "_why": "the maker's mark pressed into the tailgate panel, smoothed into the panel"
+    }
+  ],
+  "glass_tint": [
+    0.03,
+    0.04,
+    0.05,
+    0.82
+  ]
 }

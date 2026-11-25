@@ -1,0 +1,11 @@
+{
+  "_doc": "A measurement fixture (2026-11-26): the Bichhoo body at the old 40,000 triangle player budget (pack suv_bichhoo_40k), for the frame cost A/B of scenario platform_car_cost only.",
+  "id": "suv_bichhoo_40k",
+  "name": "Bichhoo at 40k (cost fixture)",
+  "chassis": "ladder_suv",
+  "body": "suv_bichhoo_40k",
+  "extra_mass_kg": 0,
+  "paint": "#c9ccce",
+  "camera_view": "wide",
+  "rim": "alloy_6"
+}

@@ -28,6 +28,20 @@ The owner often rejects a frame for one small thing, not its biggest fault. Each
 4. Name the thing and the defect in plain words (what, what is wrong, where) with its ledger class; one that fits two classes goes under each.
 5. Each answer cites what you saw in that frame (a note per frame, passes too). Never fill answers by script or template.
 
+## Checks you missed in the exam of 2026-11-26 (caught 49 of 60)
+
+The cap is 8 findings a frame. Spend it on the specific faults below before the general ones: an "empty street", "too clean" or "flat surface" note never takes the place of one of these. Name each in the owner's plain words.
+
+- Shop interiors at night: do the goods fit the board's trade (a medical store shows medicines), and is the same shelf unit repeated across shops? Bright flat boxes that show the whole inside, evenly lit, are half_done.
+- Stairs: trace the climb from foot to top. An awning, board, balcony or wall over the climb is urban_logic.
+- Shadow edges on paving and road, at full size: a regular dotted, halftone or dithered edge is look_style.
+- Tree crowns on their own: top silhouette, leaf cluster shape and colour against neem or jamun photos, not only repeats. Cards, blobs, sparse crowns or a tree that looks half made are half_done.
+- People in frame: shoulders, arms and torso against a normal pose. Bulged shoulders or pinned arms are people.
+- Boards: a plain text-only board with no logo, mark or local script, or a hotel board that should be a vertical neon, is not_from_photos ("basic board").
+- Colonnades: pillar spacing and walkway depth against the study (4 to 5 m deep). A narrow or abrupt corridor is wrong_scale.
+- The far landmark: does its base sit on the ground? Sky under it or a gap at its base is floating ("floats above the horizon").
+- Paving: which way its bands and joint lines run. Lines that cross the walking direction or go against the road are urban_logic ("paving lines run the wrong direction").
+
 ## Scope: what is being built now
 
 BRIEF.md "Scope" names the stage, the task under review and the later tasks. Fail a view only for what is in scope or built. A thing a later task brings is severity `later` with that task id: never a blocker, the bar holds. In scope and missing or wrong still fails. Never final while a later finding stands. The exam is full scope.
