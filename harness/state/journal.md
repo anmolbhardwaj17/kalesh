@@ -353,3 +353,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 20:58 replan RP-78 from note mmwwa2lo4: applied: Car lane order: P2-339, 340, 341 (Bichhoo) before P2-335 to 338 (damage)
 - 2026-11-25 20:58 mentor message mmwwa2lo4 handled (triage direction): Bichhoo moved ahead of the damage work. Shell about tomorrow morning, full detailed body about tomorrow afternoon or evening, drive feel after damage, about 27 Nov.
 - 2026-11-25 20:58 mentor message mmwwa2vbr handled (triage answer): Only two builders run: Red Fort (street) and car lamps (cars). P2-363 had been left marked as running after its merge; fixed.
+- 2026-11-25 21:01 [P2-339] start (attempt 1): Bichhoo SUV references: the photo board, the dimension sheet, the traced profiles
