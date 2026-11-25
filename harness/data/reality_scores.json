@@ -5960,17 +5960,17 @@
     },
     {
       "id": "lm_fort_naubat_khana",
-      "task": "P2-364",
-      "date": "2026-11-25",
+      "task": "P2-422",
+      "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 387b5e2",
-      "commit": "387b5e2",
+      "by": "verifier P2-422 d9c8017",
+      "commit": "d9c8017",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "report": "harness/data/critic/P2-422/2026-11-26.json",
         "role": "verifier",
-        "task": "P2-364",
-        "commit": "387b5e2"
+        "task": "P2-422",
+        "commit": "d9c8017"
       },
       "sheet": "harness/reports/reality/lm_fort_naubat_khana.jpg",
       "refs": [
@@ -5990,21 +5990,21 @@
         "game": 7
       },
       "why": {
-        "shape": "arch, niches, arcade and chhatris match the 2019-12-03 photo in plan (fi_naubat_35m_day",
-        "size": "three storeys, arch 5 m (fi_naubat_35m_day",
-        "material": "red sandstone courses with a white band, flat colour (fi_naubat_3m_day",
-        "wear": "clean block variation (fi_naubat_3m_day",
-        "detail": "jali now in the upper arches at 3 m, but at 35 m the arches are flat dark voids and no railing (fi_naubat_35m_day",
-        "mounting": "plinth on the lawn (fi_naubat_35m_day",
-        "light": "at night the whole face is saturated orange with a grey parapet, only two floods at the foot (fi_naubat_35m_night",
+        "shape": "block, arch, chhatris read in plan (pc_own29_t11_v",
+        "size": "three storeys beside the barrack (pc_own29_t11_v",
+        "material": "one shared red, now brick red not orange; saturation 0.42 to 0.70 against the photo's 0.30 (ov sheet row 2",
+        "wear": "clean block variation, no stains (ov sheet row 4",
+        "detail": "flat face at 10 m, no jali read (pc_own29_t11_v",
+        "mounting": "plinth on the lawn (pc_own29_t11_v",
+        "light": "night face and floods not re-read this round, still the P2-364 line",
         "game": "recognisable landmark"
       },
       "average": 6.5,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.5. Next: tone the night flood, jali that reads at 35 m",
+      "notes": "Average 6.4. Colour fixed; Naubat items of criterion 3 not attempted",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-25",
@@ -6022,22 +6022,56 @@
             "light": 6.5,
             "game": 7
           }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 387b5e2",
+          "average": 6.5,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 5.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.5,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 6.5
+          }
         }
       ]
     },
     {
       "id": "lm_fort_diwan_i_aam",
-      "task": "P2-364",
-      "date": "2026-11-25",
+      "task": "P2-422",
+      "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 387b5e2",
-      "commit": "387b5e2",
+      "by": "verifier P2-422 d9c8017",
+      "commit": "d9c8017",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "report": "harness/data/critic/P2-422/2026-11-26.json",
         "role": "verifier",
-        "task": "P2-364",
-        "commit": "387b5e2"
+        "task": "P2-422",
+        "commit": "d9c8017"
       },
       "sheet": "harness/reports/reality/lm_fort_diwan_i_aam.jpg",
       "refs": [
@@ -6049,7 +6083,7 @@
       "scores": {
         "shape": 7.5,
         "size": 7.5,
-        "material": 7,
+        "material": 6.5,
         "wear": 6.5,
         "detail": 6.5,
         "mounting": 7,
@@ -6057,21 +6091,21 @@
         "game": 7.5
       },
       "why": {
-        "shape": "open multifoil arcade, merlons, chhatris, plinth (fi_diwan_45m_day",
-        "size": "columns 3.5 m, steps (fi_diwan_3m_day",
-        "material": "red sandstone blocks and two-tone slabs (fi_diwan_3m_day",
-        "wear": "block variation, no dust at column feet (fi_diwan_3m_day",
-        "detail": "arch steps are blocky wedges, no white plaster band or throne alcove (fi_diwan_3m_day",
-        "mounting": "columns on the plinth, rope path (fi_diwan_45m_day",
-        "light": "soft shade by day, night not re-read (fi_diwan_45m_night",
+        "shape": "open multifoil arcade (ov sheet row 4",
+        "size": "columns 3.5 m (ov sheet row 4",
+        "material": "same red as the wall, but 3 m saturation 0.64 against the photo's 0.37 (ov sheet row 4",
+        "wear": "block variation, no dust at column feet (ov sheet row 4",
+        "detail": "wedge steps, no plaster band (ov sheet row 4",
+        "mounting": "columns on the plinth (ov sheet row 4",
+        "light": "soft shade by day, night not re-read",
         "game": "a place to walk into"
       },
-      "average": 7,
+      "average": 6.94,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.0. Not changed this round",
+      "notes": "Average 7.0",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-25",
@@ -6088,6 +6122,40 @@
             "mounting": 7,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 387b5e2",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.69,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
           }
         }
       ]

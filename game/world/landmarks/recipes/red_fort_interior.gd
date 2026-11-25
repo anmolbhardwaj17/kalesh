@@ -39,10 +39,21 @@ const PART_NEW_M := 70.0
 ## nothing lighting them", "the vault reads sunlit") The wash is the light of the ground floods drawn at the fronts,
 ## kept to what they would throw: white marble and lime take a fraction of the sandstone's strength (their albedo is
 ## three times the sandstone's), and the bazaar's lime inside the vault next to nothing: it is lit by its shops' bulbs.
-const FLOOD := {
-	"palace": {"matte": 1.1, "marble": 0.34, "plaster": 0.08, "far": 0.45},
-	"barrack": {"matte": 0.5, "plaster": 0.22, "far": 0.3},
+## (P2-422) The sandstone's wash was tuned on the inside's own brighter stone (#9a5341, linear luminance 0.134); the
+## inside now takes the fort's one stone (red_fort_gate.gd RED), so its wash is raised by the ratio of the two and the
+## night reads as before.
+const STONE_WAS := 0.134
+static var STONE_UP: float = STONE_WAS / _lum(F.RED)
+static var FLOOD := {
+	"palace": {"matte": 1.1 * STONE_UP, "marble": 0.34, "plaster": 0.08, "far": 0.45},
+	"barrack": {"matte": 0.5 * STONE_UP, "plaster": 0.22, "far": 0.3},
 }
+
+
+## A colour's linear luminance (Rec. 709).
+static func _lum(c: Color) -> float:
+	var l := c.srgb_to_linear()
+	return 0.2126 * l.r + 0.7152 * l.g + 0.0722 * l.b
 static var _data := {}
 
 

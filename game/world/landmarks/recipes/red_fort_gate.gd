@@ -41,11 +41,25 @@ const Fill := preload("res://world/landmarks/parts_fill.gd")
 ## photo's 17 to 19 and 0.36), its luminance 1.45 times: 11:00 and 16:00 against the photo in the task's report.
 ## The night wash and the gate lamps were cut by the same factor so the night reads as before (red_fort.gd FLOOD,
 ## red_fort_ground.gd gate_lamps).
-const RED := Color("#644846")
-const RED_DARK := Color("#4a3534")
-const RED_LIGHT := Color("#70524f")
+## P2-422 (owner 2026-11-26, shots 28 to 30: one stone for the whole fort, the wall "a little dull" beside the inside's
+## orange): this is now the one sandstone of every part (wall, gates, barbicans, and the buildings inside through
+## red_fort_facade.gd). The red-brown read dull at 11:00 (plaza face hue 20, value 0.40) against the dated photos
+## (2025-02-15 09:37 forecourt, the same faces in morning shade: hue 11.5, value 0.52; 2022-12-25 14:48: hue 16.5, value
+## 0.60): its red raised and its green and blue lowered (sat 0.30 to 0.42, luminance about the same), so the sun's and
+## the haze's warmth land on a redder stone and it reads red, never purple (still no blue over green). At walking range
+## the stone reads more saturated than the photos (sat 0.58 to 0.66 at 3 to 11 m against 0.30 to 0.49), but a greyer try
+## (#6a4744, sat 0.36) took that down only 0.04 and put the far faces back over 5 degrees of the photo's hue: the near
+## saturation is the light's and the grade's, not the stone's. The shade's lift is the sunlit ground's bounce
+## (material_library.gd LANDMARK_STONE_OPTS red_fort `bounce`).
+const RED := Color("#6f4440")
+const RED_DARK := Color("#52322f")
+const RED_LIGHT := Color("#7c4c48")
 ## How much brighter the stone was made in P2-364 (its luminance, linear): the night's lights are divided by it.
 const LIFT := 1.45
+## How much redder the stone was made in P2-422 (its red channel, linear: 0.159 against 0.127): the wall's amber night
+## wash (red_fort.gd FLOOD) and the gate lamps (red_fort_ground.gd gate_lamps) are divided by it too, so the wall's night
+## value holds.
+const RED_UP := 1.25
 ## The colour of a face's foot (its first 3 to 4 m): on level 0 the stone itself, whose weathering draws the rising
 ## damp; on the far levels (no weathering there) a shade toward RED_DARK, so the foot still reads darker from afar.
 static func foot_col(lod: int) -> Color:
