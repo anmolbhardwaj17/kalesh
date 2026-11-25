@@ -6180,32 +6180,628 @@
       "created": "2026-11-20T02:32:04.162Z"
     },
     {
-      "id": "portrait_car_suv_bichhoo_ref",
-      "kind": "portrait",
-      "intent": "Reference photos of the Scorpio-style SUV for the first car we build ourselves (parody name Mahabali Bichhoo). Real photos, not AI pictures. The body is traced from them and judged against them.",
-      "prompt": "Eight photos of one car, in daylight, the whole car in frame: 1 straight front, 2 straight rear, 3 left side, 4 right side (side shots square on, from about 8 m, camera at door handle height), 5 front three quarter, 6 rear three quarter, 7 one wheel and its arch close up, 8 the dashboard through the open driver's door. Any model year is fine: we build the one your photos show. Easiest way to give them: paste them in the terminal, or drop them in harness/design/reference/owner/cars/suv_bichhoo/ (that folder is not published). A file uploaded on this card is published with the game repo, so use the card only for a photo with no readable number plate. Nothing waits for these: until they come we work from dated public photos.",
-      "generate": "portrait 1024x1536",
+      "id": "tex_room_cloth_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole cloth and saree shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk cloth and saree shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: floor to ceiling shelves in white laminate and wood with a grid of pigeonholes, each holding folded sarees and dupattas in a clear colour order, an LED strip light under each shelf row, a steel cash counter with a glass top at the lower centre carrying a card machine and a printed UPI QR standee with no real brand, a framed lakshmi picture high in the centre, a CCTV dome at the upper corner, printed shelf tags \"Banarasi / बनारसी\" and \"Cotton / सूती\". LEFT wall: full-height shelving with stacked fabric bolts in rolls and neat printed price tags, a printed vinyl panel of a model in a saree with no text, a split air conditioner high on the wall, a flat LED panel light at the top edge. RIGHT wall: shelves of folded sarees and suit pieces in clear plastic sleeves, a row of sample sarees on a chrome bar at head height, a full-length mirror in a slim aluminium frame, an inverter battery on a low shelf, tags \"Suit piece / सूट\". FLOOR: cream vitrified tiles with a white cotton gaddi mattress and bolsters laid over part of it, a low desk edge, a few cloth offcuts. CEILING: white false ceiling with two square LED panel lights, a slim ceiling fan, the air conditioner duct line. Palette: cream cotton, deep maroon, bottle green, mustard, magenta, cool white laminate. Wear with its cause: shelf edges rubbed slightly pale at hand height from pulling cloth, a scuff at the door line of the floor. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
       "target": {
-        "w": 512,
-        "h": 768,
-        "tileable": false,
-        "normalMap": false,
-        "alpha": true,
-        "out": "portraits/portrait_car_suv_bichhoo_ref.webp"
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_cloth_net.webp"
       },
       "placeholder": {
         "color": "#1f2533",
-        "pattern": "flat",
+        "pattern": "noise",
         "scale": 1
       },
       "used_by": [
-        "P2-339",
-        "P2-340",
-        "P2-341"
+        "P2-350"
       ],
-      "priority": 2,
-      "batch": "Cars: Bichhoo SUV reference photos",
-      "created": "2026-11-24T16:37:53.566Z"
+      "priority": 1,
+      "batch": "A0-rooms-01-cloth",
+      "created": "2026-11-25T00:32:49.115Z"
+    },
+    {
+      "id": "tex_room_cloth_net_night",
+      "kind": "texture",
+      "intent": "Night version of the cloth and saree shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: cool white LED panels on and warm strip lights under the shelves, saree colours rich and deep, the gaddi lit softly. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_cloth_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-01-cloth",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_sweet_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole mithai (sweet) shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk mithai (sweet) shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: clean white and cream tiles to head height above a steel and granite counter, a large black iron kadhai on a stove at the lower left (the old touch), glass and aluminium display cases of jalebi, barfi and laddoo on stepped steel trays at the centre with LED strip lights inside, a digital rate board on a small LED screen above with no readable text, a framed ganesh picture, printed rate tags \"Kaju Barfi / काजू बर्फी\" and \"Jalebi / जलेबी\". LEFT wall: a long glass-fronted refrigerated sweet display counter side-on with steel trays in rows, a printed UPI QR standee and card machine on the counter end, hanging steel ladles on a rail, a split air conditioner high on the wall, a CCTV dome. RIGHT wall: neat stacks of modern printed gift boxes and pouches on open shelves, steel milk cans on the floor line, a white tiled wall, a wall mounted steam exhaust, rate tags \"Samosa / समोसा\". FLOOR: cream and red vitrified tiles, clean, with a little wear near the stove. CEILING: white false ceiling with LED panel lights and a stainless exhaust hood above the stove. Palette: cream, saffron, silver leaf, steel, green and red tray papers, cool white light. Wear with its cause: a few oil splashes on the tiles near the stove, steel slightly dulled by scouring. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_sweet_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-02-sweet",
+      "created": "2026-11-25T00:32:49.162Z"
+    },
+    {
+      "id": "tex_room_sweet_net_night",
+      "kind": "texture",
+      "intent": "Night version of the mithai (sweet) shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: bright cool white LED panels and warm strip lights glowing inside the display cases so the trays shine, the kadhai corner warmer, the digital rate board glowing. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_sweet_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-02-sweet",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_jeweller_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole jeweller shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk jeweller shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: a modern wall safe door in dark green steel at the centre, glass-fronted wall cabinets on both sides with LED spotlights on velvet trays of gold sets and bangles, a framed lakshmi and ganesh picture with a fresh marigold garland above, a small brass clock, a CCTV dome at the upper corner, tags \"Gold / सोना\" and \"22 K\". LEFT wall: a full-length counter front in wood and glass with a glass top case showing rings and chains on maroon velvet, a printed UPI QR standee and a card machine on the counter, behind it glass wall cabinets with necklace busts, a small LED screen showing a digital gold rate board with no readable numbers, a split air conditioner high on the wall. RIGHT wall: wall cabinets with silver anklets, bangles and idols in rows, a small steel almirah, a slim mirror on a ledge, a brass scale in a corner, tags \"Silver / चाँदी\". FLOOR: polished dark vitrified tiles with a plain coir mat at the door. CEILING: cream false ceiling with a recessed LED spotlight row, a cove LED strip, no fan. Palette: warm cream, dark teak, glass-case glints, brass, maroon velvet. Wear with its cause: counter edges dulled slightly by elbows, a soft scuff path to the counter. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_jeweller_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-03-jeweller",
+      "created": "2026-11-25T00:32:49.214Z"
+    },
+    {
+      "id": "tex_room_jeweller_net_night",
+      "kind": "texture",
+      "intent": "Night version of the jeweller shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: recessed LED spotlights on and the glass cases glittering with warm and cool highlights, the cove strip glowing, the wooden room dimmer around them, the gold rate screen glowing. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_jeweller_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-03-jeweller",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_tea_stall_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole chai tea stall room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk chai tea stall, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: a stone and steel counter with a two-ring gas stove at the centre carrying a steel kettle and a tall pot, glass jars of biscuits, rusk and khari on a wooden shelf above, a tray of glass tumblers, a printed menu flex with no readable text, a framed shiva picture with a garland, a printed UPI QR standee on the counter edge, tags \"Chai / चाय\" and \"Bun Maska / बन मस्का\". LEFT wall: a tiled wall with hooks holding a ladle, a strainer and a cloth, a steel water drum on a stool, a shelf of tea and sugar tins, a small LED bulb light, some soot above the stove (the stall keeps this). RIGHT wall: a bench seat with a new cushion cover, an open shelf of steel glasses and plates, a water cooler with a steel tap, a wall fan, a small CCTV dome. FLOOR: grey tiled floor with a few wet tea splashes, a stack of crates and a steel water pot. CEILING: low white ceiling with one LED tube light and one hanging LED bulb, a slightly smoked patch above the stove. Palette: steel, cream tile, kettle silver, glass tumbler amber. Wear with its cause: soot around the stove, tea splashes on the tiles, a bent steel ladle. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_tea_stall_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-04-tea_stall",
+      "created": "2026-11-25T00:32:49.266Z"
+    },
+    {
+      "id": "tex_room_tea_stall_net_night",
+      "kind": "texture",
+      "intent": "Night version of the chai tea stall room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: one white LED tube and a warm hanging bulb on, the blue and orange gas flame at the stove, the rest in warm darkness. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_tea_stall_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-04-tea_stall",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_phones_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole mobile phone and electronics shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk mobile phone and electronics shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: a glass display wall of phones on stepped shelves with LED strips, a lower row of chargers and cables on neat pegs, a small repair bench with a soldering iron and tool tray at the lower right, a printed price board with no real brands, a wall-mounted LED TV playing a plain colour gradient, a card machine and a printed UPI QR standee at the counter, tags \"Mobile / मोबाइल\" and \"Cover / कवर\". LEFT wall: a slatwall of phone covers, earphones and cables in tidy colour blocks, a glass counter with accessories, a socket board with neatly clipped wires, a CCTV dome, a split air conditioner high on the wall. RIGHT wall: shelves of boxed phones and tablets, a steel stool, a stack of charger cartons, a small inverter box, tags \"Charger / चार्जर\" and \"Repair / मरम्मत\". FLOOR: grey vitrified tiles, clean, with scratched edges at the door. CEILING: white false ceiling with square LED panel lights and LED strips. Palette: white laminate, blue glass, teal accents, black wire. Wear with its cause: slightly scratched laminate at hand height, a little dust on the top shelf. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_phones_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-05-phones",
+      "created": "2026-11-25T00:32:49.315Z"
+    },
+    {
+      "id": "tex_room_phones_net_night",
+      "kind": "texture",
+      "intent": "Night version of the mobile phone and electronics shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: cool white LED panels and strips on the shelves, the TV and small phone screens glowing blue, the shutter end darker. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_phones_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-05-phones",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_dryfruit_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole dry fruit and spice shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk dry fruit and spice shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: a wall of glass-fronted bins and steel drums holding almonds, cashews, pistachios, raisins, walnuts and spices, a hanging brass scale as the old touch, a steel cash counter at the lower centre with a card machine and a printed UPI QR standee, neat printed pouches and gift boxes stacked on a shelf, an LED strip under each shelf, tags \"Badam / बादाम\" and \"Kaju / काजू\". LEFT wall: rows of clear jars and steel dabbas of dates, figs, apricots and cloves on shelves with printed price tags, a small LED TV showing a plain colour screen, a CCTV dome. RIGHT wall: open display trays of dry fruit with metal scoops, tall steel drums, a digital weighing scale on a counter, a pile of plain brown paper bags, a split air conditioner high on the wall, tags \"Mewa / मेवा\" and \"Masala / मसाला\". FLOOR: warm beige vitrified tiles, clean. CEILING: white false ceiling with LED panel lights and a slim fan. Palette: almond brown, pistachio green, raisin purple, saffron red, kraft paper. Wear with its cause: light powdery dust on shelf edges, a worn patch on the floor at the counter. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_dryfruit_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-06-dryfruit",
+      "created": "2026-11-25T00:32:49.365Z"
+    },
+    {
+      "id": "tex_room_dryfruit_net_night",
+      "kind": "texture",
+      "intent": "Night version of the dry fruit and spice shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: warm white LED strips and panels on, the jars and nuts glowing amber, the TV faintly glowing. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_dryfruit_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-06-dryfruit",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_tailor_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole tailor shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk tailor shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: wooden and laminate pigeonhole shelves holding folded cloth and finished garments in printed paper bags, a tall mirror in a slim frame, a long cutting table at the lower centre with a measuring tape and large shears, a paper pattern chart on a pinboard, a printed UPI QR standee on a small desk, tags \"Silai / सिलाई\" and \"Alteration / बदलाव\". LEFT wall: shelves of cloth rolls and spools of thread in rows, an electric sewing machine on a steel table at the lower part, an old treadle machine kept as a keepsake in the corner, an LED tube light, a clothes rail of stitched kurtas. RIGHT wall: a rail of finished suits and shirts in clear plastic covers, a dressing-room curtain in plain cotton at one side, a stool, a steel almirah, a mannequin torso with a half-pinned kurta, a CCTV dome, a split air conditioner high on the wall, tags \"Kurta / कुर्ता\". FLOOR: wooden-look vitrified tiles with a few thread scraps. CEILING: white false ceiling with LED panel lights and a slim fan. Palette: cream, indigo, rust, thread red, wood brown. Wear with its cause: thread fluff on ledges, chalk marks on the table. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_tailor_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-07-tailor",
+      "created": "2026-11-25T00:32:49.414Z"
+    },
+    {
+      "id": "tex_room_tailor_net_night",
+      "kind": "texture",
+      "intent": "Night version of the tailor shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: bright white LED panels over the cutting table, warm light on the cloth rolls, the dressing curtain corner dimmer. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_tailor_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-07-tailor",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_shoes_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole shoe and chappal shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk shoe shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: floor to ceiling open shelves of boxed shoes with one pair on display per shelf lit by an LED strip, a low bench with a shoe horn and a mirror at the lower centre, a wall rack of leather chappals and jutti by pair, printed price tags, a steel counter with a card machine and a printed UPI QR standee, tags \"Jutti / जूती\" and \"Chappal / चप्पल\". LEFT wall: shelves of men's leather shoes in rows on a slanted display, printed cardboard boxes stacked at the bottom, a flat LED panel light, a framed ganesh picture, a CCTV dome. RIGHT wall: a wall of sandals and slippers hung on pegs by colour, a cushioned bench along the wall, a small mirror at the floor line, a split air conditioner high on the wall, tags \"Sandal / सैंडल\". FLOOR: cream vitrified tiles with scuffs from shoe tips, a plain runner mat. CEILING: white false ceiling with LED panel lights. Palette: leather brown, black, cream box card, rubber tan. Wear with its cause: light scuffs on the floor line from shoe tips, a few crushed box corners. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_shoes_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-08-shoes",
+      "created": "2026-11-25T00:32:49.461Z"
+    },
+    {
+      "id": "tex_room_shoes_net_night",
+      "kind": "texture",
+      "intent": "Night version of the shoe shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: warm white LED strips lighting each shoe pair, bright panels overhead, the floor reflecting a little. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_shoes_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-08-shoes",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_utensils_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole steel and brass utensil shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk steel and brass utensils shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: shelves of steel thalis, katoris, tiffins and pressure cookers, brass pots (lota and handi) in a row on the top shelf, a steel cash counter at the lower centre with a brass bell, a card machine and a printed UPI QR standee, a hanging rail of ladles, LED strips under the shelves, tags \"Steel / स्टील\" and \"Pital / पीतल\". LEFT wall: floor to ceiling shelves of steel containers nested by size, copper bottles and brass lamps on the upper rows, large cooking pots at the floor line, printed price tags, a CCTV dome. RIGHT wall: hanging rows of ladles and tongs on rails, shelves of kettles and tiffin boxes, a wall of shrink-wrapped dinner sets in printed boxes, a small LED TV, a wall fan, tags \"Cooker / कुकर\" and \"Thali / थाली\". FLOOR: grey vitrified tiles, clean, with pot scratch marks near the door. CEILING: white false ceiling with LED panel lights and a few hooks for hanging pots. Palette: steel grey, brass yellow, copper, dark wood. Wear with its cause: faint rings on steel from stacking, a little brass tarnish. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_utensils_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-09-utensils",
+      "created": "2026-11-25T00:32:49.508Z"
+    },
+    {
+      "id": "tex_room_utensils_net_night",
+      "kind": "texture",
+      "intent": "Night version of the steel and brass utensils shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: cool white LED panels making the steel shine hard, warm strip lights on the brass and copper, deep shadows between the stacks. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_utensils_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-09-utensils",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_hardware_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole hardware and electrical shop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk hardware shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: floor to ceiling shelves of labelled cartons of nuts, bolts, hinges and locks, a pegboard of hand tools in outlines, coils of electrical wire on a rail, PVC pipe lengths leaning at the right, a steel counter with a digital scale and a card machine at the lower centre, a printed UPI QR standee, tags \"Taala / ताला\" and \"Pipe / पाइप\". LEFT wall: a wall of paint tins stacked in tidy rows to the ceiling, brushes in a bucket, rolls of rope and chain on hooks, an LED batten light. RIGHT wall: racks of pipe fittings in cartons, drill bits in labelled drawers, a sack of cement at the floor line, a wall fan, a CCTV dome, a printed flex poster with no readable text, tags \"Tool / औज़ार\". FLOOR: grey cement floor with a few oil marks and rust stains (the trade keeps these), pipe lengths at the edges. CEILING: white painted concrete ceiling with LED battens and a hook rail. Palette: iron grey, rust orange, galvanised silver, yellow tape. Wear with its cause: a few rust streaks and oil stains at the floor line, torn carton corners. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_hardware_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-10-hardware",
+      "created": "2026-11-25T00:32:49.554Z"
+    },
+    {
+      "id": "tex_room_hardware_net_night",
+      "kind": "texture",
+      "intent": "Night version of the hardware shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: white LED battens on, the metal glinting, the floor-line dark and oily. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_hardware_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-10-hardware",
+      "created": "2026-11-25T00:50:03.613Z"
+    },
+    {
+      "id": "tex_room_chemist_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole chemist (medical store) room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk chemist (medicine) shop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: floor to ceiling glass-fronted shelves of medicine boxes in rows by colour with no real brand names, a steel and laminate counter with a card machine and a printed UPI QR standee at the lower centre, a glass-door refrigerator on the right, a digital wall clock, a CCTV dome, tags \"Dawai / दवाई\" and \"Syrup / सिरप\". LEFT wall: shelves of syrup bottles and ointment tubes, cartons at the bottom, a steel almirah with a lock, a flat LED panel light, a small notice board with no readable text. RIGHT wall: shelves of baby products, bandages and glucose tins, a digital weighing scale on the floor line, a plain counter end with a rubber mat, a split air conditioner high on the wall, tags \"Patti / पट्टी\" and \"Tablet / गोली\". FLOOR: clean cream vitrified tiles. CEILING: white false ceiling with square LED panel lights. Palette: white shelf, green accent signage colour (no cross), blue and orange medicine boxes. Wear with its cause: very light scuffs at the counter, tape marks on one glass door. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_chemist_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-11-chemist",
+      "created": "2026-11-25T00:32:49.601Z"
+    },
+    {
+      "id": "tex_room_chemist_net_night",
+      "kind": "texture",
+      "intent": "Night version of the chemist (medicine) shop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: cool white LED panels on and the green accent strip glowing, the fridge light on, very bright and clean. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_chemist_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-11-chemist",
+      "created": "2026-11-25T00:50:03.614Z"
+    },
+    {
+      "id": "tex_room_bookshop_net",
+      "kind": "texture",
+      "intent": "Unfolded box-net image of the whole bookshop room (back, left, right, ceiling, floor) for P2-350 real box shop interiors",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines. A busy but clean, well kept 2026 Delhi shop: light honest wear only (a scuffed floor at the door, a worn counter edge), no heavy soot, no crumbling plaster, no peeling paint. One single image of the whole room of a Chandni Chowk bookshop, today in 2026, drawn as an unfolded box net in a plus-shaped cross layout, like a papercraft template, so a game can fold it into an open-front box. Image 3072 x 3072 px on a 3 x 3 grid of 1024 x 1024 px cells. Cross cells: CENTRE cell (column 2, row 2) = BACK wall (real 3.0 m wide by 2.8 m tall). LEFT cell (column 1, row 2) = LEFT wall, touching the back wall along its right edge (real 2.5 m deep by 2.8 m tall). RIGHT cell (column 3, row 2) = RIGHT wall, touching the back wall along its left edge (2.5 m by 2.8 m). TOP cell (column 2, row 1) = CEILING, its bottom edge touching the top edge of the back wall, the shutter end at the top of the cell (3.0 m wide by 2.5 m deep). BOTTOM cell (column 2, row 3) = FLOOR, its top edge touching the bottom edge of the back wall, the shutter end at the bottom of the cell (3.0 m by 2.5 m). The four corner cells (columns 1 and 3, rows 1 and 3) are plain flat grey #808080 with nothing in them. Every panel is stretched to fill its square cell (the game rescales to the real size), so do not keep real aspect ratios. All walls are upright: the floor line along the bottom edge and the ceiling line along the top edge of each wall panel. Panels are FLAT, straight-on and ORTHOGRAPHIC, as architectural elevations: no perspective, no vanishing point, no converging lines, every panel square to the camera, each panel filling its whole cell edge to edge with no gaps or borders between panels. Even soft light, no hard shadows, no depth of field, no lens distortion. No people, no real brand names or logos, no readable text except the small Hindi and English tags given. BACK wall: floor to ceiling wooden and laminate shelves packed with books spine out with an LED strip along each shelf, a small ladder, a steel counter with a stack of exercise books, a card machine and a printed UPI QR standee at the lower centre, a framed saraswati picture, a CCTV dome, tags \"Kitab / किताब\" and \"Guide / गाइड\". LEFT wall: shelves of school textbooks, a stack of newspapers at the floor line, a flat LED panel light, a split air conditioner high on the wall. RIGHT wall: shelves of novels and religious books with dust covers, a rack of notebooks and a revolving stationery stand, a stool, a small LED TV, tags \"Upanyas / उपन्यास\" and \"Copy / कॉपी\". FLOOR: grey vitrified tiles with paper scraps at the edges. CEILING: white false ceiling with LED panel lights and a slim fan. Palette: paper cream, cloth cover red, green and navy, wood brown. Wear with its cause: slightly curled paper edges, a little dust on top of the books. The seams must match like a real room: shelf rows, shelf timber, wall paint, skirting height and stock continue unbroken round the corners from the back wall into both side walls, and the floor and ceiling materials run straight into the bottom and top of the back wall with the same edge lines. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_bookshop_net.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-12-bookshop",
+      "created": "2026-11-25T00:32:49.654Z"
+    },
+    {
+      "id": "tex_room_bookshop_net_night",
+      "kind": "texture",
+      "intent": "Night version of the bookshop room net (paste in the same chat right after the day image) for P2-350",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: warm white LED strips lighting the spines, cool panels overhead, the stationery stand glinting, the shutter end darker. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 3072,
+        "h": 3072,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_room_bookshop_net_night.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "P2-350"
+      ],
+      "priority": 1,
+      "batch": "A0-rooms-12-bookshop",
+      "created": "2026-11-25T00:50:03.614Z"
     }
   ]
 }

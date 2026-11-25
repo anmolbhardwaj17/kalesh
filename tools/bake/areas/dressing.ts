@@ -33,6 +33,9 @@ export interface DressKind {
   /** A tall solid kind (a kiosk) keeps this many metres from every fixed view's camera spot: it would fill the view and
    * hide the street behind it (P2-160, the Chowk mouth view). */
   view_m?: number;
+  /** Metres its footprint keeps off every kerb stone and the carriageway (P2-321, owner 2026-11-24: a bus shelter's
+   * plinth stands fully on its footpath, set back from the kerb face); the placement audit counts any that does not. */
+  kerb_m?: number;
 }
 
 /** One way a class is laid: a kind, its share of the class, the edges it stands on and how. */

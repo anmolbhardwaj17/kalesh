@@ -17,6 +17,9 @@ describe('golden placement report', () => {
     expect(placementState(lib('x', 'placeholder', { scorer: 'critic', average: 7.38, date: '2026-11-20' }), true)).toMatchObject({ state: 'approved', owner: true });
     // a model the intake took after the critic scored it is due a rescore
     expect(placementState(lib('x', 'approved', { scorer: 'critic', average: 7.6, date: '2026-11-19' }, '2026-11-21T01:00:00Z'), false).rescore).toBe(true);
+    // a kind the one round rule keeps on the street (P2-351) is approved for the street though the library keeps the prop bar
+    expect(placementState(lib('x', 'placeholder', { scorer: 'critic', average: 7.25, date: '2026-11-25' }), false, 'one round rule')).toMatchObject({ state: 'approved', oneRound: true });
+    expect(placementState({ id: 'x', state: 'placeholder', score: { scorer: 'critic', average: 7.25, date: '2026-11-25' } }, false, 'one round rule').state).toBe('placeholder');
   });
 
   it('judges a blueprint row per 100 m with 15 percent slack at either end', () => {
@@ -49,5 +52,20 @@ describe('golden placement report', () => {
     expect(bad.checks.placeholders.n).toBe(1);
     expect(bad.checks.audit.ok).toBe(false);
     expect(bad.ok).toBe(false);
+  });
+
+  it('lists the bus shelters too near a kerb and the jaali beds not closed all round on the golden street (P2-321)', () => {
+    const library = { kinds: [lib('bus_stop', 'approved', { scorer: 'critic', average: 7.6, date: '2026-11-19' })] };
+    const dressing = { accepted_by_owner: [], kinds: { bus_stop: { half: [1.18, 3.22], kerb_m: 0.3 } } };
+    const base = { bakeHash: 'x', byArea: { pd01_crossing: { bus_stop: 1 } }, beds: [], audit: {}, overhangs: [], screenRings: [{ x: 1, z: 2, area: 'pd01_chowk', want: 14, laid: 14 }, { x: 5, z: 2, area: 'cc_main', want: 8, laid: 8 }] };
+    const ok = report({ metric: base, library, dressing, blueprint });
+    expect(ok.checks.kerb).toMatchObject({ checked: 1, overhangs: 0, ok: true });
+    expect(ok.checks.jaali).toMatchObject({ beds: 2, open: 0, ok: true });
+    const bad = report({ metric: { ...base, overhangs: [{ k: 'bus_stop', area: 'pd01_crossing', x: 1350.3, z: -4313.3, clear: 0, want: 0.3 }, { k: 'bus_stop', area: 'elsewhere', x: 0, z: 0, clear: 0, want: 0.3 }], screenRings: [{ x: 5, z: 2, area: 'cc_main', want: 8, laid: 6 }] }, library, dressing, blueprint });
+    expect(bad.checks.kerb).toMatchObject({ overhangs: 1, city: 2, ok: false });
+    expect(bad.checks.jaali).toMatchObject({ open: 1, ok: false });
+    expect(bad.ok).toBe(false);
+    // an old metric without the lists is no pass
+    expect(report({ metric: { bakeHash: 'x', byArea: {}, beds: [], audit: {} }, library, dressing, blueprint }).checks.kerb.ok).toBe(false);
   });
 });

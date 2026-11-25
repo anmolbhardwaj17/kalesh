@@ -420,7 +420,7 @@ export async function buildPlots(opts = {}) {
     log(`stats: ${JSON.stringify(plan.stats)}`);
     log(`checks: ${JSON.stringify(plan.checks)}`);
     for (const line of metricLines(plan.dressMetric ?? [])) log(line);
-    return { stats: plan.stats, checks: plan.checks, dress: plan.dress, life: plan.life, metric: plan.dressMetric };
+    return { stats: plan.stats, checks: plan.checks, dress: plan.dress, life: plan.life, metric: plan.dressMetric, overhangs: plan.dressOverhangs ?? [], screenRings: plan.dressScreenRings ?? [], audit: plan.dressAudit ?? {} };
   }
   // ---------------------------------------------------------------- heights and per tile output
   const groundY = (x, z) => {

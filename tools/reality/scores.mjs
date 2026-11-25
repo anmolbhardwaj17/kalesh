@@ -54,6 +54,35 @@ export function meetsBar(rec, view = null) {
 }
 /** A pass that counts: the bar of its view class is met and the scorer is independent. */
 export const countedPass = (rec, view = null) => meetsBar(rec, view) && counts(rec);
+/** The one round rule (owner 2026-11-24, decisions.md "Look tasks merge after one round at critic 7.0"): a look task
+ * whose critic score is 7.0 or more with no line under 6 merges after round 1 as done, the bar for the golden street.
+ * Only a critic score given on or after the rule's day counts: a critic REDO from before it was a redo under the old
+ * rounds. The stored record is never changed: its `pass` stays the prop bar (7.5). */
+export const ONE_ROUND = { average: 7, min: PASS_MIN, from: '2026-11-24' };
+export function oneRoundPass(rec) {
+  if (!rec || scorerOf(rec) !== 'critic' || String(rec.date || '') < ONE_ROUND.from) return false;
+  if (!rec.scores || !LINES.every((l) => typeof rec.scores[l] === 'number')) return false;
+  const j = judge(rec.scores);
+  return j.average >= ONE_ROUND.average && j.min >= ONE_ROUND.min;
+}
+/** The kinds that may stand on the street (P2-160, P2-351): the latest counting score of each object (critic, judge or
+ * owner; its history included; a builder self score never passes a kind nor takes a pass away) is a counted pass of
+ * the prop bar (its stored `pass`) or passes the one round rule (read from its lines). `objects` the reality_scores.json
+ * list. Returns id -> {pass, oneRound, rec, why, oneWhy}. */
+export function streetStanding(objects) {
+  const out = new Map();
+  for (const o of objects || []) {
+    const rows = [...(o.history || []), o].filter((r) => COUNTING.has(r.scorer));
+    const last = rows[rows.length - 1];
+    if (!last) continue;
+    const bar = !!last.pass;
+    const one = oneRoundPass(last);
+    const oneWhy = one ? `one round rule (critic ${judge(last.scores).average} on ${last.date}, no line under ${ONE_ROUND.min})` : null;
+    out.set(o.id, { pass: bar || one, oneRound: one, rec: last, why: bar ? 'prop bar' : oneWhy || 'under the bar', oneWhy });
+  }
+  return out;
+}
+
 /** Writes scorer, verified, view, meets and the counted pass on a record under its view class (old records gain them;
  * idempotent). */
 export function normalizeRecord(rec, view = null) {
