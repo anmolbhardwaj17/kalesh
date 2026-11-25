@@ -377,3 +377,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 22:32 mentor message mmwwdfsnx handled (triage answer): Yes. 1 million plus is fine as a source if the parts are separate objects; the import reduces each part to the game budget. Check the licence allows a free game, and get .glb or .fbx.
 - 2026-11-25 22:38 mentor message mmwwdni8l handled (triage answer): Found them: all 20 original files are untouched in assets_inbox/vehicles_raw (the compressed copies are separate in vehicles_built). The Bichhoo import already uses the raw 2022 Scorpio N (1.35 M triangles, 269 parts). No need to download again.
 - 2026-11-25 22:40 added 1 tasks: P2-424
+- 2026-11-25 22:40 replan RP-81 from note mmwwdpdxc: applied: Task added to remove the three models from vehicle_set.json; auto kept (owner's pick)
+- 2026-11-25 22:40 mentor message mmwwdpdxc handled (triage direction): Ambassador, ambulance and Honda City come out of the traffic and parked sets (task added, after the perf run). The auto stays, as you picked, until a better auto model arrives. Raw files kept.

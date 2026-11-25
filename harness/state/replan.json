@@ -968,6 +968,18 @@
       "text": "Owner chose an imported model for the Bichhoo body (P2-340 skipped): P2-341 details and P2-342 drive feel must hang on P2-344 (import) instead of the code shell; P2-333's lamp follow-up moves to the imported body; the planner rewires deps and acceptance.",
       "at": "2026-11-25T16:59:55.340Z",
       "status": "open"
+    },
+    {
+      "id": "RP-81",
+      "msg": "mmwwdpdxc",
+      "text": "then remove auto, ambassador, ambulance and honda city for now",
+      "at": "2026-11-25T17:10:35.684Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T17:10:35.684Z",
+        "by": "orchestrator",
+        "note": "Task added to remove the three models from vehicle_set.json; auto kept (owner's pick)"
+      }
     }
   ]
 }
