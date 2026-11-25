@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T00:51:04.116Z",
+  "updated": "2026-11-25T00:52:52.131Z",
   "phases": [
     {
       "id": "P0",
@@ -16400,7 +16400,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-25: one image per trade, the whole room as an unfolded box net (plus-shaped cross: back wall centre, left, right, ceiling above, floor below), cards tex_room_<trade>_net; the code cuts the cells and folds them into the recess. Not separate images per wall.",
-        "Room nets now in a 2026 Delhi look (LED panels, glass and aluminium cases, UPI QR, CCTV, AC, vitrified floors), with night cards tex_room_<trade>_net_night made in the same chat. Old tex_interior home and office (upper windows) still look dated: refresh later if the owner wants."
+        "Room nets now in a 2026 Delhi look (LED panels, glass and aluminium cases, UPI QR, CCTV, AC, vitrified floors), with night cards tex_room_<trade>_net_night made in the same chat. Old tex_interior home and office (upper windows) still look dated: refresh later if the owner wants.",
+        "Owner 2026-11-25: shop rooms differ by area. These 12 nets are Chandni Chowk (bazaar kit). Other areas (CP, Paharganj, Karol Bagh, South Delhi markets, Gurgaon) get their own room net sets when built, ids tex_room_<area>_<trade>_net, and the kit picks rooms by area and trade."
       ],
       "created": "2026-11-25T00:29:39.382Z",
       "model": "opus",
