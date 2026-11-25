@@ -332,3 +332,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 17:24 [P2-364] start (attempt 1): Buildings inside the Red Fort are plain dark blocks: build them as the real ones (owner 2026-11-25) [zones red_fort_surroundings: layout study, blueprint and target frames ready]
 - 2026-11-25 17:28 added 1 tasks: P2-420
 - 2026-11-25 17:29 [P2-420] start (attempt 1): Owner can drive the platform car in the play build: --vehicle=suv_mule starts the city with the test SUV (owner 2026-11-25)
+- 2026-11-25 17:29 replan RP-75 from note mmww2kygy: applied: P2-420 added and started
+- 2026-11-25 17:29 mentor message mmww2kygy handled (triage direction): Yes: P2-420 is running now. It lets npm run play -- --vehicle=suv_mule start you in the city in the test SUV (suspension, chassis, engine, exhaust, the boxy stand-in body), plus the test course; I will send the exact commands when it merges.
