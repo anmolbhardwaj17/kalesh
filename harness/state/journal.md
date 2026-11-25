@@ -212,3 +212,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 13:25 added 1 tasks: P2-362
 - 2026-11-25 13:25 [P2-362] start (attempt 1): Shop signs name a different trade than the room behind them (a medical store board over a phone shop, a jeweller board over a cloth room)
 - 2026-11-25 14:04 added 1 tasks: P2-363
+- 2026-11-25 14:04 [P2-357] done: Vehicle step made cheaper with exact rewrites (RayCast3D per wheel, tunes read once, Ackermann once a tick; vehicle_core.gd split out), replay exact for car, auto, scooter, patrol_car and a new suv_mule fixture. A/B in one boot: script 0.0265 to 0.0178 ms a car (-33 percent). platform_susp_cost now judged against the same-run empty frame; 3 of 3 ok at load 6.9 to 7.5 (0.027 to 0.028). Builder: npm test green, godot 386 passed. Orchestrator self-check: platform_susp_cost, car_accel, platform_body ok, replay and module size tests pass. Audio cost check on slow boots: P2-363.
