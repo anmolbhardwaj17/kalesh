@@ -16,6 +16,8 @@ const Library := preload("res://world/kits/module_library.gd")
 const Modules := preload("res://world/kits/kit_modules.gd")
 const Rooms := preload("res://world/kits/interior_rooms.gd")
 const Layers := preload("res://world/kits/placement_layers.gd")
+const Folded := preload("res://world/kits/folded_rooms.gd")
+const ShellCut := preload("res://world/kits/shell_cut.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -50,6 +52,11 @@ var back_faces: Array = []
 ## The placement layers folder of this tile folder (placement_layers.gd source, set by world_stream.gd; "" none): the
 ## steps that keep two placements out of one plane, written by the placement pass.
 var layers_dir := ""
+## (P2-350) the folded kits' shops as real rooms (folded_rooms.gd); `--style-off=folded` keeps them shader rooms (the A/B)
+var folded_on := true
+## the folded rooms of the live tiles: shops, shops whose wall the shell did not reach (left as shader rooms), shops
+## whose opening the shell had only in part, and the opening area asked and cut (m2)
+var fold_stats := {"shops": 0, "unfolded": 0, "partial": 0, "holeM2": 0.0, "cutM2": 0.0}
 
 
 func _init(parent: Node3D, stand_ins: Dictionary) -> void:
@@ -61,6 +68,9 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 		lib.rooms.start()
 	if lib.surfaces != null:
 		lib.surfaces.start()
+	folded_on = not "folded" in _style_off()
+	if folded_on and lib.nets != null:
+		lib.nets.start()
 
 
 ## The main kit of a loaded tile ("" when unknown).
@@ -78,7 +88,7 @@ static func library() -> Library:
 
 
 func prepare(tile: Dictionary) -> Variant:
-	var cells := cells_of(tile, lib, back_faces, Layers.read(layers_dir, str(tile.get("path", "")).get_file().get_basename()))
+	var cells := cells_of(tile, lib, back_faces, Layers.read(layers_dir, str(tile.get("path", "")).get_file().get_basename()), folded_on)
 	# the shells take the same photo wall colours as their modules (a far building keeps its colour as it nears)
 	var tints: Dictionary = cells.tints
 	var kit: String = cells.kit
@@ -90,9 +100,23 @@ func prepare(tile: Dictionary) -> Variant:
 	if lib.shell_materials.has(kit):
 		mats = materials.duplicate()
 		mats["building"] = lib.shell_materials[kit]
-	var shell := TileMesh.build(tile, mats, ONLY, [], func(uv2: PackedVector2Array) -> PackedVector2Array: return shell_tints(uv2, tints, kit, lib))
+	# (P2-350) the folded shops' openings cut out of the shell, so their rooms show through
+	var folds: Array = cells.folds
+	var holes := Folded.holes(folds)
+	var cut := []
+	cut.resize(holes.size())
+	cut.fill(0.0)
+	var cut_fn := Callable()
+	if not holes.is_empty():
+		cut_fn = func(arr: Array) -> Array:
+			var r := ShellCut.cut(arr, holes)
+			for i in holes.size():
+				cut[i] = float(cut[i]) + float(r.areas[i])
+			return r.arrays
+	var shell := TileMesh.build(tile, mats, ONLY, [], func(uv2: PackedVector2Array) -> PackedVector2Array: return shell_tints(uv2, tints, kit, lib), cut_fn)
 	if shell.has("error"):
 		return shell
+	var rooms := fold_rooms(cells, holes, cut)
 	var groups := []
 	for g: Dictionary in cells.groups:
 		var mm := MultiMesh.new()
@@ -102,13 +126,45 @@ func prepare(tile: Dictionary) -> Variant:
 		mm.instance_count = int(g.count)
 		mm.buffer = g.buffer
 		groups.append({"mm": mm, "cell": g.cell, "small": g.small, "count": g.count, "id": g.id})
-	return {"mesh": shell.mesh, "triangles": shell.triangles, "node": null, "groups": groups, "instances": cells.instances, "unknown": cells.unknown, "nodes": [], "at": 0}
+	var rmesh: ArrayMesh = Folded.mesh(rooms.ok, lib.room_material) if not (rooms.ok as Array).is_empty() else null
+	return {"mesh": shell.mesh, "triangles": int(shell.triangles) + (rmesh.surface_get_array_index_len(0) / 3 if rmesh != null else 0),
+		"node": null, "groups": groups, "instances": cells.instances, "unknown": cells.unknown, "nodes": [], "at": 0, "rooms": rmesh,
+		"fold": rooms.stats}
+
+
+## (P2-350) The folds whose opening the shell had (`cut` against each hole's area): those get rooms; a fold whose wall the
+## shell did not reach at all keeps the shader room (its FOLD taken off its custom data again). Answers {ok, stats}.
+static func fold_rooms(cells: Dictionary, holes: Array, cut: Array) -> Dictionary:
+	var ok := []
+	var st := {"shops": 0, "unfolded": 0, "partial": 0, "holeM2": 0.0, "cutM2": 0.0}
+	var folds: Array = cells.get("folds", [])
+	for i in folds.size():
+		var f: Dictionary = folds[i]
+		var area := float(holes[i].area)
+		var got := float(cut[i])
+		st.holeM2 = float(st.holeM2) + area
+		st.cutM2 = float(st.cutM2) + got
+		if got >= 0.05 * area:
+			ok.append(f)
+			st.shops = int(st.shops) + 1
+			if got < 0.9 * area:
+				st.partial = int(st.partial) + 1
+		else:
+			var g: Dictionary = cells.groups[int(f.g)]
+			var buf: PackedFloat32Array = g.buffer
+			buf[int(f.o) + 15] -= 2.0 * Rooms.FOLD
+			g.buffer = buf
+			st.unfolded = int(st.unfolded) + 1
+	return {"ok": ok, "stats": st}
 
 
 ## The module instances of a tile grouped by mesh and 125 m cell: {groups: [{id, mesh, cell, small, count, buffer
 ## (16 floats an instance: 12 of transform, then colour r, g, b and wear)}], instances, unknown}. Pure: reads the
 ## placements and the library only (the tests call it on the test tiles).
-static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [], layers: Dictionary = {}) -> Dictionary:
+## (P2-350) `fold`: a folded kit's shop (interior_rooms.gd FOLDED) whose trade has a room net carries FOLD on its room code
+## and is listed in `folds` ({xf (its 12 floats, as drawn), room, w (the opening's half width), g, o (its group and place
+## in the group's buffer)}) for the shell cut and the room boxes.
+static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [], layers: Dictionary = {}, fold := false) -> Dictionary:
 	var lists := {}
 	var meta := {}
 	var xfs := []
@@ -121,6 +177,10 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	var placements: Array = tile.header.get("placements", [])
 	# the room each shop opening and upper window shows (P2-056), and so the goods its shop puts out
 	var rooms := room_codes(tile, library)
+	var folds := []
+	var net_codes := {}
+	for r: String in Rooms.net_rooms():
+		net_codes[Rooms.index_of(r)] = true
 	for pi in placements.size():
 		var p: Dictionary = placements[pi]
 		var mid := str(p.module)
@@ -225,6 +285,10 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 		var m: Dictionary = meta[k]
 		var moves: Dictionary = moves_all.get(m.id, {})
 		var drops: Dictionary = drops_all.get(m.id, {})
+		var mk: String = library.kit_of.get(m.id, "")
+		var fold_w := -1.0
+		if fold and Rooms.folds(mk, str(m.id).get_slice(".", 1)):
+			fold_w = Folded.half_width(mk, str(m.id).get_slice(".", 1))
 		for cell in 4:
 			var list: Array = lists[k][cell]
 			if not drops.is_empty():
@@ -258,15 +322,19 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 				buf[o + 12] = float((d >> 24) & 255) / 255.0
 				buf[o + 13] = float((d >> 16) & 255) / 255.0
 				buf[o + 14] = float((d >> 8) & 255) / 255.0
-				# the wear, and the room of a shop or window bay with it (interior_rooms.gd encode)
-				buf[o + 15] = Rooms.encode(float(d & 255) / 255.0, int(rooms.get(key, -1)))
+				# the wear, and the room of a shop or window bay with it (interior_rooms.gd encode); a folded shop's with FOLD
+				var code := int(rooms.get(key, -1))
+				if fold_w > 0.0 and net_codes.has(code):
+					folds.append({"xf": buf.slice(o, o + 12), "room": code, "w": fold_w, "g": groups.size(), "o": o})
+					code += Rooms.FOLD
+				buf[o + 15] = Rooms.encode(float(d & 255) / 255.0, code)
 				o += 16
 			groups.append({"id": m.id, "mesh": m.mesh, "cell": cell, "small": m.small, "count": list.size(), "buffer": buf, "keys": keys})
 	var top := ""
 	for k: String in kit_n:
 		if top == "" or int(kit_n[k]) > int(kit_n[top]):
 			top = k
-	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": top if top != "" else Library.SHELL_KIT}
+	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": top if top != "" else Library.SHELL_KIT, "folds": folds}
 
 
 ## The shell UV2 with every wall tint repainted: the colour its modules took (same building, same baked tint), else the
@@ -341,6 +409,8 @@ func tick() -> void:
 	if lib != null and lib.poll_rooms():
 		if "rooms" in _style_off():
 			lib.set_rooms(false)
+	if lib != null:
+		lib.poll_nets()
 	if lib != null and lib.poll_surfaces():
 		if "surfaces" in _style_off():
 			lib.set_surfaces(false)
@@ -354,7 +424,8 @@ static func _style_off() -> PackedStringArray:
 
 ## True while the room images load (the city waits for them before it reports ready, so shots show the rooms).
 func rooms_pending() -> bool:
-	return lib != null and ((lib.rooms != null and lib.rooms.pending()) or (lib.surfaces != null and lib.surfaces.pending()))
+	return lib != null and ((lib.rooms != null and lib.rooms.pending()) or (lib.surfaces != null and lib.surfaces.pending())
+		or (lib.nets != null and lib.nets.pending()))
 
 
 static func bay_hash(x: float, z: float, hy: int, salt: int) -> float:
@@ -367,6 +438,16 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		TileMesh.attach(root, id, tile, part)
 		if part.node != null:
 			part.nodes.append(part.node)
+		if part.get("rooms") != null:
+			# (P2-350) the folded shop rooms behind the shell's cut openings: drawn as far as the shell, no shadow of
+			# their own (the shell round the opening shades them)
+			var ri := MeshInstance3D.new()
+			ri.name = "%s_%s_rooms" % [id, tile.id]
+			ri.mesh = part.rooms
+			ri.position = tile.origin
+			ri.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(ri)
+			part.nodes.append(ri)
 	var groups: Array = part.groups
 	var end := mini(int(part.at) + STEP_NODES, groups.size())
 	for gi in range(int(part.at), end):
@@ -391,6 +472,7 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	if end < groups.size():
 		return false
 	part["on"] = true
+	_fold_add(part.get("fold", {}), 1)
 	live += 1
 	triangles += int(part.triangles)
 	instances += int(part.instances)
@@ -402,6 +484,7 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 func dispose(_tile: Dictionary, part: Variant) -> bool:
 	if part.get("on", false):
 		part["on"] = false
+		_fold_add(part.get("fold", {}), -1)
 		live -= 1
 		triangles -= int(part.triangles)
 		instances -= int(part.instances)
@@ -417,8 +500,15 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 	part.node = null
 	part.mesh = null
 	part.groups = []
+	part.rooms = null
 	return true
 
 
+func _fold_add(st: Dictionary, k: int) -> void:
+	for key: String in st:
+		fold_stats[key] = fold_stats[key] + st[key] * k
+
+
 func info() -> Dictionary:
-	return {"tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info()}
+	return {"tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info(),
+		"folded": fold_stats.merged({"on": folded_on, "nets": lib.nets_info()})}

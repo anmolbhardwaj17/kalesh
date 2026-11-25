@@ -1,0 +1,265 @@
+// Platform car body material (P2-329, harness/design/VEHICLE_PLATFORM.md section 8 "Format"): a copy of
+// vehicle_b.gdshader at 8c0cc623 (that file is not touched while the golden street is judged; one shared include for
+// both comes after the golden gate, P2-347) plus:
+// - CUSTOM0, four bytes per vertex: part id (1..254; 0 is no part, as on the running gear's meshes), dent weight (0 on
+//   glass, lamps and near hinges; dents come in a later task), nearness to a panel edge (paint chips start there) and
+//   the lamp role of a lamp vertex (1 low beam, 2 high beam, 3 tail and brake, 4 reverse, 5 indicator, 6 fog).
+// - The part mask `part_hide`: bit (id % 30) of word (id / 30) set collapses that part's vertices to one point, so a
+//   part drawn as its own node (open, hanging, falling) leaves no second copy in the merged body mesh.
+// - Classes 9 (second paint: cladding and bumpers a mod may recolour, `paint2`) and 11 (rim, `rim_tint`); alpha 0 keeps
+//   the vertex colour. Classes 0 to 8 and 10 keep their meaning.
+// - Lamp states (`lamps_live`, the player's car): low beam from the kit_night global unless `lamp_low` is 0 or more,
+//   high beam, brake, reverse and hazard from the vehicle. Without lamps_live the head and tail lamps light at night
+//   as vehicle_b does. By day no lamp glows unless the car asks for it.
+// - `zebra`: the stripe test of section 8 (paint reflects horizontal stripes of the sky; the bay_zebra_* views).
+// The vehicle_b notes follow.
+// Vehicle body material (P2-054), stylised B: one material per vehicle body. The build (tools/vehicles/build.mjs) bakes
+// each part's colour into COLOR (sRGB encoded: Godot keeps vertex colour in 8 bits) or an atlas cell (UV), its class into UV2.x and ambient occlusion into UV2.y.
+// UV2.x adds 32 when the part is cut out by the atlas alpha (a lattice, a mesh panel; near only, where the atlas draws)
+// and 16 when the part is textured: near the camera it draws the atlas (the colour factor is baked into the
+// cell), past about 16 m and on LOD1 and beyond only COLOR, which holds the texture's colour around each vertex.
+// Classes: 0 paint, 1 trim, 2 dark, 3 metal, 4 interior, 5 head lamp, 6 tail lamp, 7 amber lamp, 8 plate, 10 tyre.
+// Paint is repainted to `paint` (alpha 0 keeps the model's own) relative to `paint_ref`, the model's mean paint
+// luminance. Detail: a fine grain on every surface. Wear (P2-096, 0..1 per vehicle; every street vehicle has some):
+// dust settled on the bonnet, roof and boot, a dust band on the lower body and sills, grime in the creases (low
+// occlusion), rain streaks down the sides, duller paint, and near the camera small dents (a bump from screen
+// derivatives on the paint). All from object space noise, no textures.
+// Back faces: the build adds a flipped copy of a double-sided part where its back is seen from outside. Any other back
+// face seen near (through a shut line or a gap into a stripped engine bay) draws near black, like a shadowed cavity;
+// past about 13 m (LOD1 and beyond, where simplification opens small gaps) it draws lit like the front, so a gap
+// closes over in the body colour instead of a black hole (P2-096). An interior part's back face is not drawn (a roof
+// liner must not show through the roof).
+// Parked MultiMesh (P2-096, `per_instance`): paint and wear come per instance from INSTANCE_CUSTOM (rgb paint, a < 0
+// keeps the model's own colours; |a| - 1 is the wear), so one MultiMesh draws many paints.
+// Lamps light at night from the kit_night global. Works on MeshInstance3D and MultiMesh alike (no instance uniforms).
+shader_type spatial;
+render_mode cull_disabled;
+
+uniform sampler2D atlas : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform bool use_atlas = false;
+uniform vec4 paint : source_color = vec4(0.0);
+uniform float paint_ref = 0.4;
+uniform float wear : hint_range(0.0, 1.0) = 0.0;
+uniform bool per_instance = false;
+global uniform float kit_night;
+uniform ivec4 part_hide = ivec4(0);
+uniform vec4 paint2 : source_color = vec4(0.0);
+uniform vec4 rim_tint : source_color = vec4(0.0);
+uniform bool lamps_live = false;
+uniform float lamp_low = -1.0;
+uniform float lamp_high = 0.0;
+uniform float lamp_brake = 0.0;
+uniform float lamp_reverse = 0.0;
+uniform float lamp_hazard = 0.0;
+uniform float lamp_fog = 0.0;
+uniform bool zebra = false;
+
+varying float v_cls;
+varying float v_tex;
+varying float v_cut;
+varying float v_ao;
+varying vec3 v_pos;
+varying vec4 v_inst;
+varying float v_role;
+varying float v_edge;
+
+float hash3(vec3 p) {
+	p = fract(p * 0.3183099 + 0.1);
+	p *= 17.0;
+	return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+
+float vnoise(vec3 x) {
+	vec3 i = floor(x);
+	vec3 f = fract(x);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+		mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+
+vec3 srgb_to_lin(vec3 c) {
+	return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c));
+}
+
+void vertex() {
+	v_cls = mod(UV2.x, 16.0);
+	v_tex = mod(floor(UV2.x / 16.0 + 0.01), 2.0);
+	v_cut = step(31.5, UV2.x);
+	v_ao = UV2.y;
+	v_pos = VERTEX;
+	v_inst = per_instance ? INSTANCE_CUSTOM : vec4(0.0);
+	v_role = round(CUSTOM0.a * 255.0);
+	v_edge = CUSTOM0.b;
+	int pid = int(round(CUSTOM0.r * 255.0));
+	if (pid > 0) {
+		int w = pid / 30;
+		int m = w == 0 ? part_hide.x : (w == 1 ? part_hide.y : (w == 2 ? part_hide.z : part_hide.w));
+		if (((m >> (pid - w * 30)) & 1) == 1) {
+			VERTEX = vec3(0.0);
+		}
+	}
+}
+
+// The light of a lamp vertex by its role (lamps_live): linear colour times strength.
+vec3 lamp_light(float role) {
+	// the low beam and the tail lamps switch on with the dusk (half night), as a driver does, not a glow through the day
+	float low = lamp_low < 0.0 ? smoothstep(0.4, 0.6, kit_night) : lamp_low;
+	if (role < 1.5) {
+		return vec3(1.0, 0.93, 0.78) * 2.2 * low;
+	} else if (role < 2.5) {
+		return vec3(1.0, 0.95, 0.85) * 2.6 * lamp_high;
+	} else if (role < 3.5) {
+		// the brake lamp brighter than the tail lamp but kept under the tonemapper's shoulder, so it stays red
+		return vec3(1.0, 0.025, 0.012) * max(low * 0.6, lamp_brake * 1.5);
+	} else if (role < 4.5) {
+		return vec3(1.0, 0.97, 0.92) * 1.9 * lamp_reverse;
+	} else if (role < 5.5) {
+		return vec3(1.0, 0.42, 0.04) * 2.4 * lamp_hazard * step(0.5, fract(TIME * 1.4));
+	}
+	return vec3(1.0, 0.95, 0.8) * 1.6 * lamp_fog;
+}
+
+void fragment() {
+	vec3 alb = srgb_to_lin(COLOR.rgb);
+	float dist = length(VERTEX);
+	vec4 paint_c = paint;
+	float wr = wear;
+	if (per_instance) {
+		paint_c = v_inst.a < 0.0 ? vec4(0.0) : vec4(v_inst.rgb, 1.0);
+		wr = clamp(abs(v_inst.a) - 1.0, 0.0, 1.0);
+	}
+	vec3 wn = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	if (use_atlas && v_tex > 0.5) {
+		float near = 1.0 - smoothstep(10.0, 16.0, length(VERTEX));
+		if (near > 0.0) {
+			vec4 tx = texture(atlas, UV);
+			if (v_cut > 0.5 && tx.a < 0.5 && near > 0.5) {
+				discard;
+			}
+			alb = mix(alb, tx.rgb, near);
+		}
+	}
+	int c = int(round(v_cls));
+	if (!FRONT_FACING && c == 4) {
+		discard;
+	}
+	float rough = 0.55;
+	float metal = 0.0;
+	float spec = 0.5;
+	vec3 emit = vec3(0.0);
+	float grain = vnoise(v_pos * 37.0) * 0.6 + vnoise(v_pos * 9.0) * 0.4;
+	if (c == 0) {
+		if (paint_c.a > 0.0) {
+			float l = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+			alb = paint_c.rgb * clamp(l / max(paint_ref, 0.005), 0.35, 1.5);
+		}
+		// glossy paint from roughness and specular (no clearcoat: one less lighting path for every vehicle); older
+		// paint is duller and a little chalky
+		rough = 0.24 + grain * 0.06 + wr * 0.2;
+		spec = 0.65 - wr * 0.2;
+		alb = mix(alb, vec3(dot(alb, vec3(0.333))), wr * 0.18);
+		// dents: a few shallow pits in the panels, near only (a bump from screen derivatives, no tangents)
+		float near_d = 1.0 - smoothstep(14.0, 24.0, dist);
+		if (wr > 0.2 && near_d > 0.0) {
+			float pit = smoothstep(0.66, 0.86, vnoise(v_pos * 2.3 + 11.0)) + smoothstep(0.7, 0.9, vnoise(v_pos * 5.1 + 3.0)) * 0.5;
+			float h = -pit * 0.012 * wr * near_d;
+			vec3 dpdx = dFdx(VERTEX);
+			vec3 dpdy = dFdy(VERTEX);
+			vec3 r1 = cross(dpdy, NORMAL);
+			vec3 r2 = cross(NORMAL, dpdx);
+			float det = dot(dpdx, r1);
+			vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+			NORMAL = normalize(abs(det) * NORMAL - grad);
+		}
+
+	} else if (c == 1) {
+		rough = 0.5 + grain * 0.15;
+	} else if (c == 2) {
+		rough = 0.68 + grain * 0.12;
+	} else if (c == 3) {
+		metal = 0.8;
+		rough = 0.28 + grain * 0.1;
+	} else if (c == 4) {
+		rough = 0.85;
+	} else if (c == 5) {
+		rough = 0.12;
+		spec = 0.8;
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night;
+	} else if (c == 6) {
+		rough = 0.15;
+		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night;
+	} else if (c == 7) {
+		rough = 0.15;
+	} else if (c == 8) {
+		rough = 0.45;
+	} else if (c == 9) {
+		// the second paint: textured plastic cladding unless a mod paints it
+		if (paint2.a > 0.0) {
+			float l = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+			alb = paint2.rgb * clamp(l / max(paint_ref, 0.005), 0.35, 1.5);
+		}
+		rough = 0.5 + grain * 0.12 + wr * 0.15;
+		spec = 0.45;
+	} else if (c == 10) {
+		rough = 0.88 + grain * 0.08;
+		alb *= 0.92;
+	} else if (c == 11) {
+		// the rim: painted or machined alloy, a little brake dust on older cars
+		if (rim_tint.a > 0.0) {
+			float l = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+			alb = rim_tint.rgb * clamp(l / 0.48, 0.35, 1.5);
+		}
+		metal = 0.85;
+		rough = 0.3 + grain * 0.08 + wr * 0.15;
+		spec = 0.6;
+	}
+	if (lamps_live && v_role > 0.5) {
+		emit = lamp_light(v_role);
+	}
+	if (c != 5 && c != 6) {
+		alb *= 0.955 + 0.09 * grain;
+	}
+	// wear: never on lamps
+	if (wr > 0.0 && c != 5 && c != 6 && c != 7) {
+		vec3 dust = vec3(0.34, 0.29, 0.22);
+		float n1 = vnoise(v_pos * 2.7);
+		// a dust band on the lower body, sills and arches, broken up
+		float low = 1.0 - smoothstep(0.1, 0.75 + wr * 0.25, v_pos.y);
+		float d = clamp(low * 0.95 + (n1 - 0.5) * 0.9, 0.0, 1.0);
+		// dust settled on the flat tops (bonnet, roof, boot): the world up normal, blotchy
+		float top = smoothstep(0.55, 0.95, wn.y) * clamp(0.35 + (vnoise(v_pos * 4.3 + 7.0) - 0.5) * 1.2, 0.0, 1.0);
+		// rain streaks down the sides (a stretched noise on the near-vertical faces)
+		float side = 1.0 - smoothstep(0.25, 0.6, abs(wn.y));
+		float streak = side * smoothstep(0.58, 0.85, vnoise(vec3(v_pos.x * 11.0, v_pos.y * 0.9, v_pos.z * 11.0))) * 0.6;
+		d = max(d, max(top * 0.75, streak)) * wr;
+		alb = mix(alb, dust, d * 0.75);
+		rough = mix(rough, 0.92, d);
+		spec = mix(spec, 0.3, d);
+		// grime in the creases (where the build's occlusion is low)
+		alb *= 1.0 - (1.0 - v_ao) * wr * 0.45;
+	}
+	alb *= mix(0.72, 1.0, v_ao);
+	if (!FRONT_FACING && dist < 15.0) {
+		float lit = smoothstep(10.0, 15.0, dist);
+		alb = mix(vec3(0.015), alb, lit);
+		rough = mix(1.0, rough, lit);
+		spec = mix(0.0, spec, lit);
+		emit *= lit;
+	}
+	if (zebra) {
+		// the stripe test: the paint shows stripes of the reflected direction's height, everything else stays dark
+		vec3 rv = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+		float stripe = (c == 0 || c == 9) ? step(0.5, fract(rv.y * 7.0)) : 0.04;
+		alb = vec3(0.0);
+		emit = vec3(stripe) * 0.9;
+		rough = 1.0;
+		spec = 0.0;
+	}
+	ALBEDO = alb;
+	ROUGHNESS = rough;
+	METALLIC = metal;
+	SPECULAR = spec;
+	AO = mix(0.35, 1.0, v_ao);
+	AO_LIGHT_AFFECT = 0.15;
+	EMISSION = emit;
+}

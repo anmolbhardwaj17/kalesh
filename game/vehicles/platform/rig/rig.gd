@@ -10,7 +10,8 @@
 ## - The frame (rails, cross members, towers, engine and gearbox, tank) and the exhaust (rig_exhaust.gd): one static
 ##   mesh.
 ## 17 draw calls for four wheels. Arms, springs, frame, prop and knuckles hide past HIDE_M and cast no shadow; the
-## wheels cast shadows. One vehicle_b material for every part (vertex colour, class and occlusion; rig_geo.gd).
+## wheels cast shadows. One vehicle_p material for every part (vertex colour, class and occlusion; rig_geo.gd; the
+## rims in class 11 and some road grime since P2-329).
 ## No class_name: loaded by path.
 extends RefCounted
 
@@ -18,7 +19,9 @@ const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 const Wheel := preload("res://vehicles/platform/rig/rig_wheel.gd")
 const Parts := preload("res://vehicles/platform/rig/rig_parts.gd")
 const Exhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
-const SHADER := preload("res://vehicles/shaders/vehicle_b.gdshader")
+## The platform shader (P2-329): rims in class 11, the gear's grime from the wear.
+const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
+const WEAR := 0.1
 const HIDE_M := 25.0
 ## The farthest any part sits from the rig's root (metres): the margin of the pose levels.
 const REACH_M := 3.5
@@ -74,7 +77,7 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 	_mat.shader = SHADER
 	_mat.resource_name = "veh_rig"
 	_mat.set_shader_parameter("paint", Color(0, 0, 0, 0))
-	_mat.set_shader_parameter("wear", 0.0)
+	_mat.set_shader_parameter("wear", WEAR)
 	var n: int = (L.hubs as Array).size()
 	for arr in [_yaw, _angle, _last_angle, drawn_rate]:
 		arr.resize(n)

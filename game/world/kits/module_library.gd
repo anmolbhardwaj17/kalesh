@@ -19,6 +19,9 @@ const Rooms := preload("res://world/kits/interior_rooms.gd")
 const RoomImages := preload("res://world/kits/interior_images.gd")
 const Surf := preload("res://world/kits/kit_surfaces.gd")
 const Fittings := preload("res://world/kits/kit_fittings.gd")
+const RoomNets := preload("res://world/kits/room_nets.gd")
+## (P2-350) the folded shop rooms (folded_rooms.gd)
+const ROOM_SHADER := preload("res://render/shaders/room_b.gdshader")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
 ## wall spill [x0, y0, x1, y1] or [], colour, vertical (lit only when the bay's vertical cell is a glow box)]. The light is
 ## a second surface drawn additive (game/render/shaders/sign_pool.gdshader).
@@ -73,6 +76,9 @@ var rooms_on := true
 var surfaces: RoomImages = null
 ## false keeps the procedural stand-ins (the A/B, `--style-off=surfaces`)
 var surfaces_on := true
+## (P2-350) the folded shop rooms' box nets (room_nets.gd) and their material (room_b.gdshader)
+var nets: RoomNets = null
+var room_material: ShaderMaterial = null
 ## palette words the bake tints walls with: [[r, g, b, sum]] in kits.json `palette` order, and their names
 var _words := []
 var _word_names := []
@@ -103,6 +109,13 @@ func _init(with_materials := true) -> void:
 		# (the loads start when a streamed city makes its buildings system: buildings.gd _init)
 		rooms = RoomImages.new()
 		surfaces = RoomImages.new("", Surf.IDS, Surf.SIZE)
+		nets = RoomNets.new()
+		room_material = ShaderMaterial.new()
+		room_material.shader = ROOM_SHADER
+		room_material.resource_name = "folded_rooms"
+		room_material.set_shader_parameter("room_back", Rooms.back_rects())
+		room_material.set_shader_parameter("net_base", nets.bases())
+		room_material.set_shader_parameter("kit_noise", load(TEX_DIR + "kit_noise.png"))
 
 
 ## Main thread: hands the room images to the kit materials once they are loaded (true the call they arrive).
@@ -111,6 +124,20 @@ func poll_rooms() -> bool:
 		return false
 	set_rooms(rooms_on)
 	return true
+
+
+## Main thread: hands the folded rooms' nets to their material once they are loaded (true the call they arrive).
+func poll_nets() -> bool:
+	if nets == null or room_material == null or not nets.poll():
+		return false
+	room_material.set_shader_parameter("room_nets", nets.texture)
+	room_material.set_shader_parameter("net_flags", nets.flags())
+	room_material.set_shader_parameter("room_nets_on", 1.0)
+	return true
+
+
+func nets_info() -> Dictionary:
+	return nets.info() if nets != null else {"loaded": false, "pending": false}
 
 
 ## Main thread: hands the surface images to the kit materials once they are loaded (true the call they arrive).
@@ -150,6 +177,8 @@ func set_rooms(on: bool) -> void:
 	var all: Array = materials.values() + surf_materials.values() + shell_materials.values()
 	if shell_material != null:
 		all.append(shell_material)
+	if room_material != null:
+		all.append(room_material)
 	for m: ShaderMaterial in all:
 		if rooms != null and rooms.texture != null:
 			m.set_shader_parameter("kit_rooms", rooms.texture)

@@ -1302,17 +1302,17 @@
     },
     {
       "id": "kit_shop",
-      "task": "P2-320",
+      "task": "P2-350",
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-320 c080e33",
-      "commit": "c080e33",
+      "by": "verifier P2-350 5012998",
+      "commit": "5012998",
       "source": {
-        "report": "harness/data/critic/P2-320/2026-11-25.json",
+        "report": "harness/data/critic/P2-350/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-320",
-        "commit": "c080e33"
+        "task": "P2-350",
+        "commit": "5012998"
       },
       "sheet": "harness/reports/reality/kit_shop.jpg",
       "refs": [
@@ -1321,31 +1321,31 @@
         "harness/design/reference/reality/kit_shop/00.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 7.5,
-        "material": 6.5,
-        "wear": 6.5,
+        "material": 7,
+        "wear": 7,
         "detail": 7,
-        "mounting": 7,
-        "light": 6.5,
-        "game": 7.5
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
       },
       "why": {
-        "shape": "real box room with level floor, straight shelf verticals, tiled dado and side walls at 40 degrees (p20v_own_b, p20v_own_a, p20v_front_1m5); the owner's downhill slope is gone",
-        "size": "counter at hip height, room about 3 m deep, goods at human scale (p20v_low_close",
-        "material": "room walls and shelves are still printed photo bands, a little soft and stretched along the side wall at a grazing angle (p20v_sari_1m left wall, p20v_front_1m5 counter streak",
-        "wear": "stained wall and dado, dusty step, but the floor and shelves are clean at 1 m (p20v_cartons_1m",
-        "detail": "real cartons, fan, stool, glass cases and ceiling lights are objects (p20v_cartons_1m, p20v_awning_below); shelf goods are still print at 1 m (p20v_sari_1m",
-        "mounting": "sill, step and pillars sit on the walk with a real shadow (p20v_own_c",
-        "light": "room is evenly lit in a day shot, little depth shading inside, no sun patch on the floor (p20v_own_b",
-        "game": "right trades, readable open shops"
+        "shape": "a real recess and box room, level floor, straight shelf verticals, side walls at true 90 degrees from 1.5 m and 3 m (p50v_front_1m5, p50v_side_w, p50v_own_b, p50x_v3_mid",
+        "size": "room about 3 m deep, counter hip high, stool, sacks and cartons at human scale (p50v_front_1m5, p50x_v3_mid",
+        "material": "each wall is a flat photo cut with no stretch, still soft and print-like at 1.5 m; the side walls are stand-ins (p50v_front_1m5, p50v_side_w",
+        "wear": "stained plaster, chipped dado, dusty floor edge, but the floor and shelves are clean (p50v_front_1m5",
+        "detail": "real stool, counter, sacks, tube lights and fan are objects; shelf goods are print (p50x_v3_mid, p50v_own_a",
+        "mounting": "sill, pillars, jambs and awning sit on the walk with a real shadow, no gap at the opening (p50v_own_c, p50x_v3_mid",
+        "light": "real sun patch and shadow edge on the floor and side wall, night room lit from inside (p50v_front_1m5, p50n2_own_c",
+        "game": "trades read at once, open and welcoming, the room is right from any angle (p50v_own_a, p50v_side_e"
       },
-      "average": 7,
+      "average": 7.44,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.00. Next: grazing-angle stretch on side walls, floor sun patch, dust on lower shelves",
+      "notes": "Average 7.44. Next: real per-wall owner nets, floor dust and wear, softer print on shelf goods",
       "status": "redo",
-      "round": 3,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-15",
@@ -1378,6 +1378,40 @@
             "detail": 7,
             "mounting": 7,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-320 c080e33",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7.5,
             "game": 7.5
           }
         }
@@ -5724,33 +5758,33 @@
     },
     {
       "id": "veh_running_gear",
-      "task": "P2-328",
+      "task": "P2-329",
       "date": "2026-11-25",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "fcb5aa92",
+      "commit": "cc5d3b13",
       "sheet": "harness/reports/reality/veh_running_gear.jpg",
       "refs": [
         "harness/design/reference/reality/veh_running_gear/add_00.jpg",
         "harness/design/reference/reality/veh_running_gear/add_01.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 5,
+        "shape": 7,
+        "size": 8,
+        "material": 6,
         "wear": 4,
         "detail": 6,
         "mounting": 7,
         "light": 6,
         "game": 6
       },
-      "average": 5.88,
+      "average": 6.25,
       "meets": false,
       "pass": false,
-      "notes": "P2-328 exhaust added to the running gear: log manifold on the block, down pipe, catalyst can, kick up over the rear axle, dull black silencer low behind the axle, tail and a 60 mm tip under the rear bumper; clears frame by 19.6 mm and moving parts by 24 mm at full bump. Pipe is clean metal, no rust or soot; no heat shield; hangers are plain blocks.",
+      "notes": "P2-329: running gear on vehicle_p: rims class 11 (alloy 0.6 grey, metal 0.85), road grime wear 0.1; tyres still read light grey-brown in the bay's low afternoon sun, frame flat",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-24",
@@ -5784,6 +5818,23 @@
             "mounting": 7.5,
             "light": 6,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.88,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5,
+            "wear": 4,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
           }
         }
       ]

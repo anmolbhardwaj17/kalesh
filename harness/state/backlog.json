@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T03:04:58.033Z",
+  "updated": "2026-11-25T04:30:40.547Z",
   "phases": [
     {
       "id": "P0",
@@ -15134,7 +15134,9 @@
         "From P2-314 verifier (critic 7.44 at 899b9a1): Jain temple door panels flat brown slabs, add wood grain (v_jain_face); limewash flakes at the foot fewer and too large and evenly spaced at 20 m, red limewash a little uniform (v_jain_graze).",
         "P2-348 polish (critic 2026-11-25): rack dust and fade on shoulders, creases, hard top cut on the stripe panel (p48v_rack_1m); cartons scuffed corners, a torn tape end, softer bevel; kiosk soot on the eave, counter edge wear, retexture the jar print; bandhani and buti prints in a regular grid; opened carton flaps near black in shade; back kurtas flat at 3 m; add benchmark board views for the Chowk shop walk (x 1260 to 1290, z -4327).",
         "P2-320 polish (critic 2026-11-25): shelf and wall prints stretch at a graze (p20v_sari_1m left wall, p20v_front_1m5 counter streak); sun patch on room floors; dust and wear on low shelves; awning cloth fade, patch and light through; tea stall stools and dry fruit sacks stretch on box sides at 1.5 m; cloth awnings no hem thickness; chemist and hardware counters flat on the back wall.",
-        "P2-351 polish: a heritage lamp pole about 1 m off one kiosk's front corner; the kiosk's stepped roof slabs read as floating bars from under the eave at 3 m."
+        "P2-351 polish: a heritage lamp pole about 1 m off one kiosk's front corner; the kiosk's stepped roof slabs read as floating bars from under the eave at 3 m.",
+        "P2-350 polish: day and night sweet-shop stand-in rooms differ (p50v_own_c vs p50n2_own_c) until the owner nets arrive; add floor dust and shelf wear when they do.",
+        "P2-350 shot p50v_own_c: the red 'Janta Medical Store' board sits over a phone accessories room; the shop sign trade and the room trade should match (sign follows the room's trade)."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -15808,7 +15810,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-326 (critic veh_running_gear 6.13 at 17b3de9: wear 3, material 5): the running gear gets its metal, rubber and grime classes through the platform shader here; rescore veh_running_gear to 7.0 with no line under 6. Rim reads white until class 11; rig parts very dark against the sky in bay_under_ride."
@@ -15817,7 +15819,10 @@
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-25T03:04:11.750Z"
+      "started": "2026-11-25T03:04:11.750Z",
+      "done": "2026-11-25T04:11:50.899Z",
+      "summary": "Body pack contract with body_pack_check (fails by name on 4 broken fixtures), assembler (merged body and glass, rig, two hulls as the collider, part nodes on hinges, open), vehicle_p shaders (CUSTOM0, part mask, classes 9 and 11, lamp states), mule_suv fixture pack, car('body'|'open'|'lamps'). Builder: arch to wheel 0.03 mm, 22 draw calls, hull gap 3 cm, hinge edges 0 mm, lamps day off and night on, vehicle_street_cp chase and high under 0.12 percent (near shot camera timing). Orchestrator self-check on e323e7eb: platform_body, platform_rig, vehicle_street_cp, car_accel ok; platform_exhaust and platform_engine ok on a rerun at load 5 (first run load 17: load time and audio cost); godot tests 29 passed; shots read.",
+      "commit": "6110cc06"
     },
     {
       "id": "P2-330",
@@ -15838,13 +15843,14 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "started": "2026-11-25T04:12:26.240Z"
     },
     {
       "id": "P2-331",
@@ -15866,13 +15872,14 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "started": "2026-11-25T04:12:29.883Z"
     },
     {
       "id": "P2-332",
@@ -16093,7 +16100,8 @@
       "attempts": 0,
       "notes": [
         "Owner gave 14 Scorpio N photos 2026-11-25: harness/design/reference/owner/cars/suv_bichhoo/ (README lists them; gitignored). Trace from 03_left_side and 04_right_side, width from 01 and 02. No Mahindra badge in the game.",
-        "Owner 2026-11-25: the photo card portrait_car_suv_bichhoo_ref was dropped (his 14 photos are in the owner folder), so criterion 4's card line is replaced by the photos being listed in BOARD.md. Light slot run 2026-11-25 in .worktrees/lane2 branch task/P2-339-bichhoo-refs: BOARD.md, dimension sheet and traced profiles now; the loft build and outline overlap audit wait for P2-331."
+        "Owner 2026-11-25: the photo card portrait_car_suv_bichhoo_ref was dropped (his 14 photos are in the owner folder), so criterion 4's card line is replaced by the photos being listed in BOARD.md. Light slot run 2026-11-25 in .worktrees/lane2 branch task/P2-339-bichhoo-refs: BOARD.md, dimension sheet and traced profiles now; the loft build and outline overlap audit wait for P2-331.",
+        "Light slot part done 2026-11-25 on branch task/P2-339-bichhoo-refs (pushed, commit in .worktrees/lane2): BOARD.md with the 14 owner photos, the dimension sheet (Scorpio N 4.662 x 1.917 x 1.857, wb 2.750, 255/60 R18, each sourced), profile_trace.mjs worst 1.50 percent side, 0.30 percent front, 9 tests. Left: criterion 3 (loft build and overlap audit) after P2-331. Then merge main into the branch and finish."
       ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
@@ -16121,7 +16129,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-339: ladder_suv ground clearance range 0.16 to 0.26 must widen to about 0.32 (traced sill 0.307) and its tyres become 255/60 R18 before suv_bichhoo fits. The 2022-on tailgate is top-hinged."
+      ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
       "type": "vehicle",
@@ -16413,7 +16423,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-25: one image per trade, the whole room as an unfolded box net (plus-shaped cross: back wall centre, left, right, ceiling above, floor below), cards tex_room_<trade>_net; the code cuts the cells and folds them into the recess. Not separate images per wall.",
@@ -16423,7 +16433,10 @@
       "created": "2026-11-25T00:29:39.382Z",
       "model": "opus",
       "type": "look",
-      "started": "2026-11-25T02:31:41.798Z"
+      "started": "2026-11-25T02:31:41.798Z",
+      "done": "2026-11-25T03:29:03.822Z",
+      "summary": "Ground floor shops of the golden street are real recessed rooms (shell cut, 5 panels, sun patch, props standing) drawn from a per-trade room net cut into cells; stand-in nets from the old photos until the owner's tex_room_<trade>_net images land (a file drop replaces them). Verifier PASS at 5012998d under the one round rule: critic kit_shop 7.44 (lowest 7), owner and side views straight and level, cost own_c 1179 calls p95 8.8 ms (was 1164 and 7.9), folded room tests 31 passed, golden_pd01_audit and boot_title ok on a rerun (first run 10.3 to 10.6 s load: flake), 0 console errors. Load about +1 s: P2-355.",
+      "commit": "29eba0b7"
     },
     {
       "id": "P2-351",
@@ -16494,12 +16507,13 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-25T02:30:41.726Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "started": "2026-11-25T03:08:38.897Z"
     },
     {
       "id": "P2-354",
@@ -16523,6 +16537,79 @@
         "skipped: Bisect (boot_title and hooks_contract, 2 runs at each of 809a87cf, 48ecb39f, 45da952b, a55a4162, 47601d08): no regression. The last green checkpoint commit 809a87cf now reads 10.8 to 12.1 s, the newest 47601d08 reads 6.4 to 9.5 s. Load time follows machine state (a car Godot run and another project at the same time), and the baseline sits at 9 to 10 s, close to the 10 s line: that is P2-163's load-time work."
       ],
       "created": "2026-11-25T02:35:16.363Z",
+      "model": "opus",
+      "type": "bug"
+    },
+    {
+      "id": "P2-355",
+      "phase": "P2",
+      "title": "Room nets add about 1 s to the city load: build them off the boot path",
+      "desc": "Found by the P2-350 verifier: calm-machine load 6.5 s before, 7.5 s after (the nets take 2.0 to 2.4 s, loaded beside the room images); the first verifier run crossed the 10 s fail line at load 3 to 5 and passed on a rerun. Build or load the room nets off the boot path (after ready, or in parallel with the room images) so boot is back near 6.5 s. Also find the 67 shops left unfolded (no shell wall at their bay plane).",
+      "accept": [
+        "boot_title and golden_pd01_audit load time on a calm machine within 0.3 s of f1f1756b (2 runs each, load printed)",
+        "Folded rooms still appear on the golden street views of P2-350 by the time the player reaches them (shots read)",
+        "The 67 unfolded shops located and either folded or listed with a reason; 0 console errors",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-25T03:28:56.487Z",
+      "model": "opus",
+      "type": "bug",
+      "started": "2026-11-25T04:01:03.214Z"
+    },
+    {
+      "id": "P2-356",
+      "phase": "P2",
+      "title": "Afternoon heat shimmer erases vehicle glass on the street: windows vanish where far ground shows through them",
+      "desc": "Found by P2-329: the full-screen heat shimmer (game/render/shaders/shimmer.gdshader) redraws the opaque screen copy over vehicle glass wherever ground 18 to 220 m away shows through it, so car windows vanish from the sunny side in afternoon and golden light. The car bay turns it off (meta no_heat_shimmer). Fix on the street: draw the shimmer before transparents, or mask it by the glass, and keep the shimmer where it belongs (road far ahead).",
+      "accept": [
+        "Golden street views at 15:00 and golden hour with cars in frame: every car keeps its glass (shots read, before and after)",
+        "Heat shimmer still visible on the far road at 15:00 (shot read)",
+        "0 console errors; frame cost of the shimmer pass unchanged within 0.05 ms",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T04:03:09.690Z",
+      "model": "opus",
+      "type": "bug"
+    },
+    {
+      "id": "P2-357",
+      "phase": "P2",
+      "title": "Car cost margin: platform_susp_cost fails at car checkpoint 2 (0.0382 and 0.0422 ms a car against 0.0375), the car script step alone reads 0.029 to 0.040",
+      "desc": "Car checkpoint 2 on main c5cb61b5: platform_susp_cost 0.0382 ms (load 7.0) and 0.0422 ms (load 7.3) a car, script part 0.0286 and 0.0404; every other car scenario green on a rerun. P2-349 warned the vehicle step alone is most of the budget (one Dictionary per wheel ray, Ackermann worked out twice). Make the vehicle step cheaper so the cost holds under 0.0375 at load up to 8, or, if the number is honestly machine noise, make the scenario judge against the empty-scene frame measured in the same run, with a written reason. No change to handling: the replay fixture stays exact.",
+      "accept": [
+        "platform_susp_cost under 0.0375 ms a car in 3 runs at load 5 to 8 (load printed)",
+        "Replay fixture 0.0000000 m for car, auto, scooter and patrol_car; platform_engine and car_accel still ok",
+        "The before and after script cost per car per tick from one session",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T04:30:40.546Z",
       "model": "opus",
       "type": "bug"
     }

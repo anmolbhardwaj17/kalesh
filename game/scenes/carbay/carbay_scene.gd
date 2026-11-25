@@ -27,7 +27,7 @@ const PAD := 20.0
 const STRIP_END := -420.0
 const BLOCK_M := 0.42
 ## The fixed views: [eye, target] in the car's frame (right +X, up +Y, back +Z; from its ground point), vertical fov.
-## bay_zebra_* are the stripe views: the poses are here; the stripe material comes with the body pack (P2-329).
+## bay_zebra_* are the stripe views: the assembled body's paint shows the stripe test there (P2-329, vehicle_p zebra).
 const VIEWS := {
 	"bay_front": [Vector3(0.0, 1.0, -5.4), Vector3(0.0, 0.5, 0.0), 42.0],
 	"bay_rear": [Vector3(0.0, 1.0, 5.4), Vector3(0.0, 0.5, 0.0), 42.0],
@@ -35,6 +35,8 @@ const VIEWS := {
 	"bay_top": [Vector3(0.0, 9.0, 0.02), Vector3(0.0, 0.0, 0.0), 40.0],
 	"bay_front34": [Vector3(-4.4, 1.7, -4.6), Vector3(0.0, 0.45, 0.0), 45.0],
 	"bay_rear34": [Vector3(4.4, 1.7, 4.6), Vector3(0.0, 0.45, 0.0), 45.0],
+	"bay_front34_r": [Vector3(4.4, 1.7, -4.6), Vector3(0.0, 0.45, 0.0), 45.0],
+	"bay_rear34_l": [Vector3(-4.4, 1.7, 4.6), Vector3(0.0, 0.45, 0.0), 45.0],
 	"bay_wheel_fl": [Vector3(-1.85, 0.5, -0.62), Vector3(-0.68, 0.33, -1.25), 50.0],
 	"bay_lamp_fl": [Vector3(-1.6, 0.95, -3.6), Vector3(-0.65, 0.8, -2.2), 45.0],
 	"bay_gap_door": [Vector3(-1.9, 1.1, -0.3), Vector3(-0.91, 1.0, -0.3), 45.0],
@@ -89,7 +91,7 @@ func set_body(on: bool) -> bool:
 		return false
 	var lean := v.get_node_or_null("Lean")
 	var found := false
-	for nm in ["Body", "Cabin"]:
+	for nm in ["Body", "Cabin", "Glass", "BodyParts"]:
 		var n := lean.get_node_or_null(nm) if lean != null else null
 		if n != null:
 			(n as Node3D).visible = on
@@ -111,6 +113,9 @@ func view(name: String, opts := {}) -> Dictionary:
 		set_body(bool(opts.body))
 	var v := player()
 	view_name = name
+	var kit: RefCounted = v.get("body_kit")
+	if kit != null:
+		kit.set_zebra(name.begins_with("bay_zebra_"))
 	if name == "bay_chase":
 		chase.current = true
 		return {"view": name, "camera": "chase"}
@@ -182,6 +187,9 @@ func _environment() -> void:
 	var we := WorldEnvironment.new()
 	we.name = "Environment"
 	we.environment = env
+	# no full-screen heat shimmer in the bay (P2-329): that pass redraws the opaque picture over car glass wherever far
+	# ground shows through it (stylised_b.gd; the exhaust's own shimmer stays)
+	we.set_meta("no_heat_shimmer", true)
 	add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"

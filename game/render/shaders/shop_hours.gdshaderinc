@@ -13,9 +13,13 @@ const float SHOP_LATE[14] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.6
 // morning (owner's time picker P2-319: at dawn round 1 showed the phone and cloth shops open as at night)
 const float SHOP_EARLY[14] = { 0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0 };
 
-// the shop room of a bay's custom data (its fourth float), or -1 (no room)
+// (P2-350) a shop drawn as a real folded room carries its room code plus ROOM_FOLD (interior_rooms.gd FOLD)
+const int ROOM_FOLD = 32;
+
+// the shop room of a bay's custom data (its fourth float), or -1 (no room); a folded shop's ROOM_FOLD taken off
 int shop_room(float custom_a) {
-	return custom_a >= 2.0 ? int(floor(custom_a * 0.5)) - 1 : -1;
+	int r = custom_a >= 2.0 ? int(floor(custom_a * 0.5)) - 1 : -1;
+	return r >= ROOM_FOLD ? r - ROOM_FOLD : r;
 }
 
 float shop_shut(vec3 o, float custom_a) {
