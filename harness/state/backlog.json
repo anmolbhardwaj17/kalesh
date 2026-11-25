@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T09:04:03.522Z",
+  "updated": "2026-11-25T09:05:23.159Z",
   "phases": [
     {
       "id": "P0",
@@ -9366,15 +9366,20 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From the P2-292 verifier: at night a narrow hard-edged pale-yellow bar lies on the road in the foreground, most likely a traffic headlight pool (game/vehicles/shaders/headlight_pool.gdshader): soften and widen it or fade it near the camera. Street lamp pools on the asphalt are faint at night."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 50,
-      "type": "area"
+      "type": "area",
+      "started": "2026-11-25T09:05:23.159Z",
+      "zones": [
+        "chandni_chowk_main",
+        "red_fort_surroundings"
+      ]
     },
     {
       "id": "P2-165",
