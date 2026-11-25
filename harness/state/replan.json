@@ -937,6 +937,18 @@
         "by": "orchestrator",
         "note": "decisions.md entry; notes on P2-166, P2-366, P2-367"
       }
+    },
+    {
+      "id": "RP-78",
+      "msg": "mmwwa2lo4",
+      "text": "ok naything is ok but whats the eta",
+      "at": "2026-11-25T15:28:32.572Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T15:28:32.572Z",
+        "by": "orchestrator",
+        "note": "Car lane order: P2-339, 340, 341 (Bichhoo) before P2-335 to 338 (damage)"
+      }
     }
   ]
 }

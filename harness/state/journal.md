@@ -350,3 +350,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 20:56 mentor message mmwwa0cgj handled (triage answer): That car is test_saloon, a throwaway test body for building the shared parts (glass, lamps, grille, plates, bumpers, interior) every car will use. The Bichhoo comes on the car lane: P2-339 references (your 14 photos), P2-340 shell, P2-341 details, P2-342 drive feel.
 - 2026-11-25 20:58 [P2-363] done: Merged earlier today in PR 257: engine audio cost judged against a same-run script speed pass; platform_engine ok on rerun, 0 console errors. Left at doing by mistake, which made the dashboard show a third builder.
 - 2026-11-25 20:58 order set: P2-333, P2-334, P2-339, P2-340, P2-341, P2-335, P2-336, P2-337, P2-338, P2-342
+- 2026-11-25 20:58 replan RP-78 from note mmwwa2lo4: applied: Car lane order: P2-339, 340, 341 (Bichhoo) before P2-335 to 338 (damage)
+- 2026-11-25 20:58 mentor message mmwwa2lo4 handled (triage direction): Bichhoo moved ahead of the damage work. Shell about tomorrow morning, full detailed body about tomorrow afternoon or evening, drive feel after damage, about 27 Nov.
