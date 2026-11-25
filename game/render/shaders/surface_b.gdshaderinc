@@ -465,6 +465,13 @@ void vertex() {
 		float v2 = hash12(floor(o.xz * 4.0) * 0.23 + vec2(floor(o.y * 2.0) * 1.7, 3.1));
 		k_a = INSTANCE_CUSTOM;
 		k_b = vec4(UV2.x, UV2.y, v1, v2);
+#ifndef KIT_SURF
+		// (P2-350) a shop drawn as a real folded room (its room code carries ROOM_FOLD, game/world/kits/folded_rooms.gd):
+		// the module's interior mapped room quad goes, the recess and its box room stand behind the opening instead
+		if (UV2.x > 11.9 && UV2.x < 12.1 && INSTANCE_CUSTOM.a >= 2.0 * float(ROOM_FOLD + 1)) {
+			VERTEX = vec3(0.0);
+		}
+#endif
 #ifdef KIT_SURF
 		// (P2-313) the part of a shop's rolling shutter let down under its drum (kit_surfaces.gd paint flag 4): its foot
 		// drops to the step and its top takes the image's upper ribs as the shop shuts (the foot's v is the image's 0.97)
@@ -518,6 +525,7 @@ void fragment() {
 		float rr = floor(wear * 0.5);
 		wear -= 2.0 * rr;
 		k_room = int(rr) - 1;
+		k_room = k_room >= ROOM_FOLD ? k_room - ROOM_FOLD : k_room;
 	}
 	float k_code = k_b.x;
 	float k_mode = k_b.y;
