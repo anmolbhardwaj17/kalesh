@@ -1,5 +1,5 @@
 {
-  "_doc": "Body test_saloon (P2-331): the plain test body of the loft kit, a three box saloon skin from made-up profiles (no real car): a curved roof, sides that lean in and a rounded nose and tail. Skin only, no panels, no arches; it proves the loft (game/vehicles/platform/body/loft.gd) before the Bichhoo shell. The profile schema is in harness/design/VEHICLE_PLATFORM.md section 8. Frame: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up (the frame of the traced Bichhoo profile). No needs block: no build sheet names this body; the bay shows its skin with car('loft').",
+  "_doc": "Body test_saloon (P2-331, P2-332): the plain test body of the loft kit, a three box saloon skin from made-up profiles (no real car): a curved roof, sides that lean in and a rounded nose and tail. P2-331 proves the loft (game/vehicles/platform/body/loft.gd); P2-332 cuts it into panels (game/vehicles/platform/body/panels.gd) and its body pack (game/vehicles/platform/packs/test_saloon.gd) assembles on the ladder_suv chassis (build sheet cars/test_saloon.json). The profile schema is in harness/design/VEHICLE_PLATFORM.md section 8. Frame: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up (the frame of the traced Bichhoo profile). `panels`: the cut lines in the skin's coordinates (z along the body; w round the half section: 0 the underside lip, 1 the sill corner, 2 the swage line, 3 the shoulder line, 4 the belt corner, 5 the roof edge, 6 the top centre), read by panels.gd.",
   "id": "test_saloon",
   "name": "Test saloon (loft fixture)",
   "draw": "loft",
@@ -37,5 +37,54 @@
       "tail_bottom_m": 0.05
     },
     "features": ["shoulder", "swage"]
+  },
+  "pack": "test_saloon",
+  "needs": {
+    "wheelbase_m": 2.68,
+    "track_front_m": 1.45,
+    "track_rear_m": 1.45,
+    "sill_clearance_m": 0.21,
+    "mass_kg": 640,
+    "mass_centre": {"height_m": 0.62, "behind_front_axle_m": 1.3},
+    "box_m": [1.78, 1.245, 4.5],
+    "drag_area_m2": 0.68,
+    "arch_radius_m": 0.36,
+    "tyre_radius_m": 0.33,
+    "exhaust_exit_m": [0.5, 0.2, 0.01]
+  },
+  "panels": {
+    "_doc": "Rects in (z, w) on the right half (x > 0), first match wins; `left` names the mirrored part of a side part (a rect reaching w 6 is one part across both halves). Every rect edge inside the body is a cut: a pair of grid lines either side of it, d = half the gap plus the roll radius along the surface (gap_m 4 mm, bumper_gap_m 6 mm where a bumper meets a panel; glass_d_m 9 mm a side at a glass opening in the roof: the roll and the 15 mm rubber edge). glass rects are openings filled by a glass part set in 4 mm. The arches are circles in the side view round the wheels at full bump (the needs' arch radius). recesses: holes in the nose and tail faces (x, y metres on the face, mirrored when x > 0), a pocket depth_m deep for the lamps and the grille the part builders put in. hinges: the edge a part turns on and its limits.",
+    "rects": [
+      {"part": "bumper_f", "z": [-2.25, -1.8], "w": [0, 3.6]},
+      {"part": "bumper_f", "z": [-2.25, -2.1], "w": [3.6, 6]},
+      {"part": "bonnet", "z": [-2.1, -1.1], "w": [4, 6]},
+      {"part": "bumper_r", "z": [1.82, 2.25], "w": [0, 3.6]},
+      {"part": "bumper_r", "z": [2.13, 2.25], "w": [3.6, 6]},
+      {"part": "boot", "z": [1.55, 2.13], "w": [4, 6]},
+      {"part": "glass_screen", "glass": true, "z": [-1.05, -0.32], "w": [5.15, 6]},
+      {"part": "glass_rear", "glass": true, "z": [1.0, 1.5], "w": [5.15, 6]},
+      {"part": "glass_door_fr", "left": "glass_door_fl", "glass": true, "parent": "door_fr", "z": [-0.8, 0.06], "w": [4, 4.78]},
+      {"part": "glass_door_rr", "left": "glass_door_rl", "glass": true, "parent": "door_rr", "z": [0.16, 0.85], "w": [4, 4.78]},
+      {"part": "roof", "z": [-1.1, 1.55], "w": [4, 6]},
+      {"part": "sill_r", "left": "sill_l", "z": [-0.98, 0.98], "w": [0, 1.3]},
+      {"part": "door_fr", "left": "door_fl", "z": [-0.92, 0.1], "w": [1.3, 4]},
+      {"part": "door_rr", "left": "door_rl", "z": [0.1, 0.9], "w": [1.3, 4]},
+      {"part": "wing_fr", "left": "wing_fl", "z": [-2.1, -0.92], "w": [0, 4]},
+      {"part": "quarter_r", "left": "quarter_l", "z": [0.9, 2.13], "w": [0, 4]}
+    ],
+    "gap_m": 0.004,
+    "bumper_gap_m": 0.006,
+    "glass_d_m": 0.009,
+    "recesses": [
+      {"id": "lamp_head", "end": "nose", "x": [0.17, 0.33], "y": [0.6, 0.72], "depth_m": 0.045},
+      {"id": "grille", "end": "nose", "x": [-0.13, 0.13], "y": [0.44, 0.56], "depth_m": 0.05},
+      {"id": "lamp_tail", "end": "tail", "x": [0.22, 0.4], "y": [0.64, 0.78], "depth_m": 0.035}
+    ],
+    "hinges": {
+      "door_fr": {"edge": "front", "limits_deg": [0, 68]},
+      "door_rr": {"edge": "front", "limits_deg": [0, 68]},
+      "bonnet": {"edge": "rear", "limits_deg": [0, 55]},
+      "boot": {"edge": "front", "limits_deg": [0, 75]}
+    }
   }
 }

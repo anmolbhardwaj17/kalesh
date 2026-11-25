@@ -12,6 +12,10 @@
 extends RefCounted
 
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
+const PanelCheck := preload("res://vehicles/platform/body/panel_check.gd")
+## A backdrop pixel through an arch: within this of the backdrop's own drawn colour in every channel (it is unshaded
+## magenta; the look's grade tints it a little).
+const BACKDROP_TOL := 0.03
 ## The ray of the hull fit starts this far out along a vertex's normal and ends this far behind it.
 const RAY_OUT := 0.3
 const RAY_IN := 0.1
@@ -196,12 +200,123 @@ static func open(v: Node, o: Dictionary, tree: SceneTree) -> Dictionary:
 		await tree.process_frame
 	r["body"] = kit.stats()
 	r["car"] = car_draw_calls(v)
+	# a panelled part (P2-332): its edge thickness, and the swing from shut to this angle against the parts that stay
+	var pk: Dictionary = kit.pack
+	var part: Dictionary = pk.parts[r.part]
+	if part.has("chains") and bool(r.get("apart", false)):
+		r["edgeMm"] = PanelCheck.edge_mm(part)
+		r["swing"] = PanelCheck.swing(pk.parts, str(r.part), float(r.angleDeg), 0.0)
 	# the part and the parts on it are masked out of the merged meshes while it is apart
 	var masked := true
 	for id: String in [r.part] + (r.get("withParts", []) as Array):
 		masked = masked and (id in kit.hidden_ids()) == bool(r.apart)
 	r["maskedInMerged"] = masked
 	return r
+
+
+## The arch liner light check (P2-332): a magenta backdrop beside the car's right side, the bay_wheel_fl view, and the
+## pixels inside the front left arch opening (its lip outline projected) that show the backdrop: as the car is
+## (whitePx); with every part masked out but the arch's own panels and the left liners, so only the liners stand
+## between (whitePxArchOnly); and with the liners masked out too (the A/B, whitePxNoLiner: the backdrop shows through
+## an open arch). {regionPx, whitePx, whitePxArchOnly, archParts, whitePxNoLiner, lipPoints, lipProud*} or {error}. show "far" or "noliner"
+## (only the arch's panels and liners) or "noliner" leaves that state and the backdrop up for a shot; show "off" takes
+## them away.
+static func liner(v: Node, bay: Node, tree: SceneTree, show := "") -> Dictionary:
+	var kit := kit_of(v)
+	var pk: Dictionary = kit.pack
+	if show == "off":
+		for id: String in pk.parts:
+			kit._hidden.erase(id)
+		kit._apply_mask()
+		bay.backdrop(false)
+		return {"shown": "off"}
+	var lip := []
+	var own := {}
+	for id: String in pk.parts:
+		for ch: Dictionary in (pk.parts[id] as Dictionary).get("chains", []):
+			var p0: Vector3 = (ch.pts as Array)[0]
+			if str(ch.kind) == "lip" and p0.x < 0.0 and absf(p0.z) < 0.6:
+				lip.append(p0)
+				own[id] = true
+	if lip.size() < 8:
+		return {"error": "no front left arch lip in the pack (a panelled body: test_saloon)"}
+	var arch: Vector3 = pk.mounts.arch_fl.pos
+	lip.sort_custom(func(a: Vector3, b: Vector3) -> bool: return _arch_key(a, arch) < _arch_key(b, arch))
+	bay.backdrop(true)
+	bay.view("bay_wheel_fl")
+	for i in 4:
+		await tree.process_frame
+	var cam: Camera3D = bay.cam
+	var lx := (v.get_node("Lean") as Node3D).global_transform
+	var poly := PackedVector2Array()
+	for p: Vector3 in lip:
+		poly.append(cam.unproject_position(lx * (p + kit.offset)))
+	# the backdrop's own colour as the frame draws it (the look's grade tints pure white): a point on it over the car
+	var foot: Vector3 = v.foot_position()
+	var bref: Vector2 = cam.unproject_position(foot + Basis(Vector3.UP, -float(v.heading)) * Vector3(2.4, 2.0, -1.5))
+	var with_liner := await _white_in(tree, poly, bref)
+	# every part but the arch's own panels and the left liners taken away, so nothing else stands between the arch
+	# and the backdrop: the liners alone must stop the light; then the liners away too (the A/B: the backdrop shows)
+	var far := []
+	for id: String in pk.parts:
+		if not own.has(id) and not (id.begins_with("arch_liner") and id.ends_with("l")):
+			far.append(id)
+	for id: String in far:
+		kit._hidden[id] = true
+	kit._apply_mask()
+	var far_open := await _white_in(tree, poly, bref)
+	var liners := []
+	for id: String in pk.parts:
+		if id.begins_with("arch_liner") and not id in far:
+			liners.append(id)
+			kit._hidden[id] = true
+	kit._apply_mask()
+	var without := await _white_in(tree, poly, bref)
+	# show leaves a state up for a shot (far: the right side away; noliner: the left liners away too) until show "off"
+	for id: String in far + liners:
+		if show == "noliner" or (show == "far" and id in far):
+			continue
+		kit._hidden.erase(id)
+	kit._apply_mask()
+	if show == "":
+		bay.backdrop(false)
+	var lp := PanelCheck.lip(pk.parts)
+	return {"regionPx": with_liner.region, "whitePx": with_liner.white, "whitePxArchOnly": far_open.white, "archParts": own.keys(), "hiddenParts": far.size(),
+		"whitePxNoLiner": without.white, "backdropColour": with_liner.ref, "lipPoints": lip.size(),
+		"lipProudMinMm": lp.proudMinMm, "lipProudMaxMm": lp.proudMaxMm, "lipChains": lp.chains}
+
+
+static func _arch_key(p: Vector3, c: Vector3) -> float:
+	if p.y >= c.y:
+		return PI - atan2(p.y - c.y, p.z - c.z)
+	return -(c.y - p.y) if p.z < c.z else PI + (c.y - p.y)
+
+
+static func _white_in(tree: SceneTree, poly: PackedVector2Array, ref_px: Vector2) -> Dictionary:
+	for i in 3:
+		await tree.process_frame
+	await RenderingServer.frame_post_draw
+	var img := tree.root.get_viewport().get_texture().get_image()
+	var vs := tree.root.get_visible_rect().size
+	var sx := img.get_width() / vs.x
+	var sy := img.get_height() / vs.y
+	var ref := img.get_pixel(clampi(int(ref_px.x * sx), 0, img.get_width() - 1), clampi(int(ref_px.y * sy), 0, img.get_height() - 1))
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	for p in poly:
+		lo = lo.min(p)
+		hi = hi.max(p)
+	var region := 0
+	var white := 0
+	for y in range(maxi(0, int(lo.y)), mini(int(vs.y), int(hi.y) + 1), 2):
+		for x in range(maxi(0, int(lo.x)), mini(int(vs.x), int(hi.x) + 1), 2):
+			if not Geometry2D.is_point_in_polygon(Vector2(x, y), poly):
+				continue
+			region += 1
+			var c := img.get_pixel(int(x * sx), int(y * sy))
+			if absf(c.r - ref.r) < BACKDROP_TOL and absf(c.g - ref.g) < BACKDROP_TOL and absf(c.b - ref.b) < BACKDROP_TOL and ref.g < 0.25 and ref.r > 0.7:
+				white += 1
+	return {"region": region, "white": white, "ref": [snappedf(ref.r, 0.001), snappedf(ref.g, 0.001), snappedf(ref.b, 0.001)]}
 
 
 static func lamps(v: Node, o: Dictionary) -> Dictionary:

@@ -7,6 +7,9 @@
 //   the largest angle between neighbouring faces on smooth skin (feature strips left out) per level;
 //   slivers (an edge under 4 mm, a triangle thinner than 1 to 30) per level; triangles per level; coplanar faults.
 //   node tools/vehicles/audit.mjs <body> [--json]     e.g. test_saloon; writes harness/reports/vehicles/audit_<body>.json
+//   node tools/vehicles/audit.mjs <body> --panels     the panel cutter's parts (P2-332, audit_panels.mjs): gaps, rolled
+//                                                     borders, flanges, CUSTOM0, the arch lip, the swing; writes
+//                                                     harness/reports/vehicles/panels_<body>.json
 // It runs one short headless Godot (a few seconds); take the heavy lock around it when the machine is busy:
 //   node harness/bin/heavylock.mjs -- node tools/vehicles/audit.mjs test_saloon
 import fs from 'node:fs';
@@ -15,6 +18,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { VIEWS, viewBox, project, silhouette, polygonMask, overlap, faceAngles, slivers } from './audit_metrics.mjs';
+import { auditPanels, dumpPanels, printPanels } from './audit_panels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 // the targets of the test body (P2-331 acceptance); the section 8 table's body numbers are lower (0.93, 0.92, 0.90)
@@ -124,7 +128,15 @@ function print(body, res) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const body = process.argv.slice(2).find((a) => !a.startsWith('--'));
-  if (!body) { console.log('usage: node tools/vehicles/audit.mjs <body> [--json]'); process.exit(2); }
+  if (!body) { console.log('usage: node tools/vehicles/audit.mjs <body> [--panels] [--json]'); process.exit(2); }
+  if (process.argv.includes('--panels')) {
+    const pr = auditPanels(dumpPanels(ROOT, godotBin(), body));
+    const pdir = path.join(ROOT, 'harness/reports/vehicles');
+    fs.mkdirSync(pdir, { recursive: true });
+    fs.writeFileSync(path.join(pdir, `panels_${body}.json`), JSON.stringify({ body, at: new Date().toISOString(), ...pr }, null, 1));
+    if (process.argv.includes('--json')) console.log(JSON.stringify(pr, null, 1)); else printPanels(body, pr);
+    process.exit(pr.ok ? 0 : 1);
+  }
   const res = audit(dump(body));
   const dir = path.join(ROOT, 'harness/reports/vehicles');
   fs.mkdirSync(dir, { recursive: true });
