@@ -23,6 +23,9 @@
 ##   body                        the pack, body_pack_check, draw calls, arches against the wheels, collider, hull fit
 ##   open {part, amount}         a door, the bonnet or the tailgate to amount 0..1 (0 shuts it), the hinge report
 ##   lamps {low, high, hazard, fog}  the light switches (as a player works them), the lamp states
+## The panel cutter (P2-332, game/vehicles/platform/body/panels.gd), a panelled body (test_saloon) in the car bay:
+##   open also answers edgeMm (the part's border depth) and swing (panel_check.gd: its sweep from shut to the angle)
+##   liner {show}                the white backdrop light check through the front left arch, with and without liners
 ## The body loft (P2-331, game/vehicles/platform/body/loft.gd), in the car bay:
 ##   loft {body, level, zebra}   shows a body's lofted skin where the car stands (the car hidden; body '' puts it
 ##                               back) at level 0 player, 1 traffic, 2, 3; the stripe test in the bay_zebra_* views
@@ -104,6 +107,13 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "rig":
 				return {"ok": true, "result": rig_report(v)}
 			return {"ok": true, "result": await _stats(v)}
+		"liner":
+			var lv := _vehicle()
+			var bay2 := get_tree().current_scene
+			if BodyProbe.kit_of(lv) == null or bay2 == null or not bay2.has_method("backdrop"):
+				return {"ok": false, "error": "car(liner): a platform car with a body pack, in the car bay"}
+			var lr: Dictionary = await BodyProbe.liner(lv, bay2, get_tree(), str(o.get("show", "")))
+			return {"ok": not lr.has("error"), "result": lr} if not lr.has("error") else {"ok": false, "error": "car(liner): %s" % lr.error}
 		"body", "open", "lamps":
 			var v := _vehicle()
 			if BodyProbe.kit_of(v) == null:
@@ -123,7 +133,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "audio":
 				return {"ok": true, "result": await _audio(ex.audio, o)}
 			return {"ok": true, "result": _exhaust(v, ex, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps)" % cmd}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, liner)" % cmd}
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:
