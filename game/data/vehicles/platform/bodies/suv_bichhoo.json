@@ -1,0 +1,413 @@
+{
+  "_doc": "Body suv_bichhoo (P2-339): the Mahabali Bichhoo, a Scorpio-style ladder SUV traced from the owner's photos of the 2022-on shape (harness/design/reference/cars/suv_bichhoo/BOARD.md). No real brand mark anywhere: the make is Mahabali, the badge is below. This file is data only until the loft kit (P2-331) builds a skin from `profile`; until then it draws as the plain box sized from the needs. `sheet` is the dimension sheet, every number with its source. `needs` is what the chassis fit reads (harness/design/VEHICLE_PLATFORM.md section 3; game/vehicles/platform/body_needs.gd). `profile`, `arches` and `cuts.side_z_y` are written by node tools/vehicles/profile_trace.mjs suv_bichhoo --write from the picks in harness/design/reference/cars/suv_bichhoo/trace.json, except `profile.top` and `profile.radii`, which are set by hand (estimates, see their _doc). Frame of all profile data: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up; side lines are [z, y] front to rear, top lines [z, half width], front data [half width, y] for one side (the other side is built as its own geometry, never mirrored by scale).",
+  "id": "suv_bichhoo",
+  "name": "Mahabali Bichhoo",
+  "make": "Mahabali",
+  "kind": "veh_suv_bichhoo",
+  "draw": "box",
+  "sheet": {
+    "_doc": "The dimension sheet (P2-339 criterion 2). Public figures read 2026-11-25. India-spec figures win where they exist; tracks, kerb mass and unladen clearance only had an Australian-spec source (same body). Traced numbers come from the owner's photos through the trace tool and are checked against the public ones in trace_report.json.",
+    "length_m": {
+      "value": 4.662,
+      "source": "Autocar India specifications page, https://www.autocarindia.com/cars/mahindra/scorpio-n/specifications (4662 mm); CarExpert AU 2023 exterior and dimensions agrees"
+    },
+    "width_m": {
+      "value": 1.917,
+      "source": "Autocar India specifications page (1917 mm, body without mirrors); CarExpert AU agrees"
+    },
+    "height_m": {
+      "value": 1.857,
+      "source": "Autocar India specifications page (1857 mm, with the roof rails); CarExpert AU agrees. Traced: rails top 1.84 m, roof skin 1.79 m"
+    },
+    "wheelbase_m": {
+      "value": 2.75,
+      "source": "Autocar India specifications page (2750 mm); CarExpert AU agrees. The trace is scaled by this number"
+    },
+    "track_front_m": {
+      "value": 1.58,
+      "source": "CarExpert AU, https://www.carexpert.com.au/mahindra/scorpio/2023/exterior-and-dimensions (front track 1580 mm); no India figure found"
+    },
+    "track_rear_m": {
+      "value": 1.58,
+      "source": "CarExpert AU (rear track 1580 mm); no India figure found"
+    },
+    "front_overhang_m": {
+      "value": 0.869,
+      "source": "traced: front axle to the bumper tip on photos 03 and 04 (trace_report.json derived.front_overhang_m); the two overhangs and the wheelbase add up to the length"
+    },
+    "rear_overhang_m": {
+      "value": 1.043,
+      "source": "traced: rear axle to the rear bumper tip on photos 03 and 04 (trace_report.json derived.rear_overhang_m)"
+    },
+    "ground_clearance_m": {
+      "value": 0.187,
+      "source": "Autocar India specifications page (187 mm, India spec, the lowest point); CarExpert AU gives 227 mm unladen"
+    },
+    "sill_clearance_m": {
+      "value": 0.307,
+      "source": "traced: the sill cladding's lower edge between the arches on 03 and 04 (trace_report.json derived.sill_m)"
+    },
+    "tyre": {
+      "value": "255/60 R18",
+      "radius_m": 0.3815,
+      "width_m": 0.255,
+      "rim": "18 x 7.5",
+      "source": "Autocar India specifications page (255/60 R18); CarExpert AU (255/60, 18 in alloy, 7.5 in rim). Upper trims; the photos show 18 in alloys. Radius = (457.2 + 2 x 153) / 2 mm"
+    },
+    "kerb_mass_kg": {
+      "value": 2000,
+      "source": "owner brief 2026-11-25 (about 2,000 kg), between the India-spec 1,880 to 1,915 kg listed by 91wheels (web search result 2026-11-25, not read on the page) and CarExpert AU's published kerb 2,125 to 2,140 kg (Z8, Z8L)"
+    },
+    "approach_departure_deg": {
+      "value": [27.2, 21.3],
+      "source": "CarExpert AU"
+    }
+  },
+  "needs": {
+    "_doc": "The chassis fit's numbers. mass_kg is the body alone: the 2,000 kg kerb minus the ladder_suv chassis's 1,050 kg. mass_centre is an estimate (no public figure): the whole car's centre 1.29 m behind the front axle (a 53 percent front share, usual for a front engine ladder SUV) less the chassis's own, and 0.95 m up as on the mule. box_m: width, roof skin minus sill, length. drag_area_m2: an estimate, Cd 0.45 (no published figure; a boxy SUV) times a frontal area of about 2.8 m2 from the front trace. arch_radius_m is the arch opening inside the black cladding (traced outer circle 0.50 m less the 0.08 m cladding, front and rear within 0.011 m); arch_centre_up_m the arch centre above the wheel centre at rest (trace: arch centres 0.469 and 0.458 m over the ground, hubs 0.35 m; the 2022-on car sits low in deep arches). The fit's spare at full bump: 0.42 - (0.3815 + 0.10 - 0.11) = 0.049 m. exhaust_exit_m is an estimate: the real tip hides under the rear bumper (photo 02 shows none). sill_clearance_m 0.307 is above the ladder_suv chassis range (0.16 to 0.26): the fit will refuse it until that range is widened (a follow-up of P2-339); nothing loads this body before then.",
+    "wheelbase_m": 2.75,
+    "track_front_m": 1.58,
+    "track_rear_m": 1.58,
+    "sill_clearance_m": 0.307,
+    "mass_kg": 950,
+    "mass_centre": {
+      "height_m": 0.95,
+      "behind_front_axle_m": 1.38
+    },
+    "box_m": [1.917, 1.48, 4.662],
+    "drag_area_m2": 1.26,
+    "arch_radius_m": 0.42,
+    "arch_centre_up_m": 0.11,
+    "tyre_radius_m": 0.3815,
+    "tyre_width_m": 0.255,
+    "exhaust_exit_m": [0.55, 0.3, 0.01]
+  },
+  "profile": {
+    "_doc": "The loft profiles (VEHICLE_PLATFORM.md section 8 step 1). side: [z, y] polylines from the trace (top runs bonnet front to spoiler tip; nose and tail close the ends; bottom is the body's lower edge with the arch points, the arches themselves are the circles in `arches`; belt is the window line). front: the widest section as [half width, y] from the bumper corner up to the roof corner, the greenhouse lean, and the lamp, grille and plate outlines on the front face. top: plan view half widths, hand set (see its _doc). radii: corner radii, hand set. stations: one cross-section per z, sampled from the lines (15 stations).",
+    "top": {
+      "_doc": "Plan view [z, half width] lines, set by hand from the front trace's half widths (body 0.958 at the arches, bumper corner 0.88, A pillar base 0.81, roof corner 0.71), the rear photo 02 (widest about 0.94 at the rear arches) and the corner sweep seen on 05, 06 and 12. Estimates until the top view outline is checked by the loft audit (P2-339 criterion 3, with P2-331).",
+      "body": [[-2.244, 0.7], [-2.2, 0.84], [-2.1, 0.88], [-1.85, 0.93], [-1.375, 0.958], [-0.85, 0.945], [0.32, 0.94], [0.9, 0.945], [1.375, 0.958], [1.95, 0.93], [2.3, 0.88], [2.418, 0.74]],
+      "shoulder": [[-2.09, 0.8], [-1.375, 0.9], [-0.836, 0.86], [0.32, 0.87], [1.1, 0.87], [2.108, 0.83]],
+      "roof": [[-0.075, 0.71], [0.32, 0.73], [1.1, 0.73], [2.108, 0.7]],
+      "sill": [[-0.871, 0.9], [0.895, 0.9]]
+    },
+    "radii": {
+      "_doc": "Section corner radii in metres, hand set from photos 01, 02 and 05 (estimates): the roof edge, the shoulder over the wheel arches and the doors, the sill's lower edge, the nose and tail corners in plan.",
+      "roof_edge_m": 0.1,
+      "shoulder_m": 0.04,
+      "sill_m": 0.05,
+      "nose_plan_m": 0.22,
+      "tail_plan_m": 0.18
+    },
+    "side": {
+      "top": [[-2.09, 1.067], [-1.46, 1.174], [-0.836, 1.263], [-0.075, 1.753], [0.322, 1.788], [2.108, 1.768]],
+      "nose": [[-2.09, 1.067], [-2.146, 0.952], [-2.244, 0.483], [-2.145, 0.341]],
+      "tail": [[2.108, 1.768], [2.326, 1.225], [2.418, 0.554], [2.322, 0.415]],
+      "bottom": [[-2.145, 0.341], [-1.846, 0.344], [-0.871, 0.352], [-0.752, 0.309], [0.818, 0.305], [0.895, 0.344], [1.852, 0.352], [2.322, 0.415]],
+      "belt": [[-0.836, 1.263], [-0.476, 1.225], [0.323, 1.269], [1.103, 1.323]],
+      "window_top_at_b": [0.322, 1.703],
+      "rail_top_at_b": [0.323, 1.838]
+    },
+    "front": {
+      "section_hw_y": [[0.881, 0.328], [0.958, 0.511], [0.859, 0.966], [0.903, 1.081], [0.813, 1.278], [0.71, 1.798]],
+      "lean_deg": 11.221,
+      "outlines_hw_y": {
+        "headlamp": [[0.843, 1.017], [0.528, 0.996], [0.528, 0.87], [0.665, 0.872], [0.772, 0.903]],
+        "fog_lamp": [[0.828, 0.663], [0.578, 0.644], [0.578, 0.469], [0.797, 0.469]],
+        "grille": [[0.519, 1.022], [0.002, 1.01], [0.002, 0.761], [0.406, 0.761]],
+        "lower_intake": [[0.515, 0.636], [0.001, 0.636], [0.001, 0.482], [0.453, 0.482]],
+        "plate": [[0.25, 0.523], [0.002, 0.523], [0.002, 0.403], [0.25, 0.403]]
+      },
+      "mirror_out_hw_y": [1.14, 1.332]
+    },
+    "stations": [
+      {
+        "z": -2.204,
+        "y_bottom": 0.426,
+        "y_top": 0.672,
+        "y_belt": null,
+        "hw_body": 0.826,
+        "hw_shoulder": 0.8,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": null
+      },
+      {
+        "z": -2.146,
+        "y_bottom": 0.343,
+        "y_top": 0.95,
+        "y_belt": null,
+        "hw_body": 0.861,
+        "hw_shoulder": 0.8,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": null
+      },
+      {
+        "z": -2.09,
+        "y_bottom": 0.34,
+        "y_top": 1.067,
+        "y_belt": null,
+        "hw_body": 0.882,
+        "hw_shoulder": 0.8,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": null
+      },
+      {
+        "z": -1.375,
+        "y_bottom": 0.323,
+        "y_top": 1.186,
+        "y_belt": null,
+        "hw_body": 0.958,
+        "hw_shoulder": 0.9,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": null
+      },
+      {
+        "z": -0.871,
+        "y_bottom": 0.312,
+        "y_top": 1.258,
+        "y_belt": null,
+        "hw_body": 0.946,
+        "hw_shoulder": 0.863,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": null
+      },
+      {
+        "z": -0.836,
+        "y_bottom": 0.311,
+        "y_top": 1.263,
+        "y_belt": 1.263,
+        "hw_body": 0.945,
+        "hw_shoulder": 0.86,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": -0.476,
+        "y_bottom": 0.308,
+        "y_top": 1.495,
+        "y_belt": 1.225,
+        "hw_body": 0.943,
+        "hw_shoulder": 0.863,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": -0.075,
+        "y_bottom": 0.307,
+        "y_top": 1.753,
+        "y_belt": 1.247,
+        "hw_body": 0.942,
+        "hw_shoulder": 0.867,
+        "hw_roof": 0.71,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 0.322,
+        "y_bottom": 0.306,
+        "y_top": 1.788,
+        "y_belt": 1.269,
+        "hw_body": 0.94,
+        "hw_shoulder": 0.87,
+        "hw_roof": 0.73,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 1.103,
+        "y_bottom": 0.326,
+        "y_top": 1.779,
+        "y_belt": 1.323,
+        "hw_body": 0.951,
+        "hw_shoulder": 0.87,
+        "hw_roof": 0.73,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 1.375,
+        "y_bottom": 0.346,
+        "y_top": 1.776,
+        "y_belt": 1.323,
+        "hw_body": 0.958,
+        "hw_shoulder": 0.859,
+        "hw_roof": 0.722,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 1.852,
+        "y_bottom": 0.381,
+        "y_top": 1.771,
+        "y_belt": 1.323,
+        "hw_body": 0.935,
+        "hw_shoulder": 0.84,
+        "hw_roof": 0.708,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 2.108,
+        "y_bottom": 0.399,
+        "y_top": 1.768,
+        "y_belt": 1.323,
+        "hw_body": 0.907,
+        "hw_shoulder": 0.83,
+        "hw_roof": 0.7,
+        "hw_sill": 0.9,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 2.326,
+        "y_bottom": 0.421,
+        "y_top": 1.222,
+        "y_belt": null,
+        "hw_body": 0.849,
+        "hw_shoulder": 0.83,
+        "hw_roof": 0.7,
+        "hw_sill": 0.9,
+        "lean_deg": null
+      },
+      {
+        "z": 2.378,
+        "y_bottom": 0.495,
+        "y_top": 0.849,
+        "y_belt": null,
+        "hw_body": 0.788,
+        "hw_shoulder": 0.83,
+        "hw_roof": 0.7,
+        "hw_sill": 0.9,
+        "lean_deg": null
+      }
+    ]
+  },
+  "parts": {
+    "_doc": "Which parts the body has (VEHICLE_PLATFORM.md section 7) and how they hang, for the panel cutter (P2-332). Shut lines in cuts.side_z_y.",
+    "doors": 4,
+    "tailgate": {
+      "hinge": "top",
+      "note": "the 2022-on shape has a top-hinged lift gate (photos 02, 06); the older classic shape had a side-hinged door"
+    },
+    "bumper_f": {
+      "top_line": "bumper_f_top",
+      "clad": true
+    },
+    "bumper_r": {
+      "top_line": "bumper_r_top",
+      "clad": true
+    },
+    "clad": ["arch flares (black, 0.08 m)", "sill cladding with a silver strip", "lower bumpers with silver skid trims"],
+    "roof_rails": {
+      "top_m": 1.838,
+      "from_z": -0.05,
+      "to_z": 2
+    },
+    "spoiler": true,
+    "fuel_flap": {
+      "side": "left",
+      "outline": "fuel_flap"
+    }
+  },
+  "lamps": {
+    "_doc": "Lamp and grille outlines. Front ones are [half width, y] on the front face, in profile.front.outlines_hw_y (headlamp, fog_lamp, grille, lower_intake, plate); side outlines in cuts.side_z_y (headlamp_side, tail_lamp_side). The tail lamp is a tall strip down the D pillar that turns out into the body side at its foot (photo 02 and 10), here as [half width, y] from 02 with a plate scale of 180 px/m.",
+    "head": {
+      "kind": "twin projector with a C shaped running lamp",
+      "outline": "headlamp"
+    },
+    "fog": {
+      "kind": "C shaped running lamp around a small fog lamp",
+      "outline": "fog_lamp"
+    },
+    "tail": {
+      "kind": "vertical L shaped strip, red with a white reverse part at the foot",
+      "outline_hw_y": [[0.57, 1.55], [0.51, 1.55], [0.68, 1.08], [0.68, 0.85], [0.8, 0.85], [0.79, 1.08]]
+    },
+    "stop_high": {
+      "kind": "wide bar over the rear glass under the spoiler"
+    }
+  },
+  "grille": {
+    "_doc": "Front grille: six tall chrome slats over dark horizontal louvres in a frame that is wider at the top (outline: profile.front.outlines_hw_y.grille). The real car's middle badge is replaced by the Mahabali mark. The lower bumper has a wide honeycomb intake (lower_intake) over a silver skid trim.",
+    "slats": 6,
+    "slat_kind": "chrome, tall, narrowing to the bottom",
+    "louvres": "dark, horizontal",
+    "badge_at": "centre"
+  },
+  "badge": {
+    "_doc": "No real brand mark (P2-339 criterion 4). Word mark text and the parody mark, drawn into the plate and badge atlas by the part builders (P2-333).",
+    "word_mark": "BICHHOO",
+    "word_mark_at": ["tailgate, right of the plate", "bonnet front lip"],
+    "make_mark": "Mahabali",
+    "make_mark_shape": "a round shield with a scorpion tail curled up and over it, sting forward, in chrome; no letters, no twin peaks, nothing like any real maker's mark",
+    "make_mark_at": ["grille centre", "tailgate centre", "steering wheel hub", "wheel centre caps"],
+    "trim_text": "Z9",
+    "trim_text_at": "tailgate, left"
+  },
+  "arches": {
+    "front": {
+      "centre": [-1.36, 0.469],
+      "radius_outer_m": 0.502,
+      "lip_m": 0.08,
+      "radius_opening_m": 0.422,
+      "from": ["arch_f_fore", "arch_f_top", "arch_f_aft"]
+    },
+    "rear": {
+      "centre": [1.373, 0.458],
+      "radius_outer_m": 0.491,
+      "lip_m": 0.08,
+      "radius_opening_m": 0.411,
+      "from": ["arch_r_fore", "arch_r_top", "arch_r_aft"]
+    }
+  },
+  "cuts": {
+    "side_z_y": {
+      "bonnet_side": [[-1.944, 1.07], [-1.389, 1.106], [-0.826, 1.168]],
+      "bumper_f_top": [[-2.032, 0.84], [-1.944, 0.779], [-1.838, 0.682]],
+      "door_fl_front": [[-0.826, 1.23], [-0.834, 0.807], [-0.851, 0.428]],
+      "door_fl_rear": [[0.249, 1.241], [0.25, 0.809], [0.251, 0.377]],
+      "door_rl_rear": [[1.262, 1.304], [1.263, 1.075], [1.245, 0.899]],
+      "bumper_r_top": [[1.889, 0.741], [2.048, 0.724], [2.241, 0.724]],
+      "tailgate_side": [[1.976, 1.702], [2.108, 1.34], [2.179, 1.032], [2.197, 0.741]],
+      "fuel_flap": [[1.562, 1.155], [1.818, 1.155], [1.818, 0.996], [1.563, 0.996]],
+      "handle_f": [[-0.085, 1.134], [0.17, 1.135], [0.17, 1.055], [-0.085, 1.055]],
+      "handle_r": [[0.972, 1.18], [1.227, 1.18], [1.227, 1.119], [0.972, 1.118]],
+      "headlamp_side": [[-2.05, 1.052], [-1.786, 1.052], [-1.856, 0.841], [-2.032, 0.84]],
+      "tail_lamp_side": [[1.94, 1.693], [2.02, 1.693], [2.214, 1.253], [2.214, 1.059], [2.065, 1.058], [2.091, 1.252]]
+    }
+  },
+  "trace": {
+    "tool": "node tools/vehicles/profile_trace.mjs suv_bichhoo --write",
+    "picks": "harness/design/reference/cars/suv_bichhoo/trace.json",
+    "report": "harness/reports/cars/suv_bichhoo/trace_report.json",
+    "derived": {
+      "front_overhang_m": 0.869,
+      "rear_overhang_m": 1.043,
+      "traced_length_m": 4.662,
+      "roof_m": 1.788,
+      "rails_top_m": 1.838,
+      "sill_m": 0.307,
+      "belt_at_b_m": 1.269,
+      "arch_front_centre_z_m": -1.36,
+      "arch_rear_centre_z_m": 1.373,
+      "front_lean_deg": 11.221,
+      "front_half_widths_m": {
+        "roof_corner": 0.71,
+        "a_base": 0.813,
+        "shoulder": 0.903,
+        "lamp_out": 0.859,
+        "widest": 0.958,
+        "bumper_corner": 0.881,
+        "mirror_out": 1.14,
+        "rail_top": 0,
+        "bonnet_lip": 0
+      }
+    }
+  }
+}
