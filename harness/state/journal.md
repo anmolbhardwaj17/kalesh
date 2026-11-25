@@ -149,3 +149,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 05:59 replan RP-69 from note mmwvdyumb: applied: P2-350 folded rooms with per-face images added; art prompts per trade requested
 - 2026-11-25 05:59 mentor message mmwvdyumb handled (triage direction): Yes, understood: one straight-on image per wall, made for that wall, so nothing stretches. Task P2-350 added; the art-director writes the per-wall prompts for you.
 - 2026-11-25 05:59 mentor message mmwvdz8ij handled (triage answer): Engine (P2-327) and car cost fix (P2-349) are merged; starting the exhaust task P2-328 now.
+- 2026-11-25 06:00 [P2-328] start (attempt 1): Exhaust: tailpipe, haze and heat, and the engine note from a loop bank
