@@ -530,7 +530,29 @@
           "timeout": 600000
         }
       ],
-      "_note": "P2-327. The engine and gearbox of suv_mule in the course scene, input only (vehicle('run') presses the InputMap actions; the drivetrain of game/vehicles/platform/drivetrain.gd from the ladder_suv numbers as they are): engine (full throttle on the straight) 0 to 100 km/h in 11.0 to 13.5 s, top speed 155 to 172 km/h (the measured acceleration in the last gear fitted to zero), the 1st to 2nd shift from about 3,900 to 2,050 to 2,250 rpm, the engine 750 to 4,500 rpm while moving, the launch held near 1,400 rpm; coast: foot off at 100 km/h, 85 to 92 km/h after 5 s; ramp: the north flyover ramp's 6 percent grade entered at 100 km/h with full throttle, under 5 km/h lost; vehicle('info') carries rpm, gear and load. Shots with D.input: platform_engine_launch, platform_engine_ramp, platform_engine_speed. Windowed (shots), probes at time scale 4."
+      "_note": "P2-327. The engine and gearbox of suv_mule in the course scene, input only (vehicle('run') presses the InputMap actions; the drivetrain of game/vehicles/platform/drivetrain.gd from the ladder_suv numbers as they are): engine (full throttle on the straight) 0 to 100 km/h in 11.0 to 13.5 s, top speed 155 to 172 km/h (the measured acceleration in the last gear fitted to zero), the 1st to 2nd shift from about 3,900 to 2,050 to 2,250 rpm, the engine 750 to 4,500 rpm while moving, the launch held near 1,400 rpm; coast: foot off at 100 km/h, 85 to 92 km/h after 5 s; ramp: the north flyover ramp's 6 percent grade entered at 100 km/h with full throttle, under 5 km/h lost; vehicle('info') carries rpm, gear and load. Shots with D.input: platform_engine_launch, platform_engine_ramp, platform_engine_speed. Windowed (shots), probes at time scale 4. P2-328: the engine note, car('audio') sampled 5 times on a real full throttle launch at time scale 1 (idle, the launch, high in 1st, 2nd after the shift, full load in 3rd): the heard loops' pitch within 3 percent of the engine rpm, 2 loops heard at most, no gap over 20 ms on the Engine bus meter through the shifts, full load 6 to 10 dB over idle, the script under 0.02 ms a tick."
+    },
+    {
+      "name": "platform_exhaust",
+      "query": "light=afternoon",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_exhaust.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-328. The exhaust of suv_mule in the car bay (afternoon, pinned 15:30). Real inputs for the drive; car('block') staging, and the drawn gear posed at its travel ends only with the sim held. bay_rear34 with the body at idle: the haze emits, the shimmer shows, no puff, no effect casts a shadow, 24 particles or fewer, each effect under 5 percent of the frame; full throttle from rest: one dark puff 0.3 s later, gone by 2 s; bay_under at ride, full bump and full droop (plus a twisted axle and the physics droop on the frame stand): the drawn exhaust clears the frame and the moving parts by 5 mm or more; car('stats') still within 4,500 triangles and 18 draw calls. Shots bay_rear34_idle, bay_rear34_puff, bay_rear34_puff_2s, bay_under_exhaust_ride, bay_under_exhaust_bump, bay_under_exhaust_droop."
+    },
+    {
+      "name": "platform_exhaust_cost",
+      "query": "light=afternoon",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_exhaust_cost.js",
+          "timeout": 900000
+        }
+      ],
+      "_note": "P2-328 perf. The GPU cost of the exhaust picture at its worst (haze full, a puff each second, the shimmer at full heat: car('exhaust', {fx: 'all'})) against none (fx 'off') in bay_rear34 with the body: the perf window method (ballast, quiet machine, same-run reference, 8 alternating pairs, the largest dropped); budget 0.05 ms. GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged. Shot bay_rear34_exhaust_all."
     },
     {
       "name": "platform_fit_city",

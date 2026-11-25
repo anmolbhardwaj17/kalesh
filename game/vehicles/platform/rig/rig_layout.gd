@@ -82,6 +82,8 @@ static func from_tune(t: Resource) -> Dictionary:
 		"discR": float(rig.get("discM", 0.30)) * 0.5, "rim": str(rig.get("rim", "alloy_6")),
 		"hubs": hubs, "front": front, "rear": rear, "zf": zf, "zr": zr, "hf": hf, "hr": hr,
 		"up": t.travel_up, "down": t.travel_down, "bottom": bottom, "halfLen": half_len,
+		# the exhaust (P2-328, rig_exhaust.gd): pipes, side, tip, fuel and the tip at the body's exit mount
+		"exhaust": rig.get("exhaust", {}),
 	}
 	# front corners, per wheel (side +1 right, -1 left)
 	var corners := {}

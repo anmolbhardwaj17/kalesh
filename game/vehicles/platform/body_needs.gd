@@ -56,6 +56,13 @@ static func read(nb: Dictionary) -> Dictionary:
 		errs.append("needs_missing:box_m")
 	elif not (box is Array) or (box as Array).size() != 3 or not (_pos(box[0]) and _pos(box[1]) and _pos(box[2])):
 		errs.append("needs_bad:box_m")
+	# the body's exhaust exit mount (P2-328): [right of the centre, height over the ground at ride, out past the body's
+	# rear face], metres; [] when the body gives none (the chassis's exhaust side decides)
+	var ex: Variant = nb.get("exhaust_exit_m")
+	if ex == null:
+		out["exhaust_exit_m"] = []
+	elif not (ex is Array) or (ex as Array).size() != 3 or not (_num(ex[0]) and _pos(ex[1]) and _num(ex[2])):
+		errs.append("needs_bad:exhaust_exit_m")
 	for k: String in OPTIONAL:
 		var v: Variant = nb.get(k)
 		if v == null or (v is float and is_nan(v)):

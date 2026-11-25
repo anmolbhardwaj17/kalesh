@@ -171,6 +171,53 @@ func tube(a: Vector3, b: Vector3, r: float, sides := 8, caps := true) -> void:
 	xf = old
 
 
+## A round pipe swept along a polyline (the exhaust, P2-328): `sides` sides of radius r, smooth round. The section is
+## carried from segment to segment without twist (turned about each bend's own axis), and each joint's ring is the
+## incoming section cut by the bend's bisecting plane (a mitre: the walls stay straight up to the joint). Open ends.
+func pipe(pts: Array, r: float, sides := 8) -> void:
+	var n := pts.size()
+	if n < 2:
+		return
+	var dirs: Array[Vector3] = []
+	for i in n - 1:
+		dirs.append(((pts[i + 1] as Vector3) - (pts[i] as Vector3)).normalized())
+	var u := _frame_x(dirs[0]).y
+	var rings := []
+	for i in n:
+		var p: Vector3 = pts[i]
+		var din: Vector3 = dirs[maxi(0, i - 1)]
+		var dout: Vector3 = dirs[mini(n - 2, i)]
+		var t := (din + dout).normalized()
+		var v := din.cross(u).normalized()
+		var ring: Array[int] = []
+		for k in sides + 1:
+			var a := TAU * float(k) / sides
+			var off := (u * cos(a) + v * sin(a)) * r
+			# onto the bisecting plane along the incoming segment
+			var q := p + off - din * (off.dot(t) / maxf(0.2, din.dot(t)))
+			ring.append(vert(q, off))
+		rings.append(ring)
+		if i > 0 and i < n - 1:
+			var ax := din.cross(dout)
+			if ax.length() > 1e-6:
+				# the section turned onto the outgoing segment about the bend's axis (no twist)
+				u = u.rotated(ax.normalized(), din.signed_angle_to(dout, ax.normalized()))
+			u = (u - dout * u.dot(dout)).normalized()
+	for i in n - 1:
+		var r0: Array = rings[i]
+		var r1: Array = rings[i + 1]
+		var mid := ((pts[i] as Vector3) + (pts[i + 1] as Vector3)) * 0.5
+		for k in sides:
+			var hint := (verts[r0[k]] + verts[r0[k + 1]] + verts[r1[k]] + verts[r1[k + 1]]) * 0.25
+			var h := _unmirror(hint - (xf * mid if not mirror else _mirror_pt(xf * mid)))
+			tri(r0[k], r0[k + 1], r1[k + 1], h)
+			tri(r0[k], r1[k + 1], r1[k], h)
+
+
+func _mirror_pt(p: Vector3) -> Vector3:
+	return Vector3(-p.x, p.y, p.z)
+
+
 ## A swept rectangular section along a polyline (a frame rail): w across (in the plane of `side`), h along `up`.
 ## Joints are mitred; flat faces; the ends are closed.
 func rail(pts: Array, w: float, h: float, up := Vector3.UP) -> void:
