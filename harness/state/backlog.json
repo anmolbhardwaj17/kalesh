@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T19:36:34.095Z",
+  "updated": "2026-11-25T19:41:46.261Z",
   "phases": [
     {
       "id": "P0",
@@ -18706,6 +18706,29 @@
       "done": "2026-11-25T19:16:01.873Z",
       "summary": "Full-detail Scorpio N (suv_n_raw, 1,355,356 triangles, real badges kept by owner request, strip before release in DEFERRED.md) on the ladder_suv chassis with its own wheels; Play buttons 'Scorpio N full detail' (city) and '... on the course'. Orchestrator on snapshot 92710739: drive_scorpio_raw 330 m, F out and in, p95 14.0 ms; drive_scorpio_raw_course ok; platform_raw 38 parts, arches 0.48 mm off; 0 console errors; load time 11.3 and 13.0 s over the 10 s game line (45 MB test pack, expected; not a game pack); playcopy.test 7/7; shots bay_close_front34_raw and drive_scorpio_raw_moving read, clean.",
       "commit": "bf118fd4"
+    },
+    {
+      "id": "P2-426",
+      "phase": "P2",
+      "title": "Checkpoint 5 red: VERIFY.md 'Loaded machine (P2-309)' rule line has no row in rules.json",
+      "desc": "Street checkpoint 5 on main b441dcba (after P2-364, P2-333/334, P2-339, P2-163/309, P2-425, P2-307): verify --quick failed only on harness/bin/rules.test.mjs coverage: unmapped harness/design/VERIFY.md:133 'Loaded machine (P2-309)'. Add the rule row.",
+      "accept": [
+        "rules.test.mjs passes; node harness/bin/rules.mjs coverage prints nothing unmapped",
+        "verify --quick checks green",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T19:41:46.260Z",
+      "model": "sonnet",
+      "type": "tooling"
     }
   ]
 }
