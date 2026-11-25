@@ -158,3 +158,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 06:17 mentor message mmwvelp14 handled (triage answer): Fixed: the cards were on main but the dashboard reads the checkout, which was on the shop task's branch. All 12 show now; refresh the page.
 - 2026-11-25 06:18 replan RP-72 from note mmwvenlb8: applied: Art-director: room cards to top, 2026 look, 12 night cards
 - 2026-11-25 06:18 mentor message mmwvenlb8 handled (triage direction): Golden planting helps the street trees; Lutyens planting can wait. Room cards are being moved to the top, rewritten for a 2026 Delhi look, with a night prompt for each to paste in the same chat.
+- 2026-11-25 06:21 mentor message mmwver0h8 handled (triage answer): Cleared all 4: the shop room question is answered by your folded room idea, the Red Fort photo task is closed, the early look is old, and the Fable note needs nothing.
