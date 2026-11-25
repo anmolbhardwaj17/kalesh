@@ -139,6 +139,17 @@ func view(name: String, opts := {}) -> Dictionary:
 	if name == "bay_chase":
 		chase.current = true
 		return {"view": name, "camera": "chase"}
+	# a body pack's camera hint for this view (P2-332: the close views of a body's own shut line and arch)
+	if kit != null and (kit.pack.mounts as Dictionary).has("view_" + name):
+		var hm: Dictionary = kit.pack.mounts["view_" + name]
+		var lx: Transform3D = (v.get_node("Lean") as Node3D).global_transform
+		var e: Vector3 = lx * ((hm.pos as Vector3) + kit.offset)
+		var tg: Vector3 = lx * ((hm.at as Vector3) + kit.offset)
+		cam.fov = float(hm.get("fov", 45.0))
+		cam.global_position = e
+		cam.look_at(tg, Vector3.UP)
+		cam.current = true
+		return {"view": name, "eye": [e.x, e.y, e.z], "target": [tg.x, tg.y, tg.z], "fov": cam.fov, "hint": true}
 	if not VIEWS.has(name):
 		return {"error": "unknown view %s (%s, bay_chase)" % [name, ", ".join(VIEWS.keys())]}
 	var spec: Array = VIEWS[name]
@@ -233,6 +244,35 @@ func _stands(n: Node3D, prof: Dictionary) -> void:
 	mi.name = "Stands"
 	mi.mesh = mesh
 	n.add_child(mi)
+
+
+## A backdrop standing beside the car on its right (x m out in the car's frame), unshaded magenta (a colour nothing in
+## the bay has, so a light paint highlight is never taken for it) and casting no shadow: what shows through a wheel
+## arch from the left side (car('liner'), P2-332). on false removes it.
+func backdrop(on: bool, x := 2.4) -> Dictionary:
+	var old := get_node_or_null("Backdrop")
+	if old != null:
+		remove_child(old)
+		old.free()
+	if not on:
+		return {"backdrop": false}
+	var v := player()
+	var mi := MeshInstance3D.new()
+	mi.name = "Backdrop"
+	var q := QuadMesh.new()
+	q.size = Vector2(9.0, 4.0)
+	mi.mesh = q
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1, 0, 1)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var foot: Vector3 = v.foot_position()
+	var b := Basis(Vector3.UP, -float(v.heading))
+	mi.transform = Transform3D(b * Basis(Vector3.UP, PI * 0.5), foot + b * Vector3(x, 2.0, 0.0))
+	add_child(mi)
+	return {"backdrop": true, "x": x}
 
 
 ## Puts a block under a wheel (fl, fr, rl, rr), a stand across the pit under the frame (frame), or none, and stages

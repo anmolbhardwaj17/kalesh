@@ -25,7 +25,8 @@ const STREET_LAMPS := preload("res://render/street_lamps.gd")
 ## (0.38 and 0.62) read as a wet mirror under every lamp; now the road keeps about its day roughness (the night value
 ## only caps it), so lamp pools are soft and diffuse and only polished wheel tracks and paint catch a highlight.
 const NIGHT_ROUGHNESS := 0.85
-const NIGHT_SPECULAR := 0.4
+## P2-164 (fault e, owner "a dry road at night is matte, never a glossy sheet"): 0.3, with the lamps' spec at 0.5.
+const NIGHT_SPECULAR := 0.3
 ## Light flat stand-ins at full night: albedo gain, and how far toward a cool grey (night_flat).
 const NIGHT_FLAT_GAIN := 0.76
 const NIGHT_FLAT_COOL := 0.5

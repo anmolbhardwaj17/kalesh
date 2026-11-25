@@ -121,7 +121,10 @@ void fragment() {
 	// night: the fog colour is dark; a floodlit landmark keeps a warm wash of its lights
 	float sky = dot(fog_color, vec3(0.2126, 0.7152, 0.0722));
 	float night = 1.0 - smoothstep(0.05, 0.25, sky);
-	EMISSION = alb * fog_color * lift * a + alb * vec3(1.0, 0.8, 0.58) * 0.3 * night * floodlit;
+	// (P2-164) a wall washed by ground floods (floodlit over 1, landmarks.gd FLOOD_FAR) takes the floods' amber, as
+	// level 0's lib_surface `flood` does
+	vec3 warm = mix(vec3(1.0, 0.8, 0.58), vec3(1.0, 0.64, 0.36), smoothstep(1.0, 3.0, floodlit));
+	EMISSION = alb * fog_color * lift * a + alb * warm * 0.3 * night * floodlit;
 #ifdef AIR
 #ifdef FAR_FADE
 	ALPHA = air * (1.0 - smoothstep(fade_from, fade_to, lm_fog));

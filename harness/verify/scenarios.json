@@ -567,6 +567,18 @@
       "_note": "P2-331. The body loft (game/vehicles/platform/body/loft.gd) on the test saloon (game/data/vehicles/platform/bodies/test_saloon.json, made-up profiles) in the car bay: car('loft') shows the skin where the car stands on four axle stands. The build: four levels (player 14,000 to 18,000 triangles, traffic 4,000 to 5,000, level 1 1,400 to 2,000, level 2 400 to 600) in under 150 ms, the second load cached. Shots: the stripe test bay_zebra_side, bay_zebra_front34, bay_zebra_rear34 (player level), the paint bay_side_loft, bay_front34_loft, bay_lamp_fl_loft, and per lower level bay_zebra_front34_{traffic,l1,l2} and bay_side_loft_{traffic,l1,l2}. The geometry numbers (outline overlap, face angles, slivers, coplanar faults) come from node tools/vehicles/audit.mjs test_saloon."
     },
     {
+      "name": "platform_panels",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_panels.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-332. The panel cutter (game/vehicles/platform/body/panels.gd) on the test saloon in the car bay: vehicle('use', {id: 'test_saloon'}) on the ladder_suv chassis, the lofted skin cut into its parts (packs/test_saloon.gd). car('body'): body_pack_check passes, the arches over the wheels, 24 draw calls or fewer. Close shots from the pack's camera hints (bay_gap_door, bay_wheel_fl, 1 to 3 m off). car('liner'): no backdrop pixel (an unshaded magenta board beside the car) through the front left arch with the liners, nor with only the arch's own panels and liners on (the A/B without the liners shows it), the arch lip 12 to 25 mm proud. car('open') for each door, the bonnet and the boot at 0.2 to 1.0 of its limits: an edge 6 mm thick or more, its sweep from shut crosses the body by 3 mm or less. Shots bay_front34_panels, bay_side_panels, bay_rear34_panels, bay_zebra_side_panels, bay_zebra_front34_panels, bay_gap_door, bay_wheel_fl, bay_wheel_fl_liner_backdrop, bay_wheel_fl_noliner_backdrop, bay_front34_panels_open, bay_rear34_panels_open. The geometry numbers (gaps, borders, flanges, CUSTOM0, slivers, coplanar faults, triangles): node tools/vehicles/audit.mjs test_saloon --panels."
+    },
+    {
       "name": "platform_row",
       "query": "light=afternoon",
       "viewport": [1600, 900],

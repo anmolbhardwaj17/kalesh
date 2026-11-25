@@ -6,9 +6,11 @@ extends RefCounted
 
 const SHADER := preload("res://vehicles/shaders/headlight_pool.gdshader")
 ## How far ahead of the bumper the pool reaches (m), its width at the lamps and at the far end (a two-wheeler's is
-## narrower: one lamp), and its height over the body's ground point (m).
-const BEAM_M := 11.0
-const WIDTH := {"wide": [1.5, 3.4], "narrow": [0.7, 1.8]}
+## narrower: one lamp), and its height over the body's ground point (m). P2-164: a little longer and wider than the
+## P2-292 quad, since the shader's beam is now soft on every side (a gaussian across: the lit core is about 0.6 of the
+## quad's width, the rest a skirt fading to nothing).
+const BEAM_M := 13.0
+const WIDTH := {"wide": [1.6, 4.2], "narrow": [0.8, 2.2]}
 const LIFT_M := 0.04
 
 static var _mat: ShaderMaterial = null
