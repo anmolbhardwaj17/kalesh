@@ -382,3 +382,8 @@ Owner 2026-11-25 (mmwwdc3f5): "I feel importing a 3D model would be a better ide
 - Six more cars from the owner's files (Dzire, Ertiga, Baleno, Eeco, Triber, Alto 800; owner 2026-11-25: "How much time will it take to import all these cars in our game now?"): one reference task in the light slot (P2-446), two new chassis files because ladder_suv does not fit them (P2-447: mono_fwd front drive, van_rwd for the Eeco), one intake task per car (P2-448 to P2-453, the Dzire first as the most common Delhi car), and one task after the golden gate that puts them in traffic and parking (P2-454). The Innova and Endeavour files stay later (DEFERRED.md).
 - Traffic levels keep only a simple cabin (400 triangles or less) behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (the 2026-11-26 near ring). Why: the owner asked whether traffic cars could skip interiors and show them up close (mmwwdzscy); the near ring already swaps those cars to the player level, so the traffic levels can drop the full cabin at no visible cost.
 By: planner, replan RP-80.
+
+## 2026-11-26 Builder count: two now, one after the car lane
+Quote: "No, we can run for now, but after this, only two builders at a time. That too, until the card is built. After that, it will be one builder at a time only." (read "card" as "car").
+Decision: the three agents running at the message (street builder P2-430 with P2-441, car builder P2-344, light slot P2-446) finish. After that, at most two builders at once: one street, one car. The light slot ends with P2-446. When the car lane tasks are built (CAR LANE goes OFF), one builder at a time. Verifiers and judges for those tasks still run.
+Why: the owner's call on how much runs at once.
