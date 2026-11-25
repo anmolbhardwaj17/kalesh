@@ -6,7 +6,9 @@
 ## clear, 6 red or 7 amber in UV2 so vehicle_p_glass draws it as a tinted lens, mounted in the lamp).
 ## spec: {pid, idx, lens_idx, x: [lo, hi], y: [lo, hi] (on the face, pack space), depth (the pocket's), end (nose or
 ##        tail), face_z, cells: [{type: projector | reflector | bulb, role (1 low, 2 high, 3 tail, 4 reverse,
-##        5 indicator, 6 fog), u: [0..1], v: [0..1] (the cell in the rect), lens: clear | red | amber}]}
+##        5 indicator, 6 fog), u: [0..1], v: [0..1] (the cell in the rect), lens: clear | red | amber}], shell (optional,
+##        with sx and skin: the swept outer shell of lamp_shell.gd, which then carries the lens and the far levels; type
+##        led: a shallow stepped cavity with no bulb, for LED tail units)}
 ## Level 0 fills the pocket: the lens set in LENS_IN with a slight bulge and a dark edge back to its seat; per cell a
 ## closed reflector bowl (its concave face to the front) and a bulb at its focus, or a projector (a lens dome on a dark
 ## barrel) in a shallower bowl. Levels 1 to 3 (no pockets in the face there): a thin box per cell (one per unit at
@@ -16,6 +18,7 @@
 extends RefCounted
 
 const Geo := preload("res://vehicles/platform/pack_geo.gd")
+const Shell := preload("res://vehicles/platform/body/parts/lamp_shell.gd")
 
 const LENS_IN := 0.003
 const BULGE := 0.0025
@@ -43,14 +46,21 @@ static func build(spec: Dictionary) -> Dictionary:
 	var depth := 0.0
 	for lv in 4:
 		var g := _geo(spec, int(spec.idx))
+		var l := _geo(spec, int(spec.lens_idx))
+		var shell := spec.has("shell")
 		if lv == 0:
 			depth = maxf(depth, _units(g, spec))
+			if shell:
+				# the swept outer shell carries the lens (lamp_shell.gd): its front is LENS_OFF proud of the face
+				Shell.build(g, l, spec)
+				depth += Shell.LENS_OFF + (LENS_IN - BULGE)
+			else:
+				_lens(l, spec)
+		elif shell:
+			Shell.far(g, spec, lv)
 		else:
 			_flat(g, spec, lv)
 		lamp_levels.append(g.arrays())
-		var l := _geo(spec, int(spec.lens_idx))
-		if lv == 0:
-			_lens(l, spec)
 		lens_levels.append(l.arrays())
 	# the mount: the low beam's cell when the unit has one (the headlight pool starts there), else the first
 	var c0: Dictionary = (spec.cells as Array)[0]
@@ -127,6 +137,13 @@ static func _units(g: Geo, spec: Dictionary) -> float:
 		# the bowl: lathe about X turned onto the unit's z (into the body), stretched to the cell
 		g.xf = old * Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, sy, 0), Vector3(-sx, 0, 0)), Vector3(ctr.x, ctr.y, 0.0))
 		g.set_paint(COL_BOWL[lens], CLS_BOWL, 0.9)
+		if t == "led":
+			# an LED cavity: a stepped reflector, no bulb (the light is the bars and strips of the shell)
+			g.lathe([Vector2(BOWL_IN + bd, 0.0), Vector2(BOWL_IN + bd * 0.3, R * 0.85), Vector2(BOWL_IN, R + 0.0025),
+				Vector2(BOWL_IN + bd + WALL, 0.0)], int(spec.get("seg", SEG)), Vector3.ZERO, 30.0)
+			deepest = maxf(deepest, BOWL_IN + bd + WALL)
+			g.xf = old
+			continue
 		g.lathe([Vector2(BOWL_IN + bd, 0.0), Vector2(BOWL_IN + bd * 0.55, R * 0.62), Vector2(BOWL_IN + bd * 0.18, R * 0.9),
 			Vector2(BOWL_IN, R), Vector2(BOWL_IN, R + 0.0025), Vector2(BOWL_IN + bd + WALL, 0.0)], int(spec.get("seg", SEG)), Vector3.ZERO, 50.0)
 		deepest = maxf(deepest, BOWL_IN + bd + WALL)
@@ -137,16 +154,16 @@ static func _units(g: Geo, spec: Dictionary) -> float:
 			var a1 := a0 + rp * 0.75
 			var a2 := minf(D - WALL, BOWL_IN + bd + 0.012)
 			g.set_paint(COL_BULB, cls, 1.0)
-			g.lathe([Vector2(a0, 0.0), Vector2(a0 + rp * 0.18, rp * 0.6), Vector2(a0 + rp * 0.45, rp * 0.92), Vector2(a1, rp)], 10, Vector3.ZERO, 50.0)
+			g.lathe([Vector2(a0, 0.0), Vector2(a0 + rp * 0.18, rp * 0.6), Vector2(a0 + rp * 0.45, rp * 0.92), Vector2(a1, rp)], 8, Vector3.ZERO, 50.0)
 			g.set_paint(COL_BARREL, 2, 0.6)
-			g.lathe([Vector2(a1, rp), Vector2(a1, rp * 1.12), Vector2(a2, rp * 1.12), Vector2(a2, 0.0)], 10, Vector3.ZERO, 50.0)
+			g.lathe([Vector2(a1, rp), Vector2(a1, rp * 1.12), Vector2(a2, rp * 1.12), Vector2(a2, 0.0)], 8, Vector3.ZERO, 50.0)
 			deepest = maxf(deepest, a2)
 		else:
 			var rb := clampf(R * 0.22, 0.004, 0.007)
 			var f0 := BOWL_IN + bd * 0.3
 			var f1 := BOWL_IN + bd * 0.78
 			g.set_paint(COL_BULB, cls, 1.0)
-			g.lathe([Vector2(f0, 0.0), Vector2(f0 + rb * 0.35, rb * 0.8), Vector2((f0 + f1) * 0.5, rb), Vector2(f1, rb * 0.7), Vector2(f1, 0.0)], 8, Vector3.ZERO, 50.0)
+			g.lathe([Vector2(f0, 0.0), Vector2(f0 + rb * 0.35, rb * 0.8), Vector2((f0 + f1) * 0.5, rb), Vector2(f1, rb * 0.7), Vector2(f1, 0.0)], 6, Vector3.ZERO, 50.0)
 		g.xf = old
 	return deepest - (LENS_IN - BULGE)
 

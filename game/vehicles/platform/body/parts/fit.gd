@@ -123,6 +123,17 @@ static func _lamp(ctx: Dictionary, l: Dictionary, errs: Array, stats: Dictionary
 			"depth": float(rc.depth_m), "end": end, "face_z": fz, "cells": cells, "seg": int(l.get("seg", 12)),
 			# in a pocket of a sloped face (a bumper's) the walls lean with the face: the bowls keep further off them
 			"wall_clear": 0.008 if rc.has("on") else 0.003}
+		if l.has("shell"):
+			# the swept outer shell (lamp_shell.gd) laid on the parent's skin; the pocket under it is its hole
+			var shp: Dictionary = (l.shell as Dictionary).duplicate(true)
+			if not shp.has("hole"):
+				shp["hole"] = {"x": [rx0, rx1], "y": rc.y}
+			spec["shell"] = shp
+			spec["sx"] = sx
+			var over: Array = [parent]
+			for q: String in shp.get("skin", []):
+				over.append(q.replace("{s}", "l" if side == 0 else "r"))
+			spec["skin"] = skin(ctx, over, end)
 		var r := Lamp.build(spec)
 		var kind := "ind" if pid.begins_with("ind") else "lamp"
 		add(ctx, pid, r.lamp, {"kind": "in", "parent": parent} if parent != "" else {"kind": "fixed"}, kind)
@@ -132,6 +143,70 @@ static func _lamp(ctx: Dictionary, l: Dictionary, errs: Array, stats: Dictionary
 			"depth_m": r.depth, "role": role}
 		_stat(stats, str(l.id), int(r.tris.lamp))
 		_stat(stats, "lens", int(r.tris.lens))
+
+
+## A sampler of the skin of some parts for the lamp shells: Callable(x, y) -> the most outward point of their level 0
+## along z at (x, y) (z NAN on a miss), over the outward facing triangles only. A point in a recess of that end face (12 mm round
+## it) samples the nearest point outside it, so a shell bridges its pocket on the face's plane. Cached in ctx.
+static func skin(ctx: Dictionary, pids: Array, end: String) -> Callable:
+	var key := "_skin_%s_%s" % ["+".join(pids), end]
+	if ctx.has(key):
+		return ctx[key]
+	var want := -1.0 if end == "nose" else 1.0
+	var vv := PackedVector3Array()
+	var ix := PackedInt32Array()
+	for pid: String in pids:
+		if not (ctx.parts as Dictionary).has(pid):
+			continue
+		var l0: Dictionary = ctx.parts[pid].levels[0]
+		var base := vv.size()
+		vv.append_array(l0.verts)
+		for i: int in l0.idx:
+			ix.append(base + i)
+	var bins := {}
+	for t in ix.size() / 3:
+		var a := vv[ix[t * 3]]
+		var b := vv[ix[t * 3 + 1]]
+		var c := vv[ix[t * 3 + 2]]
+		var n := (b - a).cross(c - a)
+		if n.length_squared() < 1e-14 or absf(n.normalized().z) < 0.05:
+			continue
+		var lo := Vector2(minf(a.x, minf(b.x, c.x)), minf(a.y, minf(b.y, c.y)))
+		var hi := Vector2(maxf(a.x, maxf(b.x, c.x)), maxf(a.y, maxf(b.y, c.y)))
+		for bx in range(floori(lo.x / SKIN_BIN), floori(hi.x / SKIN_BIN) + 1):
+			for by in range(floori(lo.y / SKIN_BIN), floori(hi.y / SKIN_BIN) + 1):
+				var k := Vector2i(bx, by)
+				if not bins.has(k):
+					bins[k] = []
+				(bins[k] as Array).append(t)
+	var holes: Array[Rect2] = []
+	for rc: Dictionary in ((ctx.body as Dictionary).get("panels", {}) as Dictionary).get("recesses", []):
+		if str(rc.end) == end:
+			for sx: float in [-1.0, 1.0]:
+				var x0 := float(rc.x[0]) * sx
+				var x1 := float(rc.x[1]) * sx
+				holes.append(Rect2(minf(x0, x1), float(rc.y[0]), absf(x1 - x0), float(rc.y[1]) - float(rc.y[0])).grow(0.012))
+	var f := func(x: float, y: float) -> Vector3:
+		var q := Vector2(x, y)
+		for h: Rect2 in holes:
+			if h.has_point(q):
+				var d := [q.x - h.position.x, h.end.x - q.x, q.y - h.position.y, h.end.y - q.y]
+				var m := d.find(d.min())
+				q = [Vector2(h.position.x - 1e-4, q.y), Vector2(h.end.x + 1e-4, q.y), Vector2(q.x, h.position.y - 1e-4), Vector2(q.x, h.end.y + 1e-4)][m]
+		var k := Vector2i(floori(q.x / SKIN_BIN), floori(q.y / SKIN_BIN))
+		var best := NAN
+		if bins.has(k):
+			var o := Vector3(q.x, q.y, 50.0 * want)
+			for t: int in bins[k]:
+				var hit: Variant = Geometry3D.ray_intersects_triangle(o, Vector3(0.0, 0.0, -want), vv[ix[t * 3]], vv[ix[t * 3 + 1]], vv[ix[t * 3 + 2]])
+				if hit is Vector3 and (is_nan(best) or (hit as Vector3).z * want > best * want):
+					best = (hit as Vector3).z
+		return Vector3(q.x, q.y, best) if q == Vector2(x, y) or is_nan(best) else Vector3(x, y, best)
+	ctx[key] = f
+	return f
+
+
+const SKIN_BIN := 0.02
 
 
 static func _grille(ctx: Dictionary, gspec: Dictionary, errs: Array, stats: Dictionary) -> void:

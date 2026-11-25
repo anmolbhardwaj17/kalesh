@@ -130,7 +130,21 @@
           {"type": "projector", "role": 1, "u": [0.5, 1], "lens": "clear"}
         ],
         "sub_u": [0.0, 0.69],
-        "seg": 10
+        "seg": 8,
+        "shell": {
+          "_doc": "The swept outline (P2-333 round 2, parts/lamp_shell.gd): columns [x, y_bot, y_top] from the grille out round the nose corner, rising to a point; a light signature along the top with a short leg down the inner end, a chrome line under it, reflector fins in the outer housing. From the dated photos veh_lamp_head 01 and 04.",
+          "cols": [[0.118, 0.584, 0.736], [0.2, 0.582, 0.744], [0.385, 0.584, 0.75], [0.5, 0.605, 0.758], [0.62, 0.628, 0.768], [0.72, 0.655, 0.774], [0.78, 0.68, 0.772], [0.805, 0.712, 0.762], [0.814, 0.738, 0.744]],
+          "step": [0.08, 0.045],
+          "corner_x": 0.5,
+          "skin": ["wing_f{s}"],
+          "backing": "#15171a",
+          "tint": "clear",
+          "strips": [
+            {"pts": [[0.1235, 0.604], [0.1235, 0.727], [0.2, 0.733], [0.385, 0.739], [0.5, 0.748], [0.62, 0.757], [0.72, 0.762], [0.785, 0.759]], "w": 0.006, "colour": "#f4f2ec", "cls": 5, "role": 1},
+            {"pts": [[0.135, 0.5925], [0.385, 0.5925], [0.5, 0.609]], "w": 0.004, "colour": "#c9ccd1", "cls": 3, "role": 0}
+          ],
+          "chevrons": {"x": [0.44, 0.72], "n": 3, "slant": 0.0, "w": 0.006, "inset": 0.016, "colour": "#7f838a", "cls": 3, "role": 0}
+        }
       },
       {
         "id": "ind_f",
@@ -139,7 +153,7 @@
         "names": ["ind_fl", "ind_fr"],
         "cells": [{"type": "reflector", "role": 5, "lens": "amber"}],
         "sub_u": [0.71, 1.0],
-        "seg": 10
+        "seg": 8
       },
       {
         "id": "lamp_tail",
@@ -147,18 +161,31 @@
         "parent": "panel_r",
         "names": ["lamp_tail_l", "lamp_tail_r"],
         "cells": [
-          {"type": "reflector", "role": 3, "v": [0.42, 1], "lens": "red"},
-          {"type": "reflector", "role": 4, "u": [0, 0.5], "v": [0, 0.42], "lens": "clear"},
-          {"type": "reflector", "role": 5, "u": [0.5, 1], "v": [0, 0.42], "lens": "amber"}
+          {"type": "led", "role": 3, "v": [0.42, 1], "lens": "red"},
+          {"type": "led", "role": 4, "u": [0, 0.5], "v": [0, 0.42], "lens": "clear"},
+          {"type": "led", "role": 5, "u": [0.5, 1], "v": [0, 0.42], "lens": "amber"}
         ],
-        "seg": 10
+        "seg": 6,
+        "shell": {
+          "_doc": "The wrapped tail outline (P2-333 round 2): a narrow inner strip toward the badge, a deep block over the pocket, out round the tail corner to a point; a light bar across the whole unit and slanted LED bars in the outer part. From the dated photos veh_lamp_tail 04 and 05.",
+          "cols": [[0.1, 0.708, 0.752], [0.17, 0.704, 0.758], [0.185, 0.628, 0.802], [0.41, 0.625, 0.806], [0.55, 0.632, 0.806], [0.66, 0.645, 0.8], [0.75, 0.662, 0.79], [0.8, 0.69, 0.775], [0.818, 0.725, 0.75]],
+          "step": [0.09, 0.05],
+          "corner_x": 0.5,
+          "skin": ["quarter_{s}"],
+          "backing": "#3a0907",
+          "tint": "red",
+          "strips": [
+            {"pts": [[0.105, 0.73], [0.3, 0.731], [0.55, 0.729], [0.7, 0.727], [0.795, 0.731]], "w": 0.009, "colour": "#f0d2cc", "cls": 6, "role": 3, "seg_m": 0.06}
+          ],
+          "chevrons": {"x": [0.46, 0.76], "n": 5, "slant": 0.03, "w": 0.011, "inset": 0.014, "colour": "#d0180e", "cls": 6, "role": 3}
+        }
       },
       {
         "id": "lamp_fog",
         "recess": "lamp_fog",
         "names": ["lamp_fog_l", "lamp_fog_r"],
         "cells": [{"type": "reflector", "role": 6, "lens": "clear"}],
-        "seg": 10
+        "seg": 8
       }
     ],
     "grille": {

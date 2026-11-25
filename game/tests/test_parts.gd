@@ -3,11 +3,16 @@
 ## mount on the low beam), the lens lattice, the grille, a swept solid with no loose edge, the bumper sweep on a made-up
 ## path, the seated figure (bone lengths kept, the hand on the rim when it reaches), and the test saloon with all of it
 ## fitted: body_pack_check, 8 panes, the triangle limits, the bumper gaps, the mirror's fold hinge, the mounts the
-## builders give.
+## builders give. The lamp shell (round 2, lamp_shell.gd): the outline's columns keep the pocket's edges and space out on
+## the flat face, a shell on a curved made-up skin is closed (the lens's edge dark), stands clear of the skin with the
+## lens over the housing, wraps round the corner and keeps the head unit within its triangles; the fitted saloon's
+## shells clear its skin.
 extends RefCounted
 
 const Sheet := preload("res://vehicles/platform/body/parts/plate_sheet.gd")
 const Lamp := preload("res://vehicles/platform/body/parts/lamp.gd")
+const Shell := preload("res://vehicles/platform/body/parts/lamp_shell.gd")
+const Fit := preload("res://vehicles/platform/body/parts/fit.gd")
 const Grille := preload("res://vehicles/platform/body/parts/grille.gd")
 const Sweep := preload("res://vehicles/platform/body/parts/sweep.gd")
 const Bumper := preload("res://vehicles/platform/body/parts/bumper.gd")
@@ -69,6 +74,85 @@ func test_lamp_unit() -> void:
 	t.ok(zmin >= -0.9 - 1e-4, "the lens never stands proud of the face (%.4f)" % zmin)
 	for lv in range(1, 4):
 		t.ok(BodyPack.tris(r.lamp[lv]) <= BodyPack.tris(r.lamp[lv - 1]), "level %d has no more triangles" % lv)
+
+
+## A made-up nose: flat at z -0.9 out to x 0.5, then round a 0.2 m plan corner (z grows back toward the side).
+static func _nose(x: float, y: float) -> Vector3:
+	var ax := absf(x)
+	if ax <= 0.5:
+		return Vector3(x, y, -0.9)
+	if ax >= 0.69:
+		return Vector3(x, y, NAN)
+	var d := ax - 0.5
+	return Vector3(x, y, -0.9 + 0.2 - sqrt(0.04 - d * d))
+
+
+func _shell_spec(sx: float) -> Dictionary:
+	var sp := _head_spec()
+	sp["x"] = [0.13, 0.3] if sx > 0.0 else [-0.3, -0.13]
+	sp["sx"] = sx
+	sp["skin"] = _nose
+	sp["shell"] = {"cols": [[0.118, 0.59, 0.73], [0.385, 0.59, 0.748], [0.6, 0.63, 0.765], [0.66, 0.7, 0.75]], "step": [0.08, 0.03],
+		"corner_x": 0.5, "hole": {"x": [0.13, 0.3], "y": [0.6, 0.72]}, "tint": "clear",
+		"strips": [{"pts": [[0.124, 0.61], [0.124, 0.725], [0.385, 0.738], [0.6, 0.752]], "w": 0.007, "cls": 5, "role": 1}],
+		"chevrons": {"x": [0.4, 0.6], "n": 3, "slant": 0.0, "w": 0.006, "cls": 3, "role": 0}}
+	return sp
+
+
+func test_shell_columns() -> void:
+	var sh: Dictionary = _shell_spec(1.0).shell
+	var cols := Shell.columns(sh)
+	var xs := cols.map(func(c: Array) -> float: return float(c[0]))
+	t.ok(xs.has(0.13) and xs.has(0.3) and xs[0] == 0.118 and xs[xs.size() - 1] == 0.66, "the columns keep the pocket's edges and the ends (%s)" % [xs])
+	var flat := 0
+	var bend := 0
+	for i in xs.size() - 1:
+		var w: float = xs[i + 1] - xs[i]
+		if xs[i] >= 0.5:
+			bend = maxi(bend, int(w * 1000.0 + 0.5))
+		else:
+			flat = maxi(flat, int(w * 1000.0 + 0.5))
+	t.ok(bend <= 30 and flat <= 80, "columns 3 cm or closer round the corner, 8 cm on the flat (%d, %d mm)" % [bend, flat])
+	var r := Shell.rows([0.2, 0.59, 0.73], sh.hole)
+	t.ok(r == [0.59, 0.6, 0.72, 0.73], "a column over the pocket samples its bottom and top (%s)" % [r])
+	var bars := Shell.chevrons(sh.chevrons, cols)
+	t.ok(bars.size() == 3 and (bars[0].pts as Array).size() == 2, "three LED bars (%d)" % bars.size())
+
+
+func test_shell_unit() -> void:
+	for sx: float in [1.0, -1.0]:
+		var r := Lamp.build(_shell_spec(sx))
+		var lamp: Dictionary = r.lamp[0]
+		var lens: Dictionary = r.lens[0]
+		t.ok(BodyPack.loose_edges(lamp) == 0 and BodyPack.loose_edges(lens) == 0, "the shell is closed, its open edges dark (%d, %d)" % [BodyPack.loose_edges(lamp), BodyPack.loose_edges(lens)])
+		t.ok(int(r.tris.lamp) <= 600, "a head unit with its shell 600 triangles or less (%d)" % r.tris.lamp)
+		t.ok(float(r.depth) >= 0.04, "40 mm deep or more from the lens (%.1f mm)" % (float(r.depth) * 1000.0))
+		# the lens: proud of the skin (11 mm or more) everywhere, and out round the corner on the outline's side
+		var low := INF
+		var wrap := 0.0
+		var off_side := 0
+		var cl: PackedVector2Array = lens.uv2s
+		for i in lens.verts.size():
+			var p: Vector3 = lens.verts[i]
+			if int(cl[i].x) != 5:
+				continue
+			var s := _nose(p.x, p.y)
+			if absf(p.x) < 0.5:
+				low = minf(low, s.z - p.z)
+			wrap = maxf(wrap, p.z + 0.9)
+			if p.x * sx <= 0.0:
+				off_side += 1
+		t.ok(off_side == 0, "every lens point on its own side (%d off)" % off_side)
+		t.ok(low >= Shell.LENS_OFF - 1e-4, "the lens stands %.1f mm proud of the face (12 or more)" % (low * 1000.0))
+		t.ok(wrap > 0.05, "the lens wraps back round the corner (%.0f mm)" % (wrap * 1000.0))
+		# the strips' and the housing's roles: the light signature carries the low beam
+		var roles := {}
+		var cu: PackedByteArray = lamp.custom
+		for i in cu.size() / 4:
+			roles[cu[i * 4 + 3]] = true
+		t.ok(roles.has(1) and roles.has(2) and roles.has(0), "the low beam, high beam and unlit parts (%s)" % [roles.keys()])
+		for lv in range(1, 4):
+			t.ok(BodyPack.tris(r.lamp[lv]) <= BodyPack.tris(r.lamp[lv - 1]), "shell level %d has no more triangles" % lv)
 
 
 func test_lens_lattice() -> void:
@@ -160,6 +244,13 @@ func test_seat_pose() -> void:
 	t.ok(rise > 0.7 and rise < 0.8, "a 1.7 m adult's head top 0.70 to 0.80 m over the hip point (%.3f)" % rise)
 
 
+static func _in_recess(body: Dictionary, p: Vector3) -> bool:
+	for rc: Dictionary in body.panels.recesses:
+		if absf(p.x) >= float(rc.x[0]) - 0.004 and absf(p.x) <= float(rc.x[1]) + 0.004 and p.y >= float(rc.y[0]) - 0.004 and p.y <= float(rc.y[1]) + 0.004:
+			return true
+	return false
+
+
 func _saloon() -> Dictionary:
 	var rep: Dictionary = PlatformCars.build("test_saloon").report
 	return BodyPack.load_id("test_saloon", {"frontAxleZ": float(rep.hardpoints.frontAxleZ), "tyreR": float(rep.ride.tyreRadiusM),
@@ -188,6 +279,29 @@ func test_saloon_fitted() -> void:
 	t.ok(int(gaps.bumper.n) > 20 and float(gaps.bumper.minMm) >= 5.0 and float(gaps.bumper.maxMm) <= 7.0, "bumper gaps 5 to 7 mm (%s)" % [gaps.bumper])
 	var mm: Dictionary = pk.parts.mirror_l.mount
 	t.ok(str(mm.kind) == "hinge" and str(mm.parent) == "door_fl" and absf((mm.axis as Vector3).y) > 0.99, "the left mirror folds about a vertical pivot on its door")
+	# the shells stand clear of the skin they sit on: no lamp or lens point of a shell under it (the pockets aside)
+	var body: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/vehicles/platform/bodies/test_saloon.json"))
+	for pair: Array in [["lamp_head_r", "panel_f", "wing_fr", "nose"], ["lamp_tail_l", "panel_r", "quarter_l", "tail"]]:
+		var f := Fit.skin({"parts": pk.parts, "body": body}, [pair[1], pair[2]], pair[3])
+		var want := -1.0 if pair[3] == "nose" else 1.0
+		var under := 0
+		var n := 0
+		for id: String in [pair[0], "lens_" + pair[0]]:
+			var lv: Dictionary = pk.parts[id].levels[0]
+			var cl: PackedVector2Array = lv.uv2s
+			var vv: PackedVector3Array = lv.verts
+			for i in vv.size():
+				# the shell's housing, strips and lens (the pocket's bowls lie under the face by design; the dark feet and
+				# the bezel go a little under it)
+				if int(cl[i].x) == 2 or _in_recess(body, vv[i]):
+					continue
+				var s: Vector3 = f.call(vv[i].x, vv[i].y)
+				if is_nan(s.z):
+					continue
+				n += 1
+				if (vv[i].z - s.z) * want < 0.002:
+					under += 1
+		t.ok(n > 50 and under == 0, "%s stands 2 mm or more proud of its skin (%d of %d points under)" % [pair[0], under, n])
 	for k: String in ["seat_driver", "steering_wheel", "eye_driver", "handle_door_fl", "lamp_head_l", "plate_f"]:
 		t.ok((pk.mounts as Dictionary).has(k), "mount %s" % k)
 	var eye: Vector3 = pk.mounts.eye_driver.pos

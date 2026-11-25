@@ -9,7 +9,7 @@
 //  2. close shots, day and night: bay_lamp_fl and bay_lamp_rl (1 to 3 m off), and at night the head lamps' real lights
 //     within 2 cm of their lamp mounts, lit, and the pad ahead brighter with the low beam on than off (bay_pool).
 //  3. glass: bay_side and bay_cabin shots; a 20 pass flicker scan of bay_front34 (city('shimmer'), shimmer_probe.gd):
-//     10 flipping pixels or fewer.
+//     8 flipping pixels or fewer on the body pack's meshes (pack_*: body, glass, lamps; the older wheel mesh is P2-326's).
 //  4. plates: bay_front and bay_rear (the plates about 3 m off).
 //  5. the brake lamps with the brake pedal at night (a real input), shot bay_rear34_parts_brake.
 const S = window.__sim;
@@ -89,7 +89,7 @@ const fv = await SH('view', fr);
 const pairs = fv.pairs || [];
 const body = pairs.filter((q) => /^pack_/.test(q.a.mesh) || /^pack_/.test(q.b.mesh)).reduce((n, q) => n + q.pixels, 0);
 sum.shimmer = { pixels: fv.pixels, bodyPixels: body, blocks: fv.blocks, pairs: pairs.slice(0, 6).map((q) => `${q.a.mesh} vs ${q.b.mesh} (${q.pixels})`) };
-if (!(body <= 10)) problems.push(`the flicker scan of bay_front34 finds ${body} flipping pixels on the body (10 or fewer; ${fv.pixels} in the view): ${sum.shimmer.pairs.join('; ')}`);
+if (!(body <= 8)) problems.push(`the flicker scan of bay_front34 finds ${body} flipping pixels on the body and glass (8 or fewer; ${fv.pixels} in the view): ${sum.shimmer.pairs.join('; ')}`);
 await D.hold({ release: true });
 
 // 5. night: the low beam with the dusk, the real lights at the lamp mounts, the pool on the pad, the brake lamps
