@@ -164,6 +164,33 @@ This is the hard part: GTA level body surfaces with no artist. The technique is 
 6. **Add-on parts** from shared builders: bumpers (their own small lofts across the width), lamp units (lens, bowl, bulb), grille slats, mirrors, handles, wipers, cladding, plates with text, roof rails, the interior tub.
 7. **Levels of detail by building again**, not by cutting triangles away: the same profiles with fewer stations and points. All levels share one vertex buffer, as `vehicle_models.gd` expects.
 
+**Profile schema** (P2-331, `game/vehicles/platform/body/loft_profile.gd`). A body file's `profile` block, metres, front -Z, the origin on the ground at mid wheelbase on the centre line, y up (the frame of the traced Bichhoo profile). Lines are `[z, value]` or `[z, value, r]` polylines front to rear; a vertex with `r` gets a corner of that radius, one without is as round as its legs allow, `0` is a crease. Every corner is a quartic curve that meets its lines with no curvature, so the stripe test shows no kink at a join.
+- `side`: `top` (the centre top line: bonnet, screen, roof, back screen, boot deck), `bottom` (the lower edge), `belt` (where the side rolls into the glass, or onto the bonnet and boot deck), `shoulder` and `swage` (the upper and lower side lines), `nose` and `tail` (the end faces, top to bottom; vertical in this version: a raked face is refused with `loft_raked_end` until the Bichhoo shell needs it).
+- `top`: `sill`, `shoulder`, `roof` (the roof edge) as half widths.
+- `front`, each a number or a `[[z, value], ...]` table blended with smootherstep: `lean_deg` (the side above the shoulder leans in), `side_lean_deg` (between swage and shoulder), `crown_m` (roof and deck crown), `bow_m` (the side bulge), `lip_m` (the underside lip).
+- `radii`, the same forms: `sill_m`, `belt_m`, `roof_edge_m`, `swage_m` and `shoulder_m` (when not a feature line), and the ends: `nose_plan_m`, `nose_top_m`, `nose_bottom_m` and the `tail_` ones (each corner reaches 2.12 r onto the end face and along the body; `nose_len_m` and `tail_len_m` give one length along the body for all of them).
+- `features`: the side lines drawn as creases, two rows 8 mm apart at the player level (`shoulder`, `swage`).
+
+A short example (the full fixture is `game/data/vehicles/platform/bodies/test_saloon.json`):
+
+```json
+"profile": {
+  "side": {"top": [[-2.25, 0.95], [-0.95, 0.985, 0.25], [-0.28, 1.41, 0.5], [0.55, 1.45], [1.55, 1.03, 0.22], [2.25, 1.04]],
+           "bottom": [[-2.25, 0.30], [-1.7, 0.21], [1.7, 0.21], [2.25, 0.33]], "belt": [[-2.25, 0.78], [0.0, 0.915], [2.25, 0.87]],
+           "shoulder": [[-2.25, 0.66], [2.25, 0.75]], "swage": [[-2.25, 0.55], [-1.5, 0.43], [1.5, 0.45], [2.25, 0.57]],
+           "nose": [[-2.25, 0.95], [-2.25, 0.30]], "tail": [[2.25, 1.04], [2.25, 0.33]]},
+  "top": {"sill": [[-2.25, 0.80], [-1.6, 0.85], [2.25, 0.81]], "shoulder": [[-2.25, 0.84], [-1.4, 0.88], [2.25, 0.85]],
+          "roof": [[-2.25, 0.62], [-1.0, 0.70], [2.25, 0.62]]},
+  "front": {"lean_deg": 14.0, "side_lean_deg": 3.0, "crown_m": [[-1.0, 0.03], [-0.2, 0.05]], "bow_m": 0.012, "lip_m": 0.12},
+  "radii": {"sill_m": 0.08, "belt_m": 0.05, "roof_edge_m": 0.13, "nose_plan_m": 0.2, "nose_top_m": 0.06, "nose_bottom_m": 0.05},
+  "features": ["shoulder", "swage"]
+}
+```
+
+The Bichhoo's traced file (P2-339) uses the same frame and the same `side`, `top`, `front.lean_deg` and `radii` names; it adds `top.body`, a front section outline and a raked nose, and lacks the shoulder and swage height lines, which P2-340 adds when it feeds the loft.
+
+The loft (`loft.gd`): stations are z planes placed by the lines' arc length, their turning and how fast the section's corners change; each half section is built from its key points with those corners and resampled to a fixed point count in six sub spans anchored on the corners' apexes; the grid gets normals from the surface (the section's own tangent across the track along the stations) and (u, v) of its own (u 0 at the nose to 1 at the tail, v 0 at the right underside lip to 1 at the top centre to 2 at the left lip); the left half is the right one built again with x negated (never a negative scale); the ends are flat faces filled without slivers. Levels (player, traffic, 1, 2) are built again with fewer stations and points; all four build in about 75 ms and are cached per body id. The audit: `node tools/vehicles/audit.mjs <body>`.
+
 Numbers a body must meet (the tool `car_surface_audit` prints them):
 
 | Check | Number |

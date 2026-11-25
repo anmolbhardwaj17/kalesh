@@ -7,7 +7,8 @@
 ##    parts: {<id>: {idx (1..254, the CUSTOM0 part id), glass (bool), levels: [arrays], mount: {kind, pivot, axis,
 ##            limits_deg, parent (the part it is mounted on: it moves with it; required for kind `in`)}, damage: {dent_m, breaks, hold_n, mass_kg}, budget (level 0 triangles; 0: by kind),
 ##            hull ("lower", "upper" or "")}},
-##    mounts: {<name>: {pos, dir, colour}}, hulls: [lower points, upper points]}
+##    mounts: {<name>: {pos, dir, colour}}, hulls: [lower points, upper points], far (P2-330: one far proxy of the whole
+##    body in the level format, part id 0; pack_models.gd needs it)}
 ## A level is the raw arrays of pack_geo.gd: {verts, norms, cols, uv2s, custom (4 bytes a vertex), idx}.
 ## `check(pack)` is body_pack_check: the parts a car must have, mount kinds, pivots inside their parts, hinge axes and
 ## limits, parents, levels, triangle budgets (per part and the whole car), classes 0 to 11, every loose edge flanged

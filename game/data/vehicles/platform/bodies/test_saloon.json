@@ -1,0 +1,41 @@
+{
+  "_doc": "Body test_saloon (P2-331): the plain test body of the loft kit, a three box saloon skin from made-up profiles (no real car): a curved roof, sides that lean in and a rounded nose and tail. Skin only, no panels, no arches; it proves the loft (game/vehicles/platform/body/loft.gd) before the Bichhoo shell. The profile schema is in harness/design/VEHICLE_PLATFORM.md section 8. Frame: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up (the frame of the traced Bichhoo profile). No needs block: no build sheet names this body; the bay shows its skin with car('loft').",
+  "id": "test_saloon",
+  "name": "Test saloon (loft fixture)",
+  "draw": "loft",
+  "profile": {
+    "side": {
+      "top": [[-2.25, 0.95], [-1.25, 0.97], [-0.95, 0.985, 0.25], [-0.28, 1.41, 0.5], [0.55, 1.45], [0.9, 1.39, 0.45], [1.55, 1.03, 0.22], [2.25, 1.04]],
+      "bottom": [[-2.25, 0.3], [-1.7, 0.21], [1.7, 0.21], [2.25, 0.33]],
+      "belt": [[-2.25, 0.78], [-1.1, 0.89], [0.0, 0.915], [1.5, 0.935], [2.25, 0.87]],
+      "shoulder": [[-2.25, 0.66], [-1.0, 0.7], [1.0, 0.735], [2.25, 0.75]],
+      "swage": [[-2.25, 0.55], [-1.5, 0.43], [1.5, 0.45], [2.25, 0.57]],
+      "nose": [[-2.25, 0.95], [-2.25, 0.3]],
+      "tail": [[2.25, 1.04], [2.25, 0.33]]
+    },
+    "top": {
+      "sill": [[-2.25, 0.8], [-1.6, 0.85], [1.6, 0.855], [2.25, 0.81]],
+      "shoulder": [[-2.25, 0.84], [-1.4, 0.88], [1.4, 0.885], [2.25, 0.85]],
+      "roof": [[-2.25, 0.62], [-1.0, 0.7], [-0.3, 0.68], [0.6, 0.69], [1.3, 0.7], [2.25, 0.62]]
+    },
+    "front": {
+      "lean_deg": 14.0,
+      "side_lean_deg": 3.0,
+      "crown_m": [[-2.25, 0.025], [-1.0, 0.03], [-0.2, 0.05], [0.8, 0.05], [1.5, 0.03]],
+      "bow_m": 0.012,
+      "lip_m": 0.12
+    },
+    "radii": {
+      "sill_m": 0.08,
+      "belt_m": [[-2.25, 0.07], [-0.9, 0.06], [-0.3, 0.035], [1.0, 0.035], [1.6, 0.06], [2.25, 0.07]],
+      "roof_edge_m": 0.13,
+      "nose_plan_m": 0.2,
+      "tail_plan_m": 0.18,
+      "nose_top_m": 0.06,
+      "nose_bottom_m": 0.05,
+      "tail_top_m": 0.06,
+      "tail_bottom_m": 0.05
+    },
+    "features": ["shoulder", "swage"]
+  }
+}
