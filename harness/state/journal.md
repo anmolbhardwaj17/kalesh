@@ -379,3 +379,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 22:40 added 1 tasks: P2-424
 - 2026-11-25 22:40 replan RP-81 from note mmwwdpdxc: applied: Task added to remove the three models from vehicle_set.json; auto kept (owner's pick)
 - 2026-11-25 22:40 mentor message mmwwdpdxc handled (triage direction): Ambassador, ambulance and Honda City come out of the traffic and parked sets (task added, after the perf run). The auto stays, as you picked, until a better auto model arrives. Raw files kept.
+- 2026-11-25 22:40 mentor message mmwwdpv08 handled (triage answer): Yes. Traffic cars already pick a random paint per car from a Delhi palette (car and SUV palettes, by model). The imported Bichhoo gets paint presets too.
