@@ -372,3 +372,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 22:29 [P2-340] skipped: Owner 2026-11-25: import a 3D model instead of building the body in code. Round 1 on branch task/P2-340-bichhoo-shell (740e456e, kept unmerged); round 2 edits stashed (2fdbef7e).
 - 2026-11-25 22:29 replan RP-80 from note mmwwdc3f5: open
 - 2026-11-25 22:29 mentor message mmwwdc3f5 handled (triage direction): Agreed, switched: the Bichhoo body now comes from an imported model (P2-335 intake, P2-344), code body stopped. Target: source model 50k to 300k triangles; in game about 30k to 35k for the player car body plus wheels (40k cap), 8k for traffic, built down by the intake.
+- 2026-11-25 22:30 [P2-335] start (attempt 1): Imported body intake: a model file split into named parts, pivoted, mounted, classed, with levels
