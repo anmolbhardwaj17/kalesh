@@ -235,6 +235,18 @@ export interface MedianLaid {
   pieces: number;
   /** The ground every item and bed took (the recipes' later fits hold it). */
   tries: Try[];
+  /** Each screened bed (`screens` and `box` modules, P2-321): its middle, area, the screens of its closed ring and how
+   * many the ground took (a closed ring: laid equals want). */
+  screenRings: ScreenRing[];
+}
+
+/** One screened bed of a median (P2-321): its middle, area, screens wanted round it and laid. */
+export interface ScreenRing {
+  x: number;
+  z: number;
+  area: string | null;
+  want: number;
+  laid: number;
 }
 
 /**
@@ -253,10 +265,12 @@ export function layMedian(spec: MedianSpec, edges: Edge[], data: DressData, fit:
   const items: Placement[] = [];
   const beds: Bed[] = [];
   const tries: Try[] = [];
+  const screenRings: ScreenRing[] = [];
   const set = (spec.edges[0] ?? 'planter:walk').split(':')[0] as string;
   const edgeKind = `${set}:median`;
   // `free`: inside a bed whose ground the fit already took (its plants), placed without a fit of their own
-  const put = (pc: MedianPiece, k: string, a: number, b: number, fx: number, fz: number, s: number, free = false): Placement | null => {
+  // `probe`: only asks the fit (takes no ground, lays nothing): null when it fits
+  const put = (pc: MedianPiece, k: string, a: number, b: number, fx: number, fz: number, s: number, free = false, probe = false): Placement | null => {
     const kd = data.kinds[k];
     if (!kd) return null;
     const vx = -pc.uz;
@@ -264,6 +278,7 @@ export function layMedian(spec: MedianSpec, edges: Edge[], data: DressData, fit:
     const x = pc.cx + pc.ux * a + vx * b;
     const z = pc.cz + pc.uz * a + vz * b;
     const t: Try = { kind: k, edge: edgeKind, x, z, fx, fz, hu: kd.half[0] * s, hv: kd.half[1] * s, ex: x, ez: z, nx: vx, nz: vz, keep: 0 };
+    if (probe) return fit(t, false) ? null : ({} as Placement);
     if (!free) {
       if (!fit(t, true)) return null;
       tries.push(t);
@@ -343,35 +358,85 @@ export function layMedian(spec: MedianSpec, edges: Edge[], data: DressData, fit:
       }
       kind = 'screens';
     }
-    // the screens: two straight lines of jaali along the strip, their faces out to the walks
+    // the screens: two straight lines of jaali along the strip, their faces out to the walks, closed at each end by a
+    // line of `across` screens (P2-321, owner 2026-11-24: "covered from all sides, not just two sides"; a median bed has
+    // no path through it, so no gap). The side lines stand where the end lines' outer plinths meet their outer faces
+    // (as near the strip's `screenInset` line as whole screens allow), so the corners close with no gap.
     const sw = (data.kinds[spec.screen]?.half[1] ?? 0.66) * 2;
-    const n = Math.max(2, Math.min(spec.screensMax, Math.floor((use - 2 * spec.endPlanterM) / sw)));
-    const lineHalf = (n * sw) / 2;
-    const off = pc.wid / 2 - spec.screenInset;
+    const st = data.kinds[spec.screen]?.half[0] ?? 0.12;
+    const nMax = Math.max(2, Math.min(spec.screensMax, Math.floor((use - 2 * spec.endPlanterM) / sw)));
+    const acrossMax = screensAcross(pc.wid, spec.screenInset, sw, st);
     const centre = kind === 'box' ? spec.box : spec.sapling;
-    // the middle first: what the screens are for
-    let mid: Placement | null = null;
-    for (const shift of [0, 1, -1, 2, -2, 3, -3]) {
+    const centreScale = kind === 'box' ? 1 : spec.bigScale;
+    // the ring's screens [a, b, front x, front z] round a middle for `n` along each side and `m` across each end
+    const ringOf = (n: number, m: number): [number, number, number, number][] => {
+      const out: [number, number, number, number][] = [];
+      const lh = (n * sw) / 2;
+      const off = m > 0 ? (m * sw) / 2 - st : pc.wid / 2 - spec.screenInset;
+      for (let k = 0; k < n; k++) for (const sg of [1, -1]) out.push([-lh + sw * (k + 0.5), sg * off, sg * vx, sg * vz]);
+      // the end lines, just outside the side lines' ends, their faces out along the strip
+      for (let k = 0; k < m; k++) for (const sg of [1, -1]) out.push([sg * (lh + st), -(m * sw) / 2 + sw * (k + 0.5), sg * pc.ux, sg * pc.uz]);
+      return out;
+    };
+    // the middle (what the screens are for) and the longest ring the ground takes whole round it: the piece's middle,
+    // or moved along it up to 3 m where a lamp pole or a crossing by the strip would break the ring; the longest
+    // closed ring wins, then the nearest middle. None closes anywhere: the first middle that fits, the longest ring
+    // laid as far as the ground takes it, counted open.
+    let best: { at: MedianPiece; shift: number; n: number } | null = null;
+    let first: { at: MedianPiece; shift: number } | null = null;
+    for (const shift of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 2.5, -2.5, 3, -3]) {
       const at = { ...whole, cx: whole.cx + whole.ux * shift, cz: whole.cz + whole.uz * shift };
-      mid = kind === 'box' ? put(at, centre, 0, 0, at.ux, at.uz, 1) : put(at, centre, 0, 0, at.ux, at.uz, spec.bigScale);
-      if (mid) {
-        pc = at;
-        use -= 2 * Math.abs(shift);
-        break;
+      if (put(at, centre, 0, 0, at.ux, at.uz, centreScale, false, true)) continue;
+      if (!first && Number.isInteger(shift)) first = { at, shift };
+      if (acrossMax <= 0) continue;
+      const room = use - 2 * Math.abs(shift);
+      for (let nn = nMax; nn >= 2 && nn > (best?.n ?? 1); nn--) {
+        if ((nn * sw) / 2 + 2 * st > room / 2) continue;
+        if (ringOf(nn, acrossMax).every(([a, b, fx, fz]) => !put(at, spec.screen, a, b, fx, fz, 1, false, true))) {
+          best = { at, shift, n: nn };
+          break;
+        }
       }
+      if (best?.n === nMax) break;
     }
-    if (!mid) return;
-    for (let k = 0; k < n; k++) {
-      const a = -lineHalf + sw * (k + 0.5);
-      for (const sg of [1, -1]) put(pc, spec.screen, a, sg * off, sg * vx, sg * vz, 1);
-    }
+    const chosen = best ?? first;
+    if (!chosen) return;
+    pc = chosen.at;
+    use -= 2 * Math.abs(chosen.shift);
+    if (!put(pc, centre, 0, 0, pc.ux, pc.uz, centreScale)) return;
+    const n = best ? best.n : nMax;
+    const across = acrossMax;
+    const lineHalf = (n * sw) / 2;
+    // no end lines fit (a strip too narrow): the ring counts open
+    const ring = n * 2 + Math.max(1, across) * 2;
+    let laid = 0;
+    for (const [a, b, fx, fz] of ringOf(n, across)) if (put(pc, spec.screen, a, b, fx, fz, 1)) laid++;
+    screenRings.push({ x: pc.cx, z: pc.cz, area: pc.edge.area ?? null, want: ring, laid });
     shrubs(pc, kind === 'box' ? spec.shrubStep + 0.15 : spec.shrubStep, lineHalf - 0.5, false);
     // a pair of small planters across the axis at each end, outside the screens
     const end = lineHalf + spec.endPlanterM / 2;
     const pair = Math.min(0.7, pc.wid / 2 - 0.95);
     if (end + 0.6 <= use / 2 + 0.05) for (const sg of [1, -1]) for (const sb of [1, -1]) put(pc, spec.planter, sg * end, sb * pair, pc.ux, pc.uz, spec.smallScale);
   });
-  return { items, beds, pieces: pieces.length, tries };
+  return { items, beds, pieces: pieces.length, tries, screenRings };
+}
+
+/**
+ * How many jaali screens (each `sw` wide and `2 st` deep) close each end of a screened bed on a strip `wid` wide
+ * (P2-321): the whole number whose side lines come nearest the strip's `inset` line, with the side lines' inner faces
+ * at least 0.7 m off the axis (the big planter in the middle) and their outer faces 0.3 m inside the strip's edges;
+ * 0 when no number fits (the strip keeps its two side lines).
+ */
+export function screensAcross(wid: number, inset: number, sw: number, st: number): number {
+  const best = Math.round((2 * (wid / 2 - inset + st)) / sw);
+  for (const m of [best, best - 1, best + 1]) if (screensFit(wid, m, sw, st)) return m;
+  return 0;
+}
+
+/** Do `m` screens across each end fit a strip `wid` wide (screensAcross's bounds)? */
+export function screensFit(wid: number, m: number, sw: number, st: number): boolean {
+  const off = (m * sw) / 2 - st;
+  return m >= 1 && off - st >= 0.7 - 1e-9 && off + st <= wid / 2 - 0.3 + 1e-9;
 }
 
 function ringLength(ring: XZ[]): number {

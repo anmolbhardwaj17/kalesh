@@ -85,6 +85,10 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     // (P2-160) the planted beds laid and the things at blueprint points, per place and kind
     beds: plan.dressBeds ?? [],
     audit: plan.dressAudit ?? {},
+    // (P2-321) every prop of a kind with kerb_m (the bus shelters) too near a kerb or on the carriageway: want none
+    overhangs: plan.dressOverhangs ?? [],
+    // (P2-321) the medians' screened beds: the jaali ring round each, closed when laid equals want
+    screenRings: (plan.dressScreenRings ?? []).map((r) => ({ ...r, x: Math.round(r.x * 100) / 100, z: Math.round(r.z * 100) / 100 })),
     // (P2-160) props per kind in each golden street ring and place (the placement report reads it)
     byArea: (plan.dress ?? []).filter((p) => /^(pd01_|cc_main)/.test(p.area ?? '')).reduce((m, p) => { const a = (m[p.area] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
     points: (plan.dress ?? []).filter((p) => String(p.edge ?? '').endsWith(':point')).reduce((m, p) => { const a = (m[p.area ?? '(none)'] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
@@ -94,6 +98,8 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
   fs.mkdirSync(rep, { recursive: true });
   fs.writeFileSync(path.join(rep, 'metric.json'), JSON.stringify(report, null, 1));
   log(`dressing: ${report.props} library props in ${Object.keys(tiles).length} tiles (${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}); ${report.life} life points (${Object.entries(lifeKinds).map(([k, n]) => `${k} ${n}`).join(', ')}); ${footTiles.size} tiles with a footpath, ${noLife.length} of them without life points`);
+  log(`dressing kerb check: ${report.overhangs.length} overhangs${report.overhangs.length ? `: ${report.overhangs.slice(0, 8).map((o) => `${o.k} ${o.area ?? '-'} (${o.x}, ${o.z}) ${o.clear} of ${o.want} m`).join('; ')}` : ''}`);
+  log(`dressing jaali beds: ${report.screenRings.length} screened beds, ${report.screenRings.filter((r) => r.laid < r.want).length} not closed all round`);
   for (const line of metricLines(report.metric)) log(line);
   return report;
 }

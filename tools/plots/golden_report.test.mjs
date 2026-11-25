@@ -50,4 +50,19 @@ describe('golden placement report', () => {
     expect(bad.checks.audit.ok).toBe(false);
     expect(bad.ok).toBe(false);
   });
+
+  it('lists the bus shelters too near a kerb and the jaali beds not closed all round on the golden street (P2-321)', () => {
+    const library = { kinds: [lib('bus_stop', 'approved', { scorer: 'critic', average: 7.6, date: '2026-11-19' })] };
+    const dressing = { accepted_by_owner: [], kinds: { bus_stop: { half: [1.18, 3.22], kerb_m: 0.3 } } };
+    const base = { bakeHash: 'x', byArea: { pd01_crossing: { bus_stop: 1 } }, beds: [], audit: {}, overhangs: [], screenRings: [{ x: 1, z: 2, area: 'pd01_chowk', want: 14, laid: 14 }, { x: 5, z: 2, area: 'cc_main', want: 8, laid: 8 }] };
+    const ok = report({ metric: base, library, dressing, blueprint });
+    expect(ok.checks.kerb).toMatchObject({ checked: 1, overhangs: 0, ok: true });
+    expect(ok.checks.jaali).toMatchObject({ beds: 2, open: 0, ok: true });
+    const bad = report({ metric: { ...base, overhangs: [{ k: 'bus_stop', area: 'pd01_crossing', x: 1350.3, z: -4313.3, clear: 0, want: 0.3 }, { k: 'bus_stop', area: 'elsewhere', x: 0, z: 0, clear: 0, want: 0.3 }], screenRings: [{ x: 5, z: 2, area: 'cc_main', want: 8, laid: 6 }] }, library, dressing, blueprint });
+    expect(bad.checks.kerb).toMatchObject({ overhangs: 1, city: 2, ok: false });
+    expect(bad.checks.jaali).toMatchObject({ open: 1, ok: false });
+    expect(bad.ok).toBe(false);
+    // an old metric without the lists is no pass
+    expect(report({ metric: { bakeHash: 'x', byArea: {}, beds: [], audit: {} }, library, dressing, blueprint }).checks.kerb.ok).toBe(false);
+  });
 });

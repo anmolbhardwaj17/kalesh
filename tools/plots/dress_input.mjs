@@ -15,6 +15,8 @@ import { buildIndex, mergeArchetype, mergeProfile, parseAreaFiles, resolveAt } f
 
 /** Tile materials of each walk set (a footprint of a set stands on its own class; edges come from its triangles). */
 export const WALK_SETS = { foot: ['footpath', 'walkway', 'kerb'], chowk: ['chowk'], planter: ['planter'] };
+/** The kerb stones and the carriageway (P2-321): a kind with `kerb_m` keeps its footprint that far off all of them. */
+export const KERBWAY = ['kerb', 'road', 'parking', 'gore', 'joint', 'median'];
 /** Facade modules whose front is a way in, and how deep (m) the ground in front of it stays free. */
 export const DOORS = { gf_door: 1.5, gf_gate: 2.0, gf_shop: 0.9 };
 /** Metres a zebra crossing keeps free round it (its kerb ramps and the walkers waiting there). */
@@ -32,10 +34,11 @@ function u32(buf, at, n) { const o = new Uint32Array(n); new Uint8Array(o.buffer
  */
 export function tileExtras(buf, head, base) {
   const [ox, oy, oz] = head.origin;
-  const out = { marks: [], junctions: new Map(), doors: [], sets: {} };
+  const out = { marks: [], junctions: new Map(), doors: [], sets: {}, kerbway: [] };
   for (const m of head.meshes) {
     const set = Object.keys(WALK_SETS).find((k) => WALK_SETS[k].includes(m.material));
-    if (m.material !== 'marking' && !set) continue;
+    const kerbway = KERBWAY.includes(m.material);
+    if (m.material !== 'marking' && !set && !kerbway) continue;
     const p = f32(buf, base + m.pos, m.vertices * 3);
     const idx = u32(buf, base + m.idx, m.indices);
     if (m.material === 'marking') {
@@ -49,7 +52,8 @@ export function tileExtras(buf, head, base) {
     const xz = new Float64Array(m.vertices * 2);
     const ys = new Float32Array(m.vertices);
     for (let v = 0; v < m.vertices; v++) { xz[v * 2] = p[v * 3] + ox; xz[v * 2 + 1] = p[v * 3 + 2] + oz; ys[v] = p[v * 3 + 1] + oy; }
-    (out.sets[set] ??= []).push({ xz, ys, idx: Uint32Array.from(idx) });
+    if (kerbway) out.kerbway.push({ xz, ys, idx: Uint32Array.from(idx) });
+    if (set) (out.sets[set] ??= []).push({ xz, ys, idx: Uint32Array.from(idx) });
   }
   const L = head.lanes;
   if (L && L.list && L.points) {
@@ -278,6 +282,15 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
     }
     sets.add(set, m.xz, m.ys, keep);
   }
+  // the kerbs and the carriageway at ground level (P2-321: a bus shelter keeps off them), never a deck's
+  for (const ex of extras) for (const m of ex.kerbway ?? []) {
+    const keep = [];
+    for (let k = 0; k + 2 < m.idx.length; k += 3) {
+      const a = m.idx[k];
+      if (Math.min(m.ys[a], m.ys[m.idx[k + 1]], m.ys[m.idx[k + 2]]) <= lowAt(m.xz[a * 2], m.xz[a * 2 + 1]) + 3.5) keep.push(a, m.idx[k + 1], m.idx[k + 2]);
+    }
+    sets.add('kerbway', m.xz, m.ys, keep);
+  }
   const walkY = new Float32Array(grid.w * grid.h).fill(NaN);
   for (const ex of extras) for (const ms of Object.values(ex.sets)) for (const m of ms) {
     for (let k = 0; k + 2 < m.idx.length; k += 3) {
@@ -402,7 +415,7 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
     medians.push({ ring: ringId, spec });
   }
   log(`dressing: ${points.length} blueprint points, ${beds.map((b) => `${b.count} beds in ${b.ring}`).join(', ') || 'no beds'}, ${medians.length} designed medians`);
-  return { data, edges, plans, walkY, blocked, worship, valuesOf, areaOf, junctionRings, rings, points, beds, medians, views, onSet: (set, x, z) => sets.y(set, x, z) };
+  return { data, edges, plans, walkY, blocked, worship, valuesOf, areaOf, junctionRings, rings, points, beds, medians, views, onSet: (set, x, z) => sets.y(set, x, z), onKerbway: (x, z) => Number.isFinite(sets.y('kerbway', x, z)) };
 }
 
 /** Is a world point inside a zebra crossing, a junction surface or a lane? The test of criterion 2 (dress.test.mjs). */
