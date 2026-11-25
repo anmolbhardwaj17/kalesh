@@ -16,6 +16,7 @@ import type { P2 } from '../geom.ts';
 import { ringArea, ringCentroid } from '../geom.ts';
 import type { GraphFootprint } from '../graph/build.ts';
 import { TILE_M, tileId, tileOf } from '../layout/grid.ts';
+import { shellTile } from '../tile/cutter.ts';
 import { PLACEMENT_BYTES } from '../tile/tilesout.ts';
 import { clearFootprints, faceIndex, onRoadM2, roadFace } from '../repair/clear.ts';
 import { AreaSampler, transect } from './blend.ts';
@@ -423,9 +424,12 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
       return best;
     };
     const inst = facadeOf(sh, bp, views.get(bp.profile), TYPES[bp.type], look, p);
+    // (P2-359) the instances go to the tile of their building's shell (the tile writer's rule, tile/cutter.ts shellTile),
+    // so the shell a shop is cut out of and the shop are in one tile; a shell cut into parts (300 m and more long) has
+    // its instances where they stand, as its parts are, or in its anchor's tile where that tile holds no building
+    const whole = shellTile(sh, off);
     for (const i of inst) {
-      // an instance goes to the tile it stands in; where that tile holds no building (the stage's edge), to its building's
-      const w = tileOf((i.xform[3] as number) + off.x, (i.xform[11] as number) + off.z);
+      const w = whole ?? tileOf((i.xform[3] as number) + off.x, (i.xform[11] as number) + off.z);
       const id = byTile.has(tileId(w.tx, w.tz)) ? tileId(w.tx, w.tz) : tileId(p.tx, p.tz);
       let list = perTile.get(id);
       if (!list) perTile.set(id, (list = []));

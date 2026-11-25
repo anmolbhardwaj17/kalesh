@@ -11,7 +11,9 @@ const ShellCut := preload("res://world/kits/shell_cut.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const TileMesh := preload("res://world/systems/tile_mesh.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
-const CHOWK_TILES := ["res://world/tiles/2_-19.ktl", "res://world/tiles/2_-20.ktl", "res://world/tiles/1_-20.ktl", "res://world/tiles/0_-20.ktl"]
+## (P2-359) with the golden street ring's tiles whose shops stood on tile lines (4_-18, 5_-18, 4_-17, 3_-17)
+const CHOWK_TILES := ["res://world/tiles/2_-19.ktl", "res://world/tiles/2_-20.ktl", "res://world/tiles/1_-20.ktl", "res://world/tiles/0_-20.ktl",
+	"res://world/tiles/4_-18.ktl", "res://world/tiles/5_-18.ktl", "res://world/tiles/4_-17.ktl", "res://world/tiles/3_-17.ktl"]
 
 var t
 var tree: SceneTree
@@ -211,7 +213,8 @@ func test_the_chowk_shells_have_the_shop_walls() -> void:
 		var st: Dictionary = res.stats
 		print("    %s: %d folded shops, %d unfolded, %d partial, %.1f of %.1f m2 cut, shell %d ms" % [path.get_file(), st.shops, st.unfolded, st.partial, st.cutM2, st.holeM2, ms])
 		t.ok(shell.get("mesh") != null, "%s: the shell builds with its openings cut" % path.get_file())
-		t.ok(int(st.unfolded) * 10 <= folds.size(), "%s: the shell's wall is where nine in ten shops say (%d of %d not)" % [path.get_file(), st.unfolded, folds.size()])
+		# (P2-359) a building's modules are in its shell's tile, so every shop's wall is in the shell it is cut out of
+		t.ok(int(st.unfolded) == 0, "%s: the shell's wall is where every shop says (%d of %d not)" % [path.get_file(), st.unfolded, folds.size()])
 		t.ok(float(st.cutM2) >= 0.85 * float(st.holeM2) * float(st.shops) / float(folds.size()), "%s: the cut shops lose their whole opening" % path.get_file())
 	if found == 0:
 		print("    (no Chandni Chowk tile with folded shops here: the baked tiles are not in this checkout)")
