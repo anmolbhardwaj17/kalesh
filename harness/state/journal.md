@@ -432,3 +432,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 02:10 [P2-422] partial: Criterion 3 (Chhatta and Naubat items) not attempted; 11:00 hue 5.8 and 9.3 degrees off the morning photo (warm haze); critic Naubat 6.5, Diwan-i-Aam 6.94 (follow-up P2-428, lane main)
 - 2026-11-26 02:38 added 11 tasks: P2-429, P2-430, P2-431, P2-432, P2-433, P2-434, P2-435, P2-436, P2-437, P2-438, P2-439
 - 2026-11-26 02:40 [P2-165] partial: Judge verdict not final: 151 findings, mostly from walk views 180 m off the corridor with life off and without the market and Chowk views; re-judge on the golden scope after P2-429 to P2-436 (follow-up P2-429, lane main)
+- 2026-11-26 02:40 [P2-429] start (attempt 1): Judge packet for the golden corridor: life on, the ten fixed views, a corridor walk, every edge shot
