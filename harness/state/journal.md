@@ -439,3 +439,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 03:12 replan RP-89 from note mmwwnec6g: applied: Five walk notes added as P2-440 to P2-444; golden sign-off recorded
 - 2026-11-26 03:12 mentor message mmwwnec6g handled (triage direction): Signed off as you confirmed (recorded). Your five notes are now tasks P2-440 to P2-444 (moat, floodlight glare and ground spill, temple beacon, road patch, Chowk density); the judge's 151 findings sit in P2-429 to P2-439.
 - 2026-11-26 03:12 mentor message mmwwnexl9 handled (triage answer): Recorded: golden street signed off.
+- 2026-11-26 03:26 mentor message mmwwny1t9 handled (triage answer): Clearing will likely stop the two running agents (car round 2 and the judge-shots task), but their work is saved as commits and the handoff notes say exactly where to resume; the new session picks both up first.
