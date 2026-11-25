@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T02:45:25.853Z",
+  "updated": "2026-11-25T02:45:29.678Z",
   "phases": [
     {
       "id": "P0",
@@ -9334,7 +9334,8 @@
       "notes": [
         "Owner Fable ration 2026-11-17: runs on Opus; Fable only if it fails twice on Opus.",
         "From P2-310 (2026-11-24): in the clean window also rerun perf_baseline, stream_teleport, city_access_bollards and relight_live_street. If perf_baseline stays over 12 ms, bisect the three P2-310 shader additions (ground_cover.gdshader walk wear, foliage.gdshader flowers, road_b.gdshader litter) and gate wear and litter on distance (decisions.md 2026-11-24).",
-        "P2-311 round 2 verifier: quick red on load time only at load 9 to 18 (city_north_up 10.8 s, material_audit 13.5 s, enter_exit_vehicle 11.3 s vs 10 s; stream_teleport 2.05 to 2.30 s vs 2 s, also failed on main); perf_baseline not judged (p95 6.2 ms, 811 calls vs 600 warn). Rerun on a quiet machine."
+        "P2-311 round 2 verifier: quick red on load time only at load 9 to 18 (city_north_up 10.8 s, material_audit 13.5 s, enter_exit_vehicle 11.3 s vs 10 s; stream_teleport 2.05 to 2.30 s vs 2 s, also failed on main); perf_baseline not judged (p95 6.2 ms, 811 calls vs 600 warn). Rerun on a quiet machine.",
+        "Checkpoint 2 (2026-11-25): quick scenarios load 9 to 15 s on a busy machine; bisect shows no code regression, the same commit reads 6.4 to 12 s by machine state. Baseline load sits at 9 to 10 s against a 10 s fail line, so quick goes red whenever anything else runs. Measure load on a quiet window and either cut boot time or set the line from the quiet number with a reason. The pilot bake read 620 s against 600 (repair 162 s, terrain 143 s, mesh 122 s) at load up to 12.5."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
