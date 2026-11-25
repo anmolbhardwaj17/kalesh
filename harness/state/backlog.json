@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T11:03:36.870Z",
+  "updated": "2026-11-25T11:03:40.186Z",
   "phases": [
     {
       "id": "P0",
@@ -15966,14 +15966,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-25T08:34:46.016Z"
+      "started": "2026-11-25T08:34:46.016Z",
+      "done": "2026-11-25T11:03:40.166Z",
+      "summary": "Panel cutter: cuts in the skin grid, borders pulled in and rolled, dark inner faces, wheel arches with an 18 mm lip and a dark liner, glass set in with a rubber edge, CUSTOM0 per vertex; test_saloon cut into bonnet, 4 doors, boot, wings, quarters, roof, bumpers. Verifier PASS at d6881aba: audit gaps 3.61 to 4.14 mm (bumpers 5.63 to 6.05), 7.5 mm deep, 1280 borders rolled, 0 open edges, triangles inside the bands, liner 0 px through, hinge edges 7.5 mm, swing overlap 0, CUSTOM0 clean on 13,688 vertices, platform_panels, platform_body, car_accel, platform_loft ok, full Godot suite ok, 0 console errors.",
+      "commit": "04a37b51"
     },
     {
       "id": "P2-333",
