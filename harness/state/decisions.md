@@ -297,3 +297,6 @@ Anmol on the four options of RP-73: "A1 was a second street builder. I don't thi
 
 ## 2026-11-25 P2-363 audio cost judged by a script speed pass
 platform_engine judges the audio script cost by a same-run GDScript calibration pass (judged = raw / (pass / 68 us)), not the empty physics frame, because the frame did not track script speed on a clamped boot. Over 1.25x the line it prints NOT JUDGED with the raw number; judged must stay under 0.04 ms on any boot.
+
+## 2026-11-25 P2-420 dashboard play buttons
+The dashboard's Test SUV buttons pass only args fixed in PLAY_CHOICES, looked up by id (POST /api/play?choice=<id>), never args from the request, so a button cannot run arbitrary game args. Owner: "I don't want a command like this. We have a button in dashboard".
