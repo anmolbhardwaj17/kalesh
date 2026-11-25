@@ -71,6 +71,39 @@ func test_scorpio_needs_and_levels() -> void:
 		t.ok(int(lt[k]) <= budget[k], "traffic level %d: %d triangles with the wheels (%d or less)" % [k, lt[k], budget[k]])
 
 
+## P2-344 round 2: the Bichhoo game pack. It passes the check; its player level is the gentle cut (200,000 to 300,000
+## triangles with the four drawn wheels and calipers), traffic level 0 15,000 or less with the wheels, the far levels in
+## their budgets; the parody marks are their own cut-out badge parts on the plate sheet (the pack carries the sheet).
+func test_bichhoo_gentle_pack() -> void:
+	var pk := _pack("suv_bichhoo")
+	if pk.is_empty():
+		t.ok(true, "suv_bichhoo: no pack file (skipped)")
+		return
+	var c := BodyPack.check(pk)
+	t.ok(c.ok, "suv_bichhoo passes body_pack_check (%s)" % [c.errors.slice(0, 8)])
+	var body := 0
+	for pid: String in pk.order:
+		body += BodyPack.tris(pk.parts[pid].levels[0])
+	var w: Dictionary = pk.get("wheels", {})
+	var wheel := 0
+	if w.has("r"):
+		wheel = BodyPack.tris(w.r.levels[0]) + (BodyPack.tris(w.r.caliper[0]) if not (w.r.caliper as Array).is_empty() else 0)
+	var whole := body + 4 * wheel
+	t.ok(whole >= 200000 and whole <= 300000, "the player's car %d triangles with its wheels (200,000 to 300,000)" % whole)
+	var n: Dictionary = pk.needs
+	var m := PackModels.build("suv_bichhoo", pk, float(n.tyre_radius_m), float(n.tyre_width_m))
+	var lt: Array = m.meta.levelTris
+	var budget: Array = PackModels.BUDGET
+	for k in 4:
+		t.ok(int(lt[k]) <= budget[k], "traffic level %d: %d triangles with the wheels (%d or less)" % [k, lt[k], budget[k]])
+	for id: String in ["badge_grille", "badge_tail", "badge_word"]:
+		t.ok((pk.parts as Dictionary).has(id), "parody mark %s is a part" % id)
+		if (pk.parts as Dictionary).has(id):
+			var cl: int = int((pk.parts[id].levels[0].uv2s as PackedVector2Array)[0].x)
+			t.ok(cl >= 48 and cl < 64, "%s is a textured cut-out badge (class code %d)" % [id, cl])
+	t.ok(pk.get("atlas") is Texture2D, "the pack carries the plate sheet")
+
+
 ## The panel task's CUSTOM0 test (test_panels.gd test_custom0_per_vertex) on the import packs, at the player level.
 func test_custom0_per_vertex() -> void:
 	for id: String in PACKS:

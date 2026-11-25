@@ -36,7 +36,8 @@ static func car_draw_calls(v: Node) -> Dictionary:
 	var by := {}
 	for n in lean.find_children("*", "GeometryInstance3D", true, false):
 		var g := n as GeometryInstance3D
-		if not g.is_visible_in_tree():
+		# a shadow-only caster (the heavy player level's shadow body, assembler.gd) draws in the shadow passes only
+		if not g.is_visible_in_tree() or g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
 			continue
 		var k := 1
 		if g is MeshInstance3D:

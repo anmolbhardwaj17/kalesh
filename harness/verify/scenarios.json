@@ -623,10 +623,51 @@
         {
           "script": "harness/verify/scripts/platform_import.js",
           "timeout": 300000,
-          "params": {"car": "suv_bichhoo", "tag": "bichhoo"}
+          "params": {"car": "suv_bichhoo", "tag": "bichhoo", "wheelMax": 4500, "carMax": 300000}
         }
       ],
-      "_note": "P2-344. The Mahabali Bichhoo from the imported model (pack suv_bichhoo, tools/vehicles/bodies/suv_bichhoo.parts.json, the same intake as platform_import) on the ladder_suv chassis in the car bay, with the file's own wheels. The checks of platform_import. Shots bay_{front34,side,rear34,front,rear}_bichhoo (beside the owner's photos in harness/reports/cars/import/suv_bichhoo_photo_sheet.jpg), bay_wheel_fl_bichhoo, bay_close_{front,side,rear}_bichhoo (no brand mark at 1 to 3 m), the open views and bay_roll_bichhoo."
+      "_note": "P2-344. The Mahabali Bichhoo from the imported model (pack suv_bichhoo, tools/vehicles/bodies/suv_bichhoo.parts.json, the same intake as platform_import) on the ladder_suv chassis in the car bay, with the file's own wheels. The checks of platform_import with the round 2 budgets (orchestrator 2026-11-26: the player's car 300,000 triangles or less with its wheels, a drawn wheel 4,500). Shots bay_{front34,side,rear34,front,rear}_bichhoo (beside the owner's photos in harness/reports/cars/import/suv_bichhoo_photo_sheet.jpg), bay_wheel_fl_bichhoo, bay_close_{front,side,rear}_bichhoo (no brand mark at 1 to 3 m), the open views and bay_roll_bichhoo."
+    },
+    {
+      "name": "platform_crash_wall",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_crash_wall.js",
+          "timeout": 300000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-344 round 2 (before the damage tasks P2-336 to P2-338 add dents, health loss and breaking parts to it). The Bichhoo (pack suv_bichhoo) into the course's wall across the flyover lane at 30 and 60 km/h and a 3 km/h touch, real inputs only (staged facing the wall with car('fit', {at, heading}), then a throttle speed hold): each hit found within 15 percent of its speed, the car upright and on 4 wheels after, body_pack_check passes with no part apart; a touch leaves health unchanged. Prints each hit's speed and speed change and the health. Shots platform_crash_wall_{30,60} and _side. Lockstep."
+    },
+    {
+      "name": "platform_crash_parts",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_crash_parts.js",
+          "timeout": 360000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-344 round 2 (before P2-337 adds hanging, cracked and fallen parts to it). Three head-on hits at 50 km/h into the course wall with the Bichhoo, real inputs only: each hit found, then 4 wheels down, upright, body_pack_check passes, no part apart, the front doors, bonnet and tailgate open about their hinges (edge under 5 mm), the car backs off over 1 m in 2 s. Shots platform_crash_parts_{1,2,3} and platform_crash_parts_night. Lockstep."
+    },
+    {
+      "name": "drive_bichhoo",
+      "query": "spawn=chandni_bollards_nsm&lead=meera&vehicle=suv_bichhoo",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/drive_mule.js",
+          "timeout": 420000,
+          "params": {"vehicle": "suv_bichhoo", "tag": "drive_bichhoo", "perfMs": 3000}
+        }
+      ],
+      "_note": "P2-344 round 2. `npm run play -- --vehicle=suv_bichhoo`: the imported Bichhoo (the 200,000 to 300,000 triangle player level) at the Play start, 200 m or more on a car route with real inputs, F out and back in, then a 3 s perf window while it pulls away (frame p95 printed). Shots drive_bichhoo_start, _drive, _foot, _back, _moving. Lockstep."
     },
     {
       "name": "platform_row",

@@ -6891,6 +6891,68 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "veh_suv_bichhoo",
+      "task": "P2-344",
+      "date": "2026-11-26",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-344 235707f",
+      "commit": "235707f",
+      "source": {
+        "report": "harness/data/critic/P2-344/2026-11-26.json",
+        "role": "verifier",
+        "task": "P2-344",
+        "commit": "235707f"
+      },
+      "sheet": "harness/reports/reality/veh_suv_bichhoo.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 5.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "reads as the Scorpio N from 5 m, grille, arches, side steps and roof rails match photo 05; at 2.5 m the lower front bumper is faceted flat planes and the rear quarter is slightly creased (compare_close_front34, bay_close_rear_bichhoo",
+        "size": "wheelbase and length within the sheet, arch centres 0.48 mm off, stance matches the photo (bay_side_bichhoo",
+        "material": "body is one flat white with weak clearcoat, glass a flat dark blue, the cabin behind the glass is flat dark brown blocks (bay_close_side_bichhoo, v2_bay_chase_day",
+        "wear": "spotless white; black slivers along the door shut lines and specks on the bumper read as paint damage that has no cause (bay_close_front34, bay_close_side",
+        "detail": "at 1 to 3 m the seat and cabin blocks behind the glass, the rear glass horizontal striping with a black blob, door shut-line slivers, a crumpled patch left of the tailgate mark and an invented circle mark on grille and tailgate (bay_close_rear_bichhoo, bay_close_front_bichhoo",
+        "mounting": "wheels centred in arches, doors flush, side steps seated (bay_wheel_fl_bichhoo",
+        "light": "at night the head lamps blow out to flat white blobs with black pixel holes and no projector detail, the glass goes pure black, the body is a flat grey slab (v2_bay_front34_night, v2_bay_lamp_fl_night); tail lamp and brake glow are fine (v2_bay_rear34_night",
+        "game": "tall boxy SUV a player would read at once as the Bichhoo, 24 draw calls, 291,620 triangles"
+      },
+      "average": 6.69,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.7. Night lamps under 6 and cabin and shut-line faults at close range keep it under the bar",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder P2-344 round 2",
+          "average": 6.63,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 6,
+            "wear": 4,
+            "detail": 7,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
+        }
+      ]
     }
   ]
 }
