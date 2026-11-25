@@ -260,7 +260,7 @@ func _world_settled(city: Node) -> bool:
 	var q: Dictionary = city.core.info().queue
 	if int(q.reading) + int(q.waiting) + int(q.attach) > 0:
 		return false
-	if city.buildings != null and city.buildings.rooms_pending():
+	if city.buildings != null and city.buildings.rooms_pending(true):
 		return false
 	return city.landmarks == null or not city.landmarks.has_method("ready_within") or city.landmarks.ready_within(_stage_pt, 1800.0)
 

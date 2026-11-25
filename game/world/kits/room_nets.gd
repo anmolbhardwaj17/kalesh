@@ -11,6 +11,9 @@
 ## pinhole (interior_rooms.gd photo_uv, a strip of the photo per column or row), and its floor the same way; that
 ## trade's props stand in its rooms (`standin`). Dropping the owner's file in makes it the net:
 ## nothing else changes. Loaded on worker threads like interior_images.gd; the array is made on the main thread by `poll`.
+## (P2-355) The loads are off the boot path: buildings.gd starts them once the city is ready, on THREADS workers so the
+## tiles still streaming keep the rest of the pool; until the array exists the room shader draws every panel from the
+## old room photo through its pinhole (the stand-in's own source, room_b.gdshader), so no room is ever blank.
 extends RefCounted
 
 const AssetImages := preload("res://core/asset_images.gd")
@@ -19,6 +22,8 @@ const Rooms := preload("res://world/kits/interior_rooms.gd")
 const CELL := 1024
 ## layers per net (back; sides; ceiling over floor) and nets per trade (day, night)
 const PARTS := 3
+## (P2-355) the worker threads the loads may take at once (about 2.4 s of one thread for the nine stand-in trades)
+const THREADS := 2
 
 var trades: Array = []
 ## per trade: bit 1 the day net is a stand-in, bit 2 the night net is
@@ -26,6 +31,8 @@ var standin := PackedInt32Array()
 var missing: Array = []
 var texture: Texture2DArray = null
 var load_ms := 0
+## the main thread's cost of making the array (ms)
+var poll_ms := 0
 var _root := ""
 var _cell := CELL
 var _parts: Array = []
@@ -66,7 +73,7 @@ func start() -> void:
 	_t0 = Time.get_ticks_msec()
 	_parts.resize(trades.size() * 2)
 	_flags.resize(trades.size() * 2)
-	_task = WorkerThreadPool.add_group_task(_load_one, trades.size() * 2, -1, false, "room nets")
+	_task = WorkerThreadPool.add_group_task(_load_one, trades.size() * 2, THREADS, false, "room nets")
 
 
 func pending() -> bool:
@@ -116,6 +123,7 @@ func poll() -> bool:
 		return false
 	WorkerThreadPool.wait_for_group_task_completion(_task)
 	_task = -1
+	var p0 := Time.get_ticks_usec()
 	var ref: Image = null
 	for parts: Variant in _parts:
 		if parts is Array and not (parts as Array).is_empty():
@@ -150,6 +158,7 @@ func poll() -> bool:
 	texture = arr
 	_parts = []
 	load_ms = Time.get_ticks_msec() - _t0
+	poll_ms = (Time.get_ticks_usec() - p0) / 1000
 	return true
 
 
@@ -166,8 +175,8 @@ func _notification(what: int) -> void:
 
 
 func info() -> Dictionary:
-	return {"loaded": texture != null, "pending": pending(), "trades": trades, "standin": Array(standin),
-		"missing": missing, "loadMs": load_ms}
+	return {"loaded": texture != null, "pending": pending(), "started": _t0 > 0, "trades": trades, "standin": Array(standin),
+		"missing": missing, "loadMs": load_ms, "pollMs": poll_ms}
 
 
 static func _plain(fmt: Image.Format, side: int) -> Image:

@@ -3,6 +3,7 @@
 // 2026-11-24_shops), two sharp side views along the south row at 1.5 m (eye 1.2 m off the fronts, looking east and
 // west), close views straight in at 1.5 m and at 6 m, and (params.cost) the frame's draw calls, triangles and frame
 // times at the square-on and side views. Shots p50<tag>_<view>, tag from the params ({"tag": "d"} by day).
+// P2-355: the nets load after ready; a view reached before they arrive is also shot as <view>_early (the photo stand-in).
 // Use: shoot.mjs --query "time=15" --hud off --script <this> --params '{"tag":"d","cost":true}'
 // The south walk's fronts stand at z -4327.5 facing south (+Z), from x 1259 to 1300. Eye heights are read from the
 // ground (the walk's collider), never written down.
@@ -46,6 +47,15 @@ for (const [name, x, z, tx, tz, eh, th] of VIEWS) {
   const y = await groundAt(x, z, base);
   await D.setCamera({ pos: [x, y + eh, z], target: [tx, y + th, tz] });
   await S.waitSim(2);
+  // (P2-355) the nets load after the city is ready: a view shot while they still load shows the old photo stand-in
+  // (kept as <view>_early), then the view waits for them
+  const nets = () => (((D.state().world || {}).buildings || {}).folded || {}).nets || {};
+  if (!nets().loaded) {
+    log.push(`${name}: nets still loading ${JSON.stringify(nets())}`);
+    await S.shot(`p50${tag}_${name}_early`);
+    await S.until(() => nets().loaded || !nets().started, { sim: 30, label: 'the room nets load after ready' });
+    await S.waitSim(0.5);
+  }
   await S.shot(`p50${tag}_${name}`);
   log.push(`${name} ground ${y.toFixed(2)}`);
   if (P.cost && COST.has(name)) {
