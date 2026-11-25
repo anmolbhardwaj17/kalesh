@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T16:03:38.876Z",
+  "updated": "2026-11-25T16:05:31.280Z",
   "phases": [
     {
       "id": "P0",
@@ -16216,7 +16216,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner gave 14 Scorpio N photos 2026-11-25: harness/design/reference/owner/cars/suv_bichhoo/ (README lists them; gitignored). Trace from 03_left_side and 04_right_side, width from 01 and 02. No Mahindra badge in the game.",
@@ -16228,7 +16228,10 @@
       "type": "art",
       "lane": "cars",
       "order": 30,
-      "started": "2026-11-25T15:31:49.310Z"
+      "started": "2026-11-25T15:31:49.310Z",
+      "done": "2026-11-25T16:05:31.260Z",
+      "summary": "Bichhoo references from the owner's 14 Scorpio N photos: BOARD.md, dimension sheet (4.662 x 1.917 x 1.857 m, wb 2.750, 255/60 R18, sourced), traced side worst 1.50 percent and front 0.30 percent of length, and the loft profile. Orchestrator self-check: vitest tools/vehicles 66/66; audit builds the skin with no error, overlap vs profile side 0.9998 front 0.9995 top 0.9991, vs photo trace 0.9936, 0.9426, 0.9904 (targets 0.93, 0.92, 0.90); trace_side.jpg read. Mesh quality fails (21,314 tris, 33.9 deg spoiler corner, slivers) belong to P2-340's acceptance.",
+      "commit": "998f9da8"
     },
     {
       "id": "P2-340",
