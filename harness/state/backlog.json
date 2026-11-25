@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T03:08:38.897Z",
+  "updated": "2026-11-25T03:24:27.093Z",
   "phases": [
     {
       "id": "P0",
@@ -16093,7 +16093,8 @@
       "attempts": 0,
       "notes": [
         "Owner gave 14 Scorpio N photos 2026-11-25: harness/design/reference/owner/cars/suv_bichhoo/ (README lists them; gitignored). Trace from 03_left_side and 04_right_side, width from 01 and 02. No Mahindra badge in the game.",
-        "Owner 2026-11-25: the photo card portrait_car_suv_bichhoo_ref was dropped (his 14 photos are in the owner folder), so criterion 4's card line is replaced by the photos being listed in BOARD.md. Light slot run 2026-11-25 in .worktrees/lane2 branch task/P2-339-bichhoo-refs: BOARD.md, dimension sheet and traced profiles now; the loft build and outline overlap audit wait for P2-331."
+        "Owner 2026-11-25: the photo card portrait_car_suv_bichhoo_ref was dropped (his 14 photos are in the owner folder), so criterion 4's card line is replaced by the photos being listed in BOARD.md. Light slot run 2026-11-25 in .worktrees/lane2 branch task/P2-339-bichhoo-refs: BOARD.md, dimension sheet and traced profiles now; the loft build and outline overlap audit wait for P2-331.",
+        "Light slot part done 2026-11-25 on branch task/P2-339-bichhoo-refs (pushed, commit in .worktrees/lane2): BOARD.md with the 14 owner photos, the dimension sheet (Scorpio N 4.662 x 1.917 x 1.857, wb 2.750, 255/60 R18, each sourced), profile_trace.mjs worst 1.50 percent side, 0.30 percent front, 9 tests. Left: criterion 3 (loft build and overlap audit) after P2-331. Then merge main into the branch and finish."
       ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
