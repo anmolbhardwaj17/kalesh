@@ -115,6 +115,10 @@ func _material(sh: Shader, paint: Color, player: bool) -> ShaderMaterial:
 		if pack.get("atlas") is Texture2D:
 			m.set_shader_parameter("atlas", pack.atlas)
 			m.set_shader_parameter("use_atlas", true)
+	# a pack's own glass tint (an imported body, P2-344: the file's tinted glass; its simplified cabin reads less)
+	if sh == GLASS_SHADER and pack.get("glass_tint") is Array and (pack.glass_tint as Array).size() == 4:
+		var gt: Array = pack.glass_tint
+		m.set_shader_parameter("tint", Color(float(gt[0]), float(gt[1]), float(gt[2]), float(gt[3])))
 	m.set_shader_parameter("lamps_live", player)
 	return m
 

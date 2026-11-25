@@ -1,5 +1,5 @@
 {
-  "_doc": "Body suv_bichhoo (P2-339): the Mahabali Bichhoo, a Scorpio-style ladder SUV traced from the owner's photos of the 2022-on shape (harness/design/reference/cars/suv_bichhoo/BOARD.md). No real brand mark anywhere: the make is Mahabali, the badge is below. The loft kit (P2-331) builds its skin from `profile` (audit: node tools/vehicles/audit.mjs suv_bichhoo); no pack assembles it yet (P2-340), so in the game it still draws as the plain box sized from the needs. `sheet` is the dimension sheet, every number with its source. `needs` is what the chassis fit reads (harness/design/VEHICLE_PLATFORM.md section 3; game/vehicles/platform/body_needs.gd). `profile`, `traced`, `arches`, `cuts.side_z_y` and `trace` are written by node tools/vehicles/profile_trace.mjs suv_bichhoo --write from the picks in harness/design/reference/cars/suv_bichhoo/trace.json; what no photo gives (end faces, shoulder and swage heights, plan lines, leans, radii) is its hand set `loft` block (estimates, see its _doc). Frame of all profile data: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up; side lines are [z, y] front to rear, top lines [z, half width], traced front data [half width, y] for one side (the other side is built as its own geometry, never mirrored by scale).",
+  "_doc": "Body suv_bichhoo (P2-339): the Mahabali Bichhoo, a Scorpio-style ladder SUV traced from the owner's photos of the 2022-on shape (harness/design/reference/cars/suv_bichhoo/BOARD.md). No real brand mark anywhere: the make is Mahabali, the badge is below. Its body is the imported model (P2-344, owner 2026-11-25): the pack suv_bichhoo made from the owner's 2022 Scorpio N file by the body intake (node tools/vehicles/build.mjs --body suv_bichhoo; `pack` and `pack_source` below; the needs are measured from the file). The traced `profile` stays for the loft kit's audit (node tools/vehicles/audit.mjs suv_bichhoo); the code-built shell (P2-340) was skipped. `sheet` is the dimension sheet, every number with its source. `needs` is what the chassis fit reads (harness/design/VEHICLE_PLATFORM.md section 3; game/vehicles/platform/body_needs.gd). `profile`, `traced`, `arches`, `cuts.side_z_y` and `trace` are written by node tools/vehicles/profile_trace.mjs suv_bichhoo --write from the picks in harness/design/reference/cars/suv_bichhoo/trace.json; what no photo gives (end faces, shoulder and swage heights, plan lines, leans, radii) is its hand set `loft` block (estimates, see its _doc). Frame of all profile data: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up; side lines are [z, y] front to rear, top lines [z, half width], traced front data [half width, y] for one side (the other side is built as its own geometry, never mirrored by scale).",
   "id": "suv_bichhoo",
   "name": "Mahabali Bichhoo",
   "make": "Mahabali",
@@ -64,23 +64,25 @@
     }
   },
   "needs": {
-    "_doc": "The chassis fit's numbers. mass_kg is the body alone: the 2,000 kg kerb minus the ladder_suv chassis's 1,050 kg. mass_centre is an estimate (no public figure): the whole car's centre 1.29 m behind the front axle (a 53 percent front share, usual for a front engine ladder SUV) less the chassis's own, and 0.95 m up as on the mule. box_m: width, roof skin minus sill, length. drag_area_m2: an estimate, Cd 0.45 (no published figure; a boxy SUV) times a frontal area of about 2.8 m2 from the front trace. arch_radius_m is the arch opening inside the black cladding (traced outer circle 0.50 m less the 0.08 m cladding, front and rear within 0.011 m); arch_centre_up_m the arch centre above the wheel centre at rest (trace: arch centres 0.469 and 0.458 m over the ground, hubs 0.35 m; the 2022-on car sits low in deep arches). The fit's spare at full bump: 0.42 - (0.3815 + 0.10 - 0.11) = 0.049 m. exhaust_exit_m is an estimate: the real tip hides under the rear bumper (photo 02 shows none). sill_clearance_m 0.307 is above the ladder_suv chassis range (0.16 to 0.26): the fit will refuse it until that range is widened (a follow-up of P2-339); nothing loads this body before then.",
-    "wheelbase_m": 2.75,
-    "track_front_m": 1.58,
-    "track_rear_m": 1.58,
-    "sill_clearance_m": 0.307,
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body suv_bichhoo (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table. The dimension sheet with its sources is the sheet block; the code body's traced needs are in git history.",
+    "wheelbase_m": 2.745,
+    "track_front_m": 1.57,
+    "track_rear_m": 1.57,
+    "sill_clearance_m": 0.302,
     "mass_kg": 950,
     "mass_centre": {
       "height_m": 0.95,
-      "behind_front_axle_m": 1.38
+      "behind_front_axle_m": 1.373
     },
-    "box_m": [1.917, 1.48, 4.662],
-    "drag_area_m2": 1.26,
-    "arch_radius_m": 0.42,
-    "arch_centre_up_m": 0.11,
-    "tyre_radius_m": 0.3815,
-    "tyre_width_m": 0.255,
-    "exhaust_exit_m": [0.55, 0.3, 0.01]
+    "box_m": [1.912, 1.54, 4.662],
+    "drag_area_m2": 1.235,
+    "arch_radius_m": 0.434,
+    "arch_centre_up_m": 0.038,
+    "tyre_radius_m": 0.379,
+    "tyre_width_m": 0.252,
+    "front_overhang_m": 0.856,
+    "rear_overhang_m": 1.061,
+    "exhaust_exit_m": [0.45, 0.3, 0.02]
   },
   "profile": {
     "_doc": "The loft profile (schema: harness/design/VEHICLE_PLATFORM.md section 8, game/vehicles/platform/body/loft_profile.gd), written by tools/vehicles/profile_trace_lib.mjs loftProfile from the traced points (top line through lamp_front, bonnet, cowl, roof and spoiler to the tail lamp; bottom line under the arches; the cabin belt) and the hand set loft block of harness/design/reference/cars/suv_bichhoo/trace.json (vertical end faces at the nose and tail tips, the shoulder crease and swage heights, plan lines, leans, crowns, radii). Build and audit: node tools/vehicles/audit.mjs suv_bichhoo.",
@@ -443,5 +445,13 @@
         "lean_deg": null
       }
     ]
+  },
+  "pack": "suv_bichhoo",
+  "pack_source": {
+    "kind": "import",
+    "map": "suv_bichhoo",
+    "file": "public/assets/vehicles/packs/suv_bichhoo.glb",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "credit": "Vehicle model \"2022 Mahindra Scorpio-N\" by BHP3D (https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8), changed: split into parts, simplified, repainted, badges and names removed"
   }
 }

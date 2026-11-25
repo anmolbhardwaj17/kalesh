@@ -1,0 +1,7 @@
+{
+  "_doc": "A measurement fixture (2026-11-26): the Bichhoo at the old player budget (40,000 triangles with wheels: body 28,300, wheels 1,630), only for the frame cost A/B against the 80,000 one (scenario platform_car_cost). Not a car the game uses.",
+  "id": "suv_bichhoo_40k",
+  "extends": "suv_bichhoo",
+  "body": "suv_bichhoo_40k",
+  "budget": {"l0": 25000, "car": 28300, "scale": 1, "l1": 11000, "l2": 2600, "l3": 720, "far": 120, "wheel": [1630, 500, 80, 30], "caliper": 160}
+}

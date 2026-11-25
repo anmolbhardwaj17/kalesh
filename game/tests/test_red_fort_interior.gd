@@ -92,3 +92,50 @@ func test_the_interior_keeps_the_hero_rule_and_is_lit_at_night() -> void:
 		var fl: Dictionary = flood[n]
 		t.ok(float(fl.get("marble", 0.0)) <= 0.5 and float(fl.get("plaster", 0.0)) <= 0.3, "%s: the marble and lime washed softly (%s)" % [n, fl])
 	t.ok(lens >= 2, "the lit parts carry their floods' lenses and lamps (%d parts)" % lens)
+
+
+## (P2-422, owner 2026-11-26: "the inner walls also have color differences ... Some is very bright orange, some is a
+## little dull") One red sandstone for every part of the fort: the inside's stone is the gate's, by its constants and
+## on the built meshes (the mean hue of the red stone the inside draws within 5 degrees of the wall's).
+func test_one_sandstone_for_every_part_of_the_fort() -> void:
+	var Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
+	var F := preload("res://world/landmarks/recipes/red_fort_facade.gd")
+	var Fort := preload("res://world/landmarks/recipes/red_fort.gd")
+	var Barbican := preload("res://world/landmarks/recipes/red_fort_barbican.gd")
+	var Diwan := preload("res://world/landmarks/recipes/fort_diwan_i_aam.gd")
+	t.ok(F.RED == Gate.RED and F.RED_DARK == Gate.RED_DARK and F.RED_LIGHT == Gate.RED_LIGHT, "the inside's stone is the gate's (%s, %s)" % [F.RED.to_html(false), Gate.RED.to_html(false)])
+	t.ok(Fort.RED == Gate.RED and Barbican.RED == Gate.RED, "the wall and the barbicans take the gate's stone")
+	t.ok(Diwan.INSIDE == F.RED_LIGHT, "the Diwan-i-Aam's inner face is the stone's light shade (%s)" % Diwan.INSIDE.to_html(false))
+	# no blue over green: a mauve albedo reads purple in the shade (P2-364)
+	t.ok(Gate.RED.b8 <= Gate.RED.g8 and Gate.RED_LIGHT.b8 <= Gate.RED_LIGHT.g8 and Gate.RED_DARK.b8 <= Gate.RED_DARK.g8, "the stone has no blue over its green (%s)" % Gate.RED.to_html(false))
+	var lm := _fort()
+	if lm.is_empty():
+		t.ok(true, "no baked tiles in this checkout (skipped)")
+		return
+	var wall := _stone_hue(KitBuild.build(lm))
+	var inside := []
+	for one: Dictionary in KitBuild.interiors_of(lm):
+		inside.append(_stone_hue(KitBuild.build(one)))
+	var all := Vector2.ZERO
+	for h: Vector2 in inside:
+		all += h
+	t.ok(wall.y > 100.0 and all.y > 100.0, "both draw red stone (%d and %d vertices)" % [int(wall.y), int(all.y)])
+	var dh := absf(wall.x / maxf(wall.y, 1.0) - all.x / maxf(all.y, 1.0))
+	print("    red stone hue: wall %.1f (%d vertices), inside %.1f (%d vertices)" % [wall.x / maxf(wall.y, 1.0), int(wall.y), all.x / maxf(all.y, 1.0), int(all.y)])
+	t.ok(dh <= 5.0, "the inside's red stone within 5 degrees of the wall's (%.1f against %.1f)" % [all.x / maxf(all.y, 1.0), wall.x / maxf(wall.y, 1.0)])
+
+
+## The summed hue (degrees, x) and the count (y) of a build's level 0 stone vertices that are red sandstone (the
+## `matte` surfaces, hue under 40 degrees, saturation 0.2 to 0.8).
+func _stone_hue(r: Dictionary) -> Vector2:
+	var out := Vector2.ZERO
+	var l0: Dictionary = (r.levels as Array)[0]
+	for n: String in l0.parts:
+		var part: Dictionary = l0.parts[n]
+		if not part.has("matte"):
+			continue
+		for c: Color in (part.matte as Array)[Mesh.ARRAY_COLOR]:
+			var h := c.h * 360.0
+			if h < 40.0 and c.s >= 0.2 and c.s <= 0.8 and c.v > 0.15:
+				out += Vector2(h, 1.0)
+	return out

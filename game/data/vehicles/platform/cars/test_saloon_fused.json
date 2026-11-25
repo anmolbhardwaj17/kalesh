@@ -1,0 +1,11 @@
+{
+  "_doc": "Build sheet test_saloon_fused (P2-335): the body intake's fused fixture (the test saloon's pack merged into one mesh, then cut into its parts again by tools/vehicles/bodies/test_saloon_fused.parts.json) on the ladder_suv chassis, so the cut path is judged in the car bay (vehicle('use', {id: 'test_saloon_fused'})). Not a car the game uses.",
+  "id": "test_saloon_fused",
+  "name": "Test saloon, fused fixture",
+  "chassis": "ladder_suv",
+  "body": "test_saloon_fused",
+  "extra_mass_kg": 0,
+  "paint": "#7d8a96",
+  "camera_view": "wide",
+  "rim": "alloy_6"
+}
