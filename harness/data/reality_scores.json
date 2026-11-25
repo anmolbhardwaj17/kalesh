@@ -6457,6 +6457,34 @@
           }
         }
       ]
+    },
+    {
+      "id": "veh_suv_bichhoo",
+      "task": "P2-344",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder P2-344 round 2",
+      "commit": "93ed699e",
+      "sheet": "harness/reports/reality/veh_suv_bichhoo.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 6,
+        "wear": 4,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Gentle cut 267,748 body (291,620 with wheels): B-pillar shards gone, tailgate and quarter smooth, parody marks in place; faint facets on the tailgate, thin dark slivers on two door shut lines, an odd shadow blob from the shadow body under the tailgate garnish; no wear (clean new car)",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

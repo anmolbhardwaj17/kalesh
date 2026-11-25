@@ -1,8 +1,9 @@
 // The body intake's pure parts (P2-335): the triangle cutter, the flanges and CUSTOM0, the level shares, the map checks.
 import { describe, expect, it } from 'vitest';
-import { STRIDE } from '../build.mjs';
+import { erasePieces, STRIDE } from '../build.mjs';
 import { CORNER, splitPoly } from './assign.mjs';
 import { CLS_DARK, finishLevel, openEdges } from './finish.mjs';
+import { layerLock } from './layers.mjs';
 import { share } from './lods.mjs';
 import { planesOf, validate } from './map.mjs';
 import { hingeOf } from './measure.mjs';
@@ -98,4 +99,35 @@ describe('body intake', () => {
   it('keeps STRIDE the build layout', () => {
     expect(STRIDE).toBe(15);
   });
+
+  it('erases only a badge piece inside the box, not the panel under it (P2-344 round 2)', () => {
+    // a 1 m panel (two triangles) and a 4 cm badge (one triangle) over its middle
+    const pos = Float32Array.from([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0, -0.02, -0.02, 0.003, 0.02, -0.02, 0.003, 0, 0.02, 0.003]);
+    const p = { pos, idx: Uint32Array.from([0, 1, 2, 0, 2, 3, 4, 5, 6]) };
+    const kept = erasePieces(p, { at: [0, 0, 0], size: [0.1, 0.1, 0.1], max_m: 0.1 });
+    expect(Array.from(kept)).toEqual([0, 1, 2, 0, 2, 3]);
+  });
+
+  it('locks a trim layer over a panel of another class, never the inner skin of a panel (P2-344 round 2)', () => {
+    // three 0.2 m squares: z 0 class 1 (paint), z 0.002 class 2 (trim, another layer), z -0.002 class 1 (an inner skin)
+    const pts = [];
+    const tris = [];
+    const square = (z, cls) => {
+      const b = pts.length;
+      for (const [x, y] of [[-0.1, -0.1], [0.1, -0.1], [0.1, 0.1], [-0.1, 0.1]]) pts.push([x, y, z, cls]);
+      tris.push([b, b + 1, b + 2], [b, b + 2, b + 3]);
+    };
+    square(0, 1);
+    square(0.002, 2);
+    square(-0.002, 1);
+    const v = [];
+    for (const [x, y, z, cls] of pts) v.push(x, y, z, 0, 0, 1, 0.5, 0.5, 0.5, 0, 0, cls, 1, 0, 0);
+    const m = { v: Float32Array.from(v), idx: Uint32Array.from(tris.flat()) };
+    const { lock } = layerLock(m, m.idx, { reach: 0.004 });
+    // the paint square's corners see the trim 2 mm out: locked; the trim sees the paint (another class): locked
+    expect(Array.from(lock.slice(0, 8))).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
+    // the inner skin sees only paint of its own class within reach: free
+    expect(Array.from(lock.slice(8, 12))).toEqual([0, 0, 0, 0]);
+  });
 });
+

@@ -22,8 +22,9 @@ await S.frames(3);
 D.hud(false);
 const use = await D.vehicle('use', { id: CAR });
 const problems = [];
-const sum = { car: use && use.id, runs: [] };
-if (!use || use.id !== CAR) problems.push(`vehicle('use') gave ${use && use.id}, not ${CAR}`);
+const usedId = use && (use.id || (use.tune && use.tune.id));
+const sum = { car: usedId, runs: [] };
+if (usedId !== CAR) problems.push(`vehicle('use') gave ${usedId}, not ${CAR}`);
 
 const kmh = () => D.state().player.speed * 3.6;
 // the car faces south (+z): the furthest z its origin reaches is printed (its nose is the front overhang ahead of it)
@@ -64,10 +65,9 @@ async function run(target, startZ) {
     prev = v;
     await S.waitSim(1 / 60);
   }
+  // no pedal after the hit (the brake at a standstill is reverse): the car settles where the wall stopped it
   D.input('throttle', 0);
-  D.input('brake', 1);
-  await S.waitSim(1.5);
-  D.input('brake', 0);
+  await S.waitSim(1.0);
   const f = await D.car('fit', { settleS: 3 });
   const b = await D.car('body');
   const h1 = await health();
@@ -75,7 +75,7 @@ async function run(target, startZ) {
     target, startZ, contactKmh: atContact == null ? null : +atContact.toFixed(1), afterKmh: Number.isFinite(minAfter) ? +minAfter.toFixed(1) : null,
     deltaKmh: atContact == null ? null : +(atContact - minAfter).toFixed(1), healthBefore: h0, healthAfter: h1,
     originMaxZ: +maxZ.toFixed(3), wheelsTouching: f.wheelsTouching, pitchDeg: f.pitchDeg, rollDeg: f.rollDeg,
-    check: b.check.ok, errors: b.check.errors.slice(0, 4), hidden: b.body.hidden, prevKmh: +prev.toFixed(1),
+    check: b.check.ok, errors: b.check.errors.slice(0, 4), hidden: b.body.hidden, prevKmh: +prev.toFixed(1), restZ: +D.state().player.pos[2].toFixed(3),
   };
   sum.runs.push(row);
   S.log(`crash ${target} km/h`, row);

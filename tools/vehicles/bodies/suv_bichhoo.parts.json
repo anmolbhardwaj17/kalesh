@@ -4,7 +4,7 @@
   "extends": "suv_n_import",
   "body": "suv_bichhoo",
   "name": "Mahabali Bichhoo (imported body)",
-  "gentle": {"err": 0.001, "max_err": 0.012, "interior": 9000, "layer_m": 0.0025, "_doc": "err: the first cut's error (of the car's size: 0.001 is about 5 mm), open borders and layers locked; layer_m: a vertex with another class, colour or part this near along its normal is locked (body/layers.mjs); max_err: the second cut's cap when the first is over budget.l0 (the locks still hold); interior: the cabin's triangles. Normals: from the cut surface (finish.mjs renormal, within 50 degrees of the file's); `normals: \"file\"` keeps the file's (they shade in wedges on a cut surface)."},
+  "gentle": {"err": 0.001, "max_err": 0.002, "interior": 9000, "layer_m": 0.002, "_doc": "err: the first cut's error (of the car's size: 0.001 is about 5 mm), open borders and layers locked; layer_m: a vertex with another class, colour or part this near along its normal is locked (body/layers.mjs); max_err: the second cut's cap when the first is over budget.l0 (the locks still hold); interior: the cabin's triangles. Normals: from the cut surface (finish.mjs renormal, within 50 degrees of the file's); `normals: \"file\"` keeps the file's (they shade in wedges on a cut surface)."},
   "budget": {
     "_doc": "Level 0 is the player's car (orchestrator 2026-11-26, P2-344 round 2: 200,000 to 300,000 triangles with its wheels): l0 the body after the gentle cut, car the cap body_pack.gd checks (CAR_TRIS_MAX 275,000), wheel [4,500 a drawn wheel at level 0], caliper 400. Traffic level 0 is l1 plus four wheels of 500 (15,000 or less); 3,000, 900 and 250 stay.",
     "l0": 262000, "car": 275000, "scale": 1, "l1": 11000, "l2": 2600, "l3": 720, "far": 120,

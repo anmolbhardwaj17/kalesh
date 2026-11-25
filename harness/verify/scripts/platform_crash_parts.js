@@ -20,8 +20,9 @@ await S.frames(3);
 D.hud(false);
 const use = await D.vehicle('use', { id: CAR });
 const problems = [];
-const sum = { car: use && use.id, hits: [] };
-if (!use || use.id !== CAR) problems.push(`vehicle('use') gave ${use && use.id}, not ${CAR}`);
+const usedId = use && (use.id || (use.tune && use.tune.id));
+const sum = { car: usedId, hits: [] };
+if (usedId !== CAR) problems.push(`vehicle('use') gave ${usedId}, not ${CAR}`);
 const kmh = () => D.state().player.speed * 3.6;
 
 for (let n = 1; n <= HITS; n++) {
@@ -48,10 +49,9 @@ for (let n = 1; n <= HITS; n++) {
     }
     await S.waitSim(1 / 60);
   }
+  // no pedal after the hit (the brake at a standstill is reverse): the car settles where the wall stopped it
   D.input('throttle', 0);
-  D.input('brake', 1);
-  await S.waitSim(1.5);
-  D.input('brake', 0);
+  await S.waitSim(1.0);
   const f = await D.car('fit', { settleS: 3 });
   const b = await D.car('body');
   const info = await D.vehicle('info');
