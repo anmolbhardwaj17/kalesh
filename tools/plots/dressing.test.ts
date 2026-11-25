@@ -122,6 +122,22 @@ describe('recipes', () => {
     expect(checkDressing(left.data, library, accepted)).toEqual([]);
   });
 
+  it('keep a kind merged under the one round rule on the street (P2-351: critic 7.0, no line under 6, from 2026-11-24)', () => {
+    const { accepted } = placeable(ROOT, DATA);
+    const scores = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness', 'data', 'reality_scores.json'), 'utf8')).objects as { id: string; history?: { scorer?: string; date?: string; scores?: Record<string, number> }[]; scorer?: string; date?: string; scores?: Record<string, number> }[];
+    const oneRound: string[] = [];
+    for (const o of scores) {
+      const last = [...(o.history ?? []), o].filter((r) => ['critic', 'judge', 'owner'].includes(String(r.scorer))).pop();
+      const v = Object.values(last?.scores ?? {});
+      if (last?.scorer !== 'critic' || String(last.date) < '2026-11-24' || v.length !== 8) continue;
+      if (v.reduce((a, b) => a + b, 0) / 8 >= 7 && Math.min(...v) >= 6) oneRound.push(o.id);
+    }
+    expect(oneRound.length).toBeGreaterThan(0);
+    for (const id of oneRound) expect(accepted.has(id), `${id} passed the one round rule`).toBe(true);
+    // a critic REDO from before the rule (billboard_scaffold 7.25 on 2026-11-20) stays off until it is scored again
+    expect(accepted.has('billboard_scaffold')).toBe(false);
+  });
+
   it('take the golden street rings from their blueprint (the midpoints of its ranges)', () => {
     const market = blueprintPer100(ROOT, DATA.rings.find((r) => r.id === 'pd01_market')!.per100_from);
     expect(market.bollard_striped).toBe(50);

@@ -17,6 +17,9 @@ describe('golden placement report', () => {
     expect(placementState(lib('x', 'placeholder', { scorer: 'critic', average: 7.38, date: '2026-11-20' }), true)).toMatchObject({ state: 'approved', owner: true });
     // a model the intake took after the critic scored it is due a rescore
     expect(placementState(lib('x', 'approved', { scorer: 'critic', average: 7.6, date: '2026-11-19' }, '2026-11-21T01:00:00Z'), false).rescore).toBe(true);
+    // a kind the one round rule keeps on the street (P2-351) is approved for the street though the library keeps the prop bar
+    expect(placementState(lib('x', 'placeholder', { scorer: 'critic', average: 7.25, date: '2026-11-25' }), false, 'one round rule')).toMatchObject({ state: 'approved', oneRound: true });
+    expect(placementState({ id: 'x', state: 'placeholder', score: { scorer: 'critic', average: 7.25, date: '2026-11-25' } }, false, 'one round rule').state).toBe('placeholder');
   });
 
   it('judges a blueprint row per 100 m with 15 percent slack at either end', () => {

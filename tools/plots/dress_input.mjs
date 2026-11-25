@@ -12,6 +12,7 @@ import { boundaryRuns, joinRuns, simplify } from './edges.ts';
 import { CL_ROAD, cellOf, scanPolygon, scanTriangle } from './raster.ts';
 import { checkDressing, planOf, streetLength, targetsOf, withoutUnaccepted } from '../bake/areas/dressing.ts';
 import { buildIndex, mergeArchetype, mergeProfile, parseAreaFiles, resolveAt } from '../bake/areas/profiles.ts';
+import { streetStanding } from '../reality/scores.mjs';
 
 /** Tile materials of each walk set (a footprint of a set stands on its own class; edges come from its triangles). */
 export const WALK_SETS = { foot: ['footpath', 'walkway', 'kerb'], chowk: ['chowk'], planter: ['planter'] };
@@ -172,21 +173,16 @@ export function placeable(root, data) {
   const accepted = new Set(data.accepted_by_owner ?? []);
   // the latest counting score decides (critic, judge or owner), its history included: a newer builder self score never
   // passes a kind and never takes a counting pass away either (P2-160: a builder that changes a passed kind scores it
-  // again, and the kind keeps its place until the critic rescores it)
-  const COUNTING = ['critic', 'judge', 'owner'];
-  const lastCounting = new Map();
-  for (const o of scores) {
-    const rows = [...(o.history ?? []), o].filter((r) => COUNTING.includes(r.scorer));
-    const last = rows[rows.length - 1];
-    if (last) lastCounting.set(o.id, last);
-    if (last && last.pass) accepted.add(o.id);
-  }
+  // again, and the kind keeps its place until the critic rescores it); a critic score that passed the one round rule
+  // (7.0, no line under 6, from 2026-11-24) keeps its kind on the street like the prop bar (P2-351)
+  const standing = streetStanding(scores);
+  for (const [id, s] of standing) if (s.pass) accepted.add(id);
   // a face of a passed board (P2-310: the Red Fort direction board is road_sign's own build with another print,
   // asset library `variantOf`) stands with its board until a counting score of its own fails it; the critic scores it
   // at the task's verification like any kind it touched
   for (const k of lib.kinds) {
     if (!k.variantOf || accepted.has(k.id) || !accepted.has(k.variantOf)) continue;
-    const own = lastCounting.get(k.id);
+    const own = standing.get(k.id);
     if (!own || own.pass) accepted.add(k.id);
   }
   return { library, accepted };

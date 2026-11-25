@@ -1,6 +1,6 @@
 // P2-069: reality match scores, status, worst first, coverage and redo requests.
 import { describe, it, expect } from 'vitest';
-import { LINES, checkScores, judge, applyScore, setStatus, statusOf, rows, coverage, redoRequest, openRequests, scorerOf, counts, meetsBar, countedPass, normalizeRecord, checkJudgeReport, recordJudgeScores, viewClasses, barOf } from './scores.mjs';
+import { LINES, checkScores, judge, applyScore, setStatus, statusOf, rows, coverage, redoRequest, openRequests, scorerOf, counts, meetsBar, countedPass, normalizeRecord, checkJudgeReport, recordJudgeScores, viewClasses, barOf, oneRoundPass, streetStanding } from './scores.mjs';
 
 const all = (v) => Object.fromEntries(LINES.map((l) => [l, v]));
 
@@ -225,5 +225,35 @@ describe('view class bar', () => {
     expect(r.find((x) => x.id === 'jaali')).toMatchObject({ status: 'ok', view: 'walkup', bar: 7.5 });
     expect(coverage(catalog, data, [], views)).toMatchObject({ ok: 2, redo: 0 });
     expect(coverage(catalog, data)).toMatchObject({ ok: 2, redo: 0 });
+  });
+});
+
+describe('the one round rule on the street (P2-351)', () => {
+  const sc = (avg, low = avg) => ({ shape: low, size: avg, material: avg, wear: avg, detail: avg, mounting: avg, light: avg, game: avg });
+  it('passes a critic score of 7.0 or more with no line under 6, given on or after 2026-11-24', () => {
+    expect(oneRoundPass({ scorer: 'critic', date: '2026-11-25', scores: sc(7.25, 6.5) })).toBe(true);
+    expect(oneRoundPass({ scorer: 'critic', date: '2026-11-24', scores: sc(7) })).toBe(true);
+    expect(oneRoundPass({ scorer: 'critic', date: '2026-11-25', scores: sc(7.5, 5.5) })).toBe(false);
+    expect(oneRoundPass({ scorer: 'critic', date: '2026-11-25', scores: sc(6.5, 6) })).toBe(false);
+    expect(oneRoundPass({ scorer: 'critic', date: '2026-11-20', scores: sc(7.25, 6.5) })).toBe(false);
+    for (const scorer of ['builder', 'judge', 'owner']) expect(oneRoundPass({ scorer, date: '2026-11-25', scores: sc(7.25, 6.5) })).toBe(false);
+  });
+  it('keeps a kind whose latest counting score passed it, never by a builder score, and leaves the record alone', () => {
+    const kiosk = { id: 'kiosk', scorer: 'critic', date: '2026-11-25', scores: sc(7.25, 6.5), average: 7.25, pass: false, history: [{ scorer: 'critic', date: '2026-11-21', pass: true, average: 7.81, scores: sc(7.81) }] };
+    const selfOnly = { id: 'self', scorer: 'builder', date: '2026-11-25', scores: sc(7.25, 6.5), average: 7.25, pass: false, history: [{ scorer: 'critic', date: '2026-11-25', pass: false, average: 6.5, scores: sc(6.5) }] };
+    const keptByBar = { id: 'bar', scorer: 'builder', date: '2026-11-25', scores: sc(6), average: 6, pass: false, history: [{ scorer: 'critic', date: '2026-11-21', pass: true, average: 7.6, scores: sc(7.6) }] };
+    const old = { id: 'old', scorer: 'critic', date: '2026-11-20', scores: sc(7.25, 6.5), average: 7.25, pass: false };
+    const before = JSON.stringify(kiosk);
+    const s = streetStanding([kiosk, selfOnly, keptByBar, old]);
+    expect(s.get('kiosk')).toMatchObject({ pass: true });
+    expect(s.get('kiosk').why).toContain('one round rule');
+    expect(s.get('self').pass).toBe(false);
+    expect(s.get('bar')).toMatchObject({ pass: true, why: 'prop bar' });
+    expect(s.get('kiosk')).toMatchObject({ oneRound: true });
+    // the one round flag reads the lines, not a stored average (P2-301 records stored 7.5 over lines of 6.88)
+    const stored = { id: 'tarp', scorer: 'critic', date: '2026-11-24', average: 7.5, pass: true, scores: { ...sc(7), shape: 7, material: 6, wear: 6, size: 8 } };
+    expect(streetStanding([stored]).get('tarp')).toMatchObject({ pass: true, oneRound: false, why: 'prop bar' });
+    expect(s.get('old').pass).toBe(false);
+    expect(JSON.stringify(kiosk)).toBe(before);
   });
 });
