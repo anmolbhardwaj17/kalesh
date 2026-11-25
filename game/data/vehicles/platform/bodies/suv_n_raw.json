@@ -1,0 +1,35 @@
+{
+  "_doc": "Body suv_n_raw (P2-335): an imported model through the body intake (node tools/vehicles/build.mjs --body suv_n_raw; parts map tools/vehicles/bodies/suv_n_raw.parts.json). The needs are measured from the file by the tool, which rewrites them.",
+  "id": "suv_n_raw",
+  "name": "suv_n_raw",
+  "draw": "import",
+  "pack": "suv_n_raw",
+  "pack_source": {
+    "kind": "import",
+    "map": "suv_n_raw",
+    "file": "public/assets/vehicles/packs/suv_n_raw.glb",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "credit": "Vehicle model \"2022 Mahindra Scorpio-N\" by BHP3D (https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8), changed: split into parts, simplified, repainted, badges and names removed"
+  },
+  "needs": {
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body suv_n_raw (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table.",
+    "wheelbase_m": 2.745,
+    "track_front_m": 1.57,
+    "track_rear_m": 1.57,
+    "sill_clearance_m": 0.302,
+    "mass_kg": 950,
+    "mass_centre": {
+      "height_m": 0.95,
+      "behind_front_axle_m": 1.373
+    },
+    "box_m": [1.913, 1.54, 4.662],
+    "drag_area_m2": 1.239,
+    "arch_radius_m": 0.412,
+    "arch_centre_up_m": 0.037,
+    "tyre_radius_m": 0.379,
+    "tyre_width_m": 0.252,
+    "front_overhang_m": 0.856,
+    "rear_overhang_m": 1.061,
+    "exhaust_exit_m": [0.45, 0.3, 0.02]
+  }
+}

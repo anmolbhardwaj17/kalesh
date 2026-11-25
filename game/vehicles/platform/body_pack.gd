@@ -14,7 +14,7 @@
 ## limits, parents, levels, triangle budgets (per part and the whole car), classes 0 to 11, every loose edge flanged
 ## (both its ends in the dark class), CUSTOM0 part ids, damage blocks, mounts, the two hulls. It answers {ok, errors,
 ## stats}; every error is named `pack_<what>:<part or mount>[:detail]`.
-## `load_id(id, ctx)` builds (and caches) a code pack; `mesh(pack, ids, level)` merges parts into one surface.
+## `load_id(id, ctx)` builds (and caches) a code pack, or reads an imported one (pack_import.gd, P2-335); `mesh(pack, ids, level)` merges parts into one surface.
 ## No class_name: loaded by path.
 extends RefCounted
 
@@ -29,6 +29,10 @@ const MAX_LEVELS := 4
 ## The player's car (section 9, FIDELITY_BAR row 2): 40,000 triangles less the wheels (7,200) and the running gear
 ## (4,500): the whole body pack at level 0.
 const CAR_TRIS := 28300
+## A pack may carry its own level 0 budget `car_tris` (2026-11-26, orchestrator and owner: the player's own car up to
+## 80,000 triangles with its wheels; an imported body spends it on the visible panels, lamps, grille and wheels), at
+## most this: 80,000 less four imported wheels of 3,300 and the running gear (about 5,000).
+const CAR_TRIS_MAX := 62000
 ## The parts every car body has; one of REAR closes the back.
 const REQUIRED_PARTS := ["bumper_f", "bumper_r", "bonnet", "door_fl", "door_fr", "roof", "glass_screen", "lamp_head_l",
 	"lamp_head_r", "lamp_tail_l", "lamp_tail_r"]
@@ -91,13 +95,17 @@ static func check(pack: Dictionary) -> Dictionary:
 	var ids := {}
 	for id: String in parts:
 		var p: Dictionary = parts[id]
-		total += _check_part(id, p, parts, errs)
+		total += _check_part(id, p, parts, errs, bool(pack.get("raw", false)))
 		var ix := int(p.get("idx", 0))
 		if ix < 1 or ix > 254 or ids.has(ix):
 			errs.append("pack_part_id:%s:%d" % [id, ix])
 		ids[ix] = id
-	if total > CAR_TRIS:
-		errs.append("pack_over_budget:car:%d/%d" % [total, CAR_TRIS])
+	var car := mini(int(pack.get("car_tris", CAR_TRIS)), CAR_TRIS_MAX)
+	# a raw pack (P2-344, owner 2026-11-26: the full imported file for one car on screen, to get a feel) has no budgets
+	# and no flanges; everything else is checked as for any pack
+	var raw := bool(pack.get("raw", false))
+	if total > car and not raw:
+		errs.append("pack_over_budget:car:%d/%d" % [total, car])
 	var mounts: Dictionary = pack.get("mounts", {})
 	var want: Array = REQUIRED_MOUNTS.duplicate()
 	for id: String in parts:
@@ -119,11 +127,11 @@ static func check(pack: Dictionary) -> Dictionary:
 			var ab := _aabb(pts)
 			if ab.size.x < 0.1 or ab.size.y < 0.1 or ab.size.z < 0.1:
 				errs.append("pack_hulls:%d:flat" % k)
-	return {"ok": errs.is_empty(), "errors": errs, "stats": {"parts": parts.size(), "tris": total, "mounts": mounts.size()}}
+	return {"ok": errs.is_empty(), "errors": errs, "stats": {"parts": parts.size(), "tris": total, "mounts": mounts.size(), "raw": raw}}
 
 
 ## One part's checks; answers its level 0 triangles.
-static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Array[String]) -> int:
+static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Array[String], raw := false) -> int:
 	var levels: Array = p.get("levels", [])
 	if levels.is_empty() or levels.size() > MAX_LEVELS:
 		errs.append("pack_levels:%s:%d" % [id, levels.size()])
@@ -137,7 +145,7 @@ static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Arra
 			errs.append("pack_levels:%s:level %d has more triangles than the one before" % [id, k])
 		last = t
 	var bud := budget_of(p, id)
-	if t0 > bud:
+	if t0 > bud and not raw:
 		errs.append("pack_part_over_budget:%s:%d/%d" % [id, t0, bud])
 	var verts: PackedVector3Array = l0.verts
 	var uv2s: PackedVector2Array = l0.uv2s
@@ -157,7 +165,7 @@ static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Arra
 		if custom[i * 4] != ix:
 			errs.append("pack_part_id:%s:vertex %d carries %d" % [id, i, custom[i * 4]])
 			break
-	var loose := loose_edges(l0)
+	var loose := 0 if raw else loose_edges(l0)
 	if loose > 0:
 		errs.append("pack_loose_edge:%s:%d" % [id, loose])
 	var mount: Variant = p.get("mount")
@@ -186,7 +194,9 @@ static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Arra
 
 
 ## Edges of a level used by one triangle only (vertices welded by position to 0.1 mm) whose two ends are not both in
-## the dark class: an open edge with no flange.
+## the dark class: an open edge with no flange. A welded point is dark when any vertex there is (P2-335: an imported
+## part's flange starts on its border, so its root shares the point with the surface vertex; the first vertex's class
+## alone made the answer depend on the vertex order).
 static func loose_edges(level: Dictionary) -> int:
 	var verts: PackedVector3Array = level.verts
 	var uv2s: PackedVector2Array = level.uv2s
@@ -194,11 +204,14 @@ static func loose_edges(level: Dictionary) -> int:
 	var weld := PackedInt32Array()
 	weld.resize(verts.size())
 	var keys := {}
+	var dark := {}
 	for i in verts.size():
 		var k := Vector3i((verts[i] * 10000.0).round())
 		if not keys.has(k):
 			keys[k] = i
 		weld[i] = keys[k]
+		if int(fposmod(uv2s[i].x, 16.0) + 0.01) == CLS_DARK:
+			dark[keys[k]] = true
 	var count := {}
 	for t in idx.size() / 3:
 		for e in 3:
@@ -208,11 +221,8 @@ static func loose_edges(level: Dictionary) -> int:
 			count[key] = int(count.get(key, 0)) + 1
 	var loose := 0
 	for key: Vector2i in count:
-		if int(count[key]) == 1:
-			var ca := int(fposmod(uv2s[key.x].x, 16.0) + 0.01)
-			var cb := int(fposmod(uv2s[key.y].x, 16.0) + 0.01)
-			if ca != CLS_DARK or cb != CLS_DARK:
-				loose += 1
+		if int(count[key]) == 1 and not (dark.has(key.x) and dark.has(key.y)):
+			loose += 1
 	return loose
 
 
@@ -311,7 +321,13 @@ static func load_id(id: String, ctx: Dictionary = {}) -> Dictionary:
 		return _cache[key]
 	var path := PACK_DIR + id + ".gd"
 	if id == "" or not id.is_valid_filename() or not ResourceLoader.exists(path):
-		push_error("body pack %s: no builder at %s" % [id, path])
+		# an imported pack (P2-335): the body intake's .glb, the same for every context
+		var PackImport: GDScript = load("res://vehicles/platform/pack_import.gd")
+		if PackImport.call("exists", id):
+			var ip: Dictionary = PackImport.call("load_pack", id)
+			_cache[key] = ip
+			return ip
+		push_error("body pack %s: no builder at %s and no imported pack" % [id, path])
 		return {}
 	var pack: Dictionary = (load(path) as GDScript).call("build", ctx)
 	_cache[key] = pack

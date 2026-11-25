@@ -1,0 +1,691 @@
+{
+  "_doc": "Parts map of the imported body suv_n_import (P2-335, tools/vehicles/body/map.mjs has the schema): the owner's delivered 2022 Scorpio N file split into the platform's named parts. Frame: the fitted file (metres, front -Z, x right, y up from the tyres' contact, centred on the file's box), as `node tools/vehicles/build.mjs --body <id> --view` draws it with a 0.1 m grid. The file already has the doors, the tailgate, the glass and the lamps as their own nodes; the bonnet is its own connected piece of chassis_primary; the front wings and the front bumper are one fused piece, cut by the plane of the bumper rule. A new file of the same car: copy this map, change source.file and the node names, check the view.",
+  "id": "suv_n_import",
+  "source": {
+    "file": "2022_mahindra_scorpio-n.glb",
+    "length_m": 4.662,
+    "rot": [
+      0,
+      0,
+      0
+    ],
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  "body": "suv_n_import",
+  "name": "Scorpio N import (intake fixture)",
+  "drop": [
+    "^speedo_lights",
+    "^roof_lights",
+    "scorpio_n_ext_chassis\\.3"
+  ],
+  "erase": [
+    {
+      "at": [
+        -0.01,
+        0.975,
+        -2.255
+      ],
+      "size": [
+        0.16,
+        0.11,
+        0.11
+      ],
+      "parts": "^chassis_wheel",
+      "_why": "the maker's mark in the grille"
+    },
+    {
+      "at": [
+        -0.01,
+        1.07,
+        2.2
+      ],
+      "size": [
+        0.16,
+        0.12,
+        0.2
+      ],
+      "parts": "^(int_)?boot_wheel|^int_boot_wheel",
+      "_why": "the maker's mark on the tailgate (front and back)"
+    },
+    {
+      "at": [
+        0.49,
+        1.14,
+        2.2
+      ],
+      "size": [
+        0.24,
+        0.06,
+        0.1
+      ],
+      "parts": "^(int_)?boot_wheel|^int_boot_wheel",
+      "_why": "the model name, tailgate right"
+    },
+    {
+      "at": [
+        -0.49,
+        1.14,
+        2.2
+      ],
+      "size": [
+        0.26,
+        0.06,
+        0.1
+      ],
+      "parts": "^(int_)?boot_wheel|^int_boot_wheel",
+      "_why": "the model name, tailgate left"
+    },
+    {
+      "at": [
+        -0.51,
+        0.745,
+        2.2
+      ],
+      "size": [
+        0.2,
+        0.05,
+        0.06
+      ],
+      "parts": "^(int_)?boot_wheel|^int_boot_wheel",
+      "_why": "the trim lettering, tailgate lower left"
+    },
+    {
+      "at": [
+        -0.775,
+        1.335,
+        1.8
+      ],
+      "size": [
+        0.05,
+        0.03,
+        0.1
+      ],
+      "parts": "^scorpio_n_ext_3",
+      "_why": "the script badge on the left rear pillar"
+    },
+    {
+      "at": [
+        -0.68,
+        1.13,
+        1.875
+      ],
+      "size": [
+        0.04,
+        0.06,
+        0.05
+      ],
+      "parts": "^chassis_wheel_rf\\.0",
+      "_why": "a small badge by the left tail lamp"
+    },
+    {
+      "at": [
+        0.868,
+        0.375,
+        -1.475
+      ],
+      "size": [
+        0.018,
+        0.07,
+        0.075
+      ],
+      "parts": "^wheel_rf",
+      "_why": "the maker's mark on a centre cap"
+    },
+    {
+      "at": [
+        0.868,
+        0.375,
+        1.275
+      ],
+      "size": [
+        0.018,
+        0.07,
+        0.075
+      ],
+      "parts": "^wheel_rf",
+      "_why": "the maker's mark on a centre cap"
+    },
+    {
+      "at": [
+        -0.868,
+        0.375,
+        -1.475
+      ],
+      "size": [
+        0.018,
+        0.07,
+        0.075
+      ],
+      "parts": "^wheel_rf",
+      "_why": "the maker's mark on a centre cap"
+    },
+    {
+      "at": [
+        -0.868,
+        0.375,
+        1.275
+      ],
+      "size": [
+        0.018,
+        0.07,
+        0.075
+      ],
+      "parts": "^wheel_rf",
+      "_why": "the maker's mark on a centre cap"
+    }
+  ],
+  "wheels": {
+    "nodes": "^wheel_rf",
+    "visual": {
+      "r": "^wheel_rf_",
+      "l": "^wheel_rf\\.003_"
+    },
+    "caliper": "^wheel_rf\\.3$",
+    "_doc": "nodes: every wheel node (the four wheel centres and radii are measured from them, then they leave the body). visual: the file's front right and front left wheel, drawn on the platform's wheel nodes (owner 2026-11-25). caliper: the material of the brake caliper, which steers and does not spin."
+  },
+  "roles": {
+    "indicator|indi": 5,
+    "rev": 4,
+    "break|brake|stop|taillight|rear light": 3,
+    "fog": 6,
+    "head|front light|led": 1
+  },
+  "belt_y": 1.06,
+  "rules": [
+    {
+      "part": "drop",
+      "nodes": "^wheel_rf"
+    },
+    {
+      "part": "mirror_l",
+      "nodes": "^door_lf|^indicator_lm",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            1.18,
+            -0.9
+          ],
+          [
+            -0.92,
+            1.4,
+            -0.45
+          ]
+        ]
+      }
+    },
+    {
+      "part": "mirror_r",
+      "nodes": "^door_rf|^indicator_rm",
+      "region": {
+        "box": [
+          [
+            0.92,
+            1.18,
+            -0.9
+          ],
+          [
+            1.2,
+            1.4,
+            -0.45
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_screen",
+      "nodes": "^windscreen_glass"
+    },
+    {
+      "part": "glass_rear",
+      "nodes": "^windscreen_r_"
+    },
+    {
+      "part": "glass_door_fl",
+      "nodes": "^window_lf"
+    },
+    {
+      "part": "glass_door_fr",
+      "nodes": "^window_rf"
+    },
+    {
+      "part": "glass_door_rl",
+      "nodes": "^window_lr"
+    },
+    {
+      "part": "glass_door_rr",
+      "nodes": "^window_rr"
+    },
+    {
+      "part": "glass_quarter_l",
+      "nodes": "^window_lm"
+    },
+    {
+      "part": "glass_quarter_r",
+      "nodes": "^window_rm"
+    },
+    {
+      "part": "glass_roof",
+      "nodes": "^sunroof_glass"
+    },
+    {
+      "part": "lens_stop",
+      "nodes": "^breaklight_m_"
+    },
+    {
+      "part": "lens_head_l",
+      "nodes": "^headlight_glass|^foglight_glass",
+      "side": "l"
+    },
+    {
+      "part": "lens_head_r",
+      "nodes": "^headlight_glass|^foglight_glass",
+      "side": "r"
+    },
+    {
+      "part": "lens_tail_l",
+      "nodes": "^taillight_(indi_g|r_glass|dr_g)|^taillight_r_glass",
+      "side": "l"
+    },
+    {
+      "part": "lens_tail_r",
+      "nodes": "^taillight_(indi_g|r_glass|dr_g)|^taillight_r_glass",
+      "side": "r"
+    },
+    {
+      "part": "lamp_stop",
+      "nodes": "^breaklight_ml|^breaklight_mesh"
+    },
+    {
+      "part": "lamp_fog_l",
+      "nodes": "^foglight",
+      "side": "l"
+    },
+    {
+      "part": "lamp_fog_r",
+      "nodes": "^foglight",
+      "side": "r"
+    },
+    {
+      "part": "lamp_head_l",
+      "nodes": "^headlight|^indicator_lf",
+      "side": "l"
+    },
+    {
+      "part": "lamp_head_r",
+      "nodes": "^headlight|^indicator_rf",
+      "side": "r"
+    },
+    {
+      "part": "lamp_tail_l",
+      "nodes": "^taillight|^indicator_lr|^breaklight_l|^reverselight_l",
+      "side": "l"
+    },
+    {
+      "part": "lamp_tail_r",
+      "nodes": "^taillight|^indicator_rr|^breaklight_r|^reverselight_r",
+      "side": "r"
+    },
+    {
+      "part": "door_fl",
+      "nodes": "^(int_)?door_lf"
+    },
+    {
+      "part": "door_fr",
+      "nodes": "^(int_)?door_rf"
+    },
+    {
+      "part": "door_rl",
+      "nodes": "^(int_)?door_lr"
+    },
+    {
+      "part": "door_rr",
+      "nodes": "^(int_)?door_rr"
+    },
+    {
+      "part": "tailgate",
+      "nodes": "^(int_)?boot"
+    },
+    {
+      "part": "interior",
+      "nodes": "^scorpio_n_int|^movsteer|^scorpion_screen"
+    },
+    {
+      "part": "bonnet",
+      "nodes": "^chassis_primary",
+      "region": {
+        "box": [
+          [
+            -1,
+            1.03,
+            -2.4
+          ],
+          [
+            1,
+            1.35,
+            -0.85
+          ]
+        ]
+      }
+    },
+    {
+      "part": "grille",
+      "nodes": "^chassis_wheel_rf\\.[01]_|^chassis_wheel_rf\\.2_",
+      "region": {
+        "box": [
+          [
+            -0.6,
+            0.8,
+            -2.45
+          ],
+          [
+            0.6,
+            1.12,
+            -2.1
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bumper_f",
+      "nodes": "^chassis_primary",
+      "split": true,
+      "region": {
+        "planes": [
+          [
+            0,
+            0.625,
+            0.781,
+            -0.878
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bumper_f",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            -0.1,
+            -2.6
+          ],
+          [
+            1.2,
+            0.95,
+            -1.88
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bumper_r",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            -0.1,
+            1.95
+          ],
+          [
+            1.2,
+            0.72,
+            2.6
+          ]
+        ]
+      }
+    },
+    {
+      "part": "wing_fl",
+      "nodes": "^chassis_primary",
+      "side": "l"
+    },
+    {
+      "part": "wing_fr",
+      "nodes": "^chassis_primary",
+      "side": "r"
+    },
+    {
+      "part": "roof",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            1.6,
+            -1.3
+          ],
+          [
+            1.2,
+            2.2,
+            2.4
+          ]
+        ]
+      }
+    },
+    {
+      "part": "quarter_l",
+      "side": "l"
+    },
+    {
+      "part": "quarter_r",
+      "side": "r"
+    },
+    {
+      "part": "roof"
+    }
+  ],
+  "parts": {
+    "door_fl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_fr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "bonnet": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "rear",
+        "limits_deg": [
+          0,
+          55
+        ]
+      }
+    },
+    "tailgate": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "top",
+        "limits_deg": [
+          0,
+          80
+        ]
+      }
+    },
+    "mirror_l": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fl"
+      }
+    },
+    "mirror_r": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_fl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fl"
+      }
+    },
+    "glass_door_fr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_rl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rl"
+      }
+    },
+    "glass_door_rr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rr"
+      }
+    },
+    "glass_rear": {
+      "mount": {
+        "kind": "in",
+        "parent": "tailgate"
+      }
+    },
+    "glass_roof": {
+      "mount": {
+        "kind": "in",
+        "parent": "roof"
+      }
+    },
+    "lens_stop": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_stop"
+      }
+    },
+    "lamp_stop": {
+      "mount": {
+        "kind": "in",
+        "parent": "tailgate"
+      }
+    },
+    "lens_head_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_l"
+      }
+    },
+    "lens_head_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_r"
+      }
+    },
+    "lens_tail_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_l"
+      }
+    },
+    "lens_tail_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_r"
+      }
+    },
+    "interior": {
+      "budget": 1600
+    }
+  },
+  "mounts": {
+    "seat_driver": [
+      0.42,
+      0.62,
+      -0.05
+    ],
+    "seat_front": [
+      -0.42,
+      0.62,
+      -0.05
+    ],
+    "seat_rear_l": [
+      -0.45,
+      0.66,
+      0.78
+    ],
+    "seat_rear_c": [
+      0.0,
+      0.66,
+      0.78
+    ],
+    "seat_rear_r": [
+      0.45,
+      0.66,
+      0.78
+    ],
+    "exhaust": [
+      0.45,
+      0.3,
+      2.25
+    ],
+    "fuel_filler": [
+      -0.93,
+      1.02,
+      1.6
+    ],
+    "frame_f": [
+      0.0,
+      0.4,
+      -1.3
+    ],
+    "frame_r": [
+      0.0,
+      0.4,
+      1.1
+    ]
+  },
+  "budget": {
+    "_doc": "Body triangles a level (the pack's levels 0 to 3 and the far proxy), the flanges in. Level 0 is the player's body: car is its cap (80,000 for the whole player car with its wheels and running gear since 2026-11-26, body_pack.gd CAR_TRIS_MAX), scale multiplies each part kind's budget (body_pack.gd BUDGETS) as its cap; the interior is held to 1,600. Levels 1 to 3 and far plus the four wheels of `wheel` stay within the traffic budgets 15,000 (since 2026-11-26), 3,000, 900 and 250. wheel: one drawn wheel at each level; caliper: its caliper at the player level (wheel and caliper 3,300 or less).",
+    "l0": 54000,
+    "car": 61000,
+    "scale": 2.3,
+    "l1": 12800,
+    "l2": 2600,
+    "l3": 720,
+    "far": 120,
+    "wheel": [
+      3000,
+      500,
+      80,
+      30
+    ],
+    "caliper": 280
+  },
+  "steering": "^movsteer"
+}

@@ -99,6 +99,9 @@ export const PLAY_CHOICES = [
   // `id` and `button`: a one-click button beside Play on the dashboard (POST /api/play?choice=<id>, args from `args`).
   { id: 'suv', button: 'Test SUV', label: 'The platform test SUV (suv_mule) in the city, same start as Meera', command: 'npm run play -- --vehicle=suv_mule', args: ['--vehicle=suv_mule'] },
   { id: 'suv_course', button: 'Test SUV on the course', label: 'The platform test SUV on the test course (straight, kerb, flyover ramp, gali)', command: 'npm run play -- --scene=course --vehicle=suv_mule', args: ['--scene=course', '--vehicle=suv_mule'] },
+  // owner 2026-11-26: the full-detail Scorpio N (every triangle of his file, its own wheels) to get a feel of the car
+  { id: 'scorpio_raw', button: 'Scorpio N full detail', label: 'Scorpio N full detail (the whole 1.3 M triangle file on the platform chassis), same start as Meera', command: 'npm run play -- --vehicle=suv_n_raw', args: ['--vehicle=suv_n_raw'] },
+  { id: 'scorpio_raw_course', button: 'Scorpio N full detail on the course', label: 'Scorpio N full detail on the test course', command: 'npm run play -- --scene=course --vehicle=suv_n_raw', args: ['--scene=course', '--vehicle=suv_n_raw'] },
 ];
 
 /** The play args of a dashboard play button (P2-420): the `args` of the PLAY_CHOICES row with that id, or null for an

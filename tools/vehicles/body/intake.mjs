@@ -1,0 +1,517 @@
+// The imported body intake (P2-335, harness/design/VEHICLE_PLATFORM.md section 6 "Source B"): a model file into a body
+// pack the platform assembles like a code-built one (body_pack.gd, body_pack_check). The ten steps:
+//  1. scale to metres from the real length, front to -Z, on the ground (build.mjs flatten); brand marks dropped as in
+//     the vehicle build, plus the map's `erase` boxes;
+//  2. every material a vehicle class, textures baked into the vertex colour (no atlas);
+//  3. the parts map (bodies/<id>.parts.json, assign.mjs) names each triangle's part, cutting fused meshes;
+//  4. hinges and mounts from the map or measured (measure.mjs);
+//  5. the file's wheels removed (they only give the wheel centres): the platform's wheels go in the arches;
+//  6. glass kept as the file's panes (each its own part), simplified; lamp covers become lens parts (vehicle_p_glass);
+//  7. CUSTOM0 written per vertex (finish.mjs);
+//  8. levels per part (lods.mjs; level 1 with locked borders), every open edge flanged, then one far proxy;
+//  9. needs measured from the mesh; mass from the kind table unless the map gives it;
+// 10. one .glb (nodes part_<id>_l0 to _l3 and far, the pack data in the scene extras), read by
+//     game/vehicles/platform/pack_import.gd; the body file's needs and pack name are written too.
+import fs from 'node:fs';
+import path from 'node:path';
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { metalRough } from '@gltf-transform/functions';
+import { MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import { CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampClass, paintTextures, stripHidden } from '../build.mjs';
+import { assign, CORNER } from './assign.mjs';
+import { finishLevel } from './finish.mjs';
+import { budgetOf, DROP, share, simplifyPart, touchLock } from './lods.mjs';
+import { loadMap, rawPath } from './map.mjs';
+import { archOf, boxOf, damageOf, hingeOf, wheelsOf } from './measure.mjs';
+import { colourOf, render, writePng } from './raster.mjs';
+import { visualWheels } from './wheel.mjs';
+import { writePack } from './write.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
+export const PACK_DIR = path.join(ROOT, 'public/assets/vehicles/packs');
+export const REPORT_DIR = path.join(ROOT, 'harness/reports/cars/import');
+/** body_pack.gd CAR_TRIS: the whole body pack at level 0. */
+export const CAR_TRIS = 28300;
+const PRE_MAX = 260000;
+const GLASS_COL = [0.0103, 0.0137, 0.0185];
+const HEAD = new Set([CLASS.head, CLASS.amber]);
+
+const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+
+/** Reads the raw file and runs steps 1 to 3: {map, flat, wheels, buckets, stats, credit}. */
+export async function prepare(id, io) {
+  const map = loadMap(id);
+  const file = rawPath(map.source.file);
+  if (!fs.existsSync(file)) throw new Error(`source_missing:${file}`);
+  const doc = await io.read(file);
+  await paintTextures(doc, map);
+  const credit = doc.getRoot().getAsset().extras || {};
+  if (doc.getRoot().listExtensionsUsed().some((e) => e.extensionName === 'KHR_materials_pbrSpecularGlossiness')) await doc.transform(metalRough());
+  const cfg = { id, kind: 'suv', length: map.source.length_m, rot: map.source.rot || [0, 0, 0], drop: map.drop.length ? map.drop.join('|') : undefined, classes: map.classes, erase: map.erase, atlas: false, noPlateGuess: !!map.noPlateGuess };
+  const flat = await flattenForProbe(doc, cfg);
+  await colourAndAtlas(flat.parts, cfg);
+  const wheels = wheelsOf(flat.parts, new RegExp(map.wheels.nodes, 'i'));
+  const roles = Object.entries(map.roles || {}).map(([re, r]) => [new RegExp(re, 'i'), r]);
+  const codeOf = (p) => {
+    if (p.cls === 'lamp') p.cls = lampClass(p);
+    return CLASS[p.cls] ?? CLASS.trim;
+  };
+  const roleOf = (p) => {
+    if (!['head', 'tail', 'amber', 'lamp'].includes(p.cls)) return 0;
+    for (const [re, r] of roles) if (re.test(p.label)) return r;
+    return 0;
+  };
+  const { buckets, stats } = assign(flat.parts, map, codeOf, roleOf);
+  return { map, flat, wheels, buckets, stats, credit };
+}
+
+/** The parts preview: each part its own colour, side, top, front and rear, with the 0.1 m grid. */
+export async function preview(id, buckets, tag = 'parts') {
+  fs.mkdirSync(REPORT_DIR, { recursive: true });
+  const ids = [...buckets.keys()].sort();
+  const tris = [];
+  const legend = [];
+  ids.forEach((pid, i) => {
+    const col = colourOf(i);
+    legend.push(`${pid}=${col.map((c) => Math.round(c * 255)).join(',')}`);
+    const c = buckets.get(pid).corners;
+    for (let k = 0; k < c.length; k += CORNER * 3) tris.push({ a: c.slice(k, k + 3), b: c.slice(k + CORNER, k + CORNER + 3), c: c.slice(k + CORNER * 2, k + CORNER * 2 + 3), col });
+  });
+  const files = [];
+  for (const v of ['side', 'top', 'front', 'rear']) {
+    const f = path.join(REPORT_DIR, `${id}_${tag}_${v}.png`);
+    await writePng(render(tris, v, 200, true), f);
+    files.push(f);
+  }
+  return { files, legend };
+}
+
+/** One buffer of all parts (STRIDE floats a vertex: build.mjs layout, slot 9 the lamp role, slot 13 the part index). */
+function mergeBuckets(order, buckets, raw = false) {
+  const map = new Map();
+  const v = [];
+  const idx = [];
+  const q = (x, s) => Math.round(x * s);
+  // positions on a 1 mm grid from the start: points the file left a hair apart become one point, so the simplifier
+  // sees closed seams instead of open borders (fewer slivers and flanges)
+  const mm = raw ? (x) => x : (x) => Math.round(x * 1e3) / 1e3;
+  order.forEach((pid, pi) => {
+    const c = buckets.get(pid).corners;
+    for (let k = 0; k < c.length; k += CORNER) {
+      c[k] = mm(c[k]);
+      c[k + 1] = mm(c[k + 1]);
+      c[k + 2] = mm(c[k + 2]);
+      const key = [q(c[k], 1e4), q(c[k + 1], 1e4), q(c[k + 2], 1e4), q(c[k + 3], 100), q(c[k + 4], 100), q(c[k + 5], 100), q(c[k + 6], 255), q(c[k + 7], 255), q(c[k + 8], 255), c[k + 9], c[k + 10], c[k + 11], pi].join(',');
+      let j = map.get(key);
+      if (j === undefined) {
+        j = v.length / STRIDE;
+        map.set(key, j);
+        v.push(c[k], c[k + 1], c[k + 2], c[k + 3], c[k + 4], c[k + 5], c[k + 6], c[k + 7], c[k + 8], c[k + 11], 0, c[k + 9], 1, pi, c[k + 10]);
+      }
+      idx.push(j);
+    }
+  });
+  const tri = [];
+  for (let t = 0; t < idx.length; t += 3) if (idx[t] !== idx[t + 1] && idx[t + 1] !== idx[t + 2] && idx[t] !== idx[t + 2]) tri.push(idx[t], idx[t + 1], idx[t + 2]);
+  const out = { v: Float32Array.from(v), idx: Uint32Array.from(tri) };
+  windByNormals(out);
+  return out;
+}
+
+/** Winds every triangle to agree with its vertex normals (a file can mix windings and hide it with double-sided
+ * materials; its normals are what its author shaded with). The glTF convention: counter-clockwise from the front. */
+export function windByNormals(m) {
+  let flipped = 0;
+  for (let t = 0; t < m.idx.length; t += 3) {
+    const [a, b, c] = [m.idx[t] * STRIDE, m.idx[t + 1] * STRIDE, m.idx[t + 2] * STRIDE];
+    const u = [m.v[b] - m.v[a], m.v[b + 1] - m.v[a + 1], m.v[b + 2] - m.v[a + 2]];
+    const w = [m.v[c] - m.v[a], m.v[c + 1] - m.v[a + 1], m.v[c + 2] - m.v[a + 2]];
+    const fn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    let d = 0;
+    for (const o of [a, b, c]) d += fn[0] * m.v[o + 3] + fn[1] * m.v[o + 4] + fn[2] * m.v[o + 5];
+    if (d < 0) {
+      const x = m.idx[t + 1];
+      m.idx[t + 1] = m.idx[t + 2];
+      m.idx[t + 2] = x;
+      flipped++;
+    }
+  }
+  return flipped;
+}
+
+const partOfTri = (m, idx, t) => m.v[idx[t * 3] * STRIDE + 13];
+function byPart(m, idx, n) {
+  const out = Array.from({ length: n }, () => []);
+  for (let t = 0; t < idx.length / 3; t++) out[partOfTri(m, idx, t)].push(idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]);
+  return out.map((a) => Uint32Array.from(a));
+}
+
+/** The whole intake of one body id; answers the report (also printed by build.mjs). */
+export async function buildBody(id, opts = {}) {
+  const t0 = Date.now();
+  await MeshoptSimplifier.ready;
+  await MeshoptDecoder.ready;
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+  const { map, flat, wheels, buckets, stats, credit } = await prepare(id, io);
+  const report = { id, source: map.source.file, rawTriangles: flat.rawTris, unmatched: stats.unmatched, cutTriangles: stats.cut };
+  if (stats.unmatched) report.unmatchedLabels = Object.fromEntries([...stats.unmatchedLabels].slice(0, 20));
+  if (opts.view) {
+    const pv = await preview(id, buckets);
+    report.view = pv.files;
+    report.legend = pv.legend;
+    return report;
+  }
+  const order = [...buckets.keys()].filter((p) => p !== 'drop').sort();
+  // step 5: the file's own wheels drawn on the platform's wheel nodes (owner 2026-11-25), measured here
+  const vis = visualWheels(flat, map, wheels, !!map.raw);
+  // pack space: the origin on the ground under the front axle's centre
+  const front = [(wheels.lf.centre[0] + wheels.rf.centre[0]) / 2, 0, (wheels.lf.centre[2] + wheels.rf.centre[2]) / 2];
+  const toPack = (p) => [p[0] - front[0], p[1], p[2] - front[2]];
+  // the file's points under 0.4 m in pack space (for the ground clearance, before the strip)
+  const rawLow = [];
+  for (const pid of order) {
+    if (pid.startsWith('interior')) continue;
+    const c = buckets.get(pid).corners;
+    for (let k = 0; k < c.length; k += CORNER) if (c[k + 1] < 0.4) rawLow.push(toPack([c[k], c[k + 1], c[k + 2]]));
+  }
+  let m = mergeBuckets(order, buckets, !!map.raw);
+  for (let i = 0; i < m.v.length; i += STRIDE) {
+    m.v[i] -= front[0];
+    m.v[i + 2] -= front[2];
+  }
+  report.welded = m.idx.length / 3;
+  // a raw pack (map `raw`, owner 2026-11-26: the full file for one car on screen) keeps every triangle: no
+  // pre-simplify, no hidden part strip, one level, no flanges
+  const RAW = !!map.raw;
+  // pre-simplify the whole car (parts never share a vertex, so their borders stay), then the hidden part strip
+  if (!RAW && m.idx.length / 3 > PRE_MAX) {
+    m.idx = simplifyPart(m, m.idx, PRE_MAX).idx;
+    m = compact(m, m.idx);
+  }
+  report.preSimplified = m.idx.length / 3;
+  const hinged = new Map();
+  for (const pid of order) {
+    const mk = map.parts[pid]?.mount;
+    if (mk && mk.kind === 'hinge') hinged.set(pid, order.indexOf(pid));
+  }
+  const topOf = (pid) => {
+    let cur = pid;
+    for (let k = 0; k < 6; k++) {
+      if (hinged.has(cur)) return hinged.get(cur);
+      const par = map.parts[cur]?.mount?.parent;
+      if (!par) return -1;
+      cur = par;
+    }
+    return -1;
+  };
+  const groupOfPart = order.map(topOf);
+  const group = new Int32Array(m.idx.length / 3);
+  for (let t = 0; t < group.length; t++) group[t] = groupOfPart[partOfTri(m, m.idx, t)];
+  const hid = RAW ? { idx: m.idx } : stripHidden(m, group);
+  m = compact(m, hid.idx);
+  report.visible = m.idx.length / 3;
+  const lv0 = byPart(m, m.idx, order.length);
+  // hinges from each part's visible triangles
+  const ptsOf = (ix) => {
+    const out = [];
+    for (const v of new Set(ix)) out.push([m.v[v * STRIDE], m.v[v * STRIDE + 1], m.v[v * STRIDE + 2]]);
+    return out;
+  };
+  const mounts = {};
+  order.forEach((pid, pi) => {
+    const own = map.parts[pid]?.mount;
+    if (own && own.kind === 'hinge') mounts[pid] = hingeOf(ptsOf(lv0[pi]), { ...own, door: pid.startsWith('door') });
+    else if (own) mounts[pid] = { ...own };
+    else if (pid.startsWith('glass_screen')) mounts[pid] = { kind: 'bonded' };
+    else if (pid.startsWith('bumper')) mounts[pid] = { kind: 'clips', count: 4 };
+    else mounts[pid] = { kind: 'fixed' };
+  });
+  // levels: shares of each level's budget by part kind, simplified from the level before
+  const B = map.budget;
+  const weight = Object.fromEntries(order.map((p) => [p, budgetOf(p, map)]));
+  // a part's level 0 cap: its kind's budget, scaled by the pack's (a player car of 80,000 triangles, 2026-11-26)
+  const partBudget = (pid) => Math.round(budgetOf(pid, map) * (B.scale || 1));
+  const levels = order.map(() => []);
+  let prev = lv0;
+  const isGlass = (pid) => pid.startsWith('glass_') || pid.startsWith('lens_');
+  const levelTargets = [B.l0, B.l1, B.l2, B.l3];
+  const finished = order.map(() => []);
+  const custom = (pid, pi, level, idx) => {
+    const dmg = damageOf(pid, map.parts[pid]?.damage);
+    const noDent = isGlass(pid) || pid.startsWith('lamp') || pid.startsWith('interior');
+    const mk = mounts[pid];
+    const tail = pid.startsWith('lens_tail') || pid === 'lens_stop';
+    return finishLevel(m, idx, {
+      id: pi + 1, dent: noDent ? 0 : Math.min(1, dmg.dent_m / 0.12), noFlange: RAW, noEdge: RAW, snap: RAW ? 1e4 : 1e3,
+      hinge: mk.kind === 'hinge' ? { pivot: mk.pivot, axis: mk.axis } : null,
+      roleOf: (v) => m.v[v * STRIDE + 9], flange_m: map.flange_m,
+      classOf: (c) => (c === CLASS.glass ? (pid.startsWith('lens_') ? (tail ? CLASS.tail : CLASS.head) : 2) : c === CLASS.tyre ? CLASS.dark : c),
+      colourOf: (c, col) => (c === CLASS.glass && !pid.startsWith('lens_') ? GLASS_COL : col),
+    });
+  };
+  report.levels = [];
+  let vlock = null;
+  for (let L = 0; L < (RAW ? 1 : 4); L++) {
+    const drop = DROP[L] || [];
+    // level 1 locks where two parts' player level borders meet (the gaps the level must not open)
+    if (L === 1) {
+      const tl = touchLock(m, prev);
+      vlock = tl.lock;
+      report.touchLocked = tl.count;
+    }
+    const live = order.filter((p) => !drop.some((re) => re.test(p)));
+    const avail = Object.fromEntries(order.map((p, pi) => [p, prev[pi].length / 3]));
+    // the flanges cost triangles too: shrink the share until the level fits (at most 4 passes)
+    let total = levelTargets[L];
+    const limit = L === 0 ? Math.min(B.car || CAR_TRIS, levelTargets[L] + 6000) : levelTargets[L];
+    let out = null;
+    for (let pass = 0; pass < 5; pass++) {
+      const tgt = share(live, weight, avail, total);
+      // level 1: a part keeps at least about as many triangles as it has locked border vertices, or the lock fails
+      if (L === 1 && vlock) {
+        order.forEach((pid, pi) => {
+          if (!live.includes(pid)) return;
+          let n = 0;
+          for (const v of new Set(prev[pi])) n += vlock[v];
+          tgt[pid] = Math.min(avail[pid], Math.max(tgt[pid], Math.ceil(n * 1.3) + 8));
+        });
+      }
+      out = order.map((pid, pi) => {
+        if (!live.includes(pid)) return { idx: new Uint32Array(0), fin: null };
+        const s = RAW ? { idx: prev[pi], locked: false } : simplifyPart(m, prev[pi], Math.max(1, Math.min(tgt[pid], partBudget(pid))), { lock: L === 1, far: L >= 2, vlock });
+        const fin = custom(pid, pi, L, s.idx);
+        return { idx: fin.kept, locked: s.locked, fin };
+      });
+      const sum = out.reduce((s, o) => s + (o.fin ? o.fin.idx.length / 3 : 0), 0);
+      if (RAW || sum <= limit) break;
+      total = Math.floor(total * (limit / sum) * 0.98);
+    }
+    // a level never has more triangles than the one before (the pack check)
+    out.forEach((o, pi) => {
+      const before = L ? (finished[pi][L - 1]?.idx.length || 0) : Infinity;
+      if (o.fin && o.fin.idx.length > before) {
+        o.fin = finished[pi][L - 1];
+        o.idx = prev[pi];
+      }
+      finished[pi][L] = o.fin;
+      levels[pi][L] = o.fin;
+    });
+    prev = out.map((o, pi) => (o.fin ? o.idx : prev[pi]));
+    // the hinges again from the player level as built (simplification can take the extreme point a hinge was put on),
+    // and that level's CUSTOM0 with them
+    if (L === 0) {
+      order.forEach((pid, pi) => {
+        const own = map.parts[pid]?.mount;
+        if (!own || own.kind !== 'hinge' || !finished[pi][0]) return;
+        mounts[pid] = hingeOf(finished[pi][0].verts, { ...own, door: pid.startsWith('door') });
+        const fin = custom(pid, pi, 0, prev[pi]);
+        finished[pi][0] = fin;
+        levels[pi][0] = fin;
+      });
+    }
+    const tris = out.reduce((s, o) => s + (o.fin ? o.fin.idx.length / 3 : 0), 0);
+    report.levels.push({ level: L, tris, flangeTris: out.reduce((s, o) => s + (o.fin ? o.fin.flangeTris : 0), 0), lockedParts: L === 1 ? out.filter((o) => o.locked).length : undefined, unlocked: L === 1 ? order.filter((p, pi) => out[pi].fin && !out[pi].locked) : undefined,
+      parts: Object.fromEntries(order.map((pid, pi) => [pid, out[pi].fin ? [out[pi].fin.idx.length / 3, out[pi].fin.flangeTris] : [0, 0]])) });
+  }
+  // the far proxy: every part's level 3 (no interior, no lenses) collapsed to one small shell, part id 0
+  const farIdx = [];
+  order.forEach((pid, pi) => {
+    if (DROP[3].some((re) => re.test(pid)) || isGlass(pid)) return;
+    for (const v of prev[pi]) farIdx.push(v);
+  });
+  const farSimple = RAW ? { idx: new Uint32Array(0) } : simplifyPart(m, Uint32Array.from(farIdx), B.far, { far: true });
+  const far = finishLevel(m, farSimple.idx, { id: 0, dent: 0, hinge: null, roleOf: () => 0, noFlange: true,
+    classOf: (c) => (c === CLASS.glass ? 2 : c === CLASS.tyre ? CLASS.dark : c), colourOf: (c, col) => (c === CLASS.glass ? GLASS_COL : col) });
+  report.far = far.idx.length / 3;
+  // needs and mounts
+  const needs = measureNeeds(map, order, levels, wheels, toPack, vis, rawLow);
+  report.needs = needs.report;
+  const packMounts = mountsOf(map, order, levels, needs, wheels, toPack, flat);
+  let paintSum = 0;
+  let paintN = 0;
+  levels.forEach((lv) => {
+    const l0 = lv[0];
+    if (!l0) return;
+    l0.uv2s.forEach((u, j) => {
+      if (u[0] === CLASS.paint) {
+        paintSum += lum(l0.cols[j]);
+        paintN++;
+      }
+    });
+  });
+  const parts = {};
+  order.forEach((pid, pi) => {
+    const mk = mounts[pid];
+    parts[pid] = {
+      idx: pi + 1, glass: isGlass(pid), mount: mk, damage: damageOf(pid, map.parts[pid]?.damage), budget: partBudget(pid),
+      hull: pid.startsWith('interior') || pid.startsWith('lens_') || pid.startsWith('mirror') ? '' : (pid === 'roof' || isGlass(pid) ? 'upper' : 'lower'),
+    };
+  });
+  const author = String(credit.author || '').replace(/\s*\(https?:[^)]*\)/, '');
+  const source = {
+    kind: 'import', file: map.source.file, title: credit.title || '', author, url: credit.source || '',
+    licence: map.source.licence || credit.license || '',
+    credit: `Vehicle model "${credit.title || map.source.file}" by ${author || 'unknown'}${credit.source ? ` (${credit.source})` : ''}, changed: split into parts, simplified, repainted, badges and names removed`,
+  };
+  const data = {
+    id: map.body || id, map: id, source, needs: needs.needs, order, parts, mounts: packMounts, belt_y: map.belt_y || 1.0, car_tris: B.car || CAR_TRIS, raw: RAW,
+    paint_ref: paintN ? +(paintSum / paintN).toFixed(4) : 0.4,
+    stats: { rawTriangles: flat.rawTris, visible: report.visible, levels: report.levels.map((l) => l.tris), far: report.far },
+  };
+  fs.mkdirSync(PACK_DIR, { recursive: true });
+  const file = path.join(PACK_DIR, `${data.id}.glb`);
+  if (vis) {
+    data.wheels = {};
+    for (const side of ['r', 'l']) {
+      const w = vis[side];
+      data.wheels[side] = { centre: toPack(w.centre).map((x) => +x.toFixed(4)), r: +w.r.toFixed(4), width: +w.width.toFixed(4),
+        tris: w.levels.map((l) => l.idx.length / 3), caliperTris: w.caliper ? w.caliper.map((l) => l.idx.length / 3) : [] };
+    }
+    report.wheels = data.wheels;
+  }
+  const bytes = await writePack(data, levels, far, file, vis);
+  report.file = path.relative(ROOT, file);
+  report.bytes = bytes;
+  report.parts = order.length;
+  report.seconds = Math.round((Date.now() - t0) / 1000);
+  report.data = data;
+  return report;
+}
+
+/** Step 9: the needs block (body_needs.gd) measured from the parts; numbers the map gives win. */
+function measureNeeds(map, order, levels, wheels, toPack, vis, rawLow) {
+  const W = Object.fromEntries(Object.entries(wheels).map(([k, w]) => [k, { ...w, centre: toPack(w.centre) }]));
+  const wb = ((W.lr.centre[2] + W.rr.centre[2]) - (W.lf.centre[2] + W.rf.centre[2])) / 2;
+  const tf = W.rf.centre[0] - W.lf.centre[0];
+  const tr = W.rr.centre[0] - W.lr.centre[0];
+  const body = [];
+  const sides = [];
+  order.forEach((pid, pi) => {
+    const l0 = levels[pi][0];
+    if (!l0 || pid.startsWith('interior')) return;
+    for (const p of l0.verts) {
+      body.push(p);
+      if (!pid.startsWith('mirror')) sides.push(p);
+    }
+  });
+  const [lo, hi] = boxOf(body);
+  const [slo, shi] = boxOf(sides);
+  // the lowest point of the file's body between the axles, inboard of the wheels (before the hidden part strip, which
+  // takes the underside away): the ground clearance the chassis fit checks
+  let clear = Infinity;
+  for (const p of rawLow) if (p[2] > 0.5 && p[2] < wb - 0.5 && Math.abs(p[0]) < tf / 2 - 0.15) clear = Math.min(clear, p[1]);
+  if (!Number.isFinite(clear)) for (const p of body) if (p[2] > 0.5 && p[2] < wb - 0.5) clear = Math.min(clear, p[1]);
+  const archPts = body.filter((p) => p[1] > 0.2);
+  const arches = Object.fromEntries(Object.entries(W).map(([k, w]) => [k, archOf(archPts, w)]));
+  const archR = Math.min(...Object.values(arches).map((a) => a.r));
+  // the circle fits differ by a few cm from arch to arch (liners and lips are not round): the median lift
+  const ups = Object.values(arches).map((a) => a.up).sort((a, b) => a - b);
+  const archUp = (ups[1] + ups[2]) / 2;
+  const tyreR = Object.values(W).reduce((s, w) => s + w.r, 0) / 4;
+  // the frontal area: the front view drawn at 100 px a metre
+  const tris = [];
+  for (let i = 0; i + 2 < body.length; i += 3) tris.push({ a: body[i], b: body[i + 1], c: body[i + 2], col: [1, 1, 1] });
+  const fa = frontArea(order, levels);
+  const width = shi[0] - slo[0];
+  const own = map.needs || {};
+  const r3 = (x) => +x.toFixed(3);
+  const needs = {
+    wheelbase_m: r3(wb), track_front_m: r3(tf), track_rear_m: r3(tr), sill_clearance_m: r3(clear),
+    mass_kg: own.mass_kg ?? 950, mass_centre: own.mass_centre ?? { height_m: 0.95, behind_front_axle_m: r3(wb * 0.5) },
+    box_m: [r3(width), r3(hi[1] - clear), r3(hi[2] - lo[2])], drag_area_m2: r3(own.cd ? own.cd * fa : 0.45 * fa),
+    arch_radius_m: r3(archR), arch_centre_up_m: r3(Math.max(0.001, archUp)), tyre_radius_m: r3(own.tyre_radius_m ?? tyreR),
+    tyre_width_m: r3(own.tyre_width_m ?? (vis ? (vis.r.width + vis.l.width) / 2 : Math.min(...Object.values(W).map((w) => w.width)))),
+    front_overhang_m: r3(-lo[2]), rear_overhang_m: r3(hi[2] - wb),
+  };
+  if (own.engine) needs.engine = own.engine;
+  if (map.mounts.exhaust) needs.exhaust_exit_m = [r3(map.mounts.exhaust[0]), r3(map.mounts.exhaust[1]), r3(map.mounts.exhaust_out ?? 0.02)];
+  const report = {
+    lengthM: r3(hi[2] - lo[2]), widthM: r3(width), widthMirrorsM: r3(hi[0] - lo[0]), heightM: r3(hi[1]), frontOverhangM: r3(-lo[2]),
+    rearOverhangM: r3(hi[2] - wb), frontalAreaM2: r3(fa), arches: Object.fromEntries(Object.entries(arches).map(([k, a]) => [k, { r: r3(a.r), up: r3(a.up), along: r3(a.along ?? 0), points: a.points }])),
+    wheels: Object.fromEntries(Object.entries(W).map(([k, w]) => [k, { centre: w.centre.map(r3), r: r3(w.r), width: r3(w.width) }])),
+  };
+  void tris;
+  return { needs, report, arches, W, lo, hi };
+}
+
+function frontArea(order, levels) {
+  const tris = [];
+  order.forEach((pid, pi) => {
+    const l0 = levels[pi][0];
+    if (!l0 || pid.startsWith('interior')) return;
+    for (let t = 0; t < l0.idx.length; t += 3) tris.push({ a: l0.verts[l0.idx[t]], b: l0.verts[l0.idx[t + 1]], c: l0.verts[l0.idx[t + 2]], col: [1, 1, 1] });
+  });
+  return render(tris, 'front', 100).area;
+}
+
+/** The mounts every body gives (body_pack.gd REQUIRED_MOUNTS), pack space; the map's own win. */
+function mountsOf(map, order, levels, nd, wheels, toPack, flat) {
+  const { needs, arches, W, lo, hi } = nd;
+  const wb = needs.wheelbase_m;
+  const box = (pid) => {
+    const i = order.indexOf(pid);
+    return i >= 0 && levels[i][0] ? boxOf(levels[i][0].verts) : null;
+  };
+  const mid = (b) => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, (b[0][2] + b[1][2]) / 2];
+  const P = (v) => toPack(v);
+  const m = {};
+  // an arch is where the file's own wheel sat (the body was drawn round it), lifted by the needs' arch_centre_up_m
+  for (const [k, n] of [['lf', 'arch_fl'], ['rf', 'arch_fr'], ['lr', 'arch_rl'], ['rr', 'arch_rr']]) {
+    const c = W[k].centre;
+    m[n] = { pos: [c[0], c[1] + needs.arch_centre_up_m, c[2]], fit: arches[k].centre };
+  }
+  const own = map.mounts || {};
+  const at = (k, def) => (Array.isArray(own[k]) ? P(own[k]) : def);
+  m.frame_f = { pos: at('frame_f', [0, 0.4, 0.25]) };
+  m.frame_r = { pos: at('frame_r', [0, 0.4, wb - 0.3]) };
+  const F = [0, 0, -1];
+  const Bk = [0, 0, 1];
+  for (const s of ['seat_driver', 'seat_front', 'seat_rear_l', 'seat_rear_c', 'seat_rear_r']) m[s] = { pos: at(s, [0, 0.6, wb * 0.4]), dir: F };
+  // the steering wheel: the centre of the file's wheel nodes (map `steering`), else in front of the driver's seat
+  let sw = null;
+  if (map.steering) {
+    const re = new RegExp(map.steering, 'i');
+    const pts = [];
+    for (const p of flat.parts) if (re.test(p.label)) for (let i = 0; i < p.pos.length; i += 3) pts.push([p.pos[i], p.pos[i + 1], p.pos[i + 2]]);
+    if (pts.length) sw = P(mid(boxOf(pts)));
+  }
+  if (!sw) sw = [m.seat_driver.pos[0], m.seat_driver.pos[1] + 0.5, m.seat_driver.pos[2] - 0.45];
+  m.steering_wheel = { pos: sw, dir: Bk };
+  m.eye_driver = { pos: [sw[0], sw[1] + 0.22, sw[2] + 0.5], dir: F };
+  const lamp = (pid, front) => {
+    const b = box(pid);
+    if (!b) return null;
+    const c = mid(b);
+    return [c[0], c[1], front ? b[0][2] : b[1][2]];
+  };
+  m.lamp_head_l = { pos: lamp('lamp_head_l', true) || [-0.6, 0.9, lo[2]], dir: F, colour: [1.0, 0.95, 0.85] };
+  m.lamp_head_r = { pos: lamp('lamp_head_r', true) || [0.6, 0.9, lo[2]], dir: F, colour: [1.0, 0.95, 0.85] };
+  m.lamp_tail_l = { pos: lamp('lamp_tail_l', false) || [-0.7, 1.0, hi[2]], dir: Bk, colour: [1.0, 0.08, 0.04] };
+  m.lamp_tail_r = { pos: lamp('lamp_tail_r', false) || [0.7, 1.0, hi[2]], dir: Bk, colour: [1.0, 0.08, 0.04] };
+  m.plate_f = { pos: at('plate_f', [0, 0.5, lo[2] - 0.01]), dir: F };
+  m.plate_r = { pos: at('plate_r', [0, 0.9, hi[2] + 0.01]), dir: Bk };
+  m.exhaust = { pos: at('exhaust', [0.45, 0.3, hi[2]]), dir: Bk };
+  m.fuel_filler = { pos: at('fuel_filler', [-needs.box_m[0] / 2, 1.0, wb + 0.4]), dir: [-1, 0, 0] };
+  m.tow_f = { pos: [0, 0.35, lo[2] - 0.01] };
+  m.tow_r = { pos: [0, 0.38, hi[2] + 0.01] };
+  m.roof_rack = { pos: [0, hi[1] + 0.05, wb * 0.5 + 0.25] };
+  m.bull_bar = { pos: [0, 0.6, lo[2] - 0.04] };
+  m.camera = { pos: [0, hi[1] - 0.4, wb * 0.5], dir: F };
+  const belt = map.belt_y || 1.0;
+  for (const d of ['door_fl', 'door_fr', 'door_rl', 'door_rr']) {
+    const b = box(d);
+    if (!b) continue;
+    const left = d.endsWith('l');
+    m[`handle_${d}`] = { pos: [left ? b[0][0] : b[1][0], belt - 0.08, b[1][2] - 0.16], dir: left ? [-1, 0, 0] : [1, 0, 0] };
+  }
+  // camera hints for the car bay's close views: 1 m off the left doors' shut line, 1.4 m off the front left arch
+  const dl = box('door_rl');
+  if (dl) {
+    const shut = [dl[0][0], 0.95, dl[0][2]];
+    m.view_bay_gap_door = { pos: [shut[0] - 0.97, shut[1] + 0.22, shut[2] + 0.12], at: shut, fov: 40 };
+  }
+  const af = m.arch_fl.pos;
+  m.view_bay_wheel_fl = { pos: [af[0] - 1.35, af[1] + 0.25, af[2] + 0.55], at: [af[0] - 0.1, af[1] + 0.03, af[2]], fov: 50 };
+  return m;
+}

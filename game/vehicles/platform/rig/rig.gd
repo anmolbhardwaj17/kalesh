@@ -9,6 +9,8 @@
 ##   the pinion.
 ## - The frame (rails, cross members, towers, engine and gearbox, tank) and the exhaust (rig_exhaust.gd): one static
 ##   mesh.
+## An imported body (P2-335) brings its own tyre, rim and disc (on the wheel node) and caliper (on the hub; the
+## knuckle is then built without its own): imported_wheels().
 ## 17 draw calls for four wheels. Arms, springs, frame, prop and knuckles hide past HIDE_M and cast no shadow; the
 ## wheels cast shadows. One vehicle_p material for every part (vertex colour, class and occlusion; rig_geo.gd; the
 ## rims in class 11 and some road grime since P2-329).
@@ -19,6 +21,7 @@ const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 const Wheel := preload("res://vehicles/platform/rig/rig_wheel.gd")
 const Parts := preload("res://vehicles/platform/rig/rig_parts.gd")
 const Exhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
+const PackImport := preload("res://vehicles/platform/pack_import.gd")
 ## The platform shader (P2-329): rims in class 11, the gear's grime from the wear.
 const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
 const WEAR := 0.1
@@ -84,8 +87,12 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 		arr.fill(0.0)
 	_pos.resize(n)
 	var design := str(L.rim) if str(L.rim) in Wheel.RIMS else Wheel.RIMS[0]
-	var wheel_r := Wheel.wheel(L, design, false).mesh(_mat, "rig_wheel_r")
-	var wheel_l := Wheel.wheel(L, design, true).mesh(_mat, "rig_wheel_l")
+	# an imported body's own wheels (P2-335, owner 2026-11-25): its tyre, rim and disc on these wheel nodes, its
+	# caliper on the hub; the physics wheel stays the platform's
+	var imp := imported_wheels(t)
+	L["ownCalipers"] = imp.values().any(func(w: Dictionary) -> bool: return w.get("caliper") != null)
+	var wheel_r: Mesh = imp.r.wheel if imp.has("r") else Wheel.wheel(L, design, false).mesh(_mat, "rig_wheel_r")
+	var wheel_l: Mesh = imp.l.wheel if imp.has("l") else Wheel.wheel(L, design, true).mesh(_mat, "rig_wheel_l")
 	for i in n:
 		var h: Vector3 = L.hubs[i]
 		_pos[i] = h
@@ -98,9 +105,18 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 		var wm := _mi("Wheel", wheel_l if left else wheel_r, true, false)
 		hub.add_child(wm)
 		wheels.append(wm)
+		# a rear hub's imported caliper is its own mesh (a front one rides in the knuckle's mesh: no extra draw call)
+		var cal: Variant = (imp.l if left else imp.r).get("caliper") if imp.has("l" if left else "r") else null
+		if cal != null and not (i in (L.front as Array)):
+			hub.add_child(_mi("Caliper", cal, false, true))
 	for i: int in L.front:
 		var left: bool = (L.hubs[i] as Vector3).x < 0.0
-		var k := _mi("Knuckle", Wheel.knuckle(L, left).mesh(_mat, "rig_knuckle"), false, true)
+		var side := "l" if left else "r"
+		var cal_lv: Variant = imp[side].get("caliper_level") if imp.has(side) else null
+		var kg := Wheel.knuckle(L, left, cal_lv == null)
+		if cal_lv != null:
+			_append(kg, cal_lv)
+		var k := _mi("Knuckle", kg.mesh(_mat, "rig_knuckle"), false, true)
 		hubs[i].add_child(k)
 		knuckles[i] = k
 		var c: Dictionary = L.corners[i]
@@ -137,6 +153,36 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 	root.add_child(frame)
 	pose(0.0)
 	return hubs
+
+
+## The imported body's wheels of a tune ({} for a code body): {r: {wheel, caliper}, l: {...}} meshes in the rig's
+## material, from its pack (pack_import.gd).
+func imported_wheels(t: Resource) -> Dictionary:
+	var id := str(t.get_meta("body_pack", "")) if t.has_meta("body_pack") else ""
+	if not PackImport.exists(id):
+		return {}
+	var pk := PackImport.load_pack(id)
+	var out := {}
+	for side: String in (pk.get("wheels", {}) as Dictionary):
+		var w: Dictionary = pk.wheels[side]
+		if (w.levels as Array).is_empty():
+			continue
+		var cal: Array = w.get("caliper", [])
+		out[side] = {"wheel": PackImport.wheel_mesh(w.levels[0], _mat, "imp_wheel_" + side),
+			"caliper": PackImport.wheel_mesh(cal[0], _mat, "imp_caliper_" + side) if not cal.is_empty() else null,
+			"caliper_level": cal[0] if not cal.is_empty() else null}
+	return out
+
+
+## A level's arrays added to a builder (the imported caliper into the knuckle's mesh), in the builder's own frame.
+static func _append(g: RefCounted, lv: Dictionary) -> void:
+	var base: int = (g.verts as PackedVector3Array).size()
+	g.verts.append_array(lv.verts)
+	g.norms.append_array(lv.norms)
+	g.cols.append_array(lv.cols)
+	g.uv2s.append_array(lv.uv2s)
+	for i: int in lv.idx:
+		g.idx.append(base + i)
 
 
 ## One wheel's state for the next pose: its centre in the Lean frame, its steer (radians about up, positive turns
