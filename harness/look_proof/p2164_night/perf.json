@@ -1,0 +1,148 @@
+{
+  "rows": {
+    "pd01_crossing_chowk": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 6727,
+      "hostLoad": {
+        "avg1": 8.26,
+        "cores": 12,
+        "perCore": 0.69
+      },
+      "cpuP95": 13.1330000171661,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 11.08,
+      "frameCostP95": 10.69,
+      "gpuCostMs": 10.69,
+      "ballastN": 1200,
+      "fps": 89.9636546835079,
+      "drawCalls": 1385,
+      "triangles": 2094947,
+      "frameP95": 13.1330000171661,
+      "verdict": "FAIL",
+      "notes": [
+        "frame time: cpu p95 13.1 ms is over the 12 ms limit (45 fps): cpu p95 13.1 ms, gpu cost 10.69 ms (stable), gpu p95 n/a (the renderer reported no GPU time: the Metal driver gives no timestamp queries in Godot 4.7 (run with the engine arg --rendering-driver vulkan for gpuMs), or the game runs headless) (raw), rAF p95 11.7 ms, 90.0 fps",
+        "load time 6727 ms is over the warn budget 3000 ms"
+      ]
+    },
+    "pd01_market_fp_n": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 6692,
+      "hostLoad": {
+        "avg1": 8.86,
+        "cores": 12,
+        "perCore": 0.74
+      },
+      "cpuP95": 17.6970000038147,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 12.07,
+      "frameCostP95": 14.14,
+      "gpuCostMs": 14.14,
+      "ballastN": 1200,
+      "fps": 70.9040667976228,
+      "drawCalls": 1381,
+      "triangles": 2523742,
+      "frameP95": 17.6970000038147,
+      "verdict": "FAIL",
+      "notes": [
+        "frame time: cpu p95 17.7 ms is over the 12 ms limit (45 fps): cpu p95 17.7 ms, gpu cost 14.14 ms (stable), gpu p95 n/a (the renderer reported no GPU time: the Metal driver gives no timestamp queries in Godot 4.7 (run with the engine arg --rendering-driver vulkan for gpuMs), or the game runs headless) (raw), rAF p95 16.4 ms, 70.9 fps",
+        "load time 6692 ms is over the warn budget 3000 ms"
+      ]
+    },
+    "pd01_fortside_to_market": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 6869,
+      "hostLoad": {
+        "avg1": 8.4,
+        "cores": 12,
+        "perCore": 0.7
+      },
+      "cpuP95": 19.408,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 12.91,
+      "frameCostP95": 13.17,
+      "gpuCostMs": 13.17,
+      "ballastN": 1200,
+      "fps": 72.9058056990369,
+      "drawCalls": 1405,
+      "triangles": 2324766,
+      "frameP95": 19.408,
+      "verdict": "FAIL",
+      "notes": [
+        "frame time: cpu p95 19.4 ms is over the 12 ms limit (45 fps): cpu p95 19.4 ms, gpu cost 13.17 ms (stable), gpu p95 n/a (the renderer reported no GPU time: the Metal driver gives no timestamp queries in Godot 4.7 (run with the engine arg --rendering-driver vulkan for gpuMs), or the game runs headless) (raw), rAF p95 18.0 ms, 72.9 fps",
+        "load time 6869 ms is over the warn budget 3000 ms"
+      ]
+    },
+    "pd01_stand": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 6721,
+      "hostLoad": {
+        "avg1": 7,
+        "cores": 12,
+        "perCore": 0.58
+      },
+      "cpuP95": 11.5620000009537,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 10.43,
+      "frameCostP95": 10.34,
+      "gpuCostMs": 10.34,
+      "ballastN": 1200,
+      "fps": 98.4783760117322,
+      "drawCalls": 1241,
+      "triangles": 2247156,
+      "frameP95": 11.5620000009537,
+      "verdict": "warn",
+      "notes": [
+        "load time 6721 ms is over the warn budget 3000 ms",
+        "frame time: p95 frame time 11.6 ms (cpu bound) is over the 10 ms budget (60 fps): cpu p95 11.6 ms, gpu cost 10.34 ms (stable), gpu p95 n/a (the renderer reported no GPU time: the Metal driver gives no timestamp queries in Godot 4.7 (run with the engine arg --rendering-driver vulkan for gpuMs), or the game runs headless) (raw), rAF p95 10.6 ms, 98.5 fps"
+      ]
+    },
+    "pd01_chowk_mouth_w": {
+      "quality": null,
+      "sceneKind": "city",
+      "loadMs": 6737,
+      "hostLoad": {
+        "avg1": 6.59,
+        "cores": 12,
+        "perCore": 0.55
+      },
+      "cpuP95": 16.0069999694824,
+      "gpuP95": null,
+      "gpuP95Capped": null,
+      "frameCostP50": 11.15,
+      "frameCostP95": 10.57,
+      "gpuCostMs": 10.57,
+      "ballastN": 1200,
+      "fps": 76.8044303189312,
+      "drawCalls": 1301,
+      "triangles": 2070575,
+      "frameP95": 16.0069999694824,
+      "verdict": "FAIL",
+      "notes": [
+        "frame time: cpu p95 16.0 ms is over the 12 ms limit (45 fps): cpu p95 16.0 ms, gpu cost 10.57 ms (stable), gpu p95 n/a (the renderer reported no GPU time: the Metal driver gives no timestamp queries in Godot 4.7 (run with the engine arg --rendering-driver vulkan for gpuMs), or the game runs headless) (raw), rAF p95 14.7 ms, 76.8 fps",
+        "load time 6737 ms is over the warn budget 3000 ms"
+      ]
+    }
+  },
+  "driver": "godot",
+  "machine": "macbook-pro, darwin arm64, Apple M2 Pro, 12 cores, 16 GB",
+  "godotVersion": "4.7.2.stable",
+  "renderer": "Forward+",
+  "renderingDriver": "metal",
+  "gpuAdapter": "Apple M2 Pro (Apple8)",
+  "load": {
+    "avg1": 8.8,
+    "cores": 12,
+    "perCore": 0.73
+  },
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "budgets": "harness/verify/perf_budgets.json (signed)",
+  "sceneKind": "city"
+}

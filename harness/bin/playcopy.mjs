@@ -14,6 +14,8 @@
 //   node harness/bin/playcopy.mjs --status        print the current copy
 //   npm run play -- --lead=danny --vehicle=auto   pick the lead (bittu, meera, danny) and the start vehicle (car, auto,
 //                                                 scooter, patrol_car); --spawn=<pin> the start (P2-289, PLAY_CHOICES)
+//   npm run play -- --vehicle=suv_mule            the platform test SUV (P2-420, a box mule body on the real chassis) in
+//                                                 the city; with --scene=course on the test course (docs/DRIVE_THE_MULE.md)
 //   npm run play -- --grey                        the grey drivable test (P2-206): the copy's frame tile set
 //                                                 (game/world/tiles_frame/, cloned like the pilot set when its bake hash is
 //                                                 the one the commit's tiles_frame.hash names), the game started with --grey
@@ -87,12 +89,24 @@ export const GREY_COMMAND = 'npm run play -- --grey';
  * Netaji Subhash Marg by the golden street. --lead is read by the game from P2-289 on; before that the game ignores it. */
 export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera' };
 /** Play choices the owner can copy (P2-289): the lead (--lead=bittu|meera|danny), the start pin (--spawn=<pin>, game/data/
- * spawn_pins.json) and the vehicle (--vehicle=car|auto|scooter|patrol_car, else the pin's). Shown on the dashboard. */
+ * spawn_pins.json) and the vehicle (--vehicle=car|auto|scooter|patrol_car or a platform car id such as suv_mule, else the
+ * pin's). Shown on the dashboard. */
 export const PLAY_CHOICES = [
   { label: 'Meera in a car on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
   { label: 'Bittu in his auto at the Janpath stand', command: 'npm run play -- --lead=bittu --spawn=cp_auto_stand' },
   { label: 'Danny on a scooter at the same start as Meera', command: 'npm run play -- --lead=danny --vehicle=scooter' },
+  // P2-420 (owner 2026-11-25): the platform test SUV, the boxy mule body on the ladder chassis (docs/DRIVE_THE_MULE.md).
+  // `id` and `button`: a one-click button beside Play on the dashboard (POST /api/play?choice=<id>, args from `args`).
+  { id: 'suv', button: 'Test SUV', label: 'The platform test SUV (suv_mule) in the city, same start as Meera', command: 'npm run play -- --vehicle=suv_mule', args: ['--vehicle=suv_mule'] },
+  { id: 'suv_course', button: 'Test SUV on the course', label: 'The platform test SUV on the test course (straight, kerb, flyover ramp, gali)', command: 'npm run play -- --scene=course --vehicle=suv_mule', args: ['--scene=course', '--vehicle=suv_mule'] },
 ];
+
+/** The play args of a dashboard play button (P2-420): the `args` of the PLAY_CHOICES row with that id, or null for an
+ * unknown id (the dashboard passes nothing else, so a request can never put its own args on the command line). */
+export function choiceArgs(id, choices = PLAY_CHOICES) {
+  const c = choices.find((x) => x.id && x.id === id && Array.isArray(x.args));
+  return c ? [...c.args] : null;
+}
 const GAME_FLAGS = new Set(['--grey', '--debug', '--verify', '--lockstep', '--mute']);
 const GAME_KEYS = ['--lead=', '--vehicle=', '--spawn=', '--tiles=', '--style=', '--quality=', '--light=', '--time=', '--scene=', '--fps=', '--debug-port='];
 

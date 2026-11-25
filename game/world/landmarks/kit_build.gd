@@ -60,6 +60,8 @@ static func build(lm: Dictionary) -> Dictionary:
 			out.heightPart = str(r.get("heightPart", ""))
 			# the lamps a recipe draws for a floodlit part (P2-316): {part: [{p, at, range, angle, energy}]}, landmark frame
 			out["lamps"] = r.get("lamps", {})
+			# the parts a recipe floodlights by a wash from the ground (P2-164): {part: strength}
+			out["flood"] = r.get("flood", {})
 			out.topM = m.top
 	out["ms"] = (Time.get_ticks_usec() - t0) / 1000.0
 	return out

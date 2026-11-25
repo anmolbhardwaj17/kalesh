@@ -144,7 +144,9 @@ func test_a_moving_vehicle_carries_its_headlamp_pool() -> void:
 		t.near(v.y, Pool.LIFT_M, 1e-5, "the pool lies on the ground")
 	t.ok(zmax < -5.5 and zmax > -6.0, "it starts at the front bumper (-Z, %.2f)" % zmax)
 	t.near(zmax - zmin, Pool.BEAM_M, 1e-4, "and reaches BEAM_M ahead")
-	t.ok(xmax <= 1.71, "a car's pool is about a lane wide (%.2f)" % xmax)
+	# (P2-164) the quad is a little wider than a lane: its soft skirt fades to nothing at the edge, the lit core is
+	# about 0.6 of it
+	t.ok(xmax <= 2.15, "a car's pool is about a lane wide (%.2f)" % xmax)
 	var narrow := Pool.with_pool(base, 1.0, true)
 	var nv: PackedVector3Array = narrow.surface_get_arrays(narrow.get_surface_count() - 1)[Mesh.ARRAY_VERTEX]
 	var nx := 0.0

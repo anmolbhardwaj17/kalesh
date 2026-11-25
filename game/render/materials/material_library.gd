@@ -134,6 +134,9 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	for u: String in ["marks", "carve", "render", "weather", "lime"]:
 		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
 		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
+	# a floodlit wall's wash at night (`flood`: strength, foot and top of the lit face in the mesh's height; P2-164)
+	var fl: Variant = opts.get("flood", [0.0, 0.0, 0.0])
+	m.set_shader_parameter("flood", fl if fl is Vector3 else Vector3(float(fl[0]), float(fl[1]), float(fl[2])))
 	m.set_shader_parameter("detail", _detail)
 	_apply_cover(m)
 	_cache[key] = m
