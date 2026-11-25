@@ -1,7 +1,8 @@
 ## The player's platform car's extras (P2-328): the exhaust picture at the tip of the drawn exhaust (exhaust_fx.gd) and
 ## the engine note of its engine's loop bank (engine_audio.gd). vehicle.gd attaches them to the player's car only (a
 ## traffic car or a hand written tune gets none, so nothing is added to their tick: `extras` stays null) and steps them
-## after its wheels: the note every tick, the picture only while the car is drawn (the rig's pose level, P2-349).
+## after its wheels: the note every tick, the picture only while the car is drawn (the rig's pose level, P2-349), and
+## the body's lamp states (P2-329, assembler.gd drive).
 ## No class_name: loaded by path.
 extends RefCounted
 
@@ -41,6 +42,9 @@ static func attach(v: Node) -> RefCounted:
 
 func step(dt: float) -> void:
 	audio.step(dt)
+	# the lamp states of the assembled body (P2-329): only the player's car steps them
+	if vehicle.body_kit != null:
+		vehicle.body_kit.drive(vehicle.input, vehicle.kmh())
 	if fx != null and int(vehicle.rig.last_level) != Rig.NONE:
 		var train: RefCounted = vehicle.input.train
 		fx.step(float(train.rpm) if train != null else float(vehicle.tune.drivetrain.idle_rpm), float(train.engine_load) if train != null else 0.0, dt)

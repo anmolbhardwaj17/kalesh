@@ -1,7 +1,7 @@
 ## Mesh builder of the visible running gear (P2-326, harness/design/VEHICLE_PLATFORM.md section 4) in the vehicle_b
 ## vertex format (game/vehicles/shaders/vehicle_b.gdshader): colour in COLOR (sRGB, as the model build bakes it), the
-## part class in UV2.x and its ambient occlusion in UV2.y. Classes: 2 dark, 3 metal, 10 tyre (the rim is metal until
-## the platform shader brings class 11).
+## part class in UV2.x and its ambient occlusion in UV2.y. Classes: 2 dark, 3 metal, 10 tyre, 11 rim (the platform
+## shader vehicle_p.gdshader, P2-329).
 ## Faces are given with an outward hint and wound for Godot (clockwise seen from the front), so the shader's back face
 ## darkening never shows on an outside. `mirror` builds the left part of a right one: x is negated and the winding
 ## follows, never a negative scale. `xf` (rotation and translation) places the primitives that follow.
@@ -11,6 +11,7 @@ extends RefCounted
 const CLS_DARK := 2
 const CLS_METAL := 3
 const CLS_TYRE := 10
+const CLS_RIM := 11
 
 var verts := PackedVector3Array()
 var norms := PackedVector3Array()

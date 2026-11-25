@@ -1,0 +1,326 @@
+## The assembler (P2-329, harness/design/VEHICLE_PLATFORM.md sections 6, 7 and 9): a body pack (body_pack.gd) on a
+## fitted chassis gives the player's car. Under the vehicle's Lean node: one merged body mesh (`Body`, vehicle_p) and
+## one glass mesh (`Glass`, vehicle_p_glass) from level 0 of every part, beside the running gear the rig already built
+## (rig/rig.gd); the pack's two hulls become the collision shapes in place of the tune's box. Pack space sits on the
+## chassis by the front axle: the pack's origin is under the front axle's centre, the fit's frontAxleZ moves it.
+## - mount(name): a pack mount in the Lean frame {pos, dir, colour}.
+## - part_node(id): makes one part (and the parts mounted on it: a door's glass, handle and mirror) its own node about
+##   its hinge (`BodyParts/Part_<id>`, two surfaces with unmasked materials) and hides it in the merged meshes through
+##   the part mask. A part is its own node only while it is open, hanging or falling (section 9).
+## - open(id, amount): a hinged part (doors, bonnet, tailgate) turned to amount 0..1 of its limits; 0 shuts it and
+##   frees its node, so the car is back to its merged draw calls. Answers the hinge report.
+## - drive(input, kmh): the lamp states of the player's car from the pedals and the gear (player_extras.gd, the
+##   player's car only; a traffic car never steps it). set_lamps(opts): the light switches (low, high, hazard, fog).
+## No class_name: loaded by path.
+extends RefCounted
+
+const BodyPack := preload("res://vehicles/platform/body_pack.gd")
+const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
+const GLASS_SHADER := preload("res://vehicles/shaders/vehicle_p_glass.gdshader")
+## A hull's convex radius (Jolt's margin): small, so the hull's corners stay on the body's.
+const HULL_MARGIN := 0.005
+## A vertex this close to its hinge line counts as the hinge edge (the open report).
+const HINGE_EDGE_M := 0.001
+
+var vehicle: Node3D
+var lean: Node3D
+var pack: Dictionary
+## Pack space to the Lean frame.
+var offset := Vector3.ZERO
+var body: MeshInstance3D
+var glass: MeshInstance3D
+var parts_root: Node3D
+var hull_shapes: Array[CollisionShape3D] = []
+var check: Dictionary = {}
+## Top part id -> its node while it is apart; part id -> amount open.
+var nodes := {}
+var amounts := {}
+var _hidden := {}
+var _mats: Array[ShaderMaterial] = []
+var _free_mats: Array[ShaderMaterial] = []
+var _lamps := {"lamp_low": -1.0, "lamp_high": 0.0, "lamp_brake": 0.0, "lamp_reverse": 0.0, "lamp_hazard": 0.0, "lamp_fog": 0.0}
+var _switch := {"low": -1.0, "high": 0.0, "hazard": 0.0, "fog": 0.0}
+
+
+static func wants(t: Resource) -> bool:
+	return t != null and str(t.get_meta("body_pack", "")) != ""
+
+
+## The assembled body of a platform car whose body has a pack, or null.
+static func attach(v: Node3D, lean_node: Node3D, t: Resource, paint: Color) -> RefCounted:
+	if not wants(t) or not t.has_meta("platform_fit"):
+		return null
+	var rep: Dictionary = t.get_meta("platform_fit")
+	var ctx := {"frontAxleZ": float(rep.hardpoints.frontAxleZ), "tyreR": float(rep.ride.tyreRadiusM),
+		"archUpF": float(rep.arch.front.centreUpM), "archUpR": float(rep.arch.rear.centreUpM)}
+	var pk := BodyPack.load_id(str(t.get_meta("body_pack")), ctx)
+	if pk.is_empty():
+		return null
+	var a: RefCounted = (load("res://vehicles/platform/assembler.gd") as GDScript).new()
+	a.build(v, lean_node, pk, Vector3(0.0, 0.0, ctx.frontAxleZ), paint, bool(v.get("is_player")))
+	return a
+
+
+func build(v: Node3D, lean_node: Node3D, pk: Dictionary, off: Vector3, paint: Color, player: bool) -> void:
+	vehicle = v
+	lean = lean_node
+	pack = pk
+	offset = off
+	check = BodyPack.check(pk)
+	if not check.ok:
+		push_warning("body pack %s fails body_pack_check: %s" % [pk.get("id", ""), check.errors])
+	var mat := _material(SHADER, paint, player)
+	var gmat := _material(GLASS_SHADER, paint, player)
+	_mats = [mat, gmat]
+	_free_mats = [_material(SHADER, paint, player), _material(GLASS_SHADER, paint, player)]
+	var sp := BodyPack.split(pk)
+	body = MeshInstance3D.new()
+	body.name = "Body"
+	body.mesh = BodyPack.mesh(pk, sp.body, 0, mat, offset, "pack_body")
+	lean.add_child(body)
+	glass = MeshInstance3D.new()
+	glass.name = "Glass"
+	glass.mesh = BodyPack.mesh(pk, sp.glass, 0, gmat, offset, "pack_glass")
+	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	lean.add_child(glass)
+	parts_root = Node3D.new()
+	parts_root.name = "BodyParts"
+	lean.add_child(parts_root)
+	_collider()
+
+
+func _material(sh: Shader, paint: Color, player: bool) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.resource_name = "veh_platform_body" if sh == SHADER else "veh_platform_glass"
+	if sh == SHADER:
+		m.set_shader_parameter("paint", paint)
+		m.set_shader_parameter("paint_ref", float(pack.get("paint_ref", 0.4)))
+		m.set_shader_parameter("wear", 0.0)
+		m.set_shader_parameter("lamps_live", player)
+	return m
+
+
+## The hulls in place of the tune's box (in the body frame: the Lean frame less the Lean node's offset).
+func _collider() -> void:
+	var box := vehicle.get_node_or_null("Box")
+	if box != null:
+		vehicle.remove_child(box)
+		box.free()
+	var names := ["HullLower", "HullUpper"]
+	for k in (pack.hulls as Array).size():
+		var pts := PackedVector3Array()
+		for p: Vector3 in pack.hulls[k]:
+			pts.append(p + offset + lean.position)
+		var sh := ConvexPolygonShape3D.new()
+		sh.points = pts
+		sh.margin = HULL_MARGIN
+		var cs := CollisionShape3D.new()
+		cs.name = names[k] if k < names.size() else "Hull%d" % k
+		cs.shape = sh
+		vehicle.add_child(cs)
+		hull_shapes.append(cs)
+
+
+## A mount in the Lean frame: {pos, dir, colour}; {} when the pack has none of that name.
+func mount(name: String) -> Dictionary:
+	var m: Variant = (pack.mounts as Dictionary).get(name)
+	if not (m is Dictionary):
+		return {}
+	var out := (m as Dictionary).duplicate()
+	out["pos"] = (m.pos as Vector3) + offset
+	return out
+
+
+## The part's hinge pivot (or its box centre) in the Lean frame.
+func pivot_of(id: String) -> Vector3:
+	var p: Dictionary = pack.parts[id]
+	var m: Dictionary = p.mount
+	return ((m.pivot as Vector3) if m.has("pivot") else BodyPack.part_aabb(p).get_center()) + offset
+
+
+## One part (and the parts mounted on it) as its own node about its hinge, hidden in the merged meshes. null for an
+## unknown part.
+func part_node(id: String) -> Node3D:
+	if nodes.has(id):
+		return nodes[id]
+	if not (pack.parts as Dictionary).has(id):
+		return null
+	var ids: Array[String] = [id]
+	ids.append_array(BodyPack.children(pack, id))
+	var bodies: Array[String] = []
+	var glasses: Array[String] = []
+	for c in ids:
+		(glasses if bool(pack.parts[c].get("glass", false)) else bodies).append(c)
+		_hidden[c] = true
+	var piv := pivot_of(id)
+	var n := Node3D.new()
+	n.name = "Part_" + id
+	n.position = piv
+	for pair: Array in [[bodies, _free_mats[0], "Body"], [glasses, _free_mats[1], "Glass"]]:
+		var m := BodyPack.mesh(pack, pair[0], 0, pair[1], offset - piv, "pack_part_" + id)
+		if m == null:
+			continue
+		var mi := MeshInstance3D.new()
+		mi.name = pair[2]
+		mi.mesh = m
+		if pair[2] == "Glass":
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.add_child(mi)
+	parts_root.add_child(n)
+	nodes[id] = n
+	_apply_mask()
+	return n
+
+
+## Puts a part back into the merged meshes (frees its node).
+func rejoin(id: String) -> void:
+	if not nodes.has(id):
+		return
+	var n: Node3D = nodes[id]
+	nodes.erase(id)
+	parts_root.remove_child(n)
+	n.free()
+	_hidden.erase(id)
+	for c in BodyPack.children(pack, id):
+		_hidden.erase(c)
+	_apply_mask()
+
+
+func _apply_mask() -> void:
+	var w := [0, 0, 0, 0]
+	for id: String in _hidden:
+		var ix := int(pack.parts[id].idx)
+		w[ix / 30] = int(w[ix / 30]) | (1 << (ix % 30))
+	var v := Vector4i(w[0], w[1], w[2], w[3])
+	for m in _mats:
+		m.set_shader_parameter("part_hide", v)
+
+
+## The part mask words as set on the merged materials.
+func mask() -> Array:
+	var v: Vector4i = _mats[0].get_shader_parameter("part_hide") if _mats[0].get_shader_parameter("part_hide") != null else Vector4i.ZERO
+	return [v.x, v.y, v.z, v.w]
+
+
+func hidden_ids() -> Array:
+	return _hidden.keys()
+
+
+## Opens a hinged part to amount 0..1 of its limits (0 shuts it: back into the merged meshes). Answers {part, amount,
+## angleDeg, hingeEdgeMm (the largest move of its vertices on the hinge line), hingeEdgeVerts, hingeEndsMm, nodes} or
+## {error}.
+func open(id: String, amount: float) -> Dictionary:
+	if not (pack.parts as Dictionary).has(id):
+		return {"error": "no part %s" % id}
+	var m: Dictionary = pack.parts[id].mount
+	if str(m.kind) != "hinge":
+		return {"error": "part %s is not hinged (%s)" % [id, m.kind]}
+	var a := clampf(amount, 0.0, 1.0)
+	var lim: Array = m.limits_deg
+	var deg := lerpf(float(lim[0]), float(lim[1]), a)
+	amounts[id] = a
+	if a <= 0.0:
+		rejoin(id)
+		amounts.erase(id)
+		return {"part": id, "amount": 0.0, "angleDeg": 0.0, "hingeEdgeMm": 0.0, "hingeEdgeVerts": 0, "hingeEndsMm": 0.0, "apart": false}
+	var n := part_node(id)
+	n.basis = Basis(m.axis as Vector3, deg_to_rad(deg))
+	return _hinge_report(id, a, deg)
+
+
+func _hinge_report(id: String, a: float, deg: float) -> Dictionary:
+	var n: Node3D = nodes[id]
+	var m: Dictionary = pack.parts[id].mount
+	var piv := pivot_of(id)
+	var ax: Vector3 = m.axis
+	# the drawn node in the Lean frame (its real transform, not the one asked for)
+	var xf := lean.global_transform.affine_inverse() * n.global_transform
+	var worst := 0.0
+	var count := 0
+	var lo := INF
+	var hi := -INF
+	for p: Vector3 in (pack.parts[id].levels[0] as Dictionary).verts:
+		var q := p + offset
+		var d := q - piv
+		var t := d.dot(ax)
+		lo = minf(lo, t)
+		hi = maxf(hi, t)
+		if (d - ax * t).length() <= HINGE_EDGE_M:
+			count += 1
+			worst = maxf(worst, (xf * (q - piv)).distance_to(q))
+	var ends := 0.0
+	for t: float in [lo, hi]:
+		var e := piv + ax * t
+		ends = maxf(ends, (xf * (e - piv)).distance_to(e))
+	return {"part": id, "amount": a, "angleDeg": snappedf(deg, 0.01), "hingeEdgeMm": snappedf(worst * 1000.0, 0.001),
+		"hingeEdgeVerts": count, "hingeEndsMm": snappedf(ends * 1000.0, 0.001), "hingeLenM": snappedf(hi - lo, 0.001), "apart": true,
+		"withParts": BodyPack.children(pack, id)}
+
+
+## The lamp states from the pedals and the gear (each sim tick of the player's car): brake lamps with the brake pedal
+## going forward (or the throttle braking a car rolling back), the reverse lamp in reverse; low beam stays on the night
+## global unless switched.
+func drive(input: RefCounted, kmh: float) -> void:
+	var rev: bool = int(input.gear) < 0
+	var brake: bool = (float(input.brake_in) > 0.05 and not rev) or (float(input.throttle_in) > 0.05 and kmh < -1.0)
+	_lamp("lamp_brake", 1.0 if brake else 0.0)
+	_lamp("lamp_reverse", 1.0 if rev else 0.0)
+
+
+## The light switches: low (-1 follows the night, 0 off, 1 on), high, hazard and fog (0 or 1). Answers the states.
+func set_lamps(o: Dictionary) -> Dictionary:
+	for k: String in _switch:
+		if o.has(k):
+			_switch[k] = float(o[k])
+	_lamp("lamp_low", float(_switch.low))
+	_lamp("lamp_high", float(_switch.high))
+	_lamp("lamp_hazard", float(_switch.hazard))
+	_lamp("lamp_fog", float(_switch.fog))
+	return lamps()
+
+
+## The lamp states as set on the body material; lowAuto: the low beam follows the kit_night global (state().time.live
+## night tells how much).
+func lamps() -> Dictionary:
+	var out := _lamps.duplicate()
+	out["lowAuto"] = float(_lamps.lamp_low) < 0.0
+	return out
+
+
+func _lamp(k: String, v: float) -> void:
+	if float(_lamps[k]) == v:
+		return
+	_lamps[k] = v
+	(_mats[0] as ShaderMaterial).set_shader_parameter(k, v)
+
+
+## The stripe test material on the paint (section 8; the bay_zebra_* views).
+func set_zebra(on: bool) -> void:
+	for m: ShaderMaterial in [_mats[0], _free_mats[0]]:
+		m.set_shader_parameter("zebra", on)
+
+
+## Triangles and draw calls of the drawn body: the merged meshes and every part apart.
+func stats() -> Dictionary:
+	var calls := 0
+	var tris := 0
+	var meshes := 0
+	for mi: MeshInstance3D in [body, glass] + _part_meshes():
+		if mi.mesh == null:
+			continue
+		tris += BodyPack.tris({"idx": mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]}) if mi.mesh.get_surface_count() > 0 else 0
+		meshes += 1
+		if mi.is_visible_in_tree():
+			calls += mi.mesh.get_surface_count()
+	return {"bodyTris": tris, "bodyDrawCalls": calls, "bodyMeshes": meshes, "apart": nodes.keys(), "hidden": hidden_ids(), "mask": mask(),
+		"glass": {"visible": glass.is_visible_in_tree(), "aabb": str(glass.get_aabb()), "verts": glass.mesh.surface_get_array_len(0) if glass.mesh != null else 0,
+			"format": glass.mesh.surface_get_format(0) if glass.mesh != null else 0, "shader": str((_mats[1] as ShaderMaterial).shader.resource_path),
+			"transparency": glass.transparency, "layers": glass.layers}}
+
+
+func _part_meshes() -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for n in parts_root.find_children("*", "MeshInstance3D", true, false):
+		out.append(n as MeshInstance3D)
+	return out
