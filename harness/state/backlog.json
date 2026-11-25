@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T21:09:09.819Z",
+  "updated": "2026-11-25T21:09:13.109Z",
   "phases": [
     {
       "id": "P0",
@@ -3030,7 +3030,8 @@
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
         "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
         "Owner 2026-11-18 with 4 current photos (harness/design/target/PD-01/owner/owner_2026-11-18_chowk_156 to _159.jpg): Chandni Chowk today is red sandstone end to end, car free (cycle rickshaws, bikes and walkers only), planted central median, carved octagonal sandstone bollards, jaali screens, big terracotta planters, heritage lamp posts, lit heritage fronts at night. Build the Chowk from these, never asphalt. Netaji Subhash Marg is the separate road alongside the Red Fort.",
-        "Photo paths (moved, gitignored): harness/design/reference/owner/chandni_chowk_main/06 to 09_2026-11-18_*.jpg, listed in OWNER_PHOTOS.md with 01 to 05."
+        "Photo paths (moved, gitignored): harness/design/reference/owner/chandni_chowk_main/06 to 09_2026-11-18_*.jpg, listed in OWNER_PHOTOS.md with 01 to 05.",
+        "Look-judge PD-01 2026-11-25 boundary b03 (PD-08): no Jama Masjid in view toward PD-08, a generic park and a narrow lane, nothing marks the change (b03_out_day). The PD-01 surroundings buildings, roads and life are P2-437, P2-438, P2-439."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "model": "opus",
