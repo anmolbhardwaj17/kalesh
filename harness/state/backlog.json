@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T15:31:49.310Z",
+  "updated": "2026-11-25T15:50:25.831Z",
   "phases": [
     {
       "id": "P0",
@@ -16931,7 +16931,8 @@
       "attempts": 2,
       "notes": [
         "Owner 2026-11-25: 'plus flag should be facing the street': the national flag on the Lahori Gate should face the street (the flag's face seen from Chandni Chowk and the crossing, flying west over the street), not edge-on. Fix it in this task with a shot from the golden street.",
-        "attempt 1 failed: Critic round 1: barrack 6.0, Naubat Khana 6.56, Diwan-i-Aam 7.06, marble palace 6.0, Chhatta Chowk 6.13, workshop 5.75. Barracks charcoal stone instead of pale lime, arches empty caves (no shutters, glazing, rails, doors). Night faces blown cream with no source. No jali, inlay or carved panels. Workshop a green net slab, canteen block chairs, Chhatta stalls brown boxes. landmarks_two_heroes 0.75 ms against 0.5. asset_plan.test.mjs fails 2 cases on this branch (passes on main): a licence record for the new photos."
+        "attempt 1 failed: Critic round 1: barrack 6.0, Naubat Khana 6.56, Diwan-i-Aam 7.06, marble palace 6.0, Chhatta Chowk 6.13, workshop 5.75. Barracks charcoal stone instead of pale lime, arches empty caves (no shutters, glazing, rails, doors). Night faces blown cream with no source. No jali, inlay or carved panels. Workshop a green net slab, canteen block chairs, Chhatta stalls brown boxes. landmarks_two_heroes 0.75 ms against 0.5. asset_plan.test.mjs fails 2 cases on this branch (passes on main): a licence record for the new photos.",
+        "Owner 2026-11-25: 'Redwood looks too dark in daytime ... its almost dark purple' (shots harness/design/reference/owner/2026-11-25_red_fort_day_dark_*.png). Added to the finishing run: find the cause (albedo, haze tint, grade, far level) and match the dated day photos in hue and value; night unchanged."
       ],
       "created": "2026-11-25T10:04:17.710Z",
       "model": "opus",
