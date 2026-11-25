@@ -506,10 +506,10 @@
       "steps": [
         {
           "script": "harness/verify/scripts/platform_susp_cost.js",
-          "timeout": 180000
+          "timeout": 240000
         }
       ],
-      "_note": "P2-325. Cost of the suspension per axle: vehicle('cost', {n: 16, id: 'suv_mule'}), 16 mules drive on the course straight beside the player; the median physics iteration with them less without, over 16. Acceptance 0.0375 ms or less a car per tick, printed with the machine load. Windowed at time scale 4."
+      "_note": "P2-325. Cost of the suspension per axle: vehicle('cost', {n: 16, id: 'suv_mule'}), 16 mules drive on the course straight beside the player; the median physics iteration with them less without, over 16. Acceptance 0.0375 ms or less a car per tick, printed with the machine load. Windowed at time scale 4. P2-349: the cars' rig poses at the camera's level (auto); the same run prints rig none and rig full (every part every tick, the P2-326 behaviour) as the A/B of the pose cost."
     },
     {
       "name": "platform_rig",

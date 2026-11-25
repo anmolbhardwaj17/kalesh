@@ -829,6 +829,54 @@
         "by": "orchestrator",
         "note": "Project rules and decisions.md: fewer repeat checks; both running builders told to skip verify --quick"
       }
+    },
+    {
+      "id": "RP-69",
+      "msg": "mmwvdyumb",
+      "text": "No, see, do you understand the problem? Regarding the sidewalls and all. Why can't we build ChatGPT images in that way? What I'm talking about. So it is always proper.",
+      "at": "2026-11-25T00:29:48.433Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T00:29:48.433Z",
+        "by": "orchestrator",
+        "note": "P2-350 folded rooms with per-face images added; art prompts per trade requested"
+      }
+    },
+    {
+      "id": "RP-70",
+      "msg": "mmwve2k17",
+      "text": "I don't want you to make a new image for each wall. That's not a good way. I want you to send ChatGPT what we are trying to build. I don't know if it's called something. That it gives me this whole room look box opened up. So it will be like a plush shaped image with all screens proper. And then ...",
+      "at": "2026-11-25T00:32:19.378Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T00:32:19.378Z",
+        "by": "orchestrator",
+        "note": "Art cards: one unfolded room net per trade (tex_room_<trade>_net); P2-350 note"
+      }
+    },
+    {
+      "id": "RP-71",
+      "msg": "mmwvefzzi",
+      "text": "Bro, I'm not making them. Run another agent which should use Claude in Chrome and make all these for me using ChatGPT. Create those images, download them. They will go to the downloads folder. You have permission for all these things. Can you do that?",
+      "at": "2026-11-25T00:43:02.893Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T00:43:02.893Z",
+        "by": "orchestrator",
+        "note": "Chrome agent generating tex_room_*_net in ChatGPT"
+      }
+    },
+    {
+      "id": "RP-72",
+      "msg": "mmwvenlb8",
+      "text": "I see this luteal planting and all that stuff. Do we need that? because then I can create for those as well. Plus, I want you to put this all the room related prompts on top. Of this to make thing. Also, I guess you need the night view for these as well, so give me prompt for that as well if need...",
+      "at": "2026-11-25T00:48:58.166Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T00:48:58.166Z",
+        "by": "orchestrator",
+        "note": "Art-director: room cards to top, 2026 look, 12 night cards"
+      }
     }
   ]
 }
