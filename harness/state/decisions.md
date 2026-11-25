@@ -330,3 +330,6 @@ Owner, on the imported Bichhoo looking broken after the cut from 1.35 M triangle
 
 ## 2026-11-26 Traffic car detail by distance
 Owner, asked about near traffic at 15,000 triangles and the closest cars at full detail: "ok lets try this". Traffic level 0 (under 27 m) rises from 8,000 to about 15,000 triangles, with normal-map textures for fine detail; 3,000 from 27 m, 900 from 60 m, 250 from 150 m stay. The 2 or 3 traffic or parked cars nearest the player (beside it, walked up to, or about to be entered) swap to the full player version (80,000) and back when they leave that ring. Measured before it ships: target 0.3 to 0.5 ms more per frame on a busy street. Carried by the import (levels), P2-345 (traffic sets and cost) and P2-346 (promotion).
+
+## 2026-11-26 Raw Scorpio N test pack keeps its real badges
+Owner: "You don't have to remove brand logos and all, man. We'll do that later, not right now." The full-detail test pack suv_n_raw (his Play button test drive) keeps the file's badges and nameplates. The brand strip stays for every game pack (suv_bichhoo, traffic, parked) and runs on suv_n_raw before any public build; DEFERRED.md row: strip badges from suv_n_raw before release.
