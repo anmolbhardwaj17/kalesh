@@ -84,6 +84,16 @@ const vec4 SIGN_RECT[8] = vec4[](vec4(0.0, 0.0, 0.25, 0.0625), vec4(0.0, 0.3125,
 	vec4(0.0, 0.625, 0.25, 0.0625), vec4(0.0, 0.6875, 0.0625, 0.25), vec4(0.5, 0.6875, 0.125, 0.125), vec4(0.5, 0.8125, 0.125, 0.0625),
 	vec4(0.0, 0.9375, 0.125, 0.0625));
 const ivec2 SIGN_GRID[8] = ivec2[](ivec2(4, 20), ivec2(4, 8), ivec2(4, 8), ivec2(4, 4), ivec2(8, 8), ivec2(4, 4), ivec2(4, 8), ivec2(8, 8));
+// (P2-362) a shop's signs name its room's trade (game/world/kits/board_trades.gd table): per room (16) and group (the
+// fascia, flex and glow front boards; the blade's small boards) four ints, the count of the kit's cells such a sign may
+// draw (0: none) and their cell numbers, six of 5 bits an int, lowest first (no loop: the kit shader is slow enough to
+// compile already)
+uniform int sign_trade[256];
+// one of an entry's cells, the k-th with k = h times their count (h a bay hash in 0..1)
+int sign_pick(int e, float h) {
+	int k = int(h * float(sign_trade[e * 4]) * 0.9999);
+	return (sign_trade[e * 4 + 1 + k / 6] >> (5 * (k % 6))) & 31;
+}
 // few and flat varyings (P2-010 perf: the module vertex stream is the main cost of the city): the wall colour and
 // wear in one, the part code, colour mode and the two bay hashes in another; the world position and normal are
 // rebuilt in fragment() from VERTEX and NORMAL
@@ -994,10 +1004,33 @@ void fragment() {
 				rough = 0.3;
 			} else {
 				int g8 = clamp(grp, 0, 7);
+				vec2 fq = clamp(k_uv, vec2(0.006), vec2(0.994));
+				int cell = -1;
+				if (slot == 0 && g8 <= 2 && k_room >= 0 && k_room < 16) {
+					// (P2-362) a shop's front board names its room's trade: one of the kit's cells of that trade in its own
+					// group, else one of the trade's painted board cells (same 4:1 cell as a glow box; on a flex sheet a
+					// band across its middle, the cell's edge colour above and below)
+					int te = k_room * 4 + g8;
+					if (sign_trade[te * 4] == 0 && sign_trade[k_room * 16] != 0) {
+						te = k_room * 4;
+						if (g8 == 1) {
+							fq.y = clamp((k_uv.y - 0.165) * 1.49, 0.006, 0.994);
+						}
+						g8 = 0;
+					}
+					if (sign_trade[te * 4] != 0) {
+						cell = sign_pick(te, k_var2);
+					}
+				} else if (slot == 3 && g8 == 6 && k_room >= 0 && k_room < 16 && sign_trade[(k_room * 4 + 3) * 4] != 0) {
+					// (P2-362) the blade over a shop names its trade or a business that is no shop (a clinic upstairs)
+					cell = sign_pick(k_room * 4 + 3, k_var2);
+				}
 				vec4 R = SIGN_RECT[g8];
 				ivec2 G = SIGN_GRID[g8];
-				int cell = (int(k_var2 * float(G.y) * 0.9999) + int(k_var * 7.0) * slot + slot * 3) % G.y;
-				vec2 cuv = R.xy + vec2(float(cell % G.x), float(cell / G.x)) * R.zw + clamp(k_uv, vec2(0.006), vec2(0.994)) * R.zw;
+				if (cell < 0) {
+					cell = (int(k_var2 * float(G.y) * 0.9999) + int(k_var * 7.0) * slot + slot * 3) % G.y;
+				}
+				vec2 cuv = R.xy + vec2(float(cell % G.x), float(cell / G.x)) * R.zw + fq * R.zw;
 				// (a sharper mip than the default, so a far board still shows dark letters on its ground and reads as a sign)
 				col = texture(kit_signs, cuv, -0.7).rgb;
 				if ((flags & 16) != 0) {

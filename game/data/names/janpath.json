@@ -763,6 +763,54 @@
    "parody": true,
    "board_style": "enamel",
    "tagline": "Imli, pyaaz, kulcha"
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Janpath Brass Emporium",
+    "deva": "जनपथ ब्रास एम्पोरियम"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Pital Kala Kendra",
+    "deva": "पीतल कला केंद्र"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Quick Stitch Tailors",
+    "deva": "क्विक स्टिच टेलर्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Janpath Alteration Centre",
+    "deva": "जनपथ ऑल्टरेशन सेंटर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Janpath Mobile Corner",
+    "deva": "जनपथ मोबाइल कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Metro Mobile Care",
+    "deva": "मेट्रो मोबाइल केयर"
+   },
+   "weight": 1
   }
  ]
 }

@@ -43,6 +43,7 @@ const SUITES := [
 	"res://tests/test_asset_images.gd",
 	"res://tests/test_area_kits.gd",
 	"res://tests/test_shop_rooms.gd",
+	"res://tests/test_shop_boards.gd",
 	"res://tests/test_folded_rooms.gd",
 	"res://tests/test_kit_surfaces.gd",
 	"res://tests/test_module_size.gd",

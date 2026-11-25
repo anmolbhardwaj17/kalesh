@@ -713,6 +713,38 @@
    "parody": true,
    "board_style": "glow_box",
    "tagline": "Chashme ka chaska"
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Inner Circle Mobiles",
+    "deva": "इनर सर्कल मोबाइल्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Radial Road Electronics",
+    "deva": "रेडियल रोड इलेक्ट्रॉनिक्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Block A Tailoring House",
+    "deva": "ब्लॉक ए टेलरिंग हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Sharp Cut Tailors",
+    "deva": "शार्प कट टेलर्स"
+   },
+   "weight": 1
   }
  ]
 }

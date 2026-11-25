@@ -20,6 +20,7 @@ const RoomImages := preload("res://world/kits/interior_images.gd")
 const Surf := preload("res://world/kits/kit_surfaces.gd")
 const Fittings := preload("res://world/kits/kit_fittings.gd")
 const RoomNets := preload("res://world/kits/room_nets.gd")
+const BoardTrades := preload("res://world/kits/board_trades.gd")
 ## (P2-350) the folded shop rooms (folded_rooms.gd)
 const ROOM_SHADER := preload("res://render/shaders/room_b.gdshader")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
@@ -79,6 +80,9 @@ var surfaces_on := true
 ## (P2-350) the folded shop rooms' box nets (room_nets.gd) and their material (room_b.gdshader)
 var nets: RoomNets = null
 var room_material: ShaderMaterial = null
+## (P2-362) the trade each front board cell of the kits' sign atlases names (board_trades.gd): the shader's sign_trade
+## tables and the shop trades a kit can give (interior_rooms.gd assign)
+var boards: BoardTrades = null
 ## palette words the bake tints walls with: [[r, g, b, sum]] in kits.json `palette` order, and their names
 var _words := []
 var _word_names := []
@@ -88,6 +92,7 @@ var _walls := {}
 
 func _init(with_materials := true) -> void:
 	data = load_data()
+	boards = BoardTrades.new()
 	if with_materials:
 		for kit: String in data.kits:
 			materials[kit] = material(kit)
@@ -231,6 +236,8 @@ func material(kit: String, shell := false, surf := false) -> ShaderMaterial:
 	s.set_shader_parameter("room_flags", Rooms.flags())
 	s.set_shader_parameter("room_prop", Rooms.prop_boxes())
 	s.set_shader_parameter("room_prop_top", Rooms.prop_tops())
+	# (P2-362) a shop's front board names its room's trade: the kit's cells of each trade per front group
+	s.set_shader_parameter("sign_trade", boards.table(kit))
 	# (P2-320, look checks) --room-force=<room> shows that room in every shop opening
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--room-force="):

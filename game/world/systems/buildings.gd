@@ -403,7 +403,8 @@ static func room_codes(tile: Dictionary, library: Library) -> Dictionary:
 			var az := Vector2(xf[b + 2], xf[b + 10]).normalized()
 			items.append({"x": xf[b + 3], "y": xf[b + 7], "z": xf[b + 11], "nx": az.x, "nz": az.y, "w": ax.length() * 3.0, "kit": kit, "cls": cls})
 			keys.append((pi << 20) | i)
-	var codes := Rooms.assign(items)
+	# (P2-362) a shop takes only a trade its kit has front boards for, so its board names its room's trade
+	var codes := Rooms.assign(items, library.boards.allowed if library.boards != null else {})
 	var out := {}
 	for k in keys.size():
 		out[keys[k]] = codes[k]

@@ -749,6 +749,30 @@
    "parody": true,
    "board_style": "glow_box",
    "tagline": "Rasoi ka raaz"
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Kucha Bartan Wale",
+    "deva": "कूचा बर्तन वाले"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Ganga Steel Bhandar",
+    "deva": "गंगा स्टील भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Pital Ke Bartan Ghar",
+    "deva": "पीतल के बर्तन घर"
+   },
+   "weight": 1
   }
  ]
 }
