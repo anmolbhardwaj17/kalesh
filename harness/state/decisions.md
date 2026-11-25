@@ -353,3 +353,6 @@ By: builder P2-307.
 - The ladder_suv ground clearance range widens to 0.32 m: the file's lowest point between the axles is its sill at about 0.30 m (no underbody below it), as the P2-340 entry already chose for the traced 0.307 m sill.
 - An arch's centre is the file's own wheel centre lifted by the median circle fit (the four fits differ by a few cm: liners and lips are not round).
 - The Scorpio N tailgate hinges at its top, as the reference board reads photos 02 and 06; the hinge is one line of the parts map if that proves wrong.
+
+## 2026-11-26 Player Bichhoo cut gently, not to 80k
+P2-344 round 1 measured the raw 1.3 M Scorpio N at p95 7.40 ms in the bay against 8.03 ms for the 80k cut (the scene is CPU bound; the GPU has room), while the 80k cut left shading shards on the pillars and window frames that the owner rejected the first time ("why does car look so shitty now"). Orchestrator call: the player's own car is cut gently, 200k to 300k triangles, with panels, frames and trim locked, so nothing breaks at 1 m; traffic level 0 stays 15k and the far levels stay. Measured again in the city before it ships; if a busy street p95 moves over 10 ms it comes down.
