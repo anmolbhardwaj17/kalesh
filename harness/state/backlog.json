@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T06:26:09.031Z",
+  "updated": "2026-11-25T06:26:12.829Z",
   "phases": [
     {
       "id": "P0",
@@ -16645,7 +16645,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Also red on main: test_module_size, game/world/world_stream.gd at 605 lines (P2-355); and landmark_street_haze red_fort_2500_golden fails (0.003 luma, floor 0.03) on main per the P2-356 builder: find the commit and fix or list. My P2-328 and P2-355 self-checks ran filtered test lists: from now on run the full Godot suite once before a merge."
@@ -16654,7 +16654,10 @@
       "model": "opus",
       "type": "bug",
       "lane": "main",
-      "started": "2026-11-25T05:35:03.805Z"
+      "started": "2026-11-25T05:35:03.805Z",
+      "done": "2026-11-25T06:26:12.812Z",
+      "summary": "Main Godot suite green: exhaust_shimmer, vehicle_p and vehicle_p_glass registered in materials.json (debug shaders under not_world), the test runner waits two frames after each test (test_streaming counted objects still waiting to be freed: neither load nor leak, 3 runs), world_stream.gd back to 598 lines, landmark LOD ranges use one reach per landmark (Red Fort level 0 ended 17 m before level 1). Builder: npm test vitest 2215 passed and godot 375 passed, 0 failed (was 371 and 3). Orchestrator self-check: full godot suite 375 passed, 0 failed. landmark_street_haze Red Fort view still red (from P2-311): P2-360.",
+      "commit": "b0be2bc1"
     },
     {
       "id": "P2-359",
