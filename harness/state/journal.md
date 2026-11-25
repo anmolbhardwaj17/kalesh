@@ -229,3 +229,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 15:34 added 1 tasks: P2-364
 - 2026-11-25 15:34 replan RP-74 from note mmwvyhz8n: applied: P2-164 builder told to light the whole fort wall; P2-364 added for the fort interior buildings
 - 2026-11-25 15:34 mentor message mmwvyhz8n handled (triage direction): Both right. The lighting builder now floodlights the whole wall circuit, not just the gate. The inside buildings were plain stand-in blocks; new task P2-364 builds them as the real ones from dated photos: barracks museums, Naubat Khana, Diwan-i-Aam, the marble palaces, offices, canteen and conservation workshops.
+- 2026-11-25 15:34 added 27 tasks: P2-365, P2-366, P2-367, P2-368, P2-369, P2-370, P2-371, P2-372, P2-373, P2-374, P2-375, P2-376, P2-377, P2-378, P2-379, P2-380, P2-381, P2-382, P2-383, P2-384, P2-385, P2-386, P2-387, P2-388, P2-389, P2-390, P2-391
