@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T22:10:48.926Z",
+  "updated": "2026-11-25T22:11:04.500Z",
   "phases": [
     {
       "id": "P0",
@@ -19314,10 +19314,7 @@
         "For each of the six, game/data/vehicles/platform/bodies/<id>.json holds a sheet block: length, width, height, wheelbase, front and rear track, tyre size, kerb mass, power, torque and gear ratios where published, 0 to 100 km/h and braking where published, each number with its source and the date read; all six files parse (node check printed)",
         "2 or more dated public photos per car (front three quarter and rear three quarter at least), added with reality.mjs refs-add and listed in harness/design/reference/cars/<id>/BOARD.md",
         "The licence of each raw file is read from its glTF asset block and its source page (credits.json has rows for all but the Triber) and written into the body file: each allows a free public game, or the car is marked not usable with the reason",
-        "No game run and no bake: the change touches only the six body files, the six boards and their photos (git diff --stat pasted)",
-        "The state is changed only through task.mjs and the journal and decisions.md carry the reason for each change",
-        "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
-        "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)"
+        "No game run and no bake: the change touches only the six body files, the six boards and their photos (git diff --stat pasted)"
       ],
       "deps": [],
       "agent": "builder",
