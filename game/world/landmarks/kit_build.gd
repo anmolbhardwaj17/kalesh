@@ -13,11 +13,49 @@ const RECIPES := {
 	"war_memorial": preload("res://world/landmarks/recipes/war_memorial.gd"),
 	"princely_house": preload("res://world/landmarks/recipes/princely_house.gd"),
 	"jain_temple": preload("res://world/landmarks/recipes/jain_temple.gd"),
+	# (P2-364) the buildings inside the Red Fort's walls, a landmark of their own beside the fort (interior_of)
+	"red_fort_interior": preload("res://world/landmarks/recipes/red_fort_interior.gd"),
 }
+## (P2-364) A landmark whose kit lists buildings inside it (`interior`) gets them built as a second landmark beside it,
+## with its own parts and levels (the Red Fort's 8 parts are full with its wall): its id, and the recipe that builds it.
+const INTERIOR := {"red_fort": "red_fort_interior"}
 ## Levels built per landmark: 0 to 2 near, 3 the far silhouette.
 const LEVELS := 4
 ## A far silhouette stays under this many triangles (perf_budgets.json world.landmarks.farSilhouetteTriangles).
 const FAR_TRIANGLES := 2000
+
+
+## The landmark of the buildings inside `lm` (INTERIOR), or {} when it has none: its own id, the same place, yaw and
+## levels, no registry height, its kit the interior list.
+static func interior_of(lm: Dictionary) -> Dictionary:
+	if not has_recipe(lm) or not INTERIOR.has(str(lm.kit.recipe)):
+		return {}
+	var list = lm.kit.get("interior")
+	if not (list is Array) or (list as Array).is_empty():
+		return {}
+	var out := {}
+	for k: String in ["pos", "yaw", "tier", "mode", "tile", "worship"]:
+		if lm.has(k):
+			out[k] = lm[k]
+	out["id"] = "%s_interior" % str(lm.id)
+	out["name"] = "%s, inside the walls" % str(lm.get("name", lm.id))
+	out["height"] = null
+	# (round 1, the cost check) its own levels: full detail within 200 m of a part's middle (the fort's 350 m kept the
+	# whole inside at level 0 from the forecourt, behind the wall), the plain blocks from 700 m
+	out["lod"] = {"slots": [{"level": 0, "fromM": 0, "toM": 200}, {"level": 1, "fromM": 200, "toM": 700}, {"level": 2, "fromM": 700, "toM": 1500}], "far": {"fromM": 1500, "toM": 3200}}
+	out["kit"] = {"recipe": INTERIOR[str(lm.kit.recipe)], "interior": list}
+	return out
+
+
+## Every landmark of the list, each followed by the landmark of the buildings inside it when it has one.
+static func with_interiors(list: Array) -> Array:
+	var out := []
+	for lm: Dictionary in list:
+		out.append(lm)
+		var inside := interior_of(lm)
+		if not inside.is_empty():
+			out.append(inside)
+	return out
 
 
 static func has_recipe(lm: Dictionary) -> bool:

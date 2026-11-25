@@ -3,8 +3,8 @@
 ## soot-darkened foot, a string course, a row of blind arches under the parapet, merlons (kanguras), round bastions
 ## along it (a chhatri on the corner ones), and the gates the map draws (the Lahori Gate on Netaji Subhash Marg, the
 ## Delhi Gate), their barbicans and the lodges out on the open ground, built by red_fort_gate.gd (P2-311: each gate
-## on its own footprint, the barbican at its own height, read from the dated photos of the front). The fort's own buildings stay in
-## the tile massing (they are behind the walls). Parts: the wall in six stretches of about the same length, one per gate with the buildings round it (8 at most).
+## on its own footprint, the barbican at its own height, read from the dated photos of the front). The fort's own buildings
+## inside its walls (the kit's `interior`, P2-364) are a landmark of their own, red_fort_interior.gd. Parts: the wall in six stretches of about the same length, one per gate with the buildings round it (8 at most).
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")

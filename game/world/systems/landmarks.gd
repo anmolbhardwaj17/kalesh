@@ -36,12 +36,14 @@ const RANGES := {
 const FADE := 0.1
 ## Wear (the look's grime mask) per recipe, from the area sheets: the Red Fort's soot-darkened walls, India Gate kept
 ## clean (STYLE_BIBLE.md "Landmark tiers").
-const WEAR := {"red_fort": 0.35, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
+const WEAR := {"red_fort": 0.35, "red_fort_interior": 0.3, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*).
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy"]
 ## (P2-164) The far levels of a part a recipe washes with ground floods (build `flood`): the haze material's floodlit
 ## wash per unit of the wash strength.
 const FLOOD_FAR := 2.6
+## The surfaces of a floodlit part the wash lands on (P2-364: the barracks' lime and the palaces' marble too).
+const FLOOD_KEYS := ["matte", "plaster", "marble", "rubble"]
 ## Far landmarks of the backdrop that are floodlit at night (their silhouettes keep a warm wash, P2-106).
 const FLOODLIT_FAR := ["rashtrapati_bhavan", "humayuns_tomb", "qutub_minar"]
 const CAP_EVERY_S := 0.25
@@ -118,7 +120,10 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	# blended: drawn after the look's full-screen heat shimmer pass (priority 0, it copies the screen before the
 	# transparent pass and paints it all back), like the lamp halos (street_lamps.gd)
 	haze_far.render_priority = 1
-	for lm: Dictionary in index.landmarks:
+	# (P2-364) the buildings inside the fort: its stone, the barracks' lime and rubble, the palaces' marble
+	if _recipe_mats.has("red_fort"):
+		_recipe_mats["red_fort_interior"] = lib.fort_interior(_recipe_mats["red_fort"], materials["matte"])
+	for lm: Dictionary in KitBuild.with_interiors(index.landmarks):
 		if not KitBuild.has_recipe(lm):
 			continue
 		var id := str(lm.id)
@@ -245,8 +250,10 @@ func _attach(id: String) -> void:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
 				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" else (haze if lod < 3 else haze_far))
 			if lod == 0 and flood.has(part):
-				# the stone only (the "matte" surfaces): the lodges, fittings and glass keep theirs
-				_flood_part(mesh, keys.find("matte"), float(flood[part]))
+				# the stone only (the "matte" surfaces, and the lime and marble of the fort's buildings, P2-364): the
+				# lodges, fittings and glass keep theirs
+				for key: String in FLOOD_KEYS:
+					_flood_part(mesh, keys.find(key), float(flood[part]))
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]

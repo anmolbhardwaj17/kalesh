@@ -221,6 +221,8 @@ export async function buildVegetation(opts = {}) {
     if (Array.isArray(kit.footprint) && kit.footprint.length > 2) fillRing(w(kit.footprint), C_BUILDING);
     for (const b of kit.body ?? []) if (b.length > 2) fillRing(w(b), C_BUILDING);
     for (const b of kit.blocks ?? []) if (Array.isArray(b?.ring) && b.ring.length > 2) fillRing(w(b.ring), C_BUILDING);
+    // (P2-364) the buildings inside a fort's walls, built by their recipes in the game
+    for (const b of kit.interior ?? []) if (Array.isArray(b?.ring) && b.ring.length > 2) fillRing(w(b.ring), C_BUILDING);
     for (const s of kit.sectors ?? []) {
       const ring = [];
       const n = Math.max(4, Math.ceil(Math.abs(s.a1 - s.a0) / 2));

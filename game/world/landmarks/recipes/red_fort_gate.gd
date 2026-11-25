@@ -327,8 +327,10 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 		Parts.chhatri(m, tc + Vector3(0, th, 0), 5.4 * s, 11.0 * s, lod, red, RED_LIGHT, 8, true)
 	_gallery(m, H, cz, s, lod)
 	if str(g.name).contains("Lahori"):
-		# the mast on the gate's roof just behind the gallery, the flag flying over its domes
-		_flag(m, Vector3(0, H, cz + 6.4 * s), 14.0, 4.5, lod, PI * 0.5)
+		# the mast on the gate's roof just behind the gallery, the flag flying over its domes. (P2-364, owner 2026-11-25:
+		# "flag should be facing the street") its face to the street and the Chowk (the gate's -z), flying south along the
+		# gate's face: flying west it showed the Chowk its edge
+		_flag(m, Vector3(0, H, cz + 6.4 * s), 14.0, 4.5, lod, PI)
 	m.pop()
 
 
