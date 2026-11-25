@@ -1040,6 +1040,18 @@
         "by": "orchestrator",
         "note": "suv_n_raw keeps real badges; strip before release recorded"
       }
+    },
+    {
+      "id": "RP-87",
+      "msg": "mmwwjcfgj",
+      "text": "[Image #27: the dashboard Play area with four extra buttons] where I don't want these many logic. Remove the test SUV, remove test SUV on the course, remove Scorpio in full detail, remove Scorpio in full detail on the course. I want the full detail Scorpio N in our play the latest build button, w...",
+      "at": "2026-11-25T19:49:10.069Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T19:49:10.069Z",
+        "by": "orchestrator",
+        "note": "P2-427 merged: Play opens the full-detail Scorpio N; extra buttons removed"
+      }
     }
   ]
 }
