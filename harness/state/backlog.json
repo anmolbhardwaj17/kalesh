@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T03:04:11.750Z",
+  "updated": "2026-11-25T03:04:58.033Z",
   "phases": [
     {
       "id": "P0",
@@ -16092,7 +16092,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner gave 14 Scorpio N photos 2026-11-25: harness/design/reference/owner/cars/suv_bichhoo/ (README lists them; gitignored). Trace from 03_left_side and 04_right_side, width from 01 and 02. No Mahindra badge in the game."
+        "Owner gave 14 Scorpio N photos 2026-11-25: harness/design/reference/owner/cars/suv_bichhoo/ (README lists them; gitignored). Trace from 03_left_side and 04_right_side, width from 01 and 02. No Mahindra badge in the game.",
+        "Owner 2026-11-25: the photo card portrait_car_suv_bichhoo_ref was dropped (his 14 photos are in the owner folder), so criterion 4's card line is replaced by the photos being listed in BOARD.md. Light slot run 2026-11-25 in .worktrees/lane2 branch task/P2-339-bichhoo-refs: BOARD.md, dimension sheet and traced profiles now; the loft build and outline overlap audit wait for P2-331."
       ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
