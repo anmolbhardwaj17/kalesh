@@ -3543,10 +3543,16 @@
       "id": "electric_pole",
       "task": "P2-353",
       "date": "2026-11-25",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "29eba0b7",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-353 f36f300",
+      "commit": "f36f300",
+      "source": {
+        "report": "harness/data/critic/P2-353/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-353",
+        "commit": "f36f300"
+      },
       "sheet": "harness/reports/reality/electric_pole.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg",
@@ -3554,20 +3560,31 @@
       ],
       "scores": {
         "shape": 7.5,
-        "size": 8,
+        "size": 7.5,
         "material": 7,
-        "wear": 7.5,
+        "wear": 7,
         "detail": 7.5,
-        "mounting": 8,
-        "light": 6.5,
+        "mounting": 7.5,
+        "light": 7,
         "game": 7.5
       },
-      "average": 7.44,
+      "view": "walkup",
+      "why": {
+        "shape": "tall round steel pole, arm and clamp plates, drop loops, feeder box at the foot, reads as the Netaji Subhash Marg pole of the 2025-10 Street View 05 (p53v_pole_foot, p53v_market_walk_s",
+        "size": "about 9 m, concrete muff 0.5 m, box at human scale, the line height clears the road (p53v_pole_foot, p53v_market_walk_n",
+        "material": "painted steel grey, soft; flat and a little clean at 2 m next to the photo's rusted shaft (p53v_pole_foot",
+        "wear": "stickers, fliers and a rust bloom on the muff, but the shaft stays unweathered (p53v_pole_foot",
+        "detail": "posters, clamps, red tape on the drop, the box, wires taped on; no insulator pins or crossarm bolts at 6 m (p53v_pole_head",
+        "mounting": "stands on the paving at the kerb line beside the bollards, the muff in the tiles with a shadow, the lines meet its clamps (p53v_pole_foot, p53v_pole_head",
+        "light": "right sun shadow by day, night pole reads as a dark mast under the lamp (p53vn_market_walk_s",
+        "game": "a Delhi kerb pole at the kerb, a landmark in the walk view and not in the way (p53v_market_walk_n"
+      },
+      "average": 7.31,
       "meets": false,
       "pass": false,
-      "notes": "P2-353 first on the street: market kerb every 27 to 33 m facing the road, muff on the paving beside the bollard line, the cable runs meet its arms; two on the fort kerb hold the lines across the road (shots p53d_pole_foot, p53d_pole_head, p53d_fort_across)",
+      "notes": "Average 7.3. Next: rust and dust on the shaft, insulator pins on the arm",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-19",
@@ -3634,6 +3651,23 @@
             "detail": 6.5,
             "mounting": 8,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 6.5,
             "game": 7.5
           }
         }
@@ -3710,10 +3744,16 @@
       "id": "kit_cables",
       "task": "P2-353",
       "date": "2026-11-25",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "29eba0b7",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-353 f36f300",
+      "commit": "f36f300",
+      "source": {
+        "report": "harness/data/critic/P2-353/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-353",
+        "commit": "f36f300"
+      },
       "sheet": "harness/reports/reality/kit_cables.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/02_streetview_2025-10_161.jpg",
@@ -3724,18 +3764,29 @@
         "shape": 7.5,
         "size": 7.5,
         "material": 7,
-        "wear": 7,
+        "wear": 6.5,
         "detail": 7,
-        "mounting": 8,
+        "mounting": 7.5,
         "light": 6.5,
         "game": 7.5
       },
-      "average": 7.25,
+      "view": "road",
+      "why": {
+        "shape": "a sagging bundle pole to pole with a spare coil and a slack drop, a few lines across the road as in the photo (p53v_pole_head, p53v_fort_across, p53v_cross_road",
+        "size": "bundle about 12 strands thick, sag 1.4 m in 30 m, over 5.8 m above the lane (p53v_market_walk_n, p53v_fort_across",
+        "material": "black twisted strands with soft shine, tape marks; flat black beyond 15 m (p53v_pole_head",
+        "wear": "dust is not visible, all runs the same black, no faded or sun-bleached strand (p53v_cross_road",
+        "detail": "coil, loops, tape and clamps at 6 m; the far bundles are a dark ribbon with nothing to read (p53v_pole_head, p53v_market_walk_n",
+        "mounting": "every bay ends on a pole clamp or a wall drop, no end in the air, sags hang vertical (p53v_pole_head, p53v_fort_across",
+        "light": "at night the lines are dark silhouettes with no sheen from the lamps (p53vn_pole_head",
+        "game": "wires frame the street and read as Delhi without hiding the path or the player (p53v_market_walk_n, p53v_fort_across"
+      },
+      "average": 7.13,
       "meets": false,
       "pass": false,
-      "notes": "P2-353 in the street: the 8 m bay sheared pole to pole on the market kerb (three runs, sag 1.4 to 1.7 times) and across the road; the coil hangs across the bay, the kite left the bay; ends on the pole clamps; night lines read as dark silhouettes only (shots p53d_*, p53n_*)",
+      "notes": "Average 7.1. Next: lamp sheen at night, per-run tint and dust",
       "status": "redo",
-      "round": 5,
+      "round": 6,
       "history": [
         {
           "date": "2026-11-19",
@@ -3802,6 +3853,23 @@
             "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 6.5,
             "game": 7.5
           }
         }
