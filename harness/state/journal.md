@@ -225,3 +225,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 14:43 mentor message mmwvwotpy handled (triage answer): Cars: 10 done, 1 partial, 1 running, 13 to go (about 9 runs with batching, roughly 14 to 18 hours unattended), 1 fallback only if needed, 3 held until after the golden street sign-off.
 - 2026-11-25 15:24 replan RP-73 from note mmwvy4lp9: open
 - 2026-11-25 15:24 mentor message mmwvy4lp9 handled (triage direction): About 9 to 11 hours to the sign-off request: 4 street runs left (lighting now, then perf check and frame cost batched, the balance pass, the judge). I am batching the two perf tasks and planning the next districts now in the light slot, so building starts the moment you sign.
+- 2026-11-25 15:32 mentor message mmwvyf59f handled (triage answer): No. Critic 7.06 (merged under the one round rule), with named leftovers on the polish list; nothing is final until the look-judge rules at the golden gate (P2-165).
