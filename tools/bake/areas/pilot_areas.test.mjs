@@ -12,6 +12,7 @@ import { ROOT, logLines, memo, pilotMissing, sharedBake } from '../../testkit/sh
 import { parseArgs } from '../cli.ts';
 import { bake, offlineNet } from '../main.ts';
 import { decodeT1 } from '../tile/codec.ts';
+import { SHELL_REACH_M } from '../tile/cutter.ts';
 import { AREA_LIMITS } from './checks.ts';
 import { INSTANCE_BYTES, PLACEMENT_BUDGET_BYTES } from './generator.ts';
 import { PARTS } from './facade.ts';
@@ -134,8 +135,8 @@ describe.skipIf(missing.length > 0)(`pilot centre area generator${reason ? ` (sk
       n += p.count;
       const x = d.f32(p.xforms, p.count * 12);
       for (let i = 0; i < x.length; i += 12) {
-        // inside its tile (an instance at the stage's edge may stand a little outside: it goes with its building)
-        expect(x[i + 3] >= -60 && x[i + 3] <= 310 && x[i + 11] >= -60 && x[i + 11] <= 310, `${p.module} instance inside its tile`).toBe(true);
+        // in its building's shell's tile (P2-359), so at most the shell's reach past the tile's square
+        expect(x[i + 3] >= -SHELL_REACH_M && x[i + 3] <= 250 + SHELL_REACH_M && x[i + 11] >= -SHELL_REACH_M && x[i + 11] <= 250 + SHELL_REACH_M, `${p.module} instance in reach of its tile`).toBe(true);
         expect(x[i + 5]).toBeGreaterThan(0.2);
       }
       const data = d.u32(p.data, p.count);

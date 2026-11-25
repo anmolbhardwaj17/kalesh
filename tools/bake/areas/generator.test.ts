@@ -9,7 +9,7 @@ import type { GraphFootprint } from '../graph/build';
 import { tileOf } from '../layout/grid';
 import { decodeContent, encodeT1, tileBadVertices } from '../tile/codec';
 import type { TileContent } from '../tile/codec';
-import { WorldCutter } from '../tile/cutter';
+import { WorldCutter, shellTile } from '../tile/cutter';
 import { AreaSampler, BLEND, mixStep, transect } from './blend';
 import { applyBlueprints, checkBlueprint, clearOpenGround, openGroundViolations, restyleFootprints } from './blueprints';
 import type { Blueprint } from './blueprints';
@@ -74,6 +74,25 @@ function town(): ParcelInput {
   };
 }
 const flat = (): number => 200;
+/** Each generated shell's box (x0, z0, x1, z1) by the tile the tile writer puts it in. */
+const shellBoxes = (shells: readonly { tris: readonly number[]; anchor: P2 }[]): Map<string, number[][]> => {
+  const by = new Map<string, number[][]>();
+  for (const s of shells) {
+    const t = shellTile(s as Parameters<typeof shellTile>[0], { x: 0, z: 0 }) ?? tileOf(s.anchor.x, s.anchor.z);
+    const b = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let i = 0; i + 2 < s.tris.length; i += 3) {
+      b[0] = Math.min(b[0]!, s.tris[i]!);
+      b[1] = Math.min(b[1]!, s.tris[i + 2]!);
+      b[2] = Math.max(b[2]!, s.tris[i]!);
+      b[3] = Math.max(b[3]!, s.tris[i + 2]!);
+    }
+    const id = `${t.tx}_${t.tz}`;
+    by.set(id, [...(by.get(id) ?? []), b]);
+  }
+  return by;
+};
+/** Whether a point stands on (within 1.5 m of the box of) a shell of tile `id`. */
+const onShellOf = (boxes: Map<string, number[][]>, id: string, x: number, z: number): boolean => (boxes.get(id) ?? []).some((b) => x >= b[0]! - 1.5 && x <= b[2]! + 1.5 && z >= b[1]! - 1.5 && z <= b[3]! + 1.5);
 
 // ------------------------------------------------------------------ profiles as numbers
 
@@ -589,19 +608,37 @@ describe('the generator on the town', () => {
     // round the shared edge at x = 500 both profiles build
     const near = new Set(plan.footprints.filter((f) => f.ring[0]!.x > 440 && f.ring[0]!.x < 560).map((f) => city.plans.get(f.id)!.profile));
     expect(near.has('area:old') && near.has('area:work')).toBe(true);
-    // placements: only walls on the street or on open ground, inside the budget, in the tile they stand in
+    // placements: only walls on the street or on open ground, inside the budget, in the tile of a shell they stand on
     expect(city.stats.placements.instances).toBeGreaterThan(500);
     expect(city.stats.placements.overBudget).toEqual([]);
+    const boxes = shellBoxes(city.shells);
     for (const [id, t] of city.placements) {
       expect(t.bytes).toBeLessThanOrEqual(PLACEMENT_BUDGET_BYTES);
       for (const m of t.list) {
         expect(m.xforms.length).toBe(m.data.length * 12);
-        for (let i = 0; i < m.xforms.length; i += 12) {
-          const w = tileOf(m.xforms[i + 3]!, m.xforms[i + 11]!);
-          expect(`${w.tx}_${w.tz}`).toBe(id);
-        }
+        for (let i = 0; i < m.xforms.length; i += 12) expect(onShellOf(boxes, id, m.xforms[i + 3]!, m.xforms[i + 11]!), `${m.module} on a shell of ${id}`).toBe(true);
       }
     }
+  });
+
+  it('a building across a tile line has its shops in its shell\'s tile, so the shell they are cut out of is there (P2-359)', () => {
+    // one 28 m front from x 234 to 262: its anchor (x 248) in tile 0_0, its east bays past the tile line at x 250
+    const input = town();
+    input.footprints = [...input.footprints.filter((f) => !['way/n27', 'way/n28', 'way/n29', 'way/n30'].includes(f.id)), fp('way/seam', rect(234, 107, 262, 120))];
+    const city = generateCity(planParcels(input), flat, flat);
+    const sh = city.shells.find((s) => s.id === 'way/seam')!;
+    expect(shellTile(sh, input.offset)).toEqual({ tx: 0, tz: 0 });
+    const cutter = new WorldCutter(input.offset);
+    cutter.addShells([sh]);
+    expect(cutter.tiles().map((t) => t.id)).toEqual(['0_0']);
+    // every instance on its front: in tile 0_0, the east bays too, and none of them in tile 1_0
+    const on = (id: string): number[] => (city.placements.get(id)?.list ?? []).flatMap((m) => {
+      const xs: number[] = [];
+      for (let i = 0; i < m.xforms.length; i += 12) if (m.xforms[i + 3]! > 234 && m.xforms[i + 3]! < 262 && m.xforms[i + 11]! < 121 && m.xforms[i + 11]! > 106) xs.push(m.xforms[i + 3]!);
+      return xs;
+    });
+    expect(on('0_0').filter((x) => x > 251).length).toBeGreaterThan(4);
+    expect(on('1_0')).toEqual([]);
   });
 
   it('the same input gives the same city, and a change to one parcel changes only the tile it stands in', () => {
