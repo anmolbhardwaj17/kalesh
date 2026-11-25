@@ -204,3 +204,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 11:56 added 1 tasks: P2-360
 - 2026-11-25 11:56 [P2-358] done: Main Godot suite green: exhaust_shimmer, vehicle_p and vehicle_p_glass registered in materials.json (debug shaders under not_world), the test runner waits two frames after each test (test_streaming counted objects still waiting to be freed: neither load nor leak, 3 runs), world_stream.gd back to 598 lines, landmark LOD ranges use one reach per landmark (Red Fort level 0 ended 17 m before level 1). Builder: npm test vitest 2215 passed and godot 375 passed, 0 failed (was 371 and 3). Orchestrator self-check: full godot suite 375 passed, 0 failed. landmark_street_haze Red Fort view still red (from P2-311): P2-360.
 - 2026-11-25 11:56 [P2-359] start (attempt 1): Fold the shops at tile seams: shells are tiled by building anchor, modules by where they stand
+- 2026-11-25 13:12 added 1 tasks: P2-361
