@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T21:09:06.388Z",
+  "updated": "2026-11-25T21:09:09.819Z",
   "phases": [
     {
       "id": "P0",
@@ -6631,7 +6631,8 @@
       "attempts": 0,
       "notes": [
         "Held behind the golden street gate P2-165 (system audit S3, AUDIT_PLAN.md): no finishing work outside the golden street until it passes; if this place is the golden street, the golden street tasks absorb its part. Area tasks also need the start gate of P2-147 (study, blueprint, target frames).",
-        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason."
+        "Held (owner 2026-11-16): not to be run as written. P2-133 pulls its complaints into the ledger; P2-166 rewrites it as zone tasks or closes it with a reason.",
+        "Look-judge PD-01 2026-11-25: window interiors as flat cards of stripes and curtains, many lit to the same level (v04); a flat white lit card behind a grille (v10); a printed office picture behind blue curtains, flat grey glass with no reflection (v13); dark flat glass doors and a lit pink striped card with no room behind (v17). Off the golden corridor."
       ],
       "created": "2026-11-15T00:29:10.818Z",
       "type": "look"
