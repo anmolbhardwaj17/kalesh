@@ -3,7 +3,8 @@
 // Geometry only, headless: Godot builds the body's loft levels (game/vehicles/tools/loft_dump.gd, which also times the
 // build and runs the coplanar check of game/world/props/prop_finish.gd `faults`), this script measures them:
 //   outline overlap (intersection over union, 2 mm pixels) of the player level against the profile's own outlines in
-//     side, front and top view, and of each lower level against the player level;
+//     side, front and top view, and of each lower level against the player level; for a traced body (its file has
+//     `trace.outline`, P2-339) also against the traced outlines (side and front from the photos, top the plan outline);
 //   the largest angle between neighbouring faces on smooth skin (feature strips left out) per level;
 //   slivers (an edge under 4 mm, a triangle thinner than 1 to 30) per level; triangles per level; coplanar faults.
 //   node tools/vehicles/audit.mjs <body> [--json]     e.g. test_saloon; writes harness/reports/vehicles/audit_<body>.json
@@ -31,6 +32,8 @@ export const TARGETS = {
   tris: { player: [14000, 18000], traffic: [4000, 5000], l1: [1400, 2000], l2: [400, 600] },
   buildMs: 150,
 };
+// section 8's outline numbers for a real body (test_saloon, the loft's own fixture, keeps the stricter P2-331 ones)
+export const BODY_OVERLAP = { side: 0.93, front: 0.92, top: 0.90 };
 
 /** The reference polygons of a view from the dump's profile outlines ([[u, v], ...] in the view's axes). Front: the
  * profile's own surface seen from the front (quads between neighbouring dense sections, both halves) and the two end
@@ -55,8 +58,16 @@ export function referencePolys(ref, view) {
   return out;
 }
 
-/** The audit report of a dump (the JSON loft_dump.gd writes). */
-export function audit(dump) {
+/** The traced outline polygons of a view (body file `trace.outline`: side [z, y], front [x, y], top [z, half width]). */
+export function tracePolys(outline, view) {
+  if (view === 'top') return [[...outline.top, ...outline.top.slice().reverse().map(([z, w]) => [z, -w])]];
+  return [outline[view]];
+}
+
+/** The audit report of a dump (the JSON loft_dump.gd writes). opts: {overlap: targets per view, trace: the body file's
+ * trace.outline or null}. */
+export function audit(dump, opts = {}) {
+  const targets = opts.overlap || TARGETS.overlap;
   const L = dump.levels;
   const player = L[0];
   const res = {};
@@ -67,6 +78,11 @@ export function audit(dump) {
     const ref = polygonMask(polys, box);
     const masks = L.map((l) => silhouette(l, view, box));
     outline[view] = { profile: +overlap(masks[0], ref).toFixed(4), levels: Object.fromEntries(L.slice(1).map((l, i) => [l.name, +overlap(masks[i + 1], masks[0]).toFixed(4)])) };
+    if (opts.trace) {
+      const tp = tracePolys(opts.trace, view);
+      const tbox = viewBox([...tp, project(player, view)]);
+      outline[view].trace = +overlap(silhouette(player, view, tbox), polygonMask(tp, tbox)).toFixed(4);
+    }
   }
   res.outline = outline;
   res.levels = L.map((l) => {
@@ -80,7 +96,10 @@ export function audit(dump) {
   res.cachedSame = dump.cachedSame;
   const fails = [];
   const warns = [];
-  for (const [v, t] of Object.entries(TARGETS.overlap)) if (!(outline[v].profile >= t)) fails.push(`${v} outline overlap ${outline[v].profile} (${t} or more)`);
+  for (const [v, t] of Object.entries(targets)) {
+    if (!(outline[v].profile >= t)) fails.push(`${v} outline overlap ${outline[v].profile} (${t} or more)`);
+    if (opts.trace && !(outline[v].trace >= t)) fails.push(`${v} outline overlap against the trace ${outline[v].trace} (${t} or more)`);
+  }
   for (const l of res.levels) {
     const tr = TARGETS.tris[l.name];
     if (tr && !(l.tris >= tr[0] && l.tris <= tr[1])) fails.push(`${l.name} ${l.tris} triangles (${tr[0]} to ${tr[1]})`);
@@ -95,6 +114,7 @@ export function audit(dump) {
   }
   if (!(res.buildMs < TARGETS.buildMs)) fails.push(`all levels build in ${res.buildMs} ms (under ${TARGETS.buildMs})`);
   if (!res.cachedSame) fails.push('the second load is not the cached build');
+  res.targets = targets;
   res.ok = fails.length === 0;
   res.fails = fails;
   res.warnings = warns;
@@ -117,7 +137,8 @@ export function dump(body) {
 function print(body, res) {
   const o = res.outline;
   console.log(`audit ${body}: ${res.ok ? 'PASS' : 'FAIL'}`);
-  console.log(`  outline vs profile: side ${o.side.profile}, front ${o.front.profile}, top ${o.top.profile}`);
+  console.log(`  outline vs profile: side ${o.side.profile}, front ${o.front.profile}, top ${o.top.profile}  (targets ${Object.entries(res.targets).map(([v, t]) => `${v} ${t}`).join(', ')})`);
+  if (o.side.trace != null) console.log(`  outline vs trace:   side ${o.side.trace}, front ${o.front.trace}, top ${o.top.trace}  (the traced photo outlines, arches filled; top: the plan outline)`);
   console.log(`  build ${res.buildMs} ms for all levels (cached call ${res.cachedCallMs} ms, same object: ${res.cachedSame})`);
   for (const l of res.levels) {
     console.log(`  ${l.name.padEnd(8)} ${String(l.tris).padStart(6)} tris  ${l.stations} stations x ${l.points} points  face ${l.faceDeg} deg  slivers ${l.slivers.short + l.slivers.thin} (min edge ${l.slivers.minEdgeMm} mm, thinnest 1:${l.slivers.thinnest})  coplanar ${l.faults}  open ${l.openEdges}  vs player ${l.overlapVsPlayer}  ${l.buildMs} ms`);
@@ -137,7 +158,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (process.argv.includes('--json')) console.log(JSON.stringify(pr, null, 1)); else printPanels(body, pr);
     process.exit(pr.ok ? 0 : 1);
   }
-  const res = audit(dump(body));
+  const bf = path.join(ROOT, 'game/data/vehicles/platform/bodies', `${body}.json`);
+  const bodyFile = fs.existsSync(bf) ? JSON.parse(fs.readFileSync(bf, 'utf8')) : {};
+  const trace = (bodyFile.trace && bodyFile.trace.outline) || null;
+  const res = audit(dump(body), { overlap: body === 'test_saloon' ? TARGETS.overlap : BODY_OVERLAP, trace });
   const dir = path.join(ROOT, 'harness/reports/vehicles');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, `audit_${body}.json`), JSON.stringify({ body, at: new Date().toISOString(), ...res }, null, 1));
