@@ -5890,6 +5890,68 @@
           }
         }
       ]
+    },
+    {
+      "id": "veh_lamp_head",
+      "task": "P2-333",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "3ef5f111",
+      "sheet": "harness/reports/reality/veh_lamp_head.jpg",
+      "refs": [
+        "harness/design/reference/reality/veh_lamp_head/01.jpg",
+        "harness/design/reference/reality/veh_lamp_head/04.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.13,
+      "meets": false,
+      "pass": false,
+      "notes": "Test saloon head lamp unit: projector and reflector bowls with bulb under a clear lens in a 45 mm pocket, amber indicator beside; flat rectangular pocket and octagonal bowls read boxier than the Pajero and Spacetour photos, no DRL strip; glows at night with a real spot at its mount.",
+      "status": "redo",
+      "round": 1,
+      "history": []
+    },
+    {
+      "id": "veh_lamp_tail",
+      "task": "P2-333",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "3ef5f111",
+      "sheet": "harness/reports/reality/veh_lamp_tail.jpg",
+      "refs": [
+        "harness/design/reference/reality/veh_lamp_tail/04.jpg",
+        "harness/design/reference/reality/veh_lamp_tail/05.jpg"
+      ],
+      "scores": {
+        "shape": 5,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6
+      },
+      "average": 6.13,
+      "meets": false,
+      "pass": false,
+      "notes": "Test saloon tail unit: red tail and brake bowl over clear reverse and amber indicator, red lens glows with the tail and brake states; square pocket and round bowls, not the wrap-around LED clusters of the RAV4 and X3 photos.",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

@@ -280,8 +280,9 @@ func _pocket_back(made: Array) -> void:
 
 ## An end face: the ring (local ids, in order round the face from the right lip over the top to the left lip), closed
 ## along the bottom back to the right lip; holes [{x: [lo, hi], y: [lo, hi], depth}] become pockets. z the face's
-## plane, nz its normal's z (-1 the nose), h the fill spacing.
-func cap(ring_ids: Array, z: float, nz: float, holes: Array, h: float, uvx: float) -> Array:
+## plane, nz its normal's z (-1 the nose), h the fill spacing. bottom_kind: the closing edge's kind (the underside's
+## flange; a panel edge across the part below when the cap starts above the lip, P2-334).
+func cap(ring_ids: Array, z: float, nz: float, holes: Array, h: float, uvx: float, bottom_kind := {"kind": "under", "across": "under"}, bottom_xs: Array = []) -> Array:
 	var errs := []
 	var n0 := ring_ids.size()
 	var pts := PackedVector2Array()
@@ -293,16 +294,27 @@ func cap(ring_ids: Array, z: float, nz: float, holes: Array, h: float, uvx: floa
 	var a := pts[n0 - 1]
 	var b := pts[0]
 	var nb := maxi(1, ceili(a.distance_to(b) / h))
+	var along := []
+	if bottom_xs.is_empty():
+		for q in range(1, nb):
+			along.append(float(q) / nb)
+	else:
+		# the closing edge's points at given x (shared with the part below, so their chains pair)
+		for x: float in bottom_xs:
+			var f := (x - a.x) / (b.x - a.x) if absf(b.x - a.x) > 1e-6 else 0.5
+			if f > 1e-4 and f < 1.0 - 1e-4:
+				along.append(f)
+		along.sort()
 	var bottom := [ring_ids[n0 - 1]]
-	for q in range(1, nb):
-		var p := a.lerp(b, float(q) / nb)
+	for f: float in along:
+		var p := a.lerp(b, f)
 		pts.append(p)
 		var k := vert(Vector3(p.x, p.y, z), N, Vector2(uvx, 0.0), PAINT, COL_PAINT, 0.6)
 		ids.append(k)
 		bottom.append(k)
 	bottom.append(ring_ids[0])
 	for q in bottom.size() - 1:
-		edge_kind[_key(bottom[q], bottom[q + 1])] = {"kind": "under", "across": "under"}
+		edge_kind[_key(bottom[q], bottom[q + 1])] = bottom_kind
 	var outer := pts.duplicate()
 	var nbound := pts.size()
 	# the inner ring just inside the outer one (loft_cap.gd): no sliver along a gentle curve

@@ -44,6 +44,10 @@ const VIEWS := {
 	"bay_rear34_l": [Vector3(-4.4, 1.7, 4.6), Vector3(0.0, 0.45, 0.0), 45.0],
 	"bay_wheel_fl": [Vector3(-1.85, 0.5, -0.62), Vector3(-0.68, 0.33, -1.25), 50.0],
 	"bay_lamp_fl": [Vector3(-1.6, 0.95, -3.6), Vector3(-0.65, 0.8, -2.2), 45.0],
+	# P2-333, P2-334: the tail lamp close (1 to 3 m), the head lamps' pool on the pad ahead, the left mirror close
+	"bay_lamp_rl": [Vector3(-1.6, 0.95, 3.6), Vector3(-0.65, 0.8, 2.2), 45.0],
+	"bay_pool": [Vector3(0.0, 2.6, 2.0), Vector3(0.0, 0.0, -9.0), 55.0],
+	"bay_mirror_l": [Vector3(-1.75, 1.35, -1.75), Vector3(-0.95, 1.0, -0.85), 45.0],
 	"bay_gap_door": [Vector3(-1.9, 1.1, -0.3), Vector3(-0.91, 1.0, -0.3), 45.0],
 	"bay_cabin": [Vector3(1.45, 1.25, -0.2), Vector3(-0.2, 1.0, 0.0), 60.0],
 	"bay_under": [Vector3(-0.2, -0.3, 2.85), Vector3(0.05, 0.9, 0.9), 76.0],

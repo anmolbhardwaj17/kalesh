@@ -6,7 +6,8 @@
 ## - cbox(lo, hi, r, cell): a chamfered box in the builder's frame: the six faces inset by r and gridded about every
 ##   `cell` metres, twelve chamfer strips gridded the same way (welded by position the box is closed, so it has no
 ##   loose edge) and eight corner triangles. Edge nearness is 1 on the chamfers and falls to 0 EDGE_M into a face.
-## - arrays(): the part's raw arrays {verts, norms, cols, uv2s, custom, idx}, the pack's level format.
+## - arrays(): the part's raw arrays {verts, norms, cols, uv2s, custom, idx, uvs}, the pack's level format (`uv` sets the
+##   atlas UV of the vertices that follow: the plate sheet, P2-333).
 ## Units: metres. No class_name: loaded by path.
 extends "res://vehicles/platform/rig/rig_geo.gd"
 
@@ -14,6 +15,9 @@ const HINGE_M := 0.08
 const EDGE_M := 0.06
 
 var custom := PackedByteArray()
+## The atlas UV of each vertex (the plate sheet, parts/plate_sheet.gd; zero elsewhere) and of the vertices that follow.
+var uvs := PackedVector2Array()
+var uv := Vector2.ZERO
 var part_id := 0
 var dent := 0.0
 var role := 0
@@ -31,6 +35,7 @@ func set_part(id: int, dent_w: float, lamp_role := 0) -> void:
 
 func vert(p: Vector3, n: Vector3, occ := -1.0) -> int:
 	var i := super(p, n, occ)
+	uvs.append(uv)
 	var w := dent
 	if w > 0.0 and not is_nan(hinge_at.x):
 		var q := verts[i] - hinge_at
@@ -115,4 +120,15 @@ static func _div(half: float, r: float, cell: float) -> int:
 
 ## The part's raw arrays (the pack's level format; body_pack.gd merges them).
 func arrays() -> Dictionary:
-	return {"verts": verts, "norms": norms, "cols": cols, "uv2s": uv2s, "custom": custom, "idx": idx}
+	return {"verts": verts, "norms": norms, "cols": cols, "uv2s": uv2s, "custom": custom, "idx": idx, "uvs": uvs}
+
+
+## A chamfered box of size sz centred at c, turned by basis b (a plain box when r is 0), in the builder's frame.
+func cbox_in(b: Basis, c: Vector3, sz: Vector3, r := 0.004, cell := 0.5) -> void:
+	var old := xf
+	xf = old * Transform3D(b, c)
+	if r <= 0.0:
+		box(-sz * 0.5, sz * 0.5)
+	else:
+		cbox(-sz * 0.5, sz * 0.5, r, cell)
+	xf = old

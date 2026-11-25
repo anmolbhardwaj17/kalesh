@@ -1857,6 +1857,46 @@
         "lic": "CC BY-SA 4.0",
         "title": "Front suspension with leaf springs and part of steering of Toyota Land Cruiser J60.jpg"
       }
+    ],
+    "veh_lamp_head": [
+      {
+        "file": "harness/design/reference/reality/veh_lamp_head/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Mitsubishi_PAJERO_Super_Exceed_Classic_Modern_Style_(3DA-LH3W)_(9).jpg",
+        "date": "2026-11-04",
+        "basis": "exif",
+        "author": "Tokumeigakarinoaoshima",
+        "lic": "CC0",
+        "title": "Mitsubishi PAJERO Super Exceed Classic Modern Style (3DA-LH3W) (9).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veh_lamp_head/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Moscow_car_show_2026-07-31_Citroen_Spacetourer_06.jpg",
+        "date": "2026-07-31",
+        "basis": "exif",
+        "author": "Retired electrician",
+        "lic": "CC0",
+        "title": "Moscow car show 2026-07-31 Citroen Spacetourer 06.jpg"
+      }
+    ],
+    "veh_lamp_tail": [
+      {
+        "file": "harness/design/reference/reality/veh_lamp_tail/04.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:TOYOTA_RAV4_(XA60)_FULL_LED_TAIL_LAMP.jpg",
+        "date": "2026-05-01",
+        "basis": "exif",
+        "author": "Dinkun Chen",
+        "lic": "CC BY-SA 4.0",
+        "title": "TOYOTA RAV4 (XA60) FULL LED TAIL LAMP.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/veh_lamp_tail/05.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:BMW_X3_G45_G48_LED_TAIL_LAMP.jpg",
+        "date": "2026-03-18",
+        "basis": "exif",
+        "author": "Dinkun Chen",
+        "lic": "CC BY-SA 4.0",
+        "title": "BMW X3 G45 G48 LED TAIL LAMP.jpg"
+      }
     ]
   }
 }

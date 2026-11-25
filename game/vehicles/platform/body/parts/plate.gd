@@ -1,0 +1,81 @@
+## Number plates and the badge (P2-333, harness/design/VEHICLE_PLATFORM.md section 8 step 6 and "Format"): a plate is
+## a thin closed slab whose face reads the plate sheet (parts/plate_sheet.gd) through the atlas UV, class 8 with the
+## textured flag (UV2.x + 16: vehicle_p draws the atlas near the camera, the vertex colour, the plate's mean, past
+## 16 m); the badge is the sheet's word mark on a 2 mm slab, cut out by the atlas alpha (UV2.x + 48: textured and cut),
+## its sides on a clear texel so only the letters show near; class 3 (bright metal).
+## spec: {idx, centre (pack space, the face's centre), dir (the face's outward normal, +-Z), size: [w, h] (m),
+##        thick (m), kind: plate | badge}. Answers {levels: [4 level arrays], tris}. Levels 1 and 2 an untextured
+## slab, level 3 the same (the far proxy keeps the plate's white). No class_name: loaded by path.
+extends RefCounted
+
+const Geo := preload("res://vehicles/platform/pack_geo.gd")
+const Sheet := preload("res://vehicles/platform/body/parts/plate_sheet.gd")
+
+const CLS_PLATE := 8
+const CLS_METAL := 3
+const TEXTURED := 16
+const CUT := 32
+## A clear texel of the sheet (alpha 0): the badge's sides.
+const CLEAR_UV := Vector2(250.5 / 256.0, 62.5 / 64.0)
+const COL_PLATE := Color(0.88, 0.88, 0.85)
+## A white texel of the plate cell (under the number, inside the rim).
+const PLATE_WHITE_UV := Vector2(104.5 / 256.0, 44.5 / 64.0)
+const COL_RIM := Color(0.12, 0.12, 0.13)
+const COL_BADGE := Color(0.8, 0.81, 0.82)
+
+
+static func build(spec: Dictionary) -> Dictionary:
+	var levels := []
+	for lv in 4:
+		var g := Geo.new()
+		g.set_part(int(spec.idx), 0.0, 0)
+		var c: Vector3 = spec.centre
+		var out: Vector3 = spec.dir
+		# the builder's frame: x across the face (to the car's right seen from behind the face), y up, z out
+		var zax := out.normalized()
+		var xax := Vector3.UP.cross(zax).normalized() * -1.0
+		var yax := xax.cross(zax).normalized()
+		g.xf = Transform3D(Basis(xax, yax, zax), c)
+		var sz: Array = spec.size
+		var hw := float(sz[0]) * 0.5
+		var hh := float(sz[1]) * 0.5
+		var t := float(spec.get("thick", 0.004))
+		var badge := str(spec.get("kind", "plate")) == "badge"
+		_slab(g, hw, hh, t, badge, lv == 0)
+		levels.append(g.arrays())
+	return {"levels": levels, "tris": (levels[0].idx as PackedInt32Array).size() / 3}
+
+
+## A closed slab from z -t to 0 (the face at z 0, facing +z in the builder's frame), its face mapped onto the sheet's
+## cell when `tex`.
+static func _slab(g: Geo, hw: float, hh: float, t: float, badge: bool, tex: bool) -> void:
+	var cell := Sheet.uv_rect(Sheet.BADGE if badge else Sheet.PLATE)
+	var cls := CLS_METAL if badge else CLS_PLATE
+	var flag := (TEXTURED + (CUT if badge else 0)) if tex else 0
+	var col := COL_BADGE if badge else COL_PLATE
+	# the face
+	g.set_paint(col, cls + flag, 1.0)
+	var corners := [Vector2(-hw, -hh), Vector2(hw, -hh), Vector2(hw, hh), Vector2(-hw, hh)]
+	var face := []
+	for q: Vector2 in corners:
+		# u across the face from its left as seen from outside (the builder's -x), v down from the top
+		g.uv = Vector2(cell.position.x + cell.size.x * (0.5 - q.x / (2.0 * hw)), cell.position.y + cell.size.y * (0.5 - q.y / (2.0 * hh)))
+		face.append(g.vert(Vector3(q.x, q.y, 0.0), Vector3.BACK))
+	g.tri(face[0], face[1], face[2], Vector3.BACK)
+	g.tri(face[0], face[2], face[3], Vector3.BACK)
+	# the back and the sides: the badge's on a clear texel, cut; the plate's on a white texel of its own cell with the
+	# face's class and flags (one class over the slab: its edges never flicker between two codes)
+	g.uv = CLEAR_UV if badge else PLATE_WHITE_UV
+	g.set_paint(col if badge else COL_PLATE, cls + flag, 0.8)
+	var back := []
+	for q: Vector2 in corners:
+		back.append(g.vert(Vector3(q.x, q.y, -t), Vector3.FORWARD))
+	g.tri(back[0], back[2], back[1], Vector3.FORWARD)
+	g.tri(back[0], back[3], back[2], Vector3.FORWARD)
+	for e in 4:
+		var a: Vector2 = corners[e]
+		var b: Vector2 = corners[(e + 1) % 4]
+		var n := Vector3((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, 0.0)
+		n = Vector3(signf(n.x) if absf(a.x - b.x) < 1e-6 else 0.0, signf(n.y) if absf(a.y - b.y) < 1e-6 else 0.0, 0.0)
+		g.quad(Vector3(a.x, a.y, 0.0), Vector3(b.x, b.y, 0.0), Vector3(b.x, b.y, -t), Vector3(a.x, a.y, -t), n)
+	g.uv = Vector2.ZERO

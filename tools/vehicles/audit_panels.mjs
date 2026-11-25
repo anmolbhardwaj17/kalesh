@@ -14,7 +14,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { faceAngles, slivers } from './audit_metrics.mjs';
 
-const BAND = { player: [14000, 18000], traffic: [4000, 5000], l1: [1400, 2000], l2: [400, 600] };
+// P2-334: the bumpers are their own lofts (parts/bumper.gd), cheaper than the skin's end zones they replace at the
+// far levels: the traffic and level 1 floors come down with them
+const BAND = { player: [14000, 18000], traffic: [3400, 5000], l1: [1100, 2000], l2: [400, 600] };
 export const PANEL_TARGETS = {
   tris: Object.fromEntries(Object.entries(BAND).map(([k, [lo, hi]]) => [k, [lo, Math.round(hi * 1.15)]])),
   // the loft task's smooth skin numbers, printed as warnings: P2-332's acceptance holds gaps, borders, slivers,
