@@ -96,6 +96,11 @@ static func beam(L: Dictionary) -> Geo:
 		g.set_paint(AXLE, Geo.CLS_DARK, 0.6)
 		g.disc(Vector3(s * (hr - 0.012), 0, 0), 0.04, dr - 0.02, 12, s)
 		g.disc(Vector3(s * (hr - 0.016), 0, 0), 0.04, dr - 0.02, 12, -s)
+		# an imported body's own rear calipers ride on the hubs (P2-335): no second one here
+		if bool(L.get("ownCalipers", false)):
+			g.set_paint(Color(0.2, 0.2, 0.21), Geo.CLS_DARK, 0.7)
+			g.obox(Vector3(s * (hr - Layout.REAR_COIL_IN), 0.025, 0.0), Vector3(0.13, 0.04, 0.13))
+			continue
 		g.set_paint(Wheel.CALIPER, Geo.CLS_DARK, 0.75)
 		var c0 := dr - 0.05
 		var c1 := dr + 0.012

@@ -992,6 +992,54 @@
         "by": "orchestrator",
         "note": "Import intake keeps the model's own wheels as the visual wheels (sent to the running P2-335/344 builder)"
       }
+    },
+    {
+      "id": "RP-83",
+      "msg": "mmwwgx8nu",
+      "text": "Bro, but if we decided not to break down the car 34 times, then why are we breaking it now? You said it should be okay.",
+      "at": "2026-11-25T18:41:59.396Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T18:41:59.396Z",
+        "by": "orchestrator",
+        "note": "Player car level 0 budget raised to 80,000 triangles (decisions.md)"
+      }
+    },
+    {
+      "id": "RP-84",
+      "msg": "mmwwh32g3",
+      "text": "ok lets try this",
+      "at": "2026-11-25T18:44:35.253Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T18:44:35.253Z",
+        "by": "orchestrator",
+        "note": "Traffic detail by distance recorded (decisions.md), notes on P2-345 and P2-346, import builder told"
+      }
+    },
+    {
+      "id": "RP-85",
+      "msg": "mmwwh45xr",
+      "text": "but in this play latest build button, can u give me scorpio n 1m triangles one for now thats high prioerity so at least i get a feel, then we'll work on cutting down",
+      "at": "2026-11-25T18:45:14.553Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T18:45:14.553Z",
+        "by": "orchestrator",
+        "note": "Car builder told to put the raw Scorpio N on the Play buttons first, then return to the reduction fix"
+      }
+    },
+    {
+      "id": "RP-86",
+      "msg": "mmwwhcj49",
+      "text": "You don't have to remove brand logos and all, man. We'll do that later, not right now. Put all the brand logos and all and put this in my play the latest build button.",
+      "at": "2026-11-25T18:51:51.450Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T18:51:51.450Z",
+        "by": "orchestrator",
+        "note": "suv_n_raw keeps real badges; strip before release recorded"
+      }
     }
   ]
 }

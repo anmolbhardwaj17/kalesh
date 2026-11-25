@@ -1,0 +1,100 @@
+// The file's own wheels as the visual wheels (P2-335 and P2-344, owner 2026-11-25: "I hope we'll use the proper wheels
+// now from these models that I've shared"; decisions.md 2026-11-25). The physics wheel stays the platform's: this mesh
+// only replaces the drawn tyre, rim and disc of rig_wheel.gd, on the rig's wheel node, so it spins, steers and rides
+// with the suspension. Per side one wheel of the file (map `wheels.visual`: {r, l} node regexes; the file has its own
+// left wheel, so nothing is mirrored), centred on its hub axis (spin about X), the brake caliper (map
+// `wheels.caliper`, a material regex) split off as its own mesh that steers and does not spin. Centre cap marks go
+// through the map's `erase` boxes like any badge. Levels: the player's wheel (map budget `wheel` [l0, l1, l2, l3]),
+// the traffic levels merged in by pack_models.gd. Answers {r: {levels, caliper, centre, r, width}, l: {...}}.
+import { CLASS, STRIDE, compact, stripHidden } from '../build.mjs';
+import { finishLevel } from './finish.mjs';
+import { windByNormals } from './intake.mjs';
+import { simplifyPart } from './lods.mjs';
+
+const RIM = 11;
+
+function bufferOf(parts, centre) {
+  const v = [];
+  const idx = [];
+  const map = new Map();
+  for (const p of parts) {
+    const code = CLASS[p.cls] ?? CLASS.trim;
+    const nv = p.pos.length / 3;
+    const remap = new Int32Array(nv);
+    for (let i = 0; i < nv; i++) {
+      const x = p.pos[i * 3] - centre[0];
+      const y = p.pos[i * 3 + 1] - centre[1];
+      const z = p.pos[i * 3 + 2] - centre[2];
+      const k = [Math.round(x * 1e4), Math.round(y * 1e4), Math.round(z * 1e4), Math.round(p.nrm[i * 3] * 100), Math.round(p.nrm[i * 3 + 1] * 100), Math.round(p.nrm[i * 3 + 2] * 100),
+        Math.round(p.col[i * 4] * 255), Math.round(p.col[i * 4 + 1] * 255), Math.round(p.col[i * 4 + 2] * 255), code, p.double ? 1 : 0].join(',');
+      let j = map.get(k);
+      if (j === undefined) {
+        j = v.length / STRIDE;
+        map.set(k, j);
+        v.push(x, y, z, p.nrm[i * 3], p.nrm[i * 3 + 1], p.nrm[i * 3 + 2], p.col[i * 4], p.col[i * 4 + 1], p.col[i * 4 + 2], 0, 0, code, 1, 0, p.double ? 1 : 0);
+      }
+      remap[i] = j;
+    }
+    for (let i = 0; i < p.idx.length; i += 3) {
+      const a = remap[p.idx[i]];
+      const b = remap[p.idx[i + 1]];
+      const c = remap[p.idx[i + 2]];
+      if (a !== b && b !== c && a !== c) idx.push(a, b, c);
+    }
+  }
+  const m = { v: Float32Array.from(v), idx: Uint32Array.from(idx) };
+  windByNormals(m);
+  return m;
+}
+
+function levelsOf(parts, centre, budgets, classOf, raw = false) {
+  if (!parts.length) return null;
+  let m = bufferOf(parts, centre);
+  if (!raw) {
+    const hid = stripHidden(m);
+    m = compact(m, hid.idx);
+  }
+  const out = [];
+  let prev = m.idx;
+  for (let L = 0; L < budgets.length; L++) {
+    const s = simplifyPart(m, prev, budgets[L], { far: L >= 2 });
+    out.push(finishLevel(m, s.idx, { id: 0, dent: 0, hinge: null, roleOf: () => 0, noFlange: true, classOf }));
+    prev = s.idx;
+  }
+  return out;
+}
+
+/** The visual wheels of a map from the flat parts (fitted frame) and the measured wheels (wheelsOf). */
+export function visualWheels(flat, map, wheels, raw = false) {
+  const vw = map.wheels.visual;
+  if (!vw) return null;
+  const calRe = map.wheels.caliper ? new RegExp(map.wheels.caliper, 'i') : null;
+  // a raw pack (map `raw`): the file's wheel whole, one level
+  const B = raw ? [Infinity] : map.budget.wheel || [1650, 240, 80, 30];
+  const out = {};
+  for (const [side, key] of [['r', 'rf'], ['l', 'lf']]) {
+    const re = new RegExp(vw[side], 'i');
+    const w = wheels[key];
+    const mine = flat.parts.filter((p) => re.test(p.label));
+    const wheelParts = mine.filter((p) => !(calRe && calRe.test(p.mname)));
+    const calParts = mine.filter((p) => calRe && calRe.test(p.mname));
+    // the tyre's width: the x extent of what lies over 0.9 of the radius from the axis (tread and upper sidewall)
+    let x0 = Infinity;
+    let x1 = -Infinity;
+    for (const p of wheelParts) {
+      for (let i = 0; i < p.pos.length; i += 3) {
+        const d = Math.hypot(p.pos[i + 1] - w.centre[1], p.pos[i + 2] - w.centre[2]);
+        if (d < w.r * 0.9) continue;
+        x0 = Math.min(x0, p.pos[i]);
+        x1 = Math.max(x1, p.pos[i]);
+      }
+    }
+    const classOf = (c) => (c === CLASS.metal ? RIM : c);
+    out[side] = {
+      levels: levelsOf(wheelParts, w.centre, B, classOf, raw),
+      caliper: levelsOf(calParts, w.centre, raw ? [Infinity] : [map.budget.caliper || 160, 40], classOf, raw),
+      centre: w.centre, r: w.r, width: x1 - x0,
+    };
+  }
+  return out;
+}

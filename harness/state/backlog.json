@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T18:24:09.269Z",
+  "updated": "2026-11-25T19:35:37.899Z",
   "phases": [
     {
       "id": "P0",
@@ -15151,7 +15151,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-163 (harness/reports/render_ab/golden_baseline.json): day views clean at load 5, worst p95 10.19 ms, median 8.35, 314 to about 1,600 draw calls; dusk worst 13.19 and night worst 15.95 ms NOT JUDGED (load spiked to 13.7 and 40.6 from the car import). Corridor drive and walk 8.1 to 9.6 ms by day and night. Before tuning: rerun golden_pd01_frame_dusk and _night in a quiet window (pause the car lane for that run). If night stays over 12 ms it is a blocker for the judge: fix it here. Over-line sub-lines: people GPU cost at pd01_crossing_chowk dusk 0.916 ms against 0.6; golden_pd01_vehicle_cost 0.75 against 0.4 and city_dressing_busiest 0.624 against 0.5 (both not judged); props_street_cost 0.152 ok."
@@ -15160,7 +15160,10 @@
       "model": "opus",
       "type": "system",
       "order": 80,
-      "started": "2026-11-25T18:24:09.269Z"
+      "started": "2026-11-25T18:24:09.269Z",
+      "done": "2026-11-25T19:35:37.878Z",
+      "summary": "Rows 3 to 13, 16 and 17 of GOLDEN_STREET.md section 6 in range on the final plot pass (people chowk_s 15 to 19, mouth_mid 2 to 4; tea stall and electric box view_m); row 9 market_fp_n over whole 72 s cycles (decision): day 10, dusk 12, night 3. Orchestrator self-check: golden_pd01_life_dusk, _night and golden_pd01_audit ok, 0 console errors (builder: day life ok, tick 0.652 ms, people Godot tests 10/10, vitest 151 passed); chowk_to_fort 35 people, shot read. Perf vs P2-163: day worst +0.05 ms, dusk +0.13, night worst 9.50 ms. Polish rows on P2-308.",
+      "commit": "e8be2dc5"
     },
     {
       "id": "P2-308",
@@ -15201,7 +15204,8 @@
         "P2-352 polish: stall tarp fade and table dust; handcart sacks with ties and a stained bed; median fence footing and rust at the post joins.",
         "P2-164 polish: night fort wall flat coral, wants warm amber with a gradient up the wall, fittings at the base and a ground pool along the foot (pd01_fort_raised_owner_night); blown white patch in a tree crown over a lamp (pd01_market_fp_n_pools_night); median trees around masts glow too green.",
         "P2-332 polish (cars): tan sliver of ground colour at the sill in the door shut line, gap 1 mm wider at the bottom (bay_gap_door); arch circle about 20 facets at 1 m (bay_wheel_fl); faint wing shading kink above the front door; face angle warnings player 12.87, traffic 22.18.",
-        "From P2-163: stream_teleport connaught_place 2.48 s of sim against 2 s; boot 9.8 s against the 10 s line (load time)."
+        "From P2-163: stream_teleport connaught_place 2.48 s of sim against 2 s; boot 9.8 s against the 10 s line (load time).",
+        "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -16455,7 +16459,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-26 (decisions.md 'Traffic car detail by distance'): traffic level 0 about 15,000 triangles under 27 m; measure the added cost on the busy golden street (target 0.3 to 0.5 ms)."
+      ],
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
       "type": "vehicle",
@@ -16484,7 +16490,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-26: the 2 or 3 traffic or parked cars nearest the player swap to the full player version (80,000) while near (beside, walked up to, about to be entered) and back after; no pop visible in a walk-up shot."
+      ],
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
       "type": "system",
@@ -18669,6 +18677,34 @@
       "created": "2026-11-25T17:10:31.829Z",
       "model": "sonnet",
       "type": "vehicle"
+    },
+    {
+      "id": "P2-425",
+      "phase": "P2",
+      "title": "Owner test drive: the full-detail Scorpio N (1.35 M triangles, real badges) on the Play buttons",
+      "desc": "Owner 2026-11-26: 'in this play latest build button, can u give me scorpio n 1m triangles one for now thats high priority so at least i get a feel, then we'll work on cutting down' and 'Put all the brand logos and all'. Pack suv_n_raw from assets_inbox/vehicles_raw/2022_mahindra_scorpio-n.glb with no reduction, no flanges, the file's normals and wheels, real badges kept (DEFERRED.md: strip before release), driven on the ladder_suv chassis; two PLAY_CHOICES rows. Built inside the P2-335 intake run.",
+      "accept": [
+        "drive_scorpio_raw (city, 200 m or more, F out and in) and drive_scorpio_raw_course pass with real inputs, 0 console errors",
+        "platform_raw passes; doors, bonnet and tailgate open; arches over the physics wheels",
+        "Dashboard buttons 'Scorpio N full detail' and 'Scorpio N full detail on the course'; playcopy.test.mjs passes",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
+        "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-25T19:11:38.479Z",
+      "model": "opus",
+      "type": "vehicle",
+      "started": "2026-11-25T19:15:57.973Z",
+      "done": "2026-11-25T19:16:01.873Z",
+      "summary": "Full-detail Scorpio N (suv_n_raw, 1,355,356 triangles, real badges kept by owner request, strip before release in DEFERRED.md) on the ladder_suv chassis with its own wheels; Play buttons 'Scorpio N full detail' (city) and '... on the course'. Orchestrator on snapshot 92710739: drive_scorpio_raw 330 m, F out and in, p95 14.0 ms; drive_scorpio_raw_course ok; platform_raw 38 parts, arches 0.48 mm off; 0 console errors; load time 11.3 and 13.0 s over the 10 s game line (45 MB test pack, expected; not a game pack); playcopy.test 7/7; shots bay_close_front34_raw and drive_scorpio_raw_moving read, clean.",
+      "commit": "bf118fd4"
     }
   ]
 }

@@ -76,6 +76,13 @@ static func from_tune(t: Resource) -> Dictionary:
 	var hr := absf(hubs[rear[0]].x) if not rear.is_empty() else 0.725
 	var bottom: float = t.box_y - t.box_half.y + ride + RAIL_LIFT
 	var half_len: float = t.box_half.z
+	# an imported body's ends (its needs' overhangs, P2-335): the frame ends 0.18 m inside the nearer one, so it never
+	# shows past a bumper when the body is not centred on the car's origin
+	var hp: Dictionary = (t.get_meta("platform_fit") as Dictionary).get("hardpoints", {}) if t.has_meta("platform_fit") else {}
+	var bf := float(hp.get("bodyFrontZ", NAN))
+	var br := float(hp.get("bodyRearZ", NAN))
+	if not is_nan(bf) and not is_nan(br):
+		half_len = minf(half_len, minf(-bf, br) - 0.18)
 	var rim_in := float(rig.get("rimIn", 17.0))
 	var L := {
 		"r": r, "w": float(t.wheel_width), "rimR": rim_in * 0.0254 * 0.5, "rimW": float(rig.get("rimWidthIn", 7.0)) * 0.0254,

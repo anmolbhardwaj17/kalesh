@@ -221,6 +221,34 @@
       "source": "https://freesound.org/people/Sadiquecat/sounds/792440/",
       "since": "P2-162",
       "note": "files: dog_bark_far_1.ogg"
+    },
+    {
+      "id": "body_suv_n_import",
+      "text": "Vehicle model \"2022 Mahindra Scorpio-N\" by BHP3D (https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8), changed: split into parts, simplified, repainted, badges and names removed; in game as the body suv_n_import",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8",
+      "since": "P2-335"
+    },
+    {
+      "id": "body_test_saloon_fused",
+      "text": "Vehicle model \"test_saloon fused fixture\" by Kalesh (made in code), changed: split into parts, simplified, repainted, badges and names removed; in game as the body test_saloon_fused",
+      "licence": "own work (Kalesh, code-built test body)",
+      "source": "",
+      "since": "P2-335"
+    },
+    {
+      "id": "body_suv_bichhoo",
+      "text": "Vehicle model \"2022 Mahindra Scorpio-N\" by BHP3D (https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8), changed: split into parts, simplified, repainted, badges and names removed; in game as the body suv_bichhoo",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8",
+      "since": "P2-335"
+    },
+    {
+      "id": "body_suv_n_raw",
+      "text": "Vehicle model \"2022 Mahindra Scorpio-N\" by BHP3D (https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8), changed: split into parts, simplified, repainted, badges and names removed; in game as the body suv_n_raw",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8",
+      "since": "P2-335"
     }
   ]
 }

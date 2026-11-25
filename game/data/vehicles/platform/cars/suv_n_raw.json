@@ -1,0 +1,11 @@
+{
+  "_doc": "Raw test pack, real badges kept by owner request 2026-11-26, strip before release. Build sheet suv_n_raw (owner 2026-11-26): the full-detail Scorpio N (every triangle of the owner's file, pack public/assets/vehicles/packs/suv_n_raw.glb from tools/vehicles/bodies/suv_n_raw.parts.json) on the ladder_suv chassis, the file's own wheels on the platform's physics wheels. To get a feel of the car before the reduced body: `npm run play -- --vehicle=suv_n_raw` (Meera's start) or with --scene=course. One car on screen only.",
+  "id": "suv_n_raw",
+  "name": "Scorpio N, full detail",
+  "chassis": "ladder_suv",
+  "body": "suv_n_raw",
+  "extra_mass_kg": 0,
+  "paint": "#c9ccce",
+  "camera_view": "wide",
+  "rim": "alloy_6"
+}

@@ -32,8 +32,9 @@ const PACK_LEVEL := [1, 2, 3]
 const WHEEL_SEG := [14, 10, 8, 6]
 const TYRE := Color(0.16, 0.16, 0.17)
 const RIM := Color(0.6, 0.61, 0.63)
-## Triangle budgets (section 9): level 0, 1, 2 and the far proxy, wheels in.
-const BUDGET := [8000, 3000, 900, 250]
+## Triangle budgets (section 9): level 0, 1, 2 and the far proxy, wheels in. Level 0 (under 27 m) 15,000 since
+## 2026-11-26 (owner: "ok lets try this"; fine detail from normal maps), was 8,000.
+const BUDGET := [15000, 3000, 900, 250]
 
 static var _cache := {}
 static var _mats := {}
@@ -94,7 +95,7 @@ static func build(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionar
 		if lv == 0:
 			body_only = body.idx.slice(start)
 		for w: Vector3 in wheels:
-			body.add(_wheel(tr, tw, lv, w.x < 0.0).arrays(), shift + w)
+			body.add(_wheel_arrays(pk, tr, tw, lv, w.x < 0.0), shift + w)
 		body_idx.append(body.idx.slice(start))
 		var gs := glass.idx.size()
 		if lv < 3:
@@ -115,9 +116,8 @@ static func build(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionar
 		"vertexBuffers": {"body": body.v.size(), "glass": glass.v.size()}}
 	var out := {"id": id, "meta": meta, "atlas": null, "traffic": traffic, "parked": parked, "body": drive, "wheels": []}
 	for w: Vector3 in wheels:
-		var g := _wheel(tr, tw, 0, w.x < 0.0)
 		var wm := ArrayMesh.new()
-		wm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays_of(g.arrays()), [], {}, Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+		wm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays_of(_wheel_arrays(pk, tr, tw, 0, w.x < 0.0)), [], {}, Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		wm.surface_set_name(0, "veh_body")
 		(out.wheels as Array).append({"mesh": wm, "pos": Vector3(w.x, w.y, w.z + shift.z), "r": tr, "width": tw})
 	out["bands"] = _bands(out, body, glass, body_idx, glass_idx)
@@ -128,6 +128,17 @@ static func build(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionar
 static func _level(pk: Dictionary, id: String, lv: int) -> Dictionary:
 	var levels: Array = pk.parts[id].levels
 	return levels[mini(lv, levels.size() - 1)]
+
+
+## A wheel's arrays at a traffic level (0 to 3): an imported pack's own wheel (P2-335: its levels 1, 2, 3 and 3 again
+## for the far proxy, already turned for its side), else the lathe wheel below.
+static func _wheel_arrays(pk: Dictionary, tr: float, tw: float, lv: int, left: bool) -> Dictionary:
+	var ws: Dictionary = pk.get("wheels", {})
+	var side := "l" if left else "r"
+	if ws.has(side) and not (ws[side].levels as Array).is_empty():
+		var levels: Array = ws[side].levels
+		return levels[mini(lv + 1, levels.size() - 1)]
+	return _wheel(tr, tw, lv, left).arrays()
 
 
 ## A wheel at a traffic level (3: the far proxy's), outboard face out (the left one turned half round, never

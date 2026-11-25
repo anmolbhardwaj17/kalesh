@@ -56,7 +56,9 @@ describe('playcopy: the platform mule play option (P2-420)', () => {
   });
   it('the dashboard buttons Test SUV and Test SUV on the course give the mule args, the plain Play none', () => {
     const buttons = PLAY_CHOICES.filter((c) => c.button).map((c) => [c.id, c.button]);
-    expect(buttons).toEqual([['suv', 'Test SUV'], ['suv_course', 'Test SUV on the course']]);
+    expect(buttons).toEqual([['suv', 'Test SUV'], ['suv_course', 'Test SUV on the course'], ['scorpio_raw', 'Scorpio N full detail'], ['scorpio_raw_course', 'Scorpio N full detail on the course']]);
+    expect(choiceArgs('scorpio_raw')).toEqual(['--vehicle=suv_n_raw']);
+    expect(choiceArgs('scorpio_raw_course')).toEqual(['--scene=course', '--vehicle=suv_n_raw']);
     expect(choiceArgs('suv')).toEqual(['--vehicle=suv_mule']);
     expect(choiceArgs('suv_course')).toEqual(['--scene=course', '--vehicle=suv_mule']);
     expect(choiceArgs('nope')).toBe(null);
