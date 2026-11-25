@@ -1302,10 +1302,12 @@
     },
     {
       "id": "kit_shop",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-320",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "2f8f0c89",
       "sheet": "harness/reports/reality/kit_shop.jpg",
       "refs": [
         "harness/design/reference/reality/kit_shop/01.jpg",
@@ -1313,24 +1315,40 @@
         "harness/design/reference/reality/kit_shop/00.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 7,
         "material": 7,
-        "wear": 7,
+        "wear": 6.5,
         "detail": 7,
-        "mounting": 8,
-        "light": 8,
-        "game": 7
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
       },
-      "average": 7.25,
+      "average": 7.06,
+      "meets": false,
       "pass": false,
-      "notes": "Bazaar shop front: counters, glass, boards, door, shutter and goods. Close to the Chandni Chowk photos; boards and wires a bit sparse and the goods thin at 2 m.",
+      "notes": "P2-320: room insides through one pinhole with standing gaddi, counters and tables; shelves straight and floor level at 1.5 to 6 m, no smear or saw-tooth (p20f_*). Tea stall stools and dry fruit sacks still stretch on their box sides at 1.5 m.",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 8,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "id": "kit_door",
@@ -1397,34 +1415,52 @@
     },
     {
       "id": "kit_awning",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-320",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "2f8f0c89",
       "sheet": "harness/reports/reality/kit_awning.jpg",
       "refs": [
         "harness/design/reference/reality/kit_awning/kit_shop_05.jpg",
         "harness/design/reference/reality/kit_awning/kit_shop_01.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 7,
-        "material": 6,
-        "wear": 5,
-        "detail": 6,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
         "mounting": 7,
-        "light": 6,
-        "game": 6
+        "light": 6.5,
+        "game": 7
       },
-      "average": 6.13,
+      "average": 6.69,
+      "meets": false,
       "pass": false,
-      "notes": "Striped cloth awning over a stall: right idea. Cloth reads stiff and new; real Janpath awnings sag, are faded and patched, and have tarpaulin extensions and hanging goods.",
+      "notes": "P2-320: arms are tubes (no black wedge plates), cloth end cheeks, wall rail, tin barge flashing (p20f_awning_side, own_awning). Cloth still a stiff sheet with no thickness at the hem; underside flat dark.",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "kit_board",
