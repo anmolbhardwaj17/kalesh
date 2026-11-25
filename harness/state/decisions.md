@@ -327,3 +327,6 @@ Owner: "I feel importing a 3D model would be a better idea rather than making it
 
 ## 2026-11-26 Player car budget 80,000 triangles
 Owner, on the imported Bichhoo looking broken after the cut from 1.35 M triangles: "if u are cutting quality will be lost and it will looks bad". Orchestrator call (offered as the recommended option; the owner asked what to download instead): the player's own car may use up to 80,000 triangles with wheels at level 0 (was 40,000), since only one is on screen; traffic level 0 stays 8,000 and the far levels stay. The extra goes to body panels, lamps, grille and wheels. Expected cost 0.1 to 0.2 ms on the M2; the import report measures it.
+
+## 2026-11-26 Traffic car detail by distance
+Owner, asked about near traffic at 15,000 triangles and the closest cars at full detail: "ok lets try this". Traffic level 0 (under 27 m) rises from 8,000 to about 15,000 triangles, with normal-map textures for fine detail; 3,000 from 27 m, 900 from 60 m, 250 from 150 m stay. The 2 or 3 traffic or parked cars nearest the player (beside it, walked up to, or about to be entered) swap to the full player version (80,000) and back when they leave that ring. Measured before it ships: target 0.3 to 0.5 ms more per frame on a busy street. Carried by the import (levels), P2-345 (traffic sets and cost) and P2-346 (promotion).
