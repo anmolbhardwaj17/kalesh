@@ -306,3 +306,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 15:40 [P2-055] deps now: P2-013, P2-054, P2-165, P2-166
 - 2026-11-25 15:40 [P2-058] deps now: P2-036, P2-037, P2-165, P2-166
 - 2026-11-25 15:40 [P2-085] deps now: P2-165, P2-166
+- 2026-11-25 15:40 mentor message mmwvyq878 handled (triage answer): Honestly no: the golden street sign-off request lands about tomorrow morning (11 to 14 hours), the finished Bichhoo about tomorrow evening (14 to 18 hours).
