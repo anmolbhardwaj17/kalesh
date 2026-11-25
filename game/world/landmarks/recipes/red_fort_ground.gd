@@ -219,6 +219,25 @@ static func lamp(m: KitMesh, l: Dictionary) -> void:
 	m.use(keep, mat)
 
 
+## (P2-164) A ground flood at the foot of the city wall (the wall's own floods, lit by the wall's wash, lib_surface
+## `flood`): a low concrete block with one housing turned up at the face, its lens drawn in the glow material. `foot`
+## on the ground, `target` the point of the face it aims at. Leaves the part on its material.
+static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3) -> void:
+	var keep := m.part
+	var mat := m.mat
+	m.use(keep, "matte")
+	m.box(foot + Vector3(0, 0.1, 0), Vector3(0.6, 0.32, 0.6), Color("#8d8a82"))
+	m.use(keep, "metal")
+	var aim := (target - (foot + Vector3(0, 0.4, 0))).normalized()
+	m.push(Transform3D(Basis.looking_at(aim, Vector3.UP), foot + Vector3(0, 0.4, 0)))
+	# (the housing sits on the block: no stem, the wall parts keep under the hero rule's 25,000 triangles)
+	m.box(Vector3(0, 0, 0.05), Vector3(0.46, 0.32, 0.2), HOUSING, 0.0, false, false)
+	m.use(keep, "glow")
+	Gate._q(m, Vector3(-0.19, -0.12, -0.055), Vector3(0.19, -0.12, -0.055), Vector3(0.19, 0.12, -0.055), Vector3(-0.19, 0.12, -0.055), Vector3(0, 0, -1), LENS)
+	m.pop()
+	m.use(keep, mat)
+
+
 ## The plinth and the chhajja band of a range of touching lodges (`rooms`, P2-316 round 2): one plinth and one band
 ## round their joined outline, at the level of the highest room's ground (a room's own, at its own level, ended in a
 ## stub and a slanted wedge where it met the next; the default square join cut every outside corner on a slant).

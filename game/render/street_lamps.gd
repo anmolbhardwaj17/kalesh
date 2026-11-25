@@ -13,31 +13,30 @@
 ## - the colour by area (lamp_colour): warm white LED (about 3500 to 4000 K) on the arterials, CP and Lutyens, old
 ##   sodium orange on part of the old city poles and warm bulbs in its galis;
 ## - StreetGlow, one soft warm light over the camera, the readability floor between pools (P2-052 round 2).
-## Round 3 (cost and falloff): MAX_LIGHTS real lights, short ranged but for the few ahead of the camera whose
-## reflection on the road it can see (the sheen); every lit pole also keeps part of its long decal, so a pool reads
-## long along the road; in the old city the street glow and the ambient fill drop (narrow streets see little sky), so
-## the ground between pools falls to dark stone.
+## Round 3: short ranged lights but for the few whose sheen the camera sees; a lit pole keeps part of its long decal;
+## in the old city the glow and fill drop. P2-164: a zone's blueprint lamps (masts) and the debug probe file.
 ## Made by stylised_b.gd decorate_environment; it calls set_night() on every relight. No world stream: nothing is made.
 extends Node3D
 
 const Lib := preload("res://render/materials/material_library.gd")
 const Meshes := preload("res://render/street_lamp_meshes.gd")
 const Place := preload("res://render/street_lamp_place.gd")
+const PropLib := preload("res://world/props/prop_library.gd")
+const Probe := preload("res://render/street_lamp_probe.gd")
 const HEAD_SHADER := preload("res://render/shaders/lamp_head.gdshader")
 const HALO_SHADER := preload("res://render/shaders/lamp_halo.gdshader")
 const CONE_SHADER := preload("res://render/shaders/lamp_cone.gdshader")
-## Colours (sRGB): warm white LED at about 4000 K and 3500 K, high pressure sodium (about 2000 K), a warm bulb.
-const LED_4000 := Color(1.0, 0.84, 0.69)
-const LED_3500 := Color(1.0, 0.79, 0.6)
-## (round 2: the old sodium and bulb tones are less saturated; at full strength a light pavement went flat orange)
-const SODIUM := Color(1.0, 0.64, 0.36)
-const BULB := Color(1.0, 0.76, 0.52)
+## Colours (sRGB, street_lamp_meshes.gd): warm white LED at about 4000 K and 3500 K, sodium, a warm bulb.
+const LED_4000 := Meshes.LED_4000
+const LED_3500 := Meshes.LED_3500
+const SODIUM := Meshes.SODIUM
+const BULB := Meshes.BULB
 ## The old city (street_lamp_place.gd OLD_CITY): its poles are mostly warm white LED with a few sodium heads left, its
 ## gali bulbs part warm, and its lamps weaker (narrow streets of light plaster wash out fast; round 3: at 0.85 a pool
 ## on a pale pavement sat on the tonemap shoulder and read as a flat bright plane, not a pool).
 const OLD_GAIN := 0.65
-## A pole lamp's energy (inverse square from the head) and a gali bulb's.
-const POLE_E := 110.0
+## A pole lamp's energy (inverse square from the head) and a gali bulb's (P2-164: 160, the owner's faint pools).
+const POLE_E := 160.0
 const BULB_E := 18.0
 ## The camera moves this far before the lamps round it are placed again.
 const REBUILD_M := 60.0
@@ -49,6 +48,8 @@ const MAX_LIGHTS := 14
 const LIGHT_POOL := 24
 const LIGHT_M := 80.0
 const BEHIND_M := 18.0
+## In the pick of the real lights a wall bulb ranks this much further off than a pole or mast head.
+const WALL_BEHIND_M := 25.0
 ## A pole light reaches POOL_RANGE: the pool under its head, the kerb, the wall and the cars near it. At most MAX_SHEEN
 ## lit poles ahead of the camera (10 to 60 m off, within about 70 degrees of its heading) reach SHEEN_RANGE instead:
 ## a lamp leaves its streak on the asphalt at the point that mirrors it toward the camera, some 0.8 of the way to its
@@ -58,34 +59,33 @@ const SHEEN_RANGE := 34.0
 const MAX_SHEEN := 4
 const RANGE_STEP := 5.0
 const SPOT_ANGLE := 74.0
-## The cone's angular falloff (spot_angle_attenuation; measured in round 3: a HIGHER value gathers the light under the
-## head, 1.0 and 0.7 lit the whole street evenly). At 1.8 the pool is about 5 m to half and under a tenth at 10 m, and
-## the faint skirt still reaches the reflection point of the sheen; past 2.4 the streak shortens to a blob at the foot.
-## SPOT_SPEC (light_specular): P2-105 dropped the P2-075 sheen (1.6 made up a wet streak on the asphalt; the owner
-## asked why the road was so shiny at night): a dry matte road keeps a faint highlight only. 0.9 on the rough road is
-## a broad dim lobe, no streak, and keeps the CP night view over the 0.15 mean luma floor (0.6 read 0.147).
-const SPOT_K := 1.8
-const SPOT_SPEC := 0.9
-## The band over which a real light fades out and its decal fades in.
-const FADE_M := 18.0
+## The cone's angular falloff (spot_angle_attenuation; a higher value gathers the light under the head: round 3 measured
+## 1.0 and 0.7 lighting the street evenly, past 2.4 a blob at the foot). SPOT_SPEC (light_specular): a dry matte road
+## keeps a faint highlight only (P2-105: 1.6 made a wet streak; P2-164: k 2.2 for the pools, spec 0.5, no broad sheen).
+const SPOT_K := 2.2
+const SPOT_SPEC := 0.5
+const FADE_M := 18.0  # the band over which a real light fades out and its decal fades in
 ## Decals for the heads past the lights, at most MAX_DECALS, gone by DECAL_M. A lit pole keeps NEAR_DECAL of its decal:
 ## the long throw along the carriageway that a round spot cone cannot give (round 3: round pools from above).
 const MAX_DECALS := 64
 const DECAL_M := 200.0
 const DECAL_E := 0.42
 const NEAR_DECAL := 0.4
-## Seconds between picks of which heads get lights and decals.
-const PICK_S := 0.2
-## The haze cone under a lit head: length and bottom radius (metres), and its strength in the old city and elsewhere.
+const PICK_S := 0.2  # seconds between picks of which heads get lights and decals
+## The haze cone under a lit head (size, strength by area): off since P2-164 ("no cone shafts in clear air", tune cones).
 const CONE_H := 7.5
 const CONE_R := 3.2
 const CONE_OLD := 1.0
 const CONE_ELSE := 0.35
+const CONES := 0.0
 ## The street glow (P2-052 round 2): one wide, soft warm light hung over the camera, the summed spill of the lamps
 ## round the player off the road, the walls and the haze. Its strength follows how many lamps stand within GLOW_NEAR_M.
 ## P2-105: kept at 2.6 with the matte night road (2.2 put the CP night view under the 0.15 mean luma floor).
 const GLOW_H := 14.0
 const GLOW_ENERGY := 2.6
+## On a zone street (P2-164) the glow is ZONE_GLOW times the rig's, floor ZONE_GLOW_FLOOR (0.5 elsewhere): 0.14 luma before.
+const ZONE_GLOW := 1.23
+const ZONE_GLOW_FLOOR := 0.9
 const GLOW_NEAR_M := 45.0
 ## In the old city the glow runs at GLOW_OLD and the look's ambient fill at FILL_OLD (round 3: with both at full the
 ## wide pale pavements of Chandni Chowk read as one evenly lit tan plane; a narrow street sees little sky, and its
@@ -107,6 +107,8 @@ var _stream: Node = null
 var _centre := Vector3(INF, INF, INF)
 var _pieces_seen := -1
 var _old_boxes: Array = []
+## the zones whose lamps their blueprint places (street_lamp_place.gd fixed_zones)
+var _zones: Array = []
 ## per head: position, aim (unit), colour (sRGB), energy at full night, light range, pool size [along, across], kind (0
 ## pole, 1 wall), ground height under the pool. A range of 0 is a pole's (POOL_RANGE or SHEEN_RANGE by its place now).
 var _heads: Array[Vector3] = []
@@ -118,8 +120,12 @@ var _pool: Array[Vector3] = []
 var _old: Array[bool] = []
 ## the heads that flicker (indices), and the light now on each head (or null)
 var _flicker: Array[int] = []
+## the heads a zone's blueprint placed (street_lamp_place.gd fixed): marked in the pools set_ab lists (`pools`)
+var _fixed: Array[int] = []
 var _light_of := {}
 var _poles: MultiMeshInstance3D
+## the zones' twin-arm masts (the library model's level 0; null when the kind has no model)
+var _masts: MultiMeshInstance3D = null
 var _brackets: MultiMeshInstance3D
 var _glow: MultiMeshInstance3D
 var _halos: MultiMeshInstance3D
@@ -137,6 +143,7 @@ var _pick_t := 0.0
 var _r := LIGHT_M
 ## the range of each lit head now (head index to metres, eased toward its role's range)
 var _range_now := {}
+var _reach := {}  # a blueprint mast's own light range (head index to metres; a crossing's mast, P2-164 round 2)
 ## how far the camera is inside the old city (0 out, 1 in; eased), and the look's ambient fill it scales
 var _canyon := 0.0
 var _env: Environment = null
@@ -158,6 +165,10 @@ func _ready() -> void:
 	var bracket_mat := Lib.surface("metal_galvanised", {"cull": false, "contact": 0})
 	_poles = _mm("Poles", Meshes.pole(POLE_H, ARM), pole_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 	_brackets = _mm("Brackets", Meshes.bracket(BRACKET), bracket_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	var mk := PropLib.kind(Place.MAST_KIND)
+	if not mk.is_empty():
+		# the model's own materials (galvanised steel, the lens that set_night lights)
+		_masts = _mm("Masts", mk.lods[0], null, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 	_head_mat.shader = HEAD_SHADER
 	_glow = _mm("Heads", Meshes.head(), _head_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
 	_halo_mat.shader = HALO_SHADER
@@ -235,8 +246,8 @@ func _apply_night() -> void:
 	_head_mat.set_shader_parameter("energy", 0.0 if night < 0.05 else (2.0 + 4.0 * night) * g)
 	_halo_mat.set_shader_parameter("strength", clampf((night - 0.1) / 0.5, 0.0, 1.0) * 0.55)
 	_halos.visible = night > 0.1 and bool(ab.halos)
-	_cone_mat.set_shader_parameter("strength", clampf((night - 0.2) / 0.5, 0.0, 1.0) * 0.03)
-	_cones.visible = night > 0.2 and bool(ab.halos)
+	_cone_mat.set_shader_parameter("strength", clampf((night - 0.2) / 0.5, 0.0, 1.0) * 0.03 * float(tune.cones))
+	_cones.visible = night > 0.2 and bool(ab.halos) and float(tune.cones) > 0.0
 	_apply_fill()
 	# the lights and decals follow on the next frame, not inside the live relight step (relight_live_street holds that
 	# step to 4 ms a frame)
@@ -246,39 +257,15 @@ func _apply_night() -> void:
 static func tune_defaults() -> Dictionary:
 	return {"cap": MAX_LIGHTS, "sheen": MAX_SHEEN, "rangePool": POOL_RANGE, "rangeSheen": SHEEN_RANGE, "angle": SPOT_ANGLE,
 		"k": SPOT_K, "energy": 1.0, "spec": SPOT_SPEC, "lightM": LIGHT_M, "nearDecal": NEAR_DECAL, "decalE": DECAL_E, "glow": GLOW_ENERGY,
-		"glowOld": GLOW_OLD, "fillOld": FILL_OLD}
+		"glowOld": GLOW_OLD, "fillOld": FILL_OLD, "cones": CONES}
 
 
-## The debug A/B of the night rig (stream('lamps', opts)): the light cap (at most the rig's own), and decals, halos and
-## the street glow on or off; `tune` {key: number} overrides the rig's numbers (the keys of `tune`; `cap` up to
-## LIGHT_POOL), `tune: null` puts them back.
+## The debug A/B (stream('lamps', opts)): street_lamp_probe.gd.
 func set_ab(o: Dictionary) -> Dictionary:
-	if o.has("tune"):
-		if o.tune is Dictionary:
-			for k: String in o.tune:
-				if tune.has(k) and (o.tune[k] is float or o.tune[k] is int):
-					tune[k] = float(o.tune[k])
-		else:
-			tune = tune_defaults()
-		tune.cap = clampf(float(tune.cap), 0.0, LIGHT_POOL)
-		ab.lights = mini(int(ab.lights), int(tune.cap))
-		for l in _lights:
-			l.spot_angle = float(tune.angle)
-			l.spot_angle_attenuation = float(tune.k)
-			l.light_specular = float(tune.spec)
-		_range_now.clear()
-	if o.has("lights"):
-		ab.lights = clampi(int(o.lights), 0, int(tune.cap))
-	for k in ["decals", "halos", "glow"]:
-		if o.has(k):
-			ab[k] = bool(o[k])
-	_apply_night()
-	_pick()
-	return {"ab": ab.duplicate(), "tune": tune.duplicate(), "stats": stats.duplicate()}
+	return Probe.set_ab(self, o)
 
 
-## The look's ambient fill (stylised_b light_environment, on every relight): this node scales it down in the old city
-## at night (FILL_OLD) as the camera crosses in.
+## The look's ambient fill (stylised_b light_environment, every relight): scaled down in the old city at night (FILL_OLD).
 func set_ambient(env: Environment, energy: float) -> void:
 	_env = env
 	_ambient = energy
@@ -333,19 +320,27 @@ func _process(delta: float) -> void:
 func _build(c: Vector3) -> void:
 	if _old_boxes.is_empty():
 		_old_boxes = Place.old_boxes(_stream)
+		_zones = Place.fixed_zones(_stream)
 	var at: Dictionary = Place.place(_stream, get_world_3d().direct_space_state, c, _old_boxes, stats)
-	_fill(at.feet, at.walls)
+	_fill(at.feet, at.walls, at.masts if _masts != null else [], int(at.get("fixedFrom", at.feet.size())))
 
 
-func _fill(feet: Array, walls: Array) -> void:
+func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
+	_fixed.clear()
+	_reach.clear()
+	if fixed_from >= 0:
+		for i in range(fixed_from, feet.size()):
+			_fixed.append(i)
 	var pm := _poles.multimesh
 	var bm := _brackets.multimesh
 	var hm := _glow.multimesh
 	var om := _halos.multimesh
 	pm.instance_count = feet.size()
 	bm.instance_count = walls.size()
-	hm.instance_count = feet.size() + walls.size()
-	om.instance_count = feet.size() + walls.size()
+	hm.instance_count = feet.size() + walls.size() + masts.size() * 2
+	om.instance_count = feet.size() + walls.size() + masts.size() * 2
+	if _masts != null:
+		_masts.multimesh.instance_count = masts.size()
 	_heads.clear()
 	_range_now.clear()
 	_aim.clear()
@@ -378,19 +373,37 @@ func _fill(feet: Array, walls: Array) -> void:
 		hm.set_instance_transform(i, Transform3D(b.scaled(Vector3(0.6, 1.0, 0.45)), head))
 		om.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(0.6, 0.6, 0.6)), head + Vector3.DOWN * 0.06))
 		_add_head(i, foot, head, (Vector3.DOWN + out * 0.45).normalized(), true, BULB_E, 10.0, Vector3(10.0, 7.0, foot.y - 4.2))
+	# the zones' twin-arm masts (P2-164): its own lenses glow (no rig lens), never dead or flickering
+	for m in masts.size():
+		var foot: Vector3 = masts[m][0]
+		var out: Vector3 = masts[m][1]
+		var b := Basis(out, Vector3.UP, out.cross(Vector3.UP))
+		_masts.multimesh.set_instance_transform(m, Transform3D(b, foot))
+		for a in 2:
+			var i := feet.size() + walls.size() + m * 2 + a
+			var head: Vector3 = foot + b * (Place.MAST_LIGHTS[a] as Vector3)
+			var arm: Vector3 = masts[m][1] if a == 0 else masts[m][2]
+			hm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), head))
+			om.set_instance_transform(i, Transform3D(Basis(), head + Vector3.DOWN * 0.1))
+			_fixed.append(i)
+			# its own tip, energy and reach (Place.fixed: [foot, out, out2, tip, gain, reach]; a crossing's mast, round 2)
+			var mo: Array = masts[m] if (masts[m] as Array).size() > 5 else [0, 0, 0, Place.MAST_TIP, 1.0, 0.0]
+			if float(mo[5]) > 0.0:
+				_reach[i] = float(mo[5])
+			_add_head(i, foot + arm, head, (Vector3.DOWN + arm * float(mo[3])).normalized(), false, POLE_E * float(mo[4]), 0.0, Vector3(POOL_ALONG, POOL_ACROSS, foot.y - Place.MEDIAN_UP), true)
 	_pick()
 
 
 ## One head: its colour by area with a slight per-lamp shift, and its state (Delhi streets keep a few dead lamps and
 ## the odd flickering one: about 1 in 40 dead and 1 in 50 flickering, Meshes.lamp_state).
-func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e: float, rng: float, pool: Vector3) -> void:
+func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e: float, rng: float, pool: Vector3, sound := false) -> void:
 	var old := _old_at(foot)
 	var col := lamp_colour(old, wall, Meshes.lamp_hash(foot))
 	if old:
 		e *= OLD_GAIN
 	_count(col)
 	col = col.lerp(Color.WHITE, (Meshes.lamp_hash(foot + Vector3(7.0, 0.0, 3.0)) - 0.5) * 0.12)
-	var st := Meshes.lamp_state(Meshes.lamp_hash(foot + Vector3(-5.0, 0.0, 11.0)))
+	var st := Meshes.LIT if sound else Meshes.lamp_state(Meshes.lamp_hash(foot + Vector3(-5.0, 0.0, 11.0)))
 	if st == Meshes.DEAD:
 		stats.dead += 1
 		e = 0.0
@@ -421,18 +434,9 @@ func _count(c: Color) -> void:
 		stats.led += 1
 
 
-## The colour of a lamp (sRGB) by area (P2-075): warm white LED (about 4000 K, some 3500 K) on every pole outside the
-## old city, so on the arterials, CP and Lutyens; in the old city the poles are warm white LED too, with about 1 in 8
-## still on its old sodium head (an accent, round 2: a third sodium washed the old streets orange), and the gali
-## brackets are part warm bulbs, part LED. `h` is the lamp's own 0..1 draw. Pure; tested in game/tests/test_style.gd.
+## The colour of a lamp (sRGB) by area: street_lamp_meshes.gd lamp_colour. Pure.
 static func lamp_colour(old_city: bool, wall: bool, h: float) -> Color:
-	if old_city:
-		if wall:
-			return BULB if h < 0.4 else (LED_3500 if h < 0.75 else LED_4000)
-		return SODIUM if h < 0.12 else (LED_3500 if h < 0.55 else LED_4000)
-	if wall:
-		return LED_4000 if h < 0.6 else LED_3500
-	return LED_4000 if h < 0.7 else LED_3500
+	return Meshes.lamp_colour(old_city, wall, h)
 
 
 ## The flickering heads: lens, corona and light (when it has one) follow Meshes.flicker of the sim time, so a held
@@ -471,7 +475,8 @@ func _pick() -> void:
 	var c := cam.global_position
 	var fwd := -cam.global_transform.basis.z
 	# the old city round the camera: less street glow and ambient fill (eased over about a second)
-	var canyon := move_toward(_canyon, 1.0 if _old_at(c) else 0.0, 0.2)
+	# (P2-164) not on a zone street (an arterial with its own lamp plan, the sky over a 40 m road)
+	var canyon := move_toward(_canyon, 1.0 if _old_at(c) and not Place.in_zone(_zones, c) else 0.0, 0.2)
 	if canyon != _canyon:
 		_canyon = canyon
 		_apply_fill()
@@ -488,10 +493,14 @@ func _pick() -> void:
 	var near := 0
 	var sheen := 0
 	var ranges := {}
+	# a pole or mast head before a wall bulb (P2-164: gali bulbs took the slots and left the road to the decals)
+	var ranked := order.duplicate()
+	ranked.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) + (WALL_BEHIND_M if _range[a[1]] > 0.0 else 0.0) < float(b[0]) + (WALL_BEHIND_M if _range[b[1]] > 0.0 else 0.0))
 	for o: Array in order:
-		var d: float = o[0]
-		if d <= GLOW_NEAR_M:
+		if float(o[0]) <= GLOW_NEAR_M:
 			near += 1
+	for o: Array in ranked:
+		var d: float = o[0]
 		if d > light_m or lit.size() >= cap:
 			continue
 		var i: int = o[1]
@@ -504,14 +513,17 @@ func _pick() -> void:
 		# its range by its place: a pole ahead whose streak on the road the camera can see reaches further
 		var want := _range[i]
 		if want <= 0.0:
-			want = float(tune.rangePool)
+			want = float(_reach.get(i, tune.rangePool))
 			if sheen < int(tune.sheen) and d >= 10.0 and d <= 60.0 and to.dot(fwd) > 0.35 * d:
 				sheen += 1
-				want = float(tune.rangeSheen)
+				want = maxf(want, float(tune.rangeSheen))
 		ranges[i] = move_toward(float(_range_now.get(i, want)), want, RANGE_STEP)
 	_range_now = ranges
 	# the set's radius: LIGHT_M, or closer when the cap is reached; eased so the fade band does not jump
-	var r := light_m if lit.size() < cap or lit.is_empty() else minf(light_m, float(lit[-1][0]) + 4.0)
+	var far_lit := 0.0
+	for o: Array in lit:
+		far_lit = maxf(far_lit, float(o[0]))
+	var r := light_m if lit.size() < cap or lit.is_empty() else minf(light_m, far_lit + 4.0)
 	_r = r if absf(r - _r) > 40.0 else lerpf(_r, r, 0.35)
 	var taken := {}
 	_light_of.clear()
@@ -569,30 +581,20 @@ func _pick() -> void:
 	# street with its poles out of reach left the foreground black, round 2)
 	_street_glow.visible = bool(ab.glow)
 	if _street_glow.visible:
-		_street_glow.light_energy = float(tune.glow) * night * clampf(near / 4.0, 0.5, 1.0) * lerpf(1.0, float(tune.glowOld), _canyon)
+		# (P2-164) a zone street's masts stand 35 m apart on a 40 m road: few heads near, yet their spill lights it
+		var zone := Place.in_zone(_zones, c)
+		var floor := ZONE_GLOW_FLOOR if zone else 0.5
+		_street_glow.light_energy = float(tune.glow) * (ZONE_GLOW if zone else 1.0) * night * clampf(near / 4.0, floor, 1.0) * lerpf(1.0, float(tune.glowOld), _canyon)
 		_street_glow.global_transform = Meshes.glow_frame(cam.global_transform, GLOW_H)
 	stats.glow = snappedf(_street_glow.light_energy, 0.01) if _street_glow.visible else 0.0
 	stats.fill = snappedf(_fill_now(), 0.01)
 
 
-## Decal `k` of the pool on head `i`, at `f` of its strength: projected straight down on the ground under the pool
-## centre and on whatever stands there up to 6 m (kerbs, cars, wall bases), emission only.
+## Decal `k` of the pool on head `i`, at `f` of its strength (street_lamp_meshes.gd place_pool): emission only, as
+## strong as its lamp (the old city's run at OLD_GAIN), a bulb's weaker.
 func _decal(k: int, i: int, f: float) -> void:
 	while _decals.size() <= k:
 		_decals.append(Meshes.pool_decal(_pool_tex, DECAL_M))
 		add_child(_decals[-1])
-	var dc := _decals[k]
-	var h := _heads[i]
-	var pool := _pool[i]
-	# along the aim's level part (the road), centred where the aim meets the ground
-	var a := _aim[i]
-	var out := Vector3(a.x, 0.0, a.z).normalized()
-	var drop := maxf(h.y - pool.z, 1.0)
-	var centre := Vector3(h.x, pool.z, h.z) + out * (drop * Vector3(a.x, 0.0, a.z).length() / maxf(-a.y, 0.2))
-	var side := Vector3.UP.cross(out)
-	dc.transform = Transform3D(Basis(side, Vector3.UP, out), centre + Vector3.UP * 2.0)
-	dc.size = Vector3(pool.x, 8.0, pool.y)
-	dc.modulate = _col[i]
-	# as strong as its lamp (the old city's run at OLD_GAIN), a bulb's weaker
-	dc.emission_energy = float(tune.decalE) * night * f * (1.0 if _range[i] <= 0.0 else 0.7) * (OLD_GAIN if _old[i] else 1.0)
-	dc.visible = true
+	Meshes.place_pool(_decals[k], _heads[i], _aim[i], _pool[i], _col[i],
+		float(tune.decalE) * night * f * (1.0 if _range[i] <= 0.0 else 0.7) * (OLD_GAIN if _old[i] else 1.0))
