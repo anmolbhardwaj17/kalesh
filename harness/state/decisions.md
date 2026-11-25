@@ -300,3 +300,7 @@ platform_engine judges the audio script cost by a same-run GDScript calibration 
 
 ## 2026-11-25 P2-420 dashboard play buttons
 The dashboard's Test SUV buttons pass only args fixed in PLAY_CHOICES, looked up by id (POST /api/play?choice=<id>), never args from the request, so a button cannot run arbitrary game args. Owner: "I don't want a command like this. We have a button in dashboard".
+## 2026-11-25 P2-364 the buildings inside the Red Fort are a landmark of their own
+The owner (2026-11-25, his night view): the fort's inside held plain dark blocks. Every footprint inside the outer wall line and every marker structure there now leaves the tile massing and goes to the fort's kit as `interior`; the game builds them as a second landmark beside the fort (`red_fort_interior`, kit_build.gd `interior_of`) because the fort's 8 parts of 25,000 triangles are full with its wall (162k at level 0). Each building is named and given its kind by game/data/red_fort_interior.json (the map's markers name the museums, the ASI office and the palaces; the rest by floors and size) and built by its kind's recipe from dated Commons photos (lm_fort_*). The big barracks are grey stone with red brick arches as the 2014 to 2019 photos show, not one red: the red is in their arches, plinths and roofs. Footprints stay where the map has them. Night: palaces washed 1.8, barracks 0.9 from drawn ground floods, the workshops dark. The Lahori Gate's flag now flies south along the gate's face, its face to the Chowk (owner: "flag should be facing the street").
+By: builder P2-364.
+
