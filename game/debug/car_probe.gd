@@ -137,6 +137,8 @@ func hook(_method: String, a: Array) -> Dictionary:
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:
+	if int(o.get("calibrate", 0)) > 0:
+		return await _calibrate(int(o.get("calibrate", 0)))
 	if bool(o.get("reset", false)):
 		au.reset()
 	var win := float(o.get("windowS", 0.0))
@@ -161,6 +163,30 @@ func _audio(au: Node, o: Dictionary) -> Dictionary:
 	var out: Dictionary = au.info()
 	out["window"] = {"s": win, "frames": n, "busMeanDb": snappedf(sum / maxf(1.0, float(n)), 0.01), "busHoldDb": snappedf(hold, 0.01), "pitchErrPctMax": snappedf(worst, 0.01), "audibleMax": most}
 	return out
+
+
+## P2-363: the speed this boot runs GDScript on the sim tick, the reference the engine note's script cost is judged by.
+## A fixed workload of the kind the audio step does (float math, clamps, an array and a dictionary read; none of the
+## game's own code, so a regression in the note cannot move its own reference) is timed once a sim tick for `passes`
+## ticks; the median pass in us. The empty physics frame does not follow this speed: with the game process clamped to
+## the efficiency cores the note's script ran 2x slower while the empty frame stayed at 0.49 ms.
+func _calibrate(passes: int) -> Dictionary:
+	var times := PackedFloat64Array()
+	var arr := PackedFloat32Array()
+	arr.resize(64)
+	var d := {"gain": 0.8, "rpm": 2400.0}
+	var x := 0.0
+	for p in mini(passes, 600):
+		await get_node("/root/SimClock").sim_tick
+		var t0 := Time.get_ticks_usec()
+		for i in 400:
+			var r := float(d.rpm) * (1.0 + 0.001 * float(i & 15))
+			x += clampf(r / 3000.0 * float(d.gain), 0.25, 2.0) - 0.5
+			arr[i & 63] = x
+		times.append(float(Time.get_ticks_usec() - t0))
+	times.sort()
+	return {"passes": times.size(), "calibrateUs": times[times.size() / 2] if not times.is_empty() else NAN,
+		"p10Us": times[times.size() / 10] if not times.is_empty() else NAN, "check": snappedf(arr[7], 0.001)}
 
 
 ## n copies of the car's exhaust picture behind its tip, in a grid (they step on the sim tick with the original's
