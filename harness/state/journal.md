@@ -173,3 +173,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 07:40 added 1 tasks: P2-351
 - 2026-11-25 07:40 [P2-321] done: Bus shelters keep a 0.3 m kerb setback in the placement fit (kerb check: 0 overhangs city-wide, golden shelter moved 0.84 m back); jaali beds closed all round (38 beds, 0 open). Self-check: vitest plots and areas 141 passed, tsc clean, plots pass and golden_report kerb and jaali ok; owner bus and jaali views re-shot and read by the orchestrator. Placement only, no owner question needed. Kiosks left out by the counting rule: P2-351.
 - 2026-11-25 07:41 [P2-351] start (attempt 1): Chowk kiosks missing from the golden street: cc_kiosk_sandstone left out because its counting score lapsed after the P2-348 model change
+- 2026-11-25 08:00 added 2 tasks: P2-352, P2-353
