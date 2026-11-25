@@ -54,24 +54,20 @@ describe('playcopy: the platform mule play option (P2-420)', () => {
     expect(a.engine).toEqual([]);
     expect(a.game.slice(0, 2)).toEqual(['--scene=course', '--vehicle=suv_mule']);
   });
-  it('the dashboard buttons Test SUV and Test SUV on the course give the mule args, the plain Play none', () => {
-    const buttons = PLAY_CHOICES.filter((c) => c.button).map((c) => [c.id, c.button]);
-    expect(buttons).toEqual([['suv', 'Test SUV'], ['suv_course', 'Test SUV on the course'], ['scorpio_raw', 'Scorpio N full detail'], ['scorpio_raw_course', 'Scorpio N full detail on the course']]);
-    expect(choiceArgs('scorpio_raw')).toEqual(['--vehicle=suv_n_raw']);
-    expect(choiceArgs('scorpio_raw_course')).toEqual(['--scene=course', '--vehicle=suv_n_raw']);
-    expect(choiceArgs('suv')).toEqual(['--vehicle=suv_mule']);
-    expect(choiceArgs('suv_course')).toEqual(['--scene=course', '--vehicle=suv_mule']);
+  it('has no extra play buttons beside Play (owner 2026-11-26), and the plain Play opens the full-detail Scorpio N', () => {
+    expect(PLAY_CHOICES.filter((c) => c.button)).toEqual([]);
+    expect(choiceArgs('suv')).toBe(null);
     expect(choiceArgs('nope')).toBe(null);
-    expect(choiceArgs('')).toBe(null);
-    // what playcopy --play then hands Godot: the game args after the engine's
-    expect(playArgs(choiceArgs('suv')).game).toEqual(['--vehicle=suv_mule', '--spawn=chandni_bollards_nsm', '--lead=meera']);
-    expect(playArgs(choiceArgs('suv_course')).game).toEqual(['--scene=course', '--vehicle=suv_mule', '--spawn=chandni_bollards_nsm', '--lead=meera']);
-    expect(playArgs([]).game).toEqual(['--spawn=chandni_bollards_nsm', '--lead=meera']);
+    expect(playArgs([]).game).toEqual(['--spawn=chandni_bollards_nsm', '--lead=meera', '--vehicle=suv_n_raw']);
+    // a run that names a lead, start, vehicle or scene keeps its own vehicle
+    expect(playArgs(['--lead=bittu', '--spawn=cp_auto_stand']).game).toEqual(['--lead=bittu', '--spawn=cp_auto_stand']);
+    expect(playArgs(['--vehicle=suv_mule']).game).toEqual(['--vehicle=suv_mule', '--spawn=chandni_bollards_nsm', '--lead=meera']);
+    expect(playArgs(['--grey']).game).toEqual(['--grey']);
   });
   it('lists both mule commands among the play choices', () => {
     const cmds = PLAY_CHOICES.map((c) => c.command);
     expect(cmds).toContain('npm run play -- --vehicle=suv_mule');
-    expect(cmds).toContain('npm run play -- --scene=course --vehicle=suv_mule');
+    expect(cmds).toContain('npm run play -- --scene=course --vehicle=suv_n_raw');
     expect(PLAY_CHOICES[0].command).toBe('npm run play');
   });
 });
