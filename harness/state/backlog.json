@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T16:49:47.887Z",
+  "updated": "2026-11-25T16:59:51.396Z",
   "phases": [
     {
       "id": "P0",
@@ -16266,11 +16266,12 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "skipped",
       "attempts": 2,
       "notes": [
         "From P2-339: ladder_suv ground clearance range 0.16 to 0.26 must widen to about 0.32 (traced sill 0.307) and its tyres become 255/60 R18 before suv_bichhoo fits. The 2022-on tailgate is top-hinged.",
-        "attempt 1 failed: Round 1 (builder self-check, orchestrator read sheet_a): reads as a rounded estate, not a Scorpio N. Nose a rounded pillow sloping down where the photos show a tall upright square face and a high flat bonnet; tail with soap-bar corners; side glass band too shallow, belt too low; face angle 19.2 deg (aim 12); panel gaps 2.96 to 4.40 mm (need 3 to 5); bumper gaps 1.36 to 7.74 mm (end-face grid rows); skin 16,358 tris (aim 16,000); feature check 7 of 10."
+        "attempt 1 failed: Round 1 (builder self-check, orchestrator read sheet_a): reads as a rounded estate, not a Scorpio N. Nose a rounded pillow sloping down where the photos show a tall upright square face and a high flat bonnet; tail with soap-bar corners; side glass band too shallow, belt too low; face angle 19.2 deg (aim 12); panel gaps 2.96 to 4.40 mm (need 3 to 5); bumper gaps 1.36 to 7.74 mm (end-face grid rows); skin 16,358 tris (aim 16,000); feature check 7 of 10.",
+        "skipped: Owner 2026-11-25: import a 3D model instead of building the body in code. Round 1 on branch task/P2-340-bichhoo-shell (740e456e, kept unmerged); round 2 edits stashed (2fdbef7e)."
       ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
