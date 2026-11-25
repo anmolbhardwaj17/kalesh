@@ -319,3 +319,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 15:41 [P2-111] deps now: P2-165, P2-166
 - 2026-11-25 15:41 [P2-112] deps now: P2-165, P2-166
 - 2026-11-25 15:41 [P2-116] deps now: P2-165, P2-166
+- 2026-11-25 15:41 replan RP-73 done: Planned PD-02, PD-07, ST-01 (P2-365 to P2-391, lane main): light slot studies P2-366 to P2-368 and P2-390 run now; builds depend on P2-165; zone scripts P2-365 first; M01 route drive P2-389 is the new thing to play; P2-391 one polish batch. Held tasks now wait for P2-166. Duplicates P2-392 to P2-418 skipped. decisions.md 2026-11-25 RP-73, DEFERRED row for district 4 on.
