@@ -355,3 +355,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 20:58 mentor message mmwwa2vbr handled (triage answer): Only two builders run: Red Fort (street) and car lamps (cars). P2-363 had been left marked as running after its merge; fixed.
 - 2026-11-25 21:01 [P2-339] start (attempt 1): Bichhoo SUV references: the photo board, the dimension sheet, the traced profiles
 - 2026-11-25 21:19 mentor message mmwwato0j handled (triage answer): Two builders (Red Fort, Bichhoo) and one verifier (car lamps), shown in the agents list. The other background items were the agents' own test runs and one stale wait loop of mine, now stopped.
+- 2026-11-25 21:20 replan RP-79 from note mmwwauzff: applied: Added to P2-364 finishing run as a fix with a photo side by side
+- 2026-11-25 21:20 mentor message mmwwauzff handled (triage direction): Agreed, it reads maroon purple, not red sandstone. Added to the Red Fort builder's finishing run now: find the cause (stone colour, haze tint, grade) and match dated day photos, with a side by side.

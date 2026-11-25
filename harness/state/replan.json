@@ -949,6 +949,18 @@
         "by": "orchestrator",
         "note": "Car lane order: P2-339, 340, 341 (Bichhoo) before P2-335 to 338 (damage)"
       }
+    },
+    {
+      "id": "RP-79",
+      "msg": "mmwwauzff",
+      "text": "Redwood looks too dark in daytime. Something is wrong, and that's not the color of it.its almost dark purple [Images: harness/design/reference/owner/2026-11-25_red_fort_day_dark_ground.png, 2026-11-25_red_fort_day_dark_gate34m.png]",
+      "at": "2026-11-25T15:50:29.547Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T15:50:29.547Z",
+        "by": "orchestrator",
+        "note": "Added to P2-364 finishing run as a fix with a photo side by side"
+      }
     }
   ]
 }
