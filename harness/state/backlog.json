@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T10:09:09.837Z",
+  "updated": "2026-11-25T10:09:13.335Z",
   "phases": [
     {
       "id": "P0",
@@ -18284,9 +18284,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Duplicate of P2-389 (RP-73 plan added twice by mistake)"
+      ],
       "created": "2026-11-25T10:07:14.809Z",
       "model": "opus",
       "type": "system"
