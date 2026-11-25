@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T14:05:39.233Z",
+  "updated": "2026-11-25T14:36:52.644Z",
   "phases": [
     {
       "id": "P0",
@@ -16036,7 +16036,8 @@
       "status": "doing",
       "attempts": 1,
       "notes": [
-        "start forced over open deps P2-333:doing: Batched with P2-333 in one builder run (owner 2026-11-25, faster car lane)"
+        "start forced over open deps P2-333:doing: Batched with P2-333 in one builder run (owner 2026-11-25, faster car lane)",
+        "Verifier PASS at b46078ba (batch with P2-333): bumpers 1,372 and 1,120, mirror 232, interior 2,044, traffic interior 204, pack 27,706 (pack reading of the 31,000 line), figure head 11.32 cm, bumper gaps 5.16 to 6.29 mm, mirror folds 64 deg, platform_cabin ok, full suite ok. Merges with P2-333 round 2 on the same branch."
       ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
