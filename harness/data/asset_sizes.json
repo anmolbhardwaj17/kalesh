@@ -59,6 +59,7 @@
     { "match": "^lm_fort_marble_palace$", "height": [5, 25], "footprint": [5, 70], "note": "P2-364: the marble pavilions from a river kiosk to the Rang Mahal, the Moti Masjid's domes and the Shahi Burj" },
     { "match": "^lm_fort_chhatta_chowk$", "height": [10, 16], "footprint": [40, 100], "note": "P2-364: the vaulted bazaar, each range 40 to 90 m long" },
     { "match": "^lm_fort_workshop$", "height": [2, 9], "footprint": [3, 50], "note": "P2-364: the ASI workshops and stores, CISF posts, the canteen and the scaffold yard" },
+    { "match": "^veh_suv_bichhoo$", "height": [1.7, 2.0], "footprint": [4.4, 4.9], "note": "P2-339: the Bichhoo SUV (Scorpio N class), 4.662 by 1.917 by 1.857 m from the dimension sheet" },
     { "match": "^lm_jain_temple$", "height": [10, 32], "footprint": [20, 60], "note": "P2-275 the Digambar Jain Lal Mandir: two storeys to a 10.6 m parapet, shikharas to about 24 m, a 32 by 41 m plan" },
     { "match": "^lm_jama_masjid$", "height": [35, 50], "footprint": [60, 120], "note": "40 m minarets" },
     { "match": "^lm_war_memorial$", "height": [12, 20], "footprint": [5, 250], "note": "15.5 m obelisk inside the circles" },
