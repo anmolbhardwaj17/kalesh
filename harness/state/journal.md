@@ -415,3 +415,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:19 replan RP-87 from note mmwwjcfgj: applied: P2-427 merged: Play opens the full-detail Scorpio N; extra buttons removed
 - 2026-11-26 01:19 mentor message mmwwjcfgj handled (triage direction): Done: the four extra buttons are gone, and Play the latest build now opens the real game with Meera in the full-detail Scorpio N.
 - 2026-11-26 01:19 [P2-422] moved P2 -> P2, priority 1
+- 2026-11-26 01:20 [P2-422] start (attempt 1): Red Fort still reads dull brown in morning shade and the inside sandstone is too orange (owner 2026-11-25 'almost dark purple') [zones red_fort_surroundings: layout study, blueprint and target frames ready]
