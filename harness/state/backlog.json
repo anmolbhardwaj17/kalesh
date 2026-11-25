@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T19:45:58.357Z",
+  "updated": "2026-11-25T19:48:24.952Z",
   "phases": [
     {
       "id": "P0",
@@ -18735,6 +18735,29 @@
       "done": "2026-11-25T19:42:35.669Z",
       "summary": "Added rule row ve_loaded_machine_unjudged (class perf) for VERIFY.md:133. Self-check: rules.test 22/22, rules.mjs coverage 0 unmapped; checkpoint rerun follows on main.",
       "commit": "b441dcba"
+    },
+    {
+      "id": "P2-427",
+      "phase": "P2",
+      "title": "Play button opens the real game in the full-detail Scorpio N; the four extra play buttons removed (owner 2026-11-26)",
+      "desc": "Owner 2026-11-26: 'I don't want these many logic. Remove the test SUV, remove test SUV on the course, remove Scorpio in full detail, remove Scorpio in full detail on the course. I want the full detail Scorpio N in our play the latest build button, which opens the real game.' PLAY_START gets vehicle suv_n_raw for the plain Play run; the four PLAY_CHOICES buttons go; the copyable commands stay listed.",
+      "accept": [
+        "The dashboard shows only Play the latest build; the plain Play run passes --vehicle=suv_n_raw with Meera's start",
+        "Runs that name a lead, start, vehicle or scene keep their own vehicle; playcopy.test passes",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T19:48:24.951Z",
+      "model": "sonnet",
+      "type": "tooling"
     }
   ]
 }

@@ -409,3 +409,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:11 added 1 tasks: P2-426
 - 2026-11-26 01:12 [P2-426] start (attempt 1): Checkpoint 5 red: VERIFY.md 'Loaded machine (P2-309)' rule line has no row in rules.json
 - 2026-11-26 01:12 [P2-426] done: Added rule row ve_loaded_machine_unjudged (class perf) for VERIFY.md:133. Self-check: rules.test 22/22, rules.mjs coverage 0 unmapped; checkpoint rerun follows on main.
+- 2026-11-26 01:18 added 1 tasks: P2-427
