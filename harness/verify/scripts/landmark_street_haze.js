@@ -17,7 +17,10 @@ const VIEWS = P.views || [
   { m: RB, d: 2300, light: 'golden', floor: 0.08 },
   { m: RB, d: 2600, light: 'golden', floor: 0.08 },
   { m: RB, d: 2300, light: 'afternoon', floor: 0.06 },
-  { m: { id: 'red_fort', dir: [0, 1], eye: 120, fov: 12, halfW: 2.0 }, d: 2500, light: 'golden', floor: 0.03 },
+  // (P2-360: the box sits on the south wall in front of the camera, 381 m south of the fort's middle, its crest 19 m
+  // over its ground 1.6 m up: from the middle at the fort's full height it framed haze over the wall, where a far
+  // tower stood before the P2-311 front split; the camera is P2-106's, unchanged)
+  { m: { id: 'red_fort', dir: [0, 1], eye: 120, fov: 12, halfW: 2.0, box: { dx: 0, dz: 381, y: 1.6, h: 19 } }, d: 2500, light: 'golden', floor: 0.03 },
 ];
 const HOURS = { afternoon: 15.0, golden: 17.75, night: 22.0 };
 const problems = [];
@@ -51,7 +54,11 @@ for (const v of VIEWS) {
   await S.waitSim(1.5);
   // the landmark's screen box: from a fifth of its height to three fifths (the body, not the dome's thin top or the
   // trees at its foot), as wide as halfW heights each side of its axis
-  const sc = await D.city('screen', { points: [[pos[0], pos[1] + h * 0.2, pos[2]], [pos[0], pos[1] + h * 0.6, pos[2]]] });
+  // (a view's `box` puts it on a part of the landmark instead: dx, dz metres east and south of its middle, its foot y
+  // over the landmark's ground and its own height h)
+  const bx = m.box || { dx: 0, dz: 0, y: 0, h };
+  const bp = [pos[0] + bx.dx, pos[1] + bx.y, pos[2] + bx.dz];
+  const sc = await D.city('screen', { points: [[bp[0], bp[1] + bx.h * 0.2, bp[2]], [bp[0], bp[1] + bx.h * 0.6, bp[2]]] });
   const [a, b] = sc.points;
   const hpx = Math.max(Math.abs(a.y - b.y), 2) / 0.4;
   const rect = [Math.round(a.x - hpx * m.halfW * 0.5), Math.round(b.y), Math.round(hpx * m.halfW), Math.max(2, Math.round(Math.abs(a.y - b.y)))];

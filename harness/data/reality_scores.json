@@ -1564,34 +1564,52 @@
     },
     {
       "id": "kit_board",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-362",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "8f8e9e50",
       "sheet": "harness/reports/reality/kit_board.jpg",
       "refs": [
         "harness/design/reference/reality/kit_board/kit_shop_05.jpg",
         "harness/design/reference/reality/kit_board/kit_shop_01.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 7,
         "material": 6,
         "wear": 6,
         "detail": 6,
         "mounting": 7,
-        "light": 7,
-        "game": 6
+        "light": 6,
+        "game": 7
       },
-      "average": 6.38,
+      "average": 6.5,
+      "meets": false,
       "pass": false,
-      "notes": "Shop boards with Hindi lettering on a brick facade: busy and plausible. Lettering scale and layout repeat; flex boards lack the curl and tears of the photos.",
+      "notes": "P2-362: the front board now names the trade of the room behind it (census 2099 of 2099 on the golden ring); look of the boards unchanged",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "kit_vboard",
@@ -2881,17 +2899,17 @@
     },
     {
       "id": "cc_median_fence",
-      "task": "P2-301",
-      "date": "2026-11-24",
+      "task": "P2-352",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-301 f70b350",
-      "commit": "f70b350",
+      "by": "verifier P2-352 4eb0797",
+      "commit": "4eb0797",
       "source": {
-        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "report": "harness/data/critic/P2-352/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-301",
-        "commit": "f70b350"
+        "task": "P2-352",
+        "commit": "4eb0797"
       },
       "sheet": "harness/reports/reality/cc_median_fence.jpg",
       "refs": [
@@ -2899,32 +2917,32 @@
         "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 8,
+        "shape": 7.5,
+        "size": 7.5,
         "material": 7,
-        "wear": 6,
-        "detail": 6,
-        "mounting": 8,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 6.5,
         "light": 7,
-        "game": 7
+        "game": 7.5
       },
       "view": "road",
       "why": {
-        "shape": "chain link between slim posts round the planted bed (cc_median_fence__close, __q3",
-        "size": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
-        "material": "green coated mesh and posts",
-        "wear": "slightly leaning posts, no rust",
-        "detail": "diamond mesh with sag, post caps, shrubs behind",
-        "mounting": "posts stand in the soil of the bed on the kerb",
-        "light": "mesh throws a net shadow on the soil",
-        "game": "fits the median bed"
+        "shape": "dark green mesh panels on round posts round a planted bed, matches the green mesh fence of ref 06_2026-11-18_156 (p352_fence_1m, p352_fence_3m",
+        "size": "panel about 1.5 m wide and 1.1 m high, posts a little above the mesh, shrubs sit inside it, as the photo bed (p352_fence_3m",
+        "material": "mesh reads as see-through wire with soft alpha, posts are plain dark green (p352_fence_1m",
+        "wear": "clean mesh, no rust, no tied litter or bent panel; a few white litter flecks on the soil (p352_fence_1m",
+        "detail": "weave visible at 1 m, shrub clumps behind, posts with a little lean; no clamps or ties at the post joins (p352_fence_1m",
+        "mounting": "the mesh ends on a dark strip on the soil with no footing or plinth, posts go into the ground without a base (p352_fence_1m, p352_fence_3m",
+        "light": "sun shadow of the mesh falls on the soil and reads (p352_fence_1m",
+        "game": "marks the Chowk median bed, the walk stays clear on both sides, matches the redeveloped Chowk (p352_fence_3m"
       },
-      "average": 8,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
-      "status": "ok",
-      "round": 1,
+      "average": 7.06,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.1. Next: rust or tape at the post joins, a concrete footing, bent panel",
+      "status": "redo",
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -2958,6 +2976,23 @@
             "mounting": 8.5,
             "light": 7.5,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-301 f70b350",
+          "average": 8,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
           }
         }
       ]
@@ -3911,17 +3946,17 @@
     },
     {
       "id": "stall_tarp",
-      "task": "P2-301",
-      "date": "2026-11-24",
+      "task": "P2-352",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-301 f70b350",
-      "commit": "f70b350",
+      "by": "verifier P2-352 4eb0797",
+      "commit": "4eb0797",
       "source": {
-        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "report": "harness/data/critic/P2-352/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-301",
-        "commit": "f70b350"
+        "task": "P2-352",
+        "commit": "4eb0797"
       },
       "sheet": "harness/reports/reality/stall_tarp.jpg",
       "refs": [
@@ -3930,50 +3965,33 @@
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 8,
-        "material": 6,
-        "wear": 6,
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
         "detail": 7,
         "mounting": 7,
-        "light": 7,
-        "game": 7
+        "light": 7.5,
+        "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "scalloped blue tarp on four bamboo poles, plank takht, rope ties (dress_close_stall, stall_tarp__close, __d2",
-        "size": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
-        "material": "weathered bamboo, blue sheet, plank table with grain",
-        "wear": "tarp creased and stained, goods and table carry no dust",
-        "detail": "sachet strips with print, kinnow crate, onion and potato piles, paraat, glasses; the sewn patches are now only a colour change of the sheet and barely read, ropes are thin crossed ribbons",
-        "mounting": "pole feet on stones, rope to the ground, table legs on the paving",
-        "light": "bulb lit at night but no pool of light",
-        "game": "right trade for the market side, reads at 2 m and at close range"
+        "shape": "scalloped blue tarp on four bamboo poles, plank takht, bulb and sachet strips, reads as the Delhi pavement stall of ref stall_tarp/11 (p352_stall_1m, p352_stall_3m",
+        "size": "about 2 m by 3 m under a tarp 2.3 m up, table hip high, crates and piles at human scale (p352_stall_1m",
+        "material": "blue sheet is flat and clean next to the faded sheet of the photo, bamboo and plank grain read (p352_stall_1m",
+        "wear": "tarp and table have no dust, fade or stains, goods are clean (p352_stall_1m",
+        "detail": "crates, onion and potato piles, plates, sachet strips, bulb; no hanging cloth or clutter at the pole feet as in the photo, ropes are thin (p352_stall_1m",
+        "mounting": "pole feet and table legs stand on the paving with ropes, no float (p352_stall_1m, p352_stall_3m",
+        "light": "sun dapples through the trees fall on the table and paving, tarp shadow right (p352_stall_1m",
+        "game": "right trade for the market side, a parked row of bikes in front, reads at 3 m and does not block the walk (p352_stall_3m"
       },
-      "average": 7.5,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
-      "status": "ok",
-      "round": 5,
+      "average": 7.19,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.2. Next: faded patchy tarp, dust on the table, hanging goods",
+      "status": "redo",
+      "round": 6,
       "history": [
-        {
-          "date": "2026-11-19",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.56,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 8,
-            "material": 7.5,
-            "wear": 7.5,
-            "detail": 7.5,
-            "mounting": 7.5,
-            "light": 7.5,
-            "game": 7.5
-          }
-        },
         {
           "date": "2026-11-20",
           "scorer": "critic",
@@ -4057,6 +4075,23 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-301 f70b350",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
           }
         }
       ]
@@ -4214,17 +4249,17 @@
     },
     {
       "id": "handcart",
-      "task": "P2-301",
-      "date": "2026-11-24",
+      "task": "P2-352",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-301 f70b350",
-      "commit": "f70b350",
+      "by": "verifier P2-352 4eb0797",
+      "commit": "4eb0797",
       "source": {
-        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "report": "harness/data/critic/P2-352/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-301",
-        "commit": "f70b350"
+        "task": "P2-352",
+        "commit": "4eb0797"
       },
       "sheet": "harness/reports/reality/handcart.jpg",
       "refs": [
@@ -4235,32 +4270,32 @@
         "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg"
       ],
       "scores": {
-        "shape": 8,
-        "size": 8,
+        "shape": 7.5,
+        "size": 7.5,
         "material": 7,
-        "wear": 7,
-        "detail": 7,
+        "wear": 6.5,
+        "detail": 6.5,
         "mounting": 7,
         "light": 7,
-        "game": 7
+        "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "green plank bed, two spoked iron wheels, raised handles with yellow wraps, two sacks (handcart__close, __d2",
-        "size": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
-        "material": "green paint chipped to wood, rusty iron wheels",
-        "wear": "paint chipped, no grease or stains on the bed",
-        "detail": "spokes, hubs and rims, handle wraps; the sacks are plain lumps and no night shot exists",
-        "mounting": "wheels and a back leg on the paving, handles up",
-        "light": "no night shot on the sheet",
-        "game": "right trade for Old Delhi, a cart a player can walk round"
+        "shape": "green plank bed, spoked iron wheel, raised handles with yellow wraps, two sacks, a flat cart like ref handcart/add_00 but lighter (p352_cart_1m, p352_cart_3m",
+        "size": "bed about 2.8 m long and hip high, wheel about 0.9 m, a little long next to the photo's cart (p352_cart_1m",
+        "material": "chipped green paint and rusty iron read, no sheen difference between wood and metal (p352_cart_1m",
+        "wear": "paint is chipped but the bed has no stains, grease or dirt at the wheel (p352_cart_1m",
+        "detail": "spokes and hubs read; the sacks are two plain tan lumps with no tie, no rope or load strap (p352_cart_1m, p352_cart_3m",
+        "mounting": "wheel and back leg on the paving with a shadow, handles up, a street tree trunk stands behind it (p352_cart_1m",
+        "light": "sun shadow right, dark under the bed (p352_cart_1m",
+        "game": "right trade for Old Delhi, a cart a player can walk round, tucked at the kerb with the bikes (p352_cart_3m"
       },
-      "average": 7.5,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
-      "status": "ok",
-      "round": 1,
+      "average": 7.06,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.1. Next: lumpier sacks with a tie, stains on the bed, dust on the wheel",
+      "status": "redo",
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -4294,6 +4329,23 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-301 f70b350",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
           }
         }
       ]

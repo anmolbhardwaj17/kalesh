@@ -320,9 +320,13 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 	# damp with a ragged, feathered top and the runs from the merlons: a dark foot band of its own read hard-edged)
 	m._foot = minf(a.y, b.y)
 	m._top = minf(ta, tb)
-	_wall_quad(m, Vector3(oa0.x, fa, oa0.z), Vector3(ob0.x, fb, ob0.z), Vector3(ob1.x, b.y + foot, ob1.z), Vector3(oa1.x, a.y + foot, oa1.z), o, Gate.foot_col(lod))
 	if foot > 0.0:
+		_wall_quad(m, Vector3(oa0.x, fa, oa0.z), Vector3(ob0.x, fb, ob0.z), Vector3(ob1.x, b.y + foot, ob1.z), Vector3(oa1.x, a.y + foot, oa1.z), o, Gate.foot_col(lod))
 		_wall_quad(m, Vector3(oa1.x, a.y + foot, oa1.z), Vector3(ob1.x, b.y + foot, ob1.z), Vector3(obt.x, tb, obt.z), Vector3(oat.x, ta, oat.z), o, red)
+	else:
+		# levels 2 and 3 in one quad from the sunk foot to the crest (P2-360: with no foot band the face was only its
+		# 0.6 m sunk strip, so from afar the fort's walls drew their crest and foot lines with nothing between them)
+		_wall_quad(m, Vector3(oa0.x, fa, oa0.z), Vector3(ob0.x, fb, ob0.z), Vector3(obt.x, tb, obt.z), Vector3(oat.x, ta, oat.z), o, red)
 	m._foot = NAN
 	m._top = NAN
 	# inner face, top walk, the ends where the run stops at a road

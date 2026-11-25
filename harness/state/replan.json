@@ -877,6 +877,30 @@
         "by": "orchestrator",
         "note": "Art-director: room cards to top, 2026 look, 12 night cards"
       }
+    },
+    {
+      "id": "RP-73",
+      "msg": "mmwvy4lp9",
+      "text": "Owner 2026-11-25: start the other districts fast after the golden street. Plan the district build (which districts first, the order, the tasks per district reusing the golden street kits and process) so it starts the moment the golden sign-off lands; check where districts sit against P3 (life and action) and propose the order.",
+      "at": "2026-11-25T09:54:02.631Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T10:11:50.568Z",
+        "by": "planner",
+        "note": "Planned PD-02, PD-07, ST-01 (P2-365 to P2-391, lane main): light slot studies P2-366 to P2-368 and P2-390 run now; builds depend on P2-165; zone scripts P2-365 first; M01 route drive P2-389 is the new thing to play; P2-391 one polish batch. Held tasks now wait for P2-166. Duplicates P2-392 to P2-418 skipped. decisions.md 2026-11-25 RP-73, DEFERRED row for district 4 on."
+      }
+    },
+    {
+      "id": "RP-74",
+      "msg": "mmwvyhz8n",
+      "text": "[screenshot: Red Fort at night from 36 m up, only the Lahori Gate lit, plain dark blocks inside the walls] I think the rest of the world should also be lit for red fort. It looks weird like this if only the center part is lit up. Also, I don't know what you have done you have just made red blocks...",
+      "at": "2026-11-25T10:04:22.065Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T10:04:22.065Z",
+        "by": "orchestrator",
+        "note": "P2-164 builder told to light the whole fort wall; P2-364 added for the fort interior buildings"
+      }
     }
   ]
 }

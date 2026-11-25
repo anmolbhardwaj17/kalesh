@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BUILDING_TYPES } from '../bake/areas/schema.ts';
 import { BRICK_WORDS } from './sample_walls.mjs';
+import { KIT_TRADES, TRADE_KINDS, tradeCells, tradeOf } from './make_signs.mjs';
+import { boardTrades } from './make_textures.mjs';
 
 const hsv = (h) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -105,6 +107,35 @@ describe('area kits', () => {
         const [bx, by, bw, bh] = cells[b];
         expect(ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah, `${a} ${b}`).toBe(false);
       }
+  });
+  it('gives every shop trade of a kit its own front board cells (P2-362: the board names the room behind it)', () => {
+    for (const [id, trades] of Object.entries(KIT_TRADES)) {
+      const cells = BOARDS.kits[id].cells;
+      for (const t of Object.keys(trades)) {
+        const fascia = cells.filter((c) => c.group === 'fascia' && c.trade === t);
+        // the Lutyens names file names no homes or bookshops: its shops are offices (interior_rooms.gd assign, allowed)
+        if (id === 'lutyens' && t !== 'office') expect(fascia.length, `${id} ${t}`).toBe(0);
+        else expect(fascia.length, `${id} ${t}`).toBeGreaterThan(0);
+        for (const c of fascia) expect(TRADE_KINDS[t], `${id} ${c.cell}`).toContain(c.kind);
+      }
+      for (const c of cells) if (c.trade) expect(tradeOf(c.kind)).toBe(c.trade);
+    }
+    // the game's table is the one these cells make (make_textures.mjs boardTrades)
+    expect(read('game/world/kits/textures/board_trades.json')).toEqual(JSON.parse(JSON.stringify(boardTrades(BOARDS.kits))));
+  });
+  it('allots a front group one cell a trade, heaviest first, then by weight (P2-362 tradeCells)', () => {
+    const nine = { a: 4, b: 2, c: 2, d: 2, e: 1, f: 1, g: 1, h: 1, i: 0.5 };
+    const named = Object.fromEntries(Object.keys(nine).map((k, i) => [k, i]));
+    const kinds = Object.keys(TRADE_KINDS);
+    const asTrades = (o) => Object.fromEntries(Object.entries(o).map(([k, w]) => [kinds[named[k]], w]));
+    const eight = tradeCells(asTrades(nine), 8, 1);
+    expect(Object.keys(eight).length).toBe(8);
+    expect(eight[kinds[named.i]]).toBeUndefined();
+    const twenty = tradeCells(asTrades(nine), 20, 0.7);
+    expect(Object.values(twenty).reduce((a, b) => a + b, 0)).toBe(14);
+    expect(twenty[kinds[named.a]]).toBeGreaterThanOrEqual(3);
+    // a trade with no names leaves its share to the other boards
+    expect(Object.values(tradeCells({ office: 1, home: 1, bookshop: 1 }, 20, 0.7, (t) => t === 'office'))).toEqual([5]);
   });
   it('keeps the pieces of one place on a bay at or under a whole share (kit_modules.gd PIECES slots: front, sill, spill)', () => {
     // pieces of a slot take back to back ranges of one bay hash (buildings.gd): past 1 the last pieces never draw

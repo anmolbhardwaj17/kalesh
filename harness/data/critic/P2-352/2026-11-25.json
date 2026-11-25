@@ -1,0 +1,91 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-352",
+  "commit": "4eb0797f",
+  "sha": "4eb0797f3eb886d36362d9aa1c0754fdd88fe791",
+  "date": "2026-11-25",
+  "hash": "7ff4741f4ca9353a",
+  "from": "harness/reports/critic/P2-352.md",
+  "imported": "2026-11-25T09:00:56.577Z",
+  "recorded": [
+    "stall_tarp",
+    "handcart",
+    "cc_median_fence"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "stall_tarp",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "scalloped blue tarp on four bamboo poles, plank takht, bulb and sachet strips, reads as the Delhi pavement stall of ref stall_tarp/11 (p352_stall_1m, p352_stall_3m",
+        "size": "about 2 m by 3 m under a tarp 2.3 m up, table hip high, crates and piles at human scale (p352_stall_1m",
+        "material": "blue sheet is flat and clean next to the faded sheet of the photo, bamboo and plank grain read (p352_stall_1m",
+        "wear": "tarp and table have no dust, fade or stains, goods are clean (p352_stall_1m",
+        "detail": "crates, onion and potato piles, plates, sachet strips, bulb; no hanging cloth or clutter at the pole feet as in the photo, ropes are thin (p352_stall_1m",
+        "mounting": "pole feet and table legs stand on the paving with ropes, no float (p352_stall_1m, p352_stall_3m",
+        "light": "sun dapples through the trees fall on the table and paving, tarp shadow right (p352_stall_1m",
+        "game": "right trade for the market side, a parked row of bikes in front, reads at 3 m and does not block the walk (p352_stall_3m"
+      },
+      "note": "Average 7.2. Next: faded patchy tarp, dust on the table, hanging goods"
+    },
+    {
+      "id": "handcart",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "green plank bed, spoked iron wheel, raised handles with yellow wraps, two sacks, a flat cart like ref handcart/add_00 but lighter (p352_cart_1m, p352_cart_3m",
+        "size": "bed about 2.8 m long and hip high, wheel about 0.9 m, a little long next to the photo's cart (p352_cart_1m",
+        "material": "chipped green paint and rusty iron read, no sheen difference between wood and metal (p352_cart_1m",
+        "wear": "paint is chipped but the bed has no stains, grease or dirt at the wheel (p352_cart_1m",
+        "detail": "spokes and hubs read; the sacks are two plain tan lumps with no tie, no rope or load strap (p352_cart_1m, p352_cart_3m",
+        "mounting": "wheel and back leg on the paving with a shadow, handles up, a street tree trunk stands behind it (p352_cart_1m",
+        "light": "sun shadow right, dark under the bed (p352_cart_1m",
+        "game": "right trade for Old Delhi, a cart a player can walk round, tucked at the kerb with the bikes (p352_cart_3m"
+      },
+      "note": "Average 7.1. Next: lumpier sacks with a tie, stains on the bed, dust on the wheel"
+    },
+    {
+      "id": "cc_median_fence",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 6.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "dark green mesh panels on round posts round a planted bed, matches the green mesh fence of ref 06_2026-11-18_156 (p352_fence_1m, p352_fence_3m",
+        "size": "panel about 1.5 m wide and 1.1 m high, posts a little above the mesh, shrubs sit inside it, as the photo bed (p352_fence_3m",
+        "material": "mesh reads as see-through wire with soft alpha, posts are plain dark green (p352_fence_1m",
+        "wear": "clean mesh, no rust, no tied litter or bent panel; a few white litter flecks on the soil (p352_fence_1m",
+        "detail": "weave visible at 1 m, shrub clumps behind, posts with a little lean; no clamps or ties at the post joins (p352_fence_1m",
+        "mounting": "the mesh ends on a dark strip on the soil with no footing or plinth, posts go into the ground without a base (p352_fence_1m, p352_fence_3m",
+        "light": "sun shadow of the mesh falls on the soil and reads (p352_fence_1m",
+        "game": "marks the Chowk median bed, the walk stays clear on both sides, matches the redeveloped Chowk (p352_fence_3m"
+      },
+      "note": "Average 7.1. Next: rust or tape at the post joins, a concrete footing, bent panel"
+    }
+  ]
+}

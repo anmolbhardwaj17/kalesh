@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { allSigns, GROUPS, SIGN_ATLAS } from './make_signs.mjs';
+import { allSigns, FRONT_GROUPS, GROUPS, SIGN_ATLAS } from './make_signs.mjs';
 import { goodsSvg } from './make_goods.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -287,6 +287,20 @@ async function main() {
   };
   for (const [id, b] of Object.entries(signs)) console.log(`kit ${id}: ${id}_signs.png (${b.cells.length} boards, wear ${b.wear})`);
   fs.writeFileSync(path.join(OUT, 'boards.json'), JSON.stringify(boards, null, 1) + '\n');
+  fs.writeFileSync(path.join(OUT, 'board_trades.json'), JSON.stringify(boardTrades(signs)) + '\n');
+}
+
+/** (P2-362) The small table the game reads at boot (game/world/kits/board_trades.gd): per kit its shop trades and the
+ * trade each cell of the front board groups and of the small boards (the blade over a shop) names (null: no shop room),
+ * from the cells of boards.json. */
+export function boardTrades(signs) {
+  const out = { _doc: 'P2-362 the trade each front board cell names (tools/kits/make_textures.mjs from boards.json; game/world/kits/board_trades.gd)', kits: {} };
+  for (const [id, b] of Object.entries(signs)) {
+    const cells = {};
+    for (const g of [...Object.keys(FRONT_GROUPS), 'small']) cells[g] = b.cells.filter((c) => c.group === g).sort((p, q) => p.cell - q.cell).map((c) => c.trade || null);
+    out.kits[id] = { trades: b.trades, cells };
+  }
+  return out;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
