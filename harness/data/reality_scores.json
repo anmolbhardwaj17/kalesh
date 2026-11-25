@@ -5897,13 +5897,13 @@
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 4dbd24f",
-      "commit": "4dbd24f",
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25.json",
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
         "role": "verifier",
         "task": "P2-364",
-        "commit": "4dbd24f"
+        "commit": "387b5e2"
       },
       "sheet": "harness/reports/reality/lm_fort_barrack.jpg",
       "refs": [
@@ -5913,32 +5913,50 @@
         "harness/design/reference/reality/lm_fort_barrack/add_03.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 7,
-        "material": 4.5,
-        "wear": 5.5,
-        "detail": 5.5,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6,
         "mounting": 7,
         "light": 6,
         "game": 6.5
       },
       "why": {
-        "shape": "three storey block with arcaded verandahs, gables and chimneys reads as the British barracks of the 2015-08-06 photo, but arches are bare dark caves, no verandah rails, shutters or glazing (fi_barrack_10m_day",
-        "size": "3 storeys, arch rows at human scale, plinth about 0.6 m (fi_barrack_10m_day",
-        "material": "the walls are dark charcoal stone where the 2015-08-06 and 2017-12-25 photos show pale lime plaster with red brick trim; wrong colour for the kind (fi_barrack_40m_day, fi_barrack_2m_day",
-        "wear": "soft stains on the string courses only, walls clean and uniform (fi_barrack_2m_day",
-        "detail": "red arch hoods and keystones, no windows, doors, rails, signs or museum boards at 2 m (fi_barrack_2m_day",
-        "mounting": "stands on a red plinth on the lawn, kerb and path beside (fi_barrack_10m_day",
-        "light": "at night the walls glow cream as if sunlit, no visible lamp source (fi_owner_gate_night",
-        "game": "a believable fort-lawn block, but not the pale colonial look the owner expects"
+        "shape": "three storey block, gables, chimney, arch rows and balcony rails read as the 2015-08-06 barracks (fi_barrack_10m_day",
+        "size": "three storeys, door 2 m, plinth 0.6 m (fi_barrack_10m_day",
+        "material": "pale lime plaster now, the right colour; red hoods are flat ribbons, not brick (fi_barrack_2m_day",
+        "wear": "soft mottle and damp at the foot, no stains under sills (fi_barrack_2m_day",
+        "detail": "doors, panes, rails now; windows are flat dark panes, no shutters, no museum board (fi_barrack_2m_day",
+        "mounting": "red plinth on the lawn, path beside (fi_barrack_10m_day",
+        "light": "night is a raking flood with no visible lamp, black panes (fi_barrack_10m_night",
+        "game": "a believable museum barrack"
       },
-      "average": 6,
+      "average": 6.5,
       "meets": false,
       "pass": false,
-      "notes": "Average 5.9. Next: lime plaster colour, glazed shutters, verandah rails, a museum board, a lit door",
+      "notes": "Average 6.5. Next: brick-textured hoods, shutters, a museum board, one lit door",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 4.5,
+            "wear": 5.5,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 6,
+            "game": 6.5
+          }
+        }
+      ]
     },
     {
       "id": "lm_fort_naubat_khana",
@@ -5946,13 +5964,13 @@
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 4dbd24f",
-      "commit": "4dbd24f",
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25.json",
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
         "role": "verifier",
         "task": "P2-364",
-        "commit": "4dbd24f"
+        "commit": "387b5e2"
       },
       "sheet": "harness/reports/reality/lm_fort_naubat_khana.jpg",
       "refs": [
@@ -5966,28 +5984,46 @@
         "size": 7,
         "material": 6.5,
         "wear": 6,
-        "detail": 5.5,
+        "detail": 6,
         "mounting": 7,
-        "light": 6.5,
+        "light": 5.5,
         "game": 7
       },
       "why": {
-        "shape": "gatehouse with a central pointed arch, side niches, upper arcade and two chhatris matches the 2019-12-03 photo in plan (p2364_side_by_side, fi_naubat_35m_day",
-        "size": "three storeys, arch 5 m, fits the footprint (fi_naubat_35m_day",
-        "material": "red sandstone block courses with a white parapet band, but flat colour and no carving (fi_naubat_3m_day",
-        "wear": "clean, block texture shows a little variation (fi_naubat_3m_day",
-        "detail": "the photo has carved panels, jali windows and a railing along the path; here the upper arches are dark voids (fi_naubat_35m_day",
-        "mounting": "sits on a plinth on the lawn, path leads to the arch (fi_naubat_35m_day",
-        "light": "at night orange and bright, reads lit from the ground but not clearly from a lamp (fi_owner_night",
-        "game": "a landmark you recognise at 35 m"
+        "shape": "arch, niches, arcade and chhatris match the 2019-12-03 photo in plan (fi_naubat_35m_day",
+        "size": "three storeys, arch 5 m (fi_naubat_35m_day",
+        "material": "red sandstone courses with a white band, flat colour (fi_naubat_3m_day",
+        "wear": "clean block variation (fi_naubat_3m_day",
+        "detail": "jali now in the upper arches at 3 m, but at 35 m the arches are flat dark voids and no railing (fi_naubat_35m_day",
+        "mounting": "plinth on the lawn (fi_naubat_35m_day",
+        "light": "at night the whole face is saturated orange with a grey parapet, only two floods at the foot (fi_naubat_35m_night",
+        "game": "recognisable landmark"
       },
-      "average": 6.56,
+      "average": 6.5,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.5. Next: jali screens in the upper arches, carved panels, railing",
+      "notes": "Average 6.5. Next: tone the night flood, jali that reads at 35 m",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6.56,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
+          }
+        }
+      ]
     },
     {
       "id": "lm_fort_diwan_i_aam",
@@ -5995,13 +6031,13 @@
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 4dbd24f",
-      "commit": "4dbd24f",
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25.json",
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
         "role": "verifier",
         "task": "P2-364",
-        "commit": "4dbd24f"
+        "commit": "387b5e2"
       },
       "sheet": "harness/reports/reality/lm_fort_diwan_i_aam.jpg",
       "refs": [
@@ -6017,26 +6053,44 @@
         "wear": 6.5,
         "detail": 6.5,
         "mounting": 7,
-        "light": 7,
+        "light": 6.5,
         "game": 7.5
       },
       "why": {
-        "shape": "long open arcade of multifoil arches, merlon parapet, two corner chhatris, raised plinth, as the 2023-11-29 photo (fi_diwan_45m_day, p2364_side_by_side",
-        "size": "11 bays, columns 3.5 m, plinth steps (fi_diwan_3m_day",
-        "material": "red sandstone blocks with variation, floor slabs in two tones (fi_diwan_3m_day",
-        "wear": "soft block variation, no stains or dust at the foot of columns (fi_diwan_3m_day",
-        "detail": "arch steps are blocky wedges, no white plaster cornice or throne alcove visible, the photo has a railed path (fi_diwan_45m_day",
-        "mounting": "columns on the plinth, bollard and rope path leads to it (fi_diwan_45m_day",
-        "light": "soft shadows under the roof by day; no night frame at the arcade (fi_diwan_45m_night",
-        "game": "a clear landmark and a place to walk into"
+        "shape": "open multifoil arcade, merlons, chhatris, plinth (fi_diwan_45m_day",
+        "size": "columns 3.5 m, steps (fi_diwan_3m_day",
+        "material": "red sandstone blocks and two-tone slabs (fi_diwan_3m_day",
+        "wear": "block variation, no dust at column feet (fi_diwan_3m_day",
+        "detail": "arch steps are blocky wedges, no white plaster band or throne alcove (fi_diwan_3m_day",
+        "mounting": "columns on the plinth, rope path (fi_diwan_45m_day",
+        "light": "soft shade by day, night not re-read (fi_diwan_45m_night",
+        "game": "a place to walk into"
       },
-      "average": 7.06,
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.1. Next: white cornice band, the marble throne alcove, finer arch profile",
+      "notes": "Average 7.0. Not changed this round",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
+        }
+      ]
     },
     {
       "id": "lm_fort_marble_palace",
@@ -6044,13 +6098,13 @@
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 4dbd24f",
-      "commit": "4dbd24f",
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25.json",
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
         "role": "verifier",
         "task": "P2-364",
-        "commit": "4dbd24f"
+        "commit": "387b5e2"
       },
       "sheet": "harness/reports/reality/lm_fort_marble_palace.jpg",
       "refs": [
@@ -6063,32 +6117,50 @@
         "harness/design/reference/reality/lm_fort_marble_palace/add_06.jpg"
       ],
       "scores": {
-        "shape": 6.5,
+        "shape": 7,
         "size": 7,
-        "material": 5.5,
-        "wear": 5.5,
-        "detail": 5,
+        "material": 6,
+        "wear": 6,
+        "detail": 6.5,
         "mounting": 7,
-        "light": 5,
-        "game": 6.5
+        "light": 6.5,
+        "game": 7
       },
       "why": {
-        "shape": "raised plinth, multifoil arcade, chhatris and a deep roof edge read as the Diwan-i-Khas photo (fi_khas_17m_night, p2364_side_by_side",
-        "size": "arcade, steps and chhatris at believable scale (fi_khas_17m_night",
-        "material": "flat cream stone with no inlay, no pierced screens, no polish; the 2019-12-03 photo is carved white marble (fi_marble_2m_day",
-        "wear": "clean everywhere, no stain, no discolouration (fi_marble_2m_day",
-        "detail": "arch fans are chunky wedges, voids behind arches are flat grey, no screens or railings (fi_marble_2m_day",
-        "mounting": "on a red plinth with stairs, a kerb shadow (fi_khas_17m_night",
-        "light": "at night the marble is blown to yellow white with no lamp source, edges lose all detail (fi_khas_17m_night",
-        "game": "reads as marble palace in the dark, not up close"
+        "shape": "arcade, jali arches, chhatris, deep roof edge read as the Diwan-i-Khas (fi_khas_17m_night",
+        "size": "arcade, steps, chhatris right scale (fi_khas_17m_night",
+        "material": "cream stone now, jali and niche panels; still no polish or real inlay (fi_marble_2m_day",
+        "wear": "clean, soft mottle only (fi_marble_2m_day",
+        "detail": "pierced jali, door, niche tablets with small flowers; arch cusps are chunky wedges (fi_marble_2m_day",
+        "mounting": "red plinth, stairs, lamps stand on the floor (fi_marble_2m_day",
+        "light": "lamps on the lawn are the sources, marble reads dim cream (fi_khas_17m_night",
+        "game": "reads as marble palace by night"
       },
-      "average": 6,
+      "average": 6.63,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.0. Next: pierced jali in the arches, cooler marble, dimmer night, a lamp or two",
+      "notes": "Average 6.6. Next: finer cusps, cooler marble",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 5.5,
+            "wear": 5.5,
+            "detail": 5,
+            "mounting": 7,
+            "light": 5,
+            "game": 6.5
+          }
+        }
+      ]
     },
     {
       "id": "lm_fort_chhatta_chowk",
@@ -6096,13 +6168,13 @@
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 4dbd24f",
-      "commit": "4dbd24f",
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25.json",
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
         "role": "verifier",
         "task": "P2-364",
-        "commit": "4dbd24f"
+        "commit": "387b5e2"
       },
       "sheet": "harness/reports/reality/lm_fort_chhatta_chowk.jpg",
       "refs": [
@@ -6112,32 +6184,50 @@
         "harness/design/reference/reality/lm_fort_chhatta_chowk/08.jpg"
       ],
       "scores": {
-        "shape": 6.5,
+        "shape": 7,
         "size": 7,
-        "material": 5.5,
+        "material": 6,
         "wear": 6,
         "detail": 5.5,
         "mounting": 7,
-        "light": 5,
-        "game": 6.5
+        "light": 5.5,
+        "game": 7
       },
       "why": {
-        "shape": "long vaulted arcade with arched shop bays and the gate-end arch matches the 2025-02-15 photo's tunnel (fi_chhatta_street_night, p2364_side_by_side",
-        "size": "street 6 m wide, shops 3 m (fi_chhatta_shop_2m_day",
-        "material": "plain cream plaster with crack lines drawn like snake marks, the photo is white plaster over carved stone and red trim (fi_chhatta_shop_2m_day",
-        "wear": "stains are soft blobs (fi_chhatta_shop_2m_day",
-        "detail": "shop stalls are brown boxes with flat cloth strips and stacked slabs, no bags, signs or people (fi_chhatta_shop_2m_day",
-        "mounting": "stalls sit on the floor in their bays (fi_chhatta_shop_2m_day",
-        "light": "night walls are overbright cream with nothing lighting them, the vault reads sunlit (fi_chhatta_street_night",
-        "game": "a covered bazaar you can walk, short of the real one"
+        "shape": "vaulted street with arched bays, gate arch at the end (fi_chhatta_street_day",
+        "size": "street 6 m, bays 3 m (fi_chhatta_street_day",
+        "material": "lime plaster, red trim, dark doors; floor tinted green (fi_chhatta_street_day",
+        "wear": "soft stains (fi_chhatta_shop_2m_day",
+        "detail": "stalls are coloured toy blocks on a brown box and a green board with white bars and no text (fi_chhatta_shop_2m_day",
+        "mounting": "stalls stand in their bays (fi_chhatta_shop_2m_day",
+        "light": "vault is lit sky blue inside a roof, stall strips are the only sources, floor near black (fi_chhatta_street_night",
+        "game": "a bazaar to walk"
       },
-      "average": 6.13,
+      "average": 6.38,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.0. Next: dim the night walls, bags and signs in the stalls, carved arch faces",
+      "notes": "Average 6.4. Next: real goods shapes, lettered boards, no sky light under the vault",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 5.5,
+            "wear": 6,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 5,
+            "game": 6.5
+          }
+        }
+      ]
     },
     {
       "id": "lm_fort_workshop",
@@ -6145,13 +6235,13 @@
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-364 4dbd24f",
-      "commit": "4dbd24f",
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
       "source": {
-        "report": "harness/data/critic/P2-364/2026-11-25.json",
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
         "role": "verifier",
         "task": "P2-364",
-        "commit": "4dbd24f"
+        "commit": "387b5e2"
       },
       "sheet": "harness/reports/reality/lm_fort_workshop.jpg",
       "refs": [
@@ -6159,32 +6249,50 @@
         "harness/design/reference/reality/lm_fort_workshop/11.jpg"
       ],
       "scores": {
-        "shape": 5.5,
+        "shape": 6.5,
         "size": 6.5,
-        "material": 5.5,
-        "wear": 5.5,
-        "detail": 4.5,
-        "mounting": 6.5,
+        "material": 6,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
         "light": 6,
-        "game": 6
+        "game": 6.5
       },
       "why": {
-        "shape": "low sheds with a green net and scaffold poles, reads as work under cover but the net is one flat slab (fi_yard_6m_day",
-        "size": "shed height and the canteen's 3 m roof are right (fi_canteen_8m_day",
-        "material": "net is a flat green sheet with orange blotches, canteen wall is cream with snake cracks (fi_yard_6m_day, fi_canteen_8m_day",
-        "wear": "net blotches are the only wear (fi_yard_6m_day",
-        "detail": "canteen chairs are white blocks, tables are slabs, no stock, no board; the net hides the building (fi_canteen_8m_day",
-        "mounting": "poles and posts stand on the paving (fi_yard_6m_day",
-        "light": "day is fine, night not shot (fi_yard_6m_night",
-        "game": "fills the footprint with the right use"
+        "shape": "long low shed under a pole scaffold with planks; canteen with posts, chairs, tables (fi_yard_6m_day, fi_canteen_8m_day",
+        "size": "scaffold, door, chair heights right (fi_yard_6m_day",
+        "material": "lime wall with mottle, barred windows, green door; the wall is plain (fi_yard_6m_day",
+        "wear": "soft mottle, red foot band (fi_yard_6m_day",
+        "detail": "real scaffold, brick and slab piles, bag, board with lines; thin canteen awning (fi_canteen_8m_day",
+        "mounting": "poles on paving (fi_yard_6m_day",
+        "light": "day only read (fi_yard_6m_night",
+        "game": "right use for the footprint"
       },
-      "average": 5.75,
+      "average": 6.38,
       "meets": false,
       "pass": false,
-      "notes": "Average 5.8. Next: pole scaffold with planks, a bag pile, a board, real chair shapes",
+      "notes": "Average 6.4. Next: more wear, stock behind the bars",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 5.75,
+          "pass": false,
+          "scores": {
+            "shape": 5.5,
+            "size": 6.5,
+            "material": 5.5,
+            "wear": 5.5,
+            "detail": 4.5,
+            "mounting": 6.5,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     }
   ]
 }
