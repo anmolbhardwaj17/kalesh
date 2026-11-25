@@ -190,3 +190,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 09:42 [P2-331] start (attempt 1): Body loft kit: a smooth skin from side, top and front profiles, rebuilt per level
 - 2026-11-25 10:00 added 1 tasks: P2-357
 - 2026-11-25 10:09 added 1 tasks: P2-358
+- 2026-11-25 10:09 [P2-353] done: Electric poles on the market and fort kerbs, the existing kit_cables bay sheared pole to pole with a per-span sag (kite removed, coil across the bay), lines across the road above 5.8 m, spans kept off buildings and lamps. Verifier PASS at f36f300e: critic electric_pole 7.31, kit_cables 7.13 (one round rule), golden_report poles 3.33 and cables 8 per 100 m on the market, 1.33 on the fort, all in range; shots read day and night; wires.test 6/6; 0 console errors. Dressing cost 0.624 ms (noisy window, line 0.65; builder read 0.711): recheck quiet. Godot tests red elsewhere: P2-358.
