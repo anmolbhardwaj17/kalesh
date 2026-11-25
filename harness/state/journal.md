@@ -279,3 +279,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 15:38 [P2-405] skipped: Duplicate of P2-378 (RP-73 plan added twice by mistake)
 - 2026-11-25 15:38 [P2-406] skipped: Duplicate of P2-379 (RP-73 plan added twice by mistake)
 - 2026-11-25 15:38 [P2-407] skipped: Duplicate of P2-380 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-408] skipped: Duplicate of P2-381 (RP-73 plan added twice by mistake)
