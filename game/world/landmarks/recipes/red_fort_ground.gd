@@ -177,7 +177,7 @@ static func gate_lamps(lo: Vector3, hi: Vector3, ground: float, g: Dictionary, b
 	var size := hi - lo
 	for side: float in [-1.0, 0.0, 1.0]:
 		var p := Vector3(lo.x - FLOOD_OUT, ground, c.z + side * size.z * FLOOD_SPREAD)
-		out.append({"p": p + Vector3(0, 0.55, 0), "at": Vector3(lo.x + 3.0, ground + 5.0, p.z), "range": FOOT_RANGE, "angle": 58.0, "energy": 8.5 / Gate.LIFT, "court": false, "foot": p})
+		out.append({"p": p + Vector3(0, 0.55, 0), "at": Vector3(lo.x + 3.0, ground + 5.0, p.z), "range": FOOT_RANGE, "angle": 58.0, "energy": 8.5 / Gate.LIFT / Gate.RED_UP, "court": false, "foot": p})
 	if barbican.size() < 3:
 		return out
 	var f: Vector2 = g.front
@@ -191,7 +191,7 @@ static func gate_lamps(lo: Vector3, hi: Vector3, ground: float, g: Dictionary, b
 			if not Geometry2D.is_point_in_polygon(q, barbican):
 				var p := Vector3(q.x, ground, q.y)
 				var t := Vector3(f.x, ground + face * 0.62, f.y) + Vector3(along.x, 0, along.y) * side * float(g.w) * 0.2
-				out.append({"p": p + Vector3(0, 0.55, 0), "at": t, "range": COURT_RANGE, "angle": 38.0, "energy": 9.0 / Gate.LIFT, "court": true, "foot": p})
+				out.append({"p": p + Vector3(0, 0.55, 0), "at": t, "range": COURT_RANGE, "angle": 38.0, "energy": 9.0 / Gate.LIFT / Gate.RED_UP, "court": true, "foot": p})
 				break
 			d += 1.0
 	return out

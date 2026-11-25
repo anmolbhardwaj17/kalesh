@@ -138,6 +138,8 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	# a floodlit wall's wash at night (`flood`: strength, foot and top of the lit face in the mesh's height; P2-164)
 	var fl: Variant = opts.get("flood", [0.0, 0.0, 0.0])
 	m.set_shader_parameter("flood", fl if fl is Vector3 else Vector3(float(fl[0]), float(fl[1]), float(fl[2])))
+	# the day's bounce off the sunlit ground in front of a monument's face (`bounce`, P2-422)
+	m.set_shader_parameter("bounce", float(opts.get("bounce", 0.0)))
 	m.set_shader_parameter("detail", _detail)
 	_apply_cover(m)
 	_cache[key] = m
@@ -192,7 +194,7 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## is off for it, as its fixed buff turned the dark stone olive.
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15},
 	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.0], "tone2": Color("#dad5d0"),
-		"weather": [1.8, 0.9, 0.9, 0.85]}}
+		"weather": [1.8, 0.9, 0.9, 0.85], "bounce": 1.6}}
 ## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
 ## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
 ## repeated block texture at 2 m): painted plaster, worn (patches of newer paint, chips), grime at its foot (contact by
