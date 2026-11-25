@@ -1,893 +1,85 @@
 {
   "_doc": "Benchmark board shot jobs (written by node harness/bin/benchmark.mjs shoot from harness/data/benchmark.json; do not edit). Read by harness/verify/scripts/benchmark_shots.js.",
-  "run": "changed_20261120_1739",
+  "run": "judge_PD-01_2026-11-25_1",
   "build": null,
   "jobs": [
     {
-      "id": "kerb_cp_d2",
+      "id": "pd01_top_day",
       "hour": 15,
       "fov": null,
       "pair": false,
       "settle": null,
       "ground": true,
-      "eyeH": 1.5,
+      "eyeH": 320,
       "pos": [
-        -362.5,
+        1341.6,
         0,
-        -1371
+        -4213.6
       ],
       "target": [
-        -367.5,
-        -1.45,
-        -1365
+        1341.6,
+        -320,
+        -4232.8
       ],
       "landmark": null,
       "player": [
-        -353.54,
+        1341.6,
         0,
-        -1381.76
+        -4199.6
       ],
-      "key": "kerb_cp_d2"
+      "key": "pd01_top_day"
     },
     {
-      "id": "road_cp_radial_d15",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 2.6,
-      "pos": [
-        -356.8,
-        0,
-        -1370.7
-      ],
-      "target": [
-        -355.2,
-        -2.6,
-        -1400.7
-      ],
-      "landmark": null,
-      "player": [
-        -357.55,
-        0,
-        -1356.72
-      ],
-      "key": "road_cp_radial_d15"
-    },
-    {
-      "id": "road_ito_d60",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        1803,
-        238,
-        -1195
-      ],
-      "target": [
-        1773,
-        209,
-        -1235
-      ],
-      "player": [
-        1810.2,
-        238,
-        -1185.4
-      ],
-      "key": "road_ito_d60"
-    },
-    {
-      "id": "road_cp_night_d15",
-      "hour": 22,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        -87.42,
-        217.28,
-        -1479.66
-      ],
-      "target": [
-        -90.94,
-        216.38,
-        -1496.39
-      ],
-      "player": [
-        -74.98,
-        216.08,
-        -1420.43
-      ],
-      "key": "road_cp_night_d15"
-    },
-    {
-      "id": "parking_cp_d15",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        -484.12,
-        217.01,
-        -1722.14
-      ],
-      "target": [
-        -477.36,
-        216.21,
-        -1737.03
-      ],
-      "player": [
-        -509.07,
-        215.81,
-        -1667.21
-      ],
-      "key": "parking_cp_d15"
-    },
-    {
-      "id": "median_ito_d15",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        1790,
-        211.5,
-        -1220
-      ],
-      "target": [
-        1773,
-        210.1,
-        -1235
-      ],
-      "player": [
-        1799,
-        211.5,
-        -1212.06
-      ],
-      "key": "median_ito_d15"
-    },
-    {
-      "id": "median_shrubs_d2",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        -404.41,
-        216.11,
-        -484.23
-      ],
-      "target": [
-        -401.5,
-        215.31,
-        -483.5
-      ],
-      "player": [
-        -475.47,
-        214.91,
-        -501.99
-      ],
-      "key": "median_shrubs_d2"
-    },
-    {
-      "id": "tunnel_mouth_night_d15",
-      "hour": 22,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        1701.72,
-        202.2,
-        54.45
-      ],
-      "target": [
-        1716.06,
-        200.3,
-        61.03
-      ],
-      "player": [
-        1690.81,
-        202.2,
-        49.45
-      ],
-      "key": "tunnel_mouth_night_d15"
-    },
-    {
-      "id": "ig_walk_golden_d60",
-      "hour": 17.75,
-      "fov": 50,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        511.6,
-        0,
-        456.2
-      ],
-      "target": [
-        626.2,
-        16,
-        463
-      ],
-      "landmark": null,
-      "player": [
-        497.62,
-        0,
-        455.37
-      ],
-      "key": "ig_walk_golden_d60"
-    },
-    {
-      "id": "kp_far_golden_d60",
-      "hour": 17.75,
-      "fov": 30,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        201.6,
-        0,
-        440.2
-      ],
-      "target": [
-        -2277.4,
-        18,
-        306.2
-      ],
-      "landmark": null,
-      "player": [
-        215.58,
-        0,
-        440.96
-      ],
-      "key": "kp_far_golden_d60"
-    },
-    {
-      "id": "ig_hexagon_d15",
-      "hour": 15,
-      "fov": 52,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        399.6,
-        0,
-        440.7
-      ],
-      "target": [
-        436.6,
-        0.5,
-        437.2
-      ],
-      "landmark": null,
-      "player": [
-        385.66,
-        0,
-        442.02
-      ],
-      "key": "ig_hexagon_d15"
-    },
-    {
-      "id": "ig_lawns_d15",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        382.6,
-        214.4,
-        444.8
-      ],
-      "target": [
-        422.5,
-        214.3,
-        446.9
-      ],
-      "player": [
-        370.62,
-        214.4,
-        444.17
-      ],
-      "key": "ig_lawns_d15"
-    },
-    {
-      "id": "kp_canal_d15",
-      "hour": 15,
-      "fov": 46,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        423.6,
-        0,
-        371.2
-      ],
-      "target": [
-        201.6,
-        0.5,
-        355.2
-      ],
-      "landmark": null,
-      "player": [
-        437.56,
-        0,
-        372.21
-      ],
-      "key": "kp_canal_d15"
-    },
-    {
-      "id": "kp_walk_d15",
-      "hour": 15,
-      "fov": 54,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        431.6,
-        0,
-        399.2
-      ],
-      "target": [
-        381.6,
-        0.5,
-        403.2
-      ],
-      "landmark": null,
-      "player": [
-        445.56,
-        0,
-        398.08
-      ],
-      "key": "kp_walk_d15"
-    },
-    {
-      "id": "ig_shadow_d15",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 2,
-      "pos": [
-        368.6,
-        0,
-        444.1
-      ],
-      "target": [
-        384.6,
-        -1.9,
-        446.1
-      ],
-      "landmark": null,
-      "player": [
-        354.71,
-        0,
-        442.36
-      ],
-      "key": "ig_shadow_d15"
-    },
-    {
-      "id": "ig_front_c10",
-      "hour": 15,
-      "fov": 58,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        610.2,
-        0,
-        458
-      ],
-      "target": [
-        626.2,
-        9,
-        463
-      ],
-      "landmark": null,
-      "player": [
-        596.84,
-        0,
-        453.82
-      ],
-      "key": "ig_front_c10"
-    },
-    {
-      "id": "ig_base_c1",
-      "hour": 15,
-      "fov": 58,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        617.5,
-        0,
-        451
-      ],
-      "target": [
-        620.5,
-        0.6,
-        453
-      ],
-      "landmark": null,
-      "player": [
-        605.85,
-        0,
-        443.23
-      ],
-      "key": "ig_base_c1"
-    },
-    {
-      "id": "colonnade_cp_c1",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        -2.1,
-        218.3,
-        -1628.75
-      ],
-      "target": [
-        -0.6,
-        220.2,
-        -1630.4
-      ],
-      "player": [
-        -9.78,
-        216.7,
-        -1630.91
-      ],
-      "key": "colonnade_cp_c1"
-    },
-    {
-      "id": "cp_park_d15",
-      "hour": 15,
-      "fov": 60,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        -290.4,
-        0,
-        -1709.7
-      ],
-      "target": [
-        -330.4,
-        0.3,
-        -1739.7
-      ],
-      "landmark": null,
-      "player": [
-        -279.2,
-        0,
-        -1701.3
-      ],
-      "key": "cp_park_d15"
-    },
-    {
-      "id": "cp_flag_d60",
-      "hour": 15,
-      "fov": 50,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        -250.4,
-        0,
-        -1679.7
-      ],
-      "target": [
-        -330.4,
-        25,
-        -1739.7
-      ],
-      "landmark": null,
-      "player": [
-        -239.2,
-        0,
-        -1671.3
-      ],
-      "key": "cp_flag_d60"
-    },
-    {
-      "id": "dusk_cp_d60",
-      "hour": 18.6,
-      "fov": 60,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.65,
-      "pos": [
-        50.5,
-        0,
-        -1482.4
-      ],
-      "target": [
-        25.3,
-        1,
-        -1498.7
-      ],
-      "landmark": null,
-      "player": [
-        62.26,
-        0,
-        -1474.8
-      ],
-      "key": "dusk_cp_d60"
-    },
-    {
-      "id": "day_chandni_d60",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        1143.1,
-        222.7,
-        -4192
-      ],
-      "target": [
-        1143,
-        222.2,
-        -4240
-      ],
-      "player": [
-        1143.12,
-        222.7,
-        -4180
-      ],
-      "key": "day_chandni_d60"
-    },
-    {
-      "id": "tree_neem_d15",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        -457.97,
-        216.07,
-        -448.74
-      ],
-      "target": [
-        -439.5,
-        218.37,
-        -442.5
-      ],
-      "player": [
-        -515.89,
-        214.87,
-        -468.3
-      ],
-      "key": "tree_neem_d15"
-    },
-    {
-      "id": "road_janpath_night_d15",
-      "hour": 22,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        -356.8,
-        0,
-        -1370.7
-      ],
-      "target": [
-        -354.7,
-        0.5,
-        -1410.6
-      ],
-      "landmark": null,
-      "player": [
-        -357.54,
-        0,
-        -1356.72
-      ],
-      "key": "road_janpath_night_d15"
-    },
-    {
-      "id": "gali_paving_d15",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        89.6,
-        227.6,
-        -4261.16
-      ],
-      "target": [
-        87.8,
-        227.5,
-        -4276.4
-      ],
-      "player": [
-        88.96,
-        225.9,
-        -4253.16
-      ],
-      "key": "gali_paving_d15"
-    },
-    {
-      "id": "dusk_colonnade_d15",
-      "hour": 18.6,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": false,
-      "pos": [
-        -14.01,
-        218.4,
-        -1626.92
-      ],
-      "target": [
-        7.08,
-        219.1,
-        -1628.24
-      ],
-      "player": [
-        -20.61,
-        216.7,
-        -1632.92
-      ],
-      "key": "dusk_colonnade_d15"
-    },
-    {
-      "id": "pd01_crossing_chowk_day",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        1333.6,
-        0,
-        -4303.8
-      ],
-      "target": [
-        1293.7,
-        0.5,
-        -4306.6
-      ],
-      "landmark": null,
-      "player": [
-        1347.57,
-        0,
-        -4302.82
-      ],
-      "key": "pd01_crossing_chowk_day"
-    },
-    {
-      "id": "pd01_crossing_chowk_dusk",
+      "id": "pd01_top_dusk",
       "hour": 19,
       "fov": null,
       "pair": false,
       "settle": null,
       "ground": true,
-      "eyeH": 1.7,
+      "eyeH": 320,
       "pos": [
-        1333.6,
+        1341.6,
         0,
-        -4303.8
+        -4213.6
       ],
       "target": [
-        1293.7,
-        0.5,
-        -4306.6
+        1341.6,
+        -320,
+        -4232.8
       ],
       "landmark": null,
       "player": [
-        1347.57,
+        1341.6,
         0,
-        -4302.82
+        -4199.6
       ],
-      "key": "pd01_crossing_chowk_dusk"
+      "key": "pd01_top_dusk"
     },
     {
-      "id": "pd01_crossing_chowk_night",
+      "id": "pd01_top_night",
       "hour": 22,
       "fov": null,
       "pair": false,
       "settle": null,
       "ground": true,
-      "eyeH": 1.7,
+      "eyeH": 320,
       "pos": [
-        1333.6,
+        1341.6,
         0,
-        -4303.8
+        -4213.6
       ],
       "target": [
-        1293.7,
-        0.5,
-        -4306.6
+        1341.6,
+        -320,
+        -4232.8
       ],
       "landmark": null,
       "player": [
-        1347.57,
+        1341.6,
         0,
-        -4302.82
+        -4199.6
       ],
-      "key": "pd01_crossing_chowk_night"
-    },
-    {
-      "id": "pd01_chowk_mouth_w_day",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        1313.6,
-        0,
-        -4304.8
-      ],
-      "target": [
-        1273.7,
-        0.5,
-        -4307.6
-      ],
-      "landmark": null,
-      "player": [
-        1327.57,
-        0,
-        -4303.82
-      ],
-      "key": "pd01_chowk_mouth_w_day"
-    },
-    {
-      "id": "pd01_chowk_mouth_w_dusk",
-      "hour": 19,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        1313.6,
-        0,
-        -4304.8
-      ],
-      "target": [
-        1273.7,
-        0.5,
-        -4307.6
-      ],
-      "landmark": null,
-      "player": [
-        1327.57,
-        0,
-        -4303.82
-      ],
-      "key": "pd01_chowk_mouth_w_dusk"
-    },
-    {
-      "id": "pd01_chowk_mouth_w_night",
-      "hour": 22,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        1313.6,
-        0,
-        -4304.8
-      ],
-      "target": [
-        1273.7,
-        0.5,
-        -4307.6
-      ],
-      "landmark": null,
-      "player": [
-        1327.57,
-        0,
-        -4303.82
-      ],
-      "key": "pd01_chowk_mouth_w_night"
-    },
-    {
-      "id": "pd01_chowk_to_fort_day",
-      "hour": 15,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        1281.6,
-        0,
-        -4306.8
-      ],
-      "target": [
-        1321.5,
-        0.5,
-        -4304
-      ],
-      "landmark": null,
-      "player": [
-        1267.63,
-        0,
-        -4307.78
-      ],
-      "key": "pd01_chowk_to_fort_day"
-    },
-    {
-      "id": "pd01_chowk_to_fort_dusk",
-      "hour": 19,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        1281.6,
-        0,
-        -4306.8
-      ],
-      "target": [
-        1321.5,
-        0.5,
-        -4304
-      ],
-      "landmark": null,
-      "player": [
-        1267.63,
-        0,
-        -4307.78
-      ],
-      "key": "pd01_chowk_to_fort_dusk"
-    },
-    {
-      "id": "pd01_chowk_to_fort_night",
-      "hour": 22,
-      "fov": null,
-      "pair": false,
-      "settle": null,
-      "ground": true,
-      "eyeH": 1.7,
-      "pos": [
-        1281.6,
-        0,
-        -4306.8
-      ],
-      "target": [
-        1321.5,
-        0.5,
-        -4304
-      ],
-      "landmark": null,
-      "player": [
-        1267.63,
-        0,
-        -4307.78
-      ],
-      "key": "pd01_chowk_to_fort_night"
+      "key": "pd01_top_night"
     },
     {
       "id": "pd01_to_lahori_day",
@@ -966,6 +158,162 @@
         -4306.33
       ],
       "key": "pd01_to_lahori_night"
+    },
+    {
+      "id": "pd01_fortside_to_market_day",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1340.6,
+        0,
+        -4229.8
+      ],
+      "target": [
+        1300.8,
+        0.5,
+        -4233.3
+      ],
+      "landmark": null,
+      "player": [
+        1354.55,
+        0,
+        -4228.57
+      ],
+      "key": "pd01_fortside_to_market_day"
+    },
+    {
+      "id": "pd01_fortside_to_market_dusk",
+      "hour": 19,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1340.6,
+        0,
+        -4229.8
+      ],
+      "target": [
+        1300.8,
+        0.5,
+        -4233.3
+      ],
+      "landmark": null,
+      "player": [
+        1354.55,
+        0,
+        -4228.57
+      ],
+      "key": "pd01_fortside_to_market_dusk"
+    },
+    {
+      "id": "pd01_fortside_to_market_night",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1340.6,
+        0,
+        -4229.8
+      ],
+      "target": [
+        1300.8,
+        0.5,
+        -4233.3
+      ],
+      "landmark": null,
+      "player": [
+        1354.55,
+        0,
+        -4228.57
+      ],
+      "key": "pd01_fortside_to_market_night"
+    },
+    {
+      "id": "pd01_stand_day",
+      "hour": 15,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1335.6,
+        0,
+        -4189.8
+      ],
+      "target": [
+        1340.5,
+        0.5,
+        -4229.5
+      ],
+      "landmark": null,
+      "player": [
+        1333.89,
+        0,
+        -4175.91
+      ],
+      "key": "pd01_stand_day"
+    },
+    {
+      "id": "pd01_stand_dusk",
+      "hour": 19,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1335.6,
+        0,
+        -4189.8
+      ],
+      "target": [
+        1340.5,
+        0.5,
+        -4229.5
+      ],
+      "landmark": null,
+      "player": [
+        1333.89,
+        0,
+        -4175.91
+      ],
+      "key": "pd01_stand_dusk"
+    },
+    {
+      "id": "pd01_stand_night",
+      "hour": 22,
+      "fov": null,
+      "pair": false,
+      "settle": null,
+      "ground": true,
+      "eyeH": 1.7,
+      "pos": [
+        1335.6,
+        0,
+        -4189.8
+      ],
+      "target": [
+        1340.5,
+        0.5,
+        -4229.5
+      ],
+      "landmark": null,
+      "player": [
+        1333.89,
+        0,
+        -4175.91
+      ],
+      "key": "pd01_stand_night"
     },
     {
       "id": "pd01_south_drive_day",
