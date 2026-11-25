@@ -1302,18 +1302,12 @@
     },
     {
       "id": "kit_shop",
-      "task": "P2-320",
+      "task": "P2-350",
       "date": "2026-11-25",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-320 c080e33",
-      "commit": "c080e33",
-      "source": {
-        "report": "harness/data/critic/P2-320/2026-11-25.json",
-        "role": "verifier",
-        "task": "P2-320",
-        "commit": "c080e33"
-      },
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "f1f1756b",
       "sheet": "harness/reports/reality/kit_shop.jpg",
       "refs": [
         "harness/design/reference/reality/kit_shop/01.jpg",
@@ -1323,29 +1317,19 @@
       "scores": {
         "shape": 7.5,
         "size": 7.5,
-        "material": 6.5,
+        "material": 7,
         "wear": 6.5,
         "detail": 7,
-        "mounting": 7,
-        "light": 6.5,
+        "mounting": 7.5,
+        "light": 7.5,
         "game": 7.5
       },
-      "why": {
-        "shape": "real box room with level floor, straight shelf verticals, tiled dado and side walls at 40 degrees (p20v_own_b, p20v_own_a, p20v_front_1m5); the owner's downhill slope is gone",
-        "size": "counter at hip height, room about 3 m deep, goods at human scale (p20v_low_close",
-        "material": "room walls and shelves are still printed photo bands, a little soft and stretched along the side wall at a grazing angle (p20v_sari_1m left wall, p20v_front_1m5 counter streak",
-        "wear": "stained wall and dado, dusty step, but the floor and shelves are clean at 1 m (p20v_cartons_1m",
-        "detail": "real cartons, fan, stool, glass cases and ceiling lights are objects (p20v_cartons_1m, p20v_awning_below); shelf goods are still print at 1 m (p20v_sari_1m",
-        "mounting": "sill, step and pillars sit on the walk with a real shadow (p20v_own_c",
-        "light": "room is evenly lit in a day shot, little depth shading inside, no sun patch on the floor (p20v_own_b",
-        "game": "right trades, readable open shops"
-      },
-      "average": 7,
+      "average": 7.25,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.00. Next: grazing-angle stretch on side walls, floor sun patch, dust on lower shelves",
+      "notes": "P2-350 folded rooms: real recess, panels from stand-in nets (photo unfolded through its pinhole), sun patch with the lintel shadow, props as boxes; shelf goods still print, sacks are boxes",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-15",
@@ -1378,6 +1362,23 @@
             "detail": 7,
             "mounting": 7,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-320 c080e33",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 6.5,
             "game": 7.5
           }
         }

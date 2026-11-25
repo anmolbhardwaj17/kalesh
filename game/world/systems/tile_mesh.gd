@@ -73,8 +73,9 @@ static func _flat(color: Color) -> StandardMaterial3D:
 ## One ArrayMesh from the header meshes whose material is in `only` (or, with `only` empty, not in `skip`).
 ## Returns {mesh (null when the tile has none of them), triangles, node = null} or {error} when the mesh reaches
 ## outside the tile plus its margin (the magnitude rule, on the bounds the engine worked out).
-## `uv2_fn` (optional) rewrites the UV2 array of each surface that has one (buildings.gd repaints the shell tints).
-static func build(tile: Dictionary, materials: Dictionary, only: Array, skip: Array, uv2_fn := Callable()) -> Dictionary:
+## `uv2_fn` (optional) rewrites the UV2 array of each surface that has one (buildings.gd repaints the shell tints);
+## `arrays_fn` (optional) rewrites each surface's arrays last (P2-350: buildings.gd cuts the folded shops' openings).
+static func build(tile: Dictionary, materials: Dictionary, only: Array, skip: Array, uv2_fn := Callable(), arrays_fn := Callable()) -> Dictionary:
 	var mesh := ArrayMesh.new()
 	var triangles := 0
 	var surfaces := 0
@@ -98,11 +99,13 @@ static func build(tile: Dictionary, materials: Dictionary, only: Array, skip: Ar
 			arrays[Mesh.ARRAY_TEX_UV2] = TileReader.vec2(tile, int(m.uv2), n) if not uv2_fn.is_valid() else uv2_fn.call(TileReader.vec2(tile, int(m.uv2), n))
 		if material == "kerb" and arrays[Mesh.ARRAY_TEX_UV] != null:
 			arrays = kerb_faces(arrays)
+		if arrays_fn.is_valid():
+			arrays = arrays_fn.call(arrays)
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		mesh.surface_set_name(surfaces, str(m.name))
 		mesh.surface_set_material(surfaces, materials.get(material, materials[OTHER]))
 		surfaces += 1
-		triangles += int(m.indices) / 3
+		triangles += (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 	if surfaces == 0:
 		return {"mesh": null, "triangles": 0, "node": null}
 	if not TileReader.inside(mesh.get_aabb(), tile.size, tile.margin):
