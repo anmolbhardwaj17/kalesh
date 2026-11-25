@@ -5890,6 +5890,170 @@
           }
         }
       ]
+    },
+    {
+      "id": "veh_lamp_head",
+      "task": "P2-333",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-333 b2eaa2c",
+      "commit": "b2eaa2c",
+      "source": {
+        "report": "harness/data/critic/P2-333/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-333",
+        "commit": "b2eaa2c"
+      },
+      "sheet": "harness/reports/reality/veh_lamp_head.jpg",
+      "refs": [
+        "harness/design/reference/reality/veh_lamp_head/01.jpg",
+        "harness/design/reference/reality/veh_lamp_head/04.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "a swept, wing-wrapping smoked unit with a lens-wide DRL strip and slats, the language of the photos (veh_lamp_head 01, 04); the three round bowls are still faceted octagon discs and read toy-like (bay_lamp_fl_day",
+        "size": "lens about 25 cm tall by 60 cm wide on the wing, right for an SUV (bay_lamp_fl_day",
+        "material": "smoked clear lens over a dark bowl, chrome rings, amber indicator; flatter than the photo's projector gloss (bay_lamp_fl_day",
+        "wear": "fine dust speckle and haze on the lens now, but even and light next to the photo (bay_lamp_fl_day",
+        "detail": "bulb discs, ring, slats, DRL line and an indicator read at 1 m; no inner reflector structure (bay_lamp_fl_day",
+        "mounting": "lens set in a cut in the wing, pool light 0 mm from the mount; the bumper is a plain blob around it (bay_lamp_fl_day",
+        "light": "one bowl and the DRL glow, the pad ahead is lit (0.22 on against 0.16 off); the DRL line is a hard white stroke, a little blown (bay_lamp_fl_night",
+        "game": "reads as an SUV head lamp at 3 m with grille and plate (bay_front_plates"
+      },
+      "average": 6.81,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.8. Next: soften the DRL glow, a projector lens in the bowls, a less faceted ring",
+      "status": "redo",
+      "round": 3,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 6
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-333 b46078b",
+          "average": 6.19,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "veh_lamp_tail",
+      "task": "P2-333",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-333 b2eaa2c",
+      "commit": "b2eaa2c",
+      "source": {
+        "report": "harness/data/critic/P2-333/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-333",
+        "commit": "b2eaa2c"
+      },
+      "sheet": "harness/reports/reality/veh_lamp_tail.jpg",
+      "refs": [
+        "harness/design/reference/reality/veh_lamp_tail/04.jpg",
+        "harness/design/reference/reality/veh_lamp_tail/05.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 7,
+        "material": 7,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "a swept wrapped outline with a tab toward the boot and slanted LED bars, close to photo veh_lamp_tail 04 (bay_lamp_rl_day",
+        "size": "units about 55 cm and 40 cm wide, right for the rear (bay_lamp_rl_day",
+        "material": "red lens with dust, an inner pocket with white and amber bulbs; slightly flat decal bars (bay_lamp_rl_day",
+        "wear": "light dust and speckle, no scuffs or sun fade (bay_lamp_rl_day",
+        "detail": "bars, a centre strip, an inner reverse and indicator block read at 1 m (bay_lamp_rl_day",
+        "mounting": "flush in a cut with a gap on the rear panel (bay_lamp_rl_day",
+        "light": "bars and strip glow red, the lens body stays dark, brake brightens it (bay_lamp_rl_night, bay_rear34_parts_brake",
+        "game": "reads as a modern LED tail lamp from 1 m to 6 m (bay_rear34_parts_brake"
+      },
+      "average": 7,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.1. Next: more bar depth, bars in the right lamp mirror the left more cleanly",
+      "status": "redo",
+      "round": 3,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 7,
+            "material": 6,
+            "wear": 5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 6
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-333 b46078b",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 5.5,
+            "size": 6.5,
+            "material": 6.5,
+            "wear": 5,
+            "detail": 5.5,
+            "mounting": 6.5,
+            "light": 7,
+            "game": 6.5
+          }
+        }
+      ]
     }
   ]
 }

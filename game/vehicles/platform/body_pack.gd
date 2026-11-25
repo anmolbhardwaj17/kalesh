@@ -247,6 +247,7 @@ static func mesh(pack: Dictionary, ids: Array, level: int, mat: Material, offset
 	var c := PackedColorArray()
 	var u := PackedVector2Array()
 	var cu := PackedByteArray()
+	var at := PackedVector2Array()
 	var ix := PackedInt32Array()
 	for id: String in ids:
 		var levels: Array = pack.parts[id].levels
@@ -258,6 +259,15 @@ static func mesh(pack: Dictionary, ids: Array, level: int, mat: Material, offset
 		c.append_array(l.cols)
 		u.append_array(l.uv2s)
 		cu.append_array(l.custom)
+		# the atlas UV (the plate sheet, P2-333): a level without one reads zero (the shader samples it only on a
+		# textured class)
+		var luv: Variant = l.get("uvs")
+		if luv is PackedVector2Array and (luv as PackedVector2Array).size() == (l.verts as PackedVector3Array).size():
+			at.append_array(luv)
+		else:
+			var z := PackedVector2Array()
+			z.resize((l.verts as PackedVector3Array).size())
+			at.append_array(z)
 		for i: int in l.idx:
 			ix.append(base + i)
 	if ix.is_empty():
@@ -267,6 +277,7 @@ static func mesh(pack: Dictionary, ids: Array, level: int, mat: Material, offset
 	arrays[Mesh.ARRAY_VERTEX] = v
 	arrays[Mesh.ARRAY_NORMAL] = n
 	arrays[Mesh.ARRAY_COLOR] = c
+	arrays[Mesh.ARRAY_TEX_UV] = at
 	arrays[Mesh.ARRAY_TEX_UV2] = u
 	arrays[Mesh.ARRAY_CUSTOM0] = cu
 	arrays[Mesh.ARRAY_INDEX] = ix

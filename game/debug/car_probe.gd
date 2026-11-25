@@ -29,6 +29,12 @@
 ## The body loft (P2-331, game/vehicles/platform/body/loft.gd), in the car bay:
 ##   loft {body, level, zebra}   shows a body's lofted skin where the car stands (the car hidden; body '' puts it
 ##                               back) at level 0 player, 1 traffic, 2, 3; the stripe test in the bay_zebra_* views
+## The part builders (P2-333, P2-334, game/vehicles/platform/body/parts/; game/debug/car_parts_probe.gd):
+##   parts                       per builder parts and triangles, glass panes, rubber edges, lamp depths and mounts,
+##                               the head lamps' lights against their mounts, bumper gaps, the plate sheet's words
+##   sheet {file}                the plate sheet as a PNG (and an x4 copy)
+##   figure {on, seat}           the 1.7 m reference figure at a seat: head under the roof, hands to the wheel rim
+##   open {part: mirror_l}       also folds a mirror about its stalk's foot (its mount is a hinge)
 ## The versions of a body pack (P2-330, game/vehicles/platform/pack_models.gd; game/debug/car_row_probe.gd), in the bay:
 ##   row {car, parked, traffic, calls}, rowshow {on}, lod {d}   the test row, its show A/B, the LOD outline check
 extends Node
@@ -39,6 +45,7 @@ const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 const RigExhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
 const BodyProbe := preload("res://debug/car_body_probe.gd")
 const RowProbe := preload("res://debug/car_row_probe.gd")
+const PartsProbe := preload("res://debug/car_parts_probe.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
 ## Extra exhaust pictures for the cost probe (exhaust {copies}): the cost of one is the A/B over n of them.
@@ -114,6 +121,17 @@ func hook(_method: String, a: Array) -> Dictionary:
 				return {"ok": false, "error": "car(liner): a platform car with a body pack, in the car bay"}
 			var lr: Dictionary = await BodyProbe.liner(lv, bay2, get_tree(), str(o.get("show", "")))
 			return {"ok": not lr.has("error"), "result": lr} if not lr.has("error") else {"ok": false, "error": "car(liner): %s" % lr.error}
+		"sheet":
+			var sr := PartsProbe.sheet(o)
+			return {"ok": not sr.has("error"), "result": sr} if not sr.has("error") else {"ok": false, "error": "car(sheet): %s" % sr.error}
+		"parts", "figure":
+			var pv := _vehicle()
+			if BodyProbe.kit_of(pv) == null:
+				return {"ok": false, "error": "car(%s): the player's vehicle has no body pack" % cmd}
+			if cmd == "parts":
+				return {"ok": true, "result": PartsProbe.parts(pv)}
+			var fr: Dictionary = PartsProbe.figure(pv, o)
+			return {"ok": not fr.has("error"), "result": fr} if not fr.has("error") else {"ok": false, "error": "car(figure): %s" % fr.error}
 		"body", "open", "lamps":
 			var v := _vehicle()
 			if BodyProbe.kit_of(v) == null:
@@ -133,7 +151,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "audio":
 				return {"ok": true, "result": await _audio(ex.audio, o)}
 			return {"ok": true, "result": _exhaust(v, ex, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, liner)" % cmd}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, liner, parts, sheet, figure)" % cmd}
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:

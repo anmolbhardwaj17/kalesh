@@ -25,12 +25,13 @@ const Grid := preload("res://vehicles/platform/body/panel_grid.gd")
 const PMesh := preload("res://vehicles/platform/body/panel_mesh.gd")
 const Parts := preload("res://vehicles/platform/body/panel_parts.gd")
 const Pack := preload("res://vehicles/platform/body/panel_pack.gd")
+const LoftParts := preload("res://vehicles/platform/body/panel_loft.gd")
 
 ## The levels: the loft's stations and spans, plus the arches' column step, the least gap between a station and a cut
 ## column, whether cuts are pairs (gaps) and borders are made, the glass set in, the end face fill spacing, pockets.
 const LEVELS := [
 	{"name": "player", "stations": 30, "end_stations": 100, "end_zone": 0.15, "spans": [2, 3, 3, 2, 3, 3], "turn_deg": 9.0, "rows": 2, "gap": 0.235, "min_seg": 0.007,
-		"arch_dz": 0.07, "min_sep": 0.02, "pairs": true, "borders": true, "setin": 0.004, "lattice": 0.075, "pockets": true, "min_row": 0.0042},
+		"arch_dz": 0.07, "min_sep": 0.02, "pairs": true, "borders": true, "setin": 0.004, "lattice": 0.1, "pockets": true, "min_row": 0.0042},
 	{"name": "traffic", "stations": 30, "end_stations": 52, "end_zone": 0.15, "spans": [2, 3, 2, 2, 3, 3], "turn_deg": 17.0, "rows": 1, "gap": 0.4, "min_seg": 0.012,
 		"arch_dz": 0.1, "min_sep": 0.04, "pairs": false, "borders": false, "setin": 0.0, "lattice": 0.14, "pockets": false},
 	{"name": "l1", "stations": 18, "spans": [1, 2, 1, 1, 2, 2], "turn_deg": 32.0, "rows": 1, "gap": 0.8, "min_seg": 0.035,
@@ -77,7 +78,7 @@ static func build(body: Dictionary, ctx: Dictionary, offset := Vector3.ZERO) -> 
 	var grids := []
 	for li in LEVELS.size():
 		var L: Dictionary = LEVELS[li]
-		var r := _level(prof, imp, L, lay, cuts, arches, region, x_in)
+		var r := _level(prof, imp, L, lay, cuts, arches, region, x_in, li)
 		errs.append_array(r.errors)
 		grids.append({"columns": (r.grid as Grid).zs.size(), "rows": (r.grid as Grid).K})
 		for pid: String in r.meshes:
@@ -185,7 +186,7 @@ static func _d_of(kinds: Dictionary, gap: float, bgap: float, gd: float) -> floa
 
 ## One level: {meshes: {part id: panel_mesh}, errors}.
 static func _level(prof: Dictionary, imp: Dictionary, L: Dictionary, lay: Dictionary, cuts: Dictionary, arches: Array,
-		region: Callable, x_in: float) -> Dictionary:
+		region: Callable, x_in: float, li := 0) -> Dictionary:
 	var errs := []
 	var pairs := bool(L.pairs)
 	var cz := []
@@ -208,7 +209,7 @@ static func _level(prof: Dictionary, imp: Dictionary, L: Dictionary, lay: Dictio
 	var rects: Array = lay.rects
 	# skin parts
 	for name: String in cells.tris:
-		if name.begins_with("glass_"):
+		if name.begins_with("glass_") or LoftParts.is_loft(rects, name):
 			continue
 		var r := _rect_of(rects, name)
 		var centre := not r.has("left")
@@ -238,30 +239,43 @@ static func _level(prof: Dictionary, imp: Dictionary, L: Dictionary, lay: Dictio
 		errs.append_array(gr.errors)
 		for k: int in gr.rims:
 			glass[k] = gr.rims[k]
-	# end faces
+	# lofted parts (P2-334: the bumpers, parts/bumper.gd) on the places the cuts left for them
+	for r: Dictionary in rects:
+		if r.has("loft") and not meshes.has(str(r.part)):
+			var bm := LoftParts.bumper(g, r, li, L, region, rects, errs)
+			if bm != null:
+				meshes[str(r.part)] = bm
+	# end faces: one cap per run of a part's rows in the end column (lofted parts left out)
 	for end in ["nose", "tail"]:
-		var part := "bumper_f" if end == "nose" else "bumper_r"
-		if not meshes.has(part):
-			errs.append("panels_no_end_part:%s" % part)
-			continue
-		var m: PMesh = meshes[part]
 		var i := 0 if end == "nose" else g.zs.size() - 1
-		var ring := []
-		for k in g.K:
-			ring.append(_skin(m, g, i * g.K + k, 0))
-		for k in range(g.K - 2, -1, -1):
-			ring.append(_skin(m, g, i * g.K + k, 1))
-		var holes := []
-		if bool(L.pockets):
-			for rc: Dictionary in lay.get("recesses", []):
-				if str(rc.end) != end:
-					continue
-				var x0 := float(rc.x[0])
-				var x1 := float(rc.x[1])
-				holes.append({"id": "%s_r" % rc.id if x0 > 0.0 else str(rc.id), "x": [x0, x1], "y": rc.y, "depth_m": rc.depth_m})
-				if x0 > 0.0:
-					holes.append({"id": "%s_l" % rc.id, "x": [-x1, -x0], "y": rc.y, "depth_m": rc.depth_m})
-		errs.append_array(m.cap(ring, g.zs[i], -1.0 if end == "nose" else 1.0, holes, float(L.lattice), 0.0 if end == "nose" else 1.0))
+		for run: Dictionary in LoftParts.cap_runs(g, end, region, rects):
+			var part := str(run.part)
+			var m := Parts.mesh_of(meshes, part)
+			var k0 := int(run.k0)
+			var ring := []
+			for k in range(k0, g.K):
+				ring.append(_skin(m, g, i * g.K + k, 0))
+			for k in range(g.K - 2, k0 - 1, -1):
+				ring.append(_skin(m, g, i * g.K + k, 1))
+			var y_lo := (g.pos[i * g.K + k0] as Vector3).y
+			var holes := []
+			if bool(L.pockets):
+				for rc: Dictionary in lay.get("recesses", []):
+					if str(rc.end) != end or float(rc.y[0]) < y_lo:
+						continue
+					var x0 := float(rc.x[0])
+					var x1 := float(rc.x[1])
+					holes.append({"id": "%s_r" % rc.id if x0 > 0.0 else str(rc.id), "x": [x0, x1], "y": rc.y, "depth_m": rc.depth_m})
+					if x0 > 0.0:
+						holes.append({"id": "%s_l" % rc.id, "x": [-x1, -x0], "y": rc.y, "depth_m": rc.depth_m})
+			var below := str(run.below)
+			var bk := {"kind": "under", "across": "under"} if below == "" else {"kind": "panel", "across": below}
+			var bx := []
+			if below != "":
+				var br := _rect_of(rects, below)
+				# (at the far levels, with no borders to pair, twice as many: no thin fill triangle at the face's corners)
+				bx = LoftParts.cap_bottom_xs((g.pos[i * g.K + k0] as Vector3).x, float(L.lattice) * (1.0 if bool(L.borders) else 0.5), (br.get("loft", {}) as Dictionary).get("holes", []))
+			errs.append_array(m.cap(ring, g.zs[i], -1.0 if end == "nose" else 1.0, holes, float(L.lattice), 0.0 if end == "nose" else 1.0, bk, bx))
 	# flare and borders
 	if bool(L.borders):
 		for name: String in meshes:

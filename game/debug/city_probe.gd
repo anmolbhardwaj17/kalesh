@@ -90,6 +90,9 @@ func hook(a: Array) -> Dictionary:
 	# P2-155: the material audit of the view also runs in a scene with no streamed city (the props test street)
 	if city == null and cmd == "materials":
 		return await _materials(o)
+	# P2-333: the flicker scan of the current view in any scene (the car bay's close views of a body)
+	if city == null and cmd == "shimmer":
+		return await _child("ShimmerProbe", "res://debug/shimmer_probe.gd").run(o)
 	if city == null:
 		return {"ok": false, "error": "city: no streamed city in this scene (the city scene, or --tiles=test|full)"}
 	match cmd:
