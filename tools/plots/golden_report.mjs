@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { streetStanding } from '../reality/scores.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const readJ = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -34,8 +35,9 @@ export const GOLDEN_MORE = ['cc_main'];
 export const SLACK = 0.15;
 
 /** A kind's placement state: approved, candidate or placeholder, with why. `lib` an asset library entry (null: not in
- * the library), `ownerOk` the owner accepted it below the bar. */
-export function placementState(lib, ownerOk) {
+ * the library), `ownerOk` the owner accepted it below the bar, `oneRound` the why of a latest critic score that passed
+ * the one round rule (P2-351, tools/reality/scores.mjs oneRoundPass; the library state keeps the 7.5 prop bar). */
+export function placementState(lib, ownerOk, oneRound = null) {
   if (!lib) return { state: 'placeholder', why: 'not in the asset library' };
   if (!lib.intake) return { state: 'placeholder', why: 'no intake: the model never passed its spec' };
   const s = lib.score;
@@ -44,6 +46,7 @@ export function placementState(lib, ownerOk) {
   const local = (iso) => new Date(Date.parse(iso) + 5.5 * 3600e3).toISOString().slice(0, 10);
   const rescore = counted && s.date && lib.intake.date && local(lib.intake.date) > String(s.date).slice(0, 10);
   if (lib.state === 'approved') return { state: 'approved', why: `${s.average} by ${s.scorer} (${s.date})`, rescore: !!rescore };
+  if (oneRound) return { state: 'approved', why: oneRound, rescore: !!rescore, oneRound: true };
   if (ownerOk) return { state: 'approved', why: `accepted by the owner below the bar (${s ? `${s.average} by ${s.scorer}` : 'unscored'}; harness/data/dressing.json accepted_by_owner)`, rescore: !!rescore, owner: true };
   return { state: lib.state || 'placeholder', why: (lib.stateReason || []).join('; ') };
 }
@@ -57,7 +60,7 @@ export function judgeRow(n, range, perM) {
 }
 
 /** The report from the plot pass's metric, the library, the dressing data and the blueprint. Pure. */
-export function report({ metric, library, dressing, blueprint }) {
+export function report({ metric, library, dressing, blueprint, oneRound = new Map() }) {
   const byArea = metric.byArea || {};
   const owner = new Set(dressing.accepted_by_owner || []);
   const libOf = new Map((library.kinds || []).map((k) => [k.id, k]));
@@ -69,7 +72,7 @@ export function report({ metric, library, dressing, blueprint }) {
   let placeholders = 0;
   let candidates = 0;
   for (const k of [...used].sort()) {
-    const st = placementState(libOf.get(k), owner.has(k));
+    const st = placementState(libOf.get(k), owner.has(k), oneRound.get(k) || null);
     out.kinds[k] = { ...st, n: areas.reduce((s, a) => s + ((byArea[a] || {})[k] || 0), 0) };
     // a candidate passed its intake and waits for a counting score (a model changed since its critic score)
     if (st.state === 'candidate') candidates++;
@@ -151,6 +154,8 @@ function main() {
     library: readJ('harness/data/asset_library.json'),
     dressing: readJ('harness/data/dressing.json'),
     blueprint: readJ('harness/data/blueprints/chandni_chowk_main.json'),
+    // the kinds kept on the street by the one round rule (the same rule as the plot pass, dress_input.mjs placeable)
+    oneRound: new Map([...streetStanding(readJ('harness/data/reality_scores.json').objects)].filter(([, v]) => v.oneRound).map(([k, v]) => [k, v.oneWhy])),
   });
   const file = path.join(ROOT, 'harness', 'reports', 'golden', 'PD-01_placement.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
