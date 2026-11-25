@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T10:45:36.060Z",
+  "updated": "2026-11-25T10:45:39.720Z",
   "phases": [
     {
       "id": "P0",
@@ -9395,10 +9395,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
       "notes": [
-        "From the P2-292 verifier: at night a narrow hard-edged pale-yellow bar lies on the road in the foreground, most likely a traffic headlight pool (game/vehicles/shaders/headlight_pool.gdshader): soften and widen it or fade it near the camera. Street lamp pools on the asphalt are faint at night."
+        "From the P2-292 verifier: at night a narrow hard-edged pale-yellow bar lies on the road in the foreground, most likely a traffic headlight pool (game/vehicles/shaders/headlight_pool.gdshader): soften and widen it or fade it near the camera. Street lamp pools on the asphalt are faint at night.",
+        "attempt 1 failed: pd01_crossing_chowk at 22 near black in the lower half (luma 0.075 against 0.15): the junction asphalt gets no lamp light"
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
