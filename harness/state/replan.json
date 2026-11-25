@@ -1016,6 +1016,18 @@
         "by": "orchestrator",
         "note": "Traffic detail by distance recorded (decisions.md), notes on P2-345 and P2-346, import builder told"
       }
+    },
+    {
+      "id": "RP-85",
+      "msg": "mmwwh45xr",
+      "text": "but in this play latest build button, can u give me scorpio n 1m triangles one for now thats high prioerity so at least i get a feel, then we'll work on cutting down",
+      "at": "2026-11-25T18:45:14.553Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T18:45:14.553Z",
+        "by": "orchestrator",
+        "note": "Car builder told to put the raw Scorpio N on the Play buttons first, then return to the reduction fix"
+      }
     }
   ]
 }
