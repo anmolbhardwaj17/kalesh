@@ -382,3 +382,8 @@ Owner 2026-11-25 (mmwwdc3f5): "I feel importing a 3D model would be a better ide
 - Six more cars from the owner's files (Dzire, Ertiga, Baleno, Eeco, Triber, Alto 800; owner 2026-11-25: "How much time will it take to import all these cars in our game now?"): one reference task in the light slot (P2-446), two new chassis files because ladder_suv does not fit them (P2-447: mono_fwd front drive, van_rwd for the Eeco), one intake task per car (P2-448 to P2-453, the Dzire first as the most common Delhi car), and one task after the golden gate that puts them in traffic and parking (P2-454). The Innova and Endeavour files stay later (DEFERRED.md).
 - Traffic levels keep only a simple cabin (400 triangles or less) behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (the 2026-11-26 near ring). Why: the owner asked whether traffic cars could skip interiors and show them up close (mmwwdzscy); the near ring already swaps those cars to the player level, so the traffic levels can drop the full cabin at no visible cost.
 By: planner, replan RP-80.
+
+## 2026-11-26 Six imported cars: sheets and the Triber name (P2-446)
+Decision: the Renault Triber becomes the Raunak Tribe (mpv_tribe; Raunak is the make, Hindi for sparkle; Tribe a sound-alike, never the real mark). Unpublished numbers (gear ratios for five cars, some 0 to 100 and braking figures) are null with where we looked; the Dzire gear set is a marked proxy from the Z12E car; the Alto width keeps 1,490 mm until P2-453 checks it against the file. All six raw files are CC-BY 4.0 (BHP3D, Sketchfab), usable with credit.
+Why: the intake tasks P2-447 to P2-453 need sourced numbers and a clear licence before any import.
+By: P2-446.
