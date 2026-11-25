@@ -841,6 +841,18 @@
         "by": "orchestrator",
         "note": "P2-350 folded rooms with per-face images added; art prompts per trade requested"
       }
+    },
+    {
+      "id": "RP-70",
+      "msg": "mmwve2k17",
+      "text": "I don't want you to make a new image for each wall. That's not a good way. I want you to send ChatGPT what we are trying to build. I don't know if it's called something. That it gives me this whole room look box opened up. So it will be like a plush shaped image with all screens proper. And then ...",
+      "at": "2026-11-25T00:32:19.378Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T00:32:19.378Z",
+        "by": "orchestrator",
+        "note": "Art cards: one unfolded room net per trade (tex_room_<trade>_net); P2-350 note"
+      }
     }
   ]
 }
