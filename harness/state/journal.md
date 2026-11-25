@@ -220,3 +220,112 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 14:26 [P2-352] start (attempt 1): Rescore three golden props whose stored critic average contradicts their lines: cc_median_fence, handcart, stall_tarp
 - 2026-11-25 14:34 [P2-352] done: Verifier rescore at 1 m and 3 m beside dated photos, recorded through reality.mjs critic with averages equal to the mean of the lines: stall_tarp 7.19, handcart 7.06, cc_median_fence 7.06 (all one round rule passes, lowest lines 6.5; stall_tarp's old record had its note in the size line). npm run plots and golden_report rerun: stall_tarp 6 in 4 to 8, cc_median_fence 63.27 in 60 to 80, row 8 handcarts 4.67 in 2 to 5, all in range. No code change (criteria 4 to 6 do not apply).
 - 2026-11-25 14:34 mentor message mmwvwcp0b handled (triage answer): No, not yet. What you see is the box test body that proves the systems; the real Bichhoo comes from the smooth skin, panels and parts traced from your Scorpio N photos. If that still scores under the bar, the planned fallback is an imported model.
+- 2026-11-25 14:35 [P2-164] start (attempt 1): Golden street in day, dusk and night to the target frames [zones chandni_chowk_main, red_fort_surroundings: layout study, blueprint and target frames ready]
+- 2026-11-25 14:36 mentor message mmwvwec3k handled (triage answer): You did, and the car builder was running the whole time. The street lane sat empty for a few minutes between tasks; its next builder (P2-164, day, dusk and night) is now running, so both lanes are busy.
+- 2026-11-25 14:43 mentor message mmwvwotpy handled (triage answer): Cars: 10 done, 1 partial, 1 running, 13 to go (about 9 runs with batching, roughly 14 to 18 hours unattended), 1 fallback only if needed, 3 held until after the golden street sign-off.
+- 2026-11-25 15:24 replan RP-73 from note mmwvy4lp9: open
+- 2026-11-25 15:24 mentor message mmwvy4lp9 handled (triage direction): About 9 to 11 hours to the sign-off request: 4 street runs left (lighting now, then perf check and frame cost batched, the balance pass, the judge). I am batching the two perf tasks and planning the next districts now in the light slot, so building starts the moment you sign.
+- 2026-11-25 15:32 mentor message mmwvyf59f handled (triage answer): No. Critic 7.06 (merged under the one round rule), with named leftovers on the polish list; nothing is final until the look-judge rules at the golden gate (P2-165).
+- 2026-11-25 15:34 added 1 tasks: P2-364
+- 2026-11-25 15:34 replan RP-74 from note mmwvyhz8n: applied: P2-164 builder told to light the whole fort wall; P2-364 added for the fort interior buildings
+- 2026-11-25 15:34 mentor message mmwvyhz8n handled (triage direction): Both right. The lighting builder now floodlights the whole wall circuit, not just the gate. The inside buildings were plain stand-in blocks; new task P2-364 builds them as the real ones from dated photos: barracks museums, Naubat Khana, Diwan-i-Aam, the marble palaces, offices, canteen and conservation workshops.
+- 2026-11-25 15:34 added 27 tasks: P2-365, P2-366, P2-367, P2-368, P2-369, P2-370, P2-371, P2-372, P2-373, P2-374, P2-375, P2-376, P2-377, P2-378, P2-379, P2-380, P2-381, P2-382, P2-383, P2-384, P2-385, P2-386, P2-387, P2-388, P2-389, P2-390, P2-391
+- 2026-11-25 15:34 [P2-365] tagged: lane main, look auto
+- 2026-11-25 15:34 mentor message mmwvyirxd handled (triage answer): Yes, that is what the lighting builder was told: floodlight the whole wall circuit all the way round, not just the Lahori Gate front.
+- 2026-11-25 15:34 [P2-366] tagged: lane main, look auto
+- 2026-11-25 15:34 [P2-367] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-368] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-369] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-370] tagged: lane main, look auto
+- 2026-11-25 15:35 mentor message mmwvyj776 handled (triage answer): Right: what you see is the build from before the lighting task; the whole circuit gets lit in P2-164, which is running now.
+- 2026-11-25 15:35 [P2-371] tagged: lane main, look auto
+- 2026-11-25 15:35 mentor message mmwvyjd3q handled (triage answer): Noted: the Lahori Gate flag will face the street, fixed in the fort task P2-364 with a shot from the street.
+- 2026-11-25 15:35 [P2-372] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-373] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-374] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-375] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-376] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-377] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-378] tagged: lane main, look auto
+- 2026-11-25 15:35 [P2-379] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-380] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-381] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-382] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-383] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-384] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-385] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-386] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-387] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-388] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-389] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-390] tagged: lane main, look auto
+- 2026-11-25 15:36 [P2-391] tagged: lane main, look auto
+- 2026-11-25 15:36 order set: P2-365, P2-370, P2-371, P2-372, P2-373, P2-374, P2-375, P2-376, P2-377, P2-378, P2-379, P2-380, P2-381, P2-382, P2-383, P2-384, P2-385, P2-386, P2-387, P2-388, P2-389
+- 2026-11-25 15:36 order set: P2-366, P2-367, P2-368, P2-369
+- 2026-11-25 15:37 added 27 tasks: P2-392, P2-393, P2-394, P2-395, P2-396, P2-397, P2-398, P2-399, P2-400, P2-401, P2-402, P2-403, P2-404, P2-405, P2-406, P2-407, P2-408, P2-409, P2-410, P2-411, P2-412, P2-413, P2-414, P2-415, P2-416, P2-417, P2-418
+- 2026-11-25 15:37 [P2-392] skipped: Duplicate of P2-365 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:37 [P2-393] skipped: Duplicate of P2-366 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:37 [P2-394] skipped: Duplicate of P2-367 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:37 [P2-395] skipped: Duplicate of P2-368 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-396] skipped: Duplicate of P2-369 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-397] skipped: Duplicate of P2-370 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-398] skipped: Duplicate of P2-371 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-399] skipped: Duplicate of P2-372 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-400] skipped: Duplicate of P2-373 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-401] skipped: Duplicate of P2-374 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-402] skipped: Duplicate of P2-375 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-403] skipped: Duplicate of P2-376 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-404] skipped: Duplicate of P2-377 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-405] skipped: Duplicate of P2-378 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-406] skipped: Duplicate of P2-379 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-407] skipped: Duplicate of P2-380 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-408] skipped: Duplicate of P2-381 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-409] skipped: Duplicate of P2-382 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-410] skipped: Duplicate of P2-383 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-411] skipped: Duplicate of P2-384 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:38 [P2-412] skipped: Duplicate of P2-385 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:39 [P2-413] skipped: Duplicate of P2-386 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:39 [P2-414] skipped: Duplicate of P2-387 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:39 [P2-415] skipped: Duplicate of P2-388 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:39 [P2-416] skipped: Duplicate of P2-389 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:39 [P2-417] skipped: Duplicate of P2-390 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:39 [P2-418] skipped: Duplicate of P2-391 (RP-73 plan added twice by mistake)
+- 2026-11-25 15:39 [P2-014] deps now: P2-012, P2-013, P2-165, P2-166
+- 2026-11-25 15:39 [P2-015] deps now: P2-013, P2-165, P2-166
+- 2026-11-25 15:39 [P2-016] deps now: P2-015, P2-165, P2-166
+- 2026-11-25 15:39 [P2-019] deps now: P2-009, P2-165, P2-166
+- 2026-11-25 15:39 [P2-020] deps now: P2-014, P2-016, P2-165, P2-166
+- 2026-11-25 15:39 [P2-022] deps now: P2-014, P2-019, P2-165, P2-166
+- 2026-11-25 15:39 [P2-023] deps now: P2-007, P2-014, P2-165, P2-166
+- 2026-11-25 15:40 [P2-024] deps now: P2-014, P2-165, P2-166
+- 2026-11-25 15:40 [P2-029] deps now: P2-019, P2-165, P2-166
+- 2026-11-25 15:40 [P2-030] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-031] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-044] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-047] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-055] deps now: P2-013, P2-054, P2-165, P2-166
+- 2026-11-25 15:40 [P2-058] deps now: P2-036, P2-037, P2-165, P2-166
+- 2026-11-25 15:40 [P2-085] deps now: P2-165, P2-166
+- 2026-11-25 15:40 mentor message mmwvyq878 handled (triage answer): Honestly no: the golden street sign-off request lands about tomorrow morning (11 to 14 hours), the finished Bichhoo about tomorrow evening (14 to 18 hours).
+- 2026-11-25 15:40 [P2-086] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-087] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-088] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-091] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-092] deps now: P2-165, P2-166
+- 2026-11-25 15:40 [P2-093] deps now: P2-165, P2-166
+- 2026-11-25 15:41 [P2-094] deps now: P2-165, P2-166
+- 2026-11-25 15:41 [P2-101] deps now: P2-165, P2-124, P2-125, P2-126, P2-129, P2-130, P2-131, P2-133, P2-134, P2-142, P2-166
+- 2026-11-25 15:41 [P2-102] deps now: P2-165, P2-166
+- 2026-11-25 15:41 [P2-111] deps now: P2-165, P2-166
+- 2026-11-25 15:41 [P2-112] deps now: P2-165, P2-166
+- 2026-11-25 15:41 [P2-116] deps now: P2-165, P2-166
+- 2026-11-25 15:41 replan RP-73 done: Planned PD-02, PD-07, ST-01 (P2-365 to P2-391, lane main): light slot studies P2-366 to P2-368 and P2-390 run now; builds depend on P2-165; zone scripts P2-365 first; M01 route drive P2-389 is the new thing to play; P2-391 one polish batch. Held tasks now wait for P2-166. Duplicates P2-392 to P2-418 skipped. decisions.md 2026-11-25 RP-73, DEFERRED row for district 4 on.
+- 2026-11-25 15:48 mentor message mmwvz08qz handled (triage answer): Fair: each option is explained in the terminal with its pros, cons and my recommendation.
+- 2026-11-25 15:56 [P2-363] start (attempt 1): platform_engine audio script cost check fails on slow boots (0.021 to 0.05 ms against 0.02): judge it against a same-run reference
+- 2026-11-25 16:15 [P2-164] failed attempt 1: pd01_crossing_chowk at 22 near black in the lower half (luma 0.075 against 0.15): the junction asphalt gets no lamp light
+- 2026-11-25 16:15 [P2-164] start (attempt 2): Golden street in day, dusk and night to the target frames [approach: Narrow second round on one view: light the Chowk crossing's junction asphalt from real fittings (a blueprint lamp at the crossing or corner fittings reaching it), nothing else changed] [zones chandni_chowk_main, red_fort_surroundings: layout study, blueprint and target frames ready]
+- 2026-11-25 16:33 [P2-332] done: Panel cutter: cuts in the skin grid, borders pulled in and rolled, dark inner faces, wheel arches with an 18 mm lip and a dark liner, glass set in with a rubber edge, CUSTOM0 per vertex; test_saloon cut into bonnet, 4 doors, boot, wings, quarters, roof, bumpers. Verifier PASS at d6881aba: audit gaps 3.61 to 4.14 mm (bumpers 5.63 to 6.05), 7.5 mm deep, 1280 borders rolled, 0 open edges, triangles inside the bands, liner 0 px through, hinge edges 7.5 mm, swing overlap 0, CUSTOM0 clean on 13,688 vertices, platform_panels, platform_body, car_accel, platform_loft ok, full Godot suite ok, 0 console errors.
+- 2026-11-25 16:34 [P2-333] start (attempt 1): Part builders 1: glass, lamp units, the grille, plates with text
+- 2026-11-25 16:34 [P2-334] start (attempt 1): Part builders 2: bumpers, mirrors, handles, wipers, cladding, the interior tub [FORCED over open deps P2-333:doing: Batched with P2-333 in one builder run (owner 2026-11-25, faster car lane)]
+- 2026-11-25 17:23 added 1 tasks: P2-419
+- 2026-11-25 17:24 [P2-164] done: Golden street lit by day, dusk and night: lamp pools 6.4 to 19.4x the asphalt between lamps, headlight pools soft and faded near the camera, the whole Red Fort wall circuit floodlit (owner note), no cone shafts, matte night road (spec 0.3 and 0.5), dusk with lamps and shop glow on; round 2 added a blueprint crossing mast from owner photo 09 so pd01_crossing_chowk at 22 reads (lower 40 percent luma 0.075 to 0.171). Verifier round 1 passed all but the crossing; critic lm_red_fort 7.06. Orchestrator read the round 2 crossing shot. Full godot suite ok. Perf p95 12 to 15 ms matches main in loaded windows: P2-163 takes the clean number. Night life overlap: P2-365.

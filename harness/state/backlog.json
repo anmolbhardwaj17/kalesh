@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T09:04:03.522Z",
+  "updated": "2026-11-25T11:54:10.466Z",
   "phases": [
     {
       "id": "P0",
@@ -2682,7 +2682,8 @@
       "deps": [
         "P2-012",
         "P2-013",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2717,7 +2718,8 @@
       ],
       "deps": [
         "P2-013",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2751,7 +2753,8 @@
       ],
       "deps": [
         "P2-015",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2848,7 +2851,8 @@
       ],
       "deps": [
         "P2-009",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -2884,7 +2888,8 @@
       "deps": [
         "P2-014",
         "P2-016",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -2969,7 +2974,8 @@
       "deps": [
         "P2-014",
         "P2-019",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -3008,7 +3014,8 @@
       "deps": [
         "P2-007",
         "P2-014",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -3048,7 +3055,8 @@
       ],
       "deps": [
         "P2-014",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -3983,7 +3991,8 @@
       ],
       "deps": [
         "P2-019",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -4235,7 +4244,8 @@
         "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -4268,7 +4278,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -4925,7 +4936,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -4994,7 +5006,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -5240,7 +5253,8 @@
       "deps": [
         "P2-013",
         "P2-054",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -5345,7 +5359,8 @@
       "deps": [
         "P2-036",
         "P2-037",
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -6326,7 +6341,8 @@
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 3,
@@ -6354,7 +6370,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -6383,7 +6400,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -6449,7 +6467,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -6570,7 +6589,8 @@
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -6600,7 +6620,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -6629,7 +6650,8 @@
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -6660,7 +6682,8 @@
         "The owner's original complaint view is re-shot at the same camera and passes (kept as a permanent test view)"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 2,
@@ -7304,7 +7327,8 @@
         "P2-131",
         "P2-133",
         "P2-134",
-        "P2-142"
+        "P2-142",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -7334,7 +7358,8 @@
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -7597,7 +7622,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -7626,7 +7652,8 @@
         "The prop stands on the ground at real scale against the kit reference figure, nothing floating or sunk"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -7739,7 +7766,8 @@
         "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
       ],
       "deps": [
-        "P2-165"
+        "P2-165",
+        "P2-166"
       ],
       "agent": "builder",
       "priority": 1,
@@ -9336,7 +9364,8 @@
         "From P2-310 (2026-11-24): in the clean window also rerun perf_baseline, stream_teleport, city_access_bollards and relight_live_street. If perf_baseline stays over 12 ms, bisect the three P2-310 shader additions (ground_cover.gdshader walk wear, foliage.gdshader flowers, road_b.gdshader litter) and gate wear and litter on distance (decisions.md 2026-11-24).",
         "P2-311 round 2 verifier: quick red on load time only at load 9 to 18 (city_north_up 10.8 s, material_audit 13.5 s, enter_exit_vehicle 11.3 s vs 10 s; stream_teleport 2.05 to 2.30 s vs 2 s, also failed on main); perf_baseline not judged (p95 6.2 ms, 811 calls vs 600 warn). Rerun on a quiet machine.",
         "Checkpoint 2 (2026-11-25): quick scenarios load 9 to 15 s on a busy machine; bisect shows no code regression, the same commit reads 6.4 to 12 s by machine state. Baseline load sits at 9 to 10 s against a 10 s fail line, so quick goes red whenever anything else runs. Measure load on a quiet window and either cut boot time or set the line from the quiet number with a reason. The pilot bake read 620 s against 600 (repair 162 s, terrain 143 s, mesh 122 s) at load up to 12.5.",
-        "Street checkpoint 3 on main fa12a36d (after P2-350, P2-353, P2-355, P2-356, P2-358): verify --quick OK 13/13, 0 console errors, perf_baseline p95 5.4 ms clean at load 5.3."
+        "Street checkpoint 3 on main fa12a36d (after P2-350, P2-353, P2-355, P2-356, P2-358): verify --quick OK 13/13, 0 console errors, perf_baseline p95 5.4 ms clean at load 5.3.",
+        "Batch with P2-309 in one builder run (both are the quiet-window perf and load lines); then P2-307, then P2-165."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
@@ -9366,15 +9395,32 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 2,
       "notes": [
-        "From the P2-292 verifier: at night a narrow hard-edged pale-yellow bar lies on the road in the foreground, most likely a traffic headlight pool (game/vehicles/shaders/headlight_pool.gdshader): soften and widen it or fade it near the camera. Street lamp pools on the asphalt are faint at night."
+        "From the P2-292 verifier: at night a narrow hard-edged pale-yellow bar lies on the road in the foreground, most likely a traffic headlight pool (game/vehicles/shaders/headlight_pool.gdshader): soften and widen it or fade it near the camera. Street lamp pools on the asphalt are faint at night.",
+        "attempt 1 failed: pd01_crossing_chowk at 22 near black in the lower half (luma 0.075 against 0.15): the junction asphalt gets no lamp light",
+        "Correction: the night life overlap follow-up is P2-419 (not P2-365)."
       ],
       "created": "2026-11-15T16:18:06.442Z",
       "model": "opus",
       "order": 50,
-      "type": "area"
+      "type": "area",
+      "started": "2026-11-25T10:45:50.599Z",
+      "zones": [
+        "chandni_chowk_main",
+        "red_fort_surroundings"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Narrow second round on one view: light the Chowk crossing's junction asphalt from real fittings (a blueprint lamp at the crossing or corner fittings reaching it), nothing else changed",
+          "at": "2026-11-25T10:45:50.599Z"
+        }
+      ],
+      "done": "2026-11-25T11:54:01.406Z",
+      "summary": "Golden street lit by day, dusk and night: lamp pools 6.4 to 19.4x the asphalt between lamps, headlight pools soft and faded near the camera, the whole Red Fort wall circuit floodlit (owner note), no cone shafts, matte night road (spec 0.3 and 0.5), dusk with lamps and shop glow on; round 2 added a blueprint crossing mast from owner photo 09 so pd01_crossing_chowk at 22 reads (lower 40 percent luma 0.075 to 0.171). Verifier round 1 passed all but the crossing; critic lm_red_fort 7.06. Orchestrator read the round 2 crossing shot. Full godot suite ok. Perf p95 12 to 15 ms matches main in loaded windows: P2-163 takes the clean number. Night life overlap: P2-365.",
+      "commit": "fb0edecb"
     },
     {
       "id": "P2-165",
@@ -9450,7 +9496,8 @@
         "Owner 2026-11-16: this replan REWRITES the 32 tasks held behind P2-165 (list in the P2-165 deps and harness/design/DEFERRED.md, including P2-014,015,016,019,020,022,023,024,029,030,031,044,047,055,058,085,086,087,088,091,092,093,094,101,102,111,112,116). Do not run them as written. Keep their goals (the owner's complaints and requests), write fresh tasks per zone in act order, from the block sheet, the target board, the asset library, the golden street recipe and its measured cost, with the acceptance templates. Close every old task with a reason (covered by the asset library, done in the golden street, out of date after the map design, or rewritten as <new id>). No old task is left open or silently dropped.",
         "Correction: of the 32 tasks behind P2-165, 28 are the old finishing tasks to rewrite (the list above). P2-001 (approved references from the golden street), P2-036 (asset library batch 2) and P2-040 (the look-judge) were already rewritten by the audit plan and run as they are; P2-166 is this replan.",
         "Replan RP-34 and RP-35 (2026-11-20): eight owner-asked landmark tasks wait on this replan: P2-276 (south-west pilot edge bake), P2-277 and P2-279 to P2-280 (Gurudwara Bangla Sahib), P2-278 and P2-281 to P2-283 (Rashtrapati Bhavan, North and South Block, Vijay Chowk, the Raisina axis). Size and order them with the measured cost per street; keep them, the owner asked for both. The owner's choice of further landmarks comes from harness/design/LANDMARKS_STATUS.md.",
-        "P3 plan 2026-11-20: P3-007 (night city look) moved to P4 with a dep on this replan: rewrite it as zone tasks along the M02 route. P3 is planned (plan_P3.json): its in-city tasks carry a dep on P2-165 and the nav export P3-024 a dep on P2-213; the six pure logic tasks P3-016 to P3-021 and the text and card tasks P3-022 and P3-023 have none and may run early. Bring nothing of P3 forward that needs a bake or a game run before the gate."
+        "P3 plan 2026-11-20: P3-007 (night city look) moved to P4 with a dep on this replan: rewrite it as zone tasks along the M02 route. P3 is planned (plan_P3.json): its in-city tasks carry a dep on P2-165 and the nav export P3-024 a dep on P2-213; the six pure logic tasks P3-016 to P3-021 and the text and card tasks P3-022 and P3-023 have none and may run early. Bring nothing of P3 forward that needs a bake or a game run before the gate.",
+        "RP-73 (2026-11-25): districts PD-02 (P2-366, P2-370 to P2-375), PD-07 (P2-367, P2-376 to P2-381) and ST-01 (P2-368, P2-382 to P2-388) are planned, with the shared zone scripts P2-365, room net cards P2-369, the M01 route drive P2-389, the CP-05 study P2-390 and the district polish batch P2-391. In your table: P2-023 is covered for PD-02 and PD-07 (PD-03, PD-05, PD-06 and the Red Fort parking are left), P2-024 for ST-01 (Paharganj and GB Road left), P2-047 for PD-02 (PD-03 left). The 28 held tasks now depend on you so they never run as written. Proposed for your replan: rewrite the P2 exit to the golden gate plus these three zones, then run the remaining zones beside P3 and P4 in mission order (M04: PD-05, PD-06; M02: CP-01, CP-03, CP-05, CP-07; M03: IT-01, IT-03), sized from the cost rows the three zone gates write in GOLDEN_STREET.md section 11."
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 790,
@@ -15142,7 +15189,9 @@
         "P2-359 polish: ground floors should step with the ground along a long wall (shellgen.ts groundY is the highest ground under the footprint; the 5_-18 north row stands 1.3 to 2.4 m up over painted shutters). Seam shot p59_seam_main: 'Dariba Sona Sansaar' jeweller board over a cloth room (sign trade follows the room).",
         "P2-362 polish: lettered room images carry their own shop name ('Chandni Mithai Ghar' inside, 'Chain Se Mithai Ghar' on the board); same name in both. In a 9-trade kit a glow or flex board of the lightest trade draws its painted board cell as a band on a flex sheet.",
         "P2-360 Red Fort at 2.5 km (p2106_red_fort_2500_golden): thin dark lines and a floating trapezoid outline at the west foot round the moat and forecourt; the north-east wall run reads as a raised slab above the rest; the fort stands on bare plain with no city round it at that range (far city level). The 1 km camera stands among tower blocks and hides the fort (tests nothing).",
-        "P2-352 polish: stall tarp fade and table dust; handcart sacks with ties and a stained bed; median fence footing and rust at the post joins."
+        "P2-352 polish: stall tarp fade and table dust; handcart sacks with ties and a stained bed; median fence footing and rust at the post joins.",
+        "P2-164 polish: night fort wall flat coral, wants warm amber with a gradient up the wall, fittings at the base and a ground pool along the foot (pd01_fort_raised_owner_night); blown white patch in a tree crown over a lamp (pd01_market_fp_n_pools_night); median trees around masts glow too green.",
+        "P2-332 polish (cars): tan sliver of ground colour at the sill in the door shut line, gap 1 mm wider at the bottom (bay_gap_door); arch circle about 20 facets at 1 m (bay_wheel_fl); faint wing shading kink above the front door; face angle warnings player 12.87, traffic 22.18."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -15921,14 +15970,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-25T08:34:46.016Z"
+      "started": "2026-11-25T08:34:46.016Z",
+      "done": "2026-11-25T11:03:40.166Z",
+      "summary": "Panel cutter: cuts in the skin grid, borders pulled in and rolled, dark inner faces, wheel arches with an 18 mm lip and a dark liner, glass set in with a rubber edge, CUSTOM0 per vertex; test_saloon cut into bonnet, 4 doors, boot, wings, quarters, roof, bumpers. Verifier PASS at d6881aba: audit gaps 3.61 to 4.14 mm (bumpers 5.63 to 6.05), 7.5 mm deep, 1280 borders rolled, 0 open edges, triangles inside the bands, liner 0 px through, hinge edges 7.5 mm, swing overlap 0, CUSTOM0 clean on 13,688 vertices, platform_panels, platform_body, car_accel, platform_loft ok, full Godot suite ok, 0 console errors.",
+      "commit": "04a37b51"
     },
     {
       "id": "P2-333",
@@ -15950,13 +16002,14 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "started": "2026-11-25T11:04:03.293Z"
     },
     {
       "id": "P2-334",
@@ -15978,13 +16031,26 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 1,
+      "notes": [
+        "start forced over open deps P2-333:doing: Batched with P2-333 in one builder run (owner 2026-11-25, faster car lane)"
+      ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
-      "lane": "cars"
+      "lane": "cars",
+      "forcedDeps": [
+        {
+          "at": "2026-11-25T11:04:13.101Z",
+          "cmd": "start",
+          "reason": "Batched with P2-333 in one builder run (owner 2026-11-25, faster car lane)",
+          "deps": [
+            "P2-333:doing"
+          ]
+        }
+      ],
+      "started": "2026-11-25T11:04:13.104Z"
     },
     {
       "id": "P2-335",
@@ -16811,10 +16877,1557 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-25T08:34:14.679Z",
+      "model": "opus",
+      "type": "bug",
+      "started": "2026-11-25T10:26:20.208Z"
+    },
+    {
+      "id": "P2-364",
+      "phase": "P2",
+      "title": "Buildings inside the Red Fort are plain dark blocks: build them as the real ones (owner 2026-11-25)",
+      "desc": "Owner 2026-11-25 with his night view from 36 m up (harness/design/reference/owner/2026-11-25_red_fort_night_interior.png): 'you have just made red blocks. Those are actually buildings inside Redford. In that reddish theme only. Some of them are offices, some are like museums, some are like canteens, some are like reconstruction workplaces.' Today the fort's inside holds plain boxes. Build each from dated photos of the real ones: the British-era barracks now museums (Azadi ke Diwane, the Subhas Chandra Bose INA museum, Yaad-e-Jallian, Drishyakala), Chhatta Chowk's covered bazaar, the Naubat Khana, the Diwan-i-Aam in red sandstone, the white marble palaces along the river side (Rang Mahal, Khas Mahal, Diwan-i-Khas), the ASI offices, a canteen and the conservation workshops and scaffolds. Colours follow the photos (red sandstone, colonial lime-washed barracks, white marble), not one red. Lit at night as the real ones are. Map locked: footprints stay where the map has them; a move goes to the owner first.",
+      "accept": [
+        "Every interior footprint the map holds is a named building from a kit or recipe, none a plain box (list printed with its source photo)",
+        "Owner view re-shot at the same height by day and at --time=22, read beside dated photos: barracks, Naubat Khana, Diwan-i-Aam and the marble palaces recognisable",
+        "Critic score on the fort interior 7.0 or more, no line under 6 (one round rule); cost of the landmark inside its line",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-25: 'plus flag should be facing the street': the national flag on the Lahori Gate should face the street (the flag's face seen from Chandni Chowk and the crossing, flying west over the street), not edge-on. Fix it in this task with a shot from the golden street."
+      ],
+      "created": "2026-11-25T10:04:17.710Z",
+      "model": "opus",
+      "type": "landmark"
+    },
+    {
+      "id": "P2-365",
+      "phase": "P2",
+      "title": "Zone scripts take a zone id: fixed views, life and people metrics and the placement report read the zone from data",
+      "desc": "Replan RP-73 (owner 2026-11-25: \"we have to start working on other districts fast\"). The golden street's scripts are written for PD-01 only: harness/verify/scripts/golden_pd01_views.js (the 10 views are a constant in the file), golden_pd01_life.js and golden_pd01_people.js (the metric rings and the corridor box), and tools/plots/golden_report.mjs (RINGS and PLACES constants for pd01_market, pd01_fort, pd01_chowk, pd01_crossing, pd01_forecourt). Every district would copy them. Make one set that takes a zone id: harness/verify/scripts/zone_views.js, zone_life.js, zone_people.js (params zone=<id>, only=<view>, pose=true as today) and tools/plots/zone_report.mjs --zone <id> [--json]. They read one data file, harness/data/zone_views.json: { \"<zone>\": { \"area\": \"<area id>\", \"box_km\": [x0, x1, y0, y1], \"views\": [[name, x, z, heading, height_m]], \"rings\": { \"<ring>\": { \"group\": \"...\", \"m\": <length> } }, \"places\": [\"...\"], \"rows\": { ... the GOLDEN_STREET.md section 6 row ranges this zone checks ... } } }. Move PD-01's numbers into it unchanged. The golden_* files stay as thin wrappers that call the zone ones with zone=PD-01, so every scenario and brief that names them still works. World metres from km: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2 (game/world/tiles/index.json offset). The district zone studies (light slot, RP-73) already write their rows into zone_views.json in this shape: keep their rows. Scope: harness scripts and tools/plots only; no game code, no bake. Checks: the new vitest file, the PD-01 views, life and people scenarios once each. No verify --quick (the main checkpoint runs every 3 or 4 merges). Pillar: The city opens up.",
+      "accept": [
+        "zone_views.js zone=PD-01 shoots the same 10 views as before at --time=15: the printed poses match golden_pd01_views.js to 0.1 m and 1 degree, and the 10 shots are read",
+        "zone_life.js and zone_people.js with zone=PD-01 print GOLDEN_STREET.md rows 4 to 10 inside the same ranges as the golden scripts on the same commit (both outputs pasted)",
+        "tools/plots/zone_report.mjs --zone PD-01 gives the same pass or fail on every check as golden_report.mjs (diff of the two JSON check lists: 0 differences); golden_report.mjs keeps no copy of the logic",
+        "A vitest file covers the zone_views.json reader: a missing zone, a view outside box_km and a ring with no length are refused with a message; test:godot not needed, vitest green",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-165"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [],
-      "created": "2026-11-25T08:34:14.679Z",
+      "created": "2026-11-25T10:04:25.561Z",
+      "model": "opus",
+      "type": "tooling",
+      "lane": "main",
+      "order": 10
+    },
+    {
+      "id": "P2-366",
+      "phase": "P2",
+      "title": "PD-02 zone sheet (Chandni Chowk east half): fixed views, plots, anchors and the delta kinds, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake, no heavy lock; data and docs only), so it may run now beside the golden street builders. Zone PD-02, Chandni Chowk east half, tiles 0_-20 and 1_-20, area chandni_chowk_main (the same area and kit as the golden street; studygate.mjs status already prints PD-02 READY on the area's blueprint and the target board's pd01_market_front frames). Block sheet (harness/design/map/block_sheet.json): the walking street at its busiest, cycle rickshaws, the fountain chowk, cloth and sweets; anchor the fountain chowk and the gold dome of the gurudwara (quiet ground, respect rule); M04 and M06 use it. Write: (1) a `pd02` place in harness/data/blueprints/chandni_chowk_main.json in the format of its `golden` place (_format.json): plots both sides, the fountain chowk, the gurudwara front (Gurudwara Sis Ganj Sahib, photos C7 to C11 of harness/design/areas/chandni_chowk_main.md), sightlines, `per100m.props` and `per100m.life` taken from the golden Chowk numbers only where the photos agree, else from the photos with the tile numbers named; (2) a PD-02 row in harness/data/zone_views.json (shape in the zone scripts task: area, box_km, 6 to 8 views at eye 1.7 m plus one top view, rings, places, rows) and the same views as board views pd02_<view>_<day|dusk|night> in harness/data/benchmark.json at hours 15, 19 and 22, the way P2-158 added pd01_*; every view point on walkable ground of harness/design/map/roads/final_network.json and inside box_km; (3) add PD-02 to the zones of target pd01_market_front in harness/data/target_board.json (no new target study: the Chowk kit passes there); (4) a delta list in the blueprint place: every kind the plots want that asset set PD-01 lacks (node harness/bin/asset_library.mjs plans PD-01), at most 6 for the props task, the rest as polish rows; (5) the shop trades of the zone, each mapped to an existing room net card (tex_room_<trade>_net; this area keeps the golden cards) or listed as new for the art task. Pillar: The city opens up.",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints PD-02 READY and names the pd02 blueprint place (output pasted)",
+        "zone_views.json has a PD-02 row with 6 to 8 eye views and 1 top view, every point inside box_km and on walkable ground (a short node check prints each view's surface class)",
+        "benchmark.json has 3 lights of each PD-02 view (hours 15, 19, 22); the blueprint and facts vitest files pass, one file at a time",
+        "The delta list names at most 6 kinds with a planned source each; the trade list maps every shop trade to a card id",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.563Z",
+      "model": "opus",
+      "type": "tooling",
+      "lane": "main",
+      "order": 10
+    },
+    {
+      "id": "P2-367",
+      "phase": "P2",
+      "title": "PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views, gali target frames, delta kinds, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake, no heavy lock; data, photos and docs only), so it may run now. Zone PD-07, Kagazi Bazaar and Kitab Sadak (invented names, the real Chawri Bazar and Nai Sarak), tiles -2_-17, -1_-17, 0_-17, -1_-18, area chandni_chowk_galis (sheet and layout study exist; studygate says blueprint MISSING and no target frames). Block sheet: brass, paper, wedding cards, schoolbooks; the deepest Metro station; anchor the crossroads with the Metro stair and the brass pots stacked to the first floor; the M01 gali shortcut runs through it; M04, M08, M58 use it. Work like P2-158 did for PD-01, shorter: (1) harness/data/blueprints/chandni_chowk_galis.json with a `pd07` place (format _format.json): the lane section per lane (widths from the sheet: Chawri Bazar about 8 to 10 m before parking, bazaar lanes about 4 m, small galis 2.5 to 3.5 m) against final_network.json, plots both sides, the crossroads anchor, wires, parking, `per100m.props` and `per100m.life`; (2) facts in the area facts file (checkable, like pd01_*); (3) a PD-07 row in harness/data/zone_views.json (shape in the zone scripts task) with 6 to 8 eye views (1.7 m, one at 1.4 m in an auto down the shortcut) and one top view, plus the views as board views pd07_<view>_<light> in benchmark.json at hours 15, 19, 22; (4) a target board entry for the old city lane (harness/data/target_board.json, kind of P2-143): per light 2 game frames from the local games folder (craft) and 2 dated Delhi photos of these lanes from Commons with licence (content), zones PD-07, PD-05, PD-06; the owner signs it on the Board page (a notice, never wait); (5) the delta list: kinds the plots want that asset set PD-01 lacks (asset_library.mjs plans PD-01), at most 6, the rest polish rows; (6) the shop trades with a card id each, new trades named tex_room_chandni_chowk_galis_<trade>_net and _night for the art task. Pillar: The city opens up (and the M01 shortcut, pillar 2).",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints PD-07 READY (blueprint and target frames found; output pasted)",
+        "zone_views.json has a PD-07 row with 6 to 8 eye views and 1 top view, every point inside box_km and on walkable or drivable ground (surface class printed per view); benchmark.json carries them in 3 lights",
+        "The blueprint gives a section for every lane of the M01 shortcut with width in metres and its photo tile; the blueprint and facts vitest files pass",
+        "The delta list names at most 6 kinds with a planned source; every trade has a card id; every target photo has its date and licence",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.563Z",
+      "model": "opus",
+      "type": "tooling",
+      "lane": "main",
+      "order": 20
+    },
+    {
+      "id": "P2-368",
+      "phase": "P2",
+      "title": "ST-01 zone study (Ajmeri Gate forecourt): blueprint, facts, fixed views, forecourt target frames, delta kinds, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake, no heavy lock; data, photos and docs only), so it may run now. Zone ST-01, the Ajmeri Gate forecourt, tiles -3_-14, -3_-15, -2_-14, -2_-15, area gb_road_ajmeri_gate (sheet with 30 Commons photos C1 to C30 and its layout study exist; studygate says blueprint MISSING and no target frames). Block sheet: M01 ends here; porters in red, a hundred taxis, nobody in a line; the three lives first meet here in M07; anchor the station clock, and Ajmeri Gate standing in the road; uses M01, M07, M08, M51. Owner photos of the gate: harness/design/reference/owner/ajmeri_gate/ (01 front arch, 02 bastion with traffic, 03 side with tree and plaza; local and gitignored, listed in OWNER_PHOTOS.md, never copied). Write: (1) harness/data/blueprints/gb_road_ajmeri_gate.json with an `st01` place: the forecourt apron (sheet: 8 to 10 m deep before a long two storey colonnade, white columns, red brick base, yellow and black kerb), the auto, e-rickshaw and cab rows (4 to 6 wide), the drop-off bay of M01, the arch sign over the road, the lamp mast cluster, the foot over bridge, the road round the gate, `per100m.props` and `per100m.life`; (2) facts in the area facts file, with Ajmeri Gate's real position from OSM or Wikidata for the landmark task (it is not in the landmark registry yet); (3) a ST-01 row in harness/data/zone_views.json (shape in the zone scripts task) with 6 to 8 eye views (one at 1.4 m in an auto entering the drop-off) and one top view, and the views as board views st01_<view>_<light> in benchmark.json at hours 15, 19, 22; (4) a target board entry for the transit forecourt (2 game frames per light, 2 dated photos per light from the sheet, the owner's 3 as owner frames), zones ST-01; the owner signs it on the Board page (a notice, never wait); (5) the delta list against asset set PD-01, at most 6 kinds; (6) the shop and stall trades with a card id each, new ones named tex_room_gb_road_ajmeri_gate_<trade>_net and _night; (7) which building kit the forecourt's shops use (so the build task turns the folded rooms on for it). Pillar: The city opens up, and Three lives, one city (the station is where the three lives first cross).",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints ST-01 READY (output pasted)",
+        "zone_views.json has a ST-01 row with 6 to 8 eye views and 1 top view inside box_km on walkable or drivable ground (surface class printed); benchmark.json carries them in 3 lights",
+        "The facts give Ajmeri Gate's position with its source id and the drop-off bay's corners in km; the blueprint and facts vitest files pass",
+        "The delta list names at most 6 kinds with a planned source; every trade has a card id and the shop kit is named",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.563Z",
+      "model": "opus",
+      "type": "tooling",
+      "lane": "main",
+      "order": 30
+    },
+    {
+      "id": "P2-369",
+      "phase": "P2",
+      "title": "Art cards: folded room nets for the new trades of PD-07 and ST-01 (tex_room_<area>_<trade>_net and _night)",
+      "desc": "Replan RP-73, light slot (touches harness/requests only). The golden street's ground floor shops are folded rooms from one unfolded box net image per trade (decisions.md 2026-11-25 P2-350; the 24 cards tex_room_<trade>_net and tex_room_<trade>_net_night in harness/requests/assets.json, plus-shaped cross: back wall in the middle, left and right walls, ceiling and floor). The new districts get nets per area: read the trade lists of the PD-07 study (area chandni_chowk_galis: brass and steel pots, paper and cards, wedding cards, schoolbooks and the like) and the ST-01 study (area gb_road_ajmeri_gate: station front shops and stalls), and register one card pair per new trade, ids tex_room_chandni_chowk_galis_<trade>_net, tex_room_gb_road_ajmeri_gate_<trade>_net and their _night cards, with the exact net layout, size and format of the existing cards and prompts from STYLE_BIBLE.md and the area sheet's photos (dated, current). A trade an existing card already covers reuses it (no new card). Order them at the top of To make by the district build order (PD-07 first). Nothing waits for them: the build tasks use the stand-in net unfolded in code from the old room photo, and a dropped file replaces it. Pillar: The city opens up.",
+      "accept": [
+        "Every new trade of the two studies has a _net and a _net_night card, or a line naming the existing card it reuses (count printed: new cards and reused)",
+        "node harness/bin/assets.mjs list shows the new cards with the same size and layout fields as tex_room_cloth_net; harness/requests/assets.json parses",
+        "The cards sit at the top of To make in the build order PD-07, then ST-01",
+        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md"
+      ],
+      "deps": [
+        "P2-367",
+        "P2-368"
+      ],
+      "agent": "art-director",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.563Z",
+      "model": "sonnet",
+      "type": "art",
+      "lane": "main",
+      "order": 40
+    },
+    {
+      "id": "P2-370",
+      "phase": "P2",
+      "title": "PD-02 fronts, ground and folded rooms: the Chowk east half from the golden kit (Chandni Chowk east)",
+      "desc": "Replan RP-73. First district after the golden street; it proves the golden kit spreads at speed. Zone PD-02 (Chandni Chowk east half, tiles 0_-20 and 1_-20), area chandni_chowk_main, blueprint place `pd02` and views in harness/data/zone_views.json (from the PD-02 zone sheet). Reuse, do not rebuild: the bazaar kit and its folded rooms (P2-350, P2-359: modules in their shell's tile), the trade boards (P2-362), the sandstone Chowk ground and median (P2-159), the shop fronts open by day (P2-313), the restyle rings of the golden blueprint. Do: extend the restyle and front rules from the golden place to the pd02 plots, check the folded rooms reach every ground floor shop of the zone (0 unfolded), and fix only what the zone's views show wrong against the photos and target pd01_market_front. Out of scope: the fountain chowk and the gurudwara (anchors task), props and life (their tasks). One bake at the end (merge main first). One round rule: critic 7.0 or more with no line under 6 merges; what kept it under 7.5 goes as rows on the district polish batch. Checks: zone_views.js zone=PD-02 in day, zone_report.mjs --zone PD-02, test:godot once; no verify --quick (main checkpoint every 3 or 4 merges). Pillar: The city opens up.",
+      "accept": [
+        "Folded rooms: 0 unfolded ground floor shops in tiles 0_-20 and 1_-20 (the fold count printed by the room build, before and after)",
+        "Chowk ground: 0 asphalt texels on any Chandni Chowk piece in the PD-02 eye views (ground check printed)",
+        "Critic score of the PD-02 fronts from 2 eye views and 1 close shot (1 to 3 m) beside photos of the sheet: 7.0 or more, no line under 6, scored by the critic through reality.mjs critic",
+        "Frame p95 of the PD-02 views at --time=15 at or under 10 ms (load printed; the quiet window number comes in the zone gate); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-365",
+        "P2-366"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.564Z",
+      "model": "opus",
+      "type": "area",
+      "lane": "main",
+      "order": 20
+    },
+    {
+      "id": "P2-371",
+      "phase": "P2",
+      "title": "PD-02 anchors: the fountain chowk and the Gurudwara Sis Ganj Sahib front, quiet ground",
+      "desc": "Replan RP-73. Zone PD-02, area chandni_chowk_main, blueprint place `pd02` (anchors and positions from the PD-02 zone sheet). The block's anchor: the fountain chowk and the gold dome of the gurudwara. Build both as the street sees them: the gurudwara front (white marble face, gold domes and finials, the entrance steps, the shoe and head-cover counters, the kesari flag Nishan Sahib) from photos C7 to C11 of harness/design/areas/chandni_chowk_main.md, with its far level for the Chowk views; the fountain chowk with its fountain and the roads that meet there. Register the gurudwara in the landmark registry through harness/data/landmarks.overrides.json at its real position (signature tier, 10 m). Respect rule (GAME.md): a place of worship is quiet ground: no combat, no mission arena, no mocking sign or prop, worshippers shown with dignity; the respect rule check passes on it. Code meshes and library materials only, through intake. One round rule. One bake at the end. No verify --quick (checkpoint). Pillar: The city opens up (first sight of a landmark is a moment).",
+      "accept": [
+        "The gurudwara stands within 10 m of its registry position, north up and -Z (landmark position test green)",
+        "Critic score of the gurudwara front from the PD-02 view that faces it and one close shot at 3 m beside photo C7: 7.0 or more, no line under 6",
+        "Respect rule: the quiet ground flag covers the gurudwara plot and its steps (test), and the verifier reads 2 shots for it",
+        "Level 0 under the landmark triangle budget of its tier and the far level read from the PD-02 top view (counts printed); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [
+        "P2-370"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.564Z",
+      "model": "opus",
+      "type": "landmark",
+      "lane": "main",
+      "order": 30
+    },
+    {
+      "id": "P2-372",
+      "phase": "P2",
+      "title": "PD-02 street dressing by recipe and points, with the M04 main road scooter route kept clear",
+      "desc": "Replan RP-73. Zone PD-02, area chandni_chowk_main. The golden Chowk recipes already dress the rest of the Chowk (ring cc_main in harness/data/dressing.json: 181 of 205 per 100 m, bollards 131 of 155, no median beds yet; GOLDEN_STREET.md section 8 'Placed by recipe'). Give PD-02 its own ring from the pd02 blueprint numbers, lay the median beds (dressing.json `beds`, as P2-160 did in the golden Chowk), place the delta kinds the PD-02 props need only if they passed intake (the PD-02 delta list; at most the kinds already in the library, else they stay polish rows), and the blueprint points (kiosks, lamps, handcarts at the fountain chowk). Add the input-only route scenario route_m04_main_road: a scooter from the PD-05 lane mouth out along the Chowk to the Red Fort end, real inputs only. Checks: zone_report.mjs --zone PD-02, the dressing test file, route_m04_main_road once; no verify --quick (checkpoint). Pillar: The city opens up, and Filmi, never cheap (the M04 getaway).",
+      "accept": [
+        "Props per 100 m in the PD-02 ring within 15 percent of the pd02 blueprint for every kind (zone_report.mjs --zone PD-02 printed); 0 props in lanes, crossings or doorways (tools/plots/dressing.test.ts green)",
+        "route_m04_main_road passes with inputs only: the scooter reaches the Red Fort end without touching a wall or prop for more than 1 s (scenario output pasted)",
+        "Dressing GPU cost in the busiest PD-02 view 0.5 ms or less (city_dressing_busiest, load printed)",
+        "Clone check: 0 flags on the PD-02 walk shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [
+        "P2-370"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.564Z",
+      "model": "opus",
+      "type": "prop",
+      "lane": "main",
+      "order": 40
+    },
+    {
+      "id": "P2-373",
+      "phase": "P2",
+      "title": "PD-02 life by data: cycle rickshaws and two-wheelers, the walking crowd and the sound bed (Chandni Chowk east)",
+      "desc": "Replan RP-73. Zone PD-02. The golden street's life systems are data driven (P2-161 traffic and parked vehicles in game/data/traffic/zones.json, P2-162 people at life points and the ambient beds; GOLDEN_STREET.md section 6 rows 7, 10, 11, 13). Add a pd02 zone row with the pd02 blueprint's per100m.life: inside the Chowk only cycle rickshaws, e-rickshaw stands outside the bollard line and two-wheelers (access test, no car on any Chowk piece), the walking crowd (the busiest street of the game: 30 to 70 people in the Chowk views by day, dusk 1.2 times day, night 3 to 12), the bed sfx_amb_old_city_avenue with vendor calls and gurudwara kirtan at its door (quiet, no combat). No new system: if a number needs code, that is a polish row. Checks: zone_life.js and zone_people.js zone=PD-02, test:godot once; no verify --quick (checkpoint). May run in one builder run with the PD-02 dressing task (batching rule), each marked done on its own. Pillar: The city opens up.",
+      "accept": [
+        "People in view in the PD-02 eye views: day 30 to 70, dusk 1.2 times day within 20 percent, night 3 to 12 (zone_people.js printed); 0 people in lanes or inside geometry (test)",
+        "0 cars and 0 autos on any Chowk piece over a 2 minute run; cycle rickshaws and two-wheelers move inside it (zone_life.js printed)",
+        "People 0.6 ms or less and vehicles 0.4 ms or less in the busiest PD-02 view (printed with load); no silence over 5 s by day (audio debug info); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-372"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.565Z",
+      "model": "opus",
+      "type": "area",
+      "lane": "main",
+      "order": 50
+    },
+    {
+      "id": "P2-374",
+      "phase": "P2",
+      "title": "PD-02 in day, dusk and night: lamp pools, shop glow and the gurudwara lit from its own fittings",
+      "desc": "Replan RP-73. Zone PD-02, views in zone_views.json. The light rig is shared and passed on PD-01 (P2-164: lamp pools, headlights, night readability, the light has a source rule). Shoot the PD-02 views at --time=15, 19 and 22 with life on, fix only what this zone shows: heritage lamp pools on the Chowk, folded room glow at dusk (the _night stand-ins), the gurudwara's own lights (it is lit at night in the photos), no light without a source. One round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=PD-02 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Night at --time=22 in 3 PD-02 eye views: the Chowk edge, the bollards and people at 20 m read in the shot; a lamp pool centre at least twice the luminance of the paving midway between two lamps (printed)",
+        "Light has a source and sheen checks: 0 flags on the PD-02 views at --time=19 and 22",
+        "Frame p95 of the PD-02 views at --time=22 at or under 10 ms (fail 12), load printed; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-374, then --compare P2-374; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-371",
+        "P2-373"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.565Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "main",
+      "order": 60
+    },
+    {
+      "id": "P2-375",
+      "phase": "P2",
+      "title": "PD-02 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
+      "desc": "Replan RP-73. Zone PD-02. The orchestrator builds the blind packet (node harness/bin/judge.mjs for PD-02, its board views pd02_*_<light>, life on) and spawns the look-judge (exam passed) as P2-165 did for PD-01; the same bar as GOLDEN_STREET.md section 6 row 1. A blocker goes back to the task that owns it for its one fix round; everything under the bar that is not a blocker goes as rows on the district polish batch, never a new task. Measure the zone's cost in a quiet window (perfwindow.mjs) and write a row to GOLDEN_STREET.md section 11 beside PD-01: hours, builder runs, verifier runs and the frame cost, so the next districts are sized from real numbers. Then zones.mjs final PD-02, and show the zone's day, dusk and night views in the Ready for your eye feed with a notice: never wait; his notes become fix tasks. Pillar: The city opens up.",
+      "accept": [
+        "A look-judge report for PD-02 with verdict final in day, dusk and night, every view D 8 and C 8 or more, from a judge whose last exam passed (report path given)",
+        "Quiet window cost: frame p95 of the PD-02 views 10 ms or less in each light (fail 12), draw calls under 3,500 (perfwindow.mjs output pasted)",
+        "GOLDEN_STREET.md section 11 has the PD-02 row (hours, runs, cost); zones.json marks PD-02 final; the Ready feed notice is up",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-374"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.565Z",
+      "type": "audit",
+      "lane": "main",
+      "order": 70
+    },
+    {
+      "id": "P2-376",
+      "phase": "P2",
+      "title": "PD-07 lanes, buildings and folded rooms: Kagazi Bazaar from the gali kit, the M01 shortcut lanes at their real widths",
+      "desc": "Replan RP-73. Zone PD-07, Kagazi Bazaar and Kitab Sadak (tiles -2_-17, -1_-17, 0_-17, -1_-18), area chandni_chowk_galis, blueprint place `pd07` and views from the PD-07 zone study. The lane recipe (GOLDEN_STREET.md section 10, step 2): 2 to 5 m lanes, walls close on both sides, wires overhead, the M01 shortcut drivable by auto. Reuse: the gali kit and its trade boards (P2-362), the folded rooms of P2-350 (today only the bazaar kit folds: set the fold flag for the gali kit's ground floor shops, with stand-in nets unfolded in code from the old room photo until the tex_room_chandni_chowk_galis_<trade>_net cards arrive), the ground model, the plot pass. Build the lanes at the blueprint widths against the signed roads (the map is locked: a width that disagrees with the network goes to the owner as a notice with a recommended default, and the build goes on with the signed roads), the shop-house rows of 3 to 5 floors with added floors and raised thresholds, the crossroads anchor with the Metro stair. Props and life are their own tasks. One bake at the end (merge main first). One round rule. Checks: zone_views.js zone=PD-07 in day, zone_report.mjs --zone PD-07, test:godot once; no verify --quick (checkpoint). Pillar: The city opens up, and Filmi, never cheap (the shortcut).",
+      "accept": [
+        "Lane widths of the M01 shortcut lanes within 0.5 m of the blueprint section at 5 m steps (printed per lane); no building inside a drivable lane (test)",
+        "Folded rooms: 0 unfolded ground floor shops of the gali kit in the 4 tiles (fold count printed before and after)",
+        "Critic score of the PD-07 fronts from 2 eye views and 1 close shot (1 to 3 m) beside dated photos of the sheet: 7.0 or more, no line under 6",
+        "Frame p95 of the PD-07 views at --time=15 at or under 10 ms (load printed); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-365",
+        "P2-367"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.565Z",
+      "model": "opus",
+      "type": "area",
+      "lane": "main",
+      "order": 80
+    },
+    {
+      "id": "P2-377",
+      "phase": "P2",
+      "title": "PD-07 delta props through intake, scored in one critic batch (brass pot stacks, paper bundles and the rest of the delta list)",
+      "desc": "Replan RP-73. Zone PD-07, area chandni_chowk_galis. Build only the kinds of the PD-07 delta list (at most 6; the study names them, for example stacked brass and steel pots to the first floor, paper and card bundles, book stacks on a takht, a porter's handcart load) as code meshes through the asset library intake (P2-150; harness/bin/asset_library.mjs), with the prop rules: real scale, contact with the ground, wear, triangle and texel budgets of the kind. Score all of them in one critic batch (one reality.mjs critic run for the batch, not one task per prop); a kind at 7.0 or more with no line under 6 is placeable (one round rule, decisions.md 2026-11-25 P2-351), a kind under 7.0 gets its one fix round inside this task, then stays off the street as a polish row. Views: the PD-07 eye views and one close shot per kind beside its photo. No verify --quick (checkpoint). Pillar: The city opens up.",
+      "accept": [
+        "Every delta kind has an asset library entry and passed intake (intake report pasted, one line per kind)",
+        "One critic batch scores every kind: 7.0 or more with no line under 6 for each kind that goes on the street (scores entered through reality.mjs critic, list printed)",
+        "Level 0 of each kind inside its kind's triangle budget (counts printed); material_audit passes on the close shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-376"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "model": "opus",
+      "type": "prop",
+      "lane": "main",
+      "order": 90
+    },
+    {
+      "id": "P2-378",
+      "phase": "P2",
+      "title": "PD-07 dressing, wires and parked two-wheelers by recipe, with the M01 gali shortcut and the M04 gali route kept drivable",
+      "desc": "Replan RP-73. Zone PD-07. Add a pd07 ring to harness/data/dressing.json from the pd07 blueprint per100m.props (recipes, points, wires on the P2-353 pole and bay system: dense bundles over the lanes, every line 5.8 m over a lane where traffic runs and 3 m over the ground), goods spill at the shop fronts, the delta kinds that passed. Two input-only route scenarios: route_m01_gali_shortcut (an auto from the PD-01 side through the Kagazi Bazaar lanes toward Ajmeri Gate, the M01 shortcut) and route_m04_galis (a scooter out of the bazaar lanes). The dressing must never block them: a prop that does is moved, not the route. Checks: zone_report.mjs --zone PD-07, the dressing test, the two routes once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the shortcut and the getaway), and The city opens up.",
+      "accept": [
+        "route_m01_gali_shortcut and route_m04_galis pass with inputs only: no wall or prop touched for more than 1 s and no stop over 3 s (scenario outputs pasted)",
+        "Props per 100 m in the pd07 ring within 15 percent of the blueprint per kind; 0 props in lanes or doorways (zone_report.mjs and dressing.test.ts printed)",
+        "Every wire 5.8 m or more over a drivable lane and 3 m over the ground (minimum printed); dressing GPU cost in the busiest PD-07 view 0.5 ms or less (load printed); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [
+        "P2-377"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "model": "opus",
+      "type": "prop",
+      "lane": "main",
+      "order": 100
+    },
+    {
+      "id": "P2-379",
+      "phase": "P2",
+      "title": "PD-07 life by data: two-wheelers, cycle rickshaws, porters and the wholesale crowd, and the lane sound bed",
+      "desc": "Replan RP-73. Zone PD-07. A pd07 row in game/data/traffic/zones.json and the people life points from the pd07 blueprint per100m.life, on the systems of P2-161 and P2-162 (no new system; a number that needs code is a polish row): two-wheelers and cycle rickshaws in the lanes, autos only where the lane takes them (the M01 shortcut), porters with loads and handcarts (the wholesale schedule: busy by day, shut by night), people standing at the shop steps. Sound: the lane bed (narrow lanes are louder and closer than the avenue: reuse sfx_amb_old_city_avenue with a lane mix or register a new card sfx_amb_old_city_lane with a placeholder). Checks: zone_life.js and zone_people.js zone=PD-07, test:godot once; no verify --quick (checkpoint). May be batched with the PD-07 dressing task in one builder run. Pillar: The city opens up.",
+      "accept": [
+        "People in view in the PD-07 eye views: day 20 to 50, night 2 to 10 (zone_people.js printed); 0 people inside geometry or standing in the driven line of route_m01_gali_shortcut (test)",
+        "Moving two-wheelers and rickshaws in the lanes over a 2 minute run with 0 overlaps and 0 off-lane (zone_life.js printed)",
+        "People 0.6 ms or less and vehicles 0.4 ms or less in the busiest PD-07 view (printed with load); no silence over 5 s by day; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-378"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "model": "opus",
+      "type": "area",
+      "lane": "main",
+      "order": 110
+    },
+    {
+      "id": "P2-380",
+      "phase": "P2",
+      "title": "PD-07 in day, dusk and night: lane light from real fittings, shop glow, readable lanes at night",
+      "desc": "Replan RP-73. Zone PD-07, views in zone_views.json. Shoot the PD-07 views at --time=15, 19 and 22 with life on, on the shared light rig that passed on PD-01 (P2-164). The lanes have no street lamps in most stretches: light comes from bulbs at shop fronts, tube lights, wall brackets and the folded rooms' night nets; at night most shutters are down. Fix only what this zone shows; one round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=PD-07 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Night at --time=22 in 3 PD-07 eye views (one in the auto at 1.4 m): the lane edges, the walls and a person at 15 m read in the shot (builder and verifier read it)",
+        "Light has a source and sheen checks: 0 flags on the PD-07 views at --time=19 and 22",
+        "Frame p95 of the PD-07 views at --time=22 at or under 10 ms (fail 12), load printed; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-380, then --compare P2-380; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-379"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "main",
+      "order": 120
+    },
+    {
+      "id": "P2-381",
+      "phase": "P2",
+      "title": "PD-07 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
+      "desc": "Replan RP-73. Zone PD-07. As the PD-02 zone gate: judge.mjs packet of the pd07_* board views with life on, the look-judge (exam passed) at the GOLDEN_STREET.md section 6 row 1 bar; a blocker back to its owning task for its one fix round; the rest as rows on the district polish batch. Quiet window cost (perfwindow.mjs), a PD-07 row in GOLDEN_STREET.md section 11 (hours, runs, cost), zones.mjs final PD-07, the day, dusk and night views in the Ready feed with a notice; never wait. Pillar: The city opens up.",
+      "accept": [
+        "A look-judge report for PD-07 with verdict final in day, dusk and night, every view D 8 and C 8 or more, from a judge whose last exam passed",
+        "Quiet window cost: frame p95 of the PD-07 views 10 ms or less in each light (fail 12), draw calls under 3,500 (perfwindow.mjs output pasted)",
+        "GOLDEN_STREET.md section 11 has the PD-07 row; zones.json marks PD-07 final; the Ready feed notice is up",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-380"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "type": "audit",
+      "lane": "main",
+      "order": 130
+    },
+    {
+      "id": "P2-382",
+      "phase": "P2",
+      "title": "ST-01 forecourt ground, the station front colonnade and the drop-off bay (Ajmeri Gate forecourt)",
+      "desc": "Replan RP-73. Zone ST-01, the Ajmeri Gate forecourt (tiles -3_-14, -3_-15, -2_-14, -2_-15), area gb_road_ajmeri_gate, blueprint place `st01` and views from the ST-01 zone study. The station edge (GOLDEN_STREET.md section 10, step 3): the forecourt as a parking and apron polygon, not a street (sheet: about 8 to 10 m deep, a yellow and black kerb, painted auto bays in rows), the long two storey station colonnade (white columns, red brick base, painted wrap panels on the upper floor) as the New Delhi station front (registry new_delhi_q3634456), the drop-off bay of M01 at the corners the study gives, the arch sign over the entry road, the shops on the far side with folded rooms on the kit the study names (stand-in nets until the tex_room_gb_road_ajmeri_gate_<trade>_net cards arrive). Reuse the ground model, kerb and surface classes, the plot pass and the material library; the map is locked (a disagreement goes to the owner as a notice with a default; the build goes on). The Ajmeri Gate monument is its own task. One bake at the end (merge main first). One round rule. Checks: zone_views.js zone=ST-01 in day, zone_report.mjs --zone ST-01, test:godot once; no verify --quick (checkpoint). Pillar: The city opens up, and Three lives, one city.",
+      "accept": [
+        "The drop-off bay is drivable apron with its kerb: an auto can stop inside the bay corners of the facts file (a test places the bay and checks the surface class under all four corners)",
+        "Critic score of the station front from 2 ST-01 eye views and 1 close shot (1 to 3 m) of the colonnade base beside photos C2 to C6: 7.0 or more, no line under 6",
+        "Folded rooms: 0 unfolded ground floor shops of the named kit in the 4 tiles (fold count printed)",
+        "Frame p95 of the ST-01 views at --time=15 at or under 10 ms (load printed); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-365",
+        "P2-368"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "model": "opus",
+      "type": "area",
+      "lane": "main",
+      "order": 140
+    },
+    {
+      "id": "P2-383",
+      "phase": "P2",
+      "title": "ST-01 anchor: Ajmeri Gate, the Mughal gate standing in the road, with traffic round it",
+      "desc": "Replan RP-73. Zone ST-01, area gb_road_ajmeri_gate. Ajmeri Gate (1644, one of the gates of Shahjahanabad) is not in the landmark registry: add it through harness/data/landmarks.overrides.json at the position the ST-01 study gives (from OSM or Wikidata; signature tier, 10 m) and build it from the owner's photos (harness/design/reference/owner/ajmeri_gate/ 01 front arch, 02 bastion with traffic, 03 side with tree and plaza; local, never copied) and the sheet's dated Commons photos: the arched gateway in rubble stone with its red sandstone dressing, the bastions, the small plaza and tree, the island traffic goes round. Code meshes and library materials through intake; a far level for the station views. The road round it stays the signed road. One round rule. One bake at the end. No verify --quick (checkpoint). Pillar: The city opens up (first sight of a landmark is a moment).",
+      "accept": [
+        "Ajmeri Gate stands within 10 m of its registry position, north up and -Z (landmark position test green)",
+        "Critic score from the ST-01 view that faces it and one close shot at 3 m beside owner photo 01: 7.0 or more, no line under 6",
+        "No traffic lane crosses the gate's footprint and its island kerb is closed (test); level 0 inside its tier's triangle budget (printed); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [
+        "P2-382"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "model": "opus",
+      "type": "landmark",
+      "lane": "main",
+      "order": 150
+    },
+    {
+      "id": "P2-384",
+      "phase": "P2",
+      "title": "ST-01 delta props through intake, scored in one critic batch (luggage piles, porter trolleys, the lamp mast cluster and the rest of the delta list)",
+      "desc": "Replan RP-73. Zone ST-01, area gb_road_ajmeri_gate. Build only the kinds of the ST-01 delta list (at most 6; the study names them, for example luggage piles and bundles, porter trolleys, the tall lamp mast with its cluster of heads, the taxi and auto rank boards, queue barriers) as code meshes through the asset library intake (P2-150), with the prop rules (real scale, ground contact, wear, budgets). One critic batch for all of them (one reality.mjs critic run); 7.0 or more with no line under 6 is placeable (one round rule); a kind under 7.0 gets its one fix round inside this task, then stays off the street as a polish row. No verify --quick (checkpoint). Pillar: The city opens up.",
+      "accept": [
+        "Every delta kind has an asset library entry and passed intake (intake report pasted, one line per kind)",
+        "One critic batch scores every kind: 7.0 or more with no line under 6 for each kind that goes on the street (scores entered through reality.mjs critic)",
+        "Level 0 of each kind inside its kind's triangle budget (counts printed); material_audit passes on the close shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-382"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.566Z",
+      "model": "opus",
+      "type": "prop",
+      "lane": "main",
+      "order": 160
+    },
+    {
+      "id": "P2-385",
+      "phase": "P2",
+      "title": "ST-01 dressing by recipe and points, with the M01 drop-off route by auto",
+      "desc": "Replan RP-73. Zone ST-01. Add an st01 ring and points to harness/data/dressing.json from the st01 blueprint (the arch sign, the lamp mast, barriers, bins, benches, rank boards, stalls and the delta kinds that passed), never in a lane, a bay or a doorway. One input-only route scenario: route_m01_station_dropoff, an auto from the Ajmeri Gate road into the forecourt that stops inside the drop-off bay (GAME.md M01 step 4). Checks: zone_report.mjs --zone ST-01, the dressing test, the route once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the deadline drive ends here).",
+      "accept": [
+        "route_m01_station_dropoff passes with inputs only: the auto stops with all four wheels inside the bay within 90 s of the start (scenario output pasted)",
+        "Props per 100 m within 15 percent of the st01 blueprint per kind; 0 props in lanes, bays or doorways (zone_report.mjs and dressing.test.ts printed)",
+        "Dressing GPU cost in the busiest ST-01 view 0.5 ms or less (load printed); clone check 0 flags on the walk shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [
+        "P2-383",
+        "P2-384"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.567Z",
+      "model": "opus",
+      "type": "prop",
+      "lane": "main",
+      "order": 170
+    },
+    {
+      "id": "P2-386",
+      "phase": "P2",
+      "title": "ST-01 life by data: auto and taxi ranks, porters in red, travellers with luggage and the station sound bed",
+      "desc": "Replan RP-73. Zone ST-01. A st01 row in game/data/traffic/zones.json and life points from the st01 blueprint per100m.life, on the P2-161 and P2-162 systems (no new system; a number that needs code is a polish row): autos, e-rickshaws and cabs in rank rows 4 to 6 wide with drivers by them, vehicles dropping off and leaving, porters in red with loads, travellers with luggage, the crowd at the entrance (the transit schedule: busy at every hour, quieter after midnight). Sound: a station bed (announcements, horns, the crowd) as a new card sfx_amb_station_forecourt with a placeholder, or the closest existing bed. Checks: zone_life.js and zone_people.js zone=ST-01, test:godot once; no verify --quick (checkpoint). May be batched with the ST-01 dressing task. Pillar: Three lives, one city, and The city opens up.",
+      "accept": [
+        "People in view in the ST-01 eye views: day 40 to 100, night 10 to 40 (zone_people.js printed); 0 people in lanes or inside geometry (test)",
+        "Rank rows hold 12 to 30 autos and cabs in the forecourt with 0 overlaps over a 2 minute run, and vehicles drop off and leave (zone_life.js printed)",
+        "People 0.6 ms or less and vehicles 0.4 ms or less in the busiest ST-01 view (printed with load); no silence over 5 s; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-385"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.567Z",
+      "model": "opus",
+      "type": "area",
+      "lane": "main",
+      "order": 180
+    },
+    {
+      "id": "P2-387",
+      "phase": "P2",
+      "title": "ST-01 in day, dusk and night: the lamp mast cluster, the lit station front and the gate floodlit",
+      "desc": "Replan RP-73. Zone ST-01, views in zone_views.json. Shoot the ST-01 views at --time=15, 19 and 22 with life on, on the shared light rig (P2-164). The forecourt is lit from the tall mast cluster and the station front; Ajmeri Gate is floodlit as the real one is; no light without a source. One round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=ST-01 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Night at --time=22 in 3 ST-01 eye views: the bay kerb, the rank rows and people at 20 m read in the shot (builder and verifier read it)",
+        "Light has a source and sheen checks: 0 flags on the ST-01 views at --time=19 and 22",
+        "Frame p95 of the ST-01 views at --time=22 at or under 10 ms (fail 12), load printed; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-387, then --compare P2-387; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-386"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.567Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "main",
+      "order": 190
+    },
+    {
+      "id": "P2-388",
+      "phase": "P2",
+      "title": "ST-01 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
+      "desc": "Replan RP-73. Zone ST-01. As the PD-02 zone gate: judge.mjs packet of the st01_* board views with life on, the look-judge (exam passed) at the GOLDEN_STREET.md section 6 row 1 bar; a blocker back to its owning task for its one fix round; the rest as rows on the district polish batch. Quiet window cost (perfwindow.mjs), a ST-01 row in GOLDEN_STREET.md section 11 (hours, runs, cost), zones.mjs final ST-01, the views in the Ready feed with a notice; never wait. Pillar: The city opens up.",
+      "accept": [
+        "A look-judge report for ST-01 with verdict final in day, dusk and night, every view D 8 and C 8 or more, from a judge whose last exam passed",
+        "Quiet window cost: frame p95 of the ST-01 views 10 ms or less in each light (fail 12), draw calls under 3,500 (perfwindow.mjs output pasted)",
+        "GOLDEN_STREET.md section 11 has the ST-01 row; zones.json marks ST-01 final; the Ready feed notice is up",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-387"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.567Z",
+      "type": "audit",
+      "lane": "main",
+      "order": 200
+    },
+    {
+      "id": "P2-389",
+      "phase": "P2",
+      "title": "New to play: the M01 route at the bar, from the Red Fort stand through the Kagazi Bazaar shortcut to the Ajmeri Gate drop-off",
+      "desc": "Replan RP-73, the new thing the owner plays after the first districts: the whole drive of M01 (GAME.md, milestones.json M01 steps 1 to 4) through three final zones, PD-01, PD-07 and ST-01, with traffic, people and sound, in free roam (the mission system comes in P3). Write the play script route_m01_spine: an auto from the PD-01 stand (pd01_stand), north round the crossing, into the Kagazi Bazaar lanes by the shortcut (route_m01_gali_shortcut's line), out to the Ajmeri Gate road and into the ST-01 drop-off bay, real inputs only; and its twin by the main road. Shoot player-height frames at each zone's entry and at the bay. Measure the drive time against the travel budget (harness/data/accept_templates.json travel_budget; normal leg 3 min, auto max 5). Run playcopy.mjs --verified after the merge and put the route in the dashboard notice so the owner can drive it. Checks: the two scripts once each, test:godot once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the deadline drive), and The city opens up.",
+      "accept": [
+        "route_m01_spine and route_m01_spine_main pass with inputs only from the stand to the bay: no wall touched for more than 1 s, no stop over 5 s outside a red signal (outputs pasted)",
+        "Drive time of each route inside 5 min (auto max of the travel budget), printed against the budget",
+        "Frame p95 over the whole drive at or under 10 ms at --time=15 (fail 12), the worst second named; 6 player-height frames (2 per zone) read",
+        "The play copy has the route and the dashboard notice tells the owner where to start it; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-381",
+        "P2-388",
+        "P2-242"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.567Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "main",
+      "order": 210
+    },
+    {
+      "id": "P2-390",
+      "phase": "P2",
+      "title": "CP-05 zone study (Pahadi Market on Janpath, Rafiq's stand): blueprint, facts, fixed views, target frames, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake; data, photos and docs only), so the fourth district is ready the moment P2-166 plans it. Zone CP-05, Pahadi Market on Janpath (invented name, tiles -5_-7 and -4_-7), area janpath (sheet and layout study exist; studygate says blueprint MISSING and no target frames). Block sheet: a stall market on the pavement and Rafiq's auto stand, the driver's home stand; anchor the stand's neem tree and its tea stall; M01 ends a fare here, M02 starts near it. Write harness/data/blueprints/janpath.json with a `cp05` place (plots, the stall line, the stand, sightlines, per100m props and life), facts, a CP-05 row in harness/data/zone_views.json (shape in the zone scripts task) with 6 to 8 eye views and a top view and the board views cp05_<view>_<light> in benchmark.json, a target board entry for the planned white CBD and market street (2 game frames and 2 dated photos per light), the delta list against asset set PD-01 (at most 6) and the trades with card ids (new ones tex_room_janpath_<trade>_net and _night). Pillar: The city opens up.",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints CP-05 READY (output pasted)",
+        "zone_views.json has a CP-05 row with 6 to 8 eye views and 1 top view inside box_km on walkable or drivable ground (surface class printed); benchmark.json carries them in 3 lights",
+        "The delta list names at most 6 kinds with a planned source; every trade has a card id; the blueprint and facts vitest files pass",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.568Z",
+      "model": "opus",
+      "type": "tooling",
+      "lane": "main"
+    },
+    {
+      "id": "P2-391",
+      "phase": "P2",
+      "title": "District polish batch after the PD-02, PD-07 and ST-01 gates: the judges' non-blocker findings and the one round leftovers",
+      "desc": "Replan RP-73. One batch with one verifier pass, like P2-308 for the golden street. Fault list: (a) every non-blocker finding of the PD-02, PD-07 and ST-01 look-judge reports; (b) the rows each district task left under 7.5 by the one round rule (critic lines named in its summary); (c) the polish rows of the three delta lists. Work only on the named rows, in the zone's fixed views (harness/data/zone_views.json); a row that needs a shared system change goes to the city-wide task behind P2-165 with a DEFERRED.md row. One round. No verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Each row of the fault list is answered fixed or left with its reason, with the view or shot that shows it (table in the report)",
+        "Critic rescore of every kind or front touched: no line under 6, the score printed before and after",
+        "Frame p95 of each zone's views at --time=15 still at or under 10 ms (load printed); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-391, then --compare P2-391; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-375",
+        "P2-381",
+        "P2-388"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T10:04:25.568Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "main"
+    },
+    {
+      "id": "P2-392",
+      "phase": "P2",
+      "title": "Zone scripts take a zone id: fixed views, life and people metrics and the placement report read the zone from data",
+      "desc": "Replan RP-73 (owner 2026-11-25: \"we have to start working on other districts fast\"). The golden street's scripts are written for PD-01 only: harness/verify/scripts/golden_pd01_views.js (the 10 views are a constant in the file), golden_pd01_life.js and golden_pd01_people.js (the metric rings and the corridor box), and tools/plots/golden_report.mjs (RINGS and PLACES constants for pd01_market, pd01_fort, pd01_chowk, pd01_crossing, pd01_forecourt). Every district would copy them. Make one set that takes a zone id: harness/verify/scripts/zone_views.js, zone_life.js, zone_people.js (params zone=<id>, only=<view>, pose=true as today) and tools/plots/zone_report.mjs --zone <id> [--json]. They read one data file, harness/data/zone_views.json: { \"<zone>\": { \"area\": \"<area id>\", \"box_km\": [x0, x1, y0, y1], \"views\": [[name, x, z, heading, height_m]], \"rings\": { \"<ring>\": { \"group\": \"...\", \"m\": <length> } }, \"places\": [\"...\"], \"rows\": { ... the GOLDEN_STREET.md section 6 row ranges this zone checks ... } } }. Move PD-01's numbers into it unchanged. The golden_* files stay as thin wrappers that call the zone ones with zone=PD-01, so every scenario and brief that names them still works. World metres from km: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2 (game/world/tiles/index.json offset). The district zone studies (light slot, RP-73) already write their rows into zone_views.json in this shape: keep their rows. Scope: harness scripts and tools/plots only; no game code, no bake. Checks: the new vitest file, the PD-01 views, life and people scenarios once each. No verify --quick (the main checkpoint runs every 3 or 4 merges). Pillar: The city opens up.",
+      "accept": [
+        "zone_views.js zone=PD-01 shoots the same 10 views as before at --time=15: the printed poses match golden_pd01_views.js to 0.1 m and 1 degree, and the 10 shots are read",
+        "zone_life.js and zone_people.js with zone=PD-01 print GOLDEN_STREET.md rows 4 to 10 inside the same ranges as the golden scripts on the same commit (both outputs pasted)",
+        "tools/plots/zone_report.mjs --zone PD-01 gives the same pass or fail on every check as golden_report.mjs (diff of the two JSON check lists: 0 differences); golden_report.mjs keeps no copy of the logic",
+        "A vitest file covers the zone_views.json reader: a missing zone, a view outside box_km and a ring with no length are refused with a message; test:godot not needed, vitest green",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-165"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-365 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.804Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-393",
+      "phase": "P2",
+      "title": "PD-02 zone sheet (Chandni Chowk east half): fixed views, plots, anchors and the delta kinds, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake, no heavy lock; data and docs only), so it may run now beside the golden street builders. Zone PD-02, Chandni Chowk east half, tiles 0_-20 and 1_-20, area chandni_chowk_main (the same area and kit as the golden street; studygate.mjs status already prints PD-02 READY on the area's blueprint and the target board's pd01_market_front frames). Block sheet (harness/design/map/block_sheet.json): the walking street at its busiest, cycle rickshaws, the fountain chowk, cloth and sweets; anchor the fountain chowk and the gold dome of the gurudwara (quiet ground, respect rule); M04 and M06 use it. Write: (1) a `pd02` place in harness/data/blueprints/chandni_chowk_main.json in the format of its `golden` place (_format.json): plots both sides, the fountain chowk, the gurudwara front (Gurudwara Sis Ganj Sahib, photos C7 to C11 of harness/design/areas/chandni_chowk_main.md), sightlines, `per100m.props` and `per100m.life` taken from the golden Chowk numbers only where the photos agree, else from the photos with the tile numbers named; (2) a PD-02 row in harness/data/zone_views.json (shape in the zone scripts task: area, box_km, 6 to 8 views at eye 1.7 m plus one top view, rings, places, rows) and the same views as board views pd02_<view>_<day|dusk|night> in harness/data/benchmark.json at hours 15, 19 and 22, the way P2-158 added pd01_*; every view point on walkable ground of harness/design/map/roads/final_network.json and inside box_km; (3) add PD-02 to the zones of target pd01_market_front in harness/data/target_board.json (no new target study: the Chowk kit passes there); (4) a delta list in the blueprint place: every kind the plots want that asset set PD-01 lacks (node harness/bin/asset_library.mjs plans PD-01), at most 6 for the props task, the rest as polish rows; (5) the shop trades of the zone, each mapped to an existing room net card (tex_room_<trade>_net; this area keeps the golden cards) or listed as new for the art task. Pillar: The city opens up.",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints PD-02 READY and names the pd02 blueprint place (output pasted)",
+        "zone_views.json has a PD-02 row with 6 to 8 eye views and 1 top view, every point inside box_km and on walkable ground (a short node check prints each view's surface class)",
+        "benchmark.json has 3 lights of each PD-02 view (hours 15, 19, 22); the blueprint and facts vitest files pass, one file at a time",
+        "The delta list names at most 6 kinds with a planned source each; the trade list maps every shop trade to a card id",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-366 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.805Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-394",
+      "phase": "P2",
+      "title": "PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views, gali target frames, delta kinds, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake, no heavy lock; data, photos and docs only), so it may run now. Zone PD-07, Kagazi Bazaar and Kitab Sadak (invented names, the real Chawri Bazar and Nai Sarak), tiles -2_-17, -1_-17, 0_-17, -1_-18, area chandni_chowk_galis (sheet and layout study exist; studygate says blueprint MISSING and no target frames). Block sheet: brass, paper, wedding cards, schoolbooks; the deepest Metro station; anchor the crossroads with the Metro stair and the brass pots stacked to the first floor; the M01 gali shortcut runs through it; M04, M08, M58 use it. Work like P2-158 did for PD-01, shorter: (1) harness/data/blueprints/chandni_chowk_galis.json with a `pd07` place (format _format.json): the lane section per lane (widths from the sheet: Chawri Bazar about 8 to 10 m before parking, bazaar lanes about 4 m, small galis 2.5 to 3.5 m) against final_network.json, plots both sides, the crossroads anchor, wires, parking, `per100m.props` and `per100m.life`; (2) facts in the area facts file (checkable, like pd01_*); (3) a PD-07 row in harness/data/zone_views.json (shape in the zone scripts task) with 6 to 8 eye views (1.7 m, one at 1.4 m in an auto down the shortcut) and one top view, plus the views as board views pd07_<view>_<light> in benchmark.json at hours 15, 19, 22; (4) a target board entry for the old city lane (harness/data/target_board.json, kind of P2-143): per light 2 game frames from the local games folder (craft) and 2 dated Delhi photos of these lanes from Commons with licence (content), zones PD-07, PD-05, PD-06; the owner signs it on the Board page (a notice, never wait); (5) the delta list: kinds the plots want that asset set PD-01 lacks (asset_library.mjs plans PD-01), at most 6, the rest polish rows; (6) the shop trades with a card id each, new trades named tex_room_chandni_chowk_galis_<trade>_net and _night for the art task. Pillar: The city opens up (and the M01 shortcut, pillar 2).",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints PD-07 READY (blueprint and target frames found; output pasted)",
+        "zone_views.json has a PD-07 row with 6 to 8 eye views and 1 top view, every point inside box_km and on walkable or drivable ground (surface class printed per view); benchmark.json carries them in 3 lights",
+        "The blueprint gives a section for every lane of the M01 shortcut with width in metres and its photo tile; the blueprint and facts vitest files pass",
+        "The delta list names at most 6 kinds with a planned source; every trade has a card id; every target photo has its date and licence",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-367 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.805Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-395",
+      "phase": "P2",
+      "title": "ST-01 zone study (Ajmeri Gate forecourt): blueprint, facts, fixed views, forecourt target frames, delta kinds, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake, no heavy lock; data, photos and docs only), so it may run now. Zone ST-01, the Ajmeri Gate forecourt, tiles -3_-14, -3_-15, -2_-14, -2_-15, area gb_road_ajmeri_gate (sheet with 30 Commons photos C1 to C30 and its layout study exist; studygate says blueprint MISSING and no target frames). Block sheet: M01 ends here; porters in red, a hundred taxis, nobody in a line; the three lives first meet here in M07; anchor the station clock, and Ajmeri Gate standing in the road; uses M01, M07, M08, M51. Owner photos of the gate: harness/design/reference/owner/ajmeri_gate/ (01 front arch, 02 bastion with traffic, 03 side with tree and plaza; local and gitignored, listed in OWNER_PHOTOS.md, never copied). Write: (1) harness/data/blueprints/gb_road_ajmeri_gate.json with an `st01` place: the forecourt apron (sheet: 8 to 10 m deep before a long two storey colonnade, white columns, red brick base, yellow and black kerb), the auto, e-rickshaw and cab rows (4 to 6 wide), the drop-off bay of M01, the arch sign over the road, the lamp mast cluster, the foot over bridge, the road round the gate, `per100m.props` and `per100m.life`; (2) facts in the area facts file, with Ajmeri Gate's real position from OSM or Wikidata for the landmark task (it is not in the landmark registry yet); (3) a ST-01 row in harness/data/zone_views.json (shape in the zone scripts task) with 6 to 8 eye views (one at 1.4 m in an auto entering the drop-off) and one top view, and the views as board views st01_<view>_<light> in benchmark.json at hours 15, 19, 22; (4) a target board entry for the transit forecourt (2 game frames per light, 2 dated photos per light from the sheet, the owner's 3 as owner frames), zones ST-01; the owner signs it on the Board page (a notice, never wait); (5) the delta list against asset set PD-01, at most 6 kinds; (6) the shop and stall trades with a card id each, new ones named tex_room_gb_road_ajmeri_gate_<trade>_net and _night; (7) which building kit the forecourt's shops use (so the build task turns the folded rooms on for it). Pillar: The city opens up, and Three lives, one city (the station is where the three lives first cross).",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints ST-01 READY (output pasted)",
+        "zone_views.json has a ST-01 row with 6 to 8 eye views and 1 top view inside box_km on walkable or drivable ground (surface class printed); benchmark.json carries them in 3 lights",
+        "The facts give Ajmeri Gate's position with its source id and the drop-off bay's corners in km; the blueprint and facts vitest files pass",
+        "The delta list names at most 6 kinds with a planned source; every trade has a card id and the shop kit is named",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-368 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.805Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-396",
+      "phase": "P2",
+      "title": "Art cards: folded room nets for the new trades of PD-07 and ST-01 (tex_room_<area>_<trade>_net and _night)",
+      "desc": "Replan RP-73, light slot (touches harness/requests only). The golden street's ground floor shops are folded rooms from one unfolded box net image per trade (decisions.md 2026-11-25 P2-350; the 24 cards tex_room_<trade>_net and tex_room_<trade>_net_night in harness/requests/assets.json, plus-shaped cross: back wall in the middle, left and right walls, ceiling and floor). The new districts get nets per area: read the trade lists of the PD-07 study (area chandni_chowk_galis: brass and steel pots, paper and cards, wedding cards, schoolbooks and the like) and the ST-01 study (area gb_road_ajmeri_gate: station front shops and stalls), and register one card pair per new trade, ids tex_room_chandni_chowk_galis_<trade>_net, tex_room_gb_road_ajmeri_gate_<trade>_net and their _night cards, with the exact net layout, size and format of the existing cards and prompts from STYLE_BIBLE.md and the area sheet's photos (dated, current). A trade an existing card already covers reuses it (no new card). Order them at the top of To make by the district build order (PD-07 first). Nothing waits for them: the build tasks use the stand-in net unfolded in code from the old room photo, and a dropped file replaces it. Pillar: The city opens up.",
+      "accept": [
+        "Every new trade of the two studies has a _net and a _net_night card, or a line naming the existing card it reuses (count printed: new cards and reused)",
+        "node harness/bin/assets.mjs list shows the new cards with the same size and layout fields as tex_room_cloth_net; harness/requests/assets.json parses",
+        "The cards sit at the top of To make in the build order PD-07, then ST-01",
+        "Every card has an id, an intent, a size and format from the asset contract of its kind, and a prompt that follows STYLE_BIBLE.md"
+      ],
+      "deps": [
+        "P2-394",
+        "P2-395"
+      ],
+      "agent": "art-director",
+      "priority": 2,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-369 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.805Z",
+      "model": "sonnet",
+      "type": "art"
+    },
+    {
+      "id": "P2-397",
+      "phase": "P2",
+      "title": "PD-02 fronts, ground and folded rooms: the Chowk east half from the golden kit (Chandni Chowk east)",
+      "desc": "Replan RP-73. First district after the golden street; it proves the golden kit spreads at speed. Zone PD-02 (Chandni Chowk east half, tiles 0_-20 and 1_-20), area chandni_chowk_main, blueprint place `pd02` and views in harness/data/zone_views.json (from the PD-02 zone sheet). Reuse, do not rebuild: the bazaar kit and its folded rooms (P2-350, P2-359: modules in their shell's tile), the trade boards (P2-362), the sandstone Chowk ground and median (P2-159), the shop fronts open by day (P2-313), the restyle rings of the golden blueprint. Do: extend the restyle and front rules from the golden place to the pd02 plots, check the folded rooms reach every ground floor shop of the zone (0 unfolded), and fix only what the zone's views show wrong against the photos and target pd01_market_front. Out of scope: the fountain chowk and the gurudwara (anchors task), props and life (their tasks). One bake at the end (merge main first). One round rule: critic 7.0 or more with no line under 6 merges; what kept it under 7.5 goes as rows on the district polish batch. Checks: zone_views.js zone=PD-02 in day, zone_report.mjs --zone PD-02, test:godot once; no verify --quick (main checkpoint every 3 or 4 merges). Pillar: The city opens up.",
+      "accept": [
+        "Folded rooms: 0 unfolded ground floor shops in tiles 0_-20 and 1_-20 (the fold count printed by the room build, before and after)",
+        "Chowk ground: 0 asphalt texels on any Chandni Chowk piece in the PD-02 eye views (ground check printed)",
+        "Critic score of the PD-02 fronts from 2 eye views and 1 close shot (1 to 3 m) beside photos of the sheet: 7.0 or more, no line under 6, scored by the critic through reality.mjs critic",
+        "Frame p95 of the PD-02 views at --time=15 at or under 10 ms (load printed; the quiet window number comes in the zone gate); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-392",
+        "P2-393"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-370 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.805Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-398",
+      "phase": "P2",
+      "title": "PD-02 anchors: the fountain chowk and the Gurudwara Sis Ganj Sahib front, quiet ground",
+      "desc": "Replan RP-73. Zone PD-02, area chandni_chowk_main, blueprint place `pd02` (anchors and positions from the PD-02 zone sheet). The block's anchor: the fountain chowk and the gold dome of the gurudwara. Build both as the street sees them: the gurudwara front (white marble face, gold domes and finials, the entrance steps, the shoe and head-cover counters, the kesari flag Nishan Sahib) from photos C7 to C11 of harness/design/areas/chandni_chowk_main.md, with its far level for the Chowk views; the fountain chowk with its fountain and the roads that meet there. Register the gurudwara in the landmark registry through harness/data/landmarks.overrides.json at its real position (signature tier, 10 m). Respect rule (GAME.md): a place of worship is quiet ground: no combat, no mission arena, no mocking sign or prop, worshippers shown with dignity; the respect rule check passes on it. Code meshes and library materials only, through intake. One round rule. One bake at the end. No verify --quick (checkpoint). Pillar: The city opens up (first sight of a landmark is a moment).",
+      "accept": [
+        "The gurudwara stands within 10 m of its registry position, north up and -Z (landmark position test green)",
+        "Critic score of the gurudwara front from the PD-02 view that faces it and one close shot at 3 m beside photo C7: 7.0 or more, no line under 6",
+        "Respect rule: the quiet ground flag covers the gurudwara plot and its steps (test), and the verifier reads 2 shots for it",
+        "Level 0 under the landmark triangle budget of its tier and the far level read from the PD-02 top view (counts printed); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [
+        "P2-397"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-371 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.806Z",
+      "model": "opus",
+      "type": "landmark"
+    },
+    {
+      "id": "P2-399",
+      "phase": "P2",
+      "title": "PD-02 street dressing by recipe and points, with the M04 main road scooter route kept clear",
+      "desc": "Replan RP-73. Zone PD-02, area chandni_chowk_main. The golden Chowk recipes already dress the rest of the Chowk (ring cc_main in harness/data/dressing.json: 181 of 205 per 100 m, bollards 131 of 155, no median beds yet; GOLDEN_STREET.md section 8 'Placed by recipe'). Give PD-02 its own ring from the pd02 blueprint numbers, lay the median beds (dressing.json `beds`, as P2-160 did in the golden Chowk), place the delta kinds the PD-02 props need only if they passed intake (the PD-02 delta list; at most the kinds already in the library, else they stay polish rows), and the blueprint points (kiosks, lamps, handcarts at the fountain chowk). Add the input-only route scenario route_m04_main_road: a scooter from the PD-05 lane mouth out along the Chowk to the Red Fort end, real inputs only. Checks: zone_report.mjs --zone PD-02, the dressing test file, route_m04_main_road once; no verify --quick (checkpoint). Pillar: The city opens up, and Filmi, never cheap (the M04 getaway).",
+      "accept": [
+        "Props per 100 m in the PD-02 ring within 15 percent of the pd02 blueprint for every kind (zone_report.mjs --zone PD-02 printed); 0 props in lanes, crossings or doorways (tools/plots/dressing.test.ts green)",
+        "route_m04_main_road passes with inputs only: the scooter reaches the Red Fort end without touching a wall or prop for more than 1 s (scenario output pasted)",
+        "Dressing GPU cost in the busiest PD-02 view 0.5 ms or less (city_dressing_busiest, load printed)",
+        "Clone check: 0 flags on the PD-02 walk shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [
+        "P2-397"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-372 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.806Z",
+      "model": "opus",
+      "type": "prop"
+    },
+    {
+      "id": "P2-400",
+      "phase": "P2",
+      "title": "PD-02 life by data: cycle rickshaws and two-wheelers, the walking crowd and the sound bed (Chandni Chowk east)",
+      "desc": "Replan RP-73. Zone PD-02. The golden street's life systems are data driven (P2-161 traffic and parked vehicles in game/data/traffic/zones.json, P2-162 people at life points and the ambient beds; GOLDEN_STREET.md section 6 rows 7, 10, 11, 13). Add a pd02 zone row with the pd02 blueprint's per100m.life: inside the Chowk only cycle rickshaws, e-rickshaw stands outside the bollard line and two-wheelers (access test, no car on any Chowk piece), the walking crowd (the busiest street of the game: 30 to 70 people in the Chowk views by day, dusk 1.2 times day, night 3 to 12), the bed sfx_amb_old_city_avenue with vendor calls and gurudwara kirtan at its door (quiet, no combat). No new system: if a number needs code, that is a polish row. Checks: zone_life.js and zone_people.js zone=PD-02, test:godot once; no verify --quick (checkpoint). May run in one builder run with the PD-02 dressing task (batching rule), each marked done on its own. Pillar: The city opens up.",
+      "accept": [
+        "People in view in the PD-02 eye views: day 30 to 70, dusk 1.2 times day within 20 percent, night 3 to 12 (zone_people.js printed); 0 people in lanes or inside geometry (test)",
+        "0 cars and 0 autos on any Chowk piece over a 2 minute run; cycle rickshaws and two-wheelers move inside it (zone_life.js printed)",
+        "People 0.6 ms or less and vehicles 0.4 ms or less in the busiest PD-02 view (printed with load); no silence over 5 s by day (audio debug info); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-399"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-373 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.806Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-401",
+      "phase": "P2",
+      "title": "PD-02 in day, dusk and night: lamp pools, shop glow and the gurudwara lit from its own fittings",
+      "desc": "Replan RP-73. Zone PD-02, views in zone_views.json. The light rig is shared and passed on PD-01 (P2-164: lamp pools, headlights, night readability, the light has a source rule). Shoot the PD-02 views at --time=15, 19 and 22 with life on, fix only what this zone shows: heritage lamp pools on the Chowk, folded room glow at dusk (the _night stand-ins), the gurudwara's own lights (it is lit at night in the photos), no light without a source. One round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=PD-02 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Night at --time=22 in 3 PD-02 eye views: the Chowk edge, the bollards and people at 20 m read in the shot; a lamp pool centre at least twice the luminance of the paving midway between two lamps (printed)",
+        "Light has a source and sheen checks: 0 flags on the PD-02 views at --time=19 and 22",
+        "Frame p95 of the PD-02 views at --time=22 at or under 10 ms (fail 12), load printed; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-401, then --compare P2-401; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-398",
+        "P2-400"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-374 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.807Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-402",
+      "phase": "P2",
+      "title": "PD-02 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
+      "desc": "Replan RP-73. Zone PD-02. The orchestrator builds the blind packet (node harness/bin/judge.mjs for PD-02, its board views pd02_*_<light>, life on) and spawns the look-judge (exam passed) as P2-165 did for PD-01; the same bar as GOLDEN_STREET.md section 6 row 1. A blocker goes back to the task that owns it for its one fix round; everything under the bar that is not a blocker goes as rows on the district polish batch, never a new task. Measure the zone's cost in a quiet window (perfwindow.mjs) and write a row to GOLDEN_STREET.md section 11 beside PD-01: hours, builder runs, verifier runs and the frame cost, so the next districts are sized from real numbers. Then zones.mjs final PD-02, and show the zone's day, dusk and night views in the Ready for your eye feed with a notice: never wait; his notes become fix tasks. Pillar: The city opens up.",
+      "accept": [
+        "A look-judge report for PD-02 with verdict final in day, dusk and night, every view D 8 and C 8 or more, from a judge whose last exam passed (report path given)",
+        "Quiet window cost: frame p95 of the PD-02 views 10 ms or less in each light (fail 12), draw calls under 3,500 (perfwindow.mjs output pasted)",
+        "GOLDEN_STREET.md section 11 has the PD-02 row (hours, runs, cost); zones.json marks PD-02 final; the Ready feed notice is up",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-401"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-375 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.807Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-403",
+      "phase": "P2",
+      "title": "PD-07 lanes, buildings and folded rooms: Kagazi Bazaar from the gali kit, the M01 shortcut lanes at their real widths",
+      "desc": "Replan RP-73. Zone PD-07, Kagazi Bazaar and Kitab Sadak (tiles -2_-17, -1_-17, 0_-17, -1_-18), area chandni_chowk_galis, blueprint place `pd07` and views from the PD-07 zone study. The lane recipe (GOLDEN_STREET.md section 10, step 2): 2 to 5 m lanes, walls close on both sides, wires overhead, the M01 shortcut drivable by auto. Reuse: the gali kit and its trade boards (P2-362), the folded rooms of P2-350 (today only the bazaar kit folds: set the fold flag for the gali kit's ground floor shops, with stand-in nets unfolded in code from the old room photo until the tex_room_chandni_chowk_galis_<trade>_net cards arrive), the ground model, the plot pass. Build the lanes at the blueprint widths against the signed roads (the map is locked: a width that disagrees with the network goes to the owner as a notice with a recommended default, and the build goes on with the signed roads), the shop-house rows of 3 to 5 floors with added floors and raised thresholds, the crossroads anchor with the Metro stair. Props and life are their own tasks. One bake at the end (merge main first). One round rule. Checks: zone_views.js zone=PD-07 in day, zone_report.mjs --zone PD-07, test:godot once; no verify --quick (checkpoint). Pillar: The city opens up, and Filmi, never cheap (the shortcut).",
+      "accept": [
+        "Lane widths of the M01 shortcut lanes within 0.5 m of the blueprint section at 5 m steps (printed per lane); no building inside a drivable lane (test)",
+        "Folded rooms: 0 unfolded ground floor shops of the gali kit in the 4 tiles (fold count printed before and after)",
+        "Critic score of the PD-07 fronts from 2 eye views and 1 close shot (1 to 3 m) beside dated photos of the sheet: 7.0 or more, no line under 6",
+        "Frame p95 of the PD-07 views at --time=15 at or under 10 ms (load printed); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-392",
+        "P2-394"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-376 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.807Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-404",
+      "phase": "P2",
+      "title": "PD-07 delta props through intake, scored in one critic batch (brass pot stacks, paper bundles and the rest of the delta list)",
+      "desc": "Replan RP-73. Zone PD-07, area chandni_chowk_galis. Build only the kinds of the PD-07 delta list (at most 6; the study names them, for example stacked brass and steel pots to the first floor, paper and card bundles, book stacks on a takht, a porter's handcart load) as code meshes through the asset library intake (P2-150; harness/bin/asset_library.mjs), with the prop rules: real scale, contact with the ground, wear, triangle and texel budgets of the kind. Score all of them in one critic batch (one reality.mjs critic run for the batch, not one task per prop); a kind at 7.0 or more with no line under 6 is placeable (one round rule, decisions.md 2026-11-25 P2-351), a kind under 7.0 gets its one fix round inside this task, then stays off the street as a polish row. Views: the PD-07 eye views and one close shot per kind beside its photo. No verify --quick (checkpoint). Pillar: The city opens up.",
+      "accept": [
+        "Every delta kind has an asset library entry and passed intake (intake report pasted, one line per kind)",
+        "One critic batch scores every kind: 7.0 or more with no line under 6 for each kind that goes on the street (scores entered through reality.mjs critic, list printed)",
+        "Level 0 of each kind inside its kind's triangle budget (counts printed); material_audit passes on the close shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-403"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-377 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.807Z",
+      "model": "opus",
+      "type": "prop"
+    },
+    {
+      "id": "P2-405",
+      "phase": "P2",
+      "title": "PD-07 dressing, wires and parked two-wheelers by recipe, with the M01 gali shortcut and the M04 gali route kept drivable",
+      "desc": "Replan RP-73. Zone PD-07. Add a pd07 ring to harness/data/dressing.json from the pd07 blueprint per100m.props (recipes, points, wires on the P2-353 pole and bay system: dense bundles over the lanes, every line 5.8 m over a lane where traffic runs and 3 m over the ground), goods spill at the shop fronts, the delta kinds that passed. Two input-only route scenarios: route_m01_gali_shortcut (an auto from the PD-01 side through the Kagazi Bazaar lanes toward Ajmeri Gate, the M01 shortcut) and route_m04_galis (a scooter out of the bazaar lanes). The dressing must never block them: a prop that does is moved, not the route. Checks: zone_report.mjs --zone PD-07, the dressing test, the two routes once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the shortcut and the getaway), and The city opens up.",
+      "accept": [
+        "route_m01_gali_shortcut and route_m04_galis pass with inputs only: no wall or prop touched for more than 1 s and no stop over 3 s (scenario outputs pasted)",
+        "Props per 100 m in the pd07 ring within 15 percent of the blueprint per kind; 0 props in lanes or doorways (zone_report.mjs and dressing.test.ts printed)",
+        "Every wire 5.8 m or more over a drivable lane and 3 m over the ground (minimum printed); dressing GPU cost in the busiest PD-07 view 0.5 ms or less (load printed); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [
+        "P2-404"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-378 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.807Z",
+      "model": "opus",
+      "type": "prop"
+    },
+    {
+      "id": "P2-406",
+      "phase": "P2",
+      "title": "PD-07 life by data: two-wheelers, cycle rickshaws, porters and the wholesale crowd, and the lane sound bed",
+      "desc": "Replan RP-73. Zone PD-07. A pd07 row in game/data/traffic/zones.json and the people life points from the pd07 blueprint per100m.life, on the systems of P2-161 and P2-162 (no new system; a number that needs code is a polish row): two-wheelers and cycle rickshaws in the lanes, autos only where the lane takes them (the M01 shortcut), porters with loads and handcarts (the wholesale schedule: busy by day, shut by night), people standing at the shop steps. Sound: the lane bed (narrow lanes are louder and closer than the avenue: reuse sfx_amb_old_city_avenue with a lane mix or register a new card sfx_amb_old_city_lane with a placeholder). Checks: zone_life.js and zone_people.js zone=PD-07, test:godot once; no verify --quick (checkpoint). May be batched with the PD-07 dressing task in one builder run. Pillar: The city opens up.",
+      "accept": [
+        "People in view in the PD-07 eye views: day 20 to 50, night 2 to 10 (zone_people.js printed); 0 people inside geometry or standing in the driven line of route_m01_gali_shortcut (test)",
+        "Moving two-wheelers and rickshaws in the lanes over a 2 minute run with 0 overlaps and 0 off-lane (zone_life.js printed)",
+        "People 0.6 ms or less and vehicles 0.4 ms or less in the busiest PD-07 view (printed with load); no silence over 5 s by day; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-405"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-379 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.807Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-407",
+      "phase": "P2",
+      "title": "PD-07 in day, dusk and night: lane light from real fittings, shop glow, readable lanes at night",
+      "desc": "Replan RP-73. Zone PD-07, views in zone_views.json. Shoot the PD-07 views at --time=15, 19 and 22 with life on, on the shared light rig that passed on PD-01 (P2-164). The lanes have no street lamps in most stretches: light comes from bulbs at shop fronts, tube lights, wall brackets and the folded rooms' night nets; at night most shutters are down. Fix only what this zone shows; one round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=PD-07 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Night at --time=22 in 3 PD-07 eye views (one in the auto at 1.4 m): the lane edges, the walls and a person at 15 m read in the shot (builder and verifier read it)",
+        "Light has a source and sheen checks: 0 flags on the PD-07 views at --time=19 and 22",
+        "Frame p95 of the PD-07 views at --time=22 at or under 10 ms (fail 12), load printed; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-407, then --compare P2-407; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-406"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-380 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.807Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-408",
+      "phase": "P2",
+      "title": "PD-07 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
+      "desc": "Replan RP-73. Zone PD-07. As the PD-02 zone gate: judge.mjs packet of the pd07_* board views with life on, the look-judge (exam passed) at the GOLDEN_STREET.md section 6 row 1 bar; a blocker back to its owning task for its one fix round; the rest as rows on the district polish batch. Quiet window cost (perfwindow.mjs), a PD-07 row in GOLDEN_STREET.md section 11 (hours, runs, cost), zones.mjs final PD-07, the day, dusk and night views in the Ready feed with a notice; never wait. Pillar: The city opens up.",
+      "accept": [
+        "A look-judge report for PD-07 with verdict final in day, dusk and night, every view D 8 and C 8 or more, from a judge whose last exam passed",
+        "Quiet window cost: frame p95 of the PD-07 views 10 ms or less in each light (fail 12), draw calls under 3,500 (perfwindow.mjs output pasted)",
+        "GOLDEN_STREET.md section 11 has the PD-07 row; zones.json marks PD-07 final; the Ready feed notice is up",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-407"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-381 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-409",
+      "phase": "P2",
+      "title": "ST-01 forecourt ground, the station front colonnade and the drop-off bay (Ajmeri Gate forecourt)",
+      "desc": "Replan RP-73. Zone ST-01, the Ajmeri Gate forecourt (tiles -3_-14, -3_-15, -2_-14, -2_-15), area gb_road_ajmeri_gate, blueprint place `st01` and views from the ST-01 zone study. The station edge (GOLDEN_STREET.md section 10, step 3): the forecourt as a parking and apron polygon, not a street (sheet: about 8 to 10 m deep, a yellow and black kerb, painted auto bays in rows), the long two storey station colonnade (white columns, red brick base, painted wrap panels on the upper floor) as the New Delhi station front (registry new_delhi_q3634456), the drop-off bay of M01 at the corners the study gives, the arch sign over the entry road, the shops on the far side with folded rooms on the kit the study names (stand-in nets until the tex_room_gb_road_ajmeri_gate_<trade>_net cards arrive). Reuse the ground model, kerb and surface classes, the plot pass and the material library; the map is locked (a disagreement goes to the owner as a notice with a default; the build goes on). The Ajmeri Gate monument is its own task. One bake at the end (merge main first). One round rule. Checks: zone_views.js zone=ST-01 in day, zone_report.mjs --zone ST-01, test:godot once; no verify --quick (checkpoint). Pillar: The city opens up, and Three lives, one city.",
+      "accept": [
+        "The drop-off bay is drivable apron with its kerb: an auto can stop inside the bay corners of the facts file (a test places the bay and checks the surface class under all four corners)",
+        "Critic score of the station front from 2 ST-01 eye views and 1 close shot (1 to 3 m) of the colonnade base beside photos C2 to C6: 7.0 or more, no line under 6",
+        "Folded rooms: 0 unfolded ground floor shops of the named kit in the 4 tiles (fold count printed)",
+        "Frame p95 of the ST-01 views at --time=15 at or under 10 ms (load printed); test:godot green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-392",
+        "P2-395"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-382 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-410",
+      "phase": "P2",
+      "title": "ST-01 anchor: Ajmeri Gate, the Mughal gate standing in the road, with traffic round it",
+      "desc": "Replan RP-73. Zone ST-01, area gb_road_ajmeri_gate. Ajmeri Gate (1644, one of the gates of Shahjahanabad) is not in the landmark registry: add it through harness/data/landmarks.overrides.json at the position the ST-01 study gives (from OSM or Wikidata; signature tier, 10 m) and build it from the owner's photos (harness/design/reference/owner/ajmeri_gate/ 01 front arch, 02 bastion with traffic, 03 side with tree and plaza; local, never copied) and the sheet's dated Commons photos: the arched gateway in rubble stone with its red sandstone dressing, the bastions, the small plaza and tree, the island traffic goes round. Code meshes and library materials through intake; a far level for the station views. The road round it stays the signed road. One round rule. One bake at the end. No verify --quick (checkpoint). Pillar: The city opens up (first sight of a landmark is a moment).",
+      "accept": [
+        "Ajmeri Gate stands within 10 m of its registry position, north up and -Z (landmark position test green)",
+        "Critic score from the ST-01 view that faces it and one close shot at 3 m beside owner photo 01: 7.0 or more, no line under 6",
+        "No traffic lane crosses the gate's footprint and its island kerb is closed (test); level 0 inside its tier's triangle budget (printed); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [
+        "P2-409"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-383 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "model": "opus",
+      "type": "landmark"
+    },
+    {
+      "id": "P2-411",
+      "phase": "P2",
+      "title": "ST-01 delta props through intake, scored in one critic batch (luggage piles, porter trolleys, the lamp mast cluster and the rest of the delta list)",
+      "desc": "Replan RP-73. Zone ST-01, area gb_road_ajmeri_gate. Build only the kinds of the ST-01 delta list (at most 6; the study names them, for example luggage piles and bundles, porter trolleys, the tall lamp mast with its cluster of heads, the taxi and auto rank boards, queue barriers) as code meshes through the asset library intake (P2-150), with the prop rules (real scale, ground contact, wear, budgets). One critic batch for all of them (one reality.mjs critic run); 7.0 or more with no line under 6 is placeable (one round rule); a kind under 7.0 gets its one fix round inside this task, then stays off the street as a polish row. No verify --quick (checkpoint). Pillar: The city opens up.",
+      "accept": [
+        "Every delta kind has an asset library entry and passed intake (intake report pasted, one line per kind)",
+        "One critic batch scores every kind: 7.0 or more with no line under 6 for each kind that goes on the street (scores entered through reality.mjs critic)",
+        "Level 0 of each kind inside its kind's triangle budget (counts printed); material_audit passes on the close shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [
+        "P2-409"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-384 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "model": "opus",
+      "type": "prop"
+    },
+    {
+      "id": "P2-412",
+      "phase": "P2",
+      "title": "ST-01 dressing by recipe and points, with the M01 drop-off route by auto",
+      "desc": "Replan RP-73. Zone ST-01. Add an st01 ring and points to harness/data/dressing.json from the st01 blueprint (the arch sign, the lamp mast, barriers, bins, benches, rank boards, stalls and the delta kinds that passed), never in a lane, a bay or a doorway. One input-only route scenario: route_m01_station_dropoff, an auto from the Ajmeri Gate road into the forecourt that stops inside the drop-off bay (GAME.md M01 step 4). Checks: zone_report.mjs --zone ST-01, the dressing test, the route once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the deadline drive ends here).",
+      "accept": [
+        "route_m01_station_dropoff passes with inputs only: the auto stops with all four wheels inside the bay within 90 s of the start (scenario output pasted)",
+        "Props per 100 m within 15 percent of the st01 blueprint per kind; 0 props in lanes, bays or doorways (zone_report.mjs and dressing.test.ts printed)",
+        "Dressing GPU cost in the busiest ST-01 view 0.5 ms or less (load printed); clone check 0 flags on the walk shots; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed",
+        "A close shot (1 to 3 m) beside a reference photo shows real material, wear and contact with the ground; material_audit passes (no flat colour)"
+      ],
+      "deps": [
+        "P2-410",
+        "P2-411"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-385 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "model": "opus",
+      "type": "prop"
+    },
+    {
+      "id": "P2-413",
+      "phase": "P2",
+      "title": "ST-01 life by data: auto and taxi ranks, porters in red, travellers with luggage and the station sound bed",
+      "desc": "Replan RP-73. Zone ST-01. A st01 row in game/data/traffic/zones.json and life points from the st01 blueprint per100m.life, on the P2-161 and P2-162 systems (no new system; a number that needs code is a polish row): autos, e-rickshaws and cabs in rank rows 4 to 6 wide with drivers by them, vehicles dropping off and leaving, porters in red with loads, travellers with luggage, the crowd at the entrance (the transit schedule: busy at every hour, quieter after midnight). Sound: a station bed (announcements, horns, the crowd) as a new card sfx_amb_station_forecourt with a placeholder, or the closest existing bed. Checks: zone_life.js and zone_people.js zone=ST-01, test:godot once; no verify --quick (checkpoint). May be batched with the ST-01 dressing task. Pillar: Three lives, one city, and The city opens up.",
+      "accept": [
+        "People in view in the ST-01 eye views: day 40 to 100, night 10 to 40 (zone_people.js printed); 0 people in lanes or inside geometry (test)",
+        "Rank rows hold 12 to 30 autos and cabs in the forecourt with 0 overlaps over a 2 minute run, and vehicles drop off and leave (zone_life.js printed)",
+        "People 0.6 ms or less and vehicles 0.4 ms or less in the busiest ST-01 view (printed with load); no silence over 5 s; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a reference photo and the game view, and a wide shot where the area sits in the city next to its neighbours, so nothing looks like another game",
+        "Respect rule (GAME.md): the named shots and the text are read for it, nothing in the area mocks a community, a faith or a class"
+      ],
+      "deps": [
+        "P2-412"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-386 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "model": "opus",
+      "type": "area"
+    },
+    {
+      "id": "P2-414",
+      "phase": "P2",
+      "title": "ST-01 in day, dusk and night: the lamp mast cluster, the lit station front and the gate floodlit",
+      "desc": "Replan RP-73. Zone ST-01, views in zone_views.json. Shoot the ST-01 views at --time=15, 19 and 22 with life on, on the shared light rig (P2-164). The forecourt is lit from the tall mast cluster and the station front; Ajmeri Gate is floodlit as the real one is; no light without a source. One round rule; leftovers as rows on the district polish batch. Checks: zone_views.js zone=ST-01 at three times; no verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Night at --time=22 in 3 ST-01 eye views: the bay kerb, the rank rows and people at 20 m read in the shot (builder and verifier read it)",
+        "Light has a source and sheen checks: 0 flags on the ST-01 views at --time=19 and 22",
+        "Frame p95 of the ST-01 views at --time=22 at or under 10 ms (fail 12), load printed; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-414, then --compare P2-414; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-413"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-387 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-415",
+      "phase": "P2",
+      "title": "ST-01 zone gate: look-judge in three lights, measured cost, zone final, shown to the owner",
+      "desc": "Replan RP-73. Zone ST-01. As the PD-02 zone gate: judge.mjs packet of the st01_* board views with life on, the look-judge (exam passed) at the GOLDEN_STREET.md section 6 row 1 bar; a blocker back to its owning task for its one fix round; the rest as rows on the district polish batch. Quiet window cost (perfwindow.mjs), a ST-01 row in GOLDEN_STREET.md section 11 (hours, runs, cost), zones.mjs final ST-01, the views in the Ready feed with a notice; never wait. Pillar: The city opens up.",
+      "accept": [
+        "A look-judge report for ST-01 with verdict final in day, dusk and night, every view D 8 and C 8 or more, from a judge whose last exam passed",
+        "Quiet window cost: frame p95 of the ST-01 views 10 ms or less in each light (fail 12), draw calls under 3,500 (perfwindow.mjs output pasted)",
+        "GOLDEN_STREET.md section 11 has the ST-01 row; zones.json marks ST-01 final; the Ready feed notice is up",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [
+        "P2-414"
+      ],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-388 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.808Z",
+      "type": "audit"
+    },
+    {
+      "id": "P2-416",
+      "phase": "P2",
+      "title": "New to play: the M01 route at the bar, from the Red Fort stand through the Kagazi Bazaar shortcut to the Ajmeri Gate drop-off",
+      "desc": "Replan RP-73, the new thing the owner plays after the first districts: the whole drive of M01 (GAME.md, milestones.json M01 steps 1 to 4) through three final zones, PD-01, PD-07 and ST-01, with traffic, people and sound, in free roam (the mission system comes in P3). Write the play script route_m01_spine: an auto from the PD-01 stand (pd01_stand), north round the crossing, into the Kagazi Bazaar lanes by the shortcut (route_m01_gali_shortcut's line), out to the Ajmeri Gate road and into the ST-01 drop-off bay, real inputs only; and its twin by the main road. Shoot player-height frames at each zone's entry and at the bay. Measure the drive time against the travel budget (harness/data/accept_templates.json travel_budget; normal leg 3 min, auto max 5). Run playcopy.mjs --verified after the merge and put the route in the dashboard notice so the owner can drive it. Checks: the two scripts once each, test:godot once; no verify --quick (checkpoint). Pillar: Filmi, never cheap (the deadline drive), and The city opens up.",
+      "accept": [
+        "route_m01_spine and route_m01_spine_main pass with inputs only from the stand to the bay: no wall touched for more than 1 s, no stop over 5 s outside a red signal (outputs pasted)",
+        "Drive time of each route inside 5 min (auto max of the travel budget), printed against the budget",
+        "Frame p95 over the whole drive at or under 10 ms at --time=15 (fail 12), the worst second named; 6 player-height frames (2 per zone) read",
+        "The play copy has the route and the dashboard notice tells the owner where to start it; test:godot green once at the end (no verify --quick: main checkpoint)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-408",
+        "P2-415",
+        "P2-242"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-389 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.809Z",
+      "model": "opus",
+      "type": "system"
+    },
+    {
+      "id": "P2-417",
+      "phase": "P2",
+      "title": "CP-05 zone study (Pahadi Market on Janpath, Rafiq's stand): blueprint, facts, fixed views, target frames, light slot",
+      "desc": "Replan RP-73, light slot (no game run, no bake; data, photos and docs only), so the fourth district is ready the moment P2-166 plans it. Zone CP-05, Pahadi Market on Janpath (invented name, tiles -5_-7 and -4_-7), area janpath (sheet and layout study exist; studygate says blueprint MISSING and no target frames). Block sheet: a stall market on the pavement and Rafiq's auto stand, the driver's home stand; anchor the stand's neem tree and its tea stall; M01 ends a fare here, M02 starts near it. Write harness/data/blueprints/janpath.json with a `cp05` place (plots, the stall line, the stand, sightlines, per100m props and life), facts, a CP-05 row in harness/data/zone_views.json (shape in the zone scripts task) with 6 to 8 eye views and a top view and the board views cp05_<view>_<light> in benchmark.json, a target board entry for the planned white CBD and market street (2 game frames and 2 dated photos per light), the delta list against asset set PD-01 (at most 6) and the trades with card ids (new ones tex_room_janpath_<trade>_net and _night). Pillar: The city opens up.",
+      "accept": [
+        "node harness/bin/studygate.mjs status prints CP-05 READY (output pasted)",
+        "zone_views.json has a CP-05 row with 6 to 8 eye views and 1 top view inside box_km on walkable or drivable ground (surface class printed); benchmark.json carries them in 3 lights",
+        "The delta list names at most 6 kinds with a planned source; every trade has a card id; the blueprint and facts vitest files pass",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-390 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.809Z",
+      "model": "opus",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-418",
+      "phase": "P2",
+      "title": "District polish batch after the PD-02, PD-07 and ST-01 gates: the judges' non-blocker findings and the one round leftovers",
+      "desc": "Replan RP-73. One batch with one verifier pass, like P2-308 for the golden street. Fault list: (a) every non-blocker finding of the PD-02, PD-07 and ST-01 look-judge reports; (b) the rows each district task left under 7.5 by the one round rule (critic lines named in its summary); (c) the polish rows of the three delta lists. Work only on the named rows, in the zone's fixed views (harness/data/zone_views.json); a row that needs a shared system change goes to the city-wide task behind P2-165 with a DEFERRED.md row. One round. No verify --quick (checkpoint). Pillar: Filmi, never cheap.",
+      "accept": [
+        "Each row of the fault list is answered fixed or left with its reason, with the view or shot that shows it (table in the report)",
+        "Critic rescore of every kind or front touched: no line under 6, the score printed before and after",
+        "Frame p95 of each zone's views at --time=15 still at or under 10 ms (load printed); test:godot green once at the end (no verify --quick: main checkpoint)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-418, then --compare P2-418; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-402",
+        "P2-408",
+        "P2-415"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "skipped",
+      "attempts": 0,
+      "notes": [
+        "skipped: Duplicate of P2-391 (RP-73 plan added twice by mistake)"
+      ],
+      "created": "2026-11-25T10:07:14.809Z",
+      "model": "opus",
+      "type": "look"
+    },
+    {
+      "id": "P2-419",
+      "phase": "P2",
+      "title": "Night life run: a bus and a car overlap 0.05 m on piece s3815.2:1 at t 185 (golden_pd01_life.js at --time=22)",
+      "desc": "Found by P2-164 round 2 at load 15: golden_pd01_life.js at night failed its traffic overlap check (bus and car 0.05 m inside each other on piece s3815.2:1 at t 185). Not caused by lighting. Find whether it is load-sensitive (sim steps under a slow frame) or a real gap rule miss; fix it so the life run passes at night and by day.",
+      "accept": [
+        "golden_pd01_life.js ok at --time=15 and 22, 3 runs each, load printed",
+        "The cause named (load or rule) with the numbers",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T11:53:57.887Z",
       "model": "opus",
       "type": "bug"
     }
