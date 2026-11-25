@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T19:48:38.646Z",
+  "updated": "2026-11-25T19:48:42.017Z",
   "phases": [
     {
       "id": "P0",
@@ -18752,13 +18752,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T19:48:24.951Z",
       "model": "sonnet",
       "type": "tooling",
-      "started": "2026-11-25T19:48:38.646Z"
+      "started": "2026-11-25T19:48:38.646Z",
+      "done": "2026-11-25T19:48:41.996Z",
+      "summary": "PLAY_START vehicle suv_n_raw for the plain Play run; PLAY_CHOICES buttons removed; Bittu, Danny and named runs keep their own vehicle. Self-check: playcopy.test 7/7; dashboard restarted and read.",
+      "commit": "ba729c66"
     }
   ]
 }

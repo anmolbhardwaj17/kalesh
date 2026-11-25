@@ -411,3 +411,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:12 [P2-426] done: Added rule row ve_loaded_machine_unjudged (class perf) for VERIFY.md:133. Self-check: rules.test 22/22, rules.mjs coverage 0 unmapped; checkpoint rerun follows on main.
 - 2026-11-26 01:18 added 1 tasks: P2-427
 - 2026-11-26 01:18 [P2-427] start (attempt 1): Play button opens the real game in the full-detail Scorpio N; the four extra play buttons removed (owner 2026-11-26)
+- 2026-11-26 01:18 [P2-427] done: PLAY_START vehicle suv_n_raw for the plain Play run; PLAY_CHOICES buttons removed; Bittu, Danny and named runs keep their own vehicle. Self-check: playcopy.test 7/7; dashboard restarted and read.
