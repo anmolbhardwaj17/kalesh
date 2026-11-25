@@ -7,7 +7,8 @@
 ##   damper stand on the lower arm and stretch to the frame tower.
 ## - Rear: the axle beam between the two rear hubs, a coil and damper on each end, the prop shaft from the gearbox to
 ##   the pinion.
-## - The frame (rails, cross members, towers, engine and gearbox, tank): one static mesh.
+## - The frame (rails, cross members, towers, engine and gearbox, tank) and the exhaust (rig_exhaust.gd): one static
+##   mesh.
 ## 17 draw calls for four wheels. Arms, springs, frame, prop and knuckles hide past HIDE_M and cast no shadow; the
 ## wheels cast shadows. One vehicle_b material for every part (vertex colour, class and occlusion; rig_geo.gd).
 ## No class_name: loaded by path.
@@ -16,6 +17,7 @@ extends RefCounted
 const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 const Wheel := preload("res://vehicles/platform/rig/rig_wheel.gd")
 const Parts := preload("res://vehicles/platform/rig/rig_parts.gd")
+const Exhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
 const SHADER := preload("res://vehicles/shaders/vehicle_b.gdshader")
 const HIDE_M := 25.0
 ## The farthest any part sits from the rig's root (metres): the margin of the pose levels.
@@ -125,7 +127,10 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 	_prop_len = (L.gearboxOut as Vector3).distance_to(bf * Layout.PINION)
 	prop = _mi("PropShaft", Parts.prop(_prop_len).mesh(_mat, "rig_prop"), false, true)
 	root.add_child(prop)
-	frame = _mi("Frame", Parts.frame(L).mesh(_mat, "rig_frame"), false, true)
+	# the exhaust hangs from the frame (P2-328): one static mesh with it
+	var fg := Parts.frame(L)
+	Exhaust.add(fg, L)
+	frame = _mi("Frame", fg.mesh(_mat, "rig_frame"), false, true)
 	root.add_child(frame)
 	pose(0.0)
 	return hubs

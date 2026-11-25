@@ -7,6 +7,7 @@
 //  - coast: foot off at 100 km/h on the flat: 85 to 92 km/h after 5 s.
 //  - ramp: the course's north ramp (6 percent) entered at 100 km/h, full throttle over its grade: under 5 km/h lost.
 //  - vehicle('info') carries rpm, gear and load.
+//  - P2-328: the engine note, car('audio') sampled 5 times on a full throttle launch (see the audio block below).
 // Then shots with real inputs (D.input; staged with teleport as the other platform shots are): the launch with the
 // clutch slipping, the climb of the ramp at speed, and the car at speed on the straight; each logs the engine readout.
 const S = window.__sim;
@@ -108,7 +109,68 @@ await stopNow();
 } catch (err) {
   problems.push(`shots: ${String(err && err.message || err).slice(0, 300)}`);
 }
+// P2-328: the engine note (car('audio'), game/vehicles/platform/engine_audio.gd), sampled 5 times on a real full
+// throttle launch from rest at time scale 1: idle, the launch (clutch slipping), high in 1st, 2nd after the shift, full
+// load in 3rd. Each sample reads the Engine bus meter over a short real time window (peak hold and mean). Checks: the heard loops' pitch
+// gives the engine rpm within 3 percent, never more than 2 loops heard, no gap over 20 ms through the shifts (the meter
+// since the idle sample), full load 6 to 10 dB over idle on the bus meter, the script under 0.02 ms a tick.
+const audio = { samples: [] };
+try {
+  const rpmNow = async () => { const a = await D.car('audio'); return { rpm: a.rpm, gear: a.gear, shifting: a.shifting }; };
+  // waits in sim time until the engine reads as asked (the hook is async, so it is polled every 0.05 s of sim)
+  const waitEngine = async (ok, simS, label) => {
+    const t0 = D.clock().t;
+    for (;;) {
+      const r = await rpmNow();
+      if (ok(r)) return r;
+      if (D.clock().t - t0 > simS) throw new Error(`${label}: not reached in ${simS} s of sim (${JSON.stringify(r)})`);
+      await S.waitSim(0.05);
+    }
+  };
+  const sample = async (label, windowS) => {
+    const a = await D.car('audio', { windowS });
+    const row = { label, rpm: a.rpm, soundRpm: a.soundRpm, gear: a.gear, band: a.band, onLoad: a.onLoad, voices: a.voices.map((v) => [v.loop, v.pitch, v.pitchRpm, v.db, v.audible]), pitchErrPct: a.pitchErrPct, pitchErrPctMax: a.window.pitchErrPctMax, audibleMax: a.window.audibleMax, busMeanDb: a.window.busMeanDb, busHoldDb: a.window.busHoldDb, busPeakDb: a.busPeakDb, gapMs: a.gapMs, shifts: a.shifts, tickMs: a.tickMs, missing: a.missing, masterMuted: a.masterMuted };
+    S.log(`audio ${label}`, row);
+    audio.samples.push(row);
+    return row;
+  };
+  await D.teleport([0.5, 0, 60, 0]);
+  await S.waitSim(2.0);
+  await D.car('audio', { reset: true });
+  const idle = await sample('idle', 0.8);
+  D.input('throttle', 1);
+  await S.waitSim(0.35);
+  const launch = await sample('launch', 0.25);
+  await waitEngine((r) => r.gear === 1 && r.rpm > 3000, 20, 'high in 1st');
+  await sample('first_high', 0.2);
+  await waitEngine((r) => r.gear === 2 && !r.shifting && r.rpm > 2300, 20, '2nd after the shift');
+  await sample('second', 0.25);
+  await waitEngine((r) => r.gear === 3 && !r.shifting && r.rpm > 2700, 40, 'full load in 3rd');
+  const full = await sample('third_full_load', 0.5);
+  D.input('throttle', 0);
+  await stopNow();
+  // the meter's reading is its peak hold over the window (the mean of block peaks reads a slow idle low: at 800 rpm many
+  // 11 ms mix blocks hold no firing pulse); the mean lift is printed beside it
+  audio.liftDb = Math.round((full.busHoldDb - idle.busHoldDb) * 100) / 100;
+  audio.meanLiftDb = Math.round((full.busMeanDb - idle.busMeanDb) * 100) / 100;
+  audio.gapMs = full.gapMs;
+  audio.shifts = full.shifts;
+  for (const r of audio.samples) {
+    if (!(r.pitchErrPctMax <= 3 && r.pitchErrPct <= 3)) problems.push(`audio ${r.label}: loop pitch ${r.pitchErrPctMax}% off the engine rpm (3 or less)`);
+    if (!(r.audibleMax <= 2)) problems.push(`audio ${r.label}: ${r.audibleMax} loops heard at once (2 or less)`);
+    if (!(r.tickMs < 0.02)) problems.push(`audio ${r.label}: the script costs ${r.tickMs} ms a tick (under 0.02)`);
+    if (r.missing && r.missing.length) problems.push(`audio ${r.label}: missing loops ${r.missing.join(', ')}`);
+  }
+  if (!(launch.onLoad && launch.rpm >= 1300 && launch.rpm <= 1500)) problems.push(`audio launch: ${launch.rpm} rpm, on load ${launch.onLoad} (want the clutch slip at about 1,400 on load)`);
+  if (!(full.shifts >= 2)) problems.push(`audio: ${full.shifts} shifts metered (want 2: 1 to 2 and 2 to 3)`);
+  if (!(full.gapMs <= 20)) problems.push(`audio: a gap of ${full.gapMs} ms on the bus through the shifts (20 or less)`);
+  if (!(audio.liftDb >= 6 && audio.liftDb <= 10)) problems.push(`audio: full load ${audio.liftDb} dB over idle on the bus meter (6 to 10)`);
+  if (!(idle.busMeanDb > -60)) problems.push(`audio: the bus reads ${idle.busMeanDb} dB at idle (the engine is not heard)`);
+} catch (err) {
+  problems.push(`audio: ${String(err && err.message || err).slice(0, 300)}`);
+}
 const sum = {
+  audio: { liftDb: audio.liftDb, meanLiftDb: audio.meanLiftDb, gapMs: audio.gapMs, shifts: audio.shifts, samples: audio.samples.map((r) => [r.label, r.rpm, r.gear, r.pitchErrPctMax, r.audibleMax, r.busHoldDb, r.busMeanDb, r.tickMs]) },
   zeroTo100S: e.zeroTo100S, topSpeedKmh: e.topSpeedKmh, reachedKmh: e.reachedKmh, computedTopKmh: e.computedTopKmh,
   shift12: s12 && [s12.rpmBefore, s12.rpmAtShift, s12.rpmEngaged], rpmMoving: [e.minRpmMoving, e.maxRpmMoving], launchRpm: e.launchRpm,
   coast: [c.liftKmh, c.afterKmh, c.gear], ramp: [r.entryKmh, r.minKmh, r.exitKmh, r.lostKmh],

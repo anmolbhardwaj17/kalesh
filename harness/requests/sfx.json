@@ -389,6 +389,110 @@
       ],
       "priority": 3,
       "created": "2026-11-20T00:50:58.100Z"
+    },
+    {
+      "id": "sfx_engine_d22_idle_on",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), idle band at about 800 rpm, on load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 800 rpm, under full load (pulling hard, accelerator pressed). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.317Z"
+    },
+    {
+      "id": "sfx_engine_d22_idle_off",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), idle band at about 800 rpm, off load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 800 rpm, off load (foot off the accelerator, engine braking, light overrun burble). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.355Z"
+    },
+    {
+      "id": "sfx_engine_d22_low_on",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), low band at about 1500 rpm, on load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 1500 rpm, under full load (pulling hard, accelerator pressed). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.392Z"
+    },
+    {
+      "id": "sfx_engine_d22_low_off",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), low band at about 1500 rpm, off load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 1500 rpm, off load (foot off the accelerator, engine braking, light overrun burble). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.437Z"
+    },
+    {
+      "id": "sfx_engine_d22_mid_on",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), mid band at about 2500 rpm, on load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 2500 rpm, under full load (pulling hard, accelerator pressed). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.473Z"
+    },
+    {
+      "id": "sfx_engine_d22_mid_off",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), mid band at about 2500 rpm, off load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 2500 rpm, off load (foot off the accelerator, engine braking, light overrun burble). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.511Z"
+    },
+    {
+      "id": "sfx_engine_d22_high_on",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), high band at about 3600 rpm, on load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 3600 rpm, under full load (pulling hard, accelerator pressed). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.549Z"
+    },
+    {
+      "id": "sfx_engine_d22_high_off",
+      "desc": "Engine loop, 2.2 litre diesel four (an Indian ladder frame SUV), high band at about 3600 rpm, off load, recorded from behind the car at the exhaust. Seamless loop; the game pitches it by rpm and cross-fades it with the other 7 engine loops.",
+      "prompt": "Seamless looping engine recording of a 2.2 litre four cylinder turbo diesel SUV engine held steady at about 3600 rpm, off load (foot off the accelerator, engine braking, light overrun burble). Heard from 2 metres behind the car near the exhaust tailpipe, outdoors, dry. Diesel clatter, a soft factory silencer, steady pitch with no revving up or down, no gear changes, no horn, no traffic, no voices, no music. 2 seconds, mono, loop points at a zero crossing so it repeats without a click.",
+      "duration_s": 2,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "P2-328"
+      ],
+      "priority": 2,
+      "created": "2026-11-25T00:54:21.594Z"
     }
   ]
 }

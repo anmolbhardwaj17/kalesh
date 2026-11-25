@@ -1,0 +1,46 @@
+## The player's platform car's extras (P2-328): the exhaust picture at the tip of the drawn exhaust (exhaust_fx.gd) and
+## the engine note of its engine's loop bank (engine_audio.gd). vehicle.gd attaches them to the player's car only (a
+## traffic car or a hand written tune gets none, so nothing is added to their tick: `extras` stays null) and steps them
+## after its wheels: the note every tick, the picture only while the car is drawn (the rig's pose level, P2-349).
+## No class_name: loaded by path.
+extends RefCounted
+
+const ExhaustFx := preload("res://vehicles/platform/exhaust_fx.gd")
+const EngineAudio := preload("res://vehicles/platform/engine_audio.gd")
+const RigExhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
+const Rig := preload("res://vehicles/platform/rig/rig.gd")
+
+var vehicle: Node
+var fx: Node3D = null
+var audio: Node = null
+
+
+## The extras of a vehicle, or null when it is not a platform car with a drivetrain.
+static func attach(v: Node) -> RefCounted:
+	var tune: Resource = v.tune
+	if v.rig == null or tune.drivetrain.is_empty():
+		return null
+	var e: RefCounted = (load("res://vehicles/platform/player_extras.gd") as GDScript).new()
+	e.vehicle = v
+	var rep: Dictionary = tune.get_meta("platform_fit", {})
+	var R := RigExhaust.route(v.rig.L)
+	if not R.is_empty():
+		var f: Node3D = ExhaustFx.new()
+		f.name = "ExhaustFx"
+		(v.get_node("Lean") as Node3D).add_child(f)
+		f.position = R.exit
+		f.build(str(v.rig.L.exhaust.get("fuel", "petrol")), float(tune.drivetrain.idle_rpm), float(R.tip[2]))
+		e.fx = f
+	var au: Node = EngineAudio.new()
+	au.name = "EngineAudio"
+	au.setup(v, str(rep.get("engine", "")))
+	v.add_child(au)
+	e.audio = au
+	return e
+
+
+func step(dt: float) -> void:
+	audio.step(dt)
+	if fx != null and int(vehicle.rig.last_level) != Rig.NONE:
+		var train: RefCounted = vehicle.input.train
+		fx.step(float(train.rpm) if train != null else float(vehicle.tune.drivetrain.idle_rpm), float(train.engine_load) if train != null else 0.0, dt)

@@ -17,6 +17,7 @@ const Tyre := preload("res://vehicles/tyre_model.gd")
 const VehicleBody := preload("res://vehicles/vehicle_body.gd")
 const Susp := preload("res://vehicles/platform/suspension.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
+const PlayerExtras := preload("res://vehicles/platform/player_extras.gd")
 ## How far below the wheel ray a settle looks for ground after place().
 ## What the body collides with: the world (1), vehicles (2) and characters on foot (4).
 const MASK := 7
@@ -88,6 +89,7 @@ var model_id := ""
 var _lean_node: Node3D
 ## The visible running gear of a platform car (P2-326, platform/rig/rig.gd); null for a hand written tune.
 var rig: RefCounted = null
+var extras: RefCounted = null  # the player's platform car only: exhaust and engine note (P2-328, platform/player_extras.gd)
 var _built := false
 var _stepped := false
 var _settling := false
@@ -124,6 +126,7 @@ func _ready() -> void:
 		setup(PlatformCars.tune_at(tune_path) as Tune)
 	if is_player:
 		add_to_group("player")
+		extras = PlayerExtras.attach(self)
 	# every vehicle, driven or not: PlayerMode looks here for a door to get in by (P1-022)
 	add_to_group("vehicles")
 	_query.exclude = [get_rid()]
@@ -328,6 +331,7 @@ func sim_step(dt: float) -> void:
 	cpu_us += Time.get_ticks_usec() - t0
 	cpu_ticks += 1
 	_update_wheels(dt)
+	if extras != null: extras.step(dt)
 
 
 func _settle() -> void:
