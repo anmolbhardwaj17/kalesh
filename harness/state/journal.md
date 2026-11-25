@@ -444,3 +444,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 03:32 [P2-445] added: Trim the look-judge instructions under the 6,144 byte cap and sit the judge exam again (type bug)
 - 2026-11-26 03:33 [P2-430] start (attempt 1): Corridor night fittings: twin-arm lamp masts, the forecourt masts, the fort wall floods
 - 2026-11-26 03:33 [P2-441] start (attempt 1): Night light you can see: glare and bloom on the fort floodlights, visible fittings for every lit face inside the fort, light spill on the ground below lit walls (owner walk 2026-11-26)
+- 2026-11-26 03:38 [P2-341] edited: title, desc, accept
