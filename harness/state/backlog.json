@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T14:37:08.128Z",
+  "updated": "2026-11-25T15:28:25.294Z",
   "phases": [
     {
       "id": "P0",
@@ -16896,9 +16896,9 @@
       "model": "opus",
       "type": "bug",
       "started": "2026-11-25T10:26:20.208Z",
-      "done": "2026-11-25T12:42:08.837Z",
-      "summary": "platform_engine judges the audio script cost against a same-run GDScript calibration pass (car('audio', {calibrate})), NOT JUDGED over 1.25x with the raw number printed, judged under 0.04 ms on any boot. Builder: 3/3 ok (judged 0.0114 to 0.0121 against 0.02), a 2x slower audio step fails, a deliberately slow boot reads NOT JUDGED instead of a false fail, npm test 2225 and godot 389 passed. Orchestrator self-check: platform_engine ok, 0 console errors.",
-      "commit": "eb601efd"
+      "done": "2026-11-25T15:28:25.274Z",
+      "summary": "Merged earlier today in PR 257: engine audio cost judged against a same-run script speed pass; platform_engine ok on rerun, 0 console errors. Left at doing by mistake, which made the dashboard show a third builder.",
+      "commit": "998f9da8"
     },
     {
       "id": "P2-364",
