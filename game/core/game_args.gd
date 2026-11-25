@@ -17,7 +17,9 @@
 ##   --lead=<id>          the lead the player plays (P2-289): bittu, meera or danny (game/characters/leads.gd); default
 ##                        bittu. An unknown id is a log line and the default applies
 ##   --vehicle=<kind>     the start vehicle of the city scene instead of the spawn pin's (P2-289): car, auto, scooter or
-##                        patrol_car (game/world/spawn_pins.gd VEHICLES). An unknown kind is a log line, the pin's applies
+##                        patrol_car (game/world/spawn_pins.gd VEHICLES), or a platform car id (P2-324, P2-420: suv_mule,
+##                        game/data/vehicles/platform/cars/). The course scene takes it too (--scene=course
+##                        --vehicle=suv_mule). An unknown kind is a log line, the pin's (the course's car) applies
 ##   --arch=<name>        architecture bench: loads the bench scene from ARCH_SCENES; a setup goes after a colon
 ##                        (--arch=render:city+i3+lod), read by the bench scene with arch_setup()
 ##   --tiles=<name>       stream a baked tile folder into the scaffold scene (game/world/world_stream.gd): `test` is the

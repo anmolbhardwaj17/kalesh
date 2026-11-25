@@ -626,6 +626,31 @@
       "_note": "P2-324. --vehicle=suv_mule starts the city in the first platform car (SpawnPins.vehicle_tune resolves platform car ids): state().player.vehicle suv_mule, 4 wheels down at the pin (car('fit')), shot platform_fit_city (chase view: a box body on four wheels); a short drive on route chandni_bollards with real inputs and a stop, shot platform_fit_city_drive; the car from 3 m off its left side with the sim held, platform_fit_city_side. Lockstep."
     },
     {
+      "name": "drive_mule",
+      "query": "spawn=chandni_bollards_nsm&lead=meera&vehicle=suv_mule",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/drive_mule.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-420 (owner 2026-11-25). The owner's play option `npm run play -- --vehicle=suv_mule`: the same game args playcopy.mjs passes (the Play start pin chandni_bollards_nsm, lead meera) plus vehicle=suv_mule. The player starts in suv_mule, drives 200 m or more down Netaji Subhash Marg on a car route from gps('plan') with real inputs (S.drive), brakes, F out and F back in, then pulls away. Shots drive_mule_start, drive_mule_drive, drive_mule_foot, drive_mule_back. Lockstep."
+    },
+    {
+      "name": "drive_mule_course",
+      "query": "scene=course&lead=meera&vehicle=suv_mule",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/drive_mule.js",
+          "timeout": 240000,
+          "params": { "course": true }
+        }
+      ],
+      "_note": "P2-420. `npm run play -- --scene=course --vehicle=suv_mule`: the course scene starts in suv_mule (course_scene.gd start_tune), a 260 m run north on the straight with real inputs, F out and back in. Shots drive_mule_course_start, _drive, _foot, _back. Lockstep."
+    },
+    {
       "name": "scooter_accel",
       "query": "style=none",
       "headless": true,
