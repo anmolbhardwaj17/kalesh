@@ -62,6 +62,8 @@ varying vec3 v_pos;
 varying vec4 v_inst;
 varying float v_role;
 varying float v_edge;
+// the vertex colour in linear (converted once a vertex, not once a pixel: a part's vertices share their colour)
+varying vec3 v_lin;
 
 float hash3(vec3 p) {
 	p = fract(p * 0.3183099 + 0.1);
@@ -87,6 +89,7 @@ void vertex() {
 	v_cut = step(31.5, UV2.x);
 	v_ao = UV2.y;
 	v_pos = VERTEX;
+	v_lin = srgb_to_lin(COLOR.rgb);
 	v_inst = per_instance ? INSTANCE_CUSTOM : vec4(0.0);
 	v_role = round(CUSTOM0.a * 255.0);
 	v_edge = CUSTOM0.b;
@@ -120,7 +123,7 @@ vec3 lamp_light(float role) {
 }
 
 void fragment() {
-	vec3 alb = srgb_to_lin(COLOR.rgb);
+	vec3 alb = v_lin;
 	float dist = length(VERTEX);
 	vec4 paint_c = paint;
 	float wr = wear;
@@ -147,7 +150,12 @@ void fragment() {
 	float metal = 0.0;
 	float spec = 0.5;
 	vec3 emit = vec3(0.0);
-	float grain = vnoise(v_pos * 37.0) * 0.6 + vnoise(v_pos * 9.0) * 0.4;
+	// the grain is under a pixel past about 20 m: its mean there (two noise lookups fewer for the parked bands)
+	float near_g = 1.0 - smoothstep(12.0, 20.0, dist);
+	float grain = 0.5;
+	if (near_g > 0.0) {
+		grain = mix(0.5, vnoise(v_pos * 37.0) * 0.6 + vnoise(v_pos * 9.0) * 0.4, near_g);
+	}
 	if (c == 0) {
 		if (paint_c.a > 0.0) {
 			float l = dot(alb, vec3(0.2126, 0.7152, 0.0722));
@@ -155,11 +163,11 @@ void fragment() {
 		}
 		// glossy paint from roughness and specular (no clearcoat: one less lighting path for every vehicle); older
 		// paint is duller and a little chalky
-		rough = 0.24 + grain * 0.06 + wr * 0.2;
-		spec = 0.65 - wr * 0.2;
-		alb = mix(alb, vec3(dot(alb, vec3(0.333))), wr * 0.18);
+		rough = 0.24 + grain * 0.06 + wr * 0.3;
+		spec = 0.65 - wr * 0.25;
+		alb = mix(alb, vec3(dot(alb, vec3(0.333))), wr * 0.28);
 		// dents: a few shallow pits in the panels, near only (a bump from screen derivatives, no tangents)
-		float near_d = 1.0 - smoothstep(14.0, 24.0, dist);
+		float near_d = 1.0 - smoothstep(9.0, 16.0, dist);
 		if (wr > 0.2 && near_d > 0.0) {
 			float pit = smoothstep(0.66, 0.86, vnoise(v_pos * 2.3 + 11.0)) + smoothstep(0.7, 0.9, vnoise(v_pos * 5.1 + 3.0)) * 0.5;
 			float h = -pit * 0.012 * wr * near_d;
@@ -224,15 +232,19 @@ void fragment() {
 		vec3 dust = vec3(0.34, 0.29, 0.22);
 		float n1 = vnoise(v_pos * 2.7);
 		// a dust band on the lower body, sills and arches, broken up
-		float low = 1.0 - smoothstep(0.1, 0.75 + wr * 0.25, v_pos.y);
-		float d = clamp(low * 0.95 + (n1 - 0.5) * 0.9, 0.0, 1.0);
-		// dust settled on the flat tops (bonnet, roof, boot): the world up normal, blotchy
-		float top = smoothstep(0.55, 0.95, wn.y) * clamp(0.35 + (vnoise(v_pos * 4.3 + 7.0) - 0.5) * 1.2, 0.0, 1.0);
-		// rain streaks down the sides (a stretched noise on the near-vertical faces)
+		float low = 1.0 - smoothstep(0.1, 0.8 + wr * 0.35, v_pos.y);
+		float d = clamp(low * 1.05 + (n1 - 0.5) * 0.9, 0.0, 1.0);
+		// dust settled on the flat tops (bonnet, roof, boot): the world up normal, blotchy (the band's noise, shifted)
+		float top = smoothstep(0.55, 0.95, wn.y) * clamp(0.45 + (n1 - 0.5) * 1.4, 0.0, 1.0);
+		// rain streaks down the sides (a stretched noise on the near-vertical faces; their mean past 45 m, where a
+		// streak is under a pixel)
 		float side = 1.0 - smoothstep(0.25, 0.6, abs(wn.y));
-		float streak = side * smoothstep(0.58, 0.85, vnoise(vec3(v_pos.x * 11.0, v_pos.y * 0.9, v_pos.z * 11.0))) * 0.6;
-		d = max(d, max(top * 0.75, streak)) * wr;
-		alb = mix(alb, dust, d * 0.75);
+		float streak = side * 0.12;
+		if (side > 0.01 && dist < 45.0) {
+			streak = mix(side * smoothstep(0.58, 0.85, vnoise(vec3(v_pos.x * 11.0, v_pos.y * 0.9, v_pos.z * 11.0))) * 0.7, streak, smoothstep(30.0, 45.0, dist));
+		}
+		d = max(d, max(top * 0.9, streak)) * wr;
+		alb = mix(alb, dust, d * 0.85);
 		rough = mix(rough, 0.92, d);
 		spec = mix(spec, 0.3, d);
 		// grime in the creases (where the build's occlusion is low)
