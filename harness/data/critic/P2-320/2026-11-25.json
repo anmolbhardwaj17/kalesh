@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-320",
+  "commit": "c080e339",
+  "sha": "c080e339db89ef65865f9b5d7ca5a9e42bca4db4",
+  "date": "2026-11-25",
+  "hash": "0aba8819d50f6b2c",
+  "from": "harness/reports/critic/P2-320.md",
+  "imported": "2026-11-25T02:02:17.490Z",
+  "recorded": [
+    "kit_shop",
+    "kit_awning"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "kit_shop",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "real box room with level floor, straight shelf verticals, tiled dado and side walls at 40 degrees (p20v_own_b, p20v_own_a, p20v_front_1m5); the owner's downhill slope is gone",
+        "size": "counter at hip height, room about 3 m deep, goods at human scale (p20v_low_close",
+        "material": "room walls and shelves are still printed photo bands, a little soft and stretched along the side wall at a grazing angle (p20v_sari_1m left wall, p20v_front_1m5 counter streak",
+        "wear": "stained wall and dado, dusty step, but the floor and shelves are clean at 1 m (p20v_cartons_1m",
+        "detail": "real cartons, fan, stool, glass cases and ceiling lights are objects (p20v_cartons_1m, p20v_awning_below); shelf goods are still print at 1 m (p20v_sari_1m",
+        "mounting": "sill, step and pillars sit on the walk with a real shadow (p20v_own_c",
+        "light": "room is evenly lit in a day shot, little depth shading inside, no sun patch on the floor (p20v_own_b",
+        "game": "right trades, readable open shops"
+      },
+      "note": "Average 7.00. Next: grazing-angle stretch on side walls, floor sun patch, dust on lower shelves"
+    },
+    {
+      "id": "kit_awning",
+      "scores": {
+        "shape": 7.5,
+        "size": 7,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "sloped striped cloth with a valance, thickness and an end cap, no black wedge (p20v_awning_side, p20v_awning_below",
+        "size": "about 0.9 m drop and 1.5 m throw, right for the Chowk",
+        "material": "blue and white or grey and black stripes with a fold rib, matte cloth (p20v_own_awning",
+        "wear": "faint stain on the valance only, no sun fade or patch (p20v_awning_below",
+        "detail": "iron arms, rib lines, roller edge visible from below (p20v_awning_below",
+        "mounting": "arms fixed to the wall and pillars, cloth sits against the fascia (p20v_own_awning",
+        "light": "cloth is lit but shows no translucency or sun glow from below",
+        "game": "reads as a real Chowk awning from every angle I shot"
+      },
+      "note": "Average 7.00. Next: sun fade, a patch or tear, light through the cloth"
+    }
+  ]
+}

@@ -200,6 +200,12 @@ func material(kit: String, shell := false, surf := false) -> ShaderMaterial:
 	s.set_shader_parameter("mottle", 0.7)
 	s.set_shader_parameter("room_back", Rooms.back_rects())
 	s.set_shader_parameter("room_flags", Rooms.flags())
+	s.set_shader_parameter("room_prop", Rooms.prop_boxes())
+	s.set_shader_parameter("room_prop_top", Rooms.prop_tops())
+	# (P2-320, look checks) --room-force=<room> shows that room in every shop opening
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--room-force="):
+			s.set_shader_parameter("room_force", Rooms.index_of(a.get_slice("=", 1)))
 	s.set_shader_parameter("kit_wall_close", int(Surf.WALLS.get(kit, -1)))
 	s.set_shader_parameter("kit_brick_tile", brick_tile(k))
 	return s

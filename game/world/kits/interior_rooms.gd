@@ -18,12 +18,31 @@ const ROOMS := ["bookshop", "chemist", "cloth", "dryfruit", "hardware", "home", 
 const DARK := 30
 ## the back wall of each room image as (x0, y0, x1, y1) in image fractions (v down), measured on the day images; the
 ## image's frame is the room's open front. The shader maps a ray's hit in the room box onto the image by perspective.
+## (P2-320: cloth, jeweller, sweet, phones and tea_stall re-measured to the floor line under the back wall; the shader's one
+## pinhole camera needs the back wall's real foot, the top of a back counter set the floor too high)
 const BACK := {
-	"bookshop": [0.25, 0.29, 0.76, 0.73], "chemist": [0.22, 0.23, 0.78, 0.81], "cloth": [0.25, 0.25, 0.74, 0.62],
+	"bookshop": [0.25, 0.29, 0.76, 0.73], "chemist": [0.22, 0.23, 0.78, 0.81], "cloth": [0.26, 0.25, 0.75, 0.685],
 	"dryfruit": [0.26, 0.26, 0.73, 0.7], "hardware": [0.26, 0.27, 0.72, 0.78], "home": [0.2, 0.14, 0.82, 0.74],
-	"hotel_reception": [0.2, 0.21, 0.75, 0.69], "jeweller": [0.22, 0.24, 0.78, 0.66], "office": [0.22, 0.15, 0.75, 0.72],
-	"phones": [0.25, 0.29, 0.75, 0.7], "sweet": [0.21, 0.19, 0.76, 0.66], "tailor": [0.24, 0.21, 0.76, 0.68],
-	"tea_stall": [0.22, 0.17, 0.78, 0.63], "utensils": [0.26, 0.21, 0.74, 0.75],
+	"hotel_reception": [0.2, 0.21, 0.75, 0.69], "jeweller": [0.25, 0.25, 0.75, 0.7], "office": [0.22, 0.15, 0.75, 0.72],
+	"phones": [0.256, 0.2625, 0.75, 0.694], "sweet": [0.2, 0.24, 0.8, 0.7], "tailor": [0.24, 0.21, 0.76, 0.68],
+	"tea_stall": [0.25, 0.24, 0.76, 0.79], "utensils": [0.26, 0.21, 0.74, 0.75],
+}
+## (P2-320) The solid things standing on each shop room's floor, up to three a room, as boxes in the room's own frame
+## (x 0 left to 1 right, y 0 ceiling to 1 floor, z 0 the open front to 1 the back wall): [x0, x1, z0, z1, top y]; each
+## stands on the floor. The shader meets the view ray with them before the room's walls and colours the hit through
+## the same pinhole as the walls, so a gaddi, a counter or a table keeps its height from any angle instead of lying
+## flat on the floor as a ramp (the owner's "the inside is going down", 2026-11-24). Measured on the day images through
+## that pinhole (front faces, floor lines and top edges; harness/design/reference/owner/2026-11-24_shops).
+const PROPS := {
+	"cloth": [[0.0, 1.0, 0.13, 0.83, 0.95], [0.27, 0.71, 0.89, 1.0, 0.805]],
+	"jeweller": [[0.03, 0.97, 0.17, 0.79, 0.955], [0.02, 0.45, 0.95, 1.0, 0.775]],
+	"sweet": [[0.0, 0.3, 0.0, 0.94, 0.626], [0.66, 0.99, 0.59, 1.0, 0.69]],
+	"phones": [[0.0, 0.13, 0.0, 1.0, 0.64], [0.87, 1.0, 0.0, 1.0, 0.64]],
+	"utensils": [[0.0, 0.13, 0.0, 0.91, 0.72]],
+	"bookshop": [[0.32, 0.67, 0.12, 0.26, 0.73]],
+	"tailor": [[0.81, 1.0, 0.0, 1.0, 0.725], [0.0, 0.25, 0.02, 0.86, 0.67]],
+	"dryfruit": [[0.0, 0.2, 0.0, 0.5, 0.7], [0.8, 1.0, 0.0, 0.5, 0.7]],
+	"tea_stall": [[0.0, 0.2, 0.0, 0.35, 0.78], [0.75, 1.0, 0.0, 0.35, 0.78]],
 }
 ## images with lettering in them (shop names): never mirrored
 const LETTERED := ["cloth", "jeweller", "sweet"]
@@ -250,6 +269,32 @@ static func back_rects() -> PackedVector4Array:
 		out.append(Vector4(b[0], b[1], b[2], b[3]))
 	while out.size() < 16:
 		out.append(Vector4(0.25, 0.25, 0.75, 0.75))
+	return out
+
+
+## (P2-320) The prop boxes of every room for the shader, three a room in ROOMS order padded to 16 rooms: `room_prop`
+## (x0, x1, z0, z1 each box; an empty slot has x0 = x1 = 0) and `room_prop_top` (the three boxes' top y a room).
+static func prop_boxes() -> PackedVector4Array:
+	var out := PackedVector4Array()
+	for i in 16:
+		var boxes: Array = PROPS.get(ROOMS[i], []) if i < ROOMS.size() else []
+		for j in 3:
+			if j < boxes.size():
+				var b: Array = boxes[j]
+				out.append(Vector4(b[0], b[1], b[2], b[3]))
+			else:
+				out.append(Vector4.ZERO)
+	return out
+
+
+static func prop_tops() -> PackedVector4Array:
+	var out := PackedVector4Array()
+	for i in 16:
+		var boxes: Array = PROPS.get(ROOMS[i], []) if i < ROOMS.size() else []
+		var t := Vector4(1, 1, 1, 1)
+		for j in mini(boxes.size(), 3):
+			t[j] = float(boxes[j][4])
+		out.append(t)
 	return out
 
 
