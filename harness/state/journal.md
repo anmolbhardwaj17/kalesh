@@ -436,3 +436,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 03:02 mentor message mmwwn3fw9 handled (triage answer): The Red Fort's front is part of it (Lahori Gate, wall, flag, forecourt, floodlights, as seen from the crossing and Chandni Chowk). The fort's inside is separate landmark work (P2-428 still open), not part of this sign-off.
 - 2026-11-26 03:11 golden street sign-off recorded: install looks okay, so I think Golden Street is ready for sign up from my side. [asked to confirm: sign off now or after the fixes] Sign off now
 - 2026-11-26 03:11 added 5 tasks: P2-440, P2-441, P2-442, P2-443, P2-444
+- 2026-11-26 03:12 replan RP-89 from note mmwwnec6g: applied: Five walk notes added as P2-440 to P2-444; golden sign-off recorded
+- 2026-11-26 03:12 mentor message mmwwnec6g handled (triage direction): Signed off as you confirmed (recorded). Your five notes are now tasks P2-440 to P2-444 (moat, floodlight glare and ground spill, temple beacon, road patch, Chowk density); the judge's 151 findings sit in P2-429 to P2-439.

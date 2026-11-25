@@ -1064,6 +1064,18 @@
         "by": "orchestrator",
         "note": "P2-422 raised to priority 1 and started with the owner's note and side by side"
       }
+    },
+    {
+      "id": "RP-89",
+      "msg": "mmwwnec6g",
+      "text": "[Images #31 moat in front of the fort; #32 fort inside at night; #33 temple at night; #34 Chandni Chowk west crossing, saved as harness/design/reference/owner/2026-11-26_golden_walk_31..34.png] Okay, these ditches in front of Redfort look so fake, so thin, so deep. That's not true. Also, there ar...",
+      "at": "2026-11-25T21:42:17.380Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T21:42:17.380Z",
+        "by": "orchestrator",
+        "note": "Five walk notes added as P2-440 to P2-444; golden sign-off recorded"
+      }
     }
   ]
 }
