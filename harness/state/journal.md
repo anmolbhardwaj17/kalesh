@@ -425,3 +425,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:46 mentor message mmwwkdi88 handled (triage answer): About 20 to 25 minutes: each part takes 3 to 6 minutes, one after another; grading takes a minute.
 - 2026-11-26 01:46 mentor message mmwwkdq8l handled (triage answer): Right: exam (about 25 min), then the Red Fort colour fix lands, then the judge reviews the golden street (about an hour with its shots), then your sign-off request.
 - 2026-11-26 01:47 mentor message mmwwkex47 handled (triage answer): On it.
+- 2026-11-26 01:58 [P2-335] partial: C4 partly met: on the Scorpio file 84 of 1821 part border points open over 3 mm at level 1 (p50 0); everything else met (follow-up P2-344, lane cars)

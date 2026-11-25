@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T19:50:05.046Z",
+  "updated": "2026-11-25T20:28:48.722Z",
   "phases": [
     {
       "id": "P0",
@@ -16130,15 +16130,27 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "partial over the lane limit (--force), lane cars already had P2-331, P2-333"
+      ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "tooling",
       "lane": "cars",
       "order": 60,
-      "started": "2026-11-25T17:00:18.126Z"
+      "started": "2026-11-25T17:00:18.126Z",
+      "partial": {
+        "at": "2026-11-25T20:28:48.703Z",
+        "reason": "C4 partly met: on the Scorpio file 84 of 1821 part border points open over 3 mm at level 1 (p50 0); everything else met",
+        "followup": "P2-344",
+        "lane": "cars",
+        "forced": true
+      },
+      "summary": "Body intake in tools/vehicles/build.mjs --body: parts by node or material, cut maps with flanges on cut edges only, pivots and mounts, the file's own wheels on the platform wheels, CUSTOM0, levels per part, needs measured, deterministic pack (two runs, same sha256), credits. Builder: suv_n_import passes body_pack_check (wheelbase 2.745 m, length 4.659 m), platform_import arches 0.48 mm, 24 draw calls, fused fixture cut into 8 parts with 0 loose edges, 44 Godot tests pass. Orchestrator read the photo sheet and the side close-up.",
+      "done": "2026-11-25T20:28:48.703Z",
+      "commit": "5ab6b93a"
     },
     {
       "id": "P2-336",
