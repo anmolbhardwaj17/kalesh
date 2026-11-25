@@ -354,3 +354,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 20:58 mentor message mmwwa2lo4 handled (triage direction): Bichhoo moved ahead of the damage work. Shell about tomorrow morning, full detailed body about tomorrow afternoon or evening, drive feel after damage, about 27 Nov.
 - 2026-11-25 20:58 mentor message mmwwa2vbr handled (triage answer): Only two builders run: Red Fort (street) and car lamps (cars). P2-363 had been left marked as running after its merge; fixed.
 - 2026-11-25 21:01 [P2-339] start (attempt 1): Bichhoo SUV references: the photo board, the dimension sheet, the traced profiles
+- 2026-11-25 21:19 mentor message mmwwato0j handled (triage answer): Two builders (Red Fort, Bichhoo) and one verifier (car lamps), shown in the agents list. The other background items were the agents' own test runs and one stale wait loop of mine, now stopped.
