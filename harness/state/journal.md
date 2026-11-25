@@ -416,3 +416,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:19 mentor message mmwwjcfgj handled (triage direction): Done: the four extra buttons are gone, and Play the latest build now opens the real game with Meera in the full-detail Scorpio N.
 - 2026-11-26 01:19 [P2-422] moved P2 -> P2, priority 1
 - 2026-11-26 01:20 [P2-422] start (attempt 1): Red Fort still reads dull brown in morning shade and the inside sandstone is too orange (owner 2026-11-25 'almost dark purple') [zones red_fort_surroundings: layout study, blueprint and target frames ready]
+- 2026-11-26 01:21 replan RP-88 from note mmwwjesoa: applied: P2-422 raised to priority 1 and started with the owner's note and side by side
+- 2026-11-26 01:21 mentor message mmwwjesoa handled (triage direction): Right: the walls and gate use one stone colour and the inside buildings another, brighter orange one. Now fixing as priority 1, before the judge: one shared sandstone for every fort part, with a before and after side by side of your three views beside a real photo.
