@@ -57,9 +57,14 @@ uniform float shell_glow = 0.2;
 // shop and window interiors (P2-056, game/world/kits/interior_rooms.gd): the owner's one-point perspective room images as
 // one array (day layers 0..13, night 14..27), each room's back wall in its image, flags (1 lettered: never mirrored), and
 // a switch (0 until the images are loaded, or for the cost A/B: the dark stand-in interior)
-uniform sampler2DArray kit_rooms : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2DArray kit_rooms : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec4 room_back[16];
 uniform int room_flags[16];
+// (P2-320) the solid things on each shop room's floor (interior_rooms.gd PROPS): three boxes a room, x0 x1 z0 z1 in the
+// room's frame, their top y in room_prop_top; and a debug pick of one room for every shop (--room-force, look checks)
+uniform vec4 room_prop[48];
+uniform vec4 room_prop_top[16];
+uniform int room_force = -1;
 uniform float kit_rooms_on = 0.0;
 const int ROOM_N = 14;
 // the street's light for the rooms and the glass (P2-056 attempt 2, stylised_b.gd light_environment, linear): the fill
@@ -202,12 +207,65 @@ vec3 room_hit(vec2 f, vec3 r, vec3 size) {
 	return clamp((p + rr * t) / size, vec3(0.0), vec3(1.0));
 }
 
-// a hit in the room box to the room image, which is a one-point perspective view of the room through its open front:
-// the front maps to the whole image, the back wall to the rect B, and depth in between by perspective
+// the face of the room box a hit lies on (P2-320): 0 a side wall, 1 the ceiling or the floor, 2 the back wall
+// (P2-320) the view ray (origin `o` on the open front, direction `d`, both over the room's size) against room `room`'s
+// prop boxes, each standing on the floor (y down to 1): answers the nearest hit before `tmax` as (t, the face's axis),
+// or t = -1
+vec2 room_props_hit(vec3 o, vec3 d, int room, float tmax) {
+	vec2 best = vec2(-1.0, 0.0);
+	vec3 inv = 1.0 / vec3(abs(d.x) < 1e-6 ? 1e-6 : d.x, abs(d.y) < 1e-6 ? 1e-6 : d.y, max(d.z, 1e-6));
+	float tb = tmax;
+	for (int j = 0; j < 3; j++) {
+		vec4 b = room_prop[room * 3 + j];
+		if (b.y - b.x < 0.01) {
+			continue;
+		}
+		float top = room_prop_top[room][j];
+		vec3 lo = vec3(b.x, top, b.z);
+		vec3 hi = vec3(b.y, 1.0, b.w);
+		vec3 t0 = (lo - o) * inv;
+		vec3 t1 = (hi - o) * inv;
+		vec3 tn = min(t0, t1);
+		vec3 tf = max(t0, t1);
+		float te = max(max(tn.x, tn.y), tn.z);
+		float tx = min(min(tf.x, tf.y), tf.z);
+		if (te <= tx && te >= -1e-4 && te < tb) {
+			tb = te;
+			best = vec2(max(te, 0.0), te == tn.x ? 0.0 : (te == tn.y ? 1.0 : 2.0));
+		}
+	}
+	return best;
+}
+
+int room_face(vec3 h) {
+	vec3 e = min(h, vec3(1.0) - h);
+	return e.z <= min(e.x, e.y) ? 2 : (e.x <= e.y ? 0 : 1);
+}
+
+// (P2-320) a neighbouring pixel's ray (`f`, `r` in the frame of room_hit) on the plane of face `ax` of the hit `h`, over
+// the room's size and not clamped: the texture gradient is taken on one face, so it never jumps where the box turns a
+// corner (the old level from the front's texel rate smeared the side walls into streaks at a slant)
+vec3 room_plane(vec2 f, vec3 r, vec3 size, int ax, vec3 h) {
+	vec3 p = vec3(f, 0.0);
+	vec3 m = ax == 0 ? vec3(1.0, 0.0, 0.0) : (ax == 1 ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0));
+	float rc = dot(r, m);
+	rc = abs(rc) < 1e-5 ? (rc < 0.0 ? -1e-5 : 1e-5) : rc;
+	float t = (dot(h * size, m) - dot(p, m)) / rc;
+	return (p + r * t) / size;
+}
+
+// a hit in the room box to the room image, which is a one-point perspective view of the room through its open front.
+// (P2-320) One pinhole camera for both axes: the vanishing point `c` where the margins round the back wall rect B
+// put it, and one depth scale r (the back wall's share of the front, the larger of its two sides), so the floor, the
+// ceiling and the side walls agree on depth. The old map scaled x and y by different depths (B is wider than tall in
+// every image) and the floor slid against the walls as the eye moved: the owner's "the inside is going down". The
+// front then fills the image across and crops the image's nearest floor and ceiling a little.
 vec2 room_uv(vec3 h, vec4 B) {
-	float s = sqrt(max((B.z - B.x) * (B.w - B.y), 0.01));
-	float tz = h.z / (s + h.z * (1.0 - s));
-	return mix(h.xy, B.xy + h.xy * (B.zw - B.xy), tz);
+	vec2 bs = max(B.zw - B.xy, vec2(0.05));
+	vec2 c = B.xy / max(B.xy + vec2(1.0) - B.zw, vec2(1e-3));
+	float r = max(bs.x, bs.y);
+	vec2 b = B.xy + h.xy * bs;
+	return c + (b - c) / (r + (1.0 - r) * h.z);
 }
 #else
 float vnoise(vec2 p) {
@@ -258,6 +316,12 @@ vec4 fine(vec4 t, vec2 tuv, float tile, int l) {
 // thin dark seams), and a bias softens the image to about the street's detail, more toward the back
 vec3 room_tex(int layer, vec2 iu, float lod) {
 	return textureLod(kit_rooms, vec3(clamp(iu, vec2(0.002), vec2(0.998)), float(layer)), clamp(lod, 0.0, 7.0)).rgb;
+}
+
+// (P2-320) a room image at `iu` with explicit gradients (taken on the hit's own face, room_plane), filtered
+// anisotropically: sharp along a side wall seen at a slant, no smear and no stepped seam where the faces meet
+vec3 room_tex_grad(int layer, vec2 iu, vec2 gx, vec2 gy) {
+	return textureGrad(kit_rooms, vec3(clamp(iu, vec2(0.002), vec2(0.998)), float(layer)), gx, gy).rgb;
 }
 
 // the room toned into the street (owner 2026-11-15: a photo-real room in a flat shell looks pasted): less saturation and
@@ -1024,16 +1088,24 @@ void fragment() {
 			bool wide = COLOR.g > 0.75;
 			float glass = COLOR.b;
 			vec3 tng = normalize(cross(vec3(0.0, 1.0, 0.0), wnrm) + vec3(1e-5, 0.0, 0.0));
-			float al = dot(wpos, tng);
+			// (P2-320) the room's metres and the view ray from the point's offset from the camera (the view space
+			// VERTEX turned to world axes), not from its world position: 4 km from the origin a float steps by half a
+			// millimetre, about a third of what one pixel spans at 1.5 m, so the room's size wobbled from one 2x2 pixel
+			// block to the next and the floor, the walls and their corners stepped and smeared in a saw-tooth
+			vec3 wrel = mat3(INV_VIEW_MATRIX) * VERTEX;
+			float al = dot(wrel, tng);
 			float rw = length(vec2(dFdx(al), dFdy(al))) / max(length(vec2(s_dkx.x, s_dky.x)), 1e-6);
-			float rh = length(vec2(dFdx(wpos.y), dFdy(wpos.y))) / max(length(vec2(s_dkx.y, s_dky.y)), 1e-6);
+			float rh = length(vec2(dFdx(wrel.y), dFdy(wrel.y))) / max(length(vec2(s_dkx.y, s_dky.y)), 1e-6);
 			vec3 rsz = vec3(rw, rh, rw * COLOR.r * 4.0);
-			vec3 vd = normalize(wpos - CAMERA_POSITION_WORLD);
+			vec3 vd = normalize(wrel);
 			vec3 rd = vec3(dot(vd, tng), -vd.y, -dot(vd, wnrm));
 			int room = k_room;
 			if (room < 0) {
 				// (no room in the data: a shop by its bay draw, a window a home)
 				room = win ? 5 : int(k_var2 * 13.999) % ROOM_N;
+			}
+			if (room_force >= 0 && !win) {
+				room = room_force;
 			}
 			float hb = hash12(vec2(k_var, k_var2) * 91.7 + 3.3);
 			bool dark = room >= ROOM_N || kit_rooms_on < 0.5;
@@ -1050,22 +1122,40 @@ void fragment() {
 				// no room (a dark window, or the images not loaded yet): dark glass or a dim empty inside
 				col = mix(vec3(0.05, 0.045, 0.04), to_linear(vec3(0.16, 0.19, 0.21)), glass) * (0.85 + vnoise(uv * 3.0) * 0.3);
 			} else {
-				vec3 h = room_hit(k_uv * rsz.xy, rd, rsz);
+				vec2 rf = k_uv * rsz.xy;
+				vec3 h = room_hit(rf, rd, rsz);
+				// (P2-320) the gradients on the hit's own face: the neighbouring pixels' rays met with that face's plane
+				int fax = room_face(h);
+				if (!win) {
+					// a shop's gaddi, counters and tables stand up off the floor (interior_rooms.gd PROPS)
+					vec3 o = vec3(rf / rsz.xy, 0.0);
+					vec3 dn = rd / rsz;
+					float te = dot(h - o, dn) / max(dot(dn, dn), 1e-9);
+					vec2 ph = room_props_hit(o, dn, room, te);
+					if (ph.x >= 0.0) {
+						h = clamp(o + dn * ph.x, vec3(0.0), vec3(1.0));
+						fax = int(ph.y);
+					}
+				}
+				vec3 hx = room_plane(rf + s_dkx * rsz.xy, rd + vec3(dot(dFdx(vd), tng), -dFdx(vd).y, -dot(dFdx(vd), wnrm)), rsz, fax, h);
+				vec3 hy = room_plane(rf + s_dky * rsz.xy, rd + vec3(dot(dFdy(vd), tng), -dFdy(vd).y, -dot(dFdy(vd), wnrm)), rsz, fax, h);
 				if (win && (room_flags[room] & 1) == 0 && hb > 0.5) {
 					// mirrored rooms, so a row of windows is not one picture repeated
 					h.x = 1.0 - h.x;
+					hx.x = 1.0 - hx.x;
+					hy.x = 1.0 - hy.x;
 				}
-				vec2 iu = room_uv(h, room_back[room]);
-				// texels per pixel on the room's front (k_uv runs over the opening's share of it; the image is 1024),
-				// plus the softening: about one level near the front, two at the back
-				// (the footprint's area, not its long side: at a grazing look along the street the long side smeared
-				// the room into streaks; the short side stays sharp as with anisotropic filtering)
+				vec4 rb = room_back[room];
+				vec2 iu = room_uv(h, rb);
+				// the softening on top: none at the front within a few metres, more toward the back and farther off
 				// (P2-095: within a few metres the softening is mostly dropped: the doors, shutters and walls round a shop are
 				// sharp photographs there now, and a soft room beside them read as a blurry card, Janpath stall)
 				float soft = smoothstep(3.0, 12.0, length(VERTEX));
-				float lod = 0.5 * log2(max(abs(s_dkx.x * s_dky.y - s_dkx.y * s_dky.x) * 1048576.0, 1e-6)) + mix(0.0, 0.6, soft) + mix(0.45, 0.9, soft) * h.z;
-				vec3 day = nt < 0.999 ? room_tone(room_tex(room, iu, lod), h.z) : vec3(0.0);
-				vec3 ngt = nt > 0.001 ? room_tone(room_tex(room + ROOM_N, iu, lod), h.z * 0.6) : vec3(0.0);
+				float blur = exp2(mix(0.0, 0.6, soft) + mix(0.3, 0.9, soft) * h.z);
+				vec2 gx = (room_uv(hx, rb) - iu) * blur;
+				vec2 gy = (room_uv(hy, rb) - iu) * blur;
+				vec3 day = nt < 0.999 ? room_tone(room_tex_grad(room, iu, gx, gy), h.z) : vec3(0.0);
+				vec3 ngt = nt > 0.001 ? room_tone(room_tex_grad(room + ROOM_N, iu, gx, gy), h.z * 0.6) : vec3(0.0);
 				// (the night images share one orange grade; Delhi shops burn white tubes: pulled part way to neutral)
 				ngt = mix(ngt, vec3(luma(ngt)), 0.3) * vec3(0.93, 1.0, 1.12);
 				// by day the room is lit by the street's daylight through its front and its own tubes: the street's fill

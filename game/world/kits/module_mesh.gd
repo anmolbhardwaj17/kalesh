@@ -339,11 +339,35 @@ func bevel_box(lo: Vector3, hi: Vector3, e: float, planar := 0.0, bottom := fals
 
 
 ## A thin bar from a to b (points in the frame), square section `t`; for railings, grilles and posts.
+## (P2-320) A sloped bar (an awning arm, a stall brace) is a square tube along its line: it was the box round both ends,
+## so a 3 cm arm from the wall down to an awning's front bar stood as a 0.45 m by 0.86 m plate through the cloth, the
+## owner's black wedges over every awning.
 func bar(a: Vector3, b: Vector3, t: float) -> void:
 	var h := t * 0.5
 	var was := fine
 	fine = true
-	box(Vector3(minf(a.x, b.x) - h, minf(a.y, b.y) - h, minf(a.z, b.z) - h), Vector3(maxf(a.x, b.x) + h, maxf(a.y, b.y) + h, maxf(a.z, b.z) + h), false, true)
+	var d := b - a
+	var ad := d.abs()
+	var axes := int(ad.x > 1e-4) + int(ad.y > 1e-4) + int(ad.z > 1e-4)
+	if axes <= 1:
+		box(Vector3(minf(a.x, b.x) - h, minf(a.y, b.y) - h, minf(a.z, b.z) - h), Vector3(maxf(a.x, b.x) + h, maxf(a.y, b.y) + h, maxf(a.z, b.z) + h), false, true)
+	else:
+		var dn := d.normalized()
+		# one side across the bar and level where it can be (an arm in a plane square to the wall keeps its sides
+		# upright), the other square to both
+		var s := dn.cross(Vector3.UP)
+		if s.length_squared() < 1e-6:
+			s = dn.cross(Vector3.RIGHT)
+		s = s.normalized() * h
+		var u := s.cross(dn).normalized() * h
+		var ctr := (a + b) * 0.5
+		var ring := [-s - u, s - u, s + u, -s + u]
+		for i in 4:
+			var p: Vector3 = ring[i]
+			var q: Vector3 = ring[(i + 1) % 4]
+			outq(a + p, a + q, b + q, b + p, ctr)
+		outq(a + ring[0], a + ring[1], a + ring[2], a + ring[3], ctr)
+		outq(b + ring[0], b + ring[1], b + ring[2], b + ring[3], ctr)
 	fine = was
 
 

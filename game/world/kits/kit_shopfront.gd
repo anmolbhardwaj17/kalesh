@@ -120,10 +120,20 @@ static func cloth_awning(m: M, x0: float, x1: float, y: float, z0: float, z1: fl
 		m.both(Vector3(xa, yf - ha, z1), Vector3(xm, yf - hm, z1), Vector3(xm, yf, z1), Vector3(xa, yf, z1), uv)
 		uv = PackedVector2Array([Vector2(xm, depth + hm), Vector2(xb, depth + hb), Vector2(xb, depth), Vector2(xm, depth)])
 		m.both(Vector3(xm, yf - hm, z1), Vector3(xb, yf - hb, z1), Vector3(xb, yf, z1), Vector3(xm, yf, z1), uv)
-	# the frame: a pipe along the front edge and (on a shop front) two arms back to brackets on the wall
+	# (P2-320) the end cheeks: a cloth triangle at each end from the back edge down to the valance's hem, inset a
+	# little so two neighbours' cheeks never share a plane; from the side and below an awning reads as a closed
+	# cloth hood on its frame, not a bare sheet edge (owner 2026-11-24 "top looks too weird from angles")
+	m.paint(M.CLOTH, M.ACCENT2, Color(0.9, 0.9, 0.9))
+	for x: float in [x0 + 0.012, x1 - 0.012]:
+		var hem := 0.17
+		var cheek := PackedVector2Array([Vector2(0.0, 0.0), Vector2(z1 - z0, depth), Vector2(z1 - z0, depth + hem), Vector2(0.0, 0.0)])
+		m.both(Vector3(x, y, z0), Vector3(x, yf, z1), Vector3(x, yf - hem, z1), Vector3(x, y, z0), cheek)
+	# the frame: a pipe along the front edge, a rail on the wall brackets the cloth is laced to, and (on a shop front)
+	# three arms back to brackets on the wall (P2-320: real round section tubes along the slope, module_mesh bar)
 	m.paint(M.IRON, M.OWN, Color(0.28, 0.27, 0.25))
 	m.bar(Vector3(x0 + 0.04, yf + 0.01, z1), Vector3(x1 - 0.04, yf + 0.01, z1), 0.035)
 	if arms:
+		m.bar(Vector3(x0 + 0.04, y + 0.02, z0), Vector3(x1 - 0.04, y + 0.02, z0), 0.03)
 		for x: float in [x0 + 0.06, (x0 + x1) * 0.5, x1 - 0.06]:
 			m.bar(Vector3(x, y + 0.02, z0), Vector3(x, yf + 0.01, z1), 0.028)
 			m.box(Vector3(x - 0.05, y - 0.04, 0.04), Vector3(x + 0.05, y + 0.08, z0), false, true)
@@ -146,6 +156,10 @@ static func tin_awning(m: M, x0: float, x1: float, y: float, z0: float, z1: floa
 	# the drip edge: a turned down lip along the front
 	var uvl := PackedVector2Array([Vector2(0.0, x0 / 1.4), Vector2(0.0, x1 / 1.4), Vector2(0.05, x1 / 1.4), Vector2(0.05, x0 / 1.4)])
 	m.both(Vector3(x0, yf, z1), Vector3(x1, yf, z1), Vector3(x1, yf - 0.06, z1 + 0.01), Vector3(x0, yf - 0.06, z1 + 0.01), uvl)
+	# (P2-320) the barge flashing: a turned down strip along each end, so the sheet has an edge from the side
+	for x: float in [x0 + 0.01, x1 - 0.01]:
+		var uve := PackedVector2Array([Vector2(0.0, 0.0), Vector2(depth / 2.1, 0.0), Vector2(depth / 2.1, 0.05), Vector2(0.0, 0.05)])
+		m.both(Vector3(x, y + 0.012, z0), Vector3(x, yf + 0.012, z1), Vector3(x, yf - 0.06, z1), Vector3(x, y - 0.06, z0), uve)
 	m.paint(M.IRON, M.OWN, Color(0.24, 0.22, 0.2))
 	for x: float in [x0 + 0.08, x1 - 0.08]:
 		m.bar(Vector3(x, y - 0.03, z0), Vector3(x, yf - 0.03, z1), 0.03)
