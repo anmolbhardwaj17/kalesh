@@ -19,12 +19,17 @@
 ##                               bare chassis, plus the frame's measured draw calls with the gear shown and hidden
 ##   block {at, h, settleS}      a block of h m under a wheel (fl, fr, rl, rr), a stand of h m under the frame (frame),
 ##                               or none; the car is staged at the bay and settles by physics, then the rig report
+## The body pack (P2-329, game/vehicles/platform/assembler.gd; game/debug/car_body_probe.gd):
+##   body                        the pack, body_pack_check, draw calls, arches against the wheels, collider, hull fit
+##   open {part, amount}         a door, the bonnet or the tailgate to amount 0..1 (0 shuts it), the hinge report
+##   lamps {low, high, hazard, fog}  the light switches (as a player works them), the lamp states
 extends Node
 
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const Tune := preload("res://vehicles/vehicle_tune.gd")
 const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 const RigExhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
+const BodyProbe := preload("res://debug/car_body_probe.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
 ## Extra exhaust pictures for the cost probe (exhaust {copies}): the cost of one is the A/B over n of them.
@@ -75,6 +80,17 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "rig":
 				return {"ok": true, "result": rig_report(v)}
 			return {"ok": true, "result": await _stats(v)}
+		"body", "open", "lamps":
+			var v := _vehicle()
+			if BodyProbe.kit_of(v) == null:
+				return {"ok": false, "error": "car(%s): the player's vehicle has no body pack (a platform car whose body names a pack: suv_mule)" % cmd}
+			if cmd == "body":
+				await _frames(2)
+				return {"ok": true, "result": await BodyProbe.body_report(v, get_tree())}
+			if cmd == "lamps":
+				return {"ok": true, "result": BodyProbe.lamps(v, o)}
+			var r: Dictionary = await BodyProbe.open(v, o, get_tree())
+			return {"ok": not r.has("error"), "result": r} if not r.has("error") else {"ok": false, "error": "car(open): %s" % r.error}
 		"audio", "exhaust":
 			var v := _vehicle()
 			var ex: RefCounted = v.get("extras") if v != null else null
@@ -83,7 +99,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "audio":
 				return {"ok": true, "result": await _audio(ex.audio, o)}
 			return {"ok": true, "result": _exhaust(v, ex, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, audio, exhaust)" % cmd}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, audio, exhaust, body, open, lamps)" % cmd}
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:

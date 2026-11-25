@@ -17,7 +17,7 @@ const SEG := 32
 const BLOCKS := 16
 ## Colours (sRGB, as the model build bakes them).
 const TYRE := Color(0.16, 0.16, 0.17)
-const ALLOY := Color(0.72, 0.73, 0.75)
+const ALLOY := Color(0.6, 0.61, 0.63)
 const STEEL := Color(0.30, 0.31, 0.33)
 const DISC := Color(0.52, 0.5, 0.48)
 ## a cast iron caliper with a rust brown bloom (unpainted, as on the base Indian SUVs), lighter than the disc's dark edge
@@ -129,7 +129,7 @@ static func _disc(g: Geo, dr: float) -> void:
 ## the inboard edge.
 static func _barrel(g: Geo, rim_r: float, rim_w: float, c: Color) -> void:
 	var hw := rim_w * 0.5 + 0.004
-	g.set_paint(c, Geo.CLS_METAL, 0.85)
+	g.set_paint(c, Geo.CLS_RIM, 0.85)
 	g.lathe([Vector2(hw, rim_r + 0.013), Vector2(hw + 0.006, rim_r + 0.002), Vector2(hw - 0.002, rim_r - 0.014),
 		Vector2(-hw + 0.004, rim_r - 0.014), Vector2(-hw, rim_r + 0.006)], SEG, Vector3.ZERO, 50.0)
 
@@ -138,7 +138,7 @@ static func _alloy(g: Geo, rim_r: float, rim_w: float) -> void:
 	_barrel(g, rim_r, rim_w, ALLOY)
 	var hw := rim_w * 0.5
 	# the centre: hub barrel, face and cap
-	g.set_paint(ALLOY, Geo.CLS_METAL, 0.9)
+	g.set_paint(ALLOY, Geo.CLS_RIM, 0.9)
 	g.lathe([Vector2(HUB_X - 0.02, 0.085), Vector2(HUB_X + 0.012, 0.085), Vector2(HUB_X + 0.016, 0.068),
 		Vector2(HUB_X + 0.02, 0.03), Vector2(HUB_X + 0.02, 0.0)], 16, Vector3.ZERO, 45.0)
 	# six spokes from the hub to the lip, dished outboard toward the rim
@@ -166,7 +166,7 @@ static func _steel(g: Geo, rim_r: float, rim_w: float) -> void:
 	_barrel(g, rim_r, rim_w, STEEL)
 	var hw := rim_w * 0.5
 	# the pressed face: a dish from the hub out to the barrel
-	g.set_paint(STEEL, Geo.CLS_METAL, 0.85)
+	g.set_paint(STEEL, Geo.CLS_RIM, 0.85)
 	g.lathe([Vector2(hw - 0.006, rim_r - 0.014), Vector2(HUB_X + 0.022, 0.15), Vector2(HUB_X + 0.012, 0.09)], SEG, Vector3.ZERO, 30.0)
 	g.lathe([Vector2(HUB_X + 0.012, 0.09), Vector2(HUB_X + 0.02, 0.06), Vector2(HUB_X + 0.024, 0.0)], 16, Vector3.ZERO, 40.0)
 	# eight vents: dark recesses on the face between the hub and the dish's bend

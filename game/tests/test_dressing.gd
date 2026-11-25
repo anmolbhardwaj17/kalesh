@@ -203,3 +203,23 @@ func _drawn(part: Dictionary, kind: String) -> Array:
 				out.append(mm.visible_instance_count)
 			return out
 	return []
+
+
+## A hung bay (P2-353): its record's span shears the bay along its chord (tools/bake/areas/dressing_wires.ts hang): the
+## bay's ends (local x -+4, y TOP) land on both clamps, its sag stays vertical, its width unscaled; a plain record keeps
+## its turn and scale.
+func test_a_hung_bay_lands_on_its_clamps() -> void:
+	var a := Vector3(10.0, 7.85, 0.5)
+	var b := Vector3(38.0, 7.6, 6.5)
+	var sy := 1.5
+	var c := (b - a) / 8.0
+	var mid := (a + b) * 0.5 - Vector3(0.0, 1.55 * sy, 0.0)
+	var yaw := atan2(-(b - a).z, (b - a).x)
+	var xf := Dressing.record_xf(["kit_cables", mid.x, mid.y, mid.z, yaw, 1.0, 1, [c.x, c.y, c.z, sy]])
+	t.ok((xf * Vector3(-4.0, 1.55, 0.0)).distance_to(a) < 1e-3, "the bay's -X end is on the first clamp: %s" % [xf * Vector3(-4.0, 1.55, 0.0)])
+	t.ok((xf * Vector3(4.0, 1.55, 0.0)).distance_to(b) < 1e-3, "the bay's +X end is on the second clamp: %s" % [xf * Vector3(4.0, 1.55, 0.0)])
+	t.near(xf.basis.y.y, sy, 1e-5, "the sag is vertical and scaled")
+	t.near(xf.basis.z.length(), 1.0, 1e-5, "the bay's width is unscaled")
+	t.near(xf.basis.z.dot(Vector3(b - a).normalized()), 0.0, 0.05, "the width is across the chord")
+	var plain := Dressing.record_xf(["bollard_striped", 1.0, 2.0, 3.0, 0.5, 1.1])
+	t.ok(plain.basis.is_equal_approx(Basis(Vector3.UP, 0.5).scaled(Vector3(1.1, 1.1, 1.1))) and plain.origin == Vector3(1, 2, 3), "a plain record keeps its turn and scale")

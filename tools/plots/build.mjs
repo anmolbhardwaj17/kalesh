@@ -228,6 +228,7 @@ export async function buildPlots(opts = {}) {
   const streets = streetCovers();
   const pavedOf = streets.byMaterial;
   const pavedCell = new Uint8Array(N);
+  const roofY = new Float32Array(N).fill(NaN);
   // rasterise by class priority: open, green, water, walk, road, building
   const order = [CL_OPEN, CL_GREEN, CL_WATER, CL_WALK, CL_ROAD, CL_BUILDING];
   for (const want of order) {
@@ -244,8 +245,13 @@ export async function buildPlots(opts = {}) {
           const ax = p[a] + ox; const az = p[a + 2] + oz;
           if ((want === CL_WALK || want === CL_ROAD) && Math.min(ay, by, cy) > lowAt(ax, az) + 3.5) continue;
           if (want === CL_BUILDING && m.material !== 'plot') {
-            // roofs and massing: only the cells, never their height
-            scanTriangle(grid, ax, ay, az, p[b] + ox, by, p[b + 2] + oz, p[c] + ox, cy, p[c + 2] + oz, (cell) => { cls[cell] = CL_BUILDING; pavedCell[cell] = 0; });
+            // roofs and massing: the cells and their top (P2-353: a cable drop meets a wall under its roof), never the
+            // ground height
+            scanTriangle(grid, ax, ay, az, p[b] + ox, by, p[b + 2] + oz, p[c] + ox, cy, p[c + 2] + oz, (cell, y) => {
+              cls[cell] = CL_BUILDING;
+              pavedCell[cell] = 0;
+              if (!(roofY[cell] >= y)) roofY[cell] = y;
+            });
             continue;
           }
           scanTriangle(grid, ax, ay, az, p[b] + ox, by, p[b + 2] + oz, p[c] + ox, cy, p[c + 2] + oz, (cell, y) => {
@@ -388,7 +394,7 @@ export async function buildPlots(opts = {}) {
   };
 
   const inp = {
-    grid, cls, height, roadDist, buildDist, runs, greenRuns, lanes, areaAt, rules,
+    grid, cls, height, roadDist, buildDist, roofY, runs, greenRuns, lanes, areaAt, rules,
     lots: rules.lots.map(pin), stands: rules.stands.map(pin), roadworks: rules.roadworks.map(pin), osm, seed: 38,
     backFaces: (rules.back_faces ?? []).map(pin), vendors: (rules.vendors ?? []).map(pin),
     // pinned rows of parked vehicles (P2-161): ends in game km (a_km, b_km) or as [lat, lon] (a, b)
@@ -420,7 +426,7 @@ export async function buildPlots(opts = {}) {
     log(`stats: ${JSON.stringify(plan.stats)}`);
     log(`checks: ${JSON.stringify(plan.checks)}`);
     for (const line of metricLines(plan.dressMetric ?? [])) log(line);
-    return { stats: plan.stats, checks: plan.checks, dress: plan.dress, life: plan.life, metric: plan.dressMetric, overhangs: plan.dressOverhangs ?? [], screenRings: plan.dressScreenRings ?? [], audit: plan.dressAudit ?? {} };
+    return { stats: plan.stats, checks: plan.checks, dress: plan.dress, life: plan.life, metric: plan.dressMetric, overhangs: plan.dressOverhangs ?? [], screenRings: plan.dressScreenRings ?? [], audit: plan.dressAudit ?? {}, wires: plan.dressWires ?? null };
   }
   // ---------------------------------------------------------------- heights and per tile output
   const groundY = (x, z) => {

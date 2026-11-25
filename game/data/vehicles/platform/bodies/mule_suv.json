@@ -1,8 +1,9 @@
 {
-  "_doc": "Body mule_suv (P2-324): the plain box test body, numbers only. It proves the fit before a real body exists; the vehicle draws the plain box body sized from the needs. The needs block (harness/design/VEHICLE_PLATFORM.md section 3) is read by game/vehicles/platform/body_needs.gd. mass_centre is the body's own centre of mass: its height above the ground at the ride position and its distance behind the front axle. box_m is width, height, length; its bottom sits at the sill clearance and it is centred on the car's centre of mass along its length. arch_radius_m: the wheel arch radius; with no arch_centre_up_m the arch is drawn round the wheel at full bump. exhaust_exit_m (P2-328): the exhaust tip's mount, [right of the centre, height over the ground at ride, out past the rear face], metres; here at the rear right under the bumper.",
+  "_doc": "Body mule_suv (P2-324): the plain box test body, numbers only. It proves the fit before a real body exists; the vehicle draws the plain box body sized from the needs. The needs block (harness/design/VEHICLE_PLATFORM.md section 3) is read by game/vehicles/platform/body_needs.gd. mass_centre is the body's own centre of mass: its height above the ground at the ride position and its distance behind the front axle. box_m is width, height, length; its bottom sits at the sill clearance and it is centred on the car's centre of mass along its length. arch_radius_m: the wheel arch radius; with no arch_centre_up_m the arch is drawn round the wheel at full bump. exhaust_exit_m (P2-328): the exhaust tip's mount, [right of the centre, height over the ground at ride, out past the rear face], metres; here at the rear right under the bumper. pack (P2-329): the body pack the assembler draws and collides with (game/vehicles/platform/packs/mule_suv.gd, chamfered boxes per part); without it the vehicle draws the plain box.",
   "id": "mule_suv",
   "name": "Mule SUV (plain box test body)",
   "draw": "box",
+  "pack": "mule_suv",
   "needs": {
     "wheelbase_m": 2.680,
     "track_front_m": 1.450,
