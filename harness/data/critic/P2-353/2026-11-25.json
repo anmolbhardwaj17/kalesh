@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-353",
+  "commit": "f36f300e",
+  "sha": "f36f300ed23645d86d8826847d98c346abf3b631",
+  "date": "2026-11-25",
+  "hash": "83371480e30d5301",
+  "from": "harness/reports/critic/P2-353.md",
+  "imported": "2026-11-25T04:39:35.470Z",
+  "recorded": [
+    "electric_pole",
+    "kit_cables"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "electric_pole",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "tall round steel pole, arm and clamp plates, drop loops, feeder box at the foot, reads as the Netaji Subhash Marg pole of the 2025-10 Street View 05 (p53v_pole_foot, p53v_market_walk_s",
+        "size": "about 9 m, concrete muff 0.5 m, box at human scale, the line height clears the road (p53v_pole_foot, p53v_market_walk_n",
+        "material": "painted steel grey, soft; flat and a little clean at 2 m next to the photo's rusted shaft (p53v_pole_foot",
+        "wear": "stickers, fliers and a rust bloom on the muff, but the shaft stays unweathered (p53v_pole_foot",
+        "detail": "posters, clamps, red tape on the drop, the box, wires taped on; no insulator pins or crossarm bolts at 6 m (p53v_pole_head",
+        "mounting": "stands on the paving at the kerb line beside the bollards, the muff in the tiles with a shadow, the lines meet its clamps (p53v_pole_foot, p53v_pole_head",
+        "light": "right sun shadow by day, night pole reads as a dark mast under the lamp (p53vn_market_walk_s",
+        "game": "a Delhi kerb pole at the kerb, a landmark in the walk view and not in the way (p53v_market_walk_n"
+      },
+      "note": "Average 7.3. Next: rust and dust on the shaft, insulator pins on the arm"
+    },
+    {
+      "id": "kit_cables",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "a sagging bundle pole to pole with a spare coil and a slack drop, a few lines across the road as in the photo (p53v_pole_head, p53v_fort_across, p53v_cross_road",
+        "size": "bundle about 12 strands thick, sag 1.4 m in 30 m, over 5.8 m above the lane (p53v_market_walk_n, p53v_fort_across",
+        "material": "black twisted strands with soft shine, tape marks; flat black beyond 15 m (p53v_pole_head",
+        "wear": "dust is not visible, all runs the same black, no faded or sun-bleached strand (p53v_cross_road",
+        "detail": "coil, loops, tape and clamps at 6 m; the far bundles are a dark ribbon with nothing to read (p53v_pole_head, p53v_market_walk_n",
+        "mounting": "every bay ends on a pole clamp or a wall drop, no end in the air, sags hang vertical (p53v_pole_head, p53v_fort_across",
+        "light": "at night the lines are dark silhouettes with no sheen from the lamps (p53vn_pole_head",
+        "game": "wires frame the street and read as Delhi without hiding the path or the player (p53v_market_walk_n, p53v_fort_across"
+      },
+      "note": "Average 7.1. Next: lamp sheen at night, per-run tint and dust"
+    }
+  ]
+}

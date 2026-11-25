@@ -19,12 +19,26 @@
 ##                               bare chassis, plus the frame's measured draw calls with the gear shown and hidden
 ##   block {at, h, settleS}      a block of h m under a wheel (fl, fr, rl, rr), a stand of h m under the frame (frame),
 ##                               or none; the car is staged at the bay and settles by physics, then the rig report
+## The body pack (P2-329, game/vehicles/platform/assembler.gd; game/debug/car_body_probe.gd):
+##   body                        the pack, body_pack_check, draw calls, arches against the wheels, collider, hull fit
+##   open {part, amount}         a door, the bonnet or the tailgate to amount 0..1 (0 shuts it), the hinge report
+##   lamps {low, high, hazard, fog}  the light switches (as a player works them), the lamp states
+## The panel cutter (P2-332, game/vehicles/platform/body/panels.gd), a panelled body (test_saloon) in the car bay:
+##   open also answers edgeMm (the part's border depth) and swing (panel_check.gd: its sweep from shut to the angle)
+##   liner {show}                the white backdrop light check through the front left arch, with and without liners
+## The body loft (P2-331, game/vehicles/platform/body/loft.gd), in the car bay:
+##   loft {body, level, zebra}   shows a body's lofted skin where the car stands (the car hidden; body '' puts it
+##                               back) at level 0 player, 1 traffic, 2, 3; the stripe test in the bay_zebra_* views
+## The versions of a body pack (P2-330, game/vehicles/platform/pack_models.gd; game/debug/car_row_probe.gd), in the bay:
+##   row {car, parked, traffic, calls}, rowshow {on}, lod {d}   the test row, its show A/B, the LOD outline check
 extends Node
 
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const Tune := preload("res://vehicles/vehicle_tune.gd")
 const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 const RigExhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
+const BodyProbe := preload("res://debug/car_body_probe.gd")
+const RowProbe := preload("res://debug/car_row_probe.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
 ## Extra exhaust pictures for the cost probe (exhaust {copies}): the cost of one is the A/B over n of them.
@@ -51,10 +65,28 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if v == null:
 				return {"ok": false, "error": "car(fit): no V2 vehicle in the group player"}
 			return {"ok": true, "result": await _fit(v, o)}
-		"view", "block":
+		"view", "block", "loft", "row", "rowshow", "lod":
 			var bay := get_tree().current_scene
 			if bay == null or not bay.has_method("view"):
 				return {"ok": false, "error": "car(%s): runs in the car bay (load('carbay'))" % cmd}
+			if cmd in ["row", "rowshow", "lod"]:
+				var rr: Dictionary
+				if cmd == "row":
+					rr = await RowProbe.row(bay, o, get_tree())
+				elif cmd == "lod":
+					rr = await RowProbe.lod(bay, o, get_tree())
+				else:
+					if bay.row == null:
+						rr = {"error": "no row: car('row') first"}
+					else:
+						bay.row.show_row(bool(o.get("on", true)), str(o.get("kind", "all")))
+						await _frames(2)
+						rr = {"shown": bool(o.get("on", true))}
+				return {"ok": not rr.has("error"), "result": rr} if not rr.has("error") else {"ok": false, "error": "car(%s): %s" % [cmd, rr.error]}
+			if cmd == "loft":
+				var lr: Dictionary = bay.show_loft(str(o.get("body", "test_saloon")), int(o.get("level", 0)), bool(o.get("zebra", false)))
+				await _frames(3)
+				return {"ok": not lr.has("error"), "result": lr} if not lr.has("error") else {"ok": false, "error": "car(loft): %s" % lr.error}
 			if cmd == "view":
 				var r: Dictionary = bay.view(str(o.get("name", "bay_front34")), o)
 				for i in 3:
@@ -75,6 +107,24 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "rig":
 				return {"ok": true, "result": rig_report(v)}
 			return {"ok": true, "result": await _stats(v)}
+		"liner":
+			var lv := _vehicle()
+			var bay2 := get_tree().current_scene
+			if BodyProbe.kit_of(lv) == null or bay2 == null or not bay2.has_method("backdrop"):
+				return {"ok": false, "error": "car(liner): a platform car with a body pack, in the car bay"}
+			var lr: Dictionary = await BodyProbe.liner(lv, bay2, get_tree(), str(o.get("show", "")))
+			return {"ok": not lr.has("error"), "result": lr} if not lr.has("error") else {"ok": false, "error": "car(liner): %s" % lr.error}
+		"body", "open", "lamps":
+			var v := _vehicle()
+			if BodyProbe.kit_of(v) == null:
+				return {"ok": false, "error": "car(%s): the player's vehicle has no body pack (a platform car whose body names a pack: suv_mule)" % cmd}
+			if cmd == "body":
+				await _frames(2)
+				return {"ok": true, "result": await BodyProbe.body_report(v, get_tree())}
+			if cmd == "lamps":
+				return {"ok": true, "result": BodyProbe.lamps(v, o)}
+			var r: Dictionary = await BodyProbe.open(v, o, get_tree())
+			return {"ok": not r.has("error"), "result": r} if not r.has("error") else {"ok": false, "error": "car(open): %s" % r.error}
 		"audio", "exhaust":
 			var v := _vehicle()
 			var ex: RefCounted = v.get("extras") if v != null else null
@@ -83,10 +133,12 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "audio":
 				return {"ok": true, "result": await _audio(ex.audio, o)}
 			return {"ok": true, "result": _exhaust(v, ex, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, audio, exhaust)" % cmd}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, liner)" % cmd}
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:
+	if int(o.get("calibrate", 0)) > 0:
+		return await _calibrate(int(o.get("calibrate", 0)))
 	if bool(o.get("reset", false)):
 		au.reset()
 	var win := float(o.get("windowS", 0.0))
@@ -111,6 +163,30 @@ func _audio(au: Node, o: Dictionary) -> Dictionary:
 	var out: Dictionary = au.info()
 	out["window"] = {"s": win, "frames": n, "busMeanDb": snappedf(sum / maxf(1.0, float(n)), 0.01), "busHoldDb": snappedf(hold, 0.01), "pitchErrPctMax": snappedf(worst, 0.01), "audibleMax": most}
 	return out
+
+
+## P2-363: the speed this boot runs GDScript on the sim tick, the reference the engine note's script cost is judged by.
+## A fixed workload of the kind the audio step does (float math, clamps, an array and a dictionary read; none of the
+## game's own code, so a regression in the note cannot move its own reference) is timed once a sim tick for `passes`
+## ticks; the median pass in us. The empty physics frame does not follow this speed: with the game process clamped to
+## the efficiency cores the note's script ran 2x slower while the empty frame stayed at 0.49 ms.
+func _calibrate(passes: int) -> Dictionary:
+	var times := PackedFloat64Array()
+	var arr := PackedFloat32Array()
+	arr.resize(64)
+	var d := {"gain": 0.8, "rpm": 2400.0}
+	var x := 0.0
+	for p in mini(passes, 600):
+		await get_node("/root/SimClock").sim_tick
+		var t0 := Time.get_ticks_usec()
+		for i in 400:
+			var r := float(d.rpm) * (1.0 + 0.001 * float(i & 15))
+			x += clampf(r / 3000.0 * float(d.gain), 0.25, 2.0) - 0.5
+			arr[i & 63] = x
+		times.append(float(Time.get_ticks_usec() - t0))
+	times.sort()
+	return {"passes": times.size(), "calibrateUs": times[times.size() / 2] if not times.is_empty() else NAN,
+		"p10Us": times[times.size() / 10] if not times.is_empty() else NAN, "check": snappedf(arr[7], 0.001)}
 
 
 ## n copies of the car's exhaust picture behind its tip, in a grid (they step on the sim tick with the original's

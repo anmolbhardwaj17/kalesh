@@ -1302,17 +1302,17 @@
     },
     {
       "id": "kit_shop",
-      "task": "P2-320",
+      "task": "P2-350",
       "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-320 c080e33",
-      "commit": "c080e33",
+      "by": "verifier P2-350 5012998",
+      "commit": "5012998",
       "source": {
-        "report": "harness/data/critic/P2-320/2026-11-25.json",
+        "report": "harness/data/critic/P2-350/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-320",
-        "commit": "c080e33"
+        "task": "P2-350",
+        "commit": "5012998"
       },
       "sheet": "harness/reports/reality/kit_shop.jpg",
       "refs": [
@@ -1321,31 +1321,31 @@
         "harness/design/reference/reality/kit_shop/00.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 7.5,
-        "material": 6.5,
-        "wear": 6.5,
+        "material": 7,
+        "wear": 7,
         "detail": 7,
-        "mounting": 7,
-        "light": 6.5,
-        "game": 7.5
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
       },
       "why": {
-        "shape": "real box room with level floor, straight shelf verticals, tiled dado and side walls at 40 degrees (p20v_own_b, p20v_own_a, p20v_front_1m5); the owner's downhill slope is gone",
-        "size": "counter at hip height, room about 3 m deep, goods at human scale (p20v_low_close",
-        "material": "room walls and shelves are still printed photo bands, a little soft and stretched along the side wall at a grazing angle (p20v_sari_1m left wall, p20v_front_1m5 counter streak",
-        "wear": "stained wall and dado, dusty step, but the floor and shelves are clean at 1 m (p20v_cartons_1m",
-        "detail": "real cartons, fan, stool, glass cases and ceiling lights are objects (p20v_cartons_1m, p20v_awning_below); shelf goods are still print at 1 m (p20v_sari_1m",
-        "mounting": "sill, step and pillars sit on the walk with a real shadow (p20v_own_c",
-        "light": "room is evenly lit in a day shot, little depth shading inside, no sun patch on the floor (p20v_own_b",
-        "game": "right trades, readable open shops"
+        "shape": "a real recess and box room, level floor, straight shelf verticals, side walls at true 90 degrees from 1.5 m and 3 m (p50v_front_1m5, p50v_side_w, p50v_own_b, p50x_v3_mid",
+        "size": "room about 3 m deep, counter hip high, stool, sacks and cartons at human scale (p50v_front_1m5, p50x_v3_mid",
+        "material": "each wall is a flat photo cut with no stretch, still soft and print-like at 1.5 m; the side walls are stand-ins (p50v_front_1m5, p50v_side_w",
+        "wear": "stained plaster, chipped dado, dusty floor edge, but the floor and shelves are clean (p50v_front_1m5",
+        "detail": "real stool, counter, sacks, tube lights and fan are objects; shelf goods are print (p50x_v3_mid, p50v_own_a",
+        "mounting": "sill, pillars, jambs and awning sit on the walk with a real shadow, no gap at the opening (p50v_own_c, p50x_v3_mid",
+        "light": "real sun patch and shadow edge on the floor and side wall, night room lit from inside (p50v_front_1m5, p50n2_own_c",
+        "game": "trades read at once, open and welcoming, the room is right from any angle (p50v_own_a, p50v_side_e"
       },
-      "average": 7,
+      "average": 7.44,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.00. Next: grazing-angle stretch on side walls, floor sun patch, dust on lower shelves",
+      "notes": "Average 7.44. Next: real per-wall owner nets, floor dust and wear, softer print on shelf goods",
       "status": "redo",
-      "round": 3,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-15",
@@ -1378,6 +1378,40 @@
             "detail": 7,
             "mounting": 7,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-320 c080e33",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7.5,
             "game": 7.5
           }
         }
@@ -1530,34 +1564,52 @@
     },
     {
       "id": "kit_board",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-362",
+      "date": "2026-11-25",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "8f8e9e50",
       "sheet": "harness/reports/reality/kit_board.jpg",
       "refs": [
         "harness/design/reference/reality/kit_board/kit_shop_05.jpg",
         "harness/design/reference/reality/kit_board/kit_shop_01.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 7,
         "material": 6,
         "wear": 6,
         "detail": 6,
         "mounting": 7,
-        "light": 7,
-        "game": 6
+        "light": 6,
+        "game": 7
       },
-      "average": 6.38,
+      "average": 6.5,
+      "meets": false,
       "pass": false,
-      "notes": "Shop boards with Hindi lettering on a brick facade: busy and plausible. Lettering scale and layout repeat; flex boards lack the curl and tears of the photos.",
+      "notes": "P2-362: the front board now names the trade of the room behind it (census 2099 of 2099 on the golden ring); look of the boards unchanged",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 7,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "kit_vboard",
@@ -2847,17 +2899,17 @@
     },
     {
       "id": "cc_median_fence",
-      "task": "P2-301",
-      "date": "2026-11-24",
+      "task": "P2-352",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-301 f70b350",
-      "commit": "f70b350",
+      "by": "verifier P2-352 4eb0797",
+      "commit": "4eb0797",
       "source": {
-        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "report": "harness/data/critic/P2-352/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-301",
-        "commit": "f70b350"
+        "task": "P2-352",
+        "commit": "4eb0797"
       },
       "sheet": "harness/reports/reality/cc_median_fence.jpg",
       "refs": [
@@ -2865,32 +2917,32 @@
         "harness/design/reference/owner/chandni_chowk_main/06_2026-11-18_156.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 8,
+        "shape": 7.5,
+        "size": 7.5,
         "material": 7,
-        "wear": 6,
-        "detail": 6,
-        "mounting": 8,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 6.5,
         "light": 7,
-        "game": 7
+        "game": 7.5
       },
       "view": "road",
       "why": {
-        "shape": "chain link between slim posts round the planted bed (cc_median_fence__close, __q3",
-        "size": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
-        "material": "green coated mesh and posts",
-        "wear": "slightly leaning posts, no rust",
-        "detail": "diamond mesh with sag, post caps, shrubs behind",
-        "mounting": "posts stand in the soil of the bed on the kerb",
-        "light": "mesh throws a net shadow on the soil",
-        "game": "fits the median bed"
+        "shape": "dark green mesh panels on round posts round a planted bed, matches the green mesh fence of ref 06_2026-11-18_156 (p352_fence_1m, p352_fence_3m",
+        "size": "panel about 1.5 m wide and 1.1 m high, posts a little above the mesh, shrubs sit inside it, as the photo bed (p352_fence_3m",
+        "material": "mesh reads as see-through wire with soft alpha, posts are plain dark green (p352_fence_1m",
+        "wear": "clean mesh, no rust, no tied litter or bent panel; a few white litter flecks on the soil (p352_fence_1m",
+        "detail": "weave visible at 1 m, shrub clumps behind, posts with a little lean; no clamps or ties at the post joins (p352_fence_1m",
+        "mounting": "the mesh ends on a dark strip on the soil with no footing or plinth, posts go into the ground without a base (p352_fence_1m, p352_fence_3m",
+        "light": "sun shadow of the mesh falls on the soil and reads (p352_fence_1m",
+        "game": "marks the Chowk median bed, the walk stays clear on both sides, matches the redeveloped Chowk (p352_fence_3m"
       },
-      "average": 8,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 8.0, passes. Next: rust at the post feet, a tag tied on the mesh",
-      "status": "ok",
-      "round": 1,
+      "average": 7.06,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.1. Next: rust or tape at the post joins, a concrete footing, bent panel",
+      "status": "redo",
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -2924,6 +2976,23 @@
             "mounting": 8.5,
             "light": 7.5,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-301 f70b350",
+          "average": 8,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 8,
+            "light": 7,
+            "game": 7
           }
         }
       ]
@@ -3541,17 +3610,17 @@
     },
     {
       "id": "electric_pole",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-353",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
+      "by": "verifier P2-353 f36f300",
+      "commit": "f36f300",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "report": "harness/data/critic/P2-353/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
+        "task": "P2-353",
+        "commit": "f36f300"
       },
       "sheet": "harness/reports/reality/electric_pole.jpg",
       "refs": [
@@ -3559,32 +3628,32 @@
         "harness/design/reference/reality/electric_box/add_01.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 8,
-        "material": 7.5,
-        "wear": 7.5,
-        "detail": 6.5,
-        "mounting": 8,
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 7,
+        "detail": 7.5,
+        "mounting": 7.5,
         "light": 7,
         "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "pole, box and posters read, but no cross arm or bundle at the head in the close head board, the photo shows a thick tangle",
-        "size": "real height against the figure",
-        "material": "grey concrete with posters, collar worn",
-        "wear": "grime, torn posters, rust at the box",
-        "detail": "close head board shows a box and one black loop only, nothing like the wire clusters and meters in the photo",
-        "mounting": "plinth collar sits on paving, shadow grounded",
-        "light": "night close board dark, lamp nearby only",
-        "game": "reads as an Indian pole but sparse at the top"
+        "shape": "tall round steel pole, arm and clamp plates, drop loops, feeder box at the foot, reads as the Netaji Subhash Marg pole of the 2025-10 Street View 05 (p53v_pole_foot, p53v_market_walk_s",
+        "size": "about 9 m, concrete muff 0.5 m, box at human scale, the line height clears the road (p53v_pole_foot, p53v_market_walk_n",
+        "material": "painted steel grey, soft; flat and a little clean at 2 m next to the photo's rusted shaft (p53v_pole_foot",
+        "wear": "stickers, fliers and a rust bloom on the muff, but the shaft stays unweathered (p53v_pole_foot",
+        "detail": "posters, clamps, red tape on the drop, the box, wires taped on; no insulator pins or crossarm bolts at 6 m (p53v_pole_head",
+        "mounting": "stands on the paving at the kerb line beside the bollards, the muff in the tiles with a shadow, the lines meet its clamps (p53v_pole_foot, p53v_pole_head",
+        "light": "right sun shadow by day, night pole reads as a dark mast under the lamp (p53vn_market_walk_s",
+        "game": "a Delhi kerb pole at the kerb, a landmark in the walk view and not in the way (p53v_market_walk_n"
       },
-      "average": 7.38,
+      "average": 7.31,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.19, under 7.5. Refs are Delhi (Street View 05, Old Delhi Bazaar). Next: cross arm with three insulators, a cable bundle coming off it, meter box with tape and cable ends, more posters",
+      "notes": "Average 7.3. Next: rust and dust on the shaft, insulator pins on the arm",
       "status": "redo",
-      "round": 2,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-19",
@@ -3634,6 +3703,40 @@
             "detail": 7.5,
             "mounting": 7.5,
             "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 6.5,
+            "mounting": 8,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7.5,
+            "detail": 7.5,
+            "mounting": 8,
+            "light": 6.5,
             "game": 7.5
           }
         }
@@ -3708,17 +3811,17 @@
     },
     {
       "id": "kit_cables",
-      "task": "P2-156",
-      "date": "2026-11-20",
+      "task": "P2-353",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-156 194709f",
-      "commit": "194709f",
+      "by": "verifier P2-353 f36f300",
+      "commit": "f36f300",
       "source": {
-        "report": "harness/data/critic/P2-156/2026-11-20_2.json",
+        "report": "harness/data/critic/P2-353/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-156",
-        "commit": "194709f"
+        "task": "P2-353",
+        "commit": "f36f300"
       },
       "sheet": "harness/reports/reality/kit_cables.jpg",
       "refs": [
@@ -3729,30 +3832,30 @@
       "scores": {
         "shape": 7.5,
         "size": 7.5,
-        "material": 7.5,
-        "wear": 7,
-        "detail": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7.5,
-        "light": 7,
+        "light": 6.5,
         "game": 7.5
       },
       "view": "road",
       "why": {
-        "shape": "bundle of four strands with uneven sag, loop and pennant read at 15 m, but the Old Delhi photos show a dense tangle",
-        "size": "pole spacing and sag believable",
-        "material": "dark wire with some sheen, rust on the pole shaft",
-        "wear": "pole has rust and grime, the wires themselves are clean with no tape or dust",
-        "detail": "insulators, hanging loop, pennant and box at the pole read at close range",
-        "mounting": "bundle ends on the arms, sags correctly",
-        "light": "wires vanish at night, no lamp catches them",
-        "game": "reads as an Indian power line, not yet the Chandni Chowk tangle"
+        "shape": "a sagging bundle pole to pole with a spare coil and a slack drop, a few lines across the road as in the photo (p53v_pole_head, p53v_fort_across, p53v_cross_road",
+        "size": "bundle about 12 strands thick, sag 1.4 m in 30 m, over 5.8 m above the lane (p53v_market_walk_n, p53v_fort_across",
+        "material": "black twisted strands with soft shine, tape marks; flat black beyond 15 m (p53v_pole_head",
+        "wear": "dust is not visible, all runs the same black, no faded or sun-bleached strand (p53v_cross_road",
+        "detail": "coil, loops, tape and clamps at 6 m; the far bundles are a dark ribbon with nothing to read (p53v_pole_head, p53v_market_walk_n",
+        "mounting": "every bay ends on a pole clamp or a wall drop, no end in the air, sags hang vertical (p53v_pole_head, p53v_fort_across",
+        "light": "at night the lines are dark silhouettes with no sheen from the lamps (p53vn_pole_head",
+        "game": "wires frame the street and read as Delhi without hiding the path or the player (p53v_market_walk_n, p53v_fort_across"
       },
-      "average": 7.38,
+      "average": 7.13,
       "meets": false,
       "pass": false,
-      "notes": "owner 2026-11-20: 'the overhead wires can also be proceeded. They seem to be okay.' (critic 7.38 at 194709fb)",
-      "status": "ok",
-      "round": 4,
+      "notes": "Average 7.1. Next: lamp sheen at night, per-run tint and dust",
+      "status": "redo",
+      "round": 6,
       "history": [
         {
           "date": "2026-11-19",
@@ -3804,23 +3907,56 @@
             "light": 7,
             "game": 7.5
           }
+        },
+        {
+          "date": "2026-11-20",
+          "scorer": "critic",
+          "by": "verifier P2-156 194709f",
+          "average": 7.38,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7.5,
+            "wear": 7,
+            "detail": 7.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 8,
+            "light": 6.5,
+            "game": 7.5
+          }
         }
-      ],
-      "statusByHand": true
+      ]
     },
     {
       "id": "stall_tarp",
-      "task": "P2-301",
-      "date": "2026-11-24",
+      "task": "P2-352",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-301 f70b350",
-      "commit": "f70b350",
+      "by": "verifier P2-352 4eb0797",
+      "commit": "4eb0797",
       "source": {
-        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "report": "harness/data/critic/P2-352/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-301",
-        "commit": "f70b350"
+        "task": "P2-352",
+        "commit": "4eb0797"
       },
       "sheet": "harness/reports/reality/stall_tarp.jpg",
       "refs": [
@@ -3829,50 +3965,33 @@
         "harness/design/reference/owner/netaji_subhash_marg/05_streetview_2025-10_164.jpg"
       ],
       "scores": {
-        "shape": 7,
-        "size": 8,
-        "material": 6,
-        "wear": 6,
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
         "detail": 7,
         "mounting": 7,
-        "light": 7,
-        "game": 7
+        "light": 7.5,
+        "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "scalloped blue tarp on four bamboo poles, plank takht, rope ties (dress_close_stall, stall_tarp__close, __d2",
-        "size": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
-        "material": "weathered bamboo, blue sheet, plank table with grain",
-        "wear": "tarp creased and stained, goods and table carry no dust",
-        "detail": "sachet strips with print, kinnow crate, onion and potato piles, paraat, glasses; the sewn patches are now only a colour change of the sheet and barely read, ropes are thin crossed ribbons",
-        "mounting": "pole feet on stones, rope to the ground, table legs on the paving",
-        "light": "bulb lit at night but no pool of light",
-        "game": "right trade for the market side, reads at 2 m and at close range"
+        "shape": "scalloped blue tarp on four bamboo poles, plank takht, bulb and sachet strips, reads as the Delhi pavement stall of ref stall_tarp/11 (p352_stall_1m, p352_stall_3m",
+        "size": "about 2 m by 3 m under a tarp 2.3 m up, table hip high, crates and piles at human scale (p352_stall_1m",
+        "material": "blue sheet is flat and clean next to the faded sheet of the photo, bamboo and plank grain read (p352_stall_1m",
+        "wear": "tarp and table have no dust, fade or stains, goods are clean (p352_stall_1m",
+        "detail": "crates, onion and potato piles, plates, sachet strips, bulb; no hanging cloth or clutter at the pole feet as in the photo, ropes are thin (p352_stall_1m",
+        "mounting": "pole feet and table legs stand on the paving with ropes, no float (p352_stall_1m, p352_stall_3m",
+        "light": "sun dapples through the trees fall on the table and paving, tarp shadow right (p352_stall_1m",
+        "game": "right trade for the market side, a parked row of bikes in front, reads at 3 m and does not block the walk (p352_stall_3m"
       },
-      "average": 7.5,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 7.5, passes. No flicker seen in the close shots. Next: visible patches again, dust on the goods",
-      "status": "ok",
-      "round": 5,
+      "average": 7.19,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.2. Next: faded patchy tarp, dust on the table, hanging goods",
+      "status": "redo",
+      "round": 6,
       "history": [
-        {
-          "date": "2026-11-19",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.56,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 8,
-            "material": 7.5,
-            "wear": 7.5,
-            "detail": 7.5,
-            "mounting": 7.5,
-            "light": 7.5,
-            "game": 7.5
-          }
-        },
         {
           "date": "2026-11-20",
           "scorer": "critic",
@@ -3956,6 +4075,23 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-301 f70b350",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
           }
         }
       ]
@@ -4113,17 +4249,17 @@
     },
     {
       "id": "handcart",
-      "task": "P2-301",
-      "date": "2026-11-24",
+      "task": "P2-352",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-301 f70b350",
-      "commit": "f70b350",
+      "by": "verifier P2-352 4eb0797",
+      "commit": "4eb0797",
       "source": {
-        "report": "harness/data/critic/P2-301/2026-11-24.json",
+        "report": "harness/data/critic/P2-352/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-301",
-        "commit": "f70b350"
+        "task": "P2-352",
+        "commit": "4eb0797"
       },
       "sheet": "harness/reports/reality/handcart.jpg",
       "refs": [
@@ -4134,32 +4270,32 @@
         "harness/design/reference/owner/netaji_subhash_marg/04_streetview_2025-10_163.jpg"
       ],
       "scores": {
-        "shape": 8,
-        "size": 8,
+        "shape": 7.5,
+        "size": 7.5,
         "material": 7,
-        "wear": 7,
-        "detail": 7,
+        "wear": 6.5,
+        "detail": 6.5,
         "mounting": 7,
         "light": 7,
-        "game": 7
+        "game": 7.5
       },
       "view": "walkup",
       "why": {
-        "shape": "green plank bed, two spoked iron wheels, raised handles with yellow wraps, two sacks (handcart__close, __d2",
-        "size": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
-        "material": "green paint chipped to wood, rusty iron wheels",
-        "wear": "paint chipped, no grease or stains on the bed",
-        "detail": "spokes, hubs and rims, handle wraps; the sacks are plain lumps and no night shot exists",
-        "mounting": "wheels and a back leg on the paving, handles up",
-        "light": "no night shot on the sheet",
-        "game": "right trade for Old Delhi, a cart a player can walk round"
+        "shape": "green plank bed, spoked iron wheel, raised handles with yellow wraps, two sacks, a flat cart like ref handcart/add_00 but lighter (p352_cart_1m, p352_cart_3m",
+        "size": "bed about 2.8 m long and hip high, wheel about 0.9 m, a little long next to the photo's cart (p352_cart_1m",
+        "material": "chipped green paint and rusty iron read, no sheen difference between wood and metal (p352_cart_1m",
+        "wear": "paint is chipped but the bed has no stains, grease or dirt at the wheel (p352_cart_1m",
+        "detail": "spokes and hubs read; the sacks are two plain tan lumps with no tie, no rope or load strap (p352_cart_1m, p352_cart_3m",
+        "mounting": "wheel and back leg on the paving with a shadow, handles up, a street tree trunk stands behind it (p352_cart_1m",
+        "light": "sun shadow right, dark under the bed (p352_cart_1m",
+        "game": "right trade for Old Delhi, a cart a player can walk round, tucked at the kerb with the bikes (p352_cart_3m"
       },
-      "average": 7.5,
-      "meets": true,
-      "pass": true,
-      "notes": "Average 7.5, passes. Same read as before the task, no loss of detail seen. Next: lumpier sacks with a tie, stains on the bed",
-      "status": "ok",
-      "round": 1,
+      "average": 7.06,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.1. Next: lumpier sacks with a tie, stains on the bed, dust on the wheel",
+      "status": "redo",
+      "round": 2,
       "history": [
         {
           "date": "2026-11-19",
@@ -4193,6 +4329,23 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-301 f70b350",
+          "average": 7.5,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
           }
         }
       ]
@@ -5284,17 +5437,17 @@
     },
     {
       "id": "lm_red_fort",
-      "task": "P2-316",
-      "date": "2026-11-24",
+      "task": "P2-164",
+      "date": "2026-11-25",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-316 d60ee16",
-      "commit": "d60ee16",
+      "by": "verifier P2-164 04a37b5",
+      "commit": "04a37b5",
       "source": {
-        "report": "harness/data/critic/P2-316/2026-11-24_2.json",
+        "report": "harness/data/critic/P2-164/2026-11-25.json",
         "role": "verifier",
-        "task": "P2-316",
-        "commit": "d60ee16"
+        "task": "P2-164",
+        "commit": "04a37b5"
       },
       "sheet": "harness/reports/reality/lm_red_fort.jpg",
       "refs": [],
@@ -5309,39 +5462,22 @@
         "game": 7
       },
       "why": {
-        "shape": "towers, faceted bastions, barbican, merlons and arch niches read as in the photos; the lodge cornice wedge and ledge stub are gone (rf_lodge_win_3m_day, rf_gate_mid_day",
-        "size": "wall 21 m, merlons and niches at real size, window 1.2 m (rf_barbican_10m_day, rf_lodge_win_3m_day",
-        "material": "patch check hue 6.5 sat 0.45 value 0.40 at 2 m and hue 8 to 9 sat 0.42 value 0.41 to 0.43 at 10 m, in the photo's range (hue 6 to 7.5, value 0.34 to 0.44); at 30 m hue 13 to 15, value 0.46 to 0.51 through haze, a little orange; 2 m stone shows a pixel grain (rf_barbican_2m_day, rf_barbican_30m_day",
-        "wear": "soot under the merlons is now visible at 10 m (rf_barbican_10m_day) and runs read; but the salt tide line is a bright cream torn-edge squiggle, hard against the dark stone, ends abruptly and reads as painted paper at 2 m and as a pale wiggle across the whole wall at 10 and 30 m (rf_barbican_2m_day, rf_barbican_10m_day",
-        "detail": "joints clean, lodge window with sill, frame, casements, bars and glass (rf_lodge_win_3m_day); the cornice underside is serrated at 10 m (rf_barbican_10m_day",
-        "mounting": "no stray far block in 3 of 3 rf_wide_day runs, sits on its footprint (rf_wide_day",
-        "light": "gate face lit by floods at night, no glow, arch ring soft (rf_gate_mid_night); the lodge's shaded face at 3 m at 15:00 is near black, luma 0.09 (rf_lodge_3m_day",
-        "game": "front reads as the Lahori Gate from the forecourt, stone now dark red-brown not salmon, tide line is the one thing a player notices"
+        "shape": "towers, bastions, merlons and arch niches read the same at night as by day (pd01_fort_raised_owner_night",
+        "size": "wall height and bastion size unchanged, the raised view shows real scale against the forecourt road (pd01_fort_raised_forecourt_night",
+        "material": "stone keeps its brick coursing under the wash, but the wash is a flat coral pink with little hue change along the wall (pd01_fort_raised_north_night",
+        "wear": "no wear read at night, the day salt line and soot are lost in the flat wash (pd01_fort_raised_owner_night",
+        "detail": "merlons, niches and the gate lodge window arches read at 40 to 200 m, far wall stretches are plain (pd01_fort_raised_north_night",
+        "mounting": "wall and bastions sit on the ground with no float, the base goes pitch black with no ground pool (pd01_fort_raised_owner_night",
+        "light": "the whole wall circuit is now washed from the gate to the far north end, soft in the haze at street level (pd01_south_drive_pools_night, pd01_market_fp_n_pools_night); but no visible fittings, no gradient up the wall, and the colour is pink more than the warm amber of the real floodlights",
+        "game": "reads as the fort from the street and from 36 m up, the dark blocks inside are P2-364 and not scored here"
       },
       "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.19, over the 7.0 merge line, under 7.5. Lowest line 6 (wear). P2-308: soften the tide line (lower contrast, feathered top, no cream, break it into patches), serrated cornice underside, the lodge shade at 3 m",
+      "notes": "Average 7.06, lowest line wear 6 (day lines carried from the P2-316 critic record, only light re-read for the night wash). Next: warm amber floodlight with a gradient up the wall, fittings at the base, ground pool along the foot",
       "status": "redo",
-      "round": 8,
+      "round": 9,
       "history": [
-        {
-          "date": "2026-11-24",
-          "scorer": "critic",
-          "by": "verifier P2-311 05d57c0",
-          "average": 5.69,
-          "pass": false,
-          "scores": {
-            "shape": 6.5,
-            "size": 5.5,
-            "material": 5,
-            "wear": 4,
-            "detail": 5.5,
-            "mounting": 7,
-            "light": 5.5,
-            "game": 6.5
-          }
-        },
         {
           "date": "2026-11-24",
           "scorer": "builder",
@@ -5423,6 +5559,23 @@
             "wear": 7,
             "detail": 7,
             "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-24",
+          "scorer": "critic",
+          "by": "verifier P2-316 d60ee16",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7.5,
             "light": 7,
             "game": 7
           }
@@ -5657,33 +5810,33 @@
     },
     {
       "id": "veh_running_gear",
-      "task": "P2-328",
+      "task": "P2-329",
       "date": "2026-11-25",
       "scorer": "builder",
       "verified": false,
       "by": "builder",
-      "commit": "fcb5aa92",
+      "commit": "cc5d3b13",
       "sheet": "harness/reports/reality/veh_running_gear.jpg",
       "refs": [
         "harness/design/reference/reality/veh_running_gear/add_00.jpg",
         "harness/design/reference/reality/veh_running_gear/add_01.jpg"
       ],
       "scores": {
-        "shape": 6,
-        "size": 7,
-        "material": 5,
+        "shape": 7,
+        "size": 8,
+        "material": 6,
         "wear": 4,
         "detail": 6,
         "mounting": 7,
         "light": 6,
         "game": 6
       },
-      "average": 5.88,
+      "average": 6.25,
       "meets": false,
       "pass": false,
-      "notes": "P2-328 exhaust added to the running gear: log manifold on the block, down pipe, catalyst can, kick up over the rear axle, dull black silencer low behind the axle, tail and a 60 mm tip under the rear bumper; clears frame by 19.6 mm and moving parts by 24 mm at full bump. Pipe is clean metal, no rust or soot; no heat shield; hangers are plain blocks.",
+      "notes": "P2-329: running gear on vehicle_p: rims class 11 (alloy 0.6 grey, metal 0.85), road grime wear 0.1; tyres still read light grey-brown in the bay's low afternoon sun, frame flat",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-24",
@@ -5717,6 +5870,23 @@
             "mounting": 7.5,
             "light": 6,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.88,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5,
+            "wear": 4,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
           }
         }
       ]

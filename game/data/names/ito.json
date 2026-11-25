@@ -759,6 +759,38 @@
    "parody": true,
    "board_style": "hand_painted",
    "tagline": "Mirchi, mazaa, matlab"
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Vikas Sweets Corner",
+    "deva": "विकास स्वीट्स कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Daryaganj Mithai Bhandar",
+    "deva": "दरियागंज मिठाई भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Press Area Mobile Point",
+    "deva": "प्रेस एरिया मोबाइल पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Bahadur Shah Mobile Repair",
+    "deva": "बहादुर शाह मोबाइल रिपेयर"
+   },
+   "weight": 1
   }
  ]
 }

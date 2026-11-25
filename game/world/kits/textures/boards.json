@@ -79,6 +79,17 @@
   "colonnade": {
    "area": "cp_inner_circle",
    "wear": 0.16,
+   "trades": {
+    "cloth": 3,
+    "phones": 2,
+    "jeweller": 1.5,
+    "bookshop": 1.5,
+    "chemist": 1.5,
+    "sweet": 1.5,
+    "office": 1.5,
+    "tailor": 1,
+    "hotel_reception": 0.5
+   },
    "cells": [
     {
      "group": "fascia",
@@ -90,7 +101,8 @@
      "kind": "clothing",
      "text": {
       "latn": "Gentleman's Tailors and Outfitters"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "fascia",
@@ -102,7 +114,8 @@
      "kind": "clothing",
      "text": {
       "latn": "Madras Cotton House"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "fascia",
@@ -115,11 +128,161 @@
      "text": {
       "latn": "Tailor Master Cutters",
       "deva": "टेलर मास्टर कटर्स"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "fascia",
      "cell": 3,
+     "extra": [
+      "Mobiles • Electronics • Repairs"
+     ],
+     "scripts": "e",
+     "kind": "electronics",
+     "text": {
+      "latn": "Inner Circle Mobiles",
+      "deva": "इनर सर्कल मोबाइल्स"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 4,
+     "extra": [
+      "Mobiles • Electronics • Repairs"
+     ],
+     "scripts": "e",
+     "kind": "electronics",
+     "text": {
+      "latn": "Radial Road Electronics",
+      "deva": "रेडियल रोड इलेक्ट्रॉनिक्स"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 5,
+     "extra": [
+      "Books • Stationery"
+     ],
+     "scripts": "e",
+     "kind": "books",
+     "text": {
+      "latn": "Old Page Second Hand Books"
+     },
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 6,
+     "extra": [
+      "Books • Stationery"
+     ],
+     "scripts": "e",
+     "kind": "books",
+     "text": {
+      "latn": "Corner Book Gallery"
+     },
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 7,
+     "extra": [
+      "Chemists & Druggists"
+     ],
+     "scripts": "e",
+     "kind": "chemist",
+     "text": {
+      "latn": "Health Point Pharmacy",
+      "deva": "हेल्थ पॉइंट फ़ार्मेसी"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "fascia",
+     "cell": 8,
+     "extra": [
+      "Chemists & Druggists"
+     ],
+     "scripts": "e",
+     "kind": "chemist",
+     "text": {
+      "latn": "Colonnade Chemists"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "fascia",
+     "cell": 9,
+     "extra": [
+      "Gold • Silver • Diamond"
+     ],
+     "scripts": "e",
+     "kind": "jeweller",
+     "text": {
+      "latn": "Navratan Jewellers",
+      "deva": "नवरत्न ज्वेलर्स"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "fascia",
+     "cell": 10,
+     "extra": [
+      "Office"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Dhar and Mehta Solicitors"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 11,
+     "extra": [
+      "Sweets • Namkeen • Pure Ghee"
+     ],
+     "scripts": "e",
+     "kind": "sweets",
+     "text": {
+      "latn": "Sugar and Spice Sweet House"
+     },
+     "trade": "sweet"
+    },
+    {
+     "group": "fascia",
+     "cell": 12,
+     "extra": [
+      "Ladies & Gents Tailors"
+     ],
+     "scripts": "e",
+     "kind": "tailor",
+     "text": {
+      "latn": "Sharp Cut Tailors",
+      "deva": "शार्प कट टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "fascia",
+     "cell": 13,
+     "extra": [
+      "CCTV • WIFI • 24 HRS HOT WATER"
+     ],
+     "scripts": "e",
+     "kind": "hotel",
+     "text": {
+      "latn": "Hotel Connaught Palace",
+      "deva": "होटल कनॉट पैलेस"
+     },
+     "trade": "hotel_reception"
+    },
+    {
+     "group": "fascia",
+     "cell": 14,
      "extra": [
       "Goods Transport • Bus Booking"
      ],
@@ -132,19 +295,7 @@
     },
     {
      "group": "fascia",
-     "cell": 4,
-     "extra": [
-      "Office"
-     ],
-     "scripts": "e",
-     "kind": "office",
-     "text": {
-      "latn": "Dhar and Mehta Solicitors"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 5,
+     "cell": 15,
      "extra": [
       "Readymade Garments • Kurtas • Jeans"
      ],
@@ -153,11 +304,12 @@
      "text": {
       "latn": "Heritage Handloom House",
       "deva": "हेरिटेज हैंडलूम हाउस"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "fascia",
-     "cell": 6,
+     "cell": 16,
      "extra": [
       "Handicrafts • Brass • Stoles"
      ],
@@ -169,7 +321,7 @@
     },
     {
      "group": "fascia",
-     "cell": 7,
+     "cell": 17,
      "extra": [
       "Office"
      ],
@@ -177,11 +329,12 @@
      "kind": "office",
      "text": {
       "latn": "Barakhamba Legal Chambers"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "fascia",
-     "cell": 8,
+     "cell": 18,
      "extra": [
       "Veg & Non-Veg • Family Restaurant"
      ],
@@ -193,7 +346,7 @@
     },
     {
      "group": "fascia",
-     "cell": 9,
+     "cell": 19,
      "extra": [
       "Handicrafts • Brass • Stoles"
      ],
@@ -204,181 +357,59 @@
      }
     },
     {
-     "group": "fascia",
-     "cell": 10,
+     "group": "flex",
+     "cell": 0,
      "extra": [
-      "Readymade Garments • Kurtas • Jeans"
+      "AUTHORISED DEALERS",
+      "FIXED RATE",
+      "Readymade Garments • Kurtas • Jeans",
+      "M. 99503 7830",
+      "Ph. 2327 839",
+      "Inner Circle, C.P."
      ],
      "scripts": "e",
      "kind": "clothing",
      "text": {
       "latn": "Linen and Loom"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 11,
-     "extra": [
-      "Goods Transport • Bus Booking"
-     ],
-     "scripts": "e",
-     "kind": "transport",
-     "text": {
-      "latn": "Pre-paid Auto Stand",
-      "deva": "प्रीपेड ऑटो स्टैंड"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 12,
-     "extra": [
-      "Spectacles • Eye Testing"
-     ],
-     "scripts": "e",
-     "kind": "optician",
-     "text": {
-      "latn": "Clearview Opticians"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 13,
-     "extra": [
-      "Art Gallery"
-     ],
-     "scripts": "e",
-     "kind": "gallery",
-     "text": {
-      "latn": "Gallery Kala Ghar",
-      "deva": "गैलरी कला घर"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 14,
-     "extra": [
-      "Cinema"
-     ],
-     "scripts": "e",
-     "kind": "cinema",
-     "text": {
-      "latn": "Sapna Picture Palace"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 15,
-     "extra": [
-      "Office"
-     ],
-     "scripts": "e",
-     "kind": "office",
-     "text": {
-      "latn": "Colonnade Travel Desk"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 16,
-     "extra": [
-      "Office"
-     ],
-     "scripts": "e",
-     "kind": "office",
-     "text": {
-      "latn": "Capital Insurance Agents"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 17,
-     "extra": [
-      "Tours & Travels • Air & Rail Tickets • Taxi"
-     ],
-     "scripts": "e",
-     "kind": "travel",
-     "text": {
-      "latn": "Himalaya Holidays"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 18,
-     "extra": [
-      "Coaching • Spoken English • Tuition"
-     ],
-     "scripts": "e",
-     "kind": "coaching",
-     "text": {
-      "latn": "Career Bridge Institute"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 19,
-     "extra": [
-      "LIFT • 24 HRS HOT WATER • CCTV"
-     ],
-     "scripts": "e",
-     "kind": "hotel",
-     "text": {
-      "latn": "Hotel Connaught Palace",
-      "deva": "होटल कनॉट पैलेस"
-     }
-    },
-    {
-     "group": "flex",
-     "cell": 0,
-     "extra": [
-      "BEST PRICE",
-      "Goods Transport • Bus Booking",
-      "M. 97750 3783",
-      "Ph. 2342 783",
-      "Outer Circle, C.P."
-     ],
-     "scripts": "eh",
-     "kind": "transport",
-     "text": {
-      "latn": "Rajdhani Rajdoot Motors",
-      "deva": "राजधानी राजदूत मोटर्स"
      },
-     "tagline": "Purani bike, nayi shaan"
+     "trade": "cloth"
     },
     {
      "group": "flex",
      "cell": 1,
      "extra": [
-      "WHOLE SALE",
-      "Veg & Non-Veg • Family Restaurant",
-      "M. 99144 7711",
-      "M. 97381 6000",
-      "Inner Circle, C.P."
+      "DEALS IN",
+      "100% GENUINE",
+      "Mobiles • Electronics • Repairs",
+      "M. 97447 7117",
+      "Ph. 2338 160",
+      "Connaught Place, New Delhi"
      ],
      "scripts": "e",
-     "kind": "restaurant",
+     "kind": "electronics",
      "text": {
-      "latn": "Udupi Uttapam Mahal",
-      "deva": "उडुपी उत्तपम महल"
+      "latn": "Radial Road Electronics",
+      "deva": "रेडियल रोड इलेक्ट्रॉनिक्स"
      },
-     "tagline": "Dosa ka darbaar"
+     "trade": "phones"
     },
     {
      "group": "flex",
      "cell": 2,
      "extra": [
-      "FIXED RATE",
-      "Veg & Non-Veg • Family Restaurant",
-      "M. 99548 4002",
-      "M. 99937 1088",
-      "Connaught Place, New Delhi"
+      "DEALS IN",
+      "WHOLE SALE",
+      "Books • Stationery",
+      "M. 98484 0026",
+      "M. 99371 0881",
+      "Inner Circle, C.P."
      ],
      "scripts": "e",
-     "kind": "restaurant",
+     "kind": "books",
      "text": {
-      "latn": "Samudra Ratan Dosa Haus",
-      "deva": "समुद्र रतन डोसा हाउस"
+      "latn": "Old Page Second Hand Books"
      },
-     "tagline": "Idli ka itihaas"
+     "trade": "bookshop"
     },
     {
      "group": "flex",
@@ -386,33 +417,36 @@
      "extra": [
       "DEALS IN",
       "WHOLE SALE",
-      "Readymade Garments • Kurtas • Jeans",
+      "Chemists & Druggists",
       "M. 98998 8208",
       "Ph. 2356 272",
       "Inner Circle, C.P."
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "chemist",
      "text": {
-      "latn": "Linen and Loom"
-     }
+      "latn": "Colonnade Chemists"
+     },
+     "trade": "chemist"
     },
     {
      "group": "flex",
      "cell": 4,
      "extra": [
-      "AUTHORISED DEALERS",
-      "100% GENUINE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
+      "हमारे यहाँ उपलब्ध",
+      "थोक रेट",
+      "सोना • चाँदी • हीरा",
       "M. 99380 0520",
       "Ph. 2354 329",
       "Connaught Place, New Delhi"
      ],
-     "scripts": "e",
-     "kind": "travel",
+     "scripts": "he",
+     "kind": "jeweller",
      "text": {
-      "latn": "Silver Wings Travels"
-     }
+      "latn": "Navratan Jewellers",
+      "deva": "नवरत्न ज्वेलर्स"
+     },
+     "trade": "jeweller"
     },
     {
      "group": "flex",
@@ -420,16 +454,17 @@
      "extra": [
       "AUTHORISED DEALERS",
       "100% GENUINE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
+      "Office",
       "M. 97186 4070",
       "Ph. 2399 227",
       "Connaught Place, New Delhi"
      ],
      "scripts": "e",
-     "kind": "travel",
+     "kind": "office",
      "text": {
-      "latn": "Himalaya Holidays"
-     }
+      "latn": "Barakhamba Legal Chambers"
+     },
+     "trade": "office"
     },
     {
      "group": "flex",
@@ -437,16 +472,17 @@
      "extra": [
       "DEALS IN",
       "FIXED RATE",
-      "Readymade Garments • Kurtas • Jeans",
+      "Sweets • Namkeen • Pure Ghee",
       "M. 98699 6988",
       "Ph. 2311 600",
       "Connaught Place, New Delhi"
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "sweets",
      "text": {
-      "latn": "Madras Cotton House"
-     }
+      "latn": "Sugar and Spice Sweet House"
+     },
+     "trade": "sweet"
     },
     {
      "group": "flex",
@@ -454,48 +490,51 @@
      "extra": [
       "DEALS IN",
       "BEST PRICE",
-      "Readymade Garments • Kurtas • Jeans",
+      "Ladies & Gents Tailors",
       "M. 98370 4882",
       "Ph. 2337 031",
       "Inner Circle, C.P."
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "tailor",
      "text": {
-      "latn": "Tailor Master Cutters",
-      "deva": "टेलर मास्टर कटर्स"
-     }
+      "latn": "Sharp Cut Tailors",
+      "deva": "शार्प कट टेलर्स"
+     },
+     "trade": "tailor"
     },
     {
      "group": "glow",
      "cell": 0,
      "extra": [
-      "COFFEE • SNACKS",
+      "READYMADE GARMENTS • KURTAS • JEANS",
       "M. 97479 6175",
       "Inner Circle, C.P."
      ],
      "scripts": "e",
-     "kind": "cafe",
+     "kind": "clothing",
      "text": {
-      "latn": "Kaapi Kothi",
-      "deva": "कापी कोठी"
+      "latn": "Suit Ka Suit Avenue",
+      "deva": "सूट का सूट एवेन्यू"
      },
-     "tagline": "Aapki apni kaapi"
+     "tagline": "Naap ka naya andaaz",
+     "trade": "cloth"
     },
     {
      "group": "glow",
      "cell": 1,
      "extra": [
-      "Ph. 2364 419",
-      "Outer Circle, C.P."
+      "MOBILES • ELECTRONICS • REPAIRS",
+      "M. 97644 1984",
+      "Connaught Place, New Delhi"
      ],
      "scripts": "e",
-     "kind": "cafe",
+     "kind": "electronics",
      "text": {
-      "latn": "Bhista Cafe",
-      "deva": "भिस्ता कैफ़े"
+      "latn": "Inner Circle Mobiles",
+      "deva": "इनर सर्कल मोबाइल्स"
      },
-     "tagline": "Filter ka fatafat"
+     "trade": "phones"
     },
     {
      "group": "glow",
@@ -505,27 +544,29 @@
       "Inner Circle, C.P."
      ],
      "scripts": "eh",
-     "kind": "cafe",
+     "kind": "books",
      "text": {
-      "latn": "Chai Haus",
-      "deva": "चाय हाउस"
+      "latn": "Orchard Bookstore",
+      "deva": "ऑर्चर्ड बुकस्टोर"
      },
-     "tagline": "Bahas ka adda"
+     "tagline": "Naye lekhak, purani chai",
+     "trade": "bookshop"
     },
     {
      "group": "glow",
      "cell": 3,
      "extra": [
-      "Ph. 2387 529",
-      "Connaught Place, New Delhi"
+      "CHEMISTS & DRUGGISTS",
+      "Ph. 2308 752",
+      "Outer Circle, C.P."
      ],
      "scripts": "e",
-     "kind": "restaurant",
+     "kind": "chemist",
      "text": {
-      "latn": "Sundae Sansaar Ice Cream House",
-      "deva": "संडे संसार आइसक्रीम हाउस"
+      "latn": "Health Point Pharmacy",
+      "deva": "हेल्थ पॉइंट फ़ार्मेसी"
      },
-     "tagline": "Thandi yaadein"
+     "trade": "chemist"
     },
     {
      "group": "glow",
@@ -535,58 +576,60 @@
       "Outer Circle, C.P."
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "jeweller",
      "text": {
-      "latn": "Suit Ka Suit Avenue",
-      "deva": "सूट का सूट एवेन्यू"
+      "latn": "Timeless Tiwari Watches",
+      "deva": "टाइमलेस तिवारी वॉचेस"
      },
-     "tagline": "Naap ka naya andaaz"
+     "tagline": "Waqt ka bharosa",
+     "trade": "jeweller"
     },
     {
      "group": "glow",
      "cell": 5,
      "extra": [
-      "READYMADE GARMENTS • KURTAS • JEANS",
-      "Ph. 2383 023",
+      "OFFICE",
+      "M. 97830 2329",
       "Connaught Place, New Delhi"
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "office",
      "text": {
-      "latn": "Bunai Dukaan",
-      "deva": "बुनाई दुकान"
+      "latn": "Delhi Chamber of Commerce",
+      "deva": "दिल्ली चैंबर ऑफ़ कॉमर्स"
      },
-     "tagline": "Hathkargha ka haath"
+     "trade": "office"
     },
     {
      "group": "glow",
      "cell": 6,
      "extra": [
-      "M. 97544 6629",
-      "Outer Circle, C.P."
+      "SWEETS • NAMKEEN • PURE GHEE",
+      "Ph. 2382 544",
+      "Inner Circle, C.P."
      ],
-     "scripts": "eh",
-     "kind": "shoes",
+     "scripts": "e",
+     "kind": "sweets",
      "text": {
-      "latn": "Bhatia Boot House",
-      "deva": "भाटिया बूट हाउस"
+      "latn": "Sugar and Spice Sweet House"
      },
-     "tagline": "Jootay jo chalte hain"
+     "trade": "sweet"
     },
     {
      "group": "glow",
      "cell": 7,
      "extra": [
-      "M. 99767 4378",
-      "Connaught Place, New Delhi"
+      "LADIES & GENTS TAILORS",
+      "Ph. 2369 767",
+      "Inner Circle, C.P."
      ],
      "scripts": "e",
-     "kind": "bakery",
+     "kind": "tailor",
      "text": {
-      "latn": "Wonder Wallah Bakery",
-      "deva": "वंडर वाला बेकरी"
+      "latn": "Sharp Cut Tailors",
+      "deva": "शार्प कट टेलर्स"
      },
-     "tagline": "Patties, pastries, pyaar"
+     "trade": "tailor"
     },
     {
      "group": "wall",
@@ -609,10 +652,12 @@
       "M. 97062 4186"
      ],
      "scripts": "e",
-     "kind": "coaching",
+     "kind": "tailor",
      "text": {
-      "latn": "Spoken English Academy"
-     }
+      "latn": "Block A Tailoring House",
+      "deva": "ब्लॉक ए टेलरिंग हाउस"
+     },
+     "trade": "tailor"
     },
     {
      "group": "wall",
@@ -622,10 +667,9 @@
       "M. 99684 4449"
      ],
      "scripts": "e",
-     "kind": "transport",
+     "kind": "coaching",
      "text": {
-      "latn": "Metro Rajiv Chowk Exit Four",
-      "deva": "मेट्रो राजीव चौक निकास चार"
+      "latn": "Spoken English Academy"
      }
     },
     {
@@ -636,9 +680,10 @@
       "M. 98800 3353"
      ],
      "scripts": "e",
-     "kind": "coaching",
+     "kind": "transport",
      "text": {
-      "latn": "Career Bridge Institute"
+      "latn": "Metro Rajiv Chowk Exit Four",
+      "deva": "मेट्रो राजीव चौक निकास चार"
      }
     },
     {
@@ -657,7 +702,8 @@
      "text": {
       "latn": "Hotel Connaught Palace",
       "deva": "होटल कनॉट पैलेस"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -674,7 +720,8 @@
      "kind": "hotel",
      "text": {
       "latn": "The Colonnade Inn"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -688,7 +735,8 @@
      "kind": "office",
      "text": {
       "latn": "Dhar and Mehta Solicitors"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -703,7 +751,8 @@
      "text": {
       "latn": "Delhi Chamber of Commerce",
       "deva": "दिल्ली चैंबर ऑफ़ कॉमर्स"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -717,7 +766,8 @@
      "kind": "office",
      "text": {
       "latn": "Raisina Associates Chartered Accountants"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -747,7 +797,8 @@
      "kind": "office",
      "text": {
       "latn": "Colonnade Travel Desk"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -775,7 +826,8 @@
      "kind": "jeweller",
      "text": {
       "latn": "Silverline Gems"
-     }
+     },
+     "trade": "jeweller"
     },
     {
      "group": "enamel",
@@ -786,7 +838,8 @@
      "kind": "sweets",
      "text": {
       "latn": "Sugar and Spice Sweet House"
-     }
+     },
+     "trade": "sweet"
     },
     {
      "group": "enamel",
@@ -798,7 +851,8 @@
      "text": {
       "latn": "Navratan Jewellers",
       "deva": "नवरत्न ज्वेलर्स"
-     }
+     },
+     "trade": "jeweller"
     },
     {
      "group": "enamel",
@@ -810,7 +864,8 @@
      "text": {
       "latn": "Shree Krishna Mithai",
       "deva": "श्री कृष्ण मिठाई"
-     }
+     },
+     "trade": "sweet"
     },
     {
      "group": "small",
@@ -823,14 +878,29 @@
      "text": {
       "latn": "Health Point Pharmacy",
       "deva": "हेल्थ पॉइंट फ़ार्मेसी"
-     }
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",
      "cell": 1,
      "extra": [
+      "Ladies & Gents Tailors",
+      "Ph. 2327 876"
+     ],
+     "kind": "tailor",
+     "text": {
+      "latn": "Sharp Cut Tailors",
+      "deva": "शार्प कट टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "small",
+     "cell": 2,
+     "extra": [
       "Coaching",
-      "Ph. 2322 787"
+      "Ph. 2374 957"
      ],
      "kind": "coaching",
      "text": {
@@ -839,22 +909,37 @@
     },
     {
      "group": "small",
-     "cell": 2,
+     "cell": 3,
+     "extra": [
+      "Ladies & Gents Tailors",
+      "Ph. 2328 024"
+     ],
+     "kind": "tailor",
+     "text": {
+      "latn": "Block A Tailoring House",
+      "deva": "ब्लॉक ए टेलरिंग हाउस"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "small",
+     "cell": 4,
      "extra": [
       "Chemists & Druggists",
-      "Ph. 2374 957"
+      "Ph. 2313 999"
      ],
      "kind": "chemist",
      "text": {
       "latn": "Colonnade Chemists"
-     }
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",
-     "cell": 3,
+     "cell": 5,
      "extra": [
       "Coaching",
-      "Ph. 2312 802"
+      "Ph. 2333 979"
      ],
      "kind": "coaching",
      "text": {
@@ -863,10 +948,10 @@
     },
     {
      "group": "small",
-     "cell": 4,
+     "cell": 6,
      "extra": [
       "Spectacles",
-      "Ph. 2313 999"
+      "Ph. 2353 829"
      ],
      "kind": "optician",
      "text": {
@@ -875,38 +960,14 @@
     },
     {
      "group": "small",
-     "cell": 5,
+     "cell": 7,
      "extra": [
       "Spectacles",
-      "Ph. 2333 979"
+      "Ph. 2329 013"
      ],
      "kind": "optician",
      "text": {
       "latn": "Clearview Opticians"
-     }
-    },
-    {
-     "group": "small",
-     "cell": 6,
-     "extra": [
-      "Readymade Garments",
-      "Ph. 2382 902"
-     ],
-     "kind": "clothing",
-     "text": {
-      "latn": "Gentleman's Tailors and Outfitters"
-     }
-    },
-    {
-     "group": "small",
-     "cell": 7,
-     "extra": [
-      "Readymade Garments",
-      "Ph. 2301 359"
-     ],
-     "kind": "clothing",
-     "text": {
-      "latn": "Madras Cotton House"
      }
     },
     {
@@ -994,13 +1055,122 @@
   "bazaar": {
    "area": "chandni_chowk_main",
    "wear": 0.72,
+   "trades": {
+    "cloth": 4,
+    "sweet": 2,
+    "phones": 2,
+    "jeweller": 2,
+    "chemist": 1,
+    "utensils": 1,
+    "tailor": 1,
+    "dryfruit": 1,
+    "bookshop": 0.5
+   },
    "cells": [
     {
      "group": "fascia",
      "cell": 0,
      "extra": [
-      "मिठाई • नमकीन • घेवर",
+      "साड़ी • सूट • दुपट्टा",
       "M. 99893 1362"
+     ],
+     "scripts": "h",
+     "kind": "cloth",
+     "text": {
+      "latn": "Lal Chand Textiles",
+      "deva": "लाल चंद टेक्सटाइल्स"
+     },
+     "trade": "cloth"
+    },
+    {
+     "group": "fascia",
+     "cell": 1,
+     "extra": [
+      "साड़ी • सूट • दुपट्टा"
+     ],
+     "scripts": "h",
+     "kind": "cloth",
+     "text": {
+      "latn": "Mehra Dupatta House",
+      "deva": "मेहरा दुपट्टा हाउस"
+     },
+     "trade": "cloth"
+    },
+    {
+     "group": "fascia",
+     "cell": 2,
+     "extra": [
+      "साड़ी • सूट • दुपट्टा",
+      "स्था. 1946"
+     ],
+     "scripts": "h",
+     "kind": "cloth",
+     "text": {
+      "latn": "Shree Ganga Saree Bhandar",
+      "deva": "श्री गंगा साड़ी भंडार"
+     },
+     "trade": "cloth"
+    },
+    {
+     "group": "fascia",
+     "cell": 3,
+     "extra": [
+      "Gold • Silver • Diamond"
+     ],
+     "scripts": "he",
+     "kind": "jeweller",
+     "text": {
+      "latn": "Hira Moti Jewellers",
+      "deva": "हीरा मोती ज्वेलर्स"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "fascia",
+     "cell": 4,
+     "extra": [],
+     "scripts": "he",
+     "kind": "jeweller",
+     "text": {
+      "latn": "Pannalal Silver House",
+      "deva": "पन्नालाल सिल्वर हाउस"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "fascia",
+     "cell": 5,
+     "extra": [
+      "Mobiles • Electronics • Repairs"
+     ],
+     "scripts": "e",
+     "kind": "electronics",
+     "text": {
+      "latn": "Shyam Mobile Point",
+      "deva": "श्याम मोबाइल पॉइंट"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 6,
+     "extra": [
+      "Mobiles • Electronics • Repairs",
+      "M. 99853 8144"
+     ],
+     "scripts": "e",
+     "kind": "electronics",
+     "text": {
+      "latn": "Bhagirath Mobile Accessories",
+      "deva": "भागीरथ मोबाइल एक्सेसरीज़"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 7,
+     "extra": [
+      "मिठाई • नमकीन • घेवर"
      ],
      "scripts": "h",
      "kind": "sweets",
@@ -1008,30 +1178,107 @@
       "latn": "Purani Mashhoor Imarti Wala",
       "deva": "पुरानी मशहूर इमरती वाला"
      },
-     "tagline": "Sau saal se garam"
+     "tagline": "Sau saal se garam",
+     "trade": "sweet"
     },
     {
      "group": "fascia",
-     "cell": 1,
+     "cell": 8,
      "extra": [
-      "मिठाई • नमकीन • घेवर"
+      "Estd. 1969"
      ],
-     "scripts": "h",
+     "scripts": "he",
      "kind": "sweets",
      "text": {
       "latn": "Daulat Ki Dawat Corner",
       "deva": "दौलत की दावत कॉर्नर"
      },
-     "tagline": "Jhaag hi jhaag"
+     "tagline": "Jhaag hi jhaag",
+     "trade": "sweet"
     },
     {
      "group": "fascia",
-     "cell": 2,
+     "cell": 9,
      "extra": [
-      "छोले भटूरे • पराठे • थाली",
-      "स्था. 1946"
+      "Chemists & Druggists"
+     ],
+     "scripts": "e",
+     "kind": "chemist",
+     "text": {
+      "latn": "Chowk Chemists",
+      "deva": "चौक केमिस्ट्स"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "fascia",
+     "cell": 10,
+     "extra": [
+      "मसाले • मेवा • चाय पत्ती",
+      "M. 99961 1884"
      ],
      "scripts": "h",
+     "kind": "spice",
+     "text": {
+      "latn": "Dilli Dry Fruit Darbar",
+      "deva": "दिल्ली ड्राई फ्रूट दरबार"
+     },
+     "tagline": "Kaju badam, seedha khet se",
+     "trade": "dryfruit"
+    },
+    {
+     "group": "fascia",
+     "cell": 11,
+     "extra": [
+      "Ladies & Gents Tailors",
+      "Estd. 1919"
+     ],
+     "scripts": "e",
+     "kind": "tailor",
+     "text": {
+      "latn": "Ali Tailors",
+      "arab": "علی ٹیلرز"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "fascia",
+     "cell": 12,
+     "extra": [
+      "बर्तन • स्टील • पीतल",
+      "स्था. 1927"
+     ],
+     "scripts": "h",
+     "kind": "utensils",
+     "text": {
+      "latn": "Purani Dilli Crockery House",
+      "deva": "पुरानी दिल्ली क्रॉकरी हाउस"
+     },
+     "trade": "utensils"
+    },
+    {
+     "group": "fascia",
+     "cell": 13,
+     "extra": [
+      "किताबें • कॉपियाँ",
+      "M. 97458 3563"
+     ],
+     "scripts": "h",
+     "kind": "books",
+     "text": {
+      "latn": "Bharat Bazaar Books",
+      "deva": "भारत बाज़ार बुक्स"
+     },
+     "tagline": "Nayi purani sab kitaabein",
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 14,
+     "extra": [
+      "स्था. 1953"
+     ],
+     "scripts": "he",
      "kind": "eatery",
      "text": {
       "latn": "Makhani Mahal Lassi Wala",
@@ -1041,9 +1288,9 @@
     },
     {
      "group": "fascia",
-     "cell": 3,
+     "cell": 15,
      "extra": [
-      "स्था. 1948"
+      "Estd. 1981"
      ],
      "scripts": "he",
      "kind": "sweets",
@@ -1051,41 +1298,17 @@
       "latn": "Ghanta Ghar Halwai",
       "deva": "घंटा घर हलवाई"
      },
-     "tagline": "Jalebi ka asli ghar"
+     "tagline": "Jalebi ka asli ghar",
+     "trade": "sweet"
     },
     {
      "group": "fascia",
-     "cell": 4,
-     "extra": [],
-     "scripts": "he",
-     "kind": "books",
-     "text": {
-      "latn": "Bharat Bazaar Books",
-      "deva": "भारत बाज़ार बुक्स"
-     },
-     "tagline": "Nayi purani sab kitaabein"
-    },
-    {
-     "group": "fascia",
-     "cell": 5,
+     "cell": 16,
      "extra": [
-      "Spices • Dry Fruits • Tea"
+      "छोले भटूरे • पराठे • थाली",
+      "स्था. 1971"
      ],
-     "scripts": "he",
-     "kind": "spice",
-     "text": {
-      "latn": "Dilli Dry Fruit Darbar",
-      "deva": "दिल्ली ड्राई फ्रूट दरबार"
-     },
-     "tagline": "Kaju badam, seedha khet se"
-    },
-    {
-     "group": "fascia",
-     "cell": 6,
-     "extra": [
-      "M. 99853 8144"
-     ],
-     "scripts": "he",
+     "scripts": "h",
      "kind": "eatery",
      "text": {
       "latn": "Kachori Sabzi Wale",
@@ -1094,24 +1317,12 @@
     },
     {
      "group": "fascia",
-     "cell": 7,
+     "cell": 17,
      "extra": [
-      "साड़ी • सूट • दुपट्टा"
+      "छोले भटूरे • पराठे • थाली",
+      "M. 99215 8074"
      ],
      "scripts": "h",
-     "kind": "cloth",
-     "text": {
-      "latn": "Lal Chand Textiles",
-      "deva": "लाल चंद टेक्सटाइल्स"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 8,
-     "extra": [
-      "Estd. 1902"
-     ],
-     "scripts": "he",
      "kind": "eatery",
      "text": {
       "latn": "Shahi Biryani Point",
@@ -1121,25 +1332,11 @@
     },
     {
      "group": "fascia",
-     "cell": 9,
+     "cell": 18,
      "extra": [
-      "Sarees • Suits • Dupattas"
+      "स्था. 1930"
      ],
      "scripts": "he",
-     "kind": "cloth",
-     "text": {
-      "latn": "Mehra Dupatta House",
-      "deva": "मेहरा दुपट्टा हाउस"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 10,
-     "extra": [
-      "छोले भटूरे • पराठे • थाली",
-      "M. 99961 1884"
-     ],
-     "scripts": "h",
      "kind": "eatery",
      "text": {
       "latn": "Lassi Wala Gopal",
@@ -1148,10 +1345,10 @@
     },
     {
      "group": "fascia",
-     "cell": 11,
+     "cell": 19,
      "extra": [
       "छोले भटूरे • पराठे • थाली",
-      "स्था. 1919"
+      "स्था. 1924"
      ],
      "scripts": "h",
      "kind": "eatery",
@@ -1159,114 +1356,6 @@
       "latn": "Nihari Kulcha House",
       "deva": "नहारी कुलचा हाउस",
       "arab": "نہاری کلچہ ہاؤس"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 12,
-     "extra": [
-      "साड़ी • सूट • दुपट्टा",
-      "स्था. 1927"
-     ],
-     "scripts": "h",
-     "kind": "cloth",
-     "text": {
-      "latn": "Shree Ganga Saree Bhandar",
-      "deva": "श्री गंगा साड़ी भंडार"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 13,
-     "extra": [
-      "छोले भटूरे • पराठे • थाली",
-      "M. 97458 3563"
-     ],
-     "scripts": "h",
-     "kind": "eatery",
-     "text": {
-      "latn": "Old Delhi Chaat Corner",
-      "deva": "ओल्ड दिल्ली चाट कॉर्नर"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 14,
-     "extra": [
-      "स्था. 1950"
-     ],
-     "scripts": "he",
-     "kind": "transport",
-     "text": {
-      "latn": "Chandni Chowk Cycle Rickshaw Stand",
-      "deva": "चाँदनी चौक साइकिल रिक्शा स्टैंड"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 15,
-     "extra": [
-      "Sarees • Suits • Dupattas"
-     ],
-     "scripts": "he",
-     "kind": "cloth",
-     "text": {
-      "latn": "Kapda Mandir",
-      "deva": "कपड़ा मंदिर"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 16,
-     "extra": [
-      "Estd. 1971"
-     ],
-     "scripts": "he",
-     "kind": "office",
-     "text": {
-      "latn": "Gupta and Sons Traders",
-      "deva": "गुप्ता एंड सन्स ट्रेडर्स"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 17,
-     "extra": [
-      "कार्यालय",
-      "M. 99215 8074"
-     ],
-     "scripts": "h",
-     "kind": "office",
-     "text": {
-      "latn": "Jain Brothers Commission Agents",
-      "deva": "जैन ब्रदर्स कमीशन एजेंट्स"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 18,
-     "extra": [
-      "स्था. 1930"
-     ],
-     "scripts": "he",
-     "kind": "cloth",
-     "text": {
-      "latn": "Banarasi Silk Emporium",
-      "deva": "बनारसी सिल्क एम्पोरियम"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 19,
-     "extra": [
-      "Veg Thali • Parathas • Lassi",
-      "Estd. 1924"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Bade Miyan Kebab Corner",
-      "arab": "بڑے میاں کباب کارنر"
      }
     },
     {
@@ -1286,43 +1375,46 @@
       "latn": "Sherwani Sansaar",
       "deva": "शेरवानी संसार"
      },
-     "tagline": "Baraat ki shaan"
+     "tagline": "Baraat ki shaan",
+     "trade": "cloth"
     },
     {
      "group": "flex",
      "cell": 1,
      "extra": [
-      "FIXED RATE",
-      "Sarees • Suits • Dupattas",
-      "M. 99263 7245",
-      "M. 98229 6272",
-      "Main Road Chandni Chowk"
+      "AUTHORISED DEALERS",
+      "100% GENUINE",
+      "Gold • Silver • Diamond",
+      "M. 97637 2457",
+      "M. 97296 2726",
+      "Near Town Hall, Delhi-6"
      ],
      "scripts": "eh",
-     "kind": "cloth",
+     "kind": "jeweller",
      "text": {
-      "latn": "Naya Ghantaghar Cloth Mart",
-      "deva": "नया घंटाघर क्लॉथ मार्ट"
+      "latn": "Pannalal Silver House",
+      "deva": "पन्नालाल सिल्वर हाउस"
      },
-     "tagline": "Thaan se taan tak"
+     "trade": "jeweller"
     },
     {
      "group": "flex",
      "cell": 2,
      "extra": [
-      "BEST PRICE",
-      "Lehengas • Sherwanis • Bridal Wear",
-      "M. 97106 4637",
-      "M. 99780 3333",
-      "Chandni Chowk, Delhi-6"
+      "DEALS IN",
+      "WHOLE SALE",
+      "Mobiles • Electronics • Repairs",
+      "M. 97064 6376",
+      "M. 99803 3330",
+      "Near Town Hall, Delhi-6"
      ],
-     "scripts": "e",
-     "kind": "bridal",
+     "scripts": "eh",
+     "kind": "electronics",
      "text": {
-      "latn": "Lehenga Lok",
-      "deva": "लहंगा लोक"
+      "latn": "New Sanchar Mobile House",
+      "deva": "न्यू संचार मोबाइल हाउस"
      },
-     "tagline": "Dulhan ka sapna"
+     "trade": "phones"
     },
     {
      "group": "flex",
@@ -1330,18 +1422,19 @@
      "extra": [
       "थोक एवं फुटकर विक्रेता",
       "नया माल",
-      "लहंगा • शेरवानी • चुनरी",
+      "मिठाई • नमकीन • घेवर",
       "M. 99347 8647",
       "M. 99811 3342",
       "Chandni Chowk, Delhi-6"
      ],
      "scripts": "he",
-     "kind": "bridal",
+     "kind": "sweets",
      "text": {
-      "latn": "Jhalar Bazaar Gota House",
-      "deva": "झालर बाज़ार गोटा हाउस"
+      "latn": "Chain Se Mithai Ghar",
+      "deva": "चैन से मिठाई घर"
      },
-     "tagline": "Shaadi ka poora saaz"
+     "tagline": "Khao aur chain se ghar jao",
+     "trade": "sweet"
     },
     {
      "group": "flex",
@@ -1349,18 +1442,18 @@
      "extra": [
       "विश्वसनीय प्रतिष्ठान",
       "सही दाम",
-      "मसाले • मेवा • चाय पत्ती",
+      "दवाइयाँ • सर्जिकल",
       "M. 98463 9331",
       "M. 99786 8517",
       "Near Town Hall, Delhi-6"
      ],
-     "scripts": "h",
-     "kind": "spice",
+     "scripts": "he",
+     "kind": "pharmacy",
      "text": {
-      "latn": "Meva Mandi Mahal",
-      "deva": "मेवा मंडी महल"
+      "latn": "Sewa Medicos",
+      "deva": "सेवा मेडिकोज़"
      },
-     "tagline": "Pista se pista tak"
+     "trade": "chemist"
     },
     {
      "group": "flex",
@@ -1368,36 +1461,38 @@
      "extra": [
       "विश्वसनीय प्रतिष्ठान",
       "सही दाम",
-      "मिठाई • नमकीन • घेवर",
+      "मसाले • मेवा • चाय पत्ती",
       "M. 99072 3505",
       "Ph. 2354 941",
       "Main Road Chandni Chowk"
      ],
      "scripts": "h",
-     "kind": "sweets",
+     "kind": "spice",
      "text": {
-      "latn": "Chain Se Mithai Ghar",
-      "deva": "चैन से मिठाई घर"
+      "latn": "Meva Mandi Mahal",
+      "deva": "मेवा मंडी महल"
      },
-     "tagline": "Khao aur chain se ghar jao"
+     "tagline": "Pista se pista tak",
+     "trade": "dryfruit"
     },
     {
      "group": "flex",
      "cell": 6,
      "extra": [
-      "विश्वसनीय प्रतिष्ठान",
-      "सही दाम",
-      "साड़ी • सूट • दुपट्टा",
+      "DEALS IN",
+      "WHOLE SALE",
+      "Ladies & Gents Tailors",
       "M. 98452 1750",
       "M. 99071 5467",
       "Main Road Chandni Chowk"
      ],
-     "scripts": "he",
-     "kind": "cloth",
+     "scripts": "e",
+     "kind": "tailor",
      "text": {
-      "latn": "Mehra Dupatta House",
-      "deva": "मेहरा दुपट्टा हाउस"
-     }
+      "latn": "Ali Tailors",
+      "arab": "علی ٹیلرز"
+     },
+     "trade": "tailor"
     },
     {
      "group": "flex",
@@ -1405,17 +1500,18 @@
      "extra": [
       "AUTHORISED DEALERS",
       "WHOLE SALE",
-      "Veg Thali • Parathas • Lassi",
+      "Steel Utensils • Brass • Crockery",
       "M. 99660 7000",
       "Ph. 2323 489",
       "Near Town Hall, Delhi-6"
      ],
      "scripts": "e",
-     "kind": "eatery",
+     "kind": "utensils",
      "text": {
-      "latn": "Dahi Bhalla Bhandar",
-      "deva": "दही भल्ला भंडार"
-     }
+      "latn": "Purani Dilli Crockery House",
+      "deva": "पुरानी दिल्ली क्रॉकरी हाउस"
+     },
+     "trade": "utensils"
     },
     {
      "group": "glow",
@@ -1425,12 +1521,12 @@
       "Near Town Hall, Delhi-6"
      ],
      "scripts": "he",
-     "kind": "jeweller",
+     "kind": "cloth",
      "text": {
-      "latn": "Chandi Mahal Jewels",
-      "deva": "चांदी महल ज्वेल्स"
+      "latn": "Lal Chand Textiles",
+      "deva": "लाल चंद टेक्सटाइल्स"
      },
-     "tagline": "Shuddhta ki guarantee"
+     "trade": "cloth"
     },
     {
      "group": "glow",
@@ -1443,10 +1539,11 @@
      "scripts": "e",
      "kind": "jeweller",
      "text": {
-      "latn": "Dariba Sona Sansaar",
-      "deva": "दरीबा सोना संसार"
+      "latn": "Chandi Mahal Jewels",
+      "deva": "चांदी महल ज्वेल्स"
      },
-     "tagline": "Bharosa 24 carat"
+     "tagline": "Shuddhta ki guarantee",
+     "trade": "jeweller"
     },
     {
      "group": "glow",
@@ -1455,87 +1552,91 @@
       "Ph. 2394 634",
       "Chandni Chowk, Delhi-6"
      ],
-     "scripts": "he",
-     "kind": "eatery",
+     "scripts": "eh",
+     "kind": "electronics",
      "text": {
-      "latn": "Kababi Kothi Kamaal",
-      "deva": "कबाबी कोठी कमाल"
+      "latn": "Shyam Mobile Point",
+      "deva": "श्याम मोबाइल पॉइंट"
      },
-     "tagline": "Seekh ka sukoon"
+     "trade": "phones"
     },
     {
      "group": "glow",
      "cell": 3,
      "extra": [
-      "छोले भटूरे • पराठे • थाली",
+      "मिठाई • नमकीन • घेवर",
       "M. 98695 2959"
      ],
      "scripts": "h",
-     "kind": "eatery",
-     "text": {
-      "latn": "Makkhan Da Parantha Hut",
-      "deva": "मक्खन दा परांठा हट"
-     },
-     "tagline": "Ghee ke saath"
-    },
-    {
-     "group": "glow",
-     "cell": 4,
-     "extra": [
-      "SWEETS • NAMKEEN • PURE GHEE",
-      "M. 99861 6440",
-      "Chandni Chowk, Delhi-6"
-     ],
-     "scripts": "eh",
      "kind": "sweets",
      "text": {
       "latn": "Halwa Ramji Mithai",
       "deva": "हलवा रामजी मिठाई"
      },
-     "tagline": "Taaza roz subah"
+     "tagline": "Taaza roz subah",
+     "trade": "sweet"
+    },
+    {
+     "group": "glow",
+     "cell": 4,
+     "extra": [
+      "MEDICINES • SURGICALS",
+      "M. 99861 6440",
+      "Chandni Chowk, Delhi-6"
+     ],
+     "scripts": "eh",
+     "kind": "pharmacy",
+     "text": {
+      "latn": "Sewa Medicos",
+      "deva": "सेवा मेडिकोज़"
+     },
+     "trade": "chemist"
     },
     {
      "group": "glow",
      "cell": 5,
      "extra": [
-      "Ph. 2384 377",
+      "SPICES • DRY FRUITS • TEA",
+      "Ph. 2328 437",
       "Near Town Hall, Delhi-6"
      ],
-     "scripts": "eh",
-     "kind": "clinic",
+     "scripts": "e",
+     "kind": "spice",
      "text": {
-      "latn": "Shri Dhanvantri Clinic",
-      "deva": "श्री धन्वंतरी क्लिनिक"
-     }
+      "latn": "Kesar Elaichi Traders",
+      "deva": "केसर इलायची ट्रेडर्स"
+     },
+     "trade": "dryfruit"
     },
     {
      "group": "glow",
      "cell": 6,
      "extra": [
-      "CLINIC • TIMING 10 AM - 2 PM",
-      "M. 97528 9712",
-      "Main Road Chandni Chowk"
+      "सिलाई",
+      "M. 97528 9712"
      ],
-     "scripts": "e",
-     "kind": "clinic",
+     "scripts": "h",
+     "kind": "tailor",
      "text": {
-      "latn": "Unani Dawakhana",
-      "arab": "یونانی دواخانہ"
-     }
+      "latn": "Masterji Tailors",
+      "deva": "मास्टरजी टेलर्स"
+     },
+     "trade": "tailor"
     },
     {
      "group": "glow",
      "cell": 7,
      "extra": [
-      "दवाइयाँ • सर्जिकल",
+      "बर्तन • स्टील • पीतल",
       "Ph. 2359 037"
      ],
      "scripts": "h",
-     "kind": "pharmacy",
+     "kind": "utensils",
      "text": {
-      "latn": "Janta Medical Store",
-      "deva": "जनता मेडिकल स्टोर"
-     }
+      "latn": "Bansal Bartan Bhandar",
+      "deva": "बंसल बर्तन भंडार"
+     },
+     "trade": "utensils"
     },
     {
      "group": "wall",
@@ -1604,7 +1705,8 @@
       "latn": "Kulfi Kingdom Kulhad",
       "deva": "कुल्फ़ी किंगडम कुल्हड़"
      },
-     "tagline": "Matke wali thandak"
+     "tagline": "Matke wali thandak",
+     "trade": "sweet"
     },
     {
      "group": "vertical",
@@ -1620,7 +1722,8 @@
      "text": {
       "latn": "Hotel Gulab Bhawan",
       "deva": "होटल गुलाब भवन"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -1638,7 +1741,8 @@
      "text": {
       "latn": "Chandni Guest Lodge",
       "deva": "चाँदनी गेस्ट लॉज"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -1672,7 +1776,8 @@
      "text": {
       "latn": "Hotel Shanti Palace",
       "deva": "होटल शांति पैलेस"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -1687,7 +1792,8 @@
      "text": {
       "latn": "Jain Brothers Commission Agents",
       "deva": "जैन ब्रदर्स कमीशन एजेंट्स"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -1702,7 +1808,8 @@
      "text": {
       "latn": "Delhi Kapda Vyapar Mandal",
       "deva": "दिल्ली कपड़ा व्यापार मंडल"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -1717,7 +1824,8 @@
      "text": {
       "latn": "Gupta and Sons Traders",
       "deva": "गुप्ता एंड सन्स ट्रेडर्स"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "enamel",
@@ -1730,7 +1838,8 @@
       "latn": "Chandi Wale Bhaiya",
       "deva": "चांदी वाले भैया"
      },
-     "tagline": "Pazeb, thali, tamasha"
+     "tagline": "Pazeb, thali, tamasha",
+     "trade": "jeweller"
     },
     {
      "group": "enamel",
@@ -1743,7 +1852,8 @@
       "latn": "Ghar Ka Garam Masala",
       "deva": "घर का गरम मसाला"
      },
-     "tagline": "Peesa hua, taaza hua"
+     "tagline": "Peesa hua, taaza hua",
+     "trade": "dryfruit"
     },
     {
      "group": "enamel",
@@ -1814,8 +1924,22 @@
      "group": "small",
      "cell": 3,
      "extra": [
+      "सिलाई",
+      "Ph. 2391 859"
+     ],
+     "kind": "tailor",
+     "text": {
+      "latn": "Masterji Tailors",
+      "deva": "मास्टरजी टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "small",
+     "cell": 4,
+     "extra": [
       "मरम्मत",
-      "Ph. 2359 185"
+      "Ph. 2352 266"
      ],
      "kind": "repair",
      "text": {
@@ -1825,54 +1949,43 @@
     },
     {
      "group": "small",
-     "cell": 4,
-     "extra": [
-      "Ladies & Gents Tailors",
-      "Ph. 2322 666"
-     ],
-     "kind": "tailor",
-     "text": {
-      "latn": "Ali Tailors",
-      "arab": "علی ٹیلرز"
-     }
-    },
-    {
-     "group": "small",
      "cell": 5,
      "extra": [
-      "डॉक्टर",
+      "दवाइयाँ",
       "Ph. 2354 577"
      ],
-     "kind": "clinic",
+     "kind": "chemist",
      "text": {
-      "latn": "Shri Dhanvantri Clinic",
-      "deva": "श्री धन्वंतरी क्लिनिक"
-     }
+      "latn": "Chowk Chemists",
+      "deva": "चौक केमिस्ट्स"
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",
      "cell": 6,
      "extra": [
-      "दवाइयाँ",
+      "सिलाई",
       "Ph. 2395 770"
      ],
-     "kind": "pharmacy",
+     "kind": "tailor",
      "text": {
-      "latn": "Janta Medical Store",
-      "deva": "जनता मेडिकल स्टोर"
-     }
+      "latn": "Ali Tailors",
+      "arab": "علی ٹیلرز"
+     },
+     "trade": "tailor"
     },
     {
      "group": "small",
      "cell": 7,
      "extra": [
-      "कोचिंग",
+      "डॉक्टर",
       "Ph. 2388 960"
      ],
-     "kind": "coaching",
+     "kind": "clinic",
      "text": {
-      "latn": "Bright Future Typing Institute",
-      "deva": "ब्राइट फ्यूचर टाइपिंग इंस्टीट्यूट"
+      "latn": "Shri Dhanvantri Clinic",
+      "deva": "श्री धन्वंतरी क्लिनिक"
      }
     },
     {
@@ -1964,13 +2077,67 @@
   "gali": {
    "area": "chandni_chowk_galis",
    "wear": 0.85,
+   "trades": {
+    "dryfruit": 3,
+    "bookshop": 2,
+    "jeweller": 2,
+    "cloth": 2,
+    "utensils": 1.5,
+    "tea_stall": 1,
+    "tailor": 1,
+    "sweet": 1,
+    "hardware": 1
+   },
    "cells": [
     {
      "group": "fascia",
      "cell": 0,
      "extra": [
-      "किताबें • कॉपियाँ",
+      "मसाले • मेवा • चाय पत्ती",
       "स्था. 1899"
+     ],
+     "scripts": "h",
+     "kind": "spice",
+     "text": {
+      "latn": "Pickle Achar Wale",
+      "deva": "अचार वाले"
+     },
+     "trade": "dryfruit"
+    },
+    {
+     "group": "fascia",
+     "cell": 1,
+     "extra": [
+      "मसाले • मेवा • चाय पत्ती"
+     ],
+     "scripts": "h",
+     "kind": "spice",
+     "text": {
+      "latn": "Papad Warian Bhandar",
+      "deva": "पापड़ वड़ियाँ भंडार"
+     },
+     "trade": "dryfruit"
+    },
+    {
+     "group": "fascia",
+     "cell": 2,
+     "extra": [
+      "मसाले • मेवा • चाय पत्ती",
+      "M. 97690 3708"
+     ],
+     "scripts": "h",
+     "kind": "spice",
+     "text": {
+      "latn": "Dry Fruit Katra",
+      "deva": "ड्राई फ्रूट कटरा"
+     },
+     "trade": "dryfruit"
+    },
+    {
+     "group": "fascia",
+     "cell": 3,
+     "extra": [
+      "किताबें • कॉपियाँ"
      ],
      "scripts": "h",
      "kind": "books",
@@ -1978,15 +2145,156 @@
       "latn": "Nai Sadak Kitab Ghar",
       "deva": "नई सड़क किताब घर"
      },
-     "tagline": "Course ki kitaabein"
+     "tagline": "Course ki kitaabein",
+     "trade": "bookshop"
     },
     {
      "group": "fascia",
-     "cell": 1,
+     "cell": 4,
      "extra": [
-      "छोले भटूरे • पराठे • थाली"
+      "किताबें • कॉपियाँ"
+     ],
+     "scripts": "uh",
+     "kind": "books",
+     "text": {
+      "latn": "Qasim Jan Shayari Corner",
+      "arab": "قاسم جان شاعری کارنر"
+     },
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 5,
+     "extra": [
+      "Gali No. 4, Delhi-6"
+     ],
+     "scripts": "he",
+     "kind": "cloth",
+     "text": {
+      "latn": "Meena Mela Bazaar",
+      "deva": "मीना मेला बाज़ार"
+     },
+     "tagline": "Chhoti gali, bada sauda",
+     "trade": "cloth"
+    },
+    {
+     "group": "fascia",
+     "cell": 6,
+     "extra": [
+      "साड़ी • सूट • दुपट्टा",
+      "स्था. 1978"
      ],
      "scripts": "h",
+     "kind": "cloth",
+     "text": {
+      "latn": "Katra Neel Cloth Market",
+      "deva": "कटरा नील कपड़ा बाज़ार"
+     },
+     "trade": "cloth"
+    },
+    {
+     "group": "fascia",
+     "cell": 7,
+     "extra": [],
+     "scripts": "he",
+     "kind": "jeweller",
+     "text": {
+      "latn": "Dariba Silver Works",
+      "deva": "दरीबा सिल्वर वर्क्स"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "fascia",
+     "cell": 8,
+     "extra": [
+      "Kinari Bazar, Delhi-6"
+     ],
+     "scripts": "he",
+     "kind": "jeweller",
+     "text": {
+      "latn": "Ballimaran Sone Chandi",
+      "deva": "बल्लीमारान सोना चाँदी"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "fascia",
+     "cell": 9,
+     "extra": [
+      "बर्तन • स्टील • पीतल",
+      "स्था. 1978"
+     ],
+     "scripts": "h",
+     "kind": "utensils",
+     "text": {
+      "latn": "Pital Ke Bartan Ghar",
+      "deva": "पीतल के बर्तन घर"
+     },
+     "trade": "utensils"
+    },
+    {
+     "group": "fascia",
+     "cell": 10,
+     "extra": [],
+     "scripts": "he",
+     "kind": "hardware",
+     "text": {
+      "latn": "Nut Bolt Tala Chabi Wale",
+      "deva": "नट बोल्ट ताला चाबी वाले"
+     },
+     "trade": "hardware"
+    },
+    {
+     "group": "fascia",
+     "cell": 11,
+     "extra": [
+      "मिठाई • नमकीन • घेवर"
+     ],
+     "scripts": "h",
+     "kind": "sweets",
+     "text": {
+      "latn": "Kulfi Kothi Falooda Wali",
+      "deva": "कुल्फ़ी कोठी फ़ालूदा वाली"
+     },
+     "tagline": "Rabri ke saath",
+     "trade": "sweet"
+    },
+    {
+     "group": "fascia",
+     "cell": 12,
+     "extra": [
+      "सिलाई",
+      "स्था. 1963"
+     ],
+     "scripts": "h",
+     "kind": "tailor",
+     "text": {
+      "latn": "Sherwani Specialist Tailors",
+      "deva": "शेरवानी स्पेशलिस्ट टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "fascia",
+     "cell": 13,
+     "extra": [],
+     "scripts": "he",
+     "kind": "tea",
+     "text": {
+      "latn": "Lassi Lok Gali",
+      "deva": "लस्सी लोक गली"
+     },
+     "tagline": "Malai maar ke",
+     "trade": "tea_stall"
+    },
+    {
+     "group": "fascia",
+     "cell": 14,
+     "extra": [
+      "Estd. 1910"
+     ],
+     "scripts": "he",
      "kind": "eatery",
      "text": {
       "latn": "Kanji Vada Karnama",
@@ -1996,26 +2304,11 @@
     },
     {
      "group": "fascia",
-     "cell": 2,
+     "cell": 15,
      "extra": [
-      "साड़ी • सूट • दुपट्टा",
-      "M. 97690 3708"
+      "Attar • Perfumes"
      ],
-     "scripts": "h",
-     "kind": "cloth",
-     "text": {
-      "latn": "Meena Mela Bazaar",
-      "deva": "मीना मेला बाज़ार"
-     },
-     "tagline": "Chhoti gali, bada sauda"
-    },
-    {
-     "group": "fascia",
-     "cell": 3,
-     "extra": [
-      "इत्र • अत्तर"
-     ],
-     "scripts": "h",
+     "scripts": "he",
      "kind": "attar",
      "text": {
       "latn": "Gulabi Itr Johri",
@@ -2025,11 +2318,11 @@
     },
     {
      "group": "fascia",
-     "cell": 4,
+     "cell": 16,
      "extra": [
-      "Veg Thali • Parathas • Lassi"
+      "Ph. 2335 767"
      ],
-     "scripts": "he",
+     "scripts": "eh",
      "kind": "eatery",
      "text": {
       "latn": "Jalebi Junction Gali",
@@ -2039,10 +2332,8 @@
     },
     {
      "group": "fascia",
-     "cell": 5,
-     "extra": [
-      "Gali No. 4, Delhi-6"
-     ],
+     "cell": 17,
+     "extra": [],
      "scripts": "he",
      "kind": "eatery",
      "text": {
@@ -2053,10 +2344,9 @@
     },
     {
      "group": "fascia",
-     "cell": 6,
+     "cell": 18,
      "extra": [
-      "छोले भटूरे • पराठे • थाली",
-      "स्था. 1978"
+      "छोले भटूरे • पराठे • थाली"
      ],
      "scripts": "h",
      "kind": "eatery",
@@ -2068,10 +2358,8 @@
     },
     {
      "group": "fascia",
-     "cell": 7,
-     "extra": [
-      "Gali No. 4, Delhi-6"
-     ],
+     "cell": 19,
+     "extra": [],
      "scripts": "he",
      "kind": "attar",
      "text": {
@@ -2081,200 +2369,42 @@
      "tagline": "Khushboo khud bolti hai"
     },
     {
-     "group": "fascia",
-     "cell": 8,
-     "extra": [],
-     "scripts": "he",
-     "kind": "sweets",
-     "text": {
-      "latn": "Kulfi Kothi Falooda Wali",
-      "deva": "कुल्फ़ी कोठी फ़ालूदा वाली"
-     },
-     "tagline": "Rabri ke saath"
-    },
-    {
-     "group": "fascia",
-     "cell": 9,
-     "extra": [
-      "चाय • लस्सी • नाश्ता",
-      "स्था. 1978"
-     ],
-     "scripts": "h",
-     "kind": "tea",
-     "text": {
-      "latn": "Lassi Lok Gali",
-      "deva": "लस्सी लोक गली"
-     },
-     "tagline": "Malai maar ke"
-    },
-    {
-     "group": "fascia",
-     "cell": 10,
-     "extra": [
-      "M. 99887 0340"
-     ],
-     "scripts": "he",
-     "kind": "sweets",
-     "text": {
-      "latn": "Gali Ghanti Peda",
-      "deva": "गली घंटी पेड़ा"
-     },
-     "tagline": "Ghanti bajao, peda khao"
-    },
-    {
-     "group": "fascia",
-     "cell": 11,
-     "extra": [
-      "साड़ी • सूट • दुपट्टा"
-     ],
-     "scripts": "h",
-     "kind": "cloth",
-     "text": {
-      "latn": "Katra Neel Cloth Market",
-      "deva": "कटरा नील कपड़ा बाज़ार"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 12,
-     "extra": [
-      "Estd. 1963"
-     ],
-     "scripts": "he",
-     "kind": "eatery",
-     "text": {
-      "latn": "Mutton Burra Tikka Point",
-      "deva": "मटन बर्रा टिक्का पॉइंट",
-      "arab": "مٹن برہ ٹکہ پوائنٹ"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 13,
-     "extra": [
-      "छोले भटूरे • पराठे • थाली"
-     ],
-     "scripts": "uh",
-     "kind": "eatery",
-     "text": {
-      "latn": "Qorma Roti Hotel",
-      "arab": "قورمہ روٹی ہوٹل"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 14,
-     "extra": [
-      "M. 99365 9937"
-     ],
-     "scripts": "he",
-     "kind": "eatery",
-     "text": {
-      "latn": "Aloo Gobhi Parantha Corner",
-      "deva": "आलू गोभी परांठा कॉर्नर"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 15,
-     "extra": [
-      "Estd. 1950"
-     ],
-     "scripts": "he",
-     "kind": "cloth",
-     "text": {
-      "latn": "Gota Kinari Bhandar",
-      "deva": "गोटा किनारी भंडार"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 16,
-     "extra": [
-      "Ph. 2335 767"
-     ],
-     "scripts": "eh",
-     "kind": "cloth",
-     "text": {
-      "latn": "Dupatta Rangai Wale",
-      "deva": "दुपट्टा रँगाई वाले"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 17,
-     "extra": [
-      "Estd. 1926"
-     ],
-     "scripts": "he",
-     "kind": "eatery",
-     "text": {
-      "latn": "Shudh Ghee Parantha House",
-      "deva": "शुद्ध घी परांठा हाउस"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 18,
-     "extra": [
-      "छोले भटूरे • पराठे • थाली"
-     ],
-     "scripts": "h",
-     "kind": "eatery",
-     "text": {
-      "latn": "Gali Ka Kulcha Chole",
-      "deva": "गली का कुलचा छोले"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 19,
-     "extra": [
-      "साड़ी • सूट • दुपट्टा"
-     ],
-     "scripts": "uh",
-     "kind": "cloth",
-     "text": {
-      "latn": "Zari Zardozi Kaarigar",
-      "arab": "زری زردوزی کاریگر"
-     }
-    },
-    {
      "group": "flex",
      "cell": 0,
      "extra": [
       "हमारे यहाँ उपलब्ध",
       "सही दाम",
-      "मिठाई • नमकीन • घेवर",
+      "मसाले • मेवा • चाय पत्ती",
       "M. 99354 9261",
       "Ph. 2391 299",
       "Khari Baoli, Delhi-6"
      ],
      "scripts": "he",
-     "kind": "sweets",
+     "kind": "spice",
      "text": {
-      "latn": "Beekaner Bandhu Namkeen",
-      "deva": "बीकानेर बंधु नमकीन"
+      "latn": "Papad Warian Bhandar",
+      "deva": "पापड़ वड़ियाँ भंडार"
      },
-     "tagline": "Pehle khao phir socho"
+     "trade": "dryfruit"
     },
     {
      "group": "flex",
      "cell": 1,
      "extra": [
       "AUTHORISED DEALERS",
-      "BEST PRICE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
-      "M. 99720 7331",
-      "Ph. 2388 204",
+      "FIXED RATE",
+      "Books • Stationery",
+      "M. 97772 0733",
+      "Ph. 2328 820",
       "Khari Baoli, Delhi-6"
      ],
-     "scripts": "e",
-     "kind": "hardware",
+     "scripts": "uh",
+     "kind": "books",
      "text": {
-      "latn": "Nut Bolt Tala Chabi Wale",
-      "deva": "नट बोल्ट ताला चाबी वाले"
-     }
+      "latn": "Qasim Jan Shayari Corner",
+      "arab": "قاسم جان شاعری کارنر"
+     },
+     "trade": "bookshop"
     },
     {
      "group": "flex",
@@ -2292,7 +2422,8 @@
      "text": {
       "latn": "Dupatta Rangai Wale",
       "deva": "दुपट्टा रँगाई वाले"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "flex",
@@ -2300,17 +2431,18 @@
      "extra": [
       "थोक एवं फुटकर विक्रेता",
       "थोक रेट",
-      "छोले भटूरे • पराठे • थाली",
+      "सोना • चाँदी • हीरा",
       "M. 99699 2182",
       "M. 99148 8692",
       "Gali No. 4, Delhi-6"
      ],
      "scripts": "h",
-     "kind": "eatery",
+     "kind": "jeweller",
      "text": {
-      "latn": "Daulat Ki Chaat Corner",
-      "deva": "दौलत की चाट कॉर्नर"
-     }
+      "latn": "Dariba Silver Works",
+      "deva": "दरीबा सिल्वर वर्क्स"
+     },
+     "trade": "jeweller"
     },
     {
      "group": "flex",
@@ -2318,17 +2450,18 @@
      "extra": [
       "विश्वसनीय प्रतिष्ठान",
       "थोक रेट",
-      "छोले भटूरे • पराठे • थाली",
+      "बर्तन • स्टील • पीतल",
       "M. 97064 3736",
       "M. 99480 1445",
       "Khari Baoli, Delhi-6"
      ],
      "scripts": "h",
-     "kind": "eatery",
+     "kind": "utensils",
      "text": {
-      "latn": "Aloo Gobhi Parantha Corner",
-      "deva": "आलू गोभी परांठा कॉर्नर"
-     }
+      "latn": "Ganga Steel Bhandar",
+      "deva": "गंगा स्टील भंडार"
+     },
+     "trade": "utensils"
     },
     {
      "group": "flex",
@@ -2336,35 +2469,37 @@
      "extra": [
       "AUTHORISED DEALERS",
       "WHOLE SALE",
-      "Sarees • Suits • Dupattas",
+      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
       "M. 99845 1722",
       "M. 97557 5221",
       "Kinari Bazar, Delhi-6"
      ],
-     "scripts": "e",
-     "kind": "cloth",
+     "scripts": "eh",
+     "kind": "hardware",
      "text": {
-      "latn": "Gota Kinari Bhandar",
-      "deva": "गोटा किनारी भंडार"
-     }
+      "latn": "Nut Bolt Tala Chabi Wale",
+      "deva": "नट बोल्ट ताला चाबी वाले"
+     },
+     "trade": "hardware"
     },
     {
      "group": "flex",
      "cell": 6,
      "extra": [
-      "AUTHORISED DEALERS",
       "BEST PRICE",
-      "Sarees • Suits • Dupattas",
+      "Sweets • Namkeen • Pure Ghee",
       "M. 99589 4732",
       "Ph. 2339 147",
       "Khari Baoli, Delhi-6"
      ],
-     "scripts": "uh",
-     "kind": "cloth",
+     "scripts": "eh",
+     "kind": "sweets",
      "text": {
-      "latn": "Zari Zardozi Kaarigar",
-      "arab": "زری زردوزی کاریگر"
-     }
+      "latn": "Beekaner Bandhu Namkeen",
+      "deva": "बीकानेर बंधु नमकीन"
+     },
+     "tagline": "Pehle khao phir socho",
+     "trade": "sweet"
     },
     {
      "group": "flex",
@@ -2372,106 +2507,108 @@
      "extra": [
       "हमारे यहाँ उपलब्ध",
       "सही दाम",
-      "साड़ी • सूट • दुपट्टा",
+      "सिलाई",
       "M. 98563 9210",
       "Ph. 2397 539",
       "Kinari Bazar, Delhi-6"
      ],
      "scripts": "h",
-     "kind": "cloth",
+     "kind": "tailor",
      "text": {
-      "latn": "Lace Aur Fita Ghar",
-      "deva": "लेस और फीता घर"
-     }
+      "latn": "Sherwani Specialist Tailors",
+      "deva": "शेरवानी स्पेशलिस्ट टेलर्स"
+     },
+     "trade": "tailor"
     },
     {
      "group": "glow",
      "cell": 0,
      "extra": [
-      "मिठाई • नमकीन • घेवर",
+      "मसाले • मेवा • चाय पत्ती",
       "Ph. 2336 339"
      ],
      "scripts": "h",
-     "kind": "sweets",
+     "kind": "spice",
      "text": {
-      "latn": "Bhujia Bhandar Desert Style",
-      "deva": "भुजिया भंडार बीकानेरी स्टाइल"
+      "latn": "Dry Fruit Katra",
+      "deva": "ड्राई फ्रूट कटरा"
      },
-     "tagline": "Teekha tez"
+     "trade": "dryfruit"
     },
     {
      "group": "glow",
      "cell": 1,
      "extra": [
-      "छोले भटूरे • पराठे • थाली",
-      "M. 97209 2530"
+      "Ph. 2372 209"
      ],
-     "scripts": "h",
-     "kind": "eatery",
+     "scripts": "u",
+     "kind": "books",
      "text": {
-      "latn": "Purani Dilli Pakwan",
-      "deva": "पुरानी दिल्ली पकवान"
+      "latn": "Qasim Jan Shayari Corner",
+      "arab": "قاسم جان شاعری کارنر"
      },
-     "tagline": "Rasoi ka raaz"
+     "trade": "bookshop"
     },
     {
      "group": "glow",
      "cell": 2,
      "extra": [
-      "BANGLES",
-      "Ph. 2385 464",
+      "SAREES • SUITS • DUPATTAS",
+      "M. 97854 6462",
       "Khari Baoli, Delhi-6"
      ],
      "scripts": "e",
-     "kind": "bangles",
+     "kind": "cloth",
      "text": {
-      "latn": "Jaipuri Churi Ghar",
-      "deva": "जयपुरी चूड़ी घर"
+      "latn": "Katra Neel Cloth Market",
+      "deva": "कटरा नील कपड़ा बाज़ार"
      },
-     "tagline": "Lac ki chamak"
+     "trade": "cloth"
     },
     {
      "group": "glow",
      "cell": 3,
      "extra": [
-      "दवाइयाँ • सर्जिकल",
-      "M. 98274 2690"
-     ],
-     "scripts": "h",
-     "kind": "pharmacy",
-     "text": {
-      "latn": "Gali Medical Hall",
-      "deva": "गली मेडिकल हॉल"
-     }
-    },
-    {
-     "group": "glow",
-     "cell": 4,
-     "extra": [
-      "डॉक्टर • दवाखाना",
-      "M. 99436 6076"
-     ],
-     "scripts": "h",
-     "kind": "clinic",
-     "text": {
-      "latn": "Dr Rizvi Clinic",
-      "deva": "डॉ रिज़वी क्लिनिक",
-      "arab": "ڈاکٹر رضوی کلینک"
-     }
-    },
-    {
-     "group": "glow",
-     "cell": 5,
-     "extra": [
       "सोना • चाँदी • हीरा",
-      "M. 99197 7714"
+      "M. 98274 2690"
      ],
      "scripts": "h",
      "kind": "jeweller",
      "text": {
       "latn": "Ballimaran Sone Chandi",
       "deva": "बल्लीमारान सोना चाँदी"
-     }
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "glow",
+     "cell": 4,
+     "extra": [
+      "बर्तन • स्टील • पीतल",
+      "M. 99436 6076"
+     ],
+     "scripts": "h",
+     "kind": "utensils",
+     "text": {
+      "latn": "Kucha Bartan Wale",
+      "deva": "कूचा बर्तन वाले"
+     },
+     "trade": "utensils"
+    },
+    {
+     "group": "glow",
+     "cell": 5,
+     "extra": [
+      "मोटर • पंप • बेयरिंग",
+      "M. 99197 7714"
+     ],
+     "scripts": "h",
+     "kind": "hardware",
+     "text": {
+      "latn": "Nut Bolt Tala Chabi Wale",
+      "deva": "नट बोल्ट ताला चाबी वाले"
+     },
+     "trade": "hardware"
     },
     {
      "group": "glow",
@@ -2481,11 +2618,13 @@
       "Gali No. 4, Delhi-6"
      ],
      "scripts": "he",
-     "kind": "jeweller",
+     "kind": "sweets",
      "text": {
-      "latn": "Dariba Silver Works",
-      "deva": "दरीबा सिल्वर वर्क्स"
-     }
+      "latn": "Bhujia Bhandar Desert Style",
+      "deva": "भुजिया भंडार बीकानेरी स्टाइल"
+     },
+     "tagline": "Teekha tez",
+     "trade": "sweet"
     },
     {
      "group": "glow",
@@ -2494,11 +2633,12 @@
       "M. 99341 2950"
      ],
      "scripts": "u",
-     "kind": "eatery",
+     "kind": "tailor",
      "text": {
-      "latn": "Qorma Roti Hotel",
-      "arab": "قورمہ روٹی ہوٹل"
-     }
+      "latn": "Khan Tailors",
+      "arab": "خان ٹیلرز"
+     },
+     "trade": "tailor"
     },
     {
      "group": "wall",
@@ -2565,7 +2705,8 @@
      "text": {
       "latn": "Gali Residents Welfare Committee",
       "deva": "गली निवासी कल्याण समिति"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -2600,7 +2741,8 @@
      "text": {
       "latn": "Haveli Lodge",
       "deva": "हवेली लॉज"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -2667,7 +2809,8 @@
      "text": {
       "latn": "Haveli Heritage Guest House",
       "deva": "हवेली हेरिटेज गेस्ट हाउस"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -2682,7 +2825,8 @@
      "text": {
       "latn": "Hand Embroidery Co-operative",
       "deva": "हैंड एम्ब्रॉयडरी को-ऑपरेटिव"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "enamel",
@@ -2695,7 +2839,8 @@
       "latn": "Sukoon Ram Mithai",
       "deva": "सुकून राम मिठाई"
      },
-     "tagline": "Pista barfi, bas"
+     "tagline": "Pista barfi, bas",
+     "trade": "sweet"
     },
     {
      "group": "enamel",
@@ -2708,7 +2853,8 @@
       "latn": "Dastkari Dosti Cloth",
       "deva": "दस्तकारी दोस्ती क्लॉथ"
      },
-     "tagline": "Meter ke hisaab se pyaar"
+     "tagline": "Meter ke hisaab se pyaar",
+     "trade": "cloth"
     },
     {
      "group": "enamel",
@@ -2773,7 +2919,8 @@
      "text": {
       "latn": "Sherwani Specialist Tailors",
       "deva": "शेरवानी स्पेशलिस्ट टेलर्स"
-     }
+     },
+     "trade": "tailor"
     },
     {
      "group": "small",
@@ -2786,7 +2933,8 @@
      "text": {
       "latn": "Khan Tailors",
       "arab": "خان ٹیلرز"
-     }
+     },
+     "trade": "tailor"
     },
     {
      "group": "small",
@@ -2812,7 +2960,8 @@
      "text": {
       "latn": "Gali Medical Hall",
       "deva": "गली मेडिकल हॉल"
-     }
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",
@@ -2923,58 +3072,34 @@
   "hotel": {
    "area": "paharganj_station",
    "wear": 0.6,
+   "trades": {
+    "cloth": 3,
+    "chemist": 2,
+    "hotel_reception": 2,
+    "tailor": 1.5,
+    "tea_stall": 1.5,
+    "phones": 1.5,
+    "office": 1,
+    "bookshop": 0.5,
+    "jeweller": 0.5
+   },
    "cells": [
     {
      "group": "fascia",
      "cell": 0,
      "extra": [
-      "Veg Thali • Parathas • Lassi"
+      "Readymade Garments • Kurtas • Jeans"
      ],
      "scripts": "e",
-     "kind": "eatery",
+     "kind": "clothing",
      "text": {
-      "latn": "Israeli Breakfast Cafe"
-     }
+      "latn": "Tibetan Woollens"
+     },
+     "trade": "cloth"
     },
     {
      "group": "fascia",
      "cell": 1,
-     "extra": [],
-     "scripts": "eh",
-     "kind": "eatery",
-     "text": {
-      "latn": "Chowmein and Momos",
-      "deva": "चाउमीन और मोमोज़"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 2,
-     "extra": [
-      "Handicrafts • Brass • Stoles",
-      "Estd. 1965"
-     ],
-     "scripts": "e",
-     "kind": "handicraft",
-     "text": {
-      "latn": "Incense and Brass Shop"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 3,
-     "extra": [
-      "Veg Thali • Parathas • Lassi"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Rooftop Cafe Paharganj"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 4,
      "extra": [
       "Readymade Garments • Kurtas • Jeans",
       "Estd. 1981"
@@ -2982,128 +3107,182 @@
      "scripts": "e",
      "kind": "clothing",
      "text": {
-      "latn": "Tibetan Woollens"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 5,
-     "extra": [
-      "Readymade Garments • Kurtas • Jeans",
-      "Main Bazar, Paharganj"
-     ],
-     "scripts": "e",
-     "kind": "clothing",
-     "text": {
       "latn": "Hippie Trousers and Tops"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "fascia",
-     "cell": 6,
-     "extra": [
-      "Handicrafts • Brass • Stoles"
-     ],
-     "scripts": "e",
-     "kind": "handicraft",
-     "text": {
-      "latn": "Silver Rings and Beads"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 7,
-     "extra": [
-      "Veg Thali • Parathas • Lassi",
-      "Estd. 2004"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Lassi Shop Paharganj",
-      "deva": "लस्सी शॉप पहाड़गंज"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 8,
+     "cell": 2,
      "extra": [
       "Readymade Garments • Kurtas • Jeans",
-      "Estd. 1991"
+      "Estd. 1965"
      ],
      "scripts": "e",
      "kind": "clothing",
      "text": {
       "latn": "Pashmina and Shawls",
       "deva": "पश्मीना और शॉल"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "fascia",
-     "cell": 9,
+     "cell": 3,
      "extra": [
-      "Handicrafts • Brass • Stoles",
-      "Main Bazar, Paharganj"
+      "Chemists & Druggists"
      ],
      "scripts": "e",
-     "kind": "handicraft",
+     "kind": "chemist",
      "text": {
-      "latn": "Leather Bag House"
-     }
+      "latn": "Station Medical Hall",
+      "deva": "स्टेशन मेडिकल हॉल"
+     },
+     "trade": "chemist"
     },
     {
      "group": "fascia",
-     "cell": 10,
+     "cell": 4,
      "extra": [
-      "Goods Transport • Bus Booking",
-      "Estd. 1983"
+      "Medicines • Surgicals",
+      "Estd. 1981"
      ],
      "scripts": "e",
-     "kind": "transport",
+     "kind": "pharmacy",
      "text": {
-      "latn": "Metro New Delhi Exit",
-      "deva": "मेट्रो नई दिल्ली निकास"
-     }
+      "latn": "Station Road Medical Hall",
+      "deva": "स्टेशन रोड मेडिकल हॉल"
+     },
+     "trade": "chemist"
     },
     {
      "group": "fascia",
-     "cell": 11,
+     "cell": 5,
      "extra": [
-      "TRAVEL DESK • CCTV • WIFI"
+      "AC ROOMS • ATTACHED BATH • 24 HRS HOT WATER",
+      "Estd. 2006"
      ],
      "scripts": "e",
      "kind": "lodge",
      "text": {
       "latn": "Main Bazaar Guest House",
       "deva": "मेन बाज़ार गेस्ट हाउस"
-     }
+     },
+     "trade": "hotel_reception"
+    },
+    {
+     "group": "fascia",
+     "cell": 6,
+     "extra": [],
+     "scripts": "eh",
+     "kind": "hotel",
+     "text": {
+      "latn": "Hotel Sagar Residency",
+      "deva": "होटल सागर रेज़िडेंसी"
+     },
+     "trade": "hotel_reception"
+    },
+    {
+     "group": "fascia",
+     "cell": 7,
+     "extra": [
+      "Mobiles • Electronics • Repairs",
+      "Estd. 2004"
+     ],
+     "scripts": "e",
+     "kind": "electronics",
+     "text": {
+      "latn": "Sim Card Recharge Point",
+      "deva": "सिम कार्ड रिचार्ज पॉइंट"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 8,
+     "extra": [
+      "Mobiles • Electronics • Repairs",
+      "Estd. 1991"
+     ],
+     "scripts": "e",
+     "kind": "electronics",
+     "text": {
+      "latn": "Traveller Mobile Shop",
+      "deva": "ट्रैवलर मोबाइल शॉप"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 9,
+     "extra": [
+      "Main Bazar, Paharganj"
+     ],
+     "scripts": "eh",
+     "kind": "tailor",
+     "text": {
+      "latn": "Main Bazar Tailors",
+      "deva": "मेन बाज़ार टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "fascia",
+     "cell": 10,
+     "extra": [
+      "Tea • Coffee • Snacks",
+      "Estd. 1983"
+     ],
+     "scripts": "e",
+     "kind": "tea",
+     "text": {
+      "latn": "Chai Wala Station Gate",
+      "deva": "चाय वाला स्टेशन गेट"
+     },
+     "trade": "tea_stall"
+    },
+    {
+     "group": "fascia",
+     "cell": 11,
+     "extra": [
+      "Office"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Internet and Calling Booth",
+      "deva": "इंटरनेट और कॉलिंग बूथ"
+     },
+     "trade": "office"
     },
     {
      "group": "fascia",
      "cell": 12,
      "extra": [
-      "24 HRS HOT WATER • LIFT • AC ROOMS",
-      "Estd. 1968"
+      "Books • Stationery",
+      "Estd. 1967"
      ],
      "scripts": "e",
-     "kind": "hotel",
+     "kind": "books",
      "text": {
-      "latn": "Hotel Sagar Residency",
-      "deva": "होटल सागर रेज़िडेंसी"
-     }
+      "latn": "Hindi English Book Stall",
+      "deva": "हिंदी इंग्लिश बुक स्टॉल"
+     },
+     "trade": "bookshop"
     },
     {
      "group": "fascia",
      "cell": 13,
      "extra": [
-      "Goods Transport • Bus Booking"
+      "Gold • Silver • Diamond"
      ],
      "scripts": "e",
-     "kind": "transport",
+     "kind": "jeweller",
      "text": {
-      "latn": "Luggage Cloak Room",
-      "deva": "सामान घर"
-     }
+      "latn": "Chandni Beads and Silver",
+      "deva": "चांदनी बीड्स एंड सिल्वर"
+     },
+     "trade": "jeweller"
     },
     {
      "group": "fascia",
@@ -3115,8 +3294,7 @@
      "scripts": "e",
      "kind": "eatery",
      "text": {
-      "latn": "Chhole Bhature Station Road",
-      "deva": "छोले भटूरे स्टेशन रोड"
+      "latn": "Israeli Breakfast Cafe"
      }
     },
     {
@@ -3126,51 +3304,48 @@
       "Near New Delhi Rly. Stn."
      ],
      "scripts": "eh",
-     "kind": "tea",
+     "kind": "eatery",
      "text": {
-      "latn": "Chai Wala Station Gate",
-      "deva": "चाय वाला स्टेशन गेट"
+      "latn": "Chowmein and Momos",
+      "deva": "चाउमीन और मोमोज़"
      }
     },
     {
      "group": "fascia",
      "cell": 16,
      "extra": [
-      "Veg Thali • Parathas • Lassi"
+      "Handicrafts • Brass • Stoles"
      ],
      "scripts": "e",
-     "kind": "eatery",
+     "kind": "handicraft",
      "text": {
-      "latn": "Veg and Non-Veg Dhaba",
-      "deva": "वेज नॉन-वेज ढाबा"
+      "latn": "Incense and Brass Shop"
      }
     },
     {
      "group": "fascia",
      "cell": 17,
      "extra": [
-      "WIFI • LIFT • ATTACHED BATH",
-      "Estd. 2002"
+      "Veg Thali • Parathas • Lassi",
+      "Estd. 1998"
      ],
      "scripts": "e",
-     "kind": "hotel",
+     "kind": "eatery",
      "text": {
-      "latn": "Hotel Raj Mahal Inn",
-      "deva": "होटल राज महल इन"
+      "latn": "Rooftop Cafe Paharganj"
      }
     },
     {
      "group": "fascia",
      "cell": 18,
      "extra": [
-      "Veg Thali • Parathas • Lassi",
+      "Handicrafts • Brass • Stoles",
       "Ph. 2355 876"
      ],
      "scripts": "e",
-     "kind": "eatery",
+     "kind": "handicraft",
      "text": {
-      "latn": "Main Bazaar Thali House",
-      "deva": "मेन बाज़ार थाली हाउस"
+      "latn": "Silver Rings and Beads"
      }
     },
     {
@@ -3183,8 +3358,8 @@
      "scripts": "e",
      "kind": "eatery",
      "text": {
-      "latn": "Dosa Corner",
-      "deva": "डोसा कॉर्नर"
+      "latn": "Lassi Shop Paharganj",
+      "deva": "लस्सी शॉप पहाड़गंज"
      }
     },
     {
@@ -3192,236 +3367,246 @@
      "cell": 0,
      "extra": [
       "WHOLE SALE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
+      "Readymade Garments • Kurtas • Jeans",
       "M. 99382 3069",
       "Ph. 2387 911",
       "Paharganj, New Delhi-55"
      ],
      "scripts": "e",
-     "kind": "travel",
-     "text": {
-      "latn": "Cheap Tickets Cheetah Travels",
-      "deva": "चीप टिकट्स चीता ट्रैवल्स"
-     },
-     "tagline": "Seat pakki, rate pakka"
-    },
-    {
-     "group": "flex",
-     "cell": 1,
-     "extra": [
-      "FIXED RATE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
-      "M. 98799 5952",
-      "Ph. 2323 422",
-      "Near New Delhi Rly. Stn."
-     ],
-     "scripts": "e",
-     "kind": "travel",
-     "text": {
-      "latn": "Yatra Yaari Tours",
-      "deva": "यात्रा यारी टूर्स"
-     },
-     "tagline": "Dosti, darwaza, door"
-    },
-    {
-     "group": "flex",
-     "cell": 2,
-     "extra": [
-      "BEST PRICE",
-      "Veg Thali • Parathas • Lassi",
-      "M. 99403 6925",
-      "Ph. 2359 194",
-      "Main Bazar, Paharganj"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Dominic Ka Pizza Pyaar",
-      "deva": "डॉमिनिक का पिज़्ज़ा प्यार"
-     },
-     "tagline": "Garam, gol, ghar tak"
-    },
-    {
-     "group": "flex",
-     "cell": 3,
-     "extra": [
-      "BEST PRICE",
-      "Readymade Garments • Kurtas • Jeans",
-      "M. 98445 7942",
-      "M. 99457 5081",
-      "Main Bazar, Paharganj"
-     ],
-     "scripts": "eh",
      "kind": "clothing",
      "text": {
       "latn": "Bhaiyya Backpack Bazaar",
       "deva": "भैया बैकपैक बाज़ार"
      },
-     "tagline": "Bag bhi, bargain bhi"
+     "tagline": "Bag bhi, bargain bhi",
+     "trade": "cloth"
+    },
+    {
+     "group": "flex",
+     "cell": 1,
+     "extra": [
+      "DEALS IN",
+      "FIXED RATE",
+      "Medicines • Surgicals",
+      "M. 99995 9521",
+      "Ph. 2334 227",
+      "Paharganj, New Delhi-55"
+     ],
+     "scripts": "e",
+     "kind": "pharmacy",
+     "text": {
+      "latn": "Station Road Medical Hall",
+      "deva": "स्टेशन रोड मेडिकल हॉल"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "flex",
+     "cell": 2,
+     "extra": [
+      "DEALS IN",
+      "100% GENUINE",
+      "Rooms Available • AC & Non-AC • 24 Hrs Hot Water",
+      "M. 98036 9250",
+      "M. 99194 2398",
+      "Main Bazar, Paharganj"
+     ],
+     "scripts": "e",
+     "kind": "hotel",
+     "text": {
+      "latn": "Hotel Ganesh Villa",
+      "deva": "होटल गणेश विला"
+     },
+     "trade": "hotel_reception"
+    },
+    {
+     "group": "flex",
+     "cell": 3,
+     "extra": [
+      "AUTHORISED DEALERS",
+      "WHOLE SALE",
+      "Mobiles • Electronics • Repairs",
+      "M. 98457 9429",
+      "M. 98575 0813",
+      "Main Bazar, Paharganj"
+     ],
+     "scripts": "eh",
+     "kind": "electronics",
+     "text": {
+      "latn": "Sim Card Recharge Point",
+      "deva": "सिम कार्ड रिचार्ज पॉइंट"
+     },
+     "trade": "phones"
     },
     {
      "group": "flex",
      "cell": 4,
      "extra": [
+      "AUTHORISED DEALERS",
       "BEST PRICE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
-      "M. 98753 1828",
-      "M. 99910 1292",
+      "Ladies & Gents Tailors",
+      "M. 99531 8287",
+      "M. 99101 2922",
       "Main Bazar, Paharganj"
      ],
      "scripts": "eh",
-     "kind": "travel",
+     "kind": "tailor",
      "text": {
-      "latn": "Book My Bhaiya Travels",
-      "deva": "बुक माय भैया ट्रैवल्स"
+      "latn": "Fit Well Tailors",
+      "deva": "फिट वेल टेलर्स"
      },
-     "tagline": "Ticket, taxi, tension"
+     "trade": "tailor"
     },
     {
      "group": "flex",
      "cell": 5,
      "extra": [
+      "AUTHORISED DEALERS",
       "BEST PRICE",
-      "Readymade Garments • Kurtas • Jeans",
-      "M. 97799 8202",
-      "M. 98628 7962",
+      "Tea • Coffee • Snacks",
+      "M. 99998 2028",
+      "Ph. 2362 879",
       "Near New Delhi Rly. Stn."
      ],
-     "scripts": "e",
-     "kind": "clothing",
+     "scripts": "eh",
+     "kind": "tea",
      "text": {
-      "latn": "Hippie Hut Harem Pants",
-      "deva": "हिप्पी हट हरेम पैंट्स"
+      "latn": "Chai Wala Station Gate",
+      "deva": "चाय वाला स्टेशन गेट"
      },
-     "tagline": "Ek size, sabke liye"
+     "trade": "tea_stall"
     },
     {
      "group": "flex",
      "cell": 6,
      "extra": [
       "BEST PRICE",
-      "Readymade Garments • Kurtas • Jeans",
+      "Office",
       "M. 97810 7046",
       "Ph. 2348 082",
       "Near New Delhi Rly. Stn."
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "office",
      "text": {
-      "latn": "Backpack Bazaar",
-      "deva": "बैकपैक बाज़ार"
+      "latn": "Dollar Dilli Forex",
+      "deva": "डॉलर दिल्ली फ़ॉरेक्स"
      },
-     "tagline": "Bag bhi, bargain bhi"
+     "tagline": "Best rate, best chai",
+     "trade": "office"
     },
     {
      "group": "flex",
      "cell": 7,
      "extra": [
-      "BEST PRICE",
-      "Veg Thali • Parathas • Lassi",
-      "M. 97223 9424",
-      "Ph. 2374 762",
-      "Main Bazar, Paharganj"
+      "DEALS IN",
+      "WHOLE SALE",
+      "Books • Stationery",
+      "M. 97239 4241",
+      "M. 98762 1890",
+      "Near New Delhi Rly. Stn."
      ],
      "scripts": "e",
-     "kind": "eatery",
+     "kind": "books",
      "text": {
-      "latn": "Rooftop Raja Restaurant",
-      "deva": "रूफ़टॉप राजा रेस्टोरेंट"
+      "latn": "Backpacker Book Exchange"
      },
-     "tagline": "Station ka nazara"
+     "trade": "bookshop"
     },
     {
      "group": "glow",
      "cell": 0,
      "extra": [
-      "Ph. 2315 643",
+      "READYMADE GARMENTS • KURTAS • JEANS",
+      "Ph. 2311 564",
       "Paharganj, New Delhi-55"
      ],
      "scripts": "e",
-     "kind": "cafe",
+     "kind": "clothing",
      "text": {
-      "latn": "Cafe Chai Day",
-      "deva": "कैफ़े चाय डे"
+      "latn": "Cotton Bags Bazaar"
      },
-     "tagline": "Roz chai, roz din"
+     "trade": "cloth"
     },
     {
      "group": "glow",
      "cell": 1,
      "extra": [
-      "TRAVEL DESK • ROOFTOP • WIFI",
-      "Ph. 2357 519",
-      "Paharganj, New Delhi-55"
+      "CHEMISTS & DRUGGISTS",
+      "M. 98453 5751",
+      "Near New Delhi Rly. Stn."
      ],
      "scripts": "e",
-     "kind": "hotel",
+     "kind": "chemist",
      "text": {
-      "latn": "Hotel Rail Rani",
-      "deva": "होटल रेल रानी"
+      "latn": "Station Medical Hall",
+      "deva": "स्टेशन मेडिकल हॉल"
      },
-     "tagline": "Gaadi ke saath-saath"
+     "trade": "chemist"
     },
     {
      "group": "glow",
      "cell": 2,
      "extra": [
-      "M. 98023 9064",
+      "Ph. 2339 064",
       "Main Bazar, Paharganj"
      ],
      "scripts": "he",
-     "kind": "cafe",
+     "kind": "hotel",
      "text": {
-      "latn": "Main Bazaar Maha Mela Cafe",
-      "deva": "मेन बाज़ार महा मेला कैफ़े"
+      "latn": "Hotel Rail Rani",
+      "deva": "होटल रेल रानी"
      },
-     "tagline": "Chai, chat, charger"
+     "tagline": "Gaadi ke saath-saath",
+     "trade": "hotel_reception"
     },
     {
      "group": "glow",
      "cell": 3,
      "extra": [
-      "FAMILY ROOMS • LIFT • CCTV",
-      "M. 99842 2196",
+      "MOBILES • ELECTRONICS • REPAIRS",
+      "Ph. 2367 698",
       "Paharganj, New Delhi-55"
      ],
      "scripts": "eh",
-     "kind": "hotel",
+     "kind": "electronics",
      "text": {
-      "latn": "Hotel Hawaii Dilli Dream",
-      "deva": "होटल हवाई दिल्ली ड्रीम"
+      "latn": "Sim Card Recharge Point",
+      "deva": "सिम कार्ड रिचार्ज पॉइंट"
      },
-     "tagline": "Asli bed, asli bhaav"
+     "trade": "phones"
     },
     {
      "group": "glow",
      "cell": 4,
      "extra": [
-      "M. 98330 3932",
+      "LADIES & GENTS TAILORS",
+      "M. 97017 3330",
       "Main Bazar, Paharganj"
      ],
      "scripts": "e",
-     "kind": "hotel",
+     "kind": "tailor",
      "text": {
-      "latn": "Hotel Marriage Palace",
-      "deva": "होटल मैरिज पैलेस"
+      "latn": "Main Bazar Tailors",
+      "deva": "मेन बाज़ार टेलर्स"
      },
-     "tagline": "Baraat bhi swagat"
+     "trade": "tailor"
     },
     {
      "group": "glow",
      "cell": 5,
      "extra": [
-      "M. 98629 9982",
-      "Main Bazar, Paharganj"
+      "TEA • COFFEE • SNACKS",
+      "M. 98064 6299",
+      "Near New Delhi Rly. Stn."
      ],
-     "scripts": "eh",
-     "kind": "hotel",
+     "scripts": "he",
+     "kind": "tea",
      "text": {
-      "latn": "Hotel Tajmahal Ka Chhota Bhai",
-      "deva": "होटल ताजमहल का छोटा भाई"
+      "latn": "Chai Wala Station Gate",
+      "deva": "चाय वाला स्टेशन गेट"
      },
-     "tagline": "Do raat ka sukoon"
+     "trade": "tea_stall"
     },
     {
      "group": "glow",
@@ -3431,27 +3616,27 @@
       "Near New Delhi Rly. Stn."
      ],
      "scripts": "eh",
-     "kind": "eatery",
+     "kind": "office",
      "text": {
-      "latn": "Raja Rasoi Tandoor",
-      "deva": "राजा रसोई तंदूर"
+      "latn": "Paharganj Traders Association",
+      "deva": "पहाड़गंज ट्रेडर्स एसोसिएशन"
      },
-     "tagline": "Naan, nishchint"
+     "trade": "office"
     },
     {
      "group": "glow",
      "cell": 7,
      "extra": [
-      "Ph. 2336 050",
-      "Near New Delhi Rly. Stn."
+      "BOOKS • STATIONERY",
+      "M. 97360 5099",
+      "Paharganj, New Delhi-55"
      ],
-     "scripts": "eh",
-     "kind": "eatery",
+     "scripts": "e",
+     "kind": "books",
      "text": {
-      "latn": "Pita Pavilion Cafe",
-      "deva": "पिटा पैवेलियन कैफ़े"
+      "latn": "Backpacker Book Exchange"
      },
-     "tagline": "Hummus bhi, halwa bhi"
+     "trade": "bookshop"
     },
     {
      "group": "wall",
@@ -3521,7 +3706,8 @@
      "text": {
       "latn": "Hotel Sunrise Paharganj",
       "deva": "होटल सनराइज़ पहाड़गंज"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -3538,7 +3724,8 @@
      "kind": "lodge",
      "text": {
       "latn": "Backpackers Rest House"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -3555,7 +3742,8 @@
      "kind": "lodge",
      "text": {
       "latn": "Rooftop Dormitory"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -3573,7 +3761,8 @@
      "text": {
       "latn": "Bhola Lodge",
       "deva": "भोला लॉज"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -3591,7 +3780,8 @@
      "text": {
       "latn": "Hotel Raj Mahal Inn",
       "deva": "होटल राज महल इन"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -3627,7 +3817,8 @@
      "text": {
       "latn": "Hotel Satkar",
       "deva": "होटल सत्कार"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -3645,11 +3836,51 @@
      "text": {
       "latn": "Hotel Moonlight",
       "deva": "होटल मूनलाइट"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "enamel",
      "cell": 0,
+     "extra": [
+      "सोना चाँदी हीरा"
+     ],
+     "kind": "jeweller",
+     "text": {
+      "latn": "Chandni Beads and Silver",
+      "deva": "चांदनी बीड्स एंड सिल्वर"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "enamel",
+     "cell": 1,
+     "extra": [
+      "सोना चाँदी हीरा"
+     ],
+     "kind": "jeweller",
+     "text": {
+      "latn": "Paharganj Silver Jewels",
+      "deva": "पहाड़गंज सिल्वर ज्वेल्स"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "enamel",
+     "cell": 2,
+     "extra": [
+      "दवाइयाँ"
+     ],
+     "kind": "chemist",
+     "text": {
+      "latn": "Station Medical Hall",
+      "deva": "स्टेशन मेडिकल हॉल"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "enamel",
+     "cell": 3,
      "extra": [
       "चाय लस्सी नाश्ता"
      ],
@@ -3657,49 +3888,43 @@
      "text": {
       "latn": "Chai Wala Station Gate",
       "deva": "चाय वाला स्टेशन गेट"
-     }
-    },
-    {
-     "group": "enamel",
-     "cell": 1,
-     "extra": [
-      "दवाइयाँ सर्जिकल"
-     ],
-     "kind": "pharmacy",
-     "text": {
-      "latn": "Station Road Medical Hall",
-      "deva": "स्टेशन रोड मेडिकल हॉल"
-     }
-    },
-    {
-     "group": "enamel",
-     "cell": 2,
-     "extra": [
-      "चाय लस्सी नाश्ता"
-     ],
-     "kind": "tea",
-     "text": {
-      "latn": "Masala Chai Tapri",
-      "deva": "मसाला चाय टपरी"
-     }
-    },
-    {
-     "group": "enamel",
-     "cell": 3,
-     "extra": [
-      "हस्तशिल्प"
-     ],
-     "kind": "handicraft",
-     "text": {
-      "latn": "Silver Rings and Beads"
-     }
+     },
+     "trade": "tea_stall"
     },
     {
      "group": "small",
      "cell": 0,
      "extra": [
+      "Ladies & Gents Tailors",
+      "Ph. 2324 093"
+     ],
+     "kind": "tailor",
+     "text": {
+      "latn": "Main Bazar Tailors",
+      "deva": "मेन बाज़ार टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "small",
+     "cell": 1,
+     "extra": [
+      "Ladies & Gents Tailors",
+      "Ph. 2371 031"
+     ],
+     "kind": "tailor",
+     "text": {
+      "latn": "Fit Well Tailors",
+      "deva": "फिट वेल टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "small",
+     "cell": 2,
+     "extra": [
       "Clinic",
-      "Ph. 2302 409"
+      "Ph. 2334 619"
      ],
      "kind": "clinic",
      "text": {
@@ -3709,10 +3934,10 @@
     },
     {
      "group": "small",
-     "cell": 1,
+     "cell": 3,
      "extra": [
       "Coaching",
-      "Ph. 2317 103"
+      "Ph. 2321 255"
      ],
      "kind": "coaching",
      "text": {
@@ -3722,23 +3947,38 @@
     },
     {
      "group": "small",
-     "cell": 2,
+     "cell": 4,
      "extra": [
-      "Medicines",
-      "Ph. 2334 619"
+      "Chemists & Druggists",
+      "Ph. 2350 369"
+     ],
+     "kind": "chemist",
+     "text": {
+      "latn": "Station Medical Hall",
+      "deva": "स्टेशन मेडिकल हॉल"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "small",
+     "cell": 5,
+     "extra": [
+      "दवाइयाँ",
+      "Ph. 2362 705"
      ],
      "kind": "pharmacy",
      "text": {
       "latn": "Station Road Medical Hall",
       "deva": "स्टेशन रोड मेडिकल हॉल"
-     }
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",
-     "cell": 3,
+     "cell": 6,
      "extra": [
       "Veg Thali",
-      "Ph. 2321 255"
+      "Ph. 2316 614"
      ],
      "kind": "eatery",
      "text": {
@@ -3748,50 +3988,14 @@
     },
     {
      "group": "small",
-     "cell": 4,
+     "cell": 7,
      "extra": [
       "Veg Thali",
-      "Ph. 2350 369"
+      "Ph. 2329 770"
      ],
      "kind": "eatery",
      "text": {
       "latn": "Rooftop Cafe Paharganj"
-     }
-    },
-    {
-     "group": "small",
-     "cell": 5,
-     "extra": [
-      "Readymade Garments",
-      "Ph. 2327 051"
-     ],
-     "kind": "clothing",
-     "text": {
-      "latn": "Cotton Bags Bazaar"
-     }
-    },
-    {
-     "group": "small",
-     "cell": 6,
-     "extra": [
-      "Handicrafts",
-      "Ph. 2316 614"
-     ],
-     "kind": "handicraft",
-     "text": {
-      "latn": "Leather Bag House"
-     }
-    },
-    {
-     "group": "small",
-     "cell": 7,
-     "extra": [
-      "Handicrafts",
-      "Ph. 2329 770"
-     ],
-     "kind": "handicraft",
-     "text": {
-      "latn": "Incense and Brass Shop"
      }
     },
     {
@@ -3871,15 +4075,220 @@
   "office": {
    "area": "ito",
    "wear": 0.35,
+   "trades": {
+    "office": 3,
+    "chemist": 1.5,
+    "phones": 1.5,
+    "tea_stall": 1.5,
+    "bookshop": 1,
+    "sweet": 1
+   },
    "cells": [
     {
      "group": "fascia",
      "cell": 0,
      "extra": [
-      "फोटो",
+      "कार्यालय",
       "स्था. 1996"
      ],
      "scripts": "h",
+     "kind": "office",
+     "text": {
+      "latn": "Water Board Complaint Cell",
+      "deva": "जल बोर्ड शिकायत प्रकोष्ठ"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 1,
+     "extra": [
+      "Office"
+     ],
+     "scripts": "eh",
+     "kind": "office",
+     "text": {
+      "latn": "Land Records Branch",
+      "deva": "भूमि अभिलेख शाखा"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 2,
+     "extra": [
+      "Office",
+      "M. 99532 5999"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Press Enclave Annexe",
+      "deva": "प्रेस एन्क्लेव एनेक्स"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 3,
+     "extra": [
+      "Office",
+      "Asaf Ali Road, New Delhi"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Metro Rail Office Block"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 4,
+     "extra": [
+      "Asaf Ali Road, New Delhi"
+     ],
+     "scripts": "he",
+     "kind": "pharmacy",
+     "text": {
+      "latn": "Press Chemist",
+      "deva": "प्रेस केमिस्ट"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "fascia",
+     "cell": 5,
+     "extra": [
+      "Ph. 2325 937"
+     ],
+     "scripts": "eh",
+     "kind": "pharmacy",
+     "text": {
+      "latn": "Press Chemist",
+      "deva": "प्रेस केमिस्ट"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "fascia",
+     "cell": 6,
+     "extra": [
+      "Asaf Ali Road, New Delhi"
+     ],
+     "scripts": "eh",
+     "kind": "electronics",
+     "text": {
+      "latn": "Bahadur Shah Mobile Repair",
+      "deva": "बहादुर शाह मोबाइल रिपेयर"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 7,
+     "extra": [
+      "Mobiles • Electronics • Repairs"
+     ],
+     "scripts": "he",
+     "kind": "electronics",
+     "text": {
+      "latn": "Press Area Mobile Point",
+      "deva": "प्रेस एरिया मोबाइल पॉइंट"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 8,
+     "extra": [
+      "Estd. 1973"
+     ],
+     "scripts": "eh",
+     "kind": "tea",
+     "text": {
+      "latn": "Kaun Banega Chai Wala",
+      "deva": "कौन बनेगा चाय वाला"
+     },
+     "tagline": "Phone-a-friend, bill-a-friend",
+     "trade": "tea_stall"
+    },
+    {
+     "group": "fascia",
+     "cell": 9,
+     "extra": [
+      "Estd. 1967"
+     ],
+     "scripts": "he",
+     "kind": "tea",
+     "text": {
+      "latn": "Rangkarmi Tea Stall",
+      "deva": "रंगकर्मी चाय स्टॉल"
+     },
+     "trade": "tea_stall"
+    },
+    {
+     "group": "fascia",
+     "cell": 10,
+     "extra": [
+      "Estd. 1969"
+     ],
+     "scripts": "eh",
+     "kind": "books",
+     "text": {
+      "latn": "Press Stationers",
+      "deva": "प्रेस स्टेशनर्स"
+     },
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 11,
+     "extra": [
+      "Estd. 1981"
+     ],
+     "scripts": "eh",
+     "kind": "books",
+     "text": {
+      "latn": "Natak Kitab Ghar",
+      "deva": "नाटक किताब घर"
+     },
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 12,
+     "extra": [
+      "Sweets • Namkeen • Pure Ghee",
+      "M. 99558 7308"
+     ],
+     "scripts": "e",
+     "kind": "sweets",
+     "text": {
+      "latn": "Daryaganj Mithai Bhandar",
+      "deva": "दरियागंज मिठाई भंडार"
+     },
+     "trade": "sweet"
+    },
+    {
+     "group": "fascia",
+     "cell": 13,
+     "extra": [
+      "Sweets • Namkeen • Pure Ghee"
+     ],
+     "scripts": "eh",
+     "kind": "sweets",
+     "text": {
+      "latn": "Vikas Sweets Corner",
+      "deva": "विकास स्वीट्स कॉर्नर"
+     },
+     "trade": "sweet"
+    },
+    {
+     "group": "fascia",
+     "cell": 14,
+     "extra": [],
+     "scripts": "he",
      "kind": "photo",
      "text": {
       "latn": "Phir Bhi Photo Studio",
@@ -3889,10 +4298,8 @@
     },
     {
      "group": "fascia",
-     "cell": 1,
-     "extra": [
-      "Veg Thali • Parathas • Lassi"
-     ],
+     "cell": 15,
+     "extra": [],
      "scripts": "he",
      "kind": "eatery",
      "text": {
@@ -3903,11 +4310,9 @@
     },
     {
      "group": "fascia",
-     "cell": 2,
-     "extra": [
-      "M. 99532 5999"
-     ],
-     "scripts": "e",
+     "cell": 16,
+     "extra": [],
+     "scripts": "he",
      "kind": "eatery",
      "text": {
       "latn": "Tikki Tashan Tilak Marg",
@@ -3917,10 +4322,8 @@
     },
     {
      "group": "fascia",
-     "cell": 3,
-     "extra": [
-      "Asaf Ali Road, New Delhi"
-     ],
+     "cell": 17,
+     "extra": [],
      "scripts": "he",
      "kind": "eatery",
      "text": {
@@ -3931,197 +4334,15 @@
     },
     {
      "group": "fascia",
-     "cell": 4,
+     "cell": 18,
      "extra": [
-      "Asaf Ali Road, New Delhi"
+      "Veg Thali • Parathas • Lassi"
      ],
-     "scripts": "he",
-     "kind": "tea",
-     "text": {
-      "latn": "Kaun Banega Chai Wala",
-      "deva": "कौन बनेगा चाय वाला"
-     },
-     "tagline": "Phone-a-friend, bill-a-friend"
-    },
-    {
-     "group": "fascia",
-     "cell": 5,
-     "extra": [
-      "Ph. 2325 937"
-     ],
-     "scripts": "he",
+     "scripts": "eh",
      "kind": "eatery",
      "text": {
       "latn": "Samosa Junction",
       "deva": "समोसा जंक्शन"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 6,
-     "extra": [
-      "Asaf Ali Road, New Delhi"
-     ],
-     "scripts": "he",
-     "kind": "eatery",
-     "text": {
-      "latn": "Office Tiffin Service",
-      "deva": "ऑफ़िस टिफ़िन सर्विस"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 7,
-     "extra": [
-      "Veg Thali • Parathas • Lassi"
-     ],
-     "scripts": "he",
-     "kind": "eatery",
-     "text": {
-      "latn": "South Indian Canteen",
-      "deva": "साउथ इंडियन कैंटीन"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 8,
-     "extra": [
-      "Estd. 1973"
-     ],
-     "scripts": "eh",
-     "kind": "eatery",
-     "text": {
-      "latn": "Rajma Chawal Counter",
-      "deva": "राजमा चावल काउंटर"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 9,
-     "extra": [
-      "Estd. 1967"
-     ],
-     "scripts": "he",
-     "kind": "eatery",
-     "text": {
-      "latn": "Chhole Bhature Wala",
-      "deva": "छोले भटूरे वाला"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 10,
-     "extra": [
-      "Estd. 1969"
-     ],
-     "scripts": "he",
-     "kind": "tea",
-     "text": {
-      "latn": "Rangkarmi Tea Stall",
-      "deva": "रंगकर्मी चाय स्टॉल"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 11,
-     "extra": [
-      "Estd. 1981"
-     ],
-     "scripts": "eh",
-     "kind": "office",
-     "text": {
-      "latn": "Water Board Complaint Cell",
-      "deva": "जल बोर्ड शिकायत प्रकोष्ठ"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 12,
-     "extra": [
-      "Veg Thali • Parathas • Lassi",
-      "M. 99558 7308"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Ito Highway Dhaba",
-      "deva": "आईटीओ हाईवे ढाबा"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 13,
-     "extra": [
-      "Goods Transport • Bus Booking"
-     ],
-     "scripts": "e",
-     "kind": "transport",
-     "text": {
-      "latn": "Cluster Bus Terminus",
-      "deva": "क्लस्टर बस टर्मिनस"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 14,
-     "extra": [],
-     "scripts": "he",
-     "kind": "tea",
-     "text": {
-      "latn": "Mandi House Chai Adda",
-      "deva": "मंडी हाउस चाय अड्डा"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 15,
-     "extra": [
-      "Estd. 1960"
-     ],
-     "scripts": "eh",
-     "kind": "office",
-     "text": {
-      "latn": "Land Records Branch",
-      "deva": "भूमि अभिलेख शाखा"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 16,
-     "extra": [
-      "Estd. 1999"
-     ],
-     "scripts": "eh",
-     "kind": "newsroom",
-     "text": {
-      "latn": "Daily Rajkaaj Newspaper",
-      "deva": "दैनिक राजकाज"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 17,
-     "extra": [
-      "I.T.O., New Delhi"
-     ],
-     "scripts": "eh",
-     "kind": "theatre",
-     "text": {
-      "latn": "Sangeet Sabha Hall",
-      "deva": "संगीत सभा हॉल"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 18,
-     "extra": [
-      "Office"
-     ],
-     "scripts": "e",
-     "kind": "office",
-     "text": {
-      "latn": "Press Enclave Annexe",
-      "deva": "प्रेस एन्क्लेव एनेक्स"
      }
     },
     {
@@ -4131,10 +4352,10 @@
       "स्था. 1998"
      ],
      "scripts": "he",
-     "kind": "newsroom",
+     "kind": "eatery",
      "text": {
-      "latn": "Press Club Canteen",
-      "deva": "प्रेस क्लब कैंटीन"
+      "latn": "Office Tiffin Service",
+      "deva": "ऑफ़िस टिफ़िन सर्विस"
      }
     },
     {
@@ -4142,102 +4363,10 @@
      "cell": 0,
      "extra": [
       "FIXED RATE",
-      "News",
+      "Office",
       "M. 99240 7022",
       "M. 97016 8866",
       "Asaf Ali Road, New Delhi"
-     ],
-     "scripts": "eh",
-     "kind": "newsroom",
-     "text": {
-      "latn": "The Capital Gazette Of Dilli",
-      "deva": "द कैपिटल गज़ट ऑफ़ दिल्ली"
-     },
-     "tagline": "Pehla panna sabse pehle"
-    },
-    {
-     "group": "flex",
-     "cell": 1,
-     "extra": [
-      "विश्वसनीय प्रतिष्ठान",
-      "थोक रेट",
-      "समाचार",
-      "M. 97043 3705",
-      "Ph. 2342 809",
-      "Daryaganj, New Delhi-2"
-     ],
-     "scripts": "he",
-     "kind": "newsroom",
-     "text": {
-      "latn": "Dilli Hindustani Patrika",
-      "deva": "दिल्ली हिंदुस्तानी पत्रिका"
-     },
-     "tagline": "Roz ka sach, roz ki chai"
-    },
-    {
-     "group": "flex",
-     "cell": 2,
-     "extra": [
-      "विश्वसनीय प्रतिष्ठान",
-      "सही दाम",
-      "समाचार",
-      "M. 97273 9351",
-      "M. 97380 2884",
-      "Daryaganj, New Delhi-2"
-     ],
-     "scripts": "he",
-     "kind": "newsroom",
-     "text": {
-      "latn": "Bharat Dainik Express",
-      "deva": "भारत दैनिक एक्सप्रेस"
-     },
-     "tagline": "Khabar jo express chale"
-    },
-    {
-     "group": "flex",
-     "cell": 3,
-     "extra": [
-      "FIXED RATE",
-      "News",
-      "M. 98071 2969",
-      "M. 98641 9430",
-      "Daryaganj, New Delhi-2"
-     ],
-     "scripts": "eh",
-     "kind": "newsroom",
-     "text": {
-      "latn": "Subah Savere Sandesh",
-      "deva": "सुबह सवेरे संदेश"
-     },
-     "tagline": "Chai ke saath padho"
-    },
-    {
-     "group": "flex",
-     "cell": 4,
-     "extra": [
-      "WHOLE SALE",
-      "News",
-      "M. 99098 3864",
-      "Ph. 2306 899",
-      "Asaf Ali Road, New Delhi"
-     ],
-     "scripts": "e",
-     "kind": "newsroom",
-     "text": {
-      "latn": "Times Of Dilli Press",
-      "deva": "टाइम्स ऑफ़ दिल्ली प्रेस"
-     },
-     "tagline": "Subah ki khabar, shaam ki chai"
-    },
-    {
-     "group": "flex",
-     "cell": 5,
-     "extra": [
-      "100% GENUINE",
-      "Office",
-      "M. 99445 7631",
-      "Ph. 2356 875",
-      "I.T.O., New Delhi"
      ],
      "scripts": "eh",
      "kind": "office",
@@ -4245,7 +4374,104 @@
       "latn": "Dilli Doordarshi Channel",
       "deva": "दिल्ली दूरदर्शी चैनल"
      },
-     "tagline": "Aapki screen, hamari kahani"
+     "tagline": "Aapki screen, hamari kahani",
+     "trade": "office"
+    },
+    {
+     "group": "flex",
+     "cell": 1,
+     "extra": [
+      "विश्वसनीय प्रतिष्ठान",
+      "थोक रेट",
+      "कार्यालय",
+      "M. 97043 3705",
+      "Ph. 2342 809",
+      "Daryaganj, New Delhi-2"
+     ],
+     "scripts": "he",
+     "kind": "office",
+     "text": {
+      "latn": "Samay Samachar Tak",
+      "deva": "समय समाचार तक"
+     },
+     "tagline": "Khabar abhi, sach baad mein",
+     "trade": "office"
+    },
+    {
+     "group": "flex",
+     "cell": 2,
+     "extra": [
+      "विश्वसनीय प्रतिष्ठान",
+      "सही दाम",
+      "कार्यालय",
+      "M. 97273 9351",
+      "M. 97380 2884",
+      "Daryaganj, New Delhi-2"
+     ],
+     "scripts": "he",
+     "kind": "office",
+     "text": {
+      "latn": "Pension Disbursement Counter",
+      "deva": "पेंशन वितरण काउंटर"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "flex",
+     "cell": 3,
+     "extra": [
+      "AUTHORISED DEALERS",
+      "WHOLE SALE",
+      "Medicines • Surgicals",
+      "M. 97712 9695",
+      "Ph. 2364 194",
+      "Asaf Ali Road, New Delhi"
+     ],
+     "scripts": "eh",
+     "kind": "pharmacy",
+     "text": {
+      "latn": "Press Chemist",
+      "deva": "प्रेस केमिस्ट"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "flex",
+     "cell": 4,
+     "extra": [
+      "DEALS IN",
+      "FIXED RATE",
+      "Mobiles • Electronics • Repairs",
+      "M. 97983 8640",
+      "Ph. 2368 993",
+      "Asaf Ali Road, New Delhi"
+     ],
+     "scripts": "e",
+     "kind": "electronics",
+     "text": {
+      "latn": "Bahadur Shah Mobile Repair",
+      "deva": "बहादुर शाह मोबाइल रिपेयर"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "flex",
+     "cell": 5,
+     "extra": [
+      "विश्वसनीय प्रतिष्ठान",
+      "सही दाम",
+      "चाय • लस्सी • नाश्ता",
+      "M. 98457 6310",
+      "M. 99875 9740",
+      "I.T.O., New Delhi"
+     ],
+     "scripts": "he",
+     "kind": "tea",
+     "text": {
+      "latn": "Mandi House Chai Adda",
+      "deva": "मंडी हाउस चाय अड्डा"
+     },
+     "trade": "tea_stall"
     },
     {
      "group": "flex",
@@ -4253,52 +4479,54 @@
      "extra": [
       "विश्वसनीय प्रतिष्ठान",
       "थोक रेट",
-      "समाचार",
+      "किताबें • कॉपियाँ",
       "M. 97639 3359",
       "Ph. 2307 309",
       "Daryaganj, New Delhi-2"
      ],
      "scripts": "h",
-     "kind": "newsroom",
+     "kind": "books",
      "text": {
-      "latn": "Roz Ka Rozana Akhbaar",
-      "deva": "रोज़ का रोज़ाना अख़बार"
+      "latn": "Natak Kitab Ghar",
+      "deva": "नाटक किताब घर"
      },
-     "tagline": "Do rupaye, poori duniya"
+     "trade": "bookshop"
     },
     {
      "group": "flex",
      "cell": 7,
      "extra": [
-      "100% GENUINE",
-      "News",
-      "M. 98836 4606",
-      "Ph. 2378 909",
+      "AUTHORISED DEALERS",
+      "FIXED RATE",
+      "Sweets • Namkeen • Pure Ghee",
+      "M. 99364 6061",
+      "M. 99909 5692",
       "Asaf Ali Road, New Delhi"
      ],
      "scripts": "e",
-     "kind": "newsroom",
+     "kind": "sweets",
      "text": {
-      "latn": "Dainik Jaagruti",
-      "deva": "दैनिक जागृति"
+      "latn": "Vikas Sweets Corner",
+      "deva": "विकास स्वीट्स कॉर्नर"
      },
-     "tagline": "Hindi ki dhadkan"
+     "trade": "sweet"
     },
     {
      "group": "glow",
      "cell": 0,
      "extra": [
-      "TEA • COFFEE • SNACKS",
+      "OFFICE",
       "M. 98182 1349",
       "I.T.O., New Delhi"
      ],
-     "scripts": "he",
-     "kind": "tea",
+     "scripts": "eh",
+     "kind": "office",
      "text": {
-      "latn": "Samachar Sabha Cafe",
-      "deva": "समाचार सभा कैफ़े"
+      "latn": "Bharat Bima Nigam Bhavan",
+      "deva": "भारत बीमा निगम भवन"
      },
-     "tagline": "Headline ke saath chai"
+     "tagline": "Zindagi ke saath bhi",
+     "trade": "office"
     },
     {
      "group": "glow",
@@ -4308,12 +4536,12 @@
       "Daryaganj, New Delhi-2"
      ],
      "scripts": "eh",
-     "kind": "theatre",
+     "kind": "office",
      "text": {
-      "latn": "Kala Kendra Canteen",
-      "deva": "कला केंद्र कैंटीन"
+      "latn": "Land Records Branch",
+      "deva": "भूमि अभिलेख शाखा"
      },
-     "tagline": "Show ke baad samosa"
+     "trade": "office"
     },
     {
      "group": "glow",
@@ -4323,12 +4551,12 @@
       "I.T.O., New Delhi"
      ],
      "scripts": "eh",
-     "kind": "theatre",
+     "kind": "office",
      "text": {
-      "latn": "Mandi House Natak Cafe",
-      "deva": "मंडी हाउस नाटक कैफ़े"
+      "latn": "Press Enclave Annexe",
+      "deva": "प्रेस एन्क्लेव एनेक्स"
      },
-     "tagline": "Interval mein chai"
+     "trade": "office"
     },
     {
      "group": "glow",
@@ -4337,71 +4565,75 @@
       "Ph. 2343 251",
       "Asaf Ali Road, New Delhi"
      ],
-     "scripts": "he",
-     "kind": "eatery",
+     "scripts": "eh",
+     "kind": "pharmacy",
      "text": {
-      "latn": "Haldi Ram Rajdhani Snacks",
-      "deva": "हल्दी राम राजधानी स्नैक्स"
+      "latn": "Press Chemist",
+      "deva": "प्रेस केमिस्ट"
      },
-     "tagline": "Samosa, chutney, simple"
+     "trade": "chemist"
     },
     {
      "group": "glow",
      "cell": 4,
      "extra": [
-      "Ph. 2372 520",
+      "MOBILES • ELECTRONICS • REPAIRS",
+      "M. 97725 2099",
       "I.T.O., New Delhi"
      ],
      "scripts": "e",
-     "kind": "office",
+     "kind": "electronics",
      "text": {
-      "latn": "Bharat Bima Nigam Bhavan",
-      "deva": "भारत बीमा निगम भवन"
+      "latn": "Bahadur Shah Mobile Repair",
+      "deva": "बहादुर शाह मोबाइल रिपेयर"
      },
-     "tagline": "Zindagi ke saath bhi"
+     "trade": "phones"
     },
     {
      "group": "glow",
      "cell": 5,
      "extra": [
-      "MEDICINES • SURGICALS",
-      "M. 98100 4938",
-      "I.T.O., New Delhi"
+      "चाय • लस्सी • नाश्ता",
+      "M. 99610 0493"
      ],
-     "scripts": "he",
-     "kind": "pharmacy",
+     "scripts": "h",
+     "kind": "tea",
      "text": {
-      "latn": "Press Chemist",
-      "deva": "प्रेस केमिस्ट"
-     }
+      "latn": "Samachar Sabha Cafe",
+      "deva": "समाचार सभा कैफ़े"
+     },
+     "tagline": "Headline ke saath chai",
+     "trade": "tea_stall"
     },
     {
      "group": "glow",
      "cell": 6,
      "extra": [
-      "डॉक्टर • दवाखाना",
+      "किताबें • कॉपियाँ",
       "Ph. 2361 382"
      ],
      "scripts": "h",
-     "kind": "clinic",
+     "kind": "books",
      "text": {
-      "latn": "Dr Saxena Physiotherapy",
-      "deva": "डॉ सक्सेना फ़िज़ियोथेरेपी"
-     }
+      "latn": "Press Stationers",
+      "deva": "प्रेस स्टेशनर्स"
+     },
+     "trade": "bookshop"
     },
     {
      "group": "glow",
      "cell": 7,
      "extra": [
-      "छोले भटूरे • पराठे • थाली",
+      "मिठाई • नमकीन • घेवर",
       "Ph. 2351 396"
      ],
      "scripts": "h",
-     "kind": "eatery",
+     "kind": "sweets",
      "text": {
-      "latn": "Chhole Bhature Wala",
-      "deva": "छोले भटूरे वाला"
-     }
+      "latn": "Vikas Sweets Corner",
+      "deva": "विकास स्वीट्स कॉर्नर"
+     },
+     "trade": "sweet"
     },
     {
      "group": "wall",
@@ -4485,7 +4717,8 @@
      "text": {
       "latn": "Water Board Complaint Cell",
       "deva": "जल बोर्ड शिकायत प्रकोष्ठ"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -4500,7 +4733,8 @@
      "text": {
       "latn": "Land Records Branch",
       "deva": "भूमि अभिलेख शाखा"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -4514,7 +4748,8 @@
      "kind": "office",
      "text": {
       "latn": "Metro Rail Office Block"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -4529,7 +4764,8 @@
      "text": {
       "latn": "Press Enclave Annexe",
       "deva": "प्रेस एन्क्लेव एनेक्स"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -4560,7 +4796,8 @@
      "text": {
       "latn": "Pension Disbursement Counter",
       "deva": "पेंशन वितरण काउंटर"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -4604,31 +4841,34 @@
       "latn": "Kitaab Mahal Law Books",
       "deva": "किताब महल लॉ बुक्स"
      },
-     "tagline": "Section, sub-section, sab milega"
+     "tagline": "Section, sub-section, sab milega",
+     "trade": "bookshop"
     },
     {
      "group": "enamel",
      "cell": 2,
      "extra": [
-      "चाय लस्सी नाश्ता"
+      "मिठाई नमकीन घेवर"
      ],
-     "kind": "tea",
+     "kind": "sweets",
      "text": {
-      "latn": "Press Wale Chacha Chai",
-      "deva": "प्रेस वाले चाचा चाय"
-     }
+      "latn": "Daryaganj Mithai Bhandar",
+      "deva": "दरियागंज मिठाई भंडार"
+     },
+     "trade": "sweet"
     },
     {
      "group": "enamel",
      "cell": 3,
      "extra": [
-      "चाय लस्सी नाश्ता"
+      "मिठाई नमकीन घेवर"
      ],
-     "kind": "tea",
+     "kind": "sweets",
      "text": {
-      "latn": "Mandi House Chai Adda",
-      "deva": "मंडी हाउस चाय अड्डा"
-     }
+      "latn": "Vikas Sweets Corner",
+      "deva": "विकास स्वीट्स कॉर्नर"
+     },
+     "trade": "sweet"
     },
     {
      "group": "small",
@@ -4680,7 +4920,8 @@
      "text": {
       "latn": "Press Chemist",
       "deva": "प्रेस केमिस्ट"
-     }
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",
@@ -4815,14 +5056,85 @@
   "lutyens": {
    "area": "india_gate_kartavya_path",
    "wear": 0.15,
+   "trades": {
+    "office": 1,
+    "home": 1,
+    "bookshop": 1
+   },
    "cells": [
     {
      "group": "fascia",
      "cell": 0,
      "extra": [
-      "Veg Thali • Parathas • Lassi"
+      "Office"
      ],
      "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Memorial Management Office",
+      "deva": "स्मारक प्रबंधन कार्यालय"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 1,
+     "extra": [
+      "Office"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Ex-Servicemen Association Stall",
+      "deva": "पूर्व सैनिक संघ स्टॉल"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 2,
+     "extra": [
+      "Office"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Memorial Management Office",
+      "deva": "स्मारक प्रबंधन कार्यालय"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 3,
+     "extra": [
+      "Office"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Ex-Servicemen Association Stall",
+      "deva": "पूर्व सैनिक संघ स्टॉल"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 4,
+     "extra": [],
+     "scripts": "eh",
+     "kind": "office",
+     "text": {
+      "latn": "Memorial Management Office",
+      "deva": "स्मारक प्रबंधन कार्यालय"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 5,
+     "extra": [],
+     "scripts": "eh",
      "kind": "eatery",
      "text": {
       "latn": "Sunset Chai Point",
@@ -4831,7 +5143,7 @@
     },
     {
      "group": "fascia",
-     "cell": 1,
+     "cell": 6,
      "extra": [],
      "scripts": "eh",
      "kind": "eatery",
@@ -4842,7 +5154,7 @@
     },
     {
      "group": "fascia",
-     "cell": 2,
+     "cell": 7,
      "extra": [
       "Goods Transport • Bus Booking"
      ],
@@ -4855,11 +5167,9 @@
     },
     {
      "group": "fascia",
-     "cell": 3,
-     "extra": [
-      "Goods Transport • Bus Booking"
-     ],
-     "scripts": "e",
+     "cell": 8,
+     "extra": [],
+     "scripts": "eh",
      "kind": "transport",
      "text": {
       "latn": "E-Rickshaw Stand Kartavya Path",
@@ -4868,9 +5178,11 @@
     },
     {
      "group": "fascia",
-     "cell": 4,
-     "extra": [],
-     "scripts": "eh",
+     "cell": 9,
+     "extra": [
+      "Goods Transport • Bus Booking"
+     ],
+     "scripts": "e",
      "kind": "transport",
      "text": {
       "latn": "Cycle Hire Point",
@@ -4879,22 +5191,11 @@
     },
     {
      "group": "fascia",
-     "cell": 5,
+     "cell": 10,
      "extra": [
-      "Office"
+      "Veg Thali • Parathas • Lassi"
      ],
      "scripts": "e",
-     "kind": "office",
-     "text": {
-      "latn": "Memorial Management Office",
-      "deva": "स्मारक प्रबंधन कार्यालय"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 6,
-     "extra": [],
-     "scripts": "eh",
      "kind": "eatery",
      "text": {
       "latn": "Family Picnic Meals",
@@ -4903,7 +5204,7 @@
     },
     {
      "group": "fascia",
-     "cell": 7,
+     "cell": 11,
      "extra": [
       "Veg Thali • Parathas • Lassi"
      ],
@@ -4915,18 +5216,7 @@
     },
     {
      "group": "fascia",
-     "cell": 8,
-     "extra": [],
-     "scripts": "eh",
-     "kind": "office",
-     "text": {
-      "latn": "Ex-Servicemen Association Stall",
-      "deva": "पूर्व सैनिक संघ स्टॉल"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 9,
+     "cell": 12,
      "extra": [
       "Clinic • Timing 10 AM - 2 PM"
      ],
@@ -4939,11 +5229,9 @@
     },
     {
      "group": "fascia",
-     "cell": 10,
-     "extra": [
-      "Tourist Information"
-     ],
-     "scripts": "e",
+     "cell": 13,
+     "extra": [],
+     "scripts": "eh",
      "kind": "tourist",
      "text": {
       "latn": "Handicraft Souvenir Cart",
@@ -4952,11 +5240,9 @@
     },
     {
      "group": "fascia",
-     "cell": 11,
-     "extra": [
-      "Goods Transport • Bus Booking"
-     ],
-     "scripts": "e",
+     "cell": 14,
+     "extra": [],
+     "scripts": "eh",
      "kind": "transport",
      "text": {
       "latn": "Metro Shuttle Stand",
@@ -4965,7 +5251,7 @@
     },
     {
      "group": "fascia",
-     "cell": 12,
+     "cell": 15,
      "extra": [
       "Tourist Information"
      ],
@@ -4978,9 +5264,11 @@
     },
     {
      "group": "fascia",
-     "cell": 13,
-     "extra": [],
-     "scripts": "eh",
+     "cell": 16,
+     "extra": [
+      "Goods Transport • Bus Booking"
+     ],
+     "scripts": "e",
      "kind": "transport",
      "text": {
       "latn": "Tourist Bus Stop",
@@ -4989,9 +5277,11 @@
     },
     {
      "group": "fascia",
-     "cell": 14,
-     "extra": [],
-     "scripts": "eh",
+     "cell": 17,
+     "extra": [
+      "Tourist Information"
+     ],
+     "scripts": "e",
      "kind": "tourist",
      "text": {
       "latn": "Souvenir Flag and Cap Stall",
@@ -5000,7 +5290,7 @@
     },
     {
      "group": "fascia",
-     "cell": 15,
+     "cell": 18,
      "extra": [
       "Tourist Information"
      ],
@@ -5013,7 +5303,7 @@
     },
     {
      "group": "fascia",
-     "cell": 16,
+     "cell": 19,
      "extra": [
       "Tourist Information"
      ],
@@ -5024,55 +5314,73 @@
      }
     },
     {
-     "group": "fascia",
-     "cell": 17,
-     "extra": [
-      "Tourist Information"
-     ],
-     "scripts": "e",
-     "kind": "tourist",
-     "text": {
-      "latn": "Horse Cart Ride",
-      "deva": "घोड़ागाड़ी सवारी"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 18,
-     "extra": [
-      "Clinic • Timing 10 AM - 2 PM"
-     ],
-     "scripts": "e",
-     "kind": "clinic",
-     "text": {
-      "latn": "Ambulance Standby",
-      "deva": "एम्बुलेंस स्टैंडबाय"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 19,
-     "extra": [
-      "Tourist Information"
-     ],
-     "scripts": "e",
-     "kind": "tourist",
-     "text": {
-      "latn": "Guide for Memorial Tour",
-      "deva": "स्मारक भ्रमण गाइड"
-     }
-    },
-    {
      "group": "flex",
      "cell": 0,
      "extra": [
-      "100% GENUINE",
-      "Goods Transport • Bus Booking",
-      "M. 98648 1930",
-      "M. 97475 9490",
+      "DEALS IN",
+      "FIXED RATE",
+      "Office",
+      "M. 99481 9306",
+      "Ph. 2347 594",
+      "Janpath, New Delhi"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Memorial Management Office",
+      "deva": "स्मारक प्रबंधन कार्यालय"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "flex",
+     "cell": 1,
+     "extra": [
+      "DEALS IN",
+      "WHOLE SALE",
+      "Office",
+      "M. 97960 2403",
+      "M. 99410 6854",
       "New Delhi"
      ],
      "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Ex-Servicemen Association Stall",
+      "deva": "पूर्व सैनिक संघ स्टॉल"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "flex",
+     "cell": 2,
+     "extra": [
+      "DEALS IN",
+      "100% GENUINE",
+      "Office",
+      "M. 99755 1310",
+      "Ph. 2378 938",
+      "Janpath, New Delhi"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Memorial Management Office",
+      "deva": "स्मारक प्रबंधन कार्यालय"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "flex",
+     "cell": 3,
+     "extra": [
+      "FIXED RATE",
+      "Goods Transport • Bus Booking",
+      "M. 99219 0229",
+      "M. 97968 7341",
+      "Janpath, New Delhi"
+     ],
+     "scripts": "eh",
      "kind": "transport",
      "text": {
       "latn": "Raj Rickshaw Tours",
@@ -5082,13 +5390,13 @@
     },
     {
      "group": "flex",
-     "cell": 1,
+     "cell": 4,
      "extra": [
-      "WHOLE SALE",
+      "FIXED RATE",
       "Goods Transport • Bus Booking",
-      "M. 98196 0240",
-      "Ph. 2386 410",
-      "Janpath, New Delhi"
+      "M. 98912 1821",
+      "M. 99795 0074",
+      "New Delhi"
      ],
      "scripts": "e",
      "kind": "transport",
@@ -5100,13 +5408,13 @@
     },
     {
      "group": "flex",
-     "cell": 2,
+     "cell": 5,
      "extra": [
       "100% GENUINE",
       "Veg Thali • Parathas • Lassi",
-      "M. 98975 5131",
-      "Ph. 2317 893",
-      "Janpath, New Delhi"
+      "M. 98455 0602",
+      "Ph. 2301 977",
+      "New Delhi"
      ],
      "scripts": "e",
      "kind": "eatery",
@@ -5118,16 +5426,15 @@
     },
     {
      "group": "flex",
-     "cell": 3,
+     "cell": 6,
      "extra": [
-      "थोक एवं फुटकर विक्रेता",
-      "सही दाम",
-      "छोले भटूरे • पराठे • थाली",
-      "M. 97190 2297",
-      "Ph. 2396 873",
-      "New Delhi"
+      "BEST PRICE",
+      "Veg Thali • Parathas • Lassi",
+      "M. 98882 0562",
+      "Ph. 2360 406",
+      "Janpath, New Delhi"
      ],
-     "scripts": "h",
+     "scripts": "e",
      "kind": "eatery",
      "text": {
       "latn": "Cafe Cool Day",
@@ -5137,15 +5444,15 @@
     },
     {
      "group": "flex",
-     "cell": 4,
+     "cell": 7,
      "extra": [
-      "FIXED RATE",
+      "WHOLE SALE",
       "Veg Thali • Parathas • Lassi",
-      "M. 98912 1821",
-      "M. 99795 0074",
-      "New Delhi"
+      "M. 98695 9271",
+      "M. 98329 0250",
+      "Janpath, New Delhi"
      ],
-     "scripts": "e",
+     "scripts": "eh",
      "kind": "eatery",
      "text": {
       "latn": "Nirmal Nashta Van",
@@ -5154,65 +5461,59 @@
      "tagline": "Roll, rice, raunak"
     },
     {
-     "group": "flex",
-     "cell": 5,
-     "extra": [
-      "100% GENUINE",
-      "Tourist Information",
-      "M. 98455 0602",
-      "Ph. 2301 977",
-      "New Delhi"
-     ],
-     "scripts": "e",
-     "kind": "tourist",
-     "text": {
-      "latn": "Dilli Darshan Souvenir Dukaan",
-      "deva": "दिल्ली दर्शन सूवेनिर दुकान"
-     },
-     "tagline": "Yaadgaar ki yaad"
-    },
-    {
-     "group": "flex",
-     "cell": 6,
-     "extra": [
-      "BEST PRICE",
-      "Tourist Information",
-      "M. 98882 0562",
-      "Ph. 2360 406",
-      "Janpath, New Delhi"
-     ],
-     "scripts": "e",
-     "kind": "tourist",
-     "text": {
-      "latn": "Ghoomo Phiro Photo Wale",
-      "deva": "घूमो फिरो फ़ोटो वाले"
-     },
-     "tagline": "Do minute mein print"
-    },
-    {
-     "group": "flex",
-     "cell": 7,
-     "extra": [
-      "WHOLE SALE",
-      "Tourist Information",
-      "M. 98695 9271",
-      "M. 98329 0250",
-      "Janpath, New Delhi"
-     ],
-     "scripts": "eh",
-     "kind": "tourist",
-     "text": {
-      "latn": "Dil Se Camera Rental",
-      "deva": "दिल से कैमरा रेंटल"
-     },
-     "tagline": "Photo sab ki"
-    },
-    {
      "group": "glow",
      "cell": 0,
      "extra": [
-      "CLINIC • TIMING 10 AM - 2 PM",
+      "OFFICE",
       "Ph. 2356 576",
+      "Janpath, New Delhi"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Memorial Management Office",
+      "deva": "स्मारक प्रबंधन कार्यालय"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "glow",
+     "cell": 1,
+     "extra": [
+      "OFFICE",
+      "M. 97524 3140",
+      "New Delhi"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Ex-Servicemen Association Stall",
+      "deva": "पूर्व सैनिक संघ स्टॉल"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "glow",
+     "cell": 2,
+     "extra": [
+      "OFFICE",
+      "M. 98810 4996",
+      "New Delhi"
+     ],
+     "scripts": "e",
+     "kind": "office",
+     "text": {
+      "latn": "Memorial Management Office",
+      "deva": "स्मारक प्रबंधन कार्यालय"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "glow",
+     "cell": 3,
+     "extra": [
+      "CLINIC • TIMING 10 AM - 2 PM",
+      "M. 99015 7347",
       "Janpath, New Delhi"
      ],
      "scripts": "e",
@@ -5224,61 +5525,17 @@
     },
     {
      "group": "glow",
-     "cell": 1,
-     "extra": [
-      "CLINIC • TIMING 10 AM - 2 PM",
-      "M. 97524 3140",
-      "New Delhi"
-     ],
-     "scripts": "e",
-     "kind": "clinic",
-     "text": {
-      "latn": "Ambulance Standby",
-      "deva": "एम्बुलेंस स्टैंडबाय"
-     }
-    },
-    {
-     "group": "glow",
-     "cell": 2,
-     "extra": [
-      "VEG THALI • PARATHAS • LASSI",
-      "M. 98810 4996",
-      "New Delhi"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Lawn Side Snack Bar"
-     }
-    },
-    {
-     "group": "glow",
-     "cell": 3,
-     "extra": [
-      "VEG THALI • PARATHAS • LASSI",
-      "M. 97157 3479",
-      "New Delhi"
-     ],
-     "scripts": "eh",
-     "kind": "eatery",
-     "text": {
-      "latn": "Gate Canteen",
-      "deva": "गेट कैंटीन"
-     }
-    },
-    {
-     "group": "glow",
      "cell": 4,
      "extra": [
-      "VEG THALI • PARATHAS • LASSI",
+      "CLINIC • TIMING 10 AM - 2 PM",
       "M. 98329 8081",
       "New Delhi"
      ],
      "scripts": "eh",
-     "kind": "eatery",
+     "kind": "clinic",
      "text": {
-      "latn": "Family Picnic Meals",
-      "deva": "फ़ैमिली पिकनिक भोजन"
+      "latn": "Ambulance Standby",
+      "deva": "एम्बुलेंस स्टैंडबाय"
      }
     },
     {
@@ -5292,38 +5549,36 @@
      "scripts": "e",
      "kind": "eatery",
      "text": {
-      "latn": "Sunset Chai Point",
-      "deva": "सनसेट चाय पॉइंट"
+      "latn": "Lawn Side Snack Bar"
      }
     },
     {
      "group": "glow",
      "cell": 6,
      "extra": [
-      "GOODS TRANSPORT • BUS BOOKING",
-      "Ph. 2393 755",
-      "New Delhi"
+      "M. 98755 2797",
+      "Janpath, New Delhi"
      ],
-     "scripts": "e",
-     "kind": "transport",
+     "scripts": "eh",
+     "kind": "eatery",
      "text": {
-      "latn": "Cycle Hire Point",
-      "deva": "साइकिल किराया केंद्र"
+      "latn": "Gate Canteen",
+      "deva": "गेट कैंटीन"
      }
     },
     {
      "group": "glow",
      "cell": 7,
      "extra": [
-      "OFFICE",
+      "VEG THALI • PARATHAS • LASSI",
       "M. 97984 1176",
       "Janpath, New Delhi"
      ],
      "scripts": "e",
-     "kind": "office",
+     "kind": "eatery",
      "text": {
-      "latn": "Memorial Management Office",
-      "deva": "स्मारक प्रबंधन कार्यालय"
+      "latn": "Family Picnic Meals",
+      "deva": "फ़ैमिली पिकनिक भोजन"
      }
     },
     {
@@ -5406,7 +5661,8 @@
      "text": {
       "latn": "Ex-Servicemen Association Stall",
       "deva": "पूर्व सैनिक संघ स्टॉल"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -5438,7 +5694,8 @@
      "text": {
       "latn": "Memorial Management Office",
       "deva": "स्मारक प्रबंधन कार्यालय"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -5604,7 +5861,8 @@
      "text": {
       "latn": "Ex-Servicemen Association Stall",
       "deva": "पूर्व सैनिक संघ स्टॉल"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "small",
@@ -5746,46 +6004,58 @@
   "market": {
    "area": "janpath",
    "wear": 0.45,
+   "trades": {
+    "cloth": 3,
+    "jeweller": 2,
+    "utensils": 1.5,
+    "tailor": 1,
+    "bookshop": 1,
+    "phones": 1,
+    "tea_stall": 0.7
+   },
    "cells": [
     {
      "group": "fascia",
      "cell": 0,
      "extra": [
-      "Books • Stationery"
+      "Readymade Garments • Kurtas • Jeans"
      ],
      "scripts": "e",
-     "kind": "books",
+     "kind": "clothing",
      "text": {
-      "latn": "Kitaab Kothi Janpath",
-      "deva": "किताब कोठी जनपथ"
+      "latn": "Kalamkari Kothi",
+      "deva": "कलमकारी कोठी"
      },
-     "tagline": "Purani kitaab, nayi kahani"
+     "tagline": "Rang rang ki kahani",
+     "trade": "cloth"
     },
     {
      "group": "fascia",
      "cell": 1,
      "extra": [
-      "स्था. 1997"
+      "Tibetan Market, Janpath"
      ],
-     "scripts": "he",
-     "kind": "jeweller",
+     "scripts": "eh",
+     "kind": "clothing",
      "text": {
-      "latn": "Janpath Jhumka Junction",
-      "deva": "जनपथ झुमका जंक्शन"
+      "latn": "Raj Rajasthali Cotton Ghar",
+      "deva": "राज राजस्थली कॉटन घर"
      },
-     "tagline": "Bargain ke saath bonus"
+     "tagline": "Block print, bhaiya print",
+     "trade": "cloth"
     },
     {
      "group": "fascia",
      "cell": 2,
      "extra": [],
      "scripts": "e",
-     "kind": "tea",
+     "kind": "clothing",
      "text": {
-      "latn": "Tibbat Chai Ghar",
-      "deva": "तिब्बत चाय घर"
+      "latn": "Janpath Jhola Junction",
+      "deva": "जनपथ झोला जंक्शन"
      },
-     "tagline": "Butter wali garam"
+     "tagline": "Bag bharo, dil bharo",
+     "trade": "cloth"
     },
     {
      "group": "fascia",
@@ -5796,10 +6066,10 @@
      "scripts": "eh",
      "kind": "clothing",
      "text": {
-      "latn": "Kalamkari Kothi",
-      "deva": "कलमकारी कोठी"
+      "latn": "Janpath Handloom House",
+      "deva": "जनपथ हैंडलूम हाउस"
      },
-     "tagline": "Rang rang ki kahani"
+     "trade": "cloth"
     },
     {
      "group": "fascia",
@@ -5808,18 +6078,144 @@
       "Estd. 1980"
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "jeweller",
      "text": {
-      "latn": "Raj Rajasthali Cotton Ghar",
-      "deva": "राज राजस्थली कॉटन घर"
+      "latn": "Janpath Jhumka Junction",
+      "deva": "जनपथ झुमका जंक्शन"
      },
-     "tagline": "Block print, bhaiya print"
+     "tagline": "Bargain ke saath bonus",
+     "trade": "jeweller"
     },
     {
      "group": "fascia",
      "cell": 5,
      "extra": [
+      "Gold • Silver • Diamond",
       "Estd. 1951"
+     ],
+     "scripts": "e",
+     "kind": "jeweller",
+     "text": {
+      "latn": "Beads and Stones Counter"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "fascia",
+     "cell": 6,
+     "extra": [
+      "Gold • Silver • Diamond"
+     ],
+     "scripts": "e",
+     "kind": "jeweller",
+     "text": {
+      "latn": "Oxidised Silver Studio"
+     },
+     "trade": "jeweller"
+    },
+    {
+     "group": "fascia",
+     "cell": 7,
+     "extra": [
+      "बर्तन • स्टील • पीतल",
+      "M. 99449 3267"
+     ],
+     "scripts": "h",
+     "kind": "utensils",
+     "text": {
+      "latn": "Pital Kala Kendra",
+      "deva": "पीतल कला केंद्र"
+     },
+     "trade": "utensils"
+    },
+    {
+     "group": "fascia",
+     "cell": 8,
+     "extra": [
+      "Steel Utensils • Brass • Crockery",
+      "Ph. 2343 033"
+     ],
+     "scripts": "e",
+     "kind": "utensils",
+     "text": {
+      "latn": "Janpath Brass Emporium",
+      "deva": "जनपथ ब्रास एम्पोरियम"
+     },
+     "trade": "utensils"
+    },
+    {
+     "group": "fascia",
+     "cell": 9,
+     "extra": [],
+     "scripts": "e",
+     "kind": "books",
+     "text": {
+      "latn": "Kitaab Kothi Janpath",
+      "deva": "किताब कोठी जनपथ"
+     },
+     "tagline": "Purani kitaab, nayi kahani",
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 10,
+     "extra": [
+      "Books • Stationery",
+      "Ph. 2312 459"
+     ],
+     "scripts": "e",
+     "kind": "books",
+     "text": {
+      "latn": "Travel Guide Store"
+     },
+     "trade": "bookshop"
+    },
+    {
+     "group": "fascia",
+     "cell": 11,
+     "extra": [
+      "Tibetan Market, Janpath"
+     ],
+     "scripts": "eh",
+     "kind": "electronics",
+     "text": {
+      "latn": "Janpath Mobile Corner",
+      "deva": "जनपथ मोबाइल कॉर्नर"
+     },
+     "trade": "phones"
+    },
+    {
+     "group": "fascia",
+     "cell": 12,
+     "extra": [],
+     "scripts": "eh",
+     "kind": "tailor",
+     "text": {
+      "latn": "Quick Stitch Tailors",
+      "deva": "क्विक स्टिच टेलर्स"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "fascia",
+     "cell": 13,
+     "extra": [
+      "Tea • Coffee • Snacks"
+     ],
+     "scripts": "e",
+     "kind": "tea",
+     "text": {
+      "latn": "Tibbat Chai Ghar",
+      "deva": "तिब्बत चाय घर"
+     },
+     "tagline": "Butter wali garam",
+     "trade": "tea_stall"
+    },
+    {
+     "group": "fascia",
+     "cell": 14,
+     "extra": [
+      "Estd. 1998"
      ],
      "scripts": "e",
      "kind": "handicraft",
@@ -5831,7 +6227,7 @@
     },
     {
      "group": "fascia",
-     "cell": 6,
+     "cell": 15,
      "extra": [],
      "scripts": "e",
      "kind": "shoes",
@@ -5843,23 +6239,9 @@
     },
     {
      "group": "fascia",
-     "cell": 7,
-     "extra": [
-      "स्था. 1966"
-     ],
-     "scripts": "he",
-     "kind": "clothing",
-     "text": {
-      "latn": "Janpath Jhola Junction",
-      "deva": "जनपथ झोला जंक्शन"
-     },
-     "tagline": "Bag bharo, dil bharo"
-    },
-    {
-     "group": "fascia",
-     "cell": 8,
+     "cell": 16,
      "extra": [],
-     "scripts": "e",
+     "scripts": "eh",
      "kind": "handicraft",
      "text": {
       "latn": "Bhaav Taav Bazaar",
@@ -5869,24 +6251,10 @@
     },
     {
      "group": "fascia",
-     "cell": 9,
-     "extra": [
-      "Readymade Garments • Kurtas • Jeans",
-      "Janpath, New Delhi-1"
-     ],
-     "scripts": "e",
-     "kind": "clothing",
-     "text": {
-      "latn": "Janpath Handloom House",
-      "deva": "जनपथ हैंडलूम हाउस"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 10,
+     "cell": 17,
      "extra": [
       "Veg Thali • Parathas • Lassi",
-      "Ph. 2312 459"
+      "Estd. 1973"
      ],
      "scripts": "e",
      "kind": "eatery",
@@ -5896,11 +6264,12 @@
     },
     {
      "group": "fascia",
-     "cell": 11,
+     "cell": 18,
      "extra": [
-      "Tibetan Market, Janpath"
+      "Handicrafts • Brass • Stoles",
+      "Estd. 1969"
      ],
-     "scripts": "eh",
+     "scripts": "e",
      "kind": "handicraft",
      "text": {
       "latn": "Rajasthani Mirror Work",
@@ -5909,196 +6278,110 @@
     },
     {
      "group": "fascia",
-     "cell": 12,
+     "cell": 19,
      "extra": [
-      "Readymade Garments • Kurtas • Jeans"
+      "Readymade Garments • Kurtas • Jeans",
+      "Estd. 1950"
      ],
      "scripts": "e",
      "kind": "clothing",
      "text": {
       "latn": "Rainbow Scarves and Stoles"
-     }
+     },
+     "trade": "cloth"
     },
     {
-     "group": "fascia",
-     "cell": 13,
+     "group": "flex",
+     "cell": 0,
      "extra": [
-      "Handicrafts • Brass • Stoles"
+      "DEALS IN",
+      "100% GENUINE",
+      "Readymade Garments • Kurtas • Jeans",
+      "M. 98423 0219",
+      "Ph. 2315 091",
+      "Janpath, New Delhi-1"
      ],
      "scripts": "e",
-     "kind": "handicraft",
+     "kind": "clothing",
      "text": {
-      "latn": "Brass and Bell Gallery"
-     }
+      "latn": "Gujarati Embroidery Bazaar",
+      "deva": "गुजराती कढ़ाई बाज़ार"
+     },
+     "trade": "cloth"
     },
     {
-     "group": "fascia",
-     "cell": 14,
+     "group": "flex",
+     "cell": 1,
      "extra": [
+      "AUTHORISED DEALERS",
+      "FIXED RATE",
       "Readymade Garments • Kurtas • Jeans",
-      "Estd. 1998"
+      "M. 99275 8518",
+      "M. 97966 5074",
+      "Janpath, New Delhi-1"
      ],
      "scripts": "e",
      "kind": "clothing",
      "text": {
       "latn": "Cotton Kurta Corner",
       "deva": "कॉटन कुर्ता कॉर्नर"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 15,
-     "extra": [
-      "Handicrafts • Brass • Stoles",
-      "Estd. 1960"
-     ],
-     "scripts": "e",
-     "kind": "handicraft",
-     "text": {
-      "latn": "Kashmir Carpet Emporium",
-      "deva": "कश्मीर कारपेट एम्पोरियम"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 16,
-     "extra": [
-      "Readymade Garments • Kurtas • Jeans",
-      "Estd. 1985"
-     ],
-     "scripts": "e",
-     "kind": "clothing",
-     "text": {
-      "latn": "Bag Bazaar"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 17,
-     "extra": [],
-     "scripts": "eh",
-     "kind": "eatery",
-     "text": {
-      "latn": "Chowmein Corner",
-      "deva": "चाउमीन कॉर्नर"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 18,
-     "extra": [
-      "Goods Transport • Bus Booking",
-      "Estd. 1969"
-     ],
-     "scripts": "e",
-     "kind": "transport",
-     "text": {
-      "latn": "Auto Stand Janpath",
-      "deva": "ऑटो स्टैंड जनपथ"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 19,
-     "extra": [
-      "Veg Thali • Parathas • Lassi",
-      "Estd. 1950"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Momo Point",
-      "deva": "मोमो पॉइंट"
-     }
-    },
-    {
-     "group": "flex",
-     "cell": 0,
-     "extra": [
-      "WHOLE SALE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
-      "M. 99442 3021",
-      "M. 97150 9134",
-      "Tibetan Market, Janpath"
-     ],
-     "scripts": "e",
-     "kind": "travel",
-     "text": {
-      "latn": "Raja Rani Travel Kings",
-      "deva": "राजा रानी ट्रैवल किंग्स"
      },
-     "tagline": "Duniya ghoomo, dhokha mat khao"
-    },
-    {
-     "group": "flex",
-     "cell": 1,
-     "extra": [
-      "100% GENUINE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
-      "M. 97727 5851",
-      "M. 99096 6507",
-      "Janpath, New Delhi-1"
-     ],
-     "scripts": "e",
-     "kind": "travel",
-     "text": {
-      "latn": "Dilli Cooker Tours",
-      "deva": "दिल्ली कुकर टूर्स"
-     },
-     "tagline": "Pressure cooker, no pressure"
+     "trade": "cloth"
     },
     {
      "group": "flex",
      "cell": 2,
      "extra": [
-      "WHOLE SALE",
-      "Handicrafts • Brass • Stoles",
-      "M. 99767 7309",
-      "Ph. 2364 950",
-      "Tibetan Market, Janpath"
+      "DEALS IN",
+      "BEST PRICE",
+      "Gold • Silver • Diamond",
+      "M. 99677 3091",
+      "M. 98950 5297",
+      "Janpath, New Delhi-1"
      ],
-     "scripts": "eh",
-     "kind": "handicraft",
+     "scripts": "e",
+     "kind": "jeweller",
      "text": {
-      "latn": "Dilli Haathi Craft Bazaar",
-      "deva": "दिल्ली हाथी क्राफ़्ट बाज़ार"
+      "latn": "Oxidised Silver Studio"
      },
-     "tagline": "Haath ka kaam"
+     "trade": "jeweller"
     },
     {
      "group": "flex",
      "cell": 3,
      "extra": [
-      "DEALS IN",
-      "WHOLE SALE",
-      "Goods Transport • Bus Booking",
+      "हमारे यहाँ उपलब्ध",
+      "सही दाम",
+      "बर्तन • स्टील • पीतल",
       "M. 99178 5514",
       "M. 97106 0115",
       "Janpath, New Delhi-1"
      ],
-     "scripts": "e",
-     "kind": "transport",
+     "scripts": "he",
+     "kind": "utensils",
      "text": {
-      "latn": "Cycle Rickshaw Tours"
-     }
+      "latn": "Pital Kala Kendra",
+      "deva": "पीतल कला केंद्र"
+     },
+     "trade": "utensils"
     },
     {
      "group": "flex",
      "cell": 4,
      "extra": [
-      "विश्वसनीय प्रतिष्ठान",
-      "थोक रेट",
-      "छोले भटूरे • पराठे • थाली",
+      "DEALS IN",
+      "100% GENUINE",
+      "Books • Stationery",
       "M. 98622 1762",
       "M. 98736 6680",
       "Tibetan Market, Janpath"
      ],
-     "scripts": "he",
-     "kind": "eatery",
+     "scripts": "e",
+     "kind": "books",
      "text": {
-      "latn": "Momo Point",
-      "deva": "मोमो पॉइंट"
-     }
+      "latn": "Travel Guide Store"
+     },
+     "trade": "bookshop"
     },
     {
      "group": "flex",
@@ -6106,17 +6389,18 @@
      "extra": [
       "DEALS IN",
       "FIXED RATE",
-      "Readymade Garments • Kurtas • Jeans",
+      "Mobiles • Electronics • Repairs",
       "M. 98106 1931",
       "M. 98606 5181",
       "Tibetan Market, Janpath"
      ],
      "scripts": "e",
-     "kind": "clothing",
+     "kind": "electronics",
      "text": {
-      "latn": "Gujarati Embroidery Bazaar",
-      "deva": "गुजराती कढ़ाई बाज़ार"
-     }
+      "latn": "Janpath Mobile Corner",
+      "deva": "जनपथ मोबाइल कॉर्नर"
+     },
+     "trade": "phones"
     },
     {
      "group": "flex",
@@ -6124,80 +6408,83 @@
      "extra": [
       "DEALS IN",
       "BEST PRICE",
-      "Tours & Travels • Air & Rail Tickets • Taxi",
+      "Ladies & Gents Tailors",
       "M. 99947 9497",
       "Ph. 2338 296",
       "Tibetan Market, Janpath"
      ],
      "scripts": "e",
-     "kind": "travel",
+     "kind": "tailor",
      "text": {
-      "latn": "Sightseeing Tours Desk"
-     }
+      "latn": "Quick Stitch Tailors",
+      "deva": "क्विक स्टिच टेलर्स"
+     },
+     "trade": "tailor"
     },
     {
      "group": "flex",
      "cell": 7,
      "extra": [
-      "DEALS IN",
-      "WHOLE SALE",
-      "Readymade Garments • Kurtas • Jeans",
+      "हमारे यहाँ उपलब्ध",
+      "सही दाम",
+      "चाय • लस्सी • नाश्ता",
       "M. 99522 5610",
       "M. 97040 9056",
       "Janpath, New Delhi-1"
      ],
-     "scripts": "eh",
-     "kind": "clothing",
+     "scripts": "he",
+     "kind": "tea",
      "text": {
-      "latn": "Cotton Kurta Corner",
-      "deva": "कॉटन कुर्ता कॉर्नर"
-     }
+      "latn": "Tapri Chai Janpath",
+      "deva": "टपरी चाय जनपथ"
+     },
+     "trade": "tea_stall"
     },
     {
      "group": "glow",
      "cell": 0,
      "extra": [
-      "Ph. 2311 269",
+      "READYMADE GARMENTS • KURTAS • JEANS",
+      "M. 97702 1126",
       "Tibetan Market, Janpath"
      ],
      "scripts": "e",
-     "kind": "hotel",
+     "kind": "clothing",
      "text": {
-      "latn": "Hotel Samrat Sansaar",
-      "deva": "होटल सम्राट संसार"
+      "latn": "Export Surplus Garments"
      },
-     "tagline": "Gate ke paas, dil ke paas"
+     "trade": "cloth"
     },
     {
      "group": "glow",
      "cell": 1,
      "extra": [
-      "Ph. 2399 248",
-      "Janpath, New Delhi-1"
+      "READYMADE GARMENTS • KURTAS • JEANS",
+      "M. 99442 9924",
+      "Tibetan Market, Janpath"
      ],
      "scripts": "e",
-     "kind": "hotel",
+     "kind": "clothing",
      "text": {
-      "latn": "Hotel Janpath Janata Palace",
-      "deva": "होटल जनपथ जनता पैलेस"
+      "latn": "Janpath Handloom House",
+      "deva": "जनपथ हैंडलूम हाउस"
      },
-     "tagline": "Gate ke paas, jeb ke andar"
+     "trade": "cloth"
     },
     {
      "group": "glow",
      "cell": 2,
      "extra": [
-      "HANDICRAFTS • BRASS • STOLES",
-      "Ph. 2347 075",
-      "Janpath, New Delhi-1"
+      "GOLD • SILVER • DIAMOND",
+      "M. 97470 7530",
+      "Tibetan Market, Janpath"
      ],
-     "scripts": "eh",
-     "kind": "handicraft",
+     "scripts": "e",
+     "kind": "jeweller",
      "text": {
-      "latn": "Cottage Karigari Corner",
-      "deva": "कॉटेज कारीगरी कॉर्नर"
+      "latn": "Beads and Stones Counter"
      },
-     "tagline": "Kaarigar ka naam"
+     "trade": "jeweller"
     },
     {
      "group": "glow",
@@ -6206,61 +6493,60 @@
       "M. 99111 9691",
       "Tibetan Market, Janpath"
      ],
-     "scripts": "eh",
-     "kind": "handicraft",
+     "scripts": "he",
+     "kind": "utensils",
      "text": {
-      "latn": "Kendra Kutir Emporium",
-      "deva": "केंद्र कुटीर एम्पोरियम"
+      "latn": "Janpath Brass Emporium",
+      "deva": "जनपथ ब्रास एम्पोरियम"
      },
-     "tagline": "Rajya rajya ki kala"
+     "trade": "utensils"
     },
     {
      "group": "glow",
      "cell": 4,
      "extra": [
-      "TEA • COFFEE • SNACKS",
-      "M. 99766 1055",
-      "Janpath, New Delhi-1"
+      "BOOKS • STATIONERY",
+      "M. 98776 6105",
+      "Tibetan Market, Janpath"
      ],
-     "scripts": "eh",
-     "kind": "tea",
+     "scripts": "e",
+     "kind": "books",
      "text": {
-      "latn": "Kullad Kulhad Cafe",
-      "deva": "कुल्लड़ कुल्हड़ कैफ़े"
+      "latn": "Second Hand Map Stall"
      },
-     "tagline": "Mitti ki khushboo"
+     "trade": "bookshop"
     },
     {
      "group": "glow",
      "cell": 5,
      "extra": [
-      "VEG THALI • PARATHAS • LASSI",
+      "MOBILES • ELECTRONICS • REPAIRS",
       "M. 98380 4493",
       "Tibetan Market, Janpath"
      ],
-     "scripts": "he",
-     "kind": "eatery",
+     "scripts": "eh",
+     "kind": "electronics",
      "text": {
-      "latn": "Dosa Darbar Express",
-      "deva": "डोसा दरबार एक्सप्रेस"
+      "latn": "Metro Mobile Care",
+      "deva": "मेट्रो मोबाइल केयर"
      },
-     "tagline": "Ghar jaisa sambhar"
+     "trade": "phones"
     },
     {
      "group": "glow",
      "cell": 6,
      "extra": [
-      "VEG THALI • PARATHAS • LASSI",
+      "LADIES & GENTS TAILORS",
       "M. 98718 0088",
       "Janpath, New Delhi-1"
      ],
      "scripts": "eh",
-     "kind": "eatery",
+     "kind": "tailor",
      "text": {
-      "latn": "Momo Mohalla Express",
-      "deva": "मोमो मोहल्ला एक्सप्रेस"
+      "latn": "Quick Stitch Tailors",
+      "deva": "क्विक स्टिच टेलर्स"
      },
-     "tagline": "Steam, sauce, satisfaction"
+     "trade": "tailor"
     },
     {
      "group": "glow",
@@ -6270,12 +6556,13 @@
       "Tibetan Market, Janpath"
      ],
      "scripts": "e",
-     "kind": "eatery",
+     "kind": "tea",
      "text": {
-      "latn": "Bhatura Boulevard",
-      "deva": "भटूरा बुलेवार्ड"
+      "latn": "Kullad Kulhad Cafe",
+      "deva": "कुल्लड़ कुल्हड़ कैफ़े"
      },
-     "tagline": "Chole ke saath dosti"
+     "tagline": "Mitti ki khushboo",
+     "trade": "tea_stall"
     },
     {
      "group": "wall",
@@ -6342,7 +6629,8 @@
      "kind": "hotel",
      "text": {
       "latn": "Hotel Palash View"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -6360,7 +6648,8 @@
      "text": {
       "latn": "Janpath Budget Lodge",
       "deva": "जनपथ बजट लॉज"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -6378,7 +6667,8 @@
      "text": {
       "latn": "Hotel Janpath Residency",
       "deva": "होटल जनपथ रेज़िडेंसी"
-     }
+     },
+     "trade": "hotel_reception"
     },
     {
      "group": "vertical",
@@ -6393,7 +6683,8 @@
      "text": {
       "latn": "Tourist Information Booth",
       "deva": "पर्यटक सूचना बूथ"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -6407,7 +6698,8 @@
      "kind": "office",
      "text": {
       "latn": "State Crafts Emporium Office"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -6422,7 +6714,8 @@
      "text": {
       "latn": "Janpath Market Traders Association",
       "deva": "जनपथ मार्केट ट्रेडर्स एसोसिएशन"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -6437,7 +6730,8 @@
      "text": {
       "latn": "Handicrafts Cooperative Society",
       "deva": "हस्तशिल्प सहकारी समिति"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -6479,7 +6773,8 @@
      "kind": "jeweller",
      "text": {
       "latn": "Oxidised Silver Studio"
-     }
+     },
+     "trade": "jeweller"
     },
     {
      "group": "enamel",
@@ -6490,7 +6785,8 @@
      "kind": "jeweller",
      "text": {
       "latn": "Beads and Stones Counter"
-     }
+     },
+     "trade": "jeweller"
     },
     {
      "group": "enamel",
@@ -6502,32 +6798,36 @@
      "text": {
       "latn": "Tapri Chai Janpath",
       "deva": "टपरी चाय जनपथ"
-     }
+     },
+     "trade": "tea_stall"
     },
     {
      "group": "small",
      "cell": 0,
      "extra": [
-      "Medicines",
-      "Ph. 2310 056"
+      "Ladies & Gents Tailors",
+      "Ph. 2300 565"
      ],
-     "kind": "pharmacy",
+     "kind": "tailor",
      "text": {
-      "latn": "Janpath Chemists",
-      "deva": "जनपथ केमिस्ट"
-     }
+      "latn": "Quick Stitch Tailors",
+      "deva": "क्विक स्टिच टेलर्स"
+     },
+     "trade": "tailor"
     },
     {
      "group": "small",
      "cell": 1,
      "extra": [
-      "Clinic",
+      "Medicines",
       "Ph. 2341 928"
      ],
-     "kind": "clinic",
+     "kind": "pharmacy",
      "text": {
-      "latn": "Foot Massage Parlour"
-     }
+      "latn": "Janpath Chemists",
+      "deva": "जनपथ केमिस्ट"
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",
@@ -6538,16 +6838,42 @@
      ],
      "kind": "clinic",
      "text": {
-      "latn": "Ayurveda Wellness Centre",
-      "deva": "आयुर्वेद वेलनेस सेंटर"
+      "latn": "Foot Massage Parlour"
      }
     },
     {
      "group": "small",
      "cell": 3,
      "extra": [
+      "Ladies & Gents Tailors",
+      "Ph. 2304 060"
+     ],
+     "kind": "tailor",
+     "text": {
+      "latn": "Janpath Alteration Centre",
+      "deva": "जनपथ ऑल्टरेशन सेंटर"
+     },
+     "trade": "tailor"
+    },
+    {
+     "group": "small",
+     "cell": 4,
+     "extra": [
+      "डॉक्टर",
+      "Ph. 2308 717"
+     ],
+     "kind": "clinic",
+     "text": {
+      "latn": "Ayurveda Wellness Centre",
+      "deva": "आयुर्वेद वेलनेस सेंटर"
+     }
+    },
+    {
+     "group": "small",
+     "cell": 5,
+     "extra": [
       "Coaching",
-      "Ph. 2300 406"
+      "Ph. 2311 596"
      ],
      "kind": "coaching",
      "text": {
@@ -6556,10 +6882,10 @@
     },
     {
      "group": "small",
-     "cell": 4,
+     "cell": 6,
      "extra": [
-      "कोचिंग",
-      "Ph. 2308 717"
+      "Coaching",
+      "Ph. 2340 395"
      ],
      "kind": "coaching",
      "text": {
@@ -6569,41 +6895,16 @@
     },
     {
      "group": "small",
-     "cell": 5,
+     "cell": 7,
      "extra": [
       "Readymade Garments",
-      "Ph. 2315 962"
+      "Ph. 2304 091"
      ],
      "kind": "clothing",
      "text": {
       "latn": "Rainbow Scarves and Stoles"
-     }
-    },
-    {
-     "group": "small",
-     "cell": 6,
-     "extra": [
-      "Handicrafts",
-      "Ph. 2340 395"
-     ],
-     "kind": "handicraft",
-     "text": {
-      "latn": "Rajasthani Mirror Work",
-      "deva": "राजस्थानी मिरर वर्क"
-     }
-    },
-    {
-     "group": "small",
-     "cell": 7,
-     "extra": [
-      "Handicrafts",
-      "Ph. 2370 409"
-     ],
-     "kind": "handicraft",
-     "text": {
-      "latn": "Tibetan Market Curio House",
-      "deva": "तिब्बती मार्केट क्यूरियो हाउस"
-     }
+     },
+     "trade": "cloth"
     },
     {
      "group": "notice",
@@ -6694,6 +6995,14 @@
   "hardware": {
    "area": "gb_road_ajmeri_gate",
    "wear": 0.8,
+   "trades": {
+    "hardware": 6,
+    "utensils": 1.5,
+    "tea_stall": 1,
+    "chemist": 0.7,
+    "office": 0.7,
+    "dryfruit": 0.5
+   },
    "cells": [
     {
      "group": "fascia",
@@ -6707,7 +7016,8 @@
       "latn": "Cromwell Fans Aur Motor",
       "deva": "क्रॉमवेल फ़ैन्स और मोटर"
      },
-     "tagline": "Ghoomta hai to chalta hai"
+     "tagline": "Ghoomta hai to chalta hai",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
@@ -6721,7 +7031,8 @@
       "latn": "Sunder Fasteners Chain",
       "deva": "सुंदर फ़ास्टनर्स"
      },
-     "tagline": "Chhota nut, bada kaam"
+     "tagline": "Chhota nut, bada kaam",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
@@ -6735,7 +7046,8 @@
       "latn": "Ajmeri Gate Anda Bearing",
       "deva": "अजमेरी गेट अंडा बेयरिंग"
      },
-     "tagline": "Ghoome to zindagi"
+     "tagline": "Ghoome to zindagi",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
@@ -6749,7 +7061,8 @@
       "latn": "Bharat Bolt Bhandar",
       "deva": "भारत बोल्ट भंडार"
      },
-     "tagline": "Nut-bolt ka naya naam"
+     "tagline": "Nut-bolt ka naya naam",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
@@ -6763,19 +7076,21 @@
       "latn": "Oriental Pankha Palace",
       "deva": "ओरिएंटल पंखा पैलेस"
      },
-     "tagline": "Hawa hi hawa"
+     "tagline": "Hawa hi hawa",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
      "cell": 5,
      "extra": [],
      "scripts": "e",
-     "kind": "transport",
+     "kind": "hardware",
      "text": {
-      "latn": "Bijli Battery Ghar",
-      "deva": "बिजली बैटरी घर"
+      "latn": "Jugaad Jack Hydraulics",
+      "deva": "जुगाड़ जैक हाइड्रॉलिक्स"
      },
-     "tagline": "Jhatka nahi, jaan"
+     "tagline": "Dabaav mein kaam",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
@@ -6786,10 +7101,11 @@
      "scripts": "e",
      "kind": "hardware",
      "text": {
-      "latn": "Jugaad Jack Hydraulics",
-      "deva": "जुगाड़ जैक हाइड्रॉलिक्स"
+      "latn": "Karlo Engines Pump House",
+      "deva": "करलो इंजन पंप हाउस"
      },
-     "tagline": "Dabaav mein kaam"
+     "tagline": "Paani chalega",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
@@ -6800,16 +7116,115 @@
      "scripts": "e",
      "kind": "hardware",
      "text": {
-      "latn": "Karlo Engines Pump House",
-      "deva": "करलो इंजन पंप हाउस"
+      "latn": "Jangal Steel Traders",
+      "deva": "जंगल स्टील ट्रेडर्स"
      },
-     "tagline": "Paani chalega"
+     "tagline": "Sariya, angle, patti",
+     "trade": "hardware"
     },
     {
      "group": "fascia",
      "cell": 8,
      "extra": [
       "Estd. 1965"
+     ],
+     "scripts": "eh",
+     "kind": "utensils",
+     "text": {
+      "latn": "Modern Steel Utensils",
+      "deva": "मॉडर्न स्टील यूटेंसिल्स"
+     },
+     "trade": "utensils"
+    },
+    {
+     "group": "fascia",
+     "cell": 9,
+     "extra": [
+      "Estd. 1974"
+     ],
+     "scripts": "eh",
+     "kind": "utensils",
+     "text": {
+      "latn": "Ajmeri Gate Bartan Store",
+      "deva": "अजमेरी गेट बर्तन स्टोर"
+     },
+     "trade": "utensils"
+    },
+    {
+     "group": "fascia",
+     "cell": 10,
+     "extra": [
+      "Tea • Coffee • Snacks"
+     ],
+     "scripts": "eh",
+     "kind": "tea",
+     "text": {
+      "latn": "Shutter Wala Chai",
+      "deva": "शटर वाला चाय"
+     },
+     "trade": "tea_stall"
+    },
+    {
+     "group": "fascia",
+     "cell": 11,
+     "extra": [
+      "Medicines • Surgicals",
+      "Ph. 2348 370"
+     ],
+     "scripts": "e",
+     "kind": "pharmacy",
+     "text": {
+      "latn": "GB Road Medical Store",
+      "deva": "जीबी रोड मेडिकल स्टोर"
+     },
+     "trade": "chemist"
+    },
+    {
+     "group": "fascia",
+     "cell": 12,
+     "extra": [],
+     "scripts": "eh",
+     "kind": "office",
+     "text": {
+      "latn": "Accounts and Billing Desk",
+      "deva": "लेखा और बिलिंग डेस्क"
+     },
+     "trade": "office"
+    },
+    {
+     "group": "fascia",
+     "cell": 13,
+     "extra": [
+      "Spices • Dry Fruits • Tea",
+      "Estd. 1964"
+     ],
+     "scripts": "e",
+     "kind": "spice",
+     "text": {
+      "latn": "Ajmeri Masala Traders",
+      "deva": "अजमेरी मसाला ट्रेडर्स"
+     },
+     "trade": "dryfruit"
+    },
+    {
+     "group": "fascia",
+     "cell": 14,
+     "extra": [
+      "Goods Transport • Bus Booking"
+     ],
+     "scripts": "e",
+     "kind": "transport",
+     "text": {
+      "latn": "Bijli Battery Ghar",
+      "deva": "बिजली बैटरी घर"
+     },
+     "tagline": "Jhatka nahi, jaan"
+    },
+    {
+     "group": "fascia",
+     "cell": 15,
+     "extra": [
+      "Shradhanand Marg, Delhi"
      ],
      "scripts": "e",
      "kind": "transport",
@@ -6821,11 +7236,9 @@
     },
     {
      "group": "fascia",
-     "cell": 9,
-     "extra": [
-      "Estd. 1974"
-     ],
-     "scripts": "eh",
+     "cell": 16,
+     "extra": [],
+     "scripts": "e",
      "kind": "transport",
      "text": {
       "latn": "Hira Cycle Spare Mart",
@@ -6835,109 +7248,17 @@
     },
     {
      "group": "fascia",
-     "cell": 10,
+     "cell": 17,
      "extra": [
       "Goods Transport • Bus Booking"
      ],
-     "scripts": "e",
+     "scripts": "eh",
      "kind": "transport",
      "text": {
       "latn": "Chakka Chalega Truck Parts",
       "deva": "चक्का चलेगा ट्रक पार्ट्स"
      },
      "tagline": "Chassis se chakka tak"
-    },
-    {
-     "group": "fascia",
-     "cell": 11,
-     "extra": [
-      "Ph. 2348 370"
-     ],
-     "scripts": "e",
-     "kind": "hardware",
-     "text": {
-      "latn": "Jangal Steel Traders",
-      "deva": "जंगल स्टील ट्रेडर्स"
-     },
-     "tagline": "Sariya, angle, patti"
-    },
-    {
-     "group": "fascia",
-     "cell": 12,
-     "extra": [],
-     "scripts": "eh",
-     "kind": "hardware",
-     "text": {
-      "latn": "Jain Hardware and Paints",
-      "deva": "जैन हार्डवेयर एंड पेंट्स"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 13,
-     "extra": [
-      "All Types of Bearings • Sleeves • Plummer Blocks",
-      "Estd. 1964"
-     ],
-     "scripts": "e",
-     "kind": "hardware",
-     "text": {
-      "latn": "Choudhary Tiles and Taps",
-      "deva": "चौधरी टाइल्स एंड टैप्स"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 14,
-     "extra": [
-      "Veg Thali • Parathas • Lassi"
-     ],
-     "scripts": "e",
-     "kind": "eatery",
-     "text": {
-      "latn": "Parantha Tiffin Wale",
-      "deva": "परांठा टिफ़िन वाले"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 15,
-     "extra": [
-      "All Types of Bearings • Sleeves • Plummer Blocks",
-      "Shradhanand Marg, Delhi"
-     ],
-     "scripts": "e",
-     "kind": "hardware",
-     "text": {
-      "latn": "Mahalaxmi Metals",
-      "deva": "महालक्ष्मी मेटल्स"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 16,
-     "extra": [
-      "All Types of Bearings • Sleeves • Plummer Blocks"
-     ],
-     "scripts": "e",
-     "kind": "hardware",
-     "text": {
-      "latn": "Standard Gear and Bearing",
-      "deva": "स्टैंडर्ड गियर एंड बेयरिंग"
-     }
-    },
-    {
-     "group": "fascia",
-     "cell": 17,
-     "extra": [
-      "All Types of Bearings • Sleeves • Plummer Blocks"
-     ],
-     "scripts": "eh",
-     "kind": "hardware",
-     "text": {
-      "latn": "Anand Glass and Plywood",
-      "deva": "आनंद ग्लास एंड प्लाईवुड"
-     }
     },
     {
      "group": "fascia",
@@ -6949,9 +7270,10 @@
      "scripts": "e",
      "kind": "hardware",
      "text": {
-      "latn": "Delhi Tool Centre",
-      "deva": "दिल्ली टूल सेंटर"
-     }
+      "latn": "Jain Hardware and Paints",
+      "deva": "जैन हार्डवेयर एंड पेंट्स"
+     },
+     "trade": "hardware"
     },
     {
      "group": "fascia",
@@ -6960,9 +7282,10 @@
      "scripts": "eh",
      "kind": "hardware",
      "text": {
-      "latn": "Mittal Auto Parts",
-      "deva": "मित्तल ऑटो पार्ट्स"
-     }
+      "latn": "Choudhary Tiles and Taps",
+      "deva": "चौधरी टाइल्स एंड टैप्स"
+     },
+     "trade": "hardware"
     },
     {
      "group": "flex",
@@ -6980,25 +7303,27 @@
       "latn": "Dilli Drill Dhamaka",
       "deva": "दिल्ली ड्रिल धमाका"
      },
-     "tagline": "Chhed hi chhed"
+     "tagline": "Chhed hi chhed",
+     "trade": "hardware"
     },
     {
      "group": "flex",
      "cell": 1,
      "extra": [
+      "IMPORTERS & STOCKISTS",
       "FIXED RATE",
-      "Goods Transport • Bus Booking",
-      "M. 98779 7446",
-      "Ph. 2339 056",
+      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
+      "M. 99797 4462",
+      "Ph. 2390 563",
       "Shradhanand Marg, Delhi"
      ],
      "scripts": "e",
-     "kind": "transport",
+     "kind": "hardware",
      "text": {
-      "latn": "Bhaari Machine Earthmovers",
-      "deva": "भारी मशीन अर्थमूवर्स"
+      "latn": "Standard Gear and Bearing",
+      "deva": "स्टैंडर्ड गियर एंड बेयरिंग"
      },
-     "tagline": "Mitti hata do"
+     "trade": "hardware"
     },
     {
      "group": "flex",
@@ -7014,27 +7339,29 @@
      "scripts": "eh",
      "kind": "hardware",
      "text": {
-      "latn": "Standard Gear and Bearing",
-      "deva": "स्टैंडर्ड गियर एंड बेयरिंग"
-     }
+      "latn": "Pioneer Spare Parts",
+      "deva": "पायनियर स्पेयर पार्ट्स"
+     },
+     "trade": "hardware"
     },
     {
      "group": "flex",
      "cell": 3,
      "extra": [
-      "DEALS IN",
-      "100% GENUINE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
+      "हमारे यहाँ उपलब्ध",
+      "सही दाम",
+      "बर्तन • स्टील • पीतल",
       "M. 99026 1484",
       "M. 99926 3871",
       "Ajmeri Gate, Delhi-6"
      ],
-     "scripts": "eh",
-     "kind": "hardware",
+     "scripts": "he",
+     "kind": "utensils",
      "text": {
-      "latn": "Pioneer Spare Parts",
-      "deva": "पायनियर स्पेयर पार्ट्स"
-     }
+      "latn": "Ajmeri Gate Bartan Store",
+      "deva": "अजमेरी गेट बर्तन स्टोर"
+     },
+     "trade": "utensils"
     },
     {
      "group": "flex",
@@ -7042,17 +7369,18 @@
      "extra": [
       "DEALS IN",
       "100% GENUINE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
+      "Tea • Coffee • Snacks",
       "M. 99282 9994",
       "M. 97809 1315",
       "Ajmeri Gate, Delhi-6"
      ],
-     "scripts": "e",
-     "kind": "hardware",
+     "scripts": "eh",
+     "kind": "tea",
      "text": {
-      "latn": "Delhi Tool Centre",
-      "deva": "दिल्ली टूल सेंटर"
-     }
+      "latn": "Bhaiya Chai Tapri",
+      "deva": "भैया चाय टपरी"
+     },
+     "trade": "tea_stall"
     },
     {
      "group": "flex",
@@ -7060,17 +7388,18 @@
      "extra": [
       "DEALS IN",
       "100% GENUINE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
+      "Medicines • Surgicals",
       "M. 99649 1820",
       "M. 99997 0261",
       "G.B. Road, Delhi-6"
      ],
      "scripts": "e",
-     "kind": "hardware",
+     "kind": "pharmacy",
      "text": {
-      "latn": "Anand Glass and Plywood",
-      "deva": "आनंद ग्लास एंड प्लाईवुड"
-     }
+      "latn": "GB Road Medical Store",
+      "deva": "जीबी रोड मेडिकल स्टोर"
+     },
+     "trade": "chemist"
     },
     {
      "group": "flex",
@@ -7078,17 +7407,18 @@
      "extra": [
       "DEALS IN",
       "BEST PRICE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
+      "Office",
       "M. 98387 6868",
       "M. 98421 3918",
       "G.B. Road, Delhi-6"
      ],
      "scripts": "e",
-     "kind": "hardware",
+     "kind": "office",
      "text": {
-      "latn": "Rajesh Electricals",
-      "deva": "राजेश इलेक्ट्रिकल्स"
-     }
+      "latn": "Godown Number Nine",
+      "deva": "गोदाम नंबर नौ"
+     },
+     "trade": "office"
     },
     {
      "group": "flex",
@@ -7096,17 +7426,18 @@
      "extra": [
       "WHOLESALE DEALERS",
       "100% GENUINE",
-      "All Types of Bearings • Sleeves • Plummer Blocks • Motors • V-Belts",
+      "Spices • Dry Fruits • Tea",
       "M. 98500 0486",
       "M. 97131 9813",
       "Ajmeri Gate, Delhi-6"
      ],
      "scripts": "e",
-     "kind": "hardware",
+     "kind": "spice",
      "text": {
-      "latn": "Kumar Cement and Sanitary",
-      "deva": "कुमार सीमेंट एंड सैनिटरी"
-     }
+      "latn": "Ajmeri Masala Traders",
+      "deva": "अजमेरी मसाला ट्रेडर्स"
+     },
+     "trade": "dryfruit"
     },
     {
      "group": "glow",
@@ -7121,7 +7452,8 @@
       "latn": "Rang Bahaar Paints",
       "deva": "रंग बहार पेंट्स"
      },
-     "tagline": "Rang barse"
+     "tagline": "Rang barse",
+     "trade": "hardware"
     },
     {
      "group": "glow",
@@ -7137,7 +7469,8 @@
       "latn": "Drill Bahadur Tools",
       "deva": "ड्रिल बहादुर टूल्स"
      },
-     "tagline": "Drill, grinder, grip"
+     "tagline": "Drill, grinder, grip",
+     "trade": "hardware"
     },
     {
      "group": "glow",
@@ -7153,38 +7486,40 @@
       "latn": "Roshni Inverter Wale",
       "deva": "रोशनी इन्वर्टर वाले"
      },
-     "tagline": "Light gayi? Humein bulao"
+     "tagline": "Light gayi? Humein bulao",
+     "trade": "hardware"
     },
     {
      "group": "glow",
      "cell": 3,
      "extra": [
-      "ALL TYPES OF BEARINGS • SLEEVES • PLUMMER BLOCKS",
-      "Ph. 2315 568",
-      "G.B. Road, Delhi-6"
+      "STEEL UTENSILS • BRASS • CROCKERY",
+      "M. 98155 6809",
+      "Shradhanand Marg, Delhi"
      ],
      "scripts": "e",
-     "kind": "hardware",
+     "kind": "utensils",
      "text": {
-      "latn": "Rang Rasiya Paint House",
-      "deva": "रंग रसिया पेंट हाउस"
+      "latn": "Ajmeri Gate Bartan Store",
+      "deva": "अजमेरी गेट बर्तन स्टोर"
      },
-     "tagline": "Har deewar ka dost"
+     "trade": "utensils"
     },
     {
      "group": "glow",
      "cell": 4,
      "extra": [
-      "CLINIC • TIMING 10 AM - 2 PM",
+      "TEA • COFFEE • SNACKS",
       "M. 99663 1033",
       "Ajmeri Gate, Delhi-6"
      ],
      "scripts": "e",
-     "kind": "clinic",
+     "kind": "tea",
      "text": {
-      "latn": "Dr Joshi Clinic",
-      "deva": "डॉ जोशी क्लिनिक"
-     }
+      "latn": "Shutter Wala Chai",
+      "deva": "शटर वाला चाय"
+     },
+     "trade": "tea_stall"
     },
     {
      "group": "glow",
@@ -7199,7 +7534,8 @@
      "text": {
       "latn": "GB Road Medical Store",
       "deva": "जीबी रोड मेडिकल स्टोर"
-     }
+     },
+     "trade": "chemist"
     },
     {
      "group": "glow",
@@ -7209,26 +7545,27 @@
       "Shradhanand Marg, Delhi"
      ],
      "scripts": "he",
-     "kind": "clinic",
+     "kind": "office",
      "text": {
-      "latn": "Free Health Check Camp",
-      "deva": "मुफ़्त स्वास्थ्य जाँच शिविर"
-     }
+      "latn": "Godown Number Nine",
+      "deva": "गोदाम नंबर नौ"
+     },
+     "trade": "office"
     },
     {
      "group": "glow",
      "cell": 7,
      "extra": [
-      "ALL TYPES OF BEARINGS • SLEEVES • PLUMMER BLOCKS",
-      "Ph. 2378 336",
-      "Shradhanand Marg, Delhi"
+      "M. 99336 4165",
+      "G.B. Road, Delhi-6"
      ],
-     "scripts": "e",
-     "kind": "hardware",
+     "scripts": "eh",
+     "kind": "spice",
      "text": {
-      "latn": "Agrawal Nut Bolt Bhandar",
-      "deva": "अग्रवाल नट बोल्ट भंडार"
-     }
+      "latn": "Sharma Mewa Bhandar",
+      "deva": "शर्मा मेवा भंडार"
+     },
+     "trade": "dryfruit"
     },
     {
      "group": "wall",
@@ -7345,7 +7682,8 @@
      "text": {
       "latn": "Accounts and Billing Desk",
       "deva": "लेखा और बिलिंग डेस्क"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -7360,7 +7698,8 @@
      "text": {
       "latn": "Godown Number Nine",
       "deva": "गोदाम नंबर नौ"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -7375,7 +7714,8 @@
      "text": {
       "latn": "Ajmeri Gate Traders Association",
       "deva": "अजमेरी गेट ट्रेडर्स एसोसिएशन"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -7390,7 +7730,8 @@
      "text": {
       "latn": "Commission Agents Office",
       "deva": "कमीशन एजेंट कार्यालय"
-     }
+     },
+     "trade": "office"
     },
     {
      "group": "vertical",
@@ -7421,7 +7762,8 @@
       "latn": "Taar Taar Cable Wale",
       "deva": "तार तार केबल वाले"
      },
-     "tagline": "Taar jo tikta hai"
+     "tagline": "Taar jo tikta hai",
+     "trade": "hardware"
     },
     {
      "group": "enamel",
@@ -7434,7 +7776,8 @@
       "latn": "Hindustan Hatheda Hardware",
       "deva": "हिंदुस्तान हथौड़ा हार्डवेयर"
      },
-     "tagline": "Thok ke bechte hain"
+     "tagline": "Thok ke bechte hain",
+     "trade": "hardware"
     },
     {
      "group": "enamel",
@@ -7447,7 +7790,8 @@
       "latn": "Kasna Spanner House",
       "deva": "कसना स्पैनर हाउस"
      },
-     "tagline": "Kasne ka kamaal"
+     "tagline": "Kasne ka kamaal",
+     "trade": "hardware"
     },
     {
      "group": "enamel",
@@ -7460,7 +7804,8 @@
       "latn": "Hawa Wire Cable Co",
       "deva": "हवा वायर केबल कंपनी"
      },
-     "tagline": "Current ki guarantee"
+     "tagline": "Current ki guarantee",
+     "trade": "hardware"
     },
     {
      "group": "small",
@@ -7551,7 +7896,8 @@
      "text": {
       "latn": "GB Road Medical Store",
       "deva": "जीबी रोड मेडिकल स्टोर"
-     }
+     },
+     "trade": "chemist"
     },
     {
      "group": "small",

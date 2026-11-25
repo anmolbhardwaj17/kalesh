@@ -117,5 +117,7 @@ func finish() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_PREDELETE:
-		finish()
+	# (inline, not finish(): a method call from PREDELETE can find the instance already gone, P2-355)
+	if what == NOTIFICATION_PREDELETE and _task >= 0:
+		WorkerThreadPool.wait_for_group_task_completion(_task)
+		_task = -1

@@ -2,6 +2,8 @@
 ## (game/tests/test_vehicle.gd). Sideways a wheel cancels a share of its side slip; forward it takes the engine
 ## force or a brake impulse shared between the braked wheels (so a stopped car does not shake); both are cut to the
 ## grip circle, grip times the suspension force. Same formulas as the old controller, so the KEEP tune maps one to one.
+## P2-357: vehicle.gd's tyre loop writes these four formulas out in place (a call each cost more than its maths); a
+## change here is made there too, and the replay fixtures (game/tests/test_vehicle_replay.gd) are recorded again.
 extends RefCounted
 
 

@@ -19,6 +19,11 @@ const Lib := preload("res://render/materials/material_library.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Geo := preload("res://scenes/standin/geo.gd")
 const ChaseCamera := preload("res://camera/chase_camera.gd")
+const Loft := preload("res://vehicles/platform/body/loft.gd")
+const Curve2 := preload("res://vehicles/platform/body/loft_curve.gd")
+const STRIPE := preload("res://vehicles/platform/body/stripe.gdshader")
+const BODY_SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
+const Row := preload("res://scenes/carbay/carbay_row.gd")
 
 const CAR := "suv_mule"
 ## The pit: half width across (the mule's tyres stand 0.61 m out), half length, depth.
@@ -27,7 +32,7 @@ const PAD := 20.0
 const STRIP_END := -420.0
 const BLOCK_M := 0.42
 ## The fixed views: [eye, target] in the car's frame (right +X, up +Y, back +Z; from its ground point), vertical fov.
-## bay_zebra_* are the stripe views: the poses are here; the stripe material comes with the body pack (P2-329).
+## bay_zebra_* are the stripe views: the assembled body's paint shows the stripe test there (P2-329, vehicle_p zebra).
 const VIEWS := {
 	"bay_front": [Vector3(0.0, 1.0, -5.4), Vector3(0.0, 0.5, 0.0), 42.0],
 	"bay_rear": [Vector3(0.0, 1.0, 5.4), Vector3(0.0, 0.5, 0.0), 42.0],
@@ -35,6 +40,8 @@ const VIEWS := {
 	"bay_top": [Vector3(0.0, 9.0, 0.02), Vector3(0.0, 0.0, 0.0), 40.0],
 	"bay_front34": [Vector3(-4.4, 1.7, -4.6), Vector3(0.0, 0.45, 0.0), 45.0],
 	"bay_rear34": [Vector3(4.4, 1.7, 4.6), Vector3(0.0, 0.45, 0.0), 45.0],
+	"bay_front34_r": [Vector3(4.4, 1.7, -4.6), Vector3(0.0, 0.45, 0.0), 45.0],
+	"bay_rear34_l": [Vector3(-4.4, 1.7, 4.6), Vector3(0.0, 0.45, 0.0), 45.0],
 	"bay_wheel_fl": [Vector3(-1.85, 0.5, -0.62), Vector3(-0.68, 0.33, -1.25), 50.0],
 	"bay_lamp_fl": [Vector3(-1.6, 0.95, -3.6), Vector3(-0.65, 0.8, -2.2), 45.0],
 	"bay_gap_door": [Vector3(-1.9, 1.1, -0.3), Vector3(-0.91, 1.0, -0.3), 45.0],
@@ -49,6 +56,10 @@ var cam: Camera3D
 var chase: Camera3D
 var view_name := ""
 var _block: Node3D
+## The lofted skin on show (show_loft), in place of the car, on four axle stands.
+var loft_node: Node3D
+## The test row of a platform car's versions (P2-330, carbay_row.gd), made by make_row.
+var row: Node3D
 
 
 func _ready() -> void:
@@ -89,7 +100,7 @@ func set_body(on: bool) -> bool:
 		return false
 	var lean := v.get_node_or_null("Lean")
 	var found := false
-	for nm in ["Body", "Cabin"]:
+	for nm in ["Body", "Cabin", "Glass", "BodyParts"]:
 		var n := lean.get_node_or_null(nm) if lean != null else null
 		if n != null:
 			(n as Node3D).visible = on
@@ -109,11 +120,36 @@ func player() -> RigidBody3D:
 func view(name: String, opts := {}) -> Dictionary:
 	if opts.has("body"):
 		set_body(bool(opts.body))
+	if loft_node != null:
+		var mi := loft_node.get_node("Skin") as MeshInstance3D
+		var zebra := name.begins_with("bay_zebra_") or bool(opts.get("zebra", false))
+		mi.material_override = _loft_mat(zebra)
 	var v := player()
 	view_name = name
+	if name.begins_with("bay_row") or name.begins_with("bay_lod_"):
+		if row == null:
+			return {"error": "no row: car('row') first"}
+		(row as Node3D).visible = true
+		return row.view(name, cam)
+	if row != null:
+		(row as Node3D).visible = false
+	var kit: RefCounted = v.get("body_kit")
+	if kit != null:
+		kit.set_zebra(name.begins_with("bay_zebra_"))
 	if name == "bay_chase":
 		chase.current = true
 		return {"view": name, "camera": "chase"}
+	# a body pack's camera hint for this view (P2-332: the close views of a body's own shut line and arch)
+	if kit != null and (kit.pack.mounts as Dictionary).has("view_" + name):
+		var hm: Dictionary = kit.pack.mounts["view_" + name]
+		var lx: Transform3D = (v.get_node("Lean") as Node3D).global_transform
+		var e: Vector3 = lx * ((hm.pos as Vector3) + kit.offset)
+		var tg: Vector3 = lx * ((hm.at as Vector3) + kit.offset)
+		cam.fov = float(hm.get("fov", 45.0))
+		cam.global_position = e
+		cam.look_at(tg, Vector3.UP)
+		cam.current = true
+		return {"view": name, "eye": [e.x, e.y, e.z], "target": [tg.x, tg.y, tg.z], "fov": cam.fov, "hint": true}
 	if not VIEWS.has(name):
 		return {"error": "unknown view %s (%s, bay_chase)" % [name, ", ".join(VIEWS.keys())]}
 	var spec: Array = VIEWS[name]
@@ -127,6 +163,116 @@ func view(name: String, opts := {}) -> Dictionary:
 	cam.look_at(at, Vector3.UP if absf((at - eye).normalized().y) < 0.995 else Vector3.FORWARD)
 	cam.current = true
 	return {"view": name, "eye": [eye.x, eye.y, eye.z], "target": [at.x, at.y, at.z], "fov": spec[2]}
+
+
+## The test row of a platform car's versions on the strip (carbay_row.gd): `parked` in MultiMesh bands, `traffic`
+## bodies with their mesh LODs. Answers the row's build report or {error}.
+func make_row(car: String, parked: int, traffic: int, copies := 0) -> Dictionary:
+	if row == null:
+		row = Row.new()
+		row.name = "Row"
+		add_child(row)
+	row.visible = true
+	return row.build(car, parked, traffic, copies)
+
+
+## Shows the lofted skin of a body (P2-331, game/vehicles/platform/body/loft.gd) where the car stands, at a level
+## (0 player, 1 traffic, 2 level 1, 3 level 2), on four axle stands under its sills; the car itself is hidden. The
+## stripe material in the bay_zebra_* views (or with zebra), the paint (vehicle_p) otherwise. An empty id puts the car
+## back. Answers the build {id, ok, errors, level, tris, stations, points, buildMs, levelMs, cached} or {error}.
+func show_loft(id: String, level := 0, zebra := false) -> Dictionary:
+	if loft_node != null:
+		remove_child(loft_node)
+		loft_node.free()
+		loft_node = null
+	var v := player()
+	v.visible = id == ""
+	if id == "":
+		return {"id": "", "shown": false}
+	var was_cached := Loft._cache.has(id)
+	var r := Loft.load_id(id)
+	if not r.ok:
+		v.visible = true
+		return {"error": "loft %s: %s" % [id, r.errors]}
+	var lv := clampi(level, 0, (r.levels as Array).size() - 1)
+	var a: Dictionary = r.levels[lv]
+	loft_node = Node3D.new()
+	loft_node.name = "Loft"
+	loft_node.transform = Transform3D(Basis(Vector3.UP, -float(v.heading)), v.foot_position())
+	var mi := MeshInstance3D.new()
+	mi.name = "Skin"
+	mi.mesh = Loft.mesh(a, null)
+	mi.material_override = _loft_mat(zebra or view_name.begins_with("bay_zebra_"))
+	loft_node.add_child(mi)
+	_stands(loft_node, r.prof)
+	add_child(loft_node)
+	return {"id": id, "ok": true, "level": Loft.LEVELS[lv].name, "tris": a.tris, "stations": a.stations, "points": a.points,
+		"buildMs": snappedf(float(r.ms), 0.01), "levelMs": snappedf(float(a.ms), 0.01), "cached": was_cached,
+		"levels": (r.levels as Array).map(func(l: Dictionary) -> int: return int(l.tris))}
+
+
+func _loft_mat(zebra: bool) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	if zebra:
+		m.shader = STRIPE
+		return m
+	m.shader = BODY_SHADER
+	m.set_shader_parameter("paint", Color("#8e9aa6"))
+	m.set_shader_parameter("paint_ref", Loft.PAINT_REF)
+	m.set_shader_parameter("wear", 0.0)
+	return m
+
+
+## Four axle stands under the skin's sills, a quarter of the length in from each end, their tops on the underside lip.
+func _stands(n: Node3D, prof: Dictionary) -> void:
+	var zf: float = prof.zf
+	var zr: float = prof.zr
+	var zs := PackedFloat32Array([lerpf(zf, zr, 0.22), lerpf(zf, zr, 0.78)])
+	var yb := Curve2.values_at(prof.lines.bottom, zs)
+	var ws := Curve2.values_at(prof.lines.w_sill, zs)
+	var m := PM.new()
+	m.use("metal_painted")
+	for i in 2:
+		for sx: float in [-1.0, 1.0]:
+			var x := sx * (ws[i] - 0.06)
+			m.box(Vector3(x - 0.07, 0.0, zs[i] - 0.09), Vector3(x + 0.07, 0.02, zs[i] + 0.09), 0.004, false, true)
+			m.box(Vector3(x - 0.025, 0.02, zs[i] - 0.025), Vector3(x + 0.025, yb[i] - 0.012, zs[i] + 0.025), 0.004, false, true)
+			m.box(Vector3(x - 0.05, yb[i] - 0.012, zs[i] - 0.04), Vector3(x + 0.05, yb[i] - 0.001, zs[i] + 0.04), 0.003, false, true)
+	var mesh := m.mesh()
+	mesh.surface_set_material(0, Lib.surface("metal_painted", {"tone": Color("#b8412c"), "wear": 0.5}))
+	var mi := MeshInstance3D.new()
+	mi.name = "Stands"
+	mi.mesh = mesh
+	n.add_child(mi)
+
+
+## A backdrop standing beside the car on its right (x m out in the car's frame), unshaded magenta (a colour nothing in
+## the bay has, so a light paint highlight is never taken for it) and casting no shadow: what shows through a wheel
+## arch from the left side (car('liner'), P2-332). on false removes it.
+func backdrop(on: bool, x := 2.4) -> Dictionary:
+	var old := get_node_or_null("Backdrop")
+	if old != null:
+		remove_child(old)
+		old.free()
+	if not on:
+		return {"backdrop": false}
+	var v := player()
+	var mi := MeshInstance3D.new()
+	mi.name = "Backdrop"
+	var q := QuadMesh.new()
+	q.size = Vector2(9.0, 4.0)
+	mi.mesh = q
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1, 0, 1)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var foot: Vector3 = v.foot_position()
+	var b := Basis(Vector3.UP, -float(v.heading))
+	mi.transform = Transform3D(b * Basis(Vector3.UP, PI * 0.5), foot + b * Vector3(x, 2.0, 0.0))
+	add_child(mi)
+	return {"backdrop": true, "x": x}
 
 
 ## Puts a block under a wheel (fl, fr, rl, rr), a stand across the pit under the frame (frame), or none, and stages
@@ -182,6 +328,9 @@ func _environment() -> void:
 	var we := WorldEnvironment.new()
 	we.name = "Environment"
 	we.environment = env
+	# no full-screen heat shimmer in the bay (P2-329): that pass redraws the opaque picture over car glass wherever far
+	# ground shows through it (stylised_b.gd; the exhaust's own shimmer stays)
+	we.set_meta("no_heat_shimmer", true)
 	add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"

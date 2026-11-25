@@ -1,0 +1,11 @@
+{
+  "_doc": "Build sheet test_saloon (P2-332): the panel cutter's test body on the ladder_suv chassis, so the panelled pack assembles, opens and is judged in the car bay (vehicle('use', {id: 'test_saloon'})). Not a car the game uses: the saloon is a made-up loft fixture (bodies/test_saloon.json).",
+  "id": "test_saloon",
+  "name": "Test saloon (panel fixture)",
+  "chassis": "ladder_suv",
+  "body": "test_saloon",
+  "extra_mass_kg": 0,
+  "paint": "#7d8a96",
+  "camera_view": "wide",
+  "rim": "alloy_6"
+}

@@ -219,3 +219,30 @@ func test_a_delivered_model_replaces_the_stand_in_by_id() -> void:
 	t.ok(is_equal_approx(l0.visibility_range_end, 350.0) and is_equal_approx(far.visibility_range_begin, 1800.0) and far.visibility_range_fade_mode == GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF, "the levels get the stand-in's visibility ranges")
 	t.ok(absf(LandmarkModel.height_of(node) - 42.0) < 0.5, "the built height is read off level 0 (%.2f)" % LandmarkModel.height_of(node))
 	node.free()
+
+
+## Every level of a landmark meets the next one with no distance where a part draws no level (P2-358): the reaches of
+## the Red Fort's levels (589, 606, 518 and 489 m), whose level 0 ended 17 m before its level 1 began while each level
+## took the reach of its own longest part.
+func test_every_level_meets_the_next_with_one_reach() -> void:
+	var Landmarks: GDScript = load("res://world/systems/landmarks.gd")
+	var ranges := [[0.0, 350.0], [350.0, 900.0], [900.0, 1800.0], [1800.0, 6000.0]]
+	var rows := []
+	for widest: float in [588.8, 605.7, 518.4, 489.1]:
+		var row := []
+		for reach: float in [widest, 0.0]:
+			var mi := MeshInstance3D.new()
+			mi.set_meta("reach", reach)
+			row.append(mi)
+		rows.append(row)
+	var reach: float = Landmarks.set_ranges(rows, ranges)
+	t.ok(is_equal_approx(reach, 605.7), "one reach, the longest part's of any level (%.0f)" % reach)
+	for lod in 3:
+		for a: GeometryInstance3D in rows[lod]:
+			for b: GeometryInstance3D in rows[lod + 1]:
+				var ends := a.visibility_range_end - a.visibility_range_end_margin
+				var starts := b.visibility_range_begin + b.visibility_range_begin_margin
+				t.ok(ends >= starts - 0.01, "level %d draws to %.0f m and level %d from %.0f m: no gap" % [lod, ends, lod + 1, starts])
+	for row: Array in rows:
+		for mi: Node in row:
+			mi.free()

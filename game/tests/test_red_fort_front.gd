@@ -293,3 +293,49 @@ func test_the_wall_faces_carry_their_foot_and_crest() -> void:
 				tall = maxf(tall, u.x - 1.0)
 	t.ok(framed > 1000, "the fort's stone faces carry their crest (%d vertices)" % framed)
 	t.ok(tall > 20.0 and tall < 45.0, "the tallest face runs %.1f m from its foot to its crest (the wall over the moat's bed)" % tall)
+
+
+## P2-360: at every level the city wall's outer faces are drawn whole from the foot to the crest. Levels 2 and 3 drew
+## only the 0.6 m sunk strip of the outer face (no foot band there, and the face over the band was skipped), so from
+## 2.5 km the walls between the towers showed their crest and foot lines with nothing between them. The outward facing
+## wall area of each level must be at least 0.8 of its inward facing area (the inner face is drawn foot to crest).
+func test_the_far_levels_draw_the_wall_faces_whole() -> void:
+	var lm := _baked()
+	if lm.is_empty():
+		t.ok(false, "the baked Red Fort is there")
+		return
+	var r := KitBuild.build(lm)
+	for lod in r.levels.size():
+		var lv: Dictionary = r.levels[lod]
+		var tris: Array = []
+		var centre := Vector2.ZERO
+		var n := 0
+		for part: String in lv.parts:
+			if not part.begins_with("wall"):
+				continue
+			for mat: String in lv.parts[part]:
+				var a: Array = lv.parts[part][mat]
+				var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+				var nr: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+				var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+				for k in range(0, ix.size(), 3):
+					tris.append([v[ix[k]], v[ix[k + 1]], v[ix[k + 2]], nr[ix[k]] + nr[ix[k + 1]] + nr[ix[k + 2]]])
+				for p: Vector3 in v:
+					centre += Vector2(p.x, p.z)
+					n += 1
+		centre /= maxf(1.0, n)
+		var outer := 0.0
+		var inner := 0.0
+		for tr: Array in tris:
+			var nn: Vector3 = (tr[3] as Vector3).normalized()
+			if absf(nn.y) > 0.5:
+				continue
+			var mid: Vector3 = (tr[0] + tr[1] + tr[2]) / 3.0
+			var away := Vector2(mid.x, mid.z) - centre
+			var area: float = ((tr[1] - tr[0]) as Vector3).cross(tr[2] - tr[0]).length() * 0.5
+			var d := Vector2(nn.x, nn.z).normalized().dot(away.normalized())
+			if d > 0.5:
+				outer += area
+			elif d < -0.5:
+				inner += area
+		t.ok(inner > 1000.0 and outer >= 0.8 * inner, "level %d: the wall's outer faces cover %.0f m2 against %.0f m2 inside (at least 0.8)" % [lod, outer, inner])

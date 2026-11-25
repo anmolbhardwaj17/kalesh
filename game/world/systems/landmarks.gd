@@ -39,6 +39,9 @@ const FADE := 0.1
 const WEAR := {"red_fort": 0.35, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*).
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy"]
+## (P2-164) The far levels of a part a recipe washes with ground floods (build `flood`): the haze material's floodlit
+## wash per unit of the wash strength.
+const FLOOD_FAR := 2.6
 ## Far landmarks of the backdrop that are floodlit at night (their silhouettes keep a warm wash, P2-106).
 const FLOODLIT_FAR := ["rashtrapati_bhavan", "humayuns_tomb", "qutub_minar"]
 const CAP_EVERY_S := 0.25
@@ -227,6 +230,9 @@ func _attach(id: String) -> void:
 	var ranges := _ranges(lm)
 	var levels: Array = r.get("levels", [])
 	var mats: Dictionary = _recipe_mats.get(str(r.get("recipe", "")), materials)
+	# (P2-164) the parts a recipe floodlights from the ground at their foot (r.flood {part: strength}): level 0 draws its
+	# stone with the wash (lib_surface `flood`, set per part from its box), the far levels keep a warm wash too
+	var flood: Dictionary = r.get("flood", {})
 	e.nodes = []
 	for lod in levels.size():
 		var row := []
@@ -238,6 +244,9 @@ func _attach(id: String) -> void:
 			for k: String in keys:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
 				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" else (haze if lod < 3 else haze_far))
+			if lod == 0 and flood.has(part):
+				# the stone only (the "matte" surfaces): the lodges, fittings and glass keep theirs
+				_flood_part(mesh, keys.find("matte"), float(flood[part]))
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]
@@ -250,30 +259,63 @@ func _attach(id: String) -> void:
 			mi.mesh = mesh
 			# a part's distance is measured to the middle of its box: a long one (a stretch of the Red Fort's wall, a
 			# wedge of the Connaught Place ring) starts its ranges later by half its width, so its near end keeps detail
-			# (every part of a level then switches with the landmark's longest one, P2-316: below)
+			# (every part of every level then switches with the landmark's longest one, P2-316, P2-358: set_ranges)
 			var box := mesh.get_aabb()
 			mi.set_meta("reach", Vector2(box.size.x, box.size.z).length() * 0.5 if box.size.length() > 120.0 else 0.0)
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod <= 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			# the far levels of a floodlit part stay lit at night (landmark_haze.gdshader floodlit, P2-106)
 			if lod > 0 and part in LIT:
 				mi.set_instance_shader_parameter("floodlit", 1.0)
+			elif lod > 0 and flood.has(part):
+				# a washed wall's far levels: the haze material's wash (0.3 of the stone a unit) scaled to about the
+				# mean of level 0's (its strength over the lit face's rise)
+				mi.set_instance_shader_parameter("floodlit", float(flood[part]) * FLOOD_FAR)
 			mi.set_meta("wear", WEAR.get(str(r.recipe), 0.1))
 			mi.set_meta("landmark", id)
 			mi.visible = shown
 			root.add_child(mi)
 			row.append(mi)
-		# every part of a level switches with the landmark's longest one (P2-316): a small part (a gate) between long ones
-		# (the wall's stretches, which start their ranges later by half their width) went to its far level 500 m before
-		# them and drew in the haze material, unhazed against the wall beside it (the Red Fort's Delhi Gate from 600 m)
-		var reach := 0.0
-		for mi: MeshInstance3D in row:
-			reach = maxf(reach, float(mi.get_meta("reach")))
-		for mi: MeshInstance3D in row:
-			_set_range(mi, ranges, lod, reach)
-			mi.set_meta("begin", mi.visibility_range_begin)
 		e.nodes.append(row)
+	set_ranges(e.nodes, ranges)
 	e.body = _colliders(root, r.get("colliders", []))
 	e.built = true
+
+
+## (P2-164) A floodlit part's stone at level 0 gets its own copy of the stand-in material, tagged with the ground floods'
+## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), so the look
+## draws it as the library stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the
+## part's stone.
+func _flood_part(mesh: ArrayMesh, i: int, strength: float) -> void:
+	if i < 0 or i >= mesh.get_surface_count():
+		return
+	var mt := mesh.surface_get_material(i)
+	var lib: GDScript = load("res://render/materials/material_library.gd")
+	var id: String = mt.get_meta(lib.META, "") if mt != null else ""
+	if id == "":
+		return
+	var box := mesh.get_aabb()
+	var opts: Dictionary = (lib.opts_of(mt) as Dictionary).duplicate()
+	opts["flood"] = [strength, snappedf(box.position.y, 0.01), snappedf(box.end.y, 0.01)]
+	mesh.surface_set_material(i, lib.tag(mt.duplicate(), id, opts))
+
+
+## The visibility ranges of a landmark's levels: `rows` holds per level its MeshInstance3D per part, each with the meta
+## `reach` (half its width for a long part, whose distance is measured to its middle). Every part of every level switches
+## with the landmark's longest one (P2-316): a small part (a gate) between long ones (the wall's stretches) went to its
+## far level 500 m before them and drew in the haze material, unhazed against the wall beside it (the Red Fort's Delhi
+## Gate from 600 m). One reach for all levels (P2-358): a reach per level left a gap where a level's longest part was
+## shorter than the next one's: the Red Fort's level 0 parts (reach 589 m) ended 17 m before its level 1 parts (606 m)
+## began, so each part drew nothing for 17 m round 950 m. Answers the reach.
+static func set_ranges(rows: Array, ranges: Array) -> float:
+	var reach := 0.0
+	for row: Array in rows:
+		for mi: GeometryInstance3D in row:
+			reach = maxf(reach, float(mi.get_meta("reach", 0.0)))
+	for lod in rows.size():
+		for mi: GeometryInstance3D in rows[lod]:
+			_set_range(mi, ranges, lod, reach)
+			mi.set_meta("begin", mi.visibility_range_begin)
+	return reach
 
 
 ## The visibility range of level `lod`: from its begin to its end, cross-fading over a tenth of each distance.

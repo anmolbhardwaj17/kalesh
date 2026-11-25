@@ -6,6 +6,8 @@
 ## P1-022: the on-foot test area (foot_area.gd: kerbs, stairs, ramp, vault walls, a camera yard with a 2 m lane) and
 ## the player: PlayerMode (game/characters/player_mode.gd) starts in the car and makes the character and the on-foot
 ## camera; F gets out and back in. The on-foot probes (debug hook `foot`, game/debug/foot_probe.gd) run here.
+## P2-420: --vehicle=<kind or platform car id> (SpawnPins.vehicle_tune) starts the course in that vehicle instead of the
+## scene's car (`--scene=course --vehicle=suv_mule`: the owner drives the platform mule on the course).
 ## Coordinates: east +X, north -Z, up +Y, metres.
 extends Node3D
 
@@ -13,6 +15,8 @@ const Course := preload("res://bench/physics/course.gd")
 const Geo := preload("res://bench/physics/geo.gd")
 const FootArea := preload("res://scenes/course/foot_area.gd")
 const PlayerMode := preload("res://characters/player_mode.gd")
+const SpawnPins := preload("res://world/spawn_pins.gd")
+const GameArgsScript := preload("res://core/game_args.gd")
 
 ## The wall: its two corners, across the flyover lane at the south end of the pad (the flyover probe starts in front of
 ## it, so its run-up stays clear).
@@ -32,6 +36,19 @@ const GALI_H := 2.5
 const GALI_T := 0.3
 
 var course := Course.new()
+
+
+func _enter_tree() -> void:
+	var car := get_node_or_null("World/Car")
+	var tune := start_tune(GameArgsScript.parse(OS.get_cmdline_user_args()))
+	if car != null and tune != "" and not car.is_node_ready():
+		car.tune_path = tune
+
+
+## The tune the course starts in: the --vehicle kind or platform car id (P2-420), or "" for the scene's own car. `args`
+## is GameArgs.parse() output (this runs before the GameArgs autoload has read the command line at boot).
+static func start_tune(args: Dictionary) -> String:
+	return SpawnPins.vehicle_tune(str(args.get("vehicle", "")))
 
 
 func _ready() -> void:

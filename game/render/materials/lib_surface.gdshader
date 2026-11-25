@@ -81,6 +81,10 @@ uniform vec4 weather = vec4(0.0);
 uniform vec4 lime = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
+// (P2-164) a floodlit wall at night: the warm wash of a row of ground floods at its foot (the Red Fort's walls, lit as
+// the real ones are; their lamps are drawn by the recipe, red_fort_ground.gd `wall_flood`). x the strength (0 off), y
+// and z the foot and the top of the lit face in the mesh's own height (metres); emission only, gone by day (kit_night).
+uniform vec3 flood = vec3(0.0);
 
 varying vec3 v_w;
 varying vec3 v_n;
@@ -737,6 +741,16 @@ void fragment() {
 		col = base * (0.94 + big * 0.12);
 	}
 	ALBEDO = lib_night(col);
+	if (flood.x > 0.0 && kit_night > 0.01) {
+		// brightest a little over the foot, easing off toward the crest; upright faces take it, tops and soffits little;
+		// a slow swell along the wall where neighbouring floods overlap
+		float fh = clamp((v_l.y - flood.y) / max(flood.z - flood.y, 1.0), 0.0, 1.0);
+		float rise = smoothstep(0.0, 0.05, fh) * mix(1.0, 0.5, smoothstep(0.12, 1.0, fh));
+		float face = 1.0 - smoothstep(0.5, 0.85, abs(v_n.y));
+		float swell = 0.8 + 0.4 * texture(lib_noise, v_w.xz * 0.013).r;
+		// warm white floods on red sandstone: the amber of the night photo (pd01_night_p1)
+		EMISSION = col * vec3(1.0, 0.64, 0.36) * flood.x * kit_night * rise * face * swell;
+	}
 	ROUGHNESS = r;
 	METALLIC = m;
 	SPECULAR = mix(kd == 7 ? 0.6 : 0.35, kd == 7 ? 0.6 : (m > 0.1 ? 0.35 : 0.04), kit_night);

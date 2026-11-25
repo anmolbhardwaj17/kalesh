@@ -86,6 +86,7 @@
 
     "facade_module": {"class": "facade", "family": "kit_b", "detail": "both", "depth": "geometry", "rough": true, "wear": ["contact", "streak", "dust", "stain", "variation"]},
     "facade_close": {"class": "fitting", "family": "kit_surf_b", "detail": "image", "depth": "bump", "rough": true, "wear": ["stain", "variation"]},
+    "shop_room": {"class": "wall", "family": "room_b", "detail": "both", "depth": "geometry", "rough": true, "wear": ["contact", "dust", "variation"]},
     "facade_shell": {"class": "facade", "family": "kit_shell_b", "detail": "both", "depth": "parallax", "rough": true, "wear": ["streak", "dust", "stain", "variation"], "debt": {"contact": "a shell is the far wall behind the kit modules; its foot shows only past the module range (125 m): a baked foot band when shells get vertex alpha"}},
     "standin_matte": {"class": "wall", "family": "surface_b", "detail": "image", "depth": "none", "rough": true, "wear": ["contact", "streak", "dust", "stain", "variation"], "debt": {"depth": "in the city only the plots' clipped hedge walls still draw with surface_b (plot_kit.gd, key leaf: a leaf coloured box until hedges are planted by the vegetation system); the infrastructure and landmark kits are library kinds since P2-083 step 2. The stand-in scenes (street, landmarks, areas: the style tests) keep it"}},
     "standin_road": {"class": "asphalt", "family": "surface_b", "detail": "image", "depth": "none", "rough": true, "wear": ["stain", "dust", "variation"], "debt": {"depth": "as standin_matte"}},
@@ -115,7 +116,8 @@
     "emit_window": {"class": "emitter", "family": "glow_window", "exempt": "light emitter: lit windows at night"},
     "emit_tunnel": {"class": "emitter", "family": "tunnel_glow", "exempt": "light emitter: tunnel LED strips and lit sign faces"},
     "overlay_haze": {"class": "overlay", "family": "haze_b", "exempt": "screen overlay: the per-area depth haze box"},
-    "overlay_shimmer": {"class": "overlay", "family": "shimmer", "exempt": "screen overlay: the afternoon heat shimmer"}
+    "overlay_shimmer": {"class": "overlay", "family": "shimmer", "exempt": "screen overlay: the afternoon heat shimmer"},
+    "overlay_exhaust_shimmer": {"class": "overlay", "family": "exhaust_shimmer", "exempt": "screen overlay: the heat shimmer behind a vehicle's exhaust tip (P2-328, game/vehicles/platform/exhaust_fx.gd)"}
   },
   "shaders": {
     "res://render/materials/lib_surface.gdshader": {"meta": "lib_id"},
@@ -127,6 +129,7 @@
     "res://render/shaders/kit_b.gdshader": "facade_module",
     "res://render/shaders/kit_surf_b.gdshader": "facade_close",
     "res://render/shaders/kit_shell_b.gdshader": "facade_shell",
+    "res://render/shaders/room_b.gdshader": "shop_room",
     "res://render/shaders/surface_b.gdshader": {"param": "surface_kind", "ids": {"0": "standin_matte", "1": "standin_road"}, "other": "standin_matte"},
     "res://world/infra/tunnel_lit.gdshader": {"param": "surface", "ids": {"0": "tunnel_fitting", "1": "tunnel_road", "2": "tunnel_wall", "3": "tunnel_soffit", "4": "tunnel_road", "5": "tunnel_paint"}},
     "res://world/infra/tunnel_mural.gdshader": "tunnel_mural",
@@ -137,6 +140,9 @@
     "res://world/vegetation/foliage.gdshader": "foliage",
     "res://vehicles/shaders/vehicle_b.gdshader": "vehicle_body",
     "res://vehicles/shaders/vehicle_glass.gdshader": "vehicle_glass",
+    "res://vehicles/shaders/vehicle_p.gdshader": "vehicle_body",
+    "res://vehicles/shaders/vehicle_p_glass.gdshader": "vehicle_glass",
+    "res://vehicles/platform/exhaust_shimmer.gdshader": "overlay_exhaust_shimmer",
     "res://characters/rig/lead_look.gdshader": "character_lead",
     "res://world/landmarks/landmark_haze.gdshader": "landmark_far",
     "res://world/landmarks/landmark_haze_far.gdshader": "landmark_far",
@@ -170,8 +176,11 @@
     "res://render/shaders/surface.gdshader": "the first stylised look, kept for the style switch (--style=stylised), not the game's look",
     "res://debug/reel_draw.gdshader": "the reel rig's 2D draw",
     "res://debug/ballast.gdshader": "the GPU ballast of the perf probes",
+    "res://debug/glass_flag.gdshader": "debug only: the flat magenta stand-in for the vehicle glass while the heat probe counts glass pixels (P2-356, game/debug/heat_probe.gd)",
+    "res://debug/shimmer_before.gdshader": "debug only: the heat shimmer pass as it was before P2-356, for the same-session cost A/B of city('heat', {variant})",
     "res://vehicles/shaders/headlight_pool.gdshader": "light, not a surface: the added glow a moving vehicle's headlamps throw on the road at night (P2-292, game/vehicles/headlight_pool.gd)",
     "res://characters/crowd/crowd_body.gdshader": "the street's people (P2-162): bodies skinned from a bone texture, clothes from the look texture",
-    "res://ai/animal.gdshader": "the street's pigeons and dogs (P2-162), stand-in meshes"
+    "res://ai/animal.gdshader": "the street's pigeons and dogs (P2-162), stand-in meshes",
+    "res://vehicles/platform/body/stripe.gdshader": "the stripe test of the body loft (P2-331): a debug material of the car bay's bay_zebra_* views, never on a car in the street"
   }
 }

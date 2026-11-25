@@ -15,6 +15,11 @@ const SUITES := [
 	"res://tests/test_drivetrain.gd",
 	"res://tests/test_rig.gd",
 	"res://tests/test_exhaust.gd",
+	"res://tests/test_shimmer_pass.gd",
+	"res://tests/test_body_pack.gd",
+	"res://tests/test_loft.gd",
+	"res://tests/test_panels.gd",
+	"res://tests/test_pack_models.gd",
 	"res://tests/test_on_foot.gd",
 	"res://tests/test_humanoid.gd",
 	"res://tests/test_locomotion.gd",
@@ -31,6 +36,7 @@ const SUITES := [
 	"res://tests/test_access_routes.gd",
 	"res://tests/test_traffic.gd",
 	"res://tests/test_traffic_solid.gd",
+	"res://tests/test_golden_lights.gd",
 	"res://tests/test_landmarks.gd",
 	"res://tests/test_landmark_kit.gd",
 	"res://tests/test_red_fort_front.gd",
@@ -39,6 +45,8 @@ const SUITES := [
 	"res://tests/test_asset_images.gd",
 	"res://tests/test_area_kits.gd",
 	"res://tests/test_shop_rooms.gd",
+	"res://tests/test_shop_boards.gd",
+	"res://tests/test_folded_rooms.gd",
 	"res://tests/test_kit_surfaces.gd",
 	"res://tests/test_module_size.gd",
 	"res://tests/test_sim_clock.gd",
@@ -96,6 +104,10 @@ func _run_all() -> void:
 			suite.set("tree", self)
 			# a test may be a coroutine (it waits for engine frames); await returns at once for a plain one
 			await suite.call(name)
+			# (P2-358) two frames after each test, so what it freed with queue_free is gone before the next one: about 120
+			# such objects of the earlier tests were still waiting when test_streaming took its count before a build
+			for i in 2:
+				await process_frame
 			var label := "%s %s" % [path.get_file().get_basename(), name]
 			if t.failures.is_empty():
 				passed += 1

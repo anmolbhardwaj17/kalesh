@@ -781,6 +781,62 @@
    "parody": true,
    "board_style": "glow_box",
    "tagline": "Naan, nishchint"
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Main Bazar Tailors",
+    "deva": "मेन बाज़ार टेलर्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Fit Well Tailors",
+    "deva": "फिट वेल टेलर्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Traveller Mobile Shop",
+    "deva": "ट्रैवलर मोबाइल शॉप"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Sim Card Recharge Point",
+    "deva": "सिम कार्ड रिचार्ज पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "jeweller",
+   "text": {
+    "latn": "Paharganj Silver Jewels",
+    "deva": "पहाड़गंज सिल्वर ज्वेल्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "jeweller",
+   "text": {
+    "latn": "Chandni Beads and Silver",
+    "deva": "चांदनी बीड्स एंड सिल्वर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Station Medical Hall",
+    "deva": "स्टेशन मेडिकल हॉल"
+   },
+   "weight": 1
   }
  ]
 }

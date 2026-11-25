@@ -156,9 +156,9 @@ export class WorldCutter {
   addShells(shells: Iterable<Shell>): number {
     let cut = 0;
     for (const s of shells) {
-      const { tx, tz } = tileOf(s.anchor.x + this.offset.x, s.anchor.z + this.offset.z);
-      if (shellReach(s, tx, tz, this.offset) <= SHELL_REACH_M) {
-        this.bin(tx, tz).shells.push(this.shells.length);
+      const whole = shellTile(s, this.offset);
+      if (whole) {
+        this.bin(whole.tx, whole.tz).shells.push(this.shells.length);
         this.shells.push(s);
         continue;
       }
@@ -326,6 +326,16 @@ export class WorldCutter {
     const meshes = [...welders.values()].map((w) => w.mesh).filter((m) => m.idx.length > 0).sort((p, q) => rank(p.material) - rank(q.material) || (p.material < q.material ? -1 : p.material > q.material ? 1 : 0));
     return { tx, tz, id: tileId(tx, tz), origin: [x0, y0, z0], meshes, buildings, overhangM: Math.max(0, over), droppedUv, flipped };
   }
+}
+
+/**
+ * The tile a shell goes to whole: the tile of its anchor, or null when it reaches more than `SHELL_REACH_M` past it and
+ * is cut into parts. The area generator puts a building's facade placements in the same tile (P2-359), so a shop's wall
+ * and its module are always in one tile.
+ */
+export function shellTile(s: Shell, offset: P2): { tx: number; tz: number } | null {
+  const t = tileOf(s.anchor.x + offset.x, s.anchor.z + offset.z);
+  return shellReach(s, t.tx, t.tz, offset) <= SHELL_REACH_M ? t : null;
 }
 
 /** How far a shell would reach past the square of tile (tx, tz) (m). */

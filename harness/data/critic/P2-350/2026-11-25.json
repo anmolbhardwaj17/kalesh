@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-350",
+  "commit": "5012998d",
+  "sha": "5012998d5df12fd4757b101dd69926878710f933",
+  "date": "2026-11-25",
+  "hash": "7b51157af3bbf9e9",
+  "from": "harness/reports/critic/P2-350.md",
+  "imported": "2026-11-25T03:28:44.846Z",
+  "recorded": [
+    "kit_shop"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "kit_shop",
+      "scores": {
+        "shape": 8,
+        "size": 7.5,
+        "material": 7,
+        "wear": 7,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7.5,
+        "game": 8
+      },
+      "why": {
+        "shape": "a real recess and box room, level floor, straight shelf verticals, side walls at true 90 degrees from 1.5 m and 3 m (p50v_front_1m5, p50v_side_w, p50v_own_b, p50x_v3_mid",
+        "size": "room about 3 m deep, counter hip high, stool, sacks and cartons at human scale (p50v_front_1m5, p50x_v3_mid",
+        "material": "each wall is a flat photo cut with no stretch, still soft and print-like at 1.5 m; the side walls are stand-ins (p50v_front_1m5, p50v_side_w",
+        "wear": "stained plaster, chipped dado, dusty floor edge, but the floor and shelves are clean (p50v_front_1m5",
+        "detail": "real stool, counter, sacks, tube lights and fan are objects; shelf goods are print (p50x_v3_mid, p50v_own_a",
+        "mounting": "sill, pillars, jambs and awning sit on the walk with a real shadow, no gap at the opening (p50v_own_c, p50x_v3_mid",
+        "light": "real sun patch and shadow edge on the floor and side wall, night room lit from inside (p50v_front_1m5, p50n2_own_c",
+        "game": "trades read at once, open and welcoming, the room is right from any angle (p50v_own_a, p50v_side_e"
+      },
+      "note": "Average 7.44. Next: real per-wall owner nets, floor dust and wear, softer print on shelf goods"
+    }
+  ]
+}

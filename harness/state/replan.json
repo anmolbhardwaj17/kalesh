@@ -877,6 +877,78 @@
         "by": "orchestrator",
         "note": "Art-director: room cards to top, 2026 look, 12 night cards"
       }
+    },
+    {
+      "id": "RP-73",
+      "msg": "mmwvy4lp9",
+      "text": "Owner 2026-11-25: start the other districts fast after the golden street. Plan the district build (which districts first, the order, the tasks per district reusing the golden street kits and process) so it starts the moment the golden sign-off lands; check where districts sit against P3 (life and action) and propose the order.",
+      "at": "2026-11-25T09:54:02.631Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T10:11:50.568Z",
+        "by": "planner",
+        "note": "Planned PD-02, PD-07, ST-01 (P2-365 to P2-391, lane main): light slot studies P2-366 to P2-368 and P2-390 run now; builds depend on P2-165; zone scripts P2-365 first; M01 route drive P2-389 is the new thing to play; P2-391 one polish batch. Held tasks now wait for P2-166. Duplicates P2-392 to P2-418 skipped. decisions.md 2026-11-25 RP-73, DEFERRED row for district 4 on."
+      }
+    },
+    {
+      "id": "RP-74",
+      "msg": "mmwvyhz8n",
+      "text": "[screenshot: Red Fort at night from 36 m up, only the Lahori Gate lit, plain dark blocks inside the walls] I think the rest of the world should also be lit for red fort. It looks weird like this if only the center part is lit up. Also, I don't know what you have done you have just made red blocks...",
+      "at": "2026-11-25T10:04:22.065Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T10:04:22.065Z",
+        "by": "orchestrator",
+        "note": "P2-164 builder told to light the whole fort wall; P2-364 added for the fort interior buildings"
+      }
+    },
+    {
+      "id": "RP-75",
+      "msg": "mmww2kygy",
+      "text": "Can you put this car that we have built as of now in the latest build, so that at least I can test the bending, suspension, chassis and all that stuff? I know the body will come later and we'll put it later, but you know what I mean.",
+      "at": "2026-11-25T11:59:56.846Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T11:59:56.846Z",
+        "by": "orchestrator",
+        "note": "P2-420 added and started"
+      }
+    },
+    {
+      "id": "RP-76",
+      "msg": "mmww2v9t0",
+      "text": "Bro, I don't want a command like this. We have a button in dashboard, right? Play latest build. On click of it, I should get this.",
+      "at": "2026-11-25T12:06:33.250Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T12:06:33.250Z",
+        "by": "orchestrator",
+        "note": "P2-420 builder told: dashboard play choice for the test SUV"
+      }
+    },
+    {
+      "id": "RP-77",
+      "msg": "mmww33zlg",
+      "text": "You are saying a second street builder. Actually, I can't do that right now. My limit is less. I'm talking about the questions you asked me before. A1 was a second street builder. I don't think we can do that right now. Regarding one verifier per district, yeah, I guess we can do that. But it sho...",
+      "at": "2026-11-25T12:13:24.486Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T12:13:24.486Z",
+        "by": "orchestrator",
+        "note": "decisions.md entry; notes on P2-166, P2-366, P2-367"
+      }
+    },
+    {
+      "id": "RP-78",
+      "msg": "mmwwa2lo4",
+      "text": "ok naything is ok but whats the eta",
+      "at": "2026-11-25T15:28:32.572Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T15:28:32.572Z",
+        "by": "orchestrator",
+        "note": "Car lane order: P2-339, 340, 341 (Bichhoo) before P2-335 to 338 (damage)"
+      }
     }
   ]
 }

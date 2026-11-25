@@ -815,6 +815,38 @@
    "parody": true,
    "board_style": "glow_box",
    "tagline": "Light gayi? Humein bulao"
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Ajmeri Gate Bartan Store",
+    "deva": "अजमेरी गेट बर्तन स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Modern Steel Utensils",
+    "deva": "मॉडर्न स्टील यूटेंसिल्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Sharma Mewa Bhandar",
+    "deva": "शर्मा मेवा भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Ajmeri Masala Traders",
+    "deva": "अजमेरी मसाला ट्रेडर्स"
+   },
+   "weight": 1
   }
  ]
 }

@@ -237,6 +237,11 @@ function areaFiles(root) {
 export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, landmarks, lowAt, log = () => {} }) {
   const given = JSON.parse(fs.readFileSync(path.join(root, 'harness', 'data', 'dressing.json'), 'utf8'));
   const { library, accepted } = placeable(root, given);
+  // a builder's look at a kind under the critic bar (P2-353): DRESS_PREVIEW=kind,kind lays it anyway; the metric names
+  // it and golden_report.mjs fails the run, so a preview is never a counted result
+  const preview = String(process.env.DRESS_PREVIEW ?? '').split(',').map((k) => k.trim()).filter((k) => k && library.has(k) && !accepted.has(k));
+  for (const k of preview) accepted.add(k);
+  if (preview.length) log(`dressing: PREVIEW, laid under the critic bar for a builder's look only (never counted): ${preview.join(', ')}`);
   // the data's own faults stop the pass; a kind under the critic bar only leaves the street (withoutUnaccepted)
   const problems = checkDressing(given, library);
   if (problems.length) throw new Error(`dressing.json: ${problems.slice(0, 5).join('; ')}`);
@@ -411,7 +416,7 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
     medians.push({ ring: ringId, spec });
   }
   log(`dressing: ${points.length} blueprint points, ${beds.map((b) => `${b.count} beds in ${b.ring}`).join(', ') || 'no beds'}, ${medians.length} designed medians`);
-  return { data, edges, plans, walkY, blocked, worship, valuesOf, areaOf, junctionRings, rings, points, beds, medians, views, onSet: (set, x, z) => sets.y(set, x, z), onKerbway: (x, z) => Number.isFinite(sets.y('kerbway', x, z)) };
+  return { data, edges, plans, walkY, blocked, worship, valuesOf, areaOf, junctionRings, rings, points, beds, medians, views, preview, onSet: (set, x, z) => sets.y(set, x, z), onKerbway: (x, z) => Number.isFinite(sets.y('kerbway', x, z)) };
 }
 
 /** Is a world point inside a zebra crossing, a junction surface or a lane? The test of criterion 2 (dress.test.mjs). */
