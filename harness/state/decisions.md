@@ -238,3 +238,6 @@ cc_kiosk_sandstone kept within the medium prop 2,000 triangle budget (1,980) by 
 
 ## 2026-11-25 P2-349 rig posed by camera level
 The running gear is posed each tick only at the level the camera needs (all parts within 28.5 m, hubs and wheels past that, nothing out of view); arms, springs and frame are hidden past 25 m anyway. Saves about 0.018 ms a car (A/B in one session: all posed 0.0474, auto 0.0234). Why: posing every part of every car every tick was the cost rise after P2-326, not the drivetrain.
+
+## 2026-11-25 Faster car lane
+Anmol: "I think it can be faster. The car thing." The car chain P2-329 to P2-343 is mostly serial, so the time goes into per-run overhead (reading, lock waits, a verifier each). Decision: batch related tasks into one builder run (P2-330 with P2-331, P2-333 with P2-334, P2-337 with P2-338, P2-340 with P2-341), mark each done on its own; one verifier per look batch; P2-339's photo board and dimension sheet run now in the light slot. 15 runs become 11; estimate about 1 to 1.5 days instead of 2 to 3.
