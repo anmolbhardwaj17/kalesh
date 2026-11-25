@@ -200,3 +200,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 11:41 [P2-331] failed attempt 1: Zebra stripes show polygonal edges, hairpin loops at the windscreen base and bonnet crease, and a jagged sill line at 1600 px (criterion 2); stripe.gdshader unregistered
 - 2026-11-25 11:41 [P2-330] failed attempt 1: platform_row_cost 0.405 ms against 0.4 (two runs); wear levels barely distinguishable
 - 2026-11-25 11:41 [P2-331] start (attempt 2): Body loft kit: a smooth skin from side, top and front profiles, rebuilt per level
+- 2026-11-25 11:41 [P2-330] start (attempt 2): Versions of a body pack: the traffic mesh with its LOD chain, the parked bands, the far proxy
