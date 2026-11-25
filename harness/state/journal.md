@@ -155,3 +155,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 06:13 replan RP-71 from note mmwvefzzi: applied: Chrome agent generating tex_room_*_net in ChatGPT
 - 2026-11-25 06:13 mentor message mmwvefzzi handled (triage direction): Yes. A Chrome agent is making the 12 room nets in your ChatGPT now, saving to Downloads and to assets_inbox; then the art reviewer checks them.
 - 2026-11-25 06:16 mentor message mmwvel3pb handled (triage answer): Fine. The 12 room net cards stay on the dashboard; P2-350 builds with stand-in walls meanwhile.
+- 2026-11-25 06:17 mentor message mmwvelp14 handled (triage answer): Fixed: the cards were on main but the dashboard reads the checkout, which was on the shop task's branch. All 12 show now; refresh the page.
