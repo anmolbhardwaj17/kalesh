@@ -3,7 +3,8 @@
 ## Traffic bodies are MeshInstance3D nodes of the traffic mesh (its mesh LODs at the vehicle_models LOD_KEYS, two draw
 ## calls each); parked ones are MultiMesh bands by distance from the bay_row camera (close, near, mid, far: the
 ## numbers of game/world/systems/plot_dress.gd, with its shadow-only bands of the next lower level), paint and wear
-## per instance. Five paints and three wear levels run through the rows (the nearest cars already show all three).
+## per instance. Five paints and three wear levels run through the rows (the nearest cars already show all three: the first pair
+## heavy, the next clean, the next half).
 ## - build(car, parked, traffic, copies): makes the row (copies: that many more rows on the same spots, the GPU cost
 ##   probe's amplifier); show(on): shows or hides all of it (the cost A/B).
 ## - view(name): bay_row (along the row from its south end), bay_row_near (the first parked cars close), bay_lod_<d> (one traffic body at d metres on the strip,
@@ -22,7 +23,7 @@ const BAND_MESH := ["close", "near", "mid", "far"]
 ## The shadow-only band of each band (the next lower level; the far band casts none).
 const SHADOW_MESH := ["near", "mid", "far", ""]
 const PAINTS := [Color("#e9e7e1"), Color("#a9adb2"), Color("#a3201c"), Color("#1f3f7a"), Color("#17181a")]
-const WEARS := [0.05, 0.45, 0.9]
+const WEARS := [0.0, 0.5, 1.0]
 const ROW_START_Z := -24.0
 const PARKED_X := 6.2
 const PARKED_GAP := 5.3
@@ -97,7 +98,7 @@ func _parked_bands(rows: Array, per_band: Array, bands: Dictionary, cp: int) -> 
 				mm.set_instance_transform(k, rows[i])
 				# paint in linear (INSTANCE_CUSTOM is not converted as a source_color uniform is), wear in alpha
 				var p: Color = (PAINTS[i % PAINTS.size()] as Color).srgb_to_linear()
-				mm.set_instance_custom_data(k, Color(p.r, p.g, p.b, 1.0 + float(WEARS[(i / 2) % WEARS.size()])))
+				mm.set_instance_custom_data(k, Color(p.r, p.g, p.b, 1.0 + float(WEARS[(i / 2 + 2) % WEARS.size()])))
 			var mi := MultiMeshInstance3D.new()
 			mi.name = "Parked_%s%s_%d" % [BAND_MESH[b], "_shadow" if shadow == 1 else "", cp]
 			mi.multimesh = mm
@@ -114,7 +115,7 @@ func _traffic(traffic: int, cp: int) -> void:
 		var lane := -1.0 if i % 2 == 0 else 1.0
 		var mi := MeshInstance3D.new()
 		mi.name = "Traffic_%d_%d" % [i, cp]
-		mi.mesh = PackModels.painted(model, "traffic", PAINTS[(i + 2) % PAINTS.size()], float(WEARS[i % WEARS.size()]))
+		mi.mesh = PackModels.painted(model, "traffic", PAINTS[(i + 2) % PAINTS.size()], float(WEARS[(i + 1) % WEARS.size()]))
 		# northbound on the left lane (India drives on the left), southbound on the right
 		var h := 0.0 if lane < 0.0 else PI
 		mi.transform = Transform3D(Basis(Vector3.UP, h), Vector3(lane * LANE_X, 0.0, ROW_START_Z - 6.0 - float(i / 2) * TRAFFIC_GAP))

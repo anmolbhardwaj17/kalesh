@@ -18,6 +18,9 @@ void fragment() {
 	// a square wave from the distance to the stripe's middle, its edges blended over one pixel
 	float d = abs(fract(f) - 0.5) - 0.25;
 	float s = smoothstep(-w * 0.5, w * 0.5, d);
+	// where a pixel spans most of a stripe pair (a grazing rim, a tight corner seen edge on) the stripes cannot be
+	// drawn: they fade to their mean grey instead of aliasing into a dotted line
+	s = mix(s, 0.5, smoothstep(0.25, 0.6, w));
 	vec3 c = mix(dark.rgb, light.rgb, s);
 	// the inside of the open underside reads grey, never as stripes
 	ALBEDO = FRONT_FACING ? c : vec3(0.18);

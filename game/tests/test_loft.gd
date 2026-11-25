@@ -70,6 +70,54 @@ func test_value_tables_blend_smoothly() -> void:
 	t.near(Profile.value(tb, 0.01), 1.0, 0.001, "flat at a key (no kink along the length)")
 
 
+func test_tables_are_monotone_cubics() -> void:
+	var tb := PackedVector2Array([Vector2(0.0, 1.0), Vector2(1.0, 3.0), Vector2(2.0, 3.0), Vector2(3.0, 2.0)])
+	var lo := INF
+	var hi := -INF
+	var worst := 0.0
+	var last := Profile.value(tb, 0.0)
+	var last_d := 0.0
+	for i in range(1, 301):
+		var z := i * 0.01
+		var v := Profile.value(tb, z)
+		lo = minf(lo, v)
+		hi = maxf(hi, v)
+		var dv := (v - last) / 0.01
+		if i > 1:
+			worst = maxf(worst, absf(dv - last_d))
+		last = v
+		last_d = dv
+	t.ok(lo >= 1.0 - 1e-5 and hi <= 3.0 + 1e-5, "no overshoot past the keys (%.4f to %.4f)" % [lo, hi])
+	t.less(worst, 0.12, "the slope never jumps, at a key or between (worst step %.4f per 1 cm)" % worst)
+	t.near(Profile.value(tb, 1.5), 3.0, 1e-5, "flat between two equal keys")
+
+
+func test_smooth_min() -> void:
+	t.near(Curve2.smin(0.1, 0.5), 0.1, 1e-6, "far apart it is the smaller")
+	var worst := 0.0
+	for i in range(1, 401):
+		var a := i * 0.001
+		worst = maxf(worst, Curve2.smin(a, 0.2) - minf(a, 0.2))
+	t.ok(worst <= 0.0, "never over the hard minimum (%.5f)" % worst)
+	var d1 := (Curve2.smin(0.2001, 0.2) - Curve2.smin(0.1999, 0.2)) / 0.0002
+	t.ok(d1 > 0.2 and d1 < 0.8, "no kink where the two hand over (slope %.3f there)" % d1)
+
+
+func test_line_values_have_a_smooth_slope() -> void:
+	# a line with one corner, read at many z: the slope changes in small steps (a cubic between the dense points)
+	var c := Curve2.curve(PackedVector2Array([Vector2(0, 0), Vector2(1, 0.2), Vector2(2, 0.2)]), PackedFloat32Array([0.0, Curve2.AUTO, 0.0]), PackedVector2Array(), true)
+	var zs := PackedFloat32Array()
+	for i in 2001:
+		zs.append(i * 0.001)
+	var y := Curve2.values_at(c, zs)
+	var worst := 0.0
+	for i in range(2, zs.size()):
+		var s0 := (y[i - 1] - y[i - 2]) / 0.001
+		var s1 := (y[i] - y[i - 1]) / 0.001
+		worst = maxf(worst, absf(s1 - s0))
+	t.less(worst, 0.004, "no step in the slope along the line (worst %.5f per mm)" % worst)
+
+
 func test_test_saloon_levels() -> void:
 	Loft.clear()
 	var r := Loft.load_id("test_saloon")
@@ -131,6 +179,15 @@ func _check_level(a: Dictionary, k: int) -> void:
 				worst = maxf(worst, absf(v[j * m + s].distance_to(v[j * m + s + 1]) - 0.008))
 		t.less(worst, 0.0006, "player level: each feature line is two rows 8 mm apart (worst %.4f m off)" % worst)
 		var strips := 0
-		for b: int in a.strip:
-			strips += b
+		var shared := 0
+		var idx: PackedInt32Array = a.idx
+		var strip_b: PackedByteArray = a.strip
+		for q in strip_b.size():
+			strips += strip_b[q]
+			if strip_b[q] == 1:
+				for e in 3:
+					# a strip face's vertices are its own (none of the grid's), one normal across each station
+					if idx[q * 3 + e] < ns * m:
+						shared += 1
 		t.ok(strips == 2 * 2 * 2 * (ns - 1), "player level: the strip faces of two lines on both sides (%d)" % strips)
+		t.ok(shared == 0, "player level: the feature strips draw on vertices of their own (%d grid vertices used)" % shared)

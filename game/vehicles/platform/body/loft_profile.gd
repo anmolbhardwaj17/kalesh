@@ -15,7 +15,7 @@
 ##          face; along the body too unless nose_len_m or tail_len_m gives one length for every end corner).
 ##   features  the side lines drawn as creases: two rows 8 mm apart ("shoulder", "swage").
 ## A vertex radius r in a polyline: a corner of that radius; none: as round as its legs allow (loft_curve.gd AUTO).
-## Values between the keys of a per station table blend with smootherstep (no kink along the length).
+## Values between the keys of a per station table follow a monotone cubic (no kink along the length, no overshoot).
 ## `read(profile)` answers {errors, prof}: prof holds zf, zr (the end faces), the dense lines (loft_curve.gd curves over
 ## z) and the tables. Errors are named `loft_<what>:<field>`.
 ## No class_name: loaded by path.
@@ -156,7 +156,9 @@ static func _table(v: Variant, name: String, errs: Array[String]) -> PackedVecto
 	return out
 
 
-## The value of a table at z: smootherstep between keys, the end value outside.
+## The value of a table at z: a monotone cubic through the keys (flat at the two end keys and where the values turn,
+## the harmonic mean of the neighbouring slopes elsewhere: no kink, no overshoot, and no stop at every key as
+## smootherstep makes, which bends the stripes at each key), the end value outside.
 static func value(t: PackedVector2Array, z: float) -> float:
 	var n := t.size()
 	if n == 1 or z <= t[0].x:
@@ -166,9 +168,29 @@ static func value(t: PackedVector2Array, z: float) -> float:
 	var k := 0
 	while t[k + 1].x < z:
 		k += 1
-	var f := (z - t[k].x) / (t[k + 1].x - t[k].x)
-	f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0)
-	return lerpf(t[k].y, t[k + 1].y, f)
+	var h := t[k + 1].x - t[k].x
+	var f := (z - t[k].x) / h
+	var m0 := _slope(t, k) * h
+	var m1 := _slope(t, k + 1) * h
+	var f2 := f * f
+	var f3 := f2 * f
+	return t[k].y * (2.0 * f3 - 3.0 * f2 + 1.0) + m0 * (f3 - 2.0 * f2 + f) + t[k + 1].y * (-2.0 * f3 + 3.0 * f2) + m1 * (f3 - f2)
+
+
+## The slope of a table at key k (Fritsch and Carlson): 0 at the end keys and where the neighbouring secants change
+## sign, their weighted harmonic mean between.
+static func _slope(t: PackedVector2Array, k: int) -> float:
+	if k == 0 or k == t.size() - 1:
+		return 0.0
+	var h0 := t[k].x - t[k - 1].x
+	var h1 := t[k + 1].x - t[k].x
+	var d0 := (t[k].y - t[k - 1].y) / h0
+	var d1 := (t[k + 1].y - t[k].y) / h1
+	if d0 * d1 <= 0.0:
+		return 0.0
+	var w0 := 2.0 * h1 + h0
+	var w1 := h1 + 2.0 * h0
+	return (w0 + w1) / (w0 / d0 + w1 / d1)
 
 
 ## A line over [zf, zr] as a dense curve: held flat past its own ends; with an end leg direction (into the body from

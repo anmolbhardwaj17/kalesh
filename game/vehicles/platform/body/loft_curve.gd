@@ -19,6 +19,8 @@ const CORNER_N := 16
 ## A fine curve (a body line, built once per body) refines its corners until no step turns more than this.
 const FINE_TURN := deg_to_rad(1.0)
 const AUTO := -1.0
+## The blend of smin when none is given: a share of the smaller value.
+const SMIN_K := 0.3
 ## The share of a leg an AUTO corner may take next to a fixed one (a sliver of straight line stays).
 const AUTO_FILL := 0.98
 ## The quartic Bernstein weights and their derivatives at the CORNER_N + 1 samples (built once).
@@ -70,7 +72,7 @@ static func reaches(pts: PackedVector2Array, radii: PackedFloat32Array, fixed :=
 		# half of a leg shared with another corner, most of a leg that ends at a line end or a sharp vertex
 		var ca := la * (0.9 if i == 1 or radii[i - 1] == 0.0 else 0.5)
 		var cb := lb * (0.9 if i == n - 2 or radii[i + 1] == 0.0 else 0.5)
-		var w := minf(K_REACH * r * tan(turn * 0.5), minf(ca, cb))
+		var w := smin(K_REACH * r * tan(turn * 0.5), smin(ca, cb))
 		d[i] = Vector2(w, w)
 	for i in range(1, n - 1):
 		if auto[i] == 0:
@@ -79,9 +81,17 @@ static func reaches(pts: PackedVector2Array, radii: PackedFloat32Array, fixed :=
 		var lb := pts[i + 1].distance_to(pts[i])
 		var ca := (la - d[i - 1].y) * AUTO_FILL if auto[i - 1] == 0 else la * 0.5
 		var cb := (lb - d[i + 1].x) * AUTO_FILL if auto[i + 1] == 0 else lb * 0.5
-		var w := maxf(0.0, minf(ca, cb))
+		var w := maxf(0.0, smin(ca, cb))
 		d[i] = Vector2(w, w)
 	return d
+
+
+## A smooth minimum (never over the hard one): two limits on a corner's reach hand over without a kink, so the
+## corners of a section change smoothly from station to station (a hard min puts a kink across the stripes).
+static func smin(a: float, b: float, blend := -1.0) -> float:
+	var k := blend if blend > 0.0 else SMIN_K * maxf(minf(absf(a), absf(b)), 1e-6)
+	var h := maxf(k - absf(a - b), 0.0) / k
+	return minf(a, b) - h * h * k * 0.25
 
 
 ## The dense curve of a polyline with G2 corners (see the header).
@@ -204,10 +214,13 @@ static func trim(c: Dictionary, cut_front: int, cut_back: int) -> Dictionary:
 	return out
 
 
-## Values of a curve that runs forward in x (a line over z): y at each x of `xs` (sorted ascending), linear between
-## the dense points; x outside the curve takes its end value.
+## Values of a curve that runs forward in x (a line over z): y at each x of `xs` (sorted ascending), a cubic Hermite
+## between the dense points on their own tangents (linear would turn the slope in steps of a degree at every dense
+## point: a stair in the stripe test along the body); x outside the curve takes its end value.
 static func values_at(c: Dictionary, xs: PackedFloat32Array) -> PackedFloat32Array:
 	var p: PackedVector2Array = c.p
+	var ti: PackedVector2Array = c.tin
+	var to: PackedVector2Array = c.tout
 	var out := PackedFloat32Array()
 	out.resize(xs.size())
 	var k := 0
@@ -223,8 +236,34 @@ static func values_at(c: Dictionary, xs: PackedFloat32Array) -> PackedFloat32Arr
 		elif x >= b.x:
 			out[i] = b.y
 		else:
-			out[i] = lerpf(a.y, b.y, (x - a.x) / maxf(b.x - a.x, 1e-9))
+			out[i] = _hermite_y(a, b, to[k], ti[k + 1], x)
 	return out
+
+
+## y of the Hermite segment from a to b (unit tangents ta, tb scaled by the chord) where its x is `x` (a <= x <= b in
+## x): Newton on x(f) from the linear guess, kept inside the segment.
+static func _hermite_y(a: Vector2, b: Vector2, ta: Vector2, tb: Vector2, x: float) -> float:
+	var dx := b.x - a.x
+	if dx < 1e-7:
+		return lerpf(a.y, b.y, 0.5)
+	var L := a.distance_to(b)
+	var m0 := ta * L
+	var m1 := tb * L
+	# a tangent that would fold x back (a crease, or a turn too fast for the chord) falls back to the chord
+	if m0.x < 0.0 or m1.x < 0.0 or m0.x > 3.0 * dx or m1.x > 3.0 * dx:
+		return lerpf(a.y, b.y, (x - a.x) / dx)
+	var f := (x - a.x) / dx
+	for it in 6:
+		var f2 := f * f
+		var f3 := f2 * f
+		var xf := (2.0 * f3 - 3.0 * f2 + 1.0) * a.x + (f3 - 2.0 * f2 + f) * m0.x + (-2.0 * f3 + 3.0 * f2) * b.x + (f3 - f2) * m1.x
+		var dxf := (6.0 * f2 - 6.0 * f) * a.x + (3.0 * f2 - 4.0 * f + 1.0) * m0.x + (-6.0 * f2 + 6.0 * f) * b.x + (3.0 * f2 - 2.0 * f) * m1.x
+		if absf(dxf) < 1e-9:
+			break
+		f = clampf(f - (xf - x) / dxf, 0.0, 1.0)
+	var g2 := f * f
+	var g3 := g2 * f
+	return (2.0 * g3 - 3.0 * g2 + 1.0) * a.y + (g3 - 2.0 * g2 + f) * m0.y + (-2.0 * g3 + 3.0 * g2) * b.y + (g3 - g2) * m1.y
 
 
 ## The position and unit tangent at arc length `at` (clamped to the curve), with a walking hint: answers

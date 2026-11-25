@@ -9,7 +9,8 @@
 ##    fixed point count in three spans split at the two feature lines: at the player level each feature line is two
 ##    rows 8 mm apart (a crisp crease, not a broken normal); lower levels keep one row.
 ## 3. Skin: the sections joined into one quad grid, normals from the surface (the section's own tangent across the
-##    track along the stations), its own (u, v): u along the length 0 (nose) to 1 (tail), v round the section 0 (right
+##    grid line's own tangent, from a second section NORM_DZ along at the levels marked exact; a feature strip on
+##    vertices of its own), its own (u, v): u along the length 0 (nose) to 1 (tail), v round the section 0 (right
 ##    underside lip) to 1 (top centre) to 2 (left lip). The left half is the right half built again with x negated and
 ##    the winding turned (never a negative scale), sharing the centre line. The ends are flat faces (loft_cap.gd).
 ## 7. Levels by building again with fewer stations and points (LEVELS), never by cutting triangles away.
@@ -30,19 +31,21 @@ const BODY_DIR := "res://data/vehicles/platform/bodies/"
 ## turning's pull on the points is capped there, so a tight corner never makes slivers against long station gaps). Triangle aims (section 8 table, P2-331): player 14,000
 ## to 18,000, traffic 4,000 to 5,000, level 1 1,400 to 2,000, level 2 400 to 600.
 const LEVELS := [
-	{"name": "player", "stations": 96, "spans": [6, 8, 5, 4, 10, 7], "rows": 2, "gap": 0.2, "lattice": 0.05, "min_seg": 0.007},
-	{"name": "traffic", "stations": 52, "spans": [4, 5, 2, 3, 4, 4], "rows": 1, "gap": 0.4, "lattice": 0.1, "min_seg": 0.012},
+	{"name": "player", "stations": 96, "spans": [6, 7, 5, 4, 10, 8], "rows": 2, "gap": 0.08, "lattice": 0.05, "min_seg": 0.007, "exact": true},
+	{"name": "traffic", "stations": 52, "spans": [4, 5, 2, 3, 4, 4], "rows": 1, "gap": 0.4, "lattice": 0.1, "min_seg": 0.012, "exact": true},
 	{"name": "l1", "stations": 30, "spans": [2, 3, 2, 2, 3, 3], "rows": 1, "gap": 0.6, "lattice": 0.18, "min_seg": 0.035},
 	{"name": "l2", "stations": 14, "spans": [1, 2, 1, 1, 2, 2], "rows": 1, "gap": 1.2, "lattice": 0.32, "min_seg": 0.06},
 ]
 ## Half the gap between a feature line's two rows (8 mm apart).
 const ROW_H := 0.004
 ## Station placement: arc length and turning weights (metres and radians of any line per station unit).
-const ST_L := 0.3
+const ST_L := 0.06
 const ST_TURN := 0.07
 ## The sections' change along the body: radians of corner turn gained or lost per station unit, sampled every SHAPE_DZ.
 const ST_SHAPE := 0.06
 const SHAPE_DZ := 0.02
+## The step along the body of the second section a station builds for its normals (metres).
+const NORM_DZ := 0.001
 ## The least gap between two stations.
 const MIN_DZ := 0.0005
 ## A quad takes its other diagonal only when that folds it this much less (cosine, about two degrees).
@@ -50,13 +53,15 @@ const FOLD_SWITCH := 0.0007
 ## The least gap between an end station and the next (the first strip lies nearly in the end face).
 const END_DZ := 0.0005
 ## Section resampling: the same for the points of a span.
-const SEC_L := 0.12
+const SEC_L := 0.08
 const SEC_TURN := 0.07
 ## The share of plain arc length steps mixed into the section spread.
-const SEC_EVEN := 0.12
+const SEC_EVEN := 0.25
 ## The roof edge stays this far over the belt (the deck of a bonnet or boot), blended in over DECK_SOFT.
 const DECK_MIN := 0.03
 const DECK_SOFT := 0.02
+## The blend of the section's clamps (the roof edge inside the belt, the deck under the top): metres.
+const CLAMP_SOFT := 0.02
 ## The skin's paint: neutral grey (the shader repaints relative to PAINT_REF), class 0.
 const PAINT := Color(0.7, 0.7, 0.7)
 const PAINT_REF := 0.4479
@@ -209,6 +214,20 @@ static func skin(prof: Dictionary, imp: Dictionary, lv: Dictionary) -> Dictionar
 		sec_pos.append(r.p)
 		sec_tan.append(r.t)
 		sec_v.append(r.v)
+	# the sections again a hair along (NORM_DZ, back at the tail): the true surface tangent along each grid line for
+	# the normals (a chord to the neighbouring stations cuts through a corner where the grid line slides round it)
+	# (the levels seen from 30 m on keep the cheaper chord to the neighbouring stations)
+	var exact := bool(lv.get("exact", false))
+	var ze := PackedFloat32Array()
+	var sec_e := []
+	if exact:
+		for j in ns:
+			ze.append(zs[j] + (NORM_DZ if j < ns - 1 else -NORM_DZ))
+		var vals_e := {}
+		for k: String in L:
+			vals_e[k] = Curve2.values_at(L[k], ze)
+		for j in ns:
+			sec_e.append((section(prof, vals_e, j, ze[j], lv) as Dictionary).p)
 	var m: int = (sec_pos[0] as PackedVector2Array).size()
 	var verts := PackedVector3Array()
 	var tans := PackedVector3Array()
@@ -232,16 +251,36 @@ static func skin(prof: Dictionary, imp: Dictionary, lv: Dictionary) -> Dictionar
 				norms[i] = Vector3(0.0, 0.0, -1.0 if j == 0 else 1.0)
 				continue
 			var d := verts[i + m] - verts[i - m]
+			if exact:
+				var pe: Vector2 = (sec_e[j] as PackedVector2Array)[k]
+				d = Vector3(pe.x, pe.y, ze[j]) - verts[i]
 			norms[i] = tans[i].cross(d).normalized()
 	var idx := PackedInt32Array()
 	var strip := PackedByteArray()
 	var strip_k := _strip_rows(lv, m)
+	# a feature strip has vertices of its own with one normal across (the mean of its two rows): an 8 mm band of one
+	# shade, a crisp line; sharing the rows' normals it would sweep through the stripes in a pixel (a dotted line)
+	var dup := {}
+	for sk: int in strip_k:
+		for j in ns:
+			var i0 := j * m + sk
+			var nm := (norms[i0] + norms[i0 + 1]).normalized()
+			for q in 2:
+				dup[i0 + q] = verts.size()
+				verts.append(verts[i0 + q])
+				norms.append(nm)
+				uvs.append(uvs[i0 + q])
 	for j in ns - 1:
 		for k in m - 1:
 			var a := j * m + k
 			var b := a + 1
 			var c := a + m + 1
 			var d := a + m
+			if k in strip_k:
+				a = dup[a]
+				b = dup[b]
+				c = dup[c]
+				d = dup[d]
 			# one diagonal everywhere (a varying one saws the stripes), the other only where it folds the quad clearly
 			# less or, in a flat quad by an end face, leaves no thin triangle
 			var pa := verts[a]
@@ -336,8 +375,8 @@ static func keys(prof: Dictionary, vals: Dictionary, j: int, z: float) -> Packed
 	var wb := wsh - (ybelt - ysh) * tan(lean)
 	var g := yt - crown - ybelt
 	# a smooth max: the deck never sinks under DECK_MIN over the belt
-	var ye := minf(ybelt + DECK_MIN + DECK_SOFT * log(1.0 + exp((g - DECK_MIN) / DECK_SOFT)), yt - crown * 0.3)
-	wr = minf(wr, wb - 0.04)
+	var ye := ybelt + Curve2.smin(DECK_MIN + DECK_SOFT * log(1.0 + exp((g - DECK_MIN) / DECK_SOFT)), yt - crown * 0.3 - ybelt, CLAMP_SOFT)
+	wr = Curve2.smin(wr, wb - 0.04, CLAMP_SOFT)
 	var s0 := Vector2(maxf(ws - lip, 0.02), yb)
 	var s1 := Vector2(ws, yb)
 	var s2 := Vector2(wsw, ysw)
@@ -404,8 +443,9 @@ static func resample(c: Dictionary, lv: Dictionary) -> Dictionary:
 	var out_t := PackedVector2Array()
 	var out_v := PackedFloat32Array()
 	var hint := 0
+	var wts := _weights(c, float(lv.min_seg))
 	for si in 6:
-		var arcs := _spread(c, float(bounds[si][0]), float(bounds[si][1]), int(sp[si]) + 1, float(lv.min_seg))
+		var arcs := _spread(c, wts, float(bounds[si][0]), float(bounds[si][1]), int(sp[si]) + 1)
 		# a sub span joins the one before at their shared point; across a two row feature line both rows stay
 		var gap := h > 0.0 and (si == 2 or si == 3)
 		for q in arcs.size():
@@ -440,9 +480,9 @@ static func _arc_of(c: Dictionary, v: Vector2) -> float:
 	return at
 
 
-## n arc positions from a to b at equal steps of arc length and turning (the turning's weight capped at one unit per
-## min_seg of arc).
-static func _spread(c: Dictionary, a: float, b: float, n: int, min_seg: float) -> PackedFloat32Array:
+## The spread weight along a dense section: arc length and turning so far (the turning's weight capped at one unit
+## per min_seg of arc), once per section.
+static func _weights(c: Dictionary, min_seg: float) -> PackedFloat32Array:
 	var s: PackedFloat32Array = c.s
 	var tu: PackedFloat32Array = c.turn
 	var w := PackedFloat32Array()
@@ -450,6 +490,12 @@ static func _spread(c: Dictionary, a: float, b: float, n: int, min_seg: float) -
 	for k in range(1, s.size()):
 		var ds := s[k] - s[k - 1]
 		w[k] = w[k - 1] + ds / SEC_L + minf((tu[k] - tu[k - 1]) / SEC_TURN, ds / min_seg)
+	return w
+
+
+## n arc positions from a to b at equal steps of the spread weight w.
+static func _spread(c: Dictionary, w: PackedFloat32Array, a: float, b: float, n: int) -> PackedFloat32Array:
+	var s: PackedFloat32Array = c.s
 	var wa := _interp(s, w, a)
 	var wb := _interp(s, w, b)
 	var out := PackedFloat32Array()
