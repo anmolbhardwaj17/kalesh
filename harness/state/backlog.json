@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T02:30:45.457Z",
+  "updated": "2026-11-25T02:30:49.051Z",
   "phases": [
     {
       "id": "P0",
@@ -16435,13 +16435,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T02:10:15.908Z",
       "model": "opus",
       "type": "bug",
-      "started": "2026-11-25T02:11:12.958Z"
+      "started": "2026-11-25T02:11:12.958Z",
+      "done": "2026-11-25T02:30:49.023Z",
+      "summary": "Root cause: the street counting rule read the stored pass (7.5 bar), so kinds merged under the one round rule left the street. streetStanding in scores.mjs also takes a critic score of 7.0 or more with no line under 6 from 2026-11-24 on; no record edited. Self-check: kiosks 6 on pd01_chowk (range 4 to 8, was 0), shots pd01k_kiosk read, failing-then-passing test in dressing.test.ts, 50 plus 67 related tests passed, typecheck ok. Red lines left: balance on P2-307, rescore P2-352, poles and cables P2-353.",
+      "commit": "d88e6acc"
     },
     {
       "id": "P2-352",
