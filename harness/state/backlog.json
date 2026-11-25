@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T22:09:27.302Z",
+  "updated": "2026-11-25T22:09:31.330Z",
   "phases": [
     {
       "id": "P0",
@@ -16182,7 +16182,7 @@
         "Scenario `platform_crash_wall` (course, input only, into the wall on the flyover lane): at 30 and at 60 km/h a dent shows on the nose within 1 tick of the contact, the 60 km/h dent is at least twice as deep as the 30 km/h one and never past its part's cap; health falls by 105 to 135 at 30 km/h and 270 to 330 at 60 km/h; a 3 km/h touch leaves no dent and no loss",
         "Shots `bay_front34`, `bay_side` and a close shot (1 to 3 m) after the head-on hit and after a side scrape along a wall (`platform_scrape`), beside the two photos: the verifier reads bent metal with creases and chipped paint, streaks along the car for the scrape, and no mark on glass or lamps",
         "Unit tests: 17 hits keep 16 dents (the two nearest merge); a hit within 0.6 of a radius deepens the old dent; depth never passes the part cap; glass vertices move 0 mm",
-        "Cost: 16 dents add under 0.03 ms of GPU time in `bay_chase` (perf window on a quiet machine, load printed) and reading contacts adds under 0.005 ms a tick",
+        "Cost: 16 dents add under 0.05 ms of GPU time in bay_chase on the gentle-cut player body (200,000 to 300,000 triangles; perf window on a quiet machine, load printed) and reading contacts adds under 0.005 ms a tick",
         "`damage_state()` then `apply_damage_state()` on a fresh car: `bay_front34` differs in under 0.5 percent of its pixels, and the packed state is under 400 bytes",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
         "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
