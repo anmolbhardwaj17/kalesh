@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T21:09:02.671Z",
+  "updated": "2026-11-25T21:09:06.388Z",
   "phases": [
     {
       "id": "P0",
@@ -5882,7 +5882,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-15: the same board (Dilli Hindustani Patrika) appears three times on one corner. Sign picks must not repeat within one facade or corner, and rarely within a street.",
-        "Audit plan 2026-11-15 (S18): owner uploads are checked on arrival and used in game only after a critic sees them in place (P2-153)."
+        "Audit plan 2026-11-15 (S18): owner uploads are checked on arrival and used in game only after a critic sees them in place (P2-153).",
+        "Look-judge PD-01 2026-11-25: basic boards, plain one-colour cards with one line of text, no logo, phone number or border (v02 Press Stationers, v13 one-word vertical blades). Off the golden corridor; check the corridor's boards when this runs."
       ],
       "created": "2026-11-14T17:20:37.299Z",
       "model": "sonnet",
