@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T16:03:21.335Z",
+  "updated": "2026-11-25T16:03:34.371Z",
   "phases": [
     {
       "id": "P0",
@@ -16004,10 +16004,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "partial",
       "attempts": 2,
       "notes": [
-        "attempt 1 failed: Critic: veh_lamp_head 6.19 (shape 5, wear 5), veh_lamp_tail 6.13 (wear 5, shape 5.5): three round bowls in a pod, toy-like beside the photos. Shimmer of bay_front34: 32 px whole view (22 on the older wheel mesh, P2-326), body exactly 10 with no margin. scenarios.json note for platform_cabin still says pack plus running gear."
+        "attempt 1 failed: Critic: veh_lamp_head 6.19 (shape 5, wear 5), veh_lamp_tail 6.13 (wear 5, shape 5.5): three round bowls in a pod, toy-like beside the photos. Shimmer of bay_front34: 32 px whole view (22 on the older wheel mesh, P2-326), body exactly 10 with no margin. scenarios.json note for platform_cabin still says pack plus running gear.",
+        "partial over the lane limit (--force), lane cars already had P2-331"
       ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
@@ -16021,7 +16022,17 @@
           "at": "2026-11-25T14:37:08.128Z"
         }
       ],
-      "order": 10
+      "order": 10,
+      "partial": {
+        "at": "2026-11-25T16:03:34.349Z",
+        "reason": "Round 2 of 2 spent: veh_lamp_head 6.81 under 7.0 (octagon bowls, blown night strip); every other criterion met. The Bichhoo gets its own lamps in P2-341, which carries the fix.",
+        "followup": "P2-341",
+        "lane": "cars",
+        "forced": true
+      },
+      "summary": "Shared part builders: 8 glass panes with a 15 mm rubber edge, swept head and tail lamp shells with signature strips and LED bars, a grille, plates from a code-made sheet (DL 9C KL 2611, KHATARA, no real mark). Verifier at b2eaa2c5: head 526, tail 330, grille 248, glass 720 tris; pool light 0 mm from mount; body shimmer 8 px (wheel 22 px is P2-326); platform_parts, platform_cabin, car_accel, platform_loft ok; npm test ok; 0 console errors. Critic head 6.81, tail 7.00.",
+      "done": "2026-11-25T16:03:34.349Z",
+      "commit": "998f9da8"
     },
     {
       "id": "P2-334",
