@@ -33,6 +33,9 @@
 ##   edges {kind, near: [x, z], limit, sets}  the grey world's edge layer (P2-193): {info, sites: [{id, kind (exit, arm,
 ##                            closure, gate, edge), name, barrier, x, y, z, dir, w, set, at, distM}]}; `sets` true opens
 ##                            every mission set (the debug key), false shuts them
+##   boards {at: [x, z], radiusM, list}  the shop board census (P2-362, game/debug/board_census.gd): every front board of
+##                            the live tiles, its bay's room and the cells the kit shader can draw on it: {boards, shops,
+##                            matched, mismatched, noRoom, byKit, byTrade, bad, list}
 ##   surface {points: [[x, z]]}  for each point a ray down from above everything against the colliders, and the highest
 ##                            drawn surface there: [{x, z, hit, colliderY, drawn, drawnY, material, gapM}]
 ##   watch {on}               starts ({on: true}) or stops ({on: false}) a per-tick record of the player against the drawn
@@ -162,6 +165,9 @@ func hook(a: Array) -> Dictionary:
 		"tris":
 			# the triangle dump for the coplanar overlap audit (P2-076, shimmer_tris.gd)
 			return _child("ShimmerTris", "res://debug/shimmer_tris.gd").dump(o)
+		"boards":
+			# (P2-362) the shop board census: every front board of the live tiles against its bay's room (board_census.gd)
+			return load("res://debug/board_census.gd").run(city, o)
 		"tunnel_tex":
 			# the owner's images in the tunnel materials (P2-074): {on: false} shows the procedural surfaces (the A/B)
 			if city.infra == null:
@@ -183,7 +189,7 @@ func hook(a: Array) -> Dictionary:
 			out["readMs"] = _ds.read_ms if _ds != null else 0.0
 			out["offCells"] = _off_cells()
 			return {"ok": true, "result": out}
-	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, tunnel_tex, watch)" % cmd}
+	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, boards, tunnel_tex, watch)" % cmd}
 
 
 ## The named debug child node, made from `script` on first use.

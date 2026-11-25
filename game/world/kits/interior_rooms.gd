@@ -171,8 +171,10 @@ static func _code(room: String) -> int:
 ## width, metres), kit, cls (SHOP or WINDOW)}. Answers one room code per item (index into ROOMS, DARK, or -1 when the
 ## class is -1). Shops: the bay's weighted pick from its kit's TRADES, unless a neighbouring shop in the same row (same
 ## facing, same floor, side by side) already shows it; then the next of its order. Windows: the weighted pick of UPPER.
-## The draw reads the bay's place and floor index (`floors`), never its height (P2-190).
-static func assign(items: Array) -> PackedInt32Array:
+## The draw reads the bay's place and floor index (`floors`), never its height (P2-190). (P2-362) `allowed`: kit ->
+## {room code: true}, the shop rooms whose trade has a front board in the kit's sign atlas (board_trades.gd); a shop of a
+## kit listed there takes only those, so its board can always name its trade. Left out, every trade of TRADES.
+static func assign(items: Array, allowed: Dictionary = {}) -> PackedInt32Array:
 	var out := PackedInt32Array()
 	out.resize(items.size())
 	out.fill(-1)
@@ -204,6 +206,14 @@ static func assign(items: Array) -> PackedInt32Array:
 			if out[j] >= 0:
 				taken[out[j]] = true
 		var order := _order(trades, x, z, fl[i])
+		var ok: Dictionary = allowed.get(str(it.kit), {})
+		if not ok.is_empty():
+			var kept := []
+			for room: String in order:
+				if ok.has(_code(room)):
+					kept.append(room)
+			if not kept.is_empty():
+				order = kept
 		var pick := _code(str(order[0]))
 		for room: String in order:
 			if not taken.has(_code(room)):

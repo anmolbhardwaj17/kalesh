@@ -97,6 +97,7 @@ const GOODS = {
   printing: [['छपाई', 'शादी कार्ड'], ['Printing', 'Wedding Cards']],
   repair: [['मरम्मत'], ['Repairing', 'Mobile', 'Watch']],
   tailor: [['सिलाई'], ['Ladies & Gents Tailors']],
+  utensils: [['बर्तन', 'स्टील', 'पीतल'], ['Steel Utensils', 'Brass', 'Crockery']],
   hardware: [['मोटर', 'पंप', 'बेयरिंग', 'पाइप'], ['All Types of Bearings', 'Sleeves', 'Plummer Blocks', 'Motors', 'V-Belts']],
   bangles: [['चूड़ियाँ'], ['Bangles']],
   bakery: [['केक', 'पेस्ट्री'], ['Cakes', 'Pastries', 'Breads']],
@@ -117,6 +118,36 @@ const GOODS = {
   cinema: [['सिनेमा'], ['Cinema']],
 };
 const DEFAULT_GOODS = [['थोक एवं फुटकर'], ['Wholesale & Retail']];
+
+/** (P2-362) The trades of each kit's shops and how common they are: game/world/kits/interior_rooms.gd TRADES, mirrored
+ * here (the Godot test test_front_boards_name_their_rooms_trade checks the copy in board_trades.json against it). A
+ * shop's front board names its room's trade, so the front groups give every trade cells of its own. */
+export const KIT_TRADES = {
+  bazaar: { cloth: 4.0, sweet: 2.0, phones: 2.0, jeweller: 2.0, chemist: 1.0, utensils: 1.0, tailor: 1.0, dryfruit: 1.0, bookshop: 0.5 },
+  gali: { dryfruit: 3.0, bookshop: 2.0, jeweller: 2.0, cloth: 2.0, utensils: 1.5, tea_stall: 1.0, tailor: 1.0, sweet: 1.0, hardware: 1.0 },
+  hotel: { cloth: 3.0, chemist: 2.0, hotel_reception: 2.0, tailor: 1.5, tea_stall: 1.5, phones: 1.5, office: 1.0, bookshop: 0.5, jeweller: 0.5 },
+  hardware: { hardware: 6.0, utensils: 1.5, tea_stall: 1.0, chemist: 0.7, office: 0.7, dryfruit: 0.5 },
+  market: { cloth: 3.0, jeweller: 2.0, utensils: 1.5, tailor: 1.0, bookshop: 1.0, phones: 1.0, tea_stall: 0.7 },
+  colonnade: { cloth: 3.0, phones: 2.0, jeweller: 1.5, bookshop: 1.5, chemist: 1.5, sweet: 1.5, office: 1.5, tailor: 1.0, hotel_reception: 0.5 },
+  office: { office: 3.0, chemist: 1.5, phones: 1.5, tea_stall: 1.5, bookshop: 1.0, sweet: 1.0 },
+  lutyens: { office: 1.0, home: 1.0, bookshop: 1.0 },
+};
+/** (P2-362) The board kinds (names files) that name each shop trade (interior_rooms.gd ROOMS): a board of one of them
+ * is that trade's, and only those go over a shop of the trade. A kind not listed names no shop room (eateries,
+ * transport, clinics, offices upstairs): those boards hang on upper floors, walls and doors. */
+export const TRADE_KINDS = {
+  cloth: ['cloth', 'bridal', 'clothing'], sweet: ['sweets'], phones: ['electronics'], jeweller: ['jeweller'],
+  chemist: ['chemist', 'pharmacy'], utensils: ['utensils'], tailor: ['tailor'], dryfruit: ['spice'], bookshop: ['books'],
+  tea_stall: ['tea'], hardware: ['hardware'], hotel_reception: ['hotel', 'lodge'], office: ['office'],
+};
+/** The shop trade a board kind names, or null. */
+export function tradeOf(kind) {
+  for (const [t, ks] of Object.entries(TRADE_KINDS)) if (ks.includes(kind)) return t;
+  return null;
+}
+/** The groups of a shop's front board (kit_modules.gd PIECES slot front: board, board_tilt, board_lamp, flex, glow) and
+ * the share of each group's cells kept for the kit's trades (the rest carry the area's other boards). */
+export const FRONT_GROUPS = { fascia: 0.7, flex: 1, glow: 1 };
 /** Paper notices: generic words only. */
 const NOTICES = [
   ['किराये के लिए', 'To Let'], ['कमरा खाली है', 'Room Available'], ['ट्यूशन', 'Tuition Classes'], ['बिजली मिस्त्री', 'Electrician'],
@@ -226,7 +257,7 @@ const FLEX = [
 const GLOW = [['#f7f5ef', '#c0261e', '#1d3f8f'], ['#1d3f8f', '#ffffff', '#f2c230'], ['#c0261e', '#ffffff', '#ffffff'], ['#f7f5ef', '#2e7d32', '#1c1c1e'], ['#111111', '#f2f0ea', '#e8b923'], ['#2e7d32', '#ffffff', '#f2c230']];
 
 /** The board names of a group: shop kinds of the names file, preferred kinds first, then by weight; deterministic. */
-export function namesFor(group, names, n, seed) {
+export function namesFor(group, names, n, seed, trades = null) {
   const list = names.names.filter((x) => !NOT_BOARDS.has(x.kind) && x.text && x.text.latn && !isOfficial(x)).map(withHi);
   const pref = PREFER[group] || [];
   const r = rngOf(seed);
@@ -235,8 +266,55 @@ export function namesFor(group, names, n, seed) {
   const scored = list.map((x, i) => ({ x, i, s: styled(x) + (pref.includes(x.kind) ? 10 - pref.indexOf(x.kind) * 0.3 : 0) + (x.weight ?? 1) + r() * 2.5 }));
   scored.sort((a, b) => b.s - a.s || a.i - b.i);
   const out = [];
+  if (trades && FRONT_GROUPS[group] !== undefined) {
+    // (P2-362) a front group's cells by trade: `tradeCells` gives each trade of the kit its count, and its best names fill
+    // them (cycling when it has fewer names than cells); the cells left carry the group's other boards, unused names first
+    const counts = tradeCells(trades, n, FRONT_GROUPS[group], (t) => scored.some((s) => tradeOf(s.x.kind) === t));
+    for (const [t, c] of Object.entries(counts)) {
+      const of = scored.filter((s) => tradeOf(s.x.kind) === t);
+      for (let k = 0; k < c; k++) out.push(of[k % of.length].x);
+    }
+    const used = new Set(out);
+    const rest = [...scored.filter((s) => !used.has(s.x)), ...scored.filter((s) => used.has(s.x))];
+    for (let k = 0; out.length < n; k++) out.push(rest[k % rest.length].x);
+    return out;
+  }
   for (let k = 0; out.length < n; k++) out.push(scored[k % scored.length].x);
   return out;
+}
+
+/** (P2-362) How many of a front group's `n` cells each shop trade of a kit gets ({trade: count}, heaviest trade first):
+ * the trades that have names (`named`) one cell each while cells last (so the lightest goes without when a kit has more
+ * trades than the group has cells; the kit shader then draws that trade's painted board cell), then the rest of
+ * `share` of the cells (times the weight of the named trades over all the kit's) by weight, largest remainder. */
+export function tradeCells(trades, n, share, named = () => true) {
+  const all = Object.values(trades).reduce((a, w) => a + Math.max(w, 0), 0);
+  const tw = Object.entries(trades).filter(([t, w]) => w > 0 && TRADE_KINDS[t] && named(t)).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  // a trade with no board names (the Lutyens homes) leaves its share to the other boards
+  const slots = Math.min(n, Math.max(tw.length, Math.round(n * share * tw.reduce((a, [, w]) => a + w, 0) / Math.max(all, 1e-9))));
+  const counts = {};
+  let left = slots;
+  for (const [t] of tw) {
+    if (left <= 0) break;
+    counts[t] = 1;
+    left--;
+  }
+  const total = tw.reduce((a, [, w]) => a + w, 0);
+  while (left > 0) {
+    let best = null;
+    let gap = -Infinity;
+    for (const [t, w] of tw) {
+      if (counts[t] === undefined) continue;
+      const g = (w / total) * slots - counts[t];
+      if (g > gap) {
+        gap = g;
+        best = t;
+      }
+    }
+    counts[best]++;
+    left--;
+  }
+  return counts;
 }
 
 // ------------------------------------------------------------------ cells (SVG and a wear spec each)
@@ -258,7 +336,7 @@ const SCRIPT_ODDS = {
 };
 /** Trades that print in English first, that keep to Hindi, and the trades of the Urdu bazaars. */
 const ENGLISH_KINDS = new Set(['hotel', 'lodge', 'travel', 'electronics', 'bank', 'cafe', 'bar', 'bakery', 'optician', 'shoes', 'gallery', 'cinema', 'photo', 'coaching', 'clinic', 'pharmacy', 'chemist', 'office', 'restaurant']);
-const HINDI_KINDS = new Set(['sweets', 'jeweller', 'cloth', 'bridal', 'spice', 'eatery', 'tea', 'dharamshala', 'tailor', 'bangles', 'repair']);
+const HINDI_KINDS = new Set(['sweets', 'jeweller', 'cloth', 'bridal', 'spice', 'eatery', 'tea', 'dharamshala', 'tailor', 'bangles', 'repair', 'utensils']);
 const URDU_KINDS = new Set(['hakim', 'attar', 'books', 'printing', 'eatery']);
 const OLD_CITY = new Set(['bazaar', 'gali']);
 /** The mode of one board, by the kit's odds, the trade and the kind of board, among the scripts its name has. */
@@ -1138,7 +1216,7 @@ export async function signAtlas(id, kit, names, outFile) {
   const cells = [];
   const specs = [];
   for (const [gi, g] of GROUPS.entries()) {
-    const list = namesFor(g.id, names, g.count, strHash(id + g.id));
+    const list = namesFor(g.id, names, g.count, strHash(id + g.id), KIT_TRADES[id]);
     for (let i = 0; i < g.count; i++) {
       const cx = g.x + (i % g.cols) * g.w;
       const cy = g.y + Math.floor(i / g.cols) * g.h;
@@ -1150,7 +1228,7 @@ export async function signAtlas(id, kit, names, outFile) {
       specs.push({ g, cx, cy, spec: out.wear, seed });
       const cell = { group: g.id, cell: i, extra: out.extra };
       if (out.mode) cell.scripts = out.mode;
-      if (g.id !== 'notice') Object.assign(cell, { kind: n.kind, text: n.src || n.text }, n.tagline ? { tagline: n.tagline } : {});
+      if (g.id !== 'notice') Object.assign(cell, { kind: n.kind, text: n.src || n.text }, n.tagline ? { tagline: n.tagline } : {}, tradeOf(n.kind) ? { trade: tradeOf(n.kind) } : {});
       cells.push(cell);
     }
     void gi;
@@ -1168,7 +1246,7 @@ export async function signAtlas(id, kit, names, outFile) {
   }
   for (const s of specs) wearCell(rgba, W, s.g, s.cx, s.cy, s.spec, s.seed & 0xffff);
   await sharp(rgba, { raw: { width: W, height: info.height, channels: 4 } }).removeAlpha().png({ palette: true, colours: 256, dither: 0.6, effort: 8 }).toFile(outFile);
-  return { wear: st.wear, cells };
+  return { wear: st.wear, trades: KIT_TRADES[id] || {}, cells };
 }
 
 /** Every kit's sign atlas (tools/kits/make_textures.mjs calls this). */

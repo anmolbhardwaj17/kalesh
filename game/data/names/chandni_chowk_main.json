@@ -777,6 +777,78 @@
    "parody": true,
    "board_style": "flex",
    "tagline": "Thaan se taan tak"
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Shyam Mobile Point",
+    "deva": "श्याम मोबाइल पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Bhagirath Mobile Accessories",
+    "deva": "भागीरथ मोबाइल एक्सेसरीज़"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "New Sanchar Mobile House",
+    "deva": "न्यू संचार मोबाइल हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Bansal Bartan Bhandar",
+    "deva": "बंसल बर्तन भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Shiv Shakti Steel Bartan",
+    "deva": "शिव शक्ति स्टील बर्तन"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "utensils",
+   "text": {
+    "latn": "Purani Dilli Crockery House",
+    "deva": "पुरानी दिल्ली क्रॉकरी हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "pharmacy",
+   "text": {
+    "latn": "Sewa Medicos",
+    "deva": "सेवा मेडिकोज़"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Chowk Chemists",
+    "deva": "चौक केमिस्ट्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Masterji Tailors",
+    "deva": "मास्टरजी टेलर्स"
+   },
+   "weight": 1
   }
  ]
 }
