@@ -167,6 +167,8 @@ export interface DressInput {
   tileM?: number;
   /** The walk top of a set (foot, chowk, planter) under a point from its exact triangles; NaN off the set. */
   onSet?: (set: string, x: number, z: number) => number;
+  /** Is a point on a kerb stone or the carriageway at ground level (exact triangles, P2-321)? */
+  onKerbway?: (x: number, z: number) => boolean;
   /** Things at blueprint points, world places filled (P2-160). */
   points?: import('../bake/areas/dressing.ts').PointEntry[];
   /** The eyes [x, z] of the zones' fixed views (the judge's camera spots). */
@@ -237,6 +239,10 @@ export interface Plan {
   dressMetric?: import('../bake/areas/dressing.ts').MetricRow[];
   /** The planted beds laid (P2-160): middle, fence metres and plants of each. */
   dressAudit?: Record<string, import('./place_recipes.ts').DressAudit>;
+  /** The props too near a kerb for their kind's kerb_m (P2-321): want none. */
+  dressOverhangs?: import('./place_recipes.ts').KerbOverhang[];
+  /** The medians' screened beds and how many of their ring's screens were laid (P2-321): want every ring closed. */
+  dressScreenRings?: import('../bake/areas/dressing_fixed.ts').ScreenRing[];
   dressBeds?: { area: string; ring: string | null; x: number; z: number; fenceM: number; plants: number }[];
   /** The raised front walks laid (P2-310): what stands on them is lifted to their top, nothing straddles their step. */
   raised?: import('./frontwalk.ts').RaisedIndex;

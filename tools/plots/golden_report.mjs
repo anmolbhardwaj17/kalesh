@@ -28,6 +28,8 @@ export const ELSEWHERE = {
   traffic_signal: 'the traffic signal of the crossing owns its 4 heads (decisions.md, P2-161)',
   wall_railing_m: 'the plot wall kind fort_fence along the Lal Qila ground (plot_edges.json pd01_fort_ground_fence, P2-275, P2-298)',
 };
+/** The rest of the golden street the kerb and jaali checks take in (P2-321): the same redeveloped Chowk west of PD-01. */
+export const GOLDEN_MORE = ['cc_main'];
 /** Slack at either end of a blueprint range (the acceptance's 15 percent). */
 export const SLACK = 0.15;
 
@@ -129,7 +131,17 @@ export function report({ metric, library, dressing, blueprint }) {
   out.checks.rescore = Object.entries(out.kinds).filter(([, v]) => v.rescore).map(([k]) => k);
   out.checks.rings = { ok: ringsOk };
   out.checks.audit = { n: bad, ok: bad === 0 && Object.keys(out.audit).length > 0 };
-  out.ok = out.checks.placeholders.ok && out.checks.candidates.ok && ringsOk && out.checks.audit.ok && out.checks.row8_handcarts.ok;
+  // P2-321 (owner 2026-11-24): every bus shelter of the golden street (the corridor and the same Chowk west of it)
+  // stands fully on its footpath, its kerb_m back from every kerb stone; every jaali bed of its median closed all round
+  const golden = new Set([...areas, ...GOLDEN_MORE]);
+  const kerbKinds = Object.entries(dressing.kinds || {}).filter(([, v]) => v.kerb_m).map(([k]) => k);
+  const shelters = [...golden].reduce((s, a) => s + kerbKinds.reduce((t, k) => t + ((byArea[a] || {})[k] || 0), 0), 0);
+  const overhangs = (metric.overhangs || []).filter((o) => golden.has(o.area));
+  out.checks.kerb = { kinds: kerbKinds, checked: shelters, overhangs: overhangs.length, list: overhangs, city: (metric.overhangs || []).length, ok: Array.isArray(metric.overhangs) && overhangs.length === 0 };
+  const jaali = (metric.screenRings || []).filter((r) => golden.has(r.area));
+  const open = jaali.filter((r) => r.laid < r.want);
+  out.checks.jaali = { beds: jaali.length, open: open.length, list: open, ok: Array.isArray(metric.screenRings) && jaali.length > 0 && open.length === 0 };
+  out.ok = out.checks.placeholders.ok && out.checks.candidates.ok && ringsOk && out.checks.audit.ok && out.checks.row8_handcarts.ok && out.checks.kerb.ok && out.checks.jaali.ok;
   return out;
 }
 
@@ -156,6 +168,10 @@ function main() {
   const c8 = r.checks.row8_handcarts;
   console.log(`row 8 handcarts: ${c8.value} per 100 m (${c8.n}) in 2 to 5: ${c8.inRange ? 'in range' : 'OUT'}`);
   console.log(`audit: ${r.checks.audit.n} props in a lane, crossing, junction or doorway (${Object.entries(r.audit).map(([a, v]) => `${a} ${v.n}`).join(', ')})`);
+  const kb = r.checks.kerb;
+  console.log(`kerb: ${kb.checked} ${kb.kinds.join(', ')} on the golden street, overhangs: ${kb.overhangs}${kb.list.length ? ` (${kb.list.map((o) => `${o.k} ${o.area} (${o.x}, ${o.z}) ${o.clear} of ${o.want} m`).join('; ')})` : ''}; city-wide ${kb.city}: ${kb.ok ? 'ok' : 'OUT'}`);
+  const jb = r.checks.jaali;
+  console.log(`jaali beds: ${jb.beds} on the golden street, not closed all round: ${jb.open}${jb.list.length ? ` (${jb.list.map((b) => `${b.area} (${b.x}, ${b.z}) ${b.laid} of ${b.want}`).join('; ')})` : ''}: ${jb.ok ? 'ok' : 'OUT'}`);
   console.log(`report: ${path.relative(ROOT, file)}`);
   return r.ok ? 0 : 1;
 }

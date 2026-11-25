@@ -10,11 +10,12 @@ import { CL_BUILDING, CL_OPEN, CL_ROAD, CL_WALK, cellOf, distanceField, makeGrid
 import { boundaryRuns } from './edges.ts';
 import type { DressInput, Plan as PlotPlan, Rules } from './plan.ts';
 import { makePlan } from './plan.ts';
-import { auditPlaced, derow, detwin } from './place_recipes.ts';
+import { auditPlaced, derow, detwin, kerbClear, kerbOverhangs } from './place_recipes.ts';
+import { footOverlap } from './check.ts';
 import type { DressData, Edge } from '../bake/areas/dressing.ts';
 import { checkDressing, layEntry, layPlans, metric, planOf, recipeOf, religiousOutside, rng, withoutUnaccepted } from '../bake/areas/dressing.ts';
-import { dirOf, layBeds, layPoints } from '../bake/areas/dressing_fixed.ts';
-import type { BedSpec, FitFn, PointEntry, Try } from '../bake/areas/dressing.ts';
+import { dirOf, layBeds, layMedian, layPoints, screensAcross } from '../bake/areas/dressing_fixed.ts';
+import type { BedSpec, FitFn, MedianSpec, PointEntry, Try } from '../bake/areas/dressing.ts';
 // @ts-expect-error a plain .mjs module without types
 import { blueprintPer100, hull, pieces, placeable } from './dress_input.mjs';
 // @ts-expect-error a plain .mjs module without types
@@ -387,8 +388,86 @@ describe('the golden street: blueprint points and planted beds (P2-160)', () => 
       { k: 'plot_bench', x: 50, z: 2, yaw: 0, s: 1, area: 'b', cls: 'c' },
     ];
     const a = auditPlaced(placed, DATA, (_x, z) => z > 4, (x) => (x > 45 && x < 55 ? 3 : 0));
-    expect(a.a).toEqual({ n: 2, lane: 1, crossing: 0, junction: 0, doorway: 0, view: 0 });
+    expect(a.a).toEqual({ n: 2, lane: 1, crossing: 0, junction: 0, doorway: 0, view: 0, kerb: 0 });
     expect(a.b!.doorway).toBe(1);
+  });
+});
+
+describe('owner 2026-11-24: shelters off the kerb, jaali beds closed all round (P2-321)', () => {
+  // a footpath z 0 to 4, its kerb stone z 4 to 4.3, the road past it
+  const onKerbway = (_x: number, z: number): boolean => z >= 4;
+  it('counts a bus shelter whose plinth reaches the kerb or comes nearer than its kerb_m, and not one set back', () => {
+    const km = DATA.kinds.bus_stop!.kerb_m!;
+    expect(km).toBeGreaterThanOrEqual(0.25);
+    // the front (-Z of the kind) to the road (+z): yaw pi; the plinth 1.18 m deep either side of its middle
+    const at = (z: number) => ({ k: 'bus_stop', x: 10, z, yaw: Math.PI, s: 1, area: 'pd01_crossing', cls: 'c' });
+    const over = kerbOverhangs([at(3.2), at(2.75), at(2.5)], DATA, onKerbway);
+    expect(over.map((o) => o.z)).toEqual([3.2, 2.75]);
+    expect(over[0]!.clear).toBe(0);
+    expect(over[1]!.clear).toBeGreaterThan(0);
+    expect(over[1]!.clear).toBeLessThan(km);
+    expect(kerbClear(onKerbway, 10, 2.5, 0, 1, 1.18, 3.22, km)).toBe(true);
+    expect(kerbClear(onKerbway, 10, 2.9, 0, 1, 1.18, 3.22, 0)).toBe(false);
+    // the audit counts them in their area
+    const a = auditPlaced([at(3.2)], DATA, () => false, () => 0, over.slice(0, 1));
+    expect(a.pd01_crossing!.kerb).toBe(1);
+    // a kind without kerb_m is never counted
+    expect(kerbOverhangs([{ ...at(3.9), k: 'plot_bench' }], DATA, onKerbway)).toEqual([]);
+  });
+
+  /** A median strip z 0 to `wid` along x 0 to 14 (one piece), boxes taken [x0, z0, x1, z1] (a lamp pole's pad). */
+  const median = (wid: number, taken: [number, number, number, number][] = []) => {
+    const own: Try[] = [];
+    const fit: FitFn = (t: Try, take = true) => {
+      for (const [u, v] of [[1, 1], [1, -1], [-1, 1], [-1, -1], [0, 0]] as const) {
+        const x = t.x + t.fx * t.hu * u - t.fz * t.hv * v;
+        const z = t.z + t.fz * t.hu * u + t.fx * t.hv * v;
+        if (z < -1e-6 || z > wid + 1e-6 || x < 0 || x > 14) return false;
+      }
+      const fp = { x: t.x, z: t.z, fx: t.fx, fz: t.fz, hu: t.hu, hv: t.hv };
+      if (taken.some(([x0, z0, x1, z1]) => footOverlap(fp, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, fx: 0, fz: 1, hu: (z1 - z0) / 2, hv: (x1 - x0) / 2 }, 0))) return false;
+      if (own.some((q) => footOverlap(fp, q, 0.04))) return false;
+      if (take) own.push(t);
+      return true;
+    };
+    const spec = { ...(DATA as unknown as { medians: Record<string, MedianSpec> }).medians.pd01_chowk!, pattern: ['screens'] } as MedianSpec;
+    const edges: Edge[] = [{ kind: 'planter:walk', pts: [[0, 0], [14, 0]], area: 'pd01_chowk' }];
+    return layMedian(spec, edges, DATA, fit, () => wid);
+  };
+
+  it('closes the jaali ring round a screened bed: two side lines and a line across each end meeting at the corners', () => {
+    const laid = median(4.5);
+    const screens = laid.items.filter((p) => p.k === 'cc_jaali_screen');
+    expect(laid.screenRings.length).toBe(1);
+    const ring = laid.screenRings[0]!;
+    expect(ring.laid).toBe(ring.want);
+    const m = screensAcross(4.5, 0.8, 1.32, 0.12);
+    expect(m).toBe(2);
+    expect(screens.length).toBe(ring.want);
+    const cz = 2.25;
+    // the side lines face out across the strip (yaw 0 or pi), the end lines along it (yaw +-pi/2)
+    const sides = screens.filter((p) => Math.abs(Math.sin(p.yaw)) < 1e-6);
+    const ends = screens.filter((p) => Math.abs(Math.abs(Math.sin(p.yaw)) - 1) < 1e-6);
+    expect(sides.length).toBe(ring.want - 2 * m);
+    expect(ends.length).toBe(2 * m);
+    const off = Math.max(...sides.map((p) => Math.abs(p.z - cz)));
+    const lineEnd = Math.max(...sides.map((p) => Math.abs(p.x - ring.x))) + 0.66;
+    for (const e of ends) {
+      // just past the side lines' ends, the end line's outer plinths at the side lines' outer faces: no gap
+      expect(Math.abs(Math.abs(e.x - ring.x) - (lineEnd + 0.12))).toBeLessThan(1e-6);
+    }
+    expect(Math.max(...ends.map((p) => Math.abs(p.z - cz))) + 0.66).toBeCloseTo(off + 0.12, 6);
+    // both side lines hold the same screens: a symmetric ring round the middle
+    expect(sides.filter((p) => p.z > cz).length).toBe(sides.length / 2);
+  });
+
+  it('moves the middle or shortens the lines where a lamp pole by the strip would break the ring, and keeps it closed', () => {
+    // a pole's pad on the strip's edge by the middle: the ring of 5 screens a side at the middle meets it
+    const laid = median(4.5, [[6.8, 3.3, 7.6, 4.5]]);
+    const ring = laid.screenRings[0]!;
+    expect(ring.laid).toBe(ring.want);
+    const clean = median(4.5).screenRings[0]!;
+    expect(ring.want < clean.want || Math.abs(ring.x - clean.x) > 0.4).toBe(true);
   });
 });
 

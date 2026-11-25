@@ -17,7 +17,7 @@ import type { DressData, Edge, FitFn, Placement, Try } from '../bake/areas/dress
 import { findPatterns } from '../walk/walk.mjs';
 import { layPlans, lifePoints, metric, religiousOutside, streetLength } from '../bake/areas/dressing.ts';
 import { layBeds, layMedian, layPoints } from '../bake/areas/dressing_fixed.ts';
-import type { Bed } from '../bake/areas/dressing_fixed.ts';
+import type { Bed, ScreenRing } from '../bake/areas/dressing_fixed.ts';
 
 /** A dressing footprint keeps this clear of a car lane's edge (m): the lane's edge is the kerb line. */
 export const DRESS_LANE_CLEAR = 0.05;
@@ -162,12 +162,66 @@ export interface DressAudit {
   junction: number;
   doorway: number;
   view: number;
+  /** Props of a kind with `kerb_m` (a bus shelter) whose footprint reaches a kerb stone or the carriageway, or comes
+   * nearer to one than its `kerb_m` (P2-321, owner 2026-11-24): an overhang. */
+  kerb: number;
 }
-export function auditPlaced(placed: Placement[], data: DressData, inLane: (x: number, z: number, y: number) => boolean, blockedAt: (x: number, z: number) => number): Record<string, DressAudit> {
+
+/** Kerb clearance (P2-321): samples every 0.2 m over the footprint grown by `km` (its edges included) on the kerbs and
+ * the carriageway: true when none is. */
+export function kerbClear(onKerbway: (x: number, z: number) => boolean, x: number, z: number, fx: number, fz: number, hu: number, hv: number, km: number): boolean {
+  const u = hu + km;
+  const v = hv + km;
+  const nu = Math.max(1, Math.ceil((2 * u) / 0.2));
+  const nv = Math.max(1, Math.ceil((2 * v) / 0.2));
+  for (let a = 0; a <= nu; a++) {
+    for (let b = 0; b <= nv; b++) {
+      const du = -u + (2 * u * a) / nu;
+      const dv = -v + (2 * v * b) / nv;
+      if (onKerbway(x + fx * du - fz * dv, z + fz * du + fx * dv)) return false;
+    }
+  }
+  return true;
+}
+
+/** One prop the kerb audit found too near a kerb (P2-321): its kind, area, world place, how far its footprint keeps
+ * off the kerbs and carriageway (m, 0: it stands on them) against its `kerb_m`. */
+export interface KerbOverhang {
+  k: string;
+  area: string | null;
+  x: number;
+  z: number;
+  clear: number;
+  want: number;
+}
+
+/** The props of a kind with `kerb_m` too near a kerb or on the carriageway (5 cm slack on the setback). */
+export function kerbOverhangs(placed: Placement[], data: DressData, onKerbway: (x: number, z: number) => boolean): KerbOverhang[] {
+  const out: KerbOverhang[] = [];
+  for (const p of placed) {
+    const kd = data.kinds[p.k];
+    if (!kd?.kerb_m) continue;
+    const fx = -Math.sin(p.yaw);
+    const fz = -Math.cos(p.yaw);
+    const hu = kd.half[0] * p.s;
+    const hv = kd.half[1] * p.s;
+    if (kerbClear(onKerbway, p.x, p.z, fx, fz, hu, hv, Math.max(0, kd.kerb_m - 0.05))) continue;
+    let clear = 0;
+    for (let m = 0.05; m < kd.kerb_m; m += 0.05) {
+      if (!kerbClear(onKerbway, p.x, p.z, fx, fz, hu, hv, m)) break;
+      clear = m;
+    }
+    out.push({ k: p.k, area: p.area ?? null, x: Math.round(p.x * 100) / 100, z: Math.round(p.z * 100) / 100, clear: Math.round(clear * 100) / 100, want: kd.kerb_m });
+  }
+  return out;
+}
+
+export function auditPlaced(placed: Placement[], data: DressData, inLane: (x: number, z: number, y: number) => boolean, blockedAt: (x: number, z: number) => number, overhangs: KerbOverhang[] = []): Record<string, DressAudit> {
   const out: Record<string, DressAudit> = {};
   const KEYS = ['', 'crossing', 'junction', 'doorway', 'view'] as const;
+  for (const o of overhangs) (out[o.area ?? '(none)'] ??= { n: 0, lane: 0, crossing: 0, junction: 0, doorway: 0, view: 0, kerb: 0 }).kerb++;
   for (const p of placed) {
-    const a = (out[p.area ?? '(none)'] ??= { n: 0, lane: 0, crossing: 0, junction: 0, doorway: 0, view: 0 });
+    const a = (out[p.area ?? '(none)'] ??= { n: 0, lane: 0, crossing: 0, junction: 0, doorway: 0, view: 0, kerb: 0 });
     a.n++;
     const kd = data.kinds[p.k];
     if (!kd) continue;
@@ -277,6 +331,10 @@ export function placeRecipes(c: Ctx): void {
         if (lanes.clearance(x, z, y) < DRESS_LANE_CLEAR) return why('lane');
       }
       if (nearPole(t.x, t.z, t.fx, t.fz, t.hu, t.hv)) return why('pole');
+      // a kind that keeps off the kerb (a bus shelter, P2-321): its footprint and kerb_m round it off every kerb stone
+      // and the carriageway
+      const km = d.data.kinds[t.kind]?.kerb_m ?? 0;
+      if (km > 0 && d.onKerbway && !kerbClear(d.onKerbway, t.x, t.z, t.fx, t.fz, t.hu, t.hv, km)) return why('kerb');
       // never across the step of a raised front walk (P2-310): on it (lifted to its top) or off it
       if (raised?.straddles([...rectCorners(t.x, t.z, t.fx, t.fz, t.hu, t.hv), [t.x, t.z]])) return why('step');
       const vm = d.data.kinds[t.kind]?.view_m ?? 0;
@@ -341,10 +399,15 @@ export function placeRecipes(c: Ctx): void {
   // the designed medians (P2-310): one symmetric module per piece of the strip, its beds counted with the others
   const medianItems: Placement[] = [];
   const medianTries: Try[] = [];
+  const screenRings: ScreenRing[] = [];
   for (const m of d.medians ?? []) {
     const laid = layMedian(m.spec, byArea.get(m.ring) ?? [], d.data, first, depthAt);
     stat(`dress_median_pieces_${m.ring}`, laid.pieces);
     stat(`dress_beds_${m.ring}`, laid.beds.length);
+    // the screened beds (P2-321): each closed all round, or counted open
+    stat(`dress_screen_beds_${m.ring}`, laid.screenRings.length);
+    stat(`dress_screen_beds_open_${m.ring}`, laid.screenRings.filter((r) => r.laid < r.want).length);
+    screenRings.push(...laid.screenRings);
     medianItems.push(...laid.items);
     medianTries.push(...laid.tries);
     beds.push(...laid.beds);
@@ -359,6 +422,7 @@ export function placeRecipes(c: Ctx): void {
   let placed = layPlans(d.plans, byArea, d.data, freshHeld, inp.seed ^ 0x13);
   const bedItems = new Set(beds.flatMap((b) => b.items));
   placed = [...pinned, ...beds.flatMap((b) => b.items), ...medianItems.filter((p) => !bedItems.has(p)), ...placed];
+  plan.dressScreenRings = screenRings;
   plan.dressBeds = beds.map((b) => ({ area: b.t.edge, ring: b.items[0]?.area ?? null, x: b.t.x, z: b.t.z, fenceM: Math.round(b.fenceM * 10) / 10, plants: b.items.filter((p) => p.k !== b.t.kind).length }));
   const bad = religiousOutside(placed, d.data, d.worship);
   if (bad.length) {
@@ -386,15 +450,20 @@ export function placeRecipes(c: Ctx): void {
     for (const [x, z] of c.samples(p.x, p.z, fx, fz, kd.half[0] * p.s, kd.half[1] * p.s, 0.3, 0.02)) {
       if (!onSet(set, x, z) || blockedAt(x, z) || lanes.clearance(x, z, y) < DRESS_LANE_CLEAR) return false;
     }
+    if (kd.kerb_m && d.onKerbway && !kerbClear(d.onKerbway, p.x, p.z, fx, fz, kd.half[0] * p.s, kd.half[1] * p.s, kd.kerb_m)) return false;
     return true;
   };
   stat('dress_detwinned', detwin(placed, d.data, inp.seed ^ 0x7a, footFits));
   for (const p of placed) p.y = setY((p.edge ?? 'open').split(':')[0] as string, p.x, p.z);
   plan.dress = placed;
+  // the kerb audit (P2-321): every prop of a kind with kerb_m stands that far off the kerbs and the carriageway
+  const overhangs = d.onKerbway ? kerbOverhangs(placed, d.data, d.onKerbway) : [];
+  stat('dress_kerb_overhangs', overhangs.length);
+  plan.dressOverhangs = overhangs;
   plan.dressAudit = auditPlaced(placed, d.data, (x, z, y) => lanes.clearance(x, z, y) < DRESS_LANE_CLEAR, (x, z) => {
     const k = cellOf(g, x, z);
     return k < 0 ? 0 : (d.blocked[k] as number);
-  });
+  }, overhangs);
   for (const p of placed) stat(`dress_${p.k}`);
   plan.dressMetric = metric(d.plans, placed);
   // the life points keep to the walk or the open ground, off the lanes, crossings, junctions and doorways, and off
