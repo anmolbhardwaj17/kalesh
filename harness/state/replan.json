@@ -884,6 +884,18 @@
       "text": "Owner 2026-11-25: start the other districts fast after the golden street. Plan the district build (which districts first, the order, the tasks per district reusing the golden street kits and process) so it starts the moment the golden sign-off lands; check where districts sit against P3 (life and action) and propose the order.",
       "at": "2026-11-25T09:54:02.631Z",
       "status": "open"
+    },
+    {
+      "id": "RP-74",
+      "msg": "mmwvyhz8n",
+      "text": "[screenshot: Red Fort at night from 36 m up, only the Lahori Gate lit, plain dark blocks inside the walls] I think the rest of the world should also be lit for red fort. It looks weird like this if only the center part is lit up. Also, I don't know what you have done you have just made red blocks...",
+      "at": "2026-11-25T10:04:22.065Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T10:04:22.065Z",
+        "by": "orchestrator",
+        "note": "P2-164 builder told to light the whole fort wall; P2-364 added for the fort interior buildings"
+      }
     }
   ]
 }
