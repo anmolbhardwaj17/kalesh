@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T10:45:39.720Z",
+  "updated": "2026-11-25T10:45:50.599Z",
   "phases": [
     {
       "id": "P0",
@@ -9395,8 +9395,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "From the P2-292 verifier: at night a narrow hard-edged pale-yellow bar lies on the road in the foreground, most likely a traffic headlight pool (game/vehicles/shaders/headlight_pool.gdshader): soften and widen it or fade it near the camera. Street lamp pools on the asphalt are faint at night.",
         "attempt 1 failed: pd01_crossing_chowk at 22 near black in the lower half (luma 0.075 against 0.15): the junction asphalt gets no lamp light"
@@ -9405,10 +9405,17 @@
       "model": "opus",
       "order": 50,
       "type": "area",
-      "started": "2026-11-25T09:05:23.159Z",
+      "started": "2026-11-25T10:45:50.599Z",
       "zones": [
         "chandni_chowk_main",
         "red_fort_surroundings"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Narrow second round on one view: light the Chowk crossing's junction asphalt from real fittings (a blueprint lamp at the crossing or corner fittings reaching it), nothing else changed",
+          "at": "2026-11-25T10:45:50.599Z"
+        }
       ]
     },
     {
