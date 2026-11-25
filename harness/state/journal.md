@@ -237,3 +237,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 15:35 [P2-368] tagged: lane main, look auto
 - 2026-11-25 15:35 [P2-369] tagged: lane main, look auto
 - 2026-11-25 15:35 [P2-370] tagged: lane main, look auto
+- 2026-11-25 15:35 mentor message mmwvyj776 handled (triage answer): Right: what you see is the build from before the lighting task; the whole circuit gets lit in P2-164, which is running now.
