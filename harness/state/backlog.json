@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T02:02:30.253Z",
+  "updated": "2026-11-25T02:10:15.909Z",
   "phases": [
     {
       "id": "P0",
@@ -16413,6 +16413,30 @@
       "created": "2026-11-25T00:29:39.382Z",
       "model": "opus",
       "type": "look"
+    },
+    {
+      "id": "P2-351",
+      "phase": "P2",
+      "title": "Chowk kiosks missing from the golden street: cc_kiosk_sandstone left out because its counting score lapsed after the P2-348 model change",
+      "desc": "Found by P2-321: golden_report places 0 cc_kiosk_sandstone ('left out until a counting score passes', withoutUnaccepted in tools/bake/areas/dressing.ts). P2-348 rebuilt the kiosk (critic 7.25 at 0e23684e); the counting rule wants a score on the current model. Give it the score it needs through the right path (rescore on the new model by the critic, or the rule's one round threshold of 7.0 for kinds merged under it), rebake the dress tiles, and check the kiosks stand back on the Chowk. Also from P2-321: golden_report not ok on pd01_chowk ring 22.5 percent off, cc_bollard_octagonal 119 (range 140 to 170), kit_cables 0: list which are this task's and which need their own.",
+      "accept": [
+        "golden_report: cc_kiosk_sandstone back to its planned count on the golden street",
+        "Shot of a kiosk on the Chowk walk read",
+        "golden_report lines that stay red each named with a task id",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T02:10:15.908Z",
+      "model": "opus",
+      "type": "bug"
     }
   ]
 }
