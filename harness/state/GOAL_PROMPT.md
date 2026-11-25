@@ -2,7 +2,16 @@
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
-## Where it stopped (2026-11-25 05:20, fresh session for the log size, 16 MB)
+## Where it stopped (2026-11-25 10:30 IST, fresh session for the log size, 34 MB)
+
+- Merged today since the last note: P2-320 (shop rooms level, PR 239), P2-321 (bus shelters, jaali, PR 240), P2-351 (one round rule counts on the street, kiosks back, PR 241), P2-328 (exhaust, PR 242), P2-350 (folded shop rooms from room nets, PR 243), P2-329 (body pack, PR 244), P2-353 (poles and cables, PR 245), P2-355 (room nets off the boot path, PR 246). P2-354 skipped (no load regression: bisect).
+- Running at the handoff: P2-356 builder (shimmer erases car glass, main checkout, branch task/P2-356-shimmer-glass); car batch P2-331 then P2-330 builder (.worktrees/cars, branch task/P2-330-331-body-versions-loft, one run, mark each done on its own, then one verifier for the batch). If not running, `next` prints RESUME: check git status in that checkout and continue from the tree.
+- Car lane next: P2-358 (priority 1: exhaust_shimmer.gdshader not registered, test_materials red on main; test_streaming object count), P2-357 (car cost margin), then P2-332, P2-333 with P2-334, P2-335, P2-336, P2-337 with P2-338, P2-339 finish (light slot part on pushed branch task/P2-339-bichhoo-refs: criterion 3 needs the loft of P2-331), P2-340 with P2-341, P2-342, P2-343.
+- Street lane next: P2-359 (fold the tile-seam shops, bake), P2-352 (rescore median fence, handcart, stall tarp), then P2-164, P2-163 (quiet-window frame cost and load: baseline load 9 to 10 s against the 10 s line), P2-307, P2-322, P2-165, then P2-308.
+- Owner today: fewer repeat checks (project rules), faster car lane (batches), shop rooms as folded rooms from one unfolded box net image per trade (24 cards tex_room_<trade>_net and _night at the top of To make; he will make them later; a file drop replaces the stand-ins), 14 Scorpio N photos in harness/design/reference/owner/cars/suv_bichhoo/.
+- Checkpoints: quick on main every 3 or 4 merges. Street merges since the last one: P2-350, P2-353, P2-355 (3): due next. Load-time reds track machine load (another project and our own runs): rerun once at load under 7.
+
+## Earlier stop (2026-11-25 05:20, fresh session for the log size, 16 MB)
 
 - Merged since the last note: P2-314 (limewash, PR 234), P2-325 (suspension, PR 233), P2-326 (running gear, PR 235), P2-327 (engine and gearbox, PR 236), P2-348 (Chowk goods, PR 237; closes partial P2-313 and P2-311). P2-270 dashboard agents fix (PR 232). P2-265 is done. Nothing is running; no agents registered.
 - Running at the handoff: P2-320 builder (shop interiors and awnings, main checkout, branch task/P2-320-shop-interior-slant) and P2-349 builder (car cost, .worktrees/cars, branch task/P2-349-car-cost). If they are not running, `next` prints RESUME: check git status in that checkout and continue from the tree.
