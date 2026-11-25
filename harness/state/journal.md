@@ -414,3 +414,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:18 [P2-427] done: PLAY_START vehicle suv_n_raw for the plain Play run; PLAY_CHOICES buttons removed; Bittu, Danny and named runs keep their own vehicle. Self-check: playcopy.test 7/7; dashboard restarted and read.
 - 2026-11-26 01:19 replan RP-87 from note mmwwjcfgj: applied: P2-427 merged: Play opens the full-detail Scorpio N; extra buttons removed
 - 2026-11-26 01:19 mentor message mmwwjcfgj handled (triage direction): Done: the four extra buttons are gone, and Play the latest build now opens the real game with Meera in the full-detail Scorpio N.
+- 2026-11-26 01:19 [P2-422] moved P2 -> P2, priority 1
