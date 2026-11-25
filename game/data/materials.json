@@ -86,6 +86,7 @@
 
     "facade_module": {"class": "facade", "family": "kit_b", "detail": "both", "depth": "geometry", "rough": true, "wear": ["contact", "streak", "dust", "stain", "variation"]},
     "facade_close": {"class": "fitting", "family": "kit_surf_b", "detail": "image", "depth": "bump", "rough": true, "wear": ["stain", "variation"]},
+    "shop_room": {"class": "wall", "family": "room_b", "detail": "both", "depth": "geometry", "rough": true, "wear": ["contact", "dust", "variation"]},
     "facade_shell": {"class": "facade", "family": "kit_shell_b", "detail": "both", "depth": "parallax", "rough": true, "wear": ["streak", "dust", "stain", "variation"], "debt": {"contact": "a shell is the far wall behind the kit modules; its foot shows only past the module range (125 m): a baked foot band when shells get vertex alpha"}},
     "standin_matte": {"class": "wall", "family": "surface_b", "detail": "image", "depth": "none", "rough": true, "wear": ["contact", "streak", "dust", "stain", "variation"], "debt": {"depth": "in the city only the plots' clipped hedge walls still draw with surface_b (plot_kit.gd, key leaf: a leaf coloured box until hedges are planted by the vegetation system); the infrastructure and landmark kits are library kinds since P2-083 step 2. The stand-in scenes (street, landmarks, areas: the style tests) keep it"}},
     "standin_road": {"class": "asphalt", "family": "surface_b", "detail": "image", "depth": "none", "rough": true, "wear": ["stain", "dust", "variation"], "debt": {"depth": "as standin_matte"}},
@@ -127,6 +128,7 @@
     "res://render/shaders/kit_b.gdshader": "facade_module",
     "res://render/shaders/kit_surf_b.gdshader": "facade_close",
     "res://render/shaders/kit_shell_b.gdshader": "facade_shell",
+    "res://render/shaders/room_b.gdshader": "shop_room",
     "res://render/shaders/surface_b.gdshader": {"param": "surface_kind", "ids": {"0": "standin_matte", "1": "standin_road"}, "other": "standin_matte"},
     "res://world/infra/tunnel_lit.gdshader": {"param": "surface", "ids": {"0": "tunnel_fitting", "1": "tunnel_road", "2": "tunnel_wall", "3": "tunnel_soffit", "4": "tunnel_road", "5": "tunnel_paint"}},
     "res://world/infra/tunnel_mural.gdshader": "tunnel_mural",

@@ -83,6 +83,13 @@ const SPILL := {
 ## room classes (the vertex colour green of a ROOM quad, kit_modules.gd)
 const SHOP := 0
 const WINDOW := 1
+## (P2-350) The shops drawn as real folded rooms (folded_rooms.gd: a recess cut in the shell and a box room of five
+## panels from the trade's unfolded box net image, room_nets.gd): kit -> the parts that fold. Their room code rides in
+## the custom data plus FOLD (`encode(wear, code + FOLD)`), which tells the kit shader to drop the module's interior
+## mapped room quad; every reader of the code takes FOLD off (`decode`, shop_hours.gdshaderinc shop_room). The other
+## kits' shops and every upper window keep the shader rooms of P2-320.
+const FOLDED := {"bazaar": ["gf_shop"]}
+const FOLD := 32
 
 
 static func index_of(room: String) -> int:
@@ -253,12 +260,48 @@ static func encode(wear: float, code: int) -> float:
 	return wear if code < 0 else wear + 2.0 * float(code + 1)
 
 
-## [wear, room code or -1] back from the custom data float (the shader does the same).
+## [wear, room code or -1] back from the custom data float (the shader does the same; a folded shop's FOLD is taken off).
 static func decode(a: float) -> Array:
 	var r := floori(a * 0.5)
 	if a >= 2.0 and absf(a - 2.0 * r) <= 1.0001:
-		return [a - 2.0 * r, r - 1]
+		var code := r - 1
+		return [a - 2.0 * r, code - FOLD if code >= FOLD else code]
 	return [a, -1]
+
+
+## (P2-350) True when the custom data float is a folded shop's (its code carries FOLD).
+static func is_folded(a: float) -> bool:
+	return a >= 2.0 * float(FOLD + 1)
+
+
+## (P2-350) True when the part of the kit is drawn as a folded room.
+static func folds(kit: String, part: String) -> bool:
+	return part in FOLDED.get(kit, [])
+
+
+## (P2-350) The rooms a folded shop can show (the trades of the folded kits), in ROOMS order: the trades the room nets
+## load (room_nets.gd), one block of layers each.
+static func net_rooms() -> Array:
+	var out := []
+	for r: String in ROOMS:
+		for kit: String in FOLDED:
+			if TRADES.get(kit, {}).has(r) and not r in out:
+				out.append(r)
+	return out
+
+
+## (P2-350) The pinhole of a room image (the shader's room_uv, one camera for both axes): the image point of `h`, a point
+## of the room box over its size (x 0 left to 1 right, y 0 ceiling to 1 floor, z 0 the open front to 1 the back wall),
+## from the back wall rect `b` (x0, y0, x1, y1). The stand-in nets unfold the photo through it, and the props of a
+## stand-in room sample it.
+static func photo_uv(h: Vector3, b: Array) -> Vector2:
+	var bs := Vector2(maxf(float(b[2]) - float(b[0]), 0.05), maxf(float(b[3]) - float(b[1]), 0.05))
+	var bxy := Vector2(float(b[0]), float(b[1]))
+	var den := bxy + Vector2.ONE - Vector2(float(b[2]), float(b[3]))
+	var c := Vector2(bxy.x / maxf(den.x, 1e-3), bxy.y / maxf(den.y, 1e-3))
+	var r := maxf(bs.x, bs.y)
+	var p := bxy + Vector2(h.x, h.y) * bs
+	return c + (p - c) / (r + (1.0 - r) * h.z)
 
 
 ## The back wall rects of every room in ROOMS order (the shader's room_back uniform), padded to 16.
