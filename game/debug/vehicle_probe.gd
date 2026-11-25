@@ -22,7 +22,8 @@
 ##                           5 s), ramp (the north flyover ramp at opts.kmh 100 with full throttle over its grade)
 ##   cost {n, id}            n more vehicles (not the player; opts.id the tune or platform car they are, default the
 ##                           player's car) drive on the straight: cost per vehicle per tick (the median physics
-##                           iteration with them less without, over n; run it windowed at time scale 4)
+##                           iteration with them less without, over n; run it windowed at time scale 4); opts.rig
+##                           fixes their rig pose level (full, wheels, none; default auto: from the camera, P2-349)
 ##   camrec {on}             records every drawn frame: camera height over the vehicle, camera inside geometry, a wall
 ##                           between the vehicle and the camera; {on: false} stops and answers the numbers
 extends Node
@@ -80,7 +81,10 @@ func hook(a: Array) -> Dictionary:
 			var cpath := "" if cid == "" else ("res://data/vehicles/%s.tres" % cid if ResourceLoader.exists("res://data/vehicles/%s.tres" % cid) else PlatformCars.path_of(cid))
 			if cid != "" and (not cid.is_valid_filename() or cpath == ""):
 				return {"ok": false, "error": "vehicle(cost): no tune or platform car %s" % cid}
-			return {"ok": true, "result": await _cost(v, int(o.get("n", 16)), cpath)}
+			var lv := ["full", "wheels", "none", "auto"].find(str(o.get("rig", "auto")))
+			if lv < 0:
+				return {"ok": false, "error": "vehicle(cost): rig is auto, full, wheels or none"}
+			return {"ok": true, "result": await _cost(v, int(o.get("n", 16)), cpath, lv if lv < 3 else -1)}
 		"camrec":
 			if bool(o.get("on", false)):
 				_rec = true
@@ -414,7 +418,7 @@ func _lane(v: Node, name: String, x: float, z_start: float, z0: float, z1: float
 
 ## n more vehicles drive on the straight beside each other: the script time per vehicle and the physics iteration time
 ## per vehicle (the whole iteration with them, less the iteration with the player alone, over n).
-func _cost(v: Node, count: int, path: String = "") -> Dictionary:
+func _cost(v: Node, count: int, path: String = "", rig_level := -1) -> Dictionary:
 	await _stage(v, -250.0, 100.0)
 	var base := await _physics_ms(240)
 	var world := (v as Node3D).get_parent()
@@ -428,6 +432,8 @@ func _cost(v: Node, count: int, path: String = "") -> Dictionary:
 		c.position = Vector3(-200.0 + 12.0 * (i % 16), 0.0, 100.0 - 15.0 * int(i / 16))
 		world.add_child(c)
 		cars.append(c)
+		if c.rig != null:
+			c.rig.force_level = rig_level
 	await _ticks(90)
 	for c in cars:
 		c.controls(0.7, 0.0, 0.0)
@@ -436,15 +442,19 @@ func _cost(v: Node, count: int, path: String = "") -> Dictionary:
 	await _ticks(60)
 	var with := await _physics_ms(240)
 	var us := 0.0
+	var levels := [0, 0, 0]
 	for c in cars:
 		us += float(c.cpu_us) / maxf(1.0, c.cpu_ticks)
+		if c.rig != null:
+			levels[c.rig.last_level] += 1
 		c.queue_free()
 	await _tick()
 	var per_frame := (with - base) / maxf(1, count)
 	var script := us / maxf(1, count) / 1000.0
 	print("vehicle cost: %d cars, %.4f ms per car per tick (physics frame %.3f ms with them, %.3f ms without), script %.4f ms" % [count, per_frame, with, base, script])
 	return {"cars": count, "tune": path if path != "" else "res://data/vehicles/car.tres", "msPerCar": snappedf(per_frame, 0.0001), "scriptMsPerCar": snappedf(script, 0.0001),
-		"physicsFrameMs": snappedf(with, 0.001), "physicsFrameBaseMs": snappedf(base, 0.001)}
+		"physicsFrameMs": snappedf(with, 0.001), "physicsFrameBaseMs": snappedf(base, 0.001),
+		"rig": ["full", "wheels", "none"][rig_level] if rig_level >= 0 else "auto", "rigLevels": {"full": levels[0], "wheels": levels[1], "none": levels[2]}}
 
 
 ## Median time of one whole physics iteration (the scripts on the tick, the server step and the state sync): the gap

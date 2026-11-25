@@ -97,6 +97,60 @@ func test_posed_parts_meet_their_mounts() -> void:
 	lean.queue_free()
 
 
+## The pose levels (P2-349): no camera poses every part; a camera past HIDE_M plus the reach poses only the hubs and
+## wheels; a car outside the view is not posed, and the next pose gives the drawn spin rate over the whole time.
+func test_pose_levels_follow_the_camera() -> void:
+	var tn := _tune()
+	var lean := Node3D.new()
+	tree.root.add_child(lean)
+	var rig := Rig.new()
+	rig.build(lean, tn)
+	var L: Dictionary = rig.L
+	var pos := PackedVector3Array(L.hubs)
+	for i in 4:
+		pos[i] += Vector3(0, 0.03, 0)
+	Rig.forget_view()
+	_set_all(rig, pos, 0.4, 1.0 / 60.0)
+	t.ok(rig.last_level == Rig.FULL, "no camera: every part is posed (level %d)" % rig.last_level)
+	var coil0: Transform3D = (rig.coils[0] as Node3D).transform
+	var cam := Camera3D.new()
+	tree.root.add_child(cam)
+	cam.make_current()
+	cam.look_at_from_position(Vector3(0, 2, 60), Vector3.ZERO)
+	Rig.forget_view()
+	for i in 4:
+		pos[i] += Vector3(0, 0.05, 0)
+	_set_all(rig, pos, 0.8, 1.0 / 60.0)
+	t.ok(rig.last_level == Rig.WHEELS, "a camera 60 m away in view: hubs and wheels only (level %d)" % rig.last_level)
+	t.near((rig.hubs[0] as Node3D).position.distance_to(pos[0]), 0.0, 1e-6, "the hub follows the wheel at the wheels level")
+	t.ok((rig.coils[0] as Node3D).transform.is_equal_approx(coil0), "the coil (hidden that far) is left as it was")
+	cam.look_at_from_position(Vector3(0, 2, 60), Vector3(0, 2, 120))
+	Rig.forget_view()
+	var hub_before: Vector3 = (rig.hubs[0] as Node3D).position
+	var moved := PackedVector3Array(pos)
+	moved[0] += Vector3(0, 0.02, 0)
+	_set_all(rig, moved, 1.0, 1.0 / 60.0)
+	t.ok(rig.last_level == Rig.NONE, "a camera looking away: nothing is posed (level %d)" % rig.last_level)
+	t.ok((rig.hubs[0] as Node3D).position.is_equal_approx(hub_before), "the hub stays where it was out of view")
+	cam.position = Vector3(0, 2, 8)
+	cam.look_at(Vector3.ZERO)
+	Rig.forget_view()
+	_set_all(rig, pos, 1.2, 1.0 / 60.0)
+	t.ok(rig.last_level == Rig.FULL, "a camera 8 m away: every part again (level %d)" % rig.last_level)
+	t.near(rig.drawn_rate[0], -(1.2 - 0.8) / (2.0 / 60.0), 1e-3, "the drawn spin rate spans the tick that was not posed (%.3f rad/s)" % rig.drawn_rate[0])
+	t.near(rig.drawn_coil_len(0), rig.physics_coil_len(0, pos), 1e-4, "the coil meets the wheel once near again")
+	# freed at once: the tests run inside one frame, so a queued free would land in a later suite (its camera and its
+	# engine object count)
+	cam.free()
+	lean.free()
+	Rig.forget_view()
+
+
+func _set_all(rig: RefCounted, pos: PackedVector3Array, angle: float, dt: float) -> void:
+	for i in 4:
+		rig.set_wheel(i, pos[i], 0.0, angle, dt if i == 3 else -1.0)
+
+
 ## Clearance of every pair that could touch, in each pose: ride, full bump, full droop, a twisted axle, full lock both
 ## ways at ride and with the inner wheel in bump.
 func test_parts_do_not_cross() -> void:
