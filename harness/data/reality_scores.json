@@ -1304,10 +1304,16 @@
       "id": "kit_shop",
       "task": "P2-320",
       "date": "2026-11-25",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "2f8f0c89",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-320 c080e33",
+      "commit": "c080e33",
+      "source": {
+        "report": "harness/data/critic/P2-320/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-320",
+        "commit": "c080e33"
+      },
       "sheet": "harness/reports/reality/kit_shop.jpg",
       "refs": [
         "harness/design/reference/reality/kit_shop/01.jpg",
@@ -1316,20 +1322,30 @@
       ],
       "scores": {
         "shape": 7.5,
-        "size": 7,
-        "material": 7,
+        "size": 7.5,
+        "material": 6.5,
         "wear": 6.5,
         "detail": 7,
         "mounting": 7,
-        "light": 7,
+        "light": 6.5,
         "game": 7.5
       },
-      "average": 7.06,
+      "why": {
+        "shape": "real box room with level floor, straight shelf verticals, tiled dado and side walls at 40 degrees (p20v_own_b, p20v_own_a, p20v_front_1m5); the owner's downhill slope is gone",
+        "size": "counter at hip height, room about 3 m deep, goods at human scale (p20v_low_close",
+        "material": "room walls and shelves are still printed photo bands, a little soft and stretched along the side wall at a grazing angle (p20v_sari_1m left wall, p20v_front_1m5 counter streak",
+        "wear": "stained wall and dado, dusty step, but the floor and shelves are clean at 1 m (p20v_cartons_1m",
+        "detail": "real cartons, fan, stool, glass cases and ceiling lights are objects (p20v_cartons_1m, p20v_awning_below); shelf goods are still print at 1 m (p20v_sari_1m",
+        "mounting": "sill, step and pillars sit on the walk with a real shadow (p20v_own_c",
+        "light": "room is evenly lit in a day shot, little depth shading inside, no sun patch on the floor (p20v_own_b",
+        "game": "right trades, readable open shops"
+      },
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "P2-320: room insides through one pinhole with standing gaddi, counters and tables; shelves straight and floor level at 1.5 to 6 m, no smear or saw-tooth (p20f_*). Tea stall stools and dry fruit sacks still stretch on their box sides at 1.5 m.",
+      "notes": "Average 7.00. Next: grazing-angle stretch on side walls, floor sun patch, dust on lower shelves",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1346,6 +1362,23 @@
             "mounting": 8,
             "light": 8,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
           }
         }
       ]
@@ -1417,31 +1450,47 @@
       "id": "kit_awning",
       "task": "P2-320",
       "date": "2026-11-25",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "2f8f0c89",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-320 c080e33",
+      "commit": "c080e33",
+      "source": {
+        "report": "harness/data/critic/P2-320/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-320",
+        "commit": "c080e33"
+      },
       "sheet": "harness/reports/reality/kit_awning.jpg",
       "refs": [
         "harness/design/reference/reality/kit_awning/kit_shop_05.jpg",
         "harness/design/reference/reality/kit_awning/kit_shop_01.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 7,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7,
         "light": 6.5,
-        "game": 7
+        "game": 7.5
       },
-      "average": 6.69,
+      "why": {
+        "shape": "sloped striped cloth with a valance, thickness and an end cap, no black wedge (p20v_awning_side, p20v_awning_below",
+        "size": "about 0.9 m drop and 1.5 m throw, right for the Chowk",
+        "material": "blue and white or grey and black stripes with a fold rib, matte cloth (p20v_own_awning",
+        "wear": "faint stain on the valance only, no sun fade or patch (p20v_awning_below",
+        "detail": "iron arms, rib lines, roller edge visible from below (p20v_awning_below",
+        "mounting": "arms fixed to the wall and pillars, cloth sits against the fascia (p20v_own_awning",
+        "light": "cloth is lit but shows no translucency or sun glow from below",
+        "game": "reads as a real Chowk awning from every angle I shot"
+      },
+      "average": 7,
       "meets": false,
       "pass": false,
-      "notes": "P2-320: arms are tubes (no black wedge plates), cloth end cheeks, wall rail, tin barge flashing (p20f_awning_side, own_awning). Cloth still a stiff sheet with no thickness at the hem; underside flat dark.",
+      "notes": "Average 7.00. Next: sun fade, a patch or tear, light through the cloth",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1458,6 +1507,23 @@
             "mounting": 7,
             "light": 6,
             "game": 6
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.69,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
           }
         }
       ]
