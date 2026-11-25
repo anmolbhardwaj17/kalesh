@@ -4,6 +4,8 @@
 // southbound road (F4), the open ground and the metro lodge north of the forecourt (the south drive), the Jain Lal
 // Mandir's front on the Chowk and its red railing on the road (M6, Street View 02). Same frame as golden_pd01_views.js
 // (world metres, compass heading, eye `h` m over the ground, looking `ahead` m forward and `down` m below the eye).
+// P2-307: the eye height is read at the camera's own spot (stream('probe'): the drawn surface under the eye), not at the
+// player 14 m behind it, so a view on the moat edge, the plinth or the raised walk keeps `h` m over its own ground.
 // Use: node harness/bin/shoot.mjs --query "time=15" --hud off --zone PD-01 --script harness/verify/scripts/golden_pd01_fortedge.js
 const S = window.__sim;
 const D = S.D;
@@ -30,6 +32,13 @@ await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 
 const hour = D.state().time ? D.state().time.hour : 15;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
 const out = { light };
+// the drawn ground under (x, z), else its collider, else null (the probe sees the ring once it is attached)
+async function groundY(x, z) {
+  const p = await D.stream('probe', { x, z });
+  if (p && p.drawn) return p.drawnY;
+  if (p && p.hit) return p.colliderY;
+  return null;
+}
 for (const [name, x, z, heading, h, ahead, down] of VIEWS) {
   if (only && !only.includes(name)) continue;
   const rad = (heading * Math.PI) / 180;
@@ -37,10 +46,12 @@ for (const [name, x, z, heading, h, ahead, down] of VIEWS) {
   const fz = -Math.cos(rad);
   await D.teleport([x - fx * 14, 0, z - fz * 14]);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
-  const y = D.state().player.pos[1];
-  await D.setCamera({ pos: [x, y + h, z], target: [x + fx * ahead, y + h - down, z + fz * ahead] });
+  const gy = await groundY(x, z);
+  if (gy === null) return S.failed(`${name}: no ground under the camera at ${x}, ${z}`, out);
+  await D.setCamera({ pos: [x, gy + h, z], target: [x + fx * ahead, gy + h - down, z + fz * ahead] });
   await S.waitSim(2);
-  out[name] = Math.round(y * 10) / 10;
+  out[name] = { ground: Math.round(gy * 100) / 100, player: Math.round(D.state().player.pos[1] * 100) / 100, eye: Math.round((gy + h) * 100) / 100 };
+  S.log(`EYE ${name}: ground ${out[name].ground} m under the camera, eye ${h} m over it (the player 14 m behind stands at ${out[name].player})`);
   await S.shot(`${name}_${light}`);
 }
 await D.setCamera(null);
