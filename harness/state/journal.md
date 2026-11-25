@@ -364,3 +364,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 21:49 added 1 tasks: P2-422
 - 2026-11-25 21:49 [P2-364] partial: Two look rounds spent: critic mean 6.57 (Chhatta 6.38, Naubat 6.5, lines at 5.5). Merged: lime barracks with fittings, jali, sourced night light, hazed inside, warm stone. Rest in P2-422. (follow-up P2-422, lane main)
 - 2026-11-25 21:50 [P2-163] start (attempt 1): Golden street frame cost measured in a quiet window: p95 and draw calls of the fixed views by day, dusk and night, and the open perf lines, no rebuild
+- 2026-11-25 21:50 [P2-309] start (attempt 1): Load-time and perf lines fail only when perfwindow.mjs says the machine is quiet; otherwise they warn as not judged [FORCED over open deps P2-163:doing: Batched with P2-163 in one builder run: the quiet-window judge that P2-163 measures with]

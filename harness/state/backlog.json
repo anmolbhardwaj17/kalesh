@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T16:20:50.382Z",
+  "updated": "2026-11-25T16:20:53.925Z",
   "phases": [
     {
       "id": "P0",
@@ -15219,13 +15219,26 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 1,
+      "notes": [
+        "start forced over open deps P2-163:doing: Batched with P2-163 in one builder run: the quiet-window judge that P2-163 measures with"
+      ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
       "type": "tooling",
-      "order": 70
+      "order": 70,
+      "forcedDeps": [
+        {
+          "at": "2026-11-25T16:20:53.922Z",
+          "cmd": "start",
+          "reason": "Batched with P2-163 in one builder run: the quiet-window judge that P2-163 measures with",
+          "deps": [
+            "P2-163:doing"
+          ]
+        }
+      ],
+      "started": "2026-11-25T16:20:53.925Z"
     },
     {
       "id": "P3-042",
