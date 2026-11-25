@@ -17,7 +17,7 @@ import { mainRootOf, liveLanes, resolveLaneFile } from './livelanes.mjs';
 import { signoffStates } from './signoffs.mjs';
 import { loadStages, stagePanels } from './stages.mjs';
 import { scriptIds, milestoneCounts, isRequired, loadMilestones } from './milestoneset.mjs';
-import { readCopies, COPY_ROOT, PLAY_COMMAND, PLAY_CHOICES } from './playcopy.mjs';
+import { readCopies, COPY_ROOT, PLAY_COMMAND, PLAY_CHOICES, choiceArgs } from './playcopy.mjs';
 import { HEALTH_FILE, mapHealth } from './maphealth.mjs';
 import { dashboardZones } from './zones.mjs';
 import { inspectorHandler } from '../../tools/inspector/server.mjs';
@@ -468,8 +468,12 @@ const server = http.createServer(async (req, res) => {
       fs.mkdirSync(PATHS.shots, { recursive: true });
       const log = fs.openSync(path.join(PATHS.shots, '..', 'play.log'), 'a');
       // ?grey=1 (the Grey test page button, P2-237): the same copy on the grey map (npm run play -- --grey).
-      const grey = new URL(req.url, 'http://x').searchParams.get('grey') === '1';
-      const child = spawn(process.execPath, [H('bin', 'playcopy.mjs'), '--play', ...(grey ? ['--grey'] : [])], { cwd: ROOT, stdio: ['ignore', log, log], detached: true });
+      const q = new URL(req.url, 'http://x').searchParams;
+      const grey = q.get('grey') === '1';
+      // ?choice=<id> (P2-420): a play button beside Play, its args from the PLAY_CHOICES row (Test SUV: --vehicle=suv_mule)
+      const choice = q.get('choice') ? choiceArgs(q.get('choice')) : [];
+      if (choice === null) return send(res, 400, { error: `No play choice ${q.get('choice')}.` });
+      const child = spawn(process.execPath, [H('bin', 'playcopy.mjs'), '--play', ...(grey ? ['--grey'] : []), ...choice], { cwd: ROOT, stdio: ['ignore', log, log], detached: true });
       child.unref();
       return send(res, 200, { ok: true });
     }
