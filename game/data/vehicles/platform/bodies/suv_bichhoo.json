@@ -1,5 +1,5 @@
 {
-  "_doc": "Body suv_bichhoo (P2-339): the Mahabali Bichhoo, a Scorpio-style ladder SUV traced from the owner's photos of the 2022-on shape (harness/design/reference/cars/suv_bichhoo/BOARD.md). No real brand mark anywhere: the make is Mahabali, the badge is below. This file is data only until the loft kit (P2-331) builds a skin from `profile`; until then it draws as the plain box sized from the needs. `sheet` is the dimension sheet, every number with its source. `needs` is what the chassis fit reads (harness/design/VEHICLE_PLATFORM.md section 3; game/vehicles/platform/body_needs.gd). `profile`, `arches` and `cuts.side_z_y` are written by node tools/vehicles/profile_trace.mjs suv_bichhoo --write from the picks in harness/design/reference/cars/suv_bichhoo/trace.json, except `profile.top` and `profile.radii`, which are set by hand (estimates, see their _doc). Frame of all profile data: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up; side lines are [z, y] front to rear, top lines [z, half width], front data [half width, y] for one side (the other side is built as its own geometry, never mirrored by scale).",
+  "_doc": "Body suv_bichhoo (P2-339): the Mahabali Bichhoo, a Scorpio-style ladder SUV traced from the owner's photos of the 2022-on shape (harness/design/reference/cars/suv_bichhoo/BOARD.md). No real brand mark anywhere: the make is Mahabali, the badge is below. The loft kit (P2-331) builds its skin from `profile` (audit: node tools/vehicles/audit.mjs suv_bichhoo); no pack assembles it yet (P2-340), so in the game it still draws as the plain box sized from the needs. `sheet` is the dimension sheet, every number with its source. `needs` is what the chassis fit reads (harness/design/VEHICLE_PLATFORM.md section 3; game/vehicles/platform/body_needs.gd). `profile`, `traced`, `arches`, `cuts.side_z_y` and `trace` are written by node tools/vehicles/profile_trace.mjs suv_bichhoo --write from the picks in harness/design/reference/cars/suv_bichhoo/trace.json; what no photo gives (end faces, shoulder and swage heights, plan lines, leans, radii) is its hand set `loft` block (estimates, see its _doc). Frame of all profile data: metres, front -Z, origin on the ground at mid wheelbase on the centre line, y up; side lines are [z, y] front to rear, top lines [z, half width], traced front data [half width, y] for one side (the other side is built as its own geometry, never mirrored by scale).",
   "id": "suv_bichhoo",
   "name": "Mahabali Bichhoo",
   "make": "Mahabali",
@@ -83,209 +83,41 @@
     "exhaust_exit_m": [0.55, 0.3, 0.01]
   },
   "profile": {
-    "_doc": "The loft profiles (VEHICLE_PLATFORM.md section 8 step 1). side: [z, y] polylines from the trace (top runs bonnet front to spoiler tip; nose and tail close the ends; bottom is the body's lower edge with the arch points, the arches themselves are the circles in `arches`; belt is the window line). front: the widest section as [half width, y] from the bumper corner up to the roof corner, the greenhouse lean, and the lamp, grille and plate outlines on the front face. top: plan view half widths, hand set (see its _doc). radii: corner radii, hand set. stations: one cross-section per z, sampled from the lines (15 stations).",
-    "top": {
-      "_doc": "Plan view [z, half width] lines, set by hand from the front trace's half widths (body 0.958 at the arches, bumper corner 0.88, A pillar base 0.81, roof corner 0.71), the rear photo 02 (widest about 0.94 at the rear arches) and the corner sweep seen on 05, 06 and 12. Estimates until the top view outline is checked by the loft audit (P2-339 criterion 3, with P2-331).",
-      "body": [[-2.244, 0.7], [-2.2, 0.84], [-2.1, 0.88], [-1.85, 0.93], [-1.375, 0.958], [-0.85, 0.945], [0.32, 0.94], [0.9, 0.945], [1.375, 0.958], [1.95, 0.93], [2.3, 0.88], [2.418, 0.74]],
-      "shoulder": [[-2.09, 0.8], [-1.375, 0.9], [-0.836, 0.86], [0.32, 0.87], [1.1, 0.87], [2.108, 0.83]],
-      "roof": [[-0.075, 0.71], [0.32, 0.73], [1.1, 0.73], [2.108, 0.7]],
-      "sill": [[-0.871, 0.9], [0.895, 0.9]]
-    },
-    "radii": {
-      "_doc": "Section corner radii in metres, hand set from photos 01, 02 and 05 (estimates): the roof edge, the shoulder over the wheel arches and the doors, the sill's lower edge, the nose and tail corners in plan.",
-      "roof_edge_m": 0.1,
-      "shoulder_m": 0.04,
-      "sill_m": 0.05,
-      "nose_plan_m": 0.22,
-      "tail_plan_m": 0.18
-    },
+    "_doc": "The loft profile (schema: harness/design/VEHICLE_PLATFORM.md section 8, game/vehicles/platform/body/loft_profile.gd), written by tools/vehicles/profile_trace_lib.mjs loftProfile from the traced points (top line through lamp_front, bonnet, cowl, roof and spoiler to the tail lamp; bottom line under the arches; the cabin belt) and the hand set loft block of harness/design/reference/cars/suv_bichhoo/trace.json (vertical end faces at the nose and tail tips, the shoulder crease and swage heights, plan lines, leans, crowns, radii). Build and audit: node tools/vehicles/audit.mjs suv_bichhoo.",
     "side": {
-      "top": [[-2.09, 1.067], [-1.46, 1.174], [-0.836, 1.263], [-0.075, 1.753], [0.322, 1.788], [2.108, 1.768]],
-      "nose": [[-2.09, 1.067], [-2.146, 0.952], [-2.244, 0.483], [-2.145, 0.341]],
-      "tail": [[2.108, 1.768], [2.326, 1.225], [2.418, 0.554], [2.322, 0.415]],
-      "bottom": [[-2.145, 0.341], [-1.846, 0.344], [-0.871, 0.352], [-0.752, 0.309], [0.818, 0.305], [0.895, 0.344], [1.852, 0.352], [2.322, 0.415]],
-      "belt": [[-0.836, 1.263], [-0.476, 1.225], [0.323, 1.269], [1.103, 1.323]],
-      "window_top_at_b": [0.322, 1.703],
-      "rail_top_at_b": [0.323, 1.838]
+      "top": [[-2.244, 0.64], [-2.146, 0.952], [-2.09, 1.067, 0.06], [-1.46, 1.174], [-0.836, 1.263, 0.04], [-0.075, 1.753, 0.2], [0.322, 1.788], [2.108, 1.768, 0.03], [2.326, 1.225], [2.418, 0.68]],
+      "bottom": [[-2.244, 0.345], [-2.145, 0.341], [-1.846, 0.344], [-0.752, 0.309], [0.818, 0.305], [1.852, 0.352], [2.322, 0.415], [2.418, 0.42]],
+      "belt": [[-2.244, 0.54], [-2.146, 0.902], [-2.09, 1.017], [-1.46, 1.124], [-0.836, 1.203], [-0.476, 1.225], [0.323, 1.269], [1.103, 1.323], [1.95, 1.37], [2.326, 1.175], [2.418, 0.59]],
+      "shoulder": [[-2.244, 0.47], [-2.146, 0.842], [-1.79, 1.03], [-0.83, 1.1], [0.25, 1.14], [1.1, 1.18], [1.95, 1.2], [2.326, 1.115], [2.418, 0.53]],
+      "swage": [[-2.244, 0.43], [-2.145, 0.56], [2.322, 0.56], [2.418, 0.5]],
+      "nose": [[-2.244, 0.64], [-2.244, 0.345]],
+      "tail": [[2.418, 0.68], [2.418, 0.42]]
+    },
+    "top": {
+      "sill": [[-2.244, 0.86], [-2.145, 0.87], [-1.85, 0.88], [-1.375, 0.9], [0, 0.9], [1.375, 0.9], [2.2, 0.87], [2.418, 0.86]],
+      "shoulder": [[-2.244, 0.84], [-2.05, 0.87], [-1.375, 0.9], [-0.836, 0.875], [0.32, 0.87], [1.375, 0.885], [2.108, 0.85], [2.418, 0.83]],
+      "roof": [[-2.244, 0.6], [-2.05, 0.72], [-1.4, 0.78], [-0.836, 0.79], [-0.075, 0.71], [0.32, 0.73], [1.1, 0.73], [2.108, 0.7], [2.418, 0.62]]
     },
     "front": {
-      "section_hw_y": [[0.881, 0.328], [0.958, 0.511], [0.859, 0.966], [0.903, 1.081], [0.813, 1.278], [0.71, 1.798]],
-      "lean_deg": 11.221,
-      "outlines_hw_y": {
-        "headlamp": [[0.843, 1.017], [0.528, 0.996], [0.528, 0.87], [0.665, 0.872], [0.772, 0.903]],
-        "fog_lamp": [[0.828, 0.663], [0.578, 0.644], [0.578, 0.469], [0.797, 0.469]],
-        "grille": [[0.519, 1.022], [0.002, 1.01], [0.002, 0.761], [0.406, 0.761]],
-        "lower_intake": [[0.515, 0.636], [0.001, 0.636], [0.001, 0.482], [0.453, 0.482]],
-        "plate": [[0.25, 0.523], [0.002, 0.523], [0.002, 0.403], [0.25, 0.403]]
-      },
-      "mirror_out_hw_y": [1.14, 1.332]
+      "lean_deg": 20,
+      "side_lean_deg": 6.6,
+      "crown_m": [[-2, 0.02], [-0.836, 0.025], [-0.075, 0.035], [2.1, 0.035]],
+      "bow_m": 0.008,
+      "lip_m": 0.25
     },
-    "stations": [
-      {
-        "z": -2.204,
-        "y_bottom": 0.426,
-        "y_top": 0.672,
-        "y_belt": null,
-        "hw_body": 0.826,
-        "hw_shoulder": 0.8,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": null
-      },
-      {
-        "z": -2.146,
-        "y_bottom": 0.343,
-        "y_top": 0.95,
-        "y_belt": null,
-        "hw_body": 0.861,
-        "hw_shoulder": 0.8,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": null
-      },
-      {
-        "z": -2.09,
-        "y_bottom": 0.34,
-        "y_top": 1.067,
-        "y_belt": null,
-        "hw_body": 0.882,
-        "hw_shoulder": 0.8,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": null
-      },
-      {
-        "z": -1.375,
-        "y_bottom": 0.323,
-        "y_top": 1.186,
-        "y_belt": null,
-        "hw_body": 0.958,
-        "hw_shoulder": 0.9,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": null
-      },
-      {
-        "z": -0.871,
-        "y_bottom": 0.312,
-        "y_top": 1.258,
-        "y_belt": null,
-        "hw_body": 0.946,
-        "hw_shoulder": 0.863,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": null
-      },
-      {
-        "z": -0.836,
-        "y_bottom": 0.311,
-        "y_top": 1.263,
-        "y_belt": 1.263,
-        "hw_body": 0.945,
-        "hw_shoulder": 0.86,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": -0.476,
-        "y_bottom": 0.308,
-        "y_top": 1.495,
-        "y_belt": 1.225,
-        "hw_body": 0.943,
-        "hw_shoulder": 0.863,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": -0.075,
-        "y_bottom": 0.307,
-        "y_top": 1.753,
-        "y_belt": 1.247,
-        "hw_body": 0.942,
-        "hw_shoulder": 0.867,
-        "hw_roof": 0.71,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": 0.322,
-        "y_bottom": 0.306,
-        "y_top": 1.788,
-        "y_belt": 1.269,
-        "hw_body": 0.94,
-        "hw_shoulder": 0.87,
-        "hw_roof": 0.73,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": 1.103,
-        "y_bottom": 0.326,
-        "y_top": 1.779,
-        "y_belt": 1.323,
-        "hw_body": 0.951,
-        "hw_shoulder": 0.87,
-        "hw_roof": 0.73,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": 1.375,
-        "y_bottom": 0.346,
-        "y_top": 1.776,
-        "y_belt": 1.323,
-        "hw_body": 0.958,
-        "hw_shoulder": 0.859,
-        "hw_roof": 0.722,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": 1.852,
-        "y_bottom": 0.381,
-        "y_top": 1.771,
-        "y_belt": 1.323,
-        "hw_body": 0.935,
-        "hw_shoulder": 0.84,
-        "hw_roof": 0.708,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": 2.108,
-        "y_bottom": 0.399,
-        "y_top": 1.768,
-        "y_belt": 1.323,
-        "hw_body": 0.907,
-        "hw_shoulder": 0.83,
-        "hw_roof": 0.7,
-        "hw_sill": 0.9,
-        "lean_deg": 11.221
-      },
-      {
-        "z": 2.326,
-        "y_bottom": 0.421,
-        "y_top": 1.222,
-        "y_belt": null,
-        "hw_body": 0.849,
-        "hw_shoulder": 0.83,
-        "hw_roof": 0.7,
-        "hw_sill": 0.9,
-        "lean_deg": null
-      },
-      {
-        "z": 2.378,
-        "y_bottom": 0.495,
-        "y_top": 0.849,
-        "y_belt": null,
-        "hw_body": 0.788,
-        "hw_shoulder": 0.83,
-        "hw_roof": 0.7,
-        "hw_sill": 0.9,
-        "lean_deg": null
-      }
+    "radii": {
+      "sill_m": 0.04,
+      "belt_m": [[-2, 0.05], [-0.836, 0.05], [-0.476, 0.025], [1.95, 0.025], [2.3, 0.05]],
+      "roof_edge_m": 0.07,
+      "nose_plan_m": 0.14,
+      "tail_plan_m": 0.12,
+      "nose_top_m": 0.025,
+      "nose_bottom_m": 0.025,
+      "tail_top_m": 0.025,
+      "tail_bottom_m": 0.025
+    },
+    "features": [
+      "shoulder"
     ]
   },
   "parts": {
@@ -408,6 +240,208 @@
         "rail_top": 0,
         "bonnet_lip": 0
       }
+    },
+    "outline": {
+      "side": [[-2.145, 0.341], [-2.244, 0.483], [-2.146, 0.952], [-2.09, 1.067], [-1.46, 1.174], [-0.836, 1.263], [-0.075, 1.753], [0.322, 1.788], [2.108, 1.768], [2.326, 1.225], [2.418, 0.554], [2.322, 0.415], [1.852, 0.352], [0.818, 0.305], [-0.752, 0.309], [-1.846, 0.344]],
+      "front": [[0.881, 0.328], [0.958, 0.511], [0.903, 1.081], [0.813, 1.278], [0.71, 1.798], [-0.71, 1.798], [-0.813, 1.278], [-0.903, 1.081], [-0.958, 0.511], [-0.881, 0.328]],
+      "top": [[-2.244, 0.7], [-2.2, 0.84], [-2.1, 0.88], [-1.85, 0.93], [-1.375, 0.958], [-0.85, 0.945], [0.32, 0.94], [0.9, 0.945], [1.375, 0.958], [1.95, 0.93], [2.3, 0.88], [2.418, 0.74]]
     }
+  },
+  "traced": {
+    "_doc": "The traced lines as picked (P2-339): side [z, y] lines (top runs bonnet front to spoiler tip; nose and tail close the raked ends; bottom with the arch lip points; belt is the window line), the widest front section as [half width, y] with the greenhouse lean, the lamp, grille and plate outlines on the front face, the hand set plan half widths (trace.json `loft.plan`, `loft.plan_body`) and 15 stations sampled from them.",
+    "side": {
+      "top": [[-2.09, 1.067], [-1.46, 1.174], [-0.836, 1.263], [-0.075, 1.753], [0.322, 1.788], [2.108, 1.768]],
+      "nose": [[-2.09, 1.067], [-2.146, 0.952], [-2.244, 0.483], [-2.145, 0.341]],
+      "tail": [[2.108, 1.768], [2.326, 1.225], [2.418, 0.554], [2.322, 0.415]],
+      "bottom": [[-2.145, 0.341], [-1.846, 0.344], [-0.871, 0.352], [-0.752, 0.309], [0.818, 0.305], [0.895, 0.344], [1.852, 0.352], [2.322, 0.415]],
+      "belt": [[-0.836, 1.263], [-0.476, 1.225], [0.323, 1.269], [1.103, 1.323]],
+      "window_top_at_b": [0.322, 1.703],
+      "rail_top_at_b": [0.323, 1.838]
+    },
+    "front": {
+      "section_hw_y": [[0.881, 0.328], [0.958, 0.511], [0.859, 0.966], [0.903, 1.081], [0.813, 1.278], [0.71, 1.798]],
+      "lean_deg": 11.221,
+      "outlines_hw_y": {
+        "headlamp": [[0.843, 1.017], [0.528, 0.996], [0.528, 0.87], [0.665, 0.872], [0.772, 0.903]],
+        "fog_lamp": [[0.828, 0.663], [0.578, 0.644], [0.578, 0.469], [0.797, 0.469]],
+        "grille": [[0.519, 1.022], [0.002, 1.01], [0.002, 0.761], [0.406, 0.761]],
+        "lower_intake": [[0.515, 0.636], [0.001, 0.636], [0.001, 0.482], [0.453, 0.482]],
+        "plate": [[0.25, 0.523], [0.002, 0.523], [0.002, 0.403], [0.25, 0.403]]
+      },
+      "mirror_out_hw_y": [1.14, 1.332]
+    },
+    "plan_hw": {
+      "body": [[-2.244, 0.7], [-2.2, 0.84], [-2.1, 0.88], [-1.85, 0.93], [-1.375, 0.958], [-0.85, 0.945], [0.32, 0.94], [0.9, 0.945], [1.375, 0.958], [1.95, 0.93], [2.3, 0.88], [2.418, 0.74]],
+      "sill": [[-2.2444900049503884, 0.86], [-2.145, 0.87], [-1.85, 0.88], [-1.375, 0.9], [0, 0.9], [1.375, 0.9], [2.2, 0.87], [2.4175099950496115, 0.86]],
+      "shoulder": [[-2.2444900049503884, 0.84], [-2.05, 0.87], [-1.375, 0.9], [-0.836, 0.875], [0.32, 0.87], [1.375, 0.885], [2.108, 0.85], [2.4175099950496115, 0.83]],
+      "roof": [[-2.2444900049503884, 0.6], [-2.05, 0.72], [-1.4, 0.78], [-0.836, 0.79], [-0.075, 0.71], [0.32, 0.73], [1.1, 0.73], [2.108, 0.7], [2.4175099950496115, 0.62]]
+    },
+    "stations": [
+      {
+        "z": -2.204,
+        "y_bottom": 0.426,
+        "y_top": 0.672,
+        "y_belt": null,
+        "hw_body": 0.826,
+        "hw_sill": 0.864,
+        "hw_shoulder": 0.846,
+        "hw_roof": 0.625,
+        "lean_deg": null
+      },
+      {
+        "z": -2.146,
+        "y_bottom": 0.343,
+        "y_top": 0.95,
+        "y_belt": null,
+        "hw_body": 0.861,
+        "hw_sill": 0.87,
+        "hw_shoulder": 0.855,
+        "hw_roof": 0.661,
+        "lean_deg": null
+      },
+      {
+        "z": -2.09,
+        "y_bottom": 0.34,
+        "y_top": 1.067,
+        "y_belt": null,
+        "hw_body": 0.882,
+        "hw_sill": 0.872,
+        "hw_shoulder": 0.864,
+        "hw_roof": 0.695,
+        "lean_deg": null
+      },
+      {
+        "z": -1.375,
+        "y_bottom": 0.323,
+        "y_top": 1.186,
+        "y_belt": null,
+        "hw_body": 0.958,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.9,
+        "hw_roof": 0.78,
+        "lean_deg": null
+      },
+      {
+        "z": -0.871,
+        "y_bottom": 0.312,
+        "y_top": 1.258,
+        "y_belt": null,
+        "hw_body": 0.946,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.877,
+        "hw_roof": 0.789,
+        "lean_deg": null
+      },
+      {
+        "z": -0.836,
+        "y_bottom": 0.311,
+        "y_top": 1.263,
+        "y_belt": 1.263,
+        "hw_body": 0.945,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.875,
+        "hw_roof": 0.79,
+        "lean_deg": 11.221
+      },
+      {
+        "z": -0.476,
+        "y_bottom": 0.308,
+        "y_top": 1.495,
+        "y_belt": 1.225,
+        "hw_body": 0.943,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.873,
+        "hw_roof": 0.752,
+        "lean_deg": 11.221
+      },
+      {
+        "z": -0.075,
+        "y_bottom": 0.307,
+        "y_top": 1.753,
+        "y_belt": 1.247,
+        "hw_body": 0.942,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.872,
+        "hw_roof": 0.71,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 0.322,
+        "y_bottom": 0.306,
+        "y_top": 1.788,
+        "y_belt": 1.269,
+        "hw_body": 0.94,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.87,
+        "hw_roof": 0.73,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 1.103,
+        "y_bottom": 0.326,
+        "y_top": 1.779,
+        "y_belt": 1.323,
+        "hw_body": 0.951,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.881,
+        "hw_roof": 0.73,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 1.375,
+        "y_bottom": 0.346,
+        "y_top": 1.776,
+        "y_belt": 1.323,
+        "hw_body": 0.958,
+        "hw_sill": 0.9,
+        "hw_shoulder": 0.885,
+        "hw_roof": 0.722,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 1.852,
+        "y_bottom": 0.381,
+        "y_top": 1.771,
+        "y_belt": 1.323,
+        "hw_body": 0.935,
+        "hw_sill": 0.883,
+        "hw_shoulder": 0.862,
+        "hw_roof": 0.708,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 2.108,
+        "y_bottom": 0.399,
+        "y_top": 1.768,
+        "y_belt": 1.323,
+        "hw_body": 0.907,
+        "hw_sill": 0.873,
+        "hw_shoulder": 0.85,
+        "hw_roof": 0.7,
+        "lean_deg": 11.221
+      },
+      {
+        "z": 2.326,
+        "y_bottom": 0.421,
+        "y_top": 1.222,
+        "y_belt": null,
+        "hw_body": 0.849,
+        "hw_sill": 0.864,
+        "hw_shoulder": 0.836,
+        "hw_roof": 0.644,
+        "lean_deg": null
+      },
+      {
+        "z": 2.378,
+        "y_bottom": 0.495,
+        "y_top": 0.849,
+        "y_belt": null,
+        "hw_body": 0.788,
+        "hw_sill": 0.862,
+        "hw_shoulder": 0.833,
+        "hw_roof": 0.63,
+        "lean_deg": null
+      }
+    ]
   }
 }

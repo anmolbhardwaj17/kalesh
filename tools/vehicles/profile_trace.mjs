@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Body profile trace (P2-339). Reads the pixel picks in harness/design/reference/cars/<body>/trace.json and the dimension
 // sheet in game/data/vehicles/platform/bodies/<body>.json, turns the picks into the side and front profiles in metres
-// (tools/vehicles/profile_trace_lib.mjs), writes them into the body file's `profile.side`, `profile.front`,
-// `profile.stations` and `arches` (with --write), and draws the profiles back over the photos with every marked point's
-// miss: harness/reports/cars/<body>/trace_side.jpg, trace_front.jpg and trace_report.json.
+// (tools/vehicles/profile_trace_lib.mjs), and with --write puts into the body file: `profile`, the loft profile the loft
+// kit builds a skin from (loftProfile: the traced points plus the hand set `loft` block of trace.json), `traced` (the
+// traced lines, the front section and outlines, 15 stations), `arches`, `cuts.side_z_y` and `trace` (with the traced
+// outlines in metres that tools/vehicles/audit.mjs lays the loft over). It draws the profiles back over the photos with
+// every marked point's miss: harness/reports/cars/<body>/trace_side.jpg, trace_front.jpg and trace_report.json.
 //   node tools/vehicles/profile_trace.mjs <body> [--write] [--photos <dir>]
 // The photos are the owner's and never enter git: the default folder is harness/design/reference/owner/cars/<body>/ of
 // the main checkout (found through git's common dir, so it works from a worktree too).
@@ -11,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
-import { traceSide, traceFront, sideBack, sideProject, frontProject, frontBack, circle3 } from './profile_trace_lib.mjs';
+import { traceSide, traceFront, sideBack, sideProject, frontProject, frontBack, circle3, loftProfile, sideOutline } from './profile_trace_lib.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const args = process.argv.slice(2);
@@ -71,14 +73,15 @@ if (trace.side_cuts) {
   for (const [n, line] of Object.entries(trace.side_cuts.lines)) cuts[n] = line.map(([u, v]) => { const b = sideBack(cam, [u, v, 0]); return [r3(b.z), r3(b.y)]; });
 }
 
-// stations: one section per z from the side lines and the top lines (bodyFile.profile.top, hand set)
+// stations: one section per z from the side lines and the hand set plan lines (trace.json `loft.plan`, `loft.plan_body`)
 const interp = (line, z) => {
   const pts = [...line].sort((a, b) => a[0] - b[0]);
   if (z <= pts[0][0]) return pts[0][1];
   for (let i = 1; i < pts.length; i++) if (z <= pts[i][0]) { const [z0, y0] = pts[i - 1], [z1, y1] = pts[i]; return y0 + ((y1 - y0) * (z - z0)) / (z1 - z0); }
   return pts[pts.length - 1][1];
 };
-const top = (bodyFile.profile && bodyFile.profile.top) || {};
+const ends = (line) => line.map(([z, w]) => [z === 'zf' ? P.nose_tip.z : z === 'zr' ? P.tail_tip.z : z, w]);
+const top = { body: trace.loft.plan_body, ...Object.fromEntries(Object.entries(trace.loft.plan).map(([n, l]) => [n, ends(l)])) };
 const upperNose = sideLines.nose.slice(0, 3), lowerNose = sideLines.nose.slice(2);
 const upperTail = sideLines.tail.slice(0, 3), lowerTail = sideLines.tail.slice(2);
 const zs = [P.nose_tip.z + 0.04, P.lamp_front.z, P.bonnet_front.z, -sheet.wheelbase_m / 2, P.arch_f_aft.z, P.cowl.z, P.belt_a.z, P.roof_front.z, P.roof_mid.z, P.belt_c.z, sheet.wheelbase_m / 2, P.arch_r_aft.z, P.spoiler_tip.z, P.tail_lamp.z, P.tail_tip.z - 0.04];
@@ -166,8 +169,18 @@ function sideSvg(file) {
   const checks = side.checks.filter((c) => c.photo === file);
   const max = Math.max(...checks.map((c) => c.share));
   const cutLines = trace.side_cuts && trace.side_cuts.photo === file ? Object.values(cuts).map((l) => l.map(([z, y2]) => sideProject(cam, { z, y: y2 }, 0))) : [];
-  return (sc) => poly(outline, sc, '#00e5ff', 2.5) + cutLines.map((l) => poly(l, sc, '#ff40ff', 1.5)).join('') + poly(['cowl', 'belt_a', 'belt_b', 'belt_c'].map(pr), sc, '#ffd000', 2) + marks(checks, sc)
-    + label(10, 22, `${file}: traced side profile (cyan, belt yellow, shut lines magenta) from both side photos, projected back. Green circle: profile point; red cross: photo pick.`, '#fff', 14)
+  // the loft profile's side lines (the skin the loft kit builds), dashed orange; the end faces close top and bottom
+  const lp = loftProfile(P, trace.loft).side;
+  // each point drawn at the silhouette depth of the traced points it lies between (the roof edge sits 0.2 m in, the
+  // bumper tips 0.45 m), so it lands where the cyan outline's own points do
+  const dz = (names) => names.filter((n) => pts[n]).map((n) => [P[n].z, pts[n][2]]).sort((a, b) => a[0] - b[0]);
+  const upper = dz(['nose_tip', 'lamp_front', 'bonnet_front', 'bonnet_axle', 'cowl', 'roof_front', 'roof_mid', 'spoiler_tip', 'tail_lamp', 'tail_tip']);
+  const lower = dz(['nose_tip', 'chin', 'arch_f_fore', 'sill_f', 'sill_r', 'arch_r_aft', 'rear_bottom', 'tail_tip']);
+  const dAt = (tab, z) => { if (z <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (z <= tab[i][0]) return tab[i - 1][1] + ((tab[i][1] - tab[i - 1][1]) * (z - tab[i - 1][0])) / (tab[i][0] - tab[i - 1][0]); return tab[tab.length - 1][1]; };
+  const lpts = (line, tab) => line.map(([z, y2]) => sideProject(cam, { z, y: y2 }, tab ? dAt(tab, z) : 0));
+  const loftSvg = (sc) => [['top', upper], ['bottom', lower], ['nose', upper], ['tail', upper], ['shoulder', null]].map(([k, tab]) => poly(lpts(lp[k], tab), sc, '#ff8a00', 1.5).replace('/>', ' stroke-dasharray="5 3"/>')).join('');
+  return (sc) => poly(outline, sc, '#00e5ff', 2.5) + loftSvg(sc) + cutLines.map((l) => poly(l, sc, '#ff40ff', 1.5)).join('') + poly(['cowl', 'belt_a', 'belt_b', 'belt_c'].map(pr), sc, '#ffd000', 2) + marks(checks, sc)
+    + label(10, 22, `${file}: traced side profile (cyan, belt yellow, shut lines magenta) from both side photos, projected back; the loft profile dashed orange. Green circle: profile point; red cross: photo pick.`, '#fff', 14)
     + label(10, 42, `scale ${cam.s0.toFixed(1)} px/m at the hubs (wheelbase ${sheet.wheelbase_m} m), camera ${cam.D.toFixed(1)} m off the side, ${cam.hc.toFixed(2)} m high. ${checks.length} marked points, max miss ${(max * 100).toFixed(2)}% of the ${sheet.length_m} m length (limit 2%).`, '#fff', 14);
 }
 
@@ -185,6 +198,8 @@ function frontSvg() {
     + label(10, 42, `scale ${front.cam.s0.toFixed(1)} px/m at the plate, camera ${front.cam.D.toFixed(1)} m off, ${front.cam.hc.toFixed(2)} m high (fit to ground and 4 side heights). 12 marked points, max miss ${(max * 100).toFixed(2)}% of length, ${(maxW * 100).toFixed(2)}% of width.`, '#fff', 14);
 }
 
+const PROFILE_DOC = `The loft profile (schema: harness/design/VEHICLE_PLATFORM.md section 8, game/vehicles/platform/body/loft_profile.gd), written by tools/vehicles/profile_trace_lib.mjs loftProfile from the traced points (top line through lamp_front, bonnet, cowl, roof and spoiler to the tail lamp; bottom line under the arches; the cabin belt) and the hand set loft block of harness/design/reference/cars/${body}/trace.json (vertical end faces at the nose and tail tips, the shoulder crease and swage heights, plan lines, leans, crowns, radii). Build and audit: node tools/vehicles/audit.mjs ${body}.`;
+const TRACED_DOC = 'The traced lines as picked (P2-339): side [z, y] lines (top runs bonnet front to spoiler tip; nose and tail close the raked ends; bottom with the arch lip points; belt is the window line), the widest front section as [half width, y] with the greenhouse lean, the lamp, grille and plate outlines on the front face, the hand set plan half widths (trace.json `loft.plan`, `loft.plan_body`) and 15 stations sampled from them.';
 const files = Object.keys(trace.side_photos);
 const shots = [];
 for (const f of files) shots.push(await overlay(f, 1500, sideSvg(f)));
@@ -196,10 +211,16 @@ const fo = await overlay(trace.front_photo.file, 1500, frontSvg());
 await sharp(fo.buf).jpeg({ quality: 85 }).toFile(path.join(OUT, 'trace_front.jpg'));
 
 if (write) {
-  bodyFile.profile = { ...(bodyFile.profile || {}), side: sideLines, front: { section_hw_y: frontSection, lean_deg: r3(lean), outlines_hw_y: outlines, mirror_out_hw_y: fr('mirror_out') }, stations };
+  const { _doc: tracedDoc } = bodyFile.traced || {};
+  bodyFile.profile = { _doc: PROFILE_DOC, ...loftProfile(P, trace.loft) };
+  bodyFile.traced = { _doc: tracedDoc || TRACED_DOC, side: sideLines, front: { section_hw_y: frontSection, lean_deg: r3(lean), outlines_hw_y: outlines, mirror_out_hw_y: fr('mirror_out') }, plan_hw: top, stations };
   bodyFile.arches = arches;
   bodyFile.cuts = { ...(bodyFile.cuts || {}), side_z_y: cuts };
-  bodyFile.trace = { tool: 'node tools/vehicles/profile_trace.mjs ' + body + ' --write', picks: path.relative(ROOT, TRACE), report: path.relative(ROOT, path.join(OUT, 'trace_report.json')), derived };
+  // the traced outlines in metres (arches filled: the loft skin is whole until the panel cutter): side [z, y], front
+  // [x, y] both halves of the front section without the lamp edge, top [z, half width] the plan outline
+  const fsec = ['bumper_corner', 'widest', 'shoulder', 'a_base', 'roof_corner'].map(fr);
+  const outline = { side: sideOutline(P), front: [...fsec, ...fsec.slice().reverse().map(([w, y2]) => [-w, y2])], top: top.body };
+  bodyFile.trace = { tool: 'node tools/vehicles/profile_trace.mjs ' + body + ' --write', picks: path.relative(ROOT, TRACE), report: path.relative(ROOT, path.join(OUT, 'trace_report.json')), derived, outline };
   fs.writeFileSync(BODY, compact(JSON.stringify(bodyFile, null, 2)) + '\n');
 }
 console.log(`side: ${side.checks.length} marks, max miss ${(sideMax * 100).toFixed(2)}% of length; front: ${front.checks.length} marks, max ${(frontMax * 100).toFixed(2)}%`);

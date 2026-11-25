@@ -184,3 +184,49 @@ export function traceFront(trace, sheet, sidePoints = null) {
   }
   return { cam, points, checks };
 }
+
+// ---- the loft profile (P2-339 criterion 3, the schema of game/vehicles/platform/body/loft_profile.gd) ----
+// P: the side points of traceSide, hand: trace.json `loft` (the values no photo gives: the shoulder and swage heights,
+// the plan lines, the vertical end faces, leans, crowns and radii). The loft wants vertical end faces, so the nose and
+// tail are faces of hand.nose_face_y / tail_face_y at the tips (nose_tip, tail_tip) and the raked grille and tailgate
+// become the steep ends of the top line, which runs through the traced lamp_front and tail_lamp points. The bottom line
+// runs under the arches (the arch circles are cut later by the panel cutter, P2-332).
+// Returns the profile block: {side, top, front, radii, features}.
+export function loftProfile(P, hand) {
+  const zf = r3(P.nose_tip.z), zr = r3(P.tail_tip.z);
+  const [nb, nt] = hand.nose_face_y, [tb, tt] = hand.tail_face_y;
+  const pt = (n, r) => (r == null ? [r3(P[n].z), r3(P[n].y)] : [r3(P[n].z), r3(P[n].y), r]);
+  const tr = hand.top_radii || {};
+  const top = [[zf, nt], pt('lamp_front'), pt('bonnet_front', tr.bonnet_front), pt('bonnet_axle'), pt('cowl', tr.cowl),
+    pt('roof_front', tr.roof_front), pt('roof_mid'), pt('spoiler_tip', tr.spoiler_tip), pt('tail_lamp'), [zr, tt]];
+  const bottom = [[zf, nb], pt('chin'), pt('arch_f_fore'), pt('sill_f'), pt('sill_r'), pt('arch_r_aft'), pt('rear_bottom'), [zr, tb]];
+  // the belt: under the top line by hand.belt_drop over the bonnet and the ends, the traced window line over the cabin
+  const bd = hand.belt_drop;
+  // at the end faces the inner lines take hand.nose_lines_y / tail_lines_y ({swage, shoulder, belt}): the end corners
+  // pull the top and bottom 2.12 r onto the face, so the lines must nest inside what is left
+  const nl = hand.nose_lines_y, tl = hand.tail_lines_y;
+  const belt = [[zf, nl.belt], [r3(P.lamp_front.z), r3(P.lamp_front.y - bd.nose)], [r3(P.bonnet_front.z), r3(P.bonnet_front.y - bd.bonnet)],
+    [r3(P.bonnet_axle.z), r3(P.bonnet_axle.y - bd.bonnet)], [r3(P.cowl.z), r3(P.cowl.y - bd.cowl)], pt('belt_a'), pt('belt_b'), pt('belt_c'),
+    ...hand.belt_rear, [r3(P.tail_lamp.z), r3(P.tail_lamp.y - bd.tail)], [zr, tl.belt]];
+  // the shoulder: the crease line over the handles and the fuel flap (hand), turned down the end faces over the bottom
+  const sh = hand.shoulder_y;
+  const shoulder = [[zf, nl.shoulder], [r3(P.lamp_front.z), r3(P.lamp_front.y - bd.nose - hand.end_shoulder_gap)], ...sh,
+    [r3(P.tail_lamp.z), r3(P.tail_lamp.y - bd.tail - hand.end_shoulder_gap)], [zr, tl.shoulder]];
+  const sw = hand.swage_y;
+  const swage = [[zf, nl.swage], [r3(P.chin.z), sw], [r3(P.rear_bottom.z), sw], [zr, tl.swage]];
+  const plan = (line) => line.map(([z, w]) => [z === 'zf' ? zf : z === 'zr' ? zr : z, w]);
+  return {
+    side: { top, bottom, belt, shoulder, swage, nose: [[zf, nt], [zf, nb]], tail: [[zr, tt], [zr, tb]] },
+    top: { sill: plan(hand.plan.sill), shoulder: plan(hand.plan.shoulder), roof: plan(hand.plan.roof) },
+    front: hand.front,
+    radii: hand.radii,
+    features: hand.features,
+  };
+}
+
+// The traced side outline as one closed [z, y] polygon with the arches filled (the loft skin before the panel cutter
+// cuts them): the measure of the loft against the photos (tools/vehicles/audit.mjs "outline vs trace").
+export function sideOutline(P) {
+  const n = ['chin', 'nose_tip', 'lamp_front', 'bonnet_front', 'bonnet_axle', 'cowl', 'roof_front', 'roof_mid', 'spoiler_tip', 'tail_lamp', 'tail_tip', 'rear_bottom', 'arch_r_aft', 'sill_r', 'sill_f', 'arch_f_fore'];
+  return n.map((k) => [r3(P[k].z), r3(P[k].y)]);
+}

@@ -1,10 +1,12 @@
 // Profile trace checks (P2-339): the camera maths round-trips, the Bichhoo trace stays within 2 percent of the length at
 // every marked point on its photos (from the picks alone, no photo needed), the dimension sheet gives a source for each
-// number, the body file's profile has the loft's 9 or more stations, and no name or badge text is a real make or model.
+// number, the body file's traced block has 9 or more stations, the loft profile is the one loftProfile makes from the
+// picks, its lines nest and its side outline lies on the traced one, and no name or badge text is a real make or model.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { circle3, sideBack, sideCamera, sideProject, traceFront, traceSide } from './profile_trace_lib.mjs';
+import { circle3, loftProfile, sideBack, sideCamera, sideOutline, sideProject, traceFront, traceSide } from './profile_trace_lib.mjs';
+import { overlap, polygonMask, viewBox } from './audit_metrics.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const TRACE = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/design/reference/cars/suv_bichhoo/trace.json'), 'utf8'));
@@ -64,10 +66,10 @@ describe('Bichhoo body file', () => {
     const s = BODY.sheet;
     expect(s.front_overhang_m.value + s.wheelbase_m.value + s.rear_overhang_m.value).toBeCloseTo(s.length_m.value, 3);
   });
-  it('the profile has 9 or more stations, each with its top over its bottom', () => {
-    expect(BODY.profile.stations.length).toBeGreaterThanOrEqual(9);
-    for (const st of BODY.profile.stations) expect(st.y_top).toBeGreaterThan(st.y_bottom);
-    expect(BODY.profile.side.top.length).toBeGreaterThanOrEqual(5);
+  it('the traced block has 9 or more stations, each with its top over its bottom', () => {
+    expect(BODY.traced.stations.length).toBeGreaterThanOrEqual(9);
+    for (const st of BODY.traced.stations) expect(st.y_top).toBeGreaterThan(st.y_bottom);
+    expect(BODY.traced.side.top.length).toBeGreaterThanOrEqual(5);
   });
   it('no name, badge or word mark is a real make or model, or one letter off one', () => {
     const REAL = ['mahindra', 'scorpio', 'scorpion', 'bolero', 'thar', 'xuv', 'tata', 'toyota', 'fortuner', 'innova'];
@@ -81,5 +83,52 @@ describe('Bichhoo body file', () => {
     for (const w of text.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length >= 3)) {
       for (const r of REAL) expect(w === r || (r.length >= 4 && lev(w, r) <= 1), `${w} vs ${r}`).toBe(false);
     }
+  });
+});
+
+describe('Bichhoo loft profile (P2-339 criterion 3, the geometry before the loft kit)', () => {
+  const P = traceSide(TRACE, SHEET).points;
+  const prof = loftProfile(P, TRACE.loft);
+  const at = (line, z) => {
+    for (let i = 1; i < line.length; i++) if (z <= line[i][0]) return line[i - 1][1] + ((line[i][1] - line[i - 1][1]) * (z - line[i - 1][0])) / (line[i][0] - line[i - 1][0]);
+    return line[line.length - 1][1];
+  };
+  it('the body file holds the profile loftProfile makes from the picks (profile_trace.mjs --write is current)', () => {
+    const { _doc, ...written } = BODY.profile;
+    expect(JSON.parse(JSON.stringify(prof))).toEqual(written);
+  });
+  it('every line runs front to rear and the end faces are vertical at the traced tips', () => {
+    for (const k of ['top', 'bottom', 'belt', 'shoulder', 'swage']) for (let i = 1; i < prof.side[k].length; i++) expect(prof.side[k][i][0], k).toBeGreaterThan(prof.side[k][i - 1][0]);
+    for (const k of ['sill', 'shoulder', 'roof']) for (let i = 1; i < prof.top[k].length; i++) expect(prof.top[k][i][0], k).toBeGreaterThan(prof.top[k][i - 1][0]);
+    expect(prof.side.nose[0][0]).toBe(prof.side.nose[1][0]);
+    expect(prof.side.tail[1][0] - prof.side.nose[0][0]).toBeCloseTo(SHEET.length_m, 2);
+  });
+  it('the lines nest as the loft asks (bottom under swage under shoulder under belt under top)', () => {
+    const z0 = prof.side.nose[0][0], z1 = prof.side.tail[0][0];
+    for (let i = 0; i <= 200; i++) {
+      const z = z0 + ((z1 - z0) * i) / 200;
+      const [b, sw, sh, be, t] = ['bottom', 'swage', 'shoulder', 'belt', 'top'].map((k) => at(prof.side[k], z));
+      expect(b, `z ${z}`).toBeLessThan(sw);
+      expect(sw, `z ${z}`).toBeLessThan(sh);
+      expect(sh, `z ${z}`).toBeLessThan(be - 0.03);
+      expect(be, `z ${z}`).toBeLessThan(t - 0.02);
+    }
+  });
+  it('on the end faces the lines nest inside the band the end corners leave (loft_profile.gd _sanity)', () => {
+    const K = 2.12; // loft_curve.gd K_REACH: an end corner reaches K r onto the face
+    for (const [end, i] of [['nose', 0], ['tail', 1]]) {
+      const pick = (k) => prof.side[k][i === 0 ? 0 : prof.side[k].length - 1][1];
+      const b = pick('bottom') + K * prof.radii[`${end}_bottom_m`], t = pick('top') - K * prof.radii[`${end}_top_m`];
+      expect(b, end).toBeLessThan(pick('swage'));
+      expect(b, end).toBeLessThan(pick('shoulder') - 0.05);
+      expect(pick('shoulder'), end).toBeLessThan(pick('belt') - 0.03);
+      expect(pick('belt'), end).toBeLessThan(t - 0.02);
+    }
+  });
+  it('the profile side outline lies on the traced one (overlap 0.97 or more)', () => {
+    const mine = [...prof.side.top, ...prof.side.bottom.slice().reverse()];
+    const traced = sideOutline(P);
+    const box = viewBox([mine, traced]);
+    expect(overlap(polygonMask([mine], box), polygonMask([traced], box))).toBeGreaterThan(0.97);
   });
 });
