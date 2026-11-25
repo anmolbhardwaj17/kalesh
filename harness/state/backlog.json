@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T02:30:41.727Z",
+  "updated": "2026-11-25T02:30:45.457Z",
   "phases": [
     {
       "id": "P0",
@@ -15132,7 +15132,8 @@
         "From P2-316 (merged at critic 7.06, wear 6): Red Fort salt tide line reads as a cream painted squiggle at 2 to 30 m (lower contrast, feather the top edge, drop the cream, break into stains); lodge shaded face near black at 15:00 (luma 0.09); cornice underside serrated at 10 m and pixel grain on 2 m stone; stone hue at 30 m 3 to 5 degrees orange through haze. Report harness/reports/verify_notes/P2-316_round2.md",
         "From P2-314 verifier (critic 7.44 at 899b9a1): Jain temple door panels flat brown slabs, add wood grain (v_jain_face); limewash flakes at the foot fewer and too large and evenly spaced at 20 m, red limewash a little uniform (v_jain_graze).",
         "P2-348 polish (critic 2026-11-25): rack dust and fade on shoulders, creases, hard top cut on the stripe panel (p48v_rack_1m); cartons scuffed corners, a torn tape end, softer bevel; kiosk soot on the eave, counter edge wear, retexture the jar print; bandhani and buti prints in a regular grid; opened carton flaps near black in shade; back kurtas flat at 3 m; add benchmark board views for the Chowk shop walk (x 1260 to 1290, z -4327).",
-        "P2-320 polish (critic 2026-11-25): shelf and wall prints stretch at a graze (p20v_sari_1m left wall, p20v_front_1m5 counter streak); sun patch on room floors; dust and wear on low shelves; awning cloth fade, patch and light through; tea stall stools and dry fruit sacks stretch on box sides at 1.5 m; cloth awnings no hem thickness; chemist and hardware counters flat on the back wall."
+        "P2-320 polish (critic 2026-11-25): shelf and wall prints stretch at a graze (p20v_sari_1m left wall, p20v_front_1m5 counter streak); sun patch on room floors; dust and wear on low shelves; awning cloth fade, patch and light through; tea stall stools and dry fruit sacks stretch on box sides at 1.5 m; cloth awnings no hem thickness; chemist and hardware counters flat on the back wall.",
+        "P2-351 polish: a heritage lamp pole about 1 m off one kiosk's front corner; the kiosk's stepped roof slabs read as floating bars from under the eave at 3 m."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
