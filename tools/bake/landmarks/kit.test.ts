@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { P2 } from '../geom.ts';
+import { fortInside, isFortWall } from './fortinterior.ts';
 import { angleIn, buildKitInputs, compassOf, cpSectors, frontDistance, groundRings, hallOf, kitRecipe, machineOnly, onOpenGround, outsideWall, templeSides, wallRuns } from './kit.ts';
 import { buildMassing, farSilhouette } from './massing.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
@@ -137,8 +138,52 @@ describe('landmark parts kit inputs (P2-007)', () => {
     expect(k.cleared.get('red_fort')).toEqual(['tent']);
     const blocks = k.inputs.get('red_fort')!.blocks;
     expect(blocks.map((b) => [b.id, b.kind])).toEqual([['metro', 'lodge'], ['bastion', 'rampart']]);
-    // the cleared tent leaves the tile massing like the blocks; the fort's own buildings inside stay in it
-    expect([...k.takenParts].sort()).toEqual(['bastion', 'metro', 'tent']);
+    // the cleared tent leaves the tile massing like the blocks; the fort's own buildings inside go to the kit too (P2-364)
+    expect([...k.takenParts].sort()).toEqual(['bastion', 'inside', 'metro', 'tent']);
+    expect(k.inputs.get('red_fort')!.interior!.map((b) => [b.id, b.kind])).toEqual([['inside', 'interior']]);
+  });
+
+  it('the buildings inside a fort: inside its outer wall line, not its barbican, not the wall strip; markers too (P2-364)', () => {
+    // a 200 m square wall with a gate in the west side and its barbican 25 m out in front of it; an inner wall line
+    const walls = [
+      { pts: [{ x: -100, z: -100 }, { x: 100, z: -100 }, { x: 100, z: 100 }, { x: -100, z: 100 }, { x: -100, z: -100 }], heights: [30, 30, 30, 30, 30], closed: false, source: 'test' },
+      { pts: [{ x: -125, z: -20 }, { x: -125, z: 20 }], heights: [12, 12], closed: false, source: 'barbican' },
+      { pts: [{ x: -40, z: -30 }, { x: -40, z: 30 }], heights: [8, 8], closed: false, source: 'inner wall' },
+    ];
+    const inside = fortInside(walls, { x: 0, z: 0 }, [{ x: -100, z: 0 }]);
+    expect(inside({ x: 0, z: 0 })).toBe(true);
+    expect(inside({ x: -80, z: 0 })).toBe(true);
+    expect(inside({ x: -60, z: 60 })).toBe(true);
+    // a diagonal wall far out beside the gate still bounds the inside (P2-364, by the Delhi Gate)
+    const diag = fortInside([{ pts: [{ x: -100, z: -100 }, { x: 100, z: -100 }, { x: 100, z: 100 }, { x: -60, z: 100 }, { x: -160, z: 0 }, { x: -100, z: -100 }], closed: false }, { pts: [{ x: -30, z: 40 }, { x: -20, z: 50 }], closed: false }], { x: 0, z: 0 }, [{ x: -100, z: -100 }]);
+    expect(diag({ x: -80, z: 40 })).toBe(true);
+    expect(diag({ x: -110, z: 70 })).toBe(false);
+    // the wall's own body and the barbican in front of the gate are not inside
+    expect(inside({ x: 98, z: 0 })).toBe(false);
+    expect(inside({ x: -112, z: 0 })).toBe(false);
+    expect(inside({ x: 0, z: -140 })).toBe(false);
+    expect(isFortWall({ building: 'wall', historic: 'yes' })).toBe(true);
+    expect(isFortWall({ building: 'yes' })).toBe(false);
+    // a barbican is a block of its own, not the wall's strip
+    expect(isFortWall({ building: 'yes', historic: 'citywalls' })).toBe(false);
+    const sq = (cx: number, cz: number): P2[] => [{ x: cx - 4, z: cz - 4 }, { x: cx + 4, z: cz - 4 }, { x: cx + 4, z: cz + 4 }, { x: cx - 4, z: cz + 4 }];
+    const fps = new Map<string, PlaceFootprint>([
+      ['barrack', { id: 'barrack', ring: sq(20, 20), height: null, levels: 3, tags: { building: 'yes' }, source: 'osm' }],
+      ['strip', { id: 'strip', ring: sq(0, -96), height: null, levels: null, tags: { building: 'wall', historic: 'citywalls' }, source: 'osm' }],
+    ]);
+    const fort = { id: 'red_fort', mode: 'site', x: 0, z: 0, walls, body: [], footprint: null, pad: null, partIds: [...fps.keys()], zone: null } as unknown as Placement;
+    const hall = { id: 'diwan', name: 'Diwan-i-Aam', mode: 'structure', shape: 'block', x: 30, z: -30, heightM: 11, massingHeightM: 11, body: [sq(30, -30)] } as unknown as Placement;
+    const outsideHall = { id: 'far', name: 'Far', mode: 'structure', shape: 'block', x: 300, z: 0, heightM: 9, massingHeightM: 9, body: [sq(300, 0)] } as unknown as Placement;
+    const g = (): number => 0;
+    const k = buildKitInputs([fort, hall, outsideHall], fps, g, g, () => 0);
+    const inner = k.inputs.get('red_fort')!.interior!;
+    expect(inner.map((b) => [b.id, b.levels, b.marker])).toEqual([['barrack', 3, null], ['diwan', null, 'diwan']]);
+    expect(inner[1]!.name).toBe('Diwan-i-Aam');
+    expect(inner[1]!.height).toBe(11);
+    // the wall strip and the interior leave the tile massing; the marker is built by the fort
+    expect([...k.takenParts].sort()).toEqual(['barrack', 'strip']);
+    expect(k.builtBy.get('diwan')).toBe('red_fort');
+    expect(k.builtBy.has('far')).toBe(false);
   });
 
   it('a temple knows which of its sides face a street (P2-275)', () => {

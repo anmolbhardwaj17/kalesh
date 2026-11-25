@@ -117,6 +117,7 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("rough", float(opts.get("rough", s.get("rough", 0.9))))
 	m.set_shader_parameter("metal", float(opts.get("metal", s.get("metal", 0.0))))
 	m.set_shader_parameter("wear", float(opts.get("wear", s.get("wear", 0.5))))
+	m.set_shader_parameter("hairline", float(opts.get("hairline", s.get("hairline", 1.0))))
 	var piece: Variant = opts.get("piece", s.get("piece", [0.3, 0.3]))
 	m.set_shader_parameter("piece", piece if piece is Vector2 else Vector2(float(piece[0]), float(piece[1])))
 	m.set_shader_parameter("joint", float(opts.get("joint", s.get("joint", 0.008))))
@@ -190,7 +191,7 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## a shade of the stone, and the dust film as a shade of the stone too (`weather` w); the library's own film (`age` w)
 ## is off for it, as its fixed buff turned the dark stone olive.
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15},
-	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.0], "tone2": Color("#d5d6d8"),
+	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.0], "tone2": Color("#dad5d0"),
 		"weather": [1.8, 0.9, 0.9, 0.85]}}
 ## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
 ## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
@@ -209,6 +210,28 @@ const LANDMARK_SURFACE := {"jain_temple": ["kit_limewash", {"wear": 0.65, "conta
 ## 1.5 m"): the fort's coursed sandstone (kit_stone), worn harder than the fort far off: more block tone, cracks and
 ## chipped arrises (wear), runs from the chhajja and the merlons (`age` z) and the city's grime film low down (`age` w).
 const LANDMARK_LODGE := {"wear": 0.85, "age": [1.0, 0.0, 0.8, 0.65]}
+## The buildings inside the Red Fort (P2-364, red_fort_interior.gd), beside its stone (LANDMARK_STONE_OPTS red_fort):
+## the barracks' and workshops' lime wash, worn as the old city wears it (coats per 3 m bay, chalky up high, damp and
+## grime at the foot, runs under the bands; photos lm_fort_barrack 2014 to 2019), and the palaces' white marble in
+## large slabs, kept cleaner (lm_fort_marble_palace 2019 to 2025: a buff film low down, faint runs).
+## Round 1 (the builder's shots): the lime's flaking (`lime`) drew dark squiggles over every wall and was dropped; the
+## marble's film read buff at 2 m and was halved. The barracks' grey stone (FORT_RUBBLE) in small courses: the fort's
+## 1.4 m blocks read as a sandstone wall at 2 m, the photos show coursed rubble a third that size.
+## Round 2 (the critic: "crack lines drawn like snake marks", "stains are soft blobs"): the lime's wear 0.6 to 0.3, which
+## halves its patches, and its hairline cracks a fifth as strong (`hairline`).
+const FORT_LIME := {"wear": 0.3, "hairline": 0.2, "contact": 1, "age": [1.0, 0.0, 0.7, 0.35], "render": [3.0, 0.1, 1.0, 9.0]}
+const FORT_MARBLE := {"courses": [0.6, 1.2, 0.004, 0.0], "wear": 0.25, "age": [1.0, 0.0, 0.4, 0.15], "tone2": Color("#e0dfd8")}
+const FORT_RUBBLE := {"courses": [0.3, 0.55, 0.01, 0.0], "wear": 0.8, "age": [1.0, 0.0, 0.8, 0.5], "tone2": Color("#9a9894")}
+
+
+## The material set of the buildings inside the Red Fort (P2-364): the fort's own set (`fort`) with `plaster`
+## (FORT_LIME), `marble` (FORT_MARBLE) and `rubble` (FORT_RUBBLE), each a copy of the stand-in `matte`.
+static func fort_interior(fort: Dictionary, matte: Material) -> Dictionary:
+	var out := fort.duplicate()
+	out["plaster"] = tag(matte.duplicate(), "kit_limewash", FORT_LIME.duplicate(true))
+	out["marble"] = tag(matte.duplicate(), "kit_stone", FORT_MARBLE.duplicate(true))
+	out["rubble"] = tag(matte.duplicate(), "kit_stone", FORT_RUBBLE.duplicate(true))
+	return out
 ## The painted render of a plinth of the plots (P2-298 round 2, the Lal Qila fence; the critic: "a smooth soft-noise
 ## render with no joint or pore"): a cut joint every 1.8 m, each panel its own coat, pores and pits, paint flaked to
 ## the grey cement here and there (wear).

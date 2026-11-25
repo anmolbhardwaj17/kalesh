@@ -13,11 +13,68 @@ const RECIPES := {
 	"war_memorial": preload("res://world/landmarks/recipes/war_memorial.gd"),
 	"princely_house": preload("res://world/landmarks/recipes/princely_house.gd"),
 	"jain_temple": preload("res://world/landmarks/recipes/jain_temple.gd"),
+	# (P2-364) the buildings inside the Red Fort's walls, a landmark of their own beside the fort (interior_of)
+	"red_fort_interior": preload("res://world/landmarks/recipes/red_fort_interior.gd"),
 }
+## (P2-364) A landmark whose kit lists buildings inside it (`interior`) gets them built as landmarks of their own
+## beside it, with their own parts and levels (the Red Fort's 8 parts are full with its wall): per landmark its id
+## suffix, the recipe that builds it and the groups of buildings it takes (red_fort_interior.gd GROUPS). (Round 2: the
+## barracks and the works landmarks of their own, apart from the palaces and the bazaar: with their verandahs, windows
+## and rails the inside came to about 230,000 triangles at level 0, over the hero rule's 8 parts of 25,000, and each
+## part must hold only the buildings round one middle, or its width sets a long reach for all, landmarks.gd.)
+const INTERIOR := {"red_fort": [["interior", "red_fort_interior", ["palace"]], ["barracks", "red_fort_interior", ["barrack"]], ["works", "red_fort_interior", ["works"]]]}
 ## Levels built per landmark: 0 to 2 near, 3 the far silhouette.
 const LEVELS := 4
 ## A far silhouette stays under this many triangles (perf_budgets.json world.landmarks.farSilhouetteTriangles).
 const FAR_TRIANGLES := 2000
+
+
+## The landmarks of the buildings inside `lm` (INTERIOR), or [] when it has none: each its own id, the same place,
+## yaw and levels, no registry height, its kit the interior list and the groups it builds.
+static func interiors_of(lm: Dictionary) -> Array:
+	if not has_recipe(lm) or not INTERIOR.has(str(lm.kit.recipe)):
+		return []
+	var list = lm.kit.get("interior")
+	if not (list is Array) or (list as Array).is_empty():
+		return []
+	var out := []
+	for row: Array in INTERIOR[str(lm.kit.recipe)]:
+		var one := {}
+		for k: String in ["pos", "yaw", "tier", "mode", "tile", "worship"]:
+			if lm.has(k):
+				one[k] = lm[k]
+		one["id"] = "%s_%s" % [str(lm.id), str(row[0])]
+		one["name"] = "%s, inside the walls (%s)" % [str(lm.get("name", lm.id)), ", ".join(row[2])]
+		one["height"] = null
+		# (round 1, the cost check) its own levels: full detail near a part's middle (the fort's 350 m kept the whole
+		# inside at level 0 from the forecourt, behind the wall); round 2: to 130 m (a part up to 290 m wide adds its
+		# half width, landmarks.gd set_ranges: level 0 drew unhazed barracks 330 m off in the owner's view), level 1 to
+		# 450 m (the two heroes pose, 530 m off, draws the plain level 2 behind the wall)
+		one["lod"] = {"slots": [{"level": 0, "fromM": 0, "toM": 130}, {"level": 1, "fromM": 130, "toM": 450}, {"level": 2, "fromM": 450, "toM": 1500}], "far": {"fromM": 1500, "toM": 3200}}
+		one["kit"] = {"recipe": str(row[1]), "interior": list, "groups": (row[2] as Array).duplicate()}
+		out.append(one)
+	return out
+
+
+## Every building inside `lm` as one landmark (all its groups), or {}: for the list tool and the tests that read
+## every building at once.
+static func interior_of(lm: Dictionary) -> Dictionary:
+	var all := interiors_of(lm)
+	if all.is_empty():
+		return {}
+	var one: Dictionary = (all[0] as Dictionary).duplicate(true)
+	one["id"] = "%s_interior" % str(lm.id)
+	one.kit.erase("groups")
+	return one
+
+
+## Every landmark of the list, each followed by the landmarks of the buildings inside it when it has them.
+static func with_interiors(list: Array) -> Array:
+	var out := []
+	for lm: Dictionary in list:
+		out.append(lm)
+		out.append_array(interiors_of(lm))
+	return out
 
 
 static func has_recipe(lm: Dictionary) -> bool:
@@ -48,7 +105,7 @@ static func build(lm: Dictionary) -> Dictionary:
 		var parts := {}
 		var per := {}
 		for name: String in m.part_names():
-			parts[name] = m.arrays_of(name)
+			parts[name] = m.arrays_of(name) if lod == 0 else one_surface(m.arrays_of(name))
 			var n := 0
 			for k: String in parts[name]:
 				n += (parts[name][k][Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
@@ -64,4 +121,37 @@ static func build(lm: Dictionary) -> Dictionary:
 			out["flood"] = r.get("flood", {})
 			out.topM = m.top
 	out["ms"] = (Time.get_ticks_usec() - t0) / 1000.0
+	return out
+
+
+## (P2-364 round 2, the cost check) A part's surfaces past level 0 as one: every key draws in the same haze material
+## there (landmarks.gd `_attach`, which reads only the vertex colour), so each was a draw call for nothing (the fort's
+## inside in 24 parts of up to 10 surfaces took the two heroes pose to 1.26 ms). The glow keeps its own (unshaded).
+static func one_surface(surfs: Dictionary) -> Dictionary:
+	var out := {}
+	var v := PackedVector3Array()
+	var n := PackedVector3Array()
+	var c := PackedColorArray()
+	var idx := PackedInt32Array()
+	var keys := surfs.keys()
+	keys.sort()
+	for k: String in keys:
+		var a: Array = surfs[k]
+		if k == "glow":
+			out[k] = a
+			continue
+		var base := v.size()
+		v.append_array(a[Mesh.ARRAY_VERTEX])
+		n.append_array(a[Mesh.ARRAY_NORMAL])
+		c.append_array(a[Mesh.ARRAY_COLOR])
+		for i: int in (a[Mesh.ARRAY_INDEX] as PackedInt32Array):
+			idx.append(base + i)
+	if not idx.is_empty():
+		var m := []
+		m.resize(Mesh.ARRAY_MAX)
+		m[Mesh.ARRAY_VERTEX] = v
+		m[Mesh.ARRAY_NORMAL] = n
+		m[Mesh.ARRAY_COLOR] = c
+		m[Mesh.ARRAY_INDEX] = idx
+		out["matte"] = m
 	return out

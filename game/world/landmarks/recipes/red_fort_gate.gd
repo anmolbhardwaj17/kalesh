@@ -34,9 +34,18 @@ const Fill := preload("res://world/landmarks/parts_fill.gd")
 ## matched by hue, saturation and value at 2, 10 and 30 m (rf_barbican_2m, _10m, _30m at 15:00), a dark mauve albedo
 ## that the warm sun and grade turn red-brown: 2 m hue 6, sat 0.44, value 0.41; 10 m hue 9, sat 0.43, value 0.43. At
 ## 30 m the afternoon haze (fog 0.0026, a buff fog colour) adds about 8 degrees of hue (fog off: 30 m reads as 2 m).
-const RED := Color("#533b41")
-const RED_DARK := Color("#3c2b30")
-const RED_LIGHT := Color("#5d444c")
+## P2-364 (owner 2026-11-25: "too dark in daytime ... that's not the color of it, its almost dark purple"): the mauve
+## albedo (blue over green) read dull maroon purple wherever the sun was off the face, the plaza's west faces all
+## morning (fi_gate_plaza at 11:00: value 0.38 against the 2022-12-25 photo's 0.59). The stone is now a warm red-brown
+## with no blue over its green (a first try at hue 14, #644a42, drew 16:00 at hue 23 to 25 and saturation 0.47 against the
+## photo's 17 to 19 and 0.36), its luminance 1.45 times: 11:00 and 16:00 against the photo in the task's report.
+## The night wash and the gate lamps were cut by the same factor so the night reads as before (red_fort.gd FLOOD,
+## red_fort_ground.gd gate_lamps).
+const RED := Color("#644846")
+const RED_DARK := Color("#4a3534")
+const RED_LIGHT := Color("#70524f")
+## How much brighter the stone was made in P2-364 (its luminance, linear): the night's lights are divided by it.
+const LIFT := 1.45
 ## The colour of a face's foot (its first 3 to 4 m): on level 0 the stone itself, whose weathering draws the rising
 ## damp; on the far levels (no weathering there) a shade toward RED_DARK, so the foot still reads darker from afar.
 static func foot_col(lod: int) -> Color:
@@ -327,8 +336,10 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 		Parts.chhatri(m, tc + Vector3(0, th, 0), 5.4 * s, 11.0 * s, lod, red, RED_LIGHT, 8, true)
 	_gallery(m, H, cz, s, lod)
 	if str(g.name).contains("Lahori"):
-		# the mast on the gate's roof just behind the gallery, the flag flying over its domes
-		_flag(m, Vector3(0, H, cz + 6.4 * s), 14.0, 4.5, lod, PI * 0.5)
+		# the mast on the gate's roof just behind the gallery, the flag flying over its domes. (P2-364, owner 2026-11-25:
+		# "flag should be facing the street") its face to the street and the Chowk (the gate's -z), flying south along the
+		# gate's face: flying west it showed the Chowk its edge
+		_flag(m, Vector3(0, H, cz + 6.4 * s), 14.0, 4.5, lod, PI)
 	m.pop()
 
 

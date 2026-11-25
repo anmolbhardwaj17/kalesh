@@ -5892,6 +5892,409 @@
       ]
     },
     {
+      "id": "lm_fort_barrack",
+      "task": "P2-364",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
+      "source": {
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-364",
+        "commit": "387b5e2"
+      },
+      "sheet": "harness/reports/reality/lm_fort_barrack.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_fort_barrack/05.jpg",
+        "harness/design/reference/reality/lm_fort_barrack/08.jpg",
+        "harness/design/reference/reality/lm_fort_barrack/add_02.jpg",
+        "harness/design/reference/reality/lm_fort_barrack/add_03.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "three storey block, gables, chimney, arch rows and balcony rails read as the 2015-08-06 barracks (fi_barrack_10m_day",
+        "size": "three storeys, door 2 m, plinth 0.6 m (fi_barrack_10m_day",
+        "material": "pale lime plaster now, the right colour; red hoods are flat ribbons, not brick (fi_barrack_2m_day",
+        "wear": "soft mottle and damp at the foot, no stains under sills (fi_barrack_2m_day",
+        "detail": "doors, panes, rails now; windows are flat dark panes, no shutters, no museum board (fi_barrack_2m_day",
+        "mounting": "red plinth on the lawn, path beside (fi_barrack_10m_day",
+        "light": "night is a raking flood with no visible lamp, black panes (fi_barrack_10m_night",
+        "game": "a believable museum barrack"
+      },
+      "average": 6.5,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.5. Next: brick-textured hoods, shutters, a museum board, one lit door",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 4.5,
+            "wear": 5.5,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 6,
+            "game": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm_fort_naubat_khana",
+      "task": "P2-364",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
+      "source": {
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-364",
+        "commit": "387b5e2"
+      },
+      "sheet": "harness/reports/reality/lm_fort_naubat_khana.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_fort_naubat_khana/06.jpg",
+        "harness/design/reference/reality/lm_fort_naubat_khana/07.jpg",
+        "harness/design/reference/reality/lm_fort_naubat_khana/11.jpg",
+        "harness/design/reference/reality/lm_fort_naubat_khana/05.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 5.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "arch, niches, arcade and chhatris match the 2019-12-03 photo in plan (fi_naubat_35m_day",
+        "size": "three storeys, arch 5 m (fi_naubat_35m_day",
+        "material": "red sandstone courses with a white band, flat colour (fi_naubat_3m_day",
+        "wear": "clean block variation (fi_naubat_3m_day",
+        "detail": "jali now in the upper arches at 3 m, but at 35 m the arches are flat dark voids and no railing (fi_naubat_35m_day",
+        "mounting": "plinth on the lawn (fi_naubat_35m_day",
+        "light": "at night the whole face is saturated orange with a grey parapet, only two floods at the foot (fi_naubat_35m_night",
+        "game": "recognisable landmark"
+      },
+      "average": 6.5,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.5. Next: tone the night flood, jali that reads at 35 m",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6.56,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm_fort_diwan_i_aam",
+      "task": "P2-364",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
+      "source": {
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-364",
+        "commit": "387b5e2"
+      },
+      "sheet": "harness/reports/reality/lm_fort_diwan_i_aam.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_fort_diwan_i_aam/09.jpg",
+        "harness/design/reference/reality/lm_fort_diwan_i_aam/06.jpg",
+        "harness/design/reference/reality/lm_fort_diwan_i_aam/04.jpg",
+        "harness/design/reference/reality/lm_fort_diwan_i_aam/08.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "open multifoil arcade, merlons, chhatris, plinth (fi_diwan_45m_day",
+        "size": "columns 3.5 m, steps (fi_diwan_3m_day",
+        "material": "red sandstone blocks and two-tone slabs (fi_diwan_3m_day",
+        "wear": "block variation, no dust at column feet (fi_diwan_3m_day",
+        "detail": "arch steps are blocky wedges, no white plaster band or throne alcove (fi_diwan_3m_day",
+        "mounting": "columns on the plinth, rope path (fi_diwan_45m_day",
+        "light": "soft shade by day, night not re-read (fi_diwan_45m_night",
+        "game": "a place to walk into"
+      },
+      "average": 7,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 7.0. Not changed this round",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm_fort_marble_palace",
+      "task": "P2-364",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
+      "source": {
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-364",
+        "commit": "387b5e2"
+      },
+      "sheet": "harness/reports/reality/lm_fort_marble_palace.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_fort_marble_palace/01.jpg",
+        "harness/design/reference/reality/lm_fort_marble_palace/00.jpg",
+        "harness/design/reference/reality/lm_fort_marble_palace/07.jpg",
+        "harness/design/reference/reality/lm_fort_marble_palace/03.jpg",
+        "harness/design/reference/reality/lm_fort_marble_palace/add_04.jpg",
+        "harness/design/reference/reality/lm_fort_marble_palace/add_05.jpg",
+        "harness/design/reference/reality/lm_fort_marble_palace/add_06.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "arcade, jali arches, chhatris, deep roof edge read as the Diwan-i-Khas (fi_khas_17m_night",
+        "size": "arcade, steps, chhatris right scale (fi_khas_17m_night",
+        "material": "cream stone now, jali and niche panels; still no polish or real inlay (fi_marble_2m_day",
+        "wear": "clean, soft mottle only (fi_marble_2m_day",
+        "detail": "pierced jali, door, niche tablets with small flowers; arch cusps are chunky wedges (fi_marble_2m_day",
+        "mounting": "red plinth, stairs, lamps stand on the floor (fi_marble_2m_day",
+        "light": "lamps on the lawn are the sources, marble reads dim cream (fi_khas_17m_night",
+        "game": "reads as marble palace by night"
+      },
+      "average": 6.63,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.6. Next: finer cusps, cooler marble",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 5.5,
+            "wear": 5.5,
+            "detail": 5,
+            "mounting": 7,
+            "light": 5,
+            "game": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm_fort_chhatta_chowk",
+      "task": "P2-364",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
+      "source": {
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-364",
+        "commit": "387b5e2"
+      },
+      "sheet": "harness/reports/reality/lm_fort_chhatta_chowk.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_fort_chhatta_chowk/05.jpg",
+        "harness/design/reference/reality/lm_fort_chhatta_chowk/07.jpg",
+        "harness/design/reference/reality/lm_fort_chhatta_chowk/04.jpg",
+        "harness/design/reference/reality/lm_fort_chhatta_chowk/08.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 5.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "vaulted street with arched bays, gate arch at the end (fi_chhatta_street_day",
+        "size": "street 6 m, bays 3 m (fi_chhatta_street_day",
+        "material": "lime plaster, red trim, dark doors; floor tinted green (fi_chhatta_street_day",
+        "wear": "soft stains (fi_chhatta_shop_2m_day",
+        "detail": "stalls are coloured toy blocks on a brown box and a green board with white bars and no text (fi_chhatta_shop_2m_day",
+        "mounting": "stalls stand in their bays (fi_chhatta_shop_2m_day",
+        "light": "vault is lit sky blue inside a roof, stall strips are the only sources, floor near black (fi_chhatta_street_night",
+        "game": "a bazaar to walk"
+      },
+      "average": 6.38,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.4. Next: real goods shapes, lettered boards, no sky light under the vault",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 5.5,
+            "wear": 6,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 5,
+            "game": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "lm_fort_workshop",
+      "task": "P2-364",
+      "date": "2026-11-25",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-364 387b5e2",
+      "commit": "387b5e2",
+      "source": {
+        "report": "harness/data/critic/P2-364/2026-11-25_2.json",
+        "role": "verifier",
+        "task": "P2-364",
+        "commit": "387b5e2"
+      },
+      "sheet": "harness/reports/reality/lm_fort_workshop.jpg",
+      "refs": [
+        "harness/design/reference/reality/lm_fort_workshop/10.jpg",
+        "harness/design/reference/reality/lm_fort_workshop/11.jpg"
+      ],
+      "scores": {
+        "shape": 6.5,
+        "size": 6.5,
+        "material": 6,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "long low shed under a pole scaffold with planks; canteen with posts, chairs, tables (fi_yard_6m_day, fi_canteen_8m_day",
+        "size": "scaffold, door, chair heights right (fi_yard_6m_day",
+        "material": "lime wall with mottle, barred windows, green door; the wall is plain (fi_yard_6m_day",
+        "wear": "soft mottle, red foot band (fi_yard_6m_day",
+        "detail": "real scaffold, brick and slab piles, bag, board with lines; thin canteen awning (fi_canteen_8m_day",
+        "mounting": "poles on paving (fi_yard_6m_day",
+        "light": "day only read (fi_yard_6m_night",
+        "game": "right use for the footprint"
+      },
+      "average": 6.38,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.4. Next: more wear, stock behind the bars",
+      "status": "redo",
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-364 4dbd24f",
+          "average": 5.75,
+          "pass": false,
+          "scores": {
+            "shape": 5.5,
+            "size": 6.5,
+            "material": 5.5,
+            "wear": 5.5,
+            "detail": 4.5,
+            "mounting": 6.5,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
+    },
+    {
       "id": "veh_lamp_head",
       "task": "P2-333",
       "date": "2026-11-25",

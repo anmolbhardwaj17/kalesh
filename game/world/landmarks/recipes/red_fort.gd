@@ -3,8 +3,8 @@
 ## soot-darkened foot, a string course, a row of blind arches under the parapet, merlons (kanguras), round bastions
 ## along it (a chhatri on the corner ones), and the gates the map draws (the Lahori Gate on Netaji Subhash Marg, the
 ## Delhi Gate), their barbicans and the lodges out on the open ground, built by red_fort_gate.gd (P2-311: each gate
-## on its own footprint, the barbican at its own height, read from the dated photos of the front). The fort's own buildings stay in
-## the tile massing (they are behind the walls). Parts: the wall in six stretches of about the same length, one per gate with the buildings round it (8 at most).
+## on its own footprint, the barbican at its own height, read from the dated photos of the front). The fort's own buildings
+## inside its walls (the kit's `interior`, P2-364) are a landmark of their own, red_fort_interior.gd. Parts: the wall in six stretches of about the same length, one per gate with the buildings round it (8 at most).
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
@@ -38,7 +38,8 @@ const CORNER_DEG := 25.0
 ## (P2-164) The city wall is floodlit at night as the real one is (night photo pd01_night_p1: the whole face washed warm
 ## from its foot, soft in the haze): its parts carry the wash (`flood` of the build, lib_surface `flood`, this
 ## strength), and a ground flood stands every FLOOD_EVERY_M metres along the outer foot (red_fort_ground.gd wall_flood).
-const FLOOD := 2.6
+## (P2-364: 2.6 on the darker stone; divided by the stone's lift so the night reads as before)
+const FLOOD := 2.6 / Gate.LIFT
 const FLOOD_EVERY_M := 30.0
 
 

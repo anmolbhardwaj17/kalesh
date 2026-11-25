@@ -62,6 +62,13 @@ export const QUERIES = {
   lm_patiala_house: { cats: ['Patiala House', 'Patiala House Courts Complex'], q: ['Patiala House New Delhi', 'Patiala House Court'], must: 'patiala house' },
   lm_jaipur_house: { cats: ['National Gallery of Modern Art, New Delhi', 'Jaipur House'], q: ['Jaipur House New Delhi', 'National Gallery of Modern Art New Delhi building'], must: 'jaipur house|gallery of modern art|ngma' },
   lm_bikaner_house: { cats: ['Bikaner House'], q: ['Bikaner House New Delhi'], must: 'bikaner house' },
+  // P2-364: the buildings inside the Red Fort (their recipes beside red_fort.gd, built by red_fort_interior.gd)
+  lm_fort_barrack: { cats: [], q: ['British barracks Red Fort', 'British barracks inside the Red Fort', 'Army quarter inside red fort', 'British Army Building in Red Fort', 'Museum at Red fort', 'Red Fort barracks museum'], must: 'barrack|army|museum|british|quarter' },
+  lm_fort_naubat_khana: { cats: ['Naubat Khana (Red Fort)', 'Naqqar Khana (Red Fort)'], q: ['Naubat Khana Red Fort', 'Naqqar Khana Red Fort Delhi', 'Nakkar Khana Red Fort'], must: 'naubat|naqqar|nakkar|naqar|drum house' },
+  lm_fort_diwan_i_aam: { cats: ['Diwan-i-Aam (Red Fort)', 'Diwan-i-Am (Red Fort)'], q: ['Diwan-i-Aam Red Fort', 'Diwan-e-Aam Red Fort Delhi', 'Diwan-i-Am Delhi'], must: 'diwan|dewan' },
+  lm_fort_marble_palace: { cats: ['Rang Mahal (Red Fort)', 'Diwan-i-Khas (Red Fort)', 'Khas Mahal (Red Fort)', 'Mumtaz Mahal (Red Fort)'], q: ['Rang Mahal Red Fort', 'Diwan-i-Khas Red Fort', 'Khas Mahal Red Fort', 'Mumtaz Mahal Red Fort', 'Moti Masjid Red Fort', 'Hammam Red Fort Delhi'], must: 'mahal|khas|khaas|moti|hammam|burj|red fort' },
+  lm_fort_chhatta_chowk: { cats: ['Chhatta Chowk'], q: ['Chhatta Chowk Red Fort', 'Chatta Chowk Delhi bazaar', 'Meena Bazaar Red Fort covered'], must: 'chhatta|chatta|meena|bazaar|bazar' },
+  lm_fort_workshop: { cats: [], q: ['Diwan-i-Khas under repair work', 'Red Fort scaffolding', 'Red Fort repair work', 'Red Fort restoration', 'Red Fort conservation'], must: 'repair|scaffold|restor|conserv' },
   infra_sub_s4_theads: { cats: ['Underpasses in India'], q: ['pedestrian subway Delhi', 'India Gate subway'], must: 'subway|underpass|tunnel' },
   // P2-154: the golden street kinds (PD-01) that the owner's photos and Street View frames do not show up close
   traffic_signal: { cats: ['Traffic lights in Delhi', 'Traffic lights in India'], q: ['traffic signal Delhi', 'traffic light junction Delhi'], must: 'signal|traffic light|traffic lights' },

@@ -36,12 +36,13 @@ const RANGES := {
 const FADE := 0.1
 ## Wear (the look's grime mask) per recipe, from the area sheets: the Red Fort's soot-darkened walls, India Gate kept
 ## clean (STYLE_BIBLE.md "Landmark tiers").
-const WEAR := {"red_fort": 0.35, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
+const WEAR := {"red_fort": 0.35, "red_fort_interior": 0.3, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*).
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy"]
-## (P2-164) The far levels of a part a recipe washes with ground floods (build `flood`): the haze material's floodlit
-## wash per unit of the wash strength.
+## (P2-164) The haze material's floodlit wash on a floodlit part's far levels, per unit of the wash strength.
 const FLOOD_FAR := 2.6
+## The surfaces of a floodlit part the wash lands on (P2-364: the barracks' lime and the palaces' marble too).
+const FLOOD_KEYS := ["matte", "plaster", "marble", "rubble"]
 ## Far landmarks of the backdrop that are floodlit at night (their silhouettes keep a warm wash, P2-106).
 const FLOODLIT_FAR := ["rashtrapati_bhavan", "humayuns_tomb", "qutub_minar"]
 const CAP_EVERY_S := 0.25
@@ -118,7 +119,10 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	# blended: drawn after the look's full-screen heat shimmer pass (priority 0, it copies the screen before the
 	# transparent pass and paints it all back), like the lamp halos (street_lamps.gd)
 	haze_far.render_priority = 1
-	for lm: Dictionary in index.landmarks:
+	# (P2-364) the buildings inside the fort: its stone, the barracks' lime and rubble, the palaces' marble
+	if _recipe_mats.has("red_fort"):
+		_recipe_mats["red_fort_interior"] = lib.fort_interior(_recipe_mats["red_fort"], materials["matte"])
+	for lm: Dictionary in KitBuild.with_interiors(index.landmarks):
 		if not KitBuild.has_recipe(lm):
 			continue
 		var id := str(lm.id)
@@ -241,12 +245,19 @@ func _attach(id: String) -> void:
 			var mesh := ArrayMesh.new()
 			var keys: Array = parts[part].keys()
 			keys.sort()
+			# (P2-364 round 2) the fort's inside keeps the look's materials and fog to level 2 (the haze left it crisp, fi_wide)
+			var lib_far := (lm.kit as Dictionary).has("groups") and lod < 3
 			for k: String in keys:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
-				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" else (haze if lod < 3 else haze_far))
-			if lod == 0 and flood.has(part):
-				# the stone only (the "matte" surfaces): the lodges, fittings and glass keep theirs
-				_flood_part(mesh, keys.find("matte"), float(flood[part]))
+				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" or lib_far else (haze if lod < 3 else haze_far))
+			if (lod == 0 or lib_far) and flood.has(part):
+				# the stone only (the "matte" surfaces, and the lime and marble of the fort's buildings, P2-364, a strength
+				# per surface when the recipe gives one, {key: strength, far}): the lodges, fittings and glass keep theirs
+				var fl: Variant = flood[part]
+				for key: String in FLOOD_KEYS:
+					var st := float((fl as Dictionary).get(key if lod == 0 else "far", 0.0)) if fl is Dictionary else float(fl)
+					if st > 0.0:
+						_flood_part(mesh, keys.find(key), st)
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]
@@ -257,19 +268,19 @@ func _attach(id: String) -> void:
 			else:
 				mi.name = "LM_%s_%s_l%d" % [id, part, lod]
 			mi.mesh = mesh
-			# a part's distance is measured to the middle of its box: a long one (a stretch of the Red Fort's wall, a
-			# wedge of the Connaught Place ring) starts its ranges later by half its width, so its near end keeps detail
-			# (every part of every level then switches with the landmark's longest one, P2-316, P2-358: set_ranges)
+			# a part's distance is measured to the middle of its box: a long one (a stretch of the Red Fort's wall) starts
+			# its ranges later by half its width, so its near end keeps detail (set_ranges)
 			var box := mesh.get_aabb()
 			mi.set_meta("reach", Vector2(box.size.x, box.size.z).length() * 0.5 if box.size.length() > 120.0 else 0.0)
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod <= 1 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.set_meta("own", part if (lm.kit as Dictionary).has("groups") else "")
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod == 0 or (lod == 1 and str(mi.get_meta("own")) == "") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			# the far levels of a floodlit part stay lit at night (landmark_haze.gdshader floodlit, P2-106)
 			if lod > 0 and part in LIT:
 				mi.set_instance_shader_parameter("floodlit", 1.0)
-			elif lod > 0 and flood.has(part):
-				# a washed wall's far levels: the haze material's wash (0.3 of the stone a unit) scaled to about the
-				# mean of level 0's (its strength over the lit face's rise)
-				mi.set_instance_shader_parameter("floodlit", float(flood[part]) * FLOOD_FAR)
+			elif lod > 0 and flood.has(part) and not lib_far:
+				# a washed wall's far levels: the haze's wash (0.3 of the stone a unit) scaled to about level 0's mean
+				var fl2: Variant = flood[part]
+				mi.set_instance_shader_parameter("floodlit", (float((fl2 as Dictionary).get("far", 0.0)) if fl2 is Dictionary else float(fl2)) * FLOOD_FAR)
 			mi.set_meta("wear", WEAR.get(str(r.recipe), 0.1))
 			mi.set_meta("landmark", id)
 			mi.visible = shown
@@ -282,9 +293,8 @@ func _attach(id: String) -> void:
 
 
 ## (P2-164) A floodlit part's stone at level 0 gets its own copy of the stand-in material, tagged with the ground floods'
-## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), so the look
-## draws it as the library stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the
-## part's stone.
+## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), the library
+## stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the part's stone.
 func _flood_part(mesh: ArrayMesh, i: int, strength: float) -> void:
 	if i < 0 or i >= mesh.get_surface_count():
 		return
@@ -301,19 +311,20 @@ func _flood_part(mesh: ArrayMesh, i: int, strength: float) -> void:
 
 ## The visibility ranges of a landmark's levels: `rows` holds per level its MeshInstance3D per part, each with the meta
 ## `reach` (half its width for a long part, whose distance is measured to its middle). Every part of every level switches
-## with the landmark's longest one (P2-316): a small part (a gate) between long ones (the wall's stretches) went to its
-## far level 500 m before them and drew in the haze material, unhazed against the wall beside it (the Red Fort's Delhi
-## Gate from 600 m). One reach for all levels (P2-358): a reach per level left a gap where a level's longest part was
-## shorter than the next one's: the Red Fort's level 0 parts (reach 589 m) ended 17 m before its level 1 parts (606 m)
-## began, so each part drew nothing for 17 m round 950 m. Answers the reach.
+## with the landmark's longest one (P2-316: a gate between the wall's stretches went far 500 m before them, unhazed
+## against them). One reach for all levels (P2-358: a reach per level left a 17 m gap round 950 m between the Red Fort's
+## levels 0 and 1). A part with the meta `own` (P2-364, the fort's inside: separate buildings, the same in every level)
+## switches with its own widest level instead (and casts no shadow past level 0, _attach). Answers the reach.
 static func set_ranges(rows: Array, ranges: Array) -> float:
 	var reach := 0.0
+	var own := {}
 	for row: Array in rows:
 		for mi: GeometryInstance3D in row:
 			reach = maxf(reach, float(mi.get_meta("reach", 0.0)))
+			own[mi.get_meta("own", "")] = maxf(float(own.get(mi.get_meta("own", ""), 0.0)), float(mi.get_meta("reach", 0.0)))
 	for lod in rows.size():
 		for mi: GeometryInstance3D in rows[lod]:
-			_set_range(mi, ranges, lod, reach)
+			_set_range(mi, ranges, lod, reach if str(mi.get_meta("own", "")) == "" else float(own[mi.get_meta("own")]))
 			mi.set_meta("begin", mi.visibility_range_begin)
 	return reach
 

@@ -15,6 +15,7 @@ import { pointInRing, ringArea, ringCentroid } from '../geom.ts';
 import { mainAxis } from './orient.ts';
 import type { PlaceFootprint, Placement } from './place.ts';
 import { partHeight, simplifyRing } from './massing.ts';
+import { FORT_MARKER_OUT_M, fortInside, isFortWall } from './fortinterior.ts';
 
 export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house' | 'jain_temple';
 
@@ -63,7 +64,12 @@ export interface KitPart {
   height?: number;
   /** A fort's block: `rampart` (a barbican or an outwork, at least 8 m) or `lodge` (a low building of its own on the
    * open ground before the fort, the metro entry: its own height, clad in the fort's stone). */
-  kind?: 'rampart' | 'lodge';
+  kind?: 'rampart' | 'lodge' | 'interior';
+  /** An interior building (P2-364): its floors from the map, its building class, and the marker landmark it is
+   * (Diwan-i-Aam, the Naubat Khana: placed on its own, built by the fort's kit), else null. */
+  levels?: number | null;
+  cls?: string | null;
+  marker?: string | null;
 }
 
 export interface KitSector {
@@ -92,6 +98,8 @@ export interface KitInput {
   gates: KitPart[];
   /** A fort's buildings near its gates (the barbican, the guard rooms): built as rampart blocks in its stone. */
   blocks: KitPart[];
+  /** A fort's buildings inside its walls (P2-364, fortinterior.ts): each built as the real building it is. */
+  interior?: KitPart[];
   sectors: KitSector[];
   /** A ring landmark (the War Memorial): the ground round its centre by radius, m from its foot (the median of 24
    * bearings, the lowest), so its rings sit on the ground the bake made. */
@@ -364,14 +372,34 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
     }
     // a fort's buildings round its gates (the barbican in front of the Lahori Gate) are rampart, not plain prisms
     const blocks: KitPart[] = [];
+    const interior: KitPart[] = [];
     if (recipe === 'red_fort') {
       const centres = gates.map((g) => ringCentroid(g.ring.map(([x, z]) => ({ x, z }))));
+      // (P2-364) inside the outer wall line: the fort's own buildings, each built as the real one; the strips of the
+      // wall itself (building=wall) are the rampart the kit builds
+      const inside = fortInside(p.walls, { x: p.x, z: p.z }, centres.map((g) => ({ x: g.x + p.x, z: g.z + p.z })));
       for (const f of parts) {
         if (takenParts.has(f.id) || f.tags['historic'] === 'city_gate') continue;
         const c = ringCentroid(f.ring as P2[]);
+        if (isFortWall(f.tags)) {
+          takenParts.add(f.id);
+          continue;
+        }
+        if (inside(c)) {
+          interior.push({ ...partOf(f), height: r2(partHeight(f)), kind: 'interior', levels: f.levels, cls: f.tags['building'] ?? null, marker: null });
+          takenParts.add(f.id);
+          continue;
+        }
         const nearGate = centres.some((g) => Math.hypot(c.x - p.x - g.x, c.z - p.z - g.z) < FORT_GATE_REACH_M);
         if (nearGate || outsideWall(c, p)) {
           blocks.push({ ...partOf(f), height: r2(partHeight(f)), kind: 'rampart' });
+          takenParts.add(f.id);
+          continue;
+        }
+        // (P2-364) neither out on the open ground nor an outwork: a building of the fort on its wall line (a kiosk on
+        // the river wall), built with the interior; nothing of the fort stays a plain massing block
+        if (!onOpenGround(c, p)) {
+          interior.push({ ...partOf(f), height: r2(partHeight(f)), kind: 'interior', levels: f.levels, cls: f.tags['building'] ?? null, marker: null });
           takenParts.add(f.id);
           continue;
         }
@@ -379,7 +407,6 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
         // stands there (layout study red_fort_surroundings "Open space and trees", fact pd01_fort_side_open). The
         // footprints a model found on imagery are the seasonal fair and event sets: nothing is built. A building the
         // map knows (the metro entry) is a low lodge in the fort's stone, at its own height.
-        if (!onOpenGround(c, p)) continue;
         if (machineOnly(f)) {
           const list = cleared.get(p.id) ?? [];
           list.push(f.id);
@@ -387,6 +414,26 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
         } else blocks.push({ ...partOf(f), height: r2(partHeight(f)), kind: 'lodge' });
         takenParts.add(f.id);
       }
+    }
+    if (recipe === 'red_fort') {
+      // (P2-364) the marker structures inside the walls (the Diwan-i-Aam, the Naubat Khana, the palaces on the river
+      // side): the fort's kit builds them, so their stand-in massing leaves the tiles
+      const centres = gates.map((g) => ringCentroid(g.ring.map(([x, z]) => ({ x: x + p.x, z: z + p.z }))));
+      const inside = fortInside(p.walls, { x: p.x, z: p.z }, centres, -FORT_MARKER_OUT_M);
+      for (const q of placements) {
+        if (q === p || q.mode !== 'structure' || q.shape === 'gate' || !q.body[0] || kitRecipe(q.id) || builtBy.has(q.id)) continue;
+        if (!inside({ x: q.x, z: q.z })) continue;
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (const v of q.body[0]) {
+          const y = at(v.x, v.z);
+          lo = Math.min(lo, y);
+          hi = Math.max(hi, y);
+        }
+        interior.push({ id: q.id, ring: ring(q.body[0]), base: r2(lo - y0), top: r2(hi - y0), name: q.name, height: r2(q.heightM ?? q.massingHeightM), kind: 'interior', levels: null, cls: null, marker: q.id });
+        builtBy.set(q.id, p.id);
+      }
+      interior.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     }
     let sectors: KitSector[] = [];
     if (recipe === 'cp_circle') {
@@ -404,6 +451,7 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       ...(p.moat ? { moat: { rings: p.moat.rings.map((r) => r.map((q): [number, number, number] => [r2(q.x - p.x), r2(ground(q.x, q.z) - y0), r2(q.z - p.z)])), depthM: p.moat.depthM, widthM: p.moat.widthM } } : {}),
       gates,
       blocks,
+      ...(recipe === 'red_fort' ? { interior } : {}),
       sectors,
       ...(recipe === 'war_memorial' ? { rings: groundRings(p.x, p.z, WAR_MEMORIAL_RADII, at, y0) } : {}),
       ...(recipe === 'princely_house' && axisRing ? { house: houseOf(axisRing, p) } : {}),
