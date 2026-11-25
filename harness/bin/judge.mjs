@@ -3,12 +3,15 @@
 // (.claude/agents/look-judge.md), reveals its second half after the blind comparison, and records the judge's answers as
 // the zone's report harness/data/judge/<zone>/<date>.json, the only way a zone becomes final (zones.mjs final).
 // usage: node harness/bin/judge.mjs <command>   (--help prints this; a wrong command, flag or zone exits 2)
-//   <zone> [--shoot [--parts walk,board,edges]] [--task <id>] [--seed N] [--walk-views N] [--walk-run <name>] [--board-run <name>]
+//   <zone> [--shoot [--parts walk,board,edges]] [--scope zone|golden] [--task <id>] [--seed N] [--walk-views N] [--walk-run <name>] [--board-run <name>]
 //                      build the packet in harness/reports/judge/<zone>/<date>_<n>/ from walk shots, the zone's board
-//                      views, the target board, dated photos, catalog objects, boundary views with every neighbour, the
-//                      drive across every transition belt it touches and the last accepted state; --shoot shoots them
-//                      first (walk, board views, boundaries, drives; off screen under the heavy lock); without it the
-//                      newest runs are used and whatever is not shot is listed as missing
+//                      views (and a golden zone's 30 fixed views), the target board, dated photos, catalog objects,
+//                      boundary views with every neighbour, the drive across every transition belt it touches and the
+//                      last accepted state; --shoot shoots them first with life on (traffic and people; walk, board
+//                      views, boundaries, drives; off screen under the heavy lock); without it the newest runs are used
+//                      and whatever is not shot is listed as missing. --scope golden keeps the walk inside the zone's
+//                      golden corridor (blueprint golden.corridor) for the golden sign-off; zone (default) is the
+//                      zone-final scope
 //   reveal <packet>    after the judge wrote compare.json (the blind pairs): opens the second half of the packet
 //   record <packet> [--check]   checks compare.json and judgement.json and writes the report (--check: check only)
 //   exam [...]         the judge's entrance exam (P2-139): the calibration packet, --check, --grade, --status (exam --help)
@@ -33,10 +36,10 @@ import { loadBoard as loadTargetBoard, fileOn, shaOn, BOARD_REL } from './target
 import * as P from '../../tools/judge/packet.mjs';
 import { importJudge } from './reality.mjs';
 
-export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(4, 16).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+export const usage = () => fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(4, 19).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
 /** What --shoot shoots (all by default; --parts walk,board,edges picks). */
 export const PARTS = ['walk', 'board', 'edges'];
-export const FLAGS = { zone: ['shoot', 'parts', 'seed', 'walk-views', 'walk-run', 'board-run', 'task'], reveal: [], record: ['check'] };
+export const FLAGS = { zone: ['shoot', 'parts', 'scope', 'seed', 'walk-views', 'walk-run', 'board-run', 'task'], reveal: [], record: ['check'] };
 
 /** Where every file copied or read into a packet may come from (repo paths), and what may never feed one. */
 export const SOURCES = {
@@ -48,7 +51,7 @@ export const SOURCES = {
     /^harness\/design\/reference\/.+\.(jpe?g|png|webp|avif)$/i,
     /^harness\/design\/target\/[\w-]+\/[\w.-]+\.(jpe?g|png|webp)$/,
     /^harness\/design\/(WORLD_LOGIC|BENCHMARK)\.md$/, /^harness\/design\/map\/STAGE2_DISTRICTS\.md$/, /^harness\/design\/map\/block_sheet\.json$/, /^harness\/data\/map\/blocks\.json$/,
-    /^harness\/data\/(zones|rules|brief_digest|reality_catalog|reality_refs|benchmark|target_board)\.json$/, /^harness\/data\/areas\/areas\.geojson$/,
+    /^harness\/data\/(zones|rules|brief_digest|reality_catalog|reality_refs|benchmark|target_board)\.json$/, /^harness\/data\/blueprints\/[\w-]+\.json$/, /^harness\/data\/areas\/areas\.geojson$/,
     /^harness\/data\/judge\/[\w-]+\/[\w.-]+\.json$/, /^game\/world\/tiles\/[\w./-]+$/, /^harness\/look_proof\/(approved|style_stylised_b_[a-z]+)\/[\w.-]+\.png$/, /^harness\/reports\/areaphotos\/[\w-]+\/w1280\/[0-9a-f]{16}\.jpg$/, /^\.claude\/agents\/look-judge\.md$/,
   ],
   deny: [/^harness\/state\//, /^harness\/reports\/(shots|look|verify|gate|sweep|frames|play)\//, /(^|\/)scores\.json$/, /critic_\d+/, /reality_scores\.json$/, /backlog/, /journal/, /^progress\//, /summary/i, /^harness\/reports\/latest\.json$/],
@@ -88,7 +91,11 @@ export function checkArgs(argv, zones) {
   }
   const parts = a.parts === undefined ? PARTS : String(a.parts).split(',').filter(Boolean);
   if (a.parts !== undefined && (!a.shoot || !parts.length || parts.some((p) => !PARTS.includes(p)))) return { exit: 2, text: `judge: --parts goes with --shoot and lists ${PARTS.join(', ')}\n\n${usage()}` };
-  const o = { zone: z, shoot: !!a.shoot, parts, seed: null, walkViews: P.WALK_VIEWS, walkRun: null, boardRun: null, task: null };
+  const o = { zone: z, shoot: !!a.shoot, parts, scope: 'zone', seed: null, walkViews: P.WALK_VIEWS, walkRun: null, boardRun: null, task: null };
+  if (a.scope !== undefined) {
+    if (!P.SCOPES.includes(String(a.scope))) return { exit: 2, text: `judge: --scope is ${P.SCOPES.join(' or ')}\n\n${usage()}` };
+    o.scope = String(a.scope);
+  }
   if (a.task !== undefined) {
     if (a.task === true || !/^P\d+-\d+$/.test(String(a.task))) return { exit: 2, text: `judge: --task wants the id of the task under review (P2-159)\n\n${usage()}` };
     o.task = String(a.task);
@@ -110,16 +117,18 @@ export function checkArgs(argv, zones) {
 // ---------- collecting the inputs ----------
 
 /** The walk run of a zone: named, or the newest judge run (judge_<zone>_..., shot by --shoot on a committed state) of
- * the current build, or of a given build with the seed. A builder's own walk runs are never picked unless named. */
-function walkRun(zone, { name, build = null, seed = null } = {}) {
+ * the current build, or of a given build with the seed, in the packet's scope (walk.json scope.id, zone when absent;
+ * P2-429). A builder's own walk runs are never picked unless named. */
+const scopeOfWalk = (w) => w?.scope?.id || 'zone';
+function walkRun(zone, { name, build = null, seed = null, scope = 'zone' } = {}) {
   const dir = H('reports', 'walk');
-  if (name) { const w = readJ(path.join(dir, name, 'walk.json')); return w && w.zone === zone.id ? { name, w } : null; }
+  if (name) { const w = readJ(path.join(dir, name, 'walk.json')); return w && w.zone === zone.id && scopeOfWalk(w) === scope ? { name, w } : null; }
   let best = null;
   if (!fs.existsSync(dir)) return null;
   for (const n of fs.readdirSync(dir)) {
     if (!n.startsWith(`judge_${zone.id}_`)) continue;
     const w = readJ(path.join(dir, n, 'walk.json'));
-    if (!w || w.zone !== zone.id || (seed != null && w.seed !== seed)) continue;
+    if (!w || w.zone !== zone.id || scopeOfWalk(w) !== scope || (seed != null && w.seed !== seed)) continue;
     if (build ? !(w.build && (String(w.build).startsWith(build.slice(0, 7)) || build.startsWith(String(w.build)))) : w.build) continue;
     if (!best || String(w.created) > String(best.w.created)) best = { name: n, w };
   }
@@ -152,23 +161,48 @@ function resolveReal(view, refs, photos) {
   }).filter(Boolean);
 }
 
-/** Geometry of the zone's edges: boundary poses and transition drives on the baked tiles, or a reason they cannot be. */
+/** Geometry of the zone's edges: boundary poses and transition drives on the baked tiles, or a reason they cannot be.
+ * P2-429: a boundary line with no standing spot round its middle takes the fallback pose (the nearest walkable cell
+ * within 30 m of the line; then the same on the open ground of a site compound the line runs through), and says so in
+ * `how`; a neighbour with no baked tile is 'neighbour not baked' (`notBaked`), not a route failure; a drive end inside a
+ * walled site snaps to the nearest road of its zone. */
 async function planEdges(zone, zones, geo, neighbours, belts) {
-  const boundaries = neighbours.map((nb, i) => ({ id: `b${pad(i + 1)}`, neighbour: nb.id, name: nb.name, district: nb.district, tier: nb.tier, site: P.boundarySite(zone, zones.find((z) => z.id === nb.id), geo), poses: {} }));
+  const boundaries = neighbours.map((nb, i) => ({ id: `b${pad(i + 1)}`, neighbour: nb.id, name: nb.name, district: nb.district, tier: nb.tier, site: P.boundarySite(zone, zones.find((z) => z.id === nb.id), geo), poses: {}, how: {}, why: {} }));
   const transitions = belts.map((t) => ({ ...t, frames: [], route: null }));
   if (!geo.baked) return { boundaries, transitions, jobs: [], reason: 'no baked tiles in game/world/tiles' };
   const { loadWorld } = await import('../../tools/walk/io.mjs');
   const { rasterize } = await import('../../tools/walk/walk.mjs');
-  const raster = (rect) => { const w = loadWorld(R('game'), rect, 100); return rasterize({ tiles: w.tiles, landmarks: w.landmarks, rect }); };
+  const world = (rect) => loadWorld(R('game'), rect, 100);
+  const raster = (rect, w = world(rect)) => rasterize({ tiles: w.tiles, landmarks: w.landmarks, rect });
   const jobs = [];
+  const unbaked = (z) => { const u = P.unbakedTiles(z, geo.tileIds, geo); return u.length && u.length === (z?.tiles || []).length ? u : null; };
   if (boundaries.length) {
     const zr = zoneRect(zone, geo);
-    const r = raster({ x0: zr.x0 - 150, z0: zr.z0 - 150, x1: zr.x1 + 150, z1: zr.z1 + 150 });
+    const rect = { x0: zr.x0 - 150, z0: zr.z0 - 150, x1: zr.x1 + 150, z1: zr.z1 + 150 };
+    const w = world(rect);
+    const r = raster(rect, w);
+    let open = null;
     for (const b of boundaries) {
+      const nb = zones.find((z) => z.id === b.neighbour);
+      const nu = unbaked(nb);
+      if (nu) { b.notBaked = nu; b.why.all = `neighbour not baked: ${nb.id} tiles ${nu.join(', ')}`; continue; }
       if (!b.site) continue;
+      const line = P.boundaryLine(zone, nb, geo);
+      const sites = P.sitesAt(w.landmarks, ...b.site.point);
       for (const dir of ['out', 'in']) {
-        const pose = P.poseAcross(r, b.site, dir);
-        if (!pose) continue;
+        let pose = P.poseAcross(r, b.site, dir);
+        if (!pose) {
+          pose = P.fallbackAcross(r, b.site, line, dir);
+          if (pose) b.how[dir] = `no standing spot round the middle of the line: fallback pose on the nearest walkable cell, ${pose.fallback.dist} m from the line`;
+        }
+        if (!pose && sites.length) {
+          open ||= rasterize({ tiles: w.tiles, landmarks: P.openSites(w.landmarks), rect });
+          pose = P.poseAcross(open, b.site, dir);
+          if (pose) pose.fallback = { dist: pose.back, open: sites.map((x) => x.id) };
+          else pose = P.fallbackAcross(open, b.site, line, dir);
+          if (pose) { pose.fallback = { ...pose.fallback, open: sites.map((x) => x.id) }; b.how[dir] = `the line lies inside the compound of ${sites.map((x) => x.name).join(', ')} (no road or footpath within ${P.FALLBACK.reach} m of it): fallback pose on the compound's open ground, ${pose.fallback.dist} m from the line`; }
+        }
+        if (!pose) { b.why[dir] = `no walkable cell within ${P.FALLBACK.reach} m of the line on the ${dir === 'out' ? `${zone.id}` : `${nb.id}`} side${sites.length ? ` (also on the open ground of ${sites.map((x) => x.name).join(', ')})` : ''}`; continue; }
         b.poses[dir] = pose;
         for (const light of ['day', 'night']) jobs.push(P.poseJob(`${b.id}_${dir}_${light}`, pose, HOURS[light], { fov: P.BOUNDARY.fov, settle: P.BOUNDARY.settle }));
       }
@@ -176,17 +210,43 @@ async function planEdges(zone, zones, geo, neighbours, belts) {
   }
   for (const t of transitions) {
     const other = zones.find((z) => z.id === t.other);
+    const nu = unbaked(other);
+    if (nu) { t.notBaked = nu; t.why = `neighbour not baked: ${other.id} tiles ${nu.join(', ')}`; continue; }
     const ends = P.driveEnds(zone, other, geo);
     if (!ends) { t.why = 'no tiles to drive between'; continue; }
     const r = raster({ x0: Math.min(ends.a[0], ends.b[0]) - 200, z0: Math.min(ends.a[1], ends.b[1]) - 200, x1: Math.max(ends.a[0], ends.b[0]) + 200, z1: Math.max(ends.a[1], ends.b[1]) + 200 });
-    const a = P.nearestRoad(r, ...ends.a), b = P.nearestRoad(r, ...ends.b);
+    const snap = {};
+    const endOf = (p, z, k) => {
+      const near = P.nearestRoad(r, ...p);
+      if (near) return near;
+      const far = P.nearestRoadIn(r, ...p, zoneRect(z, geo));
+      if (far) snap[k] = `the ${k === 'a' ? 'start' : 'end'} ${p.join(',')} has no road within ${P.DRIVE.search} m: moved to the nearest road of ${z.id}, ${far.d} m away`;
+      return far?.at || null;
+    };
+    const a = endOf(ends.a, zone, 'a'), b = endOf(ends.b, other, 'b');
     const route = a && b ? P.roadRoute(r, a, b) : null;
-    if (!route) { t.why = `no road route from ${ends.a.join(',')} to ${ends.b.join(',')}`; continue; }
+    if (!route) { t.why = `no road route from ${(a || ends.a).join(',')} to ${(b || ends.b).join(',')}`; continue; }
     const d = P.driveFrames(r, route);
-    Object.assign(t, { frames: d.frames, length: d.length, step: d.step, seconds: d.seconds, kmh: P.DRIVE.kmh, from_at: a, to_at: b });
+    Object.assign(t, { frames: d.frames, length: d.length, step: d.step, seconds: d.seconds, kmh: P.DRIVE.kmh, from_at: a, to_at: b, ...(Object.keys(snap).length ? { snapped: Object.values(snap) } : {}) });
     for (const f of d.frames) jobs.push(P.poseJob(`${t.id}_f${pad(f.i)}`, f, HOURS.day, { fov: P.DRIVE.fov, settle: P.DRIVE.settle, pair: false }));
   }
   return { boundaries, transitions, jobs, reason: null };
+}
+
+/** Life in view per shot (P2-429): what the shot runs counted just before each shot (benchmark_shots.js with life on:
+ * traffic('view') and people('view')), from their verify reports. {board, walk, edges}: {key: {vehicles, rolling,
+ * people, walking}}; a run shot without life gives {}. Kept in the sealed key and printed, never in the packet. */
+export function lifeOf(boardRun, walk, zoneId) {
+  const from = (file) => {
+    const rep = readJ(file);
+    const sc = Object.entries(rep?.scenarios || {}).find(([k]) => k.endsWith('_life'));
+    return sc?.[1]?.summary?.life || {};
+  };
+  return {
+    board: boardRun ? from(H('reports', 'benchmark', boardRun, 'shoot_current.json')) : {},
+    walk: walk ? from(H('reports', 'walk', walk.name, 'shoot.json')) : {},
+    edges: zoneId ? from(path.join(JUDGE_DIR(), zoneId, 'edges', 'shoot.json')) : {},
+  };
 }
 
 function run(script, args, env = {}) {
@@ -195,13 +255,14 @@ function run(script, args, env = {}) {
   return r.status === 0;
 }
 
-/** Shoots the boundary views and drive frames (the walk_shots scenario on the judge's jobs). Returns ok. */
+/** Shoots the boundary views and drive frames (the walk_shots_life scenario on the judge's jobs: traffic and people
+ * on, P2-429). Returns ok. */
 function shootEdges(zoneId, jobs) {
   const dir = path.join(JUDGE_DIR(), zoneId, 'edges');
   fs.rmSync(path.join(dir, 'shots'), { recursive: true, force: true });
   fs.mkdirSync(path.join(dir, 'shots'), { recursive: true });
   writeJ(H('reports', 'walk', 'jobs.json'), { _doc: 'Judge edge jobs (written by node harness/bin/judge.mjs <zone> --shoot; do not edit). Read by harness/verify/scripts/benchmark_shots.js through the walk_shots scenario.', run: `judge_${zoneId}`, jobs });
-  const ok = run(H('bin', 'verify.mjs'), ['--only', 'walk_shots', '--no-build', '--no-checks', '--jobs', '1', '--shots', path.join(dir, 'shots'), '--report', path.join(dir, 'shoot.json')]);
+  const ok = run(H('bin', 'verify.mjs'), ['--only', 'walk_shots_life', '--no-build', '--no-checks', '--jobs', '1', '--shots', path.join(dir, 'shots'), '--report', path.join(dir, 'shoot.json')]);
   if (ok) writeJ(path.join(dir, 'plan.json'), { jobs });
   return ok;
 }
@@ -236,7 +297,15 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   // tile geometry and areas
   const idx = readJ(R('game', 'world', 'tiles', 'index.json'));
   if (idx) sources.add('game/world/tiles/index.json');
-  const geo = { size: idx?.size ?? 250, offset: idx?.offset ?? [0, 0], baked: !!idx };
+  const geo = { size: idx?.size ?? 250, offset: idx?.offset ?? [0, 0], baked: !!idx, tileIds: (idx?.tiles || []).map((t) => t.id) };
+  // the scope (P2-429): zone, or golden (the walk inside the golden corridor of the zone's blueprint study)
+  const bpDir = H('data', 'blueprints');
+  const blueprints = (fs.existsSync(bpDir) ? fs.readdirSync(bpDir) : []).filter((f) => f.endsWith('.json') && !f.startsWith('_')).map((f) => ({ f: `harness/data/blueprints/${f}`, d: readJ(path.join(bpDir, f)) })).filter((b) => b.d);
+  const studyFile = blueprints.find((b) => P.goldenOf([b.d], zone.id));
+  if (studyFile) sources.add(studyFile.f);
+  const golden = !!studyFile;
+  const judgeScope = P.judgeScopeOf(o.scope || 'zone', { zone, blueprints: blueprints.map((b) => b.d), offset: geo.offset });
+  const softGolden = judgeScope.id === 'golden';
   const rect = zoneRect(zone, geo);
   let areas = [];
   const gj = read('harness/data/areas/areas.geojson', { features: [] });
@@ -256,16 +325,19 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   const edges = await planEdges(zone, zones, geo, neighbours, belts.touched);
   const board = read('harness/data/benchmark.json', { views: [] });
   const areaIds = new Set(areas.map((a) => a.id));
-  const boardViews = (board.views || []).filter((v) => areaIds.has(v.area));
+  // the zone's area views, and a golden zone's 30 fixed views whatever the area share (P2-429)
+  const boardViews = P.packetBoardViews(board.views, [...areaIds], { zoneId: zone.id, golden });
   const walkName = `judge_${zone.id}_${pid}_s${seed}`;
   const parts = new Set(o.shoot ? o.parts || PARTS : []);
   if (o.shoot) {
-    if (parts.has('walk') && !run(H('bin', 'walkshots.mjs'), [zone.id, '--seed', String(seed), '--run', walkName])) miss('walk shots', 'the walk shot run failed (see its output)', true);
-    if (parts.has('walk') && baseline) run(H('bin', 'walkshots.mjs'), [zone.id, '--seed', String(seed), '--build', baseline.build.slice(0, 12), '--run', `${walkName}_base`]);
+    // every game run with life on: traffic and people (P2-429)
+    const wscope = ['--scope', judgeScope.id, '--life'];
+    if (parts.has('walk') && !run(H('bin', 'walkshots.mjs'), [zone.id, '--seed', String(seed), '--run', walkName, ...wscope])) miss('walk shots', 'the walk shot run failed (see its output)', true);
+    if (parts.has('walk') && baseline) run(H('bin', 'walkshots.mjs'), [zone.id, '--seed', String(seed), '--build', baseline.build.slice(0, 12), '--run', `${walkName}_base`, ...wscope]);
     if (parts.has('board') && boardViews.length) {
       const bn = `judge_${zone.id}_${pid}`;
-      if (run(H('bin', 'benchmark.mjs'), ['shoot', '--views', boardViews.map((v) => v.id).join(','), '--run', bn])) {
-        if (baseline) run(H('bin', 'benchmark.mjs'), ['shoot', '--views', boardViews.map((v) => v.id).join(','), '--build', baseline.build.slice(0, 12), '--run', bn]);
+      if (run(H('bin', 'benchmark.mjs'), ['shoot', '--views', boardViews.map((v) => v.id).join(','), '--run', bn, '--life'])) {
+        if (baseline) run(H('bin', 'benchmark.mjs'), ['shoot', '--views', boardViews.map((v) => v.id).join(','), '--build', baseline.build.slice(0, 12), '--run', bn, '--life']);
         run(H('bin', 'benchmark.mjs'), ['auto', '--run', bn]);
       }
     }
@@ -275,14 +347,17 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   // walk shots
   const copies = [];
   const viewsB = [], keyViews = [], pairs = [], keyPairs = [];
-  const wr = walkRun(zone, { name: o.walkRun || (parts.has('walk') ? walkName : null) });
+  const wr = walkRun(zone, { name: o.walkRun || (parts.has('walk') ? walkName : null), scope: judgeScope.id });
   let candWalk = [];
-  if (!wr) miss('walk shots of the zone', `no judge walk run of ${zone.id} on the current build: node harness/bin/judge.mjs ${zone.id} --shoot (or --walk-run <name>)`, true);
+  let walkIn = null;
+  if (!wr) miss('walk shots of the zone', `no judge walk run of ${zone.id} in scope ${judgeScope.id} on the current build: node harness/bin/judge.mjs ${zone.id} --shoot${judgeScope.id === 'zone' ? '' : ` --scope ${judgeScope.id}`} (or --walk-run <name>)`, true);
   else {
     sources.add(`harness/reports/walk/${wr.name}/walk.json`);
     candWalk = P.pickWalk(wr.w.shots, o.walkViews);
+    const stops = wr.w.stops || [];
+    walkIn = { stops: stops.length, inside: judgeScope.rects ? stops.filter((st) => P.inRects(judgeScope.rects, st.x, st.z)).length : stops.length };
   }
-  const bw = wr && baseline ? walkRun(zone, { build: baseline.build, seed: wr.w.seed }) : null;
+  const bw = wr && baseline ? walkRun(zone, { build: baseline.build, seed: wr.w.seed, scope: judgeScope.id }) : null;
   if (bw) sources.add(`harness/reports/walk/${bw.name}/walk.json`);
   const bwKeys = new Set((bw?.w.shots || []).filter((s) => s.shot).map((s) => s.key));
   let vi = 0;
@@ -311,6 +386,7 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   const auto = br ? read(`harness/reports/benchmark/${br}/auto.json`, {}) || {} : {};
   if (boardViews.length && !br) miss(`the ${boardViews.length} board views of the zone`, `no judge board run holds them: node harness/bin/judge.mjs ${zone.id} --shoot (or --board-run <name>)`, true);
   const waiting = new Set();
+  const goldenIds = new Set(golden ? P.goldenViews(board.views, zone.id).map((v) => v.id) : []);
   for (const v of boardViews) {
     const shot = br ? `harness/reports/benchmark/${br}/shots/${v.id}.png` : null;
     if (!shot || !fs.existsSync(R(shot))) { if (br) miss(`board view ${v.id}`, `not shot in the board run`, false); continue; }
@@ -320,9 +396,9 @@ export async function buildPacket(o, { now = new Date() } = {}) {
     for (const w of g.waiting) waiting.add(w);
     const game = g.frames.slice(0, 2).map((f) => ({ shot: f.num, game: f.game, image: refCopy(`harness/design/reference/games/${f.file}`) }));
     const flags = (auto[v.id] || []).filter((c) => !c.ok).map((c) => ({ check: c.check, note: c.note }));
-    const entry = { id, kind: 'board', image: `views/${id}.jpg`, class: v.class, tier: v.tier, light: v.time, what: v.what, real, game, want: v.gameRef?.want || null, flags };
+    const entry = { id, kind: 'board', image: `views/${id}.jpg`, class: v.class, tier: v.tier, light: v.time, what: v.what, real, game, want: v.gameRef?.want || null, flags, ...(goldenIds.has(v.id) ? { golden: true } : {}) };
     viewsB.push(entry);
-    keyViews.push({ id, kind: 'board', source: `board ${br} ${v.id}`, light: v.time, d: v.tier, flags: flags.map((f) => f.check) });
+    keyViews.push({ id, kind: 'board', source: `board ${br} ${v.id}`, light: v.time, d: v.tier, flags: flags.map((f) => f.check), ...(goldenIds.has(v.id) ? { golden: true } : {}) });
     copies.push({ from: shot, to: `views/${id}.jpg`, phase: 'b' });
     if (baseline && br) {
       const sd = R('harness', 'reports', 'benchmark', br, 'shots');
@@ -381,15 +457,20 @@ export async function buildPacket(o, { now = new Date() } = {}) {
       const f = edgeShot(k);
       if (f) { images.push({ key: k, dir, light, image: `boundaries/${k}.jpg` }); copies.push({ from: f, to: `boundaries/${k}.jpg`, phase: 'b' }); }
     }
-    if (!images.length) miss(`boundary views ${b.id} with ${b.neighbour}`, edges.reason || (b.site ? `not shot yet: node harness/bin/judge.mjs ${zone.id} --shoot` : 'no shared edge found'), true);
-    return { id: b.id, neighbour: b.neighbour, name: b.name, district: b.district, tier: b.tier, site: b.site, poses: b.poses, planned: Object.keys(b.poses).length * 2, shots: images.length, images };
+    const why = [b.why?.all, ...['out', 'in'].filter((d) => b.why?.[d]).map((d) => `${d}: ${b.why[d]}`)].filter(Boolean).join('; ');
+    if (b.notBaked) miss(`boundary views ${b.id} with ${b.neighbour}`, b.why.all, !softGolden);
+    else if (!images.length) miss(`boundary views ${b.id} with ${b.neighbour}`, edges.reason || why || (b.site ? `not shot yet: node harness/bin/judge.mjs ${zone.id} --shoot` : 'no shared edge found'), true);
+    else if (images.length < Object.keys(b.poses).length * 2 || why) miss(`part of the boundary views ${b.id} with ${b.neighbour}`, why || `${images.length} of ${Object.keys(b.poses).length * 2} shot`, true);
+    const how = b.how && Object.keys(b.how).length ? b.how : null;
+    return { id: b.id, neighbour: b.neighbour, name: b.name, district: b.district, tier: b.tier, site: b.site, poses: b.poses, planned: Object.keys(b.poses).length * 2, shots: images.length, images, ...(how ? { fallback: how } : {}), ...(b.notBaked ? { notBaked: b.notBaked, blocksFinal: !softGolden } : {}) };
   });
   const transitions = [];
   for (const t of edges.transitions) {
     const images = [];
     for (const f of t.frames) { const k = `${t.id}_f${pad(f.i)}`; const s = edgeShot(k); if (s) { images.push({ key: k, t: f.t, s: f.s, image: `drives/${k}.jpg` }); copies.push({ from: s, to: `drives/${k}.jpg`, phase: 'b' }); } }
-    if (!images.length) miss(`the drive ${t.id} from ${t.from} to ${t.to}`, edges.reason || t.why || `not shot yet: node harness/bin/judge.mjs ${zone.id} --shoot`, true);
-    transitions.push({ id: t.id, from: t.from, to: t.to, crosses: t.crosses, change: t.change, other: t.other, otherName: t.otherName, kmh: t.kmh ?? P.DRIVE.kmh, everyS: t.step ? Math.round((t.step / (P.DRIVE.kmh / 3.6)) * 100) / 100 : P.DRIVE.everyS, length: t.length ?? null, seconds: t.seconds ?? null, frames: images.length, planned: t.frames.length, strip: images.length ? `drives/${t.id}_strip.jpg` : null, images });
+    if (t.notBaked) miss(`the drive ${t.id} from ${t.from} to ${t.to}`, t.why, !softGolden);
+    else if (!images.length) miss(`the drive ${t.id} from ${t.from} to ${t.to}`, edges.reason || t.why || `not shot yet: node harness/bin/judge.mjs ${zone.id} --shoot`, true);
+    transitions.push({ id: t.id, from: t.from, to: t.to, crosses: t.crosses, change: t.change, other: t.other, otherName: t.otherName, kmh: t.kmh ?? P.DRIVE.kmh, everyS: t.step ? Math.round((t.step / (P.DRIVE.kmh / 3.6)) * 100) / 100 : P.DRIVE.everyS, length: t.length ?? null, seconds: t.seconds ?? null, frames: images.length, planned: t.frames.length, strip: images.length ? `drives/${t.id}_strip.jpg` : null, images, ...(t.snapped ? { snapped: t.snapped } : {}), ...(t.notBaked ? { notBaked: t.notBaked, blocksFinal: !softGolden } : {}) });
   }
 
   // the blind pairs: numbered in a seeded random order (the number says nothing about the view), a and b at random
@@ -428,15 +509,15 @@ export async function buildPacket(o, { now = new Date() } = {}) {
   const scope = P.scopeOf({ zone: { ...zone, state: zonesData.zones?.find((x) => x.id === zone.id)?.state }, tasks: backlog.tasks || [], review: o.task });
   const packet = {
     _doc: 'Look judge packet (P2-136). Read BRIEF.md first. Every picture here was shot by script; no builder chose one.',
-    packet: pid, zone: zoneInfo, scope, phase: pairs.length ? 'compare' : 'judge', revealed: !pairs.length, target, pairs,
+    packet: pid, zone: zoneInfo, scope, judgeScope: { id: judgeScope.id, rects: judgeScope.rects, note: judgeScope.note }, phase: pairs.length ? 'compare' : 'judge', revealed: !pairs.length, target, pairs,
     far: belts.far, missing, answer: { compare: 'compare.json', judgement: 'judgement.json', reveal: `node harness/bin/judge.mjs reveal ${rel(dir)}`, record: `node harness/bin/judge.mjs record ${rel(dir)}` },
   };
   const key = {
     zone: zone.id, name: zone.name, packet: rel(dir), created: now.toISOString(), seed, build, dirty, inputs, baseline,
-    walkRun: wr?.name || null, baselineWalkRun: bw?.name || null, boardRun: br,
+    walkRun: wr?.name || null, baselineWalkRun: bw?.name || null, boardRun: br, judgeScope: { id: judgeScope.id, rects: judgeScope.rects }, walkIn, life: lifeOf(br, wr, zone.id),
     pairs: keyPairs.map((p) => ({ id: p.id, view: p.view, candidate: p.candidate })), views: keyViews,
-    boundaries: boundaries.map((b) => ({ id: b.id, neighbour: b.neighbour, name: b.name, shots: b.shots, planned: b.planned })),
-    transitions: transitions.map((t) => ({ id: t.id, from: t.from, to: t.to, crosses: t.crosses, other: t.other, frames: t.frames, planned: t.planned })),
+    boundaries: boundaries.map((b) => ({ id: b.id, neighbour: b.neighbour, name: b.name, shots: b.shots, planned: b.planned, ...(b.fallback ? { fallback: b.fallback } : {}), ...(b.notBaked ? { notBaked: b.notBaked, blocksFinal: b.blocksFinal } : {}) })),
+    transitions: transitions.map((t) => ({ id: t.id, from: t.from, to: t.to, crosses: t.crosses, other: t.other, frames: t.frames, planned: t.planned, ...(t.notBaked ? { notBaked: t.notBaked, blocksFinal: t.blocksFinal } : {}) })),
     missing, sources: [...new Set([...sources, ...copies.map((c) => c.from)])].sort(),
   };
   const bad = checkSources(key.sources);
@@ -487,6 +568,10 @@ function briefText({ packet, phaseB, digest, register, dir }) {
     L.push(`Planned later (a missing thing one of these brings is severity later, with its id): ${sc.later.length ? '' : 'nothing: everything is in scope.'}`, ...sc.later.map((t) => `- ${t.id} ${t.title}`));
     L.push('', sc.rule, '');
   }
+  if (packet.judgeScope) {
+    L.push('## What the pictures cover', '');
+    L.push(`Scope ${packet.judgeScope.id}: ${packet.judgeScope.note}. Every picture was shot with the street's life on (traffic and people), after the zone's life woke.`, '');
+  }
   L.push('## Steps', '');
   if (packet.pairs.length) {
     L.push(`1. Blind comparison (${packet.pairs.length} pairs in compare/). Each pair shows the same view in two builds, a and b, in random order. Compare both with the target board (target, refs/) and the dated photos. Write compare.json from compare.template.json: per pair closer (a, b or same: which is closer to the target) and weakest.a, weakest.b (where each is weakest, in plain words).`);
@@ -509,8 +594,8 @@ function briefText({ packet, phaseB, digest, register, dir }) {
   L.push(`- target board: ${packet.target.length ? `${packet.target.length} frames (packet.json target; game frames are the bar for craft only, dated photos say what the street holds)` : 'none yet'}`);
   for (const t of packet.target) L.push(`  - ${t.light} ${t.kind} ${t.image}: ${t.kind === 'game' ? `${t.game}, shot ${t.shot}` : t.kind === 'photo' ? `photo ${t.date}` : t.kind === 'owner' ? `owner photo ${t.date}` : 'our street'}${t.view ? `, only for the view ${t.view}` : ''}, ${t.status}. ${t.why || ''}`);
   for (const a of z.areas) L.push(`- area ${a.id} (${Math.round(a.share * 100)} percent of the zone): photo board ${a.board || 'none'}, layout ${a.layout || 'none'}, ${a.photos.length} dated photos (packet.json zone.areas)`);
-  L.push(`- views: ${phaseB.views.length} (${phaseB.views.filter((v) => v.kind === 'walk').length} walk, ${phaseB.views.filter((v) => v.kind === 'board').length} board; flags are scripted checks that point at a picture, they never pass one)`);
-  for (const b of phaseB.boundaries) L.push(`- boundary ${b.id} with ${b.neighbour} ${b.name} (${b.tier}): ${b.shots} shots (out: from this zone looking into it; in: the other way; day and night)`);
+  L.push(`- views: ${phaseB.views.length} (${phaseB.views.filter((v) => v.kind === 'walk').length} walk, ${phaseB.views.filter((v) => v.kind === 'board').length} board${phaseB.views.some((v) => v.golden) ? `, ${phaseB.views.filter((v) => v.golden).length} of them the golden street's fixed views` : ''}; flags are scripted checks that point at a picture, they never pass one)`);
+  for (const b of phaseB.boundaries) L.push(`- boundary ${b.id} with ${b.neighbour} ${b.name} (${b.tier}): ${b.shots} shots (out: from this zone looking into it; in: the other way; day and night)${b.fallback ? `; fallback pose (${Object.entries(b.fallback).map(([d, w]) => `${d}: ${w}`).join('; ')})` : ''}${b.notBaked ? `; neighbour not baked (tiles ${b.notBaked.join(', ')})` : ''}`);
   for (const t of phaseB.transitions) L.push(`- drive ${t.id}, ${t.from} to ${t.to}, crossing ${t.crosses} (${t.change}): ${t.frames} frames${t.length ? ` over ${t.length} m at ${t.kmh} km/h` : ''}${t.strip ? `, strip ${t.strip}` : ''}`);
   for (const f of packet.far || []) L.push(`- not touched: the ${f.from} to ${f.to} belt (nearest zone of the other district ${f.dist ?? '?'} tiles away)`);
   L.push(`- catalog objects: ${phaseB.objects.map((o) => o.id).join(', ') || 'none'}`);
@@ -553,7 +638,9 @@ export function record(dir, { check = false, now = new Date() } = {}) {
   if (errs.length) throw new Error(`judgement refused (${errs.length}):\n  ${errs.join('\n  ')}`);
   const at = now.toISOString();
   const report = P.makeReport({ key, compare, judgement: j, at });
-  if (report.verdict === 'final' && blendRefusal(report)) throw new Error(`judgement refused: the report ${blendRefusal(report)}`);
+  // a golden scope report is held back only by the edges that block it (an unbaked neighbour does not, P2-429)
+  const blendView = { ...report, boundaries: report.boundaries.filter((x) => x.blocksFinal !== false), transitions: report.transitions.filter((x) => x.blocksFinal !== false) };
+  if (report.verdict === 'final' && blendRefusal(blendView)) throw new Error(`judgement refused: the report ${blendRefusal(blendView)}`);
   if (check) return { file: null, report };
   const out = H('data', 'judge', key.zone);
   let name = `${at.slice(0, 10)}.json`;
@@ -564,6 +651,26 @@ export function record(dir, { check = false, now = new Date() } = {}) {
   let reality;
   try { reality = importJudge(report, rel(path.join(out, name))); } catch (e) { reality = { error: e.message }; }
   return { file: rel(path.join(out, name)), report, reality };
+}
+
+/** The job log lines of a packet (P2-429): the scope and where the walk stops lie, the golden fixed views, life in view
+ * per board frame (and the walk and edge totals), the boundary fallbacks and the drives' snapped ends. */
+export function packetLines(b, key) {
+  const out = [];
+  const sc = key.judgeScope || { id: 'zone' };
+  if (key.walkIn) out.push(`scope ${sc.id}: ${sc.rects ? `${key.walkIn.inside} of ${key.walkIn.stops} walk stops inside ${sc.rects.map((r) => `${r.id} (x ${r.x0} to ${r.x1}, z ${r.z0} to ${r.z1})`).join(' or ')}` : `${key.walkIn.stops} walk stops anywhere in the zone`}`);
+  const gold = (key.views || []).filter((v) => v.golden).length;
+  if (gold) out.push(`golden fixed views in the packet: ${gold}`);
+  const life = key.life || {};
+  const fmt = (x) => `${x.vehicles ?? '?'} moving vehicles (${x.rolling ?? '?'} rolling), ${x.people ?? '?'} people (${x.walking ?? '?'} walking)`;
+  for (const [k, x] of Object.entries(life.board || {})) out.push(`life ${k}: ${fmt(x)}`);
+  for (const part of ['walk', 'edges']) {
+    const rows = Object.values(life[part] || {});
+    if (rows.length) out.push(`life ${part}: ${rows.length} shots, ${rows.filter((x) => x.vehicles > 0).length} with moving vehicles, ${rows.filter((x) => x.people > 0).length} with people in view`);
+  }
+  for (const x of b.boundaries || []) for (const [d, w] of Object.entries(x.fallback || {})) out.push(`boundary ${x.id} ${d}: ${w}`);
+  for (const t of b.transitions || []) for (const w of t.snapped || []) out.push(`drive ${t.id}: ${w}`);
+  return out;
 }
 
 async function main(argv) {
@@ -577,13 +684,14 @@ async function main(argv) {
     const c = r.report.counts;
     console.log(`${r.file ? `report ${r.file}` : 'judgement ok (check only, nothing written)'}: ${r.report.zone} ${r.report.verdict}; ${c.views} views (${c.compared} compared, ${c.closer} closer to the target than the last accepted state), ${c.underBar} under the bar, ${c.findings} findings; boundaries ${r.report.boundaries.filter((b) => b.pass).length} of ${r.report.boundaries.length} pass, drives ${r.report.transitions.filter((t) => t.pass).length} of ${r.report.transitions.length} pass`);
     if (r.reality) console.log(r.reality.error ? `reality scores not recorded: ${r.reality.error} (rerun: node harness/bin/reality.mjs judge ${r.file})` : `reality scores: ${r.reality.written.length} objects recorded as scorer judge${r.reality.skipped.length ? `, skipped ${r.reality.skipped.map((k) => `${k.id} (${k.why})`).join(', ')}` : ''}`);
-    if (r.file && r.report.verdict === 'final') console.log(`next: node harness/bin/zones.mjs final ${r.report.zone}`);
+    if (r.file && r.report.verdict === 'final') console.log(r.report.judgeScope?.id === 'golden' ? `golden scope: this report signs the golden corridor of ${r.report.zone}, not the zone (zones.mjs final needs a zone-wide report)` : `next: node harness/bin/zones.mjs final ${r.report.zone}`);
     return 0;
   }
   const t0 = Date.now();
   const { dir, packet, key } = await buildPacket(ca.o);
   const b = readJ(path.join(dir, 'packet.json'));
   console.log(`packet ${rel(dir)} for ${key.zone} ${key.name} (${((Date.now() - t0) / 1000).toFixed(1)} s): ${(b.views || key.views).length} views, ${packet.pairs.length} blind pairs, ${key.boundaries.length} boundaries (${key.boundaries.reduce((s, x) => s + x.shots, 0)} of ${key.boundaries.reduce((s, x) => s + x.planned, 0)} shots), ${key.transitions.length} drives (${key.transitions.reduce((s, x) => s + x.frames, 0)} of ${key.transitions.reduce((s, x) => s + x.planned, 0)} frames), ${packet.target.length} target frames`);
+  for (const line of packetLines(b, key)) console.log(`  ${line}`);
   for (const m of key.missing) console.log(`  missing: ${m.what}${m.blocksFinal ? ' (needed for final)' : ''}: ${m.why}`);
   console.log(`run the judge: spawn the look-judge agent (.claude/agents/look-judge.md, Opus) with the one line prompt "JUDGE ${rel(dir)}". It reads ${rel(dir)}/BRIEF.md, writes ${packet.pairs.length ? 'compare.json, runs judge.mjs reveal, then ' : ''}judgement.json and runs ${packet.answer.record}.`);
   return 0;

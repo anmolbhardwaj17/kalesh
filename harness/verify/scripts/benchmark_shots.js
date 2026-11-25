@@ -8,9 +8,56 @@
 // <key>__b.png. Works on old builds too (only hooks from before 2026-11-14: teleport with heading, setCamera,
 // timeOfDay, hud, stream probe, vehicle use, foot dress/stage/layer/info, hold). Read on the board sheets; fails only
 // when the city is not ready.
+// Life (P2-429, params.life {wakeS, fillS, settleS, placeM}; scenarios benchmark_shots_life and walk_shots_life, the
+// game started with traffic=on and people=on): after the camera is put at a new place (placeM away from the last) the
+// script waits up to wakeS for the traffic zone and the people zone there to wake, lets every zone that woke fill for
+// fillS once per hour, waits settleS more per shot, and counts what is in view just before the shot: moving vehicles
+// (traffic('view'), reach 120 m) and people (people('view'), reach 80 m). A LIFE line per shot and summary.life. On
+// an old build without those hooks the counts are null and nothing waits.
 const S = window.__sim;
 const D = S.D;
 const J = window.__scriptData || {};
+const LIFE = (window.__scriptParams || {}).life || null;
+const life = {};
+let lifePlace = null;
+const lifeFilled = new Set();
+async function safe(fn) {
+  try {
+    const v = await fn();
+    return v && !v.error ? v : null;
+  } catch (e) { return null; }
+}
+async function lifeNow() {
+  const st = await safe(() => D.traffic('stats'));
+  const pi = await safe(() => D.people('info'));
+  return { traffic: st && st.zone ? st.zone.id : null, people: pi && pi.ready && pi.state === 'awake' ? (pi.zone || 'people') : null, hooks: !!(st || pi) };
+}
+async function wakeLife(pos) {
+  let s = await lifeNow();
+  if (!s.hooks) return;
+  const moved = !lifePlace || Math.hypot(pos[0] - lifePlace[0], pos[2] - lifePlace[2]) > (LIFE.placeM || 150);
+  if (moved) {
+    lifePlace = pos;
+    const t0 = D.clock().t;
+    while (!(s.traffic && s.people) && D.clock().t - t0 < (LIFE.wakeS || 20)) {
+      await S.waitSim(0.5);
+      s = await lifeNow();
+    }
+  }
+  const fresh = [s.traffic && `traffic ${s.traffic}`, s.people && `people ${s.people}`].filter((k) => k && !lifeFilled.has(k));
+  if (fresh.length) {
+    for (const k of fresh) lifeFilled.add(k);
+    S.log(`LIFE woke ${fresh.join(', ')} at hour ${hour}: filling ${LIFE.fillS || 25} s`);
+    await S.waitSim(LIFE.fillS || 25);
+  }
+}
+async function lifeCount(key) {
+  const tv = await safe(() => D.traffic('view', { reach: 120 }));
+  const pv = await safe(() => D.people('view', { reach: 80 }));
+  const x = { vehicles: tv ? (tv.inView ?? null) : null, rolling: tv ? (tv.rolling ?? null) : null, people: pv ? (pv.count ?? null) : null, walking: pv ? (pv.walking ?? null) : null };
+  life[key] = x;
+  S.log(`LIFE ${key}: ${x.vehicles} moving vehicles (${x.rolling} rolling), ${x.people} people (${x.walking} walking)`);
+}
 const only = Array.isArray(J.only) && J.only.length ? J.only : null;
 const jobs = (J.jobs || []).filter((j) => !only || only.includes(j.key));
 if (!jobs.length) return S.failed('no benchmark jobs: run node harness/bin/benchmark.mjs shoot');
@@ -35,12 +82,19 @@ async function atHour(h) {
   if (hour === h) return;
   await D.timeOfDay({ hour: h, pin: true });
   hour = h;
+  // a new hour asks for another mix: every zone fills again once
+  lifeFilled.clear();
   await S.waitSim(1);
 }
 async function take(j, pos, target) {
   await D.setCamera({ pos, target, ...(j.fov ? { fov: j.fov } : {}) });
+  if (LIFE) await wakeLife(pos);
   // street lamps and the near detail are placed round the camera after it moves
   await S.waitSim(j.settle || 2.5);
+  if (LIFE) {
+    await S.waitSim(LIFE.settleS || 0);
+    await lifeCount(j.key);
+  }
   if (j.pair) {
     await D.hold({ at: D.clock().t + 1e-4 });
     await S.until(() => D.hold().paused, { sim: 2, label: `${j.key}: hold` });
@@ -178,4 +232,4 @@ if (leads.length) {
 await D.setCamera(null);
 const info = await D.stream('info');
 if (info.errors && info.errors.length) problems.push(`tile errors: ${info.errors.join('; ')}`);
-return problems.length ? S.failed(problems.join('; '), { done, ground }) : S.ok({ done, ground });
+return problems.length ? S.failed(problems.join('; '), { done, ground, ...(LIFE ? { life } : {}) }) : S.ok({ done, ground, ...(LIFE ? { life } : {}) });

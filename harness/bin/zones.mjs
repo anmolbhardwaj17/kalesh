@@ -227,6 +227,7 @@ export function finalRefusal({ data, id, judge, exam, reports, hashOf }) {
     const why = Array.isArray(r.data?.reasons) && r.data.reasons.length ? `: ${r.data.reasons.slice(0, 3).join('; ')}` : '';
     return `Refused: the newest judge report ${r.file} says ${r.data?.verdict ?? 'nothing'}, not final${why}. ${id} stays blockout.`;
   }
+  if (r.data?.judgeScope?.id && r.data.judgeScope.id !== 'zone') return `Refused: the newest judge report ${r.file} judged the ${r.data.judgeScope.id} scope only (judge.mjs --scope, P2-429), not the whole zone. Run node harness/bin/judge.mjs ${id} --shoot for a zone-wide report. ${id} stays blockout.`;
   const blend = blendRefusal(r.data);
   if (blend) return `Refused: the newest judge report ${r.file} ${blend}. ${id} stays blockout.`;
   const rAt = Date.parse(r.data?.at);

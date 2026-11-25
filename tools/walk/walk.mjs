@@ -180,30 +180,35 @@ const WALKABLE = new Set([K.WALK, K.ROAD]);
 /** A cell under a deck or a roof (an underpass): the walk does not stop there. */
 const covered = (r, c) => !!r.deck && Number.isFinite(r.deck[c]) && r.deck[c] > (Number.isFinite(r.y[c]) ? r.y[c] : -Infinity) + 2;
 const inRect = (rect, x, z) => x >= rect.x0 && x < rect.x1 && z >= rect.z0 && z < rect.z1;
+/** Inside the rectangle and, when `within` lists rectangles (a judge scope, P2-429), inside one of them too. */
+export const inScope = (rect, within, x, z) => inRect(rect, x, z) && (!within || !within.length || within.some((w) => inRect(w, x, z)));
 
 /** The walk: `stations` stops `step` m apart along footpaths and roads in the open (never under a deck or a roof)
  * inside the zone rectangle, from a seeded start,
  * keeping its direction where it can and turning where the path ends (a fresh seeded start when it is boxed in). Each
- * stop gets its own seeded shot heading. Returns {stops: [{i, x, z, y, cls, walkHeading, shotHeading, jump}], jumps}. */
-export function walkStops(r, rect, { stations = 12, step = 10, seed = 1, start = null } = {}) {
+ * stop gets its own seeded shot heading. `within` (P2-429, judge.mjs --scope golden): rectangles the walk stays inside
+ * as well (stops, start and every step); null keeps the whole rectangle, and then the walk is exactly what it was.
+ * Returns {stops: [{i, x, z, y, cls, walkHeading, shotHeading, jump}], jumps}. */
+export function walkStops(r, rect, { stations = 12, step = 10, seed = 1, start = null, within = null } = {}) {
   const rand = rng(seed);
   const cand = [];
   for (let j = 0; j < r.grid.h; j += 2) for (let i = 0; i < r.grid.w; i += 2) {
     const c = j * r.grid.w + i;
     const x = r.grid.x0 + (i + 0.5) * r.grid.res, z = r.grid.z0 + (j + 0.5) * r.grid.res;
-    if (WALKABLE.has(r.cls[c]) && !covered(r, c) && inRect(rect, x, z)) cand.push([x, z, r.cls[c]]);
+    if (WALKABLE.has(r.cls[c]) && !covered(r, c) && inScope(rect, within, x, z)) cand.push([x, z, r.cls[c]]);
   }
-  if (!cand.length) throw new Error('no footpath or road in the zone (are the tiles baked?)');
+  if (!cand.length) throw new Error(within?.length ? 'no footpath or road inside the scope rectangles (are the tiles baked?)' : 'no footpath or road in the zone (are the tiles baked?)');
   const foot = cand.filter((p) => p[2] === K.WALK);
   const pickStart = () => { const pool = foot.length && rand() < 0.7 ? foot : cand; const p = pool[Math.floor(rand() * pool.length)]; return [p[0], p[1]]; };
   const segOk = (x, z, h) => {
     const [fx, fz] = fwd(h);
     for (let s = 1; s <= step; s++) { const c = cellAt(r.grid, x + fx * s, z + fz * s); if (c < 0 || !WALKABLE.has(r.cls[c]) || covered(r, c)) return false; }
-    return inRect(rect, x + fx * step, z + fz * step);
+    return inScope(rect, within, x + fx * step, z + fz * step);
   };
   const stops = [];
   let pos = start ? [...start] : pickStart();
   if (start && !WALKABLE.has(classAt(r, pos[0], pos[1]))) throw new Error(`the start ${start.join(',')} is not on a footpath or road`);
+  if (start && !inScope(rect, within, pos[0], pos[1])) throw new Error(`the start ${start.join(',')} is outside the scope rectangles`);
   let heading = rand() * Math.PI * 2;
   let jumps = 0;
   let jump = false;
