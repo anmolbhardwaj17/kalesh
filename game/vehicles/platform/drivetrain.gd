@@ -157,7 +157,9 @@ func step(pedal: float, rev: bool, wheel_ms: float, dt: float) -> float:
 		gear = 1
 	if gear >= 1:
 		_shift(on, wheel_ms)
-	var g_rpm := gear_rpm(gear, wheel_ms)
+	# gear_rpm and wheel_force written out with the gear's ratio taken once (P2-357; the same operations)
+	var rt := reverse if gear < 0 else ratios[clampi(gear, 1, ratios.size()) - 1]
+	var g_rpm := absf(wheel_ms) / radius * rt * final_drive * RPM_PER_RAD_S
 	slipping = false
 	torque = 0.0
 	engine_load = 0.0
@@ -181,7 +183,8 @@ func step(pedal: float, rev: bool, wheel_ms: float, dt: float) -> float:
 			engine_load = pedal if torque > 0.0 else 0.0
 		else:
 			torque = -engine_brake * rpm / redline
-	force = wheel_force(torque, gear) * (-1.0 if gear < 0 else 1.0)
+	var f := torque * rt * final_drive / radius
+	force = (f * efficiency if torque >= 0.0 else f / efficiency) * (-1.0 if gear < 0 else 1.0)
 	return force
 
 

@@ -9,115 +9,11 @@
 ## Two wheels (the scooter, P1-021): a hidden stabiliser (a roll spring and damper while a wheel touches) keeps the body
 ## upright, and the drawn body and wheels lean into a turn on the node `Lean` (the physics body never leans). Every
 ## body and wheel mesh hangs under `Lean`, whose origin is the ground point under the centre of mass.
-extends RigidBody3D
-
-const Tune := preload("res://vehicles/vehicle_tune.gd")
-const DriveInput := preload("res://vehicles/drive_input.gd")
-const Tyre := preload("res://vehicles/tyre_model.gd")
-const VehicleBody := preload("res://vehicles/vehicle_body.gd")
-const Susp := preload("res://vehicles/platform/suspension.gd")
-const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
-const PlayerExtras := preload("res://vehicles/platform/player_extras.gd")
-## What the body collides with: the world (1), vehicles (2) and characters on foot (4).
-const MASK := 7
-const SETTLE_REACH := 60.0  # how far below the wheel ray a settle looks for ground after place()
-const SETTLE_UP := 2.5
-
-@export var tune_path := "res://data/vehicles/car.tres"
-## The player's vehicle reads the InputMap actions and joins the group "player"; others take controls().
-@export var is_player := true
-## Overrides the tune's paint when its alpha is above 0.
-@export var body_color := Color(0, 0, 0, 0)
-
-var tune: Tune
-var input := DriveInput.new()
-## Height of the ground under place() (the debug teleport and the streamed city set it before calling place).
-var ground_y := 0.0
-## Compass heading (0 north, PI/2 east) and the speed along it in m/s; a carried vehicle reports its path speed.
-var heading: float:
-	get:
-		var f := -global_transform.basis.z
-		return atan2(f.x, -f.z)
-var speed: float:
-	get:
-		return _carry_speed if _carried else linear_velocity.dot(-global_transform.basis.z)
-var health := 1000.0
-
-## Script time of sim_step, for the cost per vehicle.
-var cpu_us := 0
-var cpu_ticks := 0
-var contacts := 0
-## Ticks in which a wheel was pushed to the end of its travel (past full bump with the platform suspension).
-var bottomed := 0
-## Wheel rays that missed on a mesh edge and hit 1 cm to the side.
-var edge_retries := 0
-var susp_len := PackedFloat32Array()
-var susp_force := PackedFloat32Array()
-## Where each wheel ray met the ground in the last step (world metres; unused for a wheel in the air: see wheel_contacts).
-var wheel_hits := PackedVector3Array()
-## The visual lean of the drawn body in radians, positive to the right (0 unless the tune has lean_max).
-var lean := 0.0
-## The platform suspension (P2-325, tune.axle_springs()): each wheel's compression from the ride position (m, positive
-## in bump; a wheel in the air hangs at full droop), its spin (rad/s, positive rolling forward), the slip of its tread
-## over the ground (m/s) and whether it is locked (1: the handbrake, or a brake past the grip). The rig and the sound
-## read these. A hand written tune fills only wheel_spin, from the ground speed.
-var susp_x := PackedFloat32Array()
-var wheel_spin := PackedFloat32Array()
-var wheel_slip := PackedFloat32Array()
-var wheel_locked := PackedByteArray()
-
-var _n := 0
-var _hard := PackedVector3Array()
-var _steers := PackedByteArray()
-var _drives := PackedByteArray()
-var _front := PackedByteArray()
-var _hit := PackedByteArray()
-var _r := PackedVector3Array()
-var _nrm := PackedVector3Array()
-var _axle := PackedVector3Array()
-var _fdir := PackedVector3Array()
-var _fi := PackedFloat32Array()
-var _si := PackedFloat32Array()
-var _spin := PackedFloat32Array()
-var _query := PhysicsRayQueryParameters3D.new()
-var _wheel_nodes: Array[Node3D] = []
-## The axle centre of each drawn model wheel at rest, in Lean space (NAN when the wheel is the stand-in cylinder).
-var _model_axle: Array[Vector3] = []
-## The delivered model drawn for this vehicle ("" for the stand-in body).
-var model_id := ""
-var _lean_node: Node3D
-## The visible running gear of a platform car (P2-326, platform/rig/rig.gd); null for a hand written tune.
-var rig: RefCounted = null
-var body_kit: RefCounted = null  # a platform car's assembled body pack (P2-329, platform/assembler.gd; vehicle_body.gd)
-var extras: RefCounted = null  # the player's platform car only: exhaust and engine note (P2-328, platform/player_extras.gd)
-var _built := false
-var _stepped := false
-var _settling := false
-var _carried := false
-var _carry_speed := 0.0
-var _connected := false
-## Where place() or carry() last put the body.
-var _staged := Transform3D.IDENTITY
-## The platform suspension per wheel (copied from the tune at setup): rate, preload, bump and rebound dampers, travel
-## up and down, the anti-roll partner (-1 none) and bar rate, and the distance ahead of the rear axle (Ackermann).
-var _axle_mode := false
-var _k := PackedFloat64Array()
-var _pre := PackedFloat64Array()
-var _cb := PackedFloat64Array()
-var _cr := PackedFloat64Array()
-var _up := PackedFloat64Array()
-var _down := PackedFloat64Array()
-var _arb_of := PackedInt32Array()
-var _arb_k := PackedFloat64Array()
-var _ack := PackedFloat64Array()
-var _iw := 1.0
-var _sj := Vector3.ZERO
-var _st := Vector3.ZERO
-var _braked := 0
-
-
-func _init() -> void:
-	can_sleep = false
+## P2-357: the body, setup, staging and read-outs are in vehicle_core.gd; this file is the sim step, kept cheap: a
+## RayCast3D per wheel (no Dictionary a ray), the tune's numbers read once a tick, each wheel's Ackermann angle worked
+## out once, the small tyre_model.gd and suspension.gd formulas written out in the loops with the same operations in
+## the same order (game/tests/test_vehicle_replay.gd holds every tune to its fixture exactly).
+extends "res://vehicles/vehicle_core.gd"
 
 
 func _ready() -> void:
@@ -149,168 +45,6 @@ func _enter_tree() -> void:
 	if clock != null and is_node_ready() and not _connected:
 		clock.sim_tick.connect(sim_step)
 		_connected = true
-
-
-## Builds the body from a tune: mass, damping, the collision box, the body and wheel meshes.
-func setup(t: Tune) -> void:
-	tune = t
-	_built = true
-	health = t.health
-	mass = t.mass
-	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
-	center_of_mass = Vector3.ZERO
-	inertia = t.inertia
-	linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
-	linear_damp = t.linear_damp
-	angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
-	angular_damp = t.angular_damp
-	# static, not kinematic: Jolt moves a kinematic body to a new transform only in the next step, and the node reads the
-	# old one back meanwhile (a teleport looked back to where it came from for a frame)
-	freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
-	var pm := PhysicsMaterial.new()
-	pm.friction = t.friction
-	pm.bounce = t.bounce
-	physics_material_override = pm
-	collision_layer = 2
-	# the world (1), other vehicles (2) and people on foot (4, on_foot.gd LAYER): a car stops against a person (P1-024)
-	collision_mask = MASK
-	var cs := CollisionShape3D.new()
-	cs.name = "Box"
-	var box := BoxShape3D.new()
-	box.size = t.box_half * 2.0
-	cs.shape = box
-	cs.position = Vector3(0, t.box_y, 0)
-	add_child(cs)
-	_lean_node = Node3D.new()
-	_lean_node.name = "Lean"
-	_lean_node.position = Vector3(0, -t.ride_height(), 0)
-	add_child(_lean_node)
-	var built := VehicleBody.build(_lean_node, t, body_color)
-	model_id = built.model_id
-	var model_wheels: Array = built.wheels
-	_n = t.wheels.size()
-	for arr in [_hard, _r, _nrm, _axle, _fdir, wheel_hits]:
-		arr.resize(_n)
-	for arr in [_steers, _drives, _front, _hit]:
-		arr.resize(_n)
-	for arr in [_fi, _si, _spin, susp_len, susp_force, susp_x, wheel_spin, wheel_slip]:
-		arr.resize(_n)
-	wheel_locked.resize(_n)
-	for i in _n:
-		var w: Array = t.wheels[i]
-		_hard[i] = Vector3(w[0], w[1], w[2])
-		_steers[i] = 1 if w[3] else 0
-		_drives[i] = 1 if w[4] else 0
-		_front[i] = 1 if float(w[2]) < 0.0 else 0
-		susp_len[i] = t.rest
-	# a platform car draws its running gear: the rig's hubs are the wheel nodes (P2-326)
-	rig = VehicleBody.rig_for(_lean_node, t, _model_axle)
-	_wheel_nodes = rig.hubs if rig != null else VehicleBody.wheels(_lean_node, t, _hard, model_wheels, model_id, _model_axle)
-	_query.collision_mask = 1
-	_setup_axles(t)
-
-
-## The platform suspension's per wheel numbers (P2-325); a hand written tune keeps the old spring (_axle_mode false).
-func _setup_axles(t: Tune) -> void:
-	var tb := Susp.wheel_table(t, _hard, _steers)
-	_axle_mode = tb.on
-	_iw = tb.inertia
-	_k = tb.rate
-	_pre = tb.preload
-	_cb = tb.bump
-	_cr = tb.rebound
-	_up = tb.up
-	_down = tb.down
-	_arb_of = tb.arb_of
-	_arb_k = tb.arb_k
-	_ack = tb.ack
-
-
-## Staging: stands the vehicle on the ground at x, z (ground_y, or `y` when given), facing a compass heading, at rest.
-## The body is frozen until the next tick finds the ground under it, so it never falls while the ground streams in.
-func place(x: float, z: float, h: float = NAN, y: float = NAN) -> void:
-	if not is_nan(y):
-		ground_y = y
-	var hd := heading if is_nan(h) else h
-	var ride := tune.ride_height() if tune != null else 0.0
-	freeze = true
-	_put(Transform3D(Basis(Vector3.UP, -hd), Vector3(x, ground_y + ride, z)))
-	input.reset()
-	_carried = false
-	_carry_speed = 0.0
-	_settling = true
-	lean = 0.0
-	reset_physics_interpolation()
-
-
-## Scripted motion for perf and stream probes (never in a milestone): the ground point, heading and speed of a path.
-func carry(ground: Vector3, h: float, speed_ms: float) -> void:
-	freeze = true
-	_settling = false
-	_carried = true
-	_carry_speed = speed_ms
-	ground_y = ground.y
-	_put(Transform3D(Basis(Vector3.UP, -h), ground + Vector3(0, tune.ride_height(), 0)))
-
-
-## Moves the body at once, node and physics server alike, and stops it (staging only). The server is told directly: a
-## node transform set on a rigid body is overwritten by the next state sync when the server did not take it.
-func _put(xf: Transform3D) -> void:
-	_staged = xf
-	global_transform = xf
-	linear_velocity = Vector3.ZERO
-	angular_velocity = Vector3.ZERO
-	if is_inside_tree():
-		PhysicsServer3D.body_set_state(get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, xf)
-		PhysicsServer3D.body_set_state(get_rid(), PhysicsServer3D.BODY_STATE_LINEAR_VELOCITY, Vector3.ZERO)
-		PhysicsServer3D.body_set_state(get_rid(), PhysicsServer3D.BODY_STATE_ANGULAR_VELOCITY, Vector3.ZERO)
-
-
-## Where the vehicle meets the ground at rest (what state().player.pos reports): the origin less the ride height.
-func foot_position() -> Vector3:
-	return global_position - global_transform.basis.y * tune.ride_height()
-
-
-func fwd() -> Vector3:
-	return -global_transform.basis.z
-
-
-func kmh() -> float:
-	return speed * 3.6
-
-
-func wheel_count() -> int:
-	return _n
-
-
-## The ground points of the wheels that touched in the last step (world metres).
-func wheel_contacts() -> PackedVector3Array:
-	var out := PackedVector3Array()
-	for i in _n:
-		if _hit[i] == 1:
-			out.append(wheel_hits[i])
-	return out
-
-
-func contact_count() -> int:
-	return contacts
-
-
-## Roll of the physics body in degrees, positive when the right side is down.
-func roll_deg() -> float:
-	return rad_to_deg(asin(clampf(-global_transform.basis.x.y, -1.0, 1.0)))
-
-
-func is_settled() -> bool:
-	return not _settling and not freeze
-
-
-## Controls for a vehicle that is not the player's (AI, probes): pedals 0..1, steer -1..1.
-func controls(th: float, br: float, st: float, hb: bool = false) -> void:
-	input.throttle_in = th
-	input.brake_in = br
-	input.steer_in = st
-	input.handbrake_in = hb
 
 
 func sim_step(dt: float) -> void:
@@ -349,6 +83,7 @@ func _settle() -> void:
 	_stepped = false
 	for i in _n:
 		susp_len[i] = tune.rest
+	_steer_angles()
 	_update_wheels(0.0)
 
 
@@ -363,12 +98,8 @@ func _step(dt: float) -> void:
 	input.update(tune, v.dot(-b.z) * 3.6, dt, DriveInput.driven_ms(wheel_spin, _drives, tune.radius, _axle_mode))
 	var inv_i := get_inverse_inertia_tensor()
 	var inv_mass := 1.0 / mass
-	var space := get_world_3d().direct_space_state
 	var rest := tune.rest
 	var radius := tune.radius
-	var lo := rest - tune.travel
-	var hi := rest + tune.travel
-	var ray_len := rest + radius
 	var sum_j := Vector3.ZERO
 	var sum_t := Vector3.ZERO
 	contacts = 0
@@ -377,35 +108,36 @@ func _step(dt: float) -> void:
 
 	if _axle_mode:
 		# the platform suspension (P2-325): preloaded springs, bump stops, dampers in N s/m, anti-roll bars
-		hit_stop = _springs(xf, up, right, com, v, w, dt, space)
+		hit_stop = _springs(xf, up, right, com, v, w, dt)
 		sum_j = _sj
 		sum_t = _st
 		braked = _braked
 	else:
+		var lo := rest - tune.travel
+		var hi := rest + tune.travel
+		var stiff := tune.stiffness
+		var c_bump := tune.compression
+		var c_reb := tune.relaxation
+		var max_f := tune.max_force
 		# suspension: one ray per wheel, spring and damper along the contact normal
 		for i in _n:
 			var hard := xf * _hard[i]
-			_query.from = hard
-			_query.to = hard - up * ray_len
-			var hit := space.intersect_ray(_query)
-			if hit.is_empty():
-				# a ray exactly on a shared edge of a triangle mesh can miss both triangles (a wheel on the centre line on a
-				# seam of the ground mesh): look once more 1 cm to the side
-				_query.from = hard + right * 0.01
-				_query.to = _query.from - up * ray_len
-				hit = space.intersect_ray(_query)
-				if not hit.is_empty():
-					edge_retries += 1
-					# the contact stays on the wheel's own line
-					hit.position = (hit.position as Vector3) - right * 0.01
-			if hit.is_empty():
+			var ray := _rays[i]
+			ray.force_raycast_update()
+			var cp := _cp
+			var nrm := _cn
+			if ray.is_colliding():
+				cp = ray.get_collision_point()
+				nrm = ray.get_collision_normal()
+			elif _retry(i, hard, up, right):
+				cp = _cp
+				nrm = _cn
+			else:
 				_hit[i] = 0
 				susp_len[i] = minf(hi, susp_len[i] + 0.02)
 				susp_force[i] = 0.0
 				continue
-			var cp: Vector3 = hit.position
 			wheel_hits[i] = cp
-			var nrm: Vector3 = hit.normal
 			var dist := (hard - cp).dot(up)
 			var length := clampf(dist - radius, lo, hi)
 			if dist - radius < lo:
@@ -417,8 +149,8 @@ func _step(dt: float) -> void:
 			if denom > 0.1:
 				inv = 1.0 / denom
 				rel_vel = nrm.dot(v + w.cross(r)) * inv
-			var force := tune.stiffness * (rest - length) * inv - (tune.compression if rel_vel < 0.0 else tune.relaxation) * rel_vel
-			force = clampf(force * mass, 0.0, tune.max_force)
+			var force := stiff * (rest - length) * inv - (c_bump if rel_vel < 0.0 else c_reb) * rel_vel
+			force = clampf(force * mass, 0.0, max_f)
 			_hit[i] = 1
 			_r[i] = r
 			_nrm[i] = nrm
@@ -433,11 +165,25 @@ func _step(dt: float) -> void:
 	if hit_stop:
 		bottomed += 1
 
-	# tyres: velocities after the suspension impulses, as the old controller did
+	# tyres: velocities after the suspension impulses, as the old controller did. The formulas of tyre_model.gd
+	# (inv_mass_along, side_impulse, forward_impulse, grip_scale) written out in place, the same operations in the same
+	# order (P2-357: a call each cost more than its maths; the replay fixtures hold them exact)
 	var v2 := v + sum_j * inv_mass
 	var w2 := w + inv_i * sum_t
 	var steer := input.steer
 	var hb := input.handbrake
+	var brk0 := input.brake
+	var eng_r := input.engine
+	var eng_f := input.engine_front
+	var s_damp := tune.side_damp
+	var s_front := tune.side_front
+	var s_rear := tune.side_rear
+	var g_front := tune.grip_front
+	var g_rear := tune.grip_handbrake if hb else tune.grip_rear
+	var hb_brake := tune.handbrake
+	var pitch := tune.pitch_influence
+	var roll := tune.roll_influence
+	_steer_angles()
 	for i in _n:
 		if _hit[i] == 0:
 			continue
@@ -445,33 +191,44 @@ func _step(dt: float) -> void:
 		var r := _r[i]
 		var axle := right
 		if _steers[i] == 1 and steer != 0.0:
-			axle = right.rotated(up, -(steer if tune.ackermann == 0.0 else Susp.ackermann(steer, _hard[i].x, _ack[i], tune.ackermann)))
+			axle = right.rotated(up, -_wsteer[i])
 		axle = (axle - nrm * axle.dot(nrm)).normalized()
 		var f := nrm.cross(axle)
 		var vel := v2 + w2.cross(r)
 		var front := _front[i] == 1
-		var side := Tyre.side_impulse(tune.side_damp, tune.side_front if front else tune.side_rear, axle.dot(vel), Tyre.inv_mass_along(inv_mass, inv_i, r, axle))
-		var brk := input.brake
-		if hb and not front:
-			brk = maxf(brk, tune.handbrake)
-		var eng := (input.engine_front if front else input.engine) if _drives[i] == 1 else 0.0
-		var fi := Tyre.forward_impulse(eng, brk, f.dot(vel), Tyre.inv_mass_along(inv_mass, inv_i, r, f), braked, dt)
-		var grip := tune.grip_front if front else (tune.grip_handbrake if hb else tune.grip_rear)
-		var cap := susp_force[i] * dt * grip
-		var k := Tyre.grip_scale(fi, side, cap)
+		var side := -s_damp * (s_front if front else s_rear) * axle.dot(vel) / (inv_mass + axle.dot((inv_i * r.cross(axle)).cross(r)))
+		var brk := brk0
+		var locked := hb and not front
+		if locked:
+			brk = maxf(brk, hb_brake)
+		var eng := (eng_f if front else eng_r) if _drives[i] == 1 else 0.0
+		var v_roll := f.dot(vel)
+		var fi := 0.0
+		if eng != 0.0:
+			fi = eng * dt
+		elif brk > 0.0:
+			fi = clampf(-v_roll / (inv_mass + f.dot((inv_i * r.cross(f)).cross(r))) / maxf(1.0, braked), -brk, brk)
+		var cap := susp_force[i] * dt * (g_front if front else g_rear)
+		var sq := fi * fi * 0.25 + side * side
+		var k := cap / sqrt(sq) if sq > cap * cap else 1.0
+		var fk := fi * k
 		if _axle_mode:
-			_spin_wheel(i, f.dot(vel), fi, fi * k, cap, hb and not front, dt)
-		fi *= k
+			# the wheel's spin state after its tyre impulses (P2-325): the impulse asked for less the one the grip let through
+			var s := Susp.spin(wheel_spin[i], v_roll, radius, _iw, fi - fk, absf(fk) * 0.5 / cap if cap > 0.0 else 0.0, fk, locked, dt)
+			wheel_spin[i] = s.x
+			wheel_slip[i] = s.y
+			wheel_locked[i] = 1 if locked or (s.x == 0.0 and absf(v_roll) > 0.1) else 0
+		fi = fk
 		side *= k
 		var jf := f * fi
 		sum_j += jf
-		if tune.pitch_influence == 1.0:
+		if pitch == 1.0:
 			sum_t += r.cross(jf)
 		else:
 			# anti-dive and anti-squat (P2-325): the forward impulse acts higher, so less of its pitch moment reaches the body
-			sum_t += (r - up * (r.dot(up) * (1.0 - tune.pitch_influence))).cross(jf)
+			sum_t += (r - up * (r.dot(up) * (1.0 - pitch))).cross(jf)
 		# the side impulse acts lower on the body than the contact point (roll influence), so the car leans less
-		var rr := r - up * (r.dot(up) * (1.0 - tune.roll_influence))
+		var rr := r - up * (r.dot(up) * (1.0 - roll))
 		var js := axle * side
 		sum_j += js
 		sum_t += rr.cross(js)
@@ -489,14 +246,25 @@ func _step(dt: float) -> void:
 	apply_torque_impulse(sum_t)
 
 
+## Each steered wheel's angle this tick: the single track angle, or its own Ackermann angle (P2-357: worked out once
+## for the tyres and the drawn wheels).
+func _steer_angles() -> void:
+	var steer := input.steer
+	var share := tune.ackermann
+	for i in _n:
+		if _steers[i] == 1:
+			_wsteer[i] = steer if share == 0.0 or steer == 0.0 else Susp.ackermann(steer, _hard[i].x, _ack[i], share)
+
+
 ## The platform suspension (P2-325): one ray per wheel for its compression from the ride position, then per wheel
 ## the preloaded spring and its bump stop, the anti-roll bar from the partner's compression and the damper, along the
 ## contact normal. Sums the impulses in _sj and _st; true when a wheel went past full bump.
-func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vector3, w: Vector3, dt: float, space: PhysicsDirectSpaceState3D) -> bool:
+func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vector3, w: Vector3, dt: float) -> bool:
 	var rest := tune.rest
 	var radius := tune.radius
 	var last := tune.stop_last
 	var rate_x := tune.stop_rate_x
+	var engine_off := input.engine == 0.0
 	var stop := false
 	_sj = Vector3.ZERO
 	_st = Vector3.ZERO
@@ -504,18 +272,24 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 	contacts = 0
 	for i in _n:
 		var hard := xf * _hard[i]
-		var hit := _ground_ray(hard, up, right, rest + _down[i] + radius, space)
-		if hit.is_empty():
+		var ray := _rays[i]
+		ray.force_raycast_update()
+		var cp := _cp
+		if ray.is_colliding():
+			cp = ray.get_collision_point()
+			_nrm[i] = ray.get_collision_normal()
+		elif _retry(i, hard, up, right):
+			cp = _cp
+			_nrm[i] = _cn
+		else:
 			_hit[i] = 0
 			susp_x[i] = -_down[i]
 			susp_len[i] = minf(rest + _down[i], susp_len[i] + 0.02)
 			susp_force[i] = 0.0
 			continue
-		var cp: Vector3 = hit.position
 		var x := rest - ((hard - cp).dot(up) - radius)
 		_hit[i] = 1
 		wheel_hits[i] = cp
-		_nrm[i] = hit.normal
 		_r[i] = cp - com
 		susp_x[i] = x
 		# the drawn wheel never goes past full bump
@@ -525,8 +299,16 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 	for i in _n:
 		if _hit[i] == 0:
 			continue
+		# Susp.spring written out (the same operations): the preloaded spring and the progressive bump stop
 		var x := susp_x[i]
-		var f := Susp.spring(x, _k[i], _pre[i], _up[i], last, rate_x)
+		var rate := _k[i]
+		var bump := _up[i]
+		var f := _pre[i] + rate * x
+		if x > bump - last and last > 0.0:
+			var d := minf(x, bump) - (bump - last)
+			f += rate_x * rate * d * d / (2.0 * last)
+			if x > bump:
+				f += (rate_x + Susp.SOLID_X) * rate * (x - bump)
 		if _arb_of[i] >= 0:
 			f += _arb_k[i] * (x - susp_x[_arb_of[i]])
 		var nrm := _nrm[i]
@@ -540,7 +322,7 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 		var force := maxf(0.0, f * inv - (_cb[i] if rel_vel < 0.0 else _cr[i]) * rel_vel)
 		susp_force[i] = force
 		contacts += 1
-		if _drives[i] == 0 or input.engine == 0.0:
+		if _drives[i] == 0 or engine_off:
 			_braked += 1
 		var j := nrm * (force * dt)
 		_sj += j
@@ -548,29 +330,19 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 	return stop
 
 
-## One wheel ray down from a hardpoint, with the 1 cm side retry on a mesh seam (as the old loop).
-func _ground_ray(hard: Vector3, up: Vector3, right: Vector3, reach: float, space: PhysicsDirectSpaceState3D) -> Dictionary:
-	_query.from = hard
-	_query.to = hard - up * reach
-	var hit := space.intersect_ray(_query)
+## Wheel i's ray (its RayCast3D, P2-357) missed: a ray exactly on a shared edge of a triangle mesh can miss both
+## triangles (a wheel on the centre line on a seam of the ground mesh), so look once more 1 cm to the side with the
+## query; the hit in _cp and _cn, kept on the wheel's own line. False on a miss.
+func _retry(i: int, hard: Vector3, up: Vector3, right: Vector3) -> bool:
+	_query.from = hard + right * 0.01
+	_query.to = _query.from - up * _reach[i]
+	var hit := get_world_3d().direct_space_state.intersect_ray(_query)
 	if hit.is_empty():
-		_query.from = hard + right * 0.01
-		_query.to = _query.from - up * reach
-		hit = space.intersect_ray(_query)
-		if not hit.is_empty():
-			edge_retries += 1
-			hit.position = (hit.position as Vector3) - right * 0.01
-	return hit
-
-
-## A wheel's spin state after its tyre impulses (P2-325): fi0 the forward impulse asked for, fi the one the grip let
-## through, cap the grip impulse, locked under the handbrake.
-func _spin_wheel(i: int, v_roll: float, fi0: float, fi: float, cap: float, locked: bool, dt: float) -> void:
-	var use := absf(fi) * 0.5 / cap if cap > 0.0 else 0.0
-	var s := Susp.spin(wheel_spin[i], v_roll, tune.radius, _iw, fi0 - fi, use, fi, locked, dt)
-	wheel_spin[i] = s.x
-	wheel_slip[i] = s.y
-	wheel_locked[i] = 1 if locked or (s.x == 0.0 and absf(v_roll) > 0.1) else 0
+		return false
+	edge_retries += 1
+	_cp = (hit.position as Vector3) - right * 0.01
+	_cn = hit.normal
+	return true
 
 
 func _update_wheels(dt: float) -> void:
@@ -581,20 +353,21 @@ func _update_wheels(dt: float) -> void:
 		var want := clampf(atan(fwd_speed * -yaw_rate / 9.8), -tune.lean_max, tune.lean_max)
 		lean = lerpf(lean, want, 1.0 - exp(-tune.lean_rate * dt))
 		_lean_node.basis = Basis(Vector3.FORWARD, lean)
+	var rest := tune.rest
+	var radius := tune.radius
+	var hb := input.handbrake
+	var lean_at := _lean_node.position
 	for i in _n:
-		var node := _wheel_nodes[i]
-		# the rig places its hubs itself, only as far as the camera needs (P2-349)
-		var at := _model_axle[i] + Vector3(0, tune.rest - susp_len[i], 0) if not is_nan(_model_axle[i].x) else _hard[i] - Vector3(0, susp_len[i], 0) - _lean_node.position
 		if not _axle_mode:
-			wheel_spin[i] = fwd_speed / tune.radius
-		elif _hit[i] == 0 and input.handbrake and _front[i] == 0:
+			wheel_spin[i] = fwd_speed / radius
+		elif _hit[i] == 0 and hb and _front[i] == 0:
 			wheel_spin[i] = 0.0
 		_spin[i] = wrapf(_spin[i] - wheel_spin[i] * dt, -PI, PI)
-		var st := input.steer
-		if _steers[i] == 1 and tune.ackermann != 0.0:
-			st = Susp.ackermann(st, _hard[i].x, _ack[i], tune.ackermann)
-		var yaw := -st if _steers[i] == 1 else 0.0
+		# the rig places its hubs itself, only as far as the camera needs (P2-349)
+		var ma := _model_axle[i]
+		var at := ma + Vector3(0, rest - susp_len[i], 0) if not is_nan(ma.x) else _hard[i] - Vector3(0, susp_len[i], 0) - lean_at
+		var yaw := -_wsteer[i] if _steers[i] == 1 else 0.0
 		if rig == null:
-			node.transform = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i]), at)
+			_wheel_nodes[i].transform = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i]), at)
 		else:
 			rig.set_wheel(i, at, yaw, _spin[i], dt if i == _n - 1 else -1.0)
