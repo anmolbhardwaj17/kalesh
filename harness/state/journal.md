@@ -363,3 +363,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 21:46 [P2-340] start (attempt 1): Bichhoo SUV shell: the lofted skin and its panels from the traced profiles
 - 2026-11-25 21:49 added 1 tasks: P2-422
 - 2026-11-25 21:49 [P2-364] partial: Two look rounds spent: critic mean 6.57 (Chhatta 6.38, Naubat 6.5, lines at 5.5). Merged: lime barracks with fittings, jali, sourced night light, hazed inside, warm stone. Rest in P2-422. (follow-up P2-422, lane main)
+- 2026-11-25 21:50 [P2-163] start (attempt 1): Golden street frame cost measured in a quiet window: p95 and draw calls of the fixed views by day, dusk and night, and the open perf lines, no rebuild
