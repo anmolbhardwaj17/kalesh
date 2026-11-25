@@ -1,0 +1,130 @@
+{
+  "_doc": "Body hatch_balloono (P2-446): the Maroota Balloono, parody of the 2022 Maruti Suzuki Baleno (second generation, February 2022 on, 1.2 K12N DualJet petrol). No real brand mark anywhere. Reference only so far: the dimension sheet with a source for every number, the licence of the raw file and the board harness/design/reference/cars/hatch_balloono/BOARD.md. The imported body (pack, needs) is written later by the body intake (node tools/vehicles/build.mjs --body hatch_balloono, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "hatch_balloono",
+  "name": "Maroota Balloono",
+  "make": "Maroota",
+  "model": "Balloono",
+  "draw": "import",
+  "real_car": "2022 Maruti Suzuki Baleno (second generation, February 2022 on, 1.2 K12N DualJet petrol)",
+  "stand_in": "model_veh_baleno",
+  "sheet": {
+    "_doc": "Dimension sheet (P2-446), the 2022 new Baleno (the shape of the raw file). The 2015 to 2022 Baleno and the Australian \"2022 Baleno\" (the old body, 1.4 L) are not used. India-spec where published; export figures name their market.",
+    "length_m": {
+      "value": 3.99,
+      "source": "https://www.cardekho.com/maruti/baleno-2022-2026/specs (\"Length 3990 mm\"); https://suzukiauto.co.za/cars/baleno/specs agrees (South Africa)",
+      "read": "2026-11-26"
+    },
+    "width_m": {
+      "value": 1.745,
+      "source": "same two pages (\"Width 1745 mm\")",
+      "read": "2026-11-26"
+    },
+    "height_m": {
+      "value": 1.5,
+      "source": "https://www.91wheels.com/cars/maruti/baleno-2022-2026/specifications (\"Height 1500 mm\"); suzukiauto.co.za agrees",
+      "read": "2026-11-26"
+    },
+    "wheelbase_m": {
+      "value": 2.52,
+      "source": "https://www.cardekho.com/maruti/baleno-2022-2026/specs (\"Wheel Base 2520 mm\"); https://cararac.com/spec/suzuki/baleno/baleno-ii/ agrees",
+      "read": "2026-11-26"
+    },
+    "track_front_m": {
+      "value": 1.51,
+      "range": [
+        1.505,
+        1.515
+      ],
+      "source": "https://cararac.com/spec/suzuki/baleno/baleno-ii/ (\"Front track 1505-1515 mm\", Baleno II 2022 on, 1.5 L export car, same body; the value is the middle of the range). No India figure found on cardekho, zigwheels, 91wheels, suzukiauto.co.za or the Autocar India review",
+      "read": "2026-11-26"
+    },
+    "track_rear_m": {
+      "value": 1.515,
+      "range": [
+        1.51,
+        1.52
+      ],
+      "source": "same page (\"Rear track 1510-1520 mm\"; middle of the range)",
+      "read": "2026-11-26"
+    },
+    "ground_clearance_m": {
+      "value": 0.17,
+      "source": "https://www.91wheels.com/cars/maruti/baleno-2022-2026/specifications (\"Ground clearance 170 mm\", India; an aggregator). suzukiauto.co.za gives 150 mm minimum for the South African car",
+      "read": "2026-11-26"
+    },
+    "tyre": {
+      "value": "195/55 R16",
+      "radius_m": 0.31,
+      "width_m": 0.195,
+      "rim": "16 in alloy",
+      "source": "https://www.cardekho.com/maruti/baleno-2022-2026/specs (\"Tyre Size 195/55 R16\", \"Alloy Wheel Size 16 Inch\"); https://www.autocarindia.com/car-reviews/2022-maruti-suzuki-baleno-review-more-than-meets-the-eye-423623 (\"16-inch dual-tone alloys\"). Radius = (406.4 + 2 x 107.25) / 2 mm",
+      "read": "2026-11-26"
+    },
+    "kerb_mass_kg": {
+      "value": 955,
+      "range": [
+        935,
+        960
+      ],
+      "source": "https://carwale.com/marutisuzuki-cars/baleno/expert-reviews/2022-maruti-suzuki-baleno-manual-first-drive-review/ (\"955kg for this top-end MT variant\"); range 935 to 960 kg on https://www.cardekho.com/maruti/baleno-2022-2026/specs",
+      "read": "2026-11-26"
+    },
+    "power_kw": {
+      "value": 66,
+      "rpm": 6000,
+      "source": "https://www.cardekho.com/maruti/baleno-2022-2026/specs (\"Max Power 88.50bhp@6000rpm\" = 66 kW)",
+      "read": "2026-11-26"
+    },
+    "torque_nm": {
+      "value": 113,
+      "rpm": 4400,
+      "source": "https://www.cardekho.com/maruti/baleno-2022-2026/specs (\"Max Torque 113Nm@4400rpm\")",
+      "read": "2026-11-26"
+    },
+    "gearbox": {
+      "value": "5-speed manual or 5-speed AMT, front-wheel drive",
+      "source": "https://www.cardekho.com/maruti/baleno-2022-2026/specs",
+      "read": "2026-11-26"
+    },
+    "gear_ratios": {
+      "value": null,
+      "source": "not found: cardekho, zigwheels, 91wheels, autocarindia, suzukiauto.co.za and three 2022 reviews; a user answer on zigwheels gives a set for the older Baleno, not used",
+      "read": "2026-11-26"
+    },
+    "zero_100_s": {
+      "value": null,
+      "source": "not found: the 2022 India reviews (Autocar India and CarDekho 2022-03-02, CarWale first drive) give no timed figures",
+      "read": "2026-11-26",
+      "other_engine": {
+        "value": 11.2,
+        "source": "https://cararac.com/spec/suzuki/baleno/baleno-ii/ (1.5 L 105 hp export car, not the India 1.2)",
+        "read": "2026-11-26"
+      }
+    },
+    "braking_m": {
+      "value": null,
+      "source": "not found: no braking distance published for the 2022 Baleno in the reviews above",
+      "read": "2026-11-26"
+    }
+  },
+  "licence": {
+    "_doc": "Licence of the raw model (P2-446 criterion 3), read 2026-11-26 from the glTF asset block of assets_inbox/vehicles_raw/2022_maruti_suzuki_baleno.glb (main checkout, gitignored) and from its source page through the Sketchfab API (api.sketchfab.com/v3/models/<uid>, the data behind the page). The model shows a real car; the game uses only its shape: badges, names and logos are removed and the car carries its parody name.",
+    "raw_file": "assets_inbox/vehicles_raw/2022_maruti_suzuki_baleno.glb",
+    "gltf_asset": {
+      "title": "2022 Maruti Suzuki Baleno",
+      "author": "BHP3D (https://sketchfab.com/BHP3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5"
+    },
+    "source_page": {
+      "url": "https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5",
+      "licence": "CC Attribution (CC BY 4.0): \"Author must be credited. Commercial use is allowed.\"",
+      "downloadable": true,
+      "published": "2024-10-18",
+      "read": "2026-11-26"
+    },
+    "credits_row": "veh_baleno",
+    "credit": "Vehicle model \"2022 Maruti Suzuki Baleno\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Balloono",
+    "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  }
+}

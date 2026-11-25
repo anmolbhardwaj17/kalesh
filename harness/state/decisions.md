@@ -383,6 +383,10 @@ Owner 2026-11-25 (mmwwdc3f5): "I feel importing a 3D model would be a better ide
 - Traffic levels keep only a simple cabin (400 triangles or less) behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (the 2026-11-26 near ring). Why: the owner asked whether traffic cars could skip interiors and show them up close (mmwwdzscy); the near ring already swaps those cars to the player level, so the traffic levels can drop the full cabin at no visible cost.
 By: planner, replan RP-80.
 
+## 2026-11-26 Six imported cars: sheets and the Triber name (P2-446)
+Decision: the Renault Triber becomes the Raunak Tribe (mpv_tribe; Raunak is the make, Hindi for sparkle; Tribe a sound-alike, never the real mark). Unpublished numbers (gear ratios for five cars, some 0 to 100 and braking figures) are null with where we looked; the Dzire gear set is a marked proxy from the Z12E car; the Alto width keeps 1,490 mm until P2-453 checks it against the file. All six raw files are CC-BY 4.0 (BHP3D, Sketchfab), usable with credit.
+Why: the intake tasks P2-447 to P2-453 need sourced numbers and a clear licence before any import.
+By: P2-446.
 ## 2026-11-26 Builder count: two now, one after the car lane
 Quote: "No, we can run for now, but after this, only two builders at a time. That too, until the card is built. After that, it will be one builder at a time only." (read "card" as "car").
 Decision: the three agents running at the message (street builder P2-430 with P2-441, car builder P2-344, light slot P2-446) finish. After that, at most two builders at once: one street, one car. The light slot ends with P2-446. When the car lane tasks are built (CAR LANE goes OFF), one builder at a time. Verifiers and judges for those tasks still run.
