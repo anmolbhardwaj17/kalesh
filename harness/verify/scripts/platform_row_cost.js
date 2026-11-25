@@ -23,7 +23,7 @@ await S.waitSim(2.0);
 // passes equal depths), so the pairs measure K rows and the cost of one is the pair over K: an upper bound
 const COPIES = params.copies ?? 9;
 const K = COPIES + 1;
-const built = await D.car('row', { car: 'suv_mule', parked: 40, traffic: 16, copies: COPIES });
+const built = await D.car('row', { car: params.car || 'suv_mule', parked: 40, traffic: 16, copies: COPIES });
 await D.car('view', { name: 'bay_row' });
 const next = (n, f) => {
   if (!(f > 0)) return Math.round(n * 1.5);

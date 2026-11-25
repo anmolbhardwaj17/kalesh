@@ -51,14 +51,14 @@ function levelsOf(parts, centre, budgets, classOf, raw = false) {
   if (!parts.length) return null;
   let m = bufferOf(parts, centre);
   if (!raw) {
-    const hid = stripHidden(m);
+    const hid = stripHidden(m, null, true);
     m = compact(m, hid.idx);
   }
   const out = [];
   let prev = m.idx;
   for (let L = 0; L < budgets.length; L++) {
     const s = simplifyPart(m, prev, budgets[L], { far: L >= 2 });
-    out.push(finishLevel(m, s.idx, { id: 0, dent: 0, hinge: null, roleOf: () => 0, noFlange: true, classOf }));
+    out.push(finishLevel(m, s.idx, { id: 0, dent: 0, hinge: null, roleOf: () => 0, noFlange: true, classOf, renormal: !raw }));
     prev = s.idx;
   }
   return out;

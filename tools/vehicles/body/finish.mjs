@@ -62,6 +62,9 @@ export function finishLevel(m, idx, opts) {
   const col = [];
   const uv2 = [];
   const role = [];
+  // which vertices lie on a cut the parts map made (opts.cutOf; every one when not given): only an open edge between
+  // two of them gets a flange (an imported file's own borders are the artist's, P2-344)
+  const cut = [];
   const out = [];
   for (let i = 0; i < idx.length; i++) {
     const v = idx[i];
@@ -77,6 +80,7 @@ export function finishLevel(m, idx, opts) {
       uv2.push([opts.classOf ? opts.classOf(m.v[o + 11] % 16) : m.v[o + 11] % 16, m.v[o + 12]]);
       if (opts.colourOf) col[col.length - 1] = opts.colourOf(m.v[o + 11] % 16, col[col.length - 1]);
       role.push(opts.roleOf ? opts.roleOf(v) : 0);
+      cut.push(opts.cutOf ? opts.cutOf(v) : true);
     }
     out.push(j);
   }
@@ -97,6 +101,39 @@ export function finishLevel(m, idx, opts) {
       kept.push(idx[t], idx[t + 1], idx[t + 2]);
     }
   }
+  // normals from the level's own surface (opts.renormal): each vertex averages the faces round its point (area
+  // weighted) that face within 50 degrees of its own normal from the file, so the file's hard edges stay hard and a
+  // simplified panel shades smooth instead of crumpled (the file's normals were made for many more triangles)
+  if (opts.renormal) {
+    const fns = [];
+    const at = new Map();
+    for (let t = 0; t < tri.length; t += 3) {
+      const [a, b, c] = [pos[tri[t]], pos[tri[t + 1]], pos[tri[t + 2]]];
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      fns.push([u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]);
+      for (let k = 0; k < 3; k++) {
+        const key = keys[tri[t + k]];
+        if (!at.has(key)) at.set(key, []);
+        at.get(key).push(t / 3);
+      }
+    }
+    const COS = Math.cos((50 * Math.PI) / 180);
+    const fresh = nrm.map((n0, j) => {
+      const sum = [0, 0, 0];
+      for (const f of at.get(keys[j]) || []) {
+        const fn = fns[f];
+        const l = Math.hypot(...fn) || 1;
+        if ((fn[0] * n0[0] + fn[1] * n0[1] + fn[2] * n0[2]) / l < COS) continue;
+        sum[0] += fn[0];
+        sum[1] += fn[1];
+        sum[2] += fn[2];
+      }
+      const l = Math.hypot(...sum);
+      return l > 1e-12 ? sum.map((x) => x / l) : n0;
+    });
+    for (let j = 0; j < fresh.length; j++) nrm[j] = fresh[j];
+  }
   const open = opts.noFlange ? [] : openEdges(pos, tri);
   const border = open.length;
   // the flanges: each open edge's two ends get a dark copy and a copy flange_m in along the vertex normal
@@ -113,10 +150,15 @@ export function finishLevel(m, idx, opts) {
     return pos.length - 1;
   };
   let flangeTris = 0;
+  const edgeAt = new Set();
   for (const e of open) {
     const a = pos[e.a];
     const b = pos[e.b];
+    // every open edge is a border for the edge nearness (paint chips start at any edge); only a cut gets a flange
     segs.push([a, b]);
+    edgeAt.add(keys[e.a]);
+    edgeAt.add(keys[e.b]);
+    if (!(cut[e.a] && cut[e.b])) continue;
     // which side the triangle lies: the edge's outward direction in the face plane
     const t = e.t;
     const ia = tri[t * 3];
@@ -188,7 +230,7 @@ export function finishLevel(m, idx, opts) {
       w *= smooth(HINGE_ZERO_M, HINGE_FULL_M, r);
     }
     let edge = 0;
-    if (j >= flangeFrom || root.has(fk[j])) edge = 1;
+    if (j >= flangeFrom || root.has(fk[j]) || edgeAt.has(fk[j])) edge = 1;
     else if (segs.length && !opts.noEdge) {
       let dmin = Infinity;
       for (const [a, b] of segs) {

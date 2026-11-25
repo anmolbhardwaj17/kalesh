@@ -95,7 +95,9 @@ static func check(pack: Dictionary) -> Dictionary:
 	var ids := {}
 	for id: String in parts:
 		var p: Dictionary = parts[id]
-		total += _check_part(id, p, parts, errs, bool(pack.get("raw", false)))
+		# an imported pack flanges the edges its parts map cut (`flange` "cut", P2-344): the file's own open borders are
+		# the artist's and are not counted; tools/vehicles/body/audit.mjs checks the cut edges
+		total += _check_part(id, p, parts, errs, bool(pack.get("raw", false)), str(pack.get("flange", "")) == "cut")
 		var ix := int(p.get("idx", 0))
 		if ix < 1 or ix > 254 or ids.has(ix):
 			errs.append("pack_part_id:%s:%d" % [id, ix])
@@ -131,7 +133,7 @@ static func check(pack: Dictionary) -> Dictionary:
 
 
 ## One part's checks; answers its level 0 triangles.
-static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Array[String], raw := false) -> int:
+static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Array[String], raw := false, cut_only := false) -> int:
 	var levels: Array = p.get("levels", [])
 	if levels.is_empty() or levels.size() > MAX_LEVELS:
 		errs.append("pack_levels:%s:%d" % [id, levels.size()])
@@ -165,7 +167,7 @@ static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Arra
 		if custom[i * 4] != ix:
 			errs.append("pack_part_id:%s:vertex %d carries %d" % [id, i, custom[i * 4]])
 			break
-	var loose := 0 if raw else loose_edges(l0)
+	var loose := 0 if raw or cut_only else loose_edges(l0)
 	if loose > 0:
 		errs.append("pack_loose_edge:%s:%d" % [id, loose])
 	var mount: Variant = p.get("mount")

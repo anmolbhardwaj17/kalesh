@@ -1,0 +1,7 @@
+{
+  "_doc": "Parts map of the Mahabali Bichhoo from the imported model (P2-344, owner 2026-11-25: \"I feel importing a 3D model would be a better idea rather than making it from scratch\"): the intake fixture's map of the owner's 2022 Scorpio N file (suv_n_import.parts.json: the same rules, the same erase boxes for every maker's mark, the file's own wheels) written to the Bichhoo's body file and pack. A better file later: copy suv_n_import.parts.json for it, change the node names, point `extends` at the new map.",
+  "id": "suv_bichhoo",
+  "extends": "suv_n_import",
+  "body": "suv_bichhoo",
+  "name": "Mahabali Bichhoo (imported body)"
+}

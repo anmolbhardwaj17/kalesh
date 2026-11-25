@@ -625,7 +625,7 @@ function directions() {
  * value per triangle, the body intake P2-335: -1 for the body, g >= 0 for a part that opens) a triangle of group g is
  * tested against group g's opaque triangles alone (a door as if it were off the car: its inner card stays) and a body
  * triangle against the body's (what a shut door hides, the aperture and the shut faces, stays for the open door). */
-export function stripHidden(m, group = null) {
+export function stripHidden(m, group = null, noFlip = false) {
   const cls = (i) => m.v[i * STRIDE + 11];
   const nt = m.idx.length / 3;
   const positions = positionsOf(m);
@@ -730,7 +730,13 @@ export function stripHidden(m, group = null) {
       const o = occlusion(cen, 1);
       for (const i of [i0, i1, i2]) addAo(i, o, area);
     }
-    if (ds && back) {
+    // noFlip (the body intake): a double-sided triangle is kept once, never with a flipped twin on the same spot (the
+    // twin and the face fight once the levels move them apart: dark shards on a panel); its back draws dark
+    if (noFlip && ds && back && !front) {
+      keep.push(i0, i1, i2);
+      continue;
+    }
+    if (ds && back && !noFlip) {
       const f0 = flip(i0);
       const f1 = flip(i1);
       const f2 = flip(i2);

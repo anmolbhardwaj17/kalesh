@@ -1,0 +1,11 @@
+{
+  "_doc": "Build sheet suv_bichhoo (P2-344): the Mahabali Bichhoo, its body the imported model pack suv_bichhoo (tools/vehicles/bodies/suv_bichhoo.parts.json through the body intake, public/assets/vehicles/packs/suv_bichhoo.glb) with the file's own wheels, on the ladder_suv chassis. The car bay: vehicle('use', {id: 'suv_bichhoo'}); the street: --vehicle=suv_bichhoo.",
+  "id": "suv_bichhoo",
+  "name": "Mahabali Bichhoo",
+  "chassis": "ladder_suv",
+  "body": "suv_bichhoo",
+  "extra_mass_kg": 0,
+  "paint": "#c9ccce",
+  "camera_view": "wide",
+  "rim": "alloy_6"
+}

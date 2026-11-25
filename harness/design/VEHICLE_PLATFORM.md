@@ -113,10 +113,10 @@ The platform does not care where a body's meshes come from. Everything after the
 2. Every material becomes a vehicle_b class. Textures go to the atlas or into vertex colour.
 3. A parts map (`tools/vehicles/bodies/<id>.parts.json`) names the parts. A part is picked by node or material name where the file has separate objects. A fused mesh (an AI model) is cut by boxes and planes drawn in the map. Triangles on a cut are split. Each cut edge gets a 6 mm dark flange, so a shut line reads and a fallen part has an edge.
 4. Pivots and mounts: from the map, or worked out (a door hinges on the front edge of its box, a bonnet on its rear edge). Mount points measured from the mesh (wheel centres, arch radius, lamp centres).
-5. The file's wheels are removed. The platform's wheels go in the arches, with the nearest rim design.
+5. The file's own wheels are the visual wheels (owner 2026-11-25: "I hope we'll use the proper wheels now from these models that I've shared"; the same rule for every model the intake takes). One rim and tyre per side, centred on its hub axis (spin about X), the caliper apart; drawn on the platform's wheel node (it spins, steers and rides with the suspension), the caliper on the hub. Its radius and width go into the needs, so the fit uses the real tyre. Centre cap marks are erased. The physics wheel stays the platform's. Levels: 1,800 triangles a wheel at the player level, merged into the traffic levels.
 6. Messy or opaque glass is replaced by clean glass parts cut along the same outline.
 7. The damage channels are written per vertex (section 8, "Format").
-8. Levels of detail per part with locked borders, so gaps do not open, then one far proxy.
+8. Levels of detail per part with locked borders, so gaps do not open, then one far proxy. (Built: level 1 locks the border vertices where two parts meet, `tools/vehicles/body/lods.mjs touchLock`; locking every open border of an imported file costs more triangles than the level has.)
 9. `needs` is measured from the mesh. Mass comes from a table by kind unless the map gives it.
 10. The pack is written as one `.glb` (nodes `part_<id>_l0` to `_l3`, the pack data in the scene extras) and must pass `body_pack_check`.
 
