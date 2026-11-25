@@ -967,7 +967,32 @@
       "msg": "mmwwdc3f5",
       "text": "Owner chose an imported model for the Bichhoo body (P2-340 skipped): P2-341 details and P2-342 drive feel must hang on P2-344 (import) instead of the code shell; P2-333's lamp follow-up moves to the imported body; the planner rewires deps and acceptance.",
       "at": "2026-11-25T16:59:55.340Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-25T22:13:19.111Z",
+        "by": "planner",
+        "note": "Imported Bichhoo is the body: P2-344 acceptance rewritten to the 2026-11-26 budgets (player 200k to 300k, traffic level 0 15k) and P2-335's gap line; P2-341 re-aimed at the imported body's finish (lamps lit by night as P2-333's follow-up, paint, badge and plates), deps P2-344; damage P2-336 to P2-338, drive feel P2-342 and build sheet P2-343 run on the imported pack (deps on P2-344); six more imported cars added: P2-446 refs, P2-447 small car chassis, P2-448 to P2-453 one intake each, P2-454 into traffic after the golden gate. decisions.md 2026-11-26 'Car lane after the import'.",
+        "tasks": [
+          "P2-341",
+          "P2-344",
+          "P2-336",
+          "P2-337",
+          "P2-338",
+          "P2-342",
+          "P2-343",
+          "P2-345",
+          "P3-042",
+          "P2-446",
+          "P2-447",
+          "P2-448",
+          "P2-449",
+          "P2-450",
+          "P2-451",
+          "P2-452",
+          "P2-453",
+          "P2-454"
+        ]
+      }
     },
     {
       "id": "RP-81",
