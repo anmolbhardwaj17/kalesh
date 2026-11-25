@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T10:26:20.208Z",
+  "updated": "2026-11-25T10:45:36.060Z",
   "phases": [
     {
       "id": "P0",
@@ -15177,7 +15177,8 @@
         "P2-359 polish: ground floors should step with the ground along a long wall (shellgen.ts groundY is the highest ground under the footprint; the 5_-18 north row stands 1.3 to 2.4 m up over painted shutters). Seam shot p59_seam_main: 'Dariba Sona Sansaar' jeweller board over a cloth room (sign trade follows the room).",
         "P2-362 polish: lettered room images carry their own shop name ('Chandni Mithai Ghar' inside, 'Chain Se Mithai Ghar' on the board); same name in both. In a 9-trade kit a glow or flex board of the lightest trade draws its painted board cell as a band on a flex sheet.",
         "P2-360 Red Fort at 2.5 km (p2106_red_fort_2500_golden): thin dark lines and a floating trapezoid outline at the west foot round the moat and forecourt; the north-east wall run reads as a raised slab above the rest; the fort stands on bare plain with no city round it at that range (far city level). The 1 km camera stands among tower blocks and hides the fort (tests nothing).",
-        "P2-352 polish: stall tarp fade and table dust; handcart sacks with ties and a stained bed; median fence footing and rust at the post joins."
+        "P2-352 polish: stall tarp fade and table dust; handcart sacks with ties and a stained bed; median fence footing and rust at the post joins.",
+        "P2-164 polish: night fort wall flat coral, wants warm amber with a gradient up the wall, fittings at the base and a ground pool along the foot (pd01_fort_raised_owner_night); blown white patch in a tree crown over a lamp (pd01_market_fp_n_pools_night); median trees around masts glow too green."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
