@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T19:15:57.973Z",
+  "updated": "2026-11-25T19:16:01.897Z",
   "phases": [
     {
       "id": "P0",
@@ -18691,13 +18691,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T19:11:38.479Z",
       "model": "opus",
       "type": "vehicle",
-      "started": "2026-11-25T19:15:57.973Z"
+      "started": "2026-11-25T19:15:57.973Z",
+      "done": "2026-11-25T19:16:01.873Z",
+      "summary": "Full-detail Scorpio N (suv_n_raw, 1,355,356 triangles, real badges kept by owner request, strip before release in DEFERRED.md) on the ladder_suv chassis with its own wheels; Play buttons 'Scorpio N full detail' (city) and '... on the course'. Orchestrator on snapshot 92710739: drive_scorpio_raw 330 m, F out and in, p95 14.0 ms; drive_scorpio_raw_course ok; platform_raw 38 parts, arches 0.48 mm off; 0 console errors; load time 11.3 and 13.0 s over the 10 s game line (45 MB test pack, expected; not a game pack); playcopy.test 7/7; shots bay_close_front34_raw and drive_scorpio_raw_moving read, clean.",
+      "commit": "bf118fd4"
     }
   ]
 }
