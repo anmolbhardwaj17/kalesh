@@ -434,3 +434,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 02:40 [P2-165] partial: Judge verdict not final: 151 findings, mostly from walk views 180 m off the corridor with life off and without the market and Chowk views; re-judge on the golden scope after P2-429 to P2-436 (follow-up P2-429, lane main)
 - 2026-11-26 02:40 [P2-429] start (attempt 1): Judge packet for the golden corridor: life on, the ten fixed views, a corridor walk, every edge shot
 - 2026-11-26 03:02 mentor message mmwwn3fw9 handled (triage answer): The Red Fort's front is part of it (Lahori Gate, wall, flag, forecourt, floodlights, as seen from the crossing and Chandni Chowk). The fort's inside is separate landmark work (P2-428 still open), not part of this sign-off.
+- 2026-11-26 03:11 golden street sign-off recorded: install looks okay, so I think Golden Street is ready for sign up from my side. [asked to confirm: sign off now or after the fixes] Sign off now
