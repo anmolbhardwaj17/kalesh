@@ -423,3 +423,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 01:45 mentor message mmwwkcie3 handled (triage answer): The exam is not about the golden street: it tests the judge's eye on all 60 of your past complaints from every area, so we know it sees what you see. Then it judges only the golden street.
 - 2026-11-26 01:46 mentor message mmwwkd20b handled (triage answer): Great, the exam carries on.
 - 2026-11-26 01:46 mentor message mmwwkdi88 handled (triage answer): About 20 to 25 minutes: each part takes 3 to 6 minutes, one after another; grading takes a minute.
+- 2026-11-26 01:46 mentor message mmwwkdq8l handled (triage answer): Right: exam (about 25 min), then the Red Fort colour fix lands, then the judge reviews the golden street (about an hour with its shots), then your sign-off request.
