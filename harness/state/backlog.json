@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T18:24:09.269Z",
+  "updated": "2026-11-25T18:44:26.300Z",
   "phases": [
     {
       "id": "P0",
@@ -16455,7 +16455,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-26 (decisions.md 'Traffic car detail by distance'): traffic level 0 about 15,000 triangles under 27 m; measure the added cost on the busy golden street (target 0.3 to 0.5 ms)."
+      ],
       "created": "2026-11-24T16:37:10.798Z",
       "model": "opus",
       "type": "vehicle",
