@@ -16,6 +16,10 @@
 // Writes harness/reports/latest.json (+ history/) and screenshots in harness/reports/shots/. Exit code 1 if not ok.
 // Budgets (frame time, draw calls, triangles, GPU memory, load time) come from harness/verify/perf_budgets.json, which
 // Phase 0 style discovery fills in (docs/GAME_HOOKS.md says what the game must expose for each number).
+// Loaded machine (P2-309): a load time or frame time over its fail budget fails only in a quiet window (perfwindow.mjs:
+// 1 minute load at or under kit.config.json perfWindow.quietLoad, and the reference frame for perf); otherwise it prints
+// WARN with the load and "not judged", the scenario stays ok, and the line lands in report.unjudged (and the scenario's
+// or boot's `unjudged`), which task.mjs gate refuses. Draw calls, triangles and GPU memory are judged at any load.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -203,6 +207,16 @@ async function measurePerf(ctx, ms, quiet = null) {
   return r;
 }
 
+/** P2-309: the load window of a boot, from the load read before it and after ready (no reference frame there). */
+function bootWindow(loads) { return windowVerdict({ loads, limit: PERF_WINDOW.quietLoad }); }
+
+/** P2-309: lines over budget in a loaded window: on the result (`unjudged`) and in report.unjudged, which the gate refuses. */
+function noteUnjudged(res, name, lines) {
+  if (!lines?.length) return;
+  res.unjudged = [...(res.unjudged || []), ...lines];
+  (report.unjudged ||= []).push(...lines.map((l) => `${name}: ${l}`));
+}
+
 async function runScenario(browser, base, sc, solo) {
   const t0 = Date.now();
   let quiet = null;
@@ -216,8 +230,11 @@ async function runScenario(browser, base, sc, solo) {
   // may take longer than that cap gets a cap from its own step budgets, at 240 frames a second (P2-192: grey_structures
   // ended at 25 minutes with 'not connected', 216000 frames at 145 fps)
   const budgetS = (sc.steps || []).reduce((n, st) => n + (Number(st.timeout) || 0), 0) / 1000;
+  const loadBefore = readLoad();
   const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, base, { label: sc.name, quality: sc.quality, query: sc.query, dpr: sc.dpr, viewport: sc.viewport, lockstep: sc.lockstep, headless: GODOT && sc.headless === true, quitAfter: Math.ceil(budgetS * 240) });
   noteBootRetry(sc.name, bootRetry);
+  // P2-309: the load time is judged only when the machine was quiet while the game booted (perfwindow.mjs)
+  const loadWin = bootWindow([loadBefore, readLoad()]);
   const ctx = { page, shotsDir: sc.baseName ? path.join(shotsDir, `r${sc.name.split('#').pop()}`) : shotsDir, shots: [], perf: null };
   const res = { ok: true, shots: ctx.shots, errors: [], loadMs, ...(bootRetry ? { bootRetry } : {}) };
   if (!ready.ok) { res.ok = false; res.errors.push(ready.reason); }
@@ -255,9 +272,10 @@ async function runScenario(browser, base, sc, solo) {
   if (ctx.problems?.length) { res.ok = false; res.errors.push(...ctx.problems.slice(0, 3)); }
   if (log.errors.length) { res.ok = false; res.errors.push(`${log.errors.length} console error(s)`); }
   // Budgets (perf_budgets.json): frame time, draw calls, triangles, GPU memory, per quality preset; load time on every page.
-  const b = judgeBudgets({ perf: res.perf, loadMs: res.loadMs, quality: sc.quality, budgets: BUDGETS, software: !!report.gl?.software, scenario: sc });
+  const b = judgeBudgets({ perf: res.perf, loadMs: res.loadMs, quality: sc.quality, budgets: BUDGETS, software: !!report.gl?.software, scenario: sc, windows: { load: loadWin, frame: res.perf?.window || null } });
   for (const w of b.warnings) report.warnings.push(`${sc.name}: ${w}`);
   if (b.fails.length) { res.ok = false; res.errors.push(...b.fails); }
+  noteUnjudged(res, sc.name, b.unjudged);
   if (res.perf?.window) res.perfWindow = { clean: res.perf.window.clean, quiet, limit: res.perf.window.limit, poses: { frame: res.perf.window }, notJudged: res.perf.window.clean ? [] : [`frame time not judged: ${res.perf.window.reasons.join('; ')}`] };
   if (res.perfWindow && !res.perfWindow.clean) {
     (report.perfNotClean ||= []).push(sc.name);
@@ -356,8 +374,10 @@ async function main() {
     browser = l.browser; report.gl = l.gl; report.perfJudged = !l.gl.software;
     if (!GODOT) console.log(`  webgl: ${l.gl.renderer}${l.gl.software ? ' (software: perf not judged)' : ''}`);
     // Boot: the page loads and window.__game.ready turns true. Its load time is judged against the budget.
+    const bootLoad0 = readLoad();
     const { page, log, ready, loadMs, bootRetry } = await freshPage(browser, server.url, { label: 'boot' });
     noteBootRetry('boot', bootRetry);
+    const bootWin = bootWindow([bootLoad0, readLoad()]);
     report.boot = { ok: ready.ok, ms: loadMs, reason: ready.reason || null };
     const ctx = { page, shotsDir, shots: [], perf: null };
     await runStep(ctx, { shot: 'boot' });
@@ -367,9 +387,11 @@ async function main() {
       report.boot.state = st.ok ? st.value : st.error;
       report.version = await page.evaluate(() => window.__game && window.__game.version).catch(() => null);
     }
-    const bb = judgeBudgets({ loadMs, budgets: BUDGETS, software: !!l.gl.software });
+    const bb = judgeBudgets({ loadMs, budgets: BUDGETS, software: !!l.gl.software, windows: { load: bootWin } });
     for (const w of bb.warnings) report.warnings.push(`boot: ${w}`);
     if (bb.fails.length) { report.boot.ok = false; report.boot.reason = bb.fails[0]; }
+    noteUnjudged(report.boot, 'boot', bb.unjudged);
+    for (const w of bb.unjudged) console.log(`  WARN boot ${w}`);
     await page.close();
     absorb(log);
     if (log.errors.length && report.boot.ok) { report.boot.ok = false; report.boot.reason = `${log.errors.length} console error(s), first: ${log.errors[0].text}`; }
@@ -412,6 +434,10 @@ function finish() {
     for (const l of perfTable(rows)) console.log(l);
   }
   if (report.perfNotClean?.length) console.log(`\n  PERF NOT JUDGED (not a quiet window, limit load ${PERF_WINDOW.quietLoad}): ${report.perfNotClean.join(' ')}`);
+  if (report.unjudged?.length) {
+    console.log(`\n  UNJUDGED (over budget in a loaded window, limit load ${PERF_WINDOW.quietLoad}; a phase gate refuses them until a quiet rerun):`);
+    for (const l of report.unjudged) console.log(`    WARN ${l}`);
+  }
   if (REPEAT) printRepeat();
   if (report.consoleErrors.length) fail(`${report.consoleErrors.length} console error(s), first: ${report.consoleErrors[0].text}`);
   report.ok = !report.failReason;

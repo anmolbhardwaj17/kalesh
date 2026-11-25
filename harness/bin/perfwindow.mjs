@@ -16,14 +16,30 @@
 //     judged", and a phase gate reruns it (gatecheck.mjs).
 //  4. A/B costs: the median of 8 alternating pairs with the single largest pair dropped, printed with its spread. Kept
 //     pairs that spread wider than the budget (and are not all over it) make the number not clean (P2-155 round 3).
+//  5. Loaded machine (P2-309): verify.mjs fails a load time or frame time line over budget only in a clean window; in a
+//     loaded one it prints WARN with the load and "not judged" and the report keeps the line in `unjudged`, which the
+//     phase gate refuses (gatecheck.mjs unjudgedLines). Counts (draw calls, triangles, memory) are judged at any load.
 // Pure maths and the wait loop here (perfwindow.test.mjs); verify.mjs and godotdriver.mjs (window.__perfWindow for page
 // scripts) use them.
+//
+// CLI (P2-309): one quiet perf session that measures the open perf lines together.
+//   node harness/bin/perfwindow.mjs --now
+//       prints the load now and whether it is a quiet window
+//   node harness/bin/perfwindow.mjs --session <scenario,scenario,...> [--wait-min 60] [--poll-min 2] [--anyway] [--build] [--dry]
+//       waits up to --wait-min minutes (polling every --poll-min) for the 1 minute load to fall to perfWindow.quietLoad,
+//       then runs the named scenarios together in one verify --only (no checks, no build unless --build) and writes
+//       harness/reports/perf/session_<date>.json: the wait, each scenario's numbers, and its perf window verdict. With no
+//       clean window in the time it records "not judged" and exits 0 (--anyway still runs them, every number not judged).
+//       It never asks anyone to pause anything: the other project keeps running and the session waits for it.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+// HARNESS_ROOT points the harness at a scratch copy (tests); never set in normal use (lib.mjs)
+const ROOT = process.env.HARNESS_ROOT ? path.resolve(process.env.HARNESS_ROOT) : path.resolve(HERE, '../..');
 
 export const PERF_WINDOW_DEFAULTS = Object.freeze({
   quietLoad: 6,
@@ -152,4 +168,130 @@ export function windowText(w) {
 export function pairText(s) {
   if (!s) return 'no pairs';
   return `${s.ms.toFixed(3)} ms (median of ${s.kept} of ${s.n}${s.dropped.length ? `, dropped ${s.dropped.join(', ')}` : ''}, spread ${s.spread.toFixed(2)}: ${s.min.toFixed(2)} to ${s.max.toFixed(2)})`;
+}
+
+// ---------- the quiet perf session (P2-309) ----------
+
+export const SESSION_DEFAULTS = Object.freeze({ waitMs: 60 * 60 * 1000, pollMs: 2 * 60 * 1000 });
+
+/** One verify result reduced to the numbers a perf session keeps. */
+export function sessionRow(r) {
+  if (!r) return { ran: false };
+  const p = r.perf || null;
+  const pw = r.perfWindow || null;
+  return {
+    ran: true, ok: !!r.ok, errors: (r.errors || []).slice(0, 3), loadMs: r.loadMs ?? null,
+    ...(p ? { perf: { frameP95Ms: p.frameP95Ms ?? null, cpuP95Ms: p.cpuMs?.p95 ?? null, gpuCostMs: p.gpuCost?.ms ?? null, avgFps: p.avgFps ?? null, drawCalls: p.drawCalls ?? null, triangles: p.triangles ?? null, load: p.load ?? null } } : {}),
+    clean: pw ? pw.clean !== false : null,
+    window: pw ? Object.fromEntries(Object.entries(pw.poses || {}).map(([k, w]) => [k, { costMs: w.costMs ?? null, budgetMs: w.budgetMs ?? null, spread: w.spread ?? null, loadMax: w.loadMax ?? null, ratio: w.ratio ?? null, clean: w.clean !== false, reasons: w.reasons || [] }])) : null,
+    notJudged: pw?.notJudged || [], unjudged: r.unjudged || [],
+    summary: r.summary ?? null,
+  };
+}
+
+/**
+ * The session: wait for a quiet window (up to waitMs, polling every pollMs), then `run(names)` (returns a verify report)
+ * when the window came or `anyway`. Returns the session record; `judged` is false when no clean window came (no run, or
+ * a run whose every number is not judged). `load`, `sleep`, `now`, `run` are injected for the tests.
+ */
+export async function runSession({ scenarios, waitMs = SESSION_DEFAULTS.waitMs, pollMs = SESSION_DEFAULTS.pollMs, limit = PERF_WINDOW_DEFAULTS.quietLoad, anyway = false, load = readLoad, sleep, now = Date.now, run, log = () => {} }) {
+  const startedAt = new Date(now()).toISOString();
+  const polls = [];
+  const wait = await waitQuiet({ limit, waitMs, pollMs, load, now, ...(sleep ? { sleep } : {}), onWait: (l, ms) => { polls.push({ atS: Math.round(ms / 1000), load: l }); log(`perf session: load ${l} over ${limit}, waiting (${Math.round(ms / 60000)} of ${Math.round(waitMs / 60000)} min)`); } });
+  const rec = { mode: 'perfsession', startedAt, finishedAt: null, scenarios, limit, wait: { ...wait, polls }, judged: false, verdict: 'not judged', reason: null, verify: null, results: {} };
+  if (!wait.quiet) rec.reason = `no clean window in ${Math.round(waitMs / 60000)} min (load ${wait.load}, limit ${limit})`;
+  if (wait.quiet || anyway) {
+    const rep = run ? await run(scenarios) : null;
+    rec.verify = rep ? { ok: !!rep.ok, failReason: rep.failReason || null, commit: rep.commit || null, report: rep.__file || null, unjudged: rep.unjudged || [] } : { ok: false, failReason: 'no verify report' };
+    for (const n of scenarios) rec.results[n] = sessionRow(rep?.scenarios?.[n]);
+    const notClean = Object.entries(rec.results).filter(([, r]) => r.clean === false || r.unjudged?.length).map(([n]) => n);
+    rec.judged = wait.quiet && !notClean.length;
+    if (wait.quiet && notClean.length) rec.reason = `the load rose during the run: not judged ${notClean.join(', ')}`;
+    if (!wait.quiet) rec.reason += '; run anyway (--anyway): every number not judged';
+  }
+  rec.verdict = rec.judged ? 'judged' : 'not judged';
+  rec.finishedAt = new Date(now()).toISOString();
+  return rec;
+}
+
+const SESSION_USAGE = HEADER_USAGE();
+function HEADER_USAGE() {
+  const lines = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+  const a = lines.findIndex((l) => l.startsWith('// CLI (P2-309)'));
+  const out = [];
+  for (let i = a; i >= 0 && i < lines.length && lines[i].startsWith('//'); i++) out.push(lines[i].replace(/^\/\/ ?/, ''));
+  return out.join('\n');
+}
+
+const CLI_FLAGS = new Set(['session', 'wait-min', 'poll-min', 'anyway', 'build', 'dry', 'now', 'help', 'h']);
+const CLI_BOOLS = new Set(['anyway', 'build', 'dry', 'now', 'help', 'h']);
+
+/** Parses the CLI. Returns {opts} or {error}. */
+export function parseSessionArgs(argv) {
+  const o = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const m = /^--?([a-z-]+)(?:=(.*))?$/.exec(a);
+    if (!m || !CLI_FLAGS.has(m[1])) return { error: `unknown argument ${a}` };
+    if (CLI_BOOLS.has(m[1])) { o[m[1]] = true; continue; }
+    const v = m[2] ?? argv[++i];
+    if (v == null || String(v).startsWith('--')) return { error: `--${m[1]} needs a value` };
+    o[m[1]] = v;
+  }
+  if (o.help || o.h) return { opts: o };
+  if (!o.now && !o.session) return { error: 'name --session <scenarios> or --now' };
+  for (const k of ['wait-min', 'poll-min']) if (o[k] != null && !(Number(o[k]) >= 0)) return { error: `--${k} must be a number of minutes, got ${o[k]}` };
+  if (o.session) o.scenarios = String(o.session).split(',').map((x) => x.trim()).filter(Boolean);
+  if (o.session && !o.scenarios.length) return { error: '--session needs at least one scenario name' };
+  return { opts: o };
+}
+
+function stamp(d = new Date()) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
+}
+
+async function cli(argv) {
+  const { opts, error } = parseSessionArgs(argv);
+  if (error) { console.log(`perfwindow: ${error}\n\n${SESSION_USAGE}`); return 2; }
+  if (opts.help || opts.h) { console.log(SESSION_USAGE); return 0; }
+  const cfg = perfWindowConfig();
+  if (opts.now) {
+    const l = readLoad();
+    console.log(`load ${l} (limit ${cfg.quietLoad}): ${l <= cfg.quietLoad ? 'a quiet window' : 'not quiet'}`);
+    return 0;
+  }
+  const waitMs = opts['wait-min'] != null ? Number(opts['wait-min']) * 60000 : SESSION_DEFAULTS.waitMs;
+  const pollMs = opts['poll-min'] != null ? Math.max(1000, Number(opts['poll-min']) * 60000) : SESSION_DEFAULTS.pollMs;
+  const dir = path.join(ROOT, 'harness', 'reports', 'perf');
+  const name = `session_${stamp()}`;
+  const out = path.join(dir, `${name}.json`);
+  const verifyReport = path.join(dir, name, 'verify.json');
+  const vargs = [path.join(HERE, 'verify.mjs'), '--only', opts.scenarios.join(','), '--no-checks', ...(opts.build ? [] : ['--no-build']), '--jobs', '1', '--report', verifyReport, '--shots', path.join(dir, name, 'shots')];
+  console.log(`perf session: ${opts.scenarios.length} scenario(s): ${opts.scenarios.join(' ')}`);
+  console.log(`  wait up to ${Math.round(waitMs / 60000)} min for load <= ${cfg.quietLoad}, polling every ${Math.round(pollMs / 1000)} s; then: node ${vargs.map((a) => (path.isAbsolute(a) ? path.relative(ROOT, a) : a)).join(' ')}`);
+  if (opts.dry) { console.log('  --dry: nothing run'); return 0; }
+  const run = async () => {
+    fs.mkdirSync(path.dirname(verifyReport), { recursive: true });
+    const r = spawnSync(process.execPath, vargs, { cwd: ROOT, stdio: 'inherit', env: process.env, timeout: 4 * 3600 * 1000 });
+    let rep = null;
+    try { rep = JSON.parse(fs.readFileSync(verifyReport, 'utf8')); } catch { rep = { ok: false, failReason: `verify exited ${r.status} with no report` }; }
+    rep.__file = path.relative(ROOT, verifyReport);
+    return rep;
+  };
+  const rec = await runSession({ scenarios: opts.scenarios, waitMs, pollMs, limit: cfg.quietLoad, anyway: !!opts.anyway, run, log: (l) => console.log(`  ${l}`) });
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(out, JSON.stringify(rec, null, 2) + '\n');
+  console.log(`\nPERF SESSION: ${rec.verdict.toUpperCase()}${rec.reason ? ` (${rec.reason})` : ''}; ${windowText(rec.wait)}`);
+  for (const [n, r] of Object.entries(rec.results)) {
+    const pf = r.perf ? ` p95 ${r.perf.frameP95Ms ?? '-'} ms, ${r.perf.drawCalls ?? '-'} calls` : '';
+    const w = r.window ? ' ' + Object.entries(r.window).map(([k, x]) => `${k} ${x.costMs != null ? x.costMs.toFixed(3) : '-'}/${x.budgetMs ?? '-'} ms${x.clean ? '' : ' NOT CLEAN'}`).join(', ') : '';
+    console.log(`  ${n}: ${!r.ran ? 'did not run' : r.ok ? 'ok' : `FAIL ${r.errors[0] || ''}`}${pf}${w}${r.unjudged?.length ? ` (unjudged: ${r.unjudged.join('; ')})` : ''}`);
+  }
+  console.log(`report: ${path.relative(ROOT, out)}`);
+  return rec.verify && !rec.verify.ok && rec.judged ? 1 : 0;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  cli(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (e) => { console.error(e); process.exitCode = 1; });
 }

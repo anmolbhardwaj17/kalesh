@@ -20,6 +20,26 @@ export const isMilestoneId = (n) => /^[A-Z][A-Z0-9_-]*\d[A-Z0-9_-]*$/.test(Strin
 
 const t = (r) => Date.parse(r?.finishedAt || r?.startedAt || 0) || 0;
 
+/**
+ * P2-108, P2-309: a result whose perf was not judged: measured outside a quiet window (perfWindow.clean false) or a load
+ * or frame line over budget in a loaded window (`unjudged`, verify.mjs). Returns the reason, or null when judged.
+ */
+export function unjudgedReason(r) {
+  if (!r) return null;
+  if (r.unjudged?.length) return `not judged in a loaded window: ${String(r.unjudged[0]).slice(0, 160)}`;
+  if (r.perfWindow && r.perfWindow.clean === false) return `perf not judged: not a quiet window (${String(r.perfWindow.notJudged?.[0] || 'busy').slice(0, 160)})`;
+  return null;
+}
+
+/** Every unjudged line of a verify report: ["boot: ...", "<scenario>: ..."] (P2-309). */
+export function unjudgedLines(rep) {
+  const out = [];
+  const b = unjudgedReason(rep?.boot);
+  if (b) out.push(`boot: ${b}`);
+  for (const [name, r] of Object.entries(rep?.scenarios || {})) { const why = r?.ok ? unjudgedReason(r) : null; if (why) out.push(`${name}: ${why}`); }
+  return out;
+}
+
 /** Shared-system path list: entries ending in "/" (or naming a folder) match everything under them; others match one file. */
 export function loadSharedPaths(file = SHARED_PATHS_FILE) { return readJSON(file, { shared: [] }).shared || []; }
 
@@ -46,8 +66,10 @@ export function failedItems(rep) {
   for (const [name, c] of Object.entries(rep.checks || {})) if (c && c.ran && !c.ok) items.set(`check:${name}`, `${name} failed`);
   if (rep.boot && !rep.boot.ok) blockers.push(`boot failed: ${rep.boot.reason || 'see report'}`);
   for (const [name, r] of Object.entries(rep.scenarios || {})) if (r && !r.ok) items.set(`scenario:${name}`, String(r.errors?.[0] || r.reason || 'failed').slice(0, 200));
-  // P2-108: a perf scenario measured outside a quiet window was not judged: the gate reruns it
-  for (const [name, r] of Object.entries(rep.scenarios || {})) if (r && r.ok && r.perfWindow && r.perfWindow.clean === false) items.set(`scenario:${name}`, `perf not judged: not a quiet window (${String(r.perfWindow.notJudged?.[0] || 'busy').slice(0, 160)})`);
+  // P2-108, P2-309: a perf scenario measured outside a quiet window, or a load or frame line over budget in a loaded
+  // window, was not judged: the gate reruns it (a boot line is proven by the retry's quick boot)
+  for (const [name, r] of Object.entries(rep.scenarios || {})) { const why = r?.ok ? unjudgedReason(r) : null; if (why) items.set(`scenario:${name}`, why); }
+  if (rep.boot?.ok && unjudgedReason(rep.boot)) items.set('boot:load', unjudgedReason(rep.boot));
   for (const [id, r] of Object.entries(rep.milestones || {})) if (r && !r.ok) items.set(`milestone:${id}`, String(r.reason || 'failed').slice(0, 200));
   for (const [shot, v] of Object.entries(rep.visibility || {})) {
     if (!v || !['FAIL', 'ERROR'].includes(v.verdict) || !v.from) continue;
@@ -65,8 +87,8 @@ export function fullRunReasons(rep, { srcCommitMs = 0, milestoneReasonsFn = () =
   if (!rep) return ['No full verify report for this phase: run node harness/bin/verify.mjs --all'];
   if (rep.mode !== 'all') reasons.push(`The report is mode "${rep.mode}", the gate needs a full run (verify.mjs --all)`);
   if (!rep.ok) reasons.push(`The full run is not ok: ${rep.failReason || 'see the report'}`);
-  const busy = Object.entries(rep.scenarios || {}).filter(([, r]) => r && r.ok && r.perfWindow && r.perfWindow.clean === false).map(([n]) => n);
-  if (busy.length) reasons.push(`${busy.length} perf scenario(s) not judged, not a quiet window: ${busy.join(', ')} (rerun them in a quiet window: gateretry)`);
+  const busy = unjudgedLines(rep).map((l) => l.split(':')[0]);
+  if (busy.length) reasons.push(`${busy.length} perf or load line(s) not judged, not a quiet window: ${busy.join(', ')} (rerun them in a quiet window: gateretry)`);
   if ((rep.consoleErrors || []).length) reasons.push(`${rep.consoleErrors.length} console error(s) in the full run`);
   if (srcCommitMs && t(rep) < srcCommitMs) reasons.push('The full run is older than the last commit touching src/: re-run verify.mjs --all, or use the retry path');
   reasons.push(...milestoneReasonsFn(rep.milestones || {}));
@@ -75,6 +97,12 @@ export function fullRunReasons(rep, { srcCommitMs = 0, milestoneReasonsFn = () =
 
 /** Is one retried item proven? Returns null when it is, else the reason. */
 export function itemProof(id, entry, retry) {
+  if (id === 'boot:load') {
+    const b = retry?.quick?.boot;
+    if (!b) return `${id}: the retry's verify --quick has no boot result`;
+    if (!b.ok) return `${id}: the retry's boot failed: ${b.reason || 'see its report'}`;
+    return b.unjudged?.length ? `${id}: not judged again (a loaded window): ${String(b.unjudged[0]).slice(0, 160)}` : null;
+  }
   if (id.startsWith('check:')) {
     const c = retry?.quick?.checks?.[id.slice(6)];
     return c?.ok ? null : `${id}: not ok in the retry's verify --quick`;
@@ -118,10 +146,12 @@ export function decideRetry({ all, retry, changed = [], shared = [], tree = null
     const e = retry.items?.[it.id];
     const why = itemProof(it.id, e, retry);
     if (why) reasons.push(`(b) ${why}`);
-    else retried.push(`${it.id}: ${it.id.startsWith('check:') ? 'ok in quick' : e.kind === 'flake' ? `flakecheck ${e.pass}/${e.runs}` : `ok in its ${it.id.startsWith('milestone:') ? '--milestone' : '--only'} run`}`);
+    else retried.push(`${it.id}: ${it.id.startsWith('check:') || it.id === 'boot:load' ? 'ok in quick' : e.kind === 'flake' ? `flakecheck ${e.pass}/${e.runs}` : `ok in its ${it.id.startsWith('milestone:') ? '--milestone' : '--only'} run`}`);
   }
   if (!retry.quick) reasons.push('(b) the retry has no verify --quick result');
   else if (!retry.quick.ok) reasons.push(`(b) verify --quick failed: ${retry.quick.failReason || 'see its report'}`);
+  // P2-309: the gate needs clean numbers, the retry's quick ones too
+  for (const l of retry.quick?.unjudged || []) reasons.push(`(b) verify --quick line not judged (a loaded window): ${String(l).slice(0, 200)}`);
   if (!retry.milestones?.results) reasons.push('(b) the retry has no --milestone results');
   else {
     reasons.push(...milestoneReasonsFn(retry.milestones.results).map((r) => `(b) ${r}`));
