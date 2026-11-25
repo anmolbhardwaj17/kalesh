@@ -530,7 +530,7 @@
           "timeout": 600000
         }
       ],
-      "_note": "P2-327. The engine and gearbox of suv_mule in the course scene, input only (vehicle('run') presses the InputMap actions; the drivetrain of game/vehicles/platform/drivetrain.gd from the ladder_suv numbers as they are): engine (full throttle on the straight) 0 to 100 km/h in 11.0 to 13.5 s, top speed 155 to 172 km/h (the measured acceleration in the last gear fitted to zero), the 1st to 2nd shift from about 3,900 to 2,050 to 2,250 rpm, the engine 750 to 4,500 rpm while moving, the launch held near 1,400 rpm; coast: foot off at 100 km/h, 85 to 92 km/h after 5 s; ramp: the north flyover ramp's 6 percent grade entered at 100 km/h with full throttle, under 5 km/h lost; vehicle('info') carries rpm, gear and load. Shots with D.input: platform_engine_launch, platform_engine_ramp, platform_engine_speed. Windowed (shots), probes at time scale 4. P2-328: the engine note, car('audio') sampled 5 times on a real full throttle launch at time scale 1 (idle, the launch, high in 1st, 2nd after the shift, full load in 3rd): the heard loops' pitch within 3 percent of the engine rpm, 2 loops heard at most, no gap over 20 ms on the Engine bus meter through the shifts, full load 6 to 10 dB over idle, the script under 0.02 ms a tick."
+      "_note": "P2-327. The engine and gearbox of suv_mule in the course scene, input only (vehicle('run') presses the InputMap actions; the drivetrain of game/vehicles/platform/drivetrain.gd from the ladder_suv numbers as they are): engine (full throttle on the straight) 0 to 100 km/h in 11.0 to 13.5 s, top speed 155 to 172 km/h (the measured acceleration in the last gear fitted to zero), the 1st to 2nd shift from about 3,900 to 2,050 to 2,250 rpm, the engine 750 to 4,500 rpm while moving, the launch held near 1,400 rpm; coast: foot off at 100 km/h, 85 to 92 km/h after 5 s; ramp: the north flyover ramp's 6 percent grade entered at 100 km/h with full throttle, under 5 km/h lost; vehicle('info') carries rpm, gear and load. Shots with D.input: platform_engine_launch, platform_engine_ramp, platform_engine_speed. Windowed (shots), probes at time scale 4. P2-328: the engine note, car('audio') sampled 5 times on a real full throttle launch at time scale 1 (idle, the launch, high in 1st, 2nd after the shift, full load in 3rd): the heard loops' pitch within 3 percent of the engine rpm, 2 loops heard at most, no gap over 20 ms on the Engine bus meter through the shifts, full load 6 to 10 dB over idle, the script under 0.02 ms a tick. P2-363: the script cost is judged against a same-run reference, car('audio', {calibrate: 120}) (a fixed GDScript workload timed once a sim tick, before and after the samples; 68 us on a quiet boot): judged = raw / (the pass / 68 us); a pass over 1.25 x 68 us is a slow boot where the 0.02 line is NOT JUDGED but the judged number must stay under 0.04 ms (twice the line); the raw ms, the pass and the load are printed with each sample. The empty physics frame (P2-357) was not used: it stayed at 0.49 ms with the game clamped to the efficiency cores while the note's script ran 2x slower."
     },
     {
       "name": "platform_exhaust",
@@ -579,6 +579,30 @@
       "_note": "P2-332. The panel cutter (game/vehicles/platform/body/panels.gd) on the test saloon in the car bay: vehicle('use', {id: 'test_saloon'}) on the ladder_suv chassis, the lofted skin cut into its parts (packs/test_saloon.gd). car('body'): body_pack_check passes, the arches over the wheels, 24 draw calls or fewer. Close shots from the pack's camera hints (bay_gap_door, bay_wheel_fl, 1 to 3 m off). car('liner'): no backdrop pixel (an unshaded magenta board beside the car) through the front left arch with the liners, nor with only the arch's own panels and liners on (the A/B without the liners shows it), the arch lip 12 to 25 mm proud. car('open') for each door, the bonnet and the boot at 0.2 to 1.0 of its limits: an edge 6 mm thick or more, its sweep from shut crosses the body by 3 mm or less. Shots bay_front34_panels, bay_side_panels, bay_rear34_panels, bay_zebra_side_panels, bay_zebra_front34_panels, bay_gap_door, bay_wheel_fl, bay_wheel_fl_liner_backdrop, bay_wheel_fl_noliner_backdrop, bay_front34_panels_open, bay_rear34_panels_open. The geometry numbers (gaps, borders, flanges, CUSTOM0, slivers, coplanar faults, triangles): node tools/vehicles/audit.mjs test_saloon --panels."
     },
     {
+      "name": "platform_parts",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_parts.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-333. The part builders 1 (game/vehicles/platform/body/parts/: lamp.gd, grille.gd, plate.gd, plate_sheet.gd; the panel cutter's glass) on the test saloon in the car bay. car('body'), car('parts'): body_pack_check passes; 8 glass panes, all glass 1,200 triangles or less; a head lamp unit 600 or less, a tail unit 400, the grille 800; every lamp unit 40 mm deep or more; the roof's rubber edge round the glass about 15 mm; the plate sheet holds no real car maker (car('sheet') writes harness/reports/vehicles/plate_sheet.png and an x4 copy). Close shots bay_lamp_fl and bay_lamp_rl by day and night (round 2: the swept lamp shells of parts/lamp_shell.gd); at night the two head lamp spots within 2 cm of their lamp mounts and lit, the pad ahead brighter with the low beam than without (bay_pool_night_low, bay_pool_night_off); bay_side_glass, bay_cabin_glass; bay_front_plates, bay_rear_plates; a 20 pass flicker scan of bay_front34 (city('shimmer') in the bay): 8 flipping pixels or fewer on the body pack's meshes (pack_*: body, glass, lamps; the older wheel mesh is P2-326's); the brake lamps with the brake pedal (bay_rear34_parts_brake)."
+    },
+    {
+      "name": "platform_cabin",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_cabin.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-334. The part builders 2 (parts/bumper.gd through panel_loft.gd, trim.gd, interior.gd, seat_pose.gd, fit_trim.gd) on the test saloon in the car bay. car('body'), car('parts'), car('stats'): body_pack_check passes; each bumper 1,500 triangles or less, a mirror 300, the interior with its door cards 3,500, the traffic interior 300, the body pack (the body without wheels or running gear) 31,000 or less and the whole car with running gear and wheels 40,000 (printed); the bumper gaps to the body 5 to 7 mm. car('figure'): the 1.7 m reference figure at the driver's seat mount, head 6 to 14 cm under the roof, hands within 5 cm of the wheel's rim. car('open', {part: 'mirror_l'}) folds the mirror about its stalk's foot. Shots bay_cabin_trim, bay_chase_trim, bay_cabin_figure, bay_side_figure, bay_mirror_l_open, bay_mirror_l_folded, bay_front34_trim, bay_rear34_trim, bay_front34_trim_door, bay_chase_trim_rolling, bay_lod_side_6_interior (the traffic version through its side glass at 6 m, carbay_row.gd bay_lod_side_<d>)."
+    },
+    {
       "name": "platform_row",
       "query": "light=afternoon",
       "viewport": [1600, 900],
@@ -624,6 +648,31 @@
         }
       ],
       "_note": "P2-324. --vehicle=suv_mule starts the city in the first platform car (SpawnPins.vehicle_tune resolves platform car ids): state().player.vehicle suv_mule, 4 wheels down at the pin (car('fit')), shot platform_fit_city (chase view: a box body on four wheels); a short drive on route chandni_bollards with real inputs and a stop, shot platform_fit_city_drive; the car from 3 m off its left side with the sim held, platform_fit_city_side. Lockstep."
+    },
+    {
+      "name": "drive_mule",
+      "query": "spawn=chandni_bollards_nsm&lead=meera&vehicle=suv_mule",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/drive_mule.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-420 (owner 2026-11-25). The owner's play option `npm run play -- --vehicle=suv_mule`: the same game args playcopy.mjs passes (the Play start pin chandni_bollards_nsm, lead meera) plus vehicle=suv_mule. The player starts in suv_mule, drives 200 m or more down Netaji Subhash Marg on a car route from gps('plan') with real inputs (S.drive), brakes, F out and F back in, then pulls away. Shots drive_mule_start, drive_mule_drive, drive_mule_foot, drive_mule_back. Lockstep."
+    },
+    {
+      "name": "drive_mule_course",
+      "query": "scene=course&lead=meera&vehicle=suv_mule",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/drive_mule.js",
+          "timeout": 240000,
+          "params": { "course": true }
+        }
+      ],
+      "_note": "P2-420. `npm run play -- --scene=course --vehicle=suv_mule`: the course scene starts in suv_mule (course_scene.gd start_tune), a 260 m run north on the straight with real inputs, F out and back in. Shots drive_mule_course_start, _drive, _foot, _back. Lockstep."
     },
     {
       "name": "scooter_accel",

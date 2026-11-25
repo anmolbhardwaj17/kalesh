@@ -22,9 +22,9 @@ static func _rect_of(rects: Array, part: String) -> Dictionary:
 
 ## The pack order: skin parts, then glass, then liners (CUSTOM0 part ids follow it from 1).
 static func _order(ids: Array) -> Array:
-	var first := ["bumper_f", "bonnet", "wing_fl", "wing_fr", "door_fl", "door_fr", "door_rl", "door_rr", "sill_l", "sill_r",
-		"roof", "quarter_l", "quarter_r", "boot", "tailgate", "bumper_r", "glass_screen", "glass_door_fl", "glass_door_fr",
-		"glass_door_rl", "glass_door_rr", "glass_rear", "arch_liner_fl", "arch_liner_fr", "arch_liner_rl", "arch_liner_rr"]
+	var first := ["bumper_f", "panel_f", "bonnet", "wing_fl", "wing_fr", "door_fl", "door_fr", "door_rl", "door_rr", "sill_l", "sill_r",
+		"roof", "quarter_l", "quarter_r", "boot", "tailgate", "panel_r", "bumper_r", "glass_screen", "glass_door_fl", "glass_door_fr",
+		"glass_door_rl", "glass_door_rr", "glass_quarter_l", "glass_quarter_r", "glass_rear", "arch_liner_fl", "arch_liner_fr", "arch_liner_rl", "arch_liner_rr"]
 	var out := []
 	for id: String in first:
 		if id in ids:
@@ -85,12 +85,16 @@ static func _finish(pid: String, idx: int, meshes: Array, lay: Dictionary, offse
 		"chains": _chains(m0, offset)}
 	# budgets over the kind's (body_pack.gd BUDGETS): the glass carries its edge, the roof the pillars and six openings'
 	# rubber, a bumper the end face, its pockets and the end corners (the car's 28,300 still holds)
-	if glass:
+	var rr := _rect_of(lay.rects, pid)
+	if rr.has("budget"):
+		out["budget"] = int(rr.budget)
+	elif glass:
 		out["budget"] = 900
 	elif pid == "roof":
 		out["budget"] = 4000
 	elif pid.begins_with("bumper"):
-		out["budget"] = 4500
+		# a lofted bumper (P2-334, parts/bumper.gd) holds 1,500; a skin bumper carries the end face and its pockets
+		out["budget"] = 1500 if rr.has("loft") else 4500
 	return out
 
 

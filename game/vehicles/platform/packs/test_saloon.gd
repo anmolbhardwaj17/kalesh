@@ -1,8 +1,9 @@
 ## The body pack `test_saloon` (P2-332, harness/design/VEHICLE_PLATFORM.md sections 6 to 8): the test saloon's lofted
 ## skin (body/loft.gd) cut into panels by the panel cutter (body/panels.gd): bumpers, bonnet, wings, doors, sills,
-## quarters, roof (with the pillars), boot, glass set in its openings, arch liners. The lamps are stand-ins (a lens box
-## in each lamp pocket of the end faces) until the part builders (P2-333) put real lamp units there; the grille pocket
-## stays empty. Mounts (section 7) from the layout, plus two camera hints for the car bay's close views
+## quarters, roof (with the pillars), boot, the front and tail panels, glass set in its openings, arch liners; the
+## bumpers lofted on their own (P2-334, parts/bumper.gd); the add-on parts of the shared builders (P2-333, P2-334,
+## parts/fit.gd: lamp units, grille, plates and badge on the plate sheet, trim, interior). Mounts (section 7) from the
+## layout, the builders' own where they give them, plus two camera hints for the car bay's close views
 ## (view_bay_gap_door, view_bay_wheel_fl: {pos, at, fov}). Two convex hulls from the parts' vertices under and over
 ## the belt; a far proxy (level 2 of every part, part id 0).
 ## ctx (assembler.gd): frontAxleZ, tyreR, archUpF, archUpR. Pack space: x right, y up from the ground at ride, z
@@ -15,15 +16,10 @@ const BodyNeeds := preload("res://vehicles/platform/body_needs.gd")
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
 const Geo := preload("res://vehicles/platform/pack_geo.gd")
 const Mule := preload("res://vehicles/platform/packs/mule_suv.gd")
+const Fit := preload("res://vehicles/platform/body/parts/fit.gd")
+const Sheet := preload("res://vehicles/platform/body/parts/plate_sheet.gd")
 
 const BODY := "res://data/vehicles/platform/bodies/test_saloon.json"
-const HEAD := 5
-const TAIL := 6
-const COL_HEAD := Color(0.86, 0.88, 0.9)
-const COL_TAIL := Color(0.62, 0.05, 0.04)
-## A lens sits this far back in its pocket and this far clear of the pocket's walls.
-const LENS_BACK := 0.005
-const LENS_CLEAR := 0.002
 ## The belt height the two hulls split at (a little overlap each way).
 const BELT_Y := 0.9
 
@@ -46,64 +42,22 @@ static func build(ctx: Dictionary) -> Dictionary:
 	var prof: Dictionary = r.prof
 	var F := float(prof.zf) + off.z
 	var Rz := float(prof.zr) + off.z
-	_lamps(parts, order, body.panels.recesses, F, Rz)
 	var mounts := _mounts(r, n, F, Rz, parts, wb)
+	# the add-on parts from the shared builders (P2-333, P2-334): lamps, grille, plates, badge, trim, interior; their
+	# mounts (lamps, plates, handles, seats, wheel, eye) replace the layout's
+	var fctx := {"parts": parts, "order": order, "body": body, "F": F, "R": Rz, "mounts": mounts, "off": off, "arches": r.arches}
+	var fr := Fit.fit(fctx)
+	if not (fr.errors as Array).is_empty():
+		push_warning("test_saloon fittings: %s" % [fr.errors])
+	# the lamps close (P2-333): 1.1 m off the left head lamp's and the left tail lamp's mounts
+	for pair: Array in [["view_bay_lamp_fl", "lamp_head_l", Vector3(-0.5, 0.22, -0.95)], ["view_bay_lamp_rl", "lamp_tail_l", Vector3(-0.5, 0.22, 0.95)]]:
+		if mounts.has(pair[1]):
+			var lp: Vector3 = mounts[pair[1]].pos
+			mounts[pair[0]] = {"pos": lp + (pair[2] as Vector3), "at": lp, "fov": 45.0}
 	return {"id": "test_saloon", "source": {"kind": "code", "licence": "", "credit": ""}, "needs": n, "parts": parts,
 		"order": order, "mounts": mounts, "hulls": _hulls(parts), "paint_ref": 0.4479,
-		"far": _far(parts, order), "panels": {"errors": r.errors, "ms": r.ms, "grids": r.grids}}
-
-
-## The stand-in lamps: a lens box in each lamp pocket (head lamps: outer half low beam, inner half high beam; tail
-## lamps: upper two thirds tail and brake, lower third reverse), four levels; at the far levels (no pockets) proud of
-## the face by a layer step.
-static func _lamps(parts: Dictionary, order: Array, recesses: Array, F: float, Rz: float) -> void:
-	for rc: Dictionary in recesses:
-		var id := str(rc.id)
-		if not id.begins_with("lamp_"):
-			continue
-		var nose := str(rc.end) == "nose"
-		for side in 2:
-			var sx := 1.0 if side == 0 else -1.0
-			var pid := "%s_%s" % [id, "r" if side == 0 else "l"]
-			var x0 := float(rc.x[0]) * sx
-			var x1 := float(rc.x[1]) * sx
-			var lo := Vector3(minf(x0, x1) + LENS_CLEAR, float(rc.y[0]) + LENS_CLEAR, 0.0)
-			var hi := Vector3(maxf(x0, x1) - LENS_CLEAR, float(rc.y[1]) - LENS_CLEAR, 0.0)
-			var idx := order.size() + 1
-			var levels := []
-			for lv in 4:
-				var g := Geo.new()
-				var z_out := (F + LENS_BACK if nose else Rz - LENS_BACK) if lv == 0 else (F - 0.006 if nose else Rz + 0.006)
-				var z_in := F + 0.03 if nose else Rz - 0.03
-				var za := minf(z_out, z_in)
-				var zb := maxf(z_out, z_in)
-				if nose:
-					var mid := lerpf(lo.x, hi.x, 0.5)
-					var outer_lo := mid if sx > 0.0 else lo.x
-					var outer_hi := hi.x if sx > 0.0 else mid
-					var inner_lo := lo.x if sx > 0.0 else mid
-					var inner_hi := mid if sx > 0.0 else hi.x
-					_lens(g, idx, Vector3(outer_lo, lo.y, za), Vector3(outer_hi, hi.y, zb), HEAD, COL_HEAD, 1, lv)
-					_lens(g, idx, Vector3(inner_lo, lo.y, za), Vector3(inner_hi, hi.y, zb), HEAD, COL_HEAD, 2, lv)
-				else:
-					var ys := lerpf(lo.y, hi.y, 0.34)
-					_lens(g, idx, Vector3(lo.x, ys, za), Vector3(hi.x, hi.y, zb), TAIL, COL_TAIL, 3, lv)
-					_lens(g, idx, Vector3(lo.x, lo.y, za), Vector3(hi.x, ys, zb), HEAD, COL_HEAD, 4, lv)
-				levels.append(g.arrays())
-			var dm: Array = Mule.DAMAGE.lamp
-			parts[pid] = {"idx": idx, "glass": false, "levels": levels, "mount": {"kind": "in", "parent": "bumper_f" if nose else "bumper_r"},
-				"hull": "", "kind": "lamp", "damage": {"dent_m": float(dm[0]), "breaks": str(dm[1]), "hold_n": float(dm[2]), "mass_kg": float(dm[3])},
-				"standin": "P2-333 lamp units"}
-			order.append(pid)
-
-
-static func _lens(g: Geo, idx: int, lo: Vector3, hi: Vector3, cls: int, col: Color, role: int, lv: int) -> void:
-	g.set_paint(col, cls, 1.0)
-	g.set_part(idx, 0.0, role)
-	if lv == 0:
-		g.cbox(lo, hi, 0.003, 0.08)
-	else:
-		g.box(lo, hi)
+		"far": _far(parts, order), "panels": {"errors": r.errors, "ms": r.ms, "grids": r.grids},
+		"fittings": {"errors": fr.errors, "stats": fr.stats, "interior": fctx.get("interior", {})}, "atlas": Sheet.texture()}
 
 
 static func _mounts(r: Dictionary, n: Dictionary, F: float, Rz: float, parts: Dictionary, wb: float) -> Dictionary:

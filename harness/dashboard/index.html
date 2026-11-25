@@ -63,6 +63,9 @@
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
   .play { display: block; width: 100%; text-align: center; padding: 10px; border: none; border-radius: 8px; background: var(--white); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: opacity .15s; }
   .play:hover { opacity: .88; background: var(--white); color: var(--ink); }
+  .playChoices { display: flex; gap: 6px; margin-top: 6px; }
+  .playChoices .play.alt { flex: 1; padding: 8px 6px; background: transparent; color: var(--white); border: 1px solid var(--white); font-size: 13px; }
+  .playChoices .play.alt:hover { background: var(--white); color: var(--ink); opacity: 1; }
   .play code { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; opacity: .75; user-select: all; }
   nav.tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
   nav.tabs button { background: none; border: none; border-bottom: 1px solid transparent; border-radius: 0; padding: 8px 12px 11px; margin-bottom: -1px; font-size: 14px; font-weight: 500; color: var(--mute); }
@@ -409,6 +412,7 @@
     <details class="sidemore" id="sideMore" open><summary>Phases, play and tools</summary>
     <ul class="lanterns" id="lanterns"></ul>
     <button class="play" id="play" type="button">Play the latest build</button>
+    <div class="playChoices" id="playChoices"></div>
     <div class="small muted" id="playInfo" style="margin-top:6px;text-align:center"></div>
     <div class="small muted" id="playKeys" style="margin-top:4px;text-align:center">In game: F8 fly mode. WASD move, Q E down up, Shift fast, Ctrl slow, arrows or trackpad look, T top view, M places. F8 again lands you on the road.</div>
     <div class="sidelinks">
@@ -511,6 +515,9 @@ document.addEventListener('click', (e) => {
   const fig = e.target.closest('[data-src]'); if (fig && !e.target.closest('#lightbox')) { lbOpen(fig); return; }
   if (e.target.closest('#lightbox')) $('#lightbox').classList.remove('on');
   const pt = e.target.closest('[data-playtest]'); if (pt) { sendPlaytest(pt.dataset.playtest); }
+  // P2-420: the one-click play choices beside Play (Test SUV, Test SUV on the course), args from PLAY_CHOICES
+  const pc = e.target.closest('[data-play-choice]');
+  if (pc) { e.preventDefault(); fetch('/api/play?choice=' + encodeURIComponent(pc.dataset.playChoice), { method: 'POST' }).then((r) => r.json()).then((j) => toast(j.error || 'Opening the game in the test SUV...')).catch(() => toast('Could not start the game.')); return; }
   if (e.target.closest('#play')) { e.preventDefault(); fetch('/api/play', { method: 'POST' }).then((r) => r.json()).then((j) => toast(j.error || 'Opening the game in a new window...')).catch(() => toast('Could not start the game.')); return; }
   if (e.target.closest('[data-playcopy]')) { e.preventDefault(); if (!(S.play || {}).building) fetch('/api/playcopy', { method: 'POST' }).then(() => load()); }
 });
@@ -610,6 +617,8 @@ function renderSide() {
   $('#lanterns').innerHTML = S.phases.map((ph) => `<li class="${esc(ph.status)}"><span class="orb"></span>${esc(ph.id)} ${esc(ph.name)}</li>`).join('');
   // The game is Godot: no page to open. The play command launches the stable copy of a verified commit (playcopy.mjs); Refresh builds the newest verified one.
   const pl = S.play || {};
+  const pcHtml = (pl.choices || []).filter((c) => c.id && c.button).map((c) => `<button class="play alt" type="button" data-play-choice="${esc(c.id)}" title="${esc(c.label)}">${esc(c.button)}</button>`).join('');
+  if ($('#playChoices').innerHTML !== pcHtml) $('#playChoices').innerHTML = pcHtml;
   $('#playInfo').innerHTML = (pl.sha ? `Build ${esc(pl.sha)}, made ${esc(ago(pl.builtAt))}` : 'No stable copy yet: Play builds one first')
     + ` · <a href="#" data-playcopy="1" style="color:inherit">${pl.building ? 'building a new copy...' : 'Refresh'}</a>`
     // P2-289: the lead and vehicle choices, one command each to copy into a terminal in the project folder

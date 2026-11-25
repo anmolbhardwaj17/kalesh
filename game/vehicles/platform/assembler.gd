@@ -11,6 +11,7 @@
 ##   frees its node, so the car is back to its merged draw calls. Answers the hinge report.
 ## - drive(input, kmh): the lamp states of the player's car from the pedals and the gear (player_extras.gd, the
 ##   player's car only; a traffic car never steps it). set_lamps(opts): the light switches (low, high, hazard, fog).
+## - pool: the player's head lamp spots at the lamp mounts (P2-333), lit with the beams.
 ## No class_name: loaded by path.
 extends RefCounted
 
@@ -40,6 +41,17 @@ var _mats: Array[ShaderMaterial] = []
 var _free_mats: Array[ShaderMaterial] = []
 var _lamps := {"lamp_low": -1.0, "lamp_high": 0.0, "lamp_brake": 0.0, "lamp_reverse": 0.0, "lamp_hazard": 0.0, "lamp_fog": 0.0}
 var _switch := {"low": -1.0, "high": 0.0, "hazard": 0.0, "fog": 0.0}
+## The head lamps' real lights (P2-333, STYLE_BIBLE "Vehicles": real lights on the player's car at night), one spot at
+## each head lamp's mount (its projector), lit with the low and high beam; the night is read from the kit_night global
+## at most every POOL_POLL_S of the car's ticks.
+var pool: Array[SpotLight3D] = []
+var _night := 0.0
+var _poll := 0.0
+const POOL_POLL_S := 0.5
+const POOL_RANGE := 24.0
+const POOL_ANGLE := 34.0
+const POOL_LOW := 3.0
+const POOL_HIGH := 2.2
 
 
 static func wants(t: Resource) -> bool:
@@ -87,6 +99,8 @@ func build(v: Node3D, lean_node: Node3D, pk: Dictionary, off: Vector3, paint: Co
 	parts_root.name = "BodyParts"
 	lean.add_child(parts_root)
 	_collider()
+	if player:
+		_make_pool()
 
 
 func _material(sh: Shader, paint: Color, player: bool) -> ShaderMaterial:
@@ -97,7 +111,11 @@ func _material(sh: Shader, paint: Color, player: bool) -> ShaderMaterial:
 		m.set_shader_parameter("paint", paint)
 		m.set_shader_parameter("paint_ref", float(pack.get("paint_ref", 0.4)))
 		m.set_shader_parameter("wear", 0.0)
-		m.set_shader_parameter("lamps_live", player)
+		# the plate sheet (P2-333, parts/plate_sheet.gd): the plates and the badge read it near the camera
+		if pack.get("atlas") is Texture2D:
+			m.set_shader_parameter("atlas", pack.atlas)
+			m.set_shader_parameter("use_atlas", true)
+	m.set_shader_parameter("lamps_live", player)
 	return m
 
 
@@ -258,10 +276,75 @@ func _hinge_report(id: String, a: float, deg: float) -> Dictionary:
 		"withParts": BodyPack.children(pack, id)}
 
 
+## The head lamps' spots at their mounts (the lamp builder's light centre, parts/lamp.gd), facing the mount's dir.
+func _make_pool() -> void:
+	for side: String in ["l", "r"]:
+		var m := mount("lamp_head_" + side)
+		if m.is_empty():
+			continue
+		var sp := SpotLight3D.new()
+		sp.name = "PoolLight_" + side
+		sp.light_color = Color(1.0, 0.94, 0.82)
+		sp.light_energy = 0.0
+		sp.spot_range = POOL_RANGE
+		sp.spot_angle = POOL_ANGLE
+		sp.spot_attenuation = 0.9
+		sp.shadow_enabled = false
+		sp.visible = false
+		lean.add_child(sp)
+		var at: Vector3 = m.pos
+		var d: Vector3 = (m.get("dir", Vector3.FORWARD) as Vector3).normalized()
+		sp.transform = Transform3D(Basis.looking_at(d, Vector3.UP), at)
+		pool.append(sp)
+
+
+## The spots' energy from the beams (the low beam follows the night unless switched).
+func _light_pool() -> void:
+	if pool.is_empty():
+		return
+	var low := float(_lamps.lamp_low)
+	if low < 0.0:
+		low = smoothstep(0.4, 0.6, _night)
+	var e := POOL_LOW * low + POOL_HIGH * float(_lamps.lamp_high)
+	for sp in pool:
+		sp.light_energy = e
+		sp.visible = e > 0.01
+
+
+## The night as the lamps read it (the kit_night global), polled.
+func poll_night(dt: float, force := false) -> void:
+	_poll -= dt
+	if _poll > 0.0 and not force:
+		return
+	_poll = POOL_POLL_S
+	var v := _read_night()
+	if v != _night:
+		_night = v
+		_light_pool()
+
+
+## The look's night share (the style runner's light, the value it sets as the kit_night global; a global's value is
+## not read back at run time), 0 with no style.
+func _read_night() -> float:
+	var ga := vehicle.get_node_or_null("/root/GameArgs") if vehicle != null and vehicle.is_inside_tree() else null
+	if ga == null:
+		return 0.0
+	var sr: Variant = ga.get("_style_runner")
+	if not (sr is Object) or (sr as Object).get("style") == null:
+		return 0.0
+	var l: Variant = (sr.style as Object).get("light")
+	if l is Dictionary:
+		return clampf(float((l as Dictionary).get("night", 0.0)), 0.0, 1.0)
+	if l is Object:
+		return clampf(float((l as Object).get("night")), 0.0, 1.0)
+	return 0.0
+
+
 ## The lamp states from the pedals and the gear (each sim tick of the player's car): brake lamps with the brake pedal
 ## going forward (or the throttle braking a car rolling back), the reverse lamp in reverse; low beam stays on the night
 ## global unless switched.
 func drive(input: RefCounted, kmh: float) -> void:
+	poll_night(1.0 / 60.0)
 	var rev: bool = int(input.gear) < 0
 	var brake: bool = (float(input.brake_in) > 0.05 and not rev) or (float(input.throttle_in) > 0.05 and kmh < -1.0)
 	_lamp("lamp_brake", 1.0 if brake else 0.0)
@@ -277,6 +360,7 @@ func set_lamps(o: Dictionary) -> Dictionary:
 	_lamp("lamp_high", float(_switch.high))
 	_lamp("lamp_hazard", float(_switch.hazard))
 	_lamp("lamp_fog", float(_switch.fog))
+	poll_night(0.0, true)
 	return lamps()
 
 
@@ -285,6 +369,7 @@ func set_lamps(o: Dictionary) -> Dictionary:
 func lamps() -> Dictionary:
 	var out := _lamps.duplicate()
 	out["lowAuto"] = float(_lamps.lamp_low) < 0.0
+	out["pool"] = pool.map(func(sp: SpotLight3D) -> Dictionary: return {"name": str(sp.name), "energy": snappedf(sp.light_energy, 0.001), "visible": sp.visible})
 	return out
 
 
@@ -292,7 +377,9 @@ func _lamp(k: String, v: float) -> void:
 	if float(_lamps[k]) == v:
 		return
 	_lamps[k] = v
-	(_mats[0] as ShaderMaterial).set_shader_parameter(k, v)
+	for m: ShaderMaterial in _mats + _free_mats:
+		m.set_shader_parameter(k, v)
+	_light_pool()
 
 
 ## The stripe test material on the paint (section 8; the bay_zebra_* views).

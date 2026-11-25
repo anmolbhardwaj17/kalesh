@@ -79,6 +79,11 @@ static func gaps(parts: Dictionary) -> Dictionary:
 				if samples.size() < 6:
 					samples.append({"part": id, "across": across, "at": _v(a2), "nearestMm": snappedf(best * 1000.0, 0.01)})
 				continue
+			# a partner on its own part's corner (its miter longer than 1.05: where its run turns onto the end face) is
+			# a corner pair too: measured along the runs only, as for this side's corners
+			if (other.T as Vector3).length() > 1.05:
+				corners += 1
+				continue
 			# the width across the slot: the two flange faces apart along this side's outward direction
 			best = absf(((other.pts as Array)[2] as Vector3 - a2).dot(ta.normalized()))
 			var depth := minf(_depth(ch), _depth(other))
