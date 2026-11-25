@@ -1,0 +1,33 @@
+{
+  "_doc": "P2-357: end pose, speed, wheel spin and suspension of the platform cars' replay in game/tests/test_vehicle_replay.gd, recorded before the cheaper vehicle step (main f13fc788). Positions in metres, euler in radians, speed in m/s, spin in rad/s, susp_x in m.",
+  "ticks": 600,
+  "runs": {
+    "suv_mule": {
+      "ok": true,
+      "pos": [
+        59.6301116943359,
+        0.680854618549347,
+        -40.4916725158691
+      ],
+      "euler": [
+        -0.019207488745451,
+        -1.21910834312439,
+        0.0000000568211575568967
+      ],
+      "speed": -2.10550379753113,
+      "spin": [
+        -3.79843235015869,
+        -3.79843235015869,
+        -4.17868661880493,
+        -4.17868709564209
+      ],
+      "susp_x": [
+        0.0288744121789932,
+        0.0288743525743484,
+        -0.0221558660268784,
+        -0.0221559256315231
+      ],
+      "script_ms": 0.226896321070234
+    }
+  }
+}

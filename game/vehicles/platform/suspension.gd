@@ -11,6 +11,7 @@
 ## - Ackermann: the inner front wheel turns more than the outer, a share of full Ackermann over parallel steer.
 ## - A spin state per wheel: rolling, spun up by drive the tyre cannot pass to the ground, locked by the handbrake or by
 ##   a brake past the grip.
+## P2-357: vehicle.gd writes spring() out in its spring loop (the same operations); a change here is made there too.
 ## Units: metres, newtons, seconds, radians. No class_name: loaded by path.
 extends RefCounted
 
