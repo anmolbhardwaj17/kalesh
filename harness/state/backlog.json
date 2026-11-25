@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T21:09:13.109Z",
+  "updated": "2026-11-25T21:09:21.656Z",
   "phases": [
     {
       "id": "P0",
@@ -12633,7 +12633,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "P2-429 (judge packet for the golden corridor) touches the same judge.mjs edge code: b04 and b05 poses and the unbaked neighbour for t01. Take one-line fixes in the same function there and note them here."
+      ],
       "created": "2026-11-18T07:13:13.602Z",
       "type": "tooling"
     },
