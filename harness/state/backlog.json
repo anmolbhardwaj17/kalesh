@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T18:22:50.157Z",
+  "updated": "2026-11-25T18:23:02.667Z",
   "phases": [
     {
       "id": "P0",
@@ -9357,7 +9357,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner Fable ration 2026-11-17: runs on Opus; Fable only if it fails twice on Opus.",
@@ -9372,7 +9372,10 @@
       "model": "opus",
       "order": 60,
       "type": "system",
-      "started": "2026-11-25T16:20:50.382Z"
+      "started": "2026-11-25T16:20:50.382Z",
+      "done": "2026-11-25T18:23:02.630Z",
+      "summary": "Golden baseline in harness/reports/render_ab/golden_baseline.json: day views clean at load 5, worst p95 10.19 ms (median 8.35, under the 12 ms fail), draw calls 284 to about 1,600; corridor drive and walk 8.1 to 9.6 ms; perf_baseline 7.15 ms clean. Dusk worst 13.19 and night 15.95 ms not judged (load spiked to 13.7 and 40.6): quiet rerun is the first step of P2-307. Lines: props_street_cost 0.152 ok; people cost 0.916 vs 0.6, vehicle 0.75 vs 0.4 and dressing 0.624 vs 0.5 noted on P2-307; teleport 2.48 s on P2-308. No pipeline change.",
+      "commit": "f0d1be55"
     },
     {
       "id": "P2-164",
