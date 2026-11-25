@@ -114,8 +114,33 @@ await stopNow();
 // load in 3rd. Each sample reads the Engine bus meter over a short real time window (peak hold and mean). Checks: the heard loops' pitch
 // gives the engine rpm within 3 percent, never more than 2 loops heard, no gap over 20 ms through the shifts (the meter
 // since the idle sample), full load 6 to 10 dB over idle on the bus meter, the script under 0.02 ms a tick.
-const audio = { samples: [] };
+// P2-363: the script cost is judged against a same-run reference: the raw ms of the same step read 0.0208 to 0.05 ms
+// between boots with the speed this process gets on the machine (P2-357). The reference is the speed this boot runs
+// GDScript on the sim tick: car('audio', {calibrate}) times a fixed workload of the audio step's kind (none of the
+// game's code, so a slower note cannot slow its own reference) once a tick for AUDIO_CAL_PASSES ticks, just before and
+// just after the five samples; their mean median is the boot's pass. The empty physics frame of platform_susp_cost
+// (P2-357's reference) does not follow this speed: with Godot clamped to the efficiency cores the note's script ran 2x
+// slower (0.0258 ms) while the empty frame stayed at 0.489 ms. judged = tickMs x AUDIO_CAL_REF_US / the pass; the
+// 0.02 ms line holds at the pass of a quiet boot (68 us: 68 and 69 at load 4.4 on 2026-11-25, the note's raw step
+// 0.0081 to 0.0114 ms that boot; clamped to the efficiency cores the pass read 178 us and the raw step 0.0178 to
+// 0.0236 ms). A pass over AUDIO_CLEAN_RATIO x the reference (kit.config.json
+// perfWindow.maxRefRatio) is a slow boot: the 0.02 line is NOT JUDGED there, but the judged number must still stay
+// under AUDIO_SLOW_CEIL_MS (twice the line), so a step twice the budget fails on any boot. The raw ms, the pass and the
+// load are printed with every sample.
+const AUDIO_BUDGET_MS = 0.02;
+const AUDIO_CAL_REF_US = 68;
+const AUDIO_CAL_PASSES = 120;
+const AUDIO_CLEAN_RATIO = 1.25;
+const AUDIO_SLOW_CEIL_MS = 0.04;
+const calibrate = async (label) => {
+  const c = await D.car('audio', { calibrate: AUDIO_CAL_PASSES });
+  const row = { label, us: c.calibrateUs, p10Us: c.p10Us, passes: c.passes, load: window.__hostLoad ? window.__hostLoad() : null };
+  S.log(`audio reference pass ${label}`, row);
+  return row;
+};
+const audio = { samples: [], ref: [] };
 try {
+  audio.ref.push(await calibrate('before'));
   const rpmNow = async () => { const a = await D.car('audio'); return { rpm: a.rpm, gear: a.gear, shifting: a.shifting }; };
   // waits in sim time until the engine reads as asked (the hook is async, so it is polled every 0.05 s of sim)
   const waitEngine = async (ok, simS, label) => {
@@ -149,6 +174,13 @@ try {
   const full = await sample('third_full_load', 0.5);
   D.input('throttle', 0);
   await stopNow();
+  audio.ref.push(await calibrate('after'));
+  const passes = audio.ref.map((f) => f.us).filter((x) => x > 0);
+  audio.passUs = passes.length === audio.ref.length ? Math.round(passes.reduce((a, b) => a + b, 0) / passes.length * 100) / 100 : null;
+  audio.speed = audio.passUs > 0 ? Math.round(audio.passUs / AUDIO_CAL_REF_US * 1000) / 1000 : null;
+  audio.clean = audio.speed > 0 && audio.speed <= AUDIO_CLEAN_RATIO;
+  audio.load = audio.ref.map((f) => f.load && f.load.avg1);
+  if (!(audio.passUs > 0)) problems.push(`audio: no reference pass measured (${JSON.stringify(audio.ref)})`);
   // the meter's reading is its peak hold over the window (the mean of block peaks reads a slow idle low: at 800 rpm many
   // 11 ms mix blocks hold no firing pulse); the mean lift is printed beside it
   audio.liftDb = Math.round((full.busHoldDb - idle.busHoldDb) * 100) / 100;
@@ -158,7 +190,11 @@ try {
   for (const r of audio.samples) {
     if (!(r.pitchErrPctMax <= 3 && r.pitchErrPct <= 3)) problems.push(`audio ${r.label}: loop pitch ${r.pitchErrPctMax}% off the engine rpm (3 or less)`);
     if (!(r.audibleMax <= 2)) problems.push(`audio ${r.label}: ${r.audibleMax} loops heard at once (2 or less)`);
-    if (!(r.tickMs < 0.02)) problems.push(`audio ${r.label}: the script costs ${r.tickMs} ms a tick (under 0.02)`);
+    r.judgedMs = audio.speed > 0 ? Math.round(r.tickMs / audio.speed * 10000) / 10000 : null;
+    r.verdict = !(audio.speed > 0) ? 'no_reference' : !audio.clean ? (r.judgedMs < AUDIO_SLOW_CEIL_MS ? 'not_judged' : 'fail') : r.judgedMs < AUDIO_BUDGET_MS ? 'ok' : 'fail';
+    const at = `raw ${r.tickMs} ms, reference pass ${audio.passUs} us = ${audio.speed} x the quiet ${AUDIO_CAL_REF_US} us, load ${audio.load.join(' and ')}`;
+    S.log(`audio ${r.label} script cost: judged ${r.judgedMs} ms a tick at a quiet boot's speed (${at}): ${audio.clean ? r.verdict : r.verdict === 'fail' ? 'FAIL (over ' + AUDIO_SLOW_CEIL_MS + ' ms on a slow boot)' : 'NOT JUDGED (the reference over ' + AUDIO_CLEAN_RATIO + ' x: a slow boot)'}`);
+    if (r.verdict === 'fail') problems.push(`audio ${r.label}: the script costs ${r.judgedMs} ms a tick at a quiet boot's speed (want under ${audio.clean ? AUDIO_BUDGET_MS : AUDIO_SLOW_CEIL_MS + ' on a slow boot'}; ${at})`);
     if (r.missing && r.missing.length) problems.push(`audio ${r.label}: missing loops ${r.missing.join(', ')}`);
   }
   if (!(launch.onLoad && launch.rpm >= 1300 && launch.rpm <= 1500)) problems.push(`audio launch: ${launch.rpm} rpm, on load ${launch.onLoad} (want the clutch slip at about 1,400 on load)`);
@@ -170,7 +206,7 @@ try {
   problems.push(`audio: ${String(err && err.message || err).slice(0, 300)}`);
 }
 const sum = {
-  audio: { liftDb: audio.liftDb, meanLiftDb: audio.meanLiftDb, gapMs: audio.gapMs, shifts: audio.shifts, samples: audio.samples.map((r) => [r.label, r.rpm, r.gear, r.pitchErrPctMax, r.audibleMax, r.busHoldDb, r.busMeanDb, r.tickMs]) },
+  audio: { liftDb: audio.liftDb, meanLiftDb: audio.meanLiftDb, gapMs: audio.gapMs, shifts: audio.shifts, passUs: audio.passUs, speed: audio.speed, clean: audio.clean, load: audio.load, ref: audio.ref, samples: audio.samples.map((r) => [r.label, r.rpm, r.gear, r.pitchErrPctMax, r.audibleMax, r.busHoldDb, r.busMeanDb, r.tickMs, r.judgedMs, r.verdict]) },
   zeroTo100S: e.zeroTo100S, topSpeedKmh: e.topSpeedKmh, reachedKmh: e.reachedKmh, computedTopKmh: e.computedTopKmh,
   shift12: s12 && [s12.rpmBefore, s12.rpmAtShift, s12.rpmEngaged], rpmMoving: [e.minRpmMoving, e.maxRpmMoving], launchRpm: e.launchRpm,
   coast: [c.liftKmh, c.afterKmh, c.gear], ramp: [r.entryKmh, r.minKmh, r.exitKmh, r.lostKmh],
