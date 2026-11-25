@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T02:31:41.798Z",
+  "updated": "2026-11-25T02:35:16.363Z",
   "phases": [
     {
       "id": "P0",
@@ -16494,6 +16494,29 @@
       "created": "2026-11-25T02:30:41.726Z",
       "model": "opus",
       "type": "look"
+    },
+    {
+      "id": "P2-354",
+      "phase": "P2",
+      "title": "Checkpoint 2 red: game load time 10 to 15 s on main 47601d08 (8 of 13 quick scenarios over the 10 s fail line, boot_title 12 s) and the pilot bake 620 s over its 600 s line",
+      "desc": "Checkpoint 2 (owner rule: quick every 3 or 4 merges) on main 47601d08 at machine load 4 to 5: quick 5/13, every failure is load time (boot_title 12.1 s, hooks_contract 11.5, city_ito_flyover_drive 15.1, city_chandni_walk 13.9); checkpoint 1 on 809a87cf read load 5 to 9 s. Merges since: P2-348 (goods, layers), P2-349 (car rig levels), P2-320 (surface_b shader room rays and props, module_mesh, kit_shopfront), P2-321 (placement fit, 426 jaali screens), P2-351 (street counting). Also tools/bake/report/pilot_timing.test.mjs: whole bake 620 s against pilotFullMin 10 min (repair 162 s, terrain 143 s, mesh 122 s). The orchestrator is bisecting boot_title across the merges (scratchpad bisect); use its result. Find the cause, fix it, and prove load under its line on main.",
+      "accept": [
+        "The commit that raised the load time named with boot_title and hooks_contract load times before and after it, 2 runs each",
+        "The fix brings quick's scenarios back under the 10 s load line at normal machine load (quick run printed)",
+        "pilot_timing: bake time under its line, or the line raised with a written reason if the bake honestly grew",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-25T02:35:16.363Z",
+      "model": "opus",
+      "type": "bug"
     }
   ]
 }

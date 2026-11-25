@@ -176,3 +176,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 08:00 added 2 tasks: P2-352, P2-353
 - 2026-11-25 08:00 [P2-351] done: Root cause: the street counting rule read the stored pass (7.5 bar), so kinds merged under the one round rule left the street. streetStanding in scores.mjs also takes a critic score of 7.0 or more with no line under 6 from 2026-11-24 on; no record edited. Self-check: kiosks 6 on pd01_chowk (range 4 to 8, was 0), shots pd01k_kiosk read, failing-then-passing test in dressing.test.ts, 50 plus 67 related tests passed, typecheck ok. Red lines left: balance on P2-307, rescore P2-352, poles and cables P2-353.
 - 2026-11-25 08:01 [P2-350] start (attempt 1): Golden street shops as real folded rooms: each wall its own straight-on image, so no wall ever stretches (owner 2026-11-25)
+- 2026-11-25 08:05 added 1 tasks: P2-354
