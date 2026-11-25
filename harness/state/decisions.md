@@ -235,3 +235,6 @@ With the drivetrain, gears shift by rpm only (up at 3,900, down at 1,500, as lad
 
 ## 2026-11-25 P2-348 kiosk triangle budget
 cc_kiosk_sandstone kept within the medium prop 2,000 triangle budget (1,980) by dropping the chamfers of its 12 small stone brackets, to fit printed stock. Why: stock reads at walk-up range, bracket chamfers do not.
+
+## 2026-11-25 P2-349 rig posed by camera level
+The running gear is posed each tick only at the level the camera needs (all parts within 28.5 m, hubs and wheels past that, nothing out of view); arms, springs and frame are hidden past 25 m anyway. Saves about 0.018 ms a car (A/B in one session: all posed 0.0474, auto 0.0234). Why: posing every part of every car every tick was the cost rise after P2-326, not the drivetrain.
