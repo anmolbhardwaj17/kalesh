@@ -1,0 +1,166 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-364",
+  "commit": "4dbd24f0",
+  "sha": "4dbd24f08c77d4a4bb773469528db1adae850786",
+  "date": "2026-11-25",
+  "hash": "d72528db0224e943",
+  "from": "harness/reports/critic/P2-364.md",
+  "imported": "2026-11-25T14:05:18.855Z",
+  "recorded": [
+    "lm_fort_barrack",
+    "lm_fort_naubat_khana",
+    "lm_fort_diwan_i_aam",
+    "lm_fort_marble_palace",
+    "lm_fort_chhatta_chowk",
+    "lm_fort_workshop"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_fort_barrack",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 4.5,
+        "wear": 5.5,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 6,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "three storey block with arcaded verandahs, gables and chimneys reads as the British barracks of the 2015-08-06 photo, but arches are bare dark caves, no verandah rails, shutters or glazing (fi_barrack_10m_day",
+        "size": "3 storeys, arch rows at human scale, plinth about 0.6 m (fi_barrack_10m_day",
+        "material": "the walls are dark charcoal stone where the 2015-08-06 and 2017-12-25 photos show pale lime plaster with red brick trim; wrong colour for the kind (fi_barrack_40m_day, fi_barrack_2m_day",
+        "wear": "soft stains on the string courses only, walls clean and uniform (fi_barrack_2m_day",
+        "detail": "red arch hoods and keystones, no windows, doors, rails, signs or museum boards at 2 m (fi_barrack_2m_day",
+        "mounting": "stands on a red plinth on the lawn, kerb and path beside (fi_barrack_10m_day",
+        "light": "at night the walls glow cream as if sunlit, no visible lamp source (fi_owner_gate_night",
+        "game": "a believable fort-lawn block, but not the pale colonial look the owner expects"
+      },
+      "note": "Average 5.9. Next: lime plaster colour, glazed shutters, verandah rails, a museum board, a lit door"
+    },
+    {
+      "id": "lm_fort_naubat_khana",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "gatehouse with a central pointed arch, side niches, upper arcade and two chhatris matches the 2019-12-03 photo in plan (p2364_side_by_side, fi_naubat_35m_day",
+        "size": "three storeys, arch 5 m, fits the footprint (fi_naubat_35m_day",
+        "material": "red sandstone block courses with a white parapet band, but flat colour and no carving (fi_naubat_3m_day",
+        "wear": "clean, block texture shows a little variation (fi_naubat_3m_day",
+        "detail": "the photo has carved panels, jali windows and a railing along the path; here the upper arches are dark voids (fi_naubat_35m_day",
+        "mounting": "sits on a plinth on the lawn, path leads to the arch (fi_naubat_35m_day",
+        "light": "at night orange and bright, reads lit from the ground but not clearly from a lamp (fi_owner_night",
+        "game": "a landmark you recognise at 35 m"
+      },
+      "note": "Average 6.5. Next: jali screens in the upper arches, carved panels, railing"
+    },
+    {
+      "id": "lm_fort_diwan_i_aam",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "long open arcade of multifoil arches, merlon parapet, two corner chhatris, raised plinth, as the 2023-11-29 photo (fi_diwan_45m_day, p2364_side_by_side",
+        "size": "11 bays, columns 3.5 m, plinth steps (fi_diwan_3m_day",
+        "material": "red sandstone blocks with variation, floor slabs in two tones (fi_diwan_3m_day",
+        "wear": "soft block variation, no stains or dust at the foot of columns (fi_diwan_3m_day",
+        "detail": "arch steps are blocky wedges, no white plaster cornice or throne alcove visible, the photo has a railed path (fi_diwan_45m_day",
+        "mounting": "columns on the plinth, bollard and rope path leads to it (fi_diwan_45m_day",
+        "light": "soft shadows under the roof by day; no night frame at the arcade (fi_diwan_45m_night",
+        "game": "a clear landmark and a place to walk into"
+      },
+      "note": "Average 7.1. Next: white cornice band, the marble throne alcove, finer arch profile"
+    },
+    {
+      "id": "lm_fort_marble_palace",
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 5.5,
+        "wear": 5.5,
+        "detail": 5,
+        "mounting": 7,
+        "light": 5,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "raised plinth, multifoil arcade, chhatris and a deep roof edge read as the Diwan-i-Khas photo (fi_khas_17m_night, p2364_side_by_side",
+        "size": "arcade, steps and chhatris at believable scale (fi_khas_17m_night",
+        "material": "flat cream stone with no inlay, no pierced screens, no polish; the 2019-12-03 photo is carved white marble (fi_marble_2m_day",
+        "wear": "clean everywhere, no stain, no discolouration (fi_marble_2m_day",
+        "detail": "arch fans are chunky wedges, voids behind arches are flat grey, no screens or railings (fi_marble_2m_day",
+        "mounting": "on a red plinth with stairs, a kerb shadow (fi_khas_17m_night",
+        "light": "at night the marble is blown to yellow white with no lamp source, edges lose all detail (fi_khas_17m_night",
+        "game": "reads as marble palace in the dark, not up close"
+      },
+      "note": "Average 6.0. Next: pierced jali in the arches, cooler marble, dimmer night, a lamp or two"
+    },
+    {
+      "id": "lm_fort_chhatta_chowk",
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 5.5,
+        "wear": 6,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 5,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "long vaulted arcade with arched shop bays and the gate-end arch matches the 2025-02-15 photo's tunnel (fi_chhatta_street_night, p2364_side_by_side",
+        "size": "street 6 m wide, shops 3 m (fi_chhatta_shop_2m_day",
+        "material": "plain cream plaster with crack lines drawn like snake marks, the photo is white plaster over carved stone and red trim (fi_chhatta_shop_2m_day",
+        "wear": "stains are soft blobs (fi_chhatta_shop_2m_day",
+        "detail": "shop stalls are brown boxes with flat cloth strips and stacked slabs, no bags, signs or people (fi_chhatta_shop_2m_day",
+        "mounting": "stalls sit on the floor in their bays (fi_chhatta_shop_2m_day",
+        "light": "night walls are overbright cream with nothing lighting them, the vault reads sunlit (fi_chhatta_street_night",
+        "game": "a covered bazaar you can walk, short of the real one"
+      },
+      "note": "Average 6.0. Next: dim the night walls, bags and signs in the stalls, carved arch faces"
+    },
+    {
+      "id": "lm_fort_workshop",
+      "scores": {
+        "shape": 5.5,
+        "size": 6.5,
+        "material": 5.5,
+        "wear": 5.5,
+        "detail": 4.5,
+        "mounting": 6.5,
+        "light": 6,
+        "game": 6
+      },
+      "why": {
+        "shape": "low sheds with a green net and scaffold poles, reads as work under cover but the net is one flat slab (fi_yard_6m_day",
+        "size": "shed height and the canteen's 3 m roof are right (fi_canteen_8m_day",
+        "material": "net is a flat green sheet with orange blotches, canteen wall is cream with snake cracks (fi_yard_6m_day, fi_canteen_8m_day",
+        "wear": "net blotches are the only wear (fi_yard_6m_day",
+        "detail": "canteen chairs are white blocks, tables are slabs, no stock, no board; the net hides the building (fi_canteen_8m_day",
+        "mounting": "poles and posts stand on the paving (fi_yard_6m_day",
+        "light": "day is fine, night not shot (fi_yard_6m_night",
+        "game": "fills the footprint with the right use"
+      },
+      "note": "Average 5.8. Next: pole scaffold with planks, a bag pile, a board, real chair shapes"
+    }
+  ]
+}
