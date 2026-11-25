@@ -10,10 +10,10 @@
   "files": [
     "game/assets/library/kit_cables/kit_cables.glb"
   ],
-  "sha256": "ce3347d869a5a49610c4bf3e501d5d047e31fec2f666d59370bfe0662aa9493c",
+  "sha256": "dbce16e6366e2047e9b51486c83dbbe1e0b968b629e19c689848ff53ff6f0b59",
   "measured": {
     "tris": [
-      1490,
+      1364,
       180,
       48
     ],
@@ -25,6 +25,6 @@
     "collision": "none",
     "scale": 1
   },
-  "date": "2026-11-19T20:32:29.588Z",
+  "date": "2026-11-25T03:30:07.087Z",
   "report": "harness/reports/intake/kit_cables.json"
 }

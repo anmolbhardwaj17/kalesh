@@ -17,6 +17,7 @@ import type { DressData, Edge, FitFn, Placement, Try } from '../bake/areas/dress
 import { findPatterns } from '../walk/walk.mjs';
 import { layPlans, lifePoints, metric, religiousOutside, streetLength } from '../bake/areas/dressing.ts';
 import { layBeds, layMedian, layPoints } from '../bake/areas/dressing_fixed.ts';
+import { layWires } from '../bake/areas/dressing_wires.ts';
 import type { Bed, ScreenRing } from '../bake/areas/dressing_fixed.ts';
 
 /** A dressing footprint keeps this clear of a car lane's edge (m): the lane's edge is the kerb line. */
@@ -224,7 +225,7 @@ export function auditPlaced(placed: Placement[], data: DressData, inLane: (x: nu
     const a = (out[p.area ?? '(none)'] ??= { n: 0, lane: 0, crossing: 0, junction: 0, doorway: 0, view: 0, kerb: 0 });
     a.n++;
     const kd = data.kinds[p.k];
-    if (!kd) continue;
+    if (!kd || kd.hang) continue;
     const fx = -Math.sin(p.yaw);
     const fz = -Math.cos(p.yaw);
     const hu = Math.max(0, kd.half[0] * p.s - 0.05);
@@ -412,7 +413,25 @@ export function placeRecipes(c: Ctx): void {
     medianTries.push(...laid.tries);
     beds.push(...laid.beds);
   }
-  const held = [...pinned.map((p) => p.t as Try), ...beds.map((b) => b.t), ...medianTries];
+  // the electric poles and their cables (P2-353): the poles hold their ground before the recipes, the cables hang
+  const walls = d.edges.filter((e) => e.kind.endsWith(':building'));
+  const wires = layWires(d.data.wires ?? {}, byArea, walls, d.data, {
+    fit: first,
+    groundY: (x, z) => setY('foot', x, z),
+    inLane: (x, z, y) => lanes.clearance(x, z, y) < DRESS_LANE_CLEAR,
+    buildDist: (x, z) => c.field(inp.buildDist, x, z),
+    roofY: (x, z) => {
+      const k = inp.roofY ? cellOf(g, x, z) : -1;
+      return k < 0 ? NaN : (inp.roofY?.[k] as number);
+    },
+    lamps: poles,
+  }, inp.seed ^ 0x353);
+  for (const [why, n] of Object.entries(wires.refused)) stat(`dress_wire_refused_${why}`, n);
+  stat('dress_wire_poles', wires.poles.length);
+  stat('dress_wire_spans', wires.spans.length);
+  plan.dressPreview = d.preview ?? [];
+  plan.dressWires = { poles: wires.poles.length, spans: wires.spans.length, refused: wires.refused, laneClearance: wires.clearance };
+  const held = [...pinned.map((p) => p.t as Try), ...beds.map((b) => b.t), ...medianTries, ...wires.tries];
   const freshHeld = (): FitFn => {
     const f = fresh();
     for (const t of held) f(t, true);
@@ -421,7 +440,7 @@ export function placeRecipes(c: Ctx): void {
   for (const p of pinned) delete p.t;
   let placed = layPlans(d.plans, byArea, d.data, freshHeld, inp.seed ^ 0x13);
   const bedItems = new Set(beds.flatMap((b) => b.items));
-  placed = [...pinned, ...beds.flatMap((b) => b.items), ...medianItems.filter((p) => !bedItems.has(p)), ...placed];
+  placed = [...pinned, ...beds.flatMap((b) => b.items), ...medianItems.filter((p) => !bedItems.has(p)), ...wires.poles, ...wires.spans, ...placed];
   plan.dressScreenRings = screenRings;
   plan.dressBeds = beds.map((b) => ({ area: b.t.edge, ring: b.items[0]?.area ?? null, x: b.t.x, z: b.t.z, fenceM: Math.round(b.fenceM * 10) / 10, plants: b.items.filter((p) => p.k !== b.t.kind).length }));
   const bad = religiousOutside(placed, d.data, d.worship);
@@ -432,7 +451,7 @@ export function placeRecipes(c: Ctx): void {
   // the clone and pattern check of the walk shots (P2-135) on the laid props: a run of one kind at one step (where
   // edge pieces join two groups, or a crowded edge packs a kind at its gap) loses every DEROW_EVERY-th member
   // (the blueprint points and the beds are laid by hand rule, not by spacing: left out of the search)
-  const fixed = new Set<Placement>([...pinned, ...beds.flatMap((b) => b.items), ...medianItems, ...placed.filter((p) => p.f)]);
+  const fixed = new Set<Placement>([...pinned, ...beds.flatMap((b) => b.items), ...medianItems, ...wires.poles, ...wires.spans, ...placed.filter((p) => p.f)]);
   const derowed = derow(placed.filter((p) => !fixed.has(p)), d.data, d.tileM ?? 250);
   if (derowed.size) {
     stat('dress_derowed', derowed.size);
@@ -454,7 +473,8 @@ export function placeRecipes(c: Ctx): void {
     return true;
   };
   stat('dress_detwinned', detwin(placed, d.data, inp.seed ^ 0x7a, footFits));
-  for (const p of placed) p.y = setY((p.edge ?? 'open').split(':')[0] as string, p.x, p.z);
+  // (a hung bay keeps its own height: its ends are on the poles)
+  for (const p of placed) if (!p.span) p.y = setY((p.edge ?? 'open').split(':')[0] as string, p.x, p.z);
   plan.dress = placed;
   // the kerb audit (P2-321): every prop of a kind with kerb_m stands that far off the kerbs and the carriageway
   const overhangs = d.onKerbway ? kerbOverhangs(placed, d.data, d.onKerbway) : [];
@@ -474,7 +494,7 @@ export function placeRecipes(c: Ctx): void {
     let l = taken.get(k);
     if (!l) taken.set(k, (l = []));
     const kd = d.data.kinds[p.k];
-    if (kd) l.push({ x: p.x, z: p.z, fx: -Math.sin(p.yaw), fz: -Math.cos(p.yaw), hu: kd.half[0] * p.s, hv: kd.half[1] * p.s });
+    if (kd && !kd.hang) l.push({ x: p.x, z: p.z, fx: -Math.sin(p.yaw), fz: -Math.cos(p.yaw), hu: kd.half[0] * p.s, hv: kd.half[1] * p.s });
   }
   const free = (x: number, z: number): boolean => {
     const k = classAt(x, z);

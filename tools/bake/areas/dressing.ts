@@ -9,6 +9,7 @@
 // Pure: the plot pass (tools/plots/place_recipes.ts) gives the edges and says whether a footprint fits the ground.
 
 import { layFormal } from './dressing_formal.ts';
+import { Line } from './dressing_line.ts';
 
 export type XZ = [number, number];
 export const LEVELS = ['none', 'rare', 'low', 'medium', 'high', 'very_high'] as const;
@@ -36,6 +37,9 @@ export interface DressKind {
   /** Metres its footprint keeps off every kerb stone and the carriageway (P2-321, owner 2026-11-24: a bus shelter's
    * plinth stands fully on its footpath, set back from the kerb face); the placement audit counts any that does not. */
   kerb_m?: number;
+  /** Hangs overhead from its supports (a cable bay, P2-353): it stands on no ground, so the ground audit, the kerb check
+   * and the life points leave it out. */
+  hang?: boolean;
 }
 
 /** One way a class is laid: a kind, its share of the class, the edges it stands on and how. */
@@ -208,6 +212,8 @@ export interface DressData {
   beds?: Record<string, BedSpec>;
   /** The designed median per ring id (P2-310). */
   medians?: Record<string, MedianSpec>;
+  /** Electric poles and their cables per ring id (P2-353, dressing_wires.ts). */
+  wires?: Record<string, import('./dressing_wires.ts').WireSpec>;
 }
 
 export interface LifeRates {
@@ -241,6 +247,9 @@ export interface Placement {
   /** Laid formally (P2-310): a designed line or a blueprint place; never derowed or detwinned, and the dress record
    * carries a 1 at its end so the walk shots' clone check leaves it out. */
   f?: boolean;
+  /** A hung bay (P2-353, dressing_wires.ts): its chord over the bay [x, y, z] (the game's basis x column) and its vertical
+   * scale; the bay hangs from its ends, it stands on no ground. */
+  span?: [number, number, number, number];
 }
 
 export interface LifePoint {
@@ -301,43 +310,7 @@ export function hashStr(s: string): number {
   return h >>> 0;
 }
 
-/** A polyline walked by arc length: point, tangent and the inward normal (left of travel, where the walk is). */
-export class Line {
-  readonly pts: XZ[];
-  readonly acc: number[] = [0];
-  readonly length: number;
-  constructor(pts: XZ[]) {
-    this.pts = pts;
-    let s = 0;
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1] as XZ;
-      const b = pts[i] as XZ;
-      s += Math.hypot(b[0] - a[0], b[1] - a[1]);
-      this.acc.push(s);
-    }
-    this.length = s;
-  }
-  at(s: number): { x: number; z: number; tx: number; tz: number; nx: number; nz: number } {
-    const t = Math.min(Math.max(s, 0), this.length);
-    let lo = 0;
-    let hi = this.acc.length - 1;
-    while (hi - lo > 1) {
-      const mid = (lo + hi) >> 1;
-      if ((this.acc[mid] as number) <= t) lo = mid;
-      else hi = mid;
-    }
-    const a = this.pts[lo] as XZ;
-    const b = this.pts[Math.min(lo + 1, this.pts.length - 1)] as XZ;
-    const seg = (this.acc[Math.min(lo + 1, this.acc.length - 1)] as number) - (this.acc[lo] as number);
-    const u = seg > 1e-9 ? (t - (this.acc[lo] as number)) / seg : 0;
-    let tx = b[0] - a[0];
-    let tz = b[1] - a[1];
-    const l = Math.hypot(tx, tz) || 1;
-    tx /= l;
-    tz /= l;
-    return { x: a[0] + (b[0] - a[0]) * u, z: a[1] + (b[1] - a[1]) * u, tx, tz, nx: -tz, nz: tx };
-  }
-}
+export { Line } from './dressing_line.ts';
 
 /** The recipe with what it extends laid under it (class by class). */
 export function recipeOf(data: DressData, name: string, seen: string[] = []): Record<string, Entry[]> {
@@ -383,6 +356,11 @@ export function checkDressing(data: DressData, library: Set<string>, accepted?: 
   }
   for (const [ring, b] of Object.entries(data.beds ?? {})) named.push([`beds ${ring}`, b.fence], [`beds ${ring}`, b.plant]);
   for (const [ring, m] of Object.entries(data.medians ?? {})) for (const k of [m.planter, m.sapling, m.screen, m.box, m.fence, m.plant]) named.push([`median ${ring}`, k]);
+  for (const [ring, w] of Object.entries(data.wires ?? {})) {
+    named.push([`wires ${ring}`, w.pole], [`wires ${ring}`, w.cable]);
+    if (w.cross && !data.wires?.[w.cross.from]) out.push(`wires ${ring}: crosses from ${w.cross.from}, which has no wires`);
+    if (!w.pitch && !w.cross) out.push(`wires ${ring}: neither a pitch nor a cross`);
+  }
   for (const [where, k] of named) {
     if (!library.has(k)) out.push(`${where}: ${k} is not a library kind`);
     else if (!data.kinds[k]) out.push(`${where}: ${k} has no footprint in kinds`);
@@ -415,7 +393,10 @@ export function withoutUnaccepted(data: DressData, accepted: Set<string>): { dat
   // a designed median keeps its rhythm only whole: a kind under the bar leaves the whole median bare until it passes
   const medians: Record<string, MedianSpec> = {};
   for (const [ring, m] of Object.entries(data.medians ?? {})) if ([m.planter, m.sapling, m.screen, m.box, m.fence, m.plant].map(keep).every(Boolean)) medians[ring] = m;
-  return { data: { ...data, recipes, points, beds, medians }, dropped: [...dropped].sort() };
+  // cables hang on their poles: a ring's wires stand only whole (P2-353)
+  const wires: NonNullable<DressData['wires']> = {};
+  for (const [ring, w] of Object.entries(data.wires ?? {})) if ([w.pole, w.cable].map(keep).every(Boolean)) wires[ring] = w;
+  return { data: { ...data, recipes, points, beds, medians, wires }, dropped: [...dropped].sort() };
 }
 
 /** Target per 100 m of street of each class for a profile's merged values. */
