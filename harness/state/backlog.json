@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T04:55:50.431Z",
+  "updated": "2026-11-25T05:31:38.059Z",
   "phases": [
     {
       "id": "P0",
@@ -16640,7 +16640,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Also red on main: test_module_size, game/world/world_stream.gd at 605 lines (P2-355); and landmark_street_haze red_fort_2500_golden fails (0.003 luma, floor 0.03) on main per the P2-356 builder: find the commit and fix or list. My P2-328 and P2-355 self-checks ran filtered test lists: from now on run the full Godot suite once before a merge."
+      ],
       "created": "2026-11-25T04:39:47.463Z",
       "model": "opus",
       "type": "bug"
