@@ -364,3 +364,12 @@ By: builder P2-422.
 
 ## 2026-11-26 Golden sign-off judged on the corridor; PD-01 surroundings after
 The look-judge's first PD-01 verdict (not final, 151 findings) mostly judged blocks the golden tasks never touched: all 24 walk stops sat about 180 m north of the corridor, the market and Chowk board views never reached the packet, and the shots ran with street life off. Orchestrator call: the golden sign-off is judged on the golden scope (the corridor of GOLDEN_STREET.md, x 0.660 to 0.740 km, y 4.620 to 4.800 km, its ten fixed views, life on; P2-429 fixes the packet). Zone-wide final for PD-01 still needs the surroundings tasks P2-437 to P2-439, the t01 drive (waits on the KG-S1 bake) and the Jama Masjid edge. Order: P2-429, then the corridor fixes P2-430 to P2-433, the shared systems P2-434 to P2-436, then a golden-scope re-judge; P2-437 to P2-439 after.
+
+## 2026-11-26 Judge scope and edges (P2-429)
+`judge.mjs --scope golden` keeps the walk inside the blueprint's `golden.corridor` and writes `judgeScope` into the packet and the report; such a report signs the corridor only, and `zones.mjs final` refuses any report whose scope is not zone. Every judge shot run has life on. A boundary line inside a site compound (the Red Fort footprint, which the walk raster draws as one block) takes a fallback pose on the compound's open ground (`openSites`), the walk itself keeps the old raster so the zone walk does not change. Correction to the entry above: KG-S1 is baked (its block tiles 3_-22 and 4_-22 lie over game tiles 5_-21 to 6_-20, all in the index); t01 failed because its start stood inside the fort compound, 149 m from any road. The start now moves to the nearest road of PD-01 and t01 has 80 frames. The 'neighbour not baked' rule exists for a truly unbaked neighbour (blocksFinal false under the golden scope, true zone-wide).
+Why: the golden sign-off must be judged on what the golden tasks built, and a judge input must never say a cause that the data does not show.
+By: builder P2-429.
+
+## 2026-11-25: Golden street signed off by Anmol
+Quote: "install looks okay, so I think Golden Street is ready for sign up from my side. [asked to confirm: sign off now or after the fixes] Sign off now"
+See harness/data/stages.json (stage golden).
