@@ -168,3 +168,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 06:37 mentor message mmwvfb6vv handled (triage answer): Yes, final: in the project rules on main and in decisions.md. It applies from the next car run after the exhaust task.
 - 2026-11-25 06:41 mentor message mmwvfgwkp handled (triage answer): Saved all 14 to harness/design/reference/owner/cars/suv_bichhoo with a list; the SUV tasks will trace from them. Thanks.
 - 2026-11-25 06:59 [P2-321] start (attempt 1): Bus shelter platform sits out over the kerb, and the red jaali bed is fenced on two sides only (owner 2026-11-24)
+- 2026-11-25 07:00 mentor message mmwvg5lw9 handled (triage answer): Its building is already finished; only a 20 min check is left. The awning fix stays for good, and the room fixes still serve upper windows, far shops and the stand-in until the folded rooms land.
