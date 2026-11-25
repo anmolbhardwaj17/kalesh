@@ -337,3 +337,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-25 17:36 replan RP-76 from note mmww2v9t0: applied: P2-420 builder told: dashboard play choice for the test SUV
 - 2026-11-25 17:36 mentor message mmww2v9t0 handled (triage direction): Got it: no command. The builder is adding a Test SUV choice next to Play latest build on the dashboard, one click starts you in the SUV.
 - 2026-11-25 17:39 mentor message mmww2zfw6 handled (triage answer): My mistake: the rule is one street builder plus one car builder, and I ran two extra car-lane jobs in spare folders. They push machine load to 38 and slow every run. The two small extras finish, then back to two builders.
+- 2026-11-25 17:43 replan RP-77 from note mmww33zlg: applied: decisions.md entry; notes on P2-166, P2-366, P2-367
+- 2026-11-25 17:43 mentor message mmww33zlg handled (triage direction): Recorded: no second street builder; one thorough verifier per district; each district gets its own targets from its own photos, only common props carry over; your sign-off every 3 districts and at each playable mission.
