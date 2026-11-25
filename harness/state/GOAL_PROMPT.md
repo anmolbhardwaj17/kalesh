@@ -2,6 +2,17 @@
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
+## Where it stopped (2026-11-26 03:30 IST)
+
+- GOLDEN STREET SIGNED by the owner 2026-11-26 ("install looks okay, so I think Golden Street is ready for sign up from my side" + "Sign off now"), recorded with stagesignoff golden. Notice N43 resolved. The /goal of the golden street is met.
+- Merged today: P2-364 Red Fort inside (partial), P2-333/334 car parts, P2-339 Bichhoo refs, P2-163/309 perf judge and baseline, P2-425 full-detail Scorpio N, P2-307 balance pass, P2-426 rules row and digest cap, P2-427 Play opens the Scorpio N, P2-422 one fort sandstone (partial), P2-335 import intake (partial), P2-165 gate (partial: judge exam passed 54/60 on _exam/2026-11-25_3; PD-01 verdict not final, 151 findings).
+- In flight at the handoff, saved as WIP commits (resume them: task.mjs next prints RESUME):
+  - P2-429 judge packet for the golden corridor (life on, the 30 fixed views, corridor walk, edges), main checkout, branch task/P2-429-golden-judge-packet, commit e1d9767a.
+  - P2-344 Bichhoo round 2 (player car cut gently to 200k to 300k, traffic 15k, fix pillar shards, tailgate patch, cabin), .worktrees/cars, branch task/P2-335-344-bichhoo-import, commit 93ed699e. Last round (2 of 2).
+- Next street work in order: P2-429, P2-430 to P2-433 (corridor night, dusk, life, market blocks), the owner's walk notes P2-440 to P2-444 (moat, floodlight glare and ground spill, temple beacon, road patch, Chowk density), P2-434 to P2-436, golden-scope re-judge; P2-437 to P2-439 surroundings after. P2-428 Red Fort finish. Districts (P2-365 on) now allowed per the owner's A to D calls (decisions.md "District speed-ups").
+- Modes: one street builder plus one car builder; dashboard runs from .worktrees/cars2 (detached at main) on port 4488; the Play button opens Meera in the full-detail Scorpio N (suv_n_raw, real badges, strip before release in DEFERRED.md).
+- Never edit rules.json or brief_digest.json while a judge exam runs (knowledge line).
+
 ## Where it stopped (2026-11-25 10:30 IST, fresh session for the log size, 34 MB)
 
 - Later on 2026-11-25: merged P2-164 (PR 256), P2-332 (255), P2-363 (257), P2-420 (258, dashboard Test SUV buttons). Running: P2-364 Red Fort interior (main checkout), P2-333 with P2-334 part builders (.worktrees/cars). The dashboard on port 4488 now runs from .worktrees/cars2 (detached at main 314a1979, its own play copy) because the main checkout is on a task branch; restart it from the main checkout once that is back on main. Owner calls on districts: decisions.md 'District speed-ups'. Back to one street builder plus one car builder (owner).
