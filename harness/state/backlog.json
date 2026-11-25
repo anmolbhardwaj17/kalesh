@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T14:36:56.726Z",
+  "updated": "2026-11-25T14:37:08.128Z",
   "phases": [
     {
       "id": "P0",
@@ -16004,8 +16004,8 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "attempt 1 failed: Critic: veh_lamp_head 6.19 (shape 5, wear 5), veh_lamp_tail 6.13 (wear 5, shape 5.5): three round bowls in a pod, toy-like beside the photos. Shimmer of bay_front34: 32 px whole view (22 on the older wheel mesh, P2-326), body exactly 10 with no margin. scenarios.json note for platform_cabin still says pack plus running gear."
       ],
@@ -16013,7 +16013,14 @@
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "started": "2026-11-25T11:04:03.293Z"
+      "started": "2026-11-25T14:37:08.127Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Second and last round, lamps and shimmer only: head and tail lamps as swept outlines that follow the body corner (no three round bowls in a pod), a light signature strip, a larger wrapped tail unit with an LED strip pattern, soft lens haze and dust, from the two dated photos; body shimmer in bay_front34 at 8 px or fewer (margin under 10), the 22 px on the older wheel mesh stays with P2-326 (orchestrator call: the line counts the body this task builds); fix the platform_cabin note in scenarios.json (pack, not pack plus running gear). Nothing else changes; P2-334 passed.",
+          "at": "2026-11-25T14:37:08.128Z"
+        }
+      ]
     },
     {
       "id": "P2-334",
