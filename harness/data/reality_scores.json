@@ -1304,10 +1304,16 @@
       "id": "kit_shop",
       "task": "P2-350",
       "date": "2026-11-25",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "f1f1756b",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-350 5012998",
+      "commit": "5012998",
+      "source": {
+        "report": "harness/data/critic/P2-350/2026-11-25.json",
+        "role": "verifier",
+        "task": "P2-350",
+        "commit": "5012998"
+      },
       "sheet": "harness/reports/reality/kit_shop.jpg",
       "refs": [
         "harness/design/reference/reality/kit_shop/01.jpg",
@@ -1315,21 +1321,31 @@
         "harness/design/reference/reality/kit_shop/00.jpg"
       ],
       "scores": {
-        "shape": 7.5,
+        "shape": 8,
         "size": 7.5,
         "material": 7,
-        "wear": 6.5,
+        "wear": 7,
         "detail": 7,
         "mounting": 7.5,
         "light": 7.5,
-        "game": 7.5
+        "game": 8
       },
-      "average": 7.25,
+      "why": {
+        "shape": "a real recess and box room, level floor, straight shelf verticals, side walls at true 90 degrees from 1.5 m and 3 m (p50v_front_1m5, p50v_side_w, p50v_own_b, p50x_v3_mid",
+        "size": "room about 3 m deep, counter hip high, stool, sacks and cartons at human scale (p50v_front_1m5, p50x_v3_mid",
+        "material": "each wall is a flat photo cut with no stretch, still soft and print-like at 1.5 m; the side walls are stand-ins (p50v_front_1m5, p50v_side_w",
+        "wear": "stained plaster, chipped dado, dusty floor edge, but the floor and shelves are clean (p50v_front_1m5",
+        "detail": "real stool, counter, sacks, tube lights and fan are objects; shelf goods are print (p50x_v3_mid, p50v_own_a",
+        "mounting": "sill, pillars, jambs and awning sit on the walk with a real shadow, no gap at the opening (p50v_own_c, p50x_v3_mid",
+        "light": "real sun patch and shadow edge on the floor and side wall, night room lit from inside (p50v_front_1m5, p50n2_own_c",
+        "game": "trades read at once, open and welcoming, the room is right from any angle (p50v_own_a, p50v_side_e"
+      },
+      "average": 7.44,
       "meets": false,
       "pass": false,
-      "notes": "P2-350 folded rooms: real recess, panels from stand-in nets (photo unfolded through its pinhole), sun patch with the lintel shadow, props as boxes; shelf goods still print, sacks are boxes",
+      "notes": "Average 7.44. Next: real per-wall owner nets, floor dust and wear, softer print on shelf goods",
       "status": "redo",
-      "round": 4,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-15",
@@ -1379,6 +1395,23 @@
             "detail": 7,
             "mounting": 7,
             "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7.5,
             "game": 7.5
           }
         }
