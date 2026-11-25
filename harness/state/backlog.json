@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T05:35:03.805Z",
+  "updated": "2026-11-25T06:11:45.708Z",
   "phases": [
     {
       "id": "P0",
@@ -15873,9 +15873,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Zebra stripes show polygonal edges, hairpin loops at the windscreen base and bonnet crease, and a jagged sill line at 1600 px (criterion 2); stripe.gdshader unregistered"
+      ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
