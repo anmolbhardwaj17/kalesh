@@ -20,7 +20,7 @@ Images (textures, decals, icons, portraits, keyart, backdrops, ui):
   fit-pending [--json]                           approved images whose in-game fit is not confirmed yet
   unreviewed [--json]                            delivered images not reviewed yet
   pending [--sfx|--music]                        requests that still need a final prompt
-  list [--status waiting|received|ready|redo] [--kind texture]
+  list [--status waiting|received|ready|redo] [--kind texture|sfx|music]   (images, models and sound cards)
 3D model (kind model, ids model_<name>, a .glb; rigged characters need a skeleton):
   add --kind model --id model_guard --intent "what it is" --prompt "step by step instructions for the owner"
       [--portrait portrait_guard] [--used-by L01] [--priority 2] [--batch "B3 models"]
@@ -216,10 +216,12 @@ switch (cmd) {
   case 'list': {
     const man = manifest();
     const want = str(args.status); const kind = str(args.kind);
-    const rows = files.assets().requests
+    // images and models, then the sound requests (P2-328: sfx and music cards list too; --kind sfx or music filters)
+    const sounds = [...files.sfx().requests.map((r) => ({ ...r, kind: 'sfx' })), ...files.music().requests.map((r) => ({ ...r, kind: 'music' }))];
+    const rows = [...files.assets().requests, ...sounds]
       .map((r) => ({ r, s: statusOf(r.id, r, man) }))
       .filter(({ r, s }) => (!want || s === want) && (!kind || r.kind === kind))
-      .map(({ r, s }) => `${s.padEnd(8)} p${r.priority} ${r.id} [${r.kind}] ${r.batch || ''}`);
+      .map(({ r, s }) => `${s.padEnd(8)} p${r.priority} ${r.id} [${r.kind}] ${r.kind === 'sfx' || r.kind === 'music' ? `${r.loop ? 'loop ' : ''}${r.duration_s} s, prompt: ${r.prompt ? 'yes' : 'none'}` : r.batch || ''}`);
     print(rows.join('\n') || 'none');
     break;
   }

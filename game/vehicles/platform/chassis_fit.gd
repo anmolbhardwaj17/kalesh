@@ -299,10 +299,26 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		# the visible running gear (P2-326, game/vehicles/platform/rig/): the rim design the sheet picks, the rim size
 		# (inches) from the chassis wheels, the drawn brake disc
 		"rig": {"rim": str(sheet.get("rim", "alloy_6")), "rimIn": _rim_size(str(wh.get("rim", "17 x 7"))).x,
-			"rimWidthIn": _rim_size(str(wh.get("rim", "17 x 7"))).y, "discM": float(br.get("disc_m", 0.30))},
+			"rimWidthIn": _rim_size(str(wh.get("rim", "17 x 7"))).y, "discM": float(br.get("disc_m", 0.30)),
+			"exhaust": exhaust_block(chassis.get("exhaust", {}), eng, n, BodyNeeds.box(n))},
 	}
 	t.set_meta("platform_fit", report)
 	return {"ok": true, "error": "", "errors": [], "tune": t, "report": report}
+
+
+## The exhaust of the visible running gear (P2-328, rig/rig_exhaust.gd): the chassis's exhaust (pipes, side, tip
+## diameter) and the engine's fuel and cylinders, and the tip at the body's exit mount in the Lean frame (x right, y up
+## over the ground at ride, z back; the body box is centred on the centre of mass along its length, so its rear face is
+## at half its length). A body with no exit mount gets one on the chassis's side: 30 percent of its width out, just
+## under the sill, flush with the rear face.
+static func exhaust_block(ex: Dictionary, eng: Dictionary, n: Dictionary, box: Vector3) -> Dictionary:
+	var side := -1.0 if str(ex.get("side", "rear_right")) == "rear_left" else 1.0
+	var at: Array = n.get("exhaust_exit_m", [])
+	var exit := Vector3(side * box.x * 0.3, float(n.sill_clearance_m) - 0.035, 0.0) if at.size() != 3 else Vector3(float(at[0]), float(at[1]), float(at[2]))
+	exit.z += box.z * 0.5
+	return {"pipes": int(ex.get("pipes", 1)), "side": "rear_left" if side < 0.0 else "rear_right", "tipM": float(ex.get("tip_m", 0.06)),
+		"exit": [snappedf(exit.x, 0.0001), snappedf(exit.y, 0.0001), snappedf(exit.z, 0.0001)], "fuel": str(eng.get("fuel", "petrol")),
+		"cylinders": int(eng.get("cylinders", 4))}
 
 
 ## The engine speed at a road speed (m/s) in each gear, clutch in (the report).

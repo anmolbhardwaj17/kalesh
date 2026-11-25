@@ -24,8 +24,11 @@ extends Node
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const Tune := preload("res://vehicles/vehicle_tune.gd")
 const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
+const RigExhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
+## Extra exhaust pictures for the cost probe (exhaust {copies}): the cost of one is the A/B over n of them.
+var _fx_copies: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -72,7 +75,103 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "rig":
 				return {"ok": true, "result": rig_report(v)}
 			return {"ok": true, "result": await _stats(v)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block)" % cmd}
+		"audio", "exhaust":
+			var v := _vehicle()
+			var ex: RefCounted = v.get("extras") if v != null else null
+			if ex == null:
+				return {"ok": false, "error": "car(%s): the player's vehicle is not a platform car with an engine (vehicle('use', {id: 'suv_mule'}))" % cmd}
+			if cmd == "audio":
+				return {"ok": true, "result": await _audio(ex.audio, o)}
+			return {"ok": true, "result": _exhaust(v, ex, o)}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, audio, exhaust)" % cmd}
+
+
+func _audio(au: Node, o: Dictionary) -> Dictionary:
+	if bool(o.get("reset", false)):
+		au.reset()
+	var win := float(o.get("windowS", 0.0))
+	if win <= 0.0:
+		return au.info()
+	var sum := 0.0
+	var hold := -80.0
+	var n := 0
+	var worst := 0.0
+	var most := 0
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < int(win * 1000.0):
+		await get_tree().process_frame
+		var pk: float = au.peak_db()
+		sum += maxf(pk, -80.0)
+		hold = maxf(hold, pk)
+		n += 1
+		var i: Dictionary = au.info()
+		if not bool(i.shifting):
+			worst = maxf(worst, float(i.pitchErrPct))
+		most = maxi(most, int(i.audible))
+	var out: Dictionary = au.info()
+	out["window"] = {"s": win, "frames": n, "busMeanDb": snappedf(sum / maxf(1.0, float(n)), 0.01), "busHoldDb": snappedf(hold, 0.01), "pitchErrPctMax": snappedf(worst, 0.01), "audibleMax": most}
+	return out
+
+
+## n copies of the car's exhaust picture behind its tip, in a grid (they step on the sim tick with the original's
+## engine readout): the cost probe's amplifier, so one effect's GPU time stands above the frame's noise. 0 removes them.
+func _copies(v: Node, fx: Node3D, n: int) -> void:
+	for c in _fx_copies:
+		c.queue_free()
+	_fx_copies.clear()
+	for k in n:
+		var c: Node3D = (fx.get_script() as GDScript).new()
+		c.name = "ExhaustFxCopy%d" % k
+		fx.get_parent().add_child(c)
+		# side by side behind the car (a grid 0.7 m apart), not stacked: stacked blending on the same pixels runs slower a
+		# layer than effects apart, so a stack would overstate one effect's cost
+		c.position = fx.position + Vector3(0.7 * float(k % 5 - 2) - fx.position.x, 0.0, 0.7 * float(k / 5 + 1))
+		c.build(fx.fuel, fx.idle_rpm, 0.03)
+		c.force = fx.force
+		_fx_copies.append(c)
+	if not _fx_copies.is_empty() and not get_node("/root/SimClock").sim_tick.is_connected(_step_copies):
+		get_node("/root/SimClock").sim_tick.connect(_step_copies)
+
+
+func _step_copies(dt: float) -> void:
+	for c in _fx_copies:
+		if is_instance_valid(c):
+			c.step(800.0, 0.0, dt)
+
+
+func _exhaust(v: Node, ex: RefCounted, o: Dictionary) -> Dictionary:
+	var fx: Node3D = ex.fx
+	if fx == null:
+		return {"error": "no exhaust route on this car"}
+	if o.has("copies"):
+		_copies(v, fx, int(o.copies))
+	if o.has("fx"):
+		fx.force = str(o.fx)
+		for c: Node3D in _fx_copies:
+			c.force = str(o.fx)
+	var rig: RefCounted = v.rig
+	var L: Dictionary = rig.L
+	var pose := str(o.get("pose", ""))
+	if pose != "":
+		var up: Array = L.up
+		var dn: Array = L.down
+		var dy := {"ride": [0.0, 0.0, 0.0, 0.0], "bump": up, "droop": [-float(dn[0]), -float(dn[1]), -float(dn[2]), -float(dn[3])],
+			"twist": [up[0], -float(dn[1]), -float(dn[2]), up[3]]}
+		if not dy.has(pose):
+			return {"error": "pose is ride, bump, droop or twist"}
+		for i in 4:
+			rig.set_wheel(i, (L.hubs[i] as Vector3) + Vector3(0, float(dy[pose][i]), 0), 0.0, 0.0)
+		rig.pose(0.0)
+	var pos := []
+	for i in 4:
+		pos.append((rig.hubs[i] as Node3D).position)
+	var out: Dictionary = fx.info()
+	out["pose"] = pose
+	out["clearance"] = {"moving": RigExhaust.moving_clearance(L, pos), "frame": RigExhaust.frame_clearance(L)}
+	var R := RigExhaust.route(L)
+	out["tip"] = _v((v.get_node("Lean") as Node3D).global_transform * (R.exit as Vector3))
+	out["route"] = {"from": _v(R.pipe[0]), "to": _v(R.exit), "points": (R.pipe as Array).size() + (R.tail as Array).size()}
+	return out
 
 
 func _fit(v: Node, o: Dictionary) -> Dictionary:
