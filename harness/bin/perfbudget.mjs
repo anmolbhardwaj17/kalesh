@@ -24,6 +24,10 @@
 // A scenario may carry its own `budget` object with the same keys (frameMs, fpsFloor, loadMs, drawCalls, triangles, gpuMB)
 // to tighten or loosen one number for that scene; say why in its `_note`.
 // Software GL (no GPU) never judges frame time or fps: the numbers mean nothing there.
+// P2-309: the timed lines (load time, frame time with its fps floor) depend on what else runs on the machine. Passed a
+// perf window verdict (`windows.load`, `windows.frame`: perfwindow.mjs windowVerdict, {clean, loadMax, limit, reasons})
+// that is not clean, a timed line over its fail budget is not judged: it goes to `unjudged` and prints as a WARN with the
+// load, never to `fails`. Counts (draw calls, triangles, GPU memory) do not change with the load and are always judged.
 import path from 'node:path';
 import { ROOT, readJSON, config } from './lib.mjs';
 import { frameTimeGate } from './perfgate.mjs';
@@ -94,24 +98,43 @@ function limit(name, value, lim, unit, fails, warnings) {
 /**
  * Judge one page against the budgets. perf: the debug.perf block (or null); loadMs: page open to ready; quality: the
  * scenario's preset; sceneKind: "look" or "city" (default: scenario.scene, else look); scenario: its own `budget`
- * overrides. Returns { fails: [], warnings: [], frame, sceneKind } (frame = the
- * perfgate verdict, or null when no perf was measured).
+ * overrides; windows: {load, frame} perf window verdicts (P2-309, above). Returns { fails: [], warnings: [], unjudged: [],
+ * frame, sceneKind } (frame = the perfgate verdict, or null when no perf was measured).
  */
-export function judgeBudgets({ perf = null, loadMs = null, quality = null, sceneKind = null, budgets = normalize(null), software = false, scenario = {} }) {
+/** "load 8.3, limit 6" from a window verdict, for the not judged lines. */
+export function windowLoadText(w) {
+  const l = num(w?.loadMax) ? w.loadMax.toFixed(1) : '-';
+  const why = (w?.reasons || []).find((r) => !/^load /.test(r));
+  return `load ${l}, limit ${w?.limit ?? '-'}${why ? `; ${why}` : ''}`;
+}
+
+/** Moves a timed fail of a window that is not clean to `unjudged` (and a WARN line), else keeps it a fail. */
+function timedFail(msg, w, fails, warnings, unjudged) {
+  if (w && w.clean === false) {
+    const line = `${msg}: not judged (${windowLoadText(w)})`;
+    unjudged.push(line);
+    warnings.push(line);
+  } else fails.push(msg);
+}
+
+export function judgeBudgets({ perf = null, loadMs = null, quality = null, sceneKind = null, budgets = normalize(null), software = false, scenario = {}, windows = {} }) {
   const fails = [];
   const warnings = [];
+  const unjudged = [];
   const o = scenario?.budget || {};
   const { kind, unknown } = resolveSceneKind(sceneKind, scenario);
   if (unknown) warnings.push(`scene kind "${unknown}" is not one of ${SCENE_KINDS.join(', ')}: judged as ${kind}`);
   const limits = sceneLimits(budgets, kind, quality);
   const lim = (k) => o[k] || limits[k];
-  limit('load time', loadMs, o.loadMs || budgets.loadMs, ' ms', fails, warnings);
+  const loadFails = [];
+  limit('load time', loadMs, o.loadMs || budgets.loadMs, ' ms', loadFails, warnings);
+  for (const f of loadFails) timedFail(f, windows.load, fails, warnings, unjudged);
   let frame = null;
   if (perf) {
     if (!software) {
       const opts = { ...budgets.gateOpts, ...(o.frameMs ? { warnMs: o.frameMs.warn, failMs: o.frameMs.fail } : {}), ...(num(o.fpsFloor) ? { fpsFloor: o.fpsFloor } : {}) };
       frame = frameTimeGate(perf, opts);
-      if (frame.level === 'fail') fails.push(`frame time: ${frame.message}`);
+      if (frame.level === 'fail') timedFail(`frame time: ${frame.message}`, windows.frame, fails, warnings, unjudged);
       else if (frame.level === 'warn') warnings.push(`frame time: ${frame.message}`);
     }
     limit('draw calls', perf.drawCalls, lim('drawCalls'), '', fails, warnings);
@@ -119,5 +142,5 @@ export function judgeBudgets({ perf = null, loadMs = null, quality = null, scene
     const gpuMB = num(perf.gpuMB) ? perf.gpuMB : num(perf.textureMB) ? perf.textureMB + (perf.renderbufferMB || 0) : null;
     limit('GPU memory', gpuMB, lim('gpuMB'), ' MB', fails, warnings);
   }
-  return { fails, warnings, frame, sceneKind: kind };
+  return { fails, warnings, unjudged, frame, sceneKind: kind };
 }
