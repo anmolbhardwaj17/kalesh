@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-25T14:36:52.644Z",
+  "updated": "2026-11-25T14:36:56.726Z",
   "phases": [
     {
       "id": "P0",
@@ -16004,9 +16004,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Critic: veh_lamp_head 6.19 (shape 5, wear 5), veh_lamp_tail 6.13 (wear 5, shape 5.5): three round bowls in a pod, toy-like beside the photos. Shimmer of bay_front34: 32 px whole view (22 on the older wheel mesh, P2-326), body exactly 10 with no margin. scenarios.json note for platform_cabin still says pack plus running gear."
+      ],
       "created": "2026-11-24T16:37:10.796Z",
       "model": "opus",
       "type": "system",
