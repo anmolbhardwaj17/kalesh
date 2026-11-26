@@ -505,3 +505,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 08:57 [P2-457] added: Fold the eight misses of judge exam 2026-11-26_1 into the judge's instructions and sit a new exam (type tooling)
 - 2026-11-26 09:14 [P2-458] added: Corridor vehicle cost back under its line after the denser Chowk, and the look proof and walk checks of P2-432 (type look)
 - 2026-11-26 09:14 [P2-459] added: Snapshot carries the street plots: clone or regenerate game/world/tiles/plots (type tooling)
+- 2026-11-26 09:14 [P2-444] done: Chowk 52.9 to 80.8 people per 100 m, crossing 43 to 61, stand line 22 vehicles a minute, GOLDEN_STREET.md section 6 with the owner's words. Verifier on 808db283: golden_pd01_life and _people ok, golden_pd01_frame_day worst p95 8.50 ms at load 3, 0 console errors, crossing reads dense (about 40 people and rickshaws), respect rule ok.
