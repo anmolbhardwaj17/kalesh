@@ -10,11 +10,11 @@
   "files": [
     "game/assets/library/veg_tree_neem/veg_tree_neem.glb"
   ],
-  "sha256": "9d8e0a1beb80097198246ca762d72f9ebf3773e8368fbbb81b8aa7f3a334d7d3",
+  "sha256": "a9c1186606c4b2b29a442c9b913411634b4720b5e839c5afe88b1cbea5631c2b",
   "measured": {
     "tris": [
-      622,
-      214,
+      418,
+      136,
       12
     ],
     "texelDensity": "procedural",
@@ -24,6 +24,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-26T13:29:41.052Z",
+  "date": "2026-11-26T15:33:25.871Z",
   "report": "harness/reports/intake/veg_tree_neem.json"
 }

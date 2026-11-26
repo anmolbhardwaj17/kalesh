@@ -13,6 +13,9 @@
 // is over the limit (2 px). A shot passes when its 95th percentile is 2 px or less.
 // usage: node tools/look/shadow_steps.mjs <shot.png> [more shots] [--ref <same view, sun shadow off> per shot]
 //        [--top 0.45] [--limit 2] [--window 11] [--json]
+//        node tools/look/shadow_steps.mjs --texel <poses.json>  (the hard filter bound on leaf shadows, texelSteps below;
+//        tools/look/shadow_texel_poses.json: v07 and pd01_market_fp_n at 4096 and 8192, old and new splits)
+import fs from 'node:fs';
 import sharp from 'sharp';
 
 export const DEFAULTS = { top: 0.45, contrast: 1.6, minLuma: 0.04, window: 11, chainMin: 12, link: 8, limit: 2 };
@@ -151,11 +154,98 @@ export async function measureFile(file, opts = {}) {
   return edgeSteps(L, info.width, info.height, opts);
 }
 
+/** (P2-436) The bound on the steps of a hard filtered sun shadow: a shadow edge from the hard filter (one bilinear
+ * compare tap, stylised_b.gd) steps one shadow texel at a time, so the tallest step an edge can show is one texel's
+ * footprint on the ground, in screen pixels. The image measure above cannot tell a texel saw from a leaf's own teeth on
+ * dappled leaf shadows (it reads about the same with the sun's shadow off), so this is the edge check of record for them.
+ * How (Godot's directional PSSM, renderer_scene_cull.cpp): split i covers view depth d[i-1] to d[i] (the split shares of
+ * the shadow distance); its shadow map is an orthographic square round the slice's bounding sphere, radius r, drawn into
+ * a quarter of the atlas (4 splits: atlas / 2 texels a side), so a texel is 2 r / (atlas / 2) metres on a side across
+ * the sun. On flat ground the texel's two sides are the light's horizontal axis (w) and its up axis laid along the
+ * ground away from the sun (w / sin(elevation)). Each side is projected onto the screen at every ground pixel of the
+ * frame (a ray from the pinhole camera to the ground plane); the larger is the step there.
+ * pose: {cam: [x, y, z], target: [x, y, z], ground (y of the ground plane), fov (vertical degrees), size: [w, h]}
+ * sun: {azimuth (compass degrees, 0 north, 90 east), elevation (degrees)}; shadow: {distance, splits: [3 shares], atlas}
+ * Returns {max, p95, over (share of ground pixels over the limit), perSplit: [{from, to, texelM, maxPx}], ok}. */
+export function texelSteps(pose, sun, shadow, opts = {}) {
+  const limit = opts.limit ?? DEFAULTS.limit;
+  const [W, H] = pose.size ?? [1280, 720];
+  const fov = ((pose.fov ?? 70) * Math.PI) / 180;
+  const f = H / 2 / Math.tan(fov / 2);
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = (a) => mul(a, 1 / Math.hypot(...a));
+  const fwd = norm(sub(pose.target, pose.cam));
+  const right = norm(cross(fwd, [0, 1, 0]));
+  const up = cross(right, fwd);
+  const aspect = W / H;
+  // the slice of split i: its 8 corners (view depth along fwd) and their bounding sphere (centre the corners' mean)
+  const ends = [0, ...shadow.splits.map((k) => k * shadow.distance), shadow.distance];
+  const near = opts.near ?? 0.05;
+  const tanV = Math.tan(fov / 2);
+  const perSplit = [];
+  for (let i = 0; i < ends.length - 1; i++) {
+    const corners = [];
+    for (const d of [Math.max(ends[i], near), ends[i + 1]]) for (const sx of [-1, 1]) for (const sy of [-1, 1]) corners.push(add(mul(fwd, d), add(mul(right, sx * d * tanV * aspect), mul(up, sy * d * tanV))));
+    const c = mul(corners.reduce(add, [0, 0, 0]), 1 / corners.length);
+    const r = Math.max(...corners.map((p) => Math.hypot(...sub(p, c))));
+    perSplit.push({ from: ends[i], to: ends[i + 1], texelM: (2 * r) / (shadow.atlas / 2), maxPx: 0 });
+  }
+  // the sun: direction to it, and the light's two texel axes laid on the ground
+  const az = (sun.azimuth * Math.PI) / 180;
+  const el = (sun.elevation * Math.PI) / 180;
+  const toSun = [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)];
+  const ax = norm(cross([0, 1, 0], toSun)); // horizontal, across the sun
+  const along = mul(norm([-toSun[0], 0, -toSun[2]]), 1 / Math.sin(el)); // the light's up axis on the ground, per metre of texel
+  const project = (p) => {
+    const v = sub(p, pose.cam);
+    const z = dot(v, fwd);
+    return z <= 1e-3 ? null : [W / 2 + (f * dot(v, right)) / z, H / 2 - (f * dot(v, up)) / z];
+  };
+  const steps = [];
+  const step = opts.every ?? 4;
+  for (let py = 0; py < H; py += step) for (let px = 0; px < W; px += step) {
+    const dir = norm(add(fwd, add(mul(right, ((px + 0.5 - W / 2) / f)), mul(up, -((py + 0.5 - H / 2) / f)))));
+    if (dir[1] >= -1e-4) continue;
+    const t = (pose.ground - pose.cam[1]) / dir[1];
+    const g = add(pose.cam, mul(dir, t));
+    const depth = dot(sub(g, pose.cam), fwd);
+    const k = perSplit.findIndex((s) => depth >= s.from && depth < s.to);
+    if (k < 0) continue;
+    const w = perSplit[k].texelM;
+    const s0 = project(g);
+    let px1 = 0;
+    for (const a of [mul(ax, w), mul(along, w)]) {
+      const s1 = project(add(g, a));
+      const s2 = project(sub(g, a));
+      if (s0 && s1 && s2) px1 = Math.max(px1, (Math.hypot(s1[0] - s0[0], s1[1] - s0[1]) + Math.hypot(s2[0] - s0[0], s2[1] - s0[1])) / 2);
+    }
+    steps.push(px1);
+    perSplit[k].maxPx = Math.max(perSplit[k].maxPx, px1);
+  }
+  steps.sort((a, b) => a - b);
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const max = steps.length ? steps[steps.length - 1] : 0;
+  return { pixels: steps.length * step * step, max: r2(max), p95: r2(steps.length ? steps[Math.floor(0.95 * (steps.length - 1))] : 0), over: r2(steps.filter((v) => v > limit).length / Math.max(1, steps.length)), limit, perSplit: perSplit.map((s) => ({ ...s, texelM: Math.round(s.texelM * 10000) / 10000, maxPx: r2(s.maxPx) })), ok: max <= limit };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const argv = process.argv.slice(2);
   if (!argv.length || argv.includes('--help')) {
     console.log('usage: node tools/look/shadow_steps.mjs <shot.png> [more shots] [--top 0.45] [--limit 2] [--json]');
     process.exit(argv.length ? 0 : 2);
+  }
+  if (argv[0] === '--texel') {
+    // node tools/look/shadow_steps.mjs --texel <poses.json> : [{name, pose, sun, shadow}] (texelSteps above)
+    const jobs = JSON.parse(fs.readFileSync(argv[1], 'utf8'));
+    for (const j of jobs) {
+      const r = texelSteps(j.pose, j.sun, j.shadow);
+      console.log(`${r.ok ? 'ok  ' : 'STEP'} ${j.name}: atlas ${j.shadow.atlas}, shadow texel on screen max ${r.max} px (limit ${r.limit}), p95 ${r.p95}, ${Math.round(r.over * 100)}% of the ground over the limit; splits ${r.perSplit.map((s) => `${s.from.toFixed(1)}-${s.to.toFixed(1)} m ${(s.texelM * 1000).toFixed(1)} mm ${s.maxPx} px`).join(', ')}`);
+    }
+    process.exit(0);
   }
   const opts = {};
   const files = [];

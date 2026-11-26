@@ -14,6 +14,11 @@ render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specula
 
 uniform sampler2D leaf_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D noise_tex : filter_linear_mipmap, repeat_enable;
+// (P2-436) the bark image (asset tex_bark_neem, about 1 m of trunk per tile; vegetation.gd sets it when delivered):
+// its relief and a little of its hue over the species' bark colour, full on the dark fissured barks (neem), a third on
+// the pale smooth ones (arjun); bark_tex_on 0 keeps the noise bark
+uniform sampler2D bark_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float bark_tex_on = 0.0;
 uniform vec2 wind_dir = vec2(0.82, 0.57);
 uniform float wind = 1.0;
 uniform float alpha_cut = 0.4;
@@ -119,9 +124,10 @@ void fragment() {
 	if (v_part < 0.5) {
 		// bark: vertical fissures, ridges between them, lichen and dust patches, darker toward the foot
 		vec2 b = UV;
-		// two scales of vertical fissures (stretched noise) and fine cross cracks
-		float fis = texture(noise_tex, vec2(b.x * 0.9, b.y * 0.12) + v_cu.z).r;
-		float fis2 = texture(noise_tex, vec2(b.x * 2.6, b.y * 0.3) + v_cu.z * 2.0).a;
+		// two scales of vertical fissures (stretched noise) and fine cross cracks (whole repeats round the tube, whose
+		// UV.x runs over a whole number of tiles, plant_meshes.gd _tube, so the wrap shows no seam)
+		float fis = texture(noise_tex, vec2(b.x * 1.0, b.y * 0.12) + v_cu.z).r;
+		float fis2 = texture(noise_tex, vec2(b.x * 3.0, b.y * 0.3) + v_cu.z * 2.0).a;
 		float crack = texture(noise_tex, vec2(b.x * 4.0, b.y * 2.2) + 7.0).r;
 		float ridge = smoothstep(0.35, 0.65, fis) * mix(0.55, 1.0, smoothstep(0.3, 0.6, fis2)) * mix(0.8, 1.0, smoothstep(0.25, 0.45, crack));
 		float blot = texture(noise_tex, b * 0.35 + 3.7).a;
@@ -129,11 +135,25 @@ void fragment() {
 		vec3 pale = lin(vec3(0.62, 0.58, 0.5));
 		vec3 base = mix(dark, pale, v_bark);
 		col = base * mix(0.45, 1.15, ridge);
+		if (bark_tex_on > 0.5) {
+			// the image's relief (its luminance over the image mean, 0.11 linear) and a third of its hue variation (the
+			// mean hue evened out, a little warmth kept: the species colour decides); a per tree offset so two trunks
+			// never show the same bark
+			vec3 bt = texture(bark_tex, b + vec2(fract(v_cu.z * 7.31), fract(v_cu.z * 3.17))).rgb;
+			float bl = dot(bt, vec3(0.3, 0.59, 0.11));
+			float relief = mix(1.0, 0.35, smoothstep(0.35, 0.6, v_bark));
+			vec3 hue = mix(vec3(1.0), bt / max(bl, 0.004) * vec3(0.7, 1.15, 1.9), 0.3);
+			vec3 img = base * pow(bl / 0.11, relief) * hue;
+			col = mix(col, img * mix(0.85, 1.05, ridge), 0.85);
+		}
 		col = mix(col, lin(vec3(0.5, 0.55, 0.42)) * mix(0.6, 1.0, v_bark), smoothstep(0.62, 0.8, blot) * 0.35);
 		// dust and a whitewash ring at the foot of some street trees (Delhi's municipal lime band)
 		float lime = step(0.55, v_cu.z) * smoothstep(0.08, 0.12, v_obj.y) * (1.0 - smoothstep(1.05, 1.12, v_obj.y));
 		col = mix(col, lin(vec3(0.86, 0.84, 0.78)) * (0.85 + ridge * 0.15), lime * 0.85);
 		col *= mix(0.75, 1.0, clamp(v_obj.y / 2.5, 0.0, 1.0));
+		// (P2-436) where the trunk meets the ground: soil splash and damp, darker and browner in the last 30 cm
+		float foot = 1.0 - smoothstep(-0.05, 0.3, v_obj.y);
+		col = mix(col, col * vec3(0.62, 0.55, 0.48), foot * (1.0 - lime));
 		rough = 0.95;
 		spec = 0.2;
 	} else if (v_part < 1.5) {

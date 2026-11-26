@@ -99,6 +99,11 @@ func _init(parent: Node3D, bake := "") -> void:
 	material.shader = FOLIAGE
 	material.set_shader_parameter("leaf_tex", ImageTexture.create_from_image(leaf_atlas()))
 	material.set_shader_parameter("noise_tex", load(NOISE))
+	# (P2-436) the owner's bark image when delivered; the noise bark until then
+	var bark := AssetImages.texture(BARK, 1024)
+	if bark != null:
+		material.set_shader_parameter("bark_tex", bark)
+	material.set_shader_parameter("bark_tex_on", 1.0 if bark != null else 0.0)
 	material.set_shader_parameter("crown_foot", Meshes.TRUNK_TOP)
 	for k in Crowns.BUILDS.size():
 		tree_meshes.append(Crowns.tree(k, material))
@@ -119,6 +124,8 @@ func _init(parent: Node3D, bake := "") -> void:
 const ATLAS_CACHE := "user://cache/leaf_atlas_v3%s.png"
 ## (P2-436) the owner's neem leaf cards (crowns.gd owner_cells) when delivered; the painted sprays until then
 const NEEM_CARDS := "tex_leaf_card_neem"
+## (P2-436) the owner's bark image (foliage.gdshader bark_tex), the noise bark until it is delivered
+const BARK := "tex_bark_neem"
 
 
 static func leaf_atlas() -> Image:

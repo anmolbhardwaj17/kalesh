@@ -67,6 +67,22 @@ func test_leaf_atlas_holds_the_new_cells() -> void:
 		t.ok(cover > 700 and edge == 0, "cell %d: leaves over %d samples of 4096, none on its border (%d)" % [c, cover, edge])
 
 
+
+## (P2-436) The owner's neem cards (sprays on black) key into cells 4 and 5: leaves where the sheet has them, black left
+## clear, a margin on the cell border, and the grey tone the shader tints.
+func test_owner_cards_key_into_the_neem_cells() -> void:
+	var src := Image.create(1024, 1024, false, Image.FORMAT_RGB8)
+	src.fill(Color(0.01, 0.01, 0.01))
+	src.fill_rect(Rect2i(300, 300, 400, 400), Color(0.31, 0.42, 0.17))
+	var img := Crowns.owner_cells(Crowns.paint_cells(Meshes.leaf_image()), src)
+	for c: int in [4, 5]:
+		var ox := 512 + (c % 2) * 256
+		var mid := img.get_pixel(ox + 128, 128)
+		var corner := img.get_pixel(ox + 20, 20)
+		var border := img.get_pixel(ox + 2, 2)
+		t.ok(mid.a > 0.9 and absf(mid.r - mid.g) < 0.01, "cell %d: the leaf keys in as a grey tone (%s)" % [c, mid])
+		t.ok(corner.a < 0.1 and border.a < 0.1, "cell %d: the black and the border stay clear (%s, %s)" % [c, corner, border])
+
 ## A planted tree's form (t[7]) and build go into its group; a shrub's form rides in its draw, its width widens it.
 func test_forms_reach_the_instances() -> void:
 	var root := Node3D.new()

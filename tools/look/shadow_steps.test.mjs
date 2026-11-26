@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { edgeSteps, residualSpread } from './shadow_steps.mjs';
+import { edgeSteps, residualSpread, texelSteps } from './shadow_steps.mjs';
 
 // a lit ground (0.7) with a shadow (0.2) under the edge y = y(x), antialiased over one pixel
 function image(w, h, edge) {
@@ -26,5 +26,22 @@ describe('shadow_steps', () => {
     const r = edgeSteps(image(200, 120, (x) => 70 + 4 * Math.floor((0.13 * x) / 4) + (x % 31 < 1 ? 0 : 0)), 200, 120, { top: 0.3 });
     expect(r.p95).toBeGreaterThan(2.5);
     expect(r.ok).toBe(false);
+  });
+  it('texelSteps: the shadow texel on screen halves with twice the atlas and grows with the shadow reach', () => {
+    const pose = { cam: [0, 1.7, 0], target: [0, 1.2, -40], ground: 0, fov: 70, size: [1280, 720] };
+    const sun = { azimuth: 235, elevation: 52 };
+    const a = texelSteps(pose, sun, { distance: 240, splits: [0.03, 0.09, 0.28], atlas: 4096 }, { every: 8 });
+    const b = texelSteps(pose, sun, { distance: 240, splits: [0.03, 0.09, 0.28], atlas: 8192 }, { every: 8 });
+    const c = texelSteps(pose, sun, { distance: 120, splits: [0.03, 0.09, 0.28], atlas: 8192 }, { every: 8 });
+    expect(a.pixels).toBeGreaterThan(100000);
+    expect(b.max).toBeCloseTo(a.max / 2, 1);
+    expect(c.perSplit[0].texelM).toBeLessThan(b.perSplit[0].texelM);
+    expect(a.perSplit).toHaveLength(4);
+    expect(a.ok).toBe(false);
+  });
+  it('texelSteps: a lower sun stretches the texel along the ground', () => {
+    const pose = { cam: [0, 1.7, 0], target: [0, 1.2, -40], ground: 0, fov: 70, size: [1280, 720] };
+    const sh = { distance: 240, splits: [0.03, 0.09, 0.28], atlas: 8192 };
+    expect(texelSteps(pose, { azimuth: 180, elevation: 20 }, sh, { every: 8 }).max).toBeGreaterThan(texelSteps(pose, { azimuth: 180, elevation: 70 }, sh, { every: 8 }).max);
   });
 });

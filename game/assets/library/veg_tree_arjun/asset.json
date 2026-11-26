@@ -10,11 +10,11 @@
   "files": [
     "game/assets/library/veg_tree_arjun/veg_tree_arjun.glb"
   ],
-  "sha256": "a9a1f08aeeff185e48f379b2925da038cc2420939d6d421dce28c423eb67df91",
+  "sha256": "23cec6528c084d44649c0b26624f8ee68a811664cb240660fbdd729e472d09db",
   "measured": {
     "tris": [
-      574,
-      208,
+      392,
+      156,
       12
     ],
     "texelDensity": "procedural",
@@ -24,6 +24,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-26T13:29:41.382Z",
+  "date": "2026-11-26T15:33:26.190Z",
   "report": "harness/reports/intake/veg_tree_arjun.json"
 }

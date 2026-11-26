@@ -59,7 +59,7 @@ static func _mass(b: Meshes.Build, r: RandomNumberGenerator, m: Vector3, mr: flo
 		var p := m + Vector3(r.randf_range(-0.4, 0.4), r.randf_range(-0.2, 0.3), r.randf_range(-0.4, 0.4)) * mr
 		var nrm := (out * 0.6 + Vector3(r.randf_range(-0.8, 0.8), r.randf_range(-0.2, 0.7), r.randf_range(-0.8, 0.8)) * 0.4).normalized()
 		nrm = nrm.lerp(Vector3.UP, shelf * 0.8).normalized()
-		Meshes._card(b, p, nrm, size * 1.4, c0 + ((q + 1) % 2), [1], tone, ao * 0.92, draw, _sway(p.y), m, Vector3(mr, mr * 0.8, mr), r.randf() * TAU)
+		Meshes._card(b, p, nrm, size * 1.55, c0 + ((q + 1) % 2), [1], tone, ao * 0.92, draw, _sway(p.y), m, Vector3(mr, mr * 0.8, mr), r.randf() * TAU)
 
 
 ## The far impostor: two crossed vertical cards through the crown and one flat over it (cells c0, c0 + 1), 6 triangles
@@ -86,7 +86,12 @@ static func neem(material: Material, shadow := false, level := -1) -> ArrayMesh:
 	var b := Meshes.Build.new()
 	var r := Meshes._rng(61)
 	var fork := Vector3(0.12, 2.4, 0.04)
-	Meshes._tube(b, Vector3(0, FOOT, 0), fork, 0.3, 0.23, 8, [0], 0.0, _sway(fork.y), 0.0, 0.3)
+	# (P2-436 close range) a root flare at the foot, so the trunk stands in the ground instead of a cut post, and 12
+	# sides near (8 drew a polygon outline at 2 m)
+	Meshes._tube(b, Vector3(0, FOOT, 0), Vector3(0.01, 0.35, 0.0), 0.44, 0.3, 12, [0], 0.0, 0.0, 0.0, 0.0)
+	Meshes._tube(b, Vector3(0.01, 0.3, 0.0), fork, 0.3, 0.23, 12, [0], 0.0, _sway(fork.y), 0.0, 0.3)
+	# the crotch: the trunk runs on 0.5 m into the leaders, narrowing, so the fork has no open ring at 2.4 m
+	Meshes._tube(b, fork, fork + Vector3(0.02, 0.5, 0.0), 0.23, 0.12, 8, [0], _sway(fork.y), _sway(fork.y + 0.5), 0.3, 0.32)
 	Meshes._tube(b, Vector3(0, FOOT, 0), fork + Vector3(0, 0.8, 0), 0.3, 0.2, 5, [1], 0.0, _sway(fork.y), 0.0, 0.3)
 	Meshes._tube(b, Vector3(0, FOOT, 0), Vector3(0.1, 5.0, 0.05), 0.3, 0.14, 3, [2], 0.0, _sway(5.0), 0.0, 0.6)
 	# three leaders out of the fork, each on to two branches into the middle and upper tiers
@@ -98,13 +103,16 @@ static func neem(material: Material, shadow := false, level := -1) -> ArrayMesh:
 			var a2 := a + (q - 0.5) * 0.9 + r.randf_range(-0.2, 0.2)
 			var tip := Vector3(cos(a2) * r.randf_range(2.2, 2.9), r.randf_range(7.6, 9.4), sin(a2) * r.randf_range(2.2, 2.9))
 			Meshes._tube(b, mid, tip, 0.11, 0.05, 5, [0], _sway(mid.y), _sway(tip.y), 0.8, 1.0)
-	# the masses: a drooping skirt, a middle and an upper tier, the crown top and a dark core
-	_ring(b, r, 10, 5.6, 3.4, 0.2, 1.5, 6, 2, 1.0, 0.86, 0.84, 4, 0.6, 0.0)
-	_ring(b, r, 10, 7.0, 3.6, 0.5, 1.6, 6, 2, 1.0, 0.92, 0.9, 4, 0.3, 0.0)
-	_ring(b, r, 9, 8.5, 3.1, 0.1, 1.5, 6, 2, 1.0, 0.98, 0.95, 4, 0.1, 0.0)
-	_ring(b, r, 7, 9.8, 2.2, 0.7, 1.4, 6, 2, 0.95, 1.03, 1.0, 4, 0.0, 0.0)
-	_ring(b, r, 3, 10.8, 0.8, 0.3, 1.3, 5, 2, 0.95, 1.06, 1.0, 4, 0.0, 0.0)
-	_ring(b, r, 6, 7.8, 1.5, 0.4, 1.6, 4, 1, 1.1, 0.82, 0.55, 4, 0.0, 0.0)
+	# the masses: a drooping skirt, a middle and an upper tier, the crown top and a dark core (P2-436 cost round: 3 near
+	# cards a mass, 18 percent larger, were 6, and 1 mid card (the shadow's), 1.55 times, were 2 at 1.4; the skirt and top rings keep their old
+	# size, so the crown's extent stays inside the broad crown's (test_vegetation): the vegetation
+	# layer cost 3.5 to 3.7 ms at the golden views)
+	_ring(b, r, 10, 5.6, 3.4, 0.2, 1.5, 3, 1, 1.0, 0.86, 0.84, 4, 0.6, 0.0)
+	_ring(b, r, 10, 7.0, 3.6, 0.5, 1.6, 3, 1, 1.18, 0.92, 0.9, 4, 0.3, 0.0)
+	_ring(b, r, 9, 8.5, 3.1, 0.1, 1.5, 3, 1, 1.18, 0.98, 0.95, 4, 0.1, 0.0)
+	_ring(b, r, 7, 9.8, 2.2, 0.7, 1.4, 3, 1, 1.0, 1.03, 1.0, 4, 0.0, 0.0)
+	_ring(b, r, 3, 10.8, 0.8, 0.3, 1.3, 3, 1, 0.95, 1.06, 1.0, 4, 0.0, 0.0)
+	_ring(b, r, 6, 7.8, 1.5, 0.4, 1.6, 2, 1, 1.3, 0.82, 0.55, 4, 0.0, 0.0)
 	_impostor(b, Vector3(0, 8.2, 0), 4.4, 4)
 	return b.mesh(material, shadow, level)
 
@@ -114,9 +122,9 @@ static func neem(material: Material, shadow := false, level := -1) -> ArrayMesh:
 static func arjun(material: Material, shadow := false, level := -1) -> ArrayMesh:
 	var b := Meshes.Build.new()
 	var r := Meshes._rng(67)
-	Meshes._tube(b, Vector3(0, FOOT, 0), Vector3(0.02, 0.7, 0.0), 0.55, 0.34, 8, [0, 1], 0.0, 0.0, 0.0, 0.0)
+	Meshes._tube(b, Vector3(0, FOOT, 0), Vector3(0.02, 0.7, 0.0), 0.55, 0.34, 12, [0, 1], 0.0, 0.0, 0.0, 0.0)
 	var top := Vector3(0.18, 5.2, 0.06)
-	Meshes._tube(b, Vector3(0.02, 0.6, 0.0), top, 0.34, 0.24, 8, [0], 0.0, _sway(top.y), 0.0, 0.35)
+	Meshes._tube(b, Vector3(0.02, 0.6, 0.0), top, 0.34, 0.24, 12, [0], 0.0, _sway(top.y), 0.0, 0.35)
 	Meshes._tube(b, Vector3(0.02, 0.6, 0.0), top + Vector3(0, 1.0, 0), 0.34, 0.22, 5, [1], 0.0, _sway(top.y), 0.0, 0.35)
 	Meshes._tube(b, Vector3(0, FOOT, 0), Vector3(0.15, 6.5, 0.05), 0.4, 0.15, 3, [2], 0.0, _sway(6.5), 0.0, 0.6)
 	var lead := Vector3(0.3, 9.5, 0.1)
@@ -133,12 +141,12 @@ static func arjun(material: Material, shadow := false, level := -1) -> ArrayMesh
 		var tip := Vector3(cos(a) * 2.0, 9.6, sin(a) * 2.0)
 		Meshes._tube(b, lead + Vector3(0, -1.6, 0), tip, 0.09, 0.04, 4, [0], _sway(lead.y - 1.6), _sway(tip.y), 0.8, 1.0)
 	# four shelves of flat sprays (hanging at the outer edge) and a dark core
-	_ring(b, r, 9, 6.4, 3.4, 0.0, 1.4, 6, 2, 0.95, 0.9, 0.84, 6, 0.7, 0.4)
-	_ring(b, r, 9, 7.8, 3.0, 0.5, 1.4, 6, 2, 0.95, 0.96, 0.9, 6, 0.4, 0.4)
-	_ring(b, r, 7, 9.2, 2.4, 0.2, 1.3, 6, 2, 0.92, 1.01, 0.96, 6, 0.2, 0.35)
-	_ring(b, r, 5, 10.4, 1.4, 0.8, 1.2, 5, 2, 0.9, 1.05, 1.0, 6, 0.0, 0.3)
-	_ring(b, r, 2, 11.2, 0.4, 0.3, 1.1, 4, 1, 0.9, 1.06, 1.0, 6, 0.0, 0.2)
-	_ring(b, r, 5, 8.2, 1.3, 0.3, 1.5, 4, 1, 1.05, 0.8, 0.55, 6, 0.0, 0.0)
+	_ring(b, r, 9, 6.4, 3.4, 0.0, 1.4, 3, 1, 1.12, 0.9, 0.84, 6, 0.7, 0.4)
+	_ring(b, r, 9, 7.8, 3.0, 0.5, 1.4, 3, 1, 1.12, 0.96, 0.9, 6, 0.4, 0.4)
+	_ring(b, r, 7, 9.2, 2.4, 0.2, 1.3, 3, 1, 1.09, 1.01, 0.96, 6, 0.2, 0.35)
+	_ring(b, r, 5, 10.4, 1.4, 0.8, 1.2, 3, 1, 0.95, 1.05, 1.0, 6, 0.0, 0.3)
+	_ring(b, r, 2, 11.2, 0.4, 0.3, 1.1, 2, 1, 0.92, 1.06, 1.0, 6, 0.0, 0.2)
+	_ring(b, r, 5, 8.2, 1.3, 0.3, 1.5, 2, 1, 1.24, 0.8, 0.55, 6, 0.0, 0.0)
 	_impostor(b, Vector3(0, 8.4, 0), 4.0, 6)
 	return b.mesh(material, shadow, level)
 

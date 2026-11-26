@@ -98,7 +98,12 @@ static func _rng(seed: int) -> RandomNumberGenerator:
 	return r
 
 
-## A tapered tube from a (radius ra) to b (radius rb) with `sides` faces, into the levels; bark UVs in metres.
+## (P2-436) bark tiles round every tube (_tube)
+const BARK_ROUND := 2.0
+
+
+## A tapered tube from a (radius ra) to b (radius rb) with `sides` faces, into the levels; bark UVs in metres along
+## (from the foot's height), BARK_ROUND tiles round.
 static func _tube(b: Build, a: Vector3, bb: Vector3, ra: float, rb: float, sides: int, levels: Array, sway_a: float, sway_b: float, w_a: float, w_b: float) -> void:
 	var axis := (bb - a).normalized()
 	var side := axis.cross(Vector3(0.31, 0.0, 0.95)).normalized()
@@ -107,11 +112,14 @@ static func _tube(b: Build, a: Vector3, bb: Vector3, ra: float, rb: float, sides
 	var up := side.cross(axis).normalized()
 	var len := a.distance_to(bb)
 	var first := b.v.size()
+	# (P2-436) every tube runs BARK_ROUND whole bark tiles round (the image's tile is about 1 m: 0.9 m on a 0.3 m
+	# trunk), so the wrap shows no seam and a tube stacked on another meets it with the same u; v is the height of the
+	# foot plus the length, so stacked tubes (a buttress under its trunk) continue the bark instead of restarting it
 	for k in sides + 1:
 		var t := TAU * float(k) / float(sides)
 		var dir := side * cos(t) + up * sin(t)
-		b.vert(a + dir * ra, dir, Vector2(float(k) / float(sides) * ra * TAU, 0.0), 0.0, w_a, Color(1, 0.8, 0.5, sway_a))
-		b.vert(bb + dir * rb, dir, Vector2(float(k) / float(sides) * rb * TAU, len), 0.0, w_b, Color(1, 1.0, 0.5, sway_b))
+		b.vert(a + dir * ra, dir, Vector2(float(k) / float(sides) * BARK_ROUND, a.y), 0.0, w_a, Color(1, 0.8, 0.5, sway_a))
+		b.vert(bb + dir * rb, dir, Vector2(float(k) / float(sides) * BARK_ROUND, a.y + len), 0.0, w_b, Color(1, 1.0, 0.5, sway_b))
 	for k in sides:
 		var i := first + k * 2
 		b.quad(i, i + 2, i + 3, i + 1, levels)

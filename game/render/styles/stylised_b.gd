@@ -335,12 +335,15 @@ static func set_shadow_quality(q: int) -> void:
 ## one session at the golden street (city_buildings_busiest.js params.shadow, ballast): 8192 halved the hard filter's
 ## edge steps but cost 2.2 to 2.9 ms a frame; the hard filter itself against Low at 4096 cost -0.05 to -0.3 ms.
 ## (P2-436, the look judge PD-01 2026-11-25 v07 and b02_out_day: leaf and railing shadows with stair-stepped pixel edges)
-## 8192 now: at 4096 a shadow texel is 2.4 to 2.7 px on screen where each split starts (and 4 px at 2 m on foot), at 8192
-## half that, and the treads go; measured again on the golden street (decisions.md 2026-11-26). --style-off=atlas4k puts
-## the old atlas back.
-const SHADOW_ATLAS := 8192
+## Tried 8192 (--style-off=atlas8k): the hard filter's step bound (tools/look/shadow_steps.mjs --texel) halves, from max
+## 4.2 to 4.6 px to 2.1 to 2.3 px on v07 and pd01_market_fp_n, still over 2 px at the bottom rows; with the golden views'
+## frame p95 at 12 to 14.8 ms in the quiet session of 2026-11-26 it stays at 4096 (decisions.md 2026-11-26).
+const SHADOW_ATLAS := 4096
 ## The sun's split ends as shares of its shadow distance (P2-265, setup_sun): the first split near, so its texels are fine.
-const SHADOW_SPLITS := [0.04, 0.12, 0.35]
+## (P2-436) 0.03, 0.09, 0.28 (7.2, 21.6 and 67 m of the 240; were 0.04, 0.12, 0.35): the split layout that keeps the
+## largest shadow texel on screen smallest over the on-foot views (tools/look/shadow_steps.mjs --texel, the hard filter's
+## step bound, v07 and pd01_market_fp_n: at 8192 max 3.1 to 2.3 px, p95 2.2 to 1.7).
+const SHADOW_SPLITS := [0.03, 0.09, 0.28]
 ## The atlas size the RenderingServer has now (-1 before the first set).
 static var _shadow_atlas := -1
 
@@ -380,7 +383,7 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 			q = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 		set_shadow_quality(q)
 		set_shadow_atlas(4096 if off.has("atlas4k") else (8192 if off.has("atlas8k") else SHADOW_ATLAS))
-		# the hard edge steps by one texel of its split: a nearer first split (to about 10 m of the 240, Godot's 0.1 put
+		# the hard edge steps by one texel of its split: a nearer first split (to 7.2 m of the 240, Godot's 0.1 put
 		# it at 24 m) gives the on-foot and chase distances finer texels for nothing (the atlas and the drawing are the
 		# same; the far split is a little coarser). --style-off=farsplit keeps Godot's 0.1, 0.2, 0.5.
 		var sp: Array = [0.1, 0.2, 0.5] if off.has("farsplit") else SHADOW_SPLITS
