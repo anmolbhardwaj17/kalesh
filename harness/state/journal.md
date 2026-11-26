@@ -568,3 +568,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 19:37 replan RP-93 from note mmwxmna72: applied: Work resumed after the owner's pause
 - 2026-11-26 19:37 mentor message mmwxmna72 handled (triage direction): Resumed: P2-436 trees and P2-465 dent look round 2 from their saved commits; the 40 new images are on main and the art reviewer checks them.
 - 2026-11-26 19:45 [P2-466] added: Wire the shoes, hardware and tea stall room nets into the shop rooms (type look)
+- 2026-11-26 19:48 replan RP-94 from note mmwxn0l0h: applied: Art redo run for the two returned cards
+- 2026-11-26 19:48 mentor message mmwxn0l0h handled (triage direction): Started a ChatGPT run in Chrome for the two sent-back images (bookshop night room, leaf litter with real transparency), in its own worktree on main; it checks the alpha, ingests and commits them.
