@@ -7089,6 +7089,39 @@
           }
         }
       ]
+    },
+    {
+      "id": "car_dents",
+      "task": "P2-467",
+      "date": "2026-11-26",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "a49e4baa",
+      "sheet": "harness/reports/reality/car_dents.jpg",
+      "refs": [
+        "harness/design/reference/reality/car_dents/00.jpg",
+        "harness/design/reference/reality/car_dents/01.jpg",
+        "harness/design/reference/reality/car_dents/07.jpg",
+        "harness/design/reference/reality/car_dents/15.jpg"
+      ],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.5,
+      "meets": false,
+      "pass": false,
+      "notes": "Scrape reads as grey streaks with gouges, pale scratches and edge flakes at 6 m and 2.6 m; nose fold lines now flake to primer and steel (chip mask blue share 3.3 to 5.4 percent); plate bends with the bumper; bonnet tent still a little pale at bay range",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

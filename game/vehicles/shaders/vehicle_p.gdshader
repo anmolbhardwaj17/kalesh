@@ -276,7 +276,9 @@ vec3 dent_slope(vec3 p, vec3 n, ivec4 ids, out float dmg, out float fold, out ve
 		float ax = abs(x);
 		if (ax < 1.0) {
 			float t = (1.0 - abs(cb_bn)) * (1.0 - cb_cw);
-			gh_sum -= (cb_gs - fe.xyz * (0.12 * cv)) * (3.3333 * sign(x) * 2.0 * (1.0 - ax) * 0.5 * cb_bw * t);
+			// (P2-467: its shading slope 0.3 of the bake's, was 0.5: the tent's faces turned to the bright sky and the bonnet
+			// read as a pale sheet, like paper, at bay range; the ridge line and the moved silhouette carry the shape)
+			gh_sum -= (cb_gs - fe.xyz * (0.12 * cv)) * (3.3333 * sign(x) * 2.0 * (1.0 - ax) * 0.3 * cb_bw * t);
 			fold = max(fold, (1.0 - ax * 4.0) * t * cb_sh);
 		}
 	}
@@ -290,9 +292,10 @@ vec3 dent_slope(vec3 p, vec3 n, ivec4 ids, out float dmg, out float fold, out ve
 	dmg = min(l, 0.12) / 0.12;
 	scr = vec4(sw, sa);
 	vec3 gt = (gh_sum - n * dot(gh_sum, n)) * sc;
-	// overlapping dents add their slopes: held to about 45 degrees, so crossing creases never fold the light over
+	// overlapping dents add their slopes: held to about 35 degrees, so crossing creases never fold the light over
+	// (P2-467: 45 turned the bonnet's tent faces full to the bright sky, a pale sheet at bay range)
 	float gl = length(gt);
-	return gl > 1.0 ? gt * (1.0 / gl) : gt;
+	return gl > 0.7 ? gt * (0.7 / gl) : gt;
 }
 
 void vertex() {
@@ -596,8 +599,10 @@ void fragment() {
 				// amount's steps from cell to cell flaked whole 12 cm blocks to primer and steel)
 				sedge = smoothstep(0.02, 0.25, scr) * (1.0 - smoothstep(0.25, 0.7, scr)) * smoothstep(0.45, 0.7, gn);
 				// fine scratches (4 mm), their mean past a pixel
-				float sn = tnoise(vec3(across * 240.0, along * 2.5, 5.5));
-				float pale = mix(0.3, smoothstep(0.56, 0.64, sn), 1.0 - smoothstep(0.0015, 0.005, dpx)) * band;
+				// (fetched only where a scratch is over a pixel: past it the mean, and the chase view saves the fetch)
+				float fine = 1.0 - smoothstep(0.0015, 0.005, dpx);
+				float sn = fine > 0.0 ? tnoise(vec3(across * 240.0, along * 2.5, 5.5)) : 0.5;
+				float pale = mix(0.3, smoothstep(0.56, 0.64, sn), fine) * band;
 				// the gouges: lines 1.2 cm apart at most, long (cells of 2 m along, so they taper in and out rather than
 				// stop square), wandering a little, the deepest in the core: a dark lip, primer in the groove, bright
 				// rubbed steel along the middle
@@ -651,18 +656,23 @@ void fragment() {
 			// middle of most of them. Edges by the noise's own pixel width, never speckle; flecks, never a field (round
 			// 2's wide mask flaked half the tent to primer and read as frost). Never the edge chips where a scrape runs:
 			// the imported body's swage lines count as near an edge, and its steps from cell to cell flaked square blocks.
-			float crease = smoothstep(0.55, 1.0, fold) * smoothstep(0.15, 0.5, dmg);
-			float want = max(max(crease, smoothstep(0.7, 1.0, v_edge) * smoothstep(0.5, 0.95, dmg) * (1.0 - smoothstep(0.05, 0.3, scr)) * 0.7), max(sedge * 0.35, smoothstep(0.95, 1.0, dmg) * 0.15));
+			float crease = smoothstep(0.55, 1.0, fold) * smoothstep(0.08, 0.35, dmg);
+			float want = max(max(crease, smoothstep(0.7, 1.0, v_edge) * smoothstep(0.3, 0.8, dmg) * (1.0 - smoothstep(0.05, 0.3, scr)) * 0.7), max(sedge * 0.35, smoothstep(0.95, 1.0, dmg) * 0.15));
 			float off_p = 0.0;
 			float rim = 0.0;
 			float off_m = 0.0;
 			if (want > 0.01) {
-				float chip_x = tnoise(v_dp * 19.0 + 3.0) * 0.56 + tnoise(v_dp * 71.0 + 9.0) * 0.26 + tnoise(v_dp * 173.0 + 1.0) * 0.18 + want * 0.38;
+				// (the finest fray, 6 mm cells, only where it is over a pixel: its mean past that, one fetch fewer at chase range)
+				float fray = dpx < 0.006 ? tnoise(v_dp * 173.0 + 1.0) : 0.5;
+				float chip_x = tnoise(v_dp * 19.0 + 3.0) * 0.56 + tnoise(v_dp * 71.0 + 9.0) * 0.26 + fray * 0.18 + want * 0.65;
 				float aw = max(0.004, 30.0 * dpx);
 				off_p = smoothstep(0.82 - aw, 0.82 + aw, chip_x);
 				// past a few pixels a chip is its mean: a lighter, duller fleck, no rim of its own
 				rim = (smoothstep(0.795 - aw, 0.795 + aw, chip_x) - off_p) * (1.0 - smoothstep(0.004, 0.012, dpx));
-				off_m = smoothstep(0.86 - aw, 0.86 + aw, chip_x);
+				// (P2-467: the filtered noise sum keeps near its mean, so at want 0.38 the fold lines on the nose almost never
+				// chipped (dent_view 64: no blue on the painted panels, the want there 0.3 to 0.6); 0.65 flakes the fold lines and torn edges, the steel
+				// a band inside each flake's primer ring)
+				off_m = smoothstep(0.88 - aw, 0.88 + aw, chip_x);
 			}
 			if (plastic) {
 				// pale scuffs on plastic: the black grain rubbed grey where it creased or scraped (bare plastic has no paint to
