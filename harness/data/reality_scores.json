@@ -6894,46 +6894,46 @@
     },
     {
       "id": "veh_suv_bichhoo",
-      "task": "P2-344",
+      "task": "P2-455",
       "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-344 235707f",
-      "commit": "235707f",
+      "by": "verifier P2-455 9e98893",
+      "commit": "9e98893",
       "source": {
-        "report": "harness/data/critic/P2-344/2026-11-26.json",
+        "report": "harness/data/critic/P2-455/2026-11-26.json",
         "role": "verifier",
-        "task": "P2-344",
-        "commit": "235707f"
+        "task": "P2-455",
+        "commit": "9e98893"
       },
       "sheet": "harness/reports/reality/veh_suv_bichhoo.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 8,
-        "material": 6.5,
-        "wear": 6.5,
+        "material": 7,
+        "wear": 5.5,
         "detail": 6,
         "mounting": 7,
-        "light": 5.5,
-        "game": 7
+        "light": 6.5,
+        "game": 7.5
       },
       "why": {
-        "shape": "reads as the Scorpio N from 5 m, grille, arches, side steps and roof rails match photo 05; at 2.5 m the lower front bumper is faceted flat planes and the rear quarter is slightly creased (compare_close_front34, bay_close_rear_bichhoo",
-        "size": "wheelbase and length within the sheet, arch centres 0.48 mm off, stance matches the photo (bay_side_bichhoo",
-        "material": "body is one flat white with weak clearcoat, glass a flat dark blue, the cabin behind the glass is flat dark brown blocks (bay_close_side_bichhoo, v2_bay_chase_day",
-        "wear": "spotless white; black slivers along the door shut lines and specks on the bumper read as paint damage that has no cause (bay_close_front34, bay_close_side",
-        "detail": "at 1 to 3 m the seat and cabin blocks behind the glass, the rear glass horizontal striping with a black blob, door shut-line slivers, a crumpled patch left of the tailgate mark and an invented circle mark on grille and tailgate (bay_close_rear_bichhoo, bay_close_front_bichhoo",
-        "mounting": "wheels centred in arches, doors flush, side steps seated (bay_wheel_fl_bichhoo",
-        "light": "at night the head lamps blow out to flat white blobs with black pixel holes and no projector detail, the glass goes pure black, the body is a flat grey slab (v2_bay_front34_night, v2_bay_lamp_fl_night); tail lamp and brake glow are fine (v2_bay_rear34_night",
-        "game": "tall boxy SUV a player would read at once as the Bichhoo, 24 draw calls, 291,620 triangles"
+        "shape": "reads as the Scorpio N from 5 m and in the chase; the lower front bumper is still faceted flat planes at 2.5 m (bichhoo_close_front34_bichhoo, raw is smooth) and the tailgate and rear quarter still show creases (bichhoo_close_rear_bichhoo",
+        "size": "wheelbase, arches and stance unchanged and match the photos (bichhoo_bay_side_bichhoo",
+        "material": "glass now shows the cabin (tint 0.42), body still one flat white with weak clearcoat (bichhoo_bay_front34_bichhoo",
+        "wear": "black slivers on both door shut lines, black dashes on the front door skin and specks on the bumper and hood still read as paint damage with no cause (bichhoo_close_shut_bichhoo, bichhoo_bay_lamp_fl_bichhoo, bichhoo_bay_wheel_fl_bichhoo); the builder left them as a follow-up",
+        "detail": "the cabin now reads as seats, dash, wheel and rear bench behind the glass (bichhoo_close_cabin_bichhoo, bichhoo_close_side_bichhoo) but the shut-line slivers, the faceted bumper, the creased tailgate and the invented circle mark on grille and tailgate remain at 1 to 3 m",
+        "mounting": "wheels centred in arches, doors flush, side steps seated (bichhoo_bay_wheel_fl_bichhoo",
+        "light": "night glass is no longer black and shows a warm cabin (bichhoo_close_side_night_bichhoo, bichhoo_bay_front34_night_bichhoo); the body at night is a flat blue-grey slab and the head lamps are P2-341's",
+        "game": "tall boxy SUV a player reads at once as the Bichhoo"
       },
-      "average": 6.69,
+      "average": 6.88,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.7. Night lamps under 6 and cabin and shut-line faults at close range keep it under the bar",
+      "notes": "Average 6.9. Cabin and night glass fixed; the wear line stays under 6 because the shut-line slivers at close range are unfixed",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-25",
@@ -6949,6 +6949,23 @@
             "detail": 7,
             "mounting": 7,
             "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "verifier P2-344 235707f",
+          "average": 6.69,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 5.5,
             "game": 7
           }
         }
