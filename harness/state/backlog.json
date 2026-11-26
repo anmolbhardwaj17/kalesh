@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T06:52:34.709Z",
+  "updated": "2026-11-26T06:58:31.542Z",
   "phases": [
     {
       "id": "P0",
@@ -19873,14 +19873,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T06:08:30.709Z",
       "model": "opus",
       "type": "bug",
       "order": 10,
-      "started": "2026-11-26T06:43:16.210Z"
+      "started": "2026-11-26T06:43:16.210Z",
+      "done": "2026-11-26T06:58:31.526Z",
+      "summary": "flood_light.gd _spill builds a right-handed basis (UP.cross(-to)); the spill texture is symmetric so the look is unchanged. city_mirror: 0 mirrored at start, ito_crossing and chandni_chowk (359 on main). test_flood_spill_decals_are_never_mirrored fails on the old line and passes (orchestrator rerun: test_golden_lights 4 of 4). Spill ratios and fn_flood_9m blown 0.395 percent within 2.3 percent of before.",
+      "commit": "0d8e045d"
     }
   ]
 }
