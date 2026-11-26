@@ -1257,6 +1257,18 @@
         "by": "orchestrator",
         "note": "PD-02 brought forward: P2-366 takes the next free street slot, then P2-370 to P2-375 in that lane; golden fixes (P2-435, P2-442, P2-443, P2-428) and the re-judge continue in the other street lane"
       }
+    },
+    {
+      "id": "RP-103",
+      "msg": "mmwy2fula",
+      "text": "Bro, I have one thing in mind. Right now, we build something with a builder, and after that, a verifier runs for that particular thing. Can we do a mix of like once three builder finishes their work, or four builders finish their work, then a verifier works for those some task? Do you think it wi...",
+      "at": "2026-11-26T21:32:20.170Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T21:32:20.170Z",
+        "by": "orchestrator",
+        "note": "Batched verifiers for small look tasks (CLAUDE.md GOLDEN STREET FIRST rules, decisions.md 2026-11-27)"
+      }
     }
   ]
 }
