@@ -790,19 +790,13 @@
       "path": "assets/textures/tex_leaf_card_neem.webp",
       "w": 1024,
       "h": 1024,
-      "ingestedAt": "2026-11-26T13:12:55.580Z"
+      "ingestedAt": "2026-11-26T14:14:31.625Z"
     },
     "tex_bark_neem": {
       "path": "assets/textures/tex_bark_neem.webp",
       "w": 1024,
       "h": 1024,
       "ingestedAt": "2026-11-26T13:15:17.519Z"
-    },
-    "tex_leaf_litter_dust": {
-      "path": "assets/textures/tex_leaf_litter_dust.webp",
-      "w": 1024,
-      "h": 1024,
-      "ingestedAt": "2026-11-26T13:19:16.258Z"
     },
     "tex_room_cloth_net": {
       "path": "assets/textures/tex_room_cloth_net.webp",

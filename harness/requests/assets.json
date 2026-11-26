@@ -5172,9 +5172,9 @@
       "target": {
         "w": 1024,
         "h": 1024,
-        "tileable": true,
+        "tileable": false,
         "normalMap": true,
-        "alpha": false,
+        "alpha": true,
         "out": "textures/tex_leaf_card_neem.webp"
       },
       "placeholder": {
@@ -5186,7 +5186,15 @@
       "priority": 1,
       "batch": "B4-golden-planting",
       "created": "2026-11-15T07:38:47.293Z",
-      "promptAt": "2026-11-19T21:20:58.610Z"
+      "promptAt": "2026-11-19T21:20:58.610Z",
+      "review": {
+        "at": "2026-11-26T14:14:52.202Z",
+        "verdict": "ok",
+        "note": "Good neem sprays. The upload had real transparency; the card said alpha false so ingest filled it black. Card fixed and re-ingested with alpha.",
+        "ingestedAt": "2026-11-26T14:14:31.625Z",
+        "fit": "pending",
+        "fitNote": "scene check: no neem crown uses it yet; check crowns at 10 and 30 m, day and dusk"
+      }
     },
     {
       "id": "tex_leaf_card_broad",
@@ -5236,7 +5244,15 @@
       "priority": 1,
       "batch": "B4-golden-planting",
       "created": "2026-11-15T07:38:47.372Z",
-      "promptAt": "2026-11-19T21:20:58.571Z"
+      "promptAt": "2026-11-19T21:20:58.571Z",
+      "review": {
+        "at": "2026-11-26T14:14:52.160Z",
+        "verdict": "ok",
+        "note": "Seamless, good fissured dusty bark.",
+        "ingestedAt": "2026-11-26T13:15:17.519Z",
+        "fit": "pending",
+        "fitNote": "scene check: no neem trunk uses it yet (P2-436 corridor trees); check at 2 m, tile about 1 m"
+      }
     },
     {
       "id": "tex_bark_arjun",
@@ -5292,7 +5308,7 @@
       "id": "tex_leaf_litter_dust",
       "kind": "texture",
       "intent": "Dry fallen neem and peepal leaves scattered on dusty earth, transparent gaps between leaves (alpha), seamless tile. Litter under trees.",
-      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Dry fallen neem and peepal leaves on pale dusty Delhi earth, as under the street trees along the Red Fort wall: small yellow-brown neem leaflets, a few larger heart shaped peepal leaves curled and brown, thin twigs, a little grit, leaves overlapping loosely with about 35 percent of the area left as transparent gaps. Seen from straight above. Seamless tileable, 1024 x 1024, flat top-down view, even lighting, no baked shadows, no perspective, transparent gaps between leaves, no text, no letters, no logos.",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Dry fallen neem and peepal leaves on pale dusty Delhi earth, as under the street trees along the Red Fort wall: small yellow-brown neem leaflets, a few larger heart shaped peepal leaves curled and brown, thin twigs, a little grit, leaves overlapping loosely with about 35 percent of the area left as transparent gaps. Seen from straight above. Seamless tileable, 1024 x 1024, flat top-down view, even lighting, no baked shadows, no perspective, transparent gaps between leaves, a PNG with a real alpha channel, the gaps fully transparent and NOT white, no white or grey backdrop, no text, no letters, no logos.",
       "generate": "square 1024x1024",
       "target": {
         "w": 1024,
@@ -5311,7 +5327,18 @@
       "priority": 1,
       "batch": "B4-golden-planting",
       "created": "2026-11-15T07:38:47.486Z",
-      "promptAt": "2026-11-19T21:20:58.649Z"
+      "promptAt": "2026-11-26T14:14:57.081Z",
+      "redo": {
+        "at": "2026-11-26T14:14:57.080Z",
+        "note": "The gaps between the leaves came out solid white, not transparent. Please export a PNG with real transparency in the gaps."
+      },
+      "review": {
+        "at": "2026-11-26T14:14:57.081Z",
+        "verdict": "redo",
+        "note": "The gaps between the leaves came out solid white, not transparent. Please export a PNG with real transparency in the gaps.",
+        "ingestedAt": "2026-11-26T13:19:16.258Z",
+        "removed": true
+      }
     },
     {
       "id": "tex_bougainvillea_card",
@@ -5802,7 +5829,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.360Z"
+      "created": "2026-11-19T21:28:00.360Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.684Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T13:53:57.132Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_student",
@@ -5826,7 +5861,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.404Z"
+      "created": "2026-11-19T21:28:00.404Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.726Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T13:53:57.341Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_office",
@@ -5850,7 +5893,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.449Z"
+      "created": "2026-11-19T21:28:00.449Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.768Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T13:56:28.925Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_shopper",
@@ -5874,7 +5925,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.492Z"
+      "created": "2026-11-19T21:28:00.492Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.810Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T13:56:29.121Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_sikh_elder",
@@ -5898,7 +5957,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.547Z"
+      "created": "2026-11-19T21:28:00.547Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.856Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T14:00:14.289Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_rickshaw",
@@ -5922,7 +5989,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.603Z"
+      "created": "2026-11-19T21:28:00.603Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.903Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T14:00:14.479Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_delivery",
@@ -5946,7 +6021,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.658Z"
+      "created": "2026-11-19T21:28:00.658Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.945Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T14:00:14.662Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_grandmother",
@@ -5970,7 +6053,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people crowd",
-      "created": "2026-11-19T21:28:00.735Z"
+      "created": "2026-11-19T21:28:00.735Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.990Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T14:03:04.744Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_genz_girl",
@@ -6027,7 +6118,15 @@
       "priority": 1,
       "batch": "B-people young",
       "created": "2026-11-19T21:29:48.778Z",
-      "promptAt": "2026-11-19T21:31:41.549Z"
+      "promptAt": "2026-11-19T21:31:41.549Z",
+      "review": {
+        "at": "2026-11-26T14:14:52.034Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T14:03:04.937Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_baggy_guy",
@@ -6051,7 +6150,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people young",
-      "created": "2026-11-19T21:29:48.820Z"
+      "created": "2026-11-19T21:29:48.820Z",
+      "review": {
+        "at": "2026-11-26T14:14:52.076Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T14:05:41.707Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "portrait_crowd_gym_guy",
@@ -6108,7 +6215,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B-people young",
-      "created": "2026-11-19T21:29:48.904Z"
+      "created": "2026-11-19T21:29:48.904Z",
+      "review": {
+        "at": "2026-11-26T14:14:52.119Z",
+        "verdict": "ok",
+        "note": "Clean four-view turnaround (front, side, back, side), A-pose, not squashed: ingest letterboxed it into 1024x1536. Grey backdrop is fine for a modelling reference.",
+        "ingestedAt": "2026-11-26T14:05:41.946Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crowd body is built from these sheets yet; compare the body to the sheet when it is"
+      }
     },
     {
       "id": "model_veh_pcr_van",
@@ -6203,7 +6318,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-01-cloth",
-      "created": "2026-11-25T00:32:49.115Z"
+      "created": "2026-11-25T00:32:49.115Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.699Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:19:16.946Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_cloth_net_night",
@@ -6229,7 +6352,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-01-cloth",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.743Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:22:33.697Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_sweet_net",
@@ -6255,7 +6386,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-02-sweet",
-      "created": "2026-11-25T00:32:49.162Z"
+      "created": "2026-11-25T00:32:49.162Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.786Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:22:34.354Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_sweet_net_night",
@@ -6281,7 +6420,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-02-sweet",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.828Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:29:44.637Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_jeweller_net",
@@ -6307,7 +6454,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-03-jeweller",
-      "created": "2026-11-25T00:32:49.214Z"
+      "created": "2026-11-25T00:32:49.214Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.870Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:29:45.288Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_jeweller_net_night",
@@ -6333,7 +6488,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-03-jeweller",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.911Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:29:45.942Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_tea_stall_net",
@@ -6359,7 +6522,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-04-tea_stall",
-      "created": "2026-11-25T00:32:49.266Z"
+      "created": "2026-11-25T00:32:49.266Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.595Z",
+        "verdict": "ok",
+        "note": "Good room, same quality as the batch. Slightly soft from the 1254 px upscale.",
+        "ingestedAt": "2026-11-26T13:29:46.642Z",
+        "fit": "pending",
+        "fitNote": "scene check: tea_stall is not in Rooms.net_rooms() yet; check the fold in a Chowk front when the trade is added"
+      }
     },
     {
       "id": "tex_room_tea_stall_net_night",
@@ -6385,7 +6556,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-04-tea_stall",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.640Z",
+        "verdict": "ok",
+        "note": "Good room, same quality as the batch. Slightly soft from the 1254 px upscale.",
+        "ingestedAt": "2026-11-26T13:34:54.762Z",
+        "fit": "pending",
+        "fitNote": "scene check: tea_stall is not in Rooms.net_rooms() yet; check the fold in a Chowk front when the trade is added"
+      }
     },
     {
       "id": "tex_room_phones_net",
@@ -6411,7 +6590,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-05-phones",
-      "created": "2026-11-25T00:32:49.315Z"
+      "created": "2026-11-25T00:32:49.315Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.953Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:34:55.428Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_phones_net_night",
@@ -6437,7 +6624,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-05-phones",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:50.995Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:34:56.085Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_dryfruit_net",
@@ -6463,7 +6658,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-06-dryfruit",
-      "created": "2026-11-25T00:32:49.365Z"
+      "created": "2026-11-25T00:32:49.365Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.041Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:34:56.744Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_dryfruit_net_night",
@@ -6489,7 +6692,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-06-dryfruit",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.082Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:40:10.316Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_tailor_net",
@@ -6515,7 +6726,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-07-tailor",
-      "created": "2026-11-25T00:32:49.414Z"
+      "created": "2026-11-25T00:32:49.414Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.124Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:40:10.962Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_tailor_net_night",
@@ -6541,7 +6760,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-07-tailor",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.167Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:40:11.609Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_shoes_net",
@@ -6567,7 +6794,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-08-shoes",
-      "created": "2026-11-25T00:32:49.461Z"
+      "created": "2026-11-25T00:32:49.461Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.427Z",
+        "verdict": "ok",
+        "note": "Good room, same quality as the batch. Slightly soft from the 1254 px upscale.",
+        "ingestedAt": "2026-11-26T13:40:12.281Z",
+        "fit": "pending",
+        "fitNote": "scene check: shoes is not in Rooms.net_rooms() yet; check the fold in a Chowk front when the trade is added"
+      }
     },
     {
       "id": "tex_room_shoes_net_night",
@@ -6593,7 +6828,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-08-shoes",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.468Z",
+        "verdict": "ok",
+        "note": "Good room, same quality as the batch. Slightly soft from the 1254 px upscale.",
+        "ingestedAt": "2026-11-26T13:40:12.967Z",
+        "fit": "pending",
+        "fitNote": "scene check: shoes is not in Rooms.net_rooms() yet; check the fold in a Chowk front when the trade is added"
+      }
     },
     {
       "id": "tex_room_utensils_net",
@@ -6619,7 +6862,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-09-utensils",
-      "created": "2026-11-25T00:32:49.508Z"
+      "created": "2026-11-25T00:32:49.508Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.214Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:44:59.206Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_utensils_net_night",
@@ -6645,7 +6896,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-09-utensils",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.255Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:44:59.886Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_hardware_net",
@@ -6671,7 +6930,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-10-hardware",
-      "created": "2026-11-25T00:32:49.554Z"
+      "created": "2026-11-25T00:32:49.554Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.510Z",
+        "verdict": "ok",
+        "note": "Good room, same quality as the batch. Slightly soft from the 1254 px upscale.",
+        "ingestedAt": "2026-11-26T13:45:00.567Z",
+        "fit": "pending",
+        "fitNote": "scene check: hardware is not in Rooms.net_rooms() yet; check the fold in a Chowk front when the trade is added"
+      }
     },
     {
       "id": "tex_room_hardware_net_night",
@@ -6697,7 +6964,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-10-hardware",
-      "created": "2026-11-25T00:50:03.613Z"
+      "created": "2026-11-25T00:50:03.613Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.554Z",
+        "verdict": "ok",
+        "note": "Good room, same quality as the batch. Slightly soft from the 1254 px upscale.",
+        "ingestedAt": "2026-11-26T13:48:28.481Z",
+        "fit": "pending",
+        "fitNote": "scene check: hardware is not in Rooms.net_rooms() yet; check the fold in a Chowk front when the trade is added"
+      }
     },
     {
       "id": "tex_room_chemist_net",
@@ -6723,7 +6998,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-11-chemist",
-      "created": "2026-11-25T00:32:49.601Z"
+      "created": "2026-11-25T00:32:49.601Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.297Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:48:29.127Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_chemist_net_night",
@@ -6749,7 +7032,15 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-11-chemist",
-      "created": "2026-11-25T00:50:03.614Z"
+      "created": "2026-11-25T00:50:03.614Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.339Z",
+        "verdict": "ok",
+        "note": "Sharp enough at game size, panels line up, day/night difference clear.",
+        "ingestedAt": "2026-11-26T13:48:29.761Z",
+        "fit": "ok",
+        "fitNote": "scene check: Chandni Chowk fronts day and night read well (jeweller vault, mobile shop, cloth rack)"
+      }
     },
     {
       "id": "tex_room_bookshop_net",
@@ -6775,13 +7066,21 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-12-bookshop",
-      "created": "2026-11-25T00:32:49.654Z"
+      "created": "2026-11-25T00:32:49.654Z",
+      "review": {
+        "at": "2026-11-26T14:14:51.384Z",
+        "verdict": "ok",
+        "note": "Good room. Slightly soft from the 1254 px upscale, fine at game size.",
+        "ingestedAt": "2026-11-26T13:48:50.545Z",
+        "fit": "ok",
+        "fitNote": "bookshop is in the net trades list; day net loads"
+      }
     },
     {
       "id": "tex_room_bookshop_net_night",
       "kind": "texture",
       "intent": "Night version of the bookshop room net (paste in the same chat right after the day image) for P2-350",
-      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: warm white LED strips lighting the spines, cool panels overhead, the stationery stand glinting, the shutter end darker. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette.",
+      "prompt": "Now make the night version of this exact same image: same net layout, same 3 x 3 grid and cells, same flat grey #808080 corner cells, same objects in the same places, same flat orthographic panels and the same matching seams. Only the lighting changes: it is night, no sunlight at all, the shop lights are on: warm white LED strips lighting the spines, cool panels overhead, the stationery stand glinting, the shutter end darker. The shutter end of the room (bottom of the floor cell, top of the ceiling cell) is darker. Keep every shelf, tag, case and fitting exactly where it was. Sharp and in focus, 3072 x 3072, no vignette. Important: this must look clearly different from the day image: warm yellow lamps and shelf strips switched on, the ceiling and corners darker, the floor with warm reflections, no daylight tint anywhere.",
       "generate": "square 1024x1024",
       "target": {
         "w": 3072,
@@ -6801,7 +7100,19 @@
       ],
       "priority": 1,
       "batch": "A0-rooms-12-bookshop",
-      "created": "2026-11-25T00:50:03.614Z"
+      "created": "2026-11-25T00:50:03.614Z",
+      "redo": {
+        "at": "2026-11-26T14:14:57.003Z",
+        "note": "The night bookshop net is the same file as the day one. Please make a real night version: same room, warm lamps on, darker ceiling."
+      },
+      "promptAt": "2026-11-26T14:14:57.004Z",
+      "review": {
+        "at": "2026-11-26T14:14:57.004Z",
+        "verdict": "redo",
+        "note": "The night bookshop net is the same file as the day one. Please make a real night version: same room, warm lamps on, darker ceiling.",
+        "ingestedAt": "2026-11-26T13:48:51.211Z",
+        "removed": false
+      }
     },
     {
       "id": "model_car_suv_bichhoo",
