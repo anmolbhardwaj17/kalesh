@@ -131,6 +131,11 @@ func view(name: String, opts := {}) -> Dictionary:
 		mi.material_override = _loft_mat(zebra)
 	var v := player()
 	view_name = name
+	# the pit's work lamp only for the view from the pit (P2-460): lit for every view, it lit the bumpers and the pad
+	# round the car from below at night (the milky smear under the rear bumper, p2341_tail_close_night)
+	var pit := get_node_or_null("PitLamp") as Light3D
+	if pit != null:
+		pit.visible = name.begins_with("bay_under")
 	if name.begins_with("bay_row") or name.begins_with("bay_lod_"):
 		if row == null:
 			return {"error": "no row: car('row') first"}

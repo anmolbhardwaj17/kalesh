@@ -7,6 +7,8 @@
   "extra_mass_kg": 0,
   "paints": "suv",
   "_paints": "P2-341 (owner 2026-11-25: \"i hoep these car can chnage colros as we need that so it looks random\"): a colour of the suv list of game/data/vehicles/vehicle_set.json by the car's seed (game/vehicles/platform/car_paint.gd); wear is the light wear of the body paint (vehicle_p).",
+  "paint_weights": [0.6, 0.6, 1.3, 1.3, 0.8, 1.2],
+  "_paint_weights": "P2-460: one weight a colour of the suv list (#eeeeec, #e9e8e2, #1d1f22, #5d6166, #c9cbcd, #3a4a3c): the list holds two near whites and a silver, so half the Bichhoos came out near white (the P2-341 verifier's six paints, three near white); the whites at 0.6, the silver 0.8, the black and grey 1.3, the green 1.2 (light paints about a quarter: the whites stay common, as on Delhi's roads).",
   "wear": 0.1,
   "camera_view": "wide",
   "rim": "alloy_6"

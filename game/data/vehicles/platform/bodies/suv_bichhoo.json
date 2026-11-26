@@ -74,9 +74,9 @@
       "height_m": 0.95,
       "behind_front_axle_m": 1.373
     },
-    "box_m": [1.913, 1.536, 4.661],
-    "drag_area_m2": 1.237,
-    "arch_radius_m": 0.429,
+    "box_m": [1.913, 1.538, 4.661],
+    "drag_area_m2": 1.236,
+    "arch_radius_m": 0.428,
     "arch_centre_up_m": 0.029,
     "tyre_radius_m": 0.379,
     "tyre_width_m": 0.252,

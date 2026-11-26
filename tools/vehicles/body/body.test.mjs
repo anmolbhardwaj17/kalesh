@@ -10,7 +10,7 @@ import { layerLock } from './layers.mjs';
 import { share } from './lods.mjs';
 import { buildGrid, faceNormal, firstHit } from './rays.mjs';
 import { keepSides } from './sides.mjs';
-import { centreOffset, loadLevel, shadeView, VIEWS } from './shade.mjs';
+import { centreOffset, holesOf, loadLevel, shadeView, specksOf, VIEWS } from './shade.mjs';
 import { planesOf, validate } from './map.mjs';
 import { hingeOf } from './measure.mjs';
 import { emitterOf, lampRoles } from './lamps.mjs';
@@ -332,4 +332,25 @@ describe.skipIf(!fs.existsSync(PACK))('the Bichhoo pack', () => {
     expect(n('close_shut')).toBeLessThan(150);
     expect(n('close_side')).toBeLessThan(125);
   }, 120000);
+
+  // P2-460: the front door's black tick at 1.3 m (the hinge's knuckle through the skin's cut chord) and the speck on
+  // the front bumper's corner: no dark island inside the paint in those views (shade.mjs specks); every level keeps
+  // its windscreen (the Prune steps took it from every traffic level); level 1 opens no see-through gap worth a
+  // joint (shade.mjs holes at the bay's 6 to 7 m views)
+  it('has no dark speck in the shut and front three quarter close views, a windscreen at every level, level 1 closed', async () => {
+    const lv = await loadLevel(PACK, 0);
+    const g = buildGrid(lv.pos, lv.idx, { cell: 0.03 });
+    const oz = centreOffset('suv_bichhoo');
+    const sp = (v) => specksOf(shadeView(lv, g, VIEWS[v], { oz, w: 1600 }), lv).filter((k) => !k.part.startsWith('interior'));
+    // on the front door (the view's top left corner is the bonnet's shut line, a dark seam broken into dashes)
+    expect(sp('close_shut').filter((k) => k.px > 300 && k.py > 200)).toEqual([]);
+    expect(sp('close_front34').filter((k) => k.part === 'bumper_f' || k.part === 'quarter_l')).toEqual([]);
+    for (const L of [1, 2, 3]) expect((await loadLevel(PACK, L)).part.filter((p) => p === 'glass_screen').length).toBeGreaterThan(4);
+    const l1 = await loadLevel(PACK, 1);
+    expect(l1.idx.length / 3).toBeLessThanOrEqual(5000);
+    const g1 = buildGrid(l1.pos, l1.idx, { cell: 0.05 });
+    let holes = 0;
+    for (const v of ['bay_front34', 'bay_rear34', 'bay_side']) holes += holesOf(lv, g, l1, g1, VIEWS[v], { oz, w: 800 }).holes;
+    expect(holes).toBeLessThan(1500);
+  }, 180000);
 });
