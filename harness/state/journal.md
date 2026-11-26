@@ -570,3 +570,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 19:45 [P2-466] added: Wire the shoes, hardware and tea stall room nets into the shop rooms (type look)
 - 2026-11-26 19:48 replan RP-94 from note mmwxn0l0h: applied: Art redo run for the two returned cards
 - 2026-11-26 19:48 mentor message mmwxn0l0h handled (triage direction): Started a ChatGPT run in Chrome for the two sent-back images (bookshop night room, leaf litter with real transparency), in its own worktree on main; it checks the alpha, ingests and commits them.
+- 2026-11-26 20:14 order set: P2-434, P2-435, P2-366, P2-370, P2-440, P2-371, P2-442, P2-372, P2-443, P2-373, P2-428, P2-374, P2-375
