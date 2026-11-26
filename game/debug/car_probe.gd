@@ -23,6 +23,7 @@
 ##   body                        the pack, body_pack_check, draw calls, arches against the wheels, collider, hull fit
 ##   open {part, amount}         a door, the bonnet or the tailgate to amount 0..1 (0 shuts it), the hinge report
 ##   lamps {low, high, hazard, fog}  the light switches (as a player works them), the lamp states
+##   paint {colour | seed}       a respray of the body (P2-341): a colour, or the sheet's paint list by a seed
 ## The panel cutter (P2-332, game/vehicles/platform/body/panels.gd), a panelled body (test_saloon) in the car bay:
 ##   open also answers edgeMm (the part's border depth) and swing (panel_check.gd: its sweep from shut to the angle)
 ##   liner {show}                the white backdrop light check through the front left arch, with and without liners
@@ -132,7 +133,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": PartsProbe.parts(pv)}
 			var fr: Dictionary = PartsProbe.figure(pv, o)
 			return {"ok": not fr.has("error"), "result": fr} if not fr.has("error") else {"ok": false, "error": "car(figure): %s" % fr.error}
-		"body", "open", "lamps":
+		"body", "open", "lamps", "paint":
 			var v := _vehicle()
 			if BodyProbe.kit_of(v) == null:
 				return {"ok": false, "error": "car(%s): the player's vehicle has no body pack (a platform car whose body names a pack: suv_mule)" % cmd}
@@ -141,6 +142,9 @@ func hook(_method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": await BodyProbe.body_report(v, get_tree())}
 			if cmd == "lamps":
 				return {"ok": true, "result": BodyProbe.lamps(v, o)}
+			if cmd == "paint":
+				var pr: Dictionary = BodyProbe.paint(v, o)
+				return {"ok": not pr.has("error"), "result": pr} if not pr.has("error") else {"ok": false, "error": "car(paint): %s" % pr.error}
 			var r: Dictionary = await BodyProbe.open(v, o, get_tree())
 			return {"ok": not r.has("error"), "result": r} if not r.has("error") else {"ok": false, "error": "car(open): %s" % r.error}
 		"audio", "exhaust":
@@ -151,7 +155,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "audio":
 				return {"ok": true, "result": await _audio(ex.audio, o)}
 			return {"ok": true, "result": _exhaust(v, ex, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, liner, parts, sheet, figure)" % cmd}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, paint, liner, parts, sheet, figure)" % cmd}
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:

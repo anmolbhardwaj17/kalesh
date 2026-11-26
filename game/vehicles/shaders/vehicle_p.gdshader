@@ -3,7 +3,8 @@
 // both comes after the golden gate, P2-347) plus:
 // - CUSTOM0, four bytes per vertex: part id (1..254; 0 is no part, as on the running gear's meshes), dent weight (0 on
 //   glass, lamps and near hinges; dents come in a later task), nearness to a panel edge (paint chips start there) and
-//   the lamp role of a lamp vertex (1 low beam, 2 high beam, 3 tail and brake, 4 reverse, 5 indicator, 6 fog).
+//   the lamp role of a lamp vertex (1 low beam, 2 high beam, 3 tail and brake, 4 reverse, 5 indicator, 6 fog, 7 brake
+//   only: a high stop lamp or the brake section of a tail lamp, P2-341).
 // - The part mask `part_hide`: bit (id % 30) of word (id / 30) set collapses that part's vertices to one point, so a
 //   part drawn as its own node (open, hanging, falling) leaves no second copy in the merged body mesh.
 // - Classes 9 (second paint: cladding and bumpers a mod may recolour, `paint2`) and 11 (rim, `rim_tint`); alpha 0 keeps
@@ -11,6 +12,9 @@
 // - Lamp states (`lamps_live`, the player's car): low beam from the kit_night global unless `lamp_low` is 0 or more,
 //   high beam, brake, reverse and hazard from the vehicle. Without lamps_live the head and tail lamps light at night
 //   as vehicle_b does. By day no lamp glows unless the car asks for it.
+// - `lamp_mask` (P2-341, an imported file's lamps): a lamp unit of a model file is one node of many pieces (housing,
+//   bezel, bowls, the LED); only its light pieces glow, by the file's own colour (`lamp_lit`), so a lit head lamp reads
+//   as its projectors and strip against a dark housing, never one white blob. Code lamps (parts/lamp.gd) keep it off.
 // - `zebra`: the stripe test of section 8 (paint reflects horizontal stripes of the sky; the bay_zebra_* views).
 // - `cabin_fill` (P2-455): the daylight through the glass on the interior (class 4), lighter on the faces that look
 //   up, so the seats and dash read as shapes behind the glass by day.
@@ -55,6 +59,7 @@ uniform float lamp_reverse = 0.0;
 uniform float lamp_hazard = 0.0;
 uniform float lamp_fog = 0.0;
 uniform bool zebra = false;
+uniform bool lamp_mask = false;
 // the cabin's daylight share (P2-455): an interior vertex (class 4) adds its colour times this, by how much it looks up
 uniform float cabin_fill = 0.5;
 // the city's night glow the paint reflects low over the horizon (P2-455 round 2), linear: vehicle_p_glass's night_glow
@@ -109,6 +114,12 @@ void vertex() {
 	}
 }
 
+// How much of a lamp piece glows by its own colour (lamp_mask): the light pieces of a file's lamp (the LED, the white
+// bowls and reflectors, a red LED strip) are light in the file; the housing, the dark bezel and the backing are dark.
+float lamp_lit(vec3 lin) {
+	return lamp_mask ? smoothstep(0.06, 0.5, max(lin.r, max(lin.g, lin.b))) : 1.0;
+}
+
 // The light of a lamp vertex by its role (lamps_live): linear colour times strength.
 vec3 lamp_light(float role) {
 	// the low beam and the tail lamps switch on with the dusk (half night), as a driver does, not a glow through the day
@@ -118,14 +129,18 @@ vec3 lamp_light(float role) {
 	} else if (role < 2.5) {
 		return vec3(1.0, 0.95, 0.85) * 2.6 * lamp_high;
 	} else if (role < 3.5) {
-		// the brake lamp brighter than the tail lamp but kept under the tonemapper's shoulder, so it stays red
-		return vec3(1.0, 0.025, 0.012) * max(low * 0.6, lamp_brake * 1.5);
+		// the brake lamp brighter than the tail lamp but kept under the tonemapper's shoulder, so it stays red; a file's
+		// lamp (lamp_mask) glows only on its light pieces, so those burn brighter (its red LED strip reads as the lit L
+		// of the photos, not a dim red plate)
+		return vec3(1.0, 0.025, 0.012) * (lamp_mask ? max(low * 1.4, lamp_brake * 2.4) : max(low * 0.6, lamp_brake * 1.5));
 	} else if (role < 4.5) {
 		return vec3(1.0, 0.97, 0.92) * 1.9 * lamp_reverse;
 	} else if (role < 5.5) {
 		return vec3(1.0, 0.42, 0.04) * 2.4 * lamp_hazard * step(0.5, fract(TIME * 1.4));
+	} else if (role < 6.5) {
+		return vec3(1.0, 0.95, 0.8) * 1.6 * lamp_fog;
 	}
-	return vec3(1.0, 0.95, 0.8) * 1.6 * lamp_fog;
+	return vec3(1.0, 0.025, 0.012) * (lamp_mask ? 2.4 : 1.5) * lamp_brake;
 }
 
 void fragment() {
@@ -209,10 +224,12 @@ void fragment() {
 	} else if (c == 5) {
 		rough = 0.12;
 		spec = 0.8;
-		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night;
+		// a traffic car's head lamps by the night (an imported file's on its light pieces only, and never a brake or
+		// indicator piece)
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(v_role, 1.5) * step(0.5, v_role) : 1.0);
 	} else if (c == 6) {
 		rough = 0.15;
-		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night;
+		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 1.0);
 	} else if (c == 7) {
 		rough = 0.15;
 	} else if (c == 8) {
@@ -239,7 +256,7 @@ void fragment() {
 		spec = 0.6;
 	}
 	if (lamps_live && v_role > 0.5) {
-		emit = lamp_light(v_role);
+		emit = lamp_light(v_role) * lamp_lit(v_lin);
 	}
 	if (c != 5 && c != 6) {
 		alb *= 0.955 + 0.09 * grain;
@@ -258,12 +275,18 @@ void fragment() {
 		float side = 1.0 - smoothstep(0.25, 0.6, abs(wn.y));
 		float streak = side * 0.12;
 		if (side > 0.01 && dist < 45.0) {
-			streak = mix(side * smoothstep(0.58, 0.85, vnoise(vec3(v_pos.x * 11.0, v_pos.y * 0.9, v_pos.z * 11.0))) * 0.7, streak, smoothstep(30.0, 45.0, dist));
+			// in patches, not one comb of stripes down every panel (P2-341)
+			float patch = smoothstep(0.3, 0.7, vnoise(v_pos * 1.7 + 7.0));
+			streak = mix(side * smoothstep(0.58, 0.85, vnoise(vec3(v_pos.x * 11.0, v_pos.y * 0.9, v_pos.z * 11.0))) * 0.35 * patch, streak, smoothstep(30.0, 45.0, dist));
 		}
-		d = max(d, max(top * 0.9, streak)) * wr;
+		// a streak is a thin film of dried dirt: it tints the paint and dulls it only a little (matted fully, the streaks
+		// read as dark tiger stripes on a dark glossy car, which no longer reflects the sky there: P2-341 paint sheet)
+		float film = max(d, top * 0.9) * wr;
+		float sd = streak * wr;
+		d = max(film, sd);
 		alb = mix(alb, dust, d * 0.85);
-		rough = mix(rough, 0.92, d);
-		spec = mix(spec, 0.3, d);
+		rough = mix(rough, 0.92, min(1.0, film + sd * 0.25));
+		spec = mix(spec, 0.3, min(1.0, film + sd * 0.25));
 		// grime in the creases (where the build's occlusion is low)
 		alb *= 1.0 - (1.0 - v_ao) * wr * 0.45;
 	}

@@ -23,6 +23,7 @@
 extends RefCounted
 
 const Tune := preload("res://vehicles/vehicle_tune.gd")
+const CarPaint := preload("res://vehicles/platform/car_paint.gd")
 const ChassisSpec := preload("res://vehicles/platform/chassis_spec.gd")
 const BodyNeeds := preload("res://vehicles/platform/body_needs.gd")
 const Susp := preload("res://vehicles/platform/suspension.gd")
@@ -200,6 +201,17 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	t.body_lift = 0.0
 	t.model = ""
 	t.paint = Color.html(str(sheet.get("paint", "#8d9095")))
+	# a paint list in place of one colour (P2-341, car_paint.gd): the assembler picks a colour of it by the car's seed;
+	# the tune's paint is then the list's first colour (what a caller without a seed sees); `wear` is the car's light
+	# wear 0..1 on the body paint (vehicle_p wear)
+	if str(sheet.get("paints", "")) != "":
+		t.set_meta("paints", str(sheet.paints))
+		if not sheet.has("paint"):
+			var cs := CarPaint.colours(str(sheet.paints))
+			if not cs.is_empty():
+				t.paint = cs[0]
+	if sheet.has("wear"):
+		t.set_meta("wear", clampf(float(sheet.wear), 0.0, 1.0))
 	t.camera_view = str(sheet.get("camera_view", "wide"))
 	t.inertia = _inertia(M, m_ch, u, m_body + m_sheet, BodyNeeds.box(n), Vector2(b_x, b_y), Vector2(ch_x, ch_y), Vector2(x_cg, y_cg), L, (tf + tr) * 0.5, r_tyre)
 	# the drivetrain gives real drag and rolling resistance (P2-327): no linear damping on top

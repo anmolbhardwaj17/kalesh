@@ -60,7 +60,11 @@ static func parts(v: Node) -> Dictionary:
 		var side := str(sp.name).trim_prefix("PoolLight_")
 		var mm: Dictionary = kit.mount("lamp_head_" + side)
 		var lp := lean.global_transform.affine_inverse() * sp.global_position
+		# the lamp's own light centre (P2-341): its lit pieces in the pack (low beam role, light in the file's colour), in
+		# the Lean frame; the front of them, as the intake measures it
+		var lc: Variant = _light_centre(pack, "lamp_head_" + side, kit.offset)
 		pool.append({"light": str(sp.name), "toMountMm": snappedf(lp.distance_to(mm.pos) * 1000.0, 0.01), "energy": snappedf(sp.light_energy, 0.001),
+			"toLightMm": snappedf(lp.distance_to(lc) * 1000.0, 0.01) if lc is Vector3 else null, "lightCentre": _v(lc) if lc is Vector3 else null,
 			"visible": sp.visible, "dirErrDeg": snappedf(rad_to_deg((-sp.global_basis.z).angle_to(lean.global_basis * (mm.dir as Vector3))), 0.01)})
 	var gaps := PanelCheck.gaps(pack.parts)
 	return {"stats": fitting.get("stats", {}), "errors": fitting.get("errors", []), "glass": {"panes": panes, "count": panes.size(), "tris": glass_tris},
@@ -68,6 +72,28 @@ static func parts(v: Node) -> Dictionary:
 		"median": snappedf(rub[rub.size() / 2], 0.01) if rub.size() > 0 else null}, "lamps": lamps, "pool": pool,
 		"bumperGaps": gaps.bumper, "panelGaps": gaps.panel, "partTris": by, "bodyTris": total,
 		"sheet": {"words": Sheet.words(), "size": [Sheet.W, Sheet.H], "banned": Sheet.WORDS_BANNED.filter(func(w: String) -> bool: return w in Sheet.words())}}
+
+
+## The centre of a lamp part's lit low beam pieces (role 1 in CUSTOM0.a, a linear colour channel 0.5 or more, as the
+## intake's emitterOf reads the levels' linear colours; the pack's COLOR is sRGB) at their front
+## (least z) in the Lean frame, or null.
+static func _light_centre(pack: Dictionary, id: String, off: Vector3) -> Variant:
+	if not pack.parts.has(id):
+		return null
+	var lv: Dictionary = pack.parts[id].levels[0]
+	var cu: PackedByteArray = lv.custom
+	var s := Vector2.ZERO
+	var z := INF
+	var n := 0
+	for j in (lv.verts as PackedVector3Array).size():
+		var c: Color = (lv.cols[j] as Color).srgb_to_linear()
+		if cu[j * 4 + 3] % 64 != 1 or maxf(c.r, maxf(c.g, c.b)) < 0.5:
+			continue
+		var p: Vector3 = lv.verts[j]
+		s += Vector2(p.x, p.y)
+		z = minf(z, p.z)
+		n += 1
+	return Vector3(s.x / n, s.y / n, z) + off if n >= 8 else null
 
 
 static func sheet(o: Dictionary) -> Dictionary:

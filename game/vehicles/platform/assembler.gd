@@ -16,6 +16,7 @@
 extends RefCounted
 
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
+const CarPaint := preload("res://vehicles/platform/car_paint.gd")
 const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
 const GLASS_SHADER := preload("res://vehicles/shaders/vehicle_p_glass.gdshader")
 ## A hull's convex radius (Jolt's margin): small, so the hull's corners stay on the body's.
@@ -39,6 +40,10 @@ var amounts := {}
 var _hidden := {}
 var _mats: Array[ShaderMaterial] = []
 var _free_mats: Array[ShaderMaterial] = []
+## The body paint's wear 0..1 (the build sheet's `wear`, P2-341) and the paint the car took (a list's pick or the
+## sheet's colour).
+var wear := 0.0
+var paint_used := Color(0.0, 0.0, 0.0, 0.0)
 var _lamps := {"lamp_low": -1.0, "lamp_high": 0.0, "lamp_brake": 0.0, "lamp_reverse": 0.0, "lamp_hazard": 0.0, "lamp_fog": 0.0}
 var _switch := {"low": -1.0, "high": 0.0, "hazard": 0.0, "fog": 0.0}
 ## The head lamps' real lights (P2-333, STYLE_BIBLE "Vehicles": real lights on the player's car at night), one spot at
@@ -69,8 +74,22 @@ static func attach(v: Node3D, lean_node: Node3D, t: Resource, paint: Color) -> R
 	if pk.is_empty():
 		return null
 	var a: RefCounted = (load("res://vehicles/platform/assembler.gd") as GDScript).new()
-	a.build(v, lean_node, pk, Vector3(0.0, 0.0, ctx.frontAxleZ), paint, bool(v.get("is_player")))
+	a.set("wear", float(t.get_meta("wear", 0.0)))
+	a.build(v, lean_node, pk, Vector3(0.0, 0.0, ctx.frontAxleZ), paint_of(v, t, paint), bool(v.get("is_player")))
 	return a
+
+
+## The car's paint (P2-341): a colour the caller set on the vehicle (body_color) wins; else a sheet with a paint list
+## (tune meta `paints`) gives one colour of it by the vehicle's seed (car_paint.gd); else the sheet's colour.
+static func paint_of(v: Node3D, t: Resource, paint: Color) -> Color:
+	var own: Variant = v.get("body_color") if v != null else null
+	if own is Color and (own as Color).a > 0.0:
+		return own
+	if t != null and str(t.get_meta("paints", "")) != "":
+		var c := CarPaint.pick(str(t.get_meta("paints")), CarPaint.seed_of(v))
+		if c.a > 0.0:
+			return c
+	return paint
 
 
 func build(v: Node3D, lean_node: Node3D, pk: Dictionary, off: Vector3, paint: Color, player: bool) -> void:
@@ -78,6 +97,7 @@ func build(v: Node3D, lean_node: Node3D, pk: Dictionary, off: Vector3, paint: Co
 	lean = lean_node
 	pack = pk
 	offset = off
+	paint_used = paint
 	check = BodyPack.check(pk)
 	if not check.ok:
 		push_warning("body pack %s fails body_pack_check: %s" % [pk.get("id", ""), check.errors])
@@ -111,7 +131,7 @@ func _material(sh: Shader, paint: Color, player: bool) -> ShaderMaterial:
 	if sh == SHADER:
 		m.set_shader_parameter("paint", paint)
 		m.set_shader_parameter("paint_ref", float(pack.get("paint_ref", 0.4)))
-		m.set_shader_parameter("wear", 0.0)
+		m.set_shader_parameter("wear", wear)
 		# the plate sheet (P2-333, parts/plate_sheet.gd): the plates and the badge read it near the camera
 		if pack.get("atlas") is Texture2D:
 			m.set_shader_parameter("atlas", pack.atlas)
@@ -121,7 +141,21 @@ func _material(sh: Shader, paint: Color, player: bool) -> ShaderMaterial:
 		var gt: Array = pack.glass_tint
 		m.set_shader_parameter("tint", Color(float(gt[0]), float(gt[1]), float(gt[2]), float(gt[3])))
 	m.set_shader_parameter("lamps_live", player)
+	# an imported file's lamps light only on their light pieces (P2-341, vehicle_p lamp_mask)
+	m.set_shader_parameter("lamp_mask", bool(pack.get("lamp_mask", false)))
 	return m
+
+
+## A new paint on the body (P2-341: a respray; the car bay's paint sheet), and its wear when w is 0..1: every body
+## material of the car, the parts apart included. Glass, lamps, cladding, trim and tyres keep theirs (vehicle_p repaints class 0 only).
+func repaint(c: Color, w := -1.0) -> void:
+	paint_used = c
+	if w >= 0.0:
+		wear = clampf(w, 0.0, 1.0)
+	for m: ShaderMaterial in _mats + _free_mats:
+		if m.shader == SHADER:
+			m.set_shader_parameter("paint", c)
+			m.set_shader_parameter("wear", wear)
 
 
 ## The hulls in place of the tune's box (in the body frame: the Lean frame less the Lean node's offset).

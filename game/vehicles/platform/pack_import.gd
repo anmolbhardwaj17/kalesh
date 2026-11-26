@@ -88,7 +88,8 @@ static func load_pack(id: String) -> Dictionary:
 
 
 ## The parody marks of the pack (P2-344 round 2: the file's real badges are erased and these sit where they were):
-## data `marks` [{id, cell (word | mark), on (the part it sits on), centre, dir, size [w, h], thick}] in pack space,
+## data `marks` [{id, cell (word | mark | plate), kind (plate for a number plate, P2-341; else a badge), on (the part it
+## sits on), centre, dir, size [w, h], thick}] in pack space,
 ## measured on the part's face by the intake. Each is a cut-out badge slab from parts/plate.gd on the plate sheet, its
 ## own part mounted in the part under it; the pack then carries the sheet as its atlas.
 static func _marks(pack: Dictionary) -> void:
@@ -99,8 +100,9 @@ static func _marks(pack: Dictionary) -> void:
 	for mk: Dictionary in marks:
 		var id := str(mk.id)
 		var idx := order.size() + 1
+		# a plate (P2-341: cell plate, kind plate) is the sheet's number plate, a badge a cut-out word or mark
 		var r := Plate.build({"idx": idx, "centre": mk.centre, "dir": mk.dir, "size": mk.size, "thick": float(mk.get("thick", 0.002)),
-			"kind": "badge", "cell": str(mk.get("cell", "mark"))})
+			"kind": str(mk.get("kind", "badge")), "cell": str(mk.get("cell", "mark"))})
 		pack.parts[id] = {"idx": idx, "glass": false, "levels": r.levels, "mount": {"kind": "in", "parent": str(mk.on)}, "hull": "",
 			"damage": {"dent_m": 0.0, "breaks": "none", "hold_n": 9000.0, "mass_kg": 0.05}, "budget": 200}
 		order.append(id)

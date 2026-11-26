@@ -111,7 +111,7 @@ static func build(id: String, pk: Dictionary, tr: float, tw: float) -> Dictionar
 	var meta := {"card": id, "kind": "car", "procedural": true, "platform": true, "pack": str(pk.id),
 		"dims": [snappedf(box.size.x, 0.001), snappedf(box.end.y, 0.001), snappedf(box.size.z, 0.001)],
 		"wheels": wheels.map(func(w: Vector3) -> Dictionary: return {"pos": [w.x, w.y, w.z + shift.z], "r": tr, "width": tw}),
-		"paintRef": float(pk.get("paint_ref", 0.4)), "parody": {"make": "Platform", "model": str(pk.id)}, "levelTris": tris,
+		"paintRef": float(pk.get("paint_ref", 0.4)), "lampMask": bool(pk.get("lamp_mask", false)), "parody": {"make": "Platform", "model": str(pk.id)}, "levelTris": tris,
 		"levelIndices": {"body": body_idx.map(func(x: PackedInt32Array) -> int: return x.size()), "glass": glass_idx.map(func(x: PackedInt32Array) -> int: return x.size())},
 		"vertexBuffers": {"body": body.v.size(), "glass": glass.v.size()}}
 	var out := {"id": id, "meta": meta, "atlas": null, "traffic": traffic, "parked": parked, "body": drive, "wheels": []}
@@ -288,6 +288,8 @@ static func material(m: Dictionary, paint: Color, wear: float) -> ShaderMaterial
 	mat.set_shader_parameter("paint", paint)
 	mat.set_shader_parameter("paint_ref", float(m.meta.paintRef))
 	mat.set_shader_parameter("wear", wear)
+	# an imported file's lamps glow on their light pieces only (P2-341, vehicle_p lamp_mask)
+	mat.set_shader_parameter("lamp_mask", bool(m.meta.get("lampMask", false)))
 	_mats[key] = mat
 	return mat
 
@@ -302,6 +304,7 @@ static func parked_material(m: Dictionary) -> ShaderMaterial:
 	mat.resource_name = "veh_body"
 	mat.set_shader_parameter("per_instance", true)
 	mat.set_shader_parameter("paint_ref", float(m.meta.paintRef))
+	mat.set_shader_parameter("lamp_mask", bool(m.meta.get("lampMask", false)))
 	_mats[key] = mat
 	return mat
 
