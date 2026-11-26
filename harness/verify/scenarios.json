@@ -679,7 +679,46 @@
           "params": {"car": "suv_bichhoo"}
         }
       ],
-      "_note": "P2-344 round 2 (before the damage tasks P2-336 to P2-338 add dents, health loss and breaking parts to it). The Bichhoo (pack suv_bichhoo) into the course's wall across the flyover lane at 30 and 60 km/h and a 3 km/h touch, real inputs only (staged facing the wall with car('fit', {at, heading}), then a throttle speed hold): each hit found within 15 percent of its speed, the car upright and on 4 wheels after, body_pack_check passes with no part apart; a touch leaves health unchanged. Prints each hit's speed and speed change and the health. Shots platform_crash_wall_{30,60} and _side. Lockstep."
+      "_note": "P2-344 round 2 (before the damage tasks P2-336 to P2-338 add dents, health loss and breaking parts to it). The Bichhoo (pack suv_bichhoo) into the course's wall across the flyover lane at 30 and 60 km/h and a 3 km/h touch, real inputs only (staged facing the wall with car('fit', {at, heading}), then a throttle speed hold): each hit found within 15 percent of its speed, the car upright and on 4 wheels after, body_pack_check passes with no part apart; a touch leaves health unchanged. Prints each hit's speed and speed change and the health. Shots platform_crash_wall_{30,60} and _side. Lockstep. P2-336 (the hit and the dents of game/vehicles/platform/damage/): each run on a repaired car (car('repair') with the staging); a dent on the nose within 1 tick of the contact, the 60 km/h nose dent at least twice the 30 km/h one and never past its part's cap (car('damage', {measure}): the drawn move of the nose's vertices), health falls 105 to 135 at 30 km/h and 270 to 330 at 60, the touch leaves no dent and no loss, glass and lamps move 0 mm. Shots platform_crash_wall_<kmh>_close; the 60 km/h damage saved (car('dstate')) and put on a fresh car in the car bay (car('dapply')): p2336_wall_{bay_front34,bay_side,close_front34,close_bumper}."
+    },
+    {
+      "name": "platform_scrape",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_scrape.js",
+          "timeout": 300000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-336. A side scrape along the course gali's west wall with the Bichhoo, real inputs only (staged in the lane facing north with car('fit', {at, heading}) and car('repair'), then a throttle hold to 25 km/h, a steer in until the left side meets the wall, a light left steer that keeps it rubbing, the brake before the corner): a hit sliding 15 km/h or more, scraped dents on the car's left side, upright on 4 wheels after, no vertex past its part's cap, glass and lamps 0 mm. Shots platform_scrape, platform_scrape_side, and the damage on a fresh car in the car bay (car('dstate'), car('dapply')): p2336_scrape_{bay_side,bay_front34,close_side,close_front34}. Lockstep."
+    },
+    {
+      "name": "platform_dents",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_dents.js",
+          "timeout": 300000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-336. The dents' unit shots and the save's round trip in the car bay with the Bichhoo: car('hit') (the same path a contact takes) puts a head-on hit on the nose and a side scrape on the left doors; shots p2336_hit_{bay_front34,bay_side,close_front34,close_side}. Then damage_state() (car('dstate'), under 400 bytes packed), the bay reloaded with a fresh car, apply_damage_state() (car('dapply')): bay_front34 against the frame before the save under 0.5 percent of its pixels apart (car('frame')). Glass and lamps move 0 mm."
+    },
+    {
+      "name": "platform_dent_cost",
+      "query": "light=afternoon",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_dent_cost.js",
+          "timeout": 900000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-336 perf. The GPU cost of 16 dents (car('dents', {fill: 16}): deep dents round the body, half of them scraped) against none (dent_n 0, the same field) on the Bichhoo's gentle-cut player body in bay_chase: the perf window method of platform_exhaust_cost (quiet machine, the reference, 8 alternating pairs, the largest dropped), with copies of the body mesh on the same material as the amplifier (the cost of one body is the pair over the copies plus one), and the vertex block, the pixel block and neither apart (dent_view; 4 pairs each). params fill (16): the number of dents. Budget 0.05 ms. GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged."
     },
     {
       "name": "platform_crash_parts",

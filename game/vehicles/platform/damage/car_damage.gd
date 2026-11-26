@@ -1,0 +1,192 @@
+## A platform car's damage (P2-336, harness/design/VEHICLE_PLATFORM.md section 11): the hits of impact.gd become dents
+## in its dent field (dent_field.gd), drawn by the body material (vehicle_p.gdshader, the dents block: no mesh is
+## edited, the collision hulls stay), and health loss (GAME.md: 6 points per km/h of speed change above 10).
+## vehicle.gd attaches it to the player's platform car with a body pack and calls before(dt) at the start of its tick
+## and after() once its impulses are applied; a car without one adds nothing to its tick.
+## - hit(h): one hit (impact.gd's dictionary, world frame) into the field and the health: the debug hook car('hit')
+##   takes the same path. An impact over several ticks grows the one dent it made (and a hit near an old dent deepens
+##   it, dent_field.gd add).
+## - damage_state() / apply_damage_state(s): the small record the save keeps {v, health, dents (packed bytes)};
+##   repair() clears it (the workshop hook).
+## - The body's materials get the field when it changes (dent_n 0: the shader skips the dents block).
+## No class_name: loaded by path.
+extends RefCounted
+
+const DentField := preload("res://vehicles/platform/damage/dent_field.gd")
+const Impact := preload("res://vehicles/platform/damage/impact.gd")
+
+const LOSS_PER_KMH := 6.0
+const LOSS_FROM_KMH := 10.0
+## A slide this fast along the other body (km/h) is a full scrape.
+const SCRAPE_KMH := 25.0
+const STATE_V := 1
+
+var vehicle: RigidBody3D
+var kit: RefCounted
+var lean: Node3D
+var field := DentField.new()
+var impact := Impact.new()
+var health_max := 1000.0
+## event id -> {dent (dent id), base (depth before it), base_r, lost (health taken so far), c (dent centre, Lean)}
+var _events := {}
+var _uploaded := -1
+## The last hits for the probe: [{tick, contactTick, kmh, dentId, ...}] (the newest 32).
+var log: Array[Dictionary] = []
+## The impacts that made a hit: [{event, contactTick, firstHitTick, kmh, loss, dents}] (the newest 16).
+var impacts: Array[Dictionary] = []
+var cpu_us := 0
+var ticks := 0
+
+
+static func attach(v: RigidBody3D) -> RefCounted:
+	if v.get("body_kit") == null:
+		return null
+	var d: RefCounted = (load("res://vehicles/platform/damage/car_damage.gd") as GDScript).new()
+	d.vehicle = v
+	d.kit = v.body_kit
+	d.lean = v.get_node("Lean") as Node3D
+	d.health_max = float(v.health)
+	d.impact.setup(v)
+	return d
+
+
+func before(dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	for h: Dictionary in impact.read(dt):
+		hit(h)
+	_upload()
+	cpu_us += Time.get_ticks_usec() - t0
+	ticks += 1
+
+
+func after() -> void:
+	impact.after()
+
+
+## One hit in the world frame (impact.gd's fields; `local` true: point, normal and slideDir already in the Lean frame).
+func hit(h: Dictionary) -> Dictionary:
+	var kmh := float(h.get("kmh", 0.0))
+	if kmh < DentField.MIN_KMH:
+		return {}
+	var inv := lean.global_transform.affine_inverse()
+	var local := bool(h.get("local", false))
+	var c: Vector3 = h.point if local else inv * (h.point as Vector3)
+	var dir: Vector3 = h.normal if local else inv.basis * (h.normal as Vector3)
+	var sd: Vector3 = h.get("slideDir", Vector3.ZERO)
+	if not local:
+		sd = inv.basis * sd
+	var scrape := clampf(float(h.get("slideKmh", 0.0)) / SCRAPE_KMH, 0.0, 1.0)
+	if scrape < 0.15:
+		scrape = 0.0
+	var depth := DentField.depth_for(kmh)
+	var r := DentField.radius_for(kmh, float(h.get("spread", 0.0)))
+	var eid := int(h.get("event", -1))
+	var ev: Dictionary = _events.get(eid, {}) if eid >= 0 else {}
+	if ev.is_empty() or (scrape > 0.0 and (ev.c as Vector3).distance_to(c) > DentField.MERGE * r):
+		# a new dent (or a slide moved the contact along the car: a scrape lays a row of them)
+		var a := field.add(c, r, dir.normalized(), depth, scrape, sd)
+		var lost := float(ev.get("lost", 0.0))
+		ev = {"dent": a.id, "base": a.base_depth, "base_r": a.base_r, "lost": lost, "c": c}
+		if eid >= 0:
+			_events[eid] = ev
+	else:
+		field.grow(int(ev.dent), DentField.combine(float(ev.base), depth) if float(ev.base) > 0.0 else depth,
+			maxf(r, float(ev.base_r) * 1.15) if float(ev.base_r) > 0.0 else r, scrape, sd)
+	# health: 6 a km/h above 10, the impact's total taken once
+	var want := LOSS_PER_KMH * maxf(0.0, kmh - LOSS_FROM_KMH)
+	var loss := maxf(0.0, want - float(ev.get("lost", 0.0)))
+	ev["lost"] = float(ev.get("lost", 0.0)) + loss
+	vehicle.set("health", maxf(0.0, float(vehicle.get("health")) - loss))
+	var row := {"tick": int(h.get("tick", -1)), "contactTick": int(h.get("contactTick", -1)), "event": eid, "kmh": snappedf(kmh, 0.01),
+		"slideKmh": snappedf(float(h.get("slideKmh", 0.0)), 0.01), "dent": int(ev.dent), "c": _v(c), "dir": _v(dir.normalized()),
+		"depthMm": snappedf(depth * 1000.0, 0.01), "r": snappedf(r, 0.001), "scrape": snappedf(scrape, 0.01), "loss": snappedf(loss, 0.01)}
+	log.append(row)
+	if log.size() > 32:
+		log.remove_at(0)
+	_note_impact(row)
+	_prune_events()
+	return row
+
+
+func _note_impact(row: Dictionary) -> void:
+	var e := int(row.event)
+	for m: Dictionary in impacts:
+		if e >= 0 and int(m.event) == e:
+			m.kmh = row.kmh
+			m.loss = snappedf(float(m.loss) + float(row.loss), 0.01)
+			if not (m.dents as Array).has(row.dent):
+				(m.dents as Array).append(row.dent)
+			return
+	impacts.append({"event": e, "contactTick": row.contactTick, "firstHitTick": row.tick, "kmh": row.kmh, "loss": row.loss, "dents": [row.dent]})
+	if impacts.size() > 16:
+		impacts.remove_at(0)
+
+
+func _prune_events() -> void:
+	if _events.size() > 16:
+		var ks := _events.keys()
+		ks.sort()
+		for k in ks.slice(0, ks.size() - 16):
+			_events.erase(k)
+
+
+## The field onto the body's materials when it changed.
+func _upload() -> void:
+	if _uploaded == field.version:
+		return
+	_uploaded = field.version
+	var u := field.uniforms()
+	for m: ShaderMaterial in kit.call("dent_materials"):
+		m.set_shader_parameter("dent_a", u.a)
+		m.set_shader_parameter("dent_b", u.b)
+		m.set_shader_parameter("dent_c", u.c)
+		m.set_shader_parameter("dent_d", u.d)
+		m.set_shader_parameter("dent_n", int(u.n))
+
+
+## Forces an upload now (a hit from the debug hook between ticks, an applied state).
+func flush() -> void:
+	_uploaded = -1
+	_upload()
+
+
+func damage_state() -> Dictionary:
+	return {"v": STATE_V, "health": snappedf(float(vehicle.get("health")), 0.01), "dents": field.pack()}
+
+
+func apply_damage_state(s: Dictionary) -> bool:
+	if int(s.get("v", 0)) != STATE_V:
+		return false
+	var b: Variant = s.get("dents", PackedByteArray())
+	if b is String:
+		b = Marshalls.base64_to_raw(b)
+	if not (b is PackedByteArray) or not field.unpack(b):
+		return false
+	vehicle.set("health", clampf(float(s.get("health", health_max)), 0.0, health_max))
+	_events.clear()
+	flush()
+	return true
+
+
+func repair() -> void:
+	field.clear()
+	_events.clear()
+	log.clear()
+	impacts.clear()
+	vehicle.set("health", health_max)
+	flush()
+
+
+func report() -> Dictionary:
+	var st := damage_state()
+	return {"health": snappedf(float(vehicle.get("health")), 0.01), "healthMax": health_max, "dents": field.report(), "count": field.size(),
+		"cap": field.cap, "log": log.duplicate(), "impacts": impacts.duplicate(true), "live": impact.live(), "packedBytes": var_to_bytes(st).size(),
+		"dentBytes": (st.dents as PackedByteArray).size(),
+		"cost": {"impactUsPerTick": snappedf(float(impact.cpu_us) / maxf(1.0, float(impact.ticks)), 0.001),
+			"impactUsNoContact": snappedf(float(impact.cpu_us - impact.contact_us) / maxf(1.0, float(impact.ticks - impact.contact_ticks)), 0.001),
+			"impactUsContact": snappedf(float(impact.contact_us) / maxf(1.0, float(impact.contact_ticks)), 0.001),
+			"damageUsPerTick": snappedf(float(cpu_us) / maxf(1.0, float(ticks)), 0.001), "ticks": ticks, "contactTicks": impact.contact_ticks}}
+
+
+static func _v(p: Vector3) -> Array:
+	return [snappedf(p.x, 0.001), snappedf(p.y, 0.001), snappedf(p.z, 0.001)]
