@@ -598,3 +598,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 22:16 [P2-476] tagged: lane map, look auto
 - 2026-11-26 22:16 order set: P2-468, P2-469, P2-470, P2-471, P2-472, P2-473, P2-474
 - 2026-11-26 22:16 [P2-376] deps now: P2-165, P2-365, P2-367, P2-477
+- 2026-11-26 22:18 [P2-468] deps now: P2-165, P2-435
