@@ -1221,6 +1221,18 @@
         "by": "orchestrator",
         "note": "Paused for a fresh session; handoff written"
       }
+    },
+    {
+      "id": "RP-100",
+      "msg": "mmwxtlboj",
+      "text": "also i guess we had plans for 2 builders paralle right, i guess we can do that now, car can be third paralle until it finishes",
+      "at": "2026-11-26T17:23:15.152Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T17:23:15.152Z",
+        "by": "orchestrator",
+        "note": "Modes: two street builders plus the car builder (CLAUDE.md, decisions.md 2026-11-26)"
+      }
     }
   ]
 }

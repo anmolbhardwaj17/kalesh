@@ -604,3 +604,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 22:41 replan RP-99 from note mmwxt62an: applied: Paused for a fresh session; handoff written
 - 2026-11-26 22:41 mentor message mmwxt62an handled (triage direction): Paused: both builders stopped, work saved as commits and pushed; handoff in GOAL_PROMPT.md; new goal command given.
 - 2026-11-26 22:42 mentor message mmwxt8o6m handled (triage answer): Yes now: the goal command is in harness/state/GOAL_PROMPT.md on main, section Next goal command.
+- 2026-11-26 22:53 replan RP-100 from note mmwxtlboj: applied: Modes: two street builders plus the car builder (CLAUDE.md, decisions.md 2026-11-26)
+- 2026-11-26 22:53 mentor message mmwxtlboj handled (triage direction): Done. Two street builders now run in parallel on tasks that do not overlap, with the car builder as a third until the car lane is built, then two. Recorded in the project rules and decisions.
