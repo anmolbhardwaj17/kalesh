@@ -648,3 +648,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:20 replan RP-106 from note mmwy33bpt: applied: Play opens the Bichhoo (P2-484); play copy c884c9c8
 - 2026-11-27 03:20 mentor message mmwy33bpt handled (triage direction): Done: the Play button now opens the Bichhoo with its headlamps, DRLs, tail lights and paint (P2-484, PR 291), and the play copy is rebuilt from main (c884c9c8). The raw Scorpio N stays a choice. Damage comes in later as those tasks merge.
 - 2026-11-27 03:22 [P2-485] added: Bichhoo scrape and torn edges read as metal up close, dent cost judged in a quiet window (type vehicle)
+- 2026-11-27 03:22 [P2-467] partial: Round 2 of 2: critic car_dents 6.88 (wear 6); scrape at 2.6 m reads as dirt, no bright primer or steel; torn nose edges lack bright metal; dent cost not judged in a clean window (4-dent margin about 0) (follow-up P2-485, lane cars)
