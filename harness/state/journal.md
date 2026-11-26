@@ -525,3 +525,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 11:21 [P2-461] done: people.gd CAPACITY 260 to 300 (the dusk ask of 263 was clamped silently at 260); test_people now checks the day band 150 to 250 and the dusk ask against People.CAPACITY. test:godot 414 passed 0 failed (builder), test_people 10 of 10 (orchestrator rerun); golden_pd01_people_dusk alive 261, 0 overlaps; crowd GPU up to 0.52 ms (budget 0.6). golden_pd01_frame_dusk not judged (load 6.3): rerun goes to P2-458.
 - 2026-11-26 11:22 [P2-431] start (attempt 1): Corridor grade by light: no one-tint dusk frames, a clear top view, no sunset band in the night sky
 - 2026-11-26 11:38 [P2-462] added: Main red: the fort spill decals are mirrored (negative scale), city_mirror fails (type bug)
+- 2026-11-26 11:38 order set: P2-462, P2-458, P2-459
