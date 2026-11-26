@@ -1191,7 +1191,12 @@
       "msg": "mmwxryxua",
       "text": "Owner agreed to batch similar zones (option 3 of 2026-11-26): group zones that share a look (for example the Chandni Chowk galis PD-04 to PD-07, the CP outer circle, the Lutyens set pieces) into batches with one shared study, one delta prop round, one critic batch and one zone gate per batch; keep each zone's own facts and views. Apply after PD-02 measures the recipe's pace.",
       "at": "2026-11-26T16:36:51.926Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T16:50:25.078Z",
+        "by": "planner",
+        "note": "Zone batches written in harness/design/ZONE_BATCHES.md: 25 batches of shared look (79 zones) plus PD-01, PD-02 and ST-01 solo, in mission order (B1 galis PD-04 to PD-07 first). P2-477 applies them after the PD-02 gate measures the pace; P2-376 depends on it. Estimate about 280 tasks with batching against about 575 solo. decisions.md 2026-11-26 'Zone batches (replan RP-97)'."
+      }
     },
     {
       "id": "RP-98",
