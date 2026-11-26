@@ -19,6 +19,31 @@ const LIGHTS := [Vector3(-1.75, 9.27, 0.0), Vector3(1.75, 9.27, 0.0)]
 const LIGHT := {"energy": 3.0, "range": 18.0}
 const WARM := Color(1.0, 0.9, 0.74)
 const H := 9.0
+## The LED head's side outline (x out along the arm, y up; the lens face at y 0): 0.1 m deep at the arm, 0.05 at the tip.
+const HOUSING := [Vector2(-0.33, 0.0), Vector2(0.3, 0.0), Vector2(0.33, 0.025), Vector2(0.3, 0.052), Vector2(-0.18, 0.1), Vector2(-0.33, 0.092)]
+## One heat sink fin on the housing's back (a thin slab along x, sunk into the slope).
+const FIN := [Vector2(-0.16, 0.08), Vector2(0.2, 0.035), Vector2(0.2, 0.06), Vector2(-0.16, 0.115)]
+
+
+## The arm on side `sx` (-1 west, 1 east of the pole's frame) from the collar to the head at height `hy`: a smooth
+## swan neck at level 0 (a cubic curve, 5 points; the critic: "the arms bend in straight kinks"), fewer points further off.
+static func arm(sx: float, hy: float, lod: int) -> PackedVector3Array:
+	var p0 := Vector3(0.0, H - 0.2, 0.0)
+	var p1 := Vector3(0.0, H + 0.34, 0.0)
+	var p2 := Vector3(sx * 0.62, H + 0.4, 0.0)
+	var p3 := Vector3(sx * 1.47, hy + 0.06, 0.0)
+	var n: int = [5, 3, 2][clampi(lod, 0, 2)]
+	var out := PackedVector3Array()
+	for i in n:
+		var t := float(i) / float(n - 1)
+		var u := 1.0 - t
+		out.append(p0 * u * u * u + p1 * 3.0 * u * u * t + p2 * 3.0 * u * t * t + p3 * t * t * t)
+	return out
+
+
+## The frame of the head on side `sx` at its lens centre `c`: x out along the arm, tilted 5 degrees up at the outer end.
+static func head_frame(sx: float, c: Vector3) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, 0.0 if sx > 0.0 else PI) * Basis(Vector3.BACK, deg_to_rad(5.0)), c)
 
 
 static func build(lod: int) -> PM:
@@ -38,20 +63,23 @@ static func build(lod: int) -> PM:
 	# the arms and the heads
 	for sx: float in [-1.0, 1.0]:
 		var c: Vector3 = LIGHTS[0 if sx < 0.0 else 1]
-		var pts := PackedVector3Array([Vector3(0.0, H - 0.2, 0.0), Vector3(sx * 0.28, H + 0.06, 0.0), Vector3(sx * 0.72, H + 0.25, 0.0), Vector3(sx * 1.2, H + 0.32, 0.0), Vector3(sx * 1.55, c.y + 0.02, 0.0)])
-		if lod == 1:
-			pts = PackedVector3Array([pts[0], pts[2], pts[4]])
-		elif lod == 2:
-			pts = PackedVector3Array([pts[0], pts[4]])
 		m.use("metal_galvanised")
-		m.tube(pts, 0.032, 5 if lod == 0 else 3, false)
+		m.tube(arm(sx, c.y, lod), 0.032, 5 if lod == 0 else 3, false)
 		if lod < 2:
-			# the LED head: a flat housing 0.6 m long, tilted 5 degrees up at its outer end
-			m.push(Transform3D(Basis(Vector3.BACK, sx * deg_to_rad(5.0)), c))
-			m.box(Vector3(-0.3, 0.0, -0.13), Vector3(0.3, 0.07, 0.13), 0.012 if lod == 0 else 0.0, true)
+			# (P2-430, the critic: "the head is a plain flat slab") the LED head: a housing that thins toward its outer
+			# end, a clamp spigot round the arm's end, heat sink fins along its back; the head's frame turned so its x
+			# runs out along the arm, tilted 5 degrees up at the outer end
+			m.push(head_frame(sx, c))
+			m.slab(PackedVector2Array(HOUSING), -0.13, 0.13)
+			if lod == 0:
+				m.tube(PackedVector3Array([Vector3(-0.42, 0.055, 0.0), Vector3(-0.27, 0.06, 0.0)]), 0.045, 4, false)
+				for fz: float in [-0.055, 0.055]:
+					m.slab(PackedVector2Array(FIN), fz - 0.006, fz + 0.006)
 			m.pop()
 		m.use("emit_lamp_head", WARM)
-		m.push(Transform3D(Basis(Vector3.BACK, sx * deg_to_rad(5.0)), c))
-		m.face([Vector3(-0.26, -0.002, -0.1), Vector3(0.26, -0.002, -0.1), Vector3(0.26, -0.002, 0.1), Vector3(-0.26, -0.002, 0.1)], Vector3.DOWN)
+		m.push(head_frame(sx, c))
+		# two LED modules under a dark bezel (the housing's underside round them)
+		for x0: float in [-0.25, 0.02]:
+			m.face([Vector3(x0, -0.002, -0.095), Vector3(x0 + 0.23, -0.002, -0.095), Vector3(x0 + 0.23, -0.002, 0.095), Vector3(x0, -0.002, 0.095)], Vector3.DOWN)
 		m.pop()
 	return m

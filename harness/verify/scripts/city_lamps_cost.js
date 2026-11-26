@@ -9,9 +9,11 @@ const D = S.D;
 const params = window.__scriptParams || {};
 const BUDGET = params.budgetMs ?? 0.8;
 // lights 99: the rig's own cap (set_ab clamps)
-const FULL = { lights: 99, decals: true, halos: true, glow: true };
-const OFF = { lights: 0, decals: false, halos: false, glow: true };
-const NOLIGHTS = { lights: 0, decals: true, halos: true, glow: true };
+// (P2-441) `extras`: the landmarks' flood glare and spill (game/world/landmarks/flood_light.gd), part of the night light
+// extras: on with the rig, off with it
+const FULL = { lights: 99, decals: true, halos: true, glow: true, extras: true };
+const OFF = { lights: 0, decals: false, halos: false, glow: true, extras: false };
+const NOLIGHTS = { lights: 0, decals: true, halos: true, glow: true, extras: true };
 const poses = params.poses || [
   { id: 'ito_junction', tp: [1773.4, 209.8, -1234.9], pos: [1803, 238, -1195], target: [1773, 209, -1235] },
   { id: 'cp_street_eye', tp: [-351.9, 214.6, -1616.7], pos: [-392.2, 216.3, -1634.8], target: [-440, 218.0, -1670] },

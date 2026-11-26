@@ -157,10 +157,11 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 			_:
 				Works.build(m, b, "workshop", seed, lod)
 		seed += 1
-		# the ground floods of a floodlit building (palaces, barracks) at level 0, along its front
-		if lod == 0 and FLOOD.has(g) and not front.is_empty() and front.has("o"):
+		# the ground floods of a floodlit building (palaces, barracks) at level 0, round every side the wash lands on
+		# (P2-441: along its front only, its other sides were lit with no source)
+		if lod == 0 and FLOOD.has(g):
 			var every := 12.0 if g == "palace" else 20.0
-			F.floods(m, front, float(b.base) + 0.05, every, 4.0, 5.0)
+			F.floods_round(m, b.get("ring", []), float(b.base) + 0.05, every, 4.0, 5.0)
 		tallest = maxf(tallest, m.top)
 	var flood := {}
 	for n: String in m.part_names():

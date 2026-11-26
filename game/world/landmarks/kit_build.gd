@@ -119,6 +119,9 @@ static func build(lm: Dictionary) -> Dictionary:
 			out["lamps"] = r.get("lamps", {})
 			# the parts a recipe floodlights by a wash from the ground (P2-164): {part: strength}
 			out["flood"] = r.get("flood", {})
+			# (P2-441) its floods' fittings [lens, aim, kind] and the washed faces [a, b] (landmark frame, flood_light.gd)
+			out["fittings"] = m.get_meta("fittings", [])
+			out["litFaces"] = m.get_meta("lit_faces", [])
 			out.topM = m.top
 	out["ms"] = (Time.get_ticks_usec() - t0) / 1000.0
 	return out
@@ -137,7 +140,8 @@ static func one_surface(surfs: Dictionary) -> Dictionary:
 	keys.sort()
 	for k: String in keys:
 		var a: Array = surfs[k]
-		if k == "glow":
+		# (the lamp-lit niches keep theirs too: lit at night at every level, P2-430)
+		if k == "glow" or k == "niche":
 			out[k] = a
 			continue
 		var base := v.size()

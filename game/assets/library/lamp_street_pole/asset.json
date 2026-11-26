@@ -10,12 +10,12 @@
   "files": [
     "game/assets/library/lamp_street_pole/lamp_street_pole.glb"
   ],
-  "sha256": "dd2ebc4df9878d53be35c0337b8534e11777b16284ec15b0532fd1050e9b34cd",
+  "sha256": "97c8fc01ee1a558f1f467bda259651ea61b014d8151da93102578e25ba67c35a",
   "measured": {
     "tris": [
-      268,
-      94,
-      24
+      288,
+      114,
+      28
     ],
     "texelDensity": "procedural",
     "materials": [
@@ -25,6 +25,6 @@
     "collision": "capsule",
     "scale": 1
   },
-  "date": "2026-11-18T22:51:40.639Z",
+  "date": "2026-11-25T22:27:20.503Z",
   "report": "harness/reports/intake/lamp_street_pole.json"
 }

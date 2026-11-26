@@ -138,6 +138,10 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	# a floodlit wall's wash at night (`flood`: strength, foot and top of the lit face in the mesh's height; P2-164)
 	var fl: Variant = opts.get("flood", [0.0, 0.0, 0.0])
 	m.set_shader_parameter("flood", fl if fl is Vector3 else Vector3(float(fl[0]), float(fl[1]), float(fl[2])))
+	# (P2-441) the wash on the faces that look away from the mesh's origin only (`flood` [3]: 1), and (P2-430) a niche lit by
+	# a lamp inside it at night (`lamplit`: strength)
+	m.set_shader_parameter("flood_out", float(fl[3]) if fl is Array and (fl as Array).size() > 3 else 0.0)
+	m.set_shader_parameter("lamplit", float(opts.get("lamplit", 0.0)))
 	# the day's bounce off the sunlit ground in front of a monument's face (`bounce`, P2-422)
 	m.set_shader_parameter("bounce", float(opts.get("bounce", 0.0)))
 	m.set_shader_parameter("detail", _detail)

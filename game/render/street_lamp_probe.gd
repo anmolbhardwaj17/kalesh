@@ -4,6 +4,8 @@
 ## StreetLamps node (its fields are read and set by name).
 extends RefCounted
 
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
+
 
 ## The A/B: the light cap (at most the rig's own), and decals, halos and the street glow on or off; `tune` {key: number}
 ## overrides the rig's numbers (the keys of `tune`; `cap` up to LIGHT_POOL), `tune: null` puts them back; `seen`
@@ -33,7 +35,16 @@ static func set_ab(rig: Node, o: Dictionary) -> Dictionary:
 			ab[k] = bool(o[k])
 	rig.call("_apply_night")
 	rig.call("_pick")
-	var out := {"ab": ab.duplicate(), "tune": tune.duplicate(), "stats": (rig.get("stats") as Dictionary).duplicate(), "pools": pools(rig)}
+	var out := {"ab": ab.duplicate(), "tune": tune.duplicate(), "stats": (rig.get("stats") as Dictionary).duplicate(), "pools": pools(rig), "masts": masts(rig)}
+	# (P2-430) the trees' crowns round the zone's heads: per head [x, y, z, within 1 m of a crown (0 or 1)]
+	if o.get("crowns", false):
+		out["crowns"] = crowns(rig)
+	# (P2-441) the landmarks' flood glare and spill on or off (the cost A/B), and their washed faces with the nearest
+	# fitting of each (world metres): [[a, b, d]] per landmark id, and the fittings' lenses
+	if o.has("extras"):
+		FloodLight.Night.enabled = bool(o.extras)
+	if o.get("floods", false):
+		out["floods"] = floods(rig)
 	if o.get("seen") is Array:
 		var vis: Array = []
 		for q: Variant in o.seen:
@@ -76,3 +87,62 @@ static func seen(rig: Node, p: Vector3) -> bool:
 	var to := p + Vector3.UP * 0.15
 	var hit := (rig as Node3D).get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(cam.global_position, to, 1))
 	return hit.is_empty() or (hit.position as Vector3).distance_to(to) < 0.8
+
+
+## (P2-430) The twin-arm masts within 160 m of the camera: [[foot x, y, z], [out x, z], [out2 x, z]] (world metres; out
+## the arm over the road, out2 the other).
+static func masts(rig: Node) -> Array:
+	var out: Array = []
+	var cam := rig.get_viewport().get_camera_3d() if rig.is_inside_tree() else null
+	for m: Array in rig.get("mast_at"):
+		var f: Vector3 = m[0]
+		if cam != null and f.distance_to(cam.global_position) > 160.0:
+			continue
+		out.append([[snappedf(f.x, 0.01), snappedf(f.y, 0.01), snappedf(f.z, 0.01)], [snappedf((m[1] as Vector3).x, 0.001), snappedf((m[1] as Vector3).z, 0.001)], [snappedf((m[2] as Vector3).x, 0.001), snappedf((m[2] as Vector3).z, 0.001)]])
+	return out
+
+
+## (P2-430) The zone's lamp heads (the ones the trees keep clear of) and whether each is within 1 m of a tree crown now
+## (vegetation.gd near_crowns over the trimmed trees): [[x, y, z, 0 or 1], ...].
+static func crowns(rig: Node) -> Array:
+	var stream: Node = rig.get("_stream")
+	var veg: Variant = stream.get("vegetation") if stream != null else null
+	var heads: Array[Vector3] = rig.get("_heads")
+	var pts: Array = []
+	for i: int in rig.get("_fixed"):
+		if i < heads.size():
+			pts.append(heads[i])
+	var near: Array = veg.near_crowns(pts) if veg != null else []
+	var out: Array = []
+	for k in pts.size():
+		var p: Vector3 = pts[k]
+		out.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), 1 if k < near.size() and bool(near[k][0]) else 0])
+	return out
+
+
+## (P2-441) Every built landmark's washed faces (flood_light.gd faces: [a, b, distance to the nearest fitting]) and its
+## fittings' lenses, in world metres: {id: {faces, fittings}}.
+static func floods(rig: Node) -> Dictionary:
+	var out := {}
+	var stream: Node = rig.get("_stream")
+	var lms: Variant = stream.get("landmarks") if stream != null else null
+	if lms == null:
+		return out
+	for id: String in (lms.entries as Dictionary):
+		var e: Dictionary = lms.entries[id]
+		var r: Dictionary = e.get("result", {})
+		if not e.get("built", false) or (r.get("fittings", []) as Array).is_empty():
+			continue
+		var lm: Dictionary = e.lm
+		var o := Vector3(float(lm.pos[0]), float(lm.pos[1]), float(lm.pos[2]))
+		var faces: Array = []
+		for f: Array in FloodLight.faces(r):
+			var a: Vector3 = (f[0] as Vector3) + o
+			var b: Vector3 = (f[1] as Vector3) + o
+			faces.append([[snappedf(a.x, 0.1), snappedf(a.y, 0.1), snappedf(a.z, 0.1)], [snappedf(b.x, 0.1), snappedf(b.y, 0.1), snappedf(b.z, 0.1)], snappedf(float(f[2]), 0.1)])
+		var fits: Array = []
+		for ft: Array in r.fittings:
+			var p: Vector3 = (ft[0] as Vector3) + o
+			fits.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), int(ft[2])])
+		out[id] = {"faces": faces, "fittings": fits}
+	return out

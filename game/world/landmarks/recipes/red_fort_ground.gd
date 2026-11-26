@@ -9,6 +9,7 @@ extends RefCounted
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 
 ## The retaining wall's inner face stands this far in from the band's edge (m): just past the bank the bake cuts
 ## (moat.ts MOAT_BANK_M 1.5), so the steep bank of the ground is behind it.
@@ -204,6 +205,9 @@ static func lamp(m: KitMesh, l: Dictionary) -> void:
 	var mat := m.mat
 	var q: Vector3 = l.foot
 	var target: Vector3 = l.at
+	# (P2-441) the stretch of face it lights, along the face either side of its aim (the face's foot under the target)
+	var side := Vector3(target.x - q.x, 0.0, target.z - q.z).normalized().cross(Vector3.UP)
+	FloodLight.note_face(m, Vector3(target.x, q.y, target.z) - side * 4.0, Vector3(target.x, q.y, target.z) + side * 4.0)
 	for dz: float in ([-0.9, 0.0, 0.9] if not l.court else [-0.6, 0.6]):
 		var qq := q + Vector3(0, 0, dz)
 		m.use(keep, "matte")
@@ -216,8 +220,31 @@ static func lamp(m: KitMesh, l: Dictionary) -> void:
 		m.box(Vector3(0, -0.24, 0.05), Vector3(0.08, 0.14, 0.08), HOUSING, 0.0, false, false)
 		m.use(keep, "glow")
 		Gate._q(m, Vector3(-0.21, -0.14, -0.065), Vector3(0.21, -0.14, -0.065), Vector3(0.21, 0.14, -0.065), Vector3(-0.21, 0.14, -0.065), Vector3(0, 0, -1), LENS)
+		# (P2-441) its glare and spill (flood_light.gd)
+		FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.065), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 1, Vector2(target.x - qq.x, target.z - qq.z).length())
 		m.pop()
 	m.use(keep, mat)
+
+
+## (P2-164) The ground floods along one piece of the city wall's outer foot (a to b, ground points, `out2` away from the
+## fort), one every `every` metres of the walked wall, 1.4 m out from the foot of the batter (`out_foot` out from the
+## wall line), aimed at the face 7 m up; (P2-441) the piece's outer face noted as washed (flood_light.gd).
+static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vector2, walked: Dictionary, out_foot: float, every: float) -> void:
+	var o := Vector3(out2.x, 0, out2.y)
+	FloodLight.note_face(m, a + o * out_foot, b + o * out_foot)
+	var len := Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
+	var next: float = walked.get("flood", every * 0.5)
+	var start := float(walked.m) - len
+	# (a stretch left out by a gate walked on without floods)
+	while next < start:
+		next += every
+	while next <= float(walked.m):
+		var t := (next - start) / maxf(len, 0.01)
+		var p := a.lerp(b, t)
+		var foot := p + o * (out_foot + 1.4)
+		wall_flood(m, foot, p + o * (out_foot * 0.5) + Vector3.UP * minf(7.0, h * 0.4))
+		next += every
+	walked["flood"] = next
 
 
 ## (P2-164) A ground flood at the foot of the city wall (the wall's own floods, lit by the wall's wash, lib_surface
@@ -235,6 +262,8 @@ static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3) -> void:
 	m.box(Vector3(0, 0, 0.05), Vector3(0.46, 0.32, 0.2), HOUSING, 0.0, false, false)
 	m.use(keep, "glow")
 	Gate._q(m, Vector3(-0.19, -0.12, -0.055), Vector3(0.19, -0.12, -0.055), Vector3(0.19, 0.12, -0.055), Vector3(-0.19, 0.12, -0.055), Vector3(0, 0, -1), LENS)
+	# (P2-441) its glare and spill (flood_light.gd)
+	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length())
 	m.pop()
 	m.use(keep, mat)
 

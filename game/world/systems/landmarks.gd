@@ -20,10 +20,9 @@ const HAZE_AIR_SHADER := preload("res://world/landmarks/landmark_haze_air.gdshad
 const HAZE_AIR_FAR_SHADER := preload("res://world/landmarks/landmark_haze_air_far.gdshader")
 const JALI_SHADER := preload("res://world/landmarks/jali.gdshader")
 const Haze := preload("res://world/landmarks/landmark_haze.gd")
-## The haze ceiling of the skyline material (landmark_haze.gdshader): past the distance where the scene fog reaches
-## it, a landmark stays a pale silhouette from the street; high up and far off the next pass with the engine's fog takes
-## over and the ceiling lets go (P2-312, landmark_haze.gdshaderinc, landmark_haze.gd).
-## Level 0 keeps the look's own materials and fog.
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
+## The haze ceiling of the skyline material (landmark_haze.gdshader; P2-312): past the scene fog a landmark stays a pale
+## silhouette; high and far the next pass with the engine's fog takes over. Level 0 keeps the look's materials and fog.
 const HAZE_CAP := 0.7
 const HAZE_EVERY_S := 0.5
 
@@ -34,15 +33,14 @@ const RANGES := {
 }
 ## The fade band of a switch, as a share of its distance.
 const FADE := 0.1
-## Wear (the look's grime mask) per recipe, from the area sheets: the Red Fort's soot-darkened walls, India Gate kept
-## clean (STYLE_BIBLE.md "Landmark tiers").
+## Wear (the look's grime mask) per recipe (STYLE_BIBLE.md "Landmark tiers"): the Red Fort sooted, India Gate clean.
 const WEAR := {"red_fort": 0.35, "red_fort_interior": 0.3, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*).
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy"]
 ## (P2-164) The haze material's floodlit wash on a floodlit part's far levels, per unit of the wash strength.
 const FLOOD_FAR := 2.6
 ## The surfaces of a floodlit part the wash lands on (P2-364: the barracks' lime and the palaces' marble too).
-const FLOOD_KEYS := ["matte", "plaster", "marble", "rubble"]
+const FLOOD_KEYS := ["matte", "plaster", "marble", "rubble", "course"]
 ## Far landmarks of the backdrop that are floodlit at night (their silhouettes keep a warm wash, P2-106).
 const FLOODLIT_FAR := ["rashtrapati_bhavan", "humayuns_tomb", "qutub_minar"]
 const CAP_EVERY_S := 0.25
@@ -59,8 +57,8 @@ var _mutex := Mutex.new()
 var _results := {}
 var _since := 0.0
 var _haze_since := 1e9
-## The skyline material of levels 1 and 2 (named so the style runner keeps it), and of the far level and the far
-## landmarks of the backdrop (the same with a fade into what is behind them at full haze, P2-312).
+## The skyline material of levels 1 and 2 (named so the style runner keeps it), and of the far level and the backdrop's
+## far landmarks (with a fade into what is behind them at full haze, P2-312).
 var haze: ShaderMaterial = null
 var haze_far: ShaderMaterial = null
 ## Their next passes (P2-312): the engine's fog, blended over them high up and far off.
@@ -122,6 +120,8 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	# (P2-364) the buildings inside the fort: its stone, the barracks' lime and rubble, the palaces' marble
 	if _recipe_mats.has("red_fort"):
 		_recipe_mats["red_fort_interior"] = lib.fort_interior(_recipe_mats["red_fort"], materials["matte"])
+	# (P2-430) the washed string course and the lamp-lit niche of every set (flood_light.gd)
+	FloodLight.materials(materials, _recipe_mats)
 	for lm: Dictionary in KitBuild.with_interiors(index.landmarks):
 		if not KitBuild.has_recipe(lm):
 			continue
@@ -249,7 +249,7 @@ func _attach(id: String) -> void:
 			var lib_far := (lm.kit as Dictionary).has("groups") and lod < 3
 			for k: String in keys:
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, parts[part][k])
-				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k == "glow" or lib_far else (haze if lod < 3 else haze_far))
+				mesh.surface_set_material(mesh.get_surface_count() - 1, mats.get(k, mats["matte"]) if lod == 0 or k in FloodLight.OWN or lib_far else (haze if lod < 3 else haze_far))
 			if (lod == 0 or lib_far) and flood.has(part):
 				# the stone only (the "matte" surfaces, and the lime and marble of the fort's buildings, P2-364, a strength
 				# per surface when the recipe gives one, {key: strength, far}): the lodges, fittings and glass keep theirs
@@ -257,7 +257,7 @@ func _attach(id: String) -> void:
 				for key: String in FLOOD_KEYS:
 					var st := float((fl as Dictionary).get(key if lod == 0 else "far", 0.0)) if fl is Dictionary else float(fl)
 					if st > 0.0:
-						_flood_part(mesh, keys.find(key), st)
+						_flood_part(mesh, keys.find(key), st, float((fl as Dictionary).get("out", 0.0)) if fl is Dictionary else 0.0)
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]
@@ -278,9 +278,8 @@ func _attach(id: String) -> void:
 			if lod > 0 and part in LIT:
 				mi.set_instance_shader_parameter("floodlit", 1.0)
 			elif lod > 0 and flood.has(part) and not lib_far:
-				# a washed wall's far levels: the haze's wash (0.3 of the stone a unit) scaled to about level 0's mean
-				var fl2: Variant = flood[part]
-				mi.set_instance_shader_parameter("floodlit", (float((fl2 as Dictionary).get("far", 0.0)) if fl2 is Dictionary else float(fl2)) * FLOOD_FAR)
+				# a washed wall's far levels: the haze's wash, falling off up the face (flood_light.gd far_wash)
+				FloodLight.far_wash(mi, flood[part], FLOOD_FAR, float(lm.pos[1]))
 			mi.set_meta("wear", WEAR.get(str(r.recipe), 0.1))
 			mi.set_meta("landmark", id)
 			mi.visible = shown
@@ -289,13 +288,15 @@ func _attach(id: String) -> void:
 		e.nodes.append(row)
 	set_ranges(e.nodes, ranges)
 	e.body = _colliders(root, r.get("colliders", []))
+	# (P2-441) the glare on its floods' fittings and the light they spill on the ground at the walls' feet
+	FloodLight.attach(root, r)
 	e.built = true
 
 
 ## (P2-164) A floodlit part's stone at level 0 gets its own copy of the stand-in material, tagged with the ground floods'
 ## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), the library
 ## stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the part's stone.
-func _flood_part(mesh: ArrayMesh, i: int, strength: float) -> void:
+func _flood_part(mesh: ArrayMesh, i: int, strength: float, out := 0.0) -> void:
 	if i < 0 or i >= mesh.get_surface_count():
 		return
 	var mt := mesh.surface_get_material(i)
@@ -305,15 +306,14 @@ func _flood_part(mesh: ArrayMesh, i: int, strength: float) -> void:
 		return
 	var box := mesh.get_aabb()
 	var opts: Dictionary = (lib.opts_of(mt) as Dictionary).duplicate()
-	opts["flood"] = [strength, snappedf(box.position.y, 0.01), snappedf(box.end.y, 0.01)]
+	opts["flood"] = [strength, snappedf(box.position.y, 0.01), snappedf(box.end.y, 0.01), out]
 	mesh.surface_set_material(i, lib.tag(mt.duplicate(), id, opts))
 
 
 ## The visibility ranges of a landmark's levels: `rows` holds per level its MeshInstance3D per part, each with the meta
-## `reach` (half its width for a long part, whose distance is measured to its middle). Every part of every level switches
-## with the landmark's longest one (P2-316: a gate between the wall's stretches went far 500 m before them, unhazed
-## against them). One reach for all levels (P2-358: a reach per level left a 17 m gap round 950 m between the Red Fort's
-## levels 0 and 1). A part with the meta `own` (P2-364, the fort's inside: separate buildings, the same in every level)
+## `reach` (half the width of a long part, measured to its middle). Every part of every level switches with the
+## landmark's longest one (P2-316: a gate went far 500 m before the wall), one reach for all levels (P2-358: a reach per
+## level left a 17 m gap between the Red Fort's levels 0 and 1). A part with the meta `own` (P2-364, the fort's inside)
 ## switches with its own widest level instead (and casts no shadow past level 0, _attach). Answers the reach.
 static func set_ranges(rows: Array, ranges: Array) -> float:
 	var reach := 0.0
@@ -449,9 +449,8 @@ func _follow_fog() -> void:
 	_follow_density()
 
 
-## The skyline fog density is the drawing camera's (its own Environment, else the world's): the engine fogs the city
-## with that camera's, and the haze ceiling is worked out against it (P2-312: it was the world's, so from the air a
-## landmark took the street haze up close and kept its ceiling far off).
+## The skyline fog density is the drawing camera's (its own Environment, else the world's), as the engine fogs the city,
+## and the haze ceiling is worked out against it (P2-312: with the world's, from the air the ceiling kept far off).
 func _follow_density() -> void:
 	if haze == null or not is_inside_tree():
 		return
