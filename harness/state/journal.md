@@ -526,3 +526,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 11:22 [P2-431] start (attempt 1): Corridor grade by light: no one-tint dusk frames, a clear top view, no sunset band in the night sky
 - 2026-11-26 11:38 [P2-462] added: Main red: the fort spill decals are mirrored (negative scale), city_mirror fails (type bug)
 - 2026-11-26 11:38 order set: P2-462, P2-458, P2-459
+- 2026-11-26 11:38 Checkpoint on main 8dd6b020: verify --quick 12 of 13, city_mirror FAIL (P2-441 spill decals at scale -1); fix task P2-462.
