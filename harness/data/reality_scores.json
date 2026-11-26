@@ -6928,17 +6928,17 @@
     },
     {
       "id": "veh_suv_bichhoo",
-      "task": "P2-455",
+      "task": "P2-460",
       "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "critic P2-455 2d9bcd1",
-      "commit": "2d9bcd1",
+      "by": "critic P2-460 c1ec978",
+      "commit": "c1ec978",
       "source": {
-        "report": "harness/data/critic/P2-455/2026-11-26_2.json",
+        "report": "harness/data/critic/P2-460/2026-11-26.json",
         "role": "critic",
-        "task": "P2-455",
-        "commit": "2d9bcd1"
+        "task": "P2-460",
+        "commit": "c1ec978"
       },
       "sheet": "harness/reports/reality/veh_suv_bichhoo.jpg",
       "refs": [],
@@ -6946,28 +6946,28 @@
         "shape": 7.5,
         "size": 8,
         "material": 7,
-        "wear": 6.5,
-        "detail": 7,
-        "mounting": 7,
-        "light": 6.5,
+        "wear": 7,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 7,
         "game": 7.5
       },
       "why": {
-        "shape": "reads as the Scorpio N from 5 m; the lower front bumper is still slightly faceted at 2 m (bichhoo_close_front34",
-        "size": "stance and arches match the sheet (bichhoo_bay_side",
-        "material": "white paint with clearcoat, glass now shows interior and sky, tyres and cladding fine; paint is flat and the quarter panel and fuel flap show soft creases (bichhoo_close_side",
-        "wear": "clean, no cause-less slivers now, but a small black tick on the front door and specks on the bumper and front wing remain (bichhoo_close_shut, close_front34",
-        "detail": "seats, head rests, dash and rear bench read as shapes behind the glass, rear glass has no striping or blob (close_side, close_rear); pinch above the door handle recess and a wavy tailgate panel are worse than _raw (close_shut vs close_shut_raw",
+        "shape": "reads as the Scorpio N from 5 m and at 2 m (close_front34); the bonnet and the lower front door show soft ripples in the grey paint",
+        "size": "stance, arches and wheels match the sheet (bichhoo_bay_side",
+        "material": "grey paint with clearcoat and mottle reads as paint, glass shows interior; the tailgate and quarter panels still ripple under the light (close_rear, close_side",
+        "wear": "door tick, bumper speck and front wing specks are gone (close_shut, close_front34), no cause-less slivers; the dented look of the tailgate and quarter is the remaining fault",
+        "detail": "door handles now keep their recess with no pinch (close_shut), plate, wiper and badge read; the tailgate panel is still visibly wavy at 1 to 3 m (close_rear, bay_rear34",
         "mounting": "doors flush, wheels centred, steps seated",
-        "light": "day light good; night glass now reads and body reads as night (close_front34_night), but head lamps are still blown white with pixel holes and the fog lamp pocket is pure black (P2-341 lamps",
-        "game": "instantly the Bichhoo, a player reaches these views"
+        "light": "cabin night dot is gone (close_side_night), the fog lamp pocket now shows its lens (p2341_bay_lamp_fl_night); head lamps still blow to white blobs and the night body is very dark (close_front34_night",
+        "game": "instantly the Bichhoo from every reachable view"
       },
-      "average": 7.13,
+      "average": 7.25,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.1. Cabin and shut-line faults of round 1 are fixed; handle pinch, tick, night lamps keep every line under 7.5",
+      "notes": "Average 7.2. Round 2 faults tick, speck, pinch and night dot are fixed; the wavy tailgate and quarter remain and cap detail and material",
       "status": "redo",
-      "round": 4,
+      "round": 5,
       "history": [
         {
           "date": "2026-11-25",
@@ -7015,6 +7015,23 @@
             "material": 7,
             "wear": 5.5,
             "detail": 6,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "critic P2-455 2d9bcd1",
+          "average": 7.13,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
             "mounting": 7,
             "light": 6.5,
             "game": 7.5

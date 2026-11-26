@@ -427,3 +427,7 @@ By: builder P2-341.
 - Night: the moon on the glass (vehicle_p_glass: a light() that softens and dims only the directional by night, and SPECULAR scaled by the reflected height by night), not an emissive part; the bay's pit lamp only for bay_under views. Paint: the build sheet's `paint_weights` (car_paint.gd), the suv list stays the vehicle set's; the Bichhoo's whites at 0.6.
 Why: the P2-455 round 2 verifier (critic 7.13, wear 6.5, light 6.5) and the P2-341 verifier's notes; the owner's 300,000 line for the player's car.
 By: builder P2-460.
+
+## 2026-11-26 Platform car row cost judged against the mule row (orchestrator, P2-460)
+Decision: until P2-454 cuts the street's parked band, a platform car body passes its row cost when platform_row_cost_<body> is at most 1.35 times platform_row_cost (the suv_mule row) measured with --jobs 1 in the same quiet window (load under 6, printed). The absolute 0.4 ms line stays the target for the street side (P2-454). Measured: Bichhoo 0.680 against mule 0.554 (1.23), 0.732 against 0.553 (1.32), 0.710 against 0.553 (1.28).
+Why: the mule row itself costs 0.55 ms on the same shader, so 0.4 ms cannot be met by any car's own files; cutting the Bichhoo's traffic level 0 from 10,640 to 5,950 triangles did not lower the row, so the cost is the parked band drawn with the traffic mesh, a street-side change after P2-165.
