@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T16:46:52.472Z",
+  "updated": "2026-11-26T16:46:55.907Z",
   "phases": [
     {
       "id": "P0",
@@ -20129,7 +20129,8 @@
       "created": "2026-11-26T16:46:11.373Z",
       "model": "opus",
       "type": "system",
-      "lane": "map"
+      "lane": "map",
+      "order": 10
     },
     {
       "id": "P2-469",
@@ -20157,7 +20158,8 @@
       "created": "2026-11-26T16:46:11.374Z",
       "model": "opus",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 20
     },
     {
       "id": "P2-470",
@@ -20184,7 +20186,8 @@
       "created": "2026-11-26T16:46:11.374Z",
       "model": "opus",
       "type": "map",
-      "lane": "map"
+      "lane": "map",
+      "order": 30
     },
     {
       "id": "P2-471",
@@ -20211,7 +20214,8 @@
       "created": "2026-11-26T16:46:11.374Z",
       "model": "opus",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 40
     },
     {
       "id": "P2-472",
@@ -20238,7 +20242,8 @@
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 50
     },
     {
       "id": "P2-473",
@@ -20265,7 +20270,8 @@
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "order": 60
     },
     {
       "id": "P2-474",
@@ -20296,7 +20302,8 @@
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "map",
-      "lane": "map"
+      "lane": "map",
+      "order": 70
     },
     {
       "id": "P2-475",
