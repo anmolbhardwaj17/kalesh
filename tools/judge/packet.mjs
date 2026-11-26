@@ -98,11 +98,15 @@ export function goldenViews(views, zoneId) {
 }
 
 /** The board views of a packet: the views of the zone's areas, then the golden fixed views of a golden zone (P2-429:
- * they join whatever the area share), each once, in board order, with `why` (area or golden). */
+ * they join whatever the area share), each once, in board order, with `why` (area, golden or zone). A view that names
+ * its zone (`zone`, the fixed views of a zone study such as pd02_*, P2-366) belongs to that zone's packet only: it joins
+ * its own zone whatever the area share and never another zone that shares its area. */
 export function packetBoardViews(views, areaIds, { zoneId = null, golden = false } = {}) {
   const ids = new Set(areaIds || []);
   const gold = new Set(golden ? goldenViews(views, zoneId).map((v) => v.id) : []);
-  return (views || []).filter((v) => ids.has(v.area) || gold.has(v.id)).map((v) => ({ ...v, why: ids.has(v.area) ? 'area' : 'golden' }));
+  const own = (v) => v.zone != null && v.zone === zoneId;
+  return (views || []).filter((v) => (v.zone == null || own(v)) && (ids.has(v.area) || gold.has(v.id) || own(v)))
+    .map((v) => ({ ...v, why: ids.has(v.area) ? 'area' : gold.has(v.id) ? 'golden' : 'zone' }));
 }
 
 /** An area counts for a zone when it covers this share of the zone's 25 m samples. */

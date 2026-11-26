@@ -96,5 +96,95 @@
     "night": { "horn": [0, 3] }
    }
   }
+ },
+ "PD-02": {
+  "_note": "Chandni Chowk, east half (P2-366, block sheet: the walking street at its busiest, cycle rickshaws, the fountain chowk, cloth and sweets; anchors the fountain chowk and the gold dome of Gurudwara Sis Ganj, quiet ground). box_km: the two PD-02 tiles 0_-20 and 1_-20 (x 0 to 0.5, y 4.75 to 5.0). The study and its numbers: harness/data/blueprints/chandni_chowk_main.json place pd02. Every eye view stands on walkable ground of final_network.json: node tools/plots/zone_ground.mjs --zone PD-02.",
+  "area": "chandni_chowk_main",
+  "box_km": [0, 0.5, 4.75, 5],
+  "views": [
+   ["pd02_top", 891.6, -4332.8, -1, 320],
+   ["pd02_dome_from_east", 1071.6, -4319.3, 273, 1.7],
+   ["pd02_fountain_e", 921.6, -4327.5, 280, 1.7],
+   ["pd02_gurudwara_front", 913.6, -4339, 183, 1.7],
+   ["pd02_hcsen_mouth", 886.6, -4347.8, 222, 1.7],
+   ["pd02_walk_n_east", 821.6, -4349.3, 93, 1.7],
+   ["pd02_west_fronts", 721.6, -4338.5, 93, 1.7],
+   ["pd02_dariba_mouth", 954.6, -4321.8, 3, 1.7]
+  ],
+  "rings": {
+   "pd02_chowk": {
+    "group": "chowk",
+    "m": 490
+   }
+  },
+  "places": ["pd02_fountain", "pd02_gurudwara_front"],
+  "report": {
+   "blueprint": "pd02",
+   "file": "harness/reports/zones/PD-02_placement.json",
+   "once": {
+    "group": "places",
+    "area": "pd02_fountain",
+    "add": {
+     "cc_name_stone": ["pd02_gurudwara_front"],
+     "stall_glass_counter": ["pd02_gurudwara_front"],
+     "cc_planter_terracotta": ["pd02_gurudwara_front"],
+     "veg_planter_sapling": ["pd02_gurudwara_front"],
+     "plot_barricade": ["pd02_gurudwara_front"]
+    }
+   },
+   "elsewhere": {},
+   "more": [],
+   "beds": {
+    "ring": "pd02_chowk",
+    "fence_row": "cc_median_fence_m",
+    "beds_row": "veg_median_shrub_beds",
+    "kinds": ["cc_median_fence", "veg_median_shrub"]
+   }
+  },
+  "_life": "no life record yet: the Chowk has no traffic zone in game/data/traffic/zones.json (the PD-02 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows that hold on a car-free walking street; numbers from the golden Chowk where the PD-02 photos agree, else from the photos (blueprint pd02 per100m.life names the evidence of each row)",
+   "row7": {
+    "inside": {
+     "ring": "chowk_inside",
+     "allow": ["cycle_rick", "scooter", "moto"]
+    },
+    "car_free": {
+     "allow": ["cycle_rick", "cycle"],
+     "need": "cycle_rick",
+     "slow": "cycle_rick",
+     "kmh": 10
+    }
+   },
+   "row8": {
+    "kinds": ["handcart"],
+    "areas": ["pd02_chowk"],
+    "ring": "pd02_chowk",
+    "per100": [1, 4]
+   },
+   "row10": {
+    "views": {
+     "pd02_dome_from_east": "chowk",
+     "pd02_fountain_e": "chowk",
+     "pd02_gurudwara_front": "chowk",
+     "pd02_hcsen_mouth": "chowk",
+     "pd02_walk_n_east": "chowk",
+     "pd02_west_fronts": "chowk",
+     "pd02_dariba_mouth": "chowk"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day and dusk the golden Chowk ranges (owner photo 01, C11, C12 agree); night from owner photo 02 (crowds on the wet paving after rain), not golden",
+    "ranges": {
+     "day": {
+      "chowk": [40, 90, 0]
+     },
+     "dusk": {
+      "chowk": [48, 108, 0]
+     },
+     "night": {
+      "chowk": [20, 60, 0]
+     }
+    }
+   }
+  }
  }
 }

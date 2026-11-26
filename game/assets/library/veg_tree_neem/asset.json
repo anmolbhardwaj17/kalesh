@@ -1,0 +1,29 @@
+{
+  "kind": "veg_tree_neem",
+  "class": "organic",
+  "original": "veg_tree_neem.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/veg_tree_neem/veg_tree_neem.glb"
+  ],
+  "sha256": "6571d660edd1f5615f6a188be50b253325281f0341ac391269dd06b0c4c56a2b",
+  "measured": {
+    "tris": [
+      484,
+      160,
+      12
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "foliage"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-26T16:20:44.167Z",
+  "report": "harness/reports/intake/veg_tree_neem.json"
+}

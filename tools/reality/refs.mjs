@@ -42,6 +42,7 @@ export const QUERIES = {
   wall_railing: { cats: ['Railings in India', 'Fences in Delhi'], q: [] },
   wall_chain: { cats: ['Kartavya Path'], q: ['chain bollards India Gate', 'bollards chain Delhi'], must: '' },
   veg_tree_neem: { cats: ['Azadirachta indica in Delhi', 'Azadirachta indica in India'], q: [] },
+  veg_tree_arjun: { cats: ['Terminalia arjuna in Delhi', 'Terminalia arjuna in India'], q: ['Terminalia arjuna Delhi'] },
   veg_bush_bougainvillea: { cats: ['Bougainvillea in India'], q: [] },
   veg_bush_hedge: { cats: ['Hedges in India', 'Kartavya Path'], q: [] },
   lamp_street_pole: { cats: ['Street lights in Delhi', 'Street lights in India'], q: [] },

@@ -180,7 +180,10 @@ func test_stylised_b_sun_shadow_has_no_dithered_penumbra() -> void:
 	t.ok(SB._shadow_q == RenderingServer.SHADOW_QUALITY_HARD, "the sun's shadow filter is hard (no rotated soft taps)")
 	t.ok(SB._shadow_atlas == SB.SHADOW_ATLAS, "the directional shadow atlas is %d" % SB.SHADOW_ATLAS)
 	t.near(sun.light_angular_distance, 0.0, 1e-6, "no PCSS (its blocker search is hashed too)")
-	t.near(sun.directional_shadow_split_1, 0.04, 1e-6, "the first split ends near (finer texels where the player looks)")
+	# (P2-436) the split layout of the smallest shadow texel on screen over the on-foot views: 0.03, 0.09, 0.28
+	t.near(sun.directional_shadow_split_1, 0.03, 1e-6, "the first split ends near (finer texels where the player looks)")
+	t.near(sun.directional_shadow_split_2, 0.09, 1e-6, "the second split ends at 21.6 m of the 240")
+	t.near(sun.directional_shadow_split_3, 0.28, 1e-6, "the third split ends at 67 m of the 240")
 	var low := _style("stylised_b", "afternoon")
 	low.set_off(PackedStringArray(["shadowlow", "atlas8k"]))
 	low.setup_sun(sun)

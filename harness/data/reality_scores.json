@@ -1068,10 +1068,18 @@
     },
     {
       "id": "veg_tree_neem",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-436",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-436 99bee31",
+      "commit": "99bee31",
+      "source": {
+        "report": "harness/data/critic/P2-436/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-436",
+        "commit": "99bee31"
+      },
       "sheet": "harness/reports/reality/veg_tree_neem.jpg",
       "refs": [
         "harness/design/reference/reality/veg_tree_neem/04.jpg",
@@ -1079,24 +1087,84 @@
         "harness/design/reference/reality/veg_tree_neem/01.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 7,
-        "material": 6,
+        "material": 6.5,
         "wear": 6,
-        "detail": 6,
-        "mounting": 7,
-        "light": 6,
+        "detail": 7,
+        "mounting": 6.5,
+        "light": 6.5,
         "game": 7
       },
-      "average": 6.38,
+      "why": {
+        "shape": "forked trunk and feathery pinnate leaf masses read as neem at 15 m (owner_pair_r2 top right), crown still thinner and more broken than the dense soft crown of owner photo 06",
+        "size": "8 to 10 m crowns, trunk girth right against the carriageway and the fort wall (owner_pair_r2",
+        "material": "flat green cards with pixel-hard stepped alpha edges at 3 m, no soft leaf edge or translucency (neem_vs_photo06_r2 neem 3 m",
+        "wear": "grass patch and some litter at the foot, no dust or dead leaves in the crown, nothing like the trash and bare earth of photo 06 (neem 2 m foot",
+        "detail": "leaf sets in several sizes, branch forks and twigs, lit tops against dark undersides at 3 m (neem 3 m",
+        "mounting": "trunk meets the ground cleanly, but the ground shade is dotted with 4 px stair-steps (owner_pair_r2 bottom; builder measured 4.18 and 4.61 px",
+        "light": "lit top and darker underside now show at 3 m, but at 15 m the crowns still read mostly as lit cards with a faint core (owner_pair_r2 top, left and centre trees",
+        "game": "reads as a Delhi median neem row on the owner's view"
+      },
+      "average": 6.69,
+      "meets": false,
       "pass": false,
-      "notes": "Fair street trees with trunks and crowns; reads as a tree at 15 and 60 m. Crown too smooth and even for neem (fine pinnate leaves, open drooping crown), trunk without whitewash band seen on roadside trees.",
+      "notes": "Average 6.69. Under 7.0. Lowest 6. Next: soft leaf edge (AA or a feathered alpha), real dark core, smooth ground shade",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 4,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "verifier P2-436 c2bd251",
+          "average": 7.19,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder P2-436 round 2",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 6.5
+          }
+        }
+      ]
     },
     {
       "id": "veg_bush_bougainvillea",
@@ -7070,6 +7138,218 @@
             "mounting": 7.5,
             "light": 7,
             "game": 7.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "veg_tree_arjun",
+      "task": "P2-436",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-436 99bee31",
+      "commit": "99bee31",
+      "source": {
+        "report": "harness/data/critic/P2-436/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-436",
+        "commit": "99bee31"
+      },
+      "sheet": "harness/reports/reality/veg_tree_arjun.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 6,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "tall trunk with drooping side masses reads as arjun at 15 m other side, but at 15 m (arjun_pair_r2 after) the crown is a thin dark mass with sky gaps and no clear tiered crown",
+        "size": "tall trunk, correct girth with a whitewashed foot (arjun_vs_photo06_r2b",
+        "material": "bark texture good, leaf cards flat dark green with hard edges (arjun 15 m",
+        "wear": "whitewash band and leaf litter in the pit, no bark scars or lichen (arjun 2 m foot",
+        "detail": "tree pit ring, leaf litter, whitewash band (arjun 2 m foot",
+        "mounting": "stone ring pit meets the paving, shadow meets the foot (arjun 2 m other side",
+        "light": "in the contre-jour 15 m view the crown goes almost black against the bright sky and haze (arjun_pair_r2 after, top right), darker than before; the other side view reads lit and fine",
+        "game": "reads as a tall street tree, mood too heavy in the backlit view"
+      },
+      "average": 6.69,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.69. Under 7.0. Lowest 6. Next: lift the crown's dark core in backlight, add tier and density, no 3 m crown shot exists in the sheet",
+      "status": "redo",
+      "round": 3,
+      "history": [
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "verifier P2-436 c2bd251",
+          "average": 6.13,
+          "pass": false,
+          "scores": {
+            "shape": 5.5,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 5.5,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder P2-436 round 2",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "veg_tree_neem",
+      "task": "P2-069",
+      "date": "2026-11-15",
+      "by": "builder (P2-069 first sweep, self score)",
+      "commit": "3c43106",
+      "sheet": "harness/reports/reality/veg_tree_neem.jpg",
+      "refs": [
+        "harness/design/reference/reality/veg_tree_neem/04.jpg",
+        "harness/design/reference/reality/veg_tree_neem/05.jpg",
+        "harness/design/reference/reality/veg_tree_neem/01.jpg"
+      ],
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.38,
+      "pass": false,
+      "notes": "Fair street trees with trunks and crowns; reads as a tree at 15 and 60 m. Crown too smooth and even for neem (fine pinnate leaves, open drooping crown), trunk without whitewash band seen on roadside trees.",
+      "status": "redo",
+      "round": 1,
+      "history": [],
+      "scorer": "builder",
+      "verified": false,
+      "meets": false
+    },
+    {
+      "id": "car_dents",
+      "task": "P2-467",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-467 af027fd",
+      "commit": "af027fd",
+      "source": {
+        "report": "harness/data/critic/P2-467/2026-11-27_2.json",
+        "role": "verifier",
+        "task": "P2-467",
+        "commit": "af027fd"
+      },
+      "sheet": "harness/reports/reality/car_dents.jpg",
+      "refs": [
+        "harness/design/reference/reality/car_dents/00.jpg",
+        "harness/design/reference/reality/car_dents/01.jpg",
+        "harness/design/reference/reality/car_dents/07.jpg",
+        "harness/design/reference/reality/car_dents/15.jpg"
+      ],
+      "scores": {
+        "shape": 7.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "bonnet tent, bent grille slats and pushed bumper read as a real front hit (p2336_hit_close_front34",
+        "size": "dents stay inside part caps, glass and lamps untouched",
+        "material": "tent now shades as painted metal with creases; chips are dull grey flecks, torn grille edge has little bright primer or bare steel (p2336_hit_close_nose",
+        "wear": "side scrape reads at 6 m as a dark streak band (p2336_scrape_bay_side); at 2.6 m it is dark brown streaks with ragged flakes that look like soot or mud, no bright bare steel edge (p2336_scrape_close_side",
+        "detail": "ragged flakes and gouge lips read close, no crisp bright edges",
+        "mounting": "plate drops and tilts with the crushed bumper, not floating (p2336_hit_close_nose",
+        "light": "tent a little pale at bay range (p2336_hit_bay_front34",
+        "game": "hit reads at once at chase range"
+      },
+      "average": 6.88,
+      "meets": false,
+      "pass": false,
+      "notes": "average just under 7.0",
+      "status": "redo",
+      "round": 4,
+      "history": [
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.5,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-467 febe9b3",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 5.5,
+            "wear": 5.5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.75,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
           }
         }
       ]

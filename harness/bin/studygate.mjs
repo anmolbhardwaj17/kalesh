@@ -6,6 +6,9 @@
 //   2. a blueprint harness/data/blueprints/<area>.json,
 //   3. target frames in harness/data/target_board.json: at least one frame in every light (day, dusk, night) of the board
 //      entries that name the zone or its areas.
+// A blueprint may hold zone places: a top-level object with a `zone` field (golden for PD-01, pd02 for PD-02: the zone
+// study's plots, sightlines and counts, P2-158 and P2-366). The status names the place of each zone and the board
+// entries its frames come from; neither is required for READY (a zone study adds its place).
 // A zone is a block zone of the final map (harness/data/zones.json, e.g. PD-01) or a drawn area (harness/data/areas/
 // areas.geojson id, e.g. cp_inner_circle). A block zone maps to drawn areas through the facts files' `zones` lists and the
 // target board entries' `areas`. A task names its zones with `task.mjs start <id> --zone <ids>` (kept on the task as
@@ -104,10 +107,18 @@ export function loadStudyContext(root = ROOT) {
       if (!Array.isArray(bp.blocks)) problems.push('blocks must be a list');
       else if (!bp.blocks.length && !(bp.clear || []).length && !Object.keys(bp.restyle || {}).length) problems.push('draws nothing (no blocks, clear rings or restyle)');
     }
-    blueprints[area] = { problems };
+    blueprints[area] = { problems, places: placesOf(bp) };
   }
   const areaIds = new Set([...geoIds, ...studies, ...Object.keys(facts)]);
   return { areaIds, zoneIds, studies, facts, blueprints, board };
+}
+
+/** The zone places of a parsed blueprint: { zoneId: place key } for every top-level object with a `zone` string. */
+export function placesOf(bp) {
+  const out = {};
+  if (!bp || typeof bp !== 'object') return out;
+  for (const [k, v] of Object.entries(bp)) if (!k.startsWith('_') && v && typeof v === 'object' && !Array.isArray(v) && typeof v.zone === 'string' && v.zone) out[v.zone] = k;
+  return out;
 }
 
 /** Block zone ids and drawn area ids named in a text (whole words). */
@@ -145,8 +156,11 @@ export function resolveZone(id, ctx) {
   return { kind: 'unknown', areas: [], zones: [] };
 }
 
-/** One area's study, facts and blueprint: { area, study, facts, factCount, blueprint, missing: [text] }. */
-export function areaParts(area, ctx) {
+/**
+ * One area's study, facts and blueprint: { area, study, facts, factCount, blueprint, places: [{zone, place}], missing:
+ * [text] }. `zones`: the block zones asked about (their places only); none: every place of the blueprint.
+ */
+export function areaParts(area, ctx, zones = null) {
   const missing = [];
   const study = ctx.studies.has(area);
   if (!study) missing.push(`layout study ${studyPath(area)}`);
@@ -158,7 +172,9 @@ export function areaParts(area, ctx) {
   const blueprint = !!b && !b.problems.length;
   if (!b) missing.push(`blueprint ${blueprintPath(area)}`);
   else if (b.problems.length) missing.push(`a valid blueprint ${blueprintPath(area)} (${b.problems[0]})`);
-  return { area, study, facts, factCount: f?.file?.facts?.length || 0, blueprint, missing };
+  const all = Object.entries(b?.places || {}).map(([zone, place]) => ({ zone, place }));
+  const places = zones && zones.length ? all.filter((x) => zones.includes(x.zone)) : all;
+  return { area, study, facts, factCount: f?.file?.facts?.length || 0, blueprint, places, missing };
 }
 
 /** Frames per light of the board entries naming the zones or areas: { entries: [id], perLight: {day: n, ...}, missingLights }. */
@@ -178,7 +194,7 @@ export function zoneStatus(id, ctx) {
   const missing = [];
   if (r.kind === 'unknown') missing.push(`a known zone: ${id} is neither a block zone of harness/data/zones.json nor a drawn area`);
   else if (!r.areas.length) missing.push(`a layout study that covers ${id} (no facts file lists it in its zones and no target board entry names an area for it)`);
-  const parts = r.areas.map((a) => areaParts(a, ctx));
+  const parts = r.areas.map((a) => areaParts(a, ctx, r.kind === 'zone' ? r.zones : null));
   for (const p of parts) for (const m of p.missing) missing.push(`${p.area}: ${m}`);
   const frames = targetFrames(r.zones, r.areas, ctx.board);
   if (r.kind !== 'unknown') {
@@ -192,8 +208,10 @@ export function zoneStatus(id, ctx) {
 /** One line per zone for a refusal or the status command. */
 export function statusLine(s) {
   const frames = s.frames.entries.length ? Object.entries(s.frames.perLight).map(([l, n]) => `${l} ${n}`).join(', ') : 'none';
-  const parts = s.parts.map((p) => `${p.area} (study ${p.study ? 'ok' : 'MISSING'}, facts ${p.facts ? p.factCount : 'MISSING'}, blueprint ${p.blueprint ? 'ok' : 'MISSING'})`).join('; ');
-  return `${s.id} [${s.kind}${s.zones.length && s.kind === 'area' ? ` in ${s.zones.join(', ')}` : ''}]: ${parts || 'no drawn area'}; target frames ${frames}: ${s.ok ? 'READY' : `missing ${s.missing.join('; ')}`}`;
+  const place = (p) => ((p.places || []).length ? `, place ${p.places.map((x) => (s.kind === 'zone' ? x.place : `${x.place} (${x.zone})`)).join(', ')}` : '');
+  const parts = s.parts.map((p) => `${p.area} (study ${p.study ? 'ok' : 'MISSING'}, facts ${p.facts ? p.factCount : 'MISSING'}, blueprint ${p.blueprint ? 'ok' : 'MISSING'}${place(p)})`).join('; ');
+  const from = s.frames.entries.length ? ` from ${s.frames.entries.join(', ')}` : '';
+  return `${s.id} [${s.kind}${s.zones.length && s.kind === 'area' ? ` in ${s.zones.join(', ')}` : ''}]: ${parts || 'no drawn area'}; target frames ${frames}${from}: ${s.ok ? 'READY' : `missing ${s.missing.join('; ')}`}`;
 }
 
 /**
@@ -255,7 +273,7 @@ function main(argv) {
       ids = [...all].sort();
     }
     const out = ids.map((id) => zoneStatus(id, ctx));
-    if (args.json) console.log(JSON.stringify(out.map((s) => ({ id: s.id, kind: s.kind, areas: s.areas, zones: s.zones, frames: s.frames, missing: s.missing, ok: s.ok })), null, 1));
+    if (args.json) console.log(JSON.stringify(out.map((s) => ({ id: s.id, kind: s.kind, areas: s.areas, zones: s.zones, places: s.parts.flatMap((p) => p.places.map((x) => ({ area: p.area, ...x }))), frames: s.frames, missing: s.missing, ok: s.ok })), null, 1));
     else { for (const s of out) console.log(statusLine(s)); console.log(`${out.filter((s) => s.ok).length} of ${out.length} zones ready for area and landmark work`); }
     return 0;
   }

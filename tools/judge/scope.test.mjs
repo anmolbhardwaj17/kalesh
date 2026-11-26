@@ -77,6 +77,22 @@ describe('the area pick of the board views', () => {
     expect(g.map((v) => [v.id, v.why])).toEqual([['rf_moat_d15', 'area'], ['pd01_top_day', 'area'], ['pd01_market_fp_n_day', 'golden'], ['pd01_market_fp_n_night', 'golden']]);
     expect(P.packetBoardViews(views, ['red_fort_surroundings'], { zoneId: 'PD-01', golden: false }).map((v) => v.id)).toEqual(['rf_moat_d15', 'pd01_top_day']);
   });
+  it('a view that names its zone joins that zone only (P2-366: the PD-02 views share the Chowk area with PD-01)', () => {
+    const vs = [...views, { id: 'pd02_top_day', zone: 'PD-02', area: 'chandni_chowk_main' }, { id: 'pd02_fountain_e_day', zone: 'PD-02', area: 'chandni_chowk_main' }];
+    const pd01 = P.packetBoardViews(vs, ['chandni_chowk_main'], { zoneId: 'PD-01', golden: true }).map((v) => v.id);
+    expect(pd01.some((id) => id.startsWith('pd02_'))).toBe(false);
+    expect(pd01).toContain('cc_town_hall_d15');
+    const pd02 = P.packetBoardViews(vs, [], { zoneId: 'PD-02', golden: false });
+    expect(pd02.map((v) => [v.id, v.why])).toEqual([['pd02_top_day', 'zone'], ['pd02_fountain_e_day', 'zone']]);
+    expect(P.packetBoardViews(vs, ['chandni_chowk_main'], { zoneId: 'PD-02' }).filter((v) => v.zone).map((v) => v.why)).toEqual(['area', 'area']);
+  });
+  it('the real board: no PD-02 view joins the PD-01 packet, and all 24 join PD-02', () => {
+    const root = path.resolve(import.meta.dirname, '..', '..');
+    const board = JSON.parse(fs.readFileSync(path.join(root, 'harness/data/benchmark.json'), 'utf8'));
+    const pd01 = P.packetBoardViews(board.views, ['red_fort_surroundings', 'chandni_chowk_main'], { zoneId: 'PD-01', golden: true });
+    expect(pd01.filter((v) => v.id.startsWith('pd02_'))).toEqual([]);
+    expect(P.packetBoardViews(board.views, ['chandni_chowk_main'], { zoneId: 'PD-02' }).filter((v) => v.id.startsWith('pd02_'))).toHaveLength(24);
+  });
 });
 
 describe('edges', () => {

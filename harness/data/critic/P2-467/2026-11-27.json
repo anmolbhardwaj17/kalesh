@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-467",
+  "commit": "febe9b38",
+  "sha": "febe9b3853f63e5d3cf31ae1a9328ba604854493",
+  "date": "2026-11-27",
+  "hash": "8b6a096002477038",
+  "from": "harness/reports/critic/P2-467.md",
+  "imported": "2026-11-26T19:12:53.915Z",
+  "recorded": [
+    "car_dents"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "car_dents",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 5.5,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "why": {
+        "shape": "the nose reads as a bent bonnet tent with bent grille slats and a pushed bumper (p2336_hit_close_front34, p2336_hit_close_nose",
+        "size": "dents stay inside part caps, glass and lamps untouched",
+        "material": "the bonnet tent is still pale and papery, nose chips are not crisp bright primer or bare steel as in photos 00 and 15 (p2336_hit_bay_front34",
+        "wear": "the side scrape is grey and tan blurred brush streaks with no chips or bare steel at 2.6 m (p2336_scrape_close_side) and a faint tan smear at 6 m (p2336_scrape_bay_side), not photo 07",
+        "detail": "creases and a torn bumper edge read close, paint chips do not",
+        "mounting": "the plate sits on the crushed bumper and is not floating (p2336_hit_close_nose",
+        "light": "the bonnet tent shades pale and flat where it faces the sun",
+        "game": "damage shows the hit at once"
+      },
+      "note": "wear lines 5.5: scrape and chips are still smudge, not bright primer and bare steel"
+    }
+  ]
+}

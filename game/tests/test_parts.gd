@@ -17,6 +17,7 @@ const Grille := preload("res://vehicles/platform/body/parts/grille.gd")
 const Sweep := preload("res://vehicles/platform/body/parts/sweep.gd")
 const Bumper := preload("res://vehicles/platform/body/parts/bumper.gd")
 const Pose := preload("res://vehicles/platform/body/parts/seat_pose.gd")
+const Plate := preload("res://vehicles/platform/body/parts/plate.gd")
 const Geo := preload("res://vehicles/platform/pack_geo.gd")
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
@@ -51,6 +52,35 @@ func test_plate_sheet() -> void:
 func _head_spec() -> Dictionary:
 	return {"pid": "lamp_head_r", "idx": 5, "lens_idx": 6, "x": [0.13, 0.3], "y": [0.6, 0.72], "depth": 0.045, "end": "nose", "face_z": -0.9,
 		"cells": [{"type": "reflector", "role": 2, "u": [0.0, 0.5]}, {"type": "projector", "role": 1, "u": [0.5, 1.0]}], "seg": 10}
+
+
+## P2-467: a plate's level 0 is a grid of about 5 cm, so the dents bend it with the bumper; the far levels stay a slab,
+## and every edge of the grid is shared (a closed slab: each edge used by exactly two triangles).
+func test_plate_bends() -> void:
+	var r := Plate.build({"idx": 7, "centre": Vector3(0.0, 0.5, -2.0), "dir": Vector3(0.0, 0.0, -1.0), "size": [0.43, 0.104], "thick": 0.004, "kind": "plate", "bend": true})
+	var l0: Dictionary = r.levels[0]
+	var v0 := (l0.verts as PackedVector3Array).size()
+	t.ok(v0 > 40, "the plate's level 0 is a grid (%d vertices)" % v0)
+	t.ok(int(r.tris) <= 200, "the plate stays in its 200 triangle budget (%d)" % int(r.tris))
+	t.ok(((r.levels[2] as Dictionary).verts as PackedVector3Array).size() <= 24, "a far level stays one slab")
+	var flat := Plate.build({"idx": 7, "centre": Vector3(0.0, 0.5, -2.0), "dir": Vector3(0.0, 0.0, -1.0), "size": [0.43, 0.104], "thick": 0.004, "kind": "plate"})
+	t.ok(((flat.levels[0] as Dictionary).verts as PackedVector3Array).size() <= 24, "a plate without bend stays one slab")
+	# closed: each edge (by its welded points) used by exactly two triangles
+	var vs: PackedVector3Array = l0.verts
+	var ix: PackedInt32Array = l0.idx
+	var key := func(p: Vector3) -> String: return "%d,%d,%d" % [roundi(p.x * 1e4), roundi(p.y * 1e4), roundi(p.z * 1e4)]
+	var edges := {}
+	for i in range(0, ix.size(), 3):
+		for e in 3:
+			var a: String = key.call(vs[ix[i + e]])
+			var b: String = key.call(vs[ix[i + (e + 1) % 3]])
+			var k := a + "|" + b if a < b else b + "|" + a
+			edges[k] = int(edges.get(k, 0)) + 1
+	var open := 0
+	for k: String in edges:
+		if int(edges[k]) != 2:
+			open += 1
+	t.ok(open == 0, "the plate's grid slab is closed (%d edges not used twice)" % open)
 
 
 func test_lamp_unit() -> void:
