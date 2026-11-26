@@ -567,3 +567,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 19:02 mentor message mmwxld81g handled (triage direction): Paused. The trees builder (P2-436) and the dent builder (P2-465) are stopped with their work saved as commits on their branches; the handoff is in GOAL_PROMPT.md 'Where it stopped (2026-11-26 19:00 IST)'. The art agent keeps running.
 - 2026-11-26 19:37 replan RP-93 from note mmwxmna72: applied: Work resumed after the owner's pause
 - 2026-11-26 19:37 mentor message mmwxmna72 handled (triage direction): Resumed: P2-436 trees and P2-465 dent look round 2 from their saved commits; the 40 new images are on main and the art reviewer checks them.
+- 2026-11-26 19:45 [P2-466] added: Wire the shoes, hardware and tea stall room nets into the shop rooms (type look)
