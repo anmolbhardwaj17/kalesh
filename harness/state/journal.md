@@ -683,3 +683,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:38 [P2-506] tagged: lane reel, look auto
 - 2026-11-27 03:39 [P2-507] tagged: lane reel, look auto
 - 2026-11-27 03:39 [P2-497] edited: title, accept
+- 2026-11-27 03:40 [P3-003] deps now: P3-001, P2-165, P2-487, P2-492
