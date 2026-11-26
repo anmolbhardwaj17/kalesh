@@ -699,3 +699,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:51 [P2-511] added: Incremental bake passes: hash per kit and tile, rerun only what changed (type tooling)
 - 2026-11-27 03:51 [P2-512] added: Generated binaries out of git: test tiles and per-tile JSON to LFS or regenerated (type tooling)
 - 2026-11-27 03:51 order set: P2-509, P2-508, P2-478, P2-012, P2-510, P2-511, P2-512
+- 2026-11-27 03:51 replan RP-110 from note mmwy48i07: applied: Scaling review changes queued at priority 1 in order: P2-509 boot under 3 s, P2-508 worst-case frame and CPU split, P2-478 AA and upscaling, P2-012 far rings, P2-510 load by district, P2-511 incremental bake, P2-512 generated binaries out of git
+- 2026-11-27 03:51 mentor message mmwy48i07 handled (triage direction): Yes, anti-aliasing is planned: P2-478, now priority 1, compares MSAA, FXAA, SMAA, TAA and upscaling (MetalFX, FSR 2) on the golden street, picks one and retunes the looks tuned without it. The 5 scaling changes are queued as priority 1 (P2-508 to P2-512 plus P2-478 and P2-012); the first, faster boot (P2-509), takes the next free street builder within the hour.

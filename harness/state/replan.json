@@ -1367,6 +1367,18 @@
           "P3-009"
         ]
       }
+    },
+    {
+      "id": "RP-110",
+      "msg": "mmwy48i07",
+      "text": "And are we planning for anti-aliasing or no? Also, yes, cue the 5 changes from the scaling review. Implement them immediately.",
+      "at": "2026-11-26T22:21:27.132Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T22:21:27.132Z",
+        "by": "orchestrator",
+        "note": "Scaling review changes queued at priority 1 in order: P2-509 boot under 3 s, P2-508 worst-case frame and CPU split, P2-478 AA and upscaling, P2-012 far rings, P2-510 load by district, P2-511 incremental bake, P2-512 generated binaries out of git"
+      }
     }
   ]
 }
