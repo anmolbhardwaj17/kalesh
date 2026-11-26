@@ -1335,7 +1335,38 @@
       "msg": "mmwy3g0ps",
       "text": "Reopen the reel engine as a proper, reusable production system, planned from the Fable reel audit harness/design/audits/2026-11-15_REEL_AUDIT.md (A the owner's brief, B findings R1 to R27, C target design: roles, steps, automated checks; D ordered changes to a first reel he would post), the owner feedback 2026-11-15_REEL_OWNER_FEEDBACK.md, harness/design/REELS.md and CINEMATOGRAPHY.md, and the 2026-11-15 decisions (reel renderer design P2-107, motion engine on Remotion P2-119, harness/motion). No task cap. Built so other features reuse it (mission intros, cutscenes, trailer, photo mode). Re-use the skipped P2-167 to P2-182 where still right, rewrite where the game moved on (FAST BUILD rules, the golden street signed 26 Nov, the Bichhoo). Schedule in its own builder lane beside the street work, starting after the golden-scope re-judge; DEFERRED.md row 'Reels' updated. Owner 2026-11-27: 'It should be built properly so that it can be reused in other places also. I remember running a Fable agent for it and decided everything.'",
       "at": "2026-11-26T21:58:31.570Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T22:11:29.642Z",
+        "by": "planner",
+        "note": "Reel engine reopened as a reusable system from the Fable audit: 22 lane-reel tasks P2-486 to P2-507 (game/cine core, harness/cine library, reel layer); first reel draft P2-495, to the owner P2-501; P3-003 and P3-009 rebased on game/cine; DEFERRED rows and decisions.md 2026-11-27 updated",
+        "tasks": [
+          "P2-486",
+          "P2-487",
+          "P2-488",
+          "P2-489",
+          "P2-490",
+          "P2-491",
+          "P2-492",
+          "P2-493",
+          "P2-494",
+          "P2-495",
+          "P2-496",
+          "P2-497",
+          "P2-498",
+          "P2-499",
+          "P2-500",
+          "P2-501",
+          "P2-502",
+          "P2-503",
+          "P2-504",
+          "P2-505",
+          "P2-506",
+          "P2-507",
+          "P3-003",
+          "P3-009"
+        ]
+      }
     }
   ]
 }

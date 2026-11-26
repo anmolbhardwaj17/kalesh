@@ -688,3 +688,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:40 [P3-009] deps now: P3-003, P3-004, P2-289, P2-489, P2-503, P2-504
 - 2026-11-27 03:40 [P3-009] edited: desc+
 - 2026-11-27 03:40 [P2-497] edited: accept+
+- 2026-11-27 03:41 replan RP-109 done: Reel engine reopened as a reusable system from the Fable audit: 22 lane-reel tasks P2-486 to P2-507 (game/cine core, harness/cine library, reel layer); first reel draft P2-495, to the owner P2-501; P3-003 and P3-009 rebased on game/cine; DEFERRED rows and decisions.md 2026-11-27 updated
