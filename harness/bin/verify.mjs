@@ -303,7 +303,10 @@ async function runScenarios(browser, base) {
   const { perf, pool, after } = orderOf(list);
   const done = new Map();
   if (perf.length) console.log(`  perf first, alone (${perf.length}): ${perf.map((s) => s.name).join(' ')}`);
+  // P2-513: a cost measure holds every heavy lock slot, so no other heavy check shares the machine while it measures
+  const alone = perf.length ? await (await import('./heavylock.mjs')).exclusive(`verify perf ${perf.map((s) => s.name).join(',').slice(0, 60)}`) : null;
   for (const sc of perf) done.set(sc.name, await runScenario(browser, base, sc, true));
+  alone?.();
   const hint = (s) => hints[s.baseName || s.name] || 0;
   const round = (s) => (s.baseName ? Number(s.name.split('#').pop()) : 0);
   const queue = pool.map((s, i) => ({ s, i })).sort((a, b) => round(a.s) - round(b.s) || hint(b.s) - hint(a.s) || a.i - b.i);
