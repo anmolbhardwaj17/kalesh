@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BUILDING_TYPES } from '../bake/areas/schema.ts';
-import { BRICK_WORDS } from './sample_walls.mjs';
+import { KEEP_WORDS, PLACE_WORDS } from './sample_walls.mjs';
 import { KIT_TRADES, TRADE_KINDS, tradeCells, tradeOf } from './make_signs.mjs';
 import { boardTrades } from './make_textures.mjs';
 
@@ -58,8 +58,19 @@ describe('area kits', () => {
       // every palette word the bake paints walls with has kit colours; a painted word maps only to sampled colours
       for (const word of Object.keys(KITS.palette)) {
         expect(w.map[word]?.length, `${id} ${word}`).toBeGreaterThan(0);
-        if (!BRICK_WORDS.includes(word)) for (const c of w.map[word]) expect(w.colours, `${id} ${word}`).toContain(c);
+        if (!KEEP_WORDS.includes(word)) for (const c of w.map[word]) expect(w.colours, `${id} ${word}`).toContain(c);
       }
+    }
+  });
+  it('keeps a place word as painted in every kit, off the brick test at the darkest shade, near photo 03 red (P2-433)', () => {
+    for (const word of PLACE_WORDS) {
+      expect(KITS.palette[word], word).toBe(PALETTE[word]);
+      for (const [id, k] of Object.entries(KITS.kits)) expect(k.walls.map[word], `${id} ${word}`).toEqual([PALETTE[word]]);
+      // the bake's darkest shade (0.92) and the game's (0.9): the brightest channel stays over the shader's brick test (0.62)
+      const [h, , v] = hsv(PALETTE[word]);
+      expect(v * 0.9, word).toBeGreaterThan(0.62);
+      // Street View 03 (October 2025): the market's walls at hue 10 to 18
+      expect(h >= 5 && h <= 18, `${word} hue ${h}`).toBe(true);
     }
   });
   it('keeps old city walls dusty: no bazaar or gali wall colour above 0.3 saturation', () => {

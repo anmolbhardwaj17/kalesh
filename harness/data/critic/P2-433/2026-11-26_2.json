@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-433",
+  "commit": "01dfb9aa",
+  "sha": "01dfb9aa09c301b2f1539ae72e04e4eb89c30c23",
+  "date": "2026-11-26",
+  "hash": "3e2ce7cb375a6c81",
+  "from": "harness/reports/critic/P2-433_r2.md",
+  "imported": "2026-11-26T10:21:27.678Z",
+  "recorded": [
+    "lm_jain_temple"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_jain_temple",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "terrace with a solid dark parapet band, four corner turrets, three stepped shikhara, stair-head hut with rail and ladder, two tanks on a stand, reads as a real temple roof at 320 m and at 25 m (pd01_top_day crop, p433r2_close_day",
+        "size": "32 by 41 m plan against the lane and the court is right; tanks and hut at human scale (p433r2_close_day",
+        "material": "slab joints, patch relief and merlon parapet read at 25 m; at 320 m the terrace is still one flat salmon wash with faint spots (pd01_top_day crop",
+        "wear": "faint damp patches, joint lines, chipped paint on the spires (p433r2_close_night); no soot streaks under the parapet or tank stand and the terrace is still quite clean for a Chandni Chowk roof",
+        "detail": "parapet, turrets, ladder, rail, tank stand, a cable to the hut, vents; still no dishes or hoarding (p433r2_close_day",
+        "mounting": "spires, hut, tank stand sit on the slab and cast shadows; at night the black spire feet read slightly as hovering (p433r2_close_night",
+        "light": "at night the two tank lamps pool warm light with no visible fitting, and the spires are flooded evenly orange to the crest like an emissive, with no falloff or visible flood source (p433r2_lens_night, p433r2_close_night); dusk and night still read at 320 m (pd01_top_dusk, pd01_top_night crops",
+        "game": "the roof now reads as a distinct lit temple among dark blocks by day, dusk and night (pd01_top_night crop"
+      },
+      "note": "Average 7.06, lowest line wear 6.5 then light 6.5. Round 1 lines light 5 and wear 5.5 are fixed to over the line. Next for P2-308: soot and damp streaks under the parapet, a spire flood with falloff and a visible lamp, dishes"
+    }
+  ]
+}

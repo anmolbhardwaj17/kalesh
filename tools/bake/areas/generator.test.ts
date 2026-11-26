@@ -312,6 +312,42 @@ describe('area blueprints', () => {
     expect(t!.tags['gen:floors']).toBe('6');
     expect(o!.source).toBe('osm');
   });
+
+  it('a restyle colour the profile lacks is built from the palette and varies only inside its ring (P2-433)', () => {
+    // 'rule:plain' paints cream and grey concrete only; the ring asks for painted blue and ochre
+    const ring: Blueprint = { area: 'old', evidence: 'sheet old: the market edge', blocks: [], restyle: [{ rings: [square(0, 0, 100, 100) as [number, number][]], types: { shed: 1 }, floors: [1, 1], tints: ['painted_blue', 'ochre'], evidence: 'sheet old: a row of blue and ochre sheds' }] };
+    const r = restyleFootprints([fp('ov/a', rect(10, 10, 20, 20)), fp('ov/b', rect(20, 10, 30, 20))], [ring], project);
+    const plans = r.footprints.map((f) => finishParcel(draftParcel({ ...f, centre: { x: 15, z: 15 }, tx: 0, tz: 0 }, [{ key: 'rule:plain', w: 1 }], views, view('rule:plain'))));
+    const asked = (f: GraphFootprint): number => parseInt((data.palette[f.tags['gen:tint']!] as string).slice(1), 16);
+    for (const [k, p] of plans.entries()) {
+      expect(p.colour).toBeGreaterThanOrEqual(view('rule:plain').colours.length);
+      // the swatch, shaded by the parcel's own draw (0.92 to 1.06)
+      const want = asked(r.footprints[k]!);
+      expect(Math.abs((p.tint >> 16) - ((want >> 16) * 0.99))).toBeLessThan(0.08 * 255);
+    }
+    // two neighbours that came out the same: the variety rule takes the ring's other colour, never a profile colour
+    plans[1]!.colour = plans[0]!.colour;
+    plans[1]!.tint = plans[0]!.tint;
+    plans[1]!.swatchAlts = ['painted_blue', 'ochre'].filter((w) => w !== r.footprints[0]!.tags['gen:tint']);
+    applyVariety({ tx: 0, tz: 0 }, plans, new Map([['ov/b', ['ov/a']], ['ov/a', ['ov/b']]]), views);
+    expect(new Set(plans.map((p) => p.colour)).size).toBe(2);
+    expect(plans.every((p) => p.colour >= view('rule:plain').colours.length)).toBe(true);
+  });
+
+  it('a restyle ring with lots: true styles the lots cut in its rows (P2-433)', () => {
+    const lotRing: Blueprint = { area: 'old', evidence: 'sheet old: the market rows and lanes', blocks: [], restyle: [{ rings: [square(-1000, -1000, 2000, 2000) as [number, number][]], types: { shed: 1 }, floors: [1, 1], tints: ['ochre'], evidence: 'sheet old: one storey sheds only', lots: true }] };
+    expect(checkBlueprint(lotRing, 'f', new Set(['old']), data.palette)).toEqual([]);
+    expect(checkBlueprint({ ...lotRing, restyle: [{ ...lotRing.restyle![0]!, lots: 'yes' as unknown as boolean }] }, 'f', new Set(['old']), data.palette)).toHaveLength(1);
+    const lotsOf = (b: Blueprint[]) => planParcels({ ...town(), blueprints: b }).footprints.filter((f) => f.id.startsWith('lot/'));
+    const plain = lotsOf([]);
+    const styled = lotsOf([lotRing]);
+    const without = lotsOf([{ ...lotRing, restyle: [{ ...lotRing.restyle![0]!, lots: false }] }]);
+    expect(plain.length).toBeGreaterThan(0);
+    // the lots keep their outlines and take the ring's style; without `lots` they stay as the profile cut them
+    expect(styled.map((l) => J(l.ring))).toEqual(plain.map((l) => J(l.ring)));
+    for (const l of styled) expect(l.tags).toMatchObject({ 'gen:type': 'shed', 'gen:floors': '1', 'gen:tint': 'ochre', 'gen:restyle': '1' });
+    for (const l of without) expect(l.tags['gen:restyle']).toBeUndefined();
+  });
 });
 
 // ------------------------------------------------------------------ lots from block faces
@@ -619,6 +655,19 @@ describe('the generator on the town', () => {
         for (let i = 0; i < m.xforms.length; i += 12) expect(onShellOf(boxes, id, m.xforms[i + 3]!, m.xforms[i + 11]!), `${m.module} on a shell of ${id}`).toBe(true);
       }
     }
+  });
+
+  it('no facade module lies face up on a roof: every placement turns about the vertical only (P2-433, no board on a roof face)', () => {
+    const city = generateCity(planParcels(town()), flat, flat);
+    let n = 0;
+    for (const t of city.placements.values()) for (const m of t.list) for (let i = 0; i < m.xforms.length; i += 12) {
+      // row-major 3 by 4: the basis' up column (r01, r11, r21) is vertical and the vertical row (r10, r12) is empty
+      const [r01, r10, r11, r12, r21] = [m.xforms[i + 1]!, m.xforms[i + 4]!, m.xforms[i + 5]!, m.xforms[i + 6]!, m.xforms[i + 9]!];
+      expect(Math.abs(r01) + Math.abs(r21) + Math.abs(r10) + Math.abs(r12)).toBeLessThan(1e-6);
+      expect(r11).toBeGreaterThan(0);
+      n++;
+    }
+    expect(n).toBeGreaterThan(100);
   });
 
   it('a building across a tile line has its shops in its shell\'s tile, so the shell they are cut out of is there (P2-359)', () => {

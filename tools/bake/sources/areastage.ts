@@ -14,6 +14,7 @@ import type { Transect } from '../areas/blend.ts';
 import { checkBlueprint, clearOpenGround, clearRings, openGroundViolations } from '../areas/blueprints.ts';
 import type { Blueprint, BlueprintLine } from '../areas/blueprints.ts';
 import { INSTANCE_BYTES, PLACEMENT_BUDGET_BYTES, blendTransects, generateCity, planParcels } from '../areas/generator.ts';
+import { goldenRows } from '../areas/golden_buildings.ts';
 import type { CityResult, ParcelPlan } from '../areas/generator.ts';
 import { AREA_LIMITS, areaInvariants, mb } from '../areas/checks.ts';
 import type { AreasRecord } from '../areas/checks.ts';
@@ -270,6 +271,11 @@ export async function runCityStep(
     lines: city.lines,
   }) + '\n');
   rec.files['generator'] = path.relative(ctx.root, file);
+  // the buildings of the golden corridor PD-01 (P2-433): what its fixed views see, for the before and after of a change
+  // (tools/bake/areas/golden_buildings.mjs views and diff)
+  const golden = path.join(dir, 'golden_buildings.json');
+  fs.writeFileSync(golden, JSON.stringify({ _doc: 'The buildings round the golden corridor PD-01 of the last bake (P2-433, tools/bake/areas/golden_buildings.ts goldenRows): id, outline, type, floors, height, colour word and wall colour, the restyle ring. World metres.', stage: ctx.plan.id, rows: goldenRows(plan.footprints, city.plans, ctx.offset) }) + '\n');
+  rec.files['golden'] = path.relative(ctx.root, golden);
   if (!ctx.quick) {
     const index = buildIndex(step.data, (lon, lat) => projectAt(lat, lon, origin));
     const regularised = new Set(plan.odd.lines.filter((l) => l.action === 'regularised').map((l) => l.id));

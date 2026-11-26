@@ -25,6 +25,7 @@ import { waitForPredicate, waitForError } from './waitpredicate.mjs';
 import { LOAD_PER_CORE_MAX } from './perfgate.mjs';
 import { judgeCost, pairStats, pairText, perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 import { ROOT, config } from './lib.mjs';
+import { loadZone } from '../../tools/plots/zone_views.mjs';
 
 export const kind = 'godot';
 export { npmRun } from './browser.mjs';
@@ -410,7 +411,26 @@ function scriptGlobals(ctx) {
     __recStart: async () => { throw new Error('screen recording needs the web target (screencast.mjs)'); },
     __recStop: async () => null,
     __realInput: async () => { throw new Error('__realInput needs the web target; drive the game with debug.input'); },
+    // P2-365: a zone of harness/data/zone_views.json, checked (tools/plots/zone_views.mjs loadZone): {ok, id, zone} or
+    // {ok: false, reason}; the zone scripts (zone_views.js, zone_life.js, zone_people.js) read their views and rows here
+    __zoneViews: (id) => JSON.parse(JSON.stringify(loadZone(String(id || ''), ROOT))),
+    // P2-365: runs another page-side script of harness/verify/scripts with these params (a thin wrapper such as
+    // golden_pd01_views.js calls zone_views.js with zone PD-01) and returns its result; the step's params come back after
+    __runScript: async (rel, params = {}) => {
+      const file = nestedScriptPath(rel);
+      const prev = page.win.__scriptParams;
+      page.win.__scriptParams = JSON.parse(JSON.stringify(params || {}));
+      try { return await evaluateIn(page.win, `(async () => {\n${fs.readFileSync(file, 'utf8')}\n})()`); } finally { page.win.__scriptParams = prev; }
+    },
   };
+}
+
+/** P2-365: the file of a script `__runScript` may run: a .js file under harness/verify/scripts, else it throws. */
+export function nestedScriptPath(rel, root = ROOT) {
+  const dir = path.join(root, 'harness', 'verify', 'scripts');
+  const file = path.resolve(root, String(rel || ''));
+  if (!file.startsWith(dir + path.sep) || !file.endsWith('.js') || !fs.existsSync(file)) throw new Error(`__runScript: ${rel} is not a script of harness/verify/scripts`);
+  return file;
 }
 
 /** The shimmer check's file side for a script (tools/shimmer/scan.mjs, loaded on first use): dir, view, tris. */
