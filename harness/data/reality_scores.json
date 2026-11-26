@@ -5242,64 +5242,47 @@
     },
     {
       "id": "lm_jain_temple",
-      "task": "P2-314",
-      "date": "2026-11-25",
+      "task": "P2-433",
+      "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-314 899b9a1",
-      "commit": "899b9a1",
+      "by": "verifier P2-433 e77c217",
+      "commit": "e77c217",
       "source": {
-        "report": "harness/data/critic/P2-314/2026-11-25.json",
+        "report": "harness/data/critic/P2-433/2026-11-26.json",
         "role": "verifier",
-        "task": "P2-314",
-        "commit": "899b9a1"
+        "task": "P2-433",
+        "commit": "e77c217"
       },
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
-        "shape": 7.5,
-        "size": 8.5,
-        "material": 7,
-        "wear": 7,
-        "detail": 7,
-        "mounting": 7.5,
-        "light": 7,
-        "game": 8
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 5,
+        "game": 6.5
       },
       "why": {
-        "shape": "arched jaali bays, cream surrounds, stepped door, plinth band all read as the Lal Mandir north face; arches are faceted polygons at 1.5 m (v_jain_face",
-        "size": "bays, door and steps person-scale, the wall runs long enough to read as a temple (v_jain_graze",
-        "material": "limewash now has brush grain and cloud, no longer flat, but one saturated red-orange with the same mottle everywhere, a little painted rather than plastered (v_jain_face",
-        "wear": "damp tide band and flaking at the foot show along the whole wall; the flake patches are few and read as large light blobs rather than a scatter of small ones (v_jain_graze",
-        "detail": "jaali lattice, brass studs and a plaque at 2 m; door panels are flat brown slabs with no grain (v_jain_face",
-        "mounting": "steps and plinth sit on the grey walk with no gap or float; the foot soil is a plain darker band (v_jain_graze",
-        "light": "lit and shaded correctly in the afternoon shade, wall stays readable, no blow-out; the shaded wall shows less of the grain than the sunny one (v_jain_graze",
-        "game": "right place, right scale, the Chowk reads as Old Delhi from the walk (pd01c_chowk_walk_day"
+        "shape": "a flat terrace with corner turrets, three shikhara pyramids, a stair head and two tanks reads as a roof with fittings, not a box (pd01_top_day 4x crop",
+        "size": "the 32 by 41 m plan against the lanes and the court is right; spires small from 320 m",
+        "material": "one flat terracotta wash across the whole terrace, no slab joints or relief at 320 m (pd01_top_day",
+        "wear": "no soot, damp streak or fading on the terrace or the parapet, it is one clean orange (pd01_top_day crop); the old city roof beside it is as flat",
+        "detail": "parapet only reads as aliased white dashes at the edge, no railing, dishes, hoardings or water-tank stand, only about 6 fittings on 1300 m2 (pd01_top_day crop",
+        "mounting": "spires, tanks and stair head sit on the slab, nothing floats",
+        "light": "dusk and night the roof is a dark maroon square, spires, tanks and parapet are not readable and nothing on it is lit (pd01_top_dusk, pd01_top_night crops); the whole night top view is murky",
+        "game": "reads as a distinct red temple roof among beige blocks by day, nearly lost by night (pd01_top_night"
       },
-      "average": 7.44,
+      "average": 6.31,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.44 over the 7.0 pass line, no line under 6. What kept it under 7.5: door wood grain, smaller scattered flakes, a less uniform red",
+      "notes": "Average 6.25, lowest lines light 5 and wear 5.5. Next: wear streaks and slab relief on the terrace, a visible parapet band, a few warm lit points or a lighter night wash on the roof so it reads at dusk and night",
       "status": "redo",
-      "round": 6,
+      "round": 7,
       "history": [
-        {
-          "date": "2026-11-20",
-          "scorer": "critic",
-          "by": "verifier P2-275 065f2b9",
-          "average": 6.38,
-          "pass": false,
-          "scores": {
-            "shape": 6,
-            "size": 7,
-            "material": 6,
-            "wear": 5,
-            "detail": 6,
-            "mounting": 7,
-            "light": 7,
-            "game": 7
-          }
-        },
         {
           "date": "2026-11-20",
           "scorer": "builder",
@@ -5382,6 +5365,23 @@
             "detail": 7.5,
             "mounting": 7.5,
             "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-314 899b9a1",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
             "game": 8
           }
         }
