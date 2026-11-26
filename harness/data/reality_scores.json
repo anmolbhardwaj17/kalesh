@@ -7093,11 +7093,17 @@
     {
       "id": "car_dents",
       "task": "P2-467",
-      "date": "2026-11-26",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "daae3e14",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-467 af027fd",
+      "commit": "af027fd",
+      "source": {
+        "report": "harness/data/critic/P2-467/2026-11-27_2.json",
+        "role": "verifier",
+        "task": "P2-467",
+        "commit": "af027fd"
+      },
       "sheet": "harness/reports/reality/car_dents.jpg",
       "refs": [
         "harness/design/reference/reality/car_dents/00.jpg",
@@ -7106,21 +7112,31 @@
         "harness/design/reference/reality/car_dents/15.jpg"
       ],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 7,
         "material": 6.5,
-        "wear": 6.5,
+        "wear": 6,
         "detail": 6.5,
-        "mounting": 7,
+        "mounting": 7.5,
         "light": 6.5,
-        "game": 7
+        "game": 7.5
       },
-      "average": 6.75,
+      "why": {
+        "shape": "bonnet tent, bent grille slats and pushed bumper read as a real front hit (p2336_hit_close_front34",
+        "size": "dents stay inside part caps, glass and lamps untouched",
+        "material": "tent now shades as painted metal with creases; chips are dull grey flecks, torn grille edge has little bright primer or bare steel (p2336_hit_close_nose",
+        "wear": "side scrape reads at 6 m as a dark streak band (p2336_scrape_bay_side); at 2.6 m it is dark brown streaks with ragged flakes that look like soot or mud, no bright bare steel edge (p2336_scrape_close_side",
+        "detail": "ragged flakes and gouge lips read close, no crisp bright edges",
+        "mounting": "plate drops and tilts with the crushed bumper, not floating (p2336_hit_close_nose",
+        "light": "tent a little pale at bay range (p2336_hit_bay_front34",
+        "game": "hit reads at once at chase range"
+      },
+      "average": 6.88,
       "meets": false,
       "pass": false,
-      "notes": "round 2: scrape reads as mid and dark grey streaks with ragged dark flakes at 2.6 m and a 1.8 m dark streak band at 6 m (photo 07 contrast); tent has a dark inner face, ridge line and metallic sheen, still a little pale at bay range; no bright steel by design on the mid grey paint",
+      "notes": "average just under 7.0",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-26",
@@ -7153,6 +7169,23 @@
             "detail": 6,
             "mounting": 7,
             "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.75,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
             "game": 7
           }
         }
