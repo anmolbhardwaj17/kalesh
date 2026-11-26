@@ -656,3 +656,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:26 mentor message mmwy3e05t handled (triage answer): Answered with the next note: you meant the reel engine.
 - 2026-11-27 03:26 replan RP-108 from note mmwy3e6di: open
 - 2026-11-27 03:26 mentor message mmwy3e6di handled (triage direction): The reel engine is parked (19 Nov, cut with the heavy reel system) until the golden street sign-off, which came on 26 Nov, so it is due to come back. Plan: a lean reel track of 3 to 4 tasks (engine cleanup, camera rig, one golden street reel), planned now and run after the golden street re-judge, beside PD-02.
+- 2026-11-27 03:28 replan RP-108 done: Superseded the same day by the owner's correction (mmwy3g0ps): the reel engine is built properly from the Fable reel audit, not as a 4-task lean track

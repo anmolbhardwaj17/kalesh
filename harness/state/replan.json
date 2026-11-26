@@ -1323,7 +1323,12 @@
       "msg": "mmwy3e6di",
       "text": "Reopen the reel engine as a lean track after the golden sign-off (DEFERRED row 'Reels', P2-167 to P2-182 skipped): at most 4 tasks under FAST BUILD (reel renderer cleanup, camera rig follow mode, audio bed, first golden street reel from satellite to street), no reel critic exam or rulebook first; schedule after the golden-scope re-judge, one builder slot",
       "at": "2026-11-26T21:56:53.841Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T21:58:28.300Z",
+        "by": "planner",
+        "note": "Superseded the same day by the owner's correction (mmwy3g0ps): the reel engine is built properly from the Fable reel audit, not as a 4-task lean track"
+      }
     }
   ]
 }
