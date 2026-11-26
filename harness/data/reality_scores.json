@@ -1876,31 +1876,47 @@
     {
       "id": "kit_stair",
       "task": "P2-434",
-      "date": "2026-11-26",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "666e984b",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-434 fad8dad",
+      "commit": "fad8dad",
+      "source": {
+        "report": "harness/data/critic/P2-434/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-434",
+        "commit": "fad8dad"
+      },
       "sheet": "harness/reports/reality/kit_stair.jpg",
       "refs": [
         "harness/design/reference/reality/kit_stair/03.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 6.5,
         "size": 7,
-        "material": 5,
-        "wear": 5,
-        "detail": 5,
-        "mounting": 7,
-        "light": 6,
-        "game": 6
+        "material": 6,
+        "wear": 4,
+        "detail": 5.5,
+        "mounting": 5.5,
+        "light": 6.5,
+        "game": 6.5
       },
-      "average": 5.88,
+      "why": {
+        "shape": "straight flight, teal rail, landing slab; reads as a Delhi outside stair at 6 m (s_v10, on_w05",
+        "size": "tread rise and landing height right against the 2.1 m door (s_v10",
+        "material": "flat grey concrete tread with no relief, rail paint is one flat teal (s_v10",
+        "wear": "treads and stringers are clean, no rust at rail feet, no soot or footfall wear; the builder admits it (s_v10, on_w05",
+        "detail": "rail and stringer only, no post caps, no bracket to the wall, no landing grille (s_v10",
+        "mounting": "scenario city_facade_logic still counts 4 stair feet floating on the fault tiles (twice); first flight now reaches the street elsewhere (s_v10, b01_out_day",
+        "light": "lit by street lamp at night, casts a soft shadow, nothing glows (s_v10",
+        "game": "stairs now clear of doors and awnings, but one still crosses a window grille at v10 (s_v10"
+      },
+      "average": 5.94,
       "meets": false,
       "pass": false,
-      "notes": "Round 2: stairs only on plain bays clear of doors, openings and awnings (moved, not dropped); first flight runs down to the street (foot piece), yard walls get a plain bay under the flight. Steps still thin slabs, no wear on treads.",
+      "notes": "Average 5.94, lowest line wear 4. Wear and the floating feet are the fixes; a rust recipe at the rail feet, tread relief and a wall bracket would lift it over 7",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1915,6 +1931,23 @@
             "wear": 5,
             "detail": 5,
             "mounting": 6,
+            "light": 6,
+            "game": 6
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.88,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 7,
             "light": 6,
             "game": 6
           }

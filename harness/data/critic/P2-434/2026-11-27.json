@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-434",
+  "commit": "fad8dadf",
+  "sha": "fad8dadf484dfe31d543f65cd0a790a22f46fec2",
+  "date": "2026-11-27",
+  "hash": "658aa6f859b83de1",
+  "from": "harness/reports/critic/P2-434.md",
+  "imported": "2026-11-26T21:50:10.216Z",
+  "recorded": [
+    "kit_stair"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "kit_stair",
+      "scores": {
+        "shape": 6.5,
+        "size": 7,
+        "material": 6,
+        "wear": 4,
+        "detail": 5.5,
+        "mounting": 5.5,
+        "light": 6.5,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "straight flight, teal rail, landing slab; reads as a Delhi outside stair at 6 m (s_v10, on_w05",
+        "size": "tread rise and landing height right against the 2.1 m door (s_v10",
+        "material": "flat grey concrete tread with no relief, rail paint is one flat teal (s_v10",
+        "wear": "treads and stringers are clean, no rust at rail feet, no soot or footfall wear; the builder admits it (s_v10, on_w05",
+        "detail": "rail and stringer only, no post caps, no bracket to the wall, no landing grille (s_v10",
+        "mounting": "scenario city_facade_logic still counts 4 stair feet floating on the fault tiles (twice); first flight now reaches the street elsewhere (s_v10, b01_out_day",
+        "light": "lit by street lamp at night, casts a soft shadow, nothing glows (s_v10",
+        "game": "stairs now clear of doors and awnings, but one still crosses a window grille at v10 (s_v10"
+      },
+      "note": "Average 5.94, lowest line wear 4. Wear and the floating feet are the fixes; a rust recipe at the rail feet, tread relief and a wall bracket would lift it over 7"
+    }
+  ]
+}
