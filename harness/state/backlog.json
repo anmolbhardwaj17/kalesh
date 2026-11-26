@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T03:51:48.071Z",
+  "updated": "2026-11-26T04:05:09.750Z",
   "phases": [
     {
       "id": "P0",
@@ -19803,6 +19803,28 @@
       "created": "2026-11-26T03:47:07.683Z",
       "model": "opus",
       "type": "vehicle"
+    },
+    {
+      "id": "P2-461",
+      "phase": "P2",
+      "title": "Main red: test_people crowd limits after the denser Chowk (222 by day, 262 at dusk against 190 and 228)",
+      "desc": "Checkpoint 2026-11-26 on main 02f9a138: test:godot 413 passed, 1 failed: test_people test_zone_and_sound_files_are_sound 'the golden street asks for a crowd the bodies can hold (222 by day, 262 at dusk)'; its bounds (day 100 to 190, dusk 228 or less, game/tests/test_people.gd line 231) are the old GOLDEN_STREET.md row 10 numbers. P2-444 raised the Chowk and crossing density on the owner's word ('Chandni Chowk is supposed to be a dense place'); its verifier measured people cost 0.398 ms, golden_pd01_frame_day worst p95 8.50 ms. Check what the body pool really holds (people.gd pool size, alive count at dusk at the Chowk, frame cost at dusk) and either set the test bounds to the new targets with the reason in the test comment, or trim the dusk share in game/data/people/zones.json so it fits the pool; keep the day density. Merges since the last green checkpoint: P2-445, P2-432 with P2-444, P2-455, P2-456.",
+      "accept": [
+        "npm run test:godot on main's code: 0 failed (summary printed)",
+        "The body pool holds the dusk crowd: alive count and golden_pd01_frame dusk p95 printed in a quiet window (load printed)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T04:05:09.750Z",
+      "model": "opus",
+      "type": "bug"
     }
   ]
 }
