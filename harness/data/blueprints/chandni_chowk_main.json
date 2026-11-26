@@ -58,13 +58,69 @@
    "tints": ["market_red", "market_red_faded", "brick_red"],
    "lots": true,
    "evidence": "P2-433: the wholesale market blocks behind the Chowk north fronts west of Netaji Subhash Marg (game km x 0.530 to 0.692, y 4.815 to 4.880), seen from pd01_south_drive within 150 m: the layout study chandni_chowk_main_layout.md names Lajpat Rai Market and Bhagirath Palace there, deep blocks of small shops on internal lanes; built as low red-painted market rows of two and three storeys like Old Lajpat Rai Market on the same road (Street View 03, October 2025), never the four and five storey grey blocks the drive view showed (look-judge PD-01 2026-11-25, v37)."
+  },
+  {
+   "rings": [[[77.2296506, 28.6564348], [77.2298552, 28.6564296], [77.2300598, 28.6564209], [77.2302643, 28.656408], [77.2304689, 28.6563951], [77.2306735, 28.6563839], [77.2308781, 28.656374], [77.2310827, 28.6563638], [77.2312873, 28.6563537], [77.2314918, 28.6563435], [77.2316964, 28.6563379], [77.231901, 28.6563297], [77.2319522, 28.6563267], [77.2319522, 28.6565387], [77.231901, 28.6565417], [77.2316964, 28.6565499], [77.2314918, 28.6565555], [77.2312873, 28.6565657], [77.2310827, 28.6565759], [77.2308781, 28.6565861], [77.2306735, 28.6565959], [77.2304689, 28.6566071], [77.2302643, 28.65662], [77.2300598, 28.6566329], [77.2298552, 28.6566416], [77.2296506, 28.6566469], [77.2296506, 28.6564348]]],
+   "types": {"shop_house": 0.6, "bazaar_block": 0.4},
+   "floors": [3, 5],
+   "tints": ["white_render", "faded_pink", "cream_yellow", "white_render", "cream"],
+   "lots": true,
+   "profile": "area:chandni_chowk_main",
+   "evidence": "P2-370: plot N4 of pd02, the Chowk north fronts west of the H.C. Sen Marg mouth (game km x 0.020 to 0.245, a band 4.5 to 28 m north of the north walking piece's centre line, so the front row only): older shop-houses of three to five storeys in faded white, pink and yellow plaster with arched and grilled windows, balconies and roof frames (target pd02_day_p2, 2026-02-16; layout study Blocks and floors: three to five storeys). White twice: the photo's fronts are mostly white. No haveli: its kit is the gali kit with half-down and painted shutters, while the Chowk's fronts are open bazaar shops (pd02c_n4_close, round 1). Profile area:chandni_chowk_main, so every street bay is a shop (P2-313), never the blend's old city bazaar doors and plain walls."
+  },
+  {
+   "rings": [[[77.2319522, 28.6563267], [77.2321567, 28.6563164], [77.2323613, 28.6563059], [77.2323613, 28.6564999], [77.2321567, 28.6565104], [77.2319522, 28.6565206], [77.2319522, 28.6563267]]],
+   "types": {"shop_house": 0.6, "bazaar_block": 0.4},
+   "floors": [3, 4],
+   "tints": ["white_render", "faded_pink", "cream"],
+   "lots": true,
+   "profile": "area:chandni_chowk_main",
+   "evidence": "P2-370: plot N3 of pd02, the corner fronts at the H.C. Sen Marg mouth facing the fountain chowk (game km x 0.245 to 0.285, 4.5 to 26 m north of the north piece, short of the Bhai Mati Das museum at y 4.834): saree and suiting fronts of three and four storeys in white and faded plaster (pd02_night_p1, 2024-03-12, read for the fronts' height and shops only, not for colours; pd02_day_p2 for the plaster colours)."
+  },
+  {
+   "rings": [[[77.2323613, 28.6563059], [77.2325659, 28.6562953], [77.2327705, 28.6562848], [77.2329751, 28.6562743], [77.2331797, 28.6562637], [77.2333842, 28.6562532], [77.2335377, 28.6562453], [77.2335377, 28.6564393], [77.2333842, 28.6564472], [77.2331797, 28.6564577], [77.2329751, 28.6564683], [77.2327705, 28.6564788], [77.2325659, 28.6564893], [77.2323613, 28.6564999], [77.2323613, 28.6563059]]],
+   "types": {"shop_house": 0.6, "bazaar_block": 0.4},
+   "floors": [3, 4],
+   "tints": ["faded_pink", "white_render", "cream", "faded_pink", "market_red_faded"],
+   "lots": true,
+   "profile": "area:chandni_chowk_main",
+   "evidence": "P2-370: plot N2 of pd02, the north fronts opposite the gurudwara (game km x 0.285 to 0.400, 4.5 to 26 m north of the north piece): shop-houses of three and four storeys, the peach-pink and white plastered blocks and one faded red front of the dusk photos (pd02_dusk_p3 and pd02_dusk_p2, 2025-12-01 17:31), lit and stocked to the platform edge."
+  },
+  {
+   "rings": [[[77.2335377, 28.6562453], [77.2337423, 28.6562348], [77.2339468, 28.6562243], [77.2341514, 28.6562139], [77.234356, 28.6562042], [77.2345606, 28.6561956], [77.2346936, 28.65619], [77.2346936, 28.656384], [77.2345606, 28.6563896], [77.234356, 28.6563982], [77.2341514, 28.6564078], [77.2339468, 28.6564183], [77.2337423, 28.6564288], [77.2335377, 28.6564393], [77.2335377, 28.6562453]]],
+   "types": {"shop_house": 0.6, "bazaar_block": 0.4},
+   "floors": [3, 5],
+   "tints": ["cream", "faded_pink", "white_render"],
+   "lots": true,
+   "profile": "area:chandni_chowk_main",
+   "evidence": "P2-370: plot N1 of pd02, the north fronts east of the gurudwara end (game km x 0.400 to 0.513, 4.5 to 26 m north of the north piece, the front row before the Central Baptist Church behind): shop-houses of three to five storeys in faded cream, pink and white plaster with arched windows and balconies (layout study Blocks and floors; pd02_dusk_p3, 2025-12-01)."
+  },
+  {
+   "rings": [[[77.2296506, 28.6562544], [77.2298552, 28.6562468], [77.2300598, 28.656237], [77.2302643, 28.6562272], [77.2304689, 28.6562174], [77.2306735, 28.6562077], [77.2308781, 28.6561979], [77.2310827, 28.656188], [77.2312873, 28.6561782], [77.2314918, 28.6561684], [77.2316964, 28.6561586], [77.2317476, 28.6561561], [77.2317476, 28.6559441], [77.2316964, 28.6559465], [77.2314918, 28.6559564], [77.2312872, 28.6559662], [77.2310827, 28.655976], [77.2308781, 28.6559858], [77.2306735, 28.6559956], [77.2304689, 28.6560054], [77.2302643, 28.6560152], [77.2300597, 28.6560249], [77.2298552, 28.6560347], [77.2296506, 28.6560423], [77.2296506, 28.6562544]]],
+   "types": {"shop_house": 0.6, "bazaar_block": 0.4},
+   "floors": [3, 5],
+   "tints": ["white_render", "cream", "faded_pink", "cream_yellow"],
+   "lots": true,
+   "profile": "area:chandni_chowk_main",
+   "evidence": "P2-370: plot S5 of pd02, the south fronts west of the Sunehri Masjid (game km x 0.020 to 0.225, 4.5 to 28 m south of the south piece, ending short of the masjid at 0.225): shop-houses of three to five storeys (layout study Blocks and floors) in the plaster colours of the Chowk's photos (pd02_day_p2, 2026-02-16: white, pink, yellow, cream); cloth, shoe and chemist shops in every street bay."
+  },
+  {
+   "rings": [[[77.2329239, 28.6560961], [77.2331285, 28.6560855], [77.2333331, 28.6560749], [77.2335377, 28.6560643], [77.2337422, 28.6560546], [77.2339468, 28.6560449], [77.2341514, 28.6560352], [77.234356, 28.6560255], [77.2345606, 28.6560159], [77.2346936, 28.6560096], [77.2346935, 28.6557975], [77.2345606, 28.6558038], [77.234356, 28.6558135], [77.2341514, 28.6558232], [77.2339468, 28.6558329], [77.2337422, 28.6558425], [77.2335377, 28.6558522], [77.2333331, 28.6558629], [77.2331285, 28.6558735], [77.2329239, 28.6558841], [77.2329239, 28.6560961]]],
+   "types": {"shop_house": 0.55, "bazaar_block": 0.45},
+   "floors": [3, 5],
+   "tints": ["cream", "white_render", "faded_pink", "cream_yellow"],
+   "lots": true,
+   "profile": "area:chandni_chowk_main",
+   "evidence": "P2-370: plot S1 of pd02, the south fronts east of the lane at the gurudwara's east wall (game km x 0.340 to 0.513, 4.5 to 28 m south of the south piece; the gurudwara S3 and the masjid S4 are landmark ground and stay out): shop-houses of three to five storeys, sweets, jewellers, cloth and phones (layout study; the block sheet), the plaster colours of pd02_day_p2 and pd02_dusk_p3."
   }
  ],
  "clear": [
   [[77.2363013, 28.6556262], [77.2366064, 28.6556262], [77.2366064, 28.6558878], [77.2363013, 28.6558878], [77.2363013, 28.6556262]],
   [[77.2365962, 28.6561042], [77.2366985, 28.6561042], [77.2366985, 28.6562035], [77.2365962, 28.6562035], [77.2365962, 28.6561042]]
+,
+  [[77.23364, 28.6562595], [77.2339642, 28.6562595], [77.2339642, 28.6563768], [77.23364, 28.6563768], [77.23364, 28.6562595]]
  ],
- "_notes_clear": "P2-275: ring 1 is the parking court of the Digambar Jain Lal Mandir (golden plot M6), game km x 0.6702 to 0.7000, y 4.736 to 4.765, between the temple's east face and the road: open ground behind the temple's red railing with cars and e-rickshaws parked inside (Street View 02, October 2025). A map building (a 3 storey shell of the generator) stood on it in front of the temple's road front. The temple's own outline (x to 0.6697) lies outside the ring. Ring 2 (P2-310, owner 2026-11-22 note 5, shot 05: a narrow four storey building standing alone at the crossing corner): game km x 0.699 to 0.709, y 4.789 to 4.800, the north corner of the Chowk mouth on Netaji Subhash Marg. No map footprint stands there (OSM, Overture, Google and Microsoft: none within 35 m); it was a generator infill lot cut from the free frontage. The corner is the paved apron by Lal Quila metro gate 1 (red_fort_surroundings_layout.md pin 15) and the Chowk's north row ends 20 m west of it, so the lot leaves and the apron stays open (the metro gate's entry building is a follow-up). Roads and blocks are untouched.",
+ "_notes_clear": "P2-275: ring 1 is the parking court of the Digambar Jain Lal Mandir (golden plot M6), game km x 0.6702 to 0.7000, y 4.736 to 4.765, between the temple's east face and the road: open ground behind the temple's red railing with cars and e-rickshaws parked inside (Street View 02, October 2025). A map building (a 3 storey shell of the generator) stood on it in front of the temple's road front. The temple's own outline (x to 0.6697) lies outside the ring. Ring 2 (P2-310, owner 2026-11-22 note 5, shot 05: a narrow four storey building standing alone at the crossing corner): game km x 0.699 to 0.709, y 4.789 to 4.800, the north corner of the Chowk mouth on Netaji Subhash Marg. No map footprint stands there (OSM, Overture, Google and Microsoft: none within 35 m); it was a generator infill lot cut from the free frontage. The corner is the paved apron by Lal Quila metro gate 1 (red_fort_surroundings_layout.md pin 15) and the Chowk's north row ends 20 m west of it, so the lot leaves and the apron stays open (the metro gate's entry building is a follow-up). Roads and blocks are untouched. Ring 3 (P2-370, PD-02 plot N1): the tree-planted forecourt before the Central Baptist Church, game km x 0.410 to 0.442, y 4.806 to 4.819, between the Chowk front walk and the church block (the satellite view of the layout study, Esri 2025: the church set about 10 m back behind trees; landmarks.overrides.json lm_0045 takes the church's footprint to that block, so the OSM plot no longer stands a 13 m blank box on 52 m of the front). No lot is cut on it; the shop-houses of N1 stand either side.",
  "blocks": [],
  "golden": {
   "zone": "PD-01",
