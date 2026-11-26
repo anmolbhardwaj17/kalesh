@@ -562,3 +562,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 18:41 replan RP-91 from note mmwxklr1x: applied: Art agent run through Claude in Chrome for the waiting image cards (owner request); art review follows
 - 2026-11-26 18:41 mentor message mmwxklr1x handled (triage direction): Started one art agent: it opens ChatGPT in a new Chrome tab, makes the 44 waiting image cards from their final prompts (p1 first: shop room nets day and night, crowd portraits, leaf and bark), saves each as assets_inbox/<id>.png and runs ingest; the art reviewer checks them after.
 - 2026-11-26 18:50 [P2-434] failed attempt 1: Round 1: every fault count to 0 but emptiness: outside stairs 1000 to 49 (about 260 dropped with no conflict), plain-wall boards gone, corridor walls read bare; notes harness/reports/verify_notes/P2-434_round1.md
+- 2026-11-26 18:50 order set: P2-434
