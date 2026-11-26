@@ -504,3 +504,8 @@ Quote: "I guess you are right. We can patch similar zones." (he means batch).
 Decision: zones that share a look are built as one batch: one shared study, one round of delta props, one critic batch and one zone gate, while each zone keeps its own facts, fixed views and judge page. harness/design/ZONE_BATCHES.md holds 25 batches (79 zones) in mission order, B1 the old city galis PD-04 to PD-07 first, then B5 Janpath with CP-05 and B4 the Connaught Place circles; PD-01, PD-02 and ST-01 stay solo. Applied after PD-02 measures the recipe's pace: P2-477 (planner, after P2-375) checks the saving against PD-02's hours, rewrites PD-07 into B1 (or keeps it solo if B1 would put the M01 route drive more than 3 builder days later) and writes the next two batches. P2-376 depends on P2-477 so PD-07's build does not start solo by accident.
 Estimate: about 280 builder tasks for all 82 zones with batching against about 575 one zone at a time, so about 55 to 110 builder days instead of about 115 to 230 at 0.2 to 0.4 days a task; PD-02 sets the real figure.
 By: planner, replan RP-97.
+
+## 2026-11-26 Two street builders in parallel, the car builder as a third (owner)
+Decision: two street builders run at once (main checkout and .worktrees/lane2) on tasks with no shared files or systems, plus the car builder in .worktrees/cars until the car lane is built; after that, two builders. Replaces ONE BUILDER PLUS ONE VERIFIER and the "two, then one" line of CAR LANE.
+Why: Anmol 2026-11-26: "also i guess we had plans for 2 builders paralle right, i guess we can do that now, car can be third paralle until it finishes".
+By: orchestrator.
