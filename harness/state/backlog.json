@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T01:24:28.811Z",
+  "updated": "2026-11-26T01:59:34.772Z",
   "phases": [
     {
       "id": "P0",
@@ -19638,6 +19638,29 @@
       "model": "opus",
       "type": "bug",
       "started": "2026-11-25T22:44:49.434Z"
+    },
+    {
+      "id": "P2-456",
+      "phase": "P2",
+      "title": "Main Godot tests red: red_fort.gd over 600 lines, and the fort interior, folded rooms and placement layers tests",
+      "desc": "Checkpoint 2026-11-26 on main fa3ad70c: verify --quick stops at judge.test.mjs (P2-445), so the Godot tests did not run there. The car builder's test:godot in .worktrees/cars at main 4eb95168 showed 6 FAIL: test_module_size (game/world/landmarks/recipes/red_fort.gd 601 lines, from P2-422 d9c8017f), test_red_fort_interior (3 tests: every building named and built from its kind, hero rule and lit at night, one sandstone for every part), test_folded_rooms (the Chowk shells have the shop walls), test_placement_layers (every layers folder made for its bake and this library). First rerun them in the main checkout or a fresh snapshot with the dress and bake inputs: some may be missing inputs in the car worktree (snapdress). Fix what fails on main; split red_fort.gd by role, no behaviour change. Merges since the last green checkpoint: P2-429, P2-446, P2-344.",
+      "accept": [
+        "npm run test:godot on main's code: 0 failed (summary line printed)",
+        "red_fort.gd and every gdscript file 600 lines or less; the fort shots of test_red_fort_front and test_red_fort_interior unchanged",
+        "For each of the 6 tests: the cause (real fault or missing input in the worktree) is named in the report",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T01:59:34.772Z",
+      "model": "opus",
+      "type": "bug"
     }
   ]
 }
