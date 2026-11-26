@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T05:45:02.999Z",
+  "updated": "2026-11-26T05:51:29.849Z",
   "phases": [
     {
       "id": "P0",
@@ -19837,14 +19837,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T04:05:09.750Z",
       "model": "opus",
       "type": "bug",
       "order": 10,
-      "started": "2026-11-26T05:07:13.961Z"
+      "started": "2026-11-26T05:07:13.961Z",
+      "done": "2026-11-26T05:51:29.832Z",
+      "summary": "people.gd CAPACITY 260 to 300 (the dusk ask of 263 was clamped silently at 260); test_people now checks the day band 150 to 250 and the dusk ask against People.CAPACITY. test:godot 414 passed 0 failed (builder), test_people 10 of 10 (orchestrator rerun); golden_pd01_people_dusk alive 261, 0 overlaps; crowd GPU up to 0.52 ms (budget 0.6). golden_pd01_frame_dusk not judged (load 6.3): rerun goes to P2-458.",
+      "commit": "d568bae1"
     }
   ]
 }
