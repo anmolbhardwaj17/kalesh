@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T03:48:24.346Z",
+  "updated": "2026-11-26T03:49:09.160Z",
   "phases": [
     {
       "id": "P0",
@@ -18925,16 +18925,23 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: mast critic 6.69 (wear 5.5), fortside night luma 0.124 under 0.15, flood_9m wall blown (15 percent), gate plaza +0.56 ms; notes harness/reports/verify_notes/P2-430_round1.md on the branch"
       ],
       "created": "2026-11-25T21:08:48.165Z",
       "model": "opus",
       "type": "look",
-      "started": "2026-11-25T22:03:04.909Z",
-      "order": 30
+      "started": "2026-11-26T03:49:09.160Z",
+      "order": 30,
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Mast wear from a recipe with causes (foot rust and grime, streaks under the heads, door plate, flange bolts) instead of one clean grey; road light under the trees from a low kerb-side fill per mast instead of only the high heads",
+          "at": "2026-11-26T03:49:09.160Z"
+        }
+      ]
     },
     {
       "id": "P2-431",
