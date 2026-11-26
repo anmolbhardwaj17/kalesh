@@ -90,6 +90,7 @@ func build(v: Node3D, lean_node: Node3D, pk: Dictionary, off: Vector3, paint: Co
 	body.name = "Body"
 	body.mesh = BodyPack.mesh(pk, sp.body, 0, mat, offset, "pack_body")
 	lean.add_child(body)
+	_shadow_body(pk, sp.body, mat)
 	glass = MeshInstance3D.new()
 	glass.name = "Glass"
 	glass.mesh = BodyPack.mesh(pk, sp.glass, 0, gmat, offset, "pack_glass")
@@ -207,6 +208,38 @@ func rejoin(id: String) -> void:
 	for c in BodyPack.children(pack, id):
 		_hidden.erase(c)
 	_apply_mask()
+
+
+## A heavy player level (an imported gentle pack, P2-344 round 2: `shadow_level` in the pack) casts its shadow from
+## that lower level, pulled SHADOW_IN_M in along its normals: the 250,000 triangle level is not drawn again in every
+## shadow cascade, and its thin trims cast no saw-tooth shadow on the panels under them. Same material, so an open
+## part is hidden in the shadow too.
+const SHADOW_IN_M := 0.015
+
+
+func _shadow_body(pk: Dictionary, ids: Array, mat: Material) -> void:
+	var lv := int(pk.get("shadow_level", 0))
+	if lv <= 0:
+		return
+	var sm := BodyPack.mesh(pk, ids, lv, mat, offset, "pack_body_shadow")
+	if sm == null:
+		return
+	var a := sm.surface_get_arrays(0)
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	for i in v.size():
+		v[i] -= n[i] * SHADOW_IN_M
+	a[Mesh.ARRAY_VERTEX] = v
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	m.surface_set_material(0, mat)
+	m.resource_name = "pack_body_shadow"
+	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var sh := MeshInstance3D.new()
+	sh.name = "BodyShadow"
+	sh.mesh = m
+	sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	lean.add_child(sh)
 
 
 func _apply_mask() -> void:

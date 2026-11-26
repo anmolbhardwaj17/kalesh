@@ -1,0 +1,133 @@
+{
+  "_doc": "Body sedan_desire (P2-446): the Maroota Swish Desire, parody of the 2022 Maruti Suzuki Swift Dzire (third generation, 2017 to 2024 body, 2020 facelift, 1.2 K12N DualJet petrol). No real brand mark anywhere. Reference only so far: the dimension sheet with a source for every number, the licence of the raw file and the board harness/design/reference/cars/sedan_desire/BOARD.md. The imported body (pack, needs) is written later by the body intake (node tools/vehicles/build.mjs --body sedan_desire, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "sedan_desire",
+  "name": "Maroota Swish Desire",
+  "make": "Maroota",
+  "model": "Swish Desire",
+  "draw": "import",
+  "real_car": "2022 Maruti Suzuki Swift Dzire (third generation, 2017 to 2024 body, 2020 facelift, 1.2 K12N DualJet petrol)",
+  "stand_in": "model_veh_dzire",
+  "sheet": {
+    "_doc": "Dimension sheet (P2-446), third generation Dzire (2017 to 2024 body, the shape of the raw file). Pages for the November 2024 new Dzire (Z12E) are not used. India-spec figures. Every number names its page and the date it was read.",
+    "length_m": {
+      "value": 3.995,
+      "source": "https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs (\"Length 3995 mm\")",
+      "read": "2026-11-26"
+    },
+    "width_m": {
+      "value": 1.735,
+      "source": "https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs (\"Width 1735 mm\", without mirrors)",
+      "read": "2026-11-26"
+    },
+    "height_m": {
+      "value": 1.515,
+      "source": "https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs (\"Height 1515 mm\"); https://carwale.com/maruti-suzuki-cars/dzire-2020-2024/zxi-2020-2023 agrees",
+      "read": "2026-11-26"
+    },
+    "wheelbase_m": {
+      "value": 2.45,
+      "source": "https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs (\"Wheel Base 2450 mm\"); https://www.autocarindia.com/car-reviews-amp/2020-maruti-suzuki-dzire-facelift-review-test-drive-417756 agrees",
+      "read": "2026-11-26"
+    },
+    "track_front_m": {
+      "value": 1.53,
+      "source": "https://www.cardekho.com/car-faqs/maruti-dzire-2017-2020/specify-the-dimensions-of-maruti-dzire-20172020-7.html (\"Front tread 1530mm\"; same body, the 2020 to 2024 pages give no tread)",
+      "read": "2026-11-26"
+    },
+    "track_rear_m": {
+      "value": 1.52,
+      "source": "same page (\"Rear tread 1520mm\")",
+      "read": "2026-11-26"
+    },
+    "ground_clearance_m": {
+      "value": 0.163,
+      "source": "same page (\"Ground clearance (unladen) 163mm\"); https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs gives 160 laden",
+      "read": "2026-11-26"
+    },
+    "tyre": {
+      "value": "185/65 R15",
+      "radius_m": 0.311,
+      "width_m": 0.185,
+      "rim": "15 in alloy (top trims)",
+      "source": "https://carwale.com/maruti-suzuki-cars/dzire-2020-2024/zxi-2020-2023 (\"Front Tyres 185 / 65 R15\", alloy wheels, ZXi); lower trims 165/80 R14 (https://www.autocarindia.com/car-reviews-amp/2017-maruti-suzuki-dzire-review-test-drive-404911). Radius = (381 + 2 x 120.25) / 2 mm",
+      "read": "2026-11-26"
+    },
+    "kerb_mass_kg": {
+      "value": 898,
+      "range": [
+        880,
+        915
+      ],
+      "source": "https://carwale.com/maruti-suzuki-cars/dzire-2020-2024/zxi-2020-2023 (\"Kerb Weight 898 kg\", ZXi manual); range 880 to 915 kg over the variants on https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs",
+      "read": "2026-11-26"
+    },
+    "power_kw": {
+      "value": 66,
+      "rpm": 6000,
+      "source": "https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs (\"Max power 88.50bhp @ 6000rpm\" = 66 kW); https://carwale.com ZXi page 89 bhp @ 6000 rpm",
+      "read": "2026-11-26"
+    },
+    "torque_nm": {
+      "value": 113,
+      "rpm": 4400,
+      "source": "https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs (\"Max torque 113Nm @ 4400rpm\"); Wikipedia Suzuki_Dzire says 4000 rpm",
+      "read": "2026-11-26"
+    },
+    "gearbox": {
+      "value": "5-speed manual (5-speed AMT on some trims), front-wheel drive",
+      "source": "https://www.cardekho.com/maruti/swift-dzire-2020-2024/specs",
+      "read": "2026-11-26"
+    },
+    "gear_ratios": {
+      "value": null,
+      "source": "not found: cardekho, carwale, 91wheels, autocarindia and Wikipedia name only \"5 speed\" for the 2020 K12N car",
+      "read": "2026-11-26",
+      "proxy": {
+        "ratios": [
+          3.545,
+          1.905,
+          1.24,
+          0.906,
+          0.697
+        ],
+        "reverse": 3.273,
+        "final": 4.389,
+        "source": "https://suzukiyemen.com/our-cars/dzire/ (the NEW Z12E Dzire 5MT, Yemen; not this car, a stand-in for the chassis task only)",
+        "read": "2026-11-26"
+      }
+    },
+    "zero_100_s": {
+      "value": 12,
+      "source": "https://www.autocarindia.com/car-reviews-amp/2020-maruti-suzuki-dzire-facelift-review-test-drive-417756 (\"0-100 km/h 12.00s\", the 2020 facelift VXi manual, published 2020-07-04, marked not to Autocar India test standards); https://www.cardekho.com 2019 test of the 2017 to 2020 car: 11.88 s",
+      "read": "2026-11-26"
+    },
+    "braking_m": {
+      "value": {
+        "from_100": 44.66,
+        "from_80": 28.15
+      },
+      "source": "https://www.cardekho.com/india-car-news/maruti-dzire-vs-ford-aspire-vs-honda-amaze-petrolmt-real-world-performance-comparison-23408.htm (\"Braking (100-0kmph) 44.66 metres\", \"(80-0kmph) 28.15 metres\"; petrol manual, same body, published 2019-03-21)",
+      "read": "2026-11-26"
+    }
+  },
+  "licence": {
+    "_doc": "Licence of the raw model (P2-446 criterion 3), read 2026-11-26 from the glTF asset block of assets_inbox/vehicles_raw/2022_maruti_suzuki_swift_dzire.glb (main checkout, gitignored) and from its source page through the Sketchfab API (api.sketchfab.com/v3/models/<uid>, the data behind the page). The model shows a real car; the game uses only its shape: badges, names and logos are removed and the car carries its parody name.",
+    "raw_file": "assets_inbox/vehicles_raw/2022_maruti_suzuki_swift_dzire.glb",
+    "gltf_asset": {
+      "title": "2022 Maruti Suzuki Swift Dzire",
+      "author": "BHP3D (https://sketchfab.com/BHP3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-swift-dzire-95451c00cb2d48778f67d798167e7237"
+    },
+    "source_page": {
+      "url": "https://sketchfab.com/3d-models/2022-maruti-suzuki-swift-dzire-95451c00cb2d48778f67d798167e7237",
+      "licence": "CC Attribution (CC BY 4.0): \"Author must be credited. Commercial use is allowed.\"",
+      "downloadable": true,
+      "published": "2024-03-03",
+      "read": "2026-11-26"
+    },
+    "credits_row": "veh_dzire",
+    "credit": "Vehicle model \"2022 Maruti Suzuki Swift Dzire\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Swish Desire",
+    "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  }
+}

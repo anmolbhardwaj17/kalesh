@@ -53,7 +53,7 @@ export function loadWorld(gameDir, rect, margin = 100) {
  * from the plot files (p = [kind, x, y, z, yaw, draw]) and the street dressing (dress/<id>.json, P2-013). A tree's mesh is its species plus its variant (t[7], once the planting has variants; the game
  * draws every tree from one mesh deformed per species, vegetation.gd), a shrub's its kind plus variant, a prop's its
  * kind (plus the model a parked vehicle draws). Props have a front, plants do not. y is world metres (tile origin y plus the record's). */
-export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin = 160 } = {}) {
+export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin = 160, formal = false } = {}) {
   const items = [];
   const vIdx = readJ(path.join(gameDir, 'data', 'vegetation', 'index.json'), null);
   const species = (vIdx?.species || []).map((s) => s.id);
@@ -97,8 +97,9 @@ export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin
       if (RUN_KINDS.has(kind)) return;
       // a formal item (d[6] = 1, P2-310: the Chowk's bollard lines, the median modules, benches square to the kerb) is a
       // designed row, not a copy: the owner asked for equal spacing and one facing (2026-11-22)
-      if (d[6] === 1) return;
-      items.push({ id: `d:${id}:${k}`, cls: 'prop', kind, mesh: `lib:${kind}`, x, y: oy + d[2], z, yaw: d[4], h: 1.0, scale: Number(d[5] ?? 1), spread: null, front: true });
+      // (P2-432: `formal` keeps them, marked, for the identical rows check of tools/walk/identical_rows.mjs)
+      if (d[6] === 1 && !formal) return;
+      items.push({ id: `d:${id}:${k}`, cls: 'prop', kind, mesh: `lib:${kind}`, x, y: oy + d[2], z, yaw: d[4], h: 1.0, scale: Number(d[5] ?? 1), spread: null, front: true, ...(d[6] === 1 ? { formal: true } : {}) });
     });
   }
   return items;

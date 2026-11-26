@@ -150,6 +150,17 @@ function print(body, res) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const body = process.argv.slice(2).find((a) => !a.startsWith('--'));
   if (!body) { console.log('usage: node tools/vehicles/audit.mjs <body> [--panels] [--json]'); process.exit(2); }
+  // --panels on an imported body (P2-455): its parts are a body pack's (tools/vehicles/body/intake.mjs), not the panel
+  // cutter's, so the pack audit runs (loose edges, flanges, level 1 gaps; body/audit.mjs); Panels.build on such a
+  // body stopped on 'rects' of a Dictionary
+  const bfi = path.join(ROOT, 'game/data/vehicles/platform/bodies', `${body}.json`);
+  const imported = fs.existsSync(bfi) ? JSON.parse(fs.readFileSync(bfi, 'utf8')).pack_source : null;
+  if (process.argv.includes('--panels') && imported && imported.kind === 'import') {
+    const pack = path.basename(imported.file || `${body}.glb`, '.glb');
+    console.log(`audit ${body}: an imported body (pack ${pack}): the pack audit, node tools/vehicles/body/audit.mjs ${pack}`);
+    const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/vehicles/body/audit.mjs'), pack, ...process.argv.slice(2).filter((a) => a === '--json')], { stdio: 'inherit' });
+    process.exit(r.status ?? 1);
+  }
   if (process.argv.includes('--panels')) {
     const pr = auditPanels(dumpPanels(ROOT, godotBin(), body));
     const pdir = path.join(ROOT, 'harness/reports/vehicles');

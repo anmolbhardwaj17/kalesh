@@ -120,6 +120,8 @@ The platform does not care where a body's meshes come from. Everything after the
 9. `needs` is measured from the mesh. Mass comes from a table by kind unless the map gives it.
 10. The pack is written as one `.glb` (nodes `part_<id>_l0` to `_l3`, the pack data in the scene extras) and must pass `body_pack_check`.
 
+**Update 2026-11-25 (owner, replan RP-80):** the owner chose the import over the code body ("I feel importing a 3D model would be a better idea rather than making it from scratch"). The gate below is history: the Bichhoo body is P2-344 from the Scorpio N file, judged by the same critic; P2-341 is its finish.
+
 **The quality gate on the Bichhoo body.** The code-built body is scored by an independent critic against the reference photos (section 10). If it is under 7.0, or any line is under 6, after 2 rounds, the lane stops polishing it and switches to source B (task P2-344). The code body stays in the game as the stand-in until the import passes. Nothing else changes: chassis, damage, mods and the drive feel are the same.
 
 **What the owner would need to provide for the fallback** (asked for only if the gate trips, and never waited for):
@@ -344,7 +346,8 @@ Not in this plan (rows in DEFERRED.md): the shop and its screens, more bodies an
 | Damage | P2-336 dents, P2-337 breaking, hanging and falling parts, P2-338 wheels, engine and smoke |
 | The Bichhoo | P2-339 references and profiles, P2-340 the shell, P2-341 details, finish and the critic gate, P2-342 drive feel and the street drive |
 | Mods | P2-343 the build sheet |
-| Fallback | P2-344 the Bichhoo from an imported model, only if the gate of P2-341 trips |
+| The Bichhoo, imported (replan RP-80, owner 25 Nov) | P2-340 skipped; P2-344 the Bichhoo body from the Scorpio N file (gentle cut, 200,000 to 300,000 triangles at the player level, 15,000 at traffic level 0); P2-341 re-aimed at its finish: lamps lit by night (P2-333's lamp follow-up), paint that changes, the Bichhoo badge and plates. Damage (P2-336 to P2-338), drive feel (P2-342) and the build sheet (P2-343) run on the imported pack |
+| Six more imported cars (replan RP-80) | P2-446 photo boards, dimension sheets and licences (light slot), P2-447 the mono_fwd and van_rwd chassis with an engine per car, P2-448 to P2-453 the Dzire, Ertiga, Baleno, Eeco, Triber and Alto 800 through the body intake with their own wheels, P2-454 the six in traffic and parking after the golden gate |
 | After the golden gate (P2-165) | P2-345 the Bichhoo in traffic and parking, P2-346 traffic and parked damage (also after P2-318), P2-347 one shader include |
 
 After P2-324 to P2-326 the owner can drive the bare rolling chassis with a plain test body: `npm run play -- --vehicle=suv_mule`. After P2-342 he drives the Bichhoo on Netaji Subhash Marg and dents it: `npm run play -- --vehicle=suv_bichhoo --spawn=chandni_bollards_nsm`.

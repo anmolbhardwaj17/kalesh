@@ -71,7 +71,8 @@ await S.shot(`${tag}_back`);
 // a short pull away after getting back in: the mule still drives (a chase shot and the frame times while it moves)
 D.input('throttle', 1);
 await S.waitSim(1.0);
-const pf = await D.perf(1000);
+// params.perfMs (P2-344 round 2): a longer window for a frame p95 the report prints
+const pf = await D.perf(params.perfMs || 1000);
 await S.shot(`${tag}_moving`);
 D.input('throttle', 0);
 await S.waitSim(0.3);
@@ -82,5 +83,5 @@ if (!(pulled > 1.5)) problems.push(`after getting back in the mule moved only ${
 D.input('brake', 1);
 await S.until(() => Math.abs(D.state().player.speed) < 0.3, { sim: 8, label: 'stopped again' });
 D.input('brake', 0);
-const out = { vehicle: back.vehicle, droveM: Math.round(along), straightLineM: Math.round(moved), pulledM: Math.round(pulled * 10) / 10, frameMs: pf && pf.frameMs, drawCalls: pf && pf.drawCalls, triangles: pf && pf.triangles };
+const out = { vehicle: back.vehicle, droveM: Math.round(along), straightLineM: Math.round(moved), pulledM: Math.round(pulled * 10) / 10, frameMs: pf && pf.frameMs, p95FrameMs: pf && pf.p95FrameMs, cpuMs: pf && pf.cpuMs, drawCalls: pf && pf.drawCalls, triangles: pf && pf.triangles };
 return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);

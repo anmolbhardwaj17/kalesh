@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-455",
+  "commit": "9e988937",
+  "sha": "9e988937446132fb8b652c44b543a057cb45f28f",
+  "date": "2026-11-26",
+  "hash": "26d672f9fafc6257",
+  "from": "harness/reports/critic/P2-455.md",
+  "imported": "2026-11-26T02:27:41.654Z",
+  "recorded": [
+    "veh_suv_bichhoo"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_suv_bichhoo",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "reads as the Scorpio N from 5 m and in the chase; the lower front bumper is still faceted flat planes at 2.5 m (bichhoo_close_front34_bichhoo, raw is smooth) and the tailgate and rear quarter still show creases (bichhoo_close_rear_bichhoo",
+        "size": "wheelbase, arches and stance unchanged and match the photos (bichhoo_bay_side_bichhoo",
+        "material": "glass now shows the cabin (tint 0.42), body still one flat white with weak clearcoat (bichhoo_bay_front34_bichhoo",
+        "wear": "black slivers on both door shut lines, black dashes on the front door skin and specks on the bumper and hood still read as paint damage with no cause (bichhoo_close_shut_bichhoo, bichhoo_bay_lamp_fl_bichhoo, bichhoo_bay_wheel_fl_bichhoo); the builder left them as a follow-up",
+        "detail": "the cabin now reads as seats, dash, wheel and rear bench behind the glass (bichhoo_close_cabin_bichhoo, bichhoo_close_side_bichhoo) but the shut-line slivers, the faceted bumper, the creased tailgate and the invented circle mark on grille and tailgate remain at 1 to 3 m",
+        "mounting": "wheels centred in arches, doors flush, side steps seated (bichhoo_bay_wheel_fl_bichhoo",
+        "light": "night glass is no longer black and shows a warm cabin (bichhoo_close_side_night_bichhoo, bichhoo_bay_front34_night_bichhoo); the body at night is a flat blue-grey slab and the head lamps are P2-341's",
+        "game": "tall boxy SUV a player reads at once as the Bichhoo"
+      },
+      "note": "Average 6.9. Cabin and night glass fixed; the wear line stays under 6 because the shut-line slivers at close range are unfixed"
+    }
+  ]
+}

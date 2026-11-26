@@ -14,14 +14,27 @@ export const dirOf = (h: number): XZ => [Math.sin((h * Math.PI) / 180), -Math.co
 export function layPoints(points: PointEntry[], data: DressData, fit: FitFn, seed: number): Placement[] {
   const out: Placement[] = [];
   for (const pt of points) {
-    const kind = data.kinds[pt.kind];
-    if (!kind) continue;
+    if (!data.kinds[pt.kind]) continue;
+    const seq = pt.kinds?.length ? pt.kinds : [pt.kind];
+    if (seq.some((k) => !data.kinds[k])) continue;
     const r = rng(hashStr(`point:${pt.id}`) ^ seed);
-    const n = pt.n ?? 1;
+    const n = pt.n ?? seq.length;
     const [ax, az] = dirOf(pt.along ?? 0);
+    // a member's reach along the line: its footprint's half size along `along` (P2-432, a mixed line with `gap`)
+    const reachAlong = (k: string): number => {
+      const half = data.kinds[k]!.half;
+      if (pt.head === undefined) return Math.max(half[0], half[1]);
+      const a = ((pt.head - (pt.along ?? 0)) * Math.PI) / 180;
+      return Math.abs(Math.cos(a)) * half[0] + Math.abs(Math.sin(a)) * half[1];
+    };
     let s = 0;
     for (let i = 0; i < n; i++) {
-      if (i > 0) s += pt.step ? pt.step[0] + r() * (pt.step[1] - pt.step[0]) : 1.5;
+      const kindId = seq[i % seq.length] as string;
+      const kind = data.kinds[kindId]!;
+      if (i > 0) {
+        if (pt.gap) s += reachAlong(seq[(i - 1) % seq.length] as string) + reachAlong(kindId) + pt.gap[0] + r() * (pt.gap[1] - pt.gap[0]);
+        else s += pt.step ? pt.step[0] + r() * (pt.step[1] - pt.step[0]) : 1.5;
+      }
       const bx = pt.at[0] + ax * s;
       const bz = pt.at[1] + az * s;
       const h = pt.head === undefined ? r() * 360 : pt.head + (r() * 2 - 1) * (pt.jitter ?? 0);
@@ -40,10 +53,10 @@ export function layPoints(points: PointEntry[], data: DressData, fit: FitFn, see
           const x = bx + Math.cos(a0 + (k * 2 * Math.PI) / m) * rad;
           const z = bz + Math.sin(a0 + (k * 2 * Math.PI) / m) * rad;
           for (const set of pt.set) {
-            const t: Try = { kind: pt.kind, edge: `${set}:point`, x, z, fx, fz, hu, hv, ex: x, ez: z, nx: 0, nz: 0, keep: 0 };
+            const t: Try = { kind: kindId, edge: `${set}:point`, x, z, fx, fz, hu, hv, ex: x, ez: z, nx: 0, nz: 0, keep: 0 };
             if (!fit(t, true)) continue;
             if (kind.on) out.push({ k: kind.on, x, z, yaw: yawOf(fx, fz), s: sc, area: pt.area, cls: kind.on, edge: t.edge, t, ...(formal ? { f: true } : {}) });
-            out.push({ k: pt.kind, x, z, yaw: yawOf(fx, fz), s: sc, area: pt.area, cls: pt.kind, edge: t.edge, t, ...(formal ? { f: true } : {}) });
+            out.push({ k: kindId, x, z, yaw: yawOf(fx, fz), s: sc, area: pt.area, cls: kindId, edge: t.edge, t, ...(formal ? { f: true } : {}) });
             done = true;
             break;
           }

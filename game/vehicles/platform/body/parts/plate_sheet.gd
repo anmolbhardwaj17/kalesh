@@ -6,6 +6,10 @@
 ##          made up; any real car with it is chance.
 ##   badge  (0, 52) to (128, 64): the word mark of the game's parody car maker, KHATARA (Hindi slang for a rattling old
 ##          car), light letters on a clear ground (alpha 0 off the letters: the badge mesh cuts it out).
+##   word   (128, 52) to (240, 64): the Bichhoo's word mark, BICHHOO, as the badge (P2-344 round 2).
+##   mark   (212, 2) to (254, 44): the parody maker Mahabali's mark: a round shield ring with a scorpion tail curled up
+##          over it, the sting forward (to the left of the cell), chrome on a clear ground; no letters, nothing like any
+##          real maker's mark (P2-339 badge block of the Bichhoo's body file).
 ## The letters are a stroke font drawn here (polylines on a 4 x 6 grid, round strokes, anti-aliased by the distance to
 ## the stroke), so no font file and no real brand mark can come in. `WORDS_BANNED` lists real car maker names a sheet
 ## must never carry (the unit test reads it). `texture()` is cached; `image()` builds it again (the test and the
@@ -17,6 +21,9 @@ const H := 64
 ## Cells in pixels: x, y, width, height (y down, as the image).
 const PLATE := Rect2i(0, 0, 208, 50)
 const BADGE := Rect2i(0, 52, 128, 12)
+const WORD := Rect2i(128, 52, 112, 12)
+const MARK := Rect2i(212, 2, 42, 42)
+const BICHHOO := "BICHHOO"
 const NUMBER := "DL 9C KL 2611"
 const MAKER := "KHATARA"
 ## Real car makers and their marks: never on the sheet (unit test).
@@ -84,6 +91,8 @@ static func image() -> Image:
 	img.fill(Color(0.0, 0.0, 0.0, 0.0))
 	_plate(img)
 	_badge(img)
+	_text(img, BICHHOO, Rect2(WORD.position.x + 2.0, WORD.position.y + 1.0, WORD.size.x - 4.0, WORD.size.y - 2.0), CHROME, 1.6)
+	_mark(img)
 	img.generate_mipmaps()
 	return img
 
@@ -96,7 +105,7 @@ static func uv_rect(cell: Rect2i) -> Rect2:
 ## The words a sheet carries (for the brand check).
 static func words() -> PackedStringArray:
 	var out := PackedStringArray()
-	for w in (NUMBER + " IND " + MAKER).split(" ", false):
+	for w in (NUMBER + " IND " + MAKER + " " + BICHHOO).split(" ", false):
 		out.append(w)
 	return out
 
@@ -183,6 +192,36 @@ static func _stroke(img: Image, segs: Array, w: float, ink: Color) -> void:
 				img.set_pixel(x, y, Color(ink, cover))
 			else:
 				img.set_pixel(x, y, Color(under.lerp(ink, cover), maxf(under.a, cover)))
+
+
+## The Mahabali mark in its cell: a shield ring, a bar across its lower half (the shield's boss), and the scorpion's
+## tail: up from the ring's foot on the right, over the top in segments, curled forward and down to a hooked sting.
+static func _mark(img: Image) -> void:
+	var c := Vector2(MARK.position.x + MARK.size.x * 0.5, MARK.position.y + MARK.size.y * 0.56)
+	var r := MARK.size.x * 0.34
+	_disc_ring(img, c, r, 2.6, CHROME)
+	_stroke(img, [[c + Vector2(-r * 0.55, r * 0.28), c + Vector2(r * 0.55, r * 0.28)]], 2.0, CHROME)
+	# the tail: a chain of short segments (round joints read as the tail's rings)
+	var pts := [c + Vector2(r * 0.15, r * 0.05), c + Vector2(r * 0.45, -r * 0.35), c + Vector2(r * 0.55, -r * 0.85),
+		c + Vector2(r * 0.35, -r * 1.22), c + Vector2(-r * 0.05, -r * 1.38), c + Vector2(-r * 0.45, -r * 1.25),
+		c + Vector2(-r * 0.62, -r * 0.95)]
+	var segs := []
+	for i in pts.size() - 1:
+		segs.append([pts[i], pts[i + 1]])
+	_stroke(img, segs, 3.0, CHROME)
+	# the sting: a short hook down and back
+	var tip: Vector2 = pts[pts.size() - 1]
+	_stroke(img, [[tip, tip + Vector2(-r * 0.05, r * 0.3)], [tip + Vector2(-r * 0.05, r * 0.3), tip + Vector2(r * 0.12, r * 0.42)]], 2.0, CHROME)
+
+
+static func _disc_ring(img: Image, c: Vector2, r: float, w: float, ink: Color) -> void:
+	var segs := []
+	var n := 32
+	for i in n:
+		var a := TAU * i / n
+		var b := TAU * (i + 1) / n
+		segs.append([c + Vector2(cos(a), sin(a)) * r, c + Vector2(cos(b), sin(b)) * r])
+	_stroke(img, segs, w, ink)
 
 
 static func _disc(img: Image, c: Vector2, r: float, w: float, ink: Color) -> void:

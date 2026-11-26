@@ -4,10 +4,12 @@
 ##   traffic start {count, radius, at: [x, z], mix: {car, auto, two_wheeler}, seed} | start {zone, seed} | stop | info
 ##           | stats {reset} | signals | life {zone} | view {reach}  (P2-161: game/debug/life_probe.gd)
 ##           | solid {at: [x, z], r}  (P2-292: the vehicle colliders near, and the player's contact with them)
+##           | seen {reach, kinds, ring_km, parked, dressing}  (P2-432: what the camera sees, game/debug/sight_probe.gd)
 ##   gps set {to: [x, y, z] or [x, z]} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
 extends Node
 
 const LifeProbe := preload("res://debug/life_probe.gd")
+const SightProbe := preload("res://debug/sight_probe.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 
 
@@ -39,7 +41,10 @@ func hook(method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": LifeProbe.in_view(city, float(o.get("reach", 120.0)))}
 			"solid":
 				return {"ok": true, "result": _solid(city, o)}
-		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid)" % cmd}
+			# (P2-432) the parked vehicles and street props the camera sees, each by a clear ray to its own box
+			"seen":
+				return {"ok": true, "result": SightProbe.seen(city, o)}
+		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid, seen)" % cmd}
 	match cmd:
 		"set":
 			var to: Variant = _vec(o.get("to"))

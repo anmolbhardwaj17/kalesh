@@ -4,7 +4,7 @@
  "zones": {
   "pd01": {
    "name": "Netaji Subhash Marg at the Red Fort crossing and the mouth of Chandni Chowk (PD-01, the golden street)",
-   "from": "GOLDEN_STREET.md section 6 row 9: day mix on the main road autos 25 to 35 percent, two-wheelers 30 to 40, cars 15 to 25, e-rickshaws 5 to 15, about one bus a minute; 30 to 60 vehicles pass the stand line on each carriageway in 2 minutes by day; in the Chowk only cycle rickshaws (the lane model lets no motor vehicle in); no car turns at the crossing",
+   "from": "GOLDEN_STREET.md section 6 row 9: day mix on the main road autos 25 to 35 percent, two-wheelers 30 to 40, cars 15 to 25, e-rickshaws 5 to 15, about one bus a minute; 40 to 70 vehicles pass the stand line on each carriageway in 2 minutes by day (P2-444, owner 2026-11-26: \"Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.\": the four main road sources 12 a minute each, were 9; the Chowk's cycle rickshaws 10 a minute, were 7); in the Chowk only cycle rickshaws (the lane model lets no motor vehicle in); no car turns at the crossing",
    "centre_km": [0.705, 4.71],
    "radius": 400,
    "bounds_km": [0.47, 4.3, 0.95, 5.12],
@@ -12,16 +12,16 @@
    "sleep_m": 700,
    "light": {"day": 1.0, "dusk": 1.2, "night": 0.35},
    "speeds": {"car": 11.5, "two_wheeler": 9.8, "auto": 9.2, "erick": 6.9, "bus": 10.5},
-   "spares": {"two_wheeler": 6, "auto": 6, "car": 4, "erick": 3, "cycle_rick": 4, "bus": 1},
+   "spares": {"two_wheeler": 8, "auto": 8, "car": 6, "erick": 4, "cycle_rick": 6, "bus": 1},
    "sources": [
-    {"id": "nb_kerb", "at": ["s4251.2:0", "s435.2:0"], "perMin": 9, "mix": "nsm_kerb"},
-    {"id": "nb_median", "at": ["s4251.3:0", "s435.3:0"], "perMin": 9, "mix": "nsm_median"},
-    {"id": "sb_kerb", "at": ["s5126.2:0", "s5127.2:1"], "perMin": 9, "mix": "nsm_kerb"},
-    {"id": "sb_median", "at": ["s5126.3:0", "s5127.3:1"], "perMin": 9, "mix": "nsm_median"},
+    {"id": "nb_kerb", "at": ["s4251.2:0", "s435.2:0"], "perMin": 12, "mix": "nsm_kerb"},
+    {"id": "nb_median", "at": ["s4251.3:0", "s435.3:0"], "perMin": 12, "mix": "nsm_median"},
+    {"id": "sb_kerb", "at": ["s5126.2:0", "s5127.2:1"], "perMin": 12, "mix": "nsm_kerb"},
+    {"id": "sb_median", "at": ["s5126.3:0", "s5127.3:1"], "perMin": 12, "mix": "nsm_median"},
     {"id": "nb_bus", "at": ["s4251.2:0", "s435.2:0"], "kind": "bus", "everyS": 120, "phase": 30, "light": {"day": 1.0, "dusk": 1.0, "night": 0.34}},
     {"id": "sb_bus", "at": ["s5126.2:0", "s5127.2:1"], "kind": "bus", "everyS": 120, "phase": 90, "light": {"day": 1.0, "dusk": 1.0, "night": 0.34}},
-    {"id": "chowk_east_kerb", "at": ["s5612.2:0", "s5613.2:0", "s5614.2:0"], "perMin": 1.2, "mix": "chowk", "light": {"day": 1.0, "dusk": 1.2, "night": 0.45}},
-    {"id": "chowk_east_inner", "at": ["s5612.3:0", "s5613.3:0", "s5614.3:0"], "perMin": 5.8, "mix": "chowk", "light": {"day": 1.0, "dusk": 1.2, "night": 0.45}}
+    {"id": "chowk_east_kerb", "at": ["s5612.2:0", "s5613.2:0", "s5614.2:0"], "perMin": 2.0, "mix": "chowk", "light": {"day": 1.0, "dusk": 1.2, "night": 0.45}},
+    {"id": "chowk_east_inner", "at": ["s5612.3:0", "s5613.3:0", "s5614.3:0"], "perMin": 8.0, "mix": "chowk", "light": {"day": 1.0, "dusk": 1.2, "night": 0.45}}
    ],
    "mixes": {
     "nsm_kerb": {"auto": 0.38, "erick": 0.2, "two_wheeler": 0.3, "car": 0.12},

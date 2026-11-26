@@ -442,3 +442,71 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 03:26 mentor message mmwwny1t9 handled (triage answer): Clearing will likely stop the two running agents (car round 2 and the judge-shots task), but their work is saved as commits and the handoff notes say exactly where to resume; the new session picks both up first.
 - 2026-11-26 03:31 [P2-429] done: judge.mjs --scope golden keeps the walk in the corridor (12 of 12 stops) and writes judgeScope; walk, board and edge jobs run with life on (market_fp_n 5 vehicles 29 people, south_drive 8 and 1, stand 14 and 21); 30 of 30 golden fixed views in the packet; b04 and b05 4 of 4 shots on a compound fallback pose; t01 starts on the nearest PD-01 road (80 frames); KG-S1 was baked, the brief's cause corrected. Checked: 4 test files 42 of 42 by the orchestrator, 16 fail on main; wrong flag exits 2; packet 2026-11-25_2 carries the scope.
 - 2026-11-26 03:32 [P2-445] added: Trim the look-judge instructions under the 6,144 byte cap and sit the judge exam again (type bug)
+- 2026-11-26 03:33 [P2-430] start (attempt 1): Corridor night fittings: twin-arm lamp masts, the forecourt masts, the fort wall floods
+- 2026-11-26 03:33 [P2-441] start (attempt 1): Night light you can see: glare and bloom on the fort floodlights, visible fittings for every lit face inside the fort, light spill on the ground below lit walls (owner walk 2026-11-26)
+- 2026-11-26 03:38 [P2-341] edited: title, desc, accept
+- 2026-11-26 03:38 [P2-341] deps now: P2-344
+- 2026-11-26 03:38 [P2-344] edited: title, desc+, accept
+- 2026-11-26 03:39 [P2-336] edited: desc
+- 2026-11-26 03:39 [P2-337] edited: desc
+- 2026-11-26 03:39 [P2-338] edited: desc
+- 2026-11-26 03:39 [P2-336] edited: accept
+- 2026-11-26 03:39 [P2-336] deps now: P2-334, P2-344
+- 2026-11-26 03:39 [P2-338] edited: accept
+- 2026-11-26 03:39 [P2-342] edited: desc, accept
+- 2026-11-26 03:39 [P2-342] deps now: P2-341, P2-327, P2-328, P2-337, P2-338, P2-344
+- 2026-11-26 03:39 [P2-343] edited: desc, accept
+- 2026-11-26 03:39 [P2-345] edited: desc+
+- 2026-11-26 03:39 [P2-345] deps now: P2-341, P2-330, P2-165, P2-344
+- 2026-11-26 03:40 added 9 tasks: P2-446, P2-447, P2-448, P2-449, P2-450, P2-451, P2-452, P2-453, P2-454
+- 2026-11-26 03:41 [P2-446] edited: accept
+- 2026-11-26 03:41 [P2-446] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-447] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-448] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-449] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-450] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-451] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-452] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-453] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-454] tagged: lane cars, look auto
+- 2026-11-26 03:41 [P2-448] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-449] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-450] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-451] tagged: lane cars, look true
+- 2026-11-26 03:41 [P2-452] tagged: lane cars, look true
+- 2026-11-26 03:42 [P2-453] tagged: lane cars, look true
+- 2026-11-26 03:42 [P2-454] tagged: lane cars, look true
+- 2026-11-26 03:42 [P2-446] tagged: lane cars, look false
+- 2026-11-26 03:42 [P2-447] tagged: lane cars, look false
+- 2026-11-26 03:42 order set: P2-344, P2-446, P2-341, P2-336, P2-337, P2-338, P2-342, P2-343, P2-447, P2-448, P2-449, P2-450, P2-451, P2-452, P2-453, P2-345, P2-454, P2-346, P2-347
+- 2026-11-26 03:42 [P3-042] deps now: P2-165, P2-454
+- 2026-11-26 03:43 replan RP-80 done: Imported Bichhoo is the body: P2-344 acceptance rewritten to the 2026-11-26 budgets (player 200k to 300k, traffic level 0 15k) and P2-335's gap line; P2-341 re-aimed at the imported body's finish (lamps lit by night as P2-333's follow-up, paint, badge and plates), deps P2-344; damage P2-336 to P2-338, drive feel P2-342 and build sheet P2-343 run on the imported pack (deps on P2-344); six more imported cars added: P2-446 refs, P2-447 small car chassis, P2-448 to P2-453 one intake each, P2-454 into traffic after the golden gate. decisions.md 2026-11-26 'Car lane after the import'.
+- 2026-11-26 03:44 [P2-446] start (attempt 1): Six imported cars: photo boards, dimension sheets and licences (light slot, no game run)
+- 2026-11-26 03:54 mentor message mmwwoy3bg handled (triage answer): Two builders (street lane, car lane) plus the light slot job P2-446 (no game runs), as the modes allow. Offered to stop the light job.
+- 2026-11-26 03:55 replan RP-90 from note mmwwozclh: applied: CLAUDE.md Modes: LIGHT SLOT ends with P2-446; CAR LANE line says two builders max and one builder once the car work is built; decisions.md entry 2026-11-26
+- 2026-11-26 03:55 mentor message mmwwozclh handled (triage direction): Done. The three running now finish. After that at most two builders (street and car), no light slot. Once the car lane is built, one builder at a time.
+- 2026-11-26 04:02 [P2-446] done: Six body files with 16 sourced sheet fields each (unpublished ones null with where looked), 19 dated Commons photos via refs-add on six boards, all six raw files CC-BY 4.0 and usable (credit in each body file; Triber credits row with P2-452). Checked by the orchestrator: files parse, 0 numbers without source, boards and photos present, diff only these files. No game run.
+- 2026-11-26 04:13 [P2-455] added: Bichhoo finish after the import: the cabin behind the glass, shut lines, row cost and the Play button (type bug)
+- 2026-11-26 04:14 [P2-344] partial: Round 2 of 2: player level 291,620 tris with own wheels, 24 draw calls, traffic level 0 13,649, badges stripped in the game pack, crash wall and parts ok, sheet within 0.2 percent. Not met: independent critic veh_suv_bichhoo 6.69 (light 5.5, detail 6.0), cabin behind glass flat blocks and door shut-line slivers at 1 to 3 m, night glass black, row cost 0.73 ms against 0.4 (loaded machine), Play button cannot reach suv_bichhoo. (follow-up P2-455, lane cars)
+- 2026-11-26 04:14 [P2-455] start (attempt 1): Bichhoo finish after the import: the cabin behind the glass, shut lines, row cost and the Play button
+- 2026-11-26 06:07 [P2-432] start (attempt 1): Corridor life in the fixed views: the stand rank, the forecourt edges, the market kerb in the drive view
+- 2026-11-26 06:07 [P2-444] start (attempt 1): Chandni Chowk density: more people and traffic on the Chowk and the crossing (owner walk 2026-11-26) [zones chandni_chowk_main: layout study, blueprint and target frames ready]
+- 2026-11-26 06:54 [P2-430] failed attempt 1: Round 1: mast critic 6.69 (wear 5.5), fortside night luma 0.124 under 0.15, flood_9m wall blown (15 percent), gate plaza +0.56 ms; notes harness/reports/verify_notes/P2-430_round1.md on the branch
+- 2026-11-26 06:54 [P2-441] failed attempt 1: Round 1: flood_9m near wall blown (15 percent of pixels), gate plaza p95 +0.56 ms over the 0.5 limit, barrack foot spill 1.20x under 1.5x; notes harness/reports/verify_notes/P2-430_round1.md
+- 2026-11-26 06:54 [P2-445] moved P2 -> P2, priority 1
+- 2026-11-26 07:29 Checkpoint on main fa3ad70c: verify --quick FAIL at judge.test.mjs (look-judge.md 7,761 bytes over 6,144; fix P2-445). Godot reds seen in the car worktree go to P2-456.
+- 2026-11-26 07:29 [P2-456] added: Main Godot tests red: red_fort.gd over 600 lines, and the fort interior, folded rooms and placement layers tests (type bug)
+- 2026-11-26 07:29 order set: P2-445, P2-456, P2-430, P2-441
+- 2026-11-26 07:57 [P2-455] failed attempt 1: Round 1: critic 6.88 (wear 5.5): door shut-line slivers and specks, faceted front bumper, creased tailgate, row cost 0.559 ms not under 0.4, level 1 gap audit crashes; notes harness/reports/verify_notes/P2-455_round1.md
+- 2026-11-26 07:57 [P2-455] start (attempt 2): Bichhoo finish after the import: the cabin behind the glass, shut lines, row cost and the Play button
+- 2026-11-26 08:34 [P2-445] start (attempt 1): Trim the look-judge instructions under the 6,144 byte cap and sit the judge exam again
+- 2026-11-26 08:38 [P2-456] start (attempt 1): Main Godot tests red: red_fort.gd over 600 lines, and the fort interior, folded rooms and placement layers tests
+- 2026-11-26 08:56 [P2-445] done: look-judge.md 7,761 to 6,037 bytes; the moved checks are word for word in BENCHMARK.md 'Look judge: the frame pass'. judge.test.mjs failed before (7761 > 6144) and passes after. Exam 2026-11-26_1: 42 of 60 caught automatically, 52 of 60 by meaning (bar 85 percent), 60 of 60 good frames passed; 8 real misses listed with fixes in its meaning.json (to fold into the judge's file at the next exam). Checked by the orchestrator: the judge tests pass, exam --status counts.
+- 2026-11-26 08:57 [P2-457] added: Fold the eight misses of judge exam 2026-11-26_1 into the judge's instructions and sit a new exam (type tooling)
+- 2026-11-26 09:14 [P2-458] added: Corridor vehicle cost back under its line after the denser Chowk, and the look proof and walk checks of P2-432 (type look)
+- 2026-11-26 09:14 [P2-459] added: Snapshot carries the street plots: clone or regenerate game/world/tiles/plots (type tooling)
+- 2026-11-26 09:14 [P2-444] done: Chowk 52.9 to 80.8 people per 100 m, crossing 43 to 61, stand line 22 vehicles a minute, GOLDEN_STREET.md section 6 with the owner's words. Verifier on 808db283: golden_pd01_life and _people ok, golden_pd01_frame_day worst p95 8.50 ms at load 3, 0 console errors, crossing reads dense (about 40 people and rickshaws), respect rule ok.
+- 2026-11-26 09:14 [P2-432] partial: Met: 6 rank autos visible at the stand day, dusk and night; forecourt cars and two hoardings; 0 rows of 3 identical barricades in the ten views; market side stalls in south_drive. Not met: golden_pd01_vehicle_cost +0.07 to +0.09 ms over main (line +0.05), much of it the P2-444 density; lookproof compare and the walk checks not run by the verifier. (follow-up P2-458, lane main)
+- 2026-11-26 09:17 [P2-460] added: Bichhoo row cost and the last close marks: traffic level 0 lighter, door tick, handle pinch, wavy tailgate, level 1 joints (type vehicle)
+- 2026-11-26 09:17 [P2-455] partial: Round 2 of 2: critic veh_suv_bichhoo 7.13 (bar met, wear 6.5, light 6.5); door slivers fixed at the source, cabin reads behind the glass, night glass and paint fixed, Play choice bichhoo with --vehicle=suv_bichhoo. Not met: row cost 0.710 ms against 0.4 (suv_mule 0.553 on the same shader), level 1 cover 1,568 of 10,282 points over 3 mm, close marks (door tick, handle pinch, wavy tailgate). (follow-up P2-460, lane main)
+- 2026-11-26 09:18 [P2-456] done: Only one of six reds was real on main: red_fort.gd 601 lines (P2-422). Split into red_fort.gd (460) and red_fort_block.gd (154); the fort's KitBuild output hashes byte for byte the same before and after. test:godot on main's code with fresh inputs: 413 passed 1 failed before, 414 passed 0 failed after. The fort interior, folded rooms and placement layers reds came from stale tiles in .worktrees/cars (bake 0b934d vs 197c32). Orchestrator: typecheck and godot parse ok.

@@ -20,13 +20,14 @@ const VIEWS = [
   ['pd01_chowk_mouth_w', 1313.6, -4304.8, 274, 1.7, 'chowk'],
   ['pd01_chowk_to_fort', 1281.6, -4306.8, 94, 1.7, 'chowk'],
   ['pd01_to_lahori', 1349.6, -4307.8, 84, 1.7, 'forecourt'],
-  ['pd01_stand', 1335.6, -4189.8, 7, 1.7, 'stand'],
+  ['pd01_stand', 1323.5, -4168.8, 22, 1.7, 'stand'],
   ['pd01_south_drive', 1350.6, -4402.8, 183, 1.4, 'other'],
 ];
 // GOLDEN_STREET.md section 6 row 10: [min, max] people in view, and the least walking
 const RANGES = {
-  day: { market: [25, 50, 10], chowk: [30, 70, 0], forecourt: [30, 80, 0] },
-  dusk: { market: [30, 60, 12], chowk: [36, 84, 0], forecourt: [36, 96, 0] },
+  // P2-444 (owner 2026-11-26: the Chowk is a dense place): Chowk views 40 to 90 by day, were 30 to 70
+  day: { market: [25, 50, 10], chowk: [40, 90, 0], forecourt: [30, 80, 0] },
+  dusk: { market: [30, 60, 12], chowk: [48, 108, 0], forecourt: [36, 96, 0] },
   night: { market: [3, 12, 0], forecourt: [0, 10, 0] },
 };
 const samples = P.samples || 5;
@@ -118,7 +119,7 @@ if (light === 'night') range(info.animals.dog >= 1 && info.animals.dog <= 3, `${
 S.log(`PEOPLE wake ${JSON.stringify(info.wakeMs)}`);
 S.log(`PEOPLE by stand ${JSON.stringify(info.byStand)} by path ${JSON.stringify(info.byPath)} skipped ${JSON.stringify(info.skipped)}`);
 if (info.clones.sideBySide > 0) problems.push(`${info.clones.sideBySide} pairs of people alike side by side (within 3 m)`);
-if (light === 'day') range(info.corridor >= 60 && info.corridor <= 120, `${info.corridor} people alive in the corridor, want 60 to 120 by day`);
+if (light === 'day') range(info.corridor >= 80 && info.corridor <= 150, `${info.corridor} people alive in the corridor, want 80 to 150 by day (P2-444)`);
 if (light !== 'night') range((info.byStand.stand_drivers || 0) >= 2 && (info.byStand.stand_drivers || 0) <= 4, `${info.byStand.stand_drivers || 0} drivers at the stand, want 2 to 4`);
 // the sound
 const audio = await D.audio('info');

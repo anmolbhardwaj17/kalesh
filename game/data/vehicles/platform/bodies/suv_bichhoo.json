@@ -74,14 +74,14 @@
       "height_m": 0.95,
       "behind_front_axle_m": 1.373
     },
-    "box_m": [1.912, 1.54, 4.662],
-    "drag_area_m2": 1.235,
-    "arch_radius_m": 0.434,
-    "arch_centre_up_m": 0.038,
+    "box_m": [1.913, 1.536, 4.661],
+    "drag_area_m2": 1.237,
+    "arch_radius_m": 0.429,
+    "arch_centre_up_m": 0.029,
     "tyre_radius_m": 0.379,
     "tyre_width_m": 0.252,
     "front_overhang_m": 0.856,
-    "rear_overhang_m": 1.061,
+    "rear_overhang_m": 1.06,
     "exhaust_exit_m": [0.45, 0.3, 0.02]
   },
   "profile": {

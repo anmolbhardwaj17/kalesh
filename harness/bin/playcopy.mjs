@@ -95,6 +95,9 @@ export const PLAY_CHOICES = [
   { label: 'Meera in the full-detail Scorpio N on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
   { label: 'The platform test SUV (suv_mule) in the city', command: 'npm run play -- --vehicle=suv_mule' },
   { label: 'The full-detail Scorpio N on the test course', command: 'npm run play -- --scene=course --vehicle=suv_n_raw' },
+  // P2-455: the game's own Bichhoo (the imported body cut for play), reachable from the dashboard by id
+  // (POST /api/play?choice=bichhoo); no button of its own beside Play (owner 2026-11-25: one Play button)
+  { id: 'bichhoo', args: ['--vehicle=suv_bichhoo'], label: 'Meera in the Mahabali Bichhoo (the game car from the imported Scorpio N) at the same start', command: 'npm run play -- --vehicle=suv_bichhoo' },
   { label: 'Bittu in his auto at the Janpath stand', command: 'npm run play -- --lead=bittu --spawn=cp_auto_stand' },
   { label: 'Danny on a scooter at the same start as Meera', command: 'npm run play -- --lead=danny --vehicle=scooter' },
 ];

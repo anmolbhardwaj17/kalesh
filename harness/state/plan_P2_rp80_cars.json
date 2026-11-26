@@ -1,0 +1,196 @@
+[
+  {
+    "phase": "P2",
+    "title": "Six imported cars: photo boards, dimension sheets and licences (light slot, no game run)",
+    "desc": "Light slot task: data and references only, no game run, no bake, no shots of the game. Replan RP-80 (owner 2026-11-25: \"How long will this car thing take so that all these cars, traffic and all is real now and I can see them in the game?\"). The cars and their body ids: 2022 Maruti Suzuki Swift Dzire as sedan_desire (Maroota Swish Desire), 2022 Suzuki Ertiga as mpv_yatriga (Maroota Yatriga), 2022 Maruti Suzuki Baleno as hatch_balloono (Maroota Balloono), 2024 Maruti Suzuki Eeco as van_ekko (Maroota Ekko), Renault Triber as mpv_tribe (pick a parody make and name in the pattern of the set: a sound-alike, never the real mark), 2020 Maruti Suzuki Alto 800 as hatch_aalu (Maroota Aalu 800). Raw files in assets_inbox/vehicles_raw/ (gitignored; read only their glTF asset block, do not load them in the game). Model the work on P2-339 (harness/design/reference/cars/suv_bichhoo/BOARD.md and the sheet block of game/data/vehicles/platform/bodies/suv_bichhoo.json). Pillar: The city opens up.",
+    "accept": [
+      "For each of the six, game/data/vehicles/platform/bodies/<id>.json holds a sheet block: length, width, height, wheelbase, front and rear track, tyre size, kerb mass, power, torque and gear ratios where published, 0 to 100 km/h and braking where published, each number with its source and the date read; all six files parse (node check printed)",
+      "2 or more dated public photos per car (front three quarter and rear three quarter at least), added with reality.mjs refs-add and listed in harness/design/reference/cars/<id>/BOARD.md",
+      "The licence of each raw file is read from its glTF asset block and its source page (credits.json has rows for all but the Triber) and written into the body file: each allows a free public game, or the car is marked not usable with the reason",
+      "No game run and no bake: the change touches only the six body files, the six boards and their photos (git diff --stat pasted)"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "planner",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Small car chassis as data: mono_fwd (front drive) and van_rwd, with an engine per car",
+    "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80. Read harness/design/VEHICLE_PLATFORM.md sections 2, 3 and 5, game/data/vehicles/platform/chassis/ladder_suv.json and the sheets of the six cars (the reference task). The six imported cars (Dzire, Ertiga, Baleno, Triber, Alto 800 front drive; Eeco rear drive with the engine under the front seats) do not fit ladder_suv. Write two chassis files: mono_fwd (monocoque, engine in front, front drive; fit ranges that hold all five front drive sheets with 3 percent to spare, tyre radius down to the Alto 800's 145/80 R12) and van_rwd (the Eeco). If the drivetrain only drives the rear axle, add the driven axle as a chassis field (front or rear) on one code path, no special case per car. Each car's engine and gearbox is an engine entry picked by the car file (engine: <id>), from its sheet's public figures. A plain mule body on each (hatch_mule, van_mule, as suv_mule was made in P2-324) so the chassis drives before any import. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Pillar: The city opens up.",
+    "accept": [
+      "mono_fwd and van_rwd pass the chassis check, and the fit table of all six sheets (wheelbase, tracks, tyre radius, sill clearance against each range) is printed with every number inside its range",
+      "Scenario fwd_accel (course, input only, hatch_mule on mono_fwd with the Baleno engine): the drive torque reaches only the front wheels (per wheel numbers printed) and 0 to 100 km/h is within 15 percent of the Baleno sheet's figure; van_accel does the same for the Eeco on van_rwd with the rear wheels",
+      "Unit tests: the fit picks the engine the car file names; an unknown engine and a car outside the chassis range are refused with named reasons",
+      "Old tunes unchanged: car_accel, car_brake, auto_tip, scooter_stable and the Bichhoo on ladder_suv repeat within 1 percent (printed)"
+    ],
+    "deps": [
+      "P2-342"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Imported car 1 of 6: 2022 Maruti Suzuki Swift Dzire as sedan_desire through the body intake, with its own wheels",
+    "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack sedan_desire (Maroota Swish Desire) from assets_inbox/vehicles_raw/2022_maruti_suzuki_swift_dzire.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/sedan_desire.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body sedan_desire, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/sedan_desire.json so --vehicle=sedan_desire drives it, the course scenarios sedan_desire_accel and sedan_desire_brake, and platform_row_cost_sedan_desire (a copy of platform_row_cost_bichhoo). It is the most common car in Delhi traffic and the taxi body, so it goes first and proves the intake on a small front drive car; write what the other five should copy in harness/state/knowledge/<area>.md. The delivered model_veh_dzire flickers inside its body (P3-042): check this pack for coplanar or overlapping body parts at the cause. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=sedan_desire. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Pack sedan_desire passes body_pack_check with bonnet, 4 doors, the boot lid, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+      "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+      "Independent critic for veh_sedan_desire (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+      "sedan_desire_accel and sedan_desire_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+      "platform_row_cost_sedan_desire (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json"
+    ],
+    "deps": [
+      "#1",
+      "#2",
+      "P2-341"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Imported car 2 of 6: 2022 Suzuki Ertiga as mpv_yatriga through the body intake, with its own wheels",
+    "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack mpv_yatriga (Maroota Yatriga) from assets_inbox/vehicles_raw/2022_suzuki_ertiga.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/mpv_yatriga.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body mpv_yatriga, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/mpv_yatriga.json so --vehicle=mpv_yatriga drives it, the course scenarios mpv_yatriga_accel and mpv_yatriga_brake, and platform_row_cost_mpv_yatriga (a copy of platform_row_cost_bichhoo). A seven seat MPV and a common taxi body. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=mpv_yatriga. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Pack mpv_yatriga passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+      "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+      "Independent critic for veh_mpv_yatriga (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+      "mpv_yatriga_accel and mpv_yatriga_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+      "platform_row_cost_mpv_yatriga (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json"
+    ],
+    "deps": [
+      "#1",
+      "#2",
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Imported car 3 of 6: 2022 Maruti Suzuki Baleno as hatch_balloono through the body intake, with its own wheels",
+    "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack hatch_balloono (Maroota Balloono) from assets_inbox/vehicles_raw/2022_maruti_suzuki_baleno.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/hatch_balloono.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body hatch_balloono, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/hatch_balloono.json so --vehicle=hatch_balloono drives it, the course scenarios hatch_balloono_accel and hatch_balloono_brake, and platform_row_cost_hatch_balloono (a copy of platform_row_cost_bichhoo). Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=hatch_balloono. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Pack hatch_balloono passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+      "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+      "Independent critic for veh_hatch_balloono (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+      "hatch_balloono_accel and hatch_balloono_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+      "platform_row_cost_hatch_balloono (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json"
+    ],
+    "deps": [
+      "#1",
+      "#2",
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Imported car 4 of 6: 2024 Maruti Suzuki Eeco as van_ekko through the body intake, with its own wheels",
+    "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack van_ekko (Maroota Ekko) from assets_inbox/vehicles_raw/2024_maruti_suzuki_eeco.glb, on the van_rwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/van_ekko.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body van_ekko, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/van_ekko.json so --vehicle=van_ekko drives it, the course scenarios van_ekko_accel and van_ekko_brake, and platform_row_cost_van_ekko (a copy of platform_row_cost_bichhoo). The sliding side doors get a slide mount in the parts map (a track along the body and its travel, read from the file); if the assembler has no slide mount, add one on the hinge mount's code path (unit tested). Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=van_ekko. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Pack van_ekko passes body_pack_check with bonnet panel, 2 front doors, 2 sliding side doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+      "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+      "Independent critic for veh_van_ekko (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+      "van_ekko_accel and van_ekko_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+      "platform_row_cost_van_ekko (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json"
+    ],
+    "deps": [
+      "#1",
+      "#2",
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Imported car 5 of 6: Renault Triber as mpv_tribe through the body intake, with its own wheels",
+    "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack mpv_tribe (the parody name the reference task picked) from assets_inbox/vehicles_raw/renault_triber.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/mpv_tribe.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body mpv_tribe, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/mpv_tribe.json so --vehicle=mpv_tribe drives it, the course scenarios mpv_tribe_accel and mpv_tribe_brake, and platform_row_cost_mpv_tribe (a copy of platform_row_cost_bichhoo). If the reference task marked its licence not usable, skip this task with that reason. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=mpv_tribe. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Pack mpv_tribe passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+      "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+      "Independent critic for veh_mpv_tribe (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+      "mpv_tribe_accel and mpv_tribe_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+      "platform_row_cost_mpv_tribe (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json"
+    ],
+    "deps": [
+      "#1",
+      "#2",
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Imported car 6 of 6: 2020 Maruti Suzuki Alto 800 as hatch_aalu through the body intake, with its own wheels",
+    "desc": "Car lane task: runs in .worktrees/cars, never touches golden street files (game/world, game/ai, game/render, vehicle_b.gdshader, vehicle_models.gd, vehicle_set.json) before P2-165. Replan RP-80 (owner 2026-11-25: \"How much time will it take to import all these cars in our game now?\" and \"I hope we'll use the proper wheels now from these models that I've shared\"). Scope: the body pack hatch_aalu (Maroota Aalu 800) from assets_inbox/vehicles_raw/2020_maruti_suzuki_alto_800.glb, on the mono_fwd chassis; views in carbay only (bay_front, bay_rear, bay_side, bay_front34, bay_rear34, bay_chase, close shots). Read harness/design/VEHICLE_PLATFORM.md sections 6 and 9, decisions.md 2026-11-25 \"Imported body intake\" and 2026-11-26 \"Player Bichhoo cut gently\" and \"Traffic car detail by distance\", and copy what the Bichhoo import (P2-344) learned: write tools/vehicles/bodies/hatch_aalu.parts.json (parts by node or material, cuts only where the file is fused), run node tools/vehicles/build.mjs --body hatch_aalu, fit the chassis to the measured needs, the file's own wheels on the platform wheel nodes, the brand strip for the game pack, the body paint as the platform paint class (paints from the car list). Traffic levels keep only a simple cabin behind tinted glass; the full interior is in the player level, which the player's car and the nearest traffic cars use (decisions.md 2026-11-26). Write game/data/vehicles/platform/cars/hatch_aalu.json so --vehicle=hatch_aalu drives it, the course scenarios hatch_aalu_accel and hatch_aalu_brake, and platform_row_cost_hatch_aalu (a copy of platform_row_cost_bichhoo). The smallest car: 145/80 R12 tyres, so check the arch fit at full bump. Checks: this task's scenarios and tests plus the replay fixture (car_accel, car_brake, auto_tip, scooter_stable); no verify --quick (car lane rule). One raw model loaded at a time (the machine load rule). Not in traffic here: the six join the sets after the golden gate in their own task. New to play: npm run play -- --vehicle=hatch_aalu. Pillar: Filmi, never cheap.",
+    "accept": [
+      "Pack hatch_aalu passes body_pack_check with bonnet, 4 doors, the tailgate, 2 bumpers, the windscreen, 2 head and 2 tail lamps, each with a pivot or mount; its needs are within 2 percent of its dimension sheet; the file's own wheels sit in the arches with centres under 10 mm off (printed)",
+      "Levels: the player level 200,000 to 300,000 triangles (or the file's own count if lower) with panels, frames and trim locked, and no shading break at 1 m in close shots front, side and rear; traffic level 0 15,000 or less with a simple cabin of 400 triangles or less, then 3,000, 900 and 250; at level 1 no gap over 3 mm opens between parts (printed)",
+      "Independent critic for veh_hatch_aalu (the verifier, recorded with reality.mjs critic): mean 7.0 or more and no line under 6, from bay_front34, bay_rear34, bay_side and bay_chase by day and bay_front34 at night, beside the dated photos of its board; no brand mark at 1600 px in bay_front and bay_rear; a 6-up sheet shows 6 paints of the car list on the body only",
+      "hatch_aalu_accel and hatch_aalu_brake (course, input only): 0 to 100 km/h and 100 to 0 within 15 percent of the sheet's figures, or the report names the figure no public source gives; all wheels rest on the ground (support check)",
+      "platform_row_cost_hatch_aalu (40 parked and 16 traffic): vehicles line 0.4 ms of GPU time or less (perf window on a quiet machine, load printed); the licence and credit are in the pack and in game/data/credits.json"
+    ],
+    "deps": [
+      "#1",
+      "#2",
+      "#3"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "After the golden gate: the six imported cars join the traffic and parked sets, cost measured on the street",
+    "desc": "Car lane task. It waits for P2-165 and P2-345 because it changes game/data/vehicles/vehicle_set.json and game/vehicles/vehicle_models.gd, which every traffic and parked car of the golden street uses (DEFERRED.md has the row). Replan RP-80 (owner 2026-11-25: \"How long will this car thing take so that all these cars, traffic and all is real now and I can see them in the game?\"). Follow P2-345 for the Bichhoo: vehicle_models.gd answers each platform car id with its pack models; vehicle_set.json gets sedan_desire, mpv_yatriga, hatch_balloono, van_ekko, mpv_tribe and hatch_aalu with make and name as their delivered rows (paints car, wear as today) and their weights in the traffic mixes and parked kinds; the delivered model_veh_dzire, model_veh_ertiga, model_veh_baleno, model_veh_eeco and model_veh_alto800 go to weight 0 (files and credits kept). Paint is random per car from the car list (owner 2026-11-25: \"i hoep these car can chnage colros as we need that so it looks random\"). VehicleSet.warm loads the packs on the main thread. Measure on the golden street only: the Red Fort crossing corridor, x 0.660 to 0.740 km, y 4.620 to 4.800 km, its fixed views (GOLDEN_STREET.md) and the scenarios golden_pd01_vehicle_cost_traffic and golden_pd01_vehicle_cost_parked. City-wide numbers are not this task's. Pillar: The city opens up.",
+    "accept": [
+      "golden_pd01_vehicle_cost_traffic and golden_pd01_vehicle_cost_parked: the vehicles line rises 0.5 ms or less over main's run (decisions.md 2026-11-26 target 0.3 to 0.5 ms), vehicle draw calls rise 5 percent or less, p95 frame time 12 ms or less (both runs pasted, perf window on a quiet machine, load printed)",
+      "Three fixed golden views by day and one at night, re-shot: each of the six cars is found in traffic or parked at the same fidelity as its neighbours with all wheels on the ground (support check), and close shots (1 to 3 m) of two parked ones read as the real vehicle (verifier reads the shots)",
+      "Unit test: 100 spawns of each car give 5 or more paints; the five delivered models are at weight 0 and --platform-cars=off gives the old set back (one A/B shot pair)",
+      "The boot warm of the vehicle set grows by under 300 ms (printed before and after) and 8 of 8 boots at rajpath_india_gate reach the game; the shimmer of the 10 golden views is printed per vehicle body (the Dzire count closes or updates P3-042)"
+    ],
+    "deps": [
+      "P2-345",
+      "P2-165",
+      "#3",
+      "#4",
+      "#5",
+      "#6",
+      "#7",
+      "#8"
+    ],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "vehicle",
+    "model": "opus"
+  }
+]

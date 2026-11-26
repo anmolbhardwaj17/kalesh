@@ -2134,6 +2134,189 @@
         "lic": "CC BY-SA 4.0",
         "title": "BMW X3 G45 G48 LED TAIL LAMP.jpg"
       }
+    ],
+    "sedan_desire": [
+      {
+        "file": "harness/design/reference/reality/sedan_desire/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Suzuki_Dzire_1.2_GLX_2022_(53379552217).jpg",
+        "date": "2023-11-05",
+        "basis": "exif",
+        "author": "RL GNZLZ from Chile",
+        "lic": "CC BY-SA 2.0",
+        "title": "Suzuki Dzire 1.2 GLX 2022 (53379552217).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/sedan_desire/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2020_Suzuki_Dzire.jpg",
+        "date": "2020-11-25",
+        "basis": "exif",
+        "author": "عالم السيارات",
+        "lic": "CC BY 3.0",
+        "title": "2020 Suzuki Dzire.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/sedan_desire/add_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Dzire_VXi_VVT_(rear).JPG",
+        "date": "2018-01-17",
+        "basis": "exif",
+        "author": "Biswarup Ganguly",
+        "lic": "CC BY 3.0",
+        "title": "Maruti Suzuki Dzire VXi VVT (rear).JPG"
+      }
+    ],
+    "mpv_yatriga": [
+      {
+        "file": "harness/design/reference/reality/mpv_yatriga/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Ertiga_LXi.jpg",
+        "date": "2022-12-02",
+        "basis": "exif",
+        "author": "Ramakrishna Mission Vidyapith",
+        "lic": "Public domain",
+        "title": "2022 Maruti Suzuki Ertiga LXi.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/mpv_yatriga/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Ertiga(3).jpg",
+        "date": "2024-12-20",
+        "basis": "exif",
+        "author": "Akashpbrahmavar",
+        "lic": "CC0",
+        "title": "Maruti Suzuki Ertiga(3).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/mpv_yatriga/add_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Suzuki_Ertiga_1.5_GL_2022.jpg",
+        "date": "2025-05-03",
+        "basis": "exif",
+        "author": "RL GNZLZ",
+        "lic": "CC BY-SA 2.0",
+        "title": "Suzuki Ertiga 1.5 GL 2022.jpg"
+      }
+    ],
+    "hatch_balloono": [
+      {
+        "file": "harness/design/reference/reality/hatch_balloono/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Baleno_Alpha_(India)_front_view.jpg",
+        "date": "2022-02-25",
+        "basis": "exif",
+        "author": "Milind Kwatra",
+        "lic": "CC BY 3.0",
+        "title": "2022 Maruti Suzuki Baleno Alpha (India) front view.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/hatch_balloono/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Baleno_Alpha_(India)_rear_view.jpg",
+        "date": "2022-03-02",
+        "basis": "exif",
+        "author": "DriveSpark",
+        "lic": "CC BY 3.0",
+        "title": "2022 Maruti Suzuki Baleno Alpha (India) rear view.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/hatch_balloono/add_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Suzuki_Baleno_GLX_UAE_02_(cropped).jpg",
+        "date": "2025-12-05",
+        "basis": "exif",
+        "author": "Abdulla Al Muhairi",
+        "lic": "CC0",
+        "title": "Suzuki Baleno GLX UAE 02 (cropped).jpg"
+      }
+    ],
+    "van_ekko": [
+      {
+        "file": "harness/design/reference/reality/van_ekko/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:White_Maruti_Eeco_01.jpg",
+        "date": "2020-05-31",
+        "basis": "exif",
+        "author": "Bams siblings",
+        "lic": "CC BY 3.0",
+        "title": "White Maruti Eeco 01.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/van_ekko/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:White_Maruti_Eeco_02.jpg",
+        "date": "2020-05-31",
+        "basis": "exif",
+        "author": "Bams siblings",
+        "lic": "CC BY 3.0",
+        "title": "White Maruti Eeco 02.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/van_ekko/add_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Van_moving_on_New_Delhi_Road_(P1140597).jpg",
+        "date": "2023-10-22",
+        "basis": "exif",
+        "author": "",
+        "lic": "CC BY-SA 4.0",
+        "title": "Van moving on New Delhi Road (P1140597).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/van_ekko/add_03.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Eeco.jpg",
+        "date": "2026",
+        "basis": "exif",
+        "author": "Theodorenerdfinch",
+        "lic": "CC0",
+        "title": "Maruti Suzuki Eeco.jpg"
+      }
+    ],
+    "mpv_tribe": [
+      {
+        "file": "harness/design/reference/reality/mpv_tribe/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Renault_Triber_(front_view).png",
+        "date": "2019-08-13",
+        "basis": "exif",
+        "author": "DriveSpark",
+        "lic": "CC BY 3.0",
+        "title": "Renault Triber (front view).png"
+      },
+      {
+        "file": "harness/design/reference/reality/mpv_tribe/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Renault_Triber_(4).jpg",
+        "date": "2019-11-05",
+        "basis": "exif",
+        "author": "Hindi DriveSpark",
+        "lic": "CC BY 3.0",
+        "title": "Renault Triber (4).jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/mpv_tribe/add_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Renault_Triber_(3).jpg",
+        "date": "2019-11-05",
+        "basis": "exif",
+        "author": "Hindi DriveSpark",
+        "lic": "CC BY 3.0",
+        "title": "Renault Triber (3).jpg"
+      }
+    ],
+    "hatch_aalu": [
+      {
+        "file": "harness/design/reference/reality/hatch_aalu/add_00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:2020_Suzuki_Alto_800_GLX_(Chile)_front_view.jpg",
+        "date": "2022-11-20",
+        "basis": "exif",
+        "author": "RL GNZLZ",
+        "lic": "CC BY-SA 2.0",
+        "title": "2020 Suzuki Alto 800 GLX (Chile) front view.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/hatch_aalu/add_01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Suzuki_Alto_Facelift.jpg",
+        "date": "2019-08-07",
+        "basis": "exif",
+        "author": "Leonardobravo87",
+        "lic": "CC BY-SA 4.0",
+        "title": "Suzuki Alto Facelift.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/hatch_aalu/add_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Suzuki_Alto_800_GL_2014.jpg",
+        "date": "2014-04-27",
+        "basis": "exif",
+        "author": "order_242 from Chile",
+        "lic": "CC BY-SA 2.0",
+        "title": "Suzuki Alto 800 GL 2014.jpg"
+      }
     ]
   }
 }

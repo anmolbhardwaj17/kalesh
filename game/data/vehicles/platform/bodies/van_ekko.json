@@ -1,0 +1,117 @@
+{
+  "_doc": "Body van_ekko (P2-446): the Maroota Ekko, parody of the 2024 Maruti Suzuki Eeco (1.2 K12N petrol, five seats, rear-wheel drive van). No real brand mark anywhere. Reference only so far: the dimension sheet with a source for every number, the licence of the raw file and the board harness/design/reference/cars/van_ekko/BOARD.md. The imported body (pack, needs) is written later by the body intake (node tools/vehicles/build.mjs --body van_ekko, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "van_ekko",
+  "name": "Maroota Ekko",
+  "make": "Maroota",
+  "model": "Ekko",
+  "draw": "import",
+  "real_car": "2024 Maruti Suzuki Eeco (1.2 K12N petrol, five seats, rear-wheel drive van)",
+  "stand_in": "model_veh_eeco",
+  "sheet": {
+    "_doc": "Dimension sheet (P2-446), the 2023 on Eeco (the shape of the raw file; the body is the 2010 van with the 2022 engine). India-spec where published; South Africa sells the same body as the Suzuki Eeco.",
+    "length_m": {
+      "value": 3.675,
+      "source": "https://www.cardekho.com/maruti/maruti-eeco-specifications.htm (\"Length 3675 mm\"); https://www.suzukiauto.co.za/cars/eeco/specs agrees",
+      "read": "2026-11-26"
+    },
+    "width_m": {
+      "value": 1.475,
+      "source": "same two pages (\"Width 1475 mm\")",
+      "read": "2026-11-26"
+    },
+    "height_m": {
+      "value": 1.825,
+      "source": "https://www.cardekho.com/maruti/maruti-eeco-specifications.htm (\"Height 1825 mm\", petrol five-seater); suzukiauto.co.za agrees; https://www.autocarindia.com/cars/maruti-suzuki/eeco/specifications shows 1800 mm for another variant",
+      "read": "2026-11-26"
+    },
+    "wheelbase_m": {
+      "value": 2.35,
+      "source": "https://www.cardekho.com/maruti/maruti-eeco-specifications.htm (\"Wheel Base 2350 mm\")",
+      "read": "2026-11-26"
+    },
+    "track_front_m": {
+      "value": 1.28,
+      "source": "https://www.cardekho.com/maruti/maruti-eeco-specifications.htm (\"Front Tread 1280 mm\"); https://www.zigwheels.com/maruti-suzuki-cars/eeco/specifications agrees",
+      "read": "2026-11-26"
+    },
+    "track_rear_m": {
+      "value": 1.29,
+      "source": "same two pages (\"Rear Tread 1290 mm\")",
+      "read": "2026-11-26"
+    },
+    "ground_clearance_m": {
+      "value": 0.16,
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/eeco/specifications (\"Ground Clearance 160 mm\"); suzukiauto.co.za agrees",
+      "read": "2026-11-26"
+    },
+    "tyre": {
+      "value": "155 R13 LT",
+      "radius_m": 0.292,
+      "width_m": 0.155,
+      "rim": "13 in steel",
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/eeco/specifications (\"155 R13 LT\" front and rear); suzukiauto.co.za \"155R13\" steel wheels. https://www.cardekho.com lists 155/65 R13, which does not fit the arches of a 1.8 m van and is taken as an error. Radius with the 82 percent sidewall of a size without an aspect = (330.2 + 2 x 127.1) / 2 mm",
+      "read": "2026-11-26"
+    },
+    "kerb_mass_kg": {
+      "value": 970,
+      "range": [
+        925,
+        970
+      ],
+      "source": "https://www.zigwheels.com/maruti-suzuki-cars/eeco/specifications (\"Kerb Weight 970 Kg\", petrol); 91wheels agrees; suzukiauto.co.za 925 to 935 kg; Wikipedia Suzuki_Eeco 908 to 935 kg",
+      "read": "2026-11-26"
+    },
+    "power_kw": {
+      "value": 59.4,
+      "rpm": 6000,
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/eeco/specifications (\"79.6 hp @ 6000 rpm\" = 59.4 kW); suzukiauto.co.za 59 kW @ 6000",
+      "read": "2026-11-26"
+    },
+    "torque_nm": {
+      "value": 104.4,
+      "rpm": 3000,
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/eeco/specifications (\"104.4 Nm @ 3000 rpm\"); zigwheels 105.5 Nm, suzukiauto.co.za 104 Nm",
+      "read": "2026-11-26"
+    },
+    "gearbox": {
+      "value": "5-speed manual, rear-wheel drive, engine under the front seats",
+      "source": "https://www.autocarindia.com/cars/maruti-suzuki/eeco/specifications (\"Number of Gears: 5\")",
+      "read": "2026-11-26"
+    },
+    "gear_ratios": {
+      "value": null,
+      "source": "not found: cardekho, zigwheels, 91wheels, autocarindia, suzukiauto.co.za and Wikipedia name only \"5 speed\"",
+      "read": "2026-11-26"
+    },
+    "zero_100_s": {
+      "value": null,
+      "source": "not found: no road test with timings; https://www.cardekho.com/road-test/maruti-eeco-good-at-doing-what-it-does-best-837.htm (2023-06-19) gives none; owner blog figures of about 15.6 s are not used",
+      "read": "2026-11-26"
+    },
+    "braking_m": {
+      "value": null,
+      "source": "not found: no published braking distance",
+      "read": "2026-11-26"
+    }
+  },
+  "licence": {
+    "_doc": "Licence of the raw model (P2-446 criterion 3), read 2026-11-26 from the glTF asset block of assets_inbox/vehicles_raw/2024_maruti_suzuki_eeco.glb (main checkout, gitignored) and from its source page through the Sketchfab API (api.sketchfab.com/v3/models/<uid>, the data behind the page). The model shows a real car; the game uses only its shape: badges, names and logos are removed and the car carries its parody name.",
+    "raw_file": "assets_inbox/vehicles_raw/2024_maruti_suzuki_eeco.glb",
+    "gltf_asset": {
+      "title": "2024 Maruti Suzuki Eeco",
+      "author": "BHP3D (https://sketchfab.com/BHP3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2024-maruti-suzuki-eeco-6d1931e262534c96a096b2d18bbc54b9"
+    },
+    "source_page": {
+      "url": "https://sketchfab.com/3d-models/2024-maruti-suzuki-eeco-6d1931e262534c96a096b2d18bbc54b9",
+      "licence": "CC Attribution (CC BY 4.0): \"Author must be credited. Commercial use is allowed.\"",
+      "downloadable": true,
+      "published": "2026-07-03",
+      "read": "2026-11-26"
+    },
+    "credits_row": "veh_eeco",
+    "credit": "Vehicle model \"2024 Maruti Suzuki Eeco\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Ekko",
+    "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  }
+}

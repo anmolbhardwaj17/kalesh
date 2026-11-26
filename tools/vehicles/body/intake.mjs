@@ -18,9 +18,11 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { metalRough } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
-import { CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampClass, paintTextures, stripHidden } from '../build.mjs';
+import { attrsOf, CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampClass, paintTextures, positionsOf, stripHidden, WEIGHTS } from '../build.mjs';
 import { assign, CORNER } from './assign.mjs';
 import { finishLevel } from './finish.mjs';
+import { layerLock } from './layers.mjs';
+import { keepSides } from './sides.mjs';
 import { budgetOf, DROP, share, simplifyPart, touchLock } from './lods.mjs';
 import { loadMap, rawPath } from './map.mjs';
 import { archOf, boxOf, damageOf, hingeOf, wheelsOf } from './measure.mjs';
@@ -145,7 +147,7 @@ export async function preview(id, buckets, tag = 'parts') {
 }
 
 /** One buffer of all parts (STRIDE floats a vertex: build.mjs layout, slot 9 the lamp role, slot 13 the part index). */
-function mergeBuckets(order, buckets, raw = false) {
+export function mergeBuckets(order, buckets, raw = false) {
   const map = new Map();
   const v = [];
   const idx = [];
@@ -232,7 +234,12 @@ export async function buildBody(id, opts = {}) {
     const c = buckets.get(pid).corners;
     for (let k = 0; k < c.length; k += CORNER) if (c[k + 1] < 0.4) rawLow.push(toPack([c[k], c[k + 1], c[k + 2]]));
   }
-  let m = mergeBuckets(order, buckets, !!map.raw);
+  // a gentle pack (map `gentle`, P2-344 round 2: the player's car 200,000 to 300,000 triangles) keeps the file's 0.1 mm
+  // grid as a raw pack does: trim layers a hair apart never snap onto each other
+  const GENTLE = !map.raw && map.gentle ? map.gentle : null;
+  behindGlass(map, buckets);
+  if (map.behind_glass) report.behindGlass = map.behind_glass.map((b) => `${b.part}: ${b.moved ?? 0}`);
+  let m = mergeBuckets(order, buckets, !!map.raw || !!GENTLE);
   for (let i = 0; i < m.v.length; i += STRIDE) {
     m.v[i] -= front[0];
     m.v[i + 2] -= front[2];
@@ -242,7 +249,12 @@ export async function buildBody(id, opts = {}) {
   // pre-simplify, no hidden part strip, one level, no flanges
   const RAW = !!map.raw;
   // pre-simplify the whole car (parts never share a vertex, so their borders stay), then the hidden part strip
-  if (!RAW && m.idx.length / 3 > PRE_MAX) {
+  // the file's own surface, for the side keeper (gentle.sides, P2-455)
+  const mFile = GENTLE && GENTLE.sides ? m : null;
+  if (GENTLE) {
+    m = gentleCut(m, order, GENTLE);
+    report.gentle = { first: m.idx.length / 3, layerLocked: m.layerLocked };
+  } else if (!RAW && m.idx.length / 3 > PRE_MAX) {
     m.idx = simplifyPart(m, m.idx, PRE_MAX).idx;
     m = compact(m, m.idx);
   }
@@ -265,10 +277,29 @@ export async function buildBody(id, opts = {}) {
   const groupOfPart = order.map(topOf);
   const group = new Int32Array(m.idx.length / 3);
   for (let t = 0; t < group.length; t++) group[t] = groupOfPart[partOfTri(m, m.idx, t)];
-  const hid = RAW ? { idx: m.idx } : stripHidden(m, group, true);
-  m = compact(m, hid.idx);
+  const hid = RAW || (GENTLE && GENTLE.strip === false) ? { idx: m.idx } : stripHidden(m, group, true);
+  m = GENTLE ? compactLocked(m, hid.idx) : compact(m, hid.idx);
   report.visible = m.idx.length / 3;
-  const lv0 = byPart(m, m.idx, order.length);
+  let lv0 = byPart(m, m.idx, order.length);
+  // a gentle pack over its player level budget: a second cut, every part's open borders still locked
+  if (GENTLE && report.visible > B0(map)) {
+    lv0 = gentleShare(m, order, lv0, B0(map), GENTLE);
+    report.gentle.second = lv0.reduce((s2, ix) => s2 + ix.length / 3, 0);
+  }
+  // P2-455 round 2: the sheet keeper (sides.mjs): the hidden face of each painted sheet and a dark layer under a skin go
+  // deeper than the cut sank the skin's chord (the black slivers and specks); the levels below start from these points
+  // VDUMP_SIDES=<file> (a debugging aid, P2-455): the file's buffer, the cut buffer and the player level's lists before
+  // the side keeper, for tools that try it without the 5 minute build
+  if (mFile && process.env.VDUMP_SIDES) {
+    const v8 = await import('node:v8');
+    fs.writeFileSync(process.env.VDUMP_SIDES, v8.serialize({ m0: { v: mFile.v, idx: mFile.idx }, m: { v: m.v, idx: m.idx }, lv0, order }));
+    if (process.env.VDUMP_ONLY) throw new Error(`dumped to ${process.env.VDUMP_SIDES} (VDUMP_ONLY)`);
+  }
+  if (mFile) {
+    const { moves, ...ks } = keepSides(mFile, m, lv0, order, { push: GENTLE.sides.push_m, sheet: GENTLE.sides.sheet_m, gap: GENTLE.sides.gap_m });
+    void moves;
+    report.gentle.sides = ks;
+  }
   // hinges from each part's visible triangles
   const ptsOf = (ix) => {
     const out = [];
@@ -301,7 +332,12 @@ export async function buildBody(id, opts = {}) {
     const mk = mounts[pid];
     const tail = pid.startsWith('lens_tail') || pid === 'lens_stop';
     return finishLevel(m, idx, {
-      id: pi + 1, dent: noDent ? 0 : Math.min(1, dmg.dent_m / 0.12), noFlange: RAW, noEdge: RAW, snap: RAW ? 1e4 : 1e3, renormal: !RAW,
+      id: pi + 1, dent: noDent ? 0 : Math.min(1, dmg.dent_m / 0.12), noFlange: RAW, noEdge: RAW, snap: RAW || GENTLE ? 1e4 : 1e3,
+      // a gentle player level keeps the file's own normals (its surface is the file's within a few mm)
+      renormal: !RAW && !(GENTLE && level === 0 && GENTLE.normals === 'file'), unify: !!(GENTLE && level === 0 && GENTLE.normals === 'file'), noAo: !!(GENTLE && level === 0),
+      // P2-455: every cut level winds its triangles to its normals again, and at the player level a corner normal a fold
+      // left gets the face's (a copy of the vertex: the traffic levels, seen at 6 m or more, keep their vertex count)
+      rewind: !RAW, corners: !RAW && level === 0 && !(GENTLE && GENTLE.corners === false), cornerCos: GENTLE && typeof GENTLE.corners === 'number' ? GENTLE.corners : undefined,
       hinge: mk.kind === 'hinge' ? { pivot: mk.pivot, axis: mk.axis } : null,
       roleOf: (v) => m.v[v * STRIDE + 9] % 64, cutOf: map.flange === 'cut' ? (v) => m.v[v * STRIDE + 9] >= 64 : null, flange_m: map.flange_m,
       classOf: (c) => (c === CLASS.glass ? (pid.startsWith('lens_') ? (tail ? CLASS.tail : CLASS.head) : 2) : c === CLASS.tyre ? CLASS.dark : c),
@@ -314,6 +350,16 @@ export async function buildBody(id, opts = {}) {
     const drop = DROP[L] || [];
     // level 1 locks where two parts' player level borders meet (the gaps the level must not open)
     if (L === 1) {
+      // a gentle pack: the traffic levels start from a mid cut (gentle.mid, 60,000 by default, shared by part kind,
+      // free borders), as round 1's player level was: the gentle level's exact borders would hold level 1 far over
+      // its 15,000 through the touch lock
+      if (GENTLE) {
+        const live1 = order.filter((p) => !(DROP[1] || []).some((re) => re.test(p)));
+        const av = Object.fromEntries(order.map((p, pi) => [p, prev[pi].length / 3]));
+        const tg = share(live1, weight, av, GENTLE.mid ?? 60000);
+        prev = prev.map((ix, pi) => (live1.includes(order[pi]) && ix.length ? simplifyPart(m, ix, Math.max(1, tg[order[pi]])).idx : ix));
+        report.gentle.mid = prev.reduce((a, ix) => a + ix.length / 3, 0);
+      }
       const tl = touchLock(m, prev);
       vlock = tl.lock;
       report.touchLocked = tl.count;
@@ -337,12 +383,12 @@ export async function buildBody(id, opts = {}) {
       }
       out = order.map((pid, pi) => {
         if (!live.includes(pid)) return { idx: new Uint32Array(0), fin: null };
-        const s = RAW ? { idx: prev[pi], locked: false } : simplifyPart(m, prev[pi], Math.max(1, Math.min(tgt[pid], partBudget(pid))), { lock: L === 1, far: L >= 2, vlock });
+        const s = RAW || (GENTLE && L === 0) ? { idx: prev[pi], locked: false } : simplifyPart(m, prev[pi], Math.max(1, Math.min(tgt[pid], partBudget(pid))), { lock: L === 1, far: L >= 2, vlock });
         const fin = custom(pid, pi, L, s.idx);
         return { idx: fin.kept, locked: s.locked, fin };
       });
       const sum = out.reduce((s, o) => s + (o.fin ? o.fin.idx.length / 3 : 0), 0);
-      if (RAW || sum <= limit) break;
+      if (RAW || (GENTLE && L === 0) || sum <= limit) break;
       total = Math.floor(total * (limit / sum) * 0.98);
     }
     // a level never has more triangles than the one before (the pack check)
@@ -369,7 +415,7 @@ export async function buildBody(id, opts = {}) {
       });
     }
     const tris = out.reduce((s, o) => s + (o.fin ? o.fin.idx.length / 3 : 0), 0);
-    report.levels.push({ level: L, tris, flangeTris: out.reduce((s, o) => s + (o.fin ? o.fin.flangeTris : 0), 0), lockedParts: L === 1 ? out.filter((o) => o.locked).length : undefined, unlocked: L === 1 ? order.filter((p, pi) => out[pi].fin && !out[pi].locked) : undefined,
+    report.levels.push({ level: L, tris, rewound: out.reduce((s, o) => s + (o.fin ? o.fin.rewound || 0 : 0), 0), cornersFixed: out.reduce((s, o) => s + (o.fin ? o.fin.cornersFixed || 0 : 0), 0), flangeTris: out.reduce((s, o) => s + (o.fin ? o.fin.flangeTris : 0), 0), lockedParts: L === 1 ? out.filter((o) => o.locked).length : undefined, unlocked: L === 1 ? order.filter((p, pi) => out[pi].fin && !out[pi].locked) : undefined,
       parts: Object.fromEntries(order.map((pid, pi) => [pid, out[pi].fin ? [out[pi].fin.idx.length / 3, out[pi].fin.flangeTris] : [0, 0]])) });
   }
   // the far proxy: every part's level 3 (no interior, no lenses) collapsed to one small shell, part id 0
@@ -386,6 +432,8 @@ export async function buildBody(id, opts = {}) {
   const needs = measureNeeds(map, order, levels, wheels, toPack, vis, rawLow);
   report.needs = needs.report;
   const packMounts = mountsOf(map, order, levels, needs, wheels, toPack, flat);
+  const marks = marksOf(map, order, levels, toPack);
+  if (marks.length) report.marks = marks;
   let paintSum = 0;
   let paintN = 0;
   levels.forEach((lv) => {
@@ -402,7 +450,8 @@ export async function buildBody(id, opts = {}) {
   order.forEach((pid, pi) => {
     const mk = mounts[pid];
     parts[pid] = {
-      idx: pi + 1, glass: isGlass(pid), mount: mk, damage: damageOf(pid, map.parts[pid]?.damage), budget: partBudget(pid),
+      idx: pi + 1, glass: isGlass(pid), mount: mk, damage: damageOf(pid, map.parts[pid]?.damage),
+      budget: GENTLE ? Math.max(partBudget(pid), levels[pi][0] ? levels[pi][0].idx.length / 3 : 0) : partBudget(pid),
       hull: pid.startsWith('interior') || pid.startsWith('lens_') || pid.startsWith('mirror') ? '' : (pid === 'roof' || isGlass(pid) ? 'upper' : 'lower'),
     };
   });
@@ -413,8 +462,8 @@ export async function buildBody(id, opts = {}) {
     credit: `Vehicle model "${credit.title || map.source.file}" by ${author || 'unknown'}${credit.source ? ` (${credit.source})` : ''}, changed: split into parts, simplified, repainted, badges and names removed`,
   };
   const data = {
-    id: map.body || id, map: id, source, needs: needs.needs, order, parts, mounts: packMounts, belt_y: map.belt_y || 1.0, car_tris: B.car || CAR_TRIS, raw: RAW, flange: map.flange || 'all', ...(map.glass_tint ? { glass_tint: map.glass_tint } : {}),
-    paint_ref: paintN ? +(paintSum / paintN).toFixed(4) : 0.4,
+    id: map.body || id, map: id, source, needs: needs.needs, order, parts, mounts: packMounts, belt_y: map.belt_y || 1.0, car_tris: B.car || CAR_TRIS, raw: RAW, ...(GENTLE ? { shadow_level: 1 } : {}), flange: map.flange || 'all', ...(map.glass_tint ? { glass_tint: map.glass_tint } : {}),
+    paint_ref: paintN ? +(paintSum / paintN).toFixed(4) : 0.4, ...(marks.length ? { marks } : {}),
     stats: { rawTriangles: flat.rawTris, visible: report.visible, levels: report.levels.map((l) => l.tris), far: report.far },
   };
   fs.mkdirSync(PACK_DIR, { recursive: true });
@@ -435,6 +484,170 @@ export async function buildBody(id, opts = {}) {
   report.seconds = Math.round((Date.now() - t0) / 1000);
   report.data = data;
   return report;
+}
+
+/**
+ * The parody marks (map `marks` [{id, cell, on, at: [x, y] in the map's frame, end: nose | tail, size: [w, h]}],
+ * P2-344 round 2; `upright` true: no tilt): each stands 3 mm proud of the most outward surface of the player level under it (rays along z at
+ * five points across its top and bottom edges, every part but glass), tilted to that surface's slope. Answers the
+ * pack's `marks` (pack space) for pack_import.gd.
+ */
+export function marksOf(map, order, levels, toPack) {
+  const out = [];
+  const tris = [];
+  order.forEach((pid, pi) => {
+    const l0 = levels[pi][0];
+    if (!l0 || pid.startsWith('glass_') || pid.startsWith('lens_') || pid.startsWith('interior')) return;
+    for (let t = 0; t < l0.idx.length; t += 3) tris.push([l0.verts[l0.idx[t]], l0.verts[l0.idx[t + 1]], l0.verts[l0.idx[t + 2]]]);
+  });
+  // the most outward z (along want) at (x, y) over the triangles' xy footprint
+  const zAt = (x, y, want) => {
+    let best = NaN;
+    for (const [a, b, c] of tris) {
+      const d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+      if (Math.abs(d) < 1e-12) continue;
+      const l1 = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / d;
+      const l2 = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / d;
+      const l3 = 1 - l1 - l2;
+      if (l1 < 0 || l2 < 0 || l3 < 0) continue;
+      const z = l1 * a[2] + l2 * b[2] + l3 * c[2];
+      if (Number.isNaN(best) || z * want > best * want) best = z;
+    }
+    return best;
+  };
+  for (const mk of map.marks || []) {
+    const want = mk.end === 'nose' ? -1 : 1;
+    const c = toPack([mk.at[0], mk.at[1], 0]);
+    const [w, h] = mk.size;
+    const edge = (y) => {
+      let z = NaN;
+      for (let k = 0; k < 5; k++) {
+        const zz = zAt(c[0] + (w / 2) * (k / 2 - 1) * 0.95, y, want);
+        if (!Number.isNaN(zz) && (Number.isNaN(z) || zz * want > z * want)) z = zz;
+      }
+      return z;
+    };
+    const zt = edge(c[1] + h / 2);
+    const zb = edge(c[1] - h / 2);
+    if (Number.isNaN(zt) || Number.isNaN(zb)) throw new Error(`mark_no_face:${mk.id}`);
+    // `upright` (a mark on a grille whose slats and frame stand at different depths): no tilt, in front of both edges
+    const tilt = mk.upright ? 0 : Math.atan2((zt - zb) * want, h);
+    const thick = mk.thick ?? 0.002;
+    const cz = (mk.upright ? (zt * want > zb * want ? zt : zb) : (zt + zb) / 2) + want * (0.003 + thick);
+    const dir = [0, -Math.sin(tilt), want * Math.cos(tilt)];
+    const l = Math.hypot(...dir);
+    out.push({ id: mk.id, cell: mk.cell, on: mk.on, centre: [c[0], c[1], cz].map((x) => +x.toFixed(4)), dir: dir.map((x) => +(x / l).toFixed(4)), size: [w, h], thick });
+  }
+  return out;
+}
+
+/**
+ * Map `behind_glass` (P2-455): [{part, glass, by_m, drop}]: the corners of `part` coloured red over green and blue (a
+ * rear screen's heater lines) inside the box of the `glass` part (2 cm round it) move by_m (default 4 mm) behind the
+ * glass, against its mean normal, or with `drop` their triangles go. The file's lines read as bright broken dashes over
+ * the glass at 1 to 3 m (behind the glass as well: they are broken in the file), which no real rear screen shows.
+ */
+export function behindGlass(map, buckets) {
+  for (const bg of map.behind_glass || []) {
+    const g = buckets.get(bg.glass);
+    const b = buckets.get(bg.part);
+    if (!g || !b) continue;
+    const gc = g.corners;
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
+    const n = [0, 0, 0];
+    for (let k = 0; k < gc.length; k += CORNER) {
+      for (let a = 0; a < 3; a++) {
+        lo[a] = Math.min(lo[a], gc[k + a] - 0.02);
+        hi[a] = Math.max(hi[a], gc[k + a] + 0.02);
+        n[a] += gc[k + 3 + a];
+      }
+    }
+    const l = Math.hypot(...n) || 1;
+    const by = bg.by_m ?? 0.004;
+    const c = b.corners;
+    const hit = (k) => [0, 1, 2].every((a) => c[k + a] >= lo[a] && c[k + a] <= hi[a]) && c[k + 6] > 1.6 * c[k + 7] && c[k + 6] > 1.6 * c[k + 8] && c[k + 6] > 0.1;
+    let moved = 0;
+    if (bg.drop) {
+      // `drop`: the lines' triangles go (all three corners red inside the box)
+      const keep = [];
+      for (let k = 0; k < c.length; k += CORNER * 3) {
+        if (hit(k) && hit(k + CORNER) && hit(k + CORNER * 2)) {
+          moved++;
+          continue;
+        }
+        for (let j = 0; j < CORNER * 3; j++) keep.push(c[k + j]);
+      }
+      b.corners = keep;
+    } else {
+      for (let k = 0; k < c.length; k += CORNER) {
+        if (!hit(k)) continue;
+        for (let a = 0; a < 3; a++) c[k + a] -= (n[a] / l) * by;
+        moved++;
+      }
+    }
+    bg.moved = moved;
+  }
+}
+
+/** The player level's body budget of a gentle pack: budget.l0. */
+const B0 = (map) => map.budget.l0;
+
+/**
+ * The gentle first cut (P2-344 round 2, orchestrator 2026-11-26: the player's car 200,000 to 300,000 triangles, the
+ * panels, window frames, pillars and trim layers locked so no shading break shows at 1 m): every part but the interior
+ * is simplified with its open borders locked (each trim layer, frame and panel edge stays exactly where the file has
+ * it) down to what an error of g.err (of the car's size, 0.001 about 5 mm) allows; the interior (the file's own cabin)
+ * is cut to g.interior triangles with its borders free; g.part_err names a part's own error (P2-455: the tailgate, a
+ * big gently curved panel whose glossy paint showed the 5 mm cut as creases). Answers the compacted buffer.
+ */
+export function gentleCut(m, order, g) {
+  const parts = byPart(m, m.idx, order.length);
+  const pos = positionsOf(m);
+  const attrs = attrsOf(m);
+  // the layer lock: a vertex with another surface within 8 mm along its normal stays put (layers never cross)
+  const exterior = [];
+  order.forEach((pid, pi) => {
+    if (!pid.startsWith('interior')) for (const v of parts[pi]) exterior.push(v);
+  });
+  const ll = g.layers === false ? { lock: new Uint8Array(m.v.length / STRIDE), count: 0 } : layerLock(m, exterior, { reach: g.layer_m ?? 0.008 });
+  const all = [];
+  order.forEach((pid, pi) => {
+    const cabin = pid.startsWith('interior');
+    const out = cabin
+      ? simplifyPart(m, parts[pi], g.interior ?? 25000).idx
+      : MeshoptSimplifier.simplifyWithAttributes(parts[pi], pos, 3, attrs, 10, WEIGHTS, ll.lock, 0, g.part_err?.[pid] ?? g.err ?? 0.001, ['LockBorder'])[0];
+    for (const v of out) all.push(v);
+  });
+  const out = compactLocked(m, Uint32Array.from(all), ll.lock);
+  out.layerLocked = ll.count;
+  return out;
+}
+
+/** compact() that carries a per vertex lock (m.lock or `lock`) to the new vertex order. */
+export function compactLocked(m, idx, lock = m.lock) {
+  const out = compact(m, idx);
+  if (!lock) return out;
+  const nl = new Uint8Array(out.v.length / STRIDE);
+  for (let i = 0; i < idx.length; i++) if (idx[i] < lock.length && lock[idx[i]]) nl[out.idx[i]] = 1;
+  out.lock = nl;
+  return out;
+}
+
+/** The gentle second cut: `total` shared over the parts by their size, borders locked, the error at most g.max_err. */
+function gentleShare(m, order, parts, total, g) {
+  const ids = order.filter((p, pi) => parts[pi].length);
+  const avail = Object.fromEntries(order.map((p, pi) => [p, parts[pi].length / 3]));
+  const tgt = share(ids, avail, avail, total);
+  const pos = positionsOf(m);
+  const attrs = attrsOf(m);
+  return parts.map((idx, pi) => {
+    const pid = order[pi];
+    if (!idx.length || pid.startsWith('interior') || tgt[pid] >= avail[pid]) return idx;
+    // a part with its own first cut error (gentle.part_err, P2-455) is cut no further than that
+    const [out] = MeshoptSimplifier.simplifyWithAttributes(idx, pos, 3, attrs, 10, WEIGHTS, m.lock || null, tgt[pid] * 3, g.part_err?.[pid] ?? g.max_err ?? 0.003, ['LockBorder']);
+    return out;
+  });
 }
 
 /** Step 9: the needs block (body_needs.gd) measured from the parts; numbers the map gives win. */

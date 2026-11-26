@@ -1,0 +1,120 @@
+{
+  "_doc": "Body mpv_tribe (P2-446): the Raunak Tribe, parody of the Renault Triber (2019 to early 2025 shape, 1.0 Energy three-cylinder petrol, seven seats). No real brand mark anywhere. Reference only so far: the dimension sheet with a source for every number, the licence of the raw file and the board harness/design/reference/cars/mpv_tribe/BOARD.md. The imported body (pack, needs) is written later by the body intake (node tools/vehicles/build.mjs --body mpv_tribe, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "mpv_tribe",
+  "name": "Raunak Tribe",
+  "make": "Raunak",
+  "model": "Tribe",
+  "draw": "import",
+  "real_car": "Renault Triber (2019 to early 2025 shape, 1.0 Energy three-cylinder petrol, seven seats)",
+  "stand_in": null,
+  "sheet": {
+    "_doc": "Dimension sheet (P2-446), the Triber before the 2025 facelift (the shape of the raw file). The Renault India brochure read is the 2025 facelift one; its width, wheelbase, tracks and clearance are the same body, and its length is checked against the pre-facelift 3990 mm on Wikipedia. India-spec.",
+    "length_m": {
+      "value": 3.99,
+      "source": "https://en.wikipedia.org/wiki/Renault_Triber (3,990 mm before the 2025 facelift, 3,985 mm after); the Renault India brochure https://cdn.group.renault.com/ren/in/download-a-brochure/NEW%20TRIBER%208%20PAGER%20BROCHURE%20DIGITAL.pdf.asset.pdf/0674b8c5af.pdf says \"Overall Length (mm) 3990\"",
+      "read": "2026-11-26"
+    },
+    "width_m": {
+      "value": 1.739,
+      "source": "Renault India brochure above (\"Overall Width without Mirrors (mm) 1739\"); Wikipedia and auto-data.net agree",
+      "read": "2026-11-26"
+    },
+    "height_m": {
+      "value": 1.643,
+      "source": "Renault India brochure above (\"Overall Height without Roof Rails (mm) 1643\")",
+      "read": "2026-11-26"
+    },
+    "wheelbase_m": {
+      "value": 2.636,
+      "source": "Renault India brochure above (\"Wheel Base (mm) 2636\"); https://www.autocarindia.com/car-reviews/2019-renault-triber-review-test-drive-414138 agrees",
+      "read": "2026-11-26"
+    },
+    "track_front_m": {
+      "value": 1.527,
+      "other": 1.547,
+      "source": "Renault India brochure above (\"Front Track (mm) 1547 1527\": 1547 with 165/80 tyres, 1527 with 185/65; the top trim value)",
+      "read": "2026-11-26"
+    },
+    "track_rear_m": {
+      "value": 1.525,
+      "other": 1.545,
+      "source": "same (\"Rear Track (mm) 1545 1525\"; the top trim value)",
+      "read": "2026-11-26"
+    },
+    "ground_clearance_m": {
+      "value": 0.182,
+      "source": "Renault India brochure above (\"Ground Clearance (mm) 182\"); https://www.autocarindia.com 2019 review agrees",
+      "read": "2026-11-26"
+    },
+    "tyre": {
+      "value": "185/65 R15",
+      "radius_m": 0.311,
+      "width_m": 0.185,
+      "rim": "15 in (top trims); 14 in with 165/80 on lower trims",
+      "source": "https://www.autocarindia.com/cars/renault/triber/specifications (\"185/65 R15\"); the brochure lists 165/80 and 185/65; the 2019 review test car had 15 in wheels. Radius = (381 + 2 x 120.25) / 2 mm",
+      "read": "2026-11-26"
+    },
+    "kerb_mass_kg": {
+      "value": 947,
+      "source": "https://www.autocarindia.com/car-reviews/2019-renault-triber-review-test-drive-414138 (\"Kerb weight 947kg\"); Wikipedia and auto-data.net agree",
+      "read": "2026-11-26"
+    },
+    "power_kw": {
+      "value": 53,
+      "rpm": 6250,
+      "source": "https://www.autocarindia.com/car-reviews/2019-renault-triber-review-test-drive-414138 (\"72hp at 6,250rpm\"); Wikipedia 53 kW (72 PS)",
+      "read": "2026-11-26"
+    },
+    "torque_nm": {
+      "value": 96,
+      "rpm": 3500,
+      "source": "same review (\"96Nm at 3,500rpm\")",
+      "read": "2026-11-26"
+    },
+    "gearbox": {
+      "value": "5-speed manual or 5-speed AMT, front-wheel drive",
+      "source": "https://www.autocarindia.com/car-reviews-amp/2020-renault-triber-amt-review-test-drive-418300",
+      "read": "2026-11-26"
+    },
+    "gear_ratios": {
+      "value": null,
+      "source": "not found: Wikipedia, auto-data.net, autocarindia, cardekho and zigwheels; the JH3 ratios found belong to the Sandero 1.6, not used",
+      "read": "2026-11-26"
+    },
+    "zero_100_s": {
+      "value": 17.35,
+      "source": "https://autocarindia.com/car-reviews/2020-renault-triber-amt-review-test-drive-418300 (\"0-100 kph 17.35 s\" manual, 22.14 s AMT on a wet track; published 2020-08-17); https://www.carmag.co.za/road-tests/road-test-renault-triber-10-prestige/ \"almost 17,0 seconds\" (South Africa, 2020-07-08)",
+      "read": "2026-11-26"
+    },
+    "braking_m": {
+      "value": null,
+      "source": "not found: no India braking distance; autocarindia and evo India give only words",
+      "read": "2026-11-26",
+      "other_market": {
+        "from_120": 55.35,
+        "source": "News24 South Africa road test (search result only, the page refused the fetch), not used as the value",
+        "read": "2026-11-26"
+      }
+    }
+  },
+  "licence": {
+    "_doc": "Licence of the raw model (P2-446 criterion 3), read 2026-11-26 from the glTF asset block of assets_inbox/vehicles_raw/renault_triber.glb (main checkout, gitignored) and from its source page through the Sketchfab API (api.sketchfab.com/v3/models/<uid>, the data behind the page). The model shows a real car; the game uses only its shape: badges, names and logos are removed and the car carries its parody name.",
+    "raw_file": "assets_inbox/vehicles_raw/renault_triber.glb",
+    "gltf_asset": {
+      "title": "Renault Triber",
+      "author": "BHP3D (https://sketchfab.com/BHP3D)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/renault-triber-ab5d7009da494dc0bff20fb0f0d3d8e9"
+    },
+    "source_page": {
+      "url": "https://sketchfab.com/3d-models/renault-triber-ab5d7009da494dc0bff20fb0f0d3d8e9",
+      "licence": "CC Attribution (CC BY 4.0): \"Author must be credited. Commercial use is allowed.\"",
+      "downloadable": true,
+      "published": "2024-10-24",
+      "read": "2026-11-26"
+    },
+    "credits_row": null,
+    "credit": "Vehicle model \"Renault Triber\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Raunak Tribe",
+    "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  }
+}

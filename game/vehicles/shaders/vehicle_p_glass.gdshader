@@ -5,6 +5,7 @@
 // uniforms, CUSTOM0.a the lamp role) so a lit tail lamp's lens glows. A lens is never factory clean (P2-333 round 2,
 // the dated photos veh_lamp_head and veh_lamp_tail): a soft milky haze, a little yellowing on a clear lens, fine dust
 // specks in patches, all from object space noise (no textures); the specks fade out past 12 m.
+// Night (P2-455): the glass reflects a warm city glow low over the horizon (`night_glow`), so it never reads pure black.
 // The vehicle_glass notes follow.
 // Vehicle glass (P2-054): dark tinted, see-through to the interior, a reflective rim at grazing angles. A coloured
 // lens (a red tail lamp cover modelled as glass) keeps its colour. Never takes grime (STYLE_BIBLE.md "Vehicles").
@@ -21,6 +22,8 @@ uniform float lamp_brake = 0.0;
 uniform float lamp_reverse = 0.0;
 uniform float lamp_hazard = 0.0;
 uniform float lamp_fog = 0.0;
+// the city's night glow the glass reflects at the horizon (P2-455), linear
+uniform vec4 night_glow : source_color = vec4(0.22, 0.17, 0.13, 1.0);
 
 varying float v_cls;
 varying float v_role;
@@ -101,5 +104,14 @@ void fragment() {
 		METALLIC = 0.15;
 		SPECULAR = 0.9;
 		EMISSION = sat > 0.5 && c.r > c.g * 2.0 ? c * 0.8 * kit_night : vec3(0.0);
+		// the night city in the glass (P2-455): a night sky gives the glass nothing to reflect and it reads pure black;
+		// a street at night has a warm haze low over the roofs and lamps along it, so the glass takes a sheen of that
+		// glow by its reflected direction (strongest towards the horizon) and more at a grazing angle
+		if (kit_night > 0.01) {
+			vec3 rv = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+			float horizon = 1.0 - smoothstep(0.0, 0.55, abs(rv.y));
+			vec3 glow = mix(vec3(0.010, 0.012, 0.018), night_glow.rgb, horizon);
+			EMISSION += glow * (0.45 + 0.55 * f) * smoothstep(0.3, 0.8, kit_night);
+		}
 	}
 }

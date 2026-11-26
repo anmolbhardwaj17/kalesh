@@ -135,6 +135,11 @@ export interface PointEntry {
   /** Metres round each member's place it may move to fit (default 3). */
   r?: number;
   scale?: [number, number];
+  /** P2-432: the members' kinds in order along the line (member i takes kinds[i % length]; default [kind]): a police
+   * closure of yellow steel and red water barricades mixed, never three of one in a row. With `gap` the members stand
+   * their own footprints apart plus a gap drawn in it (m), not a fixed `step`. */
+  kinds?: string[];
+  gap?: [number, number];
 }
 
 /** A planted bed of the Chowk median (P2-160, blueprint plot C3): a stadium of fence bays round shrubs, laid on a walk
@@ -352,6 +357,7 @@ export function checkDressing(data: DressData, library: Set<string>, accepted?: 
   const named: [string, string][] = [];
   for (const p of data.points ?? []) {
     named.push([`point ${p.id}`, p.kind]);
+    for (const k of p.kinds ?? []) if (k !== p.kind) named.push([`point ${p.id}`, k]);
     if (!p.set?.length) out.push(`point ${p.id}: no set to stand on`);
   }
   for (const [ring, b] of Object.entries(data.beds ?? {})) named.push([`beds ${ring}`, b.fence], [`beds ${ring}`, b.plant]);
@@ -387,7 +393,8 @@ export function withoutUnaccepted(data: DressData, accepted: Set<string>): { dat
     for (const [cls, entries] of Object.entries(r.classes ?? {})) classes[cls] = entries.filter((e) => keep(e.kind));
     recipes[name] = { ...r, classes };
   }
-  const points = (data.points ?? []).filter((p) => keep(p.kind));
+  // a mixed line stands only whole (P2-432): one kind under the bar takes the whole line out
+  const points = (data.points ?? []).filter((p) => [p.kind, ...(p.kinds ?? [])].map(keep).every(Boolean));
   const beds: Record<string, BedSpec> = {};
   for (const [ring, b] of Object.entries(data.beds ?? {})) if (keep(b.fence) && keep(b.plant)) beds[ring] = b;
   // a designed median keeps its rhythm only whole: a kind under the bar leaves the whole median bare until it passes

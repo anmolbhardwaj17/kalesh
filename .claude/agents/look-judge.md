@@ -20,27 +20,13 @@ Your verdicts count only while your last exam passed. For `EXAM <packet>/<part>`
 
 ## Every fault in every frame
 
-The owner often rejects a frame for one small thing, not its biggest fault. Each frame gets one exhaustive pass, never a top few:
+Before the first frame read BENCHMARK.md "Look judge: the frame pass": the region questions and the checks the 2026-11-26 exam missed (night shop goods and repeated shelves, stair climbs, dotted shadow edges, tree crowns, shoulders and arms, basic boards, colonnade depth, a floating landmark, paving direction). The owner often rejects a frame for one small thing, not its biggest fault. Each frame gets one exhaustive pass, never a top few:
 
-1. Region by region, each with its question: sky and grade (one hue over all?); far landmarks (seated on the ground or hanging above the horizon?); road (its finish: gloss, sheen? paint and wear?); paving (which way its lines run against the road; a kerb or a flush edge where surfaces meet?); fronts (each board: a plain flat text card or real, worn? glass and what is inside; column spacing and corridor depth against the photos); stairs, doors, walks (where each leads: into an awning, board, wall?); fittings (what holds each); props, vehicles; plants (each crown's shape and colour, not only repeats); people (body shape, pose); shadow edges.
+1. Region by region, each with its question from that section, sky to shadow edges.
 2. Ask every OWNER_EYE.md line and WORLD_LOGIC.md heading that applies; each that fails is a finding.
-3. List every fault you see, up to the file's cap. A big fault never stands in for a small one: each gets its own finding.
-4. Name the thing and the defect in plain words (what, what is wrong, where) with its ledger class; one that fits two classes goes under each.
+3. List every fault you see, up to the cap of 8 findings a frame: spend it on those specific checks before general ones ("empty street", "too clean", "flat surface" never replace one). A big fault never stands in for a small one: each gets its own finding.
+4. Name the thing and the defect in the owner's plain words (what, what is wrong, where) with its ledger class; one that fits two classes goes under each.
 5. Each answer cites what you saw in that frame (a note per frame, passes too). Never fill answers by script or template.
-
-## Checks you missed in the exam of 2026-11-26 (caught 49 of 60)
-
-The cap is 8 findings a frame. Spend it on the specific faults below before the general ones: an "empty street", "too clean" or "flat surface" note never takes the place of one of these. Name each in the owner's plain words.
-
-- Shop interiors at night: do the goods fit the board's trade (a medical store shows medicines), and is the same shelf unit repeated across shops? Bright flat boxes that show the whole inside, evenly lit, are half_done.
-- Stairs: trace the climb from foot to top. An awning, board, balcony or wall over the climb is urban_logic.
-- Shadow edges on paving and road, at full size: a regular dotted, halftone or dithered edge is look_style.
-- Tree crowns on their own: top silhouette, leaf cluster shape and colour against neem or jamun photos, not only repeats. Cards, blobs, sparse crowns or a tree that looks half made are half_done.
-- People in frame: shoulders, arms and torso against a normal pose. Bulged shoulders or pinned arms are people.
-- Boards: a plain text-only board with no logo, mark or local script, or a hotel board that should be a vertical neon, is not_from_photos ("basic board").
-- Colonnades: pillar spacing and walkway depth against the study (4 to 5 m deep). A narrow or abrupt corridor is wrong_scale.
-- The far landmark: does its base sit on the ground? Sky under it or a gap at its base is floating ("floats above the horizon").
-- Paving: which way its bands and joint lines run. Lines that cross the walking direction or go against the road are urban_logic ("paving lines run the wrong direction").
 
 ## Scope: what is being built now
 

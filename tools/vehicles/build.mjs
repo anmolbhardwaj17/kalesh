@@ -220,6 +220,12 @@ async function flatten(doc, cfg) {
     // badges that are part of a bigger piece: the triangles inside a box from models.json `erase` go
     for (const e of cfg.erase || []) {
       if (e.parts && !new RegExp(e.parts, 'i').test(p.label)) continue;
+      // `pieces` (P2-344 round 2): only whole connected pieces of the mesh whose box centre is inside and whose longest
+      // side is at most `max_m` go (the badge's own mesh); the panel or trim under it stays as the file has it
+      if (e.pieces) {
+        p.idx = erasePieces(p, e);
+        continue;
+      }
       const keep = [];
       for (let i = 0; i < p.idx.length; i += 3) {
         let inside = true;
@@ -239,6 +245,51 @@ async function flatten(doc, cfg) {
   const dims = [size.x * f, size.y * f, size.z * f];
   if (dims[0] > dims[2]) console.log(`  warning: ${cfg.id} is wider (${dims[0].toFixed(2)}) than long (${dims[2].toFixed(2)}): check rot`);
   return { parts: kept, dropped: parts.length - kept.length, rawTris, dims, rawTexBytes, texCache };
+}
+
+/** The triangles of a flattened part less its connected pieces (vertices welded at 0.1 mm) whose box centre is inside
+ * the erase box {at, size} and whose longest side is at most max_m (default 0.17 m). */
+export function erasePieces(p, e) {
+  const n = p.pos.length / 3;
+  const par = Int32Array.from({ length: n }, (_, i) => i);
+  const find = (i) => {
+    while (par[i] !== i) {
+      par[i] = par[par[i]];
+      i = par[i];
+    }
+    return i;
+  };
+  const seen = new Map();
+  for (let i = 0; i < n; i++) {
+    const k = `${Math.round(p.pos[i * 3] * 1e4)},${Math.round(p.pos[i * 3 + 1] * 1e4)},${Math.round(p.pos[i * 3 + 2] * 1e4)}`;
+    if (seen.has(k)) par[find(i)] = find(seen.get(k));
+    else seen.set(k, i);
+  }
+  for (let t = 0; t < p.idx.length; t += 3) {
+    const a = find(p.idx[t]);
+    par[find(p.idx[t + 1])] = a;
+    par[find(p.idx[t + 2])] = a;
+  }
+  const box = new Map();
+  for (let i = 0; i < n; i++) {
+    const r = find(i);
+    let b = box.get(r);
+    if (!b) box.set(r, (b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]));
+    for (let a = 0; a < 3; a++) {
+      b[a] = Math.min(b[a], p.pos[i * 3 + a]);
+      b[a + 3] = Math.max(b[a + 3], p.pos[i * 3 + a]);
+    }
+  }
+  const max = e.max_m ?? 0.17;
+  const gone = new Set();
+  for (const [r, b] of box) {
+    let inside = true;
+    for (let a = 0; a < 3 && inside; a++) inside = Math.abs((b[a] + b[a + 3]) / 2 - e.at[a]) <= e.size[a] / 2;
+    if (inside && Math.max(b[3] - b[0], b[4] - b[1], b[5] - b[2]) <= max) gone.add(r);
+  }
+  const keep = [];
+  for (let t = 0; t < p.idx.length; t += 3) if (!gone.has(find(p.idx[t]))) keep.push(p.idx[t], p.idx[t + 1], p.idx[t + 2]);
+  return Uint32Array.from(keep);
 }
 
 function computeNormals(pos, idx, nrm) {
