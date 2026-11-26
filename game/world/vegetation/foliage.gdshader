@@ -47,10 +47,32 @@ void vertex() {
 	v_bark = COLOR.a;
 	float w = UV2.y;
 	vec3 p = VERTEX;
+	// (P2-436) the instance's form (vegetation.gd FORMS): a tree's in INSTANCE_CUSTOM.w, a shrub's in its draw (its w is
+	// the bloom). The leaf masses (one draw per mass, CUSTOM0.b) move as a whole, so every form has its own silhouette; a
+	// mass now and then folds into the crown (a notch, never a hole), and none moves far out past the planted crown
+	bool shrub = v_part > 1.1 && v_part < 1.5;
+	float form = shrub ? floor(INSTANCE_CUSTOM.z * 16.0) : INSTANCE_CUSTOM.w;
+	if (v_part > 0.5 && v_part < 1.5) {
+		vec3 mh = vec3(h12(vec2(CUSTOM0.b * 97.3, form * 13.7 + 0.3)), h12(vec2(CUSTOM0.b * 41.9 + 5.3, form * 7.9 + 1.1)), h12(vec2(CUSTOM0.b * 63.1 + 9.1, form * 3.3 + 2.7)));
+		vec3 d = (mh - 0.5) * (shrub ? vec3(0.34, 0.2, 0.34) : vec3(1.3, 0.8, 1.3));
+		vec2 rad = p.xz / max(length(p.xz), 0.001);
+		float outw = dot(d.xz, rad);
+		d.xz -= rad * max(outw - (shrub ? 0.06 : 0.25), 0.0);
+		if (!shrub && mh.x < 0.16) {
+			d.xz -= rad * 0.9;
+		}
+		d.y = min(d.y, shrub ? 0.05 : (p.y > 9.5 ? 0.15 : 0.4));
+		p += d * w;
+	}
 	// the species: a wider or flatter crown, a taller one (only the crown moves; the trunk keeps its foot)
 	if (v_part < 2.5) {
 		p.xz *= mix(1.0, max(INSTANCE_CUSTOM.x, 0.2), w);
 		p.y = mix(p.y, crown_foot + (p.y - crown_foot) * max(INSTANCE_CUSTOM.y, 0.2), w);
+	}
+	// (P2-436) a lean per tree form, in the tree's own frame (with its planted yaw every tree leans its own way)
+	if (v_part < 1.1) {
+		float la = form * 2.39996 + 0.7;
+		p.xz += vec2(cos(la), sin(la)) * (0.025 + 0.05 * h12(vec2(form * 7.31 + 1.7, 3.1))) * max(p.y, 0.0);
 	}
 	v_obj = p;
 	// wind in object space (the instance scale scales it with the tree): a slow lean plus gusts, clumps bob,
@@ -130,6 +152,16 @@ void fragment() {
 		// per clump tone (sun side, new growth) and per tree draw; leaves pass some light
 		float tone = v_vc.r * (0.88 + 0.24 * fract(v_cu.z * 7.13 + v_vc.b));
 		vec3 leaf = v_col * tone * (0.7 + 0.45 * t.r);
+		if (v_part < 1.1) {
+			// (P2-436) a tree card: the coarser mips lose leaf cover, so their alpha is lifted (the crown keeps its mass
+			// at 15 to 60 m instead of thinning to sky); a tint per form (warmer or bluer, lighter or darker within the
+			// species) and lighter yellow-green new growth on some masses, so a crown is never one green
+			alpha = min(1.0, alpha * (1.0 + 0.2 * clamp(textureQueryLod(leaf_tex, UV).x - 1.0, 0.0, 4.0) * smoothstep(10.0, 35.0, length(VERTEX))));
+			float fg = h12(vec2(v_cu.w * 3.71 + 8.1, 4.0));
+			leaf *= mix(vec3(0.95, 1.0, 1.06), vec3(1.06, 1.02, 0.88), fg) * (0.92 + 0.16 * h12(vec2(v_cu.w * 5.17 + 2.3, 11.0)));
+			float ng = step(0.7, h12(vec2(v_vc.b * 53.0, v_cu.w * 1.9 + 0.5)));
+			leaf = mix(leaf, leaf * vec3(1.18, 1.24, 0.86), ng * 0.55);
+		}
 		// a few yellowed leaves (November), more in the open-crowned species
 		float yel = step(0.82, h12(floor(UV * 96.0) + v_vc.b * 31.0)) * 0.35;
 		leaf = mix(leaf, leaf * vec3(1.35, 1.2, 0.55), yel);

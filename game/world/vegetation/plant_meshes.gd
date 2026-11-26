@@ -6,8 +6,9 @@
 ##   28 cards and a 5 sided trunk; far, an impostor of 4 big crossed cards and a 3 sided trunk;
 ## - `bush()`: a flowering shrub 1 m high (oleander, bougainvillea, hibiscus, karonda: colours per instance);
 ## - `box()`: a trimmed hedge block 1.3 x 1 x 1 m (hedges, and marigold beds when squashed low);
-## - `leaf_image()`: a 512 x 256 atlas, left four cells of leaf clusters (grey tone in rgb, alpha the leaves; the shader
-##   tints them with the species colour), the right half fallen leaves in their own colours.
+## - `leaf_image()`: a 1024 x 512 atlas, left four cells of leaf clusters (grey tone in rgb, alpha the leaves; the shader
+##   tints them with the species colour), the right half the neem and arjun sprays (crowns.gd, P2-436).
+## The neem and arjun crowns are crowns.gd's builds on the same layout (P2-436).
 ## Vertex data the shader reads: UV the atlas, UV2.x the part (0 bark, 1 leaf card, 2 fallen leaves, 3 hedge
 ## surface), UV2.y the crown weight (0 trunk, 1 crown: what the species deform moves), CUSTOM0.r the clump's tone,
 ## CUSTOM0.g ambient occlusion, CUSTOM0.b a draw per clump, CUSTOM0.a the sway weight (0 at the foot, 1 at the top).
@@ -61,7 +62,8 @@ class Build:
 				l2.append_array(tri)
 
 	## `shadow`: the shadow stand-in (the mid cards as its first level, the far impostor past SHADOW_FAR_M)
-	func mesh(material: Material, shadow := false) -> ArrayMesh:
+	## `level` 0 to 2: that level alone, no LOD (the asset intake's export, tools/assets/tree_export.gd)
+	func mesh(material: Material, shadow := false, level := -1) -> ArrayMesh:
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = v
@@ -75,7 +77,9 @@ class Build:
 		arrays[Mesh.ARRAY_CUSTOM0] = c
 		arrays[Mesh.ARRAY_INDEX] = l1 if shadow else l0
 		var lods := {}
-		if shadow:
+		if level >= 0:
+			arrays[Mesh.ARRAY_INDEX] = [l0, l1, l2][level]
+		elif shadow:
 			lods[SHADOW_FAR_M * LOD_K] = l2
 		else:
 			if l1.size() > 0:
@@ -121,8 +125,9 @@ static func _card(b: Build, c: Vector3, nrm: Vector3, h: float, cell: int, level
 		t1 = nrm.cross(Vector3.RIGHT)
 	t1 = t1.normalized().rotated(nrm, roll)
 	var t2 := nrm.cross(t1).normalized()
-	var u0 := float(cell % 2) * 0.25
-	var v0 := float(cell / 2) * 0.5
+	# cells 0 to 3 in the left half (broad leaves), 4 to 7 in the right half (P2-436: neem and arjun, crowns.gd)
+	var u0 := float(cell % 2) * 0.25 + (0.5 if cell >= 4 else 0.0)
+	var v0 := float((cell % 4) / 2) * 0.5
 	var corners := [c - t1 * h - t2 * h, c + t1 * h - t2 * h, c + t1 * h + t2 * h, c - t1 * h + t2 * h]
 	var uvs := [Vector2(u0, v0 + 0.5), Vector2(u0 + 0.25, v0 + 0.5), Vector2(u0 + 0.25, v0), Vector2(u0, v0)]
 	var ids := []
@@ -238,8 +243,10 @@ static func box(material: Material) -> ArrayMesh:
 	return b.mesh(material)
 
 
-## The leaf atlas: four 128 px cells of leaf clusters (rgb a grey tone, alpha the leaves) and fallen leaves on the
-## right half (their own colours). Mipmapped.
+## The leaf atlas, 1024 x 512 in eight 256 px cells (four columns, two rows): the four broad leaf clusters of the left
+## half (painted at 128 px and doubled, rgb a grey tone, alpha the leaves); crowns.gd paint_cells() fills the right half
+## (P2-436: neem and arjun sprays; the fallen-leaf half went with the ring, P2-076). No mipmaps yet: the caller makes
+## them once the right half is painted.
 static func leaf_image() -> Image:
 	var w := 512
 	var hgt := 256
@@ -262,19 +269,8 @@ static func leaf_image() -> Image:
 			var lw := ll * r.randf_range(0.28, 0.4)
 			var tone := r.randf_range(0.7, 1.0)
 			_leaf(data, w, hgt, cx, cy, la, ll, lw, Color(tone, tone, tone), ox, oy, 128)
-	# fallen leaves: dry yellow, brown and a few green ones, sparse, in an annulus band (the ring's v runs 0.15..1)
-	for k in 340:
-		var x := 256.0 + r.randf() * 256.0
-		var y := 38.0 + r.randf() * 214.0
-		var pick := r.randf()
-		var col := Color(0.72, 0.6, 0.3) if pick < 0.4 else (Color(0.55, 0.38, 0.22) if pick < 0.75 else Color(0.45, 0.52, 0.28))
-		col = col * r.randf_range(0.8, 1.1)
-		var thin := 1.0 - (y - 38.0) / 214.0 * 0.75
-		if r.randf() > thin:
-			continue
-		_leaf(data, w, hgt, x, y, r.randf() * TAU, r.randf_range(5.0, 8.0), r.randf_range(2.2, 3.2), col, 256, 0, 256)
 	var img := Image.create_from_data(w, hgt, false, Image.FORMAT_RGBA8, data)
-	img.generate_mipmaps()
+	img.resize(w * 2, hgt * 2, Image.INTERPOLATE_CUBIC)
 	return img
 
 

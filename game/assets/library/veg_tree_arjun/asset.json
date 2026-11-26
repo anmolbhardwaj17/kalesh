@@ -1,0 +1,29 @@
+{
+  "kind": "veg_tree_arjun",
+  "class": "organic",
+  "original": "veg_tree_arjun.glb",
+  "state": "candidate",
+  "stateReason": "passed the intake; an asset is approved only after a critic or the judge scores it in place",
+  "source": "code_model",
+  "licence": "own code (project)",
+  "sourceUrl": null,
+  "files": [
+    "game/assets/library/veg_tree_arjun/veg_tree_arjun.glb"
+  ],
+  "sha256": "a9a1f08aeeff185e48f379b2925da038cc2420939d6d421dce28c423eb67df91",
+  "measured": {
+    "tris": [
+      574,
+      208,
+      12
+    ],
+    "texelDensity": "procedural",
+    "materials": [
+      "foliage"
+    ],
+    "collision": "capsule",
+    "scale": 1
+  },
+  "date": "2026-11-26T13:29:41.382Z",
+  "report": "harness/reports/intake/veg_tree_arjun.json"
+}

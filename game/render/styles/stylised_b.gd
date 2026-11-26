@@ -334,7 +334,11 @@ static func set_shadow_quality(q: int) -> void:
 ## The directional shadow atlas size (texels a side) the sun's splits share (P2-265): Godot's default 4096. Measured in
 ## one session at the golden street (city_buildings_busiest.js params.shadow, ballast): 8192 halved the hard filter's
 ## edge steps but cost 2.2 to 2.9 ms a frame; the hard filter itself against Low at 4096 cost -0.05 to -0.3 ms.
-const SHADOW_ATLAS := 4096
+## (P2-436, the look judge PD-01 2026-11-25 v07 and b02_out_day: leaf and railing shadows with stair-stepped pixel edges)
+## 8192 now: at 4096 a shadow texel is 2.4 to 2.7 px on screen where each split starts (and 4 px at 2 m on foot), at 8192
+## half that, and the treads go; measured again on the golden street (decisions.md 2026-11-26). --style-off=atlas4k puts
+## the old atlas back.
+const SHADOW_ATLAS := 8192
 ## The sun's split ends as shares of its shadow distance (P2-265, setup_sun): the first split near, so its texels are fine.
 const SHADOW_SPLITS := [0.04, 0.12, 0.35]
 ## The atlas size the RenderingServer has now (-1 before the first set).
@@ -375,7 +379,7 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		elif off.has("shadowhigh"):
 			q = RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 		set_shadow_quality(q)
-		set_shadow_atlas(8192 if off.has("atlas8k") else SHADOW_ATLAS)
+		set_shadow_atlas(4096 if off.has("atlas4k") else (8192 if off.has("atlas8k") else SHADOW_ATLAS))
 		# the hard edge steps by one texel of its split: a nearer first split (to about 10 m of the 240, Godot's 0.1 put
 		# it at 24 m) gives the on-foot and chase distances finer texels for nothing (the atlas and the drawing are the
 		# same; the far split is a little coarser). --style-off=farsplit keeps Godot's 0.1, 0.2, 0.5.

@@ -74,7 +74,8 @@ export function loadPlacements(gameDir, rect, { origins = {}, size = 250, margin
       const x = ox + b[1], z = oz + b[3];
       if (!inside(x, z)) return;
       const kind = bushes[b[0]] ?? `bush${b[0]}`;
-      items.push({ id: `b:${id}:${k}`, cls: 'bush', kind, mesh: `bush:${kind}:${b[6] ?? 0}`, x, y: oy + b[2], z, yaw: b[4], h: b[5], scale: b[5], spread: null, front: false });
+      // (P2-436) a shrub's width factor (b[7]) is its spread: one drawn wider is told apart like a wider crown
+      items.push({ id: `b:${id}:${k}`, cls: 'bush', kind, mesh: `bush:${kind}:${b[6] ?? 0}`, x, y: oy + b[2], z, yaw: b[4], h: b[5], scale: b[5], spread: b[7] ?? null, front: false });
     });
     const plots = readJ(path.join(gameDir, 'world', 'tiles', 'plots', `${id}.json`), null);
     (plots?.p || []).forEach((p, k) => {

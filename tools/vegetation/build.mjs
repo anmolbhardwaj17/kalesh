@@ -16,6 +16,7 @@ import { distToLines } from '../bake/mesh/medianwalls.ts';
 import { readWalls } from '../bake/sources/medianwallfile.ts';
 import { distanceField, inRing, scanPolygon, scanTriangle } from '../plots/raster.ts';
 import { BUSHES, SPECIES, mergeGreenery, speciesOf } from './model.ts';
+import { assignForms, widthOf } from './forms.ts';
 import { C_BUILDING, C_GREEN, C_MEDIAN, C_OPEN, C_PAVED, C_ROAD, C_WALK, C_WATER, checkPlan, makePlan } from './plan.ts';
 import { fitLine, plantZoneFit } from '../bake/areas/zonefit_io.mjs';
 import { ZoneField } from '../bake/areas/zonemap.ts';
@@ -348,6 +349,13 @@ export async function buildVegetation(opts = {}) {
     log(fitLine(zoneFit));
   }
 
+  // crown and shrub forms (P2-436): look-alike neighbours take different forms; every shrub its own width
+  const tForm = assignForms(plan.trees.map((t) => ({ k: t.s, x: t.x, z: t.z, h: t.h, spread: t.r / t.h })));
+  const bWide = plan.bushes.map((b) => widthOf(b.x, b.z));
+  const bForm = assignForms(plan.bushes.map((b, i) => ({ k: b.k, x: b.x, z: b.z, h: b.h, spread: bWide[i] })), { seed: 29 });
+  plan.trees.forEach((t, i) => { t.form = tForm[i]; });
+  plan.bushes.forEach((b, i) => { b.form = bForm[i]; b.wide = bWide[i]; });
+
   // per tile output
   const r2 = (v) => Math.round(v * 100) / 100;
   const originY = {};
@@ -361,11 +369,11 @@ export async function buildVegetation(opts = {}) {
   };
   for (const t of plan.trees) {
     const s = slot(t.x, t.z);
-    if (s) s.rec.t.push([t.s, r2(t.x - s.ox), r2(t.y - s.oy), r2(t.z - s.oz), Math.round(t.yaw * 100) / 100, r2(t.h), r2(t.r)]);
+    if (s) s.rec.t.push([t.s, r2(t.x - s.ox), r2(t.y - s.oy), r2(t.z - s.oz), Math.round(t.yaw * 100) / 100, r2(t.h), r2(t.r), t.form]);
   }
   for (const b of plan.bushes) {
     const s = slot(b.x, b.z);
-    if (s) s.rec.b.push([b.k, r2(b.x - s.ox), r2(b.y - s.oy), r2(b.z - s.oz), Math.round(b.yaw * 100) / 100, r2(b.h)]);
+    if (s) s.rec.b.push([b.k, r2(b.x - s.ox), r2(b.y - s.oy), r2(b.z - s.oz), Math.round(b.yaw * 100) / 100, r2(b.h), b.form, b.wide]);
   }
   const summary = {
     bakeHash: index.bakeHash,
@@ -395,7 +403,7 @@ export async function buildVegetation(opts = {}) {
     counts[id] = rec.t.length + rec.b.length;
   }
   fs.writeFileSync(path.join(o.out, 'index.json'), JSON.stringify({
-    _doc: 'Vegetation by area (P2-037, tools/vegetation/build.mjs; do not edit by hand). tiles: id -> item count of <id>.json, whose t = trees [species, x, y, z, yaw, height, crown radius] and b = bushes and hedges [kind, x, y, z, yaw, height], tile metres from the tile origin (x * size, origin y, z * size). species and bushes: the tables of tools/vegetation/model.ts, in index order. bakeHash: the tile set it was planted on.',
+    _doc: 'Vegetation by area (P2-037, tools/vegetation/build.mjs; do not edit by hand). tiles: id -> item count of <id>.json, whose t = trees [species, x, y, z, yaw, height, crown radius, form] and b = bushes and hedges [kind, x, y, z, yaw, height, form, width factor] (form and width: tools/vegetation/forms.ts, P2-436), tile metres from the tile origin (x * size, origin y, z * size). species and bushes: the tables of tools/vegetation/model.ts, in index order. bakeHash: the tile set it was planted on.',
     version: 1,
     bakeHash: index.bakeHash,
     size,
