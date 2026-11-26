@@ -494,3 +494,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 06:54 [P2-430] failed attempt 1: Round 1: mast critic 6.69 (wear 5.5), fortside night luma 0.124 under 0.15, flood_9m wall blown (15 percent), gate plaza +0.56 ms; notes harness/reports/verify_notes/P2-430_round1.md on the branch
 - 2026-11-26 06:54 [P2-441] failed attempt 1: Round 1: flood_9m near wall blown (15 percent of pixels), gate plaza p95 +0.56 ms over the 0.5 limit, barrack foot spill 1.20x under 1.5x; notes harness/reports/verify_notes/P2-430_round1.md
 - 2026-11-26 06:54 [P2-445] moved P2 -> P2, priority 1
+- 2026-11-26 07:29 Checkpoint on main fa3ad70c: verify --quick FAIL at judge.test.mjs (look-judge.md 7,761 bytes over 6,144; fix P2-445). Godot reds seen in the car worktree go to P2-456.
