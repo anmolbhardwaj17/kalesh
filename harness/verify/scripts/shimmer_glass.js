@@ -24,7 +24,7 @@ const tag = P.tag || 'day';
 // [name, x, z, heading, camera height m] (golden street fixed views, GOLDEN_STREET.md section 7)
 const STREET = [
   ['pd01_south_drive', 1350.6, -4402.8, 183, 1.4],
-  ['pd01_stand', 1335.6, -4189.8, 7, 1.7],
+  ['pd01_stand', 1323.5, -4168.8, 22, 1.7],
   ['pd01_crossing_chowk', 1333.6, -4303.8, 274, 1.7],
   ['pd01_fortside_to_market', 1340.6, -4229.8, 275, 1.7],
 ];
