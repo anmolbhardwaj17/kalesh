@@ -659,3 +659,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:28 replan RP-108 done: Superseded the same day by the owner's correction (mmwy3g0ps): the reel engine is built properly from the Fable reel audit, not as a 4-task lean track
 - 2026-11-27 03:28 replan RP-109 from note mmwy3g0ps: open
 - 2026-11-27 03:28 mentor message mmwy3g0ps handled (triage direction): You are right, sorry. The Fable reel audit of 15 Nov (harness/design/audits/2026-11-15_REEL_AUDIT.md: your brief, 27 findings, the target design and the ordered plan) is the plan. The planner now rebuilds the reel track from it as a proper reusable engine, no task cap, and I will show you the task list.
+- 2026-11-27 03:37 added 22 tasks: P2-486, P2-487, P2-488, P2-489, P2-490, P2-491, P2-492, P2-493, P2-494, P2-495, P2-496, P2-497, P2-498, P2-499, P2-500, P2-501, P2-502, P2-503, P2-504, P2-505, P2-506, P2-507
