@@ -202,5 +202,468 @@
    "board": "harness/data/benchmark.json views pd01_<view>_<day|dusk|night> (30): the same poses and hours, so the judge's packet of PD-01 holds them (node harness/bin/benchmark.mjs shoot --views ...)"
   },
   "sheet": "node harness/design/areas/golden_plan_sheet.mjs: harness/reports/golden/PD-01_plan.jpg (satellite with the network and these plots, beside the photos; local only, the owner and Street View photos never enter git)"
+ },
+ "pd02": {
+  "_doc": "The PD-02 zone study (P2-366): the Chowk east half from the Bhai Mati Das (fountain) chowk and Gurudwara Sis Ganj Sahib to the PD-01 Chowk at x 0.513, in the format of `golden` (same keys; the bake ignores both and reads only blocks, clear and restyle). Its own target: dated photos of this place (harness/design/target/PD-02/, target board entry pd02_chowk_east; owner 2026-11-25), not the golden street's look; only the common library kit and general references carry over. Positions are game km (x east, y north) on final_network.json; world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2.",
+  "zone": "PD-02",
+  "task": "P2-366",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/chandni_chowk_main_layout.md (plan, pins [6] Sis Ganj, [7] Sunehri Masjid, [16] Dariba Kalan), chandni_chowk_main.md C7 to C13, owner photos 01, 02 and 04 (OWNER_PHOTOS.md), the PD-02 target frames (harness/data/target_board.json pd02_chowk_east)",
+  "corridor": {
+   "x": [0.02, 0.513],
+   "y": [4.775, 4.83],
+   "lengthM": 490
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json, as a function of x (km). The two halves run about 11 m apart, centre to centre; each piece is a 6.6 m walking street (tertiary, walkers, cycle rickshaws and two-wheelers, no cars or autos).",
+   "southHalf": "w44141357.3 to .7, [0.513, 4.783] west to [0.022, 4.810]: y = 4.783 + 0.0550 (0.513 - x); fronts about y - 0.0083",
+   "northHalf": "w80940694.7 to .9, [0.513, 4.794] west to [-0.011, 4.823]: y = 4.794 + 0.0553 (0.513 - x); fronts about y + 0.0083",
+   "median": "between the halves on about y = 4.7885 + 0.0552 (0.513 - x): 11 m centre to centre, about 4.4 m between the two pieces' edges",
+   "mouths": "north: H.C. Sen Marg at x 0.265 (w1076276055.0, 6 m, autos and two-wheelers, into the loop w264615172 and H.C. Sen Marg north), the lane at x 0.471 (w693912726.1, 6 m, walkers and two-wheelers); across the median: w80940712.0 at x 0.265 to 0.266 (6 m); south: the lane at the gurudwara east wall x 0.333 (w1150383463.0, 3 m), Moti Bazar x 0.045 (w82946131.0, 1.8 m), Katara Nawab x 0.022 (w1362943967.0, 3.5 m)"
+  },
+  "section": {
+   "_doc": "North to south across the Chowk at the gurudwara (x 0.29). game: the signed network and the golden Chowk kit (P2-047, P2-310); photos: what C7 to C13 and the owner photos show. The signed road wins; a difference goes outside the walking pieces (no road change).",
+   "rows": [
+    {
+     "part": "north fronts",
+     "game": "building line about y_north + 0.0083",
+     "photos": "three to five storey shop-houses wall to wall, lit boxes and vertical boards stacked two or three high, bunting and yellow and blue striped banners (C11, C12)"
+    },
+    {
+     "part": "north shop-front walk",
+     "game": "about 3 m, a step (0.15 m) over the paving with a darker step stone and a tactile line, as the golden C3",
+     "photos": "shop platforms meet the sandstone; goods and counters at the fronts (C11, C12)"
+    },
+    {
+     "part": "north half",
+     "game": "6.6 m walking street w80940694.8, red sandstone, flush",
+     "photos": "red and pink sandstone slabs wall to wall, cycle rickshaws and the crowd (owner 01, C12)"
+    },
+    {
+     "part": "median",
+     "game": "about 4.4 m between the pieces: the planted bed line",
+     "photos": "beds fenced in green net with shrubs, sandstone stump bollards in rows along the bed edges, heritage double-arm lamps, terracotta urns with clipped trees, red jaali screens near the gurudwara (owner 01, C7)"
+    },
+    {
+     "part": "south half",
+     "game": "6.6 m walking street w44141357.4/1, red sandstone, flush",
+     "photos": "as the north half (owner 01)"
+    },
+    {
+     "part": "gurudwara forecourt",
+     "game": "the front of OSM way/265824668 on about y 4.789 to 4.794, 1 to 4 m from the south piece's edge",
+     "photos": "the ornamental gateway, steps, planters, palms, the name stone (C9, C10, owner 04)"
+    }
+   ],
+   "widthCheck": "Owner 01 and C12 show about 25 to 30 m between the fronts with the median beds in the middle; the network gives two 6.6 m pieces 11 m apart, so about 28 m front to front with the 3 m walks. They agree. The fountain enclosure of C3 is about 10 to 12 m across, wider than the 4.4 m between the pieces: it becomes an elongated octagon about 4.2 m across and 9 m along the median, off both pieces (see plot K2). No road change and no owner notice.",
+   "levels": "One level of sandstone from front to front; the shop-front walk a step (0.15 m) above it; the gurudwara forecourt steps up to its gateway (landmark build); median beds raised 0.3 to 0.45 m behind their bollards."
+  },
+  "plots": [
+   {
+    "id": "N1",
+    "side": "north",
+    "x": [0.4, 0.513],
+    "what": "north fronts east of the gurudwara end; the lane at x 0.471 runs north; the Central Baptist Church stands behind the fronts at about x 0.405 to 0.430 (OSM way/320348674), its gate front only (respect rule)",
+    "buildings": "shop-houses of three to five storeys, faded cream, pink and white plaster, arched windows, balconies (layout study Blocks and floors)",
+    "frontage": "open shops 3 to 5 m wide on raised platforms, shutters, goods hung out",
+    "trades": ["cloth", "sweet", "shoes"],
+    "signage": "boards stacked two or three high, Hindi first with English",
+    "wires": "spans cross high at the lane mouth, never under 8 m over the walking pieces",
+    "evidence": "layout study; C11, C12; OSM"
+   },
+   {
+    "id": "N2",
+    "side": "north",
+    "x": [0.285, 0.4],
+    "what": "the north fronts opposite the gurudwara: the busiest boards of the zone",
+    "buildings": "shop-houses of three and four storeys; a small domed front between them (C11)",
+    "frontage": "saree and suiting houses, a dosa and snack eatery, sweet shops; lit and stocked to the platform edge",
+    "trades": ["cloth", "eatery", "sweet", "phones"],
+    "signage": "lit boxes and vertical boards stacked three high, brand boxes; at dusk most are lit (C11, C12)",
+    "encroachment": "counters and goods at the fronts, never on the walking pieces",
+    "bunting": "strings of pennants and striped banners along the first floor (C11, C12)",
+    "evidence": "C11 and C12 (2025-12-01, 17:31)"
+   },
+   {
+    "id": "N3",
+    "side": "north",
+    "x": [0.245, 0.285],
+    "what": "the H.C. Sen Marg mouth onto the fountain chowk; the Bhai Mati Das museum behind at about [0.289, 4.834] (OSM)",
+    "access": "autos and two-wheelers in the lane, walkers and cycle rickshaws onto the Chowk; no car parks on the Chowk (the 2024 night photo shows cars after 21:00; the game keeps the Chowk car free, owner 2026-11-18)",
+    "frontage": "corner shops turning into the lane; saree and suiting fronts face the fountain (C3: Sindoor Saree Kendra, Raymond)",
+    "trades": ["cloth", "tea_stall"],
+    "wires": "a tangle over the lane mouth",
+    "evidence": "C3 (2024-03-12); final_network.json"
+   },
+   {
+    "id": "N4",
+    "side": "north",
+    "x": [0.02, 0.245],
+    "what": "north fronts west",
+    "buildings": "older shop-houses in faded white, pink and yellow plaster, arched and grilled windows, clothes drying on balconies, AC units, a lattice frame on a roof (C13)",
+    "frontage": "shops under painted boards, an Ayurvedic store, chemists, shoes, cloth",
+    "trades": ["cloth", "chemist", "shoes", "sweet"],
+    "signage": "painted and printed boards, a few lit boxes",
+    "evidence": "C13 (2026-02-16)"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [0.34, 0.513],
+    "what": "south fronts east of the gurudwara",
+    "buildings": "shop-houses of three to five storeys",
+    "frontage": "sweet shops with the jalebi corner at the lane mouth, jewellers toward the lane, cloth",
+    "trades": ["sweet", "jeweller", "cloth", "phones"],
+    "signage": "stacked boards, Hindi first with English",
+    "evidence": "layout study (Dariba Kalan [16], saris, sweets, electronics, shoes); block sheet (cloth and sweets)"
+   },
+   {
+    "id": "S2",
+    "side": "south",
+    "x": [0.329, 0.34],
+    "what": "the lane mouth at the gurudwara's east wall (w1150383463.0, 3 m, walkers and two-wheelers; unnamed in the map data; Dariba Kalan opens on this side near here, layout study pin [16]: name it only after a photo confirms)",
+    "access": "walkers and two-wheelers; two-wheelers park in the mouth, never across it (layout study Parking)",
+    "evidence": "final_network.json; layout study"
+   },
+   {
+    "id": "S3",
+    "side": "south",
+    "x": [0.252, 0.332],
+    "what": "Gurudwara Sis Ganj Sahib, the front on the Chowk (OSM way/265824668, about 80 by 37 m; landmark build P2-371, not a generator plot). Quiet ground: the respect rule (GAME.md, DELHI_WORLD.md 3): no stall, vendor cart, parked vehicle, fight or chase set piece on the forecourt or in the gateway",
+    "buildings": "cream and pink sandstone front with jaali windows lit warm at dusk, gold domes and chhatri kiosks on the roof line, the Nishan Sahib mast (C7, C8, C10, owner 01, 04)",
+    "frontage": "the ornamental gateway: peach-cream with maroon edging, carved white and pink inlay arches, a lit soffit (C9, C10); the shoe deposit, the hand wash and the langar entrance belong to the landmark build",
+    "signage": "Gurmukhi first on the gurudwara boards, with Hindi and English; event boards at the gate (C9, C10)",
+    "furniture": [
+     {
+      "kind": "cc_name_stone",
+      "at": [0.27, 4.793],
+      "count": "1, the four-script Chandni Chowk name stone before the gurudwara (owner 04)"
+     },
+     {
+      "kind": "cc_planter_terracotta",
+      "count": "4 to 8 big urns with clipped trees along the forecourt edge (C7, C8)"
+     },
+     {
+      "kind": "veg_planter_sapling",
+      "count": "2 to 4, the clipped trees in the urns (C8)"
+     },
+     {
+      "kind": "stall_glass_counter",
+      "count": "1 or 2 glass food counters by the gate (C8)"
+     },
+     {
+      "kind": "plot_barricade",
+      "count": "1 or 2 yellow Delhi Police barricades at the gate (C9, C10)"
+     },
+     {
+      "kind": "veg_palm",
+      "count": "2 to 4 palms in the forecourt (owner 04, C12)"
+     }
+    ],
+    "evidence": "C7 (16:53), C8, C9, C10 (17:30), owner 01 and 04; OSM way/265824668"
+   },
+   {
+    "id": "S4",
+    "side": "south",
+    "x": [0.225, 0.252],
+    "what": "Shahi Sunehri Masjid (OSM way/265824671, small, 1721) and the Kotwali beside it: fronts only, respect rule; the masjid's small domes read beside the gurudwara",
+    "evidence": "OSM; layout study pin [7]"
+   },
+   {
+    "id": "S5",
+    "side": "south",
+    "x": [0.02, 0.225],
+    "what": "south fronts west, with the gali mouths Moti Bazar (x 0.045) and Katara Nawab (x 0.022)",
+    "buildings": "shop-houses of three to five storeys",
+    "frontage": "cloth and shoe shops, a chemist",
+    "trades": ["cloth", "shoes", "chemist"],
+    "parking": "two-wheelers in the gali mouths only (layout study Parking)",
+    "wires": "spans over the gali mouths",
+    "evidence": "layout study; final_network.json"
+   },
+   {
+    "id": "K1",
+    "side": "chowk",
+    "x": [0.022, 0.513],
+    "what": "the Chowk inside PD-02: red sandstone from front to front, the two walking pieces, the median bed line and the shop-front walks (the golden C3 kit)",
+    "median": "beds fenced in green net (cc_median_fence) with shrubs, sandstone bollards along both bed edges, heritage double-arm lamps on the bed line every 20 to 25 m, terracotta urns with saplings at bed ends, red jaali screens in runs only near the gurudwara (owner 01, C7)",
+    "sides": "a bollard line on each shop-front walk step as in the golden C3; sandstone kiosks only east of x 0.36 (none in owner 01 or C12 near the gurudwara)",
+    "access": "walkers, cycle rickshaws and bikes; two-wheelers pass; no car, auto or e-rickshaw parked or moving (golden row 7). M04: the fixer's scooter getaway runs along the halves from a PD-05 lane mouth to the Red Fort end (P2-372 route_m04_main_road), so nothing stands on a walking piece",
+    "evidence": "owner 01 and 02, C7, C11, C12"
+   },
+   {
+    "id": "K2",
+    "side": "chowk",
+    "x": [0.249, 0.259],
+    "y": [4.8, 4.805],
+    "what": "the fountain chowk (Bhai Mati Das Chowk, Shaheedi Sthal): the fountain in the median about 11 m west of the median crossing w80940712.0, centre about [0.254, 4.8027]; quiet ground (a memorial), respect rule",
+    "landmark": "the fountain column in red and white bands with a bowl on top, inside an octagonal sandstone jaali enclosure lit warm (C3); built as an elongated octagon about 4.2 m across and 9 m along the median (section widthCheck); landmark build P2-371",
+    "furniture": [
+     {
+      "kind": "cc_fountain_chowk",
+      "at": [0.254, 4.8027],
+      "count": "1"
+     },
+     {
+      "kind": "lamp_high_mast",
+      "at": [0.245, 4.8027],
+      "count": "1, on the median just west of the enclosure, clear of the crossing piece at x 0.265 (C3, C9, C10)"
+     },
+     {
+      "kind": "cc_planter_terracotta",
+      "count": "6 to 12 potted plants round the enclosure (C3)"
+     },
+     {
+      "kind": "cc_lamp_heritage",
+      "count": "2 to 4 round the chowk (C3)"
+     },
+     {
+      "kind": "plot_barricade",
+      "count": "2 to 4 yellow Delhi Police barricades at the enclosure (C3)"
+     }
+    ],
+    "evidence": "C3 (2024-03-12, 02:35: the fountain, the high mast, a gold dome at the left edge); OSM: the H.C. Sen Marg mouth and the median crossing at x 0.265, the Bhai Mati Das museum at [0.289, 4.834]. The exact spot is an estimate within about 15 m; P2-371 confirms it on the satellite."
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchors of PD-02 (harness/design/map/block_sheet.json): both quiet ground.",
+   "fountain_chowk": {
+    "plot": "K2",
+    "at": [0.254, 4.8027],
+    "world": [875.6, -4335.5]
+   },
+   "gurudwara_dome": {
+    "plot": "S3",
+    "at": [0.291, 4.773],
+    "world": [912.6, -4305.8],
+    "note": "the footprint centre of OSM way/265824668; the gold domes stand on its front half"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "dome_from_east",
+    "what": "the gold domes of Sis Ganj seen down the south half from x 0.45 (view pd02_dome_from_east)",
+    "band": "the south half and the median line from x 0.45 west to x 0.33, 6 m either side of the median line",
+    "rule": "inside the band nothing over 8 m above the paving except the lamp heads: no billboard, banner, truss, hoarding or tree crown; bunting stays on the fronts"
+   },
+   {
+    "id": "gurudwara_front",
+    "what": "the gateway and front seen across the Chowk from the north half (view pd02_gurudwara_front)",
+    "band": "x 0.27 to 0.31 from the north fronts to the gateway",
+    "rule": "no kiosk, tree crown, truss or stall in front of the gateway; the median beds stay under 1.8 m there"
+   },
+   {
+    "id": "fountain_open",
+    "what": "the fountain chowk reads as a square (views pd02_fountain_e and pd02_hcsen_mouth)",
+    "band": "5 m round the enclosure",
+    "rule": "only the high mast, lamps, planters and barricades inside it; no kiosk or stall"
+   }
+  ],
+  "signage": {
+   "scripts": "shop boards Hindi first with English, some Urdu; the gurudwara Gurmukhi first; the name stone in four scripts: English, Hindi, Punjabi, Urdu (owner 04)",
+   "mix": "the golden C1 mix (about 40 percent lit acrylic boxes, 30 percent painted tin and wood, 20 percent flex, 10 percent vertical boards): C11 and C12 agree, with more vertical lit boards and brand boxes on the north fronts opposite the gurudwara"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-02, each with its room net card (tex_room_<trade>_net and _net_night, harness/requests/assets.json; game/world/kits/room_nets.gd). This area keeps the golden cards. A trade with no card is new for the art task.",
+   "rows": [
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "saree, lehenga and suiting houses (C11, C12, C3)",
+     "plots": ["N1", "N2", "N3", "N4", "S1", "S5"]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "halwais and the jalebi corner at the lane mouth (block sheet: cloth and sweets)",
+     "plots": ["N1", "N2", "N4", "S1"]
+    },
+    {
+     "trade": "jeweller",
+     "card": "tex_room_jeweller_net",
+     "what": "silver and gold jewellers toward the Dariba Kalan mouth (layout study pin [16])",
+     "plots": ["S1"]
+    },
+    {
+     "trade": "shoes",
+     "card": "tex_room_shoes_net",
+     "what": "shoe shops (layout study Blocks and floors)",
+     "plots": ["N1", "N4", "S5"]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "electronics and phone accessory shops (layout study Blocks and floors)",
+     "plots": ["N2", "S1"]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "chemists and the Ayurvedic store (C13)",
+     "plots": ["N4", "S5"]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter at the H.C. Sen Marg corner",
+     "plots": ["N3"]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "new": true,
+     "what": "dosa, chaat and snack eateries with a counter at the front and a few tables inside (C11, C12: the dosa eatery board); NEW: no card yet, for the art task",
+     "plots": ["N2"]
+    }
+   ]
+  },
+  "delta": {
+   "_doc": "Every kind the PD-02 plots want that asset set PD-01 lacks (node harness/bin/asset_library.mjs plans PD-01, 30 kinds). At most 6 go to the PD-02 props (P2-371 anchors, P2-372 dressing), each with its planned source (harness/data/asset_library.json sources); the rest are polish rows. The gurudwara front, its gateway, domes and Nishan Sahib are the landmark build of P2-371, not props.",
+   "props": [
+    {
+     "kind": "cc_fountain_chowk",
+     "source": "code_model",
+     "what": "the fountain column in red and white bands with a bowl on top inside an octagonal sandstone jaali enclosure with a lit base, an elongated octagon about 4.2 by 9 m; medium budget, seen at 3 to 15 m",
+     "photos": "C3 (2024-03-12)",
+     "for": "P2-371"
+    },
+    {
+     "kind": "lamp_high_mast",
+     "source": "code_model",
+     "what": "a tall high mast lamp (about 20 to 25 m) with a ring of flood heads, on a square base",
+     "photos": "C3, C9, C10",
+     "for": "P2-371"
+    },
+    {
+     "kind": "cc_name_stone",
+     "source": "code_model",
+     "what": "the carved red sandstone name stone, Chandni Chowk in English, Hindi, Punjabi and Urdu, on a plinth about 1.2 m high",
+     "photos": "owner 04",
+     "for": "P2-371"
+    },
+    {
+     "kind": "stall_glass_counter",
+     "source": "code_model",
+     "what": "a steel and glass food counter on legs with a lit top (prasad or snacks), about 1.5 by 0.7 m",
+     "photos": "C8",
+     "for": "P2-371"
+    },
+    {
+     "kind": "bunting_festoon",
+     "source": "code_parametric",
+     "what": "strings of triangular pennants and striped cloth banners hung along the first floor of the fronts, from data (span, sag, colours)",
+     "photos": "C11, C12",
+     "for": "P2-372"
+    },
+    {
+     "kind": "veg_palm",
+     "source": "code_model",
+     "what": "a fan or date palm about 4 to 7 m in the forecourt and in big pots",
+     "photos": "owner 04, C12",
+     "for": "P2-371"
+    }
+   ],
+   "polish": [
+    {
+     "kind": "cc_bollard_round",
+     "source": "code_model",
+     "what": "the round sandstone stump bollard along the bed edges near the gurudwara (the octagonal bollard stands in)",
+     "photos": "C7, owner 01",
+     "for": "P2-308 polish batch"
+    },
+    {
+     "kind": "truss_event_gantry",
+     "source": "code_parametric",
+     "what": "a steel truss frame over the walk for events and gurpurab lights (temporary)",
+     "photos": "C7",
+     "for": "P2-308 polish batch"
+    },
+    {
+     "kind": "veg_planter_topiary",
+     "source": "code_model",
+     "what": "the big clipped ficus in an urn at the gurudwara (the sapling stands in)",
+     "photos": "C7, C8",
+     "for": "P2-308 polish batch"
+    }
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the Chowk inside PD-02 (both halves, the median and both shop-front walks, x 0.022 to 0.513, ring pd02_chowk of harness/data/zone_views.json) and once at the two places. A golden Chowk number is kept only where the PD-02 photos agree; otherwise the count comes from the photos named (area sheet C numbers, owner photo numbers). Kinds outside set PD-01 are the delta list above.",
+   "props": {
+    "chowk": {
+     "_doc": "per 100 m of the Chowk in PD-02",
+     "cc_bollard_octagonal": [140, 170],
+     "_cc_bollard_octagonal": "golden; owner 01 and C7 agree (rows along both bed edges and the walk lines)",
+     "cc_planter_terracotta": [14, 20],
+     "_cc_planter_terracotta": "golden; C7 and owner 01 agree",
+     "veg_planter_sapling": [7, 10],
+     "_veg_planter_sapling": "golden; C7 and C8 agree",
+     "cc_jaali_screen": [8, 16],
+     "_cc_jaali_screen": "from the photos: owner 01 shows green net beds for most of the length, C7 jaali runs only near the gurudwara (golden 16 to 30)",
+     "cc_median_fence_m": [60, 80],
+     "_cc_median_fence_m": "golden; owner 01 agrees",
+     "veg_median_shrub_beds": [4, 5],
+     "_veg_median_shrub_beds": "golden; owner 01 agrees",
+     "cc_lamp_heritage": [8, 10],
+     "_cc_lamp_heritage": "golden; owner 01, owner 02 and C12 agree",
+     "cc_kiosk_sandstone": [2, 6],
+     "_cc_kiosk_sandstone": "from the photos: none in owner 01 or C12 near the gurudwara (golden 4 to 8)",
+     "dustbin_street": [1, 2],
+     "_dustbin_street": "from the photos: owner 01 (an MCD twin bin on a post by a lamp)",
+     "kit_cables": [2, 6],
+     "_kit_cables": "from the photos: C7 and C11 (spans still cross at the gurudwara end), area sheet",
+     "bunting_festoon": [2, 6],
+     "_bunting_festoon": "from the photos: C11 and C12 (runs along the north fronts); a delta kind"
+    },
+    "places": {
+     "_doc": "once: the fountain chowk (K2, area pd02_fountain) and the gurudwara front (S3, area pd02_gurudwara_front)",
+     "cc_fountain_chowk": [1, 1],
+     "lamp_high_mast": [1, 1],
+     "cc_lamp_heritage": [2, 4],
+     "cc_planter_terracotta": [10, 20],
+     "veg_planter_sapling": [2, 4],
+     "plot_barricade": [3, 6],
+     "cc_name_stone": [1, 1],
+     "stall_glass_counter": [1, 2],
+     "_evidence": "C3 (the fountain, high mast, pots, barricades), C8 (counter, urns), C9 and C10 (barricade at the gate), owner 04 (name stone)"
+    },
+    "trees": {
+     "gurudwara_palms": [2, 4],
+     "_gurudwara_palms": "owner 04 and C12",
+     "median_saplings": "the planter saplings above; no big crown inside the dome_from_east band"
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json PD-02 rows: the only copy of the numbers the scripts check (P2-146: one place, no copy); here the evidence of each row",
+    "rows": {
+     "7": {
+      "what": "vehicles on the Chowk",
+      "from": "golden row 7 (inside: cycle rickshaws, scooters and motorbikes; no car, auto or e-rickshaw; cycle rickshaws at walking pace)",
+      "evidence": "owner 01, C12 agree (cycle rickshaws with red canopies, no motor traffic by day)"
+     },
+     "8": {
+      "what": "handcarts and vendor carts",
+      "from": "the photos: 1 to 4 per 100 m (golden 2 to 5 counted on the market strip of Netaji Subhash Marg)",
+      "evidence": "owner 01 (two handcarts in about 100 m)"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "golden Chowk ranges by day (40 to 90) and dusk (48 to 108); night 20 to 60 from the photo",
+      "evidence": "owner 01, C11 and C12 agree by day and dusk; owner 02 (crowds after rain at night)"
+     },
+     "12": {
+      "what": "animals",
+      "from": "none set: no PD-02 photo shows pigeons or dogs; the life task counts them only once a photo shows them",
+      "evidence": "none"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-02: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground of final_network.json (node tools/plots/zone_ground.mjs --zone PD-02)",
+   "board": "harness/data/benchmark.json views pd02_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-02 so it joins the PD-02 judge packet only",
+   "target": "harness/data/target_board.json pd02_chowk_east (its own frames: harness/design/target/PD-02/ and the owner photos 01, 02, 04)"
+  },
+  "uses": "M04 (the fixer walks the bazaar crowd and the scooter getaway runs along the Chowk), M06 (the package carried across the Chowk), M57 (a Chowk rooftop), M67 (the dawn drive down the empty Chowk)"
  }
 }

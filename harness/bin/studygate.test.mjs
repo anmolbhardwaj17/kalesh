@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { FACT_KINDS, GATED_TYPES, LIGHTS, entriesOfZone, entriesOfArea, factsProblems, loadStudyContext, namedZones, zonesOfTask, resolveZone, zoneStatus, studyGate } from './studygate.mjs';
+import { FACT_KINDS, GATED_TYPES, LIGHTS, entriesOfZone, entriesOfArea, factsProblems, loadStudyContext, namedZones, zonesOfTask, resolveZone, zoneStatus, studyGate, placesOf, statusLine } from './studygate.mjs';
 import { FACT_KINDS as ZONEFIT_KINDS, checkFactsFile } from '../../tools/bake/areas/zonefit.ts';
 import * as target from '../../tools/benchmark/target.mjs';
 
@@ -109,6 +109,28 @@ describe('studygate.mjs pure logic', () => {
     expect(zoneStatus('XE-01', ctx).missing).toEqual(['target frames for dusk (board entries xe)']);
     expect(zoneStatus('XF-01', ctx).missing[0]).toContain('a layout study that covers XF-01');
     expect(zoneStatus('nowhere', ctx).missing[0]).toContain('neither a block zone');
+  });
+
+  it('names the zone place of a blueprint (P2-366): the zone asked about only, every place for an area; no place is not missing', () => {
+    expect(placesOf({ area: 'a', blocks: [], golden: { zone: 'XA-01' }, pd02: { zone: 'XA-02' }, _doc: { zone: 'X' }, restyle: { x: 1 } })).toEqual({ 'XA-01': 'golden', 'XA-02': 'pd02' });
+    expect(placesOf(null)).toEqual({});
+    fs.writeFileSync(path.join(root, 'harness/data/blueprints/alpha.json'), JSON.stringify({ area: 'alpha', blocks: [{ id: 'A1', ring: [], type: 'shop_house', floors: 2 }], xa01: { zone: 'XA-01', plots: [] }, other: { zone: 'XF-01' } }));
+    const c = loadStudyContext(root);
+    const z = zoneStatus('XA-01', c);
+    expect(z.parts[0].places).toEqual([{ zone: 'XA-01', place: 'xa01' }]);
+    expect(statusLine(z)).toBe('XA-01 [zone]: alpha (study ok, facts 2, blueprint ok, place xa01); target frames day 1, dusk 1, night 1 from xa: READY');
+    expect(statusLine(zoneStatus('alpha', c))).toContain('blueprint ok, place xa01 (XA-01), other (XF-01))');
+    expect(statusLine(zoneStatus('XE-01', c))).toContain('eps (study ok, facts 2, blueprint ok);');
+  });
+
+  it('the real repo: PD-02 is ready on the pd02 place of chandni_chowk_main and its own board entry (P2-366)', () => {
+    const c = loadStudyContext(REPO);
+    const s = zoneStatus('PD-02', c);
+    expect(s.ok).toBe(true);
+    expect(s.parts.find((p) => p.area === 'chandni_chowk_main').places).toEqual([{ zone: 'PD-02', place: 'pd02' }]);
+    expect(s.frames.entries).toContain('pd02_chowk_east');
+    // the PD-02 entry names no area, so PD-01 reads none of its frames
+    expect(zoneStatus('PD-01', c).frames.entries).not.toContain('pd02_chowk_east');
   });
 
   it('a broken facts file or blueprint counts as missing; an open-ground blueprint with only clear rings counts', () => {
