@@ -5616,47 +5616,46 @@
     {
       "id": "lm_red_fort",
       "task": "P2-440",
-      "date": "2026-11-26",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder P2-440",
-      "commit": "c76a264e",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-440 e11233b",
+      "commit": "e11233b",
+      "source": {
+        "report": "harness/data/critic/P2-440/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-440",
+        "commit": "e11233b"
+      },
       "sheet": "harness/reports/reality/lm_red_fort.jpg",
       "refs": [],
       "scores": {
-        "shape": 7.5,
-        "size": 7.5,
-        "material": 6.5,
-        "wear": 6,
-        "detail": 6.5,
-        "mounting": 7.5,
-        "light": 7,
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 6.5,
+        "light": 5,
         "game": 7
       },
-      "average": 6.94,
+      "why": {
+        "shape": "wide shallow grass trough, sloped outer bank, red coping, wall-side revetment read like C7 and C6 photos (rf_moat_14m_day, rf_moat_bridge_day",
+        "size": "about 22 m wide, 2.5 m deep, revetment 3 m, coping 0.5 m, reads as the real dry moat not a slot (rf_moat_14m_day",
+        "material": "revetment is bright orange regular tiles, much lighter and neater than the photos' dark red washed rubble; grass is flat saturated green (rf_moat_apron_2m_day, rf_moat_bridge_day",
+        "wear": "revetment and bank have no soot, damp, weed or patchy dry grass; the bank is a smooth green ramp (rf_moat_bridge_day",
+        "detail": "drain channel and coping present, but the bank has no near detail layer, no tufts, no stones (rf_moat_bridge_day",
+        "mounting": "grass meets forecourt sand in a wavy line (ok); at 2 m a dark open gap runs between wall foot and revetment (rf_moat_apron_2m_day",
+        "light": "at night a cream flood blows out about a third of the near bank and the bed, no visible lamp is the source (rf_moat_bridge_night",
+        "game": "a walkable moat edge a player reads as a real ditch"
+      },
+      "average": 6.25,
       "meets": false,
       "pass": false,
-      "notes": "Moat section only (P2-440): wide shallow grass ditch 2.5 m, 6 m grass outer bank, low red coping, red stone revetment at the wall's foot and round bastions, against C5, C6, C7, C9. Revetment reads as laid slabs, the photos show smaller washed rubble; drain channel shows in the bed; grass flat and bright.",
+      "notes": "Average 6.25. Next: dim the barbican-end night flood, darker irregular revetment, wear, grass tufts and dry patches, close the wall-foot gap",
       "status": "redo",
-      "round": 10,
+      "round": 11,
       "history": [
-        {
-          "date": "2026-11-24",
-          "scorer": "critic",
-          "by": "verifier P2-311 5c0226b",
-          "average": 6.63,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 7,
-            "material": 6,
-            "wear": 6,
-            "detail": 6.5,
-            "mounting": 7,
-            "light": 6.5,
-            "game": 7
-          }
-        },
         {
           "date": "2026-11-24",
           "scorer": "builder",
@@ -5737,6 +5736,23 @@
             "material": 7,
             "wear": 6,
             "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder P2-440",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
             "mounting": 7.5,
             "light": 7,
             "game": 7
