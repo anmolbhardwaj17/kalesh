@@ -10,6 +10,7 @@ const Modules := preload("res://world/kits/kit_modules.gd")
 const KIT_SHADER := preload("res://render/shaders/kit_b.gdshader")
 ## the shells' variant of the kit shader (P2-103: only the shell branches compiled, kit_shell a constant)
 const SHELL_SHADER := preload("res://render/shaders/kit_shell_b.gdshader")
+const FacadeLogic := preload("res://world/kits/facade_logic.gd")
 ## the close range surfaces' variant (P2-103: the part code 13 quads of every module on a surface of their own)
 const SURF_SHADER := preload("res://render/shaders/kit_surf_b.gdshader")
 const POOL_SHADER := preload("res://render/shaders/sign_pool.gdshader")
@@ -105,6 +106,9 @@ func _init(with_materials := true) -> void:
 			var ss: Array = SHELL_SIGNS.get(kit, [0.0, 0.0])
 			sm.set_shader_parameter("shell_signs", float(ss[0]))
 			sm.set_shader_parameter("shell_glow", float(ss[1]))
+			# (P2-434) far shell boards only up to the floors over the shop (facade_logic.gd TOP_SIGN_FLOOR, as the modules)
+			sm.set_shader_parameter("shell_sign_floors", FacadeLogic.TOP_SIGN_FLOOR)
+			sm.set_shader_parameter("shell_sign_flip", true)
 			# (P2-095) the kit's own wall image on its far shells, as on its modules
 			sm.set_shader_parameter("kit_wall_close", int(Surf.WALLS.get(kit, -1)))
 			shell_materials[kit] = sm

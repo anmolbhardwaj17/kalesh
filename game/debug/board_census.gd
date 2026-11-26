@@ -1,13 +1,16 @@
-## (P2-362) The shop board census of the live city: debug hook city('boards', {at: [x, z], radiusM, list}). Every front
-## board of the streamed tiles (kit_modules.gd PIECES slot front: board, board_tilt, board_lamp, flex, glow) and every
-## blade over a shop with its bay's room (the custom data the kit shader reads) and the cells the shader can draw on it
-## (board_trades.gd cells_for, the sign_trade table of surface_b.gdshaderinc). A front board matches when it has cells
-## and every one of them names its room's trade; a blade when every one names that trade or no shop trade (a clinic
-## upstairs). A sign over a bay with no shop room (a window bay, a home) is counted apart. Reads only.
+## (P2-362) The shop board census of the live city: debug hook city('boards', {at: [x, z], radiusM, list, facade}). Every
+## front board of the streamed tiles (kit_modules.gd PIECES slot front: board, board_tilt, board_lamp, flex, glow) and
+## every blade over a shop with its bay's room (the custom data the kit shader reads) and the cells the shader can draw
+## on it (board_trades.gd cells_for, the sign_trade table of surface_b.gdshaderinc; P2-434: the one cell picked for it
+## when the custom data carries a pick). A front board matches when it has cells and every one of them names its room's
+## trade; a blade too (P2-434: no more a business with no shop room over a shop). A sign over a bay with no shop room
+## (a window bay, a home) is counted apart. `facade: true` adds the facade census (facade_census.gd: stairs by doors and
+## awnings, board twins, boards above the second floor or over no shop, mirrored boards, far shell boards). Reads only.
 extends RefCounted
 
 const Rooms := preload("res://world/kits/interior_rooms.gd")
 const BoardTrades := preload("res://world/kits/board_trades.gd")
+const FacadeCensus := preload("res://debug/facade_census.gd")
 
 
 ## {tableMs (reading the table once), boards, shops, matched, mismatched, noRoom, byKit: {kit: {shops, matched}}, byTrade: {trade: n}, blades: {shops,
@@ -58,6 +61,9 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 					continue
 			var res := bt.cells_for(kit, grp, room)
 			var g: int = res[0]
+			var pick := Rooms.pick_of(mm.get_instance_custom_data(i).a)
+			if pick >= 0 and pick < (res[1] as Array).size():
+				res = [g, [res[1][pick]]]
 			var cell_trades := []
 			var cell_names := []
 			for c: int in res[1]:
@@ -65,7 +71,7 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 				cell_names.append(str((names.get(kit, {}) as Dictionary).get("%d:%d" % [g, c], "?")))
 			var ok := not cell_trades.is_empty()
 			for t: String in cell_trades:
-				if t != trade and not (blade and t == ""):
+				if t != trade:
 					ok = false
 			var row := {"x": snappedf(p.x, 0.01), "y": snappedf(p.y, 0.01), "z": snappedf(p.z, 0.01), "kit": kit, "piece": piece, "room": trade,
 				"group": BoardTrades.GROUPS[g], "cellTrades": cell_trades, "cells": cell_names}
@@ -90,6 +96,11 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 				if (rep.bad as Array).size() < 20:
 					(rep.bad as Array).append(row)
 			rep.byKit[kit] = bk
+	if o.get("facade", false):
+		var t1 := Time.get_ticks_usec()
+		rep["facade"] = FacadeCensus.run(b, at, sqrt(r2))
+		rep["shells"] = FacadeCensus.shells(b, at, sqrt(r2))
+		rep["facadeMs"] = snappedf(float(Time.get_ticks_usec() - t1) / 1000.0, 0.1)
 	return {"ok": true, "result": rep}
 
 

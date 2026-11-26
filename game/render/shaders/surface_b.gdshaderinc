@@ -54,6 +54,11 @@ global uniform float kit_shut;
 // the share of those boards that are lit boxes
 uniform float shell_signs = 0.0;
 uniform float shell_glow = 0.2;
+// (P2-434) the highest floor (ground 0) a far shell draws a board on: a sign belongs to the shop under it, not to the
+// ninth floor of a tower (look judge PD-01 v09, v15); the module boards keep the same rule (facade_logic.gd)
+uniform int shell_sign_floors = 2;
+// (P2-434) boards on a far shell whose facade UV runs against the wall are turned the right way round (false: the A/B)
+uniform bool shell_sign_flip = true;
 // shop and window interiors (P2-056, game/world/kits/interior_rooms.gd): the owner's one-point perspective room images as
 // one array (day layers 0..13, night 14..27), each room's back wall in its image, flags (1 lettered: never mirrored), and
 // a switch (0 until the images are loaded, or for the cost A/B: the dark stand-in interior)
@@ -92,6 +97,11 @@ uniform int sign_trade[256];
 // one of an entry's cells, the k-th with k = h times their count (h a bay hash in 0..1)
 int sign_pick(int e, float h) {
 	int k = int(h * float(sign_trade[e * 4]) * 0.9999);
+	return (sign_trade[e * 4 + 1 + k / 6] >> (5 * (k % 6))) & 31;
+}
+// (P2-434) the k-th of an entry's cells, k picked on the CPU so no board text stands twice in a row (facade_logic.gd)
+int sign_pick_k(int e, int k) {
+	k = clamp(k, 0, max(sign_trade[e * 4] - 1, 0));
 	return (sign_trade[e * 4 + 1 + k / 6] >> (5 * (k % 6))) & 31;
 }
 // few and flat varyings (P2-010 perf: the module vertex stream is the main cost of the city): the wall colour and
@@ -478,7 +488,7 @@ void vertex() {
 #ifndef KIT_SURF
 		// (P2-350) a shop drawn as a real folded room (its room code carries ROOM_FOLD, game/world/kits/folded_rooms.gd):
 		// the module's interior mapped room quad goes, the recess and its box room stand behind the opening instead
-		if (UV2.x > 11.9 && UV2.x < 12.1 && INSTANCE_CUSTOM.a >= 2.0 * float(ROOM_FOLD + 1)) {
+		if (UV2.x > 11.9 && UV2.x < 12.1 && INSTANCE_CUSTOM.a >= 2.0 && ((int(floor(INSTANCE_CUSTOM.a * 0.5)) - 1) & ROOM_FOLD) != 0) {
 			VERTEX = vec3(0.0);
 		}
 #endif
@@ -529,13 +539,17 @@ void fragment() {
 	vec3 wnrm = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 k_tint = k_a.rgb;
 	float wear = k_a.a;
-	// a module's custom data carries its room with the wear (interior_rooms.gd encode: wear + 2 (room + 1))
+	// a module's custom data carries its room with the wear (interior_rooms.gd encode: wear + 2 (code + 1)); the code's
+	// low 5 bits are the room (31 none), then ROOM_FOLD, then (P2-434) a sign piece's board pick plus one
 	int k_room = -1;
+	int k_pick = -1;
 	if (!kit_shell && wear >= 2.0) {
 		float rr = floor(wear * 0.5);
 		wear -= 2.0 * rr;
-		k_room = int(rr) - 1;
-		k_room = k_room >= ROOM_FOLD ? k_room - ROOM_FOLD : k_room;
+		int kc = int(rr) - 1;
+		k_pick = (kc >> 6) - 1;
+		k_room = kc & 31;
+		k_room = k_room == 31 ? -1 : k_room;
 	}
 	float k_code = k_b.x;
 	float k_mode = k_b.y;
@@ -668,6 +682,8 @@ void fragment() {
 			float sdist = length(VERTEX);
 			if (shell_signs > 0.001 && sdist < 120.0 && k_uv.y >= 0.0) {
 				// boards, lettering and notices where a street has them: one hash set per bay and floor of this wall
+				// (P2-434) the second small board of a pier, so the two differ
+				float s_k = 0.0;
 				float sseed = dot(k_tint, vec3(91.0, 53.0, 17.0)) + floor(wnrm.x * 3.0 + 0.5) * 7.0 + floor(wnrm.z * 3.0 + 0.5) * 13.0;
 				vec2 hk = vec2(floor(k_uv.x) + sseed, floor(k_uv.y) * 3.7 + sseed * 0.37);
 				float h1 = hash12(hk);
@@ -716,9 +732,10 @@ void fragment() {
 						s_hash = h2;
 						s_scale = vec2(bay_m / 0.7, flr_m / 0.35);
 					}
-				} else if (code != 11) {
+				} else if (code != 11 && k_uv.y < float(shell_sign_floors + 1)) {
 					// upper floors: a board in the band under the window, two small boards on the pier left of it, and
-					// lettering painted on the plaster over it (the stacked fronts of the photos)
+					// lettering painted on the plaster over it (the stacked fronts of the photos); (P2-434) only on the
+					// floors over the shop, up to shell_sign_floors
 					float bh = min(flr_m * 0.19, 0.6);
 					float bw = min(bh * 4.0, bay_m * 0.84);
 					bh = bw * 0.25;
@@ -741,6 +758,7 @@ void fragment() {
 						s_scale = vec2(bay_m / sw, flr_m / (sw * 0.5));
 					} else if (h3 < shell_signs * 0.42 && sw > 0.45 && qb.x > 0.0 && qb.x < 1.0 && qb.y > 0.0 && qb.y < 1.0) {
 						s_grp = 6;
+						s_k = 1.0;
 						s_q = qb;
 						s_hash = h1;
 						s_scale = vec2(bay_m / sw, flr_m / (sw * 0.5));
@@ -750,6 +768,18 @@ void fragment() {
 						s_hash = h2;
 						s_scale = vec2(bay_m / lw, flr_m / (lw * 0.25));
 					}
+				}
+				// (P2-434) a facade UV that runs against the wall's tangent drew every board mirrored (look judge PD-01
+				// v08: Press Stationers read backwards): its x runs the other way
+				if (s_grp >= 0 && u_back && shell_sign_flip) {
+					s_q.x = 1.0 - s_q.x;
+				}
+				if (s_grp >= 0 && shell_sign_flip) {
+					// (P2-434) no board twice along a wall (look judge PD-01 b02_in_day: Kesar Elaichi Traders twice): the
+					// cell steps by 7 a bay (7 is prime to every group's count, so a wall's boards differ for 20 bays) and
+					// by 5 a floor from the wall's own draw (its colour and facing: constant over the wall, no flicker)
+					float run = floor(k_uv.x) * 7.0 + floor(k_uv.y) * 5.0 + floor(hash12(vec2(sseed, 4.1)) * 97.0) + (s_grp == 7 ? 3.0 : 0.0) + s_k * 3.0;
+					s_cell = int(mod(run, float(SIGN_GRID[s_grp].y)));
 				}
 			}
 		} else {
@@ -1019,16 +1049,34 @@ void fragment() {
 						g8 = 0;
 					}
 					if (sign_trade[te * 4] != 0) {
-						cell = sign_pick(te, k_var2);
+						cell = k_pick >= 0 ? sign_pick_k(te, k_pick) : sign_pick(te, k_var2);
 					}
 				} else if (slot == 3 && g8 == 6 && k_room >= 0 && k_room < 16 && sign_trade[(k_room * 4 + 3) * 4] != 0) {
-					// (P2-362) the blade over a shop names its trade or a business that is no shop (a clinic upstairs)
-					cell = sign_pick(k_room * 4 + 3, k_var2);
+					// (P2-362, P2-434) the blade over a shop names its trade
+					cell = k_pick >= 0 ? sign_pick_k(k_room * 4 + 3, k_pick) : sign_pick(k_room * 4 + 3, k_var2);
+				} else if (k_pick >= 0 && slot > 0 && !(g8 == 6 && slot == 3) && (g8 <= 2 || g8 == 6)) {
+					// (P2-434) a board of a wall with no shop behind it (wallboards, overboard, the boards over a stair
+					// door): a cell that names no shop trade, each board of the piece its own (the table's NO_SHOP entry)
+					int tn = 15 * 4 + (g8 == 6 ? 3 : g8);
+					if (sign_trade[tn * 4] == 0 && g8 <= 2 && sign_trade[15 * 16] != 0) {
+						// a flex sheet or glow box whose group names only shops: a painted board that names none (as a
+						// front board falls back to its trade's painted cells, a flex sheet shows the 4:1 cell as a band)
+						tn = 15 * 4;
+						if (g8 == 1) {
+							fq.y = clamp((k_uv.y - 0.165) * 1.49, 0.006, 0.994);
+						}
+						g8 = 0;
+					}
+					int nn = sign_trade[tn * 4];
+					if (nn > 0) {
+						cell = sign_pick_k(tn, (k_pick + slot * 3) % nn);
+					}
 				}
 				vec4 R = SIGN_RECT[g8];
 				ivec2 G = SIGN_GRID[g8];
 				if (cell < 0) {
-					cell = (int(k_var2 * float(G.y) * 0.9999) + int(k_var * 7.0) * slot + slot * 3) % G.y;
+					// (P2-434) a blade over a door and a vertical board take the cell picked for them (facade_logic.gd)
+					cell = k_pick >= 0 ? k_pick % G.y : (int(k_var2 * float(G.y) * 0.9999) + int(k_var * 7.0) * slot + slot * 3) % G.y;
 				}
 				vec2 cuv = R.xy + vec2(float(cell % G.x), float(cell / G.x)) * R.zw + fq * R.zw;
 				// (a sharper mip than the default, so a far board still shows dark letters on its ground and reads as a sign)

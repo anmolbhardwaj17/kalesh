@@ -90,6 +90,10 @@ const WINDOW := 1
 ## kits' shops and every upper window keep the shader rooms of P2-320.
 const FOLDED := {"bazaar": ["gf_shop"]}
 const FOLD := 32
+## (P2-434) the room bits of a code, the room a sign piece with a pick and no room carries, and the pick's unit
+const ROOM_BITS := 31
+const NO_ROOM := 31
+const PICK := 64
 
 
 static func index_of(room: String) -> int:
@@ -266,22 +270,37 @@ static func spill(code: int, available: Array, h: float) -> String:
 
 
 ## The fourth custom data float of a module instance: the wear (0..1) plus twice the room code plus one (0: no room).
+## The code is bits: the room (0..30, ROOM_BITS), FOLD (32) for a folded shop, and from PICK (64) up the board cell a sign
+## piece was given plus one (P2-434 facade_logic.gd, `with_pick`); every reader takes the room from the low bits.
 static func encode(wear: float, code: int) -> float:
 	return wear if code < 0 else wear + 2.0 * float(code + 1)
 
 
-## [wear, room code or -1] back from the custom data float (the shader does the same; a folded shop's FOLD is taken off).
+## [wear, room code or -1] back from the custom data float (the shader does the same; FOLD and the pick are taken off).
 static func decode(a: float) -> Array:
 	var r := floori(a * 0.5)
 	if a >= 2.0 and absf(a - 2.0 * r) <= 1.0001:
-		var code := r - 1
-		return [a - 2.0 * r, code - FOLD if code >= FOLD else code]
+		var room := (r - 1) & ROOM_BITS
+		return [a - 2.0 * r, -1 if room == NO_ROOM else room]
 	return [a, -1]
+
+
+## (P2-434) A room code with a sign's board pick on it (a bay with no room keeps NO_ROOM in the room bits).
+static func with_pick(code: int, pick: int) -> int:
+	var c := code if code >= 0 else NO_ROOM
+	return (c & (ROOM_BITS | FOLD)) + PICK * (pick + 1)
+
+
+## (P2-434) The board pick of a custom data float, or -1 for none (the shader's bay hash then picks the cell).
+static func pick_of(a: float) -> int:
+	if a < 2.0:
+		return -1
+	return ((floori(a * 0.5) - 1) / PICK) - 1
 
 
 ## (P2-350) True when the custom data float is a folded shop's (its code carries FOLD).
 static func is_folded(a: float) -> bool:
-	return a >= 2.0 * float(FOLD + 1)
+	return a >= 2.0 and ((floori(a * 0.5) - 1) & FOLD) != 0
 
 
 ## (P2-350) True when the part of the kit is drawn as a folded room.

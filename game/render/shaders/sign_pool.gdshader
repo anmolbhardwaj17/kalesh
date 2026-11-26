@@ -38,7 +38,8 @@ void vertex() {
 	if (vertical_cells == 1) {
 		vec3 o = MODEL_MATRIX[3].xyz;
 		float v2 = hash12(floor(o.xz * 4.0) * 0.23 + vec2(floor(o.y * 2.0) * 1.7, 3.1));
-		int cell = int(v2 * 8.0 * 0.9999) % 8;
+		int pk = bay_pick(INSTANCE_CUSTOM.a);
+		int cell = pk >= 0 ? pk % 8 : int(v2 * 8.0 * 0.9999) % 8;
 		lit = cell % 2 == 0 ? 1.0 : 0.0;
 	} else if (kit_night > 0.001 && board_dark(MODEL_MATRIX[3].xyz, INSTANCE_CUSTOM.a)) {
 		// (P2-313 round 2) a shut shop's front board is dark, and so is its light on the pavement and the wall, and its

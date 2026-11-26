@@ -16,10 +16,19 @@ const float SHOP_EARLY[14] = { 0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0
 // (P2-350) a shop drawn as a real folded room carries its room code plus ROOM_FOLD (interior_rooms.gd FOLD)
 const int ROOM_FOLD = 32;
 
-// the shop room of a bay's custom data (its fourth float), or -1 (no room); a folded shop's ROOM_FOLD taken off
+// the shop room of a bay's custom data (its fourth float), or -1 (no room): the code's low 5 bits (31 none), so a
+// folded shop's ROOM_FOLD and (P2-434) a sign's board pick are taken off (interior_rooms.gd decode)
 int shop_room(float custom_a) {
-	int r = custom_a >= 2.0 ? int(floor(custom_a * 0.5)) - 1 : -1;
-	return r >= ROOM_FOLD ? r - ROOM_FOLD : r;
+	if (custom_a < 2.0) {
+		return -1;
+	}
+	int r = (int(floor(custom_a * 0.5)) - 1) & 31;
+	return r == 31 ? -1 : r;
+}
+
+// (P2-434) the board cell picked for a sign piece (facade_logic.gd, interior_rooms.gd with_pick), or -1: the bay hash
+int bay_pick(float custom_a) {
+	return custom_a < 2.0 ? -1 : ((int(floor(custom_a * 0.5)) - 1) >> 6) - 1;
 }
 
 float shop_shut(vec3 o, float custom_a) {

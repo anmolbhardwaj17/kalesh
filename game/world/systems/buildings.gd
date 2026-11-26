@@ -18,6 +18,7 @@ const Rooms := preload("res://world/kits/interior_rooms.gd")
 const Layers := preload("res://world/kits/placement_layers.gd")
 const Folded := preload("res://world/kits/folded_rooms.gd")
 const ShellCut := preload("res://world/kits/shell_cut.gd")
+const Facade := preload("res://world/kits/facade_logic.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
@@ -54,6 +55,8 @@ var back_faces: Array = []
 var layers_dir := ""
 ## (P2-350) the folded kits' shops as real rooms (folded_rooms.gd); `--style-off=folded` keeps them shader rooms (the A/B)
 var folded_on := true
+## (P2-434) the facade logic (facade_logic.gd); `--style-off=facade` draws the pieces and boards as before it (the A/B)
+var facade_on := true
 ## the folded rooms of the live tiles: shops, shops whose wall the shell did not reach (left as shader rooms), shops
 ## whose opening the shell had only in part, and the opening area asked and cut (m2)
 var fold_stats := {"shops": 0, "unfolded": 0, "partial": 0, "holeM2": 0.0, "cutM2": 0.0}
@@ -69,6 +72,12 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	if lib.surfaces != null:
 		lib.surfaces.start()
 	folded_on = not "folded" in _style_off()
+	facade_on = not "facade" in _style_off()
+	if not facade_on:
+		# the far shells' boards as before P2-434 too: on every floor, turned as the facade UV runs
+		for sm: ShaderMaterial in lib.shell_materials.values():
+			sm.set_shader_parameter("shell_sign_floors", 99)
+			sm.set_shader_parameter("shell_sign_flip", false)
 	# (P2-355) the folded rooms' nets start once the city is ready (start_nets): they cost the boot about 1 s
 
 
@@ -94,7 +103,7 @@ static func library() -> Library:
 
 
 func prepare(tile: Dictionary) -> Variant:
-	var cells := cells_of(tile, lib, back_faces, Layers.read(layers_dir, str(tile.get("path", "")).get_file().get_basename()), folded_on)
+	var cells := cells_of(tile, lib, back_faces, Layers.read(layers_dir, str(tile.get("path", "")).get_file().get_basename()), folded_on, facade_on)
 	# the shells take the same photo wall colours as their modules (a far building keeps its colour as it nears)
 	var tints: Dictionary = cells.tints
 	var kit: String = cells.kit
@@ -170,7 +179,7 @@ static func fold_rooms(cells: Dictionary, holes: Array, cut: Array) -> Dictionar
 ## (P2-350) `fold`: a folded kit's shop (interior_rooms.gd FOLDED) whose trade has a room net carries FOLD on its room code
 ## and is listed in `folds` ({xf (its 12 floats, as drawn), room, w (the opening's half width), g, o (its group and place
 ## in the group's buffer)}) for the shell cut and the room boxes.
-static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [], layers: Dictionary = {}, fold := false) -> Dictionary:
+static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [], layers: Dictionary = {}, fold := false, facade := true) -> Dictionary:
 	var lists := {}
 	var meta := {}
 	var xfs := []
@@ -183,6 +192,21 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	var placements: Array = tile.header.get("placements", [])
 	# the room each shop opening and upper window shows (P2-056), and so the goods its shop puts out
 	var rooms := room_codes(tile, library)
+	# (P2-434) the facade logic: the pieces a bay may not carry for what stands round it (a stair over a door, a board
+	# on the ninth floor) and the board each sign shows (no text twice in a row); may change a shop's trade in `rooms`
+	var back := Callable()
+	if not back_faces.is_empty():
+		# a colonnade bay on a back face is drawn as a plain wall, a service door or a small shop (below): so the plan sees it
+		back = func(ox: float, oz: float) -> String:
+			if not on_back_face(tile.origin.x + ox, tile.origin.z + oz, back_faces):
+				return ""
+			var bh := bay_hash(ox, oz, 0, 7919)
+			return BACK_PARTS[0 if bh < 0.4 else (1 if bh < 0.65 else 2)]
+	var plan := Facade.plan(tile, library, rooms, back, layers.get("drops", {})) if facade else {"drop": {}, "pick": {}}
+	var drops_of: Dictionary = plan.drop
+	var picks_of: Dictionary = plan.pick
+	var front_of: Dictionary = plan.get("front", {})
+	var gone_keys: Dictionary = plan.get("gone", {})
 	var folds := []
 	var net_codes := {}
 	for r: String in Rooms.net_rooms():
@@ -228,36 +252,19 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 				var am: Mesh = library.mesh_of("%s.%s" % [typ, ap])
 				back_alt.append(_lists(lists, meta, am, "%s.%s" % [typ, ap], false) if am != null else null)
 		var pieces := []
-		# pieces of one slot (the front sign board, P2-048) share the slot's hash and take back to back ranges of it
-		var slot_at := {}
-		for piece: String in Modules.PIECES:
-			var spec: Dictionary = Modules.PIECES[piece]
-			if not part in spec.from:
-				continue
-			# wall paint and posters only on solid wall (P2-076): not on a bay whose window or door they would cover
-			var rec: Array = Modules.RECIPES.get(kit, {}).get(part, Modules.DEFAULT.get(part, ["", {}]))
-			if not Modules.clears(piece, str(rec[0]), rec[1]):
-				continue
-			var s := library.share(kit, piece)
-			var pid := "%s.%s" % [kit, piece]
-			var pm: Mesh = library.mesh_of(pid)
-			if s <= 0.0 or pm == null:
-				continue
-			var slot: String = spec.get("slot", "")
-			var lo := 0.0
-			var salt := piece.hash()
-			if slot != "":
-				lo = float(slot_at.get(slot, 0.0))
-				slot_at[slot] = lo + s
-				salt = slot.hash()
-			pieces.append([lo + s, bool(spec.column), _lists(lists, meta, pm, pid, piece in SMALL), salt, lo, piece.trim_prefix("goods_") if slot == "spill" else ""])
-		# goods out front by the shop's trade (P2-056): the spill slot's whole share decides whether a shop puts goods out,
-		# its room which kind (interior_rooms.gd SPILL), from the kinds this kit has
-		var spill_all := float(slot_at.get("spill", 0.0))
+		# the pieces this part of the kit carries (facade_logic.gd specs: pieces of one slot, the front sign board P2-048,
+		# share the slot's hash and take back to back ranges of it; wall paint and posters only on solid wall, P2-076)
+		var spill_all := 0.0
 		var spill_kinds := []
-		for pc: Array in pieces:
-			if pc[5] != "":
-				spill_kinds.append(pc[5])
+		for spec: Dictionary in Facade.specs(library, kit, part):
+			var pid := "%s.%s" % [kit, spec.piece]
+			pieces.append([float(spec.hi), bool(spec.column), _lists(lists, meta, library.mesh_of(pid), pid, spec.piece in SMALL), int(spec.salt), float(spec.lo), str(spec.spill), drops_of.get(pid, {}),
+				str(spec.piece) if spec.piece in Facade.FRONT else ""])
+			# goods out front by the shop's trade (P2-056): the spill slot's whole share decides whether a shop puts goods
+			# out, its room which kind (interior_rooms.gd SPILL), from the kinds this kit has
+			if spec.spill != "":
+				spill_all = maxf(spill_all, float(spec.hi))
+				spill_kinds.append(spec.spill)
 		for i in cnt:
 			var b := i * 12
 			var ox := xf[b + 3]
@@ -279,6 +286,11 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 				var on := h < float(pc[0]) and h >= float(pc[4])
 				if pc[5] != "":
 					on = h < spill_all and Rooms.spill(int(rooms.get(key, -1)), spill_kinds, h / spill_all) == pc[5]
+				if on and ((pc[6] as Dictionary).has(key) or gone_keys.has(key)):
+					on = false
+				if pc[7] != "" and front_of.has(key):
+					# (P2-434) the plan hung another front board here (a painted board for a flex sheet whose cells ran out)
+					on = pc[7] == front_of[key]
 				if on:
 					(pc[2][cell] as Array).append(key)
 					total += 1
@@ -291,6 +303,7 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 		var m: Dictionary = meta[k]
 		var moves: Dictionary = moves_all.get(m.id, {})
 		var drops: Dictionary = drops_all.get(m.id, {})
+		var picks: Dictionary = picks_of.get(m.id, {})
 		var mk: String = library.kit_of.get(m.id, "")
 		var fold_w := -1.0
 		if fold and Rooms.folds(mk, str(m.id).get_slice(".", 1)):
@@ -333,6 +346,8 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 				if fold_w > 0.0 and net_codes.has(code):
 					folds.append({"xf": buf.slice(o, o + 12), "room": code, "w": fold_w, "g": groups.size(), "o": o})
 					code += Rooms.FOLD
+				if picks.has(key):
+					code = Rooms.with_pick(code, int(picks[key]))
 				buf[o + 15] = Rooms.encode(float(d & 255) / 255.0, code)
 				o += 16
 			groups.append({"id": m.id, "mesh": m.mesh, "cell": cell, "small": m.small, "count": list.size(), "buffer": buf, "keys": keys})

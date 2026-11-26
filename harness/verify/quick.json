@@ -591,7 +591,8 @@
         "city_sign_shots",
         "city_sign_night",
         "city_shop_fronts",
-        "city_shop_boards"
+        "city_shop_boards",
+        "city_facade_logic"
       ]
     },
     {
