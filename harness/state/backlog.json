@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T23:13:57.492Z",
+  "updated": "2026-11-26T23:25:39.960Z",
   "phases": [
     {
       "id": "P0",
@@ -21391,6 +21391,29 @@
       "created": "2026-11-26T22:21:11.353Z",
       "type": "tooling",
       "order": 80
+    },
+    {
+      "id": "P2-513",
+      "phase": "P2",
+      "title": "Heavy lock with two slots: shots, scenarios and tests share the machine two at a time; a cost measure holds every slot",
+      "desc": "Owner 2026-11-27: 'so we can't do anything about it.' Builder logs show 80 to 90 percent of a run waiting, mostly queued behind the one heavy lock. heavylock.mjs gets SLOTS (kit.config heavySlots, default 2; KALESH_HEAVY_SLOTS); verify takes every slot (exclusive) while its perf scenarios measure.",
+      "accept": [
+        "Two heavylock runs of sleep 4 finish in about 4 s, not 8 (printed)",
+        "verify holds every slot while perf scenarios run (exclusive call in verify.mjs)",
+        "node --check on both files",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T23:25:39.959Z",
+      "type": "tooling"
     }
   ]
 }
