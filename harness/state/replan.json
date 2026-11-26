@@ -1281,6 +1281,18 @@
         "by": "orchestrator",
         "note": "Fable process slowness review started (report harness/reports/process/process_review_2026-11-27.md); Fable budget 60"
       }
+    },
+    {
+      "id": "RP-105",
+      "msg": "mmwy31st2",
+      "text": "I want overall speed in building this. So I think do whatever you want. If you think all 5 are needed or all 5 points need fixed, we can do that. But my concern was one more regarding that each verifier also takes quite some time. Should we do something that builders work and when their work is m...",
+      "at": "2026-11-26T21:50:25.310Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T21:50:25.310Z",
+        "by": "orchestrator",
+        "note": "FAST BUILD mode (CLAUDE.md, decisions.md 2026-11-27); tasks P2-480 fix template, P2-481 tripwires to warnings, P2-482 shared wear pass, P2-483 warm game for shots"
+      }
     }
   ]
 }
