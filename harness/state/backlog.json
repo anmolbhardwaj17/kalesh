@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T08:16:11.438Z",
+  "updated": "2026-11-26T08:16:14.912Z",
   "phases": [
     {
       "id": "P0",
@@ -15227,7 +15227,8 @@
         "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8.",
         "Look-judge PD-01 2026-11-25 (harness/data/judge/PD-01/2026-11-25.json), corridor gaps for the batch: median soil clean where owner photo 06 (2025-10) shows litter, cloth and debris (v31); the stand footpath meets the lane strip flush with no kerb or edge at the bay (v34); the brown sheds flanking the forecourt are flat boxes, the lawn strip one flat bright green band, the sand ground one flat beige (v28). Blockers and the rest went to P2-429 to P2-439.",
         "From P2-430 round 2 verifier: mast heads need bird stains and streaks, a number tag and more arm sweep (critic 7.06 under the 7.5 library line); Lahori forecourt plinth wall texture stretched in fn_flood_9m; shimmer flips on parked dzire bodies and electric pole print_sign (city-wide); Diwan-i-Aam face and the wall near the gate still read even at 45 m.",
-        "From P2-431 verifier: the top views (day and dusk) still read one beige tint (roofs and ground within 5 degrees); dusk foreground paving and road dim brown (value 0.23 to 0.38 against 0.42 in photo 08; pd01_market_fp_n_dusk 0.225 against the 0.22 floor); one night walk cast flag w00_d2_night 65 percent warm pixels."
+        "From P2-431 verifier: the top views (day and dusk) still read one beige tint (roofs and ground within 5 degrees); dusk foreground paving and road dim brown (value 0.23 to 0.38 against 0.42 in photo 08; pd01_market_fp_n_dusk 0.225 against the 0.22 floor); one night walk cast flag w00_d2_night 65 percent warm pixels.",
+        "From P2-460 verifier: Bichhoo tailgate badge fold and the plate-recess shadow serration (bichhoo_close_rear_bichhoo, same on raw); the car bay yard lamp glare on the rear door glass at night. From P2-433 verifier: the 'Janpath Handloom House' board (game/data/names/janpath.json, a CP name pack) on a Netaji Subhash Marg front: boards should follow the street's own name pack."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
