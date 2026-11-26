@@ -727,3 +727,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 05:10 replan RP-114 from note mmwy6rp2o: applied: Both street lanes on the scaling fixes (P2-509, P2-483, P2-508, P2-478, P2-012, P2-510, P2-511, P2-512) until done; golden fixes and PD-02 paused
 - 2026-11-27 05:10 mentor message mmwy6rp2o handled (triage direction): Done: both street lanes now work on the scaling fixes until they are done. The golden street fixes (facade logic, shop fronts, beacon, road patch, Red Fort finish) and the next PD-02 steps wait about a day; the car lane continues.
 - 2026-11-27 05:10 [P2-508] start (attempt 1): Worst-case frame scenario and a CPU split by system, plus streaming at speed through PD-01
+- 2026-11-27 05:16 [P2-515] added: Red Fort 14 m view: a red ragged silhouette with white domes floats in the sky (type bug)
