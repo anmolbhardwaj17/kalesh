@@ -1161,6 +1161,18 @@
         "by": "orchestrator",
         "note": "Art redo run for the two returned cards"
       }
+    },
+    {
+      "id": "RP-95",
+      "msg": "mmwxn6fwg",
+      "text": "any ETA for the car work, and when are we going to start working on new districts?",
+      "at": "2026-11-26T14:44:16.521Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T14:44:16.521Z",
+        "by": "orchestrator",
+        "note": "Street order: P2-434, P2-435, then PD-02 with P2-440, P2-442, P2-443, P2-428 between its tasks; decisions.md 2026-11-26"
+      }
     }
   ]
 }
