@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T15:35:36.612Z",
+  "updated": "2026-11-26T21:52:31.566Z",
   "phases": [
     {
       "id": "P0",
@@ -6059,7 +6059,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "From P2-200 precision probe (camera 6 m away, 1080 px): Cyber City 6.5 km out 32-bit step 0.49 mm, view error 0.82 mm, jitter 1.12 mm (0.14 px); T3 7 km jitter 0.70 mm; India Gate 0.14 mm."
+        "From P2-200 precision probe (camera 6 m away, 1080 px): Cyber City 6.5 km out 32-bit step 0.49 mm, view error 0.82 mm, jitter 1.12 mm (0.14 px); T3 7 km jitter 0.70 mm; India Gate 0.14 mm.",
+        "RP-96 (2026-11-26): not pulled forward. The rough whole-map pass streams the frame set out to 10.9 km on the measured 32-bit numbers of P2-200 (jitter 1.12 mm at Cyber City). P2-474 measures again at exit X1 and the airport fence; over 2 mm or any parked drift brings this task or P2-247 forward as the next task."
       ],
       "created": "2026-11-14T19:42:08.003Z",
       "model": "opus",
@@ -6973,7 +6974,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-96 (2026-11-26): the far west roads are visible and drivable in normal play after P2-468 to P2-474 (frame roads with stylised surfaces, paint, verges and trees). This task stays the drive-through finish of those roads."
+      ],
       "created": "2026-11-15T03:12:00.067Z",
       "type": "area"
     },
@@ -9520,7 +9523,8 @@
         "Replan RP-34 and RP-35 (2026-11-20): eight owner-asked landmark tasks wait on this replan: P2-276 (south-west pilot edge bake), P2-277 and P2-279 to P2-280 (Gurudwara Bangla Sahib), P2-278 and P2-281 to P2-283 (Rashtrapati Bhavan, North and South Block, Vijay Chowk, the Raisina axis). Size and order them with the measured cost per street; keep them, the owner asked for both. The owner's choice of further landmarks comes from harness/design/LANDMARKS_STATUS.md.",
         "P3 plan 2026-11-20: P3-007 (night city look) moved to P4 with a dep on this replan: rewrite it as zone tasks along the M02 route. P3 is planned (plan_P3.json): its in-city tasks carry a dep on P2-165 and the nav export P3-024 a dep on P2-213; the six pure logic tasks P3-016 to P3-021 and the text and card tasks P3-022 and P3-023 have none and may run early. Bring nothing of P3 forward that needs a bake or a game run before the gate.",
         "RP-73 (2026-11-25): districts PD-02 (P2-366, P2-370 to P2-375), PD-07 (P2-367, P2-376 to P2-381) and ST-01 (P2-368, P2-382 to P2-388) are planned, with the shared zone scripts P2-365, room net cards P2-369, the M01 route drive P2-389, the CP-05 study P2-390 and the district polish batch P2-391. In your table: P2-023 is covered for PD-02 and PD-07 (PD-03, PD-05, PD-06 and the Red Fort parking are left), P2-024 for ST-01 (Paharganj and GB Road left), P2-047 for PD-02 (PD-03 left). The 28 held tasks now depend on you so they never run as written. Proposed for your replan: rewrite the P2 exit to the golden gate plus these three zones, then run the remaining zones beside P3 and P4 in mission order (M04: PD-05, PD-06; M02: CP-01, CP-03, CP-05, CP-07; M03: IT-01, IT-03), sized from the cost rows the three zone gates write in GOLDEN_STREET.md section 11.",
-        "Owner 2026-11-25 on RP-73 options (decisions.md 'District speed-ups: owner's calls'): A no second street builder; B one thorough verifier per district at its gate; C each district its own study and target frames, only common props and general references carry over (PD-02 and PD-07 must not reuse pd01 targets: rewrite their study tasks P2-366 and P2-367); D no per-district owner sign-off, his sign-off every 3 districts and at each playable mission or route."
+        "Owner 2026-11-25 on RP-73 options (decisions.md 'District speed-ups: owner's calls'): A no second street builder; B one thorough verifier per district at its gate; C each district its own study and target frames, only common props and general references carry over (PD-02 and PD-07 must not reuse pd01 targets: rewrite their study tasks P2-366 and P2-367); D no per-district owner sign-off, his sign-off every 3 districts and at each playable mission or route.",
+        "RP-97 (2026-11-26): zones are built in batches of shared look, harness/design/ZONE_BATCHES.md (25 batches plus PD-01, PD-02 and ST-01 solo). P2-477 applies them once P2-375 measured the pace; order the next zones by batch, not one by one."
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 790,
@@ -10918,7 +10922,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-96 and RP-97 (2026-11-26): P7 and P8 now finish ground that the rough pass P2-468 to P2-476 already shows (roads, ground, verges, trees, plain masses); write their goals as finish passes, and size their zones by harness/design/ZONE_BATCHES.md."
+      ],
       "created": "2026-11-16T04:28:11.636Z",
       "order": 330,
       "type": "planner"
@@ -11039,7 +11045,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "The one-bake part moved to P2-243 (2026-11-17); this task keeps the rest after the golden street gate."
+        "The one-bake part moved to P2-243 (2026-11-17); this task keeps the rest after the golden street gate.",
+        "RP-96 (2026-11-26): P2-468 streams the pilot set and the frame set side by side in normal play (a composite index, no rebake of the pilot). This task still makes one bake of both; the composite is retired when it lands."
       ],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "opus",
@@ -17192,8 +17199,8 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "Owner 2026-11-25: own target frames from dated photos of this place; do not reuse the golden street's (pd01) look as the target. Only common library props and general references carry over."
       ],
@@ -17201,7 +17208,11 @@
       "model": "opus",
       "type": "tooling",
       "lane": "main",
-      "order": 30
+      "order": 30,
+      "started": "2026-11-26T20:27:57.109Z",
+      "done": "2026-11-26T20:51:26.546Z",
+      "summary": "PD-02 zone sheet: pd02 blueprint place (plots, fountain chowk, Sis Ganj Sahib front, sightlines, per 100 m props and life), 8 fixed views (7 eye, 1 top) in zone_views.json and 24 board views at 15, 19 and 22, own target entry pd02_chowk_east from dated photos (owner rule), delta list of 6 kinds plus 3 polish rows, trades mapped to room cards (eatery new), zone_ground.mjs; judge packet keeps zone-named views in their zone. Self-checked: studygate PD-02 READY, zone_ground 8/8 ok, bad flag exits 2, vitest studygate 19, zone_ground 5, scope 14, typecheck ok",
+      "commit": "13f924e8"
     },
     {
       "id": "P2-367",
@@ -17223,7 +17234,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Owner 2026-11-25: own target frames from dated photos of this place; do not reuse the golden street's (pd01) look as the target. Only common library props and general references carry over."
+        "Owner 2026-11-25: own target frames from dated photos of this place; do not reuse the golden street's (pd01) look as the target. Only common library props and general references carry over.",
+        "RP-97: PD-07 leads batch B1 (PD-04 to PD-07, harness/design/ZONE_BATCHES.md). P2-477 may widen this study to the whole batch or keep PD-07 solo if B1 would delay the M01 route drive by more than 3 builder days."
       ],
       "created": "2026-11-25T10:04:25.563Z",
       "model": "opus",
@@ -17305,14 +17317,18 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-25T10:04:25.564Z",
       "model": "opus",
       "type": "area",
       "lane": "main",
-      "order": 40
+      "order": 40,
+      "started": "2026-11-26T20:51:51.269Z",
+      "zones": [
+        "PD-02"
+      ]
     },
     {
       "id": "P2-371",
@@ -17473,7 +17489,8 @@
       "deps": [
         "P2-165",
         "P2-365",
-        "P2-367"
+        "P2-367",
+        "P2-477"
       ],
       "agent": "builder",
       "priority": 1,
@@ -19117,15 +19134,23 @@
       "priority": 2,
       "kind": "bug",
       "status": "todo",
-      "attempts": 1,
+      "attempts": 2,
       "notes": [
-        "attempt 1 failed: Round 1: every fault count to 0 but emptiness: outside stairs 1000 to 49 (about 260 dropped with no conflict), plain-wall boards gone, corridor walls read bare; notes harness/reports/verify_notes/P2-434_round1.md"
+        "attempt 1 failed: Round 1: every fault count to 0 but emptiness: outside stairs 1000 to 49 (about 260 dropped with no conflict), plain-wall boards gone, corridor walls read bare; notes harness/reports/verify_notes/P2-434_round1.md",
+        "attempt 2 failed: Round 2: city_facade_logic stairFloat 4 on fault tiles (fails twice); boards removed over plain wall and doors that name a trade (Main Bazar Tailors, gali, w05); test_placement_layers 3 failures; stair across a barred window (v10); critic kit_stair 5.94 recorded; notes harness/reports/verify_notes/P2-434_round2.md"
       ],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
       "type": "look",
-      "started": "2026-11-26T11:03:23.247Z",
-      "order": 10
+      "started": "2026-11-26T17:23:50.050Z",
+      "order": 10,
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Move a clashing outside stair to the nearest clear bay instead of dropping it; keep boards on plain walls (right way round); only drop a stair when no bay on the facade is clear, and count drops",
+          "at": "2026-11-26T17:23:50.050Z"
+        }
+      ]
     },
     {
       "id": "P2-435",
@@ -19173,15 +19198,36 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
-      "attempts": 1,
+      "status": "partial",
+      "attempts": 2,
       "notes": [
-        "Builder round 1 committed c2bd2515; verifier and critic next (fresh session). Report harness/reports/verify_notes/P2-436_builder_r1.md"
+        "Builder round 1 committed c2bd2515; verifier and critic next (fresh session). Report harness/reports/verify_notes/P2-436_builder_r1.md",
+        "attempt 1 failed: Round 1: arjun crown 6.13 (thin, sky gaps, pale cards); asset_plan test red; shadow steps 4.2-4.6 px; India Gate vegetation 1.09 ms and crossing_chowk 13.6 ms not judged clean; notes harness/reports/verify_notes/P2-436_round1.md",
+        "Round 2 paused by the owner mid run: WIP commit b08c86e7 on task/P2-436-corridor-trees (pushed). Resume from it; it was in its final npm test.",
+        "Owner note 2026-11-26 (mmwxvtlqo): crowns have no proper shade (flat lit cards, no dark core or underside), hard pixel leaf edges, dotted ground shade; shot harness/reports/verify_notes/owner/P2-436_owner_trees_2026-11-26.png. Verifier checks it.",
+        "partial over the lane limit (--force), lane main already had P2-165, P2-364, P2-432"
       ],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
       "type": "prop",
-      "started": "2026-11-26T12:55:02.928Z"
+      "started": "2026-11-26T15:55:53.390Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Arjun: two mass layers (inner dense, outer feathered) instead of thinning cards, backlit cards with a transmission cap; shadows by a tighter first cascade plus soft PCF on leaf casters instead of the atlas size; India Gate cost through crown LOD by distance, not card count",
+          "at": "2026-11-26T15:55:53.390Z"
+        }
+      ],
+      "partial": {
+        "at": "2026-11-26T19:32:14.448Z",
+        "reason": "Round 2 of 2: critic neem 6.69 and arjun 6.69 (under 7.0, no line under 6); shadow steps 4.2 to 4.6 px; India Gate vegetation 1.19 ms against 0.8; arjun backlit crowns too dark; leaf edges pixel-hard (no anti-aliasing in the look, P2-478). Forced: light process merges what works after the last round",
+        "followup": "P2-479",
+        "lane": "main",
+        "forced": true
+      },
+      "summary": "Neem and arjun crown builds with planted forms; crown shade with wrapped normals and darker core and underside (owner note); arjun two mass layers, tree pit, litter, deadwood, dust; clones trees 10 to 11 percent, shrubs 2 to 7 percent; golden_pd01_frame_day p95 9.43 ms; vitest 2338/2338, Godot 434/0; verifier PARTIAL, critic harness/reports/critic/P2-436_r2.md",
+      "done": "2026-11-26T19:32:14.448Z",
+      "commit": "c76a264e"
     },
     {
       "id": "P2-437",
@@ -19294,13 +19340,26 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 2,
+      "notes": [
+        "attempt 1 failed: Round 1: critic lm_red_fort 6.25 (light 5, wear 5.5); night flood washes the bank cream at the bridge; revetment reads as bright even paving; wall-foot seam; flat green bank grass; two bake tests timed out under load; notes harness/reports/verify_notes/P2-440_round1.md"
+      ],
       "created": "2026-11-25T21:41:58.307Z",
       "model": "opus",
       "type": "landmark",
-      "order": 50
+      "order": 50,
+      "started": "2026-11-26T21:24:40.325Z",
+      "zones": [
+        "red_fort_surroundings"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Round 2: night flood moved onto a visible fitting with its spill clamped off the grass bank; revetment rebuilt as darker washed red rubble with irregular joints, damp, soot and weeds; revetment top run into the wall face; bank grass toned down with dry patches and a near detail layer",
+          "at": "2026-11-26T21:24:40.325Z"
+        }
+      ]
     },
     {
       "id": "P2-441",
@@ -20087,10 +20146,504 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
+      "status": "partial",
+      "attempts": 2,
+      "notes": [
+        "Paused by the owner mid run: WIP commit a49e4baa on task/P2-467-damage-readable in .worktrees/cars (pushed). Resume from it; it was in a measured cost run.",
+        "attempt 1 failed: Round 1: critic car_dents 6.38 (wear 5.5, material 5.5); side scrape a smear at 6 m with no primer, steel or chips at 2.6 m; bonnet tent pale like paper; dent cost 4-dent margin 1 us; notes harness/reports/verify_notes/P2-467_round1.md"
+      ],
+      "created": "2026-11-26T15:16:23.747Z",
+      "type": "vehicle",
+      "started": "2026-11-26T19:13:07.633Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Round 2: discrete chips with bright primer and bare steel edges along the scrape streaks at higher contrast so it reads at 6 m; bonnet crease shaded as painted metal (dark fold side plus a highlight line) instead of a uniform pale turn; a few hundredths of cost margin from skipping the vertex move in the shadow pass",
+          "at": "2026-11-26T19:13:07.633Z"
+        }
+      ],
+      "partial": {
+        "at": "2026-11-26T21:52:31.543Z",
+        "reason": "Round 2 of 2: critic car_dents 6.88 (wear 6); scrape at 2.6 m reads as dirt, no bright primer or steel; torn nose edges lack bright metal; dent cost not judged in a clean window (4-dent margin about 0)",
+        "followup": "P2-485",
+        "lane": "cars"
+      },
+      "summary": "Scrape and chip colours from the paint's own value (dark gouge lip, mid-grey primer, dull steel, flakes), a 1.8 m streak band that reads at 6 m; bonnet tent and creases shade as painted metal; number plate bends with the bumper; dent lines 0.30 (4) and 0.55 (16) ms enforced, builder 0.293 and 0.527 at load 4.3; 8 car scenarios ok, 0 console errors; 24 draws, 263,594 triangles; verifier PARTIAL, critic harness/reports/critic/P2-467_r2.md",
+      "done": "2026-11-26T21:52:31.543Z",
+      "commit": "c2b5f689"
+    },
+    {
+      "id": "P2-468",
+      "phase": "P2",
+      "title": "Whole map in normal play: the city scene streams the frame tiles round the pilot tile set",
+      "desc": "Replan RP-96 (owner 2026-11-26: \"When I click on play the latest build, I don't see anything near the airport. Or ridge ... show something there so that at least I can get overall feel of the game ... Even as rough blockouts.\"). Rough whole-map pass, step 1 of 7 (harness/design/DEFERRED.md row 'Rough whole-map pass'; decisions.md 2026-11-26 'Rough whole-map pass (RP-96)'). Today normal play streams only the pilot set game/world/tiles/ (389 tiles, bake 001df91df35bcc); the whole map already exists as the frame set game/world/tiles_frame/ (2000 tiles, bake 130115d1226b21, one bake of final_network.json, the one ground, the edge layer) but only `--grey` streams it, painted flat grey. Both sets use the same 250 m grid and offset (621.6, 467.2). Build: (1) a composite tile index in the streaming core (game/world/streaming/tile_index.gd, world_stream.gd): a tile comes from the pilot set where the pilot set owns it and from the frame set everywhere else; at the pilot set's outer tiles pick per tile (or merge the two) so no frame road outside the pilot outline is lost and no pilot dressing inside the outline is lost; each system reads its layer files (plots, vegetation, landmarks) from the set its tile came from. (2) The frame set's edge layer (edges.json: exits, closed arms, edge wall) and closures in normal play. (3) Traffic and people do not start on frame tiles in this pass (they keep to the pilot set; a DEFERRED row). (4) The play copy (harness/bin/playcopy.mjs) clones both sets for a normal `npm run play`, not only for --grey. Reused: the frame bake, the streaming core, the style runner, playcopy's frame clone. New: the composite index and the per-tile set choice. The golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and every pilot tile stay byte for byte as they are. The rough nine views of this pass are the grey fly places ix_ridge_cross, lm_hanuman_statue, lm_kashmere_gate, ix_nizamuddin, join_vikas_marg, ix_dhaula_kuan, t3_fork, ix_cyber_city and lm_qutub_minar (game/data/grey_fly_places.json), shot at eye level (1.6 m) and at 120 m. Pillar 3 (the city opens up).",
+      "accept": [
+        "Coverage on the composite set: the FRAME-19 sample (a drawn face and a collider under every sampled point inside the edge) reads 0 misses; tiles from each set printed (pilot about 389, frame about 1611)",
+        "Join: every road that crosses the pilot set's boundary (count printed) driven both ways by the scripted car with no step over 0.05 m and no stop; the seams check on the boundary tile pairs reads 0 see-through gaps over 0.1 m",
+        "Golden corridor unchanged: the 10 golden fixed views read the same as before the change (pixel difference within the shimmer baseline, printed per view); boot within 0.2 s of before (printed)",
+        "New scenario stream_far_200 (India Gate to Dhaula Kuan and the T3 fork at 200 km/h, input only): 0 frames over 33 ms, tile bytes held under the 96 MB cap, worst attach step printed",
+        "npm run play without --grey opens a copy holding both sets; the nine rough views shot at eye level each show road and ground (shots read; playcopy test green)",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-165",
+        "P2-435"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Ordering dep on P2-435 (orchestrator 2026-11-26: the street builder's next tasks after P2-435). If P2-435 stalls, remove it with deps --remove P2-435; nothing in this task needs P2-435's code."
+      ],
+      "created": "2026-11-26T16:46:11.373Z",
+      "model": "opus",
+      "type": "system",
+      "lane": "map",
+      "order": 10
+    },
+    {
+      "id": "P2-469",
+      "phase": "P2",
+      "title": "Frame road surfaces in stylised B: road colour, kerbs, footpaths and medians",
+      "desc": "Replan RP-96 step 2 of 7. The owner's minimum bar for every area outside the pilot (2026-11-26): \"the road color and all proper\": real road surface colour, kerbs and footpaths. The frame tiles already carry the surfaces road, footpath, kerb, median, planter, gore, marking, barrier, walkway and the structure surfaces fascia, retaining, abutment, underside, pier, railbed and joint (census of the 1611 frame-only tiles: road 721, kerb 724, footpath 565, median 363, planter 204). Give them the stylised B materials the pilot uses (the style runner restyles by surface material; road tone by road class from harness/data/road_style.json, the pilot's kerb paint and footpath pavers by district where the zone map names them), so nothing outside the pilot is flat grey or a stand-in. Scope: frame-only tiles; the rough nine views of the first RP-96 task. Reused: the style runner, the road style data, the pilot materials. New: only the material mapping for surfaces the pilot does not have. Pillar 3.",
+      "accept": [
+        "Material census in the live ring at each of the nine rough views: 0 surfaces drawn with a stand-in or flat grey material (printed per view)",
+        "Eye-level shots at the nine rough views in day and at night, read beside the CP-05 road at the same light: kerb, footpath and road tone match the pilot's road class (the report names each view pass or fail)",
+        "An independent critic (not the builder) scores 'reads as a Delhi road' on the nine day shots: 6.0 or more average, no view under 5 (rough-pass bar, decisions.md 2026-11-26)",
+        "Frame p95 at the nine views 10.0 ms or less (fail 12.0), load printed",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-469, then --compare P2-469; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-468"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [],
-      "created": "2026-11-26T15:16:23.747Z",
+      "created": "2026-11-26T16:46:11.374Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "map",
+      "order": 20
+    },
+    {
+      "id": "P2-470",
+      "phase": "P2",
+      "title": "Road paint on the frame roads: lane, edge and centre lines, stop lines and zebras by road class",
+      "desc": "Replan RP-96 step 3 of 7. Owner 2026-11-26: road paint is part of \"the road color and all proper\". Only 203 of the 721 frame-only tiles with road carry the marking surface. Make the frame bake (npm run bake -- frame, tools/bake/sources/framestage.ts and the mesh step) paint every final_network.json piece the way the pilot paints it: lane lines, edge lines, centre lines and medians' edge paint by road class and lane count from harness/data/road_style.json and turn_lanes.json, stop lines and zebras at signalled junctions, no paint on galis and lanes the road style leaves bare. Reused: the pilot's marking rules (P2-035) and the frame bake. New: the marking pass for frame pieces. A bake task: merge main first and bake once at the end (about 16 min a bake, heavy lock). The pilot set is not rebaked. Pillar 3.",
+      "accept": [
+        "Census: every frame tile whose road pieces include a class the road style marks carries a marking surface (count and share printed, 100 percent); 0 paint triangles over a non-road triangle",
+        "Frame bake run twice writes the same hash; bake time printed; game/world/tiles.hash unchanged",
+        "Eye-level shots at ix_dhaula_kuan, lm_kashmere_gate, ix_nizamuddin and t3_fork: lines follow the lanes, stop lines and zebras at the signals, nothing painted across a median (shots read, pass or fail per view)",
+        "node harness/bin/greytest.mjs --checks reports no new problem against the last report (both summaries pasted)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [
+        "P2-468"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.374Z",
+      "model": "opus",
+      "type": "map",
+      "lane": "map",
+      "order": 30
+    },
+    {
+      "id": "P2-471",
+      "phase": "P2",
+      "title": "Ground by district zone on the frame: dusty earth, grass, Ridge floor, river sand and the airfield",
+      "desc": "Replan RP-96 step 4 of 7. Outside the pilot the frame ground is one `ground` surface on the real Copernicus heights. Give it a ground cover by the district zone map (harness/data/areas/zone_map.json, read through tools/bake/areas/zonemap.ts ZoneField): built zones a dusty earth and broken paving, parks_and_gardens and ruins_park lawn, ridge_forest a dry leaf and stone floor, riverside and the Yamuna khadar sand and silt, open_ground at the airport and the cloverleafs dry grass, with the zone map's belts as soft blends. The builder chooses bake time (a ground class per vertex or a small raster per tile, then one frame bake) or game time (a lookup in the ground shader) by cost. Reused: the zone map, the lawn and ground cover shaders (game/world/vegetation/lawn.gdshader, game/world/plots/ground_cover.gdshader). New: the class per point on frame tiles. Scope: frame-only tiles, the rough nine views. Pillar 3.",
+      "accept": [
+        "Test: 200 sample points across the frame land on the ground class of their zone set (100 percent, printed)",
+        "Shots at the nine rough views from 120 m and at eye level: no ground colour step along a tile line (luma step at tile edges 0.04 or less, printed per view)",
+        "Ground cost 0.2 ms or less at the nine views (A/B printed), frame p95 10.0 ms or less",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-471, then --compare P2-471; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-468"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.374Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "map",
+      "order": 40
+    },
+    {
+      "id": "P2-472",
+      "phase": "P2",
+      "title": "Planted verges and medians on the frame roads: shrubs, hedges and flower borders",
+      "desc": "Replan RP-96 step 5 of 7. Owner 2026-11-26: \"flowers have this border and all\". Run the vegetation build (tools/vegetation/build.mjs, game/world/systems/vegetation.gd) on the frame set's frame-only tiles: median planters, verge strips and roundabouts get clipped hedges, bougainvillea, oleander, hibiscus and marigold borders by zone set and road class (Lutyens and arterial roads planted fully, market streets little, the Ridge roads scrub), read from the planter, median, lawn and footpath edges the frame tiles carry and the zone map. Write the planting under game/data/vegetation_frame/ (or the same folder with its own index) and hand it to the streaming system for frame tiles. Trees come in the next task. Reused: the vegetation build, the bush kinds and the bloom codes, the placement checks. New: the frame folder input and a planter and verge rule for roads with no plots. Pillar 3.",
+      "accept": [
+        "Counts printed: 80 percent or more of median planter length planted, 100 percent of roundabouts with beds; the build's placement checks read 0 plants on a road, footpath or kerb",
+        "Committed planting data 15 MB or less (printed)",
+        "Eye-level shots at ix_dhaula_kuan, ix_nizamuddin, join_vikas_marg and ix_cyber_city show planted medians and verges with flowers (read, pass or fail per view)",
+        "Frame p95 10.0 ms or less at those four views; stream_far_200 still 0 frames over 33 ms",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-472, then --compare P2-472; the sheets are read)"
+      ],
+      "deps": [
+        "P2-468"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.375Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "map",
+      "order": 50
+    },
+    {
+      "id": "P2-473",
+      "phase": "P2",
+      "title": "Trees on the frame: avenue rows by road class, parks, OSM trees and the Ridge forest",
+      "desc": "Replan RP-96 step 6 of 7 (the owner's bar: trees in every area). The same vegetation build on the frame-only tiles, now for trees: avenue rows along arterial and Lutyens-type roads by zone set (neem, peepal, jamun, arjun, gulmohar from the build's species table), trees in parks and ruins zones, OSM natural=tree nodes and tree_row ways from the frame extract (data/frame/osm/frame.osm.pbf) carried through the warp (tools/bake/frame/warp.ts), and the Ridge and Sanjay Van (zone set ridge_forest) as a dense kikar and babool forest. Uses the layered crowns of P2-436. Far views past the loaded ring stay as they are (the LOD rings of P2-012 are later). Scope: frame-only tiles, the rough nine views. Pillar 3.",
+      "accept": [
+        "Tree counts per district printed; from 120 m over ix_ridge_cross and lm_hanuman_statue the ridge_forest zones show canopy over 60 percent of their ground (measured on the shot); 0 trees on a road, footpath or kerb",
+        "Committed planting data for trees 25 MB or less (printed)",
+        "Frame p95 10.0 ms or less at ix_ridge_cross and lm_qutub_minar with tree shadows on (fail 12.0), triangles printed; stream_far_200 0 frames over 33 ms",
+        "Eye-level shots at ix_ridge_cross, ix_dhaula_kuan, lm_qutub_minar and join_vikas_marg read (pass or fail per view)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-473, then --compare P2-473; the sheets are read)"
+      ],
+      "deps": [
+        "P2-472"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.375Z",
+      "model": "opus",
+      "type": "look",
+      "lane": "map",
+      "order": 60
+    },
+    {
+      "id": "P2-474",
+      "phase": "P2",
+      "title": "New to play: the whole map rough check, fly every district and drive Kashmere Gate to Cyber City",
+      "desc": "Replan RP-96 step 7 of 7, the pass's new-to-play item: `npm run play` lets the owner drive or fly from Rafiq's stand to the Ridge, the airport, Mehrauli and Cyber City on real roads with paint, kerbs, planted verges, trees and the real ground. Build: (1) the grey test's place list (game/data/grey_fly_places.json) in normal play's fly menu, so every district is one key away; (2) scenario map_rough_fly: fly at 120 m over the 12 districts with one shot each; (3) scenario map_rough_drive: input only, the grey test's end-to-end route Kashmere Gate to Cyber City by car in the stylised look; (4) the precision check of P2-200 again at exit X1 (10.6 km out) and the airport fence (8,678 m on x): if view jitter there is over 2 mm or a parked car drifts, P7-002 (floating origin) or P2-247 (recentre) comes forward as the next task; else P7-002 stays before the far art (decisions.md 2026-11-26); (5) the map inspector shows which set each tile comes from. Pillar 3.",
+      "accept": [
+        "map_rough_drive end to end in 12 to 16 minutes game time, 0 frames over 33 ms, frame p95 10.0 ms or less, process memory after the drive within 40 MB of the start (printed)",
+        "map_rough_fly: 12 district shots read (one per district: no hole, no grey surface, roads painted, trees and verges where the zone has them)",
+        "View jitter at exit X1 and at the airport fence under 2 mm and a parked car's drift 0.01 m or less over 60 s (printed with the P2-200 method)",
+        "The fly menu in normal play lists the 260 grey places; the play script picks lm_qutub_minar and lands there (shot read)",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [
+        "P2-469",
+        "P2-470",
+        "P2-471",
+        "P2-473"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.375Z",
+      "model": "opus",
+      "type": "map",
+      "lane": "map",
+      "order": 70
+    },
+    {
+      "id": "P2-475",
+      "phase": "P2",
+      "title": "Plain building masses on the frame: frontage boxes by the district zone's building set",
+      "desc": "Replan RP-96, after the roads and ground pass (owner 2026-11-26: \"We don't have to build anything there\"; plain masses come after the roads, only if cheap). On the frame-only tiles, cut lots along road frontage with the area generator's infill (tools/bake/areas/infill.ts) in a rough mode (frontage lots wherever the zone's set builds, since there are no footprints outside the pilot and no new source download in this task), and give each lot a plain shell (tools/bake/areas/shellgen.ts) with the height, depth and wall colour of the zone's building set (district bible in harness/data/districts.json, zone map sets). Shells only: the facade UV for the window shader, one collider per shell, no modules, no plots, no dressing. Open ground, ridge_forest, water and landmark zones stay empty. One frame bake at the end; the pilot set is not rebaked. Pillar 3.",
+      "accept": [
+        "Shell counts per district printed; 0 shells over a road, footpath, kerb or lane triangle and 0 in an open ground, forest or water zone (overlap test)",
+        "Tile bytes 1.5 MB average and 4 MB worst or less (printed); frame bake twice the same hash; game/world/tiles.hash unchanged",
+        "Frame p95 10.0 ms or less at join_vikas_marg, ix_cyber_city, lm_kashmere_gate, ix_nizamuddin, t3_fork and lm_qutub_minar (fail 12.0); stream_far_200 0 frames over 33 ms",
+        "An independent critic scores 'reads as that district from the road' on the six eye-level shots: 6.0 or more average, no view under 5",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [
+        "P2-474",
+        "P2-375"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.375Z",
+      "model": "opus",
+      "type": "map",
+      "lane": "map"
+    },
+    {
+      "id": "P2-476",
+      "phase": "P2",
+      "title": "Far landmark stand-ins on the frame: the compass landmarks outside the pilot at their warp places",
+      "desc": "Replan RP-96, after the roads and ground pass. The grey test's landmark list (harness/design/map/STAGE4_GREY_TEST.md 'Landmarks') outside the pilot as stand-in masses at their warp positions (roads/warp.json), footprint and height from the landmark registry, the landmark kit's far levels and the silhouettes of landmarks.json where they exist: Humayun's Tomb, Qutub Minar, the Hanuman statue, the Shiv Murti, the T3 control tower, the Cyber City towers, Akshardham behind its wall, Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal and the Lal Kot walls. Sets stay closed (DEFERRED.md). Reused: the landmark kit stand-ins, the silhouettes, the landmark position tests. New: registry rows placed for the frame stage. Pillar 3 (first sight of a landmark is a moment).",
+      "accept": [
+        "Every listed landmark stands at its warp position within its tier limit and its footprint and height within 10 percent of the registry (landmark position test, printed per landmark)",
+        "Each stand-in 25,000 triangles or less near and 2,000 or less at its far level (printed)",
+        "A shot of each from a road 150 to 400 m away read (pass or fail per landmark); landmark cost 0.3 ms or less with the most in view (printed)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "A side by side of a dated reference photo and the game view, and a wide shot where it sits in the city next to buildings and roads"
+      ],
+      "deps": [
+        "P2-468",
+        "P2-375"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.375Z",
+      "model": "opus",
+      "type": "landmark",
+      "lane": "map"
+    },
+    {
+      "id": "P2-477",
+      "phase": "P2",
+      "title": "Zone batches from PD-02's measured pace: rewrite PD-07 and plan the next batches",
+      "desc": "Replan RP-97 (owner 2026-11-26: \"I guess you are right. We can patch similar zones.\", read as batch). harness/design/ZONE_BATCHES.md groups the 82 zones into 25 batches of zones that share a look, plus three solo zones (PD-01 finish, PD-02, ST-01). A batch gets one shared study, one round of delta props, one critic batch and one zone gate; each zone keeps its own facts, fixed views (harness/data/zone_views.json) and judge pages. Once the PD-02 gate (P2-375) has written its cost row (GOLDEN_STREET.md section 11: hours per recipe step), the planner: (1) checks the batch saving against that pace and records it in ZONE_BATCHES.md; (2) rewrites PD-07's tasks P2-367 and P2-376 to P2-381 as batch B1 (PD-04 to PD-07) unless the batch would put the M01 route drive (P2-389) more than 3 builder days later than PD-07 alone, in which case PD-07 stays solo and B1 is PD-04 to PD-06; (3) writes the tasks of the next two batches in mission order (B5 Janpath with CP-05 for M01, then B2) with the right-size rule; (4) updates the estimate for all zones in decisions.md. Pillar 3.",
+      "accept": [
+        "ZONE_BATCHES.md carries PD-02's measured hours per step and the batch estimate computed from them (printed table)",
+        "PD-07's tasks are rewritten as B1 tasks or kept solo with the reason, and every task that depended on them still resolves (task.mjs show for P2-389 and P2-391)",
+        "The next two batches have tasks in the backlog, each with 3 to 5 own acceptance lines and its zones' fixed views named",
+        "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+        "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in"
+      ],
+      "deps": [
+        "P2-375"
+      ],
+      "agent": "planner",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T16:46:11.376Z",
+      "type": "planner"
+    },
+    {
+      "id": "P2-478",
+      "phase": "P2",
+      "title": "Soft leaf and shadow edges: a look-wide anti-aliasing choice and a soft canopy shadow near the camera",
+      "desc": "Follow-up of P2-436 (verifier 2026-11-27, critic harness/reports/critic/P2-436_r2.md) and the owner note mmwxvtlqo (shot harness/reports/verify_notes/owner/P2-436_owner_trees_2026-11-26.png): the look runs with no MSAA, FXAA, SMAA or TAA, so alpha-cut leaf edges are pixel-hard and alpha to coverage does nothing; sun shadow edges step 4.18 px (v07) and 4.61 px (market_fp_n) at the 4096 atlas, 8192 does not reach 2 px and costs 2.2 to 5 ms, and the ground shade under trees reads as dotted specks. Compare FXAA, SMAA, MSAA 2x with alpha to coverage and TAA on the golden views (cost and look, measured in a quiet window), pick one and record it in decisions.md; add a soft projected canopy shadow (or blur) near the camera so dappled shade reads soft. Applies to every alpha-cut kind (leaves, shrubs, hedges, wires).",
+      "accept": [
+        "Leaf edges at 5 to 20 m read soft with no stair steps in the owner's view and v07 (side by side before and after, read)",
+        "Shadow edges on the ground under trees: no stair-step run over 2 px (shadow_steps.mjs --texel or the new method printed), no dotted specks",
+        "golden_pd01_frame_day p95 10.0 ms or less with the chosen AA, cost of each AA option printed with load",
+        "No new shimmer or smear in motion (a short drive clip read)",
+        "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T19:21:57.605Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-479",
+      "phase": "P2",
+      "title": "Tree crowns to 7.0: arjun backlit core, neem core at 15 m, India Gate vegetation fill cost",
+      "desc": "Follow-up of partial P2-436 (critic 2026-11-27 harness/reports/critic/P2-436_r2.md: veg_tree_neem 6.69, lowest wear 6; veg_tree_arjun 6.69, lowest light 6). Open: arjun crowns go almost black against a bright sky in the contre-jour corridor view (arjun_pair_r2 after): lift the core and underside floor, add tier and density, and add a 3 m arjun crown shot; neem crowns at 15 m in the owner's view still read mostly as lit cards with a faint core: deepen the core, dead leaves and dust at the foot like owner photo 06; city_vegetation_cost at India Gate 1.19 ms against 0.8 (cost is alpha-tested fill: visible trees 0.42, near tree shadows 0.3, shrubs 0.33): fewer or smaller near cards, cheaper shrubs; shrubs still speckle. Runs after the look-wide anti-aliasing choice (P2-478).",
+      "accept": [
+        "veg_tree_neem and veg_tree_arjun each 7.0 or more from an independent critic, no line under 6, at 3 m and 15 m beside owner photo 06",
+        "Arjun crowns in the contre-jour corridor view read green with depth, not black (shot read beside the sky)",
+        "city_vegetation_cost inside its line at India Gate (0.8 ms) in a quiet window, load printed",
+        "Clone check stays 30 percent or less for trees and shrubs",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The prop kind has an asset library entry (source, licence, spec, state) and passes the intake gate before it is placed"
+      ],
+      "deps": [
+        "P2-478"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T19:22:07.568Z",
+      "type": "prop"
+    },
+    {
+      "id": "P2-480",
+      "phase": "P2",
+      "title": "Small look fix template: 3 acceptance lines for owner fix tasks",
+      "desc": "FAST BUILD (owner 2026-11-27, process review harness/reports/process/process_review_2026-11-27.md): owner fix tasks pass on the complaint. Add a 'fix' type to harness/data/accept_templates.json with 3 lines (the fix shown at the owner's view before and after, its shots read, tests and scenarios green with 0 console errors); task.mjs add --type fix uses it; the brief digest for fix tasks drops the 'read against the rulebooks', wide shot and registry lines. Retag the open owner-walk fixes (P2-442, P2-443) to fix.",
+      "accept": [
+        "task.mjs add --type fix makes a task with exactly the 3 fix lines (printed)",
+        "brief of a fix task has no rulebook-read, wide-shot or registry line (printed)",
+        "vitest on the touched files green, one file at a time",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:47:44.252Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-481",
+      "phase": "P2",
+      "title": "Tripwire tests to warnings: file length, byte caps, rule-row and fixed crowd counts",
+      "desc": "Process review 2026-11-27: four of six red checkpoints in two days were tripwire tests (600-line file limit, 6,144 byte digest cap, rule-row check, fixed crowd counts), not real breakage. Turn them into warnings printed in the test summary; keep them visible on the dashboard; real behaviour tests stay hard failures.",
+      "accept": [
+        "The four tripwires warn instead of fail (each shown with a forced breach)",
+        "npm test green",
+        "A list of every remaining hard tripwire in the report",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:47:47.721Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-482",
+      "phase": "P2",
+      "title": "Shared wear pass: grime, stains, edge wear and damp in one system every kit uses",
+      "desc": "Process review 2026-11-27: wear is the lowest critic line in 38 of 64 scores and every task reinvents it. One shared wear system (shader include plus per-area recipe: soot, damp line, rain streaks, edge wear, dust at the foot) that kits, landmarks and props opt into, with the area's wear level (heavy old city, near zero Lutyens). Until it exists wear does not fail a task (FAST BUILD).",
+      "accept": [
+        "One wear include used by at least the building kit, the Red Fort stone and the tree trunks (files named)",
+        "Golden street views day and night side by side before and after, read; critic wear line recorded on 3 kinds",
+        "golden_pd01_frame_day p95 cost change printed",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:47:51.180Z",
+      "type": "system"
+    },
+    {
+      "id": "P2-483",
+      "phase": "P2",
+      "title": "Warm game for shots: keep one game process open between shoot calls",
+      "desc": "Process review 2026-11-27: a shoot call costs 2 to 3 minutes, mostly boot (8.7 s per scenario load now, 2.6 s on 14 Nov) and city load. Keep one hidden game process per checkout warm between shoot.mjs calls (reset state between scripts), and find why boot grew from 2.6 to 8.7 s.",
+      "accept": [
+        "Two shoot calls in a row: the second starts in under 15 s (times printed)",
+        "Boot time cause named with numbers",
+        "Shots identical warm and cold (diff printed)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:47:54.618Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-484",
+      "phase": "P2",
+      "title": "Play opens the Bichhoo: default play car suv_bichhoo, play copy tiles from another checkout",
+      "desc": "Owner 2026-11-27: 'I want the latest Scorpio or this Bichu car that you have made with lights, tail lights, DRLs, headlights, and all in the play the latest build.' Set playcopy PLAY_START.vehicle to suv_bichhoo (the raw Scorpio N stays a choice), and add --tiles-from <checkout> so a play copy can take a matching tile set when the main checkout holds a task bake.",
+      "accept": [
+        "playcopy PLAY_START vehicle is suv_bichhoo and the raw Scorpio N is still a play choice",
+        "playcopy --tiles-from builds a copy of main with the matching tiles",
+        "The play copy boots with the Bichhoo (check printed or shot read)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-26T21:48:29.068Z",
+      "type": "tooling",
+      "started": "2026-11-26T21:48:36.211Z",
+      "done": "2026-11-26T21:49:21.325Z",
+      "summary": "Play button opens the Bichhoo (suv_bichhoo: lamps, DRLs, tail lights, paint); the raw Scorpio N stays a play choice; playcopy --tiles-from <checkout> builds a copy when the main checkout holds a task bake. Self-checked: playcopy.test 7/7, tileset.test 14/14",
+      "commit": "c2b5f689"
+    },
+    {
+      "id": "P2-485",
+      "phase": "P2",
+      "title": "Bichhoo scrape and torn edges read as metal up close, dent cost judged in a quiet window",
+      "desc": "Follow-up of partial P2-467 (critic 2026-11-27 harness/reports/critic/P2-467_r2.md: car_dents 6.88, wear 6). At 2.6 m the scrape reads as soot or mud: a thin bright primer and steel edge on 2 to 3 flakes per streak, a lighter streak core, no soot-brown (photo 07); torn grille and bumper edges get crisp bright metal (photos 00, 15); mind the frost line on light paint (P2-465 knowledge). Re-measure platform_dent_cost once at load 6 or less and print the contact reading; if the 4-dent margin stays near 0, set the line from the clean median. Can ride with the shared wear system (P2-482).",
+      "accept": [
+        "p2336_scrape_close_side reads as scraped metal beside photo 07 (shot read)",
+        "p2336_hit_close_nose torn edges show bright metal beside photos 00 and 15",
+        "platform_dent_cost and the contact reading judged in a clean window (load printed)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
+        "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:52:17.351Z",
       "type": "vehicle"
     }
   ]

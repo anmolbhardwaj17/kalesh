@@ -1,0 +1,169 @@
+[
+  {
+    "phase": "P2",
+    "title": "Whole map in normal play: the city scene streams the frame tiles round the pilot tile set",
+    "desc": "Replan RP-96 (owner 2026-11-26: \"When I click on play the latest build, I don't see anything near the airport. Or ridge ... show something there so that at least I can get overall feel of the game ... Even as rough blockouts.\"). Rough whole-map pass, step 1 of 7 (harness/design/DEFERRED.md row 'Rough whole-map pass'; decisions.md 2026-11-26 'Rough whole-map pass (RP-96)'). Today normal play streams only the pilot set game/world/tiles/ (389 tiles, bake 001df91df35bcc); the whole map already exists as the frame set game/world/tiles_frame/ (2000 tiles, bake 130115d1226b21, one bake of final_network.json, the one ground, the edge layer) but only `--grey` streams it, painted flat grey. Both sets use the same 250 m grid and offset (621.6, 467.2). Build: (1) a composite tile index in the streaming core (game/world/streaming/tile_index.gd, world_stream.gd): a tile comes from the pilot set where the pilot set owns it and from the frame set everywhere else; at the pilot set's outer tiles pick per tile (or merge the two) so no frame road outside the pilot outline is lost and no pilot dressing inside the outline is lost; each system reads its layer files (plots, vegetation, landmarks) from the set its tile came from. (2) The frame set's edge layer (edges.json: exits, closed arms, edge wall) and closures in normal play. (3) Traffic and people do not start on frame tiles in this pass (they keep to the pilot set; a DEFERRED row). (4) The play copy (harness/bin/playcopy.mjs) clones both sets for a normal `npm run play`, not only for --grey. Reused: the frame bake, the streaming core, the style runner, playcopy's frame clone. New: the composite index and the per-tile set choice. The golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and every pilot tile stay byte for byte as they are. The rough nine views of this pass are the grey fly places ix_ridge_cross, lm_hanuman_statue, lm_kashmere_gate, ix_nizamuddin, join_vikas_marg, ix_dhaula_kuan, t3_fork, ix_cyber_city and lm_qutub_minar (game/data/grey_fly_places.json), shot at eye level (1.6 m) and at 120 m. Pillar 3 (the city opens up).",
+    "accept": [
+      "Coverage on the composite set: the FRAME-19 sample (a drawn face and a collider under every sampled point inside the edge) reads 0 misses; tiles from each set printed (pilot about 389, frame about 1611)",
+      "Join: every road that crosses the pilot set's boundary (count printed) driven both ways by the scripted car with no step over 0.05 m and no stop; the seams check on the boundary tile pairs reads 0 see-through gaps over 0.1 m",
+      "Golden corridor unchanged: the 10 golden fixed views read the same as before the change (pixel difference within the shimmer baseline, printed per view); boot within 0.2 s of before (printed)",
+      "New scenario stream_far_200 (India Gate to Dhaula Kuan and the T3 fork at 200 km/h, input only): 0 frames over 33 ms, tile bytes held under the 96 MB cap, worst attach step printed",
+      "npm run play without --grey opens a copy holding both sets; the nine rough views shot at eye level each show road and ground (shots read; playcopy test green)"
+    ],
+    "deps": ["P2-165"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "type": "system",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Frame road surfaces in stylised B: road colour, kerbs, footpaths and medians",
+    "desc": "Replan RP-96 step 2 of 7. The owner's minimum bar for every area outside the pilot (2026-11-26): \"the road color and all proper\": real road surface colour, kerbs and footpaths. The frame tiles already carry the surfaces road, footpath, kerb, median, planter, gore, marking, barrier, walkway and the structure surfaces fascia, retaining, abutment, underside, pier, railbed and joint (census of the 1611 frame-only tiles: road 721, kerb 724, footpath 565, median 363, planter 204). Give them the stylised B materials the pilot uses (the style runner restyles by surface material; road tone by road class from harness/data/road_style.json, the pilot's kerb paint and footpath pavers by district where the zone map names them), so nothing outside the pilot is flat grey or a stand-in. Scope: frame-only tiles; the rough nine views of the first RP-96 task. Reused: the style runner, the road style data, the pilot materials. New: only the material mapping for surfaces the pilot does not have. Pillar 3.",
+    "accept": [
+      "Material census in the live ring at each of the nine rough views: 0 surfaces drawn with a stand-in or flat grey material (printed per view)",
+      "Eye-level shots at the nine rough views in day and at night, read beside the CP-05 road at the same light: kerb, footpath and road tone match the pilot's road class (the report names each view pass or fail)",
+      "An independent critic (not the builder) scores 'reads as a Delhi road' on the nine day shots: 6.0 or more average, no view under 5 (rough-pass bar, decisions.md 2026-11-26)",
+      "Frame p95 at the nine views 10.0 ms or less (fail 12.0), load printed"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "type": "look",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Road paint on the frame roads: lane, edge and centre lines, stop lines and zebras by road class",
+    "desc": "Replan RP-96 step 3 of 7. Owner 2026-11-26: road paint is part of \"the road color and all proper\". Only 203 of the 721 frame-only tiles with road carry the marking surface. Make the frame bake (npm run bake -- frame, tools/bake/sources/framestage.ts and the mesh step) paint every final_network.json piece the way the pilot paints it: lane lines, edge lines, centre lines and medians' edge paint by road class and lane count from harness/data/road_style.json and turn_lanes.json, stop lines and zebras at signalled junctions, no paint on galis and lanes the road style leaves bare. Reused: the pilot's marking rules (P2-035) and the frame bake. New: the marking pass for frame pieces. A bake task: merge main first and bake once at the end (about 16 min a bake, heavy lock). The pilot set is not rebaked. Pillar 3.",
+    "accept": [
+      "Census: every frame tile whose road pieces include a class the road style marks carries a marking surface (count and share printed, 100 percent); 0 paint triangles over a non-road triangle",
+      "Frame bake run twice writes the same hash; bake time printed; game/world/tiles.hash unchanged",
+      "Eye-level shots at ix_dhaula_kuan, lm_kashmere_gate, ix_nizamuddin and t3_fork: lines follow the lanes, stop lines and zebras at the signals, nothing painted across a median (shots read, pass or fail per view)",
+      "node harness/bin/greytest.mjs --checks reports no new problem against the last report (both summaries pasted)"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "type": "map",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Ground by district zone on the frame: dusty earth, grass, Ridge floor, river sand and the airfield",
+    "desc": "Replan RP-96 step 4 of 7. Outside the pilot the frame ground is one `ground` surface on the real Copernicus heights. Give it a ground cover by the district zone map (harness/data/areas/zone_map.json, read through tools/bake/areas/zonemap.ts ZoneField): built zones a dusty earth and broken paving, parks_and_gardens and ruins_park lawn, ridge_forest a dry leaf and stone floor, riverside and the Yamuna khadar sand and silt, open_ground at the airport and the cloverleafs dry grass, with the zone map's belts as soft blends. The builder chooses bake time (a ground class per vertex or a small raster per tile, then one frame bake) or game time (a lookup in the ground shader) by cost. Reused: the zone map, the lawn and ground cover shaders (game/world/vegetation/lawn.gdshader, game/world/plots/ground_cover.gdshader). New: the class per point on frame tiles. Scope: frame-only tiles, the rough nine views. Pillar 3.",
+    "accept": [
+      "Test: 200 sample points across the frame land on the ground class of their zone set (100 percent, printed)",
+      "Shots at the nine rough views from 120 m and at eye level: no ground colour step along a tile line (luma step at tile edges 0.04 or less, printed per view)",
+      "Ground cost 0.2 ms or less at the nine views (A/B printed), frame p95 10.0 ms or less"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "type": "look",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Planted verges and medians on the frame roads: shrubs, hedges and flower borders",
+    "desc": "Replan RP-96 step 5 of 7. Owner 2026-11-26: \"flowers have this border and all\". Run the vegetation build (tools/vegetation/build.mjs, game/world/systems/vegetation.gd) on the frame set's frame-only tiles: median planters, verge strips and roundabouts get clipped hedges, bougainvillea, oleander, hibiscus and marigold borders by zone set and road class (Lutyens and arterial roads planted fully, market streets little, the Ridge roads scrub), read from the planter, median, lawn and footpath edges the frame tiles carry and the zone map. Write the planting under game/data/vegetation_frame/ (or the same folder with its own index) and hand it to the streaming system for frame tiles. Trees come in the next task. Reused: the vegetation build, the bush kinds and the bloom codes, the placement checks. New: the frame folder input and a planter and verge rule for roads with no plots. Pillar 3.",
+    "accept": [
+      "Counts printed: 80 percent or more of median planter length planted, 100 percent of roundabouts with beds; the build's placement checks read 0 plants on a road, footpath or kerb",
+      "Committed planting data 15 MB or less (printed)",
+      "Eye-level shots at ix_dhaula_kuan, ix_nizamuddin, join_vikas_marg and ix_cyber_city show planted medians and verges with flowers (read, pass or fail per view)",
+      "Frame p95 10.0 ms or less at those four views; stream_far_200 still 0 frames over 33 ms"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "type": "look",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Trees on the frame: avenue rows by road class, parks, OSM trees and the Ridge forest",
+    "desc": "Replan RP-96 step 6 of 7 (the owner's bar: trees in every area). The same vegetation build on the frame-only tiles, now for trees: avenue rows along arterial and Lutyens-type roads by zone set (neem, peepal, jamun, arjun, gulmohar from the build's species table), trees in parks and ruins zones, OSM natural=tree nodes and tree_row ways from the frame extract (data/frame/osm/frame.osm.pbf) carried through the warp (tools/bake/frame/warp.ts), and the Ridge and Sanjay Van (zone set ridge_forest) as a dense kikar and babool forest. Uses the layered crowns of P2-436. Far views past the loaded ring stay as they are (the LOD rings of P2-012 are later). Scope: frame-only tiles, the rough nine views. Pillar 3.",
+    "accept": [
+      "Tree counts per district printed; from 120 m over ix_ridge_cross and lm_hanuman_statue the ridge_forest zones show canopy over 60 percent of their ground (measured on the shot); 0 trees on a road, footpath or kerb",
+      "Committed planting data for trees 25 MB or less (printed)",
+      "Frame p95 10.0 ms or less at ix_ridge_cross and lm_qutub_minar with tree shadows on (fail 12.0), triangles printed; stream_far_200 0 frames over 33 ms",
+      "Eye-level shots at ix_ridge_cross, ix_dhaula_kuan, lm_qutub_minar and join_vikas_marg read (pass or fail per view)"
+    ],
+    "deps": ["#5"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "type": "look",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "New to play: the whole map rough check, fly every district and drive Kashmere Gate to Cyber City",
+    "desc": "Replan RP-96 step 7 of 7, the pass's new-to-play item: `npm run play` lets the owner drive or fly from Rafiq's stand to the Ridge, the airport, Mehrauli and Cyber City on real roads with paint, kerbs, planted verges, trees and the real ground. Build: (1) the grey test's place list (game/data/grey_fly_places.json) in normal play's fly menu, so every district is one key away; (2) scenario map_rough_fly: fly at 120 m over the 12 districts with one shot each; (3) scenario map_rough_drive: input only, the grey test's end-to-end route Kashmere Gate to Cyber City by car in the stylised look; (4) the precision check of P2-200 again at exit X1 (10.6 km out) and the airport fence (8,678 m on x): if view jitter there is over 2 mm or a parked car drifts, P7-002 (floating origin) or P2-247 (recentre) comes forward as the next task; else P7-002 stays before the far art (decisions.md 2026-11-26); (5) the map inspector shows which set each tile comes from. Pillar 3.",
+    "accept": [
+      "map_rough_drive end to end in 12 to 16 minutes game time, 0 frames over 33 ms, frame p95 10.0 ms or less, process memory after the drive within 40 MB of the start (printed)",
+      "map_rough_fly: 12 district shots read (one per district: no hole, no grey surface, roads painted, trees and verges where the zone has them)",
+      "View jitter at exit X1 and at the airport fence under 2 mm and a parked car's drift 0.01 m or less over 60 s (printed with the P2-200 method)",
+      "The fly menu in normal play lists the 260 grey places; the play script picks lm_qutub_minar and lands there (shot read)"
+    ],
+    "deps": ["#2", "#3", "#4", "#6"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "feature",
+    "type": "map",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Plain building masses on the frame: frontage boxes by the district zone's building set",
+    "desc": "Replan RP-96, after the roads and ground pass (owner 2026-11-26: \"We don't have to build anything there\"; plain masses come after the roads, only if cheap). On the frame-only tiles, cut lots along road frontage with the area generator's infill (tools/bake/areas/infill.ts) in a rough mode (frontage lots wherever the zone's set builds, since there are no footprints outside the pilot and no new source download in this task), and give each lot a plain shell (tools/bake/areas/shellgen.ts) with the height, depth and wall colour of the zone's building set (district bible in harness/data/districts.json, zone map sets). Shells only: the facade UV for the window shader, one collider per shell, no modules, no plots, no dressing. Open ground, ridge_forest, water and landmark zones stay empty. One frame bake at the end; the pilot set is not rebaked. Pillar 3.",
+    "accept": [
+      "Shell counts per district printed; 0 shells over a road, footpath, kerb or lane triangle and 0 in an open ground, forest or water zone (overlap test)",
+      "Tile bytes 1.5 MB average and 4 MB worst or less (printed); frame bake twice the same hash; game/world/tiles.hash unchanged",
+      "Frame p95 10.0 ms or less at join_vikas_marg, ix_cyber_city, lm_kashmere_gate, ix_nizamuddin, t3_fork and lm_qutub_minar (fail 12.0); stream_far_200 0 frames over 33 ms",
+      "An independent critic scores 'reads as that district from the road' on the six eye-level shots: 6.0 or more average, no view under 5"
+    ],
+    "deps": ["#7", "P2-375"],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "map",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Far landmark stand-ins on the frame: the compass landmarks outside the pilot at their warp places",
+    "desc": "Replan RP-96, after the roads and ground pass. The grey test's landmark list (harness/design/map/STAGE4_GREY_TEST.md 'Landmarks') outside the pilot as stand-in masses at their warp positions (roads/warp.json), footprint and height from the landmark registry, the landmark kit's far levels and the silhouettes of landmarks.json where they exist: Humayun's Tomb, Qutub Minar, the Hanuman statue, the Shiv Murti, the T3 control tower, the Cyber City towers, Akshardham behind its wall, Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal and the Lal Kot walls. Sets stay closed (DEFERRED.md). Reused: the landmark kit stand-ins, the silhouettes, the landmark position tests. New: registry rows placed for the frame stage. Pillar 3 (first sight of a landmark is a moment).",
+    "accept": [
+      "Every listed landmark stands at its warp position within its tier limit and its footprint and height within 10 percent of the registry (landmark position test, printed per landmark)",
+      "Each stand-in 25,000 triangles or less near and 2,000 or less at its far level (printed)",
+      "A shot of each from a road 150 to 400 m away read (pass or fail per landmark); landmark cost 0.3 ms or less with the most in view (printed)"
+    ],
+    "deps": ["#1", "P2-375"],
+    "agent": "builder",
+    "priority": 3,
+    "kind": "feature",
+    "type": "landmark",
+    "model": "opus"
+  },
+  {
+    "phase": "P2",
+    "title": "Zone batches from PD-02's measured pace: rewrite PD-07 and plan the next batches",
+    "desc": "Replan RP-97 (owner 2026-11-26: \"I guess you are right. We can patch similar zones.\", read as batch). harness/design/ZONE_BATCHES.md groups the 82 zones into 25 batches of zones that share a look, plus three solo zones (PD-01 finish, PD-02, ST-01). A batch gets one shared study, one round of delta props, one critic batch and one zone gate; each zone keeps its own facts, fixed views (harness/data/zone_views.json) and judge pages. Once the PD-02 gate (P2-375) has written its cost row (GOLDEN_STREET.md section 11: hours per recipe step), the planner: (1) checks the batch saving against that pace and records it in ZONE_BATCHES.md; (2) rewrites PD-07's tasks P2-367 and P2-376 to P2-381 as batch B1 (PD-04 to PD-07) unless the batch would put the M01 route drive (P2-389) more than 3 builder days later than PD-07 alone, in which case PD-07 stays solo and B1 is PD-04 to PD-06; (3) writes the tasks of the next two batches in mission order (B5 Janpath with CP-05 for M01, then B2) with the right-size rule; (4) updates the estimate for all zones in decisions.md. Pillar 3.",
+    "accept": [
+      "ZONE_BATCHES.md carries PD-02's measured hours per step and the batch estimate computed from them (printed table)",
+      "PD-07's tasks are rewritten as B1 tasks or kept solo with the reason, and every task that depended on them still resolves (task.mjs show for P2-389 and P2-391)",
+      "The next two batches have tasks in the backlog, each with 3 to 5 own acceptance lines and its zones' fixed views named"
+    ],
+    "deps": ["P2-375"],
+    "agent": "planner",
+    "priority": 1,
+    "kind": "feature",
+    "type": "planner"
+  }
+]

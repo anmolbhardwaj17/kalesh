@@ -6186,12 +6186,12 @@
       "created": "2026-11-19T21:29:48.861Z",
       "promptAt": "2026-11-19T21:31:41.415Z",
       "review": {
-        "at": "2026-11-23T21:11:20.294Z",
+        "at": "2026-11-26T18:41:10.964Z",
         "verdict": "ok",
-        "note": "Front A-pose only instead of a four-view sheet, but clean and usable for image to 3D.",
-        "ingestedAt": "2026-11-19T21:41:28.797Z",
+        "note": "Good turnaround: four clean views, same man, A-pose close enough. Small Nike swoosh on the shoes: the model maker should leave it plain.",
+        "ingestedAt": "2026-11-26T14:06:26.614Z",
         "fit": "pending",
-        "fitNote": "scene check: compare with the crowd NPC model once built"
+        "fitNote": "scene check: compare with the crowd gym guy 3D model once it is made from this sheet"
       }
     },
     {

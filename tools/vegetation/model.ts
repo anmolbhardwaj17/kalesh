@@ -21,13 +21,15 @@ export interface Species {
   leaf2: string;
   bark: string;
   dense: number;
+  /** The game's crown build (game/world/vegetation/crowns.gd BUILDS, P2-436): broad (plant_meshes.gd), neem or arjun. */
+  build?: 'broad' | 'neem' | 'arjun';
 }
 
 export const SPECIES: Species[] = [
-  { id: 'neem', h: [10, 14], crown: [4.0, 5.5], spread: 1.0, tall: 0.95, leaf: '#4f6a2c', leaf2: '#6d8a3e', bark: '#4a3f36', dense: 0.8 },
+  { id: 'neem', h: [10, 14], crown: [4.0, 5.5], spread: 1.0, tall: 0.95, leaf: '#4f6a2c', leaf2: '#6d8a3e', bark: '#4a3f36', dense: 0.8, build: 'neem' },
   { id: 'jamun', h: [11, 16], crown: [4.5, 6.0], spread: 0.95, tall: 1.1, leaf: '#33502a', leaf2: '#4c6a32', bark: '#5a5048', dense: 0.95 },
   { id: 'peepal', h: [13, 18], crown: [6.0, 8.0], spread: 1.2, tall: 0.95, leaf: '#55732f', leaf2: '#7a9446', bark: '#6f6a60', dense: 0.75 },
-  { id: 'arjun', h: [15, 20], crown: [4.0, 5.5], spread: 0.75, tall: 1.3, leaf: '#4a6630', leaf2: '#647f3c', bark: '#b5ab98', dense: 0.7 },
+  { id: 'arjun', h: [15, 20], crown: [4.0, 5.5], spread: 0.75, tall: 1.3, leaf: '#4a6630', leaf2: '#647f3c', bark: '#b5ab98', dense: 0.7, build: 'arjun' },
   { id: 'rain_tree', h: [14, 19], crown: [8.0, 11.0], spread: 1.45, tall: 0.65, leaf: '#4a682c', leaf2: '#68853a', bark: '#4d4339', dense: 0.8 },
   { id: 'gulmohar', h: [8, 12], crown: [5.0, 7.0], spread: 1.4, tall: 0.6, leaf: '#5c7d30', leaf2: '#7e9a40', bark: '#5d5650', dense: 0.6 },
   { id: 'amaltas', h: [8, 11], crown: [3.5, 4.5], spread: 0.9, tall: 1.0, leaf: '#58772e', leaf2: '#7b9440', bark: '#6a6258', dense: 0.65 },

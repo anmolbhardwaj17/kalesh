@@ -187,7 +187,20 @@ func hook(a: Array) -> Dictionary:
 				SB.set_shadow_quality(int(o.quality))
 			if o.has("atlas") and int(o.atlas) > 0:
 				SB.set_shadow_atlas(int(o.atlas))
-			return {"ok": true, "result": {"quality": SB._shadow_q, "atlas": SB._shadow_atlas}}
+			# (P2-436 round 2) and the sun's shadow distance (m) and split shares ([3 numbers]) on the scene's suns
+			var res_sh := {"quality": SB._shadow_q, "atlas": SB._shadow_atlas}
+			if (o.has("distance") or o.has("splits")) and get_tree().current_scene != null:
+				for n: Node in get_tree().current_scene.find_children("*", "DirectionalLight3D", true, false):
+					var sun := n as DirectionalLight3D
+					if o.has("distance") and float(o.distance) > 0.0:
+						sun.directional_shadow_max_distance = float(o.distance)
+					if o.has("splits") and typeof(o.splits) == TYPE_ARRAY and (o.splits as Array).size() == 3:
+						sun.directional_shadow_split_1 = float(o.splits[0])
+						sun.directional_shadow_split_2 = float(o.splits[1])
+						sun.directional_shadow_split_3 = float(o.splits[2])
+					res_sh["distance"] = sun.directional_shadow_max_distance
+					res_sh["splits"] = [sun.directional_shadow_split_1, sun.directional_shadow_split_2, sun.directional_shadow_split_3]
+			return {"ok": true, "result": res_sh}
 		"dressing":
 			# P2-301: the street props' shadow rule for the golden audit's before and after count ({shadowRule: near or
 			# big}, dressing.gd set_shadow_rule); answers the near shadow count under it

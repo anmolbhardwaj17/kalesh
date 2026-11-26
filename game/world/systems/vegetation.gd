@@ -9,6 +9,8 @@
 extends RefCounted
 
 const Meshes := preload("res://world/vegetation/plant_meshes.gd")
+const Crowns := preload("res://world/vegetation/crowns.gd")
+const AssetImages := preload("res://core/asset_images.gd")
 const FOLIAGE := preload("res://world/vegetation/foliage.gdshader")
 const LAWN := preload("res://world/vegetation/lawn.gdshader")
 const NOISE := "res://world/kits/textures/kit_noise.png"
@@ -37,6 +39,10 @@ const TRIM_MARGIN := 0.35
 const MIN_KEEP := 0.55
 ## How far round a head a tree is looked at (m).
 const CLEAR_NEAR_M := 16.0
+## (P2-436) Crown forms per species: a tree's form (its planting's t[7], tools/vegetation/forms.ts) moves the leaf masses
+## of its crown, leans it and tints it (foliage.gdshader); a shrub's form (b[6]) moves its sprays and its width (b[7])
+## widens it. FORMS forms each; a shrub carries its form in its draw (INSTANCE_CUSTOM.z, its own w is the bloom).
+const FORMS := 16
 ## (P2-430) The trees draw on their own visual layer, which the street lamps' lights and pool decals leave out
 ## (street_lamp_meshes.gd LEAF_LAYER): a cut-off LED optic lights the road under it, not the crown beside it (the judge:
 ## "a blown white patch in a tree crown over a lamp", "median trees round the masts glow too green").
@@ -55,6 +61,13 @@ var tiles := {}
 var material: ShaderMaterial
 var tree_mesh: ArrayMesh
 var tree_shadow: ArrayMesh
+## (P2-436) the tree mesh, its shadow stand-in and its crown extent per crown build (Crowns.BUILDS); tree_mesh, tree_shadow
+## and crown stay the broad build's
+var tree_meshes: Array[ArrayMesh] = []
+var tree_shadows: Array[ArrayMesh] = []
+var crowns: Array[Vector3] = []
+## the crown build of each species (index.json species `build`)
+var species_build := PackedInt32Array()
 var bush_mesh: ArrayMesh
 var box_mesh: ArrayMesh
 var live := 0
@@ -72,6 +85,17 @@ var trimmed := 0
 var dropped := 0
 
 
+## (P2-436 round 2) Puts the player's camera position into the foliage material every frame (foliage.gdshader
+## view_pos): the shadow pass sees the sun, so the trees' shadow stand-ins pick their level by this instead.
+class Eye extends Node:
+	var mat: ShaderMaterial
+
+	func _process(_delta: float) -> void:
+		var cam := get_viewport().get_camera_3d() if get_viewport() != null else null
+		if cam != null and mat != null:
+			mat.set_shader_parameter("view_pos", cam.global_position)
+
+
 ## `bake` is the tile folder's bake hash: planting made for other tiles still draws, with a warning.
 func _init(parent: Node3D, bake := "") -> void:
 	root = parent
@@ -84,14 +108,72 @@ func _init(parent: Node3D, bake := "") -> void:
 		push_warning("vegetation: planted on bake %s, the tiles are %s; rerun npm run vegetation" % [bake_hash, bake])
 	material = ShaderMaterial.new()
 	material.shader = FOLIAGE
-	material.set_shader_parameter("leaf_tex", ImageTexture.create_from_image(Meshes.leaf_image()))
+	material.set_shader_parameter("leaf_tex", ImageTexture.create_from_image(leaf_atlas()))
 	material.set_shader_parameter("noise_tex", load(NOISE))
+	# (P2-436) the owner's bark image when delivered; the noise bark until then
+	var bark := AssetImages.texture(BARK, 1024)
+	if bark != null:
+		material.set_shader_parameter("bark_tex", bark)
+	material.set_shader_parameter("bark_tex_on", 1.0 if bark != null else 0.0)
 	material.set_shader_parameter("crown_foot", Meshes.TRUNK_TOP)
-	tree_mesh = Meshes.tree(material)
-	tree_shadow = Meshes.tree(material, true)
-	crown = crown_extent(tree_mesh)
+	# (P2-436 round 2) the per tree level pick's distances, and the leaf litter on the soil of a tree pit
+	material.set_shader_parameter("lod_near_m", Meshes.MID_M)
+	material.set_shader_parameter("lod_far_m", Meshes.FAR_M)
+	material.set_shader_parameter("shadow_lod_m", Meshes.SHADOW_FAR_M)
+	var eye := Eye.new()
+	eye.name = "VegEye"
+	eye.mat = material
+	root.add_child(eye)
+	var litter := AssetImages.texture(LITTER, 1024)
+	if litter != null:
+		material.set_shader_parameter("litter_tex", litter)
+	material.set_shader_parameter("litter_tex_on", 1.0 if litter != null else 0.0)
+	for k in Crowns.BUILDS.size():
+		tree_meshes.append(Crowns.tree(k, material))
+		tree_shadows.append(Crowns.tree(k, material, true))
+		crowns.append(crown_extent(tree_meshes[k]))
+	tree_mesh = tree_meshes[0]
+	tree_shadow = tree_shadows[0]
+	crown = crowns[0]
+	for sp: Variant in species:
+		species_build.append(Crowns.build_of(str((sp as Dictionary).get("build", "broad")) if typeof(sp) == TYPE_DICTIONARY else "broad"))
 	bush_mesh = Meshes.bush(material)
 	box_mesh = Meshes.box(material)
+
+
+## (P2-436) The leaf atlas (plant_meshes.gd leaf_image plus crowns.gd paint_cells, 1024 x 512, mipmapped). Painting it
+## takes about 0.4 s, so it is kept in the user cache once made (ATLAS_CACHE, its name carries the version: bump it when
+## the painting changes) and read from there on later boots.
+const ATLAS_CACHE := "user://cache/leaf_atlas_v4%s.png"
+## (P2-436) the owner's neem leaf cards (crowns.gd owner_cells) when delivered; the painted sprays until then
+const NEEM_CARDS := "tex_leaf_card_neem"
+## (P2-436) the owner's bark image (foliage.gdshader bark_tex), the noise bark until it is delivered
+const BARK := "tex_bark_neem"
+## (P2-436 round 2) fallen leaves on dusty earth (foliage.gdshader litter_tex: the soil of a tree pit), the plain soil
+## until it is delivered
+const LITTER := "tex_leaf_litter_dust"
+
+
+static func leaf_atlas() -> Image:
+	var own := AssetImages.find(NEEM_CARDS)
+	# (the owner file's time in the name: a redelivered image is painted in again)
+	var file := ATLAS_CACHE % (("_own%d" % FileAccess.get_modified_time(own)) if own != "" else "")
+	if FileAccess.file_exists(file):
+		var cached := Image.load_from_file(file)
+		if cached != null and cached.get_width() == 1024 and cached.get_height() == 512:
+			cached.convert(Image.FORMAT_RGBA8)
+			cached.generate_mipmaps()
+			return cached
+	var img := Crowns.paint_cells(Meshes.leaf_image())
+	if own != "":
+		var src := Image.load_from_file(own)
+		if src != null and not src.is_empty():
+			img = Crowns.owner_cells(img, src)
+	DirAccess.make_dir_recursive_absolute(file.get_base_dir())
+	if img.save_png(file) != OK:
+		push_warning("vegetation: could not keep the leaf atlas in %s" % file)
+	img.generate_mipmaps()
+	return img
 
 
 static func load_index() -> Dictionary:
@@ -149,11 +231,51 @@ func prepare(tile: Dictionary) -> Variant:
 	var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(rec) != TYPE_DICTIONARY:
 		return part
-	# per cell: [trees, bushes, boxes] buffers of 20 floats an instance (transform, colour, custom)
-	var cells := {}
+	var made := _cells_of(rec)
+	var cells: Dictionary = made.cells
+	part.trees = made.trees
+	part.plants = made.plants
 	var stride := 20
+	for key: int in cells:
+		var lists: Array = cells[key]
+		# lists: 0 broad trees, 1 shrubs, 2 hedge blocks, 3 neem trees, 4 arjun trees (P2-436: one MultiMesh per crown build)
+		for li in 5:
+			var buf: PackedFloat32Array = lists[li]
+			if buf.is_empty():
+				continue
+			var slot := li if li < 3 else 0
+			var bi := 0 if li < 3 else li - 2
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_colors = true
+			mm.use_custom_data = true
+			mm.mesh = [tree_meshes[bi], bush_mesh, box_mesh][slot]
+			mm.instance_count = buf.size() / stride
+			mm.buffer = buf
+			# (P2-430) the trees keep their planted buffer: a trim is made from it again each time the lamps move
+			part.groups.append({"mm": mm, "slot": slot, "cell": key, "build": bi, "orig": buf if slot == 0 else PackedFloat32Array()})
+			if slot == 0:
+				# the trees' shadow stand-in: the same instances, fewer cards, shadows only, near only
+				var sm := MultiMesh.new()
+				sm.transform_format = MultiMesh.TRANSFORM_3D
+				sm.use_colors = true
+				sm.use_custom_data = true
+				sm.mesh = tree_shadows[bi]
+				sm.instance_count = mm.instance_count
+				sm.buffer = buf
+				part.groups.append({"mm": sm, "slot": 3, "cell": key, "build": bi, "orig": PackedFloat32Array()})
+	return part
+
+
+## The instance buffers of one tile's planting record, per 62.5 m cell: {cells: {cell: [broad trees, shrubs, hedge
+## blocks, neem trees, arjun trees]} (20 floats an instance: transform, colour, custom), trees, plants}.
+func _cells_of(rec: Dictionary) -> Dictionary:
+	var cells := {}
+	var n_trees := 0
+	var n_plants := 0
 	for t: Array in rec.get("t", []):
-		var sp: Dictionary = species[clampi(int(t[0]), 0, species.size() - 1)]
+		var si := clampi(int(t[0]), 0, species.size() - 1)
+		var sp: Dictionary = species[si]
 		var x := float(t[1])
 		var z := float(t[3])
 		var h := float(t[5])
@@ -163,8 +285,11 @@ func prepare(tile: Dictionary) -> Variant:
 		var bark := _hex(str(sp.get("bark", "")))
 		var draw := fposmod(sin(x * 12.9898 + z * 78.233) * 43758.5453, 1.0)
 		var xf := Transform3D(Basis(Vector3.UP, float(t[4])).scaled(Vector3(s, s, s)), Vector3(x, float(t[2]), z))
-		_put(cells, _cell(x, z), 0, xf, Color(leaf.r, leaf.g, leaf.b, bark.get_luminance()), Color(spread, float(sp.get("tall", 1.0)), draw, 0.0))
-		part.trees += 1
+		# (P2-436) the tree's crown form (t[7]; planting older than its forms: one from the draw)
+		var form := float(int(t[7]) % FORMS) if t.size() > 7 else floorf(draw * FORMS)
+		var bi: int = species_build[si] if si < species_build.size() else 0
+		_put(cells, _cell(x, z), 0 if bi == 0 else 2 + bi, xf, Color(leaf.r, leaf.g, leaf.b, bark.get_luminance()), Color(spread, float(sp.get("tall", 1.0)), draw, form))
+		n_trees += 1
 	for b: Array in rec.get("b", []):
 		var bk: Dictionary = bushes[clampi(int(b[0]), 0, bushes.size() - 1)]
 		var kind := str(bk.get("id", ""))
@@ -173,6 +298,10 @@ func prepare(tile: Dictionary) -> Variant:
 		var h := float(b[5])
 		var leaf := _hex(str(bk.get("leaf", "")))
 		var draw := fposmod(sin(x * 12.9898 + z * 78.233) * 43758.5453, 1.0)
+		# (P2-436) the shrub's form (b[6]) rides in its draw (the shader reads floor(draw * FORMS)), its width (b[7]) widens it
+		var bform := int(b[6]) % FORMS if b.size() > 6 else int(draw * FORMS)
+		draw = (float(bform) + fposmod(draw * 7.31, 1.0) * 0.98 + 0.01) / float(FORMS)
+		var widen := clampf(float(b[7]), 0.6, 1.6) if b.size() > 7 else 1.0
 		var bloom := 0.0
 		if BLOOM.has(kind):
 			bloom = float(BLOOM[kind]) + clampf(float(bk.get("bloom", 0.0)), 0.0, 0.95)
@@ -190,35 +319,21 @@ func prepare(tile: Dictionary) -> Variant:
 			elif kind == "marigold":
 				w = 1.7
 			var sc := h / 1.1
-			basis = basis.scaled(Vector3(sc * w, sc, sc * w))
+			basis = basis.scaled(Vector3(sc * w * widen, sc, sc * w * widen))
 		_put(cells, _cell(x, z), slot, Transform3D(basis, Vector3(x, float(b[2]), z)), Color(leaf.r, leaf.g, leaf.b, 0.5), Color(1.0, 1.0, draw, bloom))
-		part.plants += 1
+		n_plants += 1
+	return {"cells": cells, "trees": n_trees, "plants": n_plants}
+
+
+## For the tests (test_vegetation.gd): the buffers of a record as {Vector2i(cell, list): buffer}.
+func _bufs_of(rec: Dictionary) -> Dictionary:
+	var out := {}
+	var cells: Dictionary = _cells_of(rec).cells
 	for key: int in cells:
-		var lists: Array = cells[key]
-		for slot in 3:
-			var buf: PackedFloat32Array = lists[slot]
-			if buf.is_empty():
-				continue
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.use_colors = true
-			mm.use_custom_data = true
-			mm.mesh = [tree_mesh, bush_mesh, box_mesh][slot]
-			mm.instance_count = buf.size() / stride
-			mm.buffer = buf
-			# (P2-430) the trees keep their planted buffer: a trim is made from it again each time the lamps move
-			part.groups.append({"mm": mm, "slot": slot, "cell": key, "orig": buf if slot == 0 else PackedFloat32Array()})
-			if slot == 0:
-				# the trees' shadow stand-in: the same instances, fewer cards, shadows only, near only
-				var sm := MultiMesh.new()
-				sm.transform_format = MultiMesh.TRANSFORM_3D
-				sm.use_colors = true
-				sm.use_custom_data = true
-				sm.mesh = tree_shadow
-				sm.instance_count = mm.instance_count
-				sm.buffer = buf
-				part.groups.append({"mm": sm, "slot": 3, "cell": key, "orig": PackedFloat32Array()})
-	return part
+		for li in 5:
+			if not (cells[key][li] as PackedFloat32Array).is_empty():
+				out[Vector2i(key, li)] = cells[key][li]
+	return out
 
 
 static func _cell(x: float, z: float) -> int:
@@ -227,7 +342,7 @@ static func _cell(x: float, z: float) -> int:
 
 static func _put(cells: Dictionary, key: int, slot: int, xf: Transform3D, col: Color, cu: Color) -> void:
 	if not cells.has(key):
-		cells[key] = [PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array()]
+		cells[key] = [PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array(), PackedFloat32Array()]
 	var lists: Array = cells[key]
 	var buf: PackedFloat32Array = lists[slot]
 	lists[slot] = null
@@ -246,7 +361,7 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	for k in range(at, end):
 		var g: Dictionary = part.groups[k]
 		var mi := MultiMeshInstance3D.new()
-		mi.name = "Veg_%d_%d_%d_%d" % [g.slot, g.cell, tile.key.x, tile.key.y]
+		mi.name = "Veg_%d_%d_%d_%d_%d" % [g.slot, g.cell, tile.key.x, tile.key.y, int(g.get("build", 0))]
 		mi.multimesh = g.mm
 		mi.position = tile.origin
 		# the crown deform and the wind reach past the mesh's own box
@@ -318,7 +433,7 @@ func _trim_part(part: Dictionary) -> void:
 	var shadows := {}
 	for g: Dictionary in part.groups:
 		if int(g.slot) == 3:
-			shadows[int(g.cell)] = g
+			shadows[int(g.cell) * 8 + int(g.get("build", 0))] = g
 	for g: Dictionary in part.groups:
 		if int(g.slot) != 0:
 			continue
@@ -326,14 +441,15 @@ func _trim_part(part: Dictionary) -> void:
 		var near := PackedVector3Array()
 		for h in _clear:
 			near.append(h - origin)
-		var out := trim_buffer(orig, near, crown)
+		var sk := int(g.cell) * 8 + int(g.get("build", 0))
+		var out := trim_buffer(orig, near, crowns[int(g.get("build", 0))])
 		var buf: PackedFloat32Array = out.buf
 		trimmed += int(out.trimmed)
 		dropped += int(out.dropped)
 		if (g.mm as MultiMesh).buffer != buf:
 			(g.mm as MultiMesh).buffer = buf
-			if shadows.has(int(g.cell)):
-				(shadows[int(g.cell)].mm as MultiMesh).buffer = buf
+			if shadows.has(sk):
+				(shadows[sk].mm as MultiMesh).buffer = buf
 
 
 ## The leaf crown of a tree mesh at scale 1, before the species deform: [radius round the trunk, lowest y, highest y]
@@ -460,7 +576,7 @@ func near_crowns(points: Array) -> Array:
 					var k := i * 20
 					if absf(buf[k + 3] - q.x) > 20.0 or absf(buf[k + 11] - q.z) > 20.0 or buf[k] == 0.0 and buf[k + 2] == 0.0:
 						continue
-					var cr := crown_of(buf, i, crown)
+					var cr := crown_of(buf, i, crowns[int(g.get("build", 0))])
 					if within(cr, q, CLEAR_M):
 						hit = true
 						at = (cr.c as Vector3) + origin
