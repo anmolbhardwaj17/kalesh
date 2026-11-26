@@ -113,8 +113,9 @@ static func neem(material: Material, shadow := false, level := -1) -> ArrayMesh:
 	_ring(b, r, 7, 9.8, 2.2, 0.7, 1.4, 3, 1, 1.0, 1.03, 1.0, 4, 0.0, 0.0)
 	_ring(b, r, 3, 10.8, 0.8, 0.3, 1.3, 3, 1, 0.95, 1.06, 1.0, 4, 0.0, 0.0)
 	_ring(b, r, 6, 7.8, 1.5, 0.4, 1.6, 2, 1, 1.3, 0.82, 0.55, 4, 0.0, 0.0)
+	_deadwood(b, r, 3, 2.6, 3.5, 9.0, 10.9)
 	_impostor(b, Vector3(0, 8.2, 0), 4.4, 4)
-	return b.mesh(material, shadow, level)
+	return b.mesh(material, shadow, level, level < 0)
 
 
 ## The arjun (Terminalia arjuna), 12 m at scale 1 (the species stretches it to 15 to 20 m): a buttressed pale trunk to
@@ -140,15 +141,77 @@ static func arjun(material: Material, shadow := false, level := -1) -> ArrayMesh
 		var a := TAU * (float(k) + 0.5) / 3.0
 		var tip := Vector3(cos(a) * 2.0, 9.6, sin(a) * 2.0)
 		Meshes._tube(b, lead + Vector3(0, -1.6, 0), tip, 0.09, 0.04, 4, [0], _sway(lead.y - 1.6), _sway(tip.y), 0.8, 1.0)
-	# four shelves of flat sprays (hanging at the outer edge) and a dark core
-	_ring(b, r, 9, 6.4, 3.4, 0.0, 1.4, 3, 1, 1.12, 0.9, 0.84, 6, 0.7, 0.4)
-	_ring(b, r, 9, 7.8, 3.0, 0.5, 1.4, 3, 1, 1.12, 0.96, 0.9, 6, 0.4, 0.4)
-	_ring(b, r, 7, 9.2, 2.4, 0.2, 1.3, 3, 1, 1.09, 1.01, 0.96, 6, 0.2, 0.35)
-	_ring(b, r, 5, 10.4, 1.4, 0.8, 1.2, 3, 1, 0.95, 1.05, 1.0, 6, 0.0, 0.3)
-	_ring(b, r, 2, 11.2, 0.4, 0.3, 1.1, 2, 1, 0.92, 1.06, 1.0, 6, 0.0, 0.2)
-	_ring(b, r, 5, 8.2, 1.3, 0.3, 1.5, 2, 1, 1.24, 0.8, 0.55, 6, 0.0, 0.0)
+	# (P2-436 round 2, critic 6.13: "a few thin leaf clusters with big sky gaps") two mass layers. The inner one: big,
+	# darker masses close round the leader and the branch bends, so no sky shows through the crown from the side or
+	# from under it. The outer one: the arjun's shelves of flat sprays, hanging at their edges, four smaller cards a
+	# mass, so the edge feathers instead of ending in a few torn blobs
+	_ring(b, r, 8, 7.2, 1.9, 0.3, 1.5, 3, 1, 1.45, 0.8, 0.6, 6, 0.2, 0.1)
+	_ring(b, r, 7, 8.8, 1.7, 0.9, 1.4, 3, 1, 1.4, 0.84, 0.66, 6, 0.1, 0.1)
+	_ring(b, r, 4, 10.0, 1.0, 0.5, 1.3, 2, 1, 1.3, 0.9, 0.72, 6, 0.0, 0.1)
+	_ring(b, r, 11, 6.4, 3.4, 0.0, 1.3, 4, 1, 1.0, 0.9, 0.84, 6, 0.75, 0.4)
+	_ring(b, r, 10, 7.8, 3.1, 0.5, 1.3, 4, 1, 1.0, 0.96, 0.9, 6, 0.45, 0.4)
+	_ring(b, r, 8, 9.2, 2.5, 0.2, 1.25, 4, 1, 0.98, 1.0, 0.95, 6, 0.25, 0.35)
+	_ring(b, r, 6, 10.4, 1.6, 0.8, 1.15, 3, 1, 0.95, 1.03, 1.0, 6, 0.0, 0.3)
+	_ring(b, r, 3, 11.2, 0.6, 0.3, 1.05, 3, 1, 0.92, 1.05, 1.0, 6, 0.0, 0.2)
+	_deadwood(b, r, 2, 2.8, 3.6, 9.4, 11.0)
+	# (P2-436 round 2, critic: "the foot is bare paving or sand with no tree pit") a lime-washed brick ring round the foot
+	# with soil and fallen leaves in it, as round the avenue trees of Delhi's footpaths
+	_pit(b, 0.72, 0.82)
 	_impostor(b, Vector3(0, 8.4, 0), 4.0, 6)
-	return b.mesh(material, shadow, level)
+	return b.mesh(material, shadow, level, level < 0)
+
+
+## (P2-436 round 2, critic: "the photo has dead twigs, bare branch ends") `n` dead twigs out of the crown's upper
+## half, bare and thin, from radius `r0` at `y0` out to `r1` at `y1` (inside the crown's extent).
+static func _deadwood(b: Meshes.Build, r: RandomNumberGenerator, n: int, r0: float, r1: float, y0: float, y1: float) -> void:
+	for k in n:
+		var a := TAU * (float(k) + r.randf_range(-0.2, 0.2)) / float(n) + 1.1
+		var foot := Vector3(cos(a) * r0 * 0.7, y0 - 0.6, sin(a) * r0 * 0.7)
+		var mid := Vector3(cos(a + 0.15) * r0, y0 + r.randf_range(0.0, 0.4), sin(a + 0.15) * r0)
+		var tip := Vector3(cos(a + 0.25) * r1, y1 + r.randf_range(-0.3, 0.1), sin(a + 0.25) * r1)
+		Meshes._tube(b, foot, mid, 0.05, 0.032, 4, [0, 1], _sway(foot.y), _sway(mid.y), 1.0, 1.0)
+		Meshes._tube(b, mid, tip, 0.032, 0.01, 4, [0], _sway(mid.y), _sway(tip.y), 1.0, 1.0)
+		# a forked end
+		var side := tip + Vector3(cos(a + 1.2) * 0.5, -0.25, sin(a + 1.2) * 0.5)
+		Meshes._tube(b, mid.lerp(tip, 0.6), side, 0.016, 0.006, 3, [0], _sway(mid.y), _sway(side.y), 1.0, 1.0)
+
+
+## (P2-436 round 2) A tree pit at the foot: a ring kerb (inner radius `ri`, outer `ro`, at tree scale 1) standing 16 cm
+## out of the paving and 12 cm into it (the planted height is a few cm off the drawn ground), and the soil in it a
+## little under the kerb's top, falling from the trunk. Part 4 (foliage.gdshader: CUSTOM0.r 0 the kerb, 1 the soil);
+## the shader keeps its heights in metres on a scaled tree. One ring in the near and mid levels (the per tree pick
+## draws both levels' sets near, so a second ring would fight the first).
+static func _pit(b: Meshes.Build, ri: float, ro: float) -> void:
+	var sides := 24
+	# the kerb's profile (radius, height, normal): out of the paving, a rounded lip, the top, the inner face to the soil
+	var prof := [[ro, -0.12, Vector2(1, 0)], [ro, 0.125, Vector2(1, 0.2)], [ro - 0.025, 0.16, Vector2(0.4, 1)], [ri + 0.025, 0.16, Vector2(-0.4, 1)], [ri, 0.125, Vector2(-1, 0.2)], [ri, 0.03, Vector2(-1, 0)]]
+	for k in sides:
+		var a0 := TAU * float(k) / float(sides)
+		var a1 := TAU * float(k + 1) / float(sides)
+		for q in prof.size() - 1:
+			var ids := []
+			for c: Array in [[a0, q], [a1, q], [a1, q + 1], [a0, q + 1]]:
+				var ang: float = c[0]
+				var pr: Array = prof[c[1]]
+				var d := Vector3(cos(ang), 0.0, sin(ang))
+				var nv: Vector2 = pr[2]
+				var nrm := (d * nv.x + Vector3.UP * nv.y).normalized()
+				ids.append(b.vert(d * float(pr[0]) + Vector3(0, float(pr[1]), 0), nrm, Vector2(ang, float(pr[1])), 4.0, 0.0, Color(0.0, 0.92 if q < 2 else 1.0, 0.5, 0.0)))
+			b.quad(ids[0], ids[3], ids[2], ids[1], [0, 1])
+	# the soil: from inside the trunk (0.3) down to the kerb's inner face, a few cm under its top
+	var rings := [[0.3, 0.105], [0.5, 0.09], [ri + 0.005, 0.075]]
+	for k in sides:
+		var a0 := TAU * float(k) / float(sides)
+		var a1 := TAU * float(k + 1) / float(sides)
+		for q in rings.size() - 1:
+			var ids := []
+			for c: Array in [[a0, q], [a1, q], [a1, q + 1], [a0, q + 1]]:
+				var ang: float = c[0]
+				var rr: Array = rings[c[1]]
+				var d := Vector3(cos(ang), 0.0, sin(ang))
+				ids.append(b.vert(d * float(rr[0]) + Vector3(0, float(rr[1]), 0), (Vector3.UP + d * 0.08).normalized(), Vector2(ang, float(rr[0])), 4.0, 0.0, Color(1.0, 0.85, 0.5, 0.0)))
+			# (outward, against the kerb's inward top: the other order faces up)
+			b.quad(ids[0], ids[1], ids[2], ids[3], [0, 1])
 
 
 ## Paints atlas cells 4 to 7 into the right half of the leaf atlas `img` (1024 x 512: cells of 256 px, four columns and
@@ -230,21 +293,23 @@ static func _neem_cell(data: PackedByteArray, w: int, h: int, ox: int, oy: int, 
 static func _arjun_cell(data: PackedByteArray, w: int, h: int, ox: int, oy: int, cell: int, r: RandomNumberGenerator) -> void:
 	var mid := Vector2(ox + cell * 0.5, oy + cell * 0.5)
 	var sc := float(cell) / 256.0
-	for s in 16:
-		var p := mid + Vector2.from_angle(r.randf() * TAU) * sqrt(r.randf()) * 44.0 * sc
+	# (P2-436 round 2, critic: "leaves read as torn paper blobs") more sprays of smaller leaves (14 to 17 cm on a 2 m
+	# card), so a card reads as many twigs of leaves, its edge broken by leaf tips
+	for s in 24:
+		var p := mid + Vector2.from_angle(r.randf() * TAU) * sqrt(r.randf()) * 48.0 * sc
 		# most sprays reach out from the middle, every third crosses it (no hole in the card's middle)
 		var dir := (p - mid).normalized() if p.distance_to(mid) > 4.0 and s % 3 != 0 else Vector2.from_angle(r.randf() * TAU)
 		dir = dir.rotated(r.randf_range(-0.8, 0.8))
 		var curl := r.randf_range(-0.012, 0.012)
 		var tone := r.randf_range(0.62, 1.0)
-		for q in r.randi_range(5, 6):
-			p += dir * r.randf_range(7.0, 9.0) * sc
+		for q in r.randi_range(6, 8):
+			p += dir * r.randf_range(5.5, 7.0) * sc
 			dir = dir.rotated(curl * 10.0)
-			var lf := r.randf_range(11.0, 15.0) * sc
+			var lf := r.randf_range(8.0, 10.5) * sc
 			for side: float in [-1.0, 1.0]:
 				var la := dir.angle() + side * r.randf_range(0.55, 0.95)
 				_leaflet(data, w, h, p + Vector2.from_angle(la) * lf * 0.95, la, lf, lf * r.randf_range(0.34, 0.42), side * 0.08, tone * r.randf_range(0.88, 1.08), ox, oy, cell)
-		_leaflet(data, w, h, p + dir * 12.0 * sc, dir.angle(), 12.0 * sc, 4.6 * sc, 0.0, tone, ox, oy, cell)
+		_leaflet(data, w, h, p + dir * 9.0 * sc, dir.angle(), 9.0 * sc, 3.4 * sc, 0.0, tone, ox, oy, cell)
 
 
 ## One leaf from its middle `c` along angle `ang`: half length `ll`, half width `lw`, bent by `bend` (a sickle leaflet),

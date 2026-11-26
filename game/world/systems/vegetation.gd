@@ -85,6 +85,17 @@ var trimmed := 0
 var dropped := 0
 
 
+## (P2-436 round 2) Puts the player's camera position into the foliage material every frame (foliage.gdshader
+## view_pos): the shadow pass sees the sun, so the trees' shadow stand-ins pick their level by this instead.
+class Eye extends Node:
+	var mat: ShaderMaterial
+
+	func _process(_delta: float) -> void:
+		var cam := get_viewport().get_camera_3d() if get_viewport() != null else null
+		if cam != null and mat != null:
+			mat.set_shader_parameter("view_pos", cam.global_position)
+
+
 ## `bake` is the tile folder's bake hash: planting made for other tiles still draws, with a warning.
 func _init(parent: Node3D, bake := "") -> void:
 	root = parent
@@ -105,6 +116,18 @@ func _init(parent: Node3D, bake := "") -> void:
 		material.set_shader_parameter("bark_tex", bark)
 	material.set_shader_parameter("bark_tex_on", 1.0 if bark != null else 0.0)
 	material.set_shader_parameter("crown_foot", Meshes.TRUNK_TOP)
+	# (P2-436 round 2) the per tree level pick's distances, and the leaf litter on the soil of a tree pit
+	material.set_shader_parameter("lod_near_m", Meshes.MID_M)
+	material.set_shader_parameter("lod_far_m", Meshes.FAR_M)
+	material.set_shader_parameter("shadow_lod_m", Meshes.SHADOW_FAR_M)
+	var eye := Eye.new()
+	eye.name = "VegEye"
+	eye.mat = material
+	root.add_child(eye)
+	var litter := AssetImages.texture(LITTER, 1024)
+	if litter != null:
+		material.set_shader_parameter("litter_tex", litter)
+	material.set_shader_parameter("litter_tex_on", 1.0 if litter != null else 0.0)
 	for k in Crowns.BUILDS.size():
 		tree_meshes.append(Crowns.tree(k, material))
 		tree_shadows.append(Crowns.tree(k, material, true))
@@ -121,11 +144,14 @@ func _init(parent: Node3D, bake := "") -> void:
 ## (P2-436) The leaf atlas (plant_meshes.gd leaf_image plus crowns.gd paint_cells, 1024 x 512, mipmapped). Painting it
 ## takes about 0.4 s, so it is kept in the user cache once made (ATLAS_CACHE, its name carries the version: bump it when
 ## the painting changes) and read from there on later boots.
-const ATLAS_CACHE := "user://cache/leaf_atlas_v3%s.png"
+const ATLAS_CACHE := "user://cache/leaf_atlas_v4%s.png"
 ## (P2-436) the owner's neem leaf cards (crowns.gd owner_cells) when delivered; the painted sprays until then
 const NEEM_CARDS := "tex_leaf_card_neem"
 ## (P2-436) the owner's bark image (foliage.gdshader bark_tex), the noise bark until it is delivered
 const BARK := "tex_bark_neem"
+## (P2-436 round 2) fallen leaves on dusty earth (foliage.gdshader litter_tex: the soil of a tree pit), the plain soil
+## until it is delivered
+const LITTER := "tex_leaf_litter_dust"
 
 
 static func leaf_atlas() -> Image:

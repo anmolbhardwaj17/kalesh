@@ -22,6 +22,15 @@ const HEIGHT := 12.0
 const LOD_K := 2.0 * 0.7002075382 * (16.0 / 9.0) / 1280.0
 const MID_M := 28.0
 const FAR_M := 85.0
+## (P2-436 round 2) A tree's levels are picked per tree, not per cell: Godot picks a MultiMesh's level from the whole
+## 62.5 m cell's box, so every tree of a cell the camera stands near drew its near cards out to about 90 m (the India
+## Gate avenue paid for it). The tree mesh's first level now holds all three sets, each vertex tagged with the levels
+## it belongs to (its UV2.x, `level_part`), and foliage.gdshader keeps per tree only the set of its own distance
+## (MID_M and FAR_M, its lod_near_m and lod_far_m). Godot's own switch moves out to these cell distances, so a cell
+## drops the near set only once no tree in it can be near (CELL_MID_M stays over MID_M plus a cell's reach at half the
+## 1280 px width the LOD keys assume).
+const CELL_MID_M := 60.0
+const CELL_FAR_M := 160.0
 ## The shadow stand-in switches to the impostor past this (its shadow is a few pixels by then).
 const SHADOW_FAR_M := 45.0
 ## UV2.x of a shrub's leaf cards (still the leaf part, 0.5 to 1.5, for the shader): its leaves drawn at half the size
@@ -41,6 +50,9 @@ class Build:
 	var l0 := PackedInt32Array()
 	var l1 := PackedInt32Array()
 	var l2 := PackedInt32Array()
+	## (P2-436 round 2) every triangle once (the per tree level pick's first level), and those of the mid or far level
+	var all := PackedInt32Array()
+	var m12 := PackedInt32Array()
 
 	func vert(p: Vector3, nr: Vector3, t: Vector2, part: float, w: float, col: Color) -> int:
 		v.append(p)
@@ -53,6 +65,9 @@ class Build:
 	## two triangles a b c, a c d into the given levels (Godot front faces are clockwise seen from the front)
 	func quad(a: int, b: int, cc: int, d: int, levels: Array) -> void:
 		var tri := PackedInt32Array([a, cc, b, a, d, cc])
+		all.append_array(tri)
+		if levels.has(1) or levels.has(2):
+			m12.append_array(tri)
 		for l: int in levels:
 			if l == 0:
 				l0.append_array(tri)
@@ -63,7 +78,8 @@ class Build:
 
 	## `shadow`: the shadow stand-in (the mid cards as its first level, the far impostor past SHADOW_FAR_M)
 	## `level` 0 to 2: that level alone, no LOD (the asset intake's export, tools/assets/tree_export.gd)
-	func mesh(material: Material, shadow := false, level := -1) -> ArrayMesh:
+	## `per_tree` (trees, P2-436 round 2): the first level holds every set and the shader picks one per tree (MID_M)
+	func mesh(material: Material, shadow := false, level := -1, per_tree := false) -> ArrayMesh:
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = v
@@ -79,8 +95,18 @@ class Build:
 		var lods := {}
 		if level >= 0:
 			arrays[Mesh.ARRAY_INDEX] = [l0, l1, l2][level]
+		elif shadow and per_tree:
+			# (P2-436 round 2) the stand-in's mid and far sets, the shader keeps one per tree by its distance from the
+			# player's camera (foliage.gdshader view_pos: SHADOW_FAR_M); the impostor alone once the cell is far
+			arrays[Mesh.ARRAY_INDEX] = m12
+			lods[CELL_MID_M * 2.0 * LOD_K] = l2
 		elif shadow:
 			lods[SHADOW_FAR_M * LOD_K] = l2
+		elif per_tree:
+			# (P2-436 round 2) all three sets near, the shader keeps one per tree; mid and far once the cell is past
+			arrays[Mesh.ARRAY_INDEX] = all
+			lods[CELL_MID_M * LOD_K] = m12
+			lods[CELL_FAR_M * LOD_K] = l2
 		else:
 			if l1.size() > 0:
 				lods[MID_M * LOD_K] = l1
@@ -90,6 +116,19 @@ class Build:
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], lods, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		m.surface_set_material(0, material)
 		return m
+
+
+## (P2-436 round 2) The UV2.x of a tree's bark (0) or leaf card (1) vertex with the levels it is in as a mask in the
+## hundredths (1 near, 2 mid, 4 far): foliage.gdshader keeps the set of the tree's own distance. 0.01 to 0.07 stays
+## bark (under 0.5), 1.01 to 1.07 a tree's card (under 1.1) and 1.26 to 1.32 a shrub's (SHRUB_PART); other parts are
+## left as they are.
+static func level_part(part: float, levels: Array) -> float:
+	if part != 0.0 and part != 1.0 and part != SHRUB_PART:
+		return part
+	var mask := 0
+	for l: int in levels:
+		mask |= 1 << l
+	return part + 0.01 * float(mask)
 
 
 static func _rng(seed: int) -> RandomNumberGenerator:
@@ -118,8 +157,8 @@ static func _tube(b: Build, a: Vector3, bb: Vector3, ra: float, rb: float, sides
 	for k in sides + 1:
 		var t := TAU * float(k) / float(sides)
 		var dir := side * cos(t) + up * sin(t)
-		b.vert(a + dir * ra, dir, Vector2(float(k) / float(sides) * BARK_ROUND, a.y), 0.0, w_a, Color(1, 0.8, 0.5, sway_a))
-		b.vert(bb + dir * rb, dir, Vector2(float(k) / float(sides) * BARK_ROUND, a.y + len), 0.0, w_b, Color(1, 1.0, 0.5, sway_b))
+		b.vert(a + dir * ra, dir, Vector2(float(k) / float(sides) * BARK_ROUND, a.y), level_part(0.0, levels), w_a, Color(1, 0.8, 0.5, sway_a))
+		b.vert(bb + dir * rb, dir, Vector2(float(k) / float(sides) * BARK_ROUND, a.y + len), level_part(0.0, levels), w_b, Color(1, 1.0, 0.5, sway_b))
 	for k in sides:
 		var i := first + k * 2
 		b.quad(i, i + 2, i + 3, i + 1, levels)
@@ -144,7 +183,7 @@ static func _card(b: Build, c: Vector3, nrm: Vector3, h: float, cell: int, level
 		# the crown's own normal: out of the ellipsoid, so the cards light as one soft mass, not as flat planes
 		var sn := ((p - crown_c) / crown_r).normalized()
 		var nr := (sn * 0.8 + nrm * 0.2).normalized()
-		ids.append(b.vert(p, nr, uvs[k], part, 1.0, Color(tone, ao, draw, sway)))
+		ids.append(b.vert(p, nr, uvs[k], level_part(part, levels), 1.0, Color(tone, ao, draw, sway)))
 	b.quad(ids[0], ids[1], ids[2], ids[3], levels)
 
 
@@ -202,13 +241,14 @@ static func tree(material: Material, shadow := false) -> ArrayMesh:
 	# no fallen-leaf ring of flat quads round the trunk (P2-076 round 4): the planting's height is a sampled grid a few
 	# cm off the drawn ground, so a flat ring 3.5 cm up crossed the paving and flickered where they met (130 px at the
 	# golden street). Leaf litter belongs in the ground's own material (WORLD_LOGIC.md "Coplanar layers")
-	return b.mesh(material, shadow)
+	return b.mesh(material, shadow, -1, true)
 
 
 ## A shrub about 1 m high: cards on a half dome, no trunk (flowers per instance in the shader).
 static func bush(material: Material) -> ArrayMesh:
 	var b := Build.new()
 	var r := _rng(41)
+	var r2 := _rng(43)
 	var cc := Vector3(0, 0.55, 0)
 	var cr := Vector3(0.6, 0.55, 0.6)
 	for k in 7:
@@ -219,7 +259,11 @@ static func bush(material: Material) -> ArrayMesh:
 		for q in 3:
 			var nrm := Vector3(r.randf_range(-1, 1), r.randf_range(-0.2, 1.0), r.randf_range(-1, 1)).normalized()
 			_card(b, p, nrm, r.randf_range(0.38, 0.5), (k + q) % 4, [0], r.randf_range(0.85, 1.05), lerpf(0.7, 1.0, (yy + 1.0) * 0.5), r.randf(), 0.35 + 0.65 * (p.y / 1.1), cc, cr, r.randf() * TAU, SHRUB_PART)
-	return b.mesh(material)
+		# (P2-436 round 2, the India Gate avenue's hedges and beds were the vegetation's largest cost) past the near
+		# distance a clump is one bigger card facing out (its own draw, from its own seed: the near cards stay as they were)
+		var out := ((p - cc) / cr).normalized()
+		_card(b, p, (out + Vector3(r2.randf_range(-0.3, 0.3), 0.25, r2.randf_range(-0.3, 0.3))).normalized(), 0.62, k % 4, [1, 2], r2.randf_range(0.88, 1.02), lerpf(0.72, 1.0, (yy + 1.0) * 0.5), r2.randf(), 0.35 + 0.65 * (p.y / 1.1), cc, cr, r2.randf() * TAU, SHRUB_PART)
+	return b.mesh(material, false, -1, true)
 
 
 ## A trimmed hedge block 1.3 m long (x), 1 m wide, 1 m high, the leafy surface drawn by the shader (part 3); its

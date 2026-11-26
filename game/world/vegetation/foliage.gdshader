@@ -24,6 +24,19 @@ uniform float wind = 1.0;
 uniform float alpha_cut = 0.4;
 // crown origin of the tree mesh (plant_meshes.gd TRUNK_TOP): the crown deform is measured from here
 uniform float crown_foot = 4.2;
+// (P2-436 round 2) the per tree level pick (plant_meshes.gd level_part, MID_M and FAR_M): a tree nearer than lod_near_m
+// keeps its near set, to lod_far_m its mid set, past it the impostor; leaf cards overlap by LOD_BAND either side so no
+// crown opens at the switch, bark switches hard (two trunks in one place would fight). 0 turns the pick off.
+uniform float lod_near_m = 28.0;
+uniform float lod_far_m = 85.0;
+// the shadow stand-in's pick (an orthographic pass sees the sun, not the player): a tree within shadow_lod_m of the
+// player's camera (view_pos, vegetation.gd sets it every frame) casts its mid set, past it its impostor; 0 turns it off
+uniform vec3 view_pos = vec3(0.0);
+uniform float shadow_lod_m = 0.0;
+const float LOD_BAND = 3.0;
+// (P2-436 round 2) the leaf litter image (asset tex_leaf_litter_dust, leaves on white) on the soil of a tree's pit
+uniform sampler2D litter_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float litter_tex_on = 0.0;
 
 varying float v_part;
 varying vec3 v_col;
@@ -42,8 +55,35 @@ float h12(vec2 p) {
 	return fract((p3.x + p3.y) * p3.z);
 }
 
+// (P2-436 round 2) false when this vertex's set is not the one of its tree's distance (plant_meshes.gd level_part: the
+// levels as a mask in the hundredths of UV2.x; a shrub's too). In an orthographic pass (the sun's shadow) the pick is by
+// the distance from the player's camera (view_pos, shadow_lod_m); never for untagged parts.
+bool lod_keep(float part, mat4 model, mat4 inv_view, mat4 proj) {
+	float tag = part < 0.5 ? part : (part > 0.5 && part < 1.1 ? part - 1.0 : (part > 1.2 && part < 1.4 ? part - 1.25 : -1.0));
+	int mask = tag > 0.0 ? int(round(tag * 100.0)) : 0;
+	if (mask == 0 || mask == 7) {
+		return true;
+	}
+	if (proj[3][3] > 0.5) {
+		if (shadow_lod_m <= 0.0) {
+			return true;
+		}
+		return distance(model[3].xyz, view_pos) < shadow_lod_m ? (mask & 2) != 0 : (mask & 4) != 0;
+	}
+	if (lod_near_m <= 0.0) {
+		return true;
+	}
+	float d = distance(model[3].xyz, inv_view[3].xyz);
+	float band = part < 0.5 ? 0.0 : LOD_BAND;
+	bool near_set = (mask & 1) != 0 && d < lod_near_m + band;
+	bool mid_set = (mask & 2) != 0 && d >= lod_near_m - band && d < lod_far_m + band;
+	bool far_set = (mask & 4) != 0 && d >= lod_far_m - band;
+	return near_set || mid_set || far_set;
+}
+
 void vertex() {
 	v_part = UV2.x;
+	bool keep = lod_keep(UV2.x, MODEL_MATRIX, INV_VIEW_MATRIX, PROJECTION_MATRIX);
 	// CUSTOM0: the mesh's per vertex data (tone, ambient occlusion, clump draw, sway); COLOR is the instance colour
 	// (the mesh colour is white)
 	v_vc = CUSTOM0;
@@ -98,7 +138,12 @@ void vertex() {
 		p += NORMAL * f * 0.07 * wind * gust * s;
 		p.y += sin(TIME * 1.3 + CUSTOM0.b * 12.0 + ph) * 0.05 * wind * s;
 	}
-	VERTEX = p;
+	// (P2-436 round 2) a tree pit (part 4, crowns.gd _pit) keeps its real height on a scaled tree: a 16 cm kerb, not 25
+	if (v_part > 3.5) {
+		p.y /= max(length(MODEL_MATRIX[1].xyz), 0.2);
+	}
+	// a set not kept folds to one point: no area, nothing drawn
+	VERTEX = keep ? p : vec3(0.0);
 }
 
 // bloom colours: 0 none, 1 oleander pink, 2 bougainvillea magenta, 3 hibiscus red, 4 marigold orange
@@ -147,9 +192,24 @@ void fragment() {
 			col = mix(col, img * mix(0.85, 1.05, ridge), 0.85);
 		}
 		col = mix(col, lin(vec3(0.5, 0.55, 0.42)) * mix(0.6, 1.0, v_bark), smoothstep(0.62, 0.8, blot) * 0.35);
+		// (P2-436 round 2) a pale smooth bark (arjun) sheds in plates: greyer green and pinkish tan patches where the old
+		// layer flaked, soft edged, so the trunk is not one smooth pale tube at 2 m
+		float pale_b = smoothstep(0.45, 0.6, v_bark);
+		float plate = texture(noise_tex, vec2(b.x * 0.5 + v_cu.z * 3.0, b.y * 0.45)).r;
+		float plate2 = texture(noise_tex, vec2(b.x * 0.5 + 1.7, b.y * 0.45 + v_cu.z * 2.0)).a;
+		col = mix(col, col * vec3(0.78, 0.8, 0.74), smoothstep(0.5, 0.64, plate) * 0.7 * pale_b);
+		col = mix(col, col * vec3(0.95, 0.8, 0.7), smoothstep(0.56, 0.7, plate2) * 0.6 * pale_b);
 		// dust and a whitewash ring at the foot of some street trees (Delhi's municipal lime band)
 		float lime = step(0.55, v_cu.z) * smoothstep(0.08, 0.12, v_obj.y) * (1.0 - smoothstep(1.05, 1.12, v_obj.y));
-		col = mix(col, lin(vec3(0.86, 0.84, 0.78)) * (0.85 + ridge * 0.15), lime * 0.85);
+		// (P2-436 round 2: at 2 m the band read as a smooth white plastic sleeve) the wash lies in the bark's relief, darker
+		// in its fissures, thin and flaked in patches where the bark shows through, its top edge ragged where the brush
+		// stopped, splashed grey from the road at the foot
+		float flake = texture(noise_tex, vec2(b.x * 1.5 + v_cu.z * 4.0, b.y * 1.8)).r;
+		lime *= 1.0 - smoothstep(0.98, 1.06, v_obj.y + (flake - 0.5) * 0.18);
+		vec3 wash = lin(vec3(0.84, 0.82, 0.76)) * (0.62 + 0.48 * ridge);
+		wash = mix(wash * vec3(0.78, 0.76, 0.72), wash, smoothstep(0.1, 0.45, v_obj.y));
+		lime *= mix(0.45, 0.92, smoothstep(0.32, 0.52, flake));
+		col = mix(col, wash, lime);
 		col *= mix(0.75, 1.0, clamp(v_obj.y / 2.5, 0.0, 1.0));
 		// (P2-436) where the trunk meets the ground: soil splash and damp, darker and browner in the last 30 cm
 		float foot = 1.0 - smoothstep(-0.05, 0.3, v_obj.y);
@@ -181,6 +241,10 @@ void fragment() {
 			leaf *= mix(vec3(0.95, 1.0, 1.06), vec3(1.06, 1.02, 0.88), fg) * (0.92 + 0.16 * h12(vec2(v_cu.w * 5.17 + 2.3, 11.0)));
 			float ng = step(0.7, h12(vec2(v_vc.b * 53.0, v_cu.w * 1.9 + 0.5)));
 			leaf = mix(leaf, leaf * vec3(1.18, 1.24, 0.86), ng * 0.55);
+			// (P2-436 round 2, critic: "no dust", "fully healthy") road dust settles on the lower crown: the skirt a
+			// little greyer and paler, the top clean after the last rain
+			float low = 1.0 - smoothstep(5.5, 8.5, v_obj.y);
+			leaf = mix(leaf, vec3(dot(leaf, vec3(0.3, 0.55, 0.15))) * vec3(1.12, 1.08, 0.96), 0.3 * low);
 		}
 		// a few yellowed leaves (November), more in the open-crowned species
 		float yel = step(0.82, h12(floor(UV * 96.0) + v_vc.b * 31.0)) * 0.35;
@@ -220,8 +284,55 @@ void fragment() {
 		back = v_col * 0.3 * ao;
 		rough = 0.72;
 		spec = 0.32;
+		// (P2-436 round 2, critic: "cards near the sun go pale and washed out") the arjun's cards (atlas cells 6 and 7,
+		// the right half's lower row): its leathery leaves are matt, and the light through a card is capped, so a card
+		// against the sun stays a deep green instead of a grey sheen
+		if (v_part > 0.5 && v_part < 1.1 && UV.x >= 0.5 && UV.y >= 0.5) {
+			spec = 0.12;
+			rough = 0.86;
+			back = min(back, vec3(0.018, 0.03, 0.01));
+			col *= 0.94;
+		}
 		// far cards: soften the cut so a crown does not shimmer into dots
 		alpha = mix(alpha, smoothstep(0.1, 0.5, alpha), smoothstep(60.0, 200.0, dist));
+	} else if (v_part > 3.5) {
+		// (P2-436 round 2) a tree's pit (crowns.gd _pit): a cement ring kerb under a flaking lime wash, grimy at the foot
+		// (CUSTOM0.r 0; whole noise repeats round the ring, UV.x its angle), and dry soil under fallen leaves (CUSTOM0.r 1,
+		// the litter image keyed off its white)
+		if (v_vc.r < 0.5) {
+			// round the ring (UV.x its angle, UV.y the height): soft patches, never a speckle
+			float n = texture(noise_tex, vec2(UV.x * 0.31831 + v_cu.z * 5.0, UV.y * 0.6)).r;
+			float n2 = texture(noise_tex, vec2(UV.x * 0.95493 + 2.7, UV.y * 2.2 + v_cu.z * 3.0)).a;
+			vec3 plaster = lin(vec3(0.6, 0.58, 0.54));
+			vec3 lime = lin(vec3(0.8, 0.79, 0.74));
+			// last year's lime wash, flaked off to the grey cement in broad patches, grimy up from the paving
+			float washed = smoothstep(0.42, 0.58, n);
+			col = mix(plaster, lime, washed * 0.85) * (0.9 + 0.16 * n2);
+			float grime = 1.0 - smoothstep(-0.05, 0.13, v_obj.y);
+			col = mix(col, col * vec3(0.6, 0.56, 0.5), grime * 0.75);
+			// red earth splashed up the outside by the rains
+			col = mix(col, col * vec3(0.9, 0.78, 0.68), smoothstep(0.55, 0.75, n2) * (1.0 - smoothstep(0.0, 0.16, v_obj.y)) * 0.6);
+			rough = 0.95;
+			spec = 0.22;
+		} else {
+			float n = texture(noise_tex, v_obj.xz * 1.3 + v_cu.z * 5.0).r;
+			vec3 soil = lin(vec3(0.45, 0.39, 0.32)) * (0.82 + 0.28 * n);
+			col = soil;
+			if (litter_tex_on > 0.5) {
+				// leaves about a hand long (the image tile is about 45 cm here), dry and dust-dulled
+				vec3 lt = texture(litter_tex, v_obj.xz * 2.2 + vec2(v_cu.z * 3.1, v_cu.z * 1.7)).rgb;
+				// the image's white is bare ground: leaves where it is not
+				float leafy = 1.0 - smoothstep(0.55, 0.8, min(lt.r, min(lt.g, lt.b)) + 0.25 * lt.b);
+				vec3 dry = mix(lt, vec3(dot(lt, vec3(0.3, 0.55, 0.15))), 0.4) * 0.62;
+				col = mix(soil, dry, leafy * 0.85);
+			}
+			// damp and dark right at the trunk, where the watering goes
+			float r = length(v_obj.xz);
+			col *= mix(0.72, 1.0, smoothstep(0.3, 0.6, r));
+			rough = 0.97;
+			spec = 0.15;
+		}
+		ao = v_vc.g;
 	} else if (v_part < 2.5) {
 		// fallen leaves on the ground (their own colours)
 		vec4 t = texture(leaf_tex, UV);
