@@ -1149,6 +1149,18 @@
         "by": "orchestrator",
         "note": "Work resumed after the owner's pause"
       }
+    },
+    {
+      "id": "RP-94",
+      "msg": "mmwxn0l0h",
+      "text": "those 2 which are sent back, i want u to run claude in chrome to run them again",
+      "at": "2026-11-26T14:18:43.015Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T14:18:43.015Z",
+        "by": "orchestrator",
+        "note": "Art redo run for the two returned cards"
+      }
     }
   ]
 }
