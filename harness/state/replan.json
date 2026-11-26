@@ -1379,6 +1379,18 @@
         "by": "orchestrator",
         "note": "Scaling review changes queued at priority 1 in order: P2-509 boot under 3 s, P2-508 worst-case frame and CPU split, P2-478 AA and upscaling, P2-012 far rings, P2-510 load by district, P2-511 incremental bake, P2-512 generated binaries out of git"
       }
+    },
+    {
+      "id": "RP-111",
+      "msg": "mmwy65j8h",
+      "text": "so that means our work is still slow",
+      "at": "2026-11-26T23:14:19.678Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T23:14:19.678Z",
+        "by": "orchestrator",
+        "note": "Builder time-box 90 minutes in FAST BUILD (CLAUDE.md); P2-483 warm game for shots moved to priority 1, right after P2-509"
+      }
     }
   ]
 }
