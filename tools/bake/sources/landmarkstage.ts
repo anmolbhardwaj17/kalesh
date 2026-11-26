@@ -251,7 +251,7 @@ export function runMassingStep(ctx: StepContext, step: PlaceStep, ground: Ground
     count: pads.length, maxOffLevelM: pads.reduce((m, p) => Math.max(m, p.offLevelM), 0), maxGapM: pads.reduce((m, p) => Math.max(m, p.gapM), 0), minCovered: pads.reduce((m, p) => Math.min(m, p.covered), 1),
     worst: pads.slice().sort((a, b) => b.offLevelM + b.gapM - (a.offLevelM + a.gapM) || a.covered - b.covered).slice(0, 5), pinnedByRoad: st.padPinnedByRoad,
   };
-  rec.ground = { pad: st.pad, forecourt: st.forecourt, wallbase: st.wallbase, moat: st.moat, padVertices: st.padVertices, moatBed: st.moatBed };
+  rec.ground = { pad: st.pad, forecourt: st.forecourt, wallbase: st.wallbase, moat: st.moat, padVertices: st.padVertices, moatBed: st.moatBed, moatBank: st.moatBank };
   const at = (x: number, z: number): number => heights.at(x, z);
   const yOf = (p: Placement): number => {
     if (p.pad) return p.pad.level;

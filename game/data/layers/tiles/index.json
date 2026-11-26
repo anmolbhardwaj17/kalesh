@@ -1,14 +1,14 @@
 {
  "_doc": "P2-076 placement layers (node harness/bin/shimmer.mjs layers, game/world/kits/placement_layers.gd): the steps that keep two placed facade modules or pieces out of one plane, one file a tile. Read by game/world/systems/buildings.gd when bakeHash is the tiles' one.",
- "at": "2026-11-26T09:42:45.248Z",
- "bakeHash": "001df91df35bcc",
+ "at": "2026-11-26T20:25:35.246Z",
+ "bakeHash": "16300eb6f09db4",
  "lib": "d74e15b3",
  "tiles": 389,
- "instances": 2221317,
- "fights": 275948,
+ "instances": 2221273,
+ "fights": 275929,
  "left": 0,
- "moves": 192197,
- "drops": 4614,
- "modulesOut": 862,
+ "moves": 192163,
+ "drops": 4616,
+ "modulesOut": 863,
  "leftTiles": []
 }

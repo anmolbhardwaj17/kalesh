@@ -121,10 +121,12 @@
   "extent": {
     "wall_height_river_side_m": 18,
     "wall_height_city_side_m": 33,
+    "wall_sunk_m": 12,
     "moat_width_m": 22,
-    "moat_depth_m": 12,
-    "moat_source": "layout fact red_fort_surroundings wall_from_moat (a dry grass moat of 20 to 25 m on the west and south) and target photo pd01_day_p2 2023-11-29 (the wall about 21 m over the forecourt: 33 m from the bed less 12)",
-    "source": "en.wikipedia 'Red Fort' rev 1376896713, read 2026-11-13; moat: harness/design/areas/red_fort_surroundings_layout_facts.json wall_from_moat, satellite 2025"
+    "moat_depth_m": 2.5,
+    "moat_bank_m": 6,
+    "moat_source": "P2-440 (owner walk 2026-11-26: 'so thin, so deep. That's not true'): dated photos C6 and C7 (Walls and entry gates of Red Fort in Delhi 05 and 07, 2025-02-15) and C9 (from Delhi Gate, 2026-04-03): a wide shallow grass ditch, its bed about 2.5 m under the forecourt and path, the outer bank a grassed slope of about 6 m run to a low red coping, the wall side a red stone revetment; width 22 m from layout fact wall_from_moat (20 to 25 m, satellite 2025). The wall stands 21 m over the forecourt (target photo pd01_day_p2 2023-11-29), so 12 m of the registry's 33 m is under the ground outside (the old wet moat's footing, silted since)",
+    "source": "en.wikipedia 'Red Fort' rev 1376896713, read 2026-11-13; moat: harness/design/areas/red_fort_surroundings_layout_facts.json wall_from_moat, satellite 2025, area board C6, C7, C9"
   },
   "licence_notes": "Geometry ODbL (OpenStreetMap contributors). Facts from Wikidata, CC0. Photos are reference only, never shipped.",
   "art": {
@@ -138,6 +140,7 @@
   "edits": [
     "lm_0003",
     "lm_0014",
-    "lm_0044"
+    "lm_0044",
+    "lm_0045"
   ]
 }

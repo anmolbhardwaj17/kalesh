@@ -267,6 +267,68 @@ describe('a drain along the floor of a moat (P2-311 round 2)', () => {
     }
     expect(low).toBeGreaterThan(20);
     expect(high).toBe(0);
+    // (P2-440) the drain is a shallow channel in the bed: its water a hand under the bed, no trench
+    const water = meshes.find((m) => m.material === 'water')!;
+    expect(water).toBeTruthy();
+    let deepest = 0;
+    for (let k = 0; k < water.pos.length; k += 3) {
+      const x = water.pos[k]!;
+      if (Math.abs(x) > 100) continue;
+      deepest = Math.max(deepest, slope(x) - 10 - water.pos[k + 1]!);
+    }
+    expect(deepest).toBeLessThan(0.6);
+  });
+});
+
+describe('a moat with a grassed outer bank (P2-440)', () => {
+  const s = new Sketch();
+  s.way([[-200, 0], [200, 0]].map((p) => p as [number, number]), { highway: 'primary', name: 'Main Road' });
+  // a band 22 m wide (z 40 to 62) along a wall on its south edge (z 62, under the wall: no bank there), 2.5 m deep, its
+  // outer bank (the north edge and the two ends) a 6 m slope, with its contour rings
+  const band = box(-100, 40, 100, 62);
+  const inset = (d: number): P2[] => box(-100 + d, 40 + d, 100 - d, 62 - d);
+  const shares = [0.12, 0.3, 0.5, 0.7, 0.88, 1.0];
+  const bank = { edges: [[{ x: -100, z: 40 }, { x: 100, z: 40 }], [{ x: -100, z: 40 }, { x: -100, z: 62 }], [{ x: 100, z: 40 }, { x: 100, z: 62 }]] as [P2, P2][], runM: 6, contours: shares.map((t) => inset(6 * t)) };
+  const { g } = build(s, { landmarks: [{ landmark: 'fort', cls: 'moat', ring: band, depth: 2.5, material: 'moat', bank }] });
+
+  it('the bed lies flat at the depth past the bank, the bank rises to the ground at its edge and never steeper than 30 degrees', () => {
+    const meshes = groundInBox(g, { minX: -150, maxX: 150, minZ: -150, maxZ: 150 });
+    const moat = meshes.find((m) => m.material === 'moat')!;
+    expect(moat).toBeTruthy();
+    let bed = 0;
+    let onBank = 0;
+    for (let k = 0; k < moat.pos.length; k += 3) {
+      const x = moat.pos[k]!;
+      const z = moat.pos[k + 2]!;
+      const down = slope(x) - moat.pos[k + 1]!;
+      // (the edge under the wall, z 62, stays up: the step there is under the wall's body)
+      if (Math.abs(x) > 80 || z > 61.9) continue;
+      if (z > 46.5) {
+        // past the bank's run: the flat bed
+        expect(Math.abs(down - 2.5)).toBeLessThan(0.05);
+        bed++;
+      } else if (z > 40.1) {
+        // on the bank: part of the way down, by the bank's profile
+        expect(down).toBeGreaterThan(0);
+        expect(down).toBeLessThan(2.5 + 0.01);
+        onBank++;
+      }
+    }
+    expect(bed).toBeGreaterThan(10);
+    expect(onBank).toBeGreaterThan(20);
+    // the steepest triangle of the moat off the wall's side (its step stays under the wall's body): no retaining wall,
+    // a walkable grass slope
+    let steepest = 0;
+    for (let k = 0; k < moat.idx.length; k += 3) {
+      const p = [0, 1, 2].map((i) => moat.idx[k + i]! * 3);
+      const [a, b, c] = p.map((o) => [moat.pos[o]!, moat.pos[o + 1]!, moat.pos[o + 2]!]) as [number[], number[], number[]];
+      if (Math.max(a[2]!, b[2]!, c[2]!) > 58) continue;
+      const ux = b[0]! - a[0]!, uy = b[1]! - a[1]!, uz = b[2]! - a[2]!;
+      const vx = c[0]! - a[0]!, vy = c[1]! - a[1]!, vz = c[2]! - a[2]!;
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      steepest = Math.max(steepest, (Math.acos(Math.abs(ny) / Math.hypot(nx, ny, nz)) * 180) / Math.PI);
+    }
+    expect(steepest).toBeLessThan(30);
   });
 });
 

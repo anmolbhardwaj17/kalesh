@@ -229,11 +229,17 @@ const LANDMARK_LODGE := {"wear": 0.85, "age": [1.0, 0.0, 0.8, 0.65]}
 const FORT_LIME := {"wear": 0.3, "hairline": 0.2, "contact": 1, "age": [1.0, 0.0, 0.7, 0.35], "render": [3.0, 0.1, 1.0, 9.0]}
 const FORT_MARBLE := {"courses": [0.6, 1.2, 0.004, 0.0], "wear": 0.25, "age": [1.0, 0.0, 0.4, 0.15], "tone2": Color("#e0dfd8")}
 const FORT_RUBBLE := {"courses": [0.3, 0.55, 0.01, 0.0], "wear": 0.8, "age": [1.0, 0.0, 0.8, 0.5], "tone2": Color("#9a9894")}
+## The red washed rubble of the moat's revetment and coping (P2-440; area board C6 and C7 2025-02-15: pitched rubble
+## stones under a red lime wash, the joints darker, worn and damp at the foot): the library's dressed stone in small
+## pieces, tinted by the vertex colour (red_fort_moat.gd WASH). A limewash render first drew a flat salmon slab at 2 m.
+const FORT_WASH := {"piece": [0.55, 0.36], "joint": 0.016, "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.6], "tone2": Color("#a89080")}
 
 
 ## The material set of the buildings inside the Red Fort (P2-364): the fort's own set (`fort`) with `plaster`
-## (FORT_LIME), `marble` (FORT_MARBLE) and `rubble` (FORT_RUBBLE), each a copy of the stand-in `matte`.
+## (FORT_LIME), `marble` (FORT_MARBLE) and `rubble` (FORT_RUBBLE), each a copy of the stand-in `matte`. The fort's own
+## set gets `wash` (FORT_WASH, P2-440: the moat's revetment and coping) here too, so both sets carry it.
 static func fort_interior(fort: Dictionary, matte: Material) -> Dictionary:
+	fort["wash"] = tag(matte.duplicate(), "kit_stone", FORT_WASH.duplicate(true))
 	var out := fort.duplicate()
 	out["plaster"] = tag(matte.duplicate(), "kit_limewash", FORT_LIME.duplicate(true))
 	out["marble"] = tag(matte.duplicate(), "kit_stone", FORT_MARBLE.duplicate(true))

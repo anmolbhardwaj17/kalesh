@@ -11,6 +11,7 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
 const Ground := preload("res://world/landmarks/recipes/red_fort_ground.gd")
+const Moat := preload("res://world/landmarks/recipes/red_fort_moat.gd")
 const Barbican := preload("res://world/landmarks/recipes/red_fort_barbican.gd")
 const Block := preload("res://world/landmarks/recipes/red_fort_block.gd")
 ## The fort's sandstone (red_fort_gate.gd, P2-311 round 2).
@@ -57,11 +58,12 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 		total += _length(run)
 	var walked := {"m": 0.0, "total": maxf(1.0, total), "mids": []}
 	for run: Dictionary in runs:
-		_run(m, run, gates, lod, walked)
+		_run(m, run, gates, lod, walked, kit)
 	for k in gates.size():
 		m.use("gate%d" % k)
 		Gate.gate(m, gates[k], lod)
-	# the dry moat's retaining wall, each stretch in the part of the wall beside it (P2-311 round 2); drawn before the
+	# the dry moat's coping on its outer bank (P2-440; a retaining wall in P2-311 round 2), each stretch in the part of
+	# the wall beside it; drawn before the
 	# buildings, so the lightest part they go into counts it (P2-316: lodge windows took a part over 25,000 triangles)
 	var mids: Array = walked.mids
 	var part_at := func(p: Vector2) -> String:
@@ -73,7 +75,7 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 				near = d
 				name = e[1]
 		return name
-	Ground.moat_walls(m, kit, runs, lod, part_at)
+	Moat.moat_walls(m, kit, runs, lod, part_at)
 	# the fort's own buildings round its gates and outside its wall go into the lightest part so far (each part stays
 	# under the hero rule's 25,000 triangles), a group of buildings that touch one another into one part: the mesh
 	# finish runs part by part, and two touching buildings in two parts flickered where their walls and roofs meet
@@ -127,8 +129,12 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	# retaining wall facing the fort stay dark), the string courses with it (P2-430)
 	var flood := {}
 	for k in SECTORS:
-		flood["wall%d" % k] = {"matte": FLOOD, "course": FLOOD, "far": FLOOD, "out": 1.0}
-	return {"heightM": city_h, "heightPart": "the crest of the city side wall (merlons excluded)", "lamps": lamps, "flood": flood}
+		flood["wall%d" % k] = {"matte": FLOOD, "course": FLOOD, "wash": FLOOD, "far": FLOOD, "out": 1.0}
+	# (P2-440) the registry's height is the wall's from its old footing: under the silted moat's bed lies the rest of
+	# what stands under the ground outside (registry extent wall_sunk_m less moat_depth_m)
+	var moat: Variant = kit.get("moat")
+	var buried := maxf(0.0, float(moat.get("sunkM", 0.0)) - float(moat.get("depthM", 0.0))) if moat is Dictionary else 0.0
+	return {"heightM": city_h + buried, "heightPart": "the crest of the city side wall over its footing (merlons excluded; %.1f m of it under the moat's silted bed)" % buried, "lamps": lamps, "flood": flood}
 
 
 ## The floodlights of the gates (P2-311 round 2, the verifier: "the wall is a flat red glow with no light source"):
@@ -258,7 +264,11 @@ static func _length(run: Dictionary) -> float:
 	return d
 
 
-static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Dictionary) -> void:
+## (P2-440) A wall point stands in the moat when the ground this far out of its line is the moat's band.
+const MOAT_PROBE_M := 6.0
+
+
+static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Dictionary, kit: Dictionary = {}) -> void:
 	var pts: Array = run.pts
 	var hs: Array = run.h
 	if lod >= 3:
@@ -292,8 +302,20 @@ static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Di
 		var first := i == 0 or _near_gate((Vector2(float(pts[i - 1][0]), float(pts[i - 1][2])) + a) * 0.5, gates)
 		var last := i == n - 2 or _near_gate((Vector2(float(pts[i + 2][0]), float(pts[i + 2][2])) + b) * 0.5, gates)
 		_piece(m, a3, b3, float(hs[i]), float(hs[i + 1]), out, first, last, lod)
+		# (P2-440) the revetment at its foot where it stands in the moat, run on past a turn to close the wedge between
+		# two pieces on the moat's side
+		var wa := Ground.in_moat(kit, a + out * MOAT_PROBE_M)
+		var wb := Ground.in_moat(kit, b + out * MOAT_PROBE_M)
+		if wa or wb:
+			var ea := 0.0 if first else _wedge(Vector2(float(pts[i - 1][0]), float(pts[i - 1][2])), a, b)
+			var eb := 0.0 if last else _wedge(a, b, Vector2(float(pts[i + 2][0]), float(pts[i + 2][2])))
+			var ha := float(hs[i])
+			var face := func(y: float) -> float:
+				return OUT_FOOT + (OUT_TOP - OUT_FOOT) * y / maxf(1.0, ha)
+			Moat.apron(m, a3, b3, Vector3(out.x, 0, out.y), wa, wb, face, ea, eb, first, last, lod)
 		if lod == 0:
-			Ground.wall_floods(m, a3, b3, float(hs[i]), out, walked, OUT_FOOT, FLOOD_EVERY_M)
+			# (P2-440) in the moat the floods stand on the bed past the revetment's toe
+			Ground.wall_floods(m, a3, b3, float(hs[i]), out, walked, OUT_FOOT + (Moat.APRON_RUN + 0.6 if wa and wb else 0.0), FLOOD_EVERY_M)
 		since += a.distance_to(b)
 		# a bastion at a corner (the turn to the next piece) or after a long straight stretch
 		if i < n - 2:
@@ -302,9 +324,19 @@ static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Di
 			if turn > CORNER_DEG or since >= BASTION_EVERY_M:
 				if not _near_gate(b, gates):
 					var o2 := (out + Vector2((c - b).normalized().y, -(c - b).normalized().x) * signf(out.dot(Vector2(dir.y, -dir.x)))).normalized()
-					_bastion(m, Vector3(b.x, b3.y, b.y), float(hs[i + 1]), o2 if o2.length() > 0.1 else out, turn > CORNER_DEG, lod)
+					var o3 := o2 if o2.length() > 0.1 else out
+					_bastion(m, Vector3(b.x, b3.y, b.y), float(hs[i + 1]), o3, turn > CORNER_DEG, lod, Ground.in_moat(kit, b + o3 * MOAT_PROBE_M))
 				since = 0.0
 
+
+
+## (P2-440) How far a piece's revetment runs on past its end at b (from a to b, the next piece to c) to close the wedge
+## the turn leaves at its toe on the moat's side: nothing on a straight joint (two faces in one plane would fight).
+static func _wedge(a: Vector2, b: Vector2, c: Vector2) -> float:
+	var t := absf((b - a).angle_to(c - b))
+	if t < deg_to_rad(1.0):
+		return 0.0
+	return minf(4.0, (OUT_FOOT + Moat.APRON_RUN) * tan(t * 0.5) + 0.2)
 
 
 ## One piece of rampart from a to b (ground points) with heights ha, hb above the ground there.
@@ -417,12 +449,15 @@ static func _wall_quad(m: KitMesh, a: Vector3, b: Vector3, c: Vector3, d: Vector
 
 ## A round bastion standing out from the wall at p, a little higher than the wall, merlons round its top; a corner one
 ## carries a chhatri.
-static func _bastion(m: KitMesh, p: Vector3, h: float, out2: Vector2, corner: bool, lod: int) -> void:
+static func _bastion(m: KitMesh, p: Vector3, h: float, out2: Vector2, corner: bool, lod: int, wet := false) -> void:
 	var r := 9.0 if corner else 7.0
 	var c := p + Vector3(out2.x, 0, out2.y) * (OUT_FOOT - 0.5)
 	var top := h + 1.2
 	if lod >= 3:
 		return
+	# (P2-440) in the moat the revetment slopes from its drum down to the bed, as along the wall
+	if wet:
+		Moat.drum_apron(m, c, r, lod)
 	var s := Parts.seg(lod, 24)
 	# a faceted drum (round 2: the smooth one showed fine vertical stripes, the stone's frame turning with its normal)
 	Ground.drum(m, c, r, 3.4, top, 0.9, lod, RED, RED_DARK, RED_LIGHT.darkened(0.12))
