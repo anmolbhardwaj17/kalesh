@@ -1125,6 +1125,18 @@
         "by": "orchestrator",
         "note": "Art agent run through Claude in Chrome for the waiting image cards (owner request); art review follows"
       }
+    },
+    {
+      "id": "RP-92",
+      "msg": "mmwxld81g",
+      "text": "I wanted to pause work for a while in a way that it can be restarted from there itself. Keep that downloading assets agent still on, but other builders can pause",
+      "at": "2026-11-26T13:32:55.486Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T13:32:55.486Z",
+        "by": "orchestrator",
+        "note": "Builders paused at the owner's word; work saved as commits; handoff in GOAL_PROMPT.md; art agent still running"
+      }
     }
   ]
 }
