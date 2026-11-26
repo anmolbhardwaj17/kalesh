@@ -79,10 +79,14 @@ static func measure(d: RefCounted) -> Dictionary:
 	var lamp_mm := 0.0
 	var worst_ratio := 0.0
 	var t0 := Time.get_ticks_msec()
+	# the normals the bake moves the vertices along (P2-465 round 2: the creases and the tent; out of the body, welded)
+	var bk: RefCounted = d.get("bake")
+	var bases: Dictionary = bk.get("part_base") if bk != null else {}
 	for id: String in pack.order:
 		var l: Dictionary = pack.parts[id].levels[0]
 		var vs: PackedVector3Array = l.verts
 		var cu: PackedByteArray = l.custom
+		var base := int(bases.get(id, -1))
 		var most := 0.0
 		var cap := 0.0
 		var moved := 0
@@ -91,7 +95,8 @@ static func measure(d: RefCounted) -> Dictionary:
 		for i in vs.size():
 			var w := float(cu[i * 4 + 1]) / 255.0
 			var q := vs[i] + off
-			var m: float = (d.field.offset(q, maxf(w, 0.0)) as Vector3).length()
+			var nq: Vector3 = bk.normal_at(base + i) if base >= 0 else Vector3.ZERO
+			var m: float = (d.field.offset(q, maxf(w, 0.0), nq) as Vector3).length()
 			if m > 1e-6:
 				moved += 1
 			most = maxf(most, m)
@@ -126,8 +131,10 @@ static func dents(v: Node, d: RefCounted, o: Dictionary) -> Dictionary:
 			var c := box.get_center()
 			var dirv := Vector3(sin(a), 0.0, cos(a))
 			var p := c + Vector3(dirv.x * box.size.x * 0.5, (0.35 + 0.3 * float(k % 3) / 2.0) * box.size.y - c.y + box.position.y, dirv.z * box.size.z * 0.5)
-			d.hit({"local": true, "point": p, "normal": -dirv, "kmh": 60.0, "slideKmh": 30.0 if k % 2 == 0 else 0.0,
-				"slideDir": Vector3(-dirv.z, 0.0, dirv.x), "spread": 0.3, "event": -1})
+			# the odd ones scraped, so fill 1 is one plain dent (a crash); no spread (P2-465): a 0.7 m radius as round 2 measured, so 16 hits round the body stay 16 dents (the wider
+			# radius a spread now gives merges them)
+			d.hit({"local": true, "point": p, "normal": -dirv, "kmh": 60.0, "slideKmh": 30.0 if k % 2 == 1 else 0.0,
+				"slideDir": Vector3(-dirv.z, 0.0, dirv.x), "spread": 0.0, "event": -1})
 		# the health is not the point of the fill
 		d.vehicle.set("health", d.health_max)
 		d.flush()

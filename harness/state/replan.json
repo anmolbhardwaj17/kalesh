@@ -1149,6 +1149,102 @@
         "by": "orchestrator",
         "note": "Work resumed after the owner's pause"
       }
+    },
+    {
+      "id": "RP-94",
+      "msg": "mmwxn0l0h",
+      "text": "those 2 which are sent back, i want u to run claude in chrome to run them again",
+      "at": "2026-11-26T14:18:43.015Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T14:18:43.015Z",
+        "by": "orchestrator",
+        "note": "Art redo run for the two returned cards"
+      }
+    },
+    {
+      "id": "RP-95",
+      "msg": "mmwxn6fwg",
+      "text": "any ETA for the car work, and when are we going to start working on new districts?",
+      "at": "2026-11-26T14:44:16.521Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T14:44:16.521Z",
+        "by": "orchestrator",
+        "note": "Street order: P2-434, P2-435, then PD-02 with P2-440, P2-442, P2-443, P2-428 between its tasks; decisions.md 2026-11-26"
+      }
+    },
+    {
+      "id": "RP-96",
+      "msg": "mmwxry3mk",
+      "text": "Owner wants the whole map visible in play, even rough: bake the rest of the centre block (Ridge, Karol Bagh, Kashmere Gate, Nizamuddin, Laxmi Nagar side) at a rough level (real roads, ground, plain procedural buildings, trees) and bring the far blocks (airport, Mehrauli, Gurugram) forward from P7 and P8 with the floating origin P7-002 they need. Size it, keep frame budgets, run it beside PD-02 without stopping the street lane.",
+      "at": "2026-11-26T16:36:27.259Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T16:50:21.618Z",
+        "by": "planner",
+        "note": "Rough whole-map pass planned on the existing frame bake (roads and real heights already baked for all 2000 tiles): P2-468 composite streaming of pilot and frame sets, P2-469 stylised road, kerb, footpath and median surfaces, P2-470 road paint, P2-471 ground by district zone, P2-472 planted verges and flower borders, P2-473 trees and the Ridge forest, P2-474 whole-map check and new to play; after the PD-02 gate P2-475 plain masses and P2-476 far landmark stand-ins. Lane map, the street builder's next tasks after P2-435; P7-002 not pulled forward (P2-474 measures precision). DEFERRED.md rows and decisions.md 2026-11-26 'Rough whole-map pass (replan RP-96)'."
+      }
+    },
+    {
+      "id": "RP-97",
+      "msg": "mmwxryxua",
+      "text": "Owner agreed to batch similar zones (option 3 of 2026-11-26): group zones that share a look (for example the Chandni Chowk galis PD-04 to PD-07, the CP outer circle, the Lutyens set pieces) into batches with one shared study, one delta prop round, one critic batch and one zone gate per batch; keep each zone's own facts and views. Apply after PD-02 measures the recipe's pace.",
+      "at": "2026-11-26T16:36:51.926Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T16:50:25.078Z",
+        "by": "planner",
+        "note": "Zone batches written in harness/design/ZONE_BATCHES.md: 25 batches of shared look (79 zones) plus PD-01, PD-02 and ST-01 solo, in mission order (B1 galis PD-04 to PD-07 first). P2-477 applies them after the PD-02 gate measures the pace; P2-376 depends on it. Estimate about 280 tasks with batching against about 575 solo. decisions.md 2026-11-26 'Zone batches (replan RP-97)'."
+      }
+    },
+    {
+      "id": "RP-98",
+      "msg": "mmwxs0zso",
+      "text": "Can we at least bake those areas? Even though, I mean, we have an overall idea of the roads and all, right? The altitude and all. We don't have to build anything there. Or if we can put random stuff there, like the road color and all proper, flowers have this border and all. As of now, we can put...",
+      "at": "2026-11-26T16:38:27.895Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T16:38:27.895Z",
+        "by": "orchestrator",
+        "note": "Folded into RP-96: the rough bake covers roads with paint, terrain heights, kerbs, footpaths and planted verges, plain masses and trees"
+      }
+    },
+    {
+      "id": "RP-99",
+      "msg": "mmwxt62an",
+      "text": "bropause work and give me resume or new goas command to run becasue i will be starting a new session",
+      "at": "2026-11-26T17:11:00.340Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T17:11:00.340Z",
+        "by": "orchestrator",
+        "note": "Paused for a fresh session; handoff written"
+      }
+    },
+    {
+      "id": "RP-100",
+      "msg": "mmwxtlboj",
+      "text": "also i guess we had plans for 2 builders paralle right, i guess we can do that now, car can be third paralle until it finishes",
+      "at": "2026-11-26T17:23:15.152Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T17:23:15.152Z",
+        "by": "orchestrator",
+        "note": "Modes: two street builders plus the car builder (CLAUDE.md, decisions.md 2026-11-26)"
+      }
+    },
+    {
+      "id": "RP-101",
+      "msg": "mmwxvtlqo",
+      "text": "[Image: corridor trees by the Red Fort wall] Do you think these looks a little weird? No proper shade and all on them, I don't know how to explain.",
+      "at": "2026-11-26T18:24:55.369Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T18:24:55.369Z",
+        "by": "orchestrator",
+        "note": "Owner note added to P2-436 round 2: crown volume shading, soft leaf edges, fuller core, trunk shading, soft ground shade; screenshot in harness/reports/verify_notes/owner"
+      }
     }
   ]
 }

@@ -148,13 +148,18 @@ func _upload() -> void:
 		return
 	_uploaded = field.version
 	var u := field.uniforms()
+	# the parts the dents reach (P2-465): only those fetch their moves and shade (every part without a bake)
+	var parts := Vector4i(-1, -1, -1, -1)
 	if bake != null:
 		bake.bake(u)
+		parts = bake.part_mask(field)
 	for m: ShaderMaterial in kit.call("dent_materials"):
 		m.set_shader_parameter("dent_a", u.a)
 		m.set_shader_parameter("dent_b", u.b)
 		m.set_shader_parameter("dent_c", u.c)
 		m.set_shader_parameter("dent_d", u.d)
+		m.set_shader_parameter("dent_e", u.e)
+		m.set_shader_parameter("dent_parts", parts)
 		m.set_shader_parameter("dent_n", int(u.n))
 
 

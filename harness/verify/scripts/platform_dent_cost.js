@@ -1,14 +1,16 @@
 // P2-336 perf: the GPU cost of 16 dents on the player's car (the Bichhoo's gentle-cut body, 200,000 to 300,000
 // triangles with its wheels) in the car bay's chase view (bay_chase): car('dents', {fill: 16}) lays 16 deep dents round
 // the body (half of them scraped), then the A/B is the same field drawn (dent_n 16) against skipped (dent_n 0,
-// car('dents', {on})). Budget 0.05 ms.
+// car('dents', {on})). Budget 0.45 ms (P2-465: was 0.05; the 1, 4 and 16 dent numbers are in decisions.md).
 // The perf window method of platform_exhaust_cost (harness/bin/perfwindow.mjs): a quiet machine is waited for, the
 // reference measured before and after, the cost is the median of the alternating pairs with the largest dropped,
 // printed with its spread, the load and the reference ratio. GPU times need the Vulkan driver on macOS
 // (HARNESS_GODOT_ARGS="--rendering-driver vulkan"); under Metal the frame time pairs over the ballast are used. The
 // amplifier: COPIES more copies of the body mesh on the same material at the body (car('dents', {copies})), so the
 // pairs measure COPIES + 1 bodies and the cost of one is the pair over COPIES + 1.
-// params: {car (default suv_bichhoo), pairs, budgetMs (0.05), copies (7), ballast}.
+// P2-465: params.fills (a list, e.g. [1, 4, 16]) measures each count of dents in turn (its own A/B pairs, the count
+// printed as `fills`); the verdict is on the last (the worst case). The breakdown runs on the last only.
+// params: {car (default suv_bichhoo), pairs, budgetMs (0.45), copies (7), ballast, fill (16), fills}.
 const S = window.__sim;
 const D = S.D;
 const params = window.__scriptParams || {};
@@ -16,7 +18,7 @@ const PW = window.__perfWindow;
 if (!PW) return S.failed('the perf window (window.__perfWindow) needs the godot target harness (godotdriver.mjs)');
 const CAR = params.car || 'suv_bichhoo';
 const PAIRS = params.pairs ?? PW.config.pairs;
-const BUDGET = params.budgetMs ?? 0.05;
+const BUDGET = params.budgetMs ?? 0.45;
 await D.load('carbay');
 await S.frames(3);
 D.hud(false);
@@ -27,8 +29,9 @@ await D.car('block', { at: 'none' });
 await S.waitSim(3.0);
 await D.car('view', { name: 'bay_chase', body: true });
 const COPIES = params.copies ?? 7;
-const FILL = params.fill ?? 16;
-const fill = await D.car('dents', { fill: FILL, copies: COPIES, on: true });
+const FILLS = Array.isArray(params.fills) && params.fills.length ? params.fills : [params.fill ?? 16];
+const FILL = FILLS[FILLS.length - 1];
+let fill = await D.car('dents', { fill: FILL, copies: COPIES, on: true });
 const bd = await D.car('body');
 const packTris = bd && bd.check && bd.check.stats ? bd.check.stats.tris : null;
 S.log('dents', { fill, packTris, bodyMeshTris: fill.bodyTris });
@@ -76,16 +79,33 @@ const off = [];
 const gpuOn = [];
 const gpuOff = [];
 const breakdown = {};
+const fills = {};
 await D.bench('ballast', { n });
 try {
-  for (let r = 0; r < PAIRS; r++) {
-    loads.push(PW.load());
-    for (const shown of r % 2 ? [false, true] : [true, false]) {
-      await D.car('dents', { on: shown });
-      await D.perf(300);
-      const w = await D.perf(1500);
-      (shown ? on : off).push(w.frameMs?.p50);
-      if (w.gpuMs && w.gpuMs.p50 > 0) (shown ? gpuOn : gpuOff).push(w.gpuMs.p50);
+  for (const F of FILLS) {
+    fill = await D.car('dents', { fill: F, on: true, view: 0 });
+    const fOn = [];
+    const fOff = [];
+    const fgOn = [];
+    const fgOff = [];
+    for (let r = 0; r < PAIRS; r++) {
+      loads.push(PW.load());
+      for (const shown of r % 2 ? [false, true] : [true, false]) {
+        await D.car('dents', { on: shown });
+        await D.perf(300);
+        const w = await D.perf(1500);
+        (shown ? fOn : fOff).push(w.frameMs?.p50);
+        if (w.gpuMs && w.gpuMs.p50 > 0) (shown ? fgOn : fgOff).push(w.gpuMs.p50);
+      }
+    }
+    const fs = fgOn.length === fOn.length && fgOn.length > 0 ? PW.pairStats(fgOn.map((v, i) => (v - fgOff[i]) / (COPIES + 1))) : PW.pairStats(fOn.map((v, i) => (v - fOff[i]) / (COPIES + 1)));
+    fills[F] = { ...fs, gpu: fgOn.length === fOn.length && fgOn.length > 0, dents: fill.count };
+    S.log(`${F} dents: ${PW.pairText(fs)} (load ${PW.load()})`);
+    if (F === FILL) {
+      on.push(...fOn);
+      off.push(...fOff);
+      gpuOn.push(...fgOn);
+      gpuOff.push(...fgOff);
     }
   }
   // the vertex block and the pixel block apart (4 pairs each; the budget is judged on both together)
@@ -118,7 +138,7 @@ const ms = stt ? stt.ms : null;
 const refs = [refBefore, refAfter].filter((v) => v > 0);
 const win = PW.verdict({ loads, refMs: refs.length ? Math.max(...refs) : null, spread: stt?.spread ?? null, minMs: stt?.min ?? null, budget: BUDGET });
 const verdict = PW.judge({ ms, budget: BUDGET, clean: win.clean, label: 'bay_chase: 16 dents GPU cost' });
-const out = { car: CAR, costMs: ms, bodies: K, gpu: !!gpuStats, rawPairsMs: (gpuStats ? gpuOn.map((v, i) => v - gpuOff[i]) : on.map((v, i) => v - off[i])).map((v) => Math.round(v * 1000) / 1000), budgetMs: BUDGET, pairStats: stt, frameStats: stats, ballastN: n, window: { ...win, loadStart: quiet.loadStart, waitedMs: quiet.waitedMs, forced: quiet.forced, refBefore, refAfter }, verdict: verdict.level, breakdown, loads, bodyTris: fill.bodyTris, packTris };
+const out = { car: CAR, costMs: ms, bodies: K, gpu: !!gpuStats, rawPairsMs: (gpuStats ? gpuOn.map((v, i) => v - gpuOff[i]) : on.map((v, i) => v - off[i])).map((v) => Math.round(v * 1000) / 1000), budgetMs: BUDGET, pairStats: stt, frameStats: stats, ballastN: n, window: { ...win, loadStart: quiet.loadStart, waitedMs: quiet.waitedMs, forced: quiet.forced, refBefore, refAfter }, verdict: verdict.level, breakdown, fills, loads, bodyTris: fill.bodyTris, packTris };
 S.log(`bay_chase: ${PW.pairText(stt)}; ${PW.text(win)}; ${verdict.level === 'not_judged' ? 'NOT JUDGED' : verdict.level}`);
 S.log('dent cost', out);
 await D.frames(4);

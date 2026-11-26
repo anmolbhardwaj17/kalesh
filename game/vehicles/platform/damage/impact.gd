@@ -11,6 +11,10 @@
 ## - Nothing under MIN_KMH: a touch leaves no hit.
 ## - Ground contacts (a normal within GROUND_COS of up: the hulls on the road when the springs bottom out) are left out.
 ## A hit is answered on the impact's first tick past MIN_KMH, then only on ticks it grows or slides.
+## - P2-465: a quiet tick reads no contact: one whose contact points closed at under CLOSE_MS at the step's start (the
+##   car's speed and turn then, REACH from its centre of mass) and slide at under SLIDE_MS now can neither start nor grow
+##   an impact nor scrape, so the live impacts are only kept alive (round 2: the speed test alone missed a car held on
+##   the wall by its engine, whose velocity changes every tick, and read 8 contacts a tick there).
 ## A hit: {event, other (instance id), tick, first (the impact's first tick with a hit), contactTick (its first contact),
 ## point (world, the mean of its contact points), normal (world, unit, into the car: the way the other body pushes),
 ## spread (m, the contact points round their mean), kmh (the speed change so far), slideKmh (the contact point's
@@ -25,6 +29,16 @@ const CLOSE_MS := 0.25
 const SLIDE_MS := 1.0
 const GROUND_COS := 0.75
 const MAX_CONTACTS := 8
+## No contact point of a car is farther than this from its centre of mass (m; a long car's corner, P2-465 read's quiet
+## test).
+const REACH := 3.2
+## The room the quiet test leaves for the turn a step's contacts could add (m/s at REACH).
+const QUIET_TURN := 0.35
+const _NONE := {}
+## The last quiet tick (read): every live impact was still touching then.
+var _touch := -100
+var _grav := Vector3.ZERO
+var _grav_dt := -1.0
 
 const SimClockScript := preload("res://core/sim_clock.gd")
 
@@ -42,11 +56,26 @@ var cpu_us := 0
 var ticks := 0
 var contact_ticks := 0
 var contact_us := 0
+## The contact read's scratch (P2-465): the groups (other body, summed point and normal, count) and each contact's point
+## and group, MAX_CONTACTS long, sized once (setup).
+var _g_other := PackedInt64Array()
+var _g_p := PackedVector3Array()
+var _g_n := PackedVector3Array()
+var _g_k := PackedInt32Array()
+var _c_p := PackedVector3Array()
+var _c_g := PackedInt32Array()
 
 
 func setup(v: RigidBody3D) -> void:
 	vehicle = v
 	v.max_contacts_reported = MAX_CONTACTS
+	# (packed arrays are values: each sized by name)
+	_g_other.resize(MAX_CONTACTS)
+	_g_p.resize(MAX_CONTACTS)
+	_g_n.resize(MAX_CONTACTS)
+	_g_k.resize(MAX_CONTACTS)
+	_c_p.resize(MAX_CONTACTS)
+	_c_g.resize(MAX_CONTACTS)
 	_clock = v.get_node_or_null("/root/SimClock") as SimClockScript
 
 
@@ -57,7 +86,8 @@ func _tick() -> int:
 ## This tick's hits (also kept in `hits`).
 func read(dt: float) -> Array[Dictionary]:
 	var t0 := Time.get_ticks_usec()
-	hits.clear()
+	if not hits.is_empty():
+		hits.clear()
 	var tick := _tick()
 	var fresh := _tick_end == tick - 1
 	# the body's state object lives as long as the body: fetched once
@@ -65,12 +95,29 @@ func read(dt: float) -> Array[Dictionary]:
 		_st = PhysicsServer3D.body_get_direct_state(vehicle.get_rid())
 	var st := _st
 	var n := st.get_contact_count() if st != null else 0
+	var quiet := false
 	if n > 0 and fresh:
-		_read_contacts(st, n, tick, dt)
-	if not _events.is_empty():
-		for k: int in _events.keys():
-			if tick - int(_events[k].last) > GAP_TICKS:
-				_events.erase(k)
+		var v_now := st.linear_velocity
+		# P2-465: a quiet tick (no contact point closed at CLOSE_MS at the step's start, none slides at SLIDE_MS now) can
+		# neither start nor grow an impact nor scrape: the contacts are not read and the live impacts stay alive (_touch)
+		# (the turn now is taken as the step's start's with QUIET_TURN of room: a getter less on the quiet ticks)
+		var wr := _w_end.length() * REACH
+		var vq := v_now.length()
+		if _v_end.length() + wr < CLOSE_MS and vq + wr < SLIDE_MS - QUIET_TURN:
+			quiet = true
+			_touch = tick
+		else:
+			_read_contacts(st, mini(n, MAX_CONTACTS), tick, v_now, st.angular_velocity, v_now - _v_end - _gravity(st, dt) * dt)
+	if not quiet and not _events.is_empty():
+		var stale := false
+		for k: int in _events:
+			if tick - maxi(int(_events[k].last), _touch) > GAP_TICKS:
+				stale = true
+				break
+		if stale:
+			for k: int in _events.keys():
+				if tick - maxi(int(_events[k].last), _touch) > GAP_TICKS:
+					_events.erase(k)
 	var us := Time.get_ticks_usec() - t0
 	cpu_us += us
 	ticks += 1
@@ -80,10 +127,20 @@ func read(dt: float) -> Array[Dictionary]:
 	return hits
 
 
-func _read_contacts(st: PhysicsDirectBodyState3D, n: int, tick: int, dt: float) -> void:
+## Gravity does not change in a run: read once (a call less a tick).
+func _gravity(st: PhysicsDirectBodyState3D, dt: float) -> Vector3:
+	if _grav_dt != dt:
+		_grav = st.total_gravity
+		_grav_dt = dt
+	return _grav
+
+
+func _read_contacts(st: PhysicsDirectBodyState3D, n: int, tick: int, v_now: Vector3, w_now: Vector3, dv: Vector3) -> void:
 	var com := vehicle.global_position
-	# the contacts of each other body: summed points and normals (the normal turned to point into the car)
-	var groups := {}
+	# the contacts of each other body (P2-465: in arrays sized once, no dictionary or array made a contact): summed
+	# points and normals (the normal turned to point into the car), and each kept contact's point and group (spread)
+	var ng := 0
+	var nc := 0
 	for i in n:
 		var nrm := st.get_contact_local_normal(i)
 		if absf(nrm.y) > GROUND_COS:
@@ -92,32 +149,39 @@ func _read_contacts(st: PhysicsDirectBodyState3D, n: int, tick: int, dt: float) 
 		if nrm.dot(com - p) < 0.0:
 			nrm = -nrm
 		var other := st.get_contact_collider_id(i)
-		var g: Dictionary = groups.get(other, {})
-		if g.is_empty():
-			g = {"p": Vector3.ZERO, "n": Vector3.ZERO, "k": 0, "pts": PackedVector3Array()}
-			groups[other] = g
-		g.p += p
-		g.n += nrm
-		g.k += 1
-		(g.pts as PackedVector3Array).append(p)
-	if groups.is_empty():
-		return
-	var v_now := st.linear_velocity
-	var w_now := st.angular_velocity
-	var dv := v_now - _v_end - st.total_gravity * dt
-	for other: int in groups:
-		var g: Dictionary = groups[other]
-		var p: Vector3 = g.p / float(g.k)
-		var nrm: Vector3 = (g.n as Vector3).normalized()
+		var gi := -1
+		for j in ng:
+			if _g_other[j] == other:
+				gi = j
+				break
+		if gi < 0:
+			gi = ng
+			ng += 1
+			_g_other[gi] = other
+			_g_p[gi] = p
+			_g_n[gi] = nrm
+			_g_k[gi] = 1
+		else:
+			_g_p[gi] += p
+			_g_n[gi] += nrm
+			_g_k[gi] += 1
+		_c_p[nc] = p
+		_c_g[nc] = gi
+		nc += 1
+	for gi in ng:
+		var other := _g_other[gi]
+		var p: Vector3 = _g_p[gi] / float(_g_k[gi])
+		var nrm: Vector3 = _g_n[gi].normalized()
 		var spread := 0.0
-		for q: Vector3 in g.pts:
-			spread = maxf(spread, q.distance_to(p))
+		for ci in nc:
+			if _c_g[ci] == gi:
+				spread = maxf(spread, _c_p[ci].distance_to(p))
 		var vp_before := _v_end + _w_end.cross(p - com)
 		var closing := maxf(0.0, -vp_before.dot(nrm))
 		var vp_now := v_now + w_now.cross(p - com)
 		var slide_v := vp_now - nrm * vp_now.dot(nrm)
 		var slide := slide_v.length()
-		var ev: Dictionary = _events.get(other, {})
+		var ev: Dictionary = _events.get(other, _NONE)
 		if ev.is_empty():
 			ev = {"id": _next_event, "sum": Vector3.ZERO, "contact": tick, "first": -1, "last": tick, "v0": _v_end.length(), "peak": 0.0}
 			_next_event += 1
@@ -126,9 +190,12 @@ func _read_contacts(st: PhysicsDirectBodyState3D, n: int, tick: int, dt: float) 
 		if closing > CLOSE_MS:
 			ev.sum += dv
 		var kmh := minf((ev.sum as Vector3).length(), maxf(float(ev.v0), v_now.length())) * 3.6
-		var grew := kmh > float(ev.peak) + 0.01
-		ev.peak = maxf(float(ev.peak), kmh)
-		if float(ev.peak) < MIN_KMH:
+		var peak := float(ev.peak)
+		var grew := kmh > peak + 0.01
+		if grew:
+			peak = kmh
+			ev.peak = kmh
+		if peak < MIN_KMH:
 			continue
 		var first := int(ev.first) < 0
 		# a hit only when the impact grew, or the car slides along the other body (a scrape lays its marks)
@@ -137,7 +204,7 @@ func _read_contacts(st: PhysicsDirectBodyState3D, n: int, tick: int, dt: float) 
 		if first:
 			ev.first = tick
 		hits.append({"event": ev.id, "other": other, "tick": tick, "first": first, "contactTick": ev.contact, "point": p,
-			"normal": nrm, "spread": spread, "kmh": float(ev.peak), "slideKmh": slide * 3.6,
+			"normal": nrm, "spread": spread, "kmh": peak, "slideKmh": slide * 3.6,
 			"slideDir": slide_v / slide if slide > 1e-4 else Vector3.ZERO})
 
 

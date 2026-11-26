@@ -6,8 +6,12 @@
 ##   widens that dent; past `cap` dents the two nearest merge. Answers {id, base_depth, base_r} (the dent's depth and
 ##   radius before this hit: 0 for a new dent), so one impact over several ticks can set its dent again (grow).
 ## - grow(id, depth, r, scrape, sdir): a dent's depth and radius set to at least these (an impact that goes on).
-## - offset(p, w): the move of a vertex at p with dent weight w (CUSTOM0.g): the same sum the vertex shader takes
-##   (vehicle_p.gdshader dent_field), so tests and probes read what is drawn (the folds are shading only).
+## - offset(p, w, n): the move of a vertex at p with dent weight w (CUSTOM0.g) and its normal n (turned out of the body,
+##   dent_bake.gd outward): the same sum the bake draws (dent_bake.gdshader), so tests and probes read what is drawn.
+##   P2-465 round 2: the shape is metal, not cloth: a push is a stiff shoulder (shoulder(): the middle pushed in flat, a
+##   steep wall towards its rim), its creases are kinked folds (an uneven triangle wave: flat facets, sharp lines) and a
+##   face the push runs along (the bonnet and the wings on a head-on) buckles out in a tent ridge across it; the folds
+##   and the tent move a vertex along its normal (none without one: n zero).
 ## - pack() / unpack(bytes): DENT_BYTES a dent, quantised (mm, 10 um depth); uniforms(): the shader's arrays (and the
 ##   bake's, dent_bake.gd: each vertex's move is baked once from them when the field changes).
 ## The part's cap: the shader moves a vertex by at most CAP_M times its dent weight (the body intake writes the weight
@@ -22,7 +26,9 @@ const CAP_M := 0.12
 ## The deepest a dent's centre gets (a weight 1 panel at its cap).
 const DEPTH_MAX := 0.12
 const R_MIN := 0.18
-const R_MAX := 0.7
+## P2-465: 0.95 (was 0.7): a 60 km/h head-on with its contacts spread across the nose reaches the bonnet's front and
+## the wings, as a crushed nose does; a hit with no spread keeps 0.7 at 60 km/h (radius_for).
+const R_MAX := 0.95
 ## Depth grows with the speed change from MIN_KMH to FULL_KMH (section 11).
 const MIN_KMH := 4.0
 const FULL_KMH := 60.0
@@ -31,6 +37,17 @@ const DEPTH_POW := 1.4
 ## scrape dir 3 x int8.
 const DENT_BYTES := 17
 const PLAYER_CAP := 16
+## The shape (P2-465 round 2; vehicle_p.gdshader dent_slope and dent_bake.gdshader use the same numbers): the creases'
+## height over the dent's depth times its envelope, the share of a crease's period its steep face takes (a kink, not a
+## wave), the tent's height over the depth, its ridge (in s, the squared distance over the squared radius), its half
+## width (in s) and how far the creases' second wave bends it.
+const FOLD := 1.3
+const RISE := 0.3
+const TENT := 0.5
+const TENT_S0 := 0.35
+const TENT_W := 0.3
+const TENT_BEND := 0.12
+const SHOULDER := 0.45
 
 var cap := PLAYER_CAP
 ## [{id, c, r, dir, depth, scrape, sdir}]
@@ -173,38 +190,101 @@ func _merge_nearest() -> void:
 	dents.remove_at(drop)
 
 
-## The dents' move of a point p, before its dent weight: each dent pushes along its direction by depth (1 - s)^2 (s the
-## squared distance over the squared radius); the sum held to CAP_M. Mirrors vehicle_p.gdshader dent_field (the folds
-## are shading only: dent_slope).
-func field(p: Vector3) -> Vector3:
+## The dents' move of a point p with normal n (out of the body; zero: the push only), before its dent weight: each dent
+## pushes along its direction by depth shoulder(s) (s the squared distance over the squared radius; a scrape's soft bowl
+## (1 - s)^2), its kinked creases (their share by the push squared, so crossing creases never add up) and its tent move
+## the point along n; the sum held to CAP_M. Mirrors dent_bake.gdshader and vehicle_p.gdshader dent_slope.
+func field(p: Vector3, n := Vector3.ZERO) -> Vector3:
 	var off := Vector3.ZERO
+	var use_n := n.length_squared() > 0.25
+	var bk_sum := 0.0
+	var q_sum := 0.0
+	var tent := 0.0
 	for o: Dictionary in dents:
 		var d := p - (o.c as Vector3)
 		var r := float(o.r)
 		var s := d.length_squared() / (r * r)
 		if s < 1.0:
 			var k := 1.0 - s
-			off += (o.dir as Vector3) * (float(o.depth) * k * k)
+			var sc := float(o.scrape)
+			var depth := float(o.depth)
+			var h := depth * lerpf(shoulder(s), k * k, sc)
+			off += (o.dir as Vector3) * h
+			if use_n and sc < 1.0:
+				var wv: Array = _waves(o)
+				var fw: Vector4 = wv[0]
+				var fe: Vector4 = wv[1]
+				var v := d.dot(Vector3(fe.x, fe.y, fe.z)) + fe.w
+				var sv := sin(v)
+				var u := d.dot(Vector3(fw.x, fw.y, fw.z)) + fw.w + 1.6 * sv
+				var f := u * INV_TAU - floorf(u * INV_TAU)
+				var tw := f * (2.0 / RISE) - 1.0 if f < RISE else 1.0 - (f - RISE) * (2.0 / (1.0 - RISE))
+				var am := 0.6 + 0.4 * cos(v)
+				var hk := h * k
+				var q := hk * hk + 1e-12
+				bk_sum += FOLD * (1.0 - sc) * hk * tw * 0.4 * am * q
+				q_sum += q
+				var x := (s - TENT_S0 - TENT_BEND * sv) / TENT_W
+				if absf(x) < 1.0:
+					tent += TENT * depth * (1.0 - absf((o.dir as Vector3).dot(n))) * (1.0 - sc) * (1.0 - absf(x)) * (1.0 - absf(x))
+	if q_sum > 0.0:
+		off += n * (tent - bk_sum / q_sum)
+	elif tent != 0.0:
+		off += n * tent
 	var l := off.length()
 	return off * (CAP_M / l) if l > CAP_M else off
 
 
-## The move of a vertex at p (Lean frame) with dent weight w (CUSTOM0.g): field() times w, so never past w x CAP_M
-## (the part's cap).
-func offset(p: Vector3, w: float) -> Vector3:
+const INV_TAU := 1.0 / TAU
+
+
+## A push's profile over s (the squared distance over the squared radius): flat in the middle to SHOULDER, then a steep
+## smooth wall to the rim (no hard ring where it starts or ends: round 2's 1 - s^3 drew a ring over the bonnet).
+static func shoulder(s: float) -> float:
+	var e := clampf((s - SHOULDER) / (1.0 - SHOULDER), 0.0, 1.0)
+	return 1.0 - e * e * (3.0 - 2.0 * e)
+
+
+## The move of a vertex at p (Lean frame) with dent weight w (CUSTOM0.g) and normal n: field() times w, so never past
+## w x CAP_M (the part's cap).
+func offset(p: Vector3, w: float, n := Vector3.ZERO) -> Vector3:
 	if w <= 0.0 or dents.is_empty():
 		return Vector3.ZERO
-	return field(p) * w
+	return field(p, n) * w
 
 
-## The shader's arrays: a (centre, 1 / radius squared), b (dir, depth), c (scrape dir, scrape), d (the folds' wave:
-## a vector across the dent, upright folds a little slanted for a push, along the scrape on a scraped dent, at 16 or 11
-## per metre, and a phase from the centre), n.
+## A dent's two crease waves (uniforms d and e), worked out once a change (_snap clears them).
+static func _waves(o: Dictionary) -> Array:
+	if o.has("_w"):
+		return o._w
+	var c: Vector3 = o.c
+	var dr: Vector3 = o.dir
+	var sd: Vector3 = o.sdir
+	var sc := float(o.scrape)
+	var side := dr.cross(Vector3.UP)
+	var fv := (side * 0.45 + Vector3(0.0, 0.8, 0.0) + dr * 1.2).lerp(sd.cross(dr) * 1.3, sc) * 11.0
+	# a push's creases start where its centre falls; a scrape's run in one phase over the car (P2-336 round 2: the rows
+	# of a scrape along a wall overlap, and their folds out of phase drew zig-zag highlights on the front wing)
+	var ph := fposmod(c.dot(Vector3(12.9898, 78.233, 37.719)), 1.0) * TAU * (1.0 - sc)
+	var ev := (side * 0.9 - Vector3(0.0, 0.3, 0.0) + dr * 0.5) * 9.0
+	var pe := fposmod(c.dot(Vector3(39.346, 11.135, 73.156)), 1.0) * TAU
+	var out := [Vector4(fv.x, fv.y, fv.z, ph), Vector4(ev.x, ev.y, ev.z, pe)]
+	o["_w"] = out
+	return out
+
+
+## The shader's arrays: a (centre, 1 / radius squared), b (dir, depth), c (scrape dir, scrape), d (the creases' wave: a
+## vector across the dent, upright creases a little slanted and along the push too, so the faces the push runs along
+## buckle into creases across them (the bonnet and the wings on a head-on); along the scrape on a scraped dent; 11 per
+## metre, and a phase
+## from the centre), e (P2-465: the second wave that bends the creases and fades them along their length, about 9 per
+## metre, its own phase), n.
 func uniforms() -> Dictionary:
 	var a := PackedVector4Array()
 	var b := PackedVector4Array()
 	var cc := PackedVector4Array()
 	var dd := PackedVector4Array()
+	var ee := PackedVector4Array()
 	for o: Dictionary in dents:
 		var c: Vector3 = o.c
 		var dr: Vector3 = o.dir
@@ -214,17 +294,16 @@ func uniforms() -> Dictionary:
 		a.append(Vector4(c.x, c.y, c.z, 1.0 / (r * r)))
 		b.append(Vector4(dr.x, dr.y, dr.z, float(o.depth)))
 		cc.append(Vector4(sd.x, sd.y, sd.z, sc))
-		var fv := (dr.cross(Vector3.UP) + Vector3(0.0, 0.5, 0.0)).lerp(sd.cross(dr) * 1.3, sc) * lerpf(16.0, 11.0, sc)
-		# a push's folds start where its centre falls; a scrape's run in one phase over the car (P2-336 round 2: the rows
-		# of a scrape along a wall overlap, and their folds out of phase drew zig-zag highlights on the front wing)
-		var ph := fposmod(c.dot(Vector3(12.9898, 78.233, 37.719)), 1.0) * TAU * (1.0 - sc)
-		dd.append(Vector4(fv.x, fv.y, fv.z, ph))
+		var wv: Array = _waves(o)
+		dd.append(wv[0])
+		ee.append(wv[1])
 	for i in range(dents.size(), PLAYER_CAP):
 		a.append(Vector4(0.0, 0.0, 0.0, 0.0))
 		b.append(Vector4.ZERO)
 		cc.append(Vector4.ZERO)
 		dd.append(Vector4.ZERO)
-	return {"a": a, "b": b, "c": cc, "d": dd, "n": dents.size()}
+		ee.append(Vector4.ZERO)
+	return {"a": a, "b": b, "c": cc, "d": dd, "e": ee, "n": dents.size()}
 
 
 func pack() -> PackedByteArray:
@@ -282,6 +361,7 @@ func report() -> Array:
 
 ## A dent's numbers on the packed steps (mm, 10 um, 1/127, 1/255): what is drawn is what a save gives back, exactly.
 static func _snap(o: Dictionary) -> void:
+	o.erase("_w")
 	o.c = ((o.c as Vector3) * 1000.0).round() / 1000.0
 	o.r = roundf(float(o.r) * 1000.0) / 1000.0
 	o.depth = roundf(float(o.depth) * 100000.0) / 100000.0
