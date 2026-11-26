@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T05:51:29.849Z",
+  "updated": "2026-11-26T05:51:33.801Z",
   "phases": [
     {
       "id": "P0",
@@ -19764,7 +19764,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Also rerun golden_pd01_frame_dusk in a quiet window: after P2-461 (pool 300, 261 alive at dusk) it ran at load 6.3, worst p95 10.39 ms at fortside_to_market (warn 10, fail 12), not judged."
+      ],
       "created": "2026-11-26T03:44:13.604Z",
       "type": "look",
       "order": 20
