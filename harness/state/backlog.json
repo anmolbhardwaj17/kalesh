@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T11:02:43.614Z",
+  "updated": "2026-11-26T11:02:47.655Z",
   "phases": [
     {
       "id": "P0",
@@ -17354,7 +17354,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-365: tools/plots/dress_write.mjs counts metric.json byArea only for pd01_ and cc_main areas; widen it for PD-02's rings (zone_report prints the missing rings)."
+      ],
       "created": "2026-11-25T10:04:25.564Z",
       "model": "opus",
       "type": "prop",
