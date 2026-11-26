@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T03:08:21.851Z",
+  "updated": "2026-11-26T03:26:35.856Z",
   "phases": [
     {
       "id": "P0",
@@ -19327,7 +19327,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Blocks verifiers: judge.test.mjs 'agent file' fails on main, so every verify --only without --no-checks stops (P2-430 verifier, 2026-11-26)."
@@ -19335,7 +19335,10 @@
       "created": "2026-11-25T22:02:19.440Z",
       "type": "bug",
       "order": 10,
-      "started": "2026-11-26T03:04:30.071Z"
+      "started": "2026-11-26T03:04:30.071Z",
+      "done": "2026-11-26T03:26:35.838Z",
+      "summary": "look-judge.md 7,761 to 6,037 bytes; the moved checks are word for word in BENCHMARK.md 'Look judge: the frame pass'. judge.test.mjs failed before (7761 > 6144) and passes after. Exam 2026-11-26_1: 42 of 60 caught automatically, 52 of 60 by meaning (bar 85 percent), 60 of 60 good frames passed; 8 real misses listed with fixes in its meaning.json (to fold into the judge's file at the next exam). Checked by the orchestrator: the judge tests pass, exam --status counts.",
+      "commit": "00a7ab18"
     },
     {
       "id": "P2-446",
