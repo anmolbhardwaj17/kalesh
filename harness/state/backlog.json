@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T03:47:16.512Z",
+  "updated": "2026-11-26T03:48:04.081Z",
   "phases": [
     {
       "id": "P0",
@@ -19686,14 +19686,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T01:59:34.772Z",
       "model": "opus",
       "type": "bug",
       "order": 20,
-      "started": "2026-11-26T03:08:21.851Z"
+      "started": "2026-11-26T03:08:21.851Z",
+      "done": "2026-11-26T03:48:04.065Z",
+      "summary": "Only one of six reds was real on main: red_fort.gd 601 lines (P2-422). Split into red_fort.gd (460) and red_fort_block.gd (154); the fort's KitBuild output hashes byte for byte the same before and after. test:godot on main's code with fresh inputs: 413 passed 1 failed before, 414 passed 0 failed after. The fort interior, folded rooms and placement layers reds came from stale tiles in .worktrees/cars (bake 0b934d vs 197c32). Orchestrator: typecheck and godot parse ok.",
+      "commit": "f15a7488"
     },
     {
       "id": "P2-457",
