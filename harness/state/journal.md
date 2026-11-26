@@ -515,3 +515,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 09:20 [P2-341] start (attempt 1): Bichhoo finish on the imported body: lamps lit by night, paint that changes, the Bichhoo badge and plates
 - 2026-11-26 09:35 [P2-461] added: Main red: test_people crowd limits after the denser Chowk (222 by day, 262 at dusk against 190 and 228) (type bug)
 - 2026-11-26 09:35 Checkpoint on main 02f9a138: verify --quick FAIL at test:godot, 1 red test_people crowd limits from P2-444; fix task P2-461.
+- 2026-11-26 09:35 order set: P2-461, P2-458, P2-459
