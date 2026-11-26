@@ -9,8 +9,11 @@
 // amplifier: COPIES more copies of the body mesh on the same material at the body (car('dents', {copies})), so the
 // pairs measure COPIES + 1 bodies and the cost of one is the pair over COPIES + 1.
 // P2-465: params.fills (a list, e.g. [1, 4, 16]) measures each count of dents in turn (its own A/B pairs, the count
-// printed as `fills`); the verdict is on the last (the worst case). The breakdown runs on the last only.
-// params: {car (default suv_bichhoo), pairs, budgetMs (0.45), copies (7), ballast, fill (16), fills}.
+// printed as `fills`). The breakdown runs on the last only.
+// P2-467 (decisions.md 2026-11-26 "Dent cost line"): params.budgets ({count: ms}, e.g. {"4": 0.30, "16": 0.55}) judges
+// each count that has a line on its own pairs in the same window; the last count's line is budgetMs when budgets has
+// none for it. Any count over its line in a clean window fails.
+// params: {car (default suv_bichhoo), pairs, budgetMs (0.55), budgets, copies (7), ballast, fill (16), fills}.
 const S = window.__sim;
 const D = S.D;
 const params = window.__scriptParams || {};
@@ -18,7 +21,8 @@ const PW = window.__perfWindow;
 if (!PW) return S.failed('the perf window (window.__perfWindow) needs the godot target harness (godotdriver.mjs)');
 const CAR = params.car || 'suv_bichhoo';
 const PAIRS = params.pairs ?? PW.config.pairs;
-const BUDGET = params.budgetMs ?? 0.45;
+const BUDGET = params.budgetMs ?? 0.55;
+const BUDGETS = params.budgets && typeof params.budgets === 'object' ? params.budgets : {};
 await D.load('carbay');
 await S.frames(3);
 D.hud(false);
@@ -136,12 +140,24 @@ const gpuStats = gpuOn.length === on.length && gpuOn.length > 0 ? PW.pairStats(g
 const stt = gpuStats ?? stats;
 const ms = stt ? stt.ms : null;
 const refs = [refBefore, refAfter].filter((v) => v > 0);
-const win = PW.verdict({ loads, refMs: refs.length ? Math.max(...refs) : null, spread: stt?.spread ?? null, minMs: stt?.min ?? null, budget: BUDGET });
-const verdict = PW.judge({ ms, budget: BUDGET, clean: win.clean, label: 'bay_chase: 16 dents GPU cost' });
-const out = { car: CAR, costMs: ms, bodies: K, gpu: !!gpuStats, rawPairsMs: (gpuStats ? gpuOn.map((v, i) => v - gpuOff[i]) : on.map((v, i) => v - off[i])).map((v) => Math.round(v * 1000) / 1000), budgetMs: BUDGET, pairStats: stt, frameStats: stats, ballastN: n, window: { ...win, loadStart: quiet.loadStart, waitedMs: quiet.waitedMs, forced: quiet.forced, refBefore, refAfter }, verdict: verdict.level, breakdown, fills, loads, bodyTris: fill.bodyTris, packTris };
+const win = PW.verdict({ loads, refMs: refs.length ? Math.max(...refs) : null, spread: stt?.spread ?? null, minMs: stt?.min ?? null, budget: BUDGETS[FILL] ?? BUDGET });
+const verdict = PW.judge({ ms, budget: BUDGETS[FILL] ?? BUDGET, clean: win.clean, label: `bay_chase: ${FILL} dents GPU cost` });
+// each other count with a line, judged in the same window (its own spread and smallest pair)
+const lines = {};
+for (const F of FILLS) {
+  const b = F === FILL ? (BUDGETS[F] ?? BUDGET) : BUDGETS[F];
+  if (b == null || !fills[F]) continue;
+  const fs = fills[F];
+  const w = F === FILL ? win : PW.verdict({ loads, refMs: refs.length ? Math.max(...refs) : null, spread: fs.spread ?? null, minMs: fs.min ?? null, budget: b });
+  const v = F === FILL ? verdict : PW.judge({ ms: fs.ms, budget: b, clean: w.clean, label: `bay_chase: ${F} dents GPU cost` });
+  lines[F] = { ms: fs.ms, budgetMs: b, clean: w.clean, verdict: v.level };
+  S.log(`${F} dents: ${fs.ms == null ? '-' : fs.ms.toFixed(3)} ms against ${b} ms, ${w.clean ? 'clean' : 'not clean'}: ${v.level === 'not_judged' ? 'NOT JUDGED' : v.level} (load max ${Math.max(...loads.filter((l) => l != null))})`);
+}
+const out = { car: CAR, costMs: ms, bodies: K, gpu: !!gpuStats, rawPairsMs: (gpuStats ? gpuOn.map((v, i) => v - gpuOff[i]) : on.map((v, i) => v - off[i])).map((v) => Math.round(v * 1000) / 1000), budgetMs: BUDGET, pairStats: stt, frameStats: stats, ballastN: n, window: { ...win, loadStart: quiet.loadStart, waitedMs: quiet.waitedMs, forced: quiet.forced, refBefore, refAfter }, verdict: verdict.level, lines, breakdown, fills, loads, bodyTris: fill.bodyTris, packTris };
 S.log(`bay_chase: ${PW.pairText(stt)}; ${PW.text(win)}; ${verdict.level === 'not_judged' ? 'NOT JUDGED' : verdict.level}`);
 S.log('dent cost', out);
 await D.frames(4);
 await S.shot('p2336_dent_cost_bay_chase');
-if (verdict.level === 'fail') return S.failed(`16 dents GPU cost ${ms == null ? '-' : ms.toFixed(3)} ms (${PW.pairText(stt)}; ${PW.text(win)}), budget ${BUDGET} ms`, out);
+const over = Object.entries(lines).filter(([, l]) => l.verdict === 'fail');
+if (over.length) return S.failed(over.map(([F, l]) => `${F} dents GPU cost ${l.ms == null ? '-' : l.ms.toFixed(3)} ms, line ${l.budgetMs} ms`).join('; ') + ` (${PW.text(win)})`, out);
 return S.ok(out);
