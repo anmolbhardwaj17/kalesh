@@ -1293,6 +1293,18 @@
         "by": "orchestrator",
         "note": "FAST BUILD mode (CLAUDE.md, decisions.md 2026-11-27); tasks P2-480 fix template, P2-481 tripwires to warnings, P2-482 shared wear pass, P2-483 warm game for shots"
       }
+    },
+    {
+      "id": "RP-106",
+      "msg": "mmwy33bpt",
+      "text": "Also, I want the latest Scorpio or this Bichu car that you have made with lights, tail lights, DRLs, headlights, and all in the play the latest build. I know all the damaged things are not added yet. We'll add them along the task, but at least add this car.",
+      "at": "2026-11-26T21:50:32.648Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T21:50:32.648Z",
+        "by": "orchestrator",
+        "note": "Play opens the Bichhoo (P2-484); play copy c884c9c8"
+      }
     }
   ]
 }
