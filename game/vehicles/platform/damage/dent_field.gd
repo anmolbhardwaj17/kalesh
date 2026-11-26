@@ -22,7 +22,9 @@ const CAP_M := 0.12
 ## The deepest a dent's centre gets (a weight 1 panel at its cap).
 const DEPTH_MAX := 0.12
 const R_MIN := 0.18
-const R_MAX := 0.7
+## P2-465: 0.95 (was 0.7): a 60 km/h head-on with its contacts spread across the nose reaches the bonnet's front and
+## the wings, as a crushed nose does; a hit with no spread keeps 0.7 at 60 km/h (radius_for).
+const R_MAX := 0.95
 ## Depth grows with the speed change from MIN_KMH to FULL_KMH (section 11).
 const MIN_KMH := 4.0
 const FULL_KMH := 60.0
@@ -197,14 +199,18 @@ func offset(p: Vector3, w: float) -> Vector3:
 	return field(p) * w
 
 
-## The shader's arrays: a (centre, 1 / radius squared), b (dir, depth), c (scrape dir, scrape), d (the folds' wave:
-## a vector across the dent, upright folds a little slanted for a push, along the scrape on a scraped dent, at 16 or 11
-## per metre, and a phase from the centre), n.
+## The shader's arrays: a (centre, 1 / radius squared), b (dir, depth), c (scrape dir, scrape), d (the creases' wave: a
+## vector across the dent, upright creases a little slanted and along the push too, so the faces the push runs along
+## buckle into creases across them (the bonnet and the wings on a head-on); along the scrape on a scraped dent; 11 per
+## metre, and a phase
+## from the centre), e (P2-465: the second wave that bends the creases and fades them along their length, about 9 per
+## metre, its own phase), n.
 func uniforms() -> Dictionary:
 	var a := PackedVector4Array()
 	var b := PackedVector4Array()
 	var cc := PackedVector4Array()
 	var dd := PackedVector4Array()
+	var ee := PackedVector4Array()
 	for o: Dictionary in dents:
 		var c: Vector3 = o.c
 		var dr: Vector3 = o.dir
@@ -214,17 +220,22 @@ func uniforms() -> Dictionary:
 		a.append(Vector4(c.x, c.y, c.z, 1.0 / (r * r)))
 		b.append(Vector4(dr.x, dr.y, dr.z, float(o.depth)))
 		cc.append(Vector4(sd.x, sd.y, sd.z, sc))
-		var fv := (dr.cross(Vector3.UP) + Vector3(0.0, 0.5, 0.0)).lerp(sd.cross(dr) * 1.3, sc) * lerpf(16.0, 11.0, sc)
-		# a push's folds start where its centre falls; a scrape's run in one phase over the car (P2-336 round 2: the rows
+		var side := dr.cross(Vector3.UP)
+		var fv := (side * 0.45 + Vector3(0.0, 0.8, 0.0) + dr * 1.2).lerp(sd.cross(dr) * 1.3, sc) * lerpf(11.0, 11.0, sc)
+		# a push's creases start where its centre falls; a scrape's run in one phase over the car (P2-336 round 2: the rows
 		# of a scrape along a wall overlap, and their folds out of phase drew zig-zag highlights on the front wing)
 		var ph := fposmod(c.dot(Vector3(12.9898, 78.233, 37.719)), 1.0) * TAU * (1.0 - sc)
 		dd.append(Vector4(fv.x, fv.y, fv.z, ph))
+		var ev := (side * 0.9 - Vector3(0.0, 0.3, 0.0) + dr * 0.5) * 9.0
+		var pe := fposmod(c.dot(Vector3(39.346, 11.135, 73.156)), 1.0) * TAU
+		ee.append(Vector4(ev.x, ev.y, ev.z, pe))
 	for i in range(dents.size(), PLAYER_CAP):
 		a.append(Vector4(0.0, 0.0, 0.0, 0.0))
 		b.append(Vector4.ZERO)
 		cc.append(Vector4.ZERO)
 		dd.append(Vector4.ZERO)
-	return {"a": a, "b": b, "c": cc, "d": dd, "n": dents.size()}
+		ee.append(Vector4.ZERO)
+	return {"a": a, "b": b, "c": cc, "d": dd, "e": ee, "n": dents.size()}
 
 
 func pack() -> PackedByteArray:

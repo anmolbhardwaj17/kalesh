@@ -126,8 +126,10 @@ static func dents(v: Node, d: RefCounted, o: Dictionary) -> Dictionary:
 			var c := box.get_center()
 			var dirv := Vector3(sin(a), 0.0, cos(a))
 			var p := c + Vector3(dirv.x * box.size.x * 0.5, (0.35 + 0.3 * float(k % 3) / 2.0) * box.size.y - c.y + box.position.y, dirv.z * box.size.z * 0.5)
-			d.hit({"local": true, "point": p, "normal": -dirv, "kmh": 60.0, "slideKmh": 30.0 if k % 2 == 0 else 0.0,
-				"slideDir": Vector3(-dirv.z, 0.0, dirv.x), "spread": 0.3, "event": -1})
+			# the odd ones scraped, so fill 1 is one plain dent (a crash); no spread (P2-465): a 0.7 m radius as round 2 measured, so 16 hits round the body stay 16 dents (the wider
+			# radius a spread now gives merges them)
+			d.hit({"local": true, "point": p, "normal": -dirv, "kmh": 60.0, "slideKmh": 30.0 if k % 2 == 1 else 0.0,
+				"slideDir": Vector3(-dirv.z, 0.0, dirv.x), "spread": 0.0, "event": -1})
 		# the health is not the point of the fill
 		d.vehicle.set("health", d.health_max)
 		d.flush()

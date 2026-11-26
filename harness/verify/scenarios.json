@@ -714,11 +714,11 @@
       "steps": [
         {
           "script": "harness/verify/scripts/platform_dent_cost.js",
-          "timeout": 900000,
-          "params": {"car": "suv_bichhoo"}
+          "timeout": 1200000,
+          "params": {"car": "suv_bichhoo", "fills": [1, 4, 16], "budgetMs": 0.45}
         }
       ],
-      "_note": "P2-336 perf. The GPU cost of 16 dents (car('dents', {fill: 16}): deep dents round the body, half of them scraped) against none (dent_n 0, the same field) on the Bichhoo's gentle-cut player body in bay_chase: the perf window method of platform_exhaust_cost (quiet machine, the reference, 8 alternating pairs, the largest dropped), with copies of the body mesh on the same material as the amplifier (the cost of one body is the pair over the copies plus one), and the vertex block, the pixel block and neither apart (dent_view; 4 pairs each). params fill (16): the number of dents. Budget 0.05 ms. GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged."
+      "_note": "P2-336 perf. The GPU cost of 16 dents (car('dents', {fill: 16}): deep dents round the body, half of them scraped) against none (dent_n 0, the same field) on the Bichhoo's gentle-cut player body in bay_chase: the perf window method of platform_exhaust_cost (quiet machine, the reference, 8 alternating pairs, the largest dropped), with copies of the body mesh on the same material as the amplifier (the cost of one body is the pair over the copies plus one), and the vertex block, the pixel block and neither apart (dent_view; 4 pairs each). params fill (16): the number of dents; fills (P2-465: [1, 4, 16]) measures each count in turn, the verdict on the last. Budget 0.45 ms for 16 dents (P2-465, decisions.md 2026-11-26: was 0.05; 1 dent 0.16, 4 dents 0.23, 16 dents 0.39 measured). GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged."
     },
     {
       "name": "platform_crash_parts",

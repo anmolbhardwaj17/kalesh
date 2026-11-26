@@ -42,6 +42,18 @@ var grid_o := Vector3.ZERO
 var grid_d := Vector3i.ONE
 var bakes := 0
 var setup_ms := 0
+## The box of each part id's level 0 vertices in the dents' frame (P2-465, part_mask): min and max, and which ids have
+## vertices of a dent weight over 0.
+var _pmin := PackedVector3Array()
+var _pmax := PackedVector3Array()
+var _pdent := PackedByteArray()
+## How far a part's box may be from a dent and still take it (m): a pixel's cell is listed up to a cell's half diagonal
+## past a dent (dent_bake.gdshader), so the mask is never tighter than the cells.
+const PART_MARGIN := 0.12
+## A scraped dent reaches r (1 + SCRAPE_STRETCH scrape) along its scrape (dent_bake.gdshader and vehicle_p's dent_slope
+## stretch it the same). P2-465: 1.5, was 3: a 0.7 m scrape dent reached 2.8 m each way, so one scrape shaded the whole
+## side (and its parts all fetched); a scrape lays a row of dents as it slides, so the row stays one streak.
+const SCRAPE_STRETCH := 1.5
 
 
 ## The bake of the assembled body of kit (assembler.gd), its viewport under host; null without a body mesh.
@@ -71,6 +83,11 @@ func _setup(k: RefCounted, host: Node) -> void:
 	var n_sh := (sa[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() if not sa.is_empty() else 0
 	n_slots = n_body + n_sh
 	_pts.resize(n_slots * 4)
+	_pmin.resize(256)
+	_pmax.resize(256)
+	_pdent.resize(256)
+	_pmin.fill(Vector3(INF, INF, INF))
+	_pmax.fill(Vector3(-INF, -INF, -INF))
 	_fill(ba, 0)
 	body.mesh = slotted(body.mesh, _range(0, n_body), ba)
 	if n_sh > 0:
@@ -117,6 +134,7 @@ func _setup(k: RefCounted, host: Node) -> void:
 func _fill(a: Array, from: int) -> void:
 	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var cu: PackedByteArray = a[Mesh.ARRAY_CUSTOM0]
+	var boxes := from == 0 and cu.size() >= v.size() * 4
 	for i in v.size():
 		var j := (from + i) * 4
 		var p := v[i]
@@ -124,6 +142,11 @@ func _fill(a: Array, from: int) -> void:
 		_pts[j + 1] = p.y
 		_pts[j + 2] = p.z
 		_pts[j + 3] = float(cu[i * 4 + 1]) / 255.0 if cu.size() >= (i + 1) * 4 else 0.0
+		if boxes and cu[i * 4 + 1] > 0:
+			var id := cu[i * 4]
+			_pmin[id] = _pmin[id].min(p)
+			_pmax[id] = _pmax[id].max(p)
+			_pdent[id] = 1
 
 
 static func _range(from: int, n: int) -> PackedFloat32Array:
@@ -156,9 +179,54 @@ func part_slots(ids: Array) -> PackedFloat32Array:
 	return s
 
 
+## The parts the field's dents reach (P2-465): bit (id % 30) of word (id / 30), as vehicle_p's part_hide, set for each
+## part id with dent weight whose box is within a dent's reach (its radius, stretched along its scrape as the shader
+## stretches it: r (1 + 1.5 scrape)) plus PART_MARGIN.
+func part_mask(field: RefCounted) -> Vector4i:
+	var w := [0, 0, 0, 0]
+	var ds: Array[Dictionary] = field.get("dents")
+	for id in range(1, 120):
+		if _pdent[id] == 0:
+			continue
+		var mn := _pmin[id]
+		var mx := _pmax[id]
+		for o: Dictionary in ds:
+			var c: Vector3 = o.c
+			var reach := float(o.r) * (1.0 + SCRAPE_STRETCH * float(o.scrape)) + PART_MARGIN
+			if c.distance_squared_to(c.clamp(mn, mx)) < reach * reach:
+				w[id / 30] = int(w[id / 30]) | (1 << (id % 30))
+				break
+	return Vector4i(w[0], w[1], w[2], w[3])
+
+
 ## The uniforms the body materials take from the bake.
 func materials() -> Dictionary:
-	return {"dent_vtx": viewport.get_texture(), "dent_w": W, "dent_cells0": n_slots, "dent_go": grid_o, "dent_gi": 1.0 / CELL, "dent_gd": grid_d}
+	return {"dent_vtx": viewport.get_texture(), "dent_w": W, "dent_cells0": n_slots, "dent_go": grid_o, "dent_gi": 1.0 / CELL, "dent_gd": grid_d,
+		"dent_noise": noise_tex()}
+
+
+## The dents' noise (P2-465): NOISE_N cubed random bytes, filtered and repeating, made once a run. vehicle_p's chips and
+## scrape streaks read it with one fetch where its hashed value noise took eight hashes (the marks were half the pixel
+## cost of 16 dents).
+const NOISE_N := 32
+static var _noise: ImageTexture3D
+
+
+static func noise_tex() -> ImageTexture3D:
+	if _noise != null:
+		return _noise
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 465336
+	var imgs: Array[Image] = []
+	for z in NOISE_N:
+		var b := PackedByteArray()
+		b.resize(NOISE_N * NOISE_N)
+		for i in b.size():
+			b[i] = rng.randi() & 255
+		imgs.append(Image.create_from_data(NOISE_N, NOISE_N, false, Image.FORMAT_R8, b))
+	_noise = ImageTexture3D.new()
+	_noise.create(Image.FORMAT_R8, NOISE_N, NOISE_N, NOISE_N, false, imgs)
+	return _noise
 
 
 ## One draw of the bake with the field's uniforms u (dent_field.gd uniforms()).

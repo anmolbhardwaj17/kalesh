@@ -65,7 +65,7 @@ void fragment() {
 				float near = ball;
 				vec4 cc = dent_c[i];
 				if (cc.w > 0.0) {
-					vec3 e = d - cc.xyz * dot(d, cc.xyz) * (1.0 - 1.0 / (1.0 + 3.0 * cc.w));
+					vec3 e = d - cc.xyz * dot(d, cc.xyz) * (1.0 - 1.0 / (1.0 + 1.5 * cc.w));
 					near = min(near, length(e));
 				}
 				if (near < r + h) {
