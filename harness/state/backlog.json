@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T05:23:41.125Z",
+  "updated": "2026-11-26T08:04:14.493Z",
   "phases": [
     {
       "id": "P0",
@@ -15225,7 +15225,9 @@
         "P2-332 polish (cars): tan sliver of ground colour at the sill in the door shut line, gap 1 mm wider at the bottom (bay_gap_door); arch circle about 20 facets at 1 m (bay_wheel_fl); faint wing shading kink above the front door; face angle warnings player 12.87, traffic 22.18.",
         "From P2-163: stream_teleport connaught_place 2.48 s of sim against 2 s; boot 9.8 s against the 10 s line (load time).",
         "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8.",
-        "Look-judge PD-01 2026-11-25 (harness/data/judge/PD-01/2026-11-25.json), corridor gaps for the batch: median soil clean where owner photo 06 (2025-10) shows litter, cloth and debris (v31); the stand footpath meets the lane strip flush with no kerb or edge at the bay (v34); the brown sheds flanking the forecourt are flat boxes, the lawn strip one flat bright green band, the sand ground one flat beige (v28). Blockers and the rest went to P2-429 to P2-439."
+        "Look-judge PD-01 2026-11-25 (harness/data/judge/PD-01/2026-11-25.json), corridor gaps for the batch: median soil clean where owner photo 06 (2025-10) shows litter, cloth and debris (v31); the stand footpath meets the lane strip flush with no kerb or edge at the bay (v34); the brown sheds flanking the forecourt are flat boxes, the lawn strip one flat bright green band, the sand ground one flat beige (v28). Blockers and the rest went to P2-429 to P2-439.",
+        "From P2-430 round 2 verifier: mast heads need bird stains and streaks, a number tag and more arm sweep (critic 7.06 under the 7.5 library line); Lahori forecourt plinth wall texture stretched in fn_flood_9m; shimmer flips on parked dzire bodies and electric pole print_sign (city-wide); Diwan-i-Aam face and the wall near the gate still read even at 45 m.",
+        "From P2-431 verifier: the top views (day and dusk) still read one beige tint (roofs and ground within 5 degrees); dusk foreground paving and road dim brown (value 0.23 to 0.38 against 0.42 in photo 08; pd01_market_fp_n_dusk 0.225 against the 0.22 floor); one night walk cast flag w00_d2_night 65 percent warm pixels."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -18932,7 +18934,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: mast critic 6.69 (wear 5.5), fortside night luma 0.124 under 0.15, flood_9m wall blown (15 percent), gate plaza +0.56 ms; notes harness/reports/verify_notes/P2-430_round1.md on the branch"
@@ -18948,7 +18950,10 @@
           "approach": "Mast wear from a recipe with causes (foot rust and grime, streaks under the heads, door plate, flange bolts) instead of one clean grey; road light under the trees from a low kerb-side fill per mast instead of only the high heads",
           "at": "2026-11-26T03:49:09.160Z"
         }
-      ]
+      ],
+      "done": "2026-11-26T05:44:55.713Z",
+      "summary": "Twin-arm lamp masts on the fort side, the median and the forecourt (0 single-arm poles in the four views), crowns trimmed clear of lamp heads, pools 2.6 to 3.1x mid-span, forecourt lit, fort wall base over top 1.345 with the Lahori Gate arches lit. Verifier on 82c6ab77: mast critic 7.06 (bar 7.0), golden_pd01_frame_night worst p95 9.49 ms, lights 0.55 to 0.57 ms, 0 console errors; night floor judged on the ground (road 0.18 to 0.24, decisions 2026-11-26).",
+      "commit": "94dd9e04"
     },
     {
       "id": "P2-431",
@@ -18969,12 +18974,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-25T21:08:48.165Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "started": "2026-11-26T05:52:05.928Z",
+      "done": "2026-11-26T06:52:30.864Z",
+      "summary": "Grade, haze tint and sky by hour (light_dusk, light_afternoon, light_night presets; materials untouched). Verifier on 5bc2367b reshot all 30 frames: dusk regions within 11.6 degrees of owner photo 08 in 10 of 10 views (pink before); day top ground saturation 0.24, sky 204.6 against ground 40.1; night lowest sky hue 231 and 222 (no warm band); Lahori Gate face moved 3.2 degrees and 0.011 value; landmark_street_haze ok; independent critic grade_pd01_corridor 7.1, no line under 6 (in the verifier report; reality.mjs refuses a non-object id); 0 console errors.",
+      "commit": "8c9c0749"
     },
     {
       "id": "P2-432",
@@ -19032,12 +19041,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-25T21:08:48.165Z",
       "model": "opus",
-      "type": "area"
+      "type": "area",
+      "started": "2026-11-26T07:00:56.704Z",
+      "zones": [
+        "chandni_chowk_main"
+      ]
     },
     {
       "id": "P2-434",
@@ -19251,7 +19264,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: flood_9m near wall blown (15 percent of pixels), gate plaza p95 +0.56 ms over the 0.5 limit, barrack foot spill 1.20x under 1.5x; notes harness/reports/verify_notes/P2-430_round1.md"
@@ -19267,7 +19280,10 @@
           "approach": "Flood near-wall wash falls off with distance from the fitting with a clamp (no blown slab); spill pools as cheaper decal quads instead of extra lights at the gate plaza; one more fitting at the barrack foot",
           "at": "2026-11-26T03:49:12.420Z"
         }
-      ]
+      ],
+      "done": "2026-11-26T05:44:59.349Z",
+      "summary": "Every fort flood has a visible fitting and a glare halo (lens 0.999, halo 0.81 to 0.91 at 9 to 20 m), 0 lit faces without a fitting within 20 m, ground spill 1.8 to 8.5x at the foot of lit walls, near-wall wash clamped (blown pixels 15.15 to 0.41 percent). Verifier on 82c6ab77: fort gate plaza p95 +0.33 ms over base (limit 0.5), 0 console errors.",
+      "commit": "94dd9e04"
     },
     {
       "id": "P2-442",
@@ -19757,7 +19773,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Also rerun golden_pd01_frame_dusk in a quiet window: after P2-461 (pool 300, 261 alive at dusk) it ran at load 6.3, worst p95 10.39 ms at fortside_to_market (warn 10, fail 12), not judged."
+      ],
       "created": "2026-11-26T03:44:13.604Z",
       "type": "look",
       "order": 20
@@ -19805,14 +19823,23 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
-        "From the P2-341 verifier: a bright white dot of light inside the cabin at night with no source (p2341_bay_lamp_fl_night above the windscreen, p2341_tail_close_night), also in P2-344 and P2-455 shots: find the emissive part in the cabin and fix it. Tail lamp at night only a little redder than by day (no LED chevron, no spill); head lamp lens flat dark by day; milky smear under the rear bumper at night; bonnet word readable only at 2 m; three of six suv paints near-white (the suv list is in vehicle_set.json, a golden file: propose a car-side weighting)."
+        "From the P2-341 verifier: a bright white dot of light inside the cabin at night with no source (p2341_bay_lamp_fl_night above the windscreen, p2341_tail_close_night), also in P2-344 and P2-455 shots: find the emissive part in the cabin and fix it. Tail lamp at night only a little redder than by day (no LED chevron, no spill); head lamp lens flat dark by day; milky smear under the rear bumper at night; bonnet word readable only at 2 m; three of six suv paints near-white (the suv list is in vehicle_set.json, a golden file: propose a car-side weighting).",
+        "attempt 1 failed: Round 1: tailgate and quarter ripple under grey paint at 1 to 3 m (blocker); night side very dark, head lamps blown; critic 7.25 met; row cost passes the new mule-relative line; notes .worktrees/cars/harness/reports/verify_notes/P2-460_round1.md"
       ],
       "created": "2026-11-26T03:47:07.683Z",
       "model": "opus",
-      "type": "vehicle"
+      "type": "vehicle",
+      "started": "2026-11-26T06:59:50.451Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Panel normals from the dense surface for the tailgate, quarters and bonnet (as already done for the fuel flap), and same-seed grey paint on both sides of every close comparison; night: soften the low-beam blob and lift the side read at 1 m",
+          "at": "2026-11-26T06:59:50.451Z"
+        }
+      ]
     },
     {
       "id": "P2-461",
@@ -19829,14 +19856,68 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T04:05:09.750Z",
       "model": "opus",
       "type": "bug",
       "order": 10,
-      "started": "2026-11-26T05:07:13.961Z"
+      "started": "2026-11-26T05:07:13.961Z",
+      "done": "2026-11-26T05:51:29.832Z",
+      "summary": "people.gd CAPACITY 260 to 300 (the dusk ask of 263 was clamped silently at 260); test_people now checks the day band 150 to 250 and the dusk ask against People.CAPACITY. test:godot 414 passed 0 failed (builder), test_people 10 of 10 (orchestrator rerun); golden_pd01_people_dusk alive 261, 0 overlaps; crowd GPU up to 0.52 ms (budget 0.6). golden_pd01_frame_dusk not judged (load 6.3): rerun goes to P2-458.",
+      "commit": "d568bae1"
+    },
+    {
+      "id": "P2-462",
+      "phase": "P2",
+      "title": "Main red: the fort spill decals are mirrored (negative scale), city_mirror fails",
+      "desc": "Checkpoint 2026-11-26 on main 8dd6b020: verify --quick 12 of 13, city_mirror FAIL: 359 mirrored nodes, City/Landmarks/LM_red_fort_barracks/@Decal@7291 to 7295 and the rest with scale (-1, -1, -1), seen from start, ito_crossing and chandni_chowk. They are the ground spill decals of P2-441 (game/world/landmarks/flood_light.gd and the fort recipes). The project rule is no mirroring anywhere, ever: build the decal's basis by rotation (a decal projects along its local -Y; turn it, never negate it) and keep the spill look of P2-441 (fn_flood_9m blown pixels 0.41 percent, spill ratios 1.8 to 8.5). Merges since the last green checkpoint: P2-341, P2-430 with P2-441, P2-461.",
+      "accept": [
+        "verify --only city_mirror ok: 0 mirrored nodes (printed)",
+        "The P2-441 spill reads the same: p2441_fort_night spill ratios and fn_flood_9m blown percent within 10 percent of 82c6ab77's (printed)",
+        "A test that fails on main and passes after: no Decal or Node3D under City with a negative scale determinant",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-26T06:08:30.709Z",
+      "model": "opus",
+      "type": "bug",
+      "order": 10,
+      "started": "2026-11-26T06:43:16.210Z",
+      "done": "2026-11-26T06:58:31.526Z",
+      "summary": "flood_light.gd _spill builds a right-handed basis (UP.cross(-to)); the spill texture is symmetric so the look is unchanged. city_mirror: 0 mirrored at start, ito_crossing and chandni_chowk (359 on main). test_flood_spill_decals_are_never_mirrored fails on the old line and passes (orchestrator rerun: test_golden_lights 4 of 4). Spill ratios and fn_flood_9m blown 0.395 percent within 2.3 percent of before.",
+      "commit": "0d8e045d"
+    },
+    {
+      "id": "P2-463",
+      "phase": "P2",
+      "title": "Road lock reads BROKEN on the mesh hash only: find the change and re-record the signed road mesh",
+      "desc": "tools/bake/frame/roadlock.mjs on bake 0b42cd47fa4ef5 (P2-433) and before: graph, repair, lanes, elevation and the four road files equal the signed record (harness/data/pilot_roads.json, signed bake 04c7b6d34127ff), only the road mesh hash differs (13c94b91c0a147 against 038946bb5efc17). The road positions are unchanged (inputs equal), so this is mesh finish work after the sign-off (kerbs, surfaces, the raised Chowk strip of P2-310 or similar), not a road or block move. Find the commit that changed the mesh output (bisect the bake hash of tools/bake road mesh code), confirm no carriageway, kerb line or junction moved more than 0.05 m (a geometry diff of the road mesh printed), and re-record the mesh hash in pilot_roads.json with the reason. If any road moved, stop and put it to the owner as a notice with a recommended default (map locked).",
+      "accept": [
+        "roadlock.mjs prints OK on the current bake",
+        "A geometry diff of the road mesh against the signed bake shows no edge moved more than 0.05 m (printed), and the commit that changed the mesh is named in decisions.md",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T08:04:14.492Z",
+      "type": "tooling"
     }
   ]
 }

@@ -175,6 +175,13 @@ static func pool_texture(n: int) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
+## (P2-430) The visual layer the trees draw on (vegetation.gd TREE_LAYER): the lamps' lights and pool decals leave it
+## out (a cut-off LED optic lights the road, not the crown beside it).
+const LEAF_LAYER := 2
+## The light cull mask of a street lamp: every layer but the trees'.
+const LAMP_MASK := 0xFFFFF & ~LEAF_LAYER
+
+
 ## A pool decal (street_lamps.gd): emission only, soft at its top, bottom and on steep faces, gone by `far` metres.
 static func pool_decal(tex: Texture2D, far: float) -> Decal:
 	var nd := Decal.new()

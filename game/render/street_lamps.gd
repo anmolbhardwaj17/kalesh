@@ -23,6 +23,7 @@ const Meshes := preload("res://render/street_lamp_meshes.gd")
 const Place := preload("res://render/street_lamp_place.gd")
 const PropLib := preload("res://world/props/prop_library.gd")
 const Probe := preload("res://render/street_lamp_probe.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 const HEAD_SHADER := preload("res://render/shaders/lamp_head.gdshader")
 const HALO_SHADER := preload("res://render/shaders/lamp_halo.gdshader")
 const CONE_SHADER := preload("res://render/shaders/lamp_cone.gdshader")
@@ -83,9 +84,10 @@ const CONES := 0.0
 ## P2-105: kept at 2.6 with the matte night road (2.2 put the CP night view under the 0.15 mean luma floor).
 const GLOW_H := 14.0
 const GLOW_ENERGY := 2.6
-## On a zone street (P2-164) the glow is ZONE_GLOW times the rig's, floor ZONE_GLOW_FLOOR (0.5 elsewhere): 0.14 luma before.
-const ZONE_GLOW := 1.23
-const ZONE_GLOW_FLOOR := 0.9
+## On a zone street (P2-164) the glow is ZONE_GLOW times the rig's, floor ZONE_GLOW_FLOOR (0.5 elsewhere). P2-430: 1.0 and
+## 0.75 (1.23, 0.9 before): the twin-arm masts stand in pairs now and light the street in pools; the glow evened them out.
+const ZONE_GLOW := 1.0
+const ZONE_GLOW_FLOOR := 0.75
 const GLOW_NEAR_M := 45.0
 ## In the old city the glow runs at GLOW_OLD and the look's ambient fill at FILL_OLD (round 3: with both at full the
 ## wide pale pavements of Chandni Chowk read as one evenly lit tan plane; a narrow street sees little sky, and its
@@ -123,6 +125,8 @@ var _flicker: Array[int] = []
 ## the heads a zone's blueprint placed (street_lamp_place.gd fixed): marked in the pools set_ab lists (`pools`)
 var _fixed: Array[int] = []
 var _light_of := {}
+## the twin-arm masts placed now ([foot, out, out2, ...] of street_lamp_place.gd; the probe's `masts`, P2-430)
+var mast_at: Array = []
 var _poles: MultiMeshInstance3D
 ## the zones' twin-arm masts (the library model's level 0; null when the kind has no model)
 var _masts: MultiMeshInstance3D = null
@@ -196,6 +200,7 @@ func _ready() -> void:
 		s.shadow_enabled = false
 		s.light_volumetric_fog_energy = 0.0
 		s.distance_fade_enabled = true
+		s.light_cull_mask = Meshes.LAMP_MASK
 		s.visible = false
 		add_child(s)
 		_lights.append(s)
@@ -237,6 +242,7 @@ func set_night(n: float, lamp_gain: float) -> void:
 		return
 	night = n
 	gain = lamp_gain
+	FloodLight.Night.level = n  # (P2-441) the landmarks' flood glare and spill follow it
 	if is_inside_tree():
 		_apply_night()
 
@@ -323,6 +329,8 @@ func _build(c: Vector3) -> void:
 		_zones = Place.fixed_zones(_stream)
 	var at: Dictionary = Place.place(_stream, get_world_3d().direct_space_state, c, _old_boxes, stats)
 	_fill(at.feet, at.walls, at.masts if _masts != null else [], int(at.get("fixedFrom", at.feet.size())))
+	# (P2-430) the trees keep their crowns clear of the zone's heads (street_lamp_place.gd clear_crowns)
+	Place.clear_crowns(_stream, _heads, _fixed)
 
 
 func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
@@ -341,6 +349,7 @@ func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
 	om.instance_count = feet.size() + walls.size() + masts.size() * 2
 	if _masts != null:
 		_masts.multimesh.instance_count = masts.size()
+	mast_at = masts
 	_heads.clear()
 	_range_now.clear()
 	_aim.clear()
@@ -401,7 +410,7 @@ func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e
 	var col := lamp_colour(old, wall, Meshes.lamp_hash(foot))
 	if old:
 		e *= OLD_GAIN
-	_count(col)
+	stats[{SODIUM: "sodium", BULB: "bulb"}.get(col, "led")] += 1
 	col = col.lerp(Color.WHITE, (Meshes.lamp_hash(foot + Vector3(7.0, 0.0, 3.0)) - 0.5) * 0.12)
 	var st := Meshes.LIT if sound else Meshes.lamp_state(Meshes.lamp_hash(foot + Vector3(-5.0, 0.0, 11.0)))
 	if st == Meshes.DEAD:
@@ -423,15 +432,6 @@ func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e
 
 func _old_at(p: Vector3) -> bool:
 	return Place.old_at(_old_boxes, p)
-
-
-func _count(c: Color) -> void:
-	if c == SODIUM:
-		stats.sodium += 1
-	elif c == BULB:
-		stats.bulb += 1
-	else:
-		stats.led += 1
 
 
 ## The colour of a lamp (sRGB) by area: street_lamp_meshes.gd lamp_colour. Pure.
@@ -569,7 +569,7 @@ func _pick() -> void:
 			var f := 1.0
 			if taken.has(i):
 				# a lit pole keeps part of its decal (the long throw along the road); a lit bulb none
-				f = maxf(smoothstep(_r - FADE_M, _r, d), float(tune.nearDecal) if _range[i] <= 0.0 else 0.0)
+				f = maxf(smoothstep(_r - FADE_M, _r, d), float(tune.nearDecal) * (Place.FIXED_NEAR if i in _fixed else 1.0) if _range[i] <= 0.0 else 0.0)
 				if f <= 0.02:
 					continue
 			_decal(used, i, f)

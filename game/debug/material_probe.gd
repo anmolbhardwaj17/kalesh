@@ -54,6 +54,8 @@ func run(o: Dictionary) -> Dictionary:
 	var cam := vp.get_camera_3d()
 	if cam == null:
 		return {"ok": false, "error": "materials: no camera"}
+	if o.has("regionsPng"):
+		return await _regions(o, cam)
 	var near_m := float(o.get("nearM", 25.0))
 	# nearer than this the play cameras never get to a surface (a pole filling the frame from 0.4 m is no view)
 	var min_m := float(o.get("minM", 0.8))
@@ -358,6 +360,11 @@ func _swap(mats: Array, uses: Array, range_m: float) -> Array:
 	var codes := []
 	for i in mats.size():
 		codes.append(_code_material(i, mats[i].material, range_m))
+	return _apply(codes, uses)
+
+
+## Puts one code material per collected material (`codes`, by material index) on every use. Returns what to undo.
+func _apply(codes: Array, uses: Array) -> Array:
 	var undo := []
 	var meshes := {}
 	for u: Dictionary in uses:
@@ -472,3 +479,91 @@ func _measure(beauty: Image, ids: Image, count: int, min_m: float, near_m: float
 					s.low_px = Vector2(bx + BLOCK * 0.5, by + BLOCK * 0.5)
 					s.low_d = dist
 	return {"per": per, "blocks": blocks, "sky": sky, "mixed": mixed}
+
+
+# ------------------------------------------------------------------ the region view (P2-431)
+
+
+const REGION_SHADER := "
+shader_type spatial;
+render_mode unshaded, fog_disabled, shadows_disabled, CULL;
+uniform bool other = false;
+void fragment() {
+	vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	ALBEDO = other ? vec3(1.0) : (n.y > 0.6 ? vec3(0.0, 1.0, 0.0) : (n.y < -0.6 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0)));
+}
+"
+## The visual layer the trees draw on alone (vegetation.gd TREE_LAYER): their leaf cards are cut by alpha, so in the
+## region view they are "other" (the card rectangles cover more than the leaves do).
+const TREE_BITS := 2
+
+
+## The region view of the current camera (option `regionsPng`, P2-431 grade checks; tools/look/grade_regions.mjs reads
+## it next to the shot): every surface drawn flat by its world normal, the sky left black. Red: an upright face (walls,
+## fronts, kerb faces, people and vehicle sides); green: an up-facing one (ground, roofs, tops); blue: a down-facing one
+## (soffits, awning undersides); white: the trees. Overlays (haze boxes, glows, pools) are hidden. Reads only.
+func _regions(o: Dictionary, cam: Camera3D) -> Dictionary:
+	await RenderingServer.frame_post_draw
+	var size := Vector2i(get_viewport().get_texture().get_size())
+	var mats := []
+	var uses := []
+	_collect(get_tree().root, cam, mats, {}, uses)
+	var trees := {}
+	for u: Dictionary in uses:
+		var gi: GeometryInstance3D = u.node
+		if (gi.layers & TREE_BITS) != 0 and (gi.layers & 1) == 0:
+			for s: int in u.surfaces:
+				trees[s] = true
+	var shaders := {}
+	var codes := []
+	for i in mats.size():
+		var m: Material = mats[i].material
+		if _overlay(m):
+			codes.append(_code_material(i, m, 1.0))
+			continue
+		var cull := "cull_disabled" if _two_sided(m) else "cull_back"
+		if not shaders.has(cull):
+			shaders[cull] = Shader.new()
+			(shaders[cull] as Shader).code = REGION_SHADER.replace("CULL", cull)
+		var s := ShaderMaterial.new()
+		s.shader = shaders[cull]
+		s.set_shader_parameter("other", trees.has(i))
+		codes.append(s)
+	var swaps := _apply(codes, uses)
+	var sub := SubViewport.new()
+	sub.size = size
+	sub.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sub.msaa_3d = Viewport.MSAA_DISABLED
+	sub.positional_shadow_atlas_size = 0
+	var c2 := Camera3D.new()
+	c2.fov = cam.fov
+	c2.near = cam.near
+	c2.far = float(o.get("rangeM", cam.far))
+	c2.keep_aspect = cam.keep_aspect
+	c2.cull_mask = cam.cull_mask
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0, 0, 0)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	c2.environment = env
+	c2.attributes = CameraAttributesPractical.new()
+	sub.add_child(c2)
+	add_child(sub)
+	c2.global_transform = cam.global_transform
+	c2.make_current()
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var img := sub.get_texture().get_image()
+	_restore(swaps)
+	sub.queue_free()
+	if img == null or img.is_empty():
+		return {"ok": false, "error": "materials: the region view gave no image"}
+	img.convert(Image.FORMAT_RGB8)
+	var path := str(o.regionsPng)
+	if not path.is_absolute_path():
+		# relative to the repository (the folder over game/)
+		path = ProjectSettings.globalize_path("res://").path_join("..").path_join(path).simplify_path()
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	img.save_png(path)
+	return {"ok": true, "result": {"size": [img.get_width(), img.get_height()], "regionsPng": path, "materials": mats.size()}}

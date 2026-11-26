@@ -308,7 +308,8 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 		# a row of arch panels over the iwan (the face's upper tier, pd01_day_p1)
 		var k := -2
 		while k <= 2:
-			Parts.blind_arch(m, k * 4.2 * s, H - 8.2 * s, 3.0 * s, 3.2 * s, 1.4 * s, lod, RED_LIGHT, RED_DARK, 0.1)
+			# (P2-430, night photo C17 2023-05-08: the gate's arches lit by lamps inside them) lamp-lit niches
+			Parts.blind_arch(m, k * 4.2 * s, H - 8.2 * s, 3.0 * s, 3.2 * s, 1.4 * s, lod, RED_LIGHT, RED_DARK, 0.1, "niche")
 			k += 1
 		m.pop()
 		# the string course and the merlons along the face's top between the towers (trim in the plain dressed stone:
@@ -337,8 +338,8 @@ static func gate(m: KitMesh, g: Dictionary, lod: int) -> void:
 				var a := -PI * 0.5 + (k - 1) * PI / 4.0
 				var fp := tc + Vector3(cos(a), 0, sin(a)) * tr * 0.92
 				m.push(Transform3D(Basis(Vector3.UP, -a - PI * 0.5), fp))
-				Parts.blind_arch(m, 0.0, th - 8.4 * s, 3.0 * s, 4.4 * s, 1.7 * s, lod, RED_LIGHT, RED_DARK, 0.12)
-				Parts.blind_arch(m, 0.0, th * 0.45 + 0.6, 3.0 * s, 5.0 * s, 1.8 * s, lod, RED_LIGHT, RED_DARK, 0.12)
+				Parts.blind_arch(m, 0.0, th - 8.4 * s, 3.0 * s, 4.4 * s, 1.7 * s, lod, RED_LIGHT, RED_DARK, 0.12, "niche")
+				Parts.blind_arch(m, 0.0, th * 0.45 + 0.6, 3.0 * s, 5.0 * s, 1.8 * s, lod, RED_LIGHT, RED_DARK, 0.12, "niche")
 				m.pop()
 			# the parapet's merlons round the tower's top
 			var ring := KitMesh.ngon_poly(tc, tr * 0.9, 8, PI / 8.0)

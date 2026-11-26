@@ -6,13 +6,15 @@
 // cpu p95 and that GPU cost (perfgate.mjs). Budget: p95 10.0 ms warn, 12.0 fail, fps floor 55, city draw calls warn
 // 2,500, fail 3,500. P2-108/P2-309 perf window: the load is read around every view and the same-run reference (the
 // ballast alone at the fixed size) is measured at the start and the end; a view that is not clean is printed and never
-// fails (notJudged). Measures only: no shot rules, no pipeline change. params: {only: [view names], windowMs (3000)}.
+// fails (notJudged). Measures only: no shot rules, no pipeline change. params: {only: [view names], windowMs (3000),
+// views: [[name, x, z, heading, height m, drop m]] in place of the ten (P2-441: the fort's night views; drop lowers the
+// target 40 m ahead by that many metres, a view from over the walls looking down)}.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
 const PW = window.__perfWindow;
 if (!PW) return S.failed('the perf window (window.__perfWindow) needs the godot target harness (godotdriver.mjs)');
-const VIEWS = [
+const VIEWS = P.views || [
   // [name, x, z, heading, camera height m] (GOLDEN_STREET.md section 7, the same as golden_pd01_views.js)
   ['pd01_top', 1341.6, -4232.8, -1, 320],
   ['pd01_market_fp_n', 1306.5, -4187.8, 10, 1.7],
@@ -69,7 +71,7 @@ const problems = [];
 const warns = [];
 const notJudged = [];
 const loadsAll = [];
-for (const [name, x, z, heading, h] of VIEWS) {
+for (const [name, x, z, heading, h, drop] of VIEWS) {
   if (P.only && !P.only.includes(name)) continue;
   const rad = (heading * Math.PI) / 180;
   const fx = heading < 0 ? 0 : Math.sin(rad);
@@ -78,7 +80,7 @@ for (const [name, x, z, heading, h] of VIEWS) {
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
   const y = D.state().player.pos[1];
   if (heading < 0) await D.setCamera({ pos: [x, y + h, z + h * 0.06], target: [x, y, z] });
-  else await D.setCamera({ pos: [x, y + h, z], target: [x + fx * 40, y + h + 0.5, z + fz * 40] });
+  else await D.setCamera({ pos: [x, y + h, z], target: [x + fx * 40, y + h + 0.5 - (drop || 0), z + fz * 40] });
   await S.waitSim(2);
   const quiet = await PW.waitQuiet();
   const loads = [quiet.load];

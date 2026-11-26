@@ -28,6 +28,19 @@ const BOX_KINDS: Array[String] = []
 const BLOOM := {"oleander": 1.0, "bougainvillea": 2.0, "hibiscus": 3.0, "marigold": 4.0}
 ## The tree mesh's crown radius at scale 1 (plant_meshes.gd CROWN_R.x) and height.
 const CROWN_X := 4.5
+## (P2-430, the look judge: "the lamp head is buried in the tree crown and lights the leaves bright green") A tree keeps
+## its crown CLEAR_M off every street lamp head set_clear() names, as Delhi's road gangs prune round the lamps: its crown
+## is cut back at the sides or the tree is kept lower (TRIM_MARGIN more, for the wind sway); never under MIN_KEEP of its
+## width or height. A tree that cannot keep clear that way is left out (a lamp mast stands where it grew).
+const CLEAR_M := 1.0
+const TRIM_MARGIN := 0.35
+const MIN_KEEP := 0.55
+## How far round a head a tree is looked at (m).
+const CLEAR_NEAR_M := 16.0
+## (P2-430) The trees draw on their own visual layer, which the street lamps' lights and pool decals leave out
+## (street_lamp_meshes.gd LEAF_LAYER): a cut-off LED optic lights the road under it, not the crown beside it (the judge:
+## "a blown white patch in a tree crown over a lamp", "median trees round the masts glow too green").
+const TREE_LAYER := 2
 
 var id := "vegetation"
 var lane := "mesh"
@@ -49,6 +62,14 @@ var trees := 0
 var plants := 0
 var nodes := 0
 var bake_hash := ""
+## (P2-430) the crown of the tree mesh at scale 1 before its species deform: [radius, lowest y, highest y] of its leaf
+## cards (crown_extent), the lamp heads the crowns keep clear of (world metres, set_clear) and the attached tiles' parts.
+var crown := Vector3(CROWN_X, 4.6, 11.4)
+var _clear := PackedVector3Array()
+var _parts: Array = []
+## trees cut back and left out by the last trims (info)
+var trimmed := 0
+var dropped := 0
 
 
 ## `bake` is the tile folder's bake hash: planting made for other tiles still draws, with a warning.
@@ -68,6 +89,7 @@ func _init(parent: Node3D, bake := "") -> void:
 	material.set_shader_parameter("crown_foot", Meshes.TRUNK_TOP)
 	tree_mesh = Meshes.tree(material)
 	tree_shadow = Meshes.tree(material, true)
+	crown = crown_extent(tree_mesh)
 	bush_mesh = Meshes.bush(material)
 	box_mesh = Meshes.box(material)
 
@@ -118,7 +140,7 @@ static func _hex(s: String) -> Color:
 
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
-	var part := {"groups": [], "trees": 0, "plants": 0, "nodes": [], "next": 0}
+	var part := {"groups": [], "trees": 0, "plants": 0, "nodes": [], "next": 0, "origin": tile.get("origin", Vector3.ZERO)}
 	if not tiles.has(tid):
 		return part
 	var path := DIR + "%s.json" % tid
@@ -184,7 +206,8 @@ func prepare(tile: Dictionary) -> Variant:
 			mm.mesh = [tree_mesh, bush_mesh, box_mesh][slot]
 			mm.instance_count = buf.size() / stride
 			mm.buffer = buf
-			part.groups.append({"mm": mm, "slot": slot, "cell": key})
+			# (P2-430) the trees keep their planted buffer: a trim is made from it again each time the lamps move
+			part.groups.append({"mm": mm, "slot": slot, "cell": key, "orig": buf if slot == 0 else PackedFloat32Array()})
 			if slot == 0:
 				# the trees' shadow stand-in: the same instances, fewer cards, shadows only, near only
 				var sm := MultiMesh.new()
@@ -194,7 +217,7 @@ func prepare(tile: Dictionary) -> Variant:
 				sm.mesh = tree_shadow
 				sm.instance_count = mm.instance_count
 				sm.buffer = buf
-				part.groups.append({"mm": sm, "slot": 3, "cell": key})
+				part.groups.append({"mm": sm, "slot": 3, "cell": key, "orig": PackedFloat32Array()})
 	return part
 
 
@@ -217,6 +240,8 @@ static func _put(cells: Dictionary, key: int, slot: int, xf: Transform3D, col: C
 ## A few MultiMesh nodes a step (a dense tile spreads its nodes over frames).
 func attach(tile: Dictionary, part: Variant) -> bool:
 	var at := int(part.get("next", 0))
+	if at == 0 and not _clear.is_empty():
+		_trim_part(part)
 	var end := mini(at + NODES_PER_STEP, part.groups.size())
 	for k in range(at, end):
 		var g: Dictionary = part.groups[k]
@@ -231,6 +256,8 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 		mi.visibility_range_end_margin = mi.visibility_range_end * 0.1
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF if slot != 3 else GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 		# trees cast through their shadow stand-in (slot 3), shrubs not at all, hedge blocks themselves
+		if slot == 0:
+			mi.layers = TREE_LAYER
 		if slot == 0 or slot == 1:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		elif slot == 3:
@@ -245,10 +272,12 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	plants += int(part.plants)
 	nodes += part.nodes.size()
 	part["on"] = true
+	_parts.append(part)
 	return true
 
 
 func dispose(_tile: Dictionary, part: Variant) -> bool:
+	_parts.erase(part)
 	if part.get("on", false):
 		part["on"] = false
 		live -= 1
@@ -267,4 +296,173 @@ func dispose(_tile: Dictionary, part: Variant) -> bool:
 
 
 func info() -> Dictionary:
-	return {"tiles": live, "trees": trees, "plants": plants, "nodes": nodes, "bakeHash": bake_hash}
+	return {"tiles": live, "trees": trees, "plants": plants, "nodes": nodes, "bakeHash": bake_hash, "clearHeads": _clear.size(), "trimmed": trimmed, "dropped": dropped}
+
+
+## (P2-430) The street lamp heads the tree crowns keep clear of (world metres; game/render/street_lamps.gd calls it when
+## it places its lamps). Every attached tile is trimmed again from its planted buffer.
+func set_clear(points: PackedVector3Array) -> void:
+	if points == _clear:
+		return
+	_clear = points
+	trimmed = 0
+	dropped = 0
+	for part: Dictionary in _parts:
+		_trim_part(part)
+
+
+## Trims the trees of one tile's part round the heads (from each group's planted buffer; the shadow stand-in of the
+## same cell takes the same buffer).
+func _trim_part(part: Dictionary) -> void:
+	var origin: Vector3 = part.get("origin", Vector3.ZERO)
+	var shadows := {}
+	for g: Dictionary in part.groups:
+		if int(g.slot) == 3:
+			shadows[int(g.cell)] = g
+	for g: Dictionary in part.groups:
+		if int(g.slot) != 0:
+			continue
+		var orig: PackedFloat32Array = g.orig
+		var near := PackedVector3Array()
+		for h in _clear:
+			near.append(h - origin)
+		var out := trim_buffer(orig, near, crown)
+		var buf: PackedFloat32Array = out.buf
+		trimmed += int(out.trimmed)
+		dropped += int(out.dropped)
+		if (g.mm as MultiMesh).buffer != buf:
+			(g.mm as MultiMesh).buffer = buf
+			if shadows.has(int(g.cell)):
+				(shadows[int(g.cell)].mm as MultiMesh).buffer = buf
+
+
+## The leaf crown of a tree mesh at scale 1, before the species deform: [radius round the trunk, lowest y, highest y]
+## of the vertices with a crown weight (UV2.y) over 0.5.
+static func crown_extent(mesh: ArrayMesh) -> Vector3:
+	var a := mesh.surface_get_arrays(0)
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var w: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
+	var r := 0.0
+	var y0 := INF
+	var y1 := -INF
+	for i in v.size():
+		if i < w.size() and w[i].y > 0.5:
+			r = maxf(r, Vector2(v[i].x, v[i].z).length())
+			y0 = minf(y0, v[i].y)
+			y1 = maxf(y1, v[i].y)
+	return Vector3(r, y0, y1) if r > 0.0 else Vector3(CROWN_X, 4.6, 11.4)
+
+
+## The crown of one tree instance (a buffer of 20 floats an instance from `i`, `ext` the mesh's crown_extent): {c (the
+## middle of its crown, the buffer's frame), rh (the horizontal radius), rv (half its height), base (the foot's y)}. The
+## species deform of foliage.gdshader: the crown's xz times custom.x, its height over the trunk top times custom.y.
+static func crown_of(buf: PackedFloat32Array, i: int, ext: Vector3) -> Dictionary:
+	var k := i * 20
+	var s := Vector3(buf[k], buf[k + 4], buf[k + 8]).length()
+	var cx := maxf(buf[k + 16], 0.2)
+	var cy := maxf(buf[k + 17], 0.2)
+	var foot := Meshes.TRUNK_TOP
+	var lo := foot + (ext.y - foot) * cy
+	var hi := foot + (ext.z - foot) * cy
+	var o := Vector3(buf[k + 3], buf[k + 7], buf[k + 11])
+	return {"c": o + Vector3.UP * (lo + hi) * 0.5 * s, "rh": ext.x * cx * s, "rv": (hi - lo) * 0.5 * s, "base": o.y, "s": s}
+
+
+## True when the point `p` lies within `clear` metres of the crown `cr` (crown_of: an ellipsoid grown by `clear`).
+static func within(cr: Dictionary, p: Vector3, clear: float) -> bool:
+	var c: Vector3 = cr.c
+	var dh := Vector2(p.x - c.x, p.z - c.z).length() / (float(cr.rh) + clear)
+	var dv := (p.y - c.y) / (float(cr.rv) + clear)
+	return dh * dh + dv * dv < 1.0
+
+
+## The trees of a buffer trimmed clear of the heads `heads` (the buffer's frame): {buf, trimmed, dropped}. A tree a head
+## comes within CLEAR_M + TRIM_MARGIN of is cut back at the sides (custom.x) or kept lower (its scale, the crown's width
+## in metres kept), whichever keeps more of it, at least MIN_KEEP of either; failing both it is left out (scale 0).
+static func trim_buffer(orig: PackedFloat32Array, heads: PackedVector3Array, ext: Vector3) -> Dictionary:
+	var out := {"buf": orig, "trimmed": 0, "dropped": 0}
+	if heads.is_empty() or orig.is_empty():
+		return out
+	var buf := orig.duplicate()
+	var clear := CLEAR_M + TRIM_MARGIN
+	var changed := false
+	for i in orig.size() / 20:
+		var k := i * 20
+		var cr := crown_of(buf, i, ext)
+		var near: Array[Vector3] = []
+		for h in heads:
+			if Vector2(h.x - buf[k + 3], h.z - buf[k + 11]).length() < CLEAR_NEAR_M:
+				near.append(h)
+		if near.is_empty():
+			continue
+		var hit := false
+		for h in near:
+			if within(cr, h, clear):
+				hit = true
+		if not hit:
+			continue
+		# the side cut: the widest crown no head comes into
+		var kx := 1.0
+		for h in near:
+			var dv := (h.y - (cr.c as Vector3).y) / (float(cr.rv) + clear)
+			if absf(dv) >= 1.0:
+				continue
+			var dh := Vector2(h.x - (cr.c as Vector3).x, h.z - (cr.c as Vector3).z).length()
+			kx = minf(kx, maxf(dh / sqrt(1.0 - dv * dv) - clear, 0.0) / maxf(float(cr.rh), 0.01))
+		# the lower tree: its crown top `clear` under every head over it, every head it would still reach kept under it
+		var ks := 1.0
+		var top := (cr.c as Vector3).y + float(cr.rv) - float(cr.base)
+		for h in near:
+			if within(cr, h, clear):
+				ks = minf(ks, (h.y - clear - float(cr.base)) / maxf(top, 0.01))
+		changed = true
+		if kx >= MIN_KEEP and kx >= ks:
+			buf[k + 16] = buf[k + 16] * kx
+		elif ks >= MIN_KEEP:
+			# scale the instance's basis; its crown's width in metres kept (custom.x over the scale)
+			for j in [0, 1, 2, 4, 5, 6, 8, 9, 10]:
+				buf[k + j] = buf[k + j] * ks
+			buf[k + 16] = buf[k + 16] / ks
+		else:
+			for j in [0, 1, 2, 4, 5, 6, 8, 9, 10]:
+				buf[k + j] = 0.0
+			out.dropped = int(out.dropped) + 1
+			continue
+		# a head the first cut left inside (one cut for one head, the other for another): left out
+		var cr2 := crown_of(buf, i, ext)
+		for h in near:
+			if within(cr2, h, CLEAR_M + TRIM_MARGIN * 0.5):
+				for j in [0, 1, 2, 4, 5, 6, 8, 9, 10]:
+					buf[k + j] = 0.0
+				out.dropped = int(out.dropped) + 1
+				break
+		out.trimmed = int(out.trimmed) + 1
+	if changed:
+		out.buf = buf
+	return out
+
+
+## (P2-430, the lamp probe) For each point (world metres) the nearest crown's grown-ellipsoid test: [inside CLEAR_M of a
+## crown (bool), the tree's crown middle] of the trees now drawn (the trimmed buffers).
+func near_crowns(points: Array) -> Array:
+	var out: Array = []
+	for p: Vector3 in points:
+		var hit := false
+		var at := Vector3.INF
+		for part: Dictionary in _parts:
+			var origin: Vector3 = part.get("origin", Vector3.ZERO)
+			for g: Dictionary in part.groups:
+				if int(g.slot) != 0:
+					continue
+				var buf: PackedFloat32Array = (g.mm as MultiMesh).buffer
+				var q := p - origin
+				for i in buf.size() / 20:
+					var k := i * 20
+					if absf(buf[k + 3] - q.x) > 20.0 or absf(buf[k + 11] - q.z) > 20.0 or buf[k] == 0.0 and buf[k + 2] == 0.0:
+						continue
+					var cr := crown_of(buf, i, crown)
+					if within(cr, q, CLEAR_M):
+						hit = true
+						at = (cr.c as Vector3) + origin
+		out.append([hit, at])
+	return out

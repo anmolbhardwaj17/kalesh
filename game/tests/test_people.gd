@@ -12,6 +12,7 @@ const Spots := preload("res://ai/people_spots.gd")
 const Walk := preload("res://ai/people_walk.gd")
 const Scan := preload("res://ai/people_scan.gd")
 const Ambience := preload("res://audio/ambience.gd")
+const People := preload("res://ai/people.gd")
 
 var t
 var tree: SceneTree
@@ -226,9 +227,16 @@ func test_zone_and_sound_files_are_sound() -> void:
 		var c := Spots.counts(d, float(pd.night_share))
 		day += int(c.day)
 		dusk += int(c.dusk)
-	# the three view classes of GOLDEN_STREET.md row 10 need about 120 people between them (25 market, 30 Chowk, 30
-	# forecourt in every view, with different people in each); the zone reaches past the corridor on both sides
-	t.ok(day >= 100 and day <= 190 and dusk <= 228, "the golden street asks for a crowd the bodies can hold (%d by day, %d at dusk)" % [day, dusk])
+	var spots_dusk := 0
+	for s: Dictionary in pd.get("spots", []):
+		if "dusk" in (s.get("when", ["day", "dusk", "night"]) as Array):
+			spots_dusk += 1
+	# GOLDEN_STREET.md row 10 after P2-444 (owner 2026-11-26: "Chandni Chowk is supposed to be a dense place"): Chowk
+	# views 40 to 90, the corridor 80 to 150 alive by day, dusk 1.2 times day; the zone reaches past the corridor on both
+	# sides, so it asks for more than the corridor holds. Its dusk peak with the spots must fit the body pool, or the
+	# last walkers are never drawn (P2-461: 260 alive of 263 wanted on a 260 pool). Measured cost at dusk: P2-461 report.
+	t.ok(day >= 150 and day <= 250, "the golden street asks for a dense crowd by day (%d, want 150 to 250)" % day)
+	t.ok(dusk >= day and dusk + spots_dusk <= People.CAPACITY, "the golden street asks for a crowd the bodies can hold (%d by day, %d at dusk with %d spots, pool %d)" % [day, dusk, spots_dusk, People.CAPACITY])
 	var amb := _json("res://data/audio/ambience.json")
 	t.ok(not amb.is_empty() and Ambience.validate(amb).is_empty(), "ambience.json validates: %s" % str(Ambience.validate(amb)))
 	# every placeholder file is in the repo, is free to use and has its credit line

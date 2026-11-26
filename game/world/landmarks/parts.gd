@@ -152,14 +152,19 @@ static func wall_with_opening(w: float, h: float, opening: PackedVector2Array) -
 
 ## A blind arch on a wall face: the frame band and the recessed field, drawn just in front of the face (the frame
 ## proud by `proud`). Local frame: x along the face, y up, the face at z = 0 and its outside towards -z.
-static func blind_arch(m: KitMesh, x: float, y: float, w: float, spring: float, rise: float, lod: int, frame: Color, field: Color, proud := 0.08) -> void:
+static func blind_arch(m: KitMesh, x: float, y: float, w: float, spring: float, rise: float, lod: int, frame: Color, field: Color, proud := 0.08, field_key := "") -> void:
 	if lod >= 2:
 		return
 	var n := 4 if lod == 0 else 3
 	var inner := pointed_arch(w, spring, rise, n)
+	# (P2-430) `field_key`: the field in its own surface (the Lahori Gate's lamp-lit niches, "niche")
+	var keep := m.mat
+	if field_key != "":
+		m.use(m.part, field_key)
 	m.push(Transform3D(Basis.IDENTITY, Vector3(x, y, -0.02)))
 	m.face(inner, field)
 	m.pop()
+	m.use(m.part, keep)
 	if lod == 0:
 		var band := 0.16 * w
 		var outer := pointed_arch(w + band * 2.0, spring, rise + band * 1.2, n)

@@ -132,12 +132,17 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	# its marks and a carved star (`marks`: kick band, salt line, hand band, tyre rub; `carve`: P2-155 round 3)
 	# (`render`: painted render up close, P2-298; `weather`: a monument's stone weathered by cause, P2-316; `lime`: a
 	# limewashed wall's brush, damp and flaking at the foot, P2-314)
-	for u: String in ["marks", "carve", "render", "weather", "lime"]:
+	# (`stains`: a lamp mast's runs from its collar, rust at its foot and the birds' droppings, P2-430 round 2)
+	for u: String in ["marks", "carve", "render", "weather", "lime", "stains"]:
 		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
 		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
 	# a floodlit wall's wash at night (`flood`: strength, foot and top of the lit face in the mesh's height; P2-164)
 	var fl: Variant = opts.get("flood", [0.0, 0.0, 0.0])
 	m.set_shader_parameter("flood", fl if fl is Vector3 else Vector3(float(fl[0]), float(fl[1]), float(fl[2])))
+	# (P2-441) the wash on the faces that look away from the mesh's origin only (`flood` [3]: 1), and (P2-430) a niche lit by
+	# a lamp inside it at night (`lamplit`: strength)
+	m.set_shader_parameter("flood_out", float(fl[3]) if fl is Array and (fl as Array).size() > 3 else 0.0)
+	m.set_shader_parameter("lamplit", float(opts.get("lamplit", 0.0)))
 	# the day's bounce off the sunlit ground in front of a monument's face (`bounce`, P2-422)
 	m.set_shader_parameter("bounce", float(opts.get("bounce", 0.0)))
 	m.set_shader_parameter("detail", _detail)

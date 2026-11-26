@@ -1,0 +1,31 @@
+{
+  "views": {
+    "pd01_to_lahori": {
+      "file": "pd01_to_lahori.png",
+      "at": "2026-11-26T04:36:07.843Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    },
+    "fn_gate_plaza": {
+      "file": "fn_gate_plaza.png",
+      "at": "2026-11-26T04:36:21.872Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    },
+    "fn_barrack_40m": {
+      "file": "fn_barrack_40m.png",
+      "at": "2026-11-26T04:36:36.193Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    },
+    "fn_owner_32": {
+      "file": "fn_owner_32.png",
+      "at": "2026-11-26T04:36:49.777Z",
+      "query": "debug=1&verify=1&time=22&traffic=on",
+      "error": null
+    }
+  },
+  "commit": "30bf8df0",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-26T04:36:50.071Z"
+}
