@@ -17,7 +17,9 @@ const Checks := preload("res://ai/people_checks.gd")
 const Animals := preload("res://ai/street_animals.gd")
 const Layout := preload("res://ai/people_layout.gd")
 const DATA := "res://data/people/zones.json"
-const CAPACITY := 260
+## The body pool. The PD-01 zone asks for 222 by day and 262 at dusk plus its spots (P2-444, the denser Chowk); 260
+## clamped the dusk peak (alive 260 of 263 wanted, P2-461), so the pool has room for the peak and the come-and-go.
+const CAPACITY := 300
 ## Microseconds a tick spent on the walk grids while a zone wakes: with the camera still far from the zone's middle,
 ## and with it already there.
 const WAKE_FAR_US := 900
