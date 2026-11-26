@@ -2,60 +2,60 @@
   "views": {
     "car_closeup": {
       "file": "car_closeup.png",
-      "at": "2026-11-26T12:25:32.200Z",
+      "at": "2026-11-26T19:16:14.871Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "street_eye": {
       "file": "street_eye.png",
-      "at": "2026-11-26T12:25:45.492Z",
+      "at": "2026-11-26T19:16:29.145Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "junction": {
       "file": "junction.png",
-      "at": "2026-11-26T12:25:58.037Z",
+      "at": "2026-11-26T19:16:44.411Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "flyover_ramp": {
       "file": "flyover_ramp.png",
-      "at": "2026-11-26T12:26:10.935Z",
+      "at": "2026-11-26T19:16:57.343Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "hud_play": {
       "file": "hud_play.png",
-      "at": "2026-11-26T12:26:25.479Z",
+      "at": "2026-11-26T19:17:09.443Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "busiest_40m": {
       "file": "busiest_40m.png",
-      "at": "2026-11-26T12:26:37.959Z",
+      "at": "2026-11-26T19:17:21.411Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "landmark_tiers": {
       "file": "landmark_tiers.png",
-      "at": "2026-11-26T12:26:49.657Z",
+      "at": "2026-11-26T19:17:33.028Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "area_blocks_30m": {
       "file": "area_blocks_30m.png",
-      "at": "2026-11-26T12:27:01.669Z",
+      "at": "2026-11-26T19:17:44.888Z",
       "query": "debug=1&verify=1",
       "error": null
     },
     "on_foot_bazaar": {
       "file": "on_foot_bazaar.png",
-      "at": "2026-11-26T12:27:13.278Z",
+      "at": "2026-11-26T19:17:56.631Z",
       "query": "debug=1&verify=1",
       "error": null
     }
   },
-  "commit": "e7be917d",
+  "commit": "666e984b",
   "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
-  "at": "2026-11-26T12:27:13.496Z"
+  "at": "2026-11-26T19:17:56.804Z"
 }
