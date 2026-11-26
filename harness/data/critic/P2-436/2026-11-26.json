@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-436",
+  "commit": "c2bd2515",
+  "sha": "c2bd2515f3ae43ef18496f639e24d322d0fc3386",
+  "date": "2026-11-26",
+  "hash": "a2a1355145d53edd",
+  "from": "harness/reports/critic/P2-436.md",
+  "imported": "2026-11-26T15:44:34.022Z",
+  "recorded": [
+    "veg_tree_neem",
+    "veg_tree_arjun"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veg_tree_neem",
+      "scores": {
+        "shape": 7.5,
+        "size": 7.5,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "forked trunk with a clean V and feathery pinnate leaf clumps in layered masses, reads as neem against owner photo 06 at 15 m (p2436m_neem1_15) and at 3 m (p2436m_neem0_3); crown tops are a little round and tidy next to the ragged real tree",
+        "size": "trunk girth, fork height and crown spread right for a street neem beside the autos and the kerb (p2436m_neem1_2, neem1_15",
+        "material": "bark relief and moss patches read at 2 m; leaf cards are two greens with little yellow-green new growth, a touch uniform against the photo's mixed leaf tone (neem_vs_photo06.jpg",
+        "wear": "bark moss and a lit patch; the photo has dead twigs, bare branch ends and a dusty tint, here the crown is fully healthy and the foot is clean (p2436m_neem1_2",
+        "detail": "leaf shadows on the ground are real feathery leaf shapes, soil band, scattered leaves and pebbles at the foot; no deadwood or hanging seed pods (p2436m_neem1_2",
+        "mounting": "trunk root flare sits on soil with a dark contact band, no float (p2436m_neem1_2",
+        "light": "sun and shade patches on the trunk and a lit crown edge; leaf shadow edges are still hard at the pixel (texel 4.2 px) (p2436m_neem1_2",
+        "game": "a row of different neems down the median reads as a corridor, not copies (p2436m_neem1_15"
+      },
+      "note": "Average 7.2, lowest line wear 6.5. Passes 7.0 with no line under 6. Next for P2-308: deadwood, dust tint, a few yellow leaves"
+    },
+    {
+      "id": "veg_tree_arjun",
+      "scores": {
+        "shape": 5.5,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "why": {
+        "shape": "trunk and branch structure good, but the crown is a few thin leaf clusters with big sky gaps, ragged jagged-edged blobs not a full arjun canopy (p2436m_arjun0_15, arjun1_15, arjun_vs_photo06.jpg",
+        "size": "height and trunk girth right beside the five-storey blocks (p2436m_arjun1_15",
+        "material": "bark has relief and green mottling, but leaf cards are flat and pale in the backlit side, some almost white against the sky (p2436m_arjun0_15",
+        "wear": "no deadwood or dust, and the foot is bare paving or sand with no tree pit, litter or leaf drop (arjun_vs_photo06.jpg, 2 m",
+        "detail": "leaves read as torn paper blobs with hard stair-stepped edges, no leaf litter, no pit, no dangling pods (p2436m_arjun0_15",
+        "mounting": "the trunk stands on the paving with a clean contact shadow; no tree pit or root lift (arjun_vs_photo06.jpg, 2 m",
+        "light": "sun shadow of the trunk reads, but cards near the sun go pale and washed out, no depth in the crown (p2436m_arjun0_15, arjun0_3",
+        "game": "reads as a tree and the shapes vary between copies, but thin next to the full neems on the median (p2436m_arjun1_15"
+      },
+      "note": "Average 6.1, lowest lines shape 5.5 and detail 5.5. Under the 7.0 pass line: the crown is too thin and sky shows through, the near cards are cut too far"
+    }
+  ]
+}
