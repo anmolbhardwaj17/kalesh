@@ -22,17 +22,12 @@ How to work: Follow CLAUDE.md, its modes (one street builder plus one car builde
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
-## Where it stopped (2026-11-26 19:00 IST, paused by the owner: "pause work for a while in a way that it can be restarted from there itself. Keep that downloading assets agent still on")
-
-- Merged today: P2-429 (judge packet, PR 272), P2-446 (six car refs, 273), P2-344 partial (Bichhoo import, 274), P2-445 (judge file trim, exam 2026-11-26_1 passed 52 of 60, 275), P2-432 partial with P2-444 (corridor life, Chowk density, 276), P2-455 partial (277), P2-456 (red_fort.gd split, 278), P2-341 (Bichhoo lamps, paint, badge, 279; closes P2-333), P2-430 with P2-441 (night lights, floods, 280), P2-461 (crowd pool 300, 281), P2-431 (grade by light, 282), P2-462 (no mirrored decals, 283), P2-460 (Bichhoo close marks, 284; closes P2-335, P2-344, P2-455), P2-433 (market blocks, Lal Mandir roof, 285), P2-365 (zone scripts by zone id, 286), P2-336 partial (dents, 287; follow-up P2-465). Last green checkpoint: verify --quick 13 of 13 on main e7be917d.
-- Paused, resume from the saved commits:
-  - P2-436 corridor trees, round 1 (main checkout, branch task/P2-436-corridor-trees, commit 14bdcf26): the builder had built the neem and arjun crowns (game/assets/library/veg_tree_*) and was writing docs; not yet verified. Resume the builder with "continue this task from the current working tree".
-  - P2-465 Bichhoo dent look, round 2 of 2 (.worktrees/cars, branch task/P2-465-dent-cost-look, commit ccaebe30): shape now reads bent (bonnet tented, bumper buckled), the builder was tuning the chip marks (too mirror-like, too much area). Notes: .worktrees/cars/harness/reports/verify_notes/P2-465_round1.md. Cost 0.399 ms under the 0.45 ms budget (decisions 2026-11-26).
-  - P2-434 facade logic, round 2 of 2 next in the street lane (branch task/P2-434-facade-logic, commit 666e984b): move a clashing stair to the nearest clear bay instead of dropping it, keep plain-wall boards; notes harness/reports/verify_notes/P2-434_round1.md (main checkout, gitignored).
-- Still running at the pause: the art agent (ChatGPT through Claude in Chrome) making the 44 waiting image cards into assets_inbox/<id>.png and ingesting them; its files (public/assets/textures, public/assets/manifest.json) sit uncommitted in the main checkout: commit them on main (git add public/assets harness/requests) when it reports, then spawn art-reviewer.
-- Street order after: P2-434 round 2, P2-435 (shop fronts by the hour), P2-440 (moat), P2-442 (beacon), P2-443 (road patch), P2-428 (Red Fort finish), then the golden-scope re-judge with the owner notice; then PD-02 (P2-366, P2-370 to P2-375). Car order after: P2-337 with P2-338, P2-342, P2-343, P2-464, then P2-447 and the six car imports P2-448 to P2-453.
-- Open fix tasks added today: P2-457 (judge misses into the judge file, after the re-judge), P2-458 (corridor vehicle cost), P2-459 (snapshot plots and playcopy --verified from a task branch), P2-463 (road lock mesh hash), P2-464 (row cost by mule ratio).
-- Two builders at most (street and car); the light slot is ended (owner 2026-11-26).
+## Where it stopped (2026-11-26 21:30 IST, fresh session due: log over 15 MB)
+- Merged since the pause: PR 288 P2-465 partial (follow-up P2-467, car lane). Art: 40 images from ChatGPT on main, reviewed (36 ok); bookshop night net and leaf litter remade (a6c3f432); P2-466 wires the shoes, hardware, tea stall room nets.
+- P2-436 trees: builder round 1 done, committed c2bd2515 on task/P2-436-corridor-trees (pushed, main merged in). Next: snapshot c2bd2515, spawn the verifier with critic scores for neem and arjun (reality.mjs critic). Builder report: harness/reports/verify_notes/P2-436_builder_r1.md in the main checkout (gitignored; summary: clones and frame pass; shadow steps 4.2-4.6 px against 2; India Gate vegetation 1.48 ms against 0.8; arjun thin and pale; no tree pit). Look rule: one round if critic 7.0+ with no line under 6, else round 2, then partial.
+- Street order (owner 2026-11-26 chose PD-02 now): P2-434 round 2 (branch task/P2-434-facade-logic, 666e984b, notes P2-434_round1.md), P2-435, then PD-02 P2-366, P2-370, P2-371, P2-372, P2-373, P2-374, P2-375 with P2-440, P2-442, P2-443, P2-428 between; golden re-judge after.
+- Car order: P2-467 (damage follow-up), P2-337 with P2-338, P2-342, P2-343, P2-464, P2-447, then imports P2-448 to P2-453. .worktrees/cars is detached at main.
+- Two builders (street, car) until the car lane is built, then one. verify --quick checkpoint due on main (last green e7be917d; merges since: 286, 287, 288).
 
 ## Where it stopped (2026-11-26 03:30 IST)
 
