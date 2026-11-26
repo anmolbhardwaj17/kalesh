@@ -89,7 +89,7 @@ try {
     }
   }
   // the vertex block and the pixel block apart (4 pairs each; the budget is judged on both together)
-  for (const [name, view] of params.breakdown === false ? [] : [['pixels', 4], ['vertices', 8], ['neither', 12]]) {
+  for (const [name, view] of params.breakdown === false ? [] : (params.views || [['pixels', 4], ['pixel slope only', 20], ['pixel fetch only', 52], ['vertices', 8], ['vertex fetch no move', 9], ['neither', 12]])) {
     const d = [];
     for (let r = 0; r < 4; r++) {
       const pair = {};

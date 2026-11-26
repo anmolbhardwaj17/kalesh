@@ -41,6 +41,9 @@ var amounts := {}
 var _hidden := {}
 var _mats: Array[ShaderMaterial] = []
 var _free_mats: Array[ShaderMaterial] = []
+## The player's dent bake (damage/dent_bake.gd, set by car_damage.gd): a part apart's mesh takes the slots of its
+## vertices in the merged body, so the baked dents move it where they move the shut part.
+var dent_bake: RefCounted = null
 ## The body paint's wear 0..1 (the build sheet's `wear`, P2-341) and the paint the car took (a list's pick or the
 ## sheet's colour).
 var wear := 0.0
@@ -219,6 +222,8 @@ func part_node(id: String) -> Node3D:
 		var m := BodyPack.mesh(pack, pair[0], 0, pair[1], offset - piv, "pack_part_" + id)
 		if m == null:
 			continue
+		if pair[2] == "Body" and dent_bake != null:
+			m = dent_bake.slotted(m, dent_bake.part_slots(pair[0]))
 		var mi := MeshInstance3D.new()
 		mi.name = pair[2]
 		mi.mesh = m

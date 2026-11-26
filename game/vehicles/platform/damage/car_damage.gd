@@ -8,12 +8,15 @@
 ##   it, dent_field.gd add).
 ## - damage_state() / apply_damage_state(s): the small record the save keeps {v, health, dents (packed bytes)};
 ##   repair() clears it (the workshop hook).
-## - The body's materials get the field when it changes (dent_n 0: the shader skips the dents block).
+## - The body's materials get the field when it changes (dent_n 0: the shader skips the dents block), and the bake
+##   (dent_bake.gd) works each vertex's move and the dent grid out once, in that frame (round 2: the shader no longer
+##   sums the dents per vertex and pixel every frame).
 ## No class_name: loaded by path.
 extends RefCounted
 
 const DentField := preload("res://vehicles/platform/damage/dent_field.gd")
 const Impact := preload("res://vehicles/platform/damage/impact.gd")
+const DentBake := preload("res://vehicles/platform/damage/dent_bake.gd")
 
 const LOSS_PER_KMH := 6.0
 const LOSS_FROM_KMH := 10.0
@@ -26,6 +29,8 @@ var kit: RefCounted
 var lean: Node3D
 var field := DentField.new()
 var impact := Impact.new()
+## The bake of the car's dent texture (dent_bake.gd); null without a body mesh.
+var bake: RefCounted
 var health_max := 1000.0
 ## event id -> {dent (dent id), base (depth before it), base_r, lost (health taken so far), c (dent centre, Lean)}
 var _events := {}
@@ -47,6 +52,13 @@ static func attach(v: RigidBody3D) -> RefCounted:
 	d.lean = v.get_node("Lean") as Node3D
 	d.health_max = float(v.health)
 	d.impact.setup(v)
+	d.bake = DentBake.make(d.kit, v)
+	if d.bake != null:
+		d.kit.set("dent_bake", d.bake)
+		var mu: Dictionary = d.bake.materials()
+		for m: ShaderMaterial in d.kit.call("dent_materials"):
+			for k: String in mu:
+				m.set_shader_parameter(k, mu[k])
 	return d
 
 
@@ -136,6 +148,8 @@ func _upload() -> void:
 		return
 	_uploaded = field.version
 	var u := field.uniforms()
+	if bake != null:
+		bake.bake(u)
 	for m: ShaderMaterial in kit.call("dent_materials"):
 		m.set_shader_parameter("dent_a", u.a)
 		m.set_shader_parameter("dent_b", u.b)

@@ -8,7 +8,8 @@
 ## - grow(id, depth, r, scrape, sdir): a dent's depth and radius set to at least these (an impact that goes on).
 ## - offset(p, w): the move of a vertex at p with dent weight w (CUSTOM0.g): the same sum the vertex shader takes
 ##   (vehicle_p.gdshader dent_field), so tests and probes read what is drawn (the folds are shading only).
-## - pack() / unpack(bytes): DENT_BYTES a dent, quantised (mm, 10 um depth); uniforms(): the shader's arrays.
+## - pack() / unpack(bytes): DENT_BYTES a dent, quantised (mm, 10 um depth); uniforms(): the shader's arrays (and the
+##   bake's, dent_bake.gd: each vertex's move is baked once from them when the field changes).
 ## The part's cap: the shader moves a vertex by at most CAP_M times its dent weight (the body intake writes the weight
 ## as the part's max dent over CAP_M, tools/vehicles/body/intake.mjs), so a dent never goes past its part's cap.
 ## No class_name: loaded by path.
@@ -214,7 +215,9 @@ func uniforms() -> Dictionary:
 		b.append(Vector4(dr.x, dr.y, dr.z, float(o.depth)))
 		cc.append(Vector4(sd.x, sd.y, sd.z, sc))
 		var fv := (dr.cross(Vector3.UP) + Vector3(0.0, 0.5, 0.0)).lerp(sd.cross(dr) * 1.3, sc) * lerpf(16.0, 11.0, sc)
-		var ph := fposmod(c.dot(Vector3(12.9898, 78.233, 37.719)), 1.0) * TAU
+		# a push's folds start where its centre falls; a scrape's run in one phase over the car (P2-336 round 2: the rows
+		# of a scrape along a wall overlap, and their folds out of phase drew zig-zag highlights on the front wing)
+		var ph := fposmod(c.dot(Vector3(12.9898, 78.233, 37.719)), 1.0) * TAU * (1.0 - sc)
 		dd.append(Vector4(fv.x, fv.y, fv.z, ph))
 	for i in range(dents.size(), PLAYER_CAP):
 		a.append(Vector4(0.0, 0.0, 0.0, 0.0))

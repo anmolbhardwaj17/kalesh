@@ -41,6 +41,14 @@ const dm = await D.car('damage', { measure: true });
 S.log('dents', { count: dm.count, health: dm.health, dents: dm.dents, parts: dm.measure.parts, overCap: dm.measure.overCap, glassMm: dm.measure.glassMm, lampMm: dm.measure.lampMm, measureMs: dm.measure.ms });
 if (dm.measure.overCap > 0) problems.push(`${dm.measure.overCap} vertices past their part's cap`);
 if (dm.measure.glassMm > 0 || dm.measure.lampMm > 0) problems.push(`glass moved ${dm.measure.glassMm} mm, lamps ${dm.measure.lampMm} mm`);
+// the bake (round 2, dent_bake.gd): the drawn moves read back from the car's dent texture against the field's CPU sum,
+// and every moved vertex's grid cell lists a dent (the pixels shade it)
+await D.frames(3);
+const bk = await D.car('dents', { check: true, step: 3 });
+S.log('bake', bk);
+if (!bk.check || !(bk.check.maxErrMm <= 0.5)) problems.push(`the baked moves differ from the field by ${bk.check && bk.check.maxErrMm} mm (want 0.5 at most)`);
+if (bk.check && bk.check.covered < bk.check.moved) problems.push(`${bk.check.moved - bk.check.covered} moved vertices sit in grid cells with no dent`);
+if (bk.check && bk.check.unbaked > 0) problems.push(`${bk.check.unbaked} vertex texels never baked`);
 const CLOSE = {
   close_front34: [[-2.3, 1.5, -3.6], [-0.4, 0.8, -1.4], 40],
   close_bumper: [[-1.5, 0.95, -3.35], [-0.55, 0.62, -2.35], 45],
@@ -72,7 +80,7 @@ await D.car('view', { name: 'bay_front34', body: true });
 await D.frames(6);
 const diff = await D.car('frame', { diff: 'before' });
 await S.shot('p2336_hit_bay_front34_loaded');
-const sum = { car: CAR, round: { packedBytes: st.packedBytes, dents: ap.count, health: ap.health, diff }, count: dm.count, parts: dm.measure.parts,
+const sum = { car: CAR, bake: bk.check, round: { packedBytes: st.packedBytes, dents: ap.count, health: ap.health, diff }, count: dm.count, parts: dm.measure.parts,
   glassMm: dm.measure.glassMm, lampMm: dm.measure.lampMm, overCap: dm.measure.overCap };
 S.log('round trip', sum.round);
 if (!(st.packedBytes < 400)) problems.push(`the packed state is ${st.packedBytes} bytes (want under 400)`);

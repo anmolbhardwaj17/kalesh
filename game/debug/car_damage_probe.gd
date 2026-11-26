@@ -7,10 +7,11 @@
 ##                             contact
 ##   repair                    clears the damage (the workshop hook)
 ##   dstate / dapply {state}   damage_state() (dents as base64) / apply_damage_state()
-##   dents {on, copies, fill, view}  the cost A/B: on false sets dent_n 0 on the materials (the field stays), view the
+##   dents {on, copies, fill, view, check}  the cost A/B: on false sets dent_n 0 on the materials (the field stays), view the
 ##                             shader's probe switch (vehicle_p dent_view), copies n draws
 ##                             n more copies of the body mesh on the same material, fill n lays n deep dents round the
-##                             body (a worst case)
+##                             body (a worst case), check true reads the baked dent texture back against the field's
+##                             CPU sum (dent_bake.gd check: maxErrMm, moved, covered, cellsUsed)
 ##   frame {keep | diff}       keeps the frame drawn now under a name, or compares the frame now with a kept one:
 ##                             {pixels, diff2 (pixels with a channel over 2/255 apart), diff8, pct2, pct8}
 ## No class_name: loaded by path.
@@ -152,7 +153,10 @@ static func dents(v: Node, d: RefCounted, o: Dictionary) -> Dictionary:
 			mi.transform = body.transform
 			_copies.append(mi)
 	var mat: ShaderMaterial = kit.dent_materials()[0]
-	return {"dentN": mat.get_shader_parameter("dent_n"), "count": d.field.size(), "copies": _copies.size(),
+	var out_check := {}
+	if bool(o.get("check", false)) and d.bake != null:
+		out_check = d.bake.check(d.field, int(o.get("step", 7)))
+	return {"check": out_check, "bake": {"bakes": d.bake.bakes, "setupMs": d.bake.setup_ms, "slots": d.bake.n_slots} if d.bake != null else {},"dentN": mat.get_shader_parameter("dent_n"), "count": d.field.size(), "copies": _copies.size(),
 		"bodyTris": (kit.body as MeshInstance3D).mesh.surface_get_array_index_len(0) / 3}
 
 
