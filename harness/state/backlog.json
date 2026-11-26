@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T10:22:27.762Z",
+  "updated": "2026-11-26T10:54:30.001Z",
   "phases": [
     {
       "id": "P0",
@@ -16207,9 +16207,11 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Round 1: 16 dents cost 0.888 ms of GPU (budget 0.05): the shader loops the dent list per vertex and pixel every frame; the head-on at 60 km/h reads light; notes .worktrees/cars/harness/reports/verify_notes/P2-336_round1.md"
+      ],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
       "type": "system",
