@@ -5683,98 +5683,31 @@
     },
     {
       "id": "lm_red_fort",
-      "task": "P2-164",
-      "date": "2026-11-25",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-164 04a37b5",
-      "commit": "04a37b5",
-      "source": {
-        "report": "harness/data/critic/P2-164/2026-11-25.json",
-        "role": "verifier",
-        "task": "P2-164",
-        "commit": "04a37b5"
-      },
+      "task": "P2-440",
+      "date": "2026-11-26",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "58386989",
       "sheet": "harness/reports/reality/lm_red_fort.jpg",
       "refs": [],
       "scores": {
-        "shape": 7.5,
-        "size": 7.5,
-        "material": 7,
-        "wear": 6,
-        "detail": 7,
-        "mounting": 7.5,
-        "light": 7,
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
         "game": 7
       },
-      "why": {
-        "shape": "towers, bastions, merlons and arch niches read the same at night as by day (pd01_fort_raised_owner_night",
-        "size": "wall height and bastion size unchanged, the raised view shows real scale against the forecourt road (pd01_fort_raised_forecourt_night",
-        "material": "stone keeps its brick coursing under the wash, but the wash is a flat coral pink with little hue change along the wall (pd01_fort_raised_north_night",
-        "wear": "no wear read at night, the day salt line and soot are lost in the flat wash (pd01_fort_raised_owner_night",
-        "detail": "merlons, niches and the gate lodge window arches read at 40 to 200 m, far wall stretches are plain (pd01_fort_raised_north_night",
-        "mounting": "wall and bastions sit on the ground with no float, the base goes pitch black with no ground pool (pd01_fort_raised_owner_night",
-        "light": "the whole wall circuit is now washed from the gate to the far north end, soft in the haze at street level (pd01_south_drive_pools_night, pd01_market_fp_n_pools_night); but no visible fittings, no gradient up the wall, and the colour is pink more than the warm amber of the real floodlights",
-        "game": "reads as the fort from the street and from 36 m up, the dark blocks inside are P2-364 and not scored here"
-      },
-      "average": 7.06,
+      "average": 6.75,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.06, lowest line wear 6 (day lines carried from the P2-316 critic record, only light re-read for the night wash). Next: warm amber floodlight with a gradient up the wall, fittings at the base, ground pool along the foot",
+      "notes": "P2-440 round 2: revetment pitched washed rubble (wandering joints, damp toe, weed clumps, soot), darker wash #5e3933; moulding buried 0.45 m (no seam); moat floods spill 0.4 share over reach up to 0.55 and none near the bank (bridge_night bank dark); moat ground rough grass (no stripes, dry patches, clumps, near turf). Still reads a little like setts at 2 m.",
       "status": "redo",
-      "round": 9,
+      "round": 12,
       "history": [
-        {
-          "date": "2026-11-24",
-          "scorer": "builder",
-          "by": "builder P2-311 round 2",
-          "average": 7,
-          "pass": false,
-          "scores": {
-            "shape": 7.5,
-            "size": 7.5,
-            "material": 6.5,
-            "wear": 6,
-            "detail": 6.5,
-            "mounting": 7.5,
-            "light": 7,
-            "game": 7.5
-          }
-        },
-        {
-          "date": "2026-11-24",
-          "scorer": "critic",
-          "by": "verifier P2-311 5c0226b",
-          "average": 6.63,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 7,
-            "material": 6,
-            "wear": 6,
-            "detail": 6.5,
-            "mounting": 7,
-            "light": 6.5,
-            "game": 7
-          }
-        },
-        {
-          "date": "2026-11-24",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7.25,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 7,
-            "material": 7.5,
-            "wear": 7,
-            "detail": 7,
-            "mounting": 7.5,
-            "light": 7.5,
-            "game": 7.5
-          }
-        },
         {
           "date": "2026-11-24",
           "scorer": "critic",
@@ -5823,6 +5756,57 @@
             "detail": 7,
             "mounting": 7.5,
             "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-164 04a37b5",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder P2-440",
+          "average": 6.94,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 7.5,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-440 e11233b",
+          "average": 6.25,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6,
+            "wear": 5.5,
+            "detail": 6,
+            "mounting": 6.5,
+            "light": 5,
             "game": 7
           }
         }

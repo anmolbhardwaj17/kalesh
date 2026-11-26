@@ -23,6 +23,7 @@ import { boxOf, boxesMeet, pointInRing, polylineLength, ringArea, ringCentroid }
 import type { Box2, P2 } from '../geom.ts';
 import { bearingVector } from './orient.ts';
 import { MOAT_PART_MAX_M2, layMoat, moatAlongWalls, moatOutsideRing, moatSpec } from './moat.ts';
+import type { MoatBank } from './moat.ts';
 import type { Entry, Tier } from './types.ts';
 
 export type Mode = 'structure' | 'site' | 'point';
@@ -104,6 +105,8 @@ export interface GroundPiece {
   material: string;
   /** A paved forecourt that stands a kerb over the carriageway it meets (P2-275: a fort precinct's flags). */
   kerb?: boolean;
+  /** A moat's outer bank (moat.ts, P2-440): the terrain lowers the band by the bank profile of the distance to it. */
+  bank?: MoatBank;
 }
 
 export interface Surround {
@@ -184,7 +187,7 @@ export interface Placement {
   /** Wall lines of the stand-in massing (a fort's outline): block metres, with the height at each point. */
   walls: { pts: P2[]; heights: number[]; closed: boolean; source: string }[];
   /** A fort's dry moat along its drawn walls (moat.ts): the band's rings, block metres, its depth and width (m). */
-  moat: { rings: P2[][]; depthM: number; widthM: number } | null;
+  moat: { rings: P2[][]; depthM: number; widthM: number; bankM: number; sunkM: number } | null;
   surroundings: Surround[];
   /** Road faces under the footprint (m2): a map repair issue when not 0. */
   roadUnderFootprintM2: number;

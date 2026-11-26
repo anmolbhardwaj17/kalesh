@@ -92,8 +92,10 @@ export interface KitInput {
   pad: { ring: XZ[]; level: number } | null;
   walls: KitWallRun[];
   /** A fort's dry moat (moat.ts, P2-311 round 2): the band's rings (x, ground y at the bank's top, z; m from the
-   * landmark's foot), the depth of its bed under that ground and its width (m). The recipe builds its retaining wall. */
-  moat?: { rings: [number, number, number][][]; depthM: number; widthM: number };
+   * landmark's foot), the depth of its bed under that ground, its width, its outer bank's run and how much of the
+   * registry's wall height stands under the ground outside (m, P2-440). The
+   * recipe builds the coping on the bank's top and the revetment at the wall's foot. */
+  moat?: { rings: [number, number, number][][]; depthM: number; widthM: number; bankM: number; sunkM: number };
   /** The gates of a fort (parts tagged historic=city_gate, and gate landmarks inside its zone). */
   gates: KitPart[];
   /** A fort's buildings near its gates (the barbican, the guard rooms): built as rampart blocks in its stone. */
@@ -448,7 +450,7 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       axis: ax ? { deg: r2(ax.axisDeg), lengthM: r2(ax.lengthM), widthM: r2(ax.widthM), c: loc(ax.centre) } : null,
       pad: p.pad ? { ring: ring(p.pad.ring), level: r2(p.pad.level - y0) } : null,
       walls: wallRuns(p, ground, y0),
-      ...(p.moat ? { moat: { rings: p.moat.rings.map((r) => r.map((q): [number, number, number] => [r2(q.x - p.x), r2(ground(q.x, q.z) - y0), r2(q.z - p.z)])), depthM: p.moat.depthM, widthM: p.moat.widthM } } : {}),
+      ...(p.moat ? { moat: { rings: p.moat.rings.map((r) => r.map((q): [number, number, number] => [r2(q.x - p.x), r2(ground(q.x, q.z) - y0), r2(q.z - p.z)])), depthM: p.moat.depthM, widthM: p.moat.widthM, bankM: p.moat.bankM, sunkM: p.moat.sunkM } } : {}),
       gates,
       blocks,
       ...(recipe === 'red_fort' ? { interior } : {}),

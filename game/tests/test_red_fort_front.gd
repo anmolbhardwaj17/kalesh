@@ -3,8 +3,9 @@
 ## fort's middle at the facts' bearing and distance), the gate is built on that pad (its foot within 1.5 m of the
 ## pad's outer edge and middle, its width within 10 percent of the pad's), no 33 m wall stands over its barbican, the
 ## barbican is built at its own height, and the whole fort keeps the hero rule on the real kit. Round 2: the city wall
-## rises out of the dry moat (its crest 21 m over the forecourt, 33 m over the bed, the registry's facts), the moat's
-## retaining wall stands round the band, and the gate the look floodlights has its lamps drawn where the light is.
+## rises out of the dry moat (its crest 21 m over the forecourt, the registry's facts), and the gate the look floodlights
+## has its lamps drawn where the light is. P2-440: the moat is the dated photos' shallow grass ditch (2.5 m, the facts'),
+## a low coping on its outer bank, a red revetment at the wall's foot; the fort stands at its registry position.
 extends RefCounted
 
 const KitBuild := preload("res://world/landmarks/kit_build.gd")
@@ -23,6 +24,11 @@ const GATE_W := 0.10
 const CREST_M := 21.0
 const CREST_TOL := 1.5
 const Ground := preload("res://world/landmarks/recipes/red_fort_ground.gd")
+const Moat := preload("res://world/landmarks/recipes/red_fort_moat.gd")
+const Geo := preload("res://geo/projection.gd")
+## P2-440: the fort's position against the registry's (m), and its footprint's area against the facts' (share).
+const POS_M := 2.0
+const AREA_TOL := 0.02
 
 var t
 var tree: SceneTree
@@ -170,7 +176,7 @@ func test_the_barbican_is_lower_than_the_gate_and_no_wall_stands_over_it() -> vo
 	t.ok(int(r.levels[3].triangles) < 2000, "far silhouette %d triangles, under 2,000" % r.levels[3].triangles)
 
 
-func test_the_wall_rises_out_of_the_moat_and_the_moat_has_its_retaining_wall() -> void:
+func test_the_wall_rises_out_of_the_moat_and_the_moat_has_its_coping_and_revetment() -> void:
 	var lm := _baked()
 	if lm.is_empty():
 		t.ok(false, "the baked Red Fort is there")
@@ -181,7 +187,10 @@ func test_the_wall_rises_out_of_the_moat_and_the_moat_has_its_retaining_wall() -
 	if not moat is Dictionary:
 		return
 	var depth := float(moat.depthM)
-	t.ok(absf(depth - float(facts.extent.moat_depth_m)) < 0.01 and absf(float(moat.widthM) - float(facts.extent.moat_width_m)) < 0.01, "its depth %.0f m and width %.0f m are the facts'" % [depth, moat.widthM])
+	t.ok(absf(depth - float(facts.extent.moat_depth_m)) < 0.01 and absf(float(moat.widthM) - float(facts.extent.moat_width_m)) < 0.01, "its depth %.1f m and width %.0f m are the facts'" % [depth, moat.widthM])
+	# (P2-440, owner walk 2026-11-26: "so thin, so deep") a shallow ditch with a grass slope for its outer bank
+	t.ok(depth <= 3.5, "the moat is shallow: %.1f m under the forecourt (dated photos C6, C7: about 2.5 m)" % depth)
+	t.ok(absf(float(moat.get("bankM", 0.0)) - float(facts.extent.moat_bank_m)) < 0.01 and depth / float(moat.get("bankM", 1.0)) < 0.58, "its outer bank a %.1f m slope, mean %.0f degrees (a grass bank, not a wall)" % [float(moat.get("bankM", 0.0)), rad_to_deg(atan(depth / maxf(0.1, float(moat.get("bankM", 0.1)))))])
 	var gates := Gate.frames(lm.kit)
 	var g: Dictionary = {}
 	for f: Dictionary in gates:
@@ -189,7 +198,7 @@ func test_the_wall_rises_out_of_the_moat_and_the_moat_has_its_retaining_wall() -
 			g = f
 	t.ok(absf(float(g.h) - CREST_M) <= CREST_TOL, "the wall's crest stands %.1f m over the Lahori Gate's ground (photo %.0f, within %.1f)" % [g.h, CREST_M, CREST_TOL])
 	# every stretch of the west wall within 300 m of the gate: in the moat it stands on the bed, its crest at the photo's
-	# height over the forecourt either way (the registry's 33 m from the bed)
+	# height over the forecourt either way
 	var in_moat := 0
 	var off := 0
 	var worst := 0.0
@@ -208,11 +217,12 @@ func test_the_wall_rises_out_of_the_moat_and_the_moat_has_its_retaining_wall() -
 			if Ground.in_moat(lm.kit, q):
 				in_moat += 1
 				if in_moat <= 3:
-					t.ok(float(pts[i][1]) < float(g.y) - depth + 2.0, "a wall point in the moat stands on its bed (%.1f m, the forecourt %.1f)" % [pts[i][1], g.y])
-					t.ok(absf(float(run.h[i]) - 33.0) < 1.5, "and rises 33 m from it (%.1f)" % run.h[i])
+					t.ok(float(pts[i][1]) < float(g.y) - depth + 1.0, "a wall point in the moat stands on its bed (%.1f m, the forecourt %.1f)" % [pts[i][1], g.y])
+					t.ok(absf(float(run.h[i]) - CREST_M - depth) < 1.5, "and rises the photo's %.0f m plus the moat's depth from it (%.1f)" % [CREST_M, run.h[i]])
 	t.ok(in_moat >= 4, "%d points of the west wall stand in the moat" % in_moat)
 	t.ok(off == 0, "the crest stays within %.1f m of the photo's %.0f m over the forecourt (%d off, worst %.1f m)" % [CREST_TOL, CREST_M, off, worst])
-	# the retaining wall: drawn round the band, its parapet a metre over the ground at its edge, with colliders
+	# the coping on the outer bank: drawn round the band, low (about half a metre over the ground at its edge), with
+	# colliders; the 12 m retaining wall is gone
 	var m := KitMesh.new()
 	m.collide = true
 	m.use("moat")
@@ -220,13 +230,83 @@ func test_the_wall_rises_out_of_the_moat_and_the_moat_has_its_retaining_wall() -
 	for run: Dictionary in lm.kit.walls:
 		if Gate.barbican_run(run, gates) < 0:
 			city.append(run)
-	Ground.moat_walls(m, lm.kit, city, 0, func(_p: Vector2) -> String: return "moat")
-	t.ok(m.triangles > 0 and m.colliders.size() > 0, "the moat's retaining wall: %d triangles, %d colliders" % [m.triangles, m.colliders.size()])
+	Moat.moat_walls(m, lm.kit, city, 0, func(_p: Vector2) -> String: return "moat")
+	t.ok(m.triangles > 0 and m.colliders.size() > 0, "the moat's coping: %d triangles, %d colliders" % [m.triangles, m.colliders.size()])
 	var low := INF
+	var high := -INF
 	for k: String in m.arrays_of("moat"):
 		for v: Vector3 in (m.arrays_of("moat")[k][Mesh.ARRAY_VERTEX] as PackedVector3Array):
 			low = minf(low, v.y)
-	t.ok(low < float(g.y) - depth + 0.5, "its face goes down to the bed (%.1f m)" % low)
+			high = maxf(high, v.y)
+	# (against the band's edge, whose ground falls a few metres from the Lahori Gate to the Delhi Gate)
+	var edge_lo := INF
+	var edge_hi := -INF
+	for mr: Array in moat.rings:
+		for q: Array in mr:
+			edge_lo = minf(edge_lo, float(q[1]))
+			edge_hi = maxf(edge_hi, float(q[1]))
+	t.ok(low >= edge_lo - Moat.COPING_SINK - 0.05 and high <= edge_hi + Moat.COPING_H + 0.15, "the coping stays at the bank's top (%.1f to %.1f m, the band's edge %.1f to %.1f): no wall down to the bed" % [low, high, edge_lo, edge_hi])
+	# the revetment: the fort's level 0 draws the red wash from the wall's foot down to the bed
+	var r := KitBuild.build(lm)
+	var wash := 0
+	var lowest := INF
+	for part: String in r.levels[0].parts:
+		var a: Variant = (r.levels[0].parts[part] as Dictionary).get("wash")
+		if not a is Array:
+			continue
+		var cols: Variant = a[Mesh.ARRAY_COLOR]
+		if not cols is PackedColorArray:
+			continue
+		var verts := a[Mesh.ARRAY_VERTEX] as PackedVector3Array
+		for i in verts.size():
+			if (cols[i] as Color).is_equal_approx(Moat.WASH) and verts[i].y < float(g.y):
+				wash += 1
+				lowest = minf(lowest, verts[i].y)
+	t.ok(wash > 100, "the wall's revetment and the coping in the moat: %d washed vertices under the forecourt" % wash)
+	t.ok(lowest < float(g.y) - depth, "the revetment's toe goes into the bed (%.1f m, the bed %.1f)" % [lowest, float(g.y) - depth])
+
+
+## P2-440: the fort stands at its registry position (north is -Z: the registry's latitude and longitude through the
+## game's projection) and its footprint is the facts file's (its area within AREA_TOL); the moat's band runs along the
+## wall line the map draws (its inner edge 2 m inside it), so the map's line did not move.
+func test_the_fort_stands_at_its_registry_position_and_footprint() -> void:
+	var lm := _baked()
+	var facts := _facts()
+	if lm.is_empty() or facts.is_empty():
+		t.ok(false, "the baked Red Fort and its facts file are there")
+		return
+	var want := Geo.geo_to_world(float(facts.lat), float(facts.lon))
+	# (the tiles' block frame is the world shifted by the stage's offset, index.json `offset`)
+	var pos: Array = lm.pos
+	var offset := Vector2.ZERO
+	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://world/tiles/index.json"))
+	if doc is Dictionary and (doc as Dictionary).get("offset") is Array:
+		offset = Vector2(float(doc.offset[0]), float(doc.offset[1]))
+	var at := Vector2(float(pos[0]), float(pos[2])) - offset
+	var miss := Vector2(want.x, want.z).distance_to(at)
+	t.ok(miss <= POS_M, "the fort stands %.2f m from its registry position (%.1f, %.1f world m)" % [miss, want.x, want.z])
+	t.ok(want.z < 0.0 and want.x > 0.0, "north of the origin is -Z, east +X (%.0f, %.0f)" % [want.x, want.z])
+	var ring := PackedVector2Array()
+	for q: Array in lm.kit.footprint:
+		ring.append(Vector2(float(q[0]), float(q[1])))
+	var area := absf(KitMesh._area(ring))
+	var facts_area := float(facts.footprint.area_m2)
+	t.ok(absf(area - facts_area) / facts_area <= AREA_TOL, "its footprint %.0f m2 against the facts' %.0f (within %.0f percent)" % [area, facts_area, AREA_TOL * 100.0])
+	# the moat's inner edge stays 2 m inside the drawn wall line (moat.ts MOAT_INSIDE_M): the band follows the map's line
+	var near := 0
+	var all := 0
+	for mr: Array in lm.kit.moat.rings:
+		for q: Array in mr:
+			all += 1
+			var p := Vector2(float(q[0]), float(q[2]))
+			for run: Dictionary in lm.kit.walls:
+				var pts: Array = run.pts
+				for i in pts.size() - 1:
+					var d := Geometry2D.get_closest_point_to_segment(p, Vector2(float(pts[i][0]), float(pts[i][2])), Vector2(float(pts[i + 1][0]), float(pts[i + 1][2]))).distance_to(p)
+					if absf(d - 2.0) < 0.6:
+						near += 1
+						break
+	t.ok(near >= 8, "%d of the band's %d points run 2 m inside the drawn wall line" % [near, all])
 
 
 func test_the_floodlit_gate_has_its_lamps() -> void:
@@ -339,3 +419,61 @@ func test_the_far_levels_draw_the_wall_faces_whole() -> void:
 			elif d < -0.5:
 				inner += area
 		t.ok(inner > 1000.0 and outer >= 0.8 * inner, "level %d: the wall's outer faces cover %.0f m2 against %.0f m2 inside (at least 0.8)" % [lod, outer, inner])
+
+
+## P2-440 round 2 (the critic: a cream flood on the near grass bank with no lamp, "bright orange even tiles", a dark seam
+## at the wall's foot, flat green banks): the floods on the moat's bed throw a small pool that ends short of the outer
+## bank's toe; the revetment is the library's pitched rubble (no floor pattern) and its moulding goes down into the
+## slope; the moat's ground is the rough grass bank, not the mown lawn.
+func test_the_moat_floods_keep_off_the_bank_and_the_revetment_is_rubble() -> void:
+	var lm := _baked()
+	if lm.is_empty():
+		t.ok(false, "the baked Red Fort is there")
+		return
+	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
+	var r := KitBuild.build(lm)
+	# (the city wall's runs only, as moat_walls: the band's end at the barbican is a bank too)
+	var gates := Gate.frames(lm.kit)
+	var lines := []
+	for run: Dictionary in lm.kit.walls:
+		if Gate.barbican_run(run, gates) >= 0:
+			continue
+		var pts: Array = run.pts
+		for i in pts.size() - 1:
+			lines.append([Vector2(float(pts[i][0]), float(pts[i][2])), Vector2(float(pts[i + 1][0]), float(pts[i + 1][2]))])
+	var tops := []
+	for ring: Array in lm.kit.moat.rings:
+		tops.append_array(Moat._bank_lines(ring, lines))
+	var bank := float(lm.kit.moat.get("bankM", 6.0))
+	var wet := 0
+	var dark := 0
+	var worst := INF
+	for f: Array in r.get("fittings", []):
+		if f.size() < 6 or float(f[5]) >= 1.0:
+			continue
+		wet += 1
+		if float(f[4]) <= 0.0:
+			# (no room on the bed: it throws no pool)
+			dark += 1
+			continue
+		var p := Vector2((f[0] as Vector3).x, (f[0] as Vector3).z)
+		var d := INF
+		for line: Array in tops:
+			for i in line.size() - 1:
+				var a := Vector2((line[i] as Vector3).x, (line[i] as Vector3).z)
+				var b := Vector2((line[i + 1] as Vector3).x, (line[i + 1] as Vector3).z)
+				d = minf(d, Geometry2D.get_closest_point_to_segment(p, a, b).distance_to(p))
+		# (the pool's light is gone 8 m out times its reach, flood_light.gd spill_texture)
+		worst = minf(worst, d - bank - Moat.SPILL_GONE_M * float(f[5]))
+	t.ok(wet - dark >= 4, "%d floods on the moat's bed throw the small pool (reach at most %.2f, share %.2f), %d near the bank none" % [wet - dark, Moat.FLOOD_REACH, Moat.FLOOD_SPILL, dark])
+	t.ok(worst >= 0.0, "every moat flood's pool ends %.1f m or more short of the outer bank's toe" % worst)
+	t.ok(Moat.FLOOD_SPILL <= 0.5, "a moat flood spills under half a wall flood's light (%.2f)" % Moat.FLOOD_SPILL)
+	var Lib: GDScript = load("res://render/materials/material_library.gd")
+	var rb: Array = Lib.FORT_WASH.get("rubble", [])
+	t.ok(rb.size() == 4 and float(rb[0]) >= 0.3 and float(rb[1]) > 0.3 and float(rb[2]) > 0.0 and float(rb[3]) > 0.0, "the revetment is pitched rubble with damp, weeds and soot (%s)" % [rb])
+	t.ok(Moat.WASH.v < 0.45 and Moat.WASH.s < 0.55, "its wash a darker, duller red (value %.2f, saturation %.2f)" % [Moat.WASH.v, Moat.WASH.s])
+	t.ok(Moat.MOULD_BURY > 0.3, "the moulding at its head goes %.2f m down into the slope (no shadowed slot under it)" % Moat.MOULD_BURY)
+	var V: GDScript = load("res://world/systems/vegetation.gd")
+	var lawn := ShaderMaterial.new()
+	var moat_m: ShaderMaterial = V.moat_material(lawn)
+	t.ok(moat_m != lawn and float(moat_m.get_shader_parameter("wild")) == 1.0, "the moat's ground is the rough grass bank, not the mown lawn")

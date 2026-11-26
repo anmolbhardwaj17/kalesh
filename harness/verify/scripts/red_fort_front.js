@@ -2,6 +2,9 @@
 // for landmarks too": 1 to 3 m and 10 m; the task's wide shot of the fort in the city). World metres, the frame of
 // golden_pd01_views.js. Each view: [name, camera x, z, height over the ground, target x, z, target height]. The player
 // waits 14 m behind the camera, out of frame. Shots rf_<view>_<light>.
+// P2-440: the moat views rf_moat_* (the owner's 14 m view, the forecourt, the gate's bridge, the revetment at 2 and 10 m).
+// A view with 'forecourt' as its eighth entry takes its heights over the forecourt's ground (the player stood on the
+// open forecourt at FORECOURT first): 14 m behind those cameras the player landed on a tree or the wall.
 // Use: node harness/bin/shoot.mjs --query "time=15&people=on" --hud off --zone PD-01 --script harness/verify/scripts/red_fort_front.js
 //      [--params '{"only":["rf_barbican_2m"]}']
 const S = window.__sim;
@@ -23,17 +26,26 @@ const VIEWS = [
   ['rf_wide', 1235.6, -4352.0, 95.0, 1500.0, -4296.0, 10.0],
   // round 2: the gate over the barbican from 45 m out on the forecourt, at eye level (the verifier's 30 to 60 m view)
   ['rf_gate_mid', 1421.0, -4299.0, 1.7, 1518.0, -4299.0, 16.0],
-  // the dry moat north of the barbican: from its lawn edge down into it and along the wall to the barbican's bastion,
-  // and its parapet at 2 m
-  ['rf_moat_edge', 1491.3, -4410.1, 1.7, 1511.3, -4355.1, -6.0],
-  ['rf_moat_parapet_2m', 1493.3, -4390.1, 1.6, 1496.3, -4388.1, 0.5],
+  // the dry moat north of the barbican (P2-440: a 2.5 m deep grass ditch, its outer bank a 6 m slope, the wall's red
+  // revetment): from its lawn edge down into it and along the wall to the barbican's bastion, and its coping at 2 m
+  ['rf_moat_edge', 1491.3, -4410.1, 1.7, 1511.3, -4355.1, -1.5],
+  ['rf_moat_coping_2m', 1499.0, -4392.0, 1.6, 1501.6, -4391.0, 0.2],
   // the moat from 35 m over its lawn, down onto the bed, the wall and the barbican's north end (a check of the cut)
-  ['rf_moat_over', 1470.0, -4420.0, 35.0, 1512.0, -4370.0, -8.0],
-  // down into the moat from its parapet: the bed, the wall's foot and the retaining wall's face
-  ['rf_moat_down', 1501.0, -4400.0, 3.5, 1512.0, -4396.0, -11.0],
-  // standing on the moat's bed (12 m under the lawn): the wall's foot and the retaining wall's face
-  ['rf_moat_bed_wall', 1507.0, -4404.0, -10.3, 1519.5, -4398.0, -8.5],
-  ['rf_moat_bed_retain', 1510.0, -4404.0, -10.3, 1497.0, -4398.0, -6.0],
+  ['rf_moat_over', 1470.0, -4420.0, 35.0, 1512.0, -4370.0, -2.0],
+  // down into the moat from its coping: the bed, the wall's foot and the revetment
+  ['rf_moat_down', 1501.0, -4400.0, 3.5, 1512.0, -4396.0, -2.5],
+  // standing on the moat's bed (2.5 m under the lawn): the wall's foot and its revetment, and the outer bank
+  ['rf_moat_bed_wall', 1511.0, -4454.0, -0.8, 1524.0, -4448.0, 1.5, 'forecourt'],
+  ['rf_moat_bed_bank', 1519.0, -4454.0, -0.8, 1503.0, -4448.0, 0.0, 'forecourt'],
+  // P2-440, the owner's view (golden walk 31): from 14 m up north of the barbican, south along the wall and the moat
+  ['rf_moat_14m', 1503.0, -4445.0, 14.0, 1512.0, -4360.0, -1.0, 'forecourt'],
+  // from the forecourt at eye level (area board C5: the moat and the wall over its low coping)
+  ['rf_moat_forecourt', 1486.0, -4372.0, 1.7, 1525.0, -4398.0, 4.0],
+  // at the gate's bridge: the road on the barbican's causeway at the moat's end, north along the moat (area board C6)
+  ['rf_moat_bridge', 1511.0, -4342.5, 1.7, 1513.0, -4420.0, -1.5, 'forecourt'],
+  // the revetment at 2 m and 10 m from the bed (close range: its wash, its slope, the wall's foot and moulding)
+  ['rf_moat_apron_2m', 1518.5, -4450.0, -0.8, 1525.0, -4447.5, 0.6, 'forecourt'],
+  ['rf_moat_apron_10m', 1509.0, -4392.0, -0.8, 1521.0, -4408.0, 3.0, 'forecourt'],
   // the barbican's floodlights on the forecourt at 2 m (lit at night)
   ['rf_flood_2m', 1455.0, -4283.0, 1.6, 1459.0, -4279.0, 0.4],
   // a lodge on the open ground south of the forecourt at 3 m
@@ -47,18 +59,26 @@ const VIEWS = [
   ['rf_opening_10m', 1345.0, -4296.0, 1.7, 1356.0, -4308.0, 1.0],
 ];
 const only = P.only || null;
+const FORECOURT = [1486.0, -4372.0];
+let forecourtY = null;
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const hour = D.state().time ? D.state().time.hour : 15;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
 const out = { light, hour };
-for (const [name, x, z, h, tx, tz, th] of VIEWS) {
+for (const [name, x, z, h, tx, tz, th, ref] of VIEWS) {
   if (only && !only.includes(name)) continue;
+  if (ref === 'forecourt' && forecourtY === null) {
+    await D.teleport([FORECOURT[0], 0, FORECOURT[1]]);
+    await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: 'forecourt: tiles attached' });
+    await S.waitSim(1);
+    forecourtY = D.state().player.pos[1];
+  }
   const dx = tx - x;
   const dz = tz - z;
   const len = Math.hypot(dx, dz) || 1;
   const ok = await D.teleport([x - (dx / len) * 14, 0, z - (dz / len) * 14]);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
-  const y = D.state().player.pos[1];
+  const y = ref === 'forecourt' ? forecourtY : D.state().player.pos[1];
   await D.setCamera({ pos: [x, y + h, z], target: [tx, y + th, tz] });
   // (the people of a zone wake when the camera comes near: give them time to walk in)
   await S.waitSim(name.startsWith('rf_opening') || name === 'rf_barricade_2m' ? 8 : 2);
