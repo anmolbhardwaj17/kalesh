@@ -147,7 +147,9 @@ static func glare_material() -> ShaderMaterial:
 static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face: float, share := 1.0) -> Decal:
 	var to := Vector3(aim.x, 0.0, aim.z)
 	to = to.normalized() if to.length() > 0.05 else Vector3.FORWARD
-	var along := Vector3.UP.cross(to).normalized()
+	# (P2-462) the decal's +X: up cross out (-to), so X, up and out are a right-handed turn of the decal's frame (it
+	# projects down its -Y); UP.cross(to) negated the basis, a mirror (city_mirror). The texture is even along u.
+	var along := Vector3.UP.cross(-to).normalized()
 	var d := Decal.new()
 	d.name = "FloodSpill"
 	d.texture_emission = spill_texture()
