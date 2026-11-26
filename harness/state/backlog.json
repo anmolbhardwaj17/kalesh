@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T10:54:33.419Z",
+  "updated": "2026-11-26T11:02:43.614Z",
   "phases": [
     {
       "id": "P0",
@@ -17152,7 +17152,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T10:04:25.561Z",
@@ -17160,7 +17160,10 @@
       "type": "tooling",
       "lane": "main",
       "order": 10,
-      "started": "2026-11-26T10:22:27.762Z"
+      "started": "2026-11-26T10:22:27.762Z",
+      "done": "2026-11-26T11:02:43.596Z",
+      "summary": "zone_views.js, zone_life.js, zone_people.js and tools/plots/zone_report.mjs read harness/data/zone_views.json (PD-01 moved in unchanged); the golden_pd01_* scripts and golden_report.mjs are thin wrappers. Builder: 10 poses identical, life and people old and new inside the same ranges, verify --only golden_pd01_life,golden_pd01_people ok. Orchestrator: vitest tools/plots and godotdriver 75 of 75, zone_report --zone PD-01 --json byte-identical to golden_report --json, a wrong flag exits 2.",
+      "commit": "dc650a56"
     },
     {
       "id": "P2-366",
