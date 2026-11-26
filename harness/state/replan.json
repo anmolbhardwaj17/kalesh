@@ -1187,6 +1187,18 @@
       "text": "Owner agreed to batch similar zones (option 3 of 2026-11-26): group zones that share a look (for example the Chandni Chowk galis PD-04 to PD-07, the CP outer circle, the Lutyens set pieces) into batches with one shared study, one delta prop round, one critic batch and one zone gate per batch; keep each zone's own facts and views. Apply after PD-02 measures the recipe's pace.",
       "at": "2026-11-26T16:36:51.926Z",
       "status": "open"
+    },
+    {
+      "id": "RP-98",
+      "msg": "mmwxs0zso",
+      "text": "Can we at least bake those areas? Even though, I mean, we have an overall idea of the roads and all, right? The altitude and all. We don't have to build anything there. Or if we can put random stuff there, like the road color and all proper, flowers have this border and all. As of now, we can put...",
+      "at": "2026-11-26T16:38:27.895Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T16:38:27.895Z",
+        "by": "orchestrator",
+        "note": "Folded into RP-96: the rough bake covers roads with paint, terrain heights, kerbs, footpaths and planted verges, plain masses and trees"
+      }
     }
   ]
 }
