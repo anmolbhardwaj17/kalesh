@@ -940,7 +940,7 @@
       "path": "assets/textures/tex_room_bookshop_net_night.webp",
       "w": 3072,
       "h": 3072,
-      "ingestedAt": "2026-11-26T13:48:51.211Z"
+      "ingestedAt": "2026-11-26T14:22:06.168Z"
     },
     "portrait_crowd_chai_seller": {
       "path": "assets/portraits/portrait_crowd_chai_seller.webp",
@@ -1007,6 +1007,12 @@
       "w": 1024,
       "h": 1536,
       "ingestedAt": "2026-11-26T14:05:41.946Z"
+    },
+    "tex_leaf_litter_dust": {
+      "path": "assets/textures/tex_leaf_litter_dust.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-26T14:20:15.448Z"
     }
   },
   "audio": {

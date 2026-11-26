@@ -5315,7 +5315,7 @@
         "h": 1024,
         "tileable": true,
         "normalMap": true,
-        "alpha": false,
+        "alpha": true,
         "out": "textures/tex_leaf_litter_dust.webp"
       },
       "placeholder": {
@@ -5333,11 +5333,12 @@
         "note": "The gaps between the leaves came out solid white, not transparent. Please export a PNG with real transparency in the gaps."
       },
       "review": {
-        "at": "2026-11-26T14:14:57.081Z",
-        "verdict": "redo",
-        "note": "The gaps between the leaves came out solid white, not transparent. Please export a PNG with real transparency in the gaps.",
-        "ingestedAt": "2026-11-26T13:19:16.258Z",
-        "removed": true
+        "at": "2026-11-26T14:20:21.259Z",
+        "verdict": "ok",
+        "note": "remade 2026-11-26",
+        "ingestedAt": "2026-11-26T14:20:15.448Z",
+        "fit": "pending",
+        "fitNote": ""
       }
     },
     {
@@ -7107,11 +7108,12 @@
       },
       "promptAt": "2026-11-26T14:14:57.004Z",
       "review": {
-        "at": "2026-11-26T14:14:57.004Z",
-        "verdict": "redo",
-        "note": "The night bookshop net is the same file as the day one. Please make a real night version: same room, warm lamps on, darker ceiling.",
-        "ingestedAt": "2026-11-26T13:48:51.211Z",
-        "removed": false
+        "at": "2026-11-26T14:22:12.221Z",
+        "verdict": "ok",
+        "note": "remade 2026-11-26",
+        "ingestedAt": "2026-11-26T14:22:06.168Z",
+        "fit": "pending",
+        "fitNote": ""
       }
     },
     {
