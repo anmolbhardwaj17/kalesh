@@ -80,7 +80,7 @@ Notes: `harness/state/knowledge/assets-and-ingest.md`
 - STYLE: "AI image prompts".
 - Source: `harness/bin/assets.mjs`, `ingest.mjs`, `public/assets/manifest.json`, the game asset registry once added.
 - Model intake (P2-150): every model passes `tools/assets/intake.mjs` before it enters `game/assets/library/<kind>/` (see "Verify scripts and harness tooling", Asset intake).
-- Imported car bodies (P2-335, P2-344): `node tools/vehicles/build.mjs --body <id>` with the parts map `tools/vehicles/bodies/<id>.parts.json` (`tools/vehicles/body/`), the packs `public/assets/vehicles/packs/<id>.glb`, read by `game/vehicles/platform/pack_import.gd`; ARCH row `tools/vehicles/body/`. VEHICLE_PLATFORM.md section 6. A pack's close views without Godot: `node tools/vehicles/body/shade.mjs <pack> [--smooth] --out <dir>` (back-face pixels: the slivers; P2-455).
+- Imported car bodies (P2-335, P2-344): `node tools/vehicles/build.mjs --body <id>` with the parts map `tools/vehicles/bodies/<id>.parts.json` (`tools/vehicles/body/`), the packs `public/assets/vehicles/packs/<id>.glb`, read by `game/vehicles/platform/pack_import.gd`; ARCH row `tools/vehicles/body/`. VEHICLE_PLATFORM.md section 6. A pack's close views without Godot: `node tools/vehicles/body/shade.mjs <pack> [--smooth] --out <dir>` (back-face pixels: the slivers; P2-455; dark specks inside paint and, with `--holes --level 1`, the see-through gaps of a traffic level: P2-460).
 
 ## Driving and camera
 Notes: `harness/state/knowledge/driving-and-camera.md`

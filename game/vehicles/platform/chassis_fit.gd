@@ -206,6 +206,8 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	# wear 0..1 on the body paint (vehicle_p wear)
 	if str(sheet.get("paints", "")) != "":
 		t.set_meta("paints", str(sheet.paints))
+		if sheet.get("paint_weights") is Array:
+			t.set_meta("paint_weights", sheet.paint_weights)
 		if not sheet.has("paint"):
 			var cs := CarPaint.colours(str(sheet.paints))
 			if not cs.is_empty():

@@ -39,6 +39,27 @@ func test_bichhoo_sheet_names_the_suv_list() -> void:
 	t.ok(CarPaint.colours("suv").has(tune.paint), "the tune's own paint is a colour of the list (%s)" % tune.paint.to_html(false))
 
 
+## P2-460: the sheet's weights (the suv list's two near whites and the silver at a lower share): over 600 seeds the
+## light colours (the whites and the silver) come up a third of the time or less, every colour still comes up.
+func test_weights_thin_the_whites() -> void:
+	var r := PlatformCars.build("suv_bichhoo")
+	if not r.ok:
+		t.ok(false, "suv_bichhoo fits")
+		return
+	var wts: Array = r.tune.get_meta("paint_weights", [])
+	var list := CarPaint.colours("suv")
+	t.ok(wts.size() == list.size(), "the sheet weights every colour of the suv list (%d of %d)" % [wts.size(), list.size()])
+	var light := 0
+	var seen := {}
+	for s in 600:
+		var c := CarPaint.pick("suv", s, wts)
+		seen[c.to_html(false)] = true
+		if c.get_luminance() > 0.6:
+			light += 1
+	t.ok(light <= 210, "light paints %d of 600 (a third or less)" % light)
+	t.ok(seen.size() == list.size(), "every colour of the list still comes up (%d)" % seen.size())
+
+
 func test_paint_of_seed_and_caller() -> void:
 	var r := PlatformCars.build("suv_bichhoo")
 	if not r.ok:
@@ -47,7 +68,8 @@ func test_paint_of_seed_and_caller() -> void:
 	var v := Node3D.new()
 	v.set_meta("paint_seed", 42)
 	var got := Assembler.paint_of(v, r.tune, Color.RED)
-	t.ok(got == CarPaint.pick("suv", 42), "a vehicle's paint_seed picks from the list (%s)" % got.to_html(false))
+	var wts: Array = r.tune.get_meta("paint_weights", [])
+	t.ok(got == CarPaint.pick("suv", 42, wts), "a vehicle's paint_seed picks from the list (%s)" % got.to_html(false))
 	var seeds := {}
 	for s in 100:
 		v.set_meta("paint_seed", s)

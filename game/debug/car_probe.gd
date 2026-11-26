@@ -62,6 +62,21 @@ func hook(_method: String, a: Array) -> Dictionary:
 	var cmd: String = a[0] if a.size() > 0 and a[0] is String else "fit"
 	var o: Dictionary = a[1] if a.size() > 1 and a[1] is Dictionary else {}
 	match cmd:
+		"lights":
+			# every light in the scene (P2-460: what makes a highlight on the glass), {name, kind, pos, energy, specular,
+			# visible, range}
+			var out := []
+			var stack: Array[Node] = [get_tree().root]
+			while not stack.is_empty():
+				var n: Node = stack.pop_back()
+				stack.append_array(n.get_children())
+				if n is Light3D and (n as Light3D).is_inside_tree():
+					var l := n as Light3D
+					var p := l.global_position
+					out.append({"name": str(l.name), "path": str(l.get_path()).right(60), "kind": l.get_class(), "pos": [snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)],
+						"energy": snappedf(l.light_energy, 0.001), "specular": snappedf(l.light_specular, 0.01), "visible": l.is_visible_in_tree(),
+						"range": snappedf(float(l.get("omni_range") if l is OmniLight3D else (l.get("spot_range") if l is SpotLight3D else 0.0)), 0.1)})
+			return {"ok": true, "result": out}
 		"cars":
 			var out := {}
 			for id in PlatformCars.ids():
@@ -155,7 +170,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "audio":
 				return {"ok": true, "result": await _audio(ex.audio, o)}
 			return {"ok": true, "result": _exhaust(v, ex, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, paint, liner, parts, sheet, figure)" % cmd}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, lights, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, paint, liner, parts, sheet, figure)" % cmd}
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:

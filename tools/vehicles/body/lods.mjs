@@ -66,6 +66,10 @@ export function simplifyPart(m, idx, target, { lock = false, far = false, vlock 
   if (idx.length / 3 <= target) return { idx, locked: lock };
   const { pos, attrs } = buffers(m);
   const W = far ? WEIGHTS_FAR : WEIGHTS;
+  // P2-460: a result is taken only if it keeps a fifth of the target: the Prune steps drop whole components, and a
+  // part made of thin shells (the windscreen's two faces and frit) came out empty at every traffic level (the cars
+  // had no windscreen past the near ring); with no such result, the sloppy cut of the whole part
+  const enough = (out) => out.length / 3 >= Math.min(target, idx.length / 3) * 0.2;
   if (lock) {
     // vlock: only the vertices where this part's border meets another part's stay put (a free border may move: no
     // second part shows a gap there); without it every open border is locked
@@ -73,17 +77,20 @@ export function simplifyPart(m, idx, target, { lock = false, far = false, vlock 
       const [out] = vlock
         ? MeshoptSimplifier.simplifyWithAttributes(idx, pos, 3, attrs, 10, W, vlock, target * 3, err, flags)
         : MeshoptSimplifier.simplifyWithAttributes(idx, pos, 3, attrs, 10, W, null, target * 3, err, ['LockBorder', ...flags]);
-      if (out.length / 3 <= target) return { idx: out, locked: true };
+      if (out.length / 3 <= target && enough(out)) return { idx: out, locked: true };
     }
   }
   const steps = [[0.001, []], [0.0025, []], [0.005, []], [0.01, []], [0.02, []], [0.04, []], [0.04, ['Permissive']], [0.1, ['Permissive']], [0.25, ['Permissive', 'Prune']], [0.5, ['Permissive', 'Prune']]];
   let out = idx;
+  let best = idx;
   for (const [err, flags] of steps) {
     [out] = MeshoptSimplifier.simplifyWithAttributes(idx, pos, 3, attrs, 10, W, null, target * 3, err, flags);
+    if (!enough(out)) continue;
+    best = out;
     if (out.length / 3 <= target) return { idx: out, locked: false };
   }
-  const [s] = MeshoptSimplifier.simplifySloppy(out, pos, 3, null, target * 3, 1.0);
-  return { idx: s, locked: false };
+  const [s] = MeshoptSimplifier.simplifySloppy(best, pos, 3, null, target * 3, 1.0);
+  return { idx: enough(s) ? s : best, locked: false };
 }
 
 /**

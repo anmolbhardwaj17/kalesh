@@ -257,6 +257,13 @@ void fragment() {
 	}
 	if (lamps_live && v_role > 0.5) {
 		emit = lamp_light(v_role) * lamp_lit(v_lin);
+		// a file's head lamp (P2-460 round 2): its LED strips and projector at full strength burned to flat white
+		// shapes at 1 to 3 m (bichhoo_close_front34_night); an LED throws its light ahead, so seen from the side it is
+		// dimmer and each curved piece shades from a hot face to a softer turn: under the tonemapper's shoulder
+		if (lamp_mask && v_role < 2.5) {
+			float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+			emit *= 0.5 * mix(0.45, 1.0, ndv * ndv);
+		}
 	}
 	if (c != 5 && c != 6) {
 		alb *= 0.955 + 0.09 * grain;

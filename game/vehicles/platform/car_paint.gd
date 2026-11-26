@@ -5,7 +5,10 @@
 ## spawner), else the place it stands (so a car keeps its colour where it was put, and two cars side by side differ).
 ## The paint goes on the body's paint class only (vehicle_p class 0); glass, lamps, cladding, trim and tyres keep the
 ## file's own materials. A colour the caller sets (the vehicle's body_color) always wins.
-##   pick(list, seed) -> Color (alpha 0 when the list is empty or unknown)
+## A sheet may weight the list (`paint_weights`, one number a colour, P2-460): the suv list holds two near whites and a
+## silver, so half the Bichhoos came out near white (the P2-341 verifier's paint sheet); the weights are the car's own,
+## the list stays the vehicle set's.
+##   pick(list, seed, weights = []) -> Color (alpha 0 when the list is empty or unknown)
 ##   colours(list) -> Array[Color]
 ##   seed_of(v) -> int
 ## No class_name: loaded by path.
@@ -27,13 +30,26 @@ static func colours(list: String) -> Array[Color]:
 
 
 ## One colour of the list by the seed (the same seed always gives the same colour).
-static func pick(list: String, seed: int) -> Color:
+## With weights (one a colour, the list's length) a colour comes up by its share of their sum.
+static func pick(list: String, seed: int, weights: Array = []) -> Color:
 	var cs := colours(list)
 	if cs.is_empty():
 		return Color(0.0, 0.0, 0.0, 0.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([list, seed])
-	return cs[rng.randi_range(0, cs.size() - 1)]
+	if weights.size() != cs.size():
+		return cs[rng.randi_range(0, cs.size() - 1)]
+	var total := 0.0
+	for w: Variant in weights:
+		total += maxf(0.0, float(w))
+	if total <= 0.0:
+		return cs[rng.randi_range(0, cs.size() - 1)]
+	var r := rng.randf() * total
+	for i in cs.size():
+		r -= maxf(0.0, float(weights[i]))
+		if r < 0.0:
+			return cs[i]
+	return cs[cs.size() - 1]
 
 
 ## The paint seed of a vehicle: its meta paint_seed, else from where it stands (to 25 cm).

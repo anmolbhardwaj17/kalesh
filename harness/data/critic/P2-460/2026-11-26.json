@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "critic",
+  "task": "P2-460",
+  "commit": "c1ec978e",
+  "sha": "c1ec978eb7c66031efc098b770ead1350c34a16f",
+  "date": "2026-11-26",
+  "hash": "a3c9f45c1d000c51",
+  "from": "harness/reports/critic/P2-460.md",
+  "imported": "2026-11-26T06:59:37.955Z",
+  "recorded": [
+    "veh_suv_bichhoo"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_suv_bichhoo",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 7,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "reads as the Scorpio N from 5 m and at 2 m (close_front34); the bonnet and the lower front door show soft ripples in the grey paint",
+        "size": "stance, arches and wheels match the sheet (bichhoo_bay_side",
+        "material": "grey paint with clearcoat and mottle reads as paint, glass shows interior; the tailgate and quarter panels still ripple under the light (close_rear, close_side",
+        "wear": "door tick, bumper speck and front wing specks are gone (close_shut, close_front34), no cause-less slivers; the dented look of the tailgate and quarter is the remaining fault",
+        "detail": "door handles now keep their recess with no pinch (close_shut), plate, wiper and badge read; the tailgate panel is still visibly wavy at 1 to 3 m (close_rear, bay_rear34",
+        "mounting": "doors flush, wheels centred, steps seated",
+        "light": "cabin night dot is gone (close_side_night), the fog lamp pocket now shows its lens (p2341_bay_lamp_fl_night); head lamps still blow to white blobs and the night body is very dark (close_front34_night",
+        "game": "instantly the Bichhoo from every reachable view"
+      },
+      "note": "Average 7.2. Round 2 faults tick, speck, pinch and night dot are fixed; the wavy tailgate and quarter remain and cap detail and material"
+    }
+  ]
+}
