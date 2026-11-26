@@ -1180,6 +1180,13 @@
       "text": "Owner wants the whole map visible in play, even rough: bake the rest of the centre block (Ridge, Karol Bagh, Kashmere Gate, Nizamuddin, Laxmi Nagar side) at a rough level (real roads, ground, plain procedural buildings, trees) and bring the far blocks (airport, Mehrauli, Gurugram) forward from P7 and P8 with the floating origin P7-002 they need. Size it, keep frame budgets, run it beside PD-02 without stopping the street lane.",
       "at": "2026-11-26T16:36:27.259Z",
       "status": "open"
+    },
+    {
+      "id": "RP-97",
+      "msg": "mmwxryxua",
+      "text": "Owner agreed to batch similar zones (option 3 of 2026-11-26): group zones that share a look (for example the Chandni Chowk galis PD-04 to PD-07, the CP outer circle, the Lutyens set pieces) into batches with one shared study, one delta prop round, one critic batch and one zone gate per batch; keep each zone's own facts and views. Apply after PD-02 measures the recipe's pace.",
+      "at": "2026-11-26T16:36:51.926Z",
+      "status": "open"
     }
   ]
 }

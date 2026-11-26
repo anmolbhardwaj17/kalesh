@@ -582,3 +582,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 22:04 mentor message mmwxrw4bv handled (triage answer): 82 zones in 12 areas (all blockout today); golden street took about 11 days; plan is golden plus PD-02, PD-07, ST-01, then the rest beside missions in mission order. Honest estimate at today's pace is months; options to speed up offered.
 - 2026-11-26 22:06 replan RP-96 from note mmwxry3mk: open
 - 2026-11-26 22:06 mentor message mmwxry3mk handled (triage direction): You are right, I said it wrong: blockout is only a label in the zone list, nothing is built there. Only the pilot centre (about 20 km2: CP, India Gate, ITO, Chandni Chowk, Paharganj) is baked. Planning a rough whole-map pass so every area shows real roads, ground and plain buildings.
+- 2026-11-26 22:06 replan RP-97 from note mmwxryxua: open
+- 2026-11-26 22:06 mentor message mmwxryxua handled (triage direction): Yes: similar zones get built as one batch (one shared study, one round of new props, one gate), starting after PD-02 measures the real pace. The planner adds it to the plan.
