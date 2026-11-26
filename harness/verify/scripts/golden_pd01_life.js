@@ -27,7 +27,7 @@ const VIEWS = [
   // [name, x, z, heading, camera height m] (GOLDEN_STREET.md section 7)
   ['pd01_south_drive', 1350.6, -4402.8, 183, 1.4],
   ['pd01_market_fp_n', 1306.5, -4187.8, 10, 1.7],
-  ['pd01_stand', 1335.6, -4189.8, 7, 1.7],
+  ['pd01_stand', 1323.5, -4168.8, 22, 1.7],
   ['pd01_crossing_chowk', 1333.6, -4303.8, 274, 1.7],
 ];
 // section 6 row 9: traffic in view by light; rows 4 to 7: parked
@@ -42,7 +42,8 @@ const inView = (name, light) => (IN_VIEW_BY_VIEW[name] || {})[light] || IN_VIEW[
 const WHOLE_CYCLE = ['pd01_market_fp_n'];
 const PARKED = { twoWheelersPer100: [18, 30], row: [4, 10], carsPer100: [4, 10], standAutos: [6, 8], mouthRickshaws: [4, 10], official: [1, 2] };
 const MIX = { auto: [25, 35], two_wheeler: [30, 40], car: [15, 25], erick: [5, 15] };
-const FLOW = [30, 60];
+// P2-444 (owner 2026-11-26, the dense Chowk and crossing): 40 to 70 a carriageway in 2 minutes, was 30 to 60
+const FLOW = [40, 70];
 // a gali behind the market (game km 0.640, 4.6285): no zone agent drives it and no view sees it
 const HOME = [1261.6, 0, -4161.3];
 const full = P.full !== false;

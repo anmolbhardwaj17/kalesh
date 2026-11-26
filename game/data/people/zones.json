@@ -235,7 +235,7 @@
     },
     {
      "id": "chowk_s",
-     "what": "Chandni Chowk, the walk of the south half: past the kiosk counters, between the side line of kiosks and lamps and the median bed (P2-299: through the side line it ran in the kiosks' lee)",
+     "what": "Chandni Chowk, the walk of the south half: past the kiosk counters, between the side line of kiosks and lamps and the median bed (P2-299: through the side line it ran in the kiosks' lee) P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 27 by day, was 19",
      "pts_km": [
       [
        0.7058,
@@ -275,7 +275,7 @@
       ]
      ],
      "half": 1.2,
-     "n": 19,
+     "n": 27,
      "night": 2,
      "tags": [
       "shopper",
@@ -286,7 +286,7 @@
     },
     {
      "id": "chowk_n",
-     "what": "Chandni Chowk, the walk of the north half: between the median bed and the side line of kiosks and lamps (P2-299)",
+     "what": "Chandni Chowk, the walk of the north half: between the median bed and the side line of kiosks and lamps (P2-299) P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 12 by day, was 6",
      "pts_km": [
       [
        0.7082,
@@ -322,7 +322,7 @@
       ]
      ],
      "half": 1.3,
-     "n": 6,
+     "n": 12,
      "night": 2,
      "tags": [
       "shopper",
@@ -333,7 +333,7 @@
     },
     {
      "id": "kerb_nw",
-     "what": "the northbound kerb footpath north of the crossing",
+     "what": "the northbound kerb footpath north of the crossing P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 3 by day, was 1",
      "pts_km": [
       [
        0.7082,
@@ -353,7 +353,7 @@
       ]
      ],
      "half": 0.9,
-     "n": 1,
+     "n": 3,
      "night": 0,
      "tags": [
       "shopper",
@@ -396,7 +396,7 @@
     },
     {
      "id": "fort_edge",
-     "what": "the forecourt's west edge, round the parked cars and outside the barricade line (P2-311)",
+     "what": "the forecourt's west edge, round the parked cars and outside the barricade line (P2-311) P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 5 by day, was 3",
      "pts_km": [
       [
        0.7265,
@@ -428,7 +428,7 @@
       ]
      ],
      "half": 1.3,
-     "n": 3,
+     "n": 5,
      "night": 1,
      "tags": [
       "tourist",
@@ -705,7 +705,7 @@
     },
     {
      "id": "rank_w",
-     "what": "pullers and riders at the rickshaw rank south of the Chowk mouth",
+     "what": "pullers and riders at the rickshaw rank south of the Chowk mouth P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 6 by day, was 5",
      "ring_km": [
       [
        0.6935,
@@ -724,7 +724,7 @@
        4.7655
       ]
      ],
-     "n": 5,
+     "n": 6,
      "night": 1,
      "groups": [
       1,
@@ -749,7 +749,7 @@
     },
     {
      "id": "at_chowk_s",
-     "what": "people at the kiosk counters and along the south side line of the Chowk (P2-299: the strip between the side line and the fronts is in the kiosks' lee from the Chowk mouth)",
+     "what": "people at the kiosk counters and along the south side line of the Chowk (P2-299: the strip between the side line and the fronts is in the kiosks' lee from the Chowk mouth) P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 21 by day, was 15",
      "ring_km": [
       [
        0.608,
@@ -792,7 +792,7 @@
        4.7765
       ]
      ],
-     "n": 15,
+     "n": 21,
      "night": 1,
      "groups": [
       1,
@@ -819,7 +819,7 @@
     },
     {
      "id": "at_chowk_n",
-     "what": "people standing along the Chowk's north fronts, west of the golden corridor (P2-299: east of it the north kiosks hid them from the mouth and they crowded the corridor count)",
+     "what": "people standing along the Chowk's north fronts, west of the golden corridor (P2-299: east of it the north kiosks hid them from the mouth and they crowded the corridor count) P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 16 by day, was 12",
      "ring_km": [
       [
        0.608,
@@ -854,7 +854,7 @@
        4.7947
       ]
      ],
-     "n": 12,
+     "n": 16,
      "night": 1,
      "groups": [
       1,
@@ -881,7 +881,7 @@
     },
     {
      "id": "mouth_s",
-     "what": "people at the south side of the Chowk mouth",
+     "what": "people at the south side of the Chowk mouth P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 12 by day, was 9",
      "ring_km": [
       [
        0.69,
@@ -900,7 +900,7 @@
        4.7662
       ]
      ],
-     "n": 9,
+     "n": 12,
      "night": 0,
      "groups": [
       1,
@@ -927,7 +927,7 @@
     },
     {
      "id": "mouth_mid",
-     "what": "people on the paving between the two halves of the Chowk at its mouth (P2-307: 4, was 2; with chowk_s 19, was 15, the Chowk views read 33 or more against their floor 30)",
+     "what": "people on the paving between the two halves of the Chowk at its mouth (P2-307: 4, was 2; with chowk_s 19, was 15, the Chowk views read 33 or more against their floor 30) P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 6 by day, was 4",
      "ring_km": [
       [
        0.6962,
@@ -946,7 +946,7 @@
        4.7798
       ]
      ],
-     "n": 4,
+     "n": 6,
      "night": 0,
      "groups": [
       1,
@@ -970,7 +970,7 @@
     },
     {
      "id": "corner_nw",
-     "what": "people at the corner north of the Chowk mouth",
+     "what": "people at the corner north of the Chowk mouth P2-444 (owner 2026-11-26, his walk: 'Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.'): 4 by day, was 1",
      "ring_km": [
       [
        0.688,
@@ -989,7 +989,7 @@
        4.801
       ]
      ],
-     "n": 1,
+     "n": 4,
      "night": 0,
      "groups": [
       1,

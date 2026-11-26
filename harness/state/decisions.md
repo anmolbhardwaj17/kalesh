@@ -394,3 +394,14 @@ By: P2-446.
 Quote: "No, we can run for now, but after this, only two builders at a time. That too, until the card is built. After that, it will be one builder at a time only." (read "card" as "car").
 Decision: the three agents running at the message (street builder P2-430 with P2-441, car builder P2-344, light slot P2-446) finish. After that, at most two builders at once: one street, one car. The light slot ends with P2-446. When the car lane tasks are built (CAR LANE goes OFF), one builder at a time. Verifiers and judges for those tasks still run.
 Why: the owner's call on how much runs at once.
+
+## 2026-11-26 Corridor life in the fixed views (P2-432)
+Decision: pd01_stand moves from the rank's free place (1335.6, -4189.8, heading 7) to the median's east edge level with the rank's south end (1323.5, -4168.8, heading 22), in every script, scenario pose and board view at once. The police closure of the forecourt is one mixed line each side of its opening (dressing.json points take `kinds` in order and a `gap`): yellow steel and red water barricades, never three of one kind in a row (tools/walk/identical_rows.mjs checks the ten views). The forecourt gets 4 cars a side in short lines square to the gate approach, noses to the road, and a painted sheet hoarding at each far corner (plot kit `site_sheet`, a pinned wall); billboard_scaffold is not used there: it is a torn roadside billboard on a mast, under the bar, and an ad hoarding does not stand on the Red Fort forecourt. The strip west of the northbound kerb north of the crossing is open frontage (rule ring pd01_nw_strip) with two-wheeler rows and tarp stalls.
+Why: the camera in the rank's gap looked along the rank, so one auto hid the rest whatever the stagger (a 0.2 to 0.5 m stagger cannot clear a 1.4 m wide auto on the line of sight); C1 (2023-11-29) shows cars parked at the forecourt's sides seen face on and scaffold boards at its corners; owner photo 04 (October 2025) shows the market side open with stalls and two-wheelers, where the default rule had walled it.
+By: builder P2-432.
+
+## 2026-11-26 Denser Chowk and crossing (P2-444)
+Quote: "Plus Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic." (owner, golden walk 2026-11-26)
+Decision: new targets in GOLDEN_STREET.md section 6 rows 9 to 11: the Chowk inside PD-01 70 to 110 people per 100 m by day, the crossing 50 to 80, the main road 40 to 70 vehicles a carriageway in 2 minutes, 8 to 14 cycle rickshaws a minute into the Chowk, Chowk views 40 to 90 people, the corridor 80 to 150 alive. Tuned once by data (people and traffic zones.json). The Chowk west of the PD-01 people zone stays empty until P3-028.
+Why: the owner's walk; the numbers are read from the dated Chowk photos (owner 06 and 08, 2026-11-18) and Street View 01 (October 2025).
+By: builder P2-444.

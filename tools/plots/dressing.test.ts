@@ -392,6 +392,21 @@ describe('the golden street: blueprint points and planted beds (P2-160)', () => 
     expect(dirOf(0)[1]).toBeCloseTo(-1, 9);
   });
 
+  it('lays a mixed police line in its order, each member its own footprint apart plus the gap (P2-432)', () => {
+    const seq = ['barricade_water_red', 'plot_barricade', 'plot_barricade', 'barricade_water_red', 'plot_barricade'];
+    // a line east along z 2, the members facing north (their length along the line)
+    const pts: PointEntry[] = [{ id: 'closure', kind: 'plot_barricade', kinds: seq, area: 'x', at: [10, 2], set: ['foot'], head: 0, jitter: 0, along: 90, gap: [0.1, 0.1], r: 0.2 }];
+    const out = layPoints(pts, DATA, () => true, 3).sort((a, b) => a.x - b.x);
+    expect(out.map((p) => p.k)).toEqual(seq);
+    const reach = (k: string) => DATA.kinds[k]!.half[1];
+    for (let i = 1; i < out.length; i++) expect(out[i]!.x - out[i - 1]!.x).toBeCloseTo(reach(out[i - 1]!.k) + reach(out[i]!.k) + 0.1, 6);
+    // a designed line (a heading, no jitter): formal, never derowed
+    expect(out.every((p) => p.f === true)).toBe(true);
+    // one kind of the line under the bar takes the whole line out
+    const { data } = withoutUnaccepted({ ...DATA, points: pts }, new Set(['plot_barricade']));
+    expect(data.points ?? []).toEqual([]);
+  });
+
   it('lays the beds on the strip: a closed ring of fence bays round plants, the count asked, no two beds overlapping', () => {
     const spec: BedSpec = { fence: 'cc_median_fence', plant: 'veg_median_shrub', edges: ['foot:road'], per100: 4.5, length: [5.5, 7], width: [1.8, 2.2], margin: 0.8, bay: 1.5, per_m2: 1.4, plantInset: 0.45, plantScale: [0.8, 1.05] };
     // the strip's road edge runs east along z 4 (the walk inward is -z)

@@ -60,6 +60,8 @@ One line per gotcha. Detail and older lines: `harness/state/knowledge_archive/re
 - Places near a footpath or Chowk edge test the exact walk triangles (dress_input.mjs SetIndex), not the 1 m raster; street props sit on collision layer 1, so ground probes skip dressing bodies. (P2-013)
 - The `open` set and the foot set (it holds the kerb stones) both let a footprint reach the kerb face: a kind that must stand back sets `kerb_m` in dressing.json (exact kerb and carriageway triangles, `onKerbway`); `--near x,z,r --dry` buildPlots returns overhangs and screenRings for a 15 s check. (P2-321)
 - The NSM wall median top is the tiles' `planter` between two 0.5 m `median` kerb strips, 0.45 to 0.6 m up; its reference photo is owner/netaji_subhash_marg/06_streetview_2025-10_165.jpg (the 02_ file is a game frame). (P2-310)
+- A fixed view that looks along a line of parked vehicles sees only the first: a clear ray to each body's middle needs the camera about a third of the distance off the line (a 0.2 to 0.5 m stagger never clears a 1.4 m auto); count what a view sees with `traffic('seen')` (rays that must hit the thing's own box first), never by frustum alone. (P2-432)
+- The default plot rule walls open strips that lie in no drawn area (8 m or deeper): rows and stalls laid there stand behind a compound wall; give the strip a `rule_rings` frontage open first (`--near x,z,r --dry` shows the wall line in yellow). (P2-432)
 - Never read GPU resources back while the city boots; build from CPU data (ImporterMesh). Load owner room images only in the streamed city. (P2-054, P2-056)
 - Per-bay random picks hash place and floor index, never world height (a rebake reshuffles them). (P2-190)
 
