@@ -539,3 +539,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 13:44 [P2-455] partial closed: Closed by P2-460 (critic veh_suv_bichhoo 7.25, close shots clean beside suv_n_raw, row cost on the mule-relative line, level 1 see-through measure).
 - 2026-11-26 13:44 [P2-344] partial closed: Closed by P2-460 (critic veh_suv_bichhoo 7.25, close shots clean beside suv_n_raw, row cost on the mule-relative line, level 1 see-through measure).
 - 2026-11-26 13:44 [P2-335] partial closed: Closed by P2-460 (critic veh_suv_bichhoo 7.25, close shots clean beside suv_n_raw, row cost on the mule-relative line, level 1 see-through measure).
+- 2026-11-26 13:45 [P2-433] failed attempt 1: Round 1: Lal Mandir roof critic 6.31 (light 5, wear 5.5: unlit dark square at night, clean flat wash); 8 of 16 market fronts outside 15 degrees of photo 03 red; notes harness/reports/verify_notes/P2-433_round1.md
