@@ -491,3 +491,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 04:14 [P2-455] start (attempt 1): Bichhoo finish after the import: the cabin behind the glass, shut lines, row cost and the Play button
 - 2026-11-26 06:07 [P2-432] start (attempt 1): Corridor life in the fixed views: the stand rank, the forecourt edges, the market kerb in the drive view
 - 2026-11-26 06:07 [P2-444] start (attempt 1): Chandni Chowk density: more people and traffic on the Chowk and the crossing (owner walk 2026-11-26) [zones chandni_chowk_main: layout study, blueprint and target frames ready]
+- 2026-11-26 06:54 [P2-430] failed attempt 1: Round 1: mast critic 6.69 (wear 5.5), fortside night luma 0.124 under 0.15, flood_9m wall blown (15 percent), gate plaza +0.56 ms; notes harness/reports/verify_notes/P2-430_round1.md on the branch
