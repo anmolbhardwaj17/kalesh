@@ -1179,7 +1179,12 @@
       "msg": "mmwxry3mk",
       "text": "Owner wants the whole map visible in play, even rough: bake the rest of the centre block (Ridge, Karol Bagh, Kashmere Gate, Nizamuddin, Laxmi Nagar side) at a rough level (real roads, ground, plain procedural buildings, trees) and bring the far blocks (airport, Mehrauli, Gurugram) forward from P7 and P8 with the floating origin P7-002 they need. Size it, keep frame budgets, run it beside PD-02 without stopping the street lane.",
       "at": "2026-11-26T16:36:27.259Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T16:50:21.618Z",
+        "by": "planner",
+        "note": "Rough whole-map pass planned on the existing frame bake (roads and real heights already baked for all 2000 tiles): P2-468 composite streaming of pilot and frame sets, P2-469 stylised road, kerb, footpath and median surfaces, P2-470 road paint, P2-471 ground by district zone, P2-472 planted verges and flower borders, P2-473 trees and the Ridge forest, P2-474 whole-map check and new to play; after the PD-02 gate P2-475 plain masses and P2-476 far landmark stand-ins. Lane map, the street builder's next tasks after P2-435; P7-002 not pulled forward (P2-474 measures precision). DEFERRED.md rows and decisions.md 2026-11-26 'Rough whole-map pass (replan RP-96)'."
+      }
     },
     {
       "id": "RP-97",
