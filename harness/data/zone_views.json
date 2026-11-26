@@ -1,0 +1,100 @@
+{
+ "_format": "P2-365: one record per zone for the zone scripts (harness/verify/scripts/zone_views.js, zone_life.js, zone_people.js, params zone=<id>) and the placement report (tools/plots/zone_report.mjs --zone <id>). Read and checked by tools/plots/zone_views.mjs (loadZone): a missing zone, a view outside box_km or a ring with no length is refused with a message. area: the area id (its blueprint harness/data/blueprints/<area>.json). box_km: [x0, x1, y0, y1] in final_network.json game km; every view stands inside it. views: [name, world x, world z, compass heading (0 north, 90 east; -1 a top view), camera height m]; world metres from km: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2 (game/world/tiles/index.json offset). rings: plot pass areas counted per 100 m of `m` metres against blueprint group `group` (metric.json byArea). places: areas counted once. report: the placement report's zone facts (blueprint place, the once group and its sums, kinds another system draws, more areas for the kerb and jaali checks, the median beds). life: the traffic zone of game/data/traffic/zones.json and where the player waits. people: the close range targets. rows: the GOLDEN_STREET.md section 6 rows the zone checks, with their ranges (the only copy the scripts check against). A zone study adds its own record in this shape.",
+ "PD-01": {
+  "_note": "The golden street, the Red Fort crossing (GOLDEN_STREET.md sections 6 and 7). Moved unchanged from golden_pd01_views.js, golden_pd01_life.js, golden_pd01_people.js and golden_report.mjs (P2-365). box_km: the golden corridor (x 0.660 to 0.740, y 4.620 to 4.800) with the Chowk mouth (x from 0.600) and the approach pd01_south_drive looks down (y to 4.880).",
+  "area": "chandni_chowk_main",
+  "box_km": [0.600, 0.740, 4.620, 4.880],
+  "views": [
+   ["pd01_top", 1341.6, -4232.8, -1, 320],
+   ["pd01_market_fp_n", 1306.5, -4187.8, 10, 1.7],
+   ["pd01_market_fp_s", 1323.8, -4287.8, 190, 1.7],
+   ["pd01_crossing_chowk", 1333.6, -4303.8, 274, 1.7],
+   ["pd01_chowk_mouth_w", 1313.6, -4304.8, 274, 1.7],
+   ["pd01_chowk_to_fort", 1281.6, -4306.8, 94, 1.7],
+   ["pd01_to_lahori", 1349.6, -4307.8, 84, 1.7],
+   ["pd01_fortside_to_market", 1340.6, -4229.8, 275, 1.7],
+   ["pd01_stand", 1323.5, -4168.8, 22, 1.7],
+   ["pd01_south_drive", 1350.6, -4402.8, 183, 1.4]
+  ],
+  "rings": {
+   "pd01_market": { "group": "market", "m": 150 },
+   "pd01_fort": { "group": "fort", "m": 150 },
+   "pd01_chowk": { "group": "chowk", "m": 104 }
+  },
+  "places": ["pd01_crossing", "pd01_forecourt"],
+  "report": {
+   "blueprint": "golden",
+   "file": "harness/reports/golden/PD-01_placement.json",
+   "once": {
+    "group": "crossing",
+    "area": "pd01_crossing",
+    "add": { "bus_stop": ["pd01_fort"] },
+    "as": { "plot_bench_forecourt": ["pd01_forecourt", "plot_bench"] },
+    "notes": { "cc_bollard_octagonal": "the Chowk mouth line: counted from the plot pass only; the bake draws the access bollards across the mouth (tile material bollard)" }
+   },
+   "elsewhere": {
+    "lamp_street_pole": "the street lamp rig (game/render/street_lamps.gd): no second pole (decisions.md 2026-11-20, P2-013)",
+    "traffic_signal": "the traffic signal of the crossing owns its 4 heads (decisions.md, P2-161)",
+    "wall_railing_m": "the plot wall kind fort_fence along the Lal Qila ground (plot_edges.json pd01_fort_ground_fence, P2-275, P2-298)"
+   },
+   "more": ["cc_main"],
+   "beds": { "ring": "pd01_chowk", "fence_row": "cc_median_fence_m", "beds_row": "veg_median_shrub_beds", "kinds": ["cc_median_fence", "veg_median_shrub"] }
+  },
+  "life": { "traffic_zone": "pd01", "home": [1261.6, 0, -4161.3], "_home": "a gali behind the market (game km 0.640, 4.6285): no zone agent drives it and no view sees it" },
+  "people": {
+   "_close": "close range (1.5 to 3 m on foot, VERIFY.md Severity rule): [name, the first listed person with this kind, pose and open box (x and z bounds, null open), camera offset east and south of the person m]",
+   "close": [
+    ["fronts", { "kind": "stand", "pose": "talk", "x": [null, 1300], "z": [-4270, null] }, [1.7, 1.7]],
+    ["forecourt", { "kind": "stand", "pose": "talk", "x": [1365, null] }, [1.7, 1.7]],
+    ["chowk", { "kind": "stand", "x": [null, 1290], "z": [null, -4290] }, [1.7, 1.7]],
+    ["kerb", { "kind": "stand", "x": [1336, 1345], "z": [-4250, -4225] }, [-2.2, 0.9]]
+   ]
+  },
+  "rows": {
+   "row4": { "ring": "market", "two_wheelers_per100": [18, 30], "row": [4, 10] },
+   "row5": { "ring": "market", "cars_per100": [4, 10], "official": { "ring": "official", "kinds": ["police_van"], "range": [1, 2] } },
+   "row6": { "stand": { "ring": "stand", "kinds": ["auto"], "range": [6, 8] }, "drivers": { "stand": "stand_drivers", "range": [2, 4], "lights": ["day", "dusk"] } },
+   "row7": {
+    "mouth": { "ring": "chowk_mouth", "kinds": ["cycle_rick", "erick"], "range": [4, 10] },
+    "inside": { "ring": "chowk_inside", "allow": ["cycle_rick", "scooter", "moto"] },
+    "car_free": { "allow": ["cycle_rick", "cycle"], "need": "cycle_rick", "slow": "cycle_rick", "kmh": 10 }
+   },
+   "row8": { "kinds": ["handcart"], "areas": ["pd01_market", "pd01_forecourt"], "ring": "pd01_market", "per100": [2, 5] },
+   "row9": {
+    "views": ["pd01_south_drive", "pd01_market_fp_n", "pd01_stand", "pd01_crossing_chowk"],
+    "in_view": { "day": [8, 20], "dusk": [10, 24], "night": [2, 8] },
+    "_in_view_by_view": "pd01_south_drive looks at the stop line: counted over whole signal cycles with the red queue (decisions.md 2026-11-20)",
+    "in_view_by_view": { "pd01_south_drive": { "day": [8, 26], "dusk": [10, 30] } },
+    "_whole_cycle": "P2-307 (decisions.md 2026-11-26): its median over one whole signal cycle after the 2 minute run",
+    "whole_cycle": ["pd01_market_fp_n"],
+    "mix": { "auto": [25, 35], "two_wheeler": [30, 40], "car": [15, 25], "erick": [5, 15] },
+    "_flow": "P2-444 (owner 2026-11-26, the dense Chowk and crossing): 40 to 70 a carriageway in 2 minutes, was 30 to 60",
+    "flow": [40, 70],
+    "buses": [1, 3],
+    "no_turns": { "except": "cycle_rick" },
+    "signal": { "min_changes": 4, "min_stopped": { "day": 5, "dusk": 5, "night": 1 } }
+   },
+   "row10": {
+    "views": {
+     "pd01_market_fp_n": "market", "pd01_market_fp_s": "market", "pd01_fortside_to_market": "market",
+     "pd01_crossing_chowk": "chowk", "pd01_chowk_mouth_w": "chowk", "pd01_chowk_to_fort": "chowk",
+     "pd01_to_lahori": "forecourt", "pd01_stand": "stand", "pd01_south_drive": "other"
+    },
+    "_ranges": "[min, max] people in view, and the least walking. P2-444 (owner 2026-11-26: the Chowk is a dense place): Chowk views 40 to 90 by day, were 30 to 70",
+    "ranges": {
+     "day": { "market": [25, 50, 10], "chowk": [40, 90, 0], "forecourt": [30, 80, 0] },
+     "dusk": { "market": [30, 60, 12], "chowk": [48, 108, 0], "forecourt": [36, 96, 0] },
+     "night": { "market": [3, 12, 0], "forecourt": [0, 10, 0] }
+    }
+   },
+   "row11": { "corridor": { "day": [80, 150] }, "_corridor": "P2-444" },
+   "row12": { "day": { "pigeon": [6, null] }, "night": { "dog": [1, 3] } },
+   "row13": {
+    "min_s": 55,
+    "day": { "horn": [6, 15], "vendor": [1, 4], "silence_s": 5 },
+    "dusk": { "horn": [6, 15], "vendor": [1, 4], "silence_s": 5 },
+    "night": { "horn": [0, 3] }
+   }
+  }
+ }
+}
