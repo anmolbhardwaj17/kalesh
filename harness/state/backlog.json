@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T21:47:54.618Z",
+  "updated": "2026-11-26T21:48:29.069Z",
   "phases": [
     {
       "id": "P0",
@@ -20584,6 +20584,29 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-26T21:47:54.618Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-484",
+      "phase": "P2",
+      "title": "Play opens the Bichhoo: default play car suv_bichhoo, play copy tiles from another checkout",
+      "desc": "Owner 2026-11-27: 'I want the latest Scorpio or this Bichu car that you have made with lights, tail lights, DRLs, headlights, and all in the play the latest build.' Set playcopy PLAY_START.vehicle to suv_bichhoo (the raw Scorpio N stays a choice), and add --tiles-from <checkout> so a play copy can take a matching tile set when the main checkout holds a task bake.",
+      "accept": [
+        "playcopy PLAY_START vehicle is suv_bichhoo and the raw Scorpio N is still a play choice",
+        "playcopy --tiles-from builds a copy of main with the matching tiles",
+        "The play copy boots with the Bichhoo (check printed or shot read)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:48:29.068Z",
       "type": "tooling"
     }
   ]

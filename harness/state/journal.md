@@ -638,3 +638,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:17 [P2-481] added: Tripwire tests to warnings: file length, byte caps, rule-row and fixed crowd counts (type tooling)
 - 2026-11-27 03:17 [P2-482] added: Shared wear pass: grime, stains, edge wear and damp in one system every kit uses (type system)
 - 2026-11-27 03:17 [P2-483] added: Warm game for shots: keep one game process open between shoot calls (type tooling)
+- 2026-11-27 03:18 [P2-484] added: Play opens the Bichhoo: default play car suv_bichhoo, play copy tiles from another checkout (type tooling)
