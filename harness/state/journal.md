@@ -496,3 +496,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 06:54 [P2-445] moved P2 -> P2, priority 1
 - 2026-11-26 07:29 Checkpoint on main fa3ad70c: verify --quick FAIL at judge.test.mjs (look-judge.md 7,761 bytes over 6,144; fix P2-445). Godot reds seen in the car worktree go to P2-456.
 - 2026-11-26 07:29 [P2-456] added: Main Godot tests red: red_fort.gd over 600 lines, and the fort interior, folded rooms and placement layers tests (type bug)
+- 2026-11-26 07:29 order set: P2-445, P2-456, P2-430, P2-441

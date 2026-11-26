@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T01:59:34.772Z",
+  "updated": "2026-11-26T01:59:42.037Z",
   "phases": [
     {
       "id": "P0",
@@ -18933,7 +18933,8 @@
       "created": "2026-11-25T21:08:48.165Z",
       "model": "opus",
       "type": "look",
-      "started": "2026-11-25T22:03:04.909Z"
+      "started": "2026-11-25T22:03:04.909Z",
+      "order": 30
     },
     {
       "id": "P2-431",
@@ -19233,7 +19234,8 @@
       "created": "2026-11-25T21:41:58.308Z",
       "model": "opus",
       "type": "look",
-      "started": "2026-11-25T22:03:08.195Z"
+      "started": "2026-11-25T22:03:08.195Z",
+      "order": 40
     },
     {
       "id": "P2-442",
@@ -19331,7 +19333,8 @@
         "Blocks verifiers: judge.test.mjs 'agent file' fails on main, so every verify --only without --no-checks stops (P2-430 verifier, 2026-11-26)."
       ],
       "created": "2026-11-25T22:02:19.440Z",
-      "type": "bug"
+      "type": "bug",
+      "order": 10
     },
     {
       "id": "P2-446",
@@ -19660,7 +19663,8 @@
       "notes": [],
       "created": "2026-11-26T01:59:34.772Z",
       "model": "opus",
-      "type": "bug"
+      "type": "bug",
+      "order": 20
     }
   ]
 }
