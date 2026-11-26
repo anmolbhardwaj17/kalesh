@@ -381,6 +381,190 @@
      ]
     }
    }
+  },
+  {
+   "id": "pd02_chowk_east",
+   "district": "PD",
+   "name": "Chandni Chowk, east half: the fountain chowk and Gurudwara Sis Ganj",
+   "street": "The redeveloped walking street of the old city at its busiest: red sandstone wall to wall, the planted median, the fountain chowk and the gurudwara front",
+   "zones": [
+    "PD-02"
+   ],
+   "areas": [],
+   "note": "PD-02 has its own target (owner 2026-11-25: own target frames from dated photos of this place; the golden street's look is not the target). Content frames show PD-02 itself: the Commons photos of the Sis Ganj end taken on 2025-12-01 at 16:53 (day) and 17:30 (dusk), the fountain chowk (Shaheedi Sthal) at night in 2024, and the owner's own photos 01, 02 and 04 taken at Sis Ganj. Game frames are craft only (finish, light, density, wear) and are the same shots the board uses for any dense shopping street; nothing of pd01_market_front's content carries over. `areas` stays empty on purpose: a board view of area chandni_chowk_main (the PD-01 Chowk views among them) keeps its references from pd01_market_front, and PD-02's judge reads this entry by its zone (decisions.md 2026-11-27).",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_simmet-alley-market_gta.jpg",
+       "game": "GTA V",
+       "shot": "01",
+       "why": "A dense market street at street level by day: stacked shop signs, banners over the street, crowds and goods at the fronts. The bar for sign density, wear and how a busy walking front reads.",
+       "signed": null
+      },
+      {
+       "id": "pd02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_kortz-plaza_gta.jpg",
+       "game": "GTA V",
+       "shot": "35",
+       "why": "A wide paved forecourt before a big landmark with people on it: the bar for the paving, the steps and the scale of people against the gurudwara front and the fountain chowk.",
+       "signed": null
+      },
+      {
+       "id": "pd02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-02/day_p1_sisganj-domes-chowk.jpg",
+       "title": "Gurudwara Sisganj Sahib Chandni Chowk 01.jpg",
+       "date": "2025-12-01",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_01.jpg",
+       "why": "The Chowk at the Sis Ganj end at 16:53: the gold domes over the fronts, red sandstone jaali screens and round sandstone stump bollards along the planted median, big terracotta urns with clipped trees, cycle rickshaws, a steel event truss over the walk, haze.",
+       "signed": null
+      },
+      {
+       "id": "pd02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-02/day_p2_chowk-old-fronts.jpg",
+       "title": "32 - Old Delhi Chandni Chowk.jpg",
+       "date": "2026-02-16",
+       "author": "Misa.stefanovic.07",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:32_-_Old_Delhi_Chandni_Chowk.jpg",
+       "why": "The upper floors of the Chowk fronts in the morning: three and four storey shop-houses in white, pink and yellow plaster with arched and grilled windows, clothes drying, AC units, a lattice roof frame, painted boards (an Ayurvedic store), a heritage lamp head in front.",
+       "signed": null
+      },
+      {
+       "id": "pd02_day_o1",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/chandni_chowk_main/01_sandstone_street_sisganj_day.jpg",
+       "title": "Chandni Chowk at Sis Ganj by day, from above (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 01 (2026-11-14, current per the owner; local only, harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "PD-02 itself: the red sandstone street wall to wall at the gurudwara, the median beds fenced in green net with sandstone stump bollards in rows, heritage double-arm lamps, cycle rickshaws with red and blue seats, handcarts, the crowd, the gurudwara gate and gold domes, a Raymond front.",
+       "signed": null
+      },
+      {
+       "id": "pd02_day_o4",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/chandni_chowk_main/04_trilingual_sandstone_name_stone.jpg",
+       "title": "The four-script name stone before Sis Ganj (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 04 (2026-11-14, current per the owner; local only)",
+       "why": "The carved red sandstone name stone reading Chandni Chowk in English, Hindi, Punjabi and Urdu before the gurudwara, palms and netted beds behind: the scripts and the stone work of the gurudwara end.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense shopping street at dusk: many small lights over the street, signs lit, warm pools on the paving. The bar for the Chowk as the boards come on.",
+       "signed": null
+      },
+      {
+       "id": "pd02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_union-square-plaza_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "35",
+       "why": "A wide plaza before big buildings in low warm light: paving, palms, long shadows. The bar for the fountain chowk and the gurudwara forecourt in the last light.",
+       "signed": null
+      },
+      {
+       "id": "pd02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-02/dusk_p1_sisganj-front-dusk.jpg",
+       "title": "Gurudwara Sisganj Sahib Chandni Chowk 03.jpg",
+       "date": "2025-12-01",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_03.jpg",
+       "why": "The gurudwara front at 17:30: cream sandstone with jaali windows lit warm, a gold dome kiosk with a red lit band, a clipped tree in a big pot, a glass food counter, women walking past. The front and its light at dusk; quiet ground.",
+       "signed": null
+      },
+      {
+       "id": "pd02_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-02/dusk_p2_chowk-rickshaws-dusk.jpg",
+       "title": "Gurudwara Sisganj Sahib Chandni Chowk 09.jpg",
+       "date": "2025-12-01",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_09.jpg",
+       "why": "The walking street at 17:31: wide sandstone paving, cycle rickshaws with red canopies, a dense crowd, palms, heritage lamps lit, the north fronts with lit boards, yellow and blue striped banners and bunting.",
+       "signed": null
+      },
+      {
+       "id": "pd02_dusk_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-02/dusk_p3_chowk-boards-dusk.jpg",
+       "title": "Gurudwara Sisganj Sahib Chandni Chowk 08.jpg",
+       "date": "2025-12-01",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_08.jpg",
+       "why": "The fronts at 17:31 from the crowd: lit vertical and box boards stacked over the shops (a dosa eatery among them), a red sandstone jaali bed screen, rickshaws, wires across the sky, a small domed front between the shop-houses.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "Shop fronts at night at street level: lit signs, shop glow spilling on the paving, a dark sky. The bar for light pools and glow that stays natural.",
+       "signed": null
+      },
+      {
+       "id": "pd02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A street at night from a little above: shop lights along the street, street lights in rhythm. The bar for a readable walking street at night.",
+       "signed": null
+      },
+      {
+       "id": "pd02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-02/night_p1_fountain-chowk-night.jpg",
+       "title": "शहीदी स्थल, चांदनी चौक 2.jpg",
+       "date": "2024-03-12",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2,_%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%A6%E0%A4%A8%E0%A5%80_%E0%A4%9A%E0%A5%8C%E0%A4%95_2.jpg",
+       "why": "The fountain chowk (Shaheedi Sthal) at 02:35: the striped fountain column with its bowl inside an octagonal sandstone jaali enclosure, lit warm, a tall high mast, potted plants round it, yellow Delhi Police barricades, saree and suiting fronts with lit boards behind, a gold dome at the left edge. Cars park round it after 21:00; the game keeps the Chowk car free (owner 2026-11-18).",
+       "signed": null
+      },
+      {
+       "id": "pd02_night_o2",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/chandni_chowk_main/02_night_lit_street.jpg",
+       "title": "Chandni Chowk at night after rain, Sis Ganj floodlit (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 02 (2026-11-14, current per the owner; local only)",
+       "why": "PD-02 at night: warm lamp light on the wet sandstone, lit shop fronts, crowds, the median beds and lamps in a line, Sis Ganj floodlit white and gold.",
+       "signed": null
+      }
+     ]
+    }
+   }
   }
  ]
 }

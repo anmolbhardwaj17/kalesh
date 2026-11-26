@@ -515,3 +515,10 @@ By: planner, replan RP-97.
 Decision: two street builders run at once (main checkout and .worktrees/lane2) on tasks with no shared files or systems, plus the car builder in .worktrees/cars until the car lane is built; after that, two builders. Replaces ONE BUILDER PLUS ONE VERIFIER and the "two, then one" line of CAR LANE.
 Why: Anmol 2026-11-26: "also i guess we had plans for 2 builders paralle right, i guess we can do that now, car can be third paralle until it finishes".
 By: orchestrator.
+
+## 2026-11-27 PD-02 has its own target entry, not PD-01's (builder P2-366)
+Quote: owner 2026-11-25: own target frames from dated photos of this place; do not reuse the golden street's (pd01) look as the target. Task text (3) said to add PD-02 to the zones of pd01_market_front.
+Decision: the owner's note wins. PD-02 gets its own target board entry pd02_chowk_east: content frames are dated photos of PD-02 itself (the Commons Sis Ganj set of 2025-12-01 at 16:53 and 17:30, the fountain chowk at night 2024-03-12, copied to harness/design/target/PD-02/) and the owner's photos 01, 02 and 04 taken at Sis Ganj; craft frames are the same game shots the board uses for any dense shopping street (the board records craft frames inside each entry, so no zone is added to pd01_market_front). The entry names no `areas`, so PD-01's Chowk views keep their references from pd01_market_front and PD-02's judge reads its entry by zone. The 24 board views pd02_* carry `zone: "PD-02"` and tools/judge/packet.mjs keeps such a view out of other zones' packets, so the PD-01 judge does not shoot the PD-02 blockout.
+Also: the fountain enclosure of the photo is about 10 to 12 m across, the median between the two signed walking pieces about 4.4 m; it is built as an elongated octagon about 4.2 by 9 m off both pieces, no road change (blueprint pd02 section widthCheck).
+Why: a target made from the golden street's frames would judge PD-02 by another place's content; the owner asked for this place's own photos.
+By: builder P2-366.
