@@ -10,6 +10,8 @@ const Parts := preload("res://world/landmarks/parts.gd")
 const LandmarkModel := preload("res://world/landmarks/landmark_model.gd")
 const PrincelyHouse := preload("res://world/landmarks/recipes/princely_house.gd")
 const TempleRoof := preload("res://world/landmarks/recipes/jain_temple_roof.gd")
+const TempleWear := preload("res://world/landmarks/recipes/jain_temple_roof_wear.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 
 var t
 var tree: SceneTree
@@ -291,9 +293,68 @@ func test_the_lal_mandir_roof_is_a_terrace_with_a_parapet_and_fittings() -> void
 						terrace += area
 					if absf(y - 10.6) < 0.02:
 						at_top += area
-					if y > 9.9 and part != "temple":
+					if y > 9.9 and part == "screens":
 						sky_boards += 1
 		t.ok(terrace >= plan * 0.6, "lal_mandir level %d: the terrace at 9.95 m covers %.0f m2 of the 1,200 m2 plan (60 percent at least)" % [lod, terrace])
 		t.ok(at_top <= plan * 0.15, "lal_mandir level %d: at the parapet's top only the coping and the pedestals (%.0f m2, 15 percent at most), no slab" % [lod, at_top])
 		t.ok(dark > 0, "lal_mandir level %d: the black roof tanks stand on the terrace (%d dark triangles over it)" % [lod, dark])
 		t.ok(sky_boards == 0, "lal_mandir level %d: no board, plaque, door or jali faces the sky over the terrace (%d triangles)" % [lod, sky_boards])
+
+
+## P2-433 round 2 (the critic on round 1, lm_jain_temple 6.31: light 5, "a dark maroon square at night, nothing on it
+## lit"; wear 5.5, "one clean orange"; detail 6, "the parapet only aliased white dashes, no railing, dishes or tank
+## stand"): the roof's lamps are lit by the look (part "roof_lamp", two lamps or more, a lit lens each), the spires are
+## washed from floods on the terrace (part "shikhara") and every washed face has a fitting within 3 m, every fitting
+## has its glare; the terrace carries marks darker and lighter than its wash at the near and middle levels (the damp
+## band, the spouts, relaid bays, the sun's bleaching), and the coping is one band at least 0.4 m wide all round.
+func test_the_lal_mandir_roof_is_lit_and_worn() -> void:
+	var lm: Dictionary = {}
+	for c: Dictionary in cases():
+		if c.id == "lal_mandir":
+			lm = c
+	var r := KitBuild.build(lm)
+	var lamps: Array = (r.get("lamps", {}) as Dictionary).get("roof_lamp", [])
+	t.ok(lamps.size() >= 2, "lal_mandir: %d roof lamps for the look to light (2 at least)" % lamps.size())
+	var l0: Dictionary = r.levels[0].parts
+	t.ok(l0.has("roof_lamp") and (l0.roof_lamp as Dictionary).has("glow"), "lal_mandir: the roof lamps are drawn with a lit lens (part roof_lamp, glow)")
+	t.ok((r.get("flood", {}) as Dictionary).has("shikhara") and l0.has("shikhara"), "lal_mandir: the spires are a part of their own, washed at night")
+	var fittings: Array = r.get("fittings", [])
+	t.ok(fittings.size() >= 5, "lal_mandir: %d lit fittings with glare (the floods and the lamps, 5 at least)" % fittings.size())
+	var faces := FloodLight.faces(r)
+	var far := 0.0
+	for f: Array in faces:
+		far = maxf(far, float(f[2]))
+	t.ok(faces.size() >= 3 and far <= 3.0, "lal_mandir: %d washed faces, each with a fitting within %.1f m (3 at most)" % [faces.size(), far])
+	var terrace := Color(TempleWear.TERRACE)
+	for lod in 2:
+		var darker := 0.0
+		var lighter := 0.0
+		var coping := 0.0
+		for part: String in r.levels[lod].parts:
+			for k: String in r.levels[lod].parts[part]:
+				var a: Array = r.levels[lod].parts[part][k]
+				var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+				var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
+				var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+				for i in range(0, idx.size(), 3):
+					var p0 := v[idx[i]]
+					var p1 := v[idx[i + 1]]
+					var p2 := v[idx[i + 2]]
+					var n := (p1 - p0).cross(p2 - p0)
+					if n.length() < 1e-6 or absf(n.normalized().y) < 0.9:
+						continue
+					var area := n.length() * 0.5
+					var y := (p0.y + p1.y + p2.y) / 3.0
+					var col := (cols[idx[i]] + cols[idx[i + 1]] + cols[idx[i + 2]]) / 3.0
+					if y > 9.951 and y < 9.975:
+						if col.get_luminance() < terrace.get_luminance() * 0.85:
+							darker += area
+						elif col.get_luminance() > terrace.get_luminance() * 1.1:
+							lighter += area
+					if absf(y - 10.6) < 0.01 and col.is_equal_approx(TempleRoof.COPING):
+						coping += area
+		t.ok(darker >= 60.0, "lal_mandir level %d: %.0f m2 of the terrace marked darker than its wash (damp, spouts, bays; 60 at least)" % [lod, darker])
+		# (the pale cores and mid rings of the sun's patches: their rims fade into the terrace and are not counted)
+		t.ok(lighter >= 12.0, "lal_mandir level %d: %.0f m2 bleached lighter by the sun (12 at least)" % [lod, lighter])
+		# the coping all round: 140 m of parapet at 0.45 m
+		t.ok(coping >= 140.0 * 0.4, "lal_mandir level %d: the coping is a band %.0f m2 (0.4 m all round at least)" % [lod, coping])

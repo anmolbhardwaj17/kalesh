@@ -18,6 +18,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { metalRough } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import { weldCopies } from './weld.mjs';
 import { attrsOf, CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampClass, paintTextures, positionsOf, stripHidden, WEIGHTS } from '../build.mjs';
 import { assign, CORNER } from './assign.mjs';
 import { emitterOf, lampRoles } from './lamps.mjs';
@@ -201,7 +202,7 @@ export function windByNormals(m) {
 }
 
 const partOfTri = (m, idx, t) => m.v[idx[t * 3] * STRIDE + 13];
-function byPart(m, idx, n) {
+export function byPart(m, idx, n) {
   const out = Array.from({ length: n }, () => []);
   for (let t = 0; t < idx.length / 3; t++) out[partOfTri(m, idx, t)].push(idx[t * 3], idx[t * 3 + 1], idx[t * 3 + 2]);
   return out.map((a) => Uint32Array.from(a));
@@ -252,10 +253,16 @@ export async function buildBody(id, opts = {}) {
   const RAW = !!map.raw;
   // pre-simplify the whole car (parts never share a vertex, so their borders stay), then the hidden part strip
   // the file's own surface, for the side keeper (gentle.sides, P2-455)
+  // P2-460: `gentle.normals: "surface"`: the file's own surface gives the normals (the authored ones wrinkle the fuel
+  // flap and crease the quarter round it at 1 to 3 m)
+  if (GENTLE && GENTLE.normals === 'surface') report.surfaceNormals = surfaceNormals(m, GENTLE.normal_deg ?? 50);
+  // P2-460 round 2: `gentle.weld`: the copies of a point the file's normals split, one vertex again once the surface
+  // gave them one normal (body/weld.mjs: the seams held the cut's vertices in rows and the panels rippled)
+  if (GENTLE && GENTLE.normals === 'surface' && GENTLE.weld) report.weld = weldCopies(m);
   const mFile = GENTLE && GENTLE.sides ? m : null;
   if (GENTLE) {
     m = gentleCut(m, order, GENTLE);
-    report.gentle = { first: m.idx.length / 3, layerLocked: m.layerLocked };
+    report.gentle = { first: m.idx.length / 3, layerLocked: m.layerLocked, fineTris: m.fineTris };
   } else if (!RAW && m.idx.length / 3 > PRE_MAX) {
     m.idx = simplifyPart(m, m.idx, PRE_MAX).idx;
     m = compact(m, m.idx);
@@ -298,7 +305,7 @@ export async function buildBody(id, opts = {}) {
     if (process.env.VDUMP_ONLY) throw new Error(`dumped to ${process.env.VDUMP_SIDES} (VDUMP_ONLY)`);
   }
   if (mFile) {
-    const { moves, ...ks } = keepSides(mFile, m, lv0, order, { push: GENTLE.sides.push_m, sheet: GENTLE.sides.sheet_m, gap: GENTLE.sides.gap_m });
+    const { moves, ...ks } = keepSides(mFile, m, lv0, order, { push: GENTLE.sides.push_m, sheet: GENTLE.sides.sheet_m, gap: GENTLE.sides.gap_m, skin: GENTLE.sides.skin_m });
     void moves;
     report.gentle.sides = ks;
   }
@@ -336,7 +343,7 @@ export async function buildBody(id, opts = {}) {
     return finishLevel(m, idx, {
       id: pi + 1, dent: noDent ? 0 : Math.min(1, dmg.dent_m / 0.12), noFlange: RAW, noEdge: RAW, snap: RAW || GENTLE ? 1e4 : 1e3,
       // a gentle player level keeps the file's own normals (its surface is the file's within a few mm)
-      renormal: !RAW && !(GENTLE && level === 0 && GENTLE.normals === 'file'), unify: !!(GENTLE && level === 0 && GENTLE.normals === 'file'), noAo: !!(GENTLE && level === 0),
+      renormal: !RAW && !(GENTLE && level === 0 && /^(file|surface)$/.test(GENTLE.normals)), unify: !!(GENTLE && level === 0 && /^(file|surface)$/.test(GENTLE.normals)), noAo: !!(GENTLE && level === 0),
       // P2-455: every cut level winds its triangles to its normals again, and at the player level a corner normal a fold
       // left gets the face's (a copy of the vertex: the traffic levels, seen at 6 m or more, keep their vertex count)
       rewind: !RAW, corners: !RAW && level === 0 && !(GENTLE && GENTLE.corners === false), cornerCos: GENTLE && typeof GENTLE.corners === 'number' ? GENTLE.corners : undefined,
@@ -614,16 +621,106 @@ export function gentleCut(m, order, g) {
   });
   const ll = g.layers === false ? { lock: new Uint8Array(m.v.length / STRIDE), count: 0 } : layerLock(m, exterior, { reach: g.layer_m ?? 0.008 });
   const all = [];
+  const fine = (g.fine || []).map((f) => ({ ...f, re: new RegExp(f.part) }));
+  let fineTris = 0;
   order.forEach((pid, pi) => {
     const cabin = pid.startsWith('interior');
-    const out = cabin
-      ? simplifyPart(m, parts[pi], g.interior ?? 25000).idx
-      : MeshoptSimplifier.simplifyWithAttributes(parts[pi], pos, 3, attrs, 10, WEIGHTS, ll.lock, 0, g.part_err?.[pid] ?? g.err ?? 0.001, ['LockBorder'])[0];
-    for (const v of out) all.push(v);
+    const err = g.part_err?.[pid] ?? g.err ?? 0.001;
+    const cut = (ix, e) => MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, ll.lock, 0, e, ['LockBorder'])[0];
+    if (cabin) {
+      for (const v of simplifyPart(m, parts[pi], g.interior ?? 25000).idx) all.push(v);
+      return;
+    }
+    // fine boxes (gentle.fine, P2-460): a small shape the part's error erases (a door handle's recess, 1 cm deep, cut
+    // at 5 mm to a pinched tent of long triangles) is cut apart at its own error; the box's edge is an open border of
+    // both halves, so it stays exact on both sides (no crack), and the second cut leaves the box's vertices alone
+    const mine = fine.filter((f) => f.re.test(pid));
+    if (!mine.length) {
+      for (const v of cut(parts[pi], err)) all.push(v);
+      return;
+    }
+    const groups = mine.map(() => []);
+    const rest = [];
+    const ix = parts[pi];
+    for (let t = 0; t < ix.length; t += 3) {
+      const c = [0, 1, 2].map((a) => (m.v[ix[t] * STRIDE + a] + m.v[ix[t + 1] * STRIDE + a] + m.v[ix[t + 2] * STRIDE + a]) / 3);
+      const k = mine.findIndex((f) => [0, 1, 2].every((a) => Math.abs(c[a] - f.at[a]) <= f.size[a] / 2));
+      (k >= 0 ? groups[k] : rest).push(ix[t], ix[t + 1], ix[t + 2]);
+    }
+    for (const v of cut(Uint32Array.from(rest), err)) all.push(v);
+    groups.forEach((gr, k) => {
+      if (!gr.length) return;
+      const out = cut(Uint32Array.from(gr), mine[k].err);
+      fineTris += out.length / 3;
+      for (const v of out) {
+        all.push(v);
+        ll.lock[v] = 1;
+      }
+    });
   });
   const out = compactLocked(m, Uint32Array.from(all), ll.lock);
   out.layerLocked = ll.count;
+  out.fineTris = fineTris;
   return out;
+}
+
+/**
+ * The normals of the file's own surface (P2-460, map `gentle.normals: "surface"`): every vertex takes the area weighted
+ * mean of the file's faces round its point (welded at 0.1 mm within its part) that face within `deg` of its own normal,
+ * so the file's hard edges stay hard. Why: the file's authored normals are uneven on some panels (the fuel flap reads
+ * wrinkled and the quarter round it creased in a smooth shade of the full file, though its faces are flat and smooth);
+ * the dense surface (1.3 M triangles) is the panel's true shape, and the gentle cut keeps its vertices. In place;
+ * answers the vertices changed.
+ */
+export function surfaceNormals(m, deg = 50) {
+  const n = m.v.length / STRIDE;
+  const id = new Map();
+  const kid = new Int32Array(n);
+  for (let j = 0; j < n; j++) {
+    const o = j * STRIDE;
+    const k = `${Math.round(m.v[o] * 1e4)},${Math.round(m.v[o + 1] * 1e4)},${Math.round(m.v[o + 2] * 1e4)},${m.v[o + 13]}`;
+    if (!id.has(k)) id.set(k, id.size);
+    kid[j] = id.get(k);
+  }
+  const T = m.idx.length / 3;
+  const fn = new Float64Array(T * 3);
+  const count = new Int32Array(id.size + 1);
+  for (let t = 0; t < T; t++) {
+    const a = m.idx[t * 3] * STRIDE, b = m.idx[t * 3 + 1] * STRIDE, c = m.idx[t * 3 + 2] * STRIDE;
+    const u = [m.v[b] - m.v[a], m.v[b + 1] - m.v[a + 1], m.v[b + 2] - m.v[a + 2]];
+    const w = [m.v[c] - m.v[a], m.v[c + 1] - m.v[a + 1], m.v[c + 2] - m.v[a + 2]];
+    fn[t * 3] = u[1] * w[2] - u[2] * w[1];
+    fn[t * 3 + 1] = u[2] * w[0] - u[0] * w[2];
+    fn[t * 3 + 2] = u[0] * w[1] - u[1] * w[0];
+    for (let k = 0; k < 3; k++) count[kid[m.idx[t * 3 + k]] + 1]++;
+  }
+  for (let i = 1; i < count.length; i++) count[i] += count[i - 1];
+  const list = new Int32Array(count[count.length - 1]);
+  const fill = count.slice(0, -1);
+  for (let t = 0; t < T; t++) for (let k = 0; k < 3; k++) list[fill[kid[m.idx[t * 3 + k]]]++] = t;
+  const cos = Math.cos((deg * Math.PI) / 180);
+  let changed = 0;
+  for (let j = 0; j < n; j++) {
+    const o = j * STRIDE;
+    const n0 = [m.v[o + 3], m.v[o + 4], m.v[o + 5]];
+    const s = [0, 0, 0];
+    for (let q = count[kid[j]]; q < count[kid[j] + 1]; q++) {
+      const t = list[q];
+      const f = [fn[t * 3], fn[t * 3 + 1], fn[t * 3 + 2]];
+      const l = Math.hypot(...f) || 1;
+      if ((f[0] * n0[0] + f[1] * n0[1] + f[2] * n0[2]) / l < cos) continue;
+      s[0] += f[0];
+      s[1] += f[1];
+      s[2] += f[2];
+    }
+    const l = Math.hypot(...s);
+    if (l < 1e-15) continue;
+    m.v[o + 3] = s[0] / l;
+    m.v[o + 4] = s[1] / l;
+    m.v[o + 5] = s[2] / l;
+    changed++;
+  }
+  return changed;
 }
 
 /** compact() that carries a per vertex lock (m.lock or `lock`) to the new vertex order. */
@@ -637,7 +734,7 @@ export function compactLocked(m, idx, lock = m.lock) {
 }
 
 /** The gentle second cut: `total` shared over the parts by their size, borders locked, the error at most g.max_err. */
-function gentleShare(m, order, parts, total, g) {
+export function gentleShare(m, order, parts, total, g) {
   const ids = order.filter((p, pi) => parts[pi].length);
   const avail = Object.fromEntries(order.map((p, pi) => [p, parts[pi].length / 3]));
   const tgt = share(ids, avail, avail, total);

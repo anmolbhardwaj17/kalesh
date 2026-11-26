@@ -36,6 +36,8 @@ var _cool := 0.0
 var puffs := 0
 var puff_age := 99.0
 var heat := 0.0
+## The haze's light by the hour (smoke_light), read with the heat.
+var smoke_lit := 1.0
 var haze_now := 0.0
 ## Fixes the effects for the cost probe: "" as the engine says, "off" none, "all" haze, a puff each second and the
 ## shimmer at full heat; "haze", "puff" or "shimmer" that one alone at its fullest.
@@ -48,6 +50,15 @@ var _tick := 0
 static func heat_weight(hour: float) -> float:
 	var h := fposmod(hour, 24.0)
 	return clampf((h - 11.0) / 1.0, 0.0, 1.0) * clampf((19.0 - h) / 0.5, 0.0, 1.0)
+
+
+## How much light the pale haze takes by the hour (P2-460 round 2): the haze is drawn unshaded, so at night it glowed as
+## a milky smear under the rear bumper with nothing to light it (bichhoo_close_rear_night); full by day, a dim grey at
+## night (a street lamp's share), ramped through dusk and dawn.
+static func smoke_light(hour: float) -> float:
+	var h := fposmod(hour, 24.0)
+	var day := clampf((h - 5.0) / 1.5, 0.0, 1.0) * clampf((19.5 - h) / 1.5, 0.0, 1.0)
+	return lerpf(0.16, 1.0, day)
 
 
 ## The haze's share (0..1) at an rpm and load: full at idle off load, gone by twice the idle rpm or on load.
@@ -178,6 +189,7 @@ func step(rpm: float, eng_load: float, dt: float) -> void:
 	if _tick % HOUR_EVERY == 0:
 		var dc := get_node_or_null("/root/DayClock")
 		heat = heat_weight(float(dc.hour)) if dc != null else 0.0
+		smoke_lit = smoke_light(float(dc.hour)) if dc != null else 1.0
 	_tick += 1
 	var fire := gate(eng_load, rpm, dt)
 	# the cost probe's fixed modes: "off" hides what is still alive too (the A/B's off frames draw none of it); "all"
@@ -198,7 +210,7 @@ func step(rpm: float, eng_load: float, dt: float) -> void:
 	haze_now = haze_ratio(rpm, idle_rpm, eng_load)
 	haze.emitting = haze_now > 0.05
 	# a thinner haze as the rpm rises (the colour multiplies the ramp's)
-	haze.color = Color(1, 1, 1, maxf(0.05, haze_now))
+	haze.color = Color(smoke_lit, smoke_lit, smoke_lit, maxf(0.05, haze_now))
 	if fire:
 		puff.restart()
 	_set_heat(heat)

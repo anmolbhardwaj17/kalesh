@@ -110,7 +110,14 @@ void fragment() {
 		ALPHA = clamp(mix(tint.a, 0.95, f) + sat * 0.2, 0.0, 1.0);
 		ROUGHNESS = 0.04;
 		METALLIC = 0.15;
-		SPECULAR = 0.9;
+		// P2-460: by night the sky high above holds nothing but the moon, and glass this smooth mirrors the sky's moon
+		// disc as a sharp white dot with a halo (the P2-341 verifier: "light in the cabin with no source": the
+		// windscreen's top and the rear screen reflect the same direction, up and behind the car, out of the shot).
+		// Glass facing up into a night sky reflects 3 percent as much (the moon in the sky radiance is that bright: at a fifth
+		// the dot stayed; a real screen's film and dust dim it too); the
+		// horizon, where the city's glow is, keeps it (and the night glow below)
+		vec3 rv_sky = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+		SPECULAR = 0.9 * (1.0 - 0.97 * smoothstep(0.3, 0.8, kit_night) * smoothstep(0.2, 0.5, rv_sky.y));
 		EMISSION = sat > 0.5 && c.r > c.g * 2.0 ? c * 0.8 * kit_night : vec3(0.0);
 		// the night city in the glass (P2-455): a night sky gives the glass nothing to reflect and it reads pure black;
 		// a street at night has a warm haze low over the roofs and lamps along it, so the glass takes a sheen of that
@@ -122,4 +129,28 @@ void fragment() {
 			EMISSION += glow * (0.45 + 0.55 * f) * smoothstep(0.3, 0.8, kit_night);
 		}
 	}
+}
+
+
+// The direct lights (P2-460): Godot's own model (Lambert, GGX with Schlick and a Smith term), except that by night the
+// directional light (the moon) gives the glass only a soft, dim highlight: at the glass's 0.04 roughness the moon's
+// highlight is a blown white dot with a halo whatever the specular share (the sky radiance above is handled by SPECULAR
+// in fragment). Street lamps and head lamps (omni and spot lights) keep their sharp highlights: those sources are seen.
+void light() {
+	float ndl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	DIFFUSE_LIGHT += ndl * ATTENUATION * LIGHT_COLOR / PI;
+	float moon = LIGHT_IS_DIRECTIONAL ? smoothstep(0.3, 0.8, kit_night) : 0.0;
+	float r = mix(ROUGHNESS, 0.3, moon);
+	float a = max(r * r, 0.0015);
+	float a2 = a * a;
+	vec3 h = normalize(VIEW + LIGHT);
+	float ndh = clamp(dot(NORMAL, h), 0.0, 1.0);
+	float ndv = clamp(dot(NORMAL, VIEW), 0.0001, 1.0);
+	float dd = ndh * ndh * (a2 - 1.0) + 1.0;
+	float d = a2 / (PI * dd * dd);
+	float k = a * 0.5;
+	float vis = 0.25 / max((ndl * (1.0 - k) + k) * (ndv * (1.0 - k) + k), 0.0001);
+	float f0 = mix(0.072, 0.5, METALLIC);
+	float f = f0 + (1.0 - f0) * pow(1.0 - clamp(dot(VIEW, h), 0.0, 1.0), 5.0);
+	SPECULAR_LIGHT += d * vis * f * ndl * ATTENUATION * LIGHT_COLOR * mix(1.0, 0.1, moon);
 }

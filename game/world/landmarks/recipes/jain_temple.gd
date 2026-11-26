@@ -34,6 +34,10 @@ const PARAPET_Y := 10.6
 const STREET_M := 45.0
 ## The chamfer cut off every corner of the massing at the near level (m).
 const CHAMFER_M := 0.08
+## (P2-433 round 2, the critic on round 1: "dusk and night the roof is a dark maroon square ... nothing on it is lit")
+## The spires' night wash from the floods at their feet on the terrace (jain_temple_roof_fittings.gd): level 0's stone
+## (lib_surface `flood`, strongest low and falling off up the spire) and the far levels' (landmark_haze.gdshader).
+const SPIRE_FLOOD := {"matte": 0.8, "far": 0.5}
 ## Jain flag: red, yellow, white, green and blue bands.
 const FLAG := [Color("#c8262b"), Color("#f2c230"), Color("#f2f0ea"), Color("#2f8a3a"), Color("#1f4fa0")]
 
@@ -78,12 +82,17 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 			_side(m, s, lod, float(s.street) >= 0.0 and float(s.street) <= STREET_M, k == entry)
 	# the shikharas over the sanctum: two tall spires and a smaller one between, set back from the entrance front
 	var spires := _spire_spots(ring, sides, entry)
-	# the terrace, the parapet and the roof fittings; the corner chhatris on their pedestals (the pedestal corners)
+	# the terrace, the parapet, its wear and the roof fittings with their lamps; the corner chhatris on their pedestals
+	var lamps := []
 	if lod <= 2:
-		var corners := Roof.build(m, ring, _chamfer(ring, CHAMFER_M) if lod == 0 else ring, ROOF_Y + 0.35, PARAPET_Y, WALL, TRIM, lod, spires, sides[entry] if entry >= 0 else {})
-		for c: Vector2 in corners:
+		var roof_r := Roof.build(m, ring, _chamfer(ring, CHAMFER_M) if lod == 0 else ring, ROOF_Y + 0.35, PARAPET_Y, WALL, TRIM, lod, spires, sides[entry] if entry >= 0 else {}, sides)
+		lamps = roof_r.lamps
+		m.use("temple")
+		for c: Vector2 in roof_r.corners:
 			Parts.chhatri(m, Vector3(c.x, PARAPET_Y, c.y), 1.3, 3.4, maxi(lod, 1), WALL, TRIM, 4, false)
 	var top := PARAPET_Y
+	# (P2-433 round 2) the spires in a part of their own: the floods on the terrace wash them at night (SPIRE_FLOOD)
+	m.use("shikhara")
 	for sp: Dictionary in spires:
 		var at: Vector2 = sp.c
 		var h: float = sp.h
@@ -94,7 +103,11 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 		top = maxf(top, ROOF_Y + 1.4 + h)
 		if bool(sp.get("flag", false)) and lod <= 1:
 			_flag(m, Vector3(at.x, ROOF_Y + 1.4 + h * 0.9, at.y), 3.2, 1.6)
-	return {"heightM": top, "heightPart": "the kalash of the tallest shikhara"}
+	m.use("temple")
+	var out := {"heightM": top, "heightPart": "the kalash of the tallest shikhara", "flood": {"shikhara": SPIRE_FLOOD}}
+	if not lamps.is_empty():
+		out["lamps"] = {"roof_lamp": lamps}
+	return out
 
 
 ## A ring with every corner cut by a chamfer of `e` m along both its sides (corners of sides shorter than 3 e stay).

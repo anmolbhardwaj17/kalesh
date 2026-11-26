@@ -10,7 +10,8 @@
 //             sunlit wall keeps its detail, nudged off the shader's brick test so a painted wall never shows brick)
 //   range     {h: [min, max] degrees, s: [min, max], v: [min, max]} of the colours
 //   map       palette word -> up to 3 nearest kit colours (CIE Lab): the game repaints a wall the bake tinted with
-//             that word in one of them (game/world/kits/module_library.gd wall_tint); brick words keep their colour
+//             that word in one of them (game/world/kits/module_library.gd wall_tint); brick words and place words
+//             (PLACE_WORDS) keep their colour
 // and the palette itself as kits.json `palette` (the game cannot read harness/data). Also writes a crop sheet,
 // harness/reports/kits/wall_samples.jpg: every rectangle enlarged next to its colour, to check it sits on a wall.
 //   node tools/kits/sample_walls.mjs
@@ -25,6 +26,14 @@ const SAMPLES = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/kits/wall_samp
 const PALETTE = JSON.parse(fs.readFileSync(path.join(ROOT, 'harness/data/areas/palette.json'), 'utf8'));
 /** Palette words that draw the brick layer: they keep their own colour. */
 export const BRICK_WORDS = ['brown_brick', 'brick_red', 'orange_brick', 'red_sandstone'];
+/**
+ * (P2-433) Palette words sampled from a dated photo of one place, for a blueprint that paints that place: they keep
+ * their own colour in every kit (an area kit would repaint them with its own area's photo colours, so Old Lajpat Rai
+ * Market's red came out as Janpath's mauve and GB Road's olive grey).
+ */
+export const PLACE_WORDS = ['market_red', 'market_red_faded'];
+/** The words every kit leaves as the bake painted them. */
+export const KEEP_WORDS = [...BRICK_WORDS, ...PLACE_WORDS];
 
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const toHex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
@@ -119,7 +128,7 @@ async function main() {
     const map = {};
     for (const [word, h] of Object.entries(PALETTE)) {
       if (word.startsWith('_') || word === 'glass_tint') continue;
-      if (BRICK_WORDS.includes(word)) {
+      if (KEEP_WORDS.includes(word)) {
         map[word] = [h];
         continue;
       }

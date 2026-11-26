@@ -76,3 +76,4 @@ One line per gotcha. Detail behind a short line: `harness/state/knowledge_archiv
 
 ## Tunnels (owner rules)
 - Fittings turn to their own segment, never the run's direction (owner 2026-11-14), and hang flush, undersides 1.1 to 1.4 m under the soffit (the camera rides about 2 m under it; owner). Wear is directional, road detail is of the decal kind, specular low and rough (owner); worn paint has ragged edges (owner). Pragati Maidan garlands only in TUN-T1 near its mouths, full to 22 m, none past 50 m (owner 2026-11-15). [P2-032, P2-074]
+- An area kit repaints every painted palette word with its own area's photo colours (kits.json walls.map: market kit reds come out as Janpath's mauve, hardware kit's as GB Road's olive grey); a restyle that must show a place's own colour uses a place word (palette.json `market_red`, kept by every kit, sample_walls.mjs PLACE_WORDS). [P2-433]

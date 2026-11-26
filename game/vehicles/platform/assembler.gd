@@ -86,7 +86,7 @@ static func paint_of(v: Node3D, t: Resource, paint: Color) -> Color:
 	if own is Color and (own as Color).a > 0.0:
 		return own
 	if t != null and str(t.get_meta("paints", "")) != "":
-		var c := CarPaint.pick(str(t.get_meta("paints")), CarPaint.seed_of(v))
+		var c := CarPaint.pick(str(t.get_meta("paints")), CarPaint.seed_of(v), t.get_meta("paint_weights", []))
 		if c.a > 0.0:
 			return c
 	return paint

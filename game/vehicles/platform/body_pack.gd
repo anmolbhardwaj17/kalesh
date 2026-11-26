@@ -32,8 +32,10 @@ const CAR_TRIS := 28300
 ## A pack may carry its own level 0 budget `car_tris` (2026-11-26, orchestrator and owner: the player's own car up to
 ## 80,000 triangles with its wheels; P2-344 round 2, orchestrator 2026-11-26: an imported body's player level is a
 ## gentle cut of 200,000 to 300,000 triangles with its wheels, since only one is on screen), at most this: 300,000 less
-## four imported wheels of about 4,900 and the running gear (about 6,300).
-const CAR_TRIS_MAX := 275000
+## four imported wheels of about 4,900 and the running gear (about 6,300). P2-460: 277,000, as the Bichhoo's wheels and
+## running gear measure about 23,900 (platform_bichhoo wholeCar 297,642 with a 273,700 body); its handle recesses and
+## fuel flap cut finer (tools/vehicles/bodies/suv_bichhoo.parts.json gentle.fine) need about 2,000 more.
+const CAR_TRIS_MAX := 277000
 ## The parts every car body has; one of REAR closes the back.
 const REQUIRED_PARTS := ["bumper_f", "bumper_r", "bonnet", "door_fl", "door_fr", "roof", "glass_screen", "lamp_head_l",
 	"lamp_head_r", "lamp_tail_l", "lamp_tail_r"]

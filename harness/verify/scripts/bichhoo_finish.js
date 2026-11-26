@@ -6,7 +6,8 @@
 // the critic's views (bay_front34, bay_rear34, bay_side, bay_chase, bay_lamp_fl, bay_wheel_fl by day; bay_front34,
 // bay_rear34 and the side close at night, 21:00).
 // params: {car (build sheet id, default suv_bichhoo), tag (shot suffix, default bichhoo), night (false: day only),
-// only (a list of view names: those alone)}.
+// only (a list of view names: those alone), paint ('#rrggbb': a respray before the views, P2-460 round 2: the
+// _bichhoo and _raw views in the same grey, so a ripple compares fairly; a near-white paint hides it)}.
 // Shots bichhoo_<view>_<tag> (day) and bichhoo_<view>_night_<tag>. Checks: the car is the asked pack and
 // body_pack_check passes; every view is posed.
 const S = window.__sim;
@@ -26,6 +27,11 @@ await S.waitSim(2.5);
 const b = await D.car('body');
 if (!b.check.ok) problems.push(`body_pack_check fails: ${b.check.errors.slice(0, 6).join(', ')}`);
 S.log('body', { ok: b.check.ok, tris: b.check.stats.tris, drawCalls: b.car.drawCalls });
+if (P.paint) {
+  const pr = await D.car('paint', { colour: P.paint });
+  if (!pr || pr.ok === false) problems.push(`car('paint') did not take ${P.paint}: ${pr && pr.error}`);
+  await D.frames(2);
+}
 // eye and target in the car's frame (front -Z, x right), metres; the first four are platform_import's close views
 const CLOSE = {
   close_front34: [[-2.3, 1.5, -3.6], [-0.4, 0.8, -1.4], 40],

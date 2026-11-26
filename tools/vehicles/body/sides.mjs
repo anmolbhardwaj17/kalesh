@@ -20,6 +20,11 @@
 //   to within `gap` of the next surface in front of it;
 // - an under-layer: a vertex not of the paint class with a painted face of another part facing the same way 0 to
 //   `sheet` in front of it moves back along its normal by `push`, never past the next surface behind it.
+// - an under-skin piece (P2-460): a vertex not of the paint class that lies under a painted face of any part (its foot
+//   inside the face, 0 to `sheet` behind it) moves back along that face's normal by `push`, never past a surface of
+//   another part behind it. The under-layer rule looks along the vertex's own normal, which misses a small solid under
+//   the skin (a door hinge's knuckle 0.6 mm under door_fl's skin, its normals every way: the black tick on the front
+//   door at 1.3 m, bichhoo_close_shut) and a part's own frame under its own skin (the specks on door_fl).
 // The skins never move (they see out, or they are paint), so no panel the player sees changes shape.
 import { buildGrid, allHits, faceNormal, firstHit } from './rays.mjs';
 import { STRIDE } from '../build.mjs';
@@ -53,14 +58,16 @@ function tilted(n, deg) {
 /**
  * m0: the file's merged buffer (before the cut), m: the cut buffer, lv0: the cut level's index lists by part (into m),
  * order: the part ids, opts {push (m, default 0.008), sheet (m, default 0.003), gap (m, default 0.0005), skip (pid ->
- * true to leave a part out: the cabin, glass and lenses by default)}. Moves vertices of m in place; answers
- * {backs, unders, moved, capped, parts}.
+ * true to leave a part out: the cabin, glass and lenses by default), skins (false: no under-skin rule), skin (m: how deep under a skin it looks, default sheet)}. Moves vertices
+ * of m in place; answers {backs, unders, skins, moved, capped, parts}.
  */
 export function keepSides(m0, m, lv0, order, opts = {}) {
   const push = opts.push ?? 0.008;
   const sheet = opts.sheet ?? 0.003;
   const gap = opts.gap ?? 0.0005;
   const self = 5e-5;
+  // how deep under a skin the under-skin rule looks (the cut's chord sinks a skin by up to about 7 mm)
+  const skinM = opts.skin ?? sheet;
   const skip = opts.skip ?? ((pid) => pid.startsWith('interior') || pid.startsWith('glass') || pid.startsWith('lens'));
   const live = order.map((pid) => !skip(pid));
   // the file's soup: every part (the cabin too: a face that looks into the cabin does not see out of the car), glass
@@ -91,6 +98,53 @@ export function keepSides(m0, m, lv0, order, opts = {}) {
     }
     return false;
   };
+  // the painted faces near a point: a 3x3x3 block of cells of the file grid
+  const paintNear = (p) => {
+    const c = [0, 1, 2].map((a) => Math.floor((p[a] - gFile.lo[a]) / gFile.cell));
+    const out = new Set();
+    for (let x = c[0] - 1; x <= c[0] + 1; x++) {
+      for (let y = c[1] - 1; y <= c[1] + 1; y++) {
+        for (let z = c[2] - 1; z <= c[2] + 1; z++) {
+          if (x < 0 || y < 0 || z < 0 || x >= gFile.n[0] || y >= gFile.n[1] || z >= gFile.n[2]) continue;
+          const ci = (x * gFile.n[1] + y) * gFile.n[2] + z;
+          for (let k = gFile.start[ci]; k < gFile.start[ci + 1]; k++) if (clsOf(gFile.list[k]) === PAINT) out.add(gFile.list[k]);
+        }
+      }
+    }
+    return out;
+  };
+  const outCache = new Map();
+  // the painted face a point lies under (its foot inside the face, 0 to `sheet` behind it): that face's normal, or null
+  const underSkin = (p) => {
+    let best = null;
+    let bestS = -Infinity;
+    for (const t of paintNear(p)) {
+      const ia = gFile.idx[t * 3] * 3, ib = gFile.idx[t * 3 + 1] * 3, ic = gFile.idx[t * 3 + 2] * 3;
+      const P = gFile.pos;
+      const n = faceNormal(gFile, t);
+      const s = (p[0] - P[ia]) * n[0] + (p[1] - P[ia + 1]) * n[1] + (p[2] - P[ia + 2]) * n[2];
+      if (s >= -self || s < -skinM || s <= bestS) continue;
+      // the foot's barycentric coordinates
+      const q = [p[0] - n[0] * s, p[1] - n[1] * s, p[2] - n[2] * s];
+      const e1 = [P[ib] - P[ia], P[ib + 1] - P[ia + 1], P[ib + 2] - P[ia + 2]];
+      const e2 = [P[ic] - P[ia], P[ic + 1] - P[ia + 1], P[ic + 2] - P[ia + 2]];
+      const w = [q[0] - P[ia], q[1] - P[ia + 1], q[2] - P[ia + 2]];
+      const d11 = e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2], d12 = e1[0] * e2[0] + e1[1] * e2[1] + e1[2] * e2[2];
+      const d22 = e2[0] * e2[0] + e2[1] * e2[1] + e2[2] * e2[2];
+      const w1 = w[0] * e1[0] + w[1] * e1[1] + w[2] * e1[2], w2 = w[0] * e2[0] + w[1] * e2[1] + w[2] * e2[2];
+      const den = d11 * d22 - d12 * d12;
+      if (den < 1e-20) continue;
+      const u = (d22 * w1 - d12 * w2) / den, v = (d11 * w2 - d12 * w1) / den;
+      if (u < 0 || v < 0 || u + v > 1) continue;
+      // a skin sees out of the car (a hem's inner face, paint facing into the door, is no skin: a point behind it is
+      // between it and the skin, and moving it back along that face's normal would bring it out)
+      if (!outCache.has(t)) outCache.set(t, seesOut([(P[ia] + P[ib] + P[ic]) / 3, (P[ia + 1] + P[ib + 1] + P[ic + 1]) / 3, (P[ia + 2] + P[ib + 2] + P[ic + 2]) / 3], n));
+      if (!outCache.get(t)) continue;
+      best = n;
+      bestS = s;
+    }
+    return best;
+  };
   const verts = new Set();
   lv0.forEach((ix, pi) => {
     if (live[pi]) for (const v of ix) verts.add(v);
@@ -98,6 +152,7 @@ export function keepSides(m0, m, lv0, order, opts = {}) {
   const moves = new Map();
   let backs = 0;
   let unders = 0;
+  let skins = 0;
   let capped = 0;
   const parts = {};
   for (const v of verts) {
@@ -126,6 +181,20 @@ export function keepSides(m0, m, lv0, order, opts = {}) {
       if (d > -push) capped++;
       if (d < 0) unders++;
       else d = 0;
+    } else if (cls !== PAINT && opts.skins !== false) {
+      const sn = underSkin(p);
+      if (sn) {
+        // back along the skin's normal, short of the next surface of another part behind
+        const hb = allHits(gFile, p[0], p[1], p[2], -sn[0], -sn[1], -sn[2], self, push + gap);
+        const prev = hb.filter((h) => partOf(h.tri) !== pid).reduce((a, h) => Math.min(a, h.t), Infinity);
+        const dd = Math.min(push, prev - gap);
+        if (dd < push) capped++;
+        if (dd > 0) {
+          skins++;
+          moves.set(v, [-sn[0] * dd, -sn[1] * dd, -sn[2] * dd]);
+          parts[order[pid]] = (parts[order[pid]] || 0) + 1;
+        }
+      }
     }
     if (d) {
       moves.set(v, d);
@@ -134,8 +203,12 @@ export function keepSides(m0, m, lv0, order, opts = {}) {
   }
   for (const [v, d] of moves) {
     const o = v * STRIDE;
+    if (Array.isArray(d)) {
+      for (let a = 0; a < 3; a++) m.v[o + a] += d[a];
+      continue;
+    }
     const l = Math.hypot(m.v[o + 3], m.v[o + 4], m.v[o + 5]);
     for (let a = 0; a < 3; a++) m.v[o + a] += (m.v[o + 3 + a] / l) * d;
   }
-  return { backs, unders, moved: moves.size, capped, parts, moves };
+  return { backs, unders, skins, moved: moves.size, capped, parts, moves };
 }

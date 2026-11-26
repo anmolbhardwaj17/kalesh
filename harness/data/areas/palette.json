@@ -1,5 +1,5 @@
 {
- "_doc": "Colour words used by the area profiles and the swatch each one means in the kit (P2-004). The swatches are look decisions for the stand-in kit, not measured: red_sandstone and red_orange_plaster are the two hex values the area sheets give (Red Fort sheet 'Buildings' #a4533b, Jantar Mantar sheet 'Buildings' #c0502d); the rest are read from the sheets' colour words. The Style Bible and the facade kit may retune a swatch; a profile only ever names the word.",
+ "_doc": "Colour words used by the area profiles and the swatch each one means in the kit (P2-004). The swatches are look decisions for the stand-in kit, not measured: red_sandstone and red_orange_plaster are the two hex values the area sheets give (Red Fort sheet 'Buildings' #a4533b, Jantar Mantar sheet 'Buildings' #c0502d); the rest are read from the sheets' colour words. market_red and market_red_faded (P2-433) are the painted red of Old Lajpat Rai Market on Netaji Subhash Marg and its sun-faded, peeling form, read from the owner's Street View frame 03 (October 2025, harness/design/reference/owner/netaji_subhash_marg/03: walls #aa5f50 to #af705a, hue 10 to 15) and kept off the kit shader's brick test; every kit keeps them as painted (tools/kits/sample_walls.mjs PLACE_WORDS). The Style Bible and the facade kit may retune a swatch; a profile only ever names the word.",
  "white_render": "#ece8dc",
  "cream": "#e8dcc0",
  "cream_yellow": "#e6d79a",
@@ -19,6 +19,8 @@
  "painted_blue": "#6f94c4",
  "painted_yellow": "#e2c04f",
  "faded_pink": "#d7a9a0",
+ "market_red": "#b35c49",
+ "market_red_faded": "#bd7563",
  "faded_green": "#a9bba0",
  "faded_blue": "#8fa8bd",
  "teal": "#3f8f8c",
