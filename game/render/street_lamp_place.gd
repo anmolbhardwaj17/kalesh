@@ -24,6 +24,9 @@ const MAST_KIND := "lamp_street_pole"
 const MAST_LIGHTS := [Vector3(1.75, 9.27, 0.0), Vector3(-1.75, 9.27, 0.0)]
 const MAST_TIP := 0.6
 const MEDIAN_UP := 0.5
+## (P2-430) A zone's lit heads keep this share of the rig's near decal (street_lamps.gd NEAR_DECAL): its lamps stand in
+## pairs 35 m apart and their pools read as pools (the long decal filled the road between them, pool over mid-span 0.94).
+const FIXED_NEAR := 0.3
 ## Lamps a zone's blueprint places (P2-164): game/data/street_lamps_fixed.json. Inside a zone's box the lattice places
 ## no pole on a car road; the zone's own masts and poles stand there instead (fixed()).
 const FIXED_PATH := "res://data/street_lamps_fixed.json"
@@ -128,7 +131,7 @@ static func zones_from(data: Dictionary, off: Vector2) -> Array:
 		for l: Dictionary in z.get("lamps", []):
 			var a: Array = l.at_km
 			var w := _km(Vector2(float(a[0]), float(a[1])), off)
-			lamps.append({"kind": str(l.kind), "at": Vector3(w.x, 0.0, w.y), "side": str(l.get("side", "east")), "arms": float(l.get("arms_deg", NAN)), "tip": float(l.get("tip", MAST_TIP)), "gain": float(l.get("gain", 1.0)), "reach": float(l.get("reach_m", 0.0))})
+			lamps.append({"kind": str(l.kind), "at": Vector3(w.x, 0.0, w.y), "side": str(l.get("side", "east")), "arms": float(l.get("arms_deg", NAN)), "tip": float(l.get("tip", MAST_TIP)), "gain": float(l.get("gain", 1.0)), "reach": float(l.get("reach_m", 0.0)), "kerb": l.has("side")})
 		out.append({"id": str(z.id), "rect": Rect2(Vector2(minf(p0.x, p1.x), minf(p0.y, p1.y)), (p1 - p0).abs()), "slide": float(z.get("slide_m", 6.0)), "lamps": lamps})
 	return out
 
@@ -160,9 +163,14 @@ static func fixed(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, zo
 			while not done and k <= int(z.slide) * 2:
 				var s := float(floori((k + 1) * 0.5)) * (1.0 if k % 2 == 1 else -1.0)
 				k += 1
-				var spot := _snap(stream, at, str(l.kind), str(l.side), s) if is_nan(float(l.get("arms", NAN))) else _stand(stream, at, float(l.arms), s)
+				# (P2-430) a mast with a `side` stands on that kerb as a pole does, one arm over the road and one over the
+				# footpath behind it (owner Street View 01: the fort side's twin-arm masts)
+				var kerb: bool = l.kind == "mast" and bool(l.get("kerb", false))
+				var spot := _snap(stream, at, "pole" if kerb else str(l.kind), str(l.side), s) if is_nan(float(l.get("arms", NAN))) else _stand(stream, at, float(l.arms), s)
 				if spot.is_empty() or not is_free(space, spot.foot):
 					continue
+				if kerb:
+					spot.out2 = -(spot.out as Vector3)
 				done = true
 				if l.kind == "mast":
 					masts.append([spot.foot, spot.out, spot.out2, float(l.get("tip", MAST_TIP)), float(l.get("gain", 1.0)), float(l.get("reach", 0.0))])
@@ -314,3 +322,17 @@ static func old_at(boxes: Array, p: Vector3) -> bool:
 		if r.has_point(Vector2(p.x, p.z)):
 			return true
 	return false
+
+
+## (P2-430, the look judge: lamp heads buried in tree crowns, the leaves lit bright green) The trees keep their crowns
+## clear of the heads a zone's blueprint placed (`heads` of the rig, `fixed` their indices; vegetation.gd set_clear: cut
+## back or kept lower).
+static func clear_crowns(stream: Node, heads: Array[Vector3], fixed: Array[int]) -> void:
+	var veg: Variant = stream.get("vegetation") if stream != null else null
+	if veg == null or not (veg as Object).has_method("set_clear"):
+		return
+	var pts := PackedVector3Array()
+	for i in fixed:
+		if i < heads.size():
+			pts.append(heads[i])
+	veg.set_clear(pts)

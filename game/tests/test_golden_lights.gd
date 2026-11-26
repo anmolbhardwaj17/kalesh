@@ -10,8 +10,10 @@ var tree: SceneTree
 
 ## P2-164: the golden street's lamps follow its blueprint (game/data/street_lamps_fixed.json from
 ## harness/data/blueprints/chandni_chowk_main.json golden D1 and F1): 4 twin-arm masts on the median at y 4.635 to 4.740,
-## fort side poles offset from them, the crossing's mast at its north-west corner (X1, round 2), every point inside the zone's box (where the lattice places none); no haze cone in
-## clear air; the rig ranks a pole before a gali bulb.
+## the fort side's lamps offset from them, the crossing's mast at its north-west corner (X1, round 2), every road lamp inside the zone's box (where the lattice places none); no haze cone in
+## clear air; the rig ranks a pole before a gali bulb. P2-430: the fort side's lamps are twin-arm masts on the kerb (owner
+## Street View 01, 2025-10: no single-arm pole on the fort side, the median or the forecourt edge), the forecourt's masts
+## stand along the Lahori Gate approach, and the street north of the crossing (pd01_south_drive) has its own zone.
 func test_golden_street_lamps_follow_the_blueprint() -> void:
 	var Place: GDScript = load("res://render/street_lamp_place.gd")
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(Place.FIXED_PATH))
@@ -21,37 +23,136 @@ func test_golden_street_lamps_follow_the_blueprint() -> void:
 	var off := Vector2(621.6, 467.2)
 	var zones: Array = Place.zones_from(data, off)
 	var pd: Dictionary = {}
+	var north: Dictionary = {}
 	for z: Dictionary in zones:
 		if z.id == "pd01":
 			pd = z
-	t.ok(not pd.is_empty(), "the PD-01 zone is there")
-	if pd.is_empty():
+		elif z.id == "pd01_north":
+			north = z
+	t.ok(not pd.is_empty() and not north.is_empty(), "the PD-01 zone and the street north of its crossing are there")
+	if pd.is_empty() or north.is_empty():
 		return
 	var masts: Array = []
-	var poles := 0
+	var kerb := 0
 	var corner := 0
+	var forecourt := 0
 	for l: Dictionary in pd.lamps:
+		var km := Vector2((float(l.at.x) - off.x) / 1000.0, -(float(l.at.z) - off.y) / 1000.0)
 		if not is_nan(float(l.arms)):
+			if km.x > 0.74:
+				# P2-430: the forecourt's masts along the approach to Lahori Gate (km y 4.767 to 4.805), arms north and south
+				forecourt += 1
+				t.ok(km.y > 4.765 and km.y < 4.806 and km.x < 0.88, "a forecourt mast on the approach (%s)" % [km])
+				t.ok(l.kind == "mast", "the forecourt lamps are twin-arm masts")
+				continue
 			# X1 (round 2): the crossing's mast at its north-west corner, arms north and south over the junction
 			corner += 1
 			t.ok(absf(float(l.at.x) - (0.707 * 1000.0 + off.x)) < 0.5 and absf(float(l.at.z) - (-(4.7885 * 1000.0) + off.y)) < 0.5, "the crossing mast at the blueprint's X1 point (%s)" % [l.at])
 			t.ok(float(l.reach) > 22.0 and float(l.gain) > 1.0, "the crossing is lit one class higher than its road (reach %s, gain %s)" % [l.reach, l.gain])
 			t.ok((pd.rect as Rect2).has_point(Vector2(l.at.x, l.at.z)), "the crossing mast inside the zone's box")
 			continue
-		t.ok((pd.rect as Rect2).has_point(Vector2(l.at.x, l.at.z)), "%s at %s inside the zone's box" % [l.kind, l.at])
-		t.ok(Place.in_zone(zones, l.at), "in_zone says so")
-		if l.kind == "mast":
-			masts.append(snappedf(-(float(l.at.z) - off.y) / 1000.0, 0.0001))
+		t.ok(Place.in_zone(zones, l.at), "%s at %s inside a zone's box (no lattice pole beside it)" % [l.kind, l.at])
+		t.ok(l.kind == "mast", "no single-arm pole in the golden corridor's fort side or median (%s)" % [km])
+		if l.kerb:
+			kerb += 1
+			t.ok(l.side == "east", "the kerb masts stand on the fort (east) side")
 		else:
-			poles += 1
-			t.ok(l.side == "east", "the poles stand on the fort (east) side")
+			masts.append(snappedf(km.y, 0.0001))
 	masts.sort()
 	t.ok(masts == [4.635, 4.67, 4.705, 4.74], "4 median masts at the blueprint's y (%s)" % [masts])
 	t.ok(corner == 1, "1 crossing mast (X1) (%d)" % corner)
-	t.ok(poles >= 3 and poles <= 5, "the fort side poles, every 35 m less the auto rank (%d)" % poles)
+	t.ok(kerb >= 4 and kerb <= 6, "the fort side's kerb masts, every 35 m less the auto rank, and the forecourt mouth (%d)" % kerb)
+	t.ok(forecourt >= 4, "the forecourt has its masts (photos C1 2023-11-29, C2 2024-11-06) (%d)" % forecourt)
 	t.ok(not Place.in_zone(zones, Vector3(0.0, 0.0, 0.0)), "the rest of the city keeps the lattice")
-	# the north end of the box stops short of the street north of the crossing (south_drive's lattice poles stay)
-	t.ok(not Place.in_zone(zones, Vector3(0.712 * 1000.0 + off.x, 0.0, -(4.80 * 1000.0) + off.y)), "north of the crossing is lattice")
+	# P2-430: north of the crossing (the fixed view pd01_south_drive) the fort side's lamps are kerb masts too
+	t.ok(Place.in_zone(zones, Vector3(0.732 * 1000.0 + off.x, 0.0, -(4.85 * 1000.0) + off.y)), "north of the crossing is a zone street")
+	for l: Dictionary in north.lamps:
+		t.ok(l.kind == "mast" if l.side == "east" else l.kind == "pole", "north of the crossing: twin-arm masts on the fort side, the rig's poles on the west kerb (%s %s)" % [l.kind, l.side])
 	t.ok(Lamps.CONES == 0.0 and float(Lamps.tune_defaults().cones) == 0.0, "no lamp cone shafts in clear air")
 	t.ok(Lamps.WALL_BEHIND_M > 0.0, "a pole outranks a gali bulb for a real light")
 	t.ok(Lamps.SPOT_SPEC <= 0.6, "a matte dry road: the lamps' specular stays low")
+
+
+## P2-430 (the look judge: lamp heads buried in tree crowns, leaves lit bright green): the trees round a zone's lamp
+## heads are cut back or kept lower (game/world/systems/vegetation.gd trim_buffer) until no head is within 1 m of a
+## crown, the real tree mesh's crown (crown_extent) is measured, and a tree far from every head keeps its planting.
+func test_tree_crowns_keep_clear_of_lamp_heads() -> void:
+	var Veg: GDScript = load("res://world/systems/vegetation.gd")
+	var PlantMeshes: GDScript = load("res://world/vegetation/plant_meshes.gd")
+	var ext: Vector3 = Veg.crown_extent(PlantMeshes.tree(ShaderMaterial.new()))
+	t.ok(ext.x > 3.0 and ext.y > 3.0 and ext.z > ext.y + 4.0, "the tree mesh's crown is measured (%s)" % [ext])
+	# a mast's two heads 9.27 m up, 1.75 m either side of its foot; trees at 1.3 m to 9 m from it, one 30 m off
+	var foot := Vector3(10.0, 0.5, 20.0)
+	var heads := PackedVector3Array([foot + Vector3(1.75, 9.27, 0.0), foot + Vector3(-1.75, 9.27, 0.0)])
+	var buf := PackedFloat32Array()
+	var spots := [[Vector3(1.3, 0.0, 0.3), 13.8, 4.2], [Vector3(0.0, 0.0, 4.4), 11.7, 4.1], [Vector3(2.0, 0.0, -7.0), 9.8, 4.0], [Vector3(0.5, 0.0, 9.0), 13.1, 4.7], [Vector3(30.0, 0.0, 0.0), 12.0, 4.5]]
+	for sp: Array in spots:
+		var h: float = sp[1]
+		var s := h / 12.0
+		var b := Basis(Vector3.UP, 0.7).scaled(Vector3(s, s, s))
+		var o: Vector3 = foot + (sp[0] as Vector3) + Vector3.DOWN * 0.5
+		buf.append_array(PackedFloat32Array([b.x.x, b.y.x, b.z.x, o.x, b.x.y, b.y.y, b.z.y, o.y, b.x.z, b.y.z, b.z.z, o.z, 0.3, 0.4, 0.2, 0.5, float(sp[2]) / (4.5 * s), 0.95, 0.5, 0.0]))
+	var before := 0
+	for i in spots.size():
+		for hd in heads:
+			if Veg.within(Veg.crown_of(buf, i, ext), hd, Veg.CLEAR_M):
+				before += 1
+	t.ok(before >= 3, "the planting puts heads inside crowns before the trim (%d)" % before)
+	var out: Dictionary = Veg.trim_buffer(buf, heads, ext)
+	var tb: PackedFloat32Array = out.buf
+	var inside := 0
+	for i in spots.size():
+		var cr: Dictionary = Veg.crown_of(tb, i, ext)
+		if float(cr.s) <= 0.0:
+			continue
+		for hd in heads:
+			if Veg.within(cr, hd, Veg.CLEAR_M):
+				inside += 1
+	t.ok(inside == 0, "0 lamp heads within 1 m of a crown after the trim (%d; %d trees cut back, %d left out)" % [inside, out.trimmed, out.dropped])
+	t.ok(int(out.dropped) <= 1, "the trim keeps the trees: at most one left out (%d)" % out.dropped)
+	var far := 4 * 20
+	var same := true
+	for j in 20:
+		same = same and is_equal_approx(tb[far + j], buf[far + j])
+	t.ok(same, "a tree 30 m from the mast keeps its planting")
+	t.ok((Veg.trim_buffer(buf, PackedVector3Array(), ext).buf as PackedFloat32Array) == buf, "no heads: the buffer is the planting")
+
+
+## P2-441 (owner walk 2026-11-26): a lit face's nearest flood fitting (flood_light.gd faces), the fittings and faces a
+## recipe notes, the spill's falloff from the fitting (round 2: clamped, faint at the face's foot, gone 10 m out), a
+## plinth's group throwing one spill, and the far wash's foot and top on a washed part.
+func test_flood_fittings_faces_and_spill() -> void:
+	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
+	var m := RefCounted.new()
+	FL.note_fitting(m, Vector3(0, 0.4, -5.4), Vector3(0, 0.5, 1).normalized(), 0, 3.4)
+	FL.note_fitting(m, Vector3(30, 0.4, -5.4), Vector3(0, 0.5, 1).normalized(), 0, 3.4)
+	FL.note_face(m, Vector3(-10, 0, -4), Vector3(40, 0, -4))
+	FL.note_face(m, Vector3(100, 0, -4), Vector3(140, 0, -4))
+	var fits: Array = m.get_meta("fittings")
+	t.ok(fits.size() == 2 and (fits[0] as Array).size() == 5 and is_equal_approx(float(fits[0][3]), 3.4) and is_equal_approx(float(fits[0][4]), 1.0), "the fittings are noted with their aim, kind, distance to the face and spill share")
+	var faces: Array = FL.faces({"fittings": fits, "litFaces": m.get_meta("lit_faces")})
+	t.ok(faces.size() == 2, "both faces listed")
+	t.ok(absf(float(faces[0][2]) - 1.4) < 0.01, "a face with its floods in front: nearest fitting 1.4 m (%s)" % faces[0][2])
+	t.ok(float(faces[1][2]) > 20.0, "a face with no fitting near is told (%s m)" % faces[1][2])
+	var img: Image = FL.spill_texture().get_image()
+	# the fitting at v SPILL_BACK over the box's depth; 1.5 m toward the face, 10 m out (the night checks' samples)
+	var depth: float = FL.SPILL_BACK + FL.SPILL_OUT
+	var row := func(zm: float) -> int: return clampi(int((zm + FL.SPILL_BACK) / depth * 64.0), 0, 63)
+	var at_fit := img.get_pixel(32, row.call(0.0)).r
+	var near := img.get_pixel(32, row.call(-1.5)).r
+	var face := img.get_pixel(32, row.call(-4.0)).r
+	var out10 := img.get_pixel(32, row.call(8.9)).r
+	t.ok(near > 0.5 and near >= at_fit * 0.9 and near > face and face > 0.05, "the spill is strongest round the fitting, dimmer under its housing, faint at the face's foot (%.2f, %.2f, %.2f)" % [at_fit, near, face])
+	t.ok(near > out10 * 6.0 and out10 < 0.08, "gone by 9 m out (%.2f against %.2f near)" % [out10, near])
+	var peak := 0.0
+	for y in 64:
+		for x in 64:
+			peak = maxf(peak, img.get_pixel(x, y).r)
+	t.ok(peak <= 1.0 and img.get_pixel(1, row.call(-1.5)).r < near * 0.3, "clamped at 1 and soft at its ends along the face (peak %.2f)" % peak)
+	t.ok(FL.SPILL_NORMAL_FADE >= 0.65, "steep faces (a moat's wall, a batter) take no spill")
+	var g := RefCounted.new()
+	for i in 3:
+		FL.note_fitting(g, Vector3(i * 0.9, 0.5, 0), Vector3(0, 0.3, 1).normalized(), 1, 9.0, 3.0 if i == 1 else 0.0)
+	var shares := (g.get_meta("fittings") as Array).map(func(f: Array) -> float: return float(f[4]))
+	t.ok(shares == [0.0, 3.0, 0.0], "a plinth's group throws one spill, on its middle housing")
+	t.ok(FL.OWN.has("niche") and FL.OWN.has("glow"), "lamp-lit niches and lenses keep their own surface at every level")

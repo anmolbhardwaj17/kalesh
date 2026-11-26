@@ -1,21 +1,41 @@
 {
- "_doc": "Street lamps placed from a zone's blueprint instead of the rig's lattice (P2-164; game/render/street_lamp_place.gd `fixed`, game/render/street_lamps.gd draws and lights them). Inside a zone's box_km the rig places no pole of its own on a car road. A `mast` is the library's twin-arm road lamp (lamp_street_pole, critic 7.63), stood in the middle of the median between the nearest car lane on each side, one arm over each carriageway; a `pole` is the rig's single-arm pole on the kerb outside the nearest car lane on its `side` (east or west), its arm over that lane. at_km is the blueprint point (km, final_network.json frame; x is a first guess the game snaps to the median or the kerb); a place a prop or a parked vehicle already takes slides along the road up to slide_m to the nearest free one. A mast with `arms_deg` stands where its point is, off the carriageways (a crossing's corner), its arms along that compass bearing and its opposite; `tip` (default 0.6) tips its heads out, `gain` scales its energy and `reach_m` its light range (a crossing is lit one class higher than its road: P2-164 round 2).",
+ "_doc": "Street lamps placed from a zone's blueprint instead of the rig's lattice (P2-164; game/render/street_lamp_place.gd `fixed`, game/render/street_lamps.gd draws and lights them). Inside a zone's box_km the rig places no pole of its own on a car road. A `mast` is the library's twin-arm road lamp (lamp_street_pole, critic 7.63), stood in the middle of the median between the nearest car lane on each side, one arm over each carriageway; a `pole` is the rig's single-arm pole on the kerb outside the nearest car lane on its `side` (east or west), its arm over that lane; a `mast` with a `side` stands on that kerb as a pole does, one arm over the road and one over the footpath behind it (P2-430: the fort side's twin-arm masts of owner Street View 01). at_km is the blueprint point (km, final_network.json frame; x is a first guess the game snaps to the median or the kerb); a place a prop or a parked vehicle already takes slides along the road up to slide_m to the nearest free one. A mast with `arms_deg` stands where its point is, off the carriageways (a crossing's corner), its arms along that compass bearing and its opposite; `tip` (default 0.6) tips its heads out, `gain` scales its energy and `reach_m` its light range (a crossing is lit one class higher than its road: P2-164 round 2). (P2-430) Lamps outside a zone's box are placed too (the forecourt's masts stand on open ground, never on a car road); only the lattice is kept out of the box.",
  "zones": [
   {
    "id": "pd01",
-   "from": "harness/data/blueprints/chandni_chowk_main.json golden D1 (4 twin-arm masts on the median centre at y 4.635, 4.670, 4.705, 4.740) and F1 (the fort side footpath, every 35 m, offset from the median masts) and X1 (the crossing's mast at its north-west corner)",
-   "box_km": [0.675, 4.615, 0.735, 4.790],
+   "from": "harness/data/blueprints/chandni_chowk_main.json golden D1 (4 twin-arm masts on the median centre at y 4.635, 4.670, 4.705, 4.740) and F1 (the fort side footpath, every 35 m, offset from the median masts) and X1 (the crossing's mast at its north-west corner); P2-430 (look judge PD-01 2026-11-25): the fort side poles are twin-arm masts on the kerb opposite the median masts (owner Street View 01, 2025-10), a kerb mast at the forecourt mouth, the forecourt's masts along both edges of the Lahori Gate approach (photos C1 2023-11-29 and C2 2024-11-06), and the box runs to y 4.600 (the lattice pole at y 4.612 stood 6 m from the F1 mast)",
+   "box_km": [0.675, 4.6, 0.735, 4.79],
    "slide_m": 8.0,
    "lamps": [
     {"kind": "mast", "at_km": [0.6973, 4.635]},
-    {"kind": "mast", "at_km": [0.7026, 4.670]},
+    {"kind": "mast", "at_km": [0.7026, 4.67]},
     {"kind": "mast", "at_km": [0.7078, 4.705]},
-    {"kind": "mast", "at_km": [0.7131, 4.740]},
-    {"kind": "pole", "side": "east", "at_km": [0.7095, 4.6175]},
-    {"kind": "pole", "side": "east", "at_km": [0.7184, 4.6875], "_note": "the lattice point 4.6525 stands in the M01 auto rank (y 4.640 to 4.675, GOLDEN_STREET.md section 5): left out, the median masts at 4.635 and 4.670 light the rank"},
-    {"kind": "pole", "side": "east", "at_km": [0.7228, 4.7225]},
-    {"kind": "pole", "side": "east", "at_km": [0.7273, 4.7575], "_note": "slides off the subway shed [0.725, 4.757] if it stands there"},
-    {"kind": "mast", "at_km": [0.707, 4.7885], "arms_deg": 0, "tip": 1.0, "gain": 1.6, "reach_m": 32, "_note": "X1 (P2-164 round 2): the crossing's twin-arm mast at its north-west corner, on the footpath before the corner building, arms north and south across the Chowk to Lahori Gate line; owner photo chandni_chowk_main/09_2026-11-18_159.jpg (current) shows it from the Chowk median, about 20 degrees north of the axis, arms spread across the view"}
+    {"kind": "mast", "at_km": [0.7131, 4.74]},
+    {"kind": "mast", "side": "east", "at_km": [0.7117, 4.635], "gain": 0.65, "_note": "P2-430: the fort side's kerb masts stand opposite the median's (owner Street View 01: pairs across the road), so the carriageway is lit in pools 35 m apart, not an even band from lamps every 17.5 m; at 0.65 of a mast's light, the median mast across lights the same carriageway (pool 0.10 to 0.35 luma)"},
+    {"kind": "mast", "side": "east", "at_km": [0.7162, 4.67], "gain": 0.65, "_note": "in the M01 auto rank (y 4.640 to 4.675): slides to the free place past its end"},
+    {"kind": "mast", "side": "east", "at_km": [0.7208, 4.705], "gain": 0.65},
+    {"kind": "mast", "side": "east", "at_km": [0.7253, 4.74], "gain": 0.65, "_note": "slides off the subway shed [0.725, 4.757] if it stands there"},
+    {"kind": "mast", "at_km": [0.707, 4.7885], "arms_deg": 0, "tip": 1.0, "gain": 1.6, "reach_m": 32, "_note": "X1 (P2-164 round 2): the crossing's twin-arm mast at its north-west corner, on the footpath before the corner building, arms north and south across the Chowk to Lahori Gate line; owner photo chandni_chowk_main/09_2026-11-18_159.jpg (current) shows it from the Chowk median, about 20 degrees north of the axis, arms spread across the view"},
+    {"kind": "mast", "side": "east", "at_km": [0.7285, 4.7955], "_note": "P2-430: the forecourt mouth on the fort side kerb, between the F1 mast at 4.7575 and the north stretch"},
+    {"kind": "mast", "at_km": [0.748, 4.7705], "arms_deg": 0, "tip": 0.5, "gain": 1.2, "reach_m": 28, "_note": "P2-430: a forecourt mast on the south edge of the Lahori Gate approach (plot lahori_gate_approach, y 4.767 to 4.805; photo C1 2023-11-29: a tall mast at the forecourt's south edge)"},
+    {"kind": "mast", "at_km": [0.77, 4.8025], "arms_deg": 0, "tip": 0.5, "gain": 1.2, "reach_m": 28, "_note": "P2-430: a forecourt mast on the north edge of the approach, staggered with the south row"},
+    {"kind": "mast", "at_km": [0.792, 4.7705], "arms_deg": 0, "tip": 0.5, "gain": 1.2, "reach_m": 28, "_note": "P2-430: a forecourt mast on the south edge of the Lahori Gate approach (plot lahori_gate_approach, y 4.767 to 4.805; photo C1 2023-11-29: a tall mast at the forecourt's south edge)"},
+    {"kind": "mast", "at_km": [0.814, 4.8025], "arms_deg": 0, "tip": 0.5, "gain": 1.2, "reach_m": 28, "_note": "P2-430: a forecourt mast on the north edge of the approach, staggered with the south row"},
+    {"kind": "mast", "at_km": [0.836, 4.7705], "arms_deg": 0, "tip": 0.5, "gain": 1.2, "reach_m": 28, "_note": "P2-430: a forecourt mast on the south edge of the Lahori Gate approach (plot lahori_gate_approach, y 4.767 to 4.805; photo C1 2023-11-29: a tall mast at the forecourt's south edge)"},
+    {"kind": "mast", "at_km": [0.858, 4.8025], "arms_deg": 0, "tip": 0.5, "gain": 1.2, "reach_m": 28, "_note": "P2-430: a forecourt mast on the north edge of the approach, staggered with the south row"}
+   ]
+  },
+  {
+   "id": "pd01_north",
+   "from": "P2-430 (look judge PD-01 2026-11-25, views v37 to v39: pd01_south_drive): Netaji Subhash Marg north of the crossing, as the lattice placed it (its points kept), the fort side's poles made twin-arm masts on the kerb, the west kerb keeps the rig's single-arm poles",
+   "box_km": [0.705, 4.79, 0.74, 4.93],
+   "slide_m": 8.0,
+   "lamps": [
+    {"kind": "mast", "side": "east", "at_km": [0.7333, 4.8622]},
+    {"kind": "mast", "side": "east", "at_km": [0.7312, 4.8323]},
+    {"kind": "mast", "side": "east", "at_km": [0.735, 4.892], "_note": "one spacing on north of the lattice's last point"},
+    {"kind": "pole", "side": "west", "at_km": [0.7112, 4.8092]},
+    {"kind": "pole", "side": "west", "at_km": [0.7194, 4.8987]}
    ]
   }
  ]

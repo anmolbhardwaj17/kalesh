@@ -39,6 +39,9 @@ uniform float lift_to = 1400.0;
 // a floodlit landmark (India Gate, the canopy, Jama Masjid, Rashtrapati Bhavan) stays lit at night on its far levels
 // as on level 0 (instance parameter, set per part by game/world/systems/landmarks.gd)
 instance uniform float floodlit = 0.0;
+// (P2-430) a washed wall's foot and top (world y): its far levels' wash falls off up the face from the foot as level 0's
+// does (lib_surface `flood`); (0, 0) an even wash
+instance uniform vec2 flood_y = vec2(0.0);
 
 // the far levels sit this far behind level 0 along each view ray (P2-076, game/world/kits/layers.gd STEP): nothing
 // moves on screen, but where a level fades in or out over another of the same shape the nearer level always wins
@@ -58,6 +61,7 @@ uniform float fade_to = 0.99;
 varying float dist;
 varying flat float high;
 varying flat float idle;
+varying float v_wy;
 #ifdef AIR
 varying float lm_fog;
 #endif
@@ -70,6 +74,7 @@ float air_weight(float d, float hi, float idl) {
 void vertex() {
 	vec4 v = MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
 	dist = length(v.xyz);
+	v_wy = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
 	// only the main camera's passes blend: a shadow pass draws from the light (its camera is not the main one) and
 	// casts the STREET shape alone
 	bool main_pass = distance(CAMERA_POSITION_WORLD, MAIN_CAM_INV_VIEW_MATRIX[3].xyz) < 0.01;
@@ -122,9 +127,15 @@ void fragment() {
 	float sky = dot(fog_color, vec3(0.2126, 0.7152, 0.0722));
 	float night = 1.0 - smoothstep(0.05, 0.25, sky);
 	// (P2-164) a wall washed by ground floods (floodlit over 1, landmarks.gd FLOOD_FAR) takes the floods' amber, as
-	// level 0's lib_surface `flood` does
-	vec3 warm = mix(vec3(1.0, 0.8, 0.58), vec3(1.0, 0.64, 0.36), smoothstep(1.0, 3.0, floodlit));
-	EMISSION = alb * fog_color * lift * a + alb * warm * 0.3 * night * floodlit;
+	// level 0's lib_surface `flood` does (P2-430: amber, not salmon)
+	vec3 warm = mix(vec3(1.0, 0.8, 0.58), vec3(1.0, 0.74, 0.5), smoothstep(1.0, 3.0, floodlit));
+	float rise = 1.0;
+	if (flood_y.y > flood_y.x) {
+		// level 0's rise (lib_surface `flood`) over its mean up the face (about 0.52), so the wash's mean holds
+		float fh = clamp((v_wy - flood_y.x) / (flood_y.y - flood_y.x), 0.0, 1.0);
+		rise = smoothstep(0.0, 0.04, fh) * (0.06 + 0.94 * (1.0 - smoothstep(0.25, 0.95, fh))) * 0.8 / 0.52;
+	}
+	EMISSION = alb * fog_color * lift * a + alb * warm * 0.3 * night * floodlit * rise;
 #ifdef AIR
 #ifdef FAR_FADE
 	ALPHA = air * (1.0 - smoothstep(fade_from, fade_to, lm_fog));

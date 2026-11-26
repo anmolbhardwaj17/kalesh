@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-430",
+  "commit": "f70c55fe",
+  "sha": "f70c55fe90c6280e930edc7eb34ec06f6777a0d6",
+  "date": "2026-11-26",
+  "hash": "162ed5eaee144a0a",
+  "from": "harness/reports/critic/P2-430.md",
+  "imported": "2026-11-26T01:23:48.801Z",
+  "recorded": [
+    "lamp_street_pole"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lamp_street_pole",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "tapered tubular mast with two swept arms and flat LED heads reads as the twin-arm mast of owner photo 01 (2025-10), arms a little short and straight against the photo (mast_corridor_2m_south_day, mast_street_head_2m_day",
+        "size": "about 10 m mast, heads over road and footpath (mast_street_q3_day, mast_corridor_10m_night",
+        "material": "grey painted steel with a faint grain, no galvanised sheen (mast_street_foot_2m_day",
+        "wear": "paint is one clean grey from foot to head; photo masts have grime and rust at the foot and bird stains under the heads, none here (mast_street_foot_2m_day, mast_street_head_side_day",
+        "detail": "fins, spigot and two LED modules on the head, but no door plate, no cable gland, no number tag, no foot flange bolts (mast_street_head_2m_day",
+        "mounting": "stands on the footpath with a collar and a cast shadow, foot sits flat (mast_street_foot_2m_day",
+        "light": "warm white LED lens glows and lights road and kerb in a pool, no light on the head's top (mast_corridor_2m_up_night, pd01_south_drive_nc_night",
+        "game": "reads as a Delhi road mast at play range, clean at 2 m (mast_corridor_2m_south_day"
+      },
+      "note": "Average 6.7. Under 7.0 and the wear line is under 6. Next: rust and grime at the foot band, bird stains and water streaks under the heads, a door plate with bolts and a tag, a flange with four nuts"
+    }
+  ]
+}

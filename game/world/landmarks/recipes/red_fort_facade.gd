@@ -9,6 +9,7 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Ground := preload("res://world/landmarks/recipes/red_fort_ground.gd")
 const Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 
 ## The sandstone of the fort and the lime, marble and paint of its buildings, from the dated photos
 ## (harness/design/reference/reality/lm_fort_*). P2-422 (owner 2026-11-26, his shots 28 to 30: "the inner walls also
@@ -366,3 +367,33 @@ static func floods(m: KitMesh, s: Dictionary, y: float, every: float, out: float
 		var p: Vector2 = s.a.lerp(s.b, (i + 0.5) / float(n))
 		var foot := Vector3(p.x + o.x * out, y, p.y + o.y * out)
 		Ground.wall_flood(m, foot, Vector3(p.x, y + up, p.y))
+
+
+## (P2-441, owner walk 2026-11-26: "some buildings are just lit up, you don't know where the light source is") Ground
+## floods round every side of a washed building's footprint `ring` (floods()), not only its front: every side `min_len`
+## m or longer gets one every `every` m, `out` m out, aimed `up` m up the face; each side noted as washed
+## (flood_light.gd). The footprint's corners in the landmark's frame.
+static func floods_round(m: KitMesh, ring: Array, y: float, every: float, out: float, up: float, min_len := 8.0) -> void:
+	var pl := poly(ring)
+	if pl.size() < 3:
+		return
+	# the outward normal of each side: the ring's turn (clockwise or not, in x and z)
+	var turn := 1.0 if Geometry2D.is_polygon_clockwise(pl) else -1.0
+	for k in pl.size():
+		var a := pl[k]
+		var b := pl[(k + 1) % pl.size()]
+		var len := a.distance_to(b)
+		if len < min_len:
+			continue
+		var d := (b - a) / len
+		var o := Vector2(-d.y, d.x) * turn
+		# (the outward side is the one away from the footprint's middle)
+		var mid := (a + b) * 0.5
+		var c := Vector2.ZERO
+		for q in pl:
+			c += q
+		c /= float(pl.size())
+		if o.dot(mid - c) < 0.0:
+			o = -o
+		floods(m, {"a": a, "b": b, "len": len, "o": o}, y, every, out, up)
+		FloodLight.note_face(m, Vector3(a.x, y, a.y), Vector3(b.x, y, b.y))

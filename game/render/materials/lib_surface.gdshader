@@ -82,12 +82,24 @@ uniform vec4 weather = vec4(0.0);
 // paving: the coat darker and richer, its top ragged), z the top of the band at the foot where the coat has flaked
 // off in patches (an older white coat or the grey lime plaster under it, a pale lifted rim), with contact_mode 1
 uniform vec4 lime = vec4(0.0);
+// a lamp mast's stains, each from its cause (P2-430 round 2, the critic: "one clean grey from foot to head"; owner photo
+// 01, 2025-10): x the height of the collar under the arms (m over the foot; runs start there), y the foot's rust and wet
+// grime (water stands on the base plate round the nuts and wicks up the shroud), z the droppings of the birds that sit
+// on the arms and heads (splats on the tops, pale drips down the pole), w the strength of the runs from the collar
+// (zinc salts and the soot the heads gather, carried down by the rain); 0: none
+uniform vec4 stains = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 // (P2-164) a floodlit wall at night: the warm wash of a row of ground floods at its foot (the Red Fort's walls, lit as
 // the real ones are; their lamps are drawn by the recipe, red_fort_ground.gd `wall_flood`). x the strength (0 off), y
 // and z the foot and the top of the lit face in the mesh's own height (metres); emission only, gone by day (kit_night).
 uniform vec3 flood = vec3(0.0);
+// (P2-441) 1: only the faces that look away from the mesh's origin take the wash (the city wall's outer face, where its
+// floods stand; the owner: "some buildings are just lit up, you don't know where the light source is"), 0 every face.
+uniform float flood_out = 0.0;
+// (P2-430) a niche lit by a lamp inside it at night (the Lahori Gate's arches, night photo C17 2023-05-08): its stone
+// lit warm, this many times its albedo, gone by day.
+uniform float lamplit = 0.0;
 // (P2-422) the day's bounce off the sunlit ground in front of a monument's face (the Red Fort's west faces in the
 // morning shade stood over a sunlit sandstone plaza and read value 0.41 against the dated photo's 0.52): the street's
 // fill (kit_room_day, stylised_b.gd) times this strength, on upright faces only (half the sky they see is the ground;
@@ -695,6 +707,45 @@ void fragment() {
 					col = mix(col, LIB_GRIME * 1.4, rub * 0.75);
 					r = mix(r, 0.6, rub);
 				}
+				if (stains.x > 0.0) {
+					// (P2-430 round 2) a mast's stains, round its pole by lanes (the angle about its axis)
+					float ang = atan(v_l.z, v_l.x);
+					float upr = 1.0 - smoothstep(0.45, 0.8, abs(n.y));
+					float below = stains.x - hgt;
+					// runs from the collar: each lane its own length (0.5 to 3.5 m), darkest under the lip, ragged at the end
+					float lane = lime_vn(vec2(ang * 7.0 + v_seed * 11.0, 1.5));
+					float lw = smoothstep(0.32, 0.52, lime_vn(vec2(ang * 19.0 + v_seed * 5.0, 4.5)));
+					float len = 0.8 + 4.0 * lane;
+					float run = step(0.0, below) * (1.0 - smoothstep(len * 0.35, len, below)) * lw * upr;
+					run *= 0.65 + 0.35 * lime_vn(vec2(ang * 31.0, hgt * 2.5));
+					col = mix(col, col * vec3(0.4, 0.36, 0.32) + vec3(0.014, 0.008, 0.003), run * stains.w * 0.9);
+					r = mix(r, 0.82, run * stains.w * 0.5);
+					// the foot: rust where water stands on the plate (round the nuts and along its edge) and a ragged band of
+					// rust and wet grime up the shroud, its top wandering lane to lane
+					float rtop = 0.1 + 0.25 * lime_vn(vec2(ang * 5.0 + 3.0, 2.0));
+					float band = 1.0 - smoothstep(rtop * 0.5, rtop, hgt);
+					float blot = smoothstep(0.35, 0.7, lib_fbm(v_l.xz * 11.0 + vec2(hgt * 6.0) + 13.0));
+					vec3 rust = vec3(0.13, 0.055, 0.022) * (0.75 + 0.5 * grain);
+					float foot = band * (0.45 + 0.55 * blot) * stains.y;
+					col = mix(col, rust, foot * 0.9);
+					// a wet dark rim at the very foot, and grime splashed higher in patches
+					float wet = (1.0 - smoothstep(0.0, 0.05, hgt)) * upr;
+					float gr = (1.0 - smoothstep(0.1, 0.45 + 0.2 * lane, hgt)) * smoothstep(0.45, 0.75, lib_fbm(vec2(ang * 3.0, hgt * 4.0) + 29.0));
+					col = mix(col, LIB_GRIME * 2.2, max(wet * 0.6, gr * 0.45) * stains.y);
+					r = mix(r, 0.95, foot);
+					m = mix(m, 0.0, foot);
+					h -= foot * 0.0006;
+					// droppings: white-grey splats on the tops high up (the arms, the heads, the collar's lip), and pale
+					// drips down the pole from the arm roots in a few lanes, short
+					float hi = smoothstep(stains.x - 0.4, stains.x - 0.1, hgt);
+					float splat = smoothstep(0.76, 0.84, lime_vn(v_l.xz * 58.0 + vec2(v_l.y * 7.0) + 41.0)) * smoothstep(0.55, 0.85, lime_vn(v_l.xz * 9.0 + 3.0)) * smoothstep(0.25, 0.7, n.y) * hi;
+					float pl = smoothstep(0.78, 0.9, lime_vn(vec2(ang * 13.0 + 17.0, 2.0)));
+					float drip = step(0.0, below) * (1.0 - smoothstep(0.1, 0.35 + 0.5 * lane, below)) * pl * upr;
+					float bird = max(splat, drip * 0.75) * stains.z;
+					col = mix(col, vec3(0.42, 0.41, 0.38) * (0.85 + 0.3 * grain), bird * 0.7);
+					r = mix(r, 0.9, bird);
+					m = mix(m, 0.0, bird);
+				}
 				if (carve.x > 0.0 && fw > 0.5 && hgt < carve.x + carve.y * 1.5) {
 					// the carved octagram (two squares, one turned 45 degrees) and its inner line, cut into each face
 					vec2 q = vec2(abs(v_nl.x) > abs(v_nl.z) ? v_l.z : v_l.x, v_l.y - carve.x);
@@ -755,14 +806,24 @@ void fragment() {
 		EMISSION = col * kit_room_day * bounce * 0.5 * (1.0 - smoothstep(0.5, 0.85, abs(v_n.y))) * (1.0 - kit_night);
 	}
 	if (flood.x > 0.0 && kit_night > 0.01) {
-		// brightest a little over the foot, easing off toward the crest; upright faces take it, tops and soffits little;
-		// a slow swell along the wall where neighbouring floods overlap
+		// strong over the lower part of the face, falling off toward the crest as a flood's light does from below (P2-430,
+		// the judge: "one flat salmon wash with no light from below"; photo C17: the warm wash strongest low down, the top
+		// dim); upright faces take it, tops and soffits little; a slow swell along the wall where neighbouring floods overlap
 		float fh = clamp((v_l.y - flood.y) / max(flood.z - flood.y, 1.0), 0.0, 1.0);
-		float rise = smoothstep(0.0, 0.05, fh) * mix(1.0, 0.5, smoothstep(0.12, 1.0, fh));
+		float rise = smoothstep(0.0, 0.04, fh) * (0.06 + 0.94 * (1.0 - smoothstep(0.25, 0.95, fh))) * 1.1;
 		float face = 1.0 - smoothstep(0.5, 0.85, abs(v_n.y));
+		if (flood_out > 0.0) {
+			// (a face turned clearly toward the middle goes dark; a bastion's side facets, edge on, keep it)
+			face *= smoothstep(-0.65, -0.1, dot(normalize(v_nl.xz + vec2(1e-5)), normalize(v_l.xz + vec2(1e-5))));
+		}
 		float swell = 0.8 + 0.4 * texture(lib_noise, v_w.xz * 0.013).r;
-		// warm white floods on red sandstone: the amber of the night photo (pd01_night_p1)
-		EMISSION += col * vec3(1.0, 0.64, 0.36) * flood.x * kit_night * rise * face * swell;
+		// warm white floods on red sandstone: amber, not salmon (P2-430: stone saturation under 0.6 beside photo C17)
+		EMISSION += col * vec3(1.0, 0.78, 0.56) * flood.x * kit_night * rise * face * swell;
+	}
+	if (lamplit > 0.0 && kit_night > 0.01) {
+		// a lamp inside the niche: its stone lit warm (the stone's own colour and grain kept, not a flat card), unevenly
+		float glowv = 0.7 + 0.3 * texture(lib_noise, v_w.xy * 0.21 + v_w.zz * 0.13).r;
+		EMISSION += col * vec3(1.0, 0.8, 0.55) * lamplit * kit_night * glowv;
 	}
 	ROUGHNESS = r;
 	METALLIC = m;

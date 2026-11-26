@@ -123,9 +123,11 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 			else:
 				Block.block(m, b, lod)
 	var lamps := _lights(m, kit, gates, lod, part_at)
+	# (P2-441) the wash on the outer faces only (the floods stand along the outer foot; the inner face and the moat's
+	# retaining wall facing the fort stay dark), the string courses with it (P2-430)
 	var flood := {}
 	for k in SECTORS:
-		flood["wall%d" % k] = FLOOD
+		flood["wall%d" % k] = {"matte": FLOOD, "course": FLOOD, "far": FLOOD, "out": 1.0}
 	return {"heightM": city_h, "heightPart": "the crest of the city side wall (merlons excluded)", "lamps": lamps, "flood": flood}
 
 
@@ -291,7 +293,7 @@ static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Di
 		var last := i == n - 2 or _near_gate((Vector2(float(pts[i + 2][0]), float(pts[i + 2][2])) + b) * 0.5, gates)
 		_piece(m, a3, b3, float(hs[i]), float(hs[i + 1]), out, first, last, lod)
 		if lod == 0:
-			_floods(m, a3, b3, float(hs[i]), out, walked)
+			Ground.wall_floods(m, a3, b3, float(hs[i]), out, walked, OUT_FOOT, FLOOD_EVERY_M)
 		since += a.distance_to(b)
 		# a bastion at a corner (the turn to the next piece) or after a long straight stretch
 		if i < n - 2:
@@ -303,24 +305,6 @@ static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Di
 					_bastion(m, Vector3(b.x, b3.y, b.y), float(hs[i + 1]), o2 if o2.length() > 0.1 else out, turn > CORNER_DEG, lod)
 				since = 0.0
 
-
-## (P2-164) The ground floods along one piece of the outer foot (a to b, ground points, `out2` away from the fort), one
-## every FLOOD_EVERY_M metres of the walked wall, 1.4 m out from the foot of the batter, aimed at the face 7 m up.
-static func _floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vector2, walked: Dictionary) -> void:
-	var o := Vector3(out2.x, 0, out2.y)
-	var len := Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
-	var next: float = walked.get("flood", FLOOD_EVERY_M * 0.5)
-	var start := float(walked.m) - len
-	# (a stretch left out by a gate walked on without floods)
-	while next < start:
-		next += FLOOD_EVERY_M
-	while next <= float(walked.m):
-		var t := (next - start) / maxf(len, 0.01)
-		var p := a.lerp(b, t)
-		var foot := p + o * (OUT_FOOT + 1.4)
-		Ground.wall_flood(m, foot, p + o * (OUT_FOOT * 0.5) + Vector3.UP * minf(7.0, h * 0.4))
-		next += FLOOD_EVERY_M
-	walked["flood"] = next
 
 
 ## One piece of rampart from a to b (ground points) with heights ha, hb above the ground there.
@@ -398,7 +382,9 @@ static func _piece(m: KitMesh, a: Vector3, b: Vector3, ha: float, hb: float, out
 		var cut_b := 0.02 if last else 0.0
 		var dir3 := (b - a) / maxf(0.001, (b - a).length())
 		var mid3 := (sa + sb) * 0.5 + Vector3(dir3.x, 0, dir3.z).normalized() * (cut_a - cut_b) * 0.5
-		m.use(m.part, "lodge")
+		# (P2-430, the judge: "a dark horizontal seam a third of the way up" at night: the course was in the lodges' stone,
+		# which the floods' wash leaves out) its own key "course", the lodges' look and the wall's wash (landmarks.gd)
+		m.use(m.part, "course")
 		m.box(mid3 + o * 0.15, Vector3(len2 - cut_a - cut_b, 0.45, 0.4), RED_LIGHT, yaw2, false, false)
 		m.use(m.part)
 	if lod == 0:
@@ -445,7 +431,7 @@ static func _bastion(m: KitMesh, p: Vector3, h: float, out2: Vector2, corner: bo
 	if lod >= 3:
 		return
 	if lod <= 1:
-		m.use(m.part, "lodge")
+		m.use(m.part, "course")
 		m.ngon(c + Vector3(0, top * 0.62, 0), r * 0.97, s, 0.0, 0.45, RED_LIGHT)
 		m.use(m.part)
 	var count := 18 if corner else 14
