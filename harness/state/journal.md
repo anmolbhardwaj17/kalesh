@@ -635,3 +635,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:05 mentor message mmwy2m0g8 handled (triage direction): Started the Fable review (budget raised 59 to 60 for it). It reads the logs, timings and rules only, no game runs, and ranks the causes by hours lost with the cuts to apply first.
 - 2026-11-27 03:11 mentor message mmwy2ujni handled (triage answer): Godot can do anti-aliasing (MSAA, FXAA, SMAA, TAA). Our stylised B look just never turned it on. It smooths the jagged pixel stairs on edges. P2-478 tests the options on the golden street, cost and look, and picks one.
 - 2026-11-27 03:17 [P2-480] added: Small look fix template: 3 acceptance lines for owner fix tasks (type tooling)
+- 2026-11-27 03:17 [P2-481] added: Tripwire tests to warnings: file length, byte caps, rule-row and fixed crowd counts (type tooling)
