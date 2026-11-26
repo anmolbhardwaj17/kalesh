@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T16:48:39.818Z",
+  "updated": "2026-11-26T16:48:43.528Z",
   "phases": [
     {
       "id": "P0",
@@ -10922,7 +10922,9 @@
       "kind": "mentor",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-96 and RP-97 (2026-11-26): P7 and P8 now finish ground that the rough pass P2-468 to P2-476 already shows (roads, ground, verges, trees, plain masses); write their goals as finish passes, and size their zones by harness/design/ZONE_BATCHES.md."
+      ],
       "created": "2026-11-16T04:28:11.636Z",
       "order": 330,
       "type": "planner"
