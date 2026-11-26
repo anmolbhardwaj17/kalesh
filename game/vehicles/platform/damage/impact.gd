@@ -11,8 +11,10 @@
 ## - Nothing under MIN_KMH: a touch leaves no hit.
 ## - Ground contacts (a normal within GROUND_COS of up: the hulls on the road when the springs bottom out) are left out.
 ## A hit is answered on the impact's first tick past MIN_KMH, then only on ticks it grows or slides.
-## - P2-465: a quiet tick on an impact already read (velocity change, speed and turn under QUIET_*) reads no contact:
-##   it can neither grow the impact nor slide, so its impacts are only kept alive.
+## - P2-465: a quiet tick reads no contact: one whose contact points closed at under CLOSE_MS at the step's start (the
+##   car's speed and turn then, REACH from its centre of mass) and slide at under SLIDE_MS now can neither start nor grow
+##   an impact nor scrape, so the live impacts are only kept alive (round 2: the speed test alone missed a car held on
+##   the wall by its engine, whose velocity changes every tick, and read 8 contacts a tick there).
 ## A hit: {event, other (instance id), tick, first (the impact's first tick with a hit), contactTick (its first contact),
 ## point (world, the mean of its contact points), normal (world, unit, into the car: the way the other body pushes),
 ## spread (m, the contact points round their mean), kmh (the speed change so far), slideKmh (the contact point's
@@ -27,11 +29,11 @@ const CLOSE_MS := 0.25
 const SLIDE_MS := 1.0
 const GROUND_COS := 0.75
 const MAX_CONTACTS := 8
-## A tick quieter than this on an impact already read is not read again (P2-465, read): the velocity change across the
-## step (m/s), the car's speed (m/s) and its turn (rad/s), so no contact point moves near SLIDE_MS.
-const QUIET_DV := 0.03
-const QUIET_V := 0.4
-const QUIET_W := 0.15
+## No contact point of a car is farther than this from its centre of mass (m; a long car's corner, P2-465 read's quiet
+## test).
+const REACH := 3.2
+## The room the quiet test leaves for the turn a step's contacts could add (m/s at REACH).
+const QUIET_TURN := 0.35
 const _NONE := {}
 ## The last quiet tick (read): every live impact was still touching then.
 var _touch := -100
@@ -96,23 +98,16 @@ func read(dt: float) -> Array[Dictionary]:
 	var quiet := false
 	if n > 0 and fresh:
 		var v_now := st.linear_velocity
-		if _grav_dt != dt:
-			# gravity does not change in a run: read once (a call less a tick)
-			_grav = st.total_gravity
-			_grav_dt = dt
-		var dv := v_now - _v_end - _grav * dt
-		# P2-465: a car resting on what it already touches (an impact read on an earlier tick, its velocity all but
-		# unchanged across the step, too slow for any contact point to slide) can neither grow that impact nor scrape:
-		# the contacts are not read again and its impacts stay alive (_touch; a car held on a wall read 8 contacts a tick)
-		if not _events.is_empty() and dv.length_squared() < QUIET_DV * QUIET_DV and v_now.length_squared() < QUIET_V * QUIET_V:
-			var w_q := st.angular_velocity
-			if w_q.length_squared() < QUIET_W * QUIET_W:
-				quiet = true
-				_touch = tick
-			else:
-				_read_contacts(st, mini(n, MAX_CONTACTS), tick, v_now, w_q, dv)
+		# P2-465: a quiet tick (no contact point closed at CLOSE_MS at the step's start, none slides at SLIDE_MS now) can
+		# neither start nor grow an impact nor scrape: the contacts are not read and the live impacts stay alive (_touch)
+		# (the turn now is taken as the step's start's with QUIET_TURN of room: a getter less on the quiet ticks)
+		var wr := _w_end.length() * REACH
+		var vq := v_now.length()
+		if _v_end.length() + wr < CLOSE_MS and vq + wr < SLIDE_MS - QUIET_TURN:
+			quiet = true
+			_touch = tick
 		else:
-			_read_contacts(st, mini(n, MAX_CONTACTS), tick, v_now, st.angular_velocity, dv)
+			_read_contacts(st, mini(n, MAX_CONTACTS), tick, v_now, st.angular_velocity, v_now - _v_end - _gravity(st, dt) * dt)
 	if not quiet and not _events.is_empty():
 		var stale := false
 		for k: int in _events:
@@ -130,6 +125,14 @@ func read(dt: float) -> Array[Dictionary]:
 		contact_ticks += 1
 		contact_us += us
 	return hits
+
+
+## Gravity does not change in a run: read once (a call less a tick).
+func _gravity(st: PhysicsDirectBodyState3D, dt: float) -> Vector3:
+	if _grav_dt != dt:
+		_grav = st.total_gravity
+		_grav_dt = dt
+	return _grav
 
 
 func _read_contacts(st: PhysicsDirectBodyState3D, n: int, tick: int, v_now: Vector3, w_now: Vector3, dv: Vector3) -> void:
