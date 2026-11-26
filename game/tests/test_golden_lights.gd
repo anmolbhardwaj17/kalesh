@@ -156,3 +156,61 @@ func test_flood_fittings_faces_and_spill() -> void:
 	var shares := (g.get_meta("fittings") as Array).map(func(f: Array) -> float: return float(f[4]))
 	t.ok(shares == [0.0, 3.0, 0.0], "a plinth's group throws one spill, on its middle housing")
 	t.ok(FL.OWN.has("niche") and FL.OWN.has("glow"), "lamp-lit niches and lenses keep their own surface at every level")
+
+
+## P2-462 (checkpoint 2026-11-26, city_mirror: 359 fort spill decals at scale (-1, -1, -1)): a flood's spill decal is
+## turned, never mirrored (the project rule: no negative scale anywhere). For fittings aimed every way round, and for the
+## baked Red Fort and the landmarks inside its walls, every node FloodLight.attach adds has a basis of positive
+## determinant, and the spill keeps its frame: up its +Y (it projects down -Y), out from the face its +Z.
+func test_flood_spill_decals_are_never_mirrored() -> void:
+	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
+	var KitBuild: GDScript = load("res://world/landmarks/kit_build.gd")
+	var fits := []
+	for i in 16:
+		var a := TAU * float(i) / 16.0
+		fits.append([Vector3(3.0 * i, 0.4, -5.0), Vector3(sin(a), 0.4, cos(a)).normalized(), i % 2, 3.0, 1.0])
+	var root := Node3D.new()
+	FL.attach(root, {"fittings": fits})
+	var bad := _mirrored(root)
+	var spills := root.get_children().filter(func(n: Node) -> bool: return n is Decal)
+	t.ok(spills.size() == 16 and bad.is_empty(), "16 aims round: 16 spills, none mirrored (%s)" % ", ".join(bad))
+	var framed := 0
+	for i in spills.size():
+		var b: Basis = (spills[i] as Decal).transform.basis
+		var aim: Vector3 = fits[i][1]
+		var to := Vector3(aim.x, 0.0, aim.z).normalized()
+		if b.y.is_equal_approx(Vector3.UP) and b.z.is_equal_approx(-to):
+			framed += 1
+	t.ok(framed == spills.size(), "each spill projects down and runs out from its face (%d of %d)" % [framed, spills.size()])
+	root.free()
+	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://world/tiles/landmarks.json"))
+	var fort := {}
+	if doc is Dictionary:
+		for lm: Dictionary in (doc as Dictionary).get("landmarks", []):
+			if str(lm.get("id", "")) == "red_fort" and lm.get("kit") is Dictionary:
+				fort = lm
+	if fort.is_empty():
+		t.ok(true, "no baked tiles in this checkout (the fort's own spills skipped)")
+		return
+	var n := 0
+	for lm: Dictionary in KitBuild.with_interiors([fort]):
+		var r: Dictionary = KitBuild.build(lm)
+		var lr := Node3D.new()
+		FL.attach(lr, r)
+		n += lr.get_children().filter(func(c: Node) -> bool: return c is Decal).size()
+		var b2 := _mirrored(lr)
+		t.ok(b2.is_empty(), "%s: no mirrored node among its glare and spills (%s)" % [lm.id, ", ".join(b2)])
+		lr.free()
+	t.ok(n > 0, "the fort and its inside throw spills (%d)" % n)
+
+
+## The nodes under `root` (itself left out) whose local basis has a negative determinant.
+static func _mirrored(root: Node) -> PackedStringArray:
+	var out := PackedStringArray()
+	var stack: Array = root.get_children()
+	while not stack.is_empty():
+		var c: Node = stack.pop_back()
+		if c is Node3D and (c as Node3D).transform.basis.determinant() < 0.0:
+			out.append("%s %s" % [c.get_class(), c.name])
+		stack.append_array(c.get_children())
+	return out
