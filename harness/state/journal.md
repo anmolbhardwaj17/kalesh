@@ -692,3 +692,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:50 [P2-508] added: Worst-case frame scenario and a CPU split by system, plus streaming at speed through PD-01 (type tooling)
 - 2026-11-27 03:50 [P2-478] moved P2 -> P2, priority 1
 - 2026-11-27 03:50 [P2-478] edited: desc+, accept+
+- 2026-11-27 03:50 [P2-012] moved P2 -> P2, priority 1
