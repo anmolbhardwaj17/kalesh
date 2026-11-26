@@ -485,3 +485,7 @@ By: builder P2-465.
 ## 2026-11-26 Dent cost line: 0.55 ms for 16 dents, 0.30 ms for 4 (orchestrator, P2-465 round 2)
 Decision: the player car dent cost line is 0.55 ms of GPU time for the worst case of 16 dents and 0.30 ms for 4, measured with platform_dent_cost in a clean window. Measured on b46de19a round 2 work: 1 dent 0.232, 4 dents 0.272, 16 dents 0.515 ms (pixels 0.288, slope 0.205; vertices 0.151). An undamaged car pays nothing; only the player car carries dents, only after crashes.
 Why: the readable damage look (folds, primer, dull bare steel along fold lines) costs about 0.1 ms more than the round 1 look that read as frost; the cut of the slope term barely moved it (likely register pressure). A cheaper path (marks in a separate pass, or 3 dents a cell) is a polish item, not a blocker.
+## 2026-11-26 PD-02 starts before the golden re-judge (owner)
+Quote: asked "any ETA for the car work, and when are we going to start working on new districts?", then chose "Start PD-02 now" over keeping the order.
+Decision: after P2-436 (trees) the street lane runs P2-434 round 2 (facade logic) and P2-435 (shop fronts by the hour) first, since PD-02 builds on that shared kit; then PD-02 (P2-366, P2-370 to P2-375) with the golden-only fixes P2-440 (moat), P2-442 (beacon), P2-443 (road patch) and P2-428 (Red Fort finish) slotted between PD-02 tasks. The golden-scope re-judge moves after those four. One street builder and one car builder as before.
+Why: the owner wants new districts sooner; the four golden-only fixes touch nothing PD-02 needs.

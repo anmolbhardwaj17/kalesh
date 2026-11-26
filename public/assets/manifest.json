@@ -778,13 +778,241 @@
       "path": "assets/portraits/portrait_crowd_gym_guy.webp",
       "w": 1024,
       "h": 1536,
-      "ingestedAt": "2026-11-19T21:41:28.797Z"
+      "ingestedAt": "2026-11-26T14:06:26.614Z"
     },
     "portrait_crowd_genz_girl": {
       "path": "assets/portraits/portrait_crowd_genz_girl.webp",
       "w": 1024,
       "h": 1536,
       "ingestedAt": "2026-11-19T21:41:33.011Z"
+    },
+    "tex_leaf_card_neem": {
+      "path": "assets/textures/tex_leaf_card_neem.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-26T14:14:31.625Z"
+    },
+    "tex_bark_neem": {
+      "path": "assets/textures/tex_bark_neem.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-26T13:15:17.519Z"
+    },
+    "tex_room_cloth_net": {
+      "path": "assets/textures/tex_room_cloth_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:19:16.946Z"
+    },
+    "tex_room_cloth_net_night": {
+      "path": "assets/textures/tex_room_cloth_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:22:33.697Z"
+    },
+    "tex_room_sweet_net": {
+      "path": "assets/textures/tex_room_sweet_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:22:34.354Z"
+    },
+    "tex_room_sweet_net_night": {
+      "path": "assets/textures/tex_room_sweet_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:29:44.637Z"
+    },
+    "tex_room_jeweller_net": {
+      "path": "assets/textures/tex_room_jeweller_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:29:45.288Z"
+    },
+    "tex_room_jeweller_net_night": {
+      "path": "assets/textures/tex_room_jeweller_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:29:45.942Z"
+    },
+    "tex_room_tea_stall_net": {
+      "path": "assets/textures/tex_room_tea_stall_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:29:46.642Z"
+    },
+    "tex_room_tea_stall_net_night": {
+      "path": "assets/textures/tex_room_tea_stall_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:34:54.762Z"
+    },
+    "tex_room_phones_net": {
+      "path": "assets/textures/tex_room_phones_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:34:55.428Z"
+    },
+    "tex_room_phones_net_night": {
+      "path": "assets/textures/tex_room_phones_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:34:56.085Z"
+    },
+    "tex_room_dryfruit_net": {
+      "path": "assets/textures/tex_room_dryfruit_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:34:56.744Z"
+    },
+    "tex_room_dryfruit_net_night": {
+      "path": "assets/textures/tex_room_dryfruit_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:40:10.316Z"
+    },
+    "tex_room_tailor_net": {
+      "path": "assets/textures/tex_room_tailor_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:40:10.962Z"
+    },
+    "tex_room_tailor_net_night": {
+      "path": "assets/textures/tex_room_tailor_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:40:11.609Z"
+    },
+    "tex_room_shoes_net": {
+      "path": "assets/textures/tex_room_shoes_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:40:12.281Z"
+    },
+    "tex_room_shoes_net_night": {
+      "path": "assets/textures/tex_room_shoes_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:40:12.967Z"
+    },
+    "tex_room_utensils_net": {
+      "path": "assets/textures/tex_room_utensils_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:44:59.206Z"
+    },
+    "tex_room_utensils_net_night": {
+      "path": "assets/textures/tex_room_utensils_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:44:59.886Z"
+    },
+    "tex_room_hardware_net": {
+      "path": "assets/textures/tex_room_hardware_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:45:00.567Z"
+    },
+    "tex_room_hardware_net_night": {
+      "path": "assets/textures/tex_room_hardware_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:48:28.481Z"
+    },
+    "tex_room_chemist_net": {
+      "path": "assets/textures/tex_room_chemist_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:48:29.127Z"
+    },
+    "tex_room_chemist_net_night": {
+      "path": "assets/textures/tex_room_chemist_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:48:29.761Z"
+    },
+    "tex_room_bookshop_net": {
+      "path": "assets/textures/tex_room_bookshop_net.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T13:48:50.545Z"
+    },
+    "tex_room_bookshop_net_night": {
+      "path": "assets/textures/tex_room_bookshop_net_night.webp",
+      "w": 3072,
+      "h": 3072,
+      "ingestedAt": "2026-11-26T14:22:06.168Z"
+    },
+    "portrait_crowd_chai_seller": {
+      "path": "assets/portraits/portrait_crowd_chai_seller.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T13:53:57.132Z"
+    },
+    "portrait_crowd_student": {
+      "path": "assets/portraits/portrait_crowd_student.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T13:53:57.341Z"
+    },
+    "portrait_crowd_office": {
+      "path": "assets/portraits/portrait_crowd_office.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T13:56:28.925Z"
+    },
+    "portrait_crowd_shopper": {
+      "path": "assets/portraits/portrait_crowd_shopper.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T13:56:29.121Z"
+    },
+    "portrait_crowd_sikh_elder": {
+      "path": "assets/portraits/portrait_crowd_sikh_elder.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T14:00:14.289Z"
+    },
+    "portrait_crowd_rickshaw": {
+      "path": "assets/portraits/portrait_crowd_rickshaw.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T14:00:14.479Z"
+    },
+    "portrait_crowd_delivery": {
+      "path": "assets/portraits/portrait_crowd_delivery.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T14:00:14.662Z"
+    },
+    "portrait_crowd_grandmother": {
+      "path": "assets/portraits/portrait_crowd_grandmother.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T14:03:04.744Z"
+    },
+    "portrait_crowd_party_girl": {
+      "path": "assets/portraits/portrait_crowd_party_girl.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T14:03:04.937Z"
+    },
+    "portrait_crowd_baggy_guy": {
+      "path": "assets/portraits/portrait_crowd_baggy_guy.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T14:05:41.707Z"
+    },
+    "portrait_crowd_kurti_modern": {
+      "path": "assets/portraits/portrait_crowd_kurti_modern.webp",
+      "w": 1024,
+      "h": 1536,
+      "ingestedAt": "2026-11-26T14:05:41.946Z"
+    },
+    "tex_leaf_litter_dust": {
+      "path": "assets/textures/tex_leaf_litter_dust.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-26T14:20:15.448Z"
     }
   },
   "audio": {

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T11:52:39.468Z",
+  "updated": "2026-11-26T15:16:31.779Z",
   "phases": [
     {
       "id": "P0",
@@ -17201,7 +17201,7 @@
       "model": "opus",
       "type": "tooling",
       "lane": "main",
-      "order": 10
+      "order": 30
     },
     {
       "id": "P2-367",
@@ -17312,7 +17312,7 @@
       "model": "opus",
       "type": "area",
       "lane": "main",
-      "order": 20
+      "order": 40
     },
     {
       "id": "P2-371",
@@ -17340,7 +17340,7 @@
       "model": "opus",
       "type": "landmark",
       "lane": "main",
-      "order": 30
+      "order": 60
     },
     {
       "id": "P2-372",
@@ -17371,7 +17371,7 @@
       "model": "opus",
       "type": "prop",
       "lane": "main",
-      "order": 40
+      "order": 80
     },
     {
       "id": "P2-373",
@@ -17399,7 +17399,7 @@
       "model": "opus",
       "type": "area",
       "lane": "main",
-      "order": 50
+      "order": 100
     },
     {
       "id": "P2-374",
@@ -17428,7 +17428,7 @@
       "model": "opus",
       "type": "look",
       "lane": "main",
-      "order": 60
+      "order": 120
     },
     {
       "id": "P2-375",
@@ -17454,7 +17454,7 @@
       "created": "2026-11-25T10:04:25.565Z",
       "type": "audit",
       "lane": "main",
-      "order": 70
+      "order": 130
     },
     {
       "id": "P2-376",
@@ -18918,7 +18918,8 @@
       "notes": [],
       "created": "2026-11-25T20:40:06.634Z",
       "model": "opus",
-      "type": "landmark"
+      "type": "landmark",
+      "order": 110
     },
     {
       "id": "P2-429",
@@ -19115,13 +19116,16 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
-      "status": "doing",
+      "status": "todo",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "attempt 1 failed: Round 1: every fault count to 0 but emptiness: outside stairs 1000 to 49 (about 260 dropped with no conflict), plain-wall boards gone, corridor walls read bare; notes harness/reports/verify_notes/P2-434_round1.md"
+      ],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
       "type": "look",
-      "started": "2026-11-26T11:03:23.247Z"
+      "started": "2026-11-26T11:03:23.247Z",
+      "order": 10
     },
     {
       "id": "P2-435",
@@ -19146,7 +19150,8 @@
       "notes": [],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 20
     },
     {
       "id": "P2-436",
@@ -19168,12 +19173,13 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
-      "type": "prop"
+      "type": "prop",
+      "started": "2026-11-26T12:55:02.928Z"
     },
     {
       "id": "P2-437",
@@ -19291,7 +19297,8 @@
       "notes": [],
       "created": "2026-11-25T21:41:58.307Z",
       "model": "opus",
-      "type": "landmark"
+      "type": "landmark",
+      "order": 50
     },
     {
       "id": "P2-441",
@@ -19353,7 +19360,8 @@
       "notes": [],
       "created": "2026-11-25T21:41:58.309Z",
       "model": "sonnet",
-      "type": "prop"
+      "type": "prop",
+      "order": 70
     },
     {
       "id": "P2-443",
@@ -19376,7 +19384,8 @@
       "notes": [],
       "created": "2026-11-25T21:41:58.309Z",
       "model": "opus",
-      "type": "map"
+      "type": "map",
+      "order": 90
     },
     {
       "id": "P2-444",
@@ -20010,11 +20019,76 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
+      "status": "partial",
+      "attempts": 2,
+      "notes": [
+        "attempt 1 failed: Round 1: cost 0.399 ms under the new 0.45 budget, physics ok; the 60 km/h hit reads soft and faint at 6 m, chips look like mud, scrape has no bare metal; tests and a clean contact reading not run; notes .worktrees/cars/harness/reports/verify_notes/P2-465_round1.md"
+      ],
+      "created": "2026-11-26T11:52:30.261Z",
+      "model": "opus",
+      "type": "vehicle",
+      "started": "2026-11-26T13:06:27.264Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Hard folds with a stiffer shoulder and the bumper crush in the silhouette, flaked chips over primer and bare metal with ragged edges, a bare-metal core in scrapes, contrast tuned at 6 m first",
+          "at": "2026-11-26T13:06:27.264Z"
+        }
+      ],
+      "partial": {
+        "at": "2026-11-26T15:16:31.760Z",
+        "reason": "Round 2 of 2: head-on nose reads as bent metal; scrape still a smear at 6 m with no bare steel, nose chips not crisp, plate floats over crushed bumper, dent cost scenario still on 0.45, cost and contact not judged clean",
+        "followup": "P2-467",
+        "lane": "cars"
+      },
+      "summary": "Damage look round 2: folds, grey primer, dull bare steel on fold lines; quiet contact ticks by closing and slide speed; dent cost line 0.55 ms for 16 in decisions.md; tests 7/7, 9/9, 2/2; verifier notes P2-465_round2.md",
+      "done": "2026-11-26T15:16:31.760Z",
+      "commit": "14bdcf26"
+    },
+    {
+      "id": "P2-466",
+      "phase": "P2",
+      "title": "Wire the shoes, hardware and tea stall room nets into the shop rooms",
+      "desc": "Art review 2026-11-26: tex_room_shoes_net, tex_room_hardware_net and tex_room_tea_stall_net (day and night) are delivered and reviewed ok, but Rooms.net_rooms() does not list those trades, so the game never loads them (fit pending). Add them, and check the fold: those nets are not an exact 3x3 grid (middle-row panels taller than a third), while the cell cut is at 1024 px.",
+      "accept": [
+        "The three trades fold in shop fronts by day and night with seams holding (p2350_rooms.js shots read), 0 console errors",
+        "assets.mjs review --fit ok for the six cards",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-466, then --compare P2-466; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [],
-      "created": "2026-11-26T11:52:30.261Z",
-      "model": "opus",
+      "created": "2026-11-26T14:15:40.993Z",
+      "type": "look"
+    },
+    {
+      "id": "P2-467",
+      "phase": "P2",
+      "title": "Bichhoo damage: scrape and chips that read at chase range, plate bends with the bumper, dent cost scenario on the new line",
+      "desc": "Follow-up of partial P2-465 (round 2 notes .worktrees/cars/harness/reports/verify_notes/P2-465_round2.md, also copied to harness/reports/verify_notes/). The head-on nose now reads as bent metal. Open: the side scrape is a faint tan smear at 6 m and has no chips or bare steel at 2.6 m on silver (photo 07); nose chips need crisp bright primer and bare metal at torn edges (photos 00, 15) and the bonnet tent shades pale like paper at bay range; the number plate stays flat over the crushed bumper; platform_dent_cost still enforces 0.45 ms on 16 dents: set 0.55 for 16 and 0.30 for 4 (decisions.md 2026-11-26) and judge cost and the contact reading in one clean window. Car lane.",
+      "accept": [
+        "Side scrape at scrape_bay_side (6 m) and scrape_close (2.6 m) reads as streaks with bright primer and bare steel and chips beside photo 07 (verifier reads); critic wear line 6 or more",
+        "Nose chips crisp at torn edges at close_front34 and the bonnet tent shades as paint at bay_front34 beside photos 00 and 15",
+        "Number plate bends or moves with the bumper crush, no floating plate (p2336_hit_close_nose)",
+        "platform_dent_cost enforces 16 dents 0.55 ms and 4 dents 0.30 ms and passes in a clean window (load printed); contact reading under 5 us judged clean",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
+        "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T15:16:23.747Z",
       "type": "vehicle"
     }
   ]
