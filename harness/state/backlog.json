@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T08:14:25.062Z",
+  "updated": "2026-11-26T08:14:28.789Z",
   "phases": [
     {
       "id": "P0",
@@ -16466,7 +16466,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "partial",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Owner 2026-11-24 (mmwuxdafy): starts only on the owner's word ('switch to an imported model'), never on the critic score alone.",
@@ -16511,10 +16511,13 @@
         "at": "2026-11-25T22:44:19.096Z",
         "reason": "Round 2 of 2: player level 291,620 tris with own wheels, 24 draw calls, traffic level 0 13,649, badges stripped in the game pack, crash wall and parts ok, sheet within 0.2 percent. Not met: independent critic veh_suv_bichhoo 6.69 (light 5.5, detail 6.0), cabin behind glass flat blocks and door shut-line slivers at 1 to 3 m, night glass black, row cost 0.73 ms against 0.4 (loaded machine), Play button cannot reach suv_bichhoo.",
         "followup": "P2-455",
-        "lane": "cars"
+        "lane": "cars",
+        "closedAt": "2026-11-26T08:14:28.789Z",
+        "closeSummary": "Closed by P2-460 (critic veh_suv_bichhoo 7.25, close shots clean beside suv_n_raw, row cost on the mule-relative line, level 1 see-through measure)."
       },
       "done": "2026-11-25T22:44:19.096Z",
-      "commit": "45de5255"
+      "commit": "45de5255",
+      "closed": "2026-11-26T08:14:28.789Z"
     },
     {
       "id": "P2-345",
