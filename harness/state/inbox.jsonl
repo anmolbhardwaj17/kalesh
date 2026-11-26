@@ -978,3 +978,4 @@
 {"id":"mmwxzvk4z","ts":"2026-11-26T20:18:07.667Z","text":"So by tomorrow will car work be done?","source":"terminal"}
 {"id":"mmwy2ckx8","ts":"2026-11-26T21:27:21.068Z","text":"show me the moat shots","source":"terminal"}
 {"id":"mmwy2ey6c","ts":"2026-11-26T21:29:11.556Z","text":"Why do we have so many agents running and 10 background tasks?","source":"terminal"}
+{"id":"mmwy2fula","ts":"2026-11-26T21:29:53.567Z","text":"Bro, I have one thing in mind. Right now, we build something with a builder, and after that, a verifier runs for that particular thing. Can we do a mix of like once three builder finishes their work, or four builders finish their work, then a verifier works for those some task? Do you think it will improve efficiency without losing a lot of improvement?","source":"terminal"}
