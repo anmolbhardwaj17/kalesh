@@ -22,6 +22,20 @@ How to work: Follow CLAUDE.md, its modes (one street builder plus one car builde
 
 Paste the block below after `/goal` to restart the golden street run. Saved 2026-11-19 when the owner paused the run.
 
+## Next goal command (2026-11-26 23:00 IST, paste after /clear)
+
+```
+/goal Kalesh: resume from harness/state/GOAL_PROMPT.md "Where it stopped (2026-11-26 23:00 IST)", then finish the golden street fixes, show the owner the whole map, and take PD-02 (Chandni Chowk east half) to its zone gate, unattended. Complete only when all of these are true and shown in the transcript:
+
+1. Resume the two saved tasks from their commits: P2-436 trees round 2 of 2 (main checkout, branch task/P2-436-corridor-trees, commit b08c86e7), then its verifier with critic scores; P2-467 Bichhoo damage follow-up (.worktrees/cars, branch task/P2-467-damage-readable, commit a49e4baa). Each merged, done or partial with a follow-up.
+2. Golden street fixes merged: P2-434 round 2 (branch task/P2-434-facade-logic, commit 666e984b), P2-435, P2-440, P2-442, P2-443, P2-428. Then a golden-scope re-judge: verdict written, every finding fixed or listed with a fix task, and a dashboard notice with day, dusk and night shots.
+3. Rough whole map (owner 2026-11-26: "show something there so that at least I can get overall feel of the game"): P2-468 to P2-474 merged, right after P2-435. Every area streams in normal play with real roads, heights, kerbs, footpaths, road paint, ground by area, planted verges with flower borders and trees. The play copy is refreshed as soon as P2-468 merges, with a notice to the owner. P2-474's whole-map fly and drive pass. P2-475 and P2-476 after the PD-02 gate.
+4. PD-02 (P2-366, P2-370 to P2-375) built from its own study and targets, to its zone gate: look-judge verdict in three lights, measured cost, notice to the owner. Then P2-477 checks the zone batches (harness/design/ZONE_BATCHES.md) against PD-02's measured pace.
+5. Car lane: P2-467, then P2-337 with P2-338 as one run, P2-342 drive feel, P2-343 build sheet, P2-464, P2-447, then import Dzire, Ertiga, Baleno, Eeco, Triber, Alto (P2-448 to P2-453) through the intake with their own wheels.
+
+How to work: follow CLAUDE.md and its modes (two builders, street and car, until the car lane is built, then one; GOLDEN STREET FIRST, LIGHT PROCESS working rules). First run node harness/bin/task.mjs status. Register every agent with agents.mjs set and clear it at hand-back. Opus for builders and planners, Sonnet for verifiers. At most 2 rounds per task, then merge what works and list the rest with a fix task. Look tasks get one verifier; logic, data and tooling tasks are self-checked. Run verify --quick on main first (a checkpoint is due), then every 3 or 4 merges. The map is signed and locked. Critic scores only through reality.mjs critic. Launch every agent with the unchanged output of task.mjs brief made just before launch. Read every shot at about 1600 px before showing it; keepshot.mjs for shots that move the game forward; playcopy.mjs --verified after merges. Never wait for Anmol. One PR per task, merge commits only; never mention Claude or Anthropic in git. Record Anmol's messages first. Plain English, no em dashes. End every turn with node harness/bin/task.mjs status.
+```
+
 ## Where it stopped (2026-11-26 23:00 IST, paused by the owner for a fresh session)
 - Nothing runs. Both builders stopped mid run, work saved as commits and pushed:
   - P2-436 trees, round 2 of 2 (last): main checkout, branch task/P2-436-corridor-trees, commit b08c86e7. Round 1 verifier notes harness/reports/verify_notes/P2-436_round1.md (gitignored, in the main checkout): arjun 6.13, asset_plan test red, shadow steps 4.2-4.6 px, India Gate vegetation 1.09 ms. Round 2 approach: arjun two mass layers, tighter first cascade plus soft leaf shadows, crown LOD by distance. It was in its final npm test. Resume the builder from the commit, then the verifier with critic; after round 2, merge (done or partial with a follow-up).
