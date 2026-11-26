@@ -85,7 +85,9 @@ try {
     }
   }
   // the traffic bodies and the parked bands alone (4 pairs each), printed for the record
-  for (const kind of params.breakdown === false ? [] : ['traffic', 'parked']) {
+  // params.bands (P2-455): each parked band alone, its colour and its shadow-only part apart
+  const BANDS = params.bands ? ['close', 'near', 'mid', 'far'].flatMap((b) => [`band:${b}:colour`, `band:${b}:shadow`]) : [];
+  for (const kind of params.breakdown === false ? [] : ['traffic', 'parked', ...BANDS]) {
     const d = [];
     for (let r = 0; r < 4; r++) {
       const pair = {};

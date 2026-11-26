@@ -1,10 +1,16 @@
 // The body intake's pure parts (P2-335): the triangle cutter, the flanges and CUSTOM0, the level shares, the map checks.
+import fs from 'node:fs';
+import path from 'node:path';
+import { NodeIO } from '@gltf-transform/core';
 import { describe, expect, it } from 'vitest';
 import { erasePieces, STRIDE } from '../build.mjs';
 import { CORNER, splitPoly } from './assign.mjs';
 import { CLS_DARK, finishLevel, openEdges } from './finish.mjs';
 import { layerLock } from './layers.mjs';
 import { share } from './lods.mjs';
+import { buildGrid, faceNormal, firstHit } from './rays.mjs';
+import { keepSides } from './sides.mjs';
+import { centreOffset, loadLevel, shadeView, VIEWS } from './shade.mjs';
 import { planesOf, validate } from './map.mjs';
 import { hingeOf } from './measure.mjs';
 
@@ -129,5 +135,166 @@ describe('body intake', () => {
     // the inner skin sees only paint of its own class within reach: free
     expect(Array.from(lock.slice(8, 12))).toEqual([0, 0, 0, 0]);
   });
+
+  it('P2-455: rewind winds a triangle that a cut left against its normals to agree with them', () => {
+    // two triangles of one flat square, normals +z; the second wound clockwise (a fold left by a collapse)
+    const m = buffer([[0, 0, 0], [0.1, 0, 0], [0.1, 0.1, 0], [0, 0.1, 0]], [[0, 1, 2], [0, 3, 2]]);
+    const faces = (lv) => {
+      const out = [];
+      for (let t = 0; t < lv.idx.length; t += 3) {
+        const [a, b, c] = [lv.verts[lv.idx[t]], lv.verts[lv.idx[t + 1]], lv.verts[lv.idx[t + 2]]];
+        out.push((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+      }
+      return out;
+    };
+    const opts = { id: 1, dent: 0, hinge: null, roleOf: () => 0, noFlange: true };
+    expect(faces(finishLevel(m, m.idx, opts)).filter((z) => z < 0).length).toBe(1);
+    const fin = finishLevel(m, m.idx, { ...opts, rewind: true });
+    expect(fin.rewound).toBe(1);
+    expect(faces(fin).every((z) => z > 0)).toBe(true);
+  });
+
+  it('P2-455: corners gives a corner normal that turns away from its face the face normal, on its own vertex', () => {
+    // one triangle facing +z; the third corner's normal points along -x (a hem's normal left by a cut)
+    const m = buffer([[0, 0, 0], [0.1, 0, 0], [0, 0.1, 0]], [[0, 1, 2]]);
+    m.v[2 * STRIDE + 3] = -1;
+    m.v[2 * STRIDE + 5] = 0;
+    const opts = { id: 1, dent: 0, hinge: null, roleOf: () => 0, noFlange: true };
+    expect(finishLevel(m, m.idx, opts).norms[2]).toEqual([-1, 0, 0]);
+    const fin = finishLevel(m, m.idx, { ...opts, corners: true });
+    expect(fin.cornersFixed).toBe(1);
+    const n = fin.norms[fin.idx[2]];
+    expect(n[2]).toBeCloseTo(1, 6);
+    // the other two corners keep their own normals and vertices
+    expect(Array.from(fin.idx.slice(0, 2))).toEqual([0, 1]);
+  });
 });
 
+// P2-455 round 2: the sheet keeper. A curved sheet of two painted faces 1 mm apart (the skin facing up, out of the
+// car, and its inner face facing down, into it), as a door's skin and the inner face of its hem, over a floor (the
+// rest of the car: the inner face does not see out). The cut keeps only the skin's two end columns (a chord 3 mm under
+// the skin's crown) and all of the inner face: looking down at the crown, the first face met is the inner face's back
+// (what vehicle_p draws near black: the shut-line slivers). keepSides moves the inner face along its normals (down,
+// into the car) by `push`; the skin, which sees out, never moves.
+describe('the sheet keeper (P2-455 round 2)', () => {
+  const K = 0.3;
+  const COLS = 11;
+  const sheet = () => {
+    const pts = [];
+    for (let i = 0; i < COLS; i++) {
+      const x = -0.1 + (0.2 * i) / (COLS - 1);
+      const y = -K * x * x;
+      const l = Math.hypot(2 * K * x, 1);
+      for (const z of [0, 0.1]) pts.push({ x, y, z, n: [(2 * K * x) / l, 1 / l, 0] });
+    }
+    return pts;
+  };
+  const vert = (v, p, y, n, part = 0) => v.push(p.x, y, p.z, n[0], n[1], n[2], 0.5, 0.5, 0.5, 0, 0, 0, 1, part, 0);
+  // the strip's quads between columns a and b (vertex base o, two per column), wound to face `up`
+  const quads = (o, cols, up) => {
+    const t = [];
+    for (let k = 0; k + 1 < cols.length; k++) {
+      const [a0, a1, b0, b1] = [o + cols[k] * 2, o + cols[k] * 2 + 1, o + cols[k + 1] * 2, o + cols[k + 1] * 2 + 1];
+      if (up) t.push(a0, a1, b1, a0, b1, b0);
+      else t.push(a0, b1, a1, a0, b0, b1);
+    }
+    return t;
+  };
+  const build = (skinCols) => {
+    const S = sheet();
+    const v = [];
+    for (const i of skinCols) for (const p of S.slice(i * 2, i * 2 + 2)) vert(v, p, p.y, p.n);
+    const skin = quads(0, skinCols.map((_, k) => k), true);
+    let o = skinCols.length * 2;
+    for (const p of S) vert(v, p, p.y - 0.001, p.n.map((a) => -a));
+    const inner = quads(o, [...Array(COLS).keys()], false);
+    o += COLS * 2;
+    // the floor 0.2 m below, facing up (part 1)
+    for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) vert(v, { x, z }, -0.2, [0, 1, 0], 1);
+    const floor = [o, o + 3, o + 2, o, o + 2, o + 1];
+    return { v: Float32Array.from(v), idx: Uint32Array.from([...skin, ...inner, ...floor]), skin, inner, floor };
+  };
+  // what a camera 1 m over the crown, looking down, meets first: 'front' or 'back'
+  const look = (m) => {
+    const n = m.v.length / STRIDE;
+    const pos = new Float32Array(n * 3);
+    for (let j = 0; j < n; j++) for (let a = 0; a < 3; a++) pos[j * 3 + a] = m.v[j * STRIDE + a];
+    const g = buildGrid(pos, m.idx, { cell: 0.02 });
+    const h = firstHit(g, 0.001, 1, 0.05, 0, -1, 0);
+    return faceNormal(g, h.tri)[1] > 0 ? 'front' : 'back';
+  };
+  it('the cut alone shows the inner face through the skin; keepSides puts it back behind and leaves the skin', () => {
+    const file = build([...Array(COLS).keys()]);
+    expect(look(file)).toBe('front');
+    const cut = build([0, COLS - 1]);
+    expect(look(cut)).toBe('back');
+    const r = keepSides(file, cut, [Uint32Array.from([...cut.skin, ...cut.inner]), Uint32Array.from(cut.floor)], ['door_fl', 'quarter_l'], { push: 0.008 });
+    // (a corner on the strip's very edge may miss its line's hit: at least the crown's)
+    expect(r.backs).toBeGreaterThanOrEqual(COLS);
+    expect(look(cut)).toBe('front');
+    // the skin's chord and the floor are not moved
+    expect(cut.v[1]).toBeCloseTo(-K * 0.01, 6);
+    expect(cut.v[(4 + COLS * 2) * STRIDE + 1]).toBeCloseTo(-0.2, 6);
+  });
+  it('leaves an inner face that sees out of the car (no floor: an open sheet seen from both sides)', () => {
+    const file = build([...Array(COLS).keys()]);
+    const cut = build([0, COLS - 1]);
+    // with the floor left out of both, every inner vertex's rays meet nothing
+    const bare = (m) => ({ v: m.v, idx: Uint32Array.from([...m.skin, ...m.inner]) });
+    const r2 = keepSides(bare(file), bare(cut), [bare(cut).idx], ['door_fl'], { push: 0.008 });
+    expect(r2.backs).toBe(0);
+  });
+});
+
+// P2-455: the Bichhoo pack as built (public/assets/vehicles/packs/suv_bichhoo.glb): no triangle of its player or first
+// traffic level faces against its own vertex normals (seen near, such a face is drawn as a back face: black specks,
+// holes in the seats) and none of the player level has a corner normal turned away from its face (it shades from lit
+// to black: the slivers on the door shut lines). Before the fix the pack had 1,700 of the first kind at level 0.
+const PACK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../../public/assets/vehicles/packs/suv_bichhoo.glb');
+describe.skipIf(!fs.existsSync(PACK))('the Bichhoo pack', () => {
+  it('has no triangle wound against its normals at levels 0 and 1 and no corner normal turned away from its face at level 0', async () => {
+    const doc = await new NodeIO().read(PACK);
+    const bad = {};
+    for (const n of doc.getRoot().listNodes()) {
+      if (!/^part_.*_l[01]$/.test(n.getName())) continue;
+      const pr = n.getMesh().listPrimitives()[0];
+      const P = pr.getAttribute('POSITION').getArray();
+      const N = pr.getAttribute('NORMAL').getArray();
+      const I = pr.getIndices().getArray();
+      let k = 0;
+      for (let t = 0; t < I.length; t += 3) {
+        const [a, b, c] = [I[t], I[t + 1], I[t + 2]];
+        const u = [P[b * 3] - P[a * 3], P[b * 3 + 1] - P[a * 3 + 1], P[b * 3 + 2] - P[a * 3 + 2]];
+        const w = [P[c * 3] - P[a * 3], P[c * 3 + 1] - P[a * 3 + 1], P[c * 3 + 2] - P[a * 3 + 2]];
+        const f = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+        const fl = Math.hypot(...f);
+        if (fl < 1e-10) continue;
+        let d = 0;
+        let off = false;
+        for (const v of [a, b, c]) {
+          const dv = (f[0] * N[v * 3] + f[1] * N[v * 3 + 1] + f[2] * N[v * 3 + 2]) / fl;
+          d += dv;
+          // a corner normal turned more than 90 degrees from its face at level 0: the side keeper (P2-455 round 2)
+          // replaced round 1's `corners` (copies with the face's normal drew facets on the bumper), and its moves
+          // never turn a normal, so a corner past 90 degrees is a fault of the cut itself
+          if (dv < 0 && n.getName().endsWith('_l0')) off = true;
+        }
+        if (d < -0.05 || off) k++;
+      }
+      if (k) bad[n.getName()] = k;
+    }
+    expect(bad).toEqual({});
+  });
+
+  // P2-455 round 2: the shut-line slivers as the close cameras see them (shade.mjs: painted back faces met first; the
+  // game draws them near black). Round 1's pack: close_shut 291, close_side 162; the full file 100 and 27 (all
+  // classes). The sheet keeper's pack: about 84 and 93.
+  it('shows few painted back faces at the shut lines from the close cameras', async () => {
+    const lv = await loadLevel(PACK, 0);
+    const g = buildGrid(lv.pos, lv.idx, { cell: 0.03 });
+    const oz = centreOffset('suv_bichhoo');
+    const n = (v) => shadeView(lv, g, VIEWS[v], { oz, w: 800 }).paintBack;
+    expect(n('close_shut')).toBeLessThan(150);
+    expect(n('close_side')).toBeLessThan(125);
+  }, 120000);
+});

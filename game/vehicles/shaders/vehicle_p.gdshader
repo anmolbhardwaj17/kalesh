@@ -12,6 +12,8 @@
 //   high beam, brake, reverse and hazard from the vehicle. Without lamps_live the head and tail lamps light at night
 //   as vehicle_b does. By day no lamp glows unless the car asks for it.
 // - `zebra`: the stripe test of section 8 (paint reflects horizontal stripes of the sky; the bay_zebra_* views).
+// - `cabin_fill` (P2-455): the daylight through the glass on the interior (class 4), lighter on the faces that look
+//   up, so the seats and dash read as shapes behind the glass by day.
 // The vehicle_b notes follow.
 // Vehicle body material (P2-054), stylised B: one material per vehicle body. The build (tools/vehicles/build.mjs) bakes
 // each part's colour into COLOR (sRGB encoded: Godot keeps vertex colour in 8 bits) or an atlas cell (UV), its class into UV2.x and ambient occlusion into UV2.y.
@@ -53,6 +55,10 @@ uniform float lamp_reverse = 0.0;
 uniform float lamp_hazard = 0.0;
 uniform float lamp_fog = 0.0;
 uniform bool zebra = false;
+// the cabin's daylight share (P2-455): an interior vertex (class 4) adds its colour times this, by how much it looks up
+uniform float cabin_fill = 0.5;
+// the city's night glow the paint reflects low over the horizon (P2-455 round 2), linear: vehicle_p_glass's night_glow
+uniform vec4 night_glow : source_color = vec4(0.22, 0.17, 0.13, 1.0);
 
 varying float v_cls;
 varying float v_tex;
@@ -188,7 +194,18 @@ void fragment() {
 		metal = 0.8;
 		rough = 0.28 + grain * 0.1;
 	} else if (c == 4) {
-		rough = 0.85;
+		// black leather and plastic are not coal: a floor on the cabin's albedo, and a little sheen on the trim so the
+		// sky picks out the seat bolsters and the dash (P2-455)
+		alb = max(alb, vec3(0.03));
+		rough = 0.62 + grain * 0.1;
+		spec = 0.35;
+		// the cabin's daylight (P2-455): under the roof a cabin gets only the sky's flat fill, so seats behind the
+		// glass read as flat dark blocks; the light through the glass falls on the faces that look up and out, so
+		// cushions, headrest tops and the dash top read lighter than the seat backs and the floor (gone by night)
+		float up = clamp(wn.y * 0.5 + 0.5, 0.0, 1.0);
+		// and the turn of a bolster or a headrest catches more of it than its flat face (its outline reads)
+		float rim = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.0);
+		emit = alb * cabin_fill * (0.15 + 0.85 * up * up + 0.6 * rim) * (1.0 - smoothstep(0.3, 0.7, kit_night));
 	} else if (c == 5) {
 		rough = 0.12;
 		spec = 0.8;
@@ -257,6 +274,16 @@ void fragment() {
 		rough = mix(1.0, rough, lit);
 		spec = mix(0.0, spec, lit);
 		emit *= lit;
+	}
+	// the night city in the paint (P2-455 round 2): under a dark sky the paint reflects nothing and a car reads as one
+	// flat blue-grey slab; a street at night has a warm haze low over the roofs, so the paint takes a sheen of it by its
+	// reflected direction (the sides and the turn of each panel, not the roof and bonnet), more at a grazing angle:
+	// the panels' curves read as gradients again. The headlamps are P2-341's.
+	if (kit_night > 0.01 && (c == 0 || c == 9) && !zebra) {
+		vec3 rv = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+		float horizon = 1.0 - smoothstep(0.0, 0.5, abs(rv.y + 0.05));
+		float fr = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+		emit += night_glow.rgb * horizon * (0.06 + 0.45 * fr) * spec * smoothstep(0.3, 0.8, kit_night);
 	}
 	if (zebra) {
 		// the stripe test: the paint shows stripes of the reflected direction's height, everything else stays dark

@@ -124,12 +124,20 @@ func _traffic(traffic: int, cp: int) -> void:
 		traffic_nodes.append(mi)
 
 
-## Shows or hides the row, or only its traffic or parked part (the LOD subject stays as it is).
+## Shows or hides the row, or only its traffic or parked part (the LOD subject stays as it is). kind "band:<name>"
+## (close, near, mid, far) shows that parked band alone, colour and shadow; "band:<name>:colour" or ":shadow" one of
+## the two (the cost breakdown of P2-455).
 func show_row(on: bool, kind := "all") -> void:
 	for n in traffic_nodes:
-		n.visible = on and kind != "parked"
+		n.visible = on and (kind == "all" or kind == "traffic")
+	var parts := kind.split(":")
 	for n in band_nodes:
-		n.visible = on and kind != "traffic"
+		var vis := on and kind != "traffic"
+		if parts[0] == "band":
+			vis = on and parts.size() > 1 and BAND_MESH[int(n.get_meta("band"))] == parts[1]
+			if vis and parts.size() > 2:
+				vis = bool(n.get_meta("shadow")) == (parts[2] == "shadow")
+		n.visible = vis
 
 
 ## Poses `cam` for bay_row or bay_lod_<d>; answers the pose or {error}.

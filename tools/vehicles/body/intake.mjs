@@ -22,6 +22,7 @@ import { attrsOf, CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampC
 import { assign, CORNER } from './assign.mjs';
 import { finishLevel } from './finish.mjs';
 import { layerLock } from './layers.mjs';
+import { keepSides } from './sides.mjs';
 import { budgetOf, DROP, share, simplifyPart, touchLock } from './lods.mjs';
 import { loadMap, rawPath } from './map.mjs';
 import { archOf, boxOf, damageOf, hingeOf, wheelsOf } from './measure.mjs';
@@ -236,6 +237,8 @@ export async function buildBody(id, opts = {}) {
   // a gentle pack (map `gentle`, P2-344 round 2: the player's car 200,000 to 300,000 triangles) keeps the file's 0.1 mm
   // grid as a raw pack does: trim layers a hair apart never snap onto each other
   const GENTLE = !map.raw && map.gentle ? map.gentle : null;
+  behindGlass(map, buckets);
+  if (map.behind_glass) report.behindGlass = map.behind_glass.map((b) => `${b.part}: ${b.moved ?? 0}`);
   let m = mergeBuckets(order, buckets, !!map.raw || !!GENTLE);
   for (let i = 0; i < m.v.length; i += STRIDE) {
     m.v[i] -= front[0];
@@ -246,6 +249,8 @@ export async function buildBody(id, opts = {}) {
   // pre-simplify, no hidden part strip, one level, no flanges
   const RAW = !!map.raw;
   // pre-simplify the whole car (parts never share a vertex, so their borders stay), then the hidden part strip
+  // the file's own surface, for the side keeper (gentle.sides, P2-455)
+  const mFile = GENTLE && GENTLE.sides ? m : null;
   if (GENTLE) {
     m = gentleCut(m, order, GENTLE);
     report.gentle = { first: m.idx.length / 3, layerLocked: m.layerLocked };
@@ -280,6 +285,20 @@ export async function buildBody(id, opts = {}) {
   if (GENTLE && report.visible > B0(map)) {
     lv0 = gentleShare(m, order, lv0, B0(map), GENTLE);
     report.gentle.second = lv0.reduce((s2, ix) => s2 + ix.length / 3, 0);
+  }
+  // P2-455 round 2: the sheet keeper (sides.mjs): the hidden face of each painted sheet and a dark layer under a skin go
+  // deeper than the cut sank the skin's chord (the black slivers and specks); the levels below start from these points
+  // VDUMP_SIDES=<file> (a debugging aid, P2-455): the file's buffer, the cut buffer and the player level's lists before
+  // the side keeper, for tools that try it without the 5 minute build
+  if (mFile && process.env.VDUMP_SIDES) {
+    const v8 = await import('node:v8');
+    fs.writeFileSync(process.env.VDUMP_SIDES, v8.serialize({ m0: { v: mFile.v, idx: mFile.idx }, m: { v: m.v, idx: m.idx }, lv0, order }));
+    if (process.env.VDUMP_ONLY) throw new Error(`dumped to ${process.env.VDUMP_SIDES} (VDUMP_ONLY)`);
+  }
+  if (mFile) {
+    const { moves, ...ks } = keepSides(mFile, m, lv0, order, { push: GENTLE.sides.push_m, sheet: GENTLE.sides.sheet_m, gap: GENTLE.sides.gap_m });
+    void moves;
+    report.gentle.sides = ks;
   }
   // hinges from each part's visible triangles
   const ptsOf = (ix) => {
@@ -316,6 +335,9 @@ export async function buildBody(id, opts = {}) {
       id: pi + 1, dent: noDent ? 0 : Math.min(1, dmg.dent_m / 0.12), noFlange: RAW, noEdge: RAW, snap: RAW || GENTLE ? 1e4 : 1e3,
       // a gentle player level keeps the file's own normals (its surface is the file's within a few mm)
       renormal: !RAW && !(GENTLE && level === 0 && GENTLE.normals === 'file'), unify: !!(GENTLE && level === 0 && GENTLE.normals === 'file'), noAo: !!(GENTLE && level === 0),
+      // P2-455: every cut level winds its triangles to its normals again, and at the player level a corner normal a fold
+      // left gets the face's (a copy of the vertex: the traffic levels, seen at 6 m or more, keep their vertex count)
+      rewind: !RAW, corners: !RAW && level === 0 && !(GENTLE && GENTLE.corners === false), cornerCos: GENTLE && typeof GENTLE.corners === 'number' ? GENTLE.corners : undefined,
       hinge: mk.kind === 'hinge' ? { pivot: mk.pivot, axis: mk.axis } : null,
       roleOf: (v) => m.v[v * STRIDE + 9] % 64, cutOf: map.flange === 'cut' ? (v) => m.v[v * STRIDE + 9] >= 64 : null, flange_m: map.flange_m,
       classOf: (c) => (c === CLASS.glass ? (pid.startsWith('lens_') ? (tail ? CLASS.tail : CLASS.head) : 2) : c === CLASS.tyre ? CLASS.dark : c),
@@ -393,7 +415,7 @@ export async function buildBody(id, opts = {}) {
       });
     }
     const tris = out.reduce((s, o) => s + (o.fin ? o.fin.idx.length / 3 : 0), 0);
-    report.levels.push({ level: L, tris, flangeTris: out.reduce((s, o) => s + (o.fin ? o.fin.flangeTris : 0), 0), lockedParts: L === 1 ? out.filter((o) => o.locked).length : undefined, unlocked: L === 1 ? order.filter((p, pi) => out[pi].fin && !out[pi].locked) : undefined,
+    report.levels.push({ level: L, tris, rewound: out.reduce((s, o) => s + (o.fin ? o.fin.rewound || 0 : 0), 0), cornersFixed: out.reduce((s, o) => s + (o.fin ? o.fin.cornersFixed || 0 : 0), 0), flangeTris: out.reduce((s, o) => s + (o.fin ? o.fin.flangeTris : 0), 0), lockedParts: L === 1 ? out.filter((o) => o.locked).length : undefined, unlocked: L === 1 ? order.filter((p, pi) => out[pi].fin && !out[pi].locked) : undefined,
       parts: Object.fromEntries(order.map((pid, pi) => [pid, out[pi].fin ? [out[pi].fin.idx.length / 3, out[pi].fin.flangeTris] : [0, 0]])) });
   }
   // the far proxy: every part's level 3 (no interior, no lenses) collapsed to one small shell, part id 0
@@ -519,6 +541,55 @@ export function marksOf(map, order, levels, toPack) {
   return out;
 }
 
+/**
+ * Map `behind_glass` (P2-455): [{part, glass, by_m, drop}]: the corners of `part` coloured red over green and blue (a
+ * rear screen's heater lines) inside the box of the `glass` part (2 cm round it) move by_m (default 4 mm) behind the
+ * glass, against its mean normal, or with `drop` their triangles go. The file's lines read as bright broken dashes over
+ * the glass at 1 to 3 m (behind the glass as well: they are broken in the file), which no real rear screen shows.
+ */
+export function behindGlass(map, buckets) {
+  for (const bg of map.behind_glass || []) {
+    const g = buckets.get(bg.glass);
+    const b = buckets.get(bg.part);
+    if (!g || !b) continue;
+    const gc = g.corners;
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
+    const n = [0, 0, 0];
+    for (let k = 0; k < gc.length; k += CORNER) {
+      for (let a = 0; a < 3; a++) {
+        lo[a] = Math.min(lo[a], gc[k + a] - 0.02);
+        hi[a] = Math.max(hi[a], gc[k + a] + 0.02);
+        n[a] += gc[k + 3 + a];
+      }
+    }
+    const l = Math.hypot(...n) || 1;
+    const by = bg.by_m ?? 0.004;
+    const c = b.corners;
+    const hit = (k) => [0, 1, 2].every((a) => c[k + a] >= lo[a] && c[k + a] <= hi[a]) && c[k + 6] > 1.6 * c[k + 7] && c[k + 6] > 1.6 * c[k + 8] && c[k + 6] > 0.1;
+    let moved = 0;
+    if (bg.drop) {
+      // `drop`: the lines' triangles go (all three corners red inside the box)
+      const keep = [];
+      for (let k = 0; k < c.length; k += CORNER * 3) {
+        if (hit(k) && hit(k + CORNER) && hit(k + CORNER * 2)) {
+          moved++;
+          continue;
+        }
+        for (let j = 0; j < CORNER * 3; j++) keep.push(c[k + j]);
+      }
+      b.corners = keep;
+    } else {
+      for (let k = 0; k < c.length; k += CORNER) {
+        if (!hit(k)) continue;
+        for (let a = 0; a < 3; a++) c[k + a] -= (n[a] / l) * by;
+        moved++;
+      }
+    }
+    bg.moved = moved;
+  }
+}
+
 /** The player level's body budget of a gentle pack: budget.l0. */
 const B0 = (map) => map.budget.l0;
 
@@ -527,7 +598,8 @@ const B0 = (map) => map.budget.l0;
  * panels, window frames, pillars and trim layers locked so no shading break shows at 1 m): every part but the interior
  * is simplified with its open borders locked (each trim layer, frame and panel edge stays exactly where the file has
  * it) down to what an error of g.err (of the car's size, 0.001 about 5 mm) allows; the interior (the file's own cabin)
- * is cut to g.interior triangles with its borders free. Answers the compacted buffer.
+ * is cut to g.interior triangles with its borders free; g.part_err names a part's own error (P2-455: the tailgate, a
+ * big gently curved panel whose glossy paint showed the 5 mm cut as creases). Answers the compacted buffer.
  */
 export function gentleCut(m, order, g) {
   const parts = byPart(m, m.idx, order.length);
@@ -544,7 +616,7 @@ export function gentleCut(m, order, g) {
     const cabin = pid.startsWith('interior');
     const out = cabin
       ? simplifyPart(m, parts[pi], g.interior ?? 25000).idx
-      : MeshoptSimplifier.simplifyWithAttributes(parts[pi], pos, 3, attrs, 10, WEIGHTS, ll.lock, 0, g.err ?? 0.001, ['LockBorder'])[0];
+      : MeshoptSimplifier.simplifyWithAttributes(parts[pi], pos, 3, attrs, 10, WEIGHTS, ll.lock, 0, g.part_err?.[pid] ?? g.err ?? 0.001, ['LockBorder'])[0];
     for (const v of out) all.push(v);
   });
   const out = compactLocked(m, Uint32Array.from(all), ll.lock);
@@ -572,7 +644,8 @@ function gentleShare(m, order, parts, total, g) {
   return parts.map((idx, pi) => {
     const pid = order[pi];
     if (!idx.length || pid.startsWith('interior') || tgt[pid] >= avail[pid]) return idx;
-    const [out] = MeshoptSimplifier.simplifyWithAttributes(idx, pos, 3, attrs, 10, WEIGHTS, m.lock || null, tgt[pid] * 3, g.max_err ?? 0.003, ['LockBorder']);
+    // a part with its own first cut error (gentle.part_err, P2-455) is cut no further than that
+    const [out] = MeshoptSimplifier.simplifyWithAttributes(idx, pos, 3, attrs, 10, WEIGHTS, m.lock || null, tgt[pid] * 3, g.part_err?.[pid] ?? g.max_err ?? 0.003, ['LockBorder']);
     return out;
   });
 }

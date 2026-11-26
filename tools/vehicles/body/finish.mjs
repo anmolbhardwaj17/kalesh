@@ -159,6 +159,61 @@ export function finishLevel(m, idx, opts) {
     });
     for (let j = 0; j < fresh.length; j++) nrm[j] = fresh[j];
   }
+  // opts.rewind (an imported pack's cut levels, P2-455): a cut leaves triangles wound against their own vertex normals
+  // (a collapse folds a sliver over a crease); seen near, such a face is a back face (vehicle_p draws it near black:
+  // the specks and shut-line slivers; an interior one is not drawn at all: holes in the seats), so each is wound again
+  // to agree with its normals, as the intake winds the file's triangles before the cut
+  let rewound = 0;
+  if (opts.rewind) {
+    for (let t = 0; t < tri.length; t += 3) {
+      const [a, b, c] = [pos[tri[t]], pos[tri[t + 1]], pos[tri[t + 2]]];
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const fn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      let d = 0;
+      for (let k = 0; k < 3; k++) {
+        const vn = nrm[tri[t + k]];
+        d += fn[0] * vn[0] + fn[1] * vn[1] + fn[2] * vn[2];
+      }
+      if (d < 0) {
+        [tri[t + 1], tri[t + 2]] = [tri[t + 2], tri[t + 1]];
+        [kept[t + 1], kept[t + 2]] = [kept[t + 2], kept[t + 1]];
+        rewound++;
+      }
+    }
+  }
+  // opts.corners (an imported pack's cut levels, P2-455): a corner whose normal turns more than about 75 degrees from
+  // its triangle's face is a normal from a fold the cut took away (a door's rolled edge: the triangle now runs from the
+  // outer skin onto the hem, one corner's normal pointing back into the gap), and the triangle shades from lit to black
+  // across its width (the black slivers on the shut lines). Such a corner gets its own vertex with the face's normal.
+  let cornersFixed = 0;
+  if (opts.corners) {
+    for (let t = 0; t < tri.length; t += 3) {
+      const [a, b, c] = [pos[tri[t]], pos[tri[t + 1]], pos[tri[t + 2]]];
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const fn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      const fl = Math.hypot(...fn);
+      if (fl < 1e-12) continue;
+      const f = fn.map((x) => x / fl);
+      for (let k = 0; k < 3; k++) {
+        const j = tri[t + k];
+        const vn = nrm[j];
+        // opts.cornerCos (P2-455 round 2): the cosine under which a corner takes the face's normal (0.25, about 75
+        // degrees, by default; 0 is 90 degrees: only a corner that faces away from its own triangle)
+        if (vn[0] * f[0] + vn[1] * f[1] + vn[2] * f[2] >= (opts.cornerCos ?? 0.25)) continue;
+        pos.push([...pos[j]]);
+        nrm.push(f);
+        col.push(col[j]);
+        uv2.push(uv2[j]);
+        role.push(role[j]);
+        cut.push(cut[j]);
+        keys.push(keys[j]);
+        tri[t + k] = pos.length - 1;
+        cornersFixed++;
+      }
+    }
+  }
   const open = opts.noFlange ? [] : openEdges(pos, tri);
   const border = open.length;
   // the flanges: each open edge's two ends get a dark copy and a copy flange_m in along the vertex normal
@@ -274,5 +329,5 @@ export function finishLevel(m, idx, opts) {
     custom[j * 4 + 2] = Math.round(edge * 255);
     custom[j * 4 + 3] = role[j];
   }
-  return { verts: pos, norms: nrm, cols: col, uv2s: uv2, custom, idx: tri2, border, flangeTris, kept: Uint32Array.from(kept) };
+  return { verts: pos, norms: nrm, cols: col, uv2s: uv2, custom, idx: tri2, border, flangeTris, rewound, cornersFixed, kept: Uint32Array.from(kept) };
 }

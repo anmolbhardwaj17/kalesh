@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+// The headless shade view of a body pack (P2-455): casts a ray a pixel from a car bay camera (eye and target in the
+// car's frame, as bichhoo_finish.js poses them) into one level of a pack and writes a plain shaded PNG (one sun, a sky
+// fill, the class colours) and counts what the game would draw as a fault up close:
+//   painted back: the first surface a pixel meets is the back of a painted body face (not glass, not the cabin; magenta
+//         in the PNG). vehicle_p draws a back face near black within 15 m: on a light panel these are the black
+//         slivers and specks of an imported pack (a panel's inner face in front of the skin after the cut). The back of
+//         a dark trim (green in the PNG) is dark either way and only counted in `back`.
+// No Godot, a few seconds a view, so a pack change is checked before a game build.
+//   node tools/vehicles/body/shade.mjs <pack id|file.glb> [--view close_shut] [--level 0] [--w 800] [--out dir] [--smooth] [--json]
+// Views: the close views of bichhoo_finish.js (eye, target, vertical fov). The car frame's origin is the car's mass
+// centre over the ground (chassis_fit.gd), so the pack is shifted by the axle-to-centre distance of its build sheet.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { NodeIO } from '@gltf-transform/core';
+import { buildGrid, firstHit, faceNormal } from './rays.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+export const VIEWS = {
+  close_front34: [[-2.3, 1.5, -3.6], [-0.4, 0.8, -1.4], 40],
+  close_front: [[0.35, 1.1, -4.6], [0.0, 0.85, -2.1], 40],
+  close_side: [[-2.9, 1.25, 0.9], [-0.9, 1.1, 1.0], 40],
+  close_rear: [[-0.35, 1.25, 4.8], [0.0, 1.05, 2.3], 40],
+  close_shut: [[-2.15, 1.05, -0.15], [-0.95, 0.85, -0.05], 45],
+  close_bumper: [[-1.5, 0.95, -3.35], [-0.55, 0.62, -2.35], 45],
+  close_cabin: [[-2.45, 1.5, 0.75], [-0.85, 1.25, 0.95], 45],
+  // the right side's shut lines and the front wing (P2-455)
+  close_shut_r: [[2.15, 1.05, -0.15], [0.95, 0.85, -0.05], 45],
+  close_rear34: [[-2.0, 1.3, 3.6], [-0.4, 0.9, 1.9], 45],
+};
+
+/** The axle-to-mass-centre distance of a build sheet (chassis_fit.gd: chassis and body masses on the wheelbase). */
+export function centreOffset(carId) {
+  const car = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/vehicles/platform/cars', `${carId}.json`), 'utf8'));
+  const body = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/vehicles/platform/bodies', `${car.body}.json`), 'utf8'));
+  const ch = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/vehicles/platform/chassis', `${car.chassis}.json`), 'utf8'));
+  const n = body.needs;
+  const L = n.wheelbase_m;
+  const mc = ch.mass;
+  const mb = n.mass_kg + (car.extra_mass_kg || 0);
+  return (mc.kg * (1 - mc.front_share) * L + mb * n.mass_centre.behind_front_axle_m) / (mc.kg + mb);
+}
+
+/** One level of a pack as one soup: {pos, idx, part (tri -> part name), cls (tri -> class), glass (tri -> bool)}. */
+export async function loadLevel(file, level = 0) {
+  const doc = await new NodeIO().read(file);
+  const pos = [];
+  const nrm = [];
+  const idx = [];
+  const part = [];
+  const cls = [];
+  const glass = [];
+  for (const node of doc.getRoot().listNodes()) {
+    const mesh = node.getMesh();
+    const name = node.getName();
+    if (!mesh || !new RegExp(`^part_(.*)_l${level}$`).test(name)) continue;
+    const pid = name.replace(/^part_/, '').replace(/_l\d$/, '');
+    for (const p of mesh.listPrimitives()) {
+      const P = p.getAttribute('POSITION').getArray();
+      const N = p.getAttribute('NORMAL')?.getArray();
+      const U = p.getAttribute('TEXCOORD_1')?.getArray();
+      const I = p.getIndices().getArray();
+      const base = pos.length / 3;
+      for (let i = 0; i < P.length; i++) {
+        pos.push(P[i]);
+        nrm.push(N ? N[i] : 0);
+      }
+      const isGlass = (p.getMaterial()?.getName() || '').includes('glass');
+      for (let t = 0; t < I.length; t += 3) {
+        idx.push(I[t] + base, I[t + 1] + base, I[t + 2] + base);
+        part.push(pid);
+        cls.push(U ? Math.round(U[I[t] * 2]) % 16 : 0);
+        glass.push(isGlass);
+      }
+    }
+  }
+  return { pos: Float32Array.from(pos), nrm: Float32Array.from(nrm), idx: Uint32Array.from(idx), part, cls, glass };
+}
+
+const COLOURS = { 0: [0.92, 0.92, 0.9], 1: [0.12, 0.12, 0.12], 2: [0.06, 0.06, 0.06], 3: [0.8, 0.8, 0.82], 4: [0.35, 0.3, 0.28], 9: [0.2, 0.2, 0.2], 10: [0.08, 0.08, 0.08], 11: [0.7, 0.7, 0.72] };
+
+/**
+ * Shades one view: answers {w, h, rgb (Uint8Array), back (pixels on a body back face), backParts {part: pixels},
+ * body (pixels on the body)}.
+ */
+export function shadeView(lv, grid, view, opts = {}) {
+  const [eye0, at0, fov] = view;
+  const oz = opts.oz ?? 0;
+  const W = opts.w ?? 800;
+  const H = Math.round((W * 9) / 16);
+  const eye = [eye0[0], eye0[1], eye0[2] + oz];
+  const at = [at0[0], at0[1], at0[2] + oz];
+  const nz = (a) => {
+    const l = Math.hypot(...a);
+    return a.map((x) => x / l);
+  };
+  const f = nz([at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]]);
+  const r = nz([-f[2], 0, f[0]]);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const th = Math.tan((fov * Math.PI) / 360);
+  const sun = nz(opts.sun ?? [-0.5, 0.75, -0.45]);
+  const rgb = new Uint8Array(W * H * 3);
+  const skip = (t) => lv.glass[t];
+  let back = 0;
+  let paintBack = 0;
+  let body = 0;
+  const backParts = {};
+  for (let py = 0; py < H; py++) {
+    for (let px = 0; px < W; px++) {
+      const x = ((px + 0.5) / (W / 2) - 1) * th * (W / H);
+      const y = (1 - (py + 0.5) / (H / 2)) * th;
+      const d = nz([f[0] + r[0] * x + u[0] * y, f[1] + r[1] * x + u[1] * y, f[2] + r[2] * x + u[2] * y]);
+      const h = firstHit(grid, eye[0], eye[1], eye[2], d[0], d[1], d[2], 0.05, 30, skip);
+      let c = [0.85, 0.78, 0.62];
+      // a pixel behind glass (the far side's panels through the windows) is counted apart: the tinted glass dims it
+      const hg = h ? firstHit(grid, eye[0], eye[1], eye[2], d[0], d[1], d[2], 0.05, h.t, (t) => !lv.glass[t]) : null;
+      if (h && hg) {
+        c = [0.1, 0.12, 0.16];
+      } else if (h) {
+        const fn = faceNormal(grid, h.tri);
+        const facing = fn[0] * d[0] + fn[1] * d[1] + fn[2] * d[2];
+        const cl = lv.cls[h.tri];
+        const cabin = lv.part[h.tri].startsWith('interior');
+        if (!cabin) body++;
+        if (facing > 0 && !cabin) {
+          back++;
+          // on a painted face the game draws a black pixel on a light panel (a dark trim's back is dark either way)
+          if (cl === 0 || cl === 9) {
+            paintBack++;
+            backParts[lv.part[h.tri]] = (backParts[lv.part[h.tri]] || 0) + 1;
+            c = [1, 0, 1];
+          } else c = [0.2, 0.6, 0.2];
+        } else {
+          // opts.smooth: the vertex normals as the game interpolates them (creases and facets of the normals show)
+          let n = fn;
+          if (opts.smooth) {
+            const w = [1 - h.u - h.v, h.u, h.v];
+            n = [0, 0, 0];
+            for (let k = 0; k < 3; k++) for (let a = 0; a < 3; a++) n[a] += lv.nrm[lv.idx[h.tri * 3 + k] * 3 + a] * w[k];
+            const nl = Math.hypot(...n);
+            // a pack without normals (a raw pack) shades by its faces
+            n = nl > 1e-6 ? n.map((a) => a / nl) : fn;
+          }
+          if (facing > 0) n = n.map((a) => -a);
+          let lam = Math.max(0, n[0] * sun[0] + n[1] * sun[1] + n[2] * sun[2]);
+          // and a glossy highlight of the sun (a crease in the normals shows first in the highlight)
+          if (opts.smooth && cl === 0) {
+            const rd = 2 * (n[0] * -d[0] + n[1] * -d[1] + n[2] * -d[2]);
+            const rv = [d[0] + n[0] * rd, d[1] + n[1] * rd, d[2] + n[2] * rd];
+            lam += 0.6 * Math.pow(Math.max(0, rv[0] * sun[0] + rv[1] * sun[1] + rv[2] * sun[2]), 40) + 0.25 * Math.max(0, rv[1]);
+          }
+          const base = COLOURS[cl] || [0.5, 0.5, 0.5];
+          c = base.map((b) => b * (0.35 + 0.65 * lam));
+        }
+      }
+      const o = (py * W + px) * 3;
+      for (let a = 0; a < 3; a++) rgb[o + a] = Math.round(255 * Math.min(1, Math.pow(c[a], 1 / 2.2)));
+    }
+  }
+  return { w: W, h: H, rgb, back, paintBack, body, backParts };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const opt = (k, d) => {
+    const i = args.indexOf(k);
+    return i >= 0 ? args[i + 1] : d;
+  };
+  const id = args[0];
+  if (!id || id.startsWith('-')) {
+    console.log('usage: node tools/vehicles/body/shade.mjs <pack id|file.glb> [--car suv_bichhoo] [--view close_shut[,close_bumper]] [--level 0] [--w 800] [--out dir] [--json]');
+    process.exit(1);
+  }
+  const file = id.endsWith('.glb') ? id : path.join(ROOT, 'public/assets/vehicles/packs', `${id}.glb`);
+  const car = opt('--car', 'suv_bichhoo');
+  const oz = centreOffset(car);
+  const lv = await loadLevel(file, +opt('--level', 0));
+  const grid = buildGrid(lv.pos, lv.idx, { cell: 0.03 });
+  const views = opt('--view', Object.keys(VIEWS).join(',')).split(',');
+  const outDir = opt('--out', null);
+  const res = {};
+  const sharp = outDir ? (await import('sharp')).default : null;
+  for (const v of views) {
+    const s = shadeView(lv, grid, VIEWS[v], { oz, w: +opt('--w', 800), smooth: args.includes('--smooth') });
+    res[v] = { paintBack: s.paintBack, back: s.back, body: s.body, backParts: s.backParts };
+    if (sharp) {
+      fs.mkdirSync(outDir, { recursive: true });
+      await sharp(Buffer.from(s.rgb), { raw: { width: s.w, height: s.h, channels: 3 } }).png().toFile(path.join(outDir, `shade_${v}.png`));
+    }
+    if (!args.includes('--json')) console.log(`shade ${path.basename(file)} ${v}: painted back-face pixels ${s.paintBack} (all back faces ${s.back}) of ${s.body} on the body ${JSON.stringify(s.backParts)}`);
+  }
+  if (args.includes('--json')) console.log(JSON.stringify(res));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
