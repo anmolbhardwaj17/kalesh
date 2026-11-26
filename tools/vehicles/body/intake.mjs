@@ -18,6 +18,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { metalRough } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import { weldCopies } from './weld.mjs';
 import { attrsOf, CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampClass, paintTextures, positionsOf, stripHidden, WEIGHTS } from '../build.mjs';
 import { assign, CORNER } from './assign.mjs';
 import { emitterOf, lampRoles } from './lamps.mjs';
@@ -255,6 +256,9 @@ export async function buildBody(id, opts = {}) {
   // P2-460: `gentle.normals: "surface"`: the file's own surface gives the normals (the authored ones wrinkle the fuel
   // flap and crease the quarter round it at 1 to 3 m)
   if (GENTLE && GENTLE.normals === 'surface') report.surfaceNormals = surfaceNormals(m, GENTLE.normal_deg ?? 50);
+  // P2-460 round 2: `gentle.weld`: the copies of a point the file's normals split, one vertex again once the surface
+  // gave them one normal (body/weld.mjs: the seams held the cut's vertices in rows and the panels rippled)
+  if (GENTLE && GENTLE.normals === 'surface' && GENTLE.weld) report.weld = weldCopies(m);
   const mFile = GENTLE && GENTLE.sides ? m : null;
   if (GENTLE) {
     m = gentleCut(m, order, GENTLE);

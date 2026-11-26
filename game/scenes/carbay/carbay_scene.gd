@@ -70,6 +70,7 @@ func _ready() -> void:
 	_environment()
 	_ground()
 	_figure()
+	_yard_lamp()
 	car = Vehicle.new()
 	car.name = "Car"
 	car.tune_path = PlatformCars.path_of(CAR)
@@ -361,6 +362,92 @@ func _environment() -> void:
 	lamp.light_energy = 1.6
 	lamp.omni_range = 3.2
 	add_child(lamp)
+
+
+## The bay's yard lamp (P2-460 round 2): an LED street lamp on a pole off the car's left rear, lit with the night (the
+## style's night share, polled). Without it the car stood in the dark sky's fill alone at night and its side read near
+## black at 1 m (bichhoo_close_side_night); a car in the street stands under lamps like this one. The light has its
+## source: the lamp head's panel glows with it.
+const YARD_LAMP := Vector3(-7.5, 0.0, 2.5)
+var _yard_light: SpotLight3D
+var _yard_panel: StandardMaterial3D
+var _yard_poll := 0.0
+
+
+func _yard_lamp() -> void:
+	var m := PM.new()
+	m.use("metal_painted")
+	var top := YARD_LAMP + Vector3(0.0, 6.2, 0.0)
+	var head := YARD_LAMP + Vector3(1.4, 6.35, -0.5)
+	m.tube(PackedVector3Array([YARD_LAMP, top]), 0.075, 16)
+	m.tube(PackedVector3Array([top + Vector3(0.0, -0.1, 0.0), top + Vector3(0.7, 0.15, -0.25), head]), 0.035, 10)
+	m.box(head + Vector3(-0.32, -0.08, -0.16), head + Vector3(0.32, 0.04, 0.16), 0.01, true, true)
+	var mesh := m.mesh()
+	mesh.surface_set_material(0, Lib.surface("metal_painted", {"tone": Color("#8a8c88"), "wear": 0.55}))
+	var mi := MeshInstance3D.new()
+	mi.name = "YardLamp"
+	mi.mesh = mesh
+	add_child(mi)
+	# the LED panel under the head
+	var panel := MeshInstance3D.new()
+	panel.name = "YardLampPanel"
+	var pm := BoxMesh.new()
+	pm.size = Vector3(0.56, 0.01, 0.26)
+	panel.mesh = pm
+	panel.position = head + Vector3(0.0, -0.085, 0.0)
+	_yard_panel = StandardMaterial3D.new()
+	_yard_panel.albedo_color = Color(0.55, 0.55, 0.52)
+	_yard_panel.emission_enabled = true
+	_yard_panel.emission = Color(1.0, 0.9, 0.76)
+	_yard_panel.emission_energy_multiplier = 0.0
+	panel.material_override = _yard_panel
+	add_child(panel)
+	_yard_light = SpotLight3D.new()
+	_yard_light.name = "YardLight"
+	_yard_light.light_color = Color(1.0, 0.9, 0.76)
+	_yard_light.spot_range = 16.0
+	_yard_light.spot_angle = 58.0
+	_yard_light.spot_angle_attenuation = 0.8
+	_yard_light.shadow_enabled = true
+	# a street lamp is a broad panel, not a point: a softer glint in the glass and the paint
+	_yard_light.light_specular = 0.5
+	_yard_light.light_energy = 0.0
+	add_child(_yard_light)
+	_yard_light.global_position = head + Vector3(0.0, -0.12, 0.0)
+	_yard_light.look_at(Vector3(0.0, 0.0, 0.6), Vector3.UP)
+	_light_yard()
+
+
+func _process(delta: float) -> void:
+	_yard_poll -= delta
+	if _yard_poll <= 0.0:
+		_yard_poll = 0.5
+		_light_yard()
+
+
+func _light_yard() -> void:
+	if _yard_light == null:
+		return
+	var on := smoothstep(0.4, 0.6, _night())
+	_yard_light.light_energy = 3.2 * on
+	_yard_light.visible = on > 0.001
+	_yard_panel.emission_energy_multiplier = 3.0 * on
+
+
+## The look's night share (the style runner's light, as the car's lamps read it: assembler.gd), 0 with no style.
+func _night() -> float:
+	var ga := get_node_or_null("/root/GameArgs")
+	if ga == null:
+		return 0.0
+	var sr: Variant = ga.get("_style_runner")
+	if not (sr is Object) or (sr as Object).get("style") == null:
+		return 0.0
+	var l: Variant = (sr.style as Object).get("light")
+	if l is Dictionary:
+		return clampf(float((l as Dictionary).get("night", 0.0)), 0.0, 1.0)
+	if l is Object:
+		return clampf(float((l as Object).get("night")), 0.0, 1.0)
+	return 0.0
 
 
 ## The pad round the pit, the pit's walls and floor, the strip north; one collider per piece and the pit cover.
