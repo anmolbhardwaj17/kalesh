@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T16:48:18.928Z",
+  "updated": "2026-11-26T16:48:22.416Z",
   "phases": [
     {
       "id": "P0",
@@ -20127,7 +20127,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Ordering dep on P2-435 (orchestrator 2026-11-26: the street builder's next tasks after P2-435). If P2-435 stalls, remove it with deps --remove P2-435; nothing in this task needs P2-435's code."
+      ],
       "created": "2026-11-26T16:46:11.373Z",
       "model": "opus",
       "type": "system",
