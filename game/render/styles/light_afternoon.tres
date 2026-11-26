@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://render/light_preset.gd" id="1_light"]
 
 ; Hot hazy afternoon (Anmol, style round 2): high sun from the south west, pale warm sky, dusty haze.
+; P2-431 (look-judge PD-01: the top view one sepia tint): the haze and the horizon are a pale dusty grey, not sepia, so
+; from the air the ground keeps its colours and the sky stays blue above it.
 [resource]
 script = ExtResource("1_light")
 sun_azimuth_deg = 235.0
@@ -12,15 +14,15 @@ sun_energy = 2.3
 sun_angular_deg = 0.5
 shadow_max_distance = 240.0
 sky_top = Color(0.4, 0.56, 0.75, 1)
-sky_horizon = Color(0.86, 0.79, 0.66, 1)
-ground_horizon = Color(0.831, 0.769, 0.635, 1)
+sky_horizon = Color(0.84, 0.81, 0.74, 1)
+ground_horizon = Color(0.78, 0.76, 0.7, 1)
 ground_bottom = Color(0.435, 0.388, 0.314, 1)
 sky_energy = 1.0
 sun_disc_deg = 30.0
 sun_curve = 0.15
 ambient_energy = 0.5
 exposure = 0.85
-fog_color = Color(0.86, 0.77, 0.62, 1)
+fog_color = Color(0.82, 0.79, 0.72, 1)
 fog_density = 0.0026
 fog_sun_scatter = 0.25
 fog_aerial = 0.45
@@ -34,7 +36,7 @@ lamp_gain = 1.2
 dust_energy = 0.6
 heat = 1.0
 area_haze = 0.035
-area_haze_color = Color(0.86, 0.76, 0.6, 1)
+area_haze_color = Color(0.84, 0.78, 0.68, 1)
 wet = 0.0
 dust = 0.7
 ambient_color = Color(0.66, 0.62, 0.56, 1)

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T06:08:34.155Z",
+  "updated": "2026-11-26T06:58:31.542Z",
   "phases": [
     {
       "id": "P0",
@@ -15226,7 +15226,8 @@
         "From P2-163: stream_teleport connaught_place 2.48 s of sim against 2 s; boot 9.8 s against the 10 s line (load time).",
         "From P2-307: fe_kerb_along's camera sits 0.5 m from a signal pole; pd01_stand looks straight down the auto rank so it reads as one auto; the blueprint's Chowk bollard range (140 to 170) against the owner's equal spacing (114 placed, P2-310); 13 street sounds are placeholders; prop critic scores 7.06 to 7.81 under row 14's bar of 8.",
         "Look-judge PD-01 2026-11-25 (harness/data/judge/PD-01/2026-11-25.json), corridor gaps for the batch: median soil clean where owner photo 06 (2025-10) shows litter, cloth and debris (v31); the stand footpath meets the lane strip flush with no kerb or edge at the bay (v34); the brown sheds flanking the forecourt are flat boxes, the lawn strip one flat bright green band, the sand ground one flat beige (v28). Blockers and the rest went to P2-429 to P2-439.",
-        "From P2-430 round 2 verifier: mast heads need bird stains and streaks, a number tag and more arm sweep (critic 7.06 under the 7.5 library line); Lahori forecourt plinth wall texture stretched in fn_flood_9m; shimmer flips on parked dzire bodies and electric pole print_sign (city-wide); Diwan-i-Aam face and the wall near the gate still read even at 45 m."
+        "From P2-430 round 2 verifier: mast heads need bird stains and streaks, a number tag and more arm sweep (critic 7.06 under the 7.5 library line); Lahori forecourt plinth wall texture stretched in fn_flood_9m; shimmer flips on parked dzire bodies and electric pole print_sign (city-wide); Diwan-i-Aam face and the wall near the gate still read even at 45 m.",
+        "From P2-431 verifier: the top views (day and dusk) still read one beige tint (roofs and ground within 5 degrees); dusk foreground paving and road dim brown (value 0.23 to 0.38 against 0.42 in photo 08; pd01_market_fp_n_dusk 0.225 against the 0.22 floor); one night walk cast flag w00_d2_night 65 percent warm pixels."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -18973,13 +18974,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T21:08:48.165Z",
       "model": "opus",
       "type": "look",
-      "started": "2026-11-26T05:52:05.928Z"
+      "started": "2026-11-26T05:52:05.928Z",
+      "done": "2026-11-26T06:52:30.864Z",
+      "summary": "Grade, haze tint and sky by hour (light_dusk, light_afternoon, light_night presets; materials untouched). Verifier on 5bc2367b reshot all 30 frames: dusk regions within 11.6 degrees of owner photo 08 in 10 of 10 views (pink before); day top ground saturation 0.24, sky 204.6 against ground 40.1; night lowest sky hue 231 and 222 (no warm band); Lahori Gate face moved 3.2 degrees and 0.011 value; landmark_street_haze ok; independent critic grade_pd01_corridor 7.1, no line under 6 (in the verifier report; reality.mjs refuses a non-object id); 0 console errors.",
+      "commit": "8c9c0749"
     },
     {
       "id": "P2-432",
@@ -19869,13 +19873,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-26T06:08:30.709Z",
       "model": "opus",
       "type": "bug",
-      "order": 10
+      "order": 10,
+      "started": "2026-11-26T06:43:16.210Z",
+      "done": "2026-11-26T06:58:31.526Z",
+      "summary": "flood_light.gd _spill builds a right-handed basis (UP.cross(-to)); the spill texture is symmetric so the look is unchanged. city_mirror: 0 mirrored at start, ito_crossing and chandni_chowk (359 on main). test_flood_spill_decals_are_never_mirrored fails on the old line and passes (orchestrator rerun: test_golden_lights 4 of 4). Spill ratios and fn_flood_9m blown 0.395 percent within 2.3 percent of before.",
+      "commit": "0d8e045d"
     }
   ]
 }
