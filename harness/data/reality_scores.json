@@ -6898,13 +6898,13 @@
       "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-455 9e98893",
-      "commit": "9e98893",
+      "by": "critic P2-455 2d9bcd1",
+      "commit": "2d9bcd1",
       "source": {
-        "report": "harness/data/critic/P2-455/2026-11-26.json",
-        "role": "verifier",
+        "report": "harness/data/critic/P2-455/2026-11-26_2.json",
+        "role": "critic",
         "task": "P2-455",
-        "commit": "9e98893"
+        "commit": "2d9bcd1"
       },
       "sheet": "harness/reports/reality/veh_suv_bichhoo.jpg",
       "refs": [],
@@ -6912,28 +6912,28 @@
         "shape": 7.5,
         "size": 8,
         "material": 7,
-        "wear": 5.5,
-        "detail": 6,
+        "wear": 6.5,
+        "detail": 7,
         "mounting": 7,
         "light": 6.5,
         "game": 7.5
       },
       "why": {
-        "shape": "reads as the Scorpio N from 5 m and in the chase; the lower front bumper is still faceted flat planes at 2.5 m (bichhoo_close_front34_bichhoo, raw is smooth) and the tailgate and rear quarter still show creases (bichhoo_close_rear_bichhoo",
-        "size": "wheelbase, arches and stance unchanged and match the photos (bichhoo_bay_side_bichhoo",
-        "material": "glass now shows the cabin (tint 0.42), body still one flat white with weak clearcoat (bichhoo_bay_front34_bichhoo",
-        "wear": "black slivers on both door shut lines, black dashes on the front door skin and specks on the bumper and hood still read as paint damage with no cause (bichhoo_close_shut_bichhoo, bichhoo_bay_lamp_fl_bichhoo, bichhoo_bay_wheel_fl_bichhoo); the builder left them as a follow-up",
-        "detail": "the cabin now reads as seats, dash, wheel and rear bench behind the glass (bichhoo_close_cabin_bichhoo, bichhoo_close_side_bichhoo) but the shut-line slivers, the faceted bumper, the creased tailgate and the invented circle mark on grille and tailgate remain at 1 to 3 m",
-        "mounting": "wheels centred in arches, doors flush, side steps seated (bichhoo_bay_wheel_fl_bichhoo",
-        "light": "night glass is no longer black and shows a warm cabin (bichhoo_close_side_night_bichhoo, bichhoo_bay_front34_night_bichhoo); the body at night is a flat blue-grey slab and the head lamps are P2-341's",
-        "game": "tall boxy SUV a player reads at once as the Bichhoo"
+        "shape": "reads as the Scorpio N from 5 m; the lower front bumper is still slightly faceted at 2 m (bichhoo_close_front34",
+        "size": "stance and arches match the sheet (bichhoo_bay_side",
+        "material": "white paint with clearcoat, glass now shows interior and sky, tyres and cladding fine; paint is flat and the quarter panel and fuel flap show soft creases (bichhoo_close_side",
+        "wear": "clean, no cause-less slivers now, but a small black tick on the front door and specks on the bumper and front wing remain (bichhoo_close_shut, close_front34",
+        "detail": "seats, head rests, dash and rear bench read as shapes behind the glass, rear glass has no striping or blob (close_side, close_rear); pinch above the door handle recess and a wavy tailgate panel are worse than _raw (close_shut vs close_shut_raw",
+        "mounting": "doors flush, wheels centred, steps seated",
+        "light": "day light good; night glass now reads and body reads as night (close_front34_night), but head lamps are still blown white with pixel holes and the fog lamp pocket is pure black (P2-341 lamps",
+        "game": "instantly the Bichhoo, a player reaches these views"
       },
-      "average": 6.88,
+      "average": 7.13,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.9. Cabin and night glass fixed; the wear line stays under 6 because the shut-line slivers at close range are unfixed",
+      "notes": "Average 7.1. Cabin and shut-line faults of round 1 are fixed; handle pinch, tick, night lamps keep every line under 7.5",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-25",
@@ -6967,6 +6967,23 @@
             "mounting": 7,
             "light": 5.5,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "verifier P2-455 9e98893",
+          "average": 6.88,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 5.5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7.5
           }
         }
       ]

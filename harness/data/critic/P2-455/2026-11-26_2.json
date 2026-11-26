@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "critic",
+  "task": "P2-455",
+  "commit": "2d9bcd14",
+  "sha": "2d9bcd142036e85e70f0d9f94d420dc7d137b972",
+  "date": "2026-11-26",
+  "hash": "603ceb95aba2a2e4",
+  "from": "harness/reports/critic/P2-455_r2.md",
+  "imported": "2026-11-26T03:47:06.444Z",
+  "recorded": [
+    "veh_suv_bichhoo"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_suv_bichhoo",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "reads as the Scorpio N from 5 m; the lower front bumper is still slightly faceted at 2 m (bichhoo_close_front34",
+        "size": "stance and arches match the sheet (bichhoo_bay_side",
+        "material": "white paint with clearcoat, glass now shows interior and sky, tyres and cladding fine; paint is flat and the quarter panel and fuel flap show soft creases (bichhoo_close_side",
+        "wear": "clean, no cause-less slivers now, but a small black tick on the front door and specks on the bumper and front wing remain (bichhoo_close_shut, close_front34",
+        "detail": "seats, head rests, dash and rear bench read as shapes behind the glass, rear glass has no striping or blob (close_side, close_rear); pinch above the door handle recess and a wavy tailgate panel are worse than _raw (close_shut vs close_shut_raw",
+        "mounting": "doors flush, wheels centred, steps seated",
+        "light": "day light good; night glass now reads and body reads as night (close_front34_night), but head lamps are still blown white with pixel holes and the fog lamp pocket is pure black (P2-341 lamps",
+        "game": "instantly the Bichhoo, a player reaches these views"
+      },
+      "note": "Average 7.1. Cabin and shut-line faults of round 1 are fixed; handle pinch, tick, night lamps keep every line under 7.5"
+    }
+  ]
+}
