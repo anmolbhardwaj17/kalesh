@@ -1233,6 +1233,18 @@
         "by": "orchestrator",
         "note": "Modes: two street builders plus the car builder (CLAUDE.md, decisions.md 2026-11-26)"
       }
+    },
+    {
+      "id": "RP-101",
+      "msg": "mmwxvtlqo",
+      "text": "[Image: corridor trees by the Red Fort wall] Do you think these looks a little weird? No proper shade and all on them, I don't know how to explain.",
+      "at": "2026-11-26T18:24:55.369Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T18:24:55.369Z",
+        "by": "orchestrator",
+        "note": "Owner note added to P2-436 round 2: crown volume shading, soft leaf edges, fuller core, trunk shading, soft ground shade; screenshot in harness/reports/verify_notes/owner"
+      }
     }
   ]
 }
