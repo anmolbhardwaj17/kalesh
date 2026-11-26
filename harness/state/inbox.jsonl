@@ -989,3 +989,4 @@
 {"id":"mmwy3e05t","ts":"2026-11-26T21:56:27.089Z","text":"Also, one more thing, in our timeline, when will we start building that real engine?","source":"terminal"}
 {"id":"mmwy3e6di","ts":"2026-11-26T21:56:35.142Z","text":"reel engine?","source":"terminal"}
 {"id":"mmwy3g0ps","ts":"2026-11-26T21:58:01.120Z","text":"Bro, no. Bro, no, I don't think that was the case. We decided to have a proper setup for this real engine. I don't think we should think in a way that only 4 tasks should be there to build it. It should be built properly so that it can be reused in other places also. I remember running a Fable agent for it and decided everything.","source":"terminal"}
+{"id":"mmwy48i07","ts":"2026-11-26T22:20:09.896Z","text":"And are we planning for anti-aliasing or no? Also, yes, cue the 5 changes from the scaling review. Implement them immediately.","source":"terminal"}
