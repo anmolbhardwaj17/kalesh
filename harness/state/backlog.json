@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T05:07:13.961Z",
+  "updated": "2026-11-26T05:23:33.139Z",
   "phases": [
     {
       "id": "P0",
@@ -16360,7 +16360,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-24 (mmwuxdafy): the owner decides if the car looks good, the critic score is advice. If the code body is under critic 7.0 after 2 rounds, merge it as a stand-in and put a red dashboard notice with day and dusk shots and side by sides asking the owner: keep the code body or switch to an imported model. Never start P2-344 without his yes.",
@@ -16372,7 +16372,10 @@
       "type": "vehicle",
       "lane": "cars",
       "order": 30,
-      "started": "2026-11-26T03:50:22.285Z"
+      "started": "2026-11-26T03:50:22.285Z",
+      "done": "2026-11-26T05:23:33.122Z",
+      "summary": "Imported Bichhoo: lamp roles from the file (head, tail, fog, indicator, brake), low beam and pools at night only (0 mm from the mount), brake lamps on the pedal; platform paint class with the suv list (100 seeds give 6 colours, only panels change); Mahabali mark and BICHHOO word, invented plates DL 9C KL 2611. Verifier on 2b13ed40: critic veh_lamp_head 7.31, veh_lamp_tail 7.19 (bar 7.0, lowest 6.5); 273,770 triangles, 24 draw calls; replay fixture 4 of 4; 0 console errors.",
+      "commit": "94dd9e04"
     },
     {
       "id": "P2-342",

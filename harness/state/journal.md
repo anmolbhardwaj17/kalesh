@@ -517,3 +517,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 09:35 Checkpoint on main 02f9a138: verify --quick FAIL at test:godot, 1 red test_people crowd limits from P2-444; fix task P2-461.
 - 2026-11-26 09:35 order set: P2-461, P2-458, P2-459
 - 2026-11-26 10:37 [P2-461] start (attempt 1): Main red: test_people crowd limits after the denser Chowk (222 by day, 262 at dusk against 190 and 228)
+- 2026-11-26 10:53 [P2-341] done: Imported Bichhoo: lamp roles from the file (head, tail, fog, indicator, brake), low beam and pools at night only (0 mm from the mount), brake lamps on the pedal; platform paint class with the suv list (100 seeds give 6 colours, only panels change); Mahabali mark and BICHHOO word, invented plates DL 9C KL 2611. Verifier on 2b13ed40: critic veh_lamp_head 7.31, veh_lamp_tail 7.19 (bar 7.0, lowest 6.5); 273,770 triangles, 24 draw calls; replay fixture 4 of 4; 0 console errors.
