@@ -586,3 +586,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 22:06 mentor message mmwxryxua handled (triage direction): Yes: similar zones get built as one batch (one shared study, one round of new props, one gate), starting after PD-02 measures the real pace. The planner adds it to the plan.
 - 2026-11-26 22:08 replan RP-98 from note mmwxs0zso: applied: Folded into RP-96: the rough bake covers roads with paint, terrain heights, kerbs, footpaths and planted verges, plain masses and trees
 - 2026-11-26 22:08 mentor message mmwxs0zso handled (triage direction): Good idea, and it is what RP-96 plans: bake every area with real roads, heights, kerbs, footpaths, road paint and verges, plain building masses and trees, no hand building. Far blocks need the large-map precision fix first.
+- 2026-11-26 22:16 added 10 tasks: P2-468, P2-469, P2-470, P2-471, P2-472, P2-473, P2-474, P2-475, P2-476, P2-477
