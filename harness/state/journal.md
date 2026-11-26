@@ -500,3 +500,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 07:57 [P2-455] failed attempt 1: Round 1: critic 6.88 (wear 5.5): door shut-line slivers and specks, faceted front bumper, creased tailgate, row cost 0.559 ms not under 0.4, level 1 gap audit crashes; notes harness/reports/verify_notes/P2-455_round1.md
 - 2026-11-26 07:57 [P2-455] start (attempt 2): Bichhoo finish after the import: the cabin behind the glass, shut lines, row cost and the Play button
 - 2026-11-26 08:34 [P2-445] start (attempt 1): Trim the look-judge instructions under the 6,144 byte cap and sit the judge exam again
+- 2026-11-26 08:38 [P2-456] start (attempt 1): Main Godot tests red: red_fort.gd over 600 lines, and the fort interior, folded rooms and placement layers tests
