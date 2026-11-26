@@ -1,4 +1,7 @@
 // The body intake's pure parts (P2-335): the triangle cutter, the flanges and CUSTOM0, the level shares, the map checks.
+import fs from 'node:fs';
+import path from 'node:path';
+import { NodeIO } from '@gltf-transform/core';
 import { describe, expect, it } from 'vitest';
 import { erasePieces, STRIDE } from '../build.mjs';
 import { CORNER, splitPoly } from './assign.mjs';
@@ -129,5 +132,76 @@ describe('body intake', () => {
     // the inner skin sees only paint of its own class within reach: free
     expect(Array.from(lock.slice(8, 12))).toEqual([0, 0, 0, 0]);
   });
+
+  it('P2-455: rewind winds a triangle that a cut left against its normals to agree with them', () => {
+    // two triangles of one flat square, normals +z; the second wound clockwise (a fold left by a collapse)
+    const m = buffer([[0, 0, 0], [0.1, 0, 0], [0.1, 0.1, 0], [0, 0.1, 0]], [[0, 1, 2], [0, 3, 2]]);
+    const faces = (lv) => {
+      const out = [];
+      for (let t = 0; t < lv.idx.length; t += 3) {
+        const [a, b, c] = [lv.verts[lv.idx[t]], lv.verts[lv.idx[t + 1]], lv.verts[lv.idx[t + 2]]];
+        out.push((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+      }
+      return out;
+    };
+    const opts = { id: 1, dent: 0, hinge: null, roleOf: () => 0, noFlange: true };
+    expect(faces(finishLevel(m, m.idx, opts)).filter((z) => z < 0).length).toBe(1);
+    const fin = finishLevel(m, m.idx, { ...opts, rewind: true });
+    expect(fin.rewound).toBe(1);
+    expect(faces(fin).every((z) => z > 0)).toBe(true);
+  });
+
+  it('P2-455: corners gives a corner normal that turns away from its face the face normal, on its own vertex', () => {
+    // one triangle facing +z; the third corner's normal points along -x (a hem's normal left by a cut)
+    const m = buffer([[0, 0, 0], [0.1, 0, 0], [0, 0.1, 0]], [[0, 1, 2]]);
+    m.v[2 * STRIDE + 3] = -1;
+    m.v[2 * STRIDE + 5] = 0;
+    const opts = { id: 1, dent: 0, hinge: null, roleOf: () => 0, noFlange: true };
+    expect(finishLevel(m, m.idx, opts).norms[2]).toEqual([-1, 0, 0]);
+    const fin = finishLevel(m, m.idx, { ...opts, corners: true });
+    expect(fin.cornersFixed).toBe(1);
+    const n = fin.norms[fin.idx[2]];
+    expect(n[2]).toBeCloseTo(1, 6);
+    // the other two corners keep their own normals and vertices
+    expect(Array.from(fin.idx.slice(0, 2))).toEqual([0, 1]);
+  });
 });
 
+// P2-455: the Bichhoo pack as built (public/assets/vehicles/packs/suv_bichhoo.glb): no triangle of its player or first
+// traffic level faces against its own vertex normals (seen near, such a face is drawn as a back face: black specks,
+// holes in the seats) and none of the player level has a corner normal turned away from its face (it shades from lit
+// to black: the slivers on the door shut lines). Before the fix the pack had 1,700 of the first kind at level 0.
+const PACK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../../public/assets/vehicles/packs/suv_bichhoo.glb');
+describe.skipIf(!fs.existsSync(PACK))('the Bichhoo pack', () => {
+  it('has no triangle wound against its normals at levels 0 and 1 and no corner normal turned away from its face at level 0', async () => {
+    const doc = await new NodeIO().read(PACK);
+    const bad = {};
+    for (const n of doc.getRoot().listNodes()) {
+      if (!/^part_.*_l[01]$/.test(n.getName())) continue;
+      const pr = n.getMesh().listPrimitives()[0];
+      const P = pr.getAttribute('POSITION').getArray();
+      const N = pr.getAttribute('NORMAL').getArray();
+      const I = pr.getIndices().getArray();
+      let k = 0;
+      for (let t = 0; t < I.length; t += 3) {
+        const [a, b, c] = [I[t], I[t + 1], I[t + 2]];
+        const u = [P[b * 3] - P[a * 3], P[b * 3 + 1] - P[a * 3 + 1], P[b * 3 + 2] - P[a * 3 + 2]];
+        const w = [P[c * 3] - P[a * 3], P[c * 3 + 1] - P[a * 3 + 1], P[c * 3 + 2] - P[a * 3 + 2]];
+        const f = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+        const fl = Math.hypot(...f);
+        if (fl < 1e-10) continue;
+        let d = 0;
+        let off = false;
+        for (const v of [a, b, c]) {
+          const dv = (f[0] * N[v * 3] + f[1] * N[v * 3 + 1] + f[2] * N[v * 3 + 2]) / fl;
+          d += dv;
+          // a corner normal more than about 76 degrees off its face (finish.mjs corners gives those the face's)
+          if (dv < 0.24 && n.getName().endsWith('_l0')) off = true;
+        }
+        if (d < -0.05 || off) k++;
+      }
+      if (k) bad[n.getName()] = k;
+    }
+    expect(bad).toEqual({});
+  });
+});

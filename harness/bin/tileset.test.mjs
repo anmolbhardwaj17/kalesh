@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { checkSet, expectedTiles, provideTiles, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS } from './tileset.mjs';
-import { playArgs, frameState, frameRecord } from './playcopy.mjs';
+import { playArgs, frameState, frameRecord, choiceArgs, PLAY_CHOICES } from './playcopy.mjs';
 import { treeHash } from './lib.mjs';
 
 // P1-018: a snapshot worktree or play copy gets the gitignored full tile set from the main checkout only when its bake
@@ -166,6 +166,12 @@ describe('the frame tile set of the grey test (P2-206)', () => {
     expect(playArgs([])).toEqual({ engine: [], game: ['--spawn=chandni_bollards_nsm', '--lead=meera', '--vehicle=suv_n_raw'], grey: false });
     expect(playArgs(['--resolution', '1280x720', '--spawn=cp_inner_circle'])).toEqual({ engine: ['--resolution', '1280x720'], game: ['--spawn=cp_inner_circle', '--lead=meera'], grey: false });
     expect(playArgs(['--quit-after', '60', '--', '--grey', '--mute'])).toEqual({ engine: ['--quit-after', '60'], game: ['--grey', '--mute'], grey: true });
+  });
+
+  it('P2-455: the Bichhoo play choice starts the game with --vehicle=suv_bichhoo at the owner start', () => {
+    expect(choiceArgs('bichhoo')).toEqual(['--vehicle=suv_bichhoo']);
+    expect(playArgs(choiceArgs('bichhoo'))).toEqual({ engine: [], game: ['--vehicle=suv_bichhoo', '--spawn=chandni_bollards_nsm', '--lead=meera'], grey: false });
+    expect(PLAY_CHOICES.find((c) => c.id === 'bichhoo').command).toBe('npm run play -- --vehicle=suv_bichhoo');
   });
 
   it('P2-289: a --lead and a --vehicle given on the play command win over the owner start and go to the game', () => {
