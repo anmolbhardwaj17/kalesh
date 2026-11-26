@@ -573,3 +573,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 20:14 order set: P2-434, P2-435, P2-366, P2-370, P2-440, P2-371, P2-442, P2-372, P2-443, P2-373, P2-428, P2-374, P2-375
 - 2026-11-26 20:14 replan RP-95 from note mmwxn6fwg: applied: Street order: P2-434, P2-435, then PD-02 with P2-440, P2-442, P2-443, P2-428 between its tasks; decisions.md 2026-11-26
 - 2026-11-26 20:14 mentor message mmwxn6fwg handled (triage direction): Car lane about 3 to 4 days (damage half to one day, drive feel and build sheet a day, six cars 2 to 3 days). PD-02: owner chose to start it right after the trees task; facade round 2 and shop fronts by the hour first, the four golden-only fixes slotted between PD-02 tasks, re-judge after.
+- 2026-11-26 20:46 [P2-467] added: Bichhoo damage: scrape and chips that read at chase range, plate bends with the bumper, dent cost scenario on the new line (type vehicle)
