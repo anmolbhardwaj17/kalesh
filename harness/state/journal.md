@@ -497,3 +497,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 07:29 Checkpoint on main fa3ad70c: verify --quick FAIL at judge.test.mjs (look-judge.md 7,761 bytes over 6,144; fix P2-445). Godot reds seen in the car worktree go to P2-456.
 - 2026-11-26 07:29 [P2-456] added: Main Godot tests red: red_fort.gd over 600 lines, and the fort interior, folded rooms and placement layers tests (type bug)
 - 2026-11-26 07:29 order set: P2-445, P2-456, P2-430, P2-441
+- 2026-11-26 07:57 [P2-455] failed attempt 1: Round 1: critic 6.88 (wear 5.5): door shut-line slivers and specks, faceted front bumper, creased tailgate, row cost 0.559 ms not under 0.4, level 1 gap audit crashes; notes harness/reports/verify_notes/P2-455_round1.md
