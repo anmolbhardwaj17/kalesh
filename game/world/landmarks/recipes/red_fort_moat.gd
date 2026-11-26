@@ -30,6 +30,8 @@ const APRON_RUN := 3.6
 const APRON_SINK := 0.35
 const MOULD_H := 0.28
 const MOULD_OUT := 0.3
+## How far a closed end of the revetment stops short of its wall piece's end (m).
+const END_IN := 0.05
 ## How far the moulding's foot goes down into the slope (the slope's face is out past the moulding's front 0.25 m under
 ## its head).
 const MOULD_BURY := 0.45
@@ -251,8 +253,10 @@ static func apron(m: KitMesh, a: Vector3, b: Vector3, o: Vector3, wa: bool, wb: 
 	var hb := APRON_H if wb else 0.0
 	var foot := float(face.call(0.0))
 	var toe := foot + APRON_RUN
-	var a0 := a - along * ea
-	var b0 := b + along * eb
+	# (a closed end stops END_IN short of the wall piece's own end, whose end face lies in the same plane: the two
+	# fought, test_mesh_finish "two faces in one plane", P2-440 round 2)
+	var a0 := a - along * ea + (along * END_IN if first and ea <= 0.0 else Vector3.ZERO)
+	var b0 := b + along * eb - (along * END_IN if last and eb <= 0.0 else Vector3.ZERO)
 	var top_a := a0 + o * (float(face.call(ha)) - 0.1) + Vector3(0, ha, 0)
 	var top_b := b0 + o * (float(face.call(hb)) - 0.1) + Vector3(0, hb, 0)
 	var toe_a := a0 + o * toe - Vector3(0, APRON_SINK, 0)
