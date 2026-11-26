@@ -18,6 +18,8 @@
 // damage is saved (car('dstate')) and, with `bay` true, put on a fresh car in the car bay (car('dapply')): shots
 // p2336_wall_{bay_front34,bay_side,close_front34,close_bumper} and the round trip check (bay_front34 drawn before
 // the save against after the load on a fresh car: under 0.5 percent of the pixels apart).
+// P2-465: the read's cost on the ticks with a contact is judged as the ticks without (under 5 us at a quiet boot's
+// speed); the close front three-quarter view aims at the crushed nose.
 // params: {car (build sheet id, default suv_bichhoo), speeds ([30, 60]), touch (true), bay (true)}.
 const S = window.__sim;
 const D = S.D;
@@ -138,8 +140,12 @@ const by = Object.fromEntries(sum.runs.map((r) => [r.target, r]));
   sum.impactCost = { rawUsNoContact: last.impactUsNoContact, rawUsContact: last.impactUsContact, passUs: +pass.toFixed(2), speed: +speed.toFixed(3),
     judgedUsNoContact: +judged.toFixed(3), judgedUsContact: +(last.impactUsContact / speed).toFixed(3), clean, ticks: last.ticks, contactTicks: last.contactTicks,
     verdict: clean ? (judged < 5 ? 'ok' : 'fail') : judged < 10 ? 'not_judged' : 'fail' };
+  // P2-465: the ticks with a contact are judged too (under 5 us a tick at a quiet boot's speed)
+  const judgedC = last.impactUsContact / speed;
+  sum.impactCost.contactVerdict = last.contactTicks > 0 ? (clean ? (judgedC < 5 ? 'ok' : 'fail') : judgedC < 10 ? 'not_judged' : 'fail') : 'no_contact';
   S.log('impact read cost', sum.impactCost);
   if (sum.impactCost.verdict === 'fail') problems.push(`reading the contacts costs ${judged.toFixed(3)} us a tick at a quiet boot's speed (want under 5; raw ${last.impactUsNoContact}, pass ${pass.toFixed(1)} us)`);
+  if (sum.impactCost.contactVerdict === 'fail') problems.push(`reading the contacts on a contact tick costs ${judgedC.toFixed(3)} us at a quiet boot's speed (want under 5; raw ${last.impactUsContact}, pass ${pass.toFixed(1)} us)`);
 }
 const LOSS = { 30: [105, 135], 60: [270, 330] };
 for (const r of sum.runs) {
@@ -178,7 +184,12 @@ if (saved && P.bay !== false) {
   const ap = await D.car('dapply', { state: saved.state });
   sum.bay = { packedBytes: saved.packedBytes, dents: ap.count, health: ap.health };
   if (ap.count !== by[60].dents) problems.push(`the bay car took ${ap.count} dents of ${by[60].dents}`);
-  const CLOSE = { close_front34: [[-2.3, 1.5, -3.6], [-0.4, 0.8, -1.4], 40], close_bumper: [[-1.5, 0.95, -3.35], [-0.55, 0.62, -2.35], 45] };
+  // P2-465: close_front34 aims at the crushed nose (the deepest dent's centre, the car's frame) from 2.6 m off its left
+  // front corner
+  const deep = (ap.dents || []).slice().sort((a, b) => b.depthMm - a.depthMm)[0];
+  const nc = deep ? deep.c : [-0.05, 0.62, -2.3];
+  sum.bay.noseAt = nc;
+  const CLOSE = { close_front34: [[nc[0] - 1.8, nc[1] + 0.75, nc[2] - 1.7], [nc[0] - 0.15, nc[1] + 0.1, nc[2] + 0.35], 42], close_bumper: [[-1.5, 0.95, -3.35], [-0.55, 0.62, -2.35], 45] };
   for (const v of ['bay_front34', 'bay_side']) {
     await D.car('view', { name: v, body: true });
     await D.frames(4);

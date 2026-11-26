@@ -97,7 +97,11 @@ if (P.bay !== false) {
   await S.waitSim(2.5);
   const ap = await D.car('dapply', { state: saved.state });
   if (ap.count !== (dm.dents || []).length) problems.push(`the bay car took ${ap.count} dents of ${(dm.dents || []).length}`);
-  const CLOSE = { close_side: [[-2.9, 1.25, 0.9], [-0.9, 1.0, 1.0], 40], close_front34: [[-2.3, 1.5, -3.6], [-0.4, 0.8, -1.4], 40] };
+  // P2-465: close_side aims at the scrape (the mean centre of the scraped dents, the car's frame), 2.4 m off the left side
+  const sc = (ap.dents || []).filter((d) => d.scrape > 0);
+  const at = sc.length ? [0, 1, 2].map((k) => sc.reduce((a, d) => a + d.c[k], 0) / sc.length) : [-0.9, 0.9, 0.0];
+  sum.scrapeAt = at.map((v) => +v.toFixed(3));
+  const CLOSE = { close_side: [[at[0] - 2.4, at[1] + 0.35, at[2] + 0.2], [at[0], at[1], at[2]], 42], close_front34: [[-2.3, 1.5, -3.6], [-0.4, 0.8, -1.4], 40] };
   for (const v of ['bay_side', 'bay_front34']) {
     await D.car('view', { name: v, body: true });
     await D.frames(4);
