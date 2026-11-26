@@ -1305,6 +1305,18 @@
         "by": "orchestrator",
         "note": "Play opens the Bichhoo (P2-484); play copy c884c9c8"
       }
+    },
+    {
+      "id": "RP-107",
+      "msg": "mmwy38vt1",
+      "text": "I also want to have one more fable agent to run on top of our current implementation and all, and understand if we are building it in a correct way. From that, what I mean is that once the whole game is built, will it become too heavy based on the way we are building it? That means how we are imp...",
+      "at": "2026-11-26T21:53:41.128Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-26T21:53:41.128Z",
+        "by": "orchestrator",
+        "note": "Fable architecture scaling review started (harness/reports/arch/scaling_review_2026-11-27.md); Fable budget 61"
+      }
     }
   ]
 }
