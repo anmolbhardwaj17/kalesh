@@ -57,6 +57,8 @@ uniform float lamp_fog = 0.0;
 uniform bool zebra = false;
 // the cabin's daylight share (P2-455): an interior vertex (class 4) adds its colour times this, by how much it looks up
 uniform float cabin_fill = 0.5;
+// the city's night glow the paint reflects low over the horizon (P2-455 round 2), linear: vehicle_p_glass's night_glow
+uniform vec4 night_glow : source_color = vec4(0.22, 0.17, 0.13, 1.0);
 
 varying float v_cls;
 varying float v_tex;
@@ -272,6 +274,16 @@ void fragment() {
 		rough = mix(1.0, rough, lit);
 		spec = mix(0.0, spec, lit);
 		emit *= lit;
+	}
+	// the night city in the paint (P2-455 round 2): under a dark sky the paint reflects nothing and a car reads as one
+	// flat blue-grey slab; a street at night has a warm haze low over the roofs, so the paint takes a sheen of it by its
+	// reflected direction (the sides and the turn of each panel, not the roof and bonnet), more at a grazing angle:
+	// the panels' curves read as gradients again. The headlamps are P2-341's.
+	if (kit_night > 0.01 && (c == 0 || c == 9) && !zebra) {
+		vec3 rv = (INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz;
+		float horizon = 1.0 - smoothstep(0.0, 0.5, abs(rv.y + 0.05));
+		float fr = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+		emit += night_glow.rgb * horizon * (0.06 + 0.45 * fr) * spec * smoothstep(0.3, 0.8, kit_night);
 	}
 	if (zebra) {
 		// the stripe test: the paint shows stripes of the reflected direction's height, everything else stays dark

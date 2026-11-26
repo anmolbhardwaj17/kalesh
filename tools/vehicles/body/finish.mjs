@@ -199,7 +199,9 @@ export function finishLevel(m, idx, opts) {
       for (let k = 0; k < 3; k++) {
         const j = tri[t + k];
         const vn = nrm[j];
-        if (vn[0] * f[0] + vn[1] * f[1] + vn[2] * f[2] >= 0.25) continue;
+        // opts.cornerCos (P2-455 round 2): the cosine under which a corner takes the face's normal (0.25, about 75
+        // degrees, by default; 0 is 90 degrees: only a corner that faces away from its own triangle)
+        if (vn[0] * f[0] + vn[1] * f[1] + vn[2] * f[2] >= (opts.cornerCos ?? 0.25)) continue;
         pos.push([...pos[j]]);
         nrm.push(f);
         col.push(col[j]);

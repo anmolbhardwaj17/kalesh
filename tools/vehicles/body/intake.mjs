@@ -22,6 +22,7 @@ import { attrsOf, CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampC
 import { assign, CORNER } from './assign.mjs';
 import { finishLevel } from './finish.mjs';
 import { layerLock } from './layers.mjs';
+import { keepSides } from './sides.mjs';
 import { budgetOf, DROP, share, simplifyPart, touchLock } from './lods.mjs';
 import { loadMap, rawPath } from './map.mjs';
 import { archOf, boxOf, damageOf, hingeOf, wheelsOf } from './measure.mjs';
@@ -248,6 +249,8 @@ export async function buildBody(id, opts = {}) {
   // pre-simplify, no hidden part strip, one level, no flanges
   const RAW = !!map.raw;
   // pre-simplify the whole car (parts never share a vertex, so their borders stay), then the hidden part strip
+  // the file's own surface, for the side keeper (gentle.sides, P2-455)
+  const mFile = GENTLE && GENTLE.sides ? m : null;
   if (GENTLE) {
     m = gentleCut(m, order, GENTLE);
     report.gentle = { first: m.idx.length / 3, layerLocked: m.layerLocked };
@@ -282,6 +285,20 @@ export async function buildBody(id, opts = {}) {
   if (GENTLE && report.visible > B0(map)) {
     lv0 = gentleShare(m, order, lv0, B0(map), GENTLE);
     report.gentle.second = lv0.reduce((s2, ix) => s2 + ix.length / 3, 0);
+  }
+  // P2-455 round 2: the sheet keeper (sides.mjs): the hidden face of each painted sheet and a dark layer under a skin go
+  // deeper than the cut sank the skin's chord (the black slivers and specks); the levels below start from these points
+  // VDUMP_SIDES=<file> (a debugging aid, P2-455): the file's buffer, the cut buffer and the player level's lists before
+  // the side keeper, for tools that try it without the 5 minute build
+  if (mFile && process.env.VDUMP_SIDES) {
+    const v8 = await import('node:v8');
+    fs.writeFileSync(process.env.VDUMP_SIDES, v8.serialize({ m0: { v: mFile.v, idx: mFile.idx }, m: { v: m.v, idx: m.idx }, lv0, order }));
+    if (process.env.VDUMP_ONLY) throw new Error(`dumped to ${process.env.VDUMP_SIDES} (VDUMP_ONLY)`);
+  }
+  if (mFile) {
+    const { moves, ...ks } = keepSides(mFile, m, lv0, order, { push: GENTLE.sides.push_m, sheet: GENTLE.sides.sheet_m, gap: GENTLE.sides.gap_m });
+    void moves;
+    report.gentle.sides = ks;
   }
   // hinges from each part's visible triangles
   const ptsOf = (ix) => {
@@ -320,7 +337,7 @@ export async function buildBody(id, opts = {}) {
       renormal: !RAW && !(GENTLE && level === 0 && GENTLE.normals === 'file'), unify: !!(GENTLE && level === 0 && GENTLE.normals === 'file'), noAo: !!(GENTLE && level === 0),
       // P2-455: every cut level winds its triangles to its normals again, and at the player level a corner normal a fold
       // left gets the face's (a copy of the vertex: the traffic levels, seen at 6 m or more, keep their vertex count)
-      rewind: !RAW, corners: !RAW && level === 0,
+      rewind: !RAW, corners: !RAW && level === 0 && !(GENTLE && GENTLE.corners === false), cornerCos: GENTLE && typeof GENTLE.corners === 'number' ? GENTLE.corners : undefined,
       hinge: mk.kind === 'hinge' ? { pivot: mk.pivot, axis: mk.axis } : null,
       roleOf: (v) => m.v[v * STRIDE + 9] % 64, cutOf: map.flange === 'cut' ? (v) => m.v[v * STRIDE + 9] >= 64 : null, flange_m: map.flange_m,
       classOf: (c) => (c === CLASS.glass ? (pid.startsWith('lens_') ? (tail ? CLASS.tail : CLASS.head) : 2) : c === CLASS.tyre ? CLASS.dark : c),
