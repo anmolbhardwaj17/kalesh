@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T05:24:02.551Z",
+  "updated": "2026-11-26T05:44:55.733Z",
   "phases": [
     {
       "id": "P0",
@@ -18932,7 +18932,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: mast critic 6.69 (wear 5.5), fortside night luma 0.124 under 0.15, flood_9m wall blown (15 percent), gate plaza +0.56 ms; notes harness/reports/verify_notes/P2-430_round1.md on the branch"
@@ -18948,7 +18948,10 @@
           "approach": "Mast wear from a recipe with causes (foot rust and grime, streaks under the heads, door plate, flange bolts) instead of one clean grey; road light under the trees from a low kerb-side fill per mast instead of only the high heads",
           "at": "2026-11-26T03:49:09.160Z"
         }
-      ]
+      ],
+      "done": "2026-11-26T05:44:55.713Z",
+      "summary": "Twin-arm lamp masts on the fort side, the median and the forecourt (0 single-arm poles in the four views), crowns trimmed clear of lamp heads, pools 2.6 to 3.1x mid-span, forecourt lit, fort wall base over top 1.345 with the Lahori Gate arches lit. Verifier on 82c6ab77: mast critic 7.06 (bar 7.0), golden_pd01_frame_night worst p95 9.49 ms, lights 0.55 to 0.57 ms, 0 console errors; night floor judged on the ground (road 0.18 to 0.24, decisions 2026-11-26).",
+      "commit": "94dd9e04"
     },
     {
       "id": "P2-431",
