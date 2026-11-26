@@ -20,6 +20,7 @@ import { metalRough } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 import { attrsOf, CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampClass, paintTextures, positionsOf, stripHidden, WEIGHTS } from '../build.mjs';
 import { assign, CORNER } from './assign.mjs';
+import { emitterOf, lampRoles } from './lamps.mjs';
 import { finishLevel } from './finish.mjs';
 import { layerLock } from './layers.mjs';
 import { keepSides } from './sides.mjs';
@@ -238,6 +239,7 @@ export async function buildBody(id, opts = {}) {
   // grid as a raw pack does: trim layers a hair apart never snap onto each other
   const GENTLE = !map.raw && map.gentle ? map.gentle : null;
   behindGlass(map, buckets);
+  if (map.lamp_mask) report.lampRoles = lampRoles(order, buckets, map);
   if (map.behind_glass) report.behindGlass = map.behind_glass.map((b) => `${b.part}: ${b.moved ?? 0}`);
   let m = mergeBuckets(order, buckets, !!map.raw || !!GENTLE);
   for (let i = 0; i < m.v.length; i += STRIDE) {
@@ -463,7 +465,7 @@ export async function buildBody(id, opts = {}) {
   };
   const data = {
     id: map.body || id, map: id, source, needs: needs.needs, order, parts, mounts: packMounts, belt_y: map.belt_y || 1.0, car_tris: B.car || CAR_TRIS, raw: RAW, ...(GENTLE ? { shadow_level: 1 } : {}), flange: map.flange || 'all', ...(map.glass_tint ? { glass_tint: map.glass_tint } : {}),
-    paint_ref: paintN ? +(paintSum / paintN).toFixed(4) : 0.4, ...(marks.length ? { marks } : {}),
+    paint_ref: paintN ? +(paintSum / paintN).toFixed(4) : 0.4, ...(marks.length ? { marks } : {}), ...(map.lamp_mask ? { lamp_mask: true } : {}),
     stats: { rawTriangles: flat.rawTris, visible: report.visible, levels: report.levels.map((l) => l.tris), far: report.far },
   };
   fs.mkdirSync(PACK_DIR, { recursive: true });
@@ -536,7 +538,7 @@ export function marksOf(map, order, levels, toPack) {
     const cz = (mk.upright ? (zt * want > zb * want ? zt : zb) : (zt + zb) / 2) + want * (0.003 + thick);
     const dir = [0, -Math.sin(tilt), want * Math.cos(tilt)];
     const l = Math.hypot(...dir);
-    out.push({ id: mk.id, cell: mk.cell, on: mk.on, centre: [c[0], c[1], cz].map((x) => +x.toFixed(4)), dir: dir.map((x) => +(x / l).toFixed(4)), size: [w, h], thick });
+    out.push({ id: mk.id, cell: mk.cell, on: mk.on, centre: [c[0], c[1], cz].map((x) => +x.toFixed(4)), dir: dir.map((x) => +(x / l).toFixed(4)), size: [w, h], thick, ...(mk.cell === 'plate' ? { kind: 'plate' } : {}) });
   }
   return out;
 }
@@ -751,6 +753,8 @@ function mountsOf(map, order, levels, nd, wheels, toPack, flat) {
   m.steering_wheel = { pos: sw, dir: Bk };
   m.eye_driver = { pos: [sw[0], sw[1] + 0.22, sw[2] + 0.5], dir: F };
   const lamp = (pid, front) => {
+    const lit = map.lamp_mask ? emitterOf(levels[order.indexOf(pid)]?.[0], front ? 1 : 3, front) : null;
+    if (lit) return lit;
     const b = box(pid);
     if (!b) return null;
     const c = mid(b);

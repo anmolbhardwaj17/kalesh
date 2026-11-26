@@ -96,12 +96,63 @@ func test_bichhoo_gentle_pack() -> void:
 	var budget: Array = PackModels.BUDGET
 	for k in 4:
 		t.ok(int(lt[k]) <= budget[k], "traffic level %d: %d triangles with the wheels (%d or less)" % [k, lt[k], budget[k]])
-	for id: String in ["badge_grille", "badge_tail", "badge_word"]:
+	for id: String in ["badge_grille", "badge_tail", "badge_word", "badge_bonnet"]:
 		t.ok((pk.parts as Dictionary).has(id), "parody mark %s is a part" % id)
 		if (pk.parts as Dictionary).has(id):
 			var cl: int = int((pk.parts[id].levels[0].uv2s as PackedVector2Array)[0].x)
 			t.ok(cl >= 48 and cl < 64, "%s is a textured cut-out badge (class code %d)" % [id, cl])
 	t.ok(pk.get("atlas") is Texture2D, "the pack carries the plate sheet")
+	_bichhoo_finish(pk)
+
+
+## P2-341: the Bichhoo's finish in its pack: the word mark on the bonnet, the invented plates front and rear (the plate
+## sheet's plate cell, class 8 textured), the lamps' roles only on the lamp parts (an indicator on the mirrors), the
+## lenses lit with their lamps (tail 3, high stop 7), and each head lamp's mount at its lit pieces' centre (2 cm).
+func _bichhoo_finish(pk: Dictionary) -> void:
+	t.ok(bool(pk.get("lamp_mask", false)), "the pack's lamps light on their light pieces (lamp_mask)")
+	t.ok((pk.parts as Dictionary).has("badge_bonnet"), "BICHHOO on the bonnet is a part")
+	for id: String in ["plate_f", "plate_r"]:
+		t.ok((pk.parts as Dictionary).has(id), "plate %s is a part" % id)
+		if (pk.parts as Dictionary).has(id):
+			var cl: int = int((pk.parts[id].levels[0].uv2s as PackedVector2Array)[0].x)
+			t.ok(cl == 24, "%s is the textured plate (class code %d, 24)" % [id, cl])
+	var stray := {}
+	for pid: String in pk.order:
+		if pid.begins_with("lamp_") or pid.begins_with("lens_"):
+			continue
+		var cu: PackedByteArray = pk.parts[pid].levels[0].custom
+		for j in cu.size() / 4:
+			var r := cu[j * 4 + 3] % 64
+			if r != 0 and r != 5:
+				stray[pid] = int(stray.get(pid, 0)) + 1
+	t.ok(stray.is_empty(), "no lamp role off the lamps but the indicators (%s)" % stray)
+	for want: Array in [["lens_tail_l", 3], ["lens_tail_r", 3], ["lens_stop", 7], ["lens_head_l", 1], ["lamp_stop", 7]]:
+		# its lit role: the most common one but 0 (a tail lens's bumper part is cleared, role_clear)
+		var cu: PackedByteArray = pk.parts[want[0]].levels[0].custom
+		var n := {}
+		for j in cu.size() / 4:
+			var r := cu[j * 4 + 3] % 64
+			if r != 0:
+				n[r] = int(n.get(r, 0)) + 1
+		var top := -1
+		for r: int in n:
+			if top < 0 or int(n[r]) > int(n[top]):
+				top = r
+		t.ok(top == int(want[1]), "%s carries role %d (%d)" % [want[0], want[1], top])
+	for side: String in ["l", "r"]:
+		var lv: Dictionary = pk.parts["lamp_head_" + side].levels[0]
+		var s := Vector2.ZERO
+		var z := INF
+		var n := 0
+		for j in (lv.verts as PackedVector3Array).size():
+			var c: Color = (lv.cols[j] as Color).srgb_to_linear()
+			if (lv.custom as PackedByteArray)[j * 4 + 3] % 64 == 1 and maxf(c.r, maxf(c.g, c.b)) >= 0.5:
+				s += Vector2(lv.verts[j].x, lv.verts[j].y)
+				z = minf(z, lv.verts[j].z)
+				n += 1
+		var lc := Vector3(s.x / maxf(n, 1), s.y / maxf(n, 1), z)
+		var d := lc.distance_to(pk.mounts["lamp_head_" + side].pos as Vector3)
+		t.ok(n >= 8 and d <= 0.02, "head lamp %s: its mount %.1f mm from its lit pieces' centre (%d points; 20 or less)" % [side, d * 1000.0, n])
 
 
 ## The panel task's CUSTOM0 test (test_panels.gd test_custom0_per_vertex) on the import packs, at the player level.
