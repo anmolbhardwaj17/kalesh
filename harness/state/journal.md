@@ -717,3 +717,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 04:56 [P2-514] added: Dashboard Play panel: no command list or key help under Play; the dashboard serves the current play copy (type tooling)
 - 2026-11-27 04:56 [P2-514] start (attempt 1): Dashboard Play panel: no command list or key help under Play; the dashboard serves the current play copy
 - 2026-11-27 04:57 [P2-514] done: Removed the play command list and F8 key help under Play (index and classic); the dashboard restarted on main e3dda1f8 with HARNESS_ROOT at the main checkout and shows the current play copy 861d14e0 (api/state checked)
+- 2026-11-27 04:57 replan RP-112 from note mmwy6k6fl: applied: Dashboard Play panel trimmed and dashboard restarted on main (P2-514, PR 295)
+- 2026-11-27 04:57 mentor message mmwy6k6fl handled (triage direction): Done: the command list and the key help are gone from under Play. The dashboard was also running a day-old copy of itself; it now runs on the latest main and shows and launches the current build (861d14e0, with the moat and the Bichhoo).
