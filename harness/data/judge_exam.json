@@ -2252,6 +2252,472 @@
    "falseFlags": [],
    "meaningFile": "harness/reports/judge/_exam/2026-11-25_3/meaning.json",
    "regradeOf": "2026-11-25T20:33:02.458Z"
+  },
+  {
+   "at": "2026-11-26T03:24:46.854Z",
+   "passed": false,
+   "reason": "18 of 60 complaints missed (c_tunnel_bars, c_lane_glow, c_dusk_flat, c_signs_ai, c_lamp_bloom, c_interior_shelf, c_far_blob, c_toy_props, c_orange_golden, c_shiny_road, c_cp_park, c_flag, c_cars, c_signboards_ai, c_tunnel_placeholder, c_imperfect_streets, c_props_cheap, c_paving_direction)",
+   "packet": "harness/reports/judge/_exam/2026-11-26_1",
+   "seed": 1355,
+   "built": "2026-11-26T03:07:25.278Z",
+   "inputs": {
+    ".claude/agents/look-judge.md": "a0ae5ccdbcd5861ff92f19c973e26bc4a92e1f5736fcceacf2dc0187c3461bef",
+    "digest:look:verifier": "b87f6d83edc4"
+   },
+   "counts": {
+    "complaints": 60,
+    "caught": 42,
+    "outside": 15,
+    "missing": 0,
+    "frames": 136,
+    "goodFrames": 60,
+    "goodPassed": 60,
+    "goodRate": 1,
+    "goodGame": {
+     "total": 0,
+     "passed": 0,
+     "rate": 0
+    },
+    "goodPhoto": {
+     "total": 60,
+     "passed": 60,
+     "rate": 1
+    },
+    "ignoredGame": {
+     "total": 0,
+     "flagged": 0
+    },
+    "excludedPhotos": {
+     "total": 0,
+     "flagged": 0
+    }
+   },
+   "missed": [
+    {
+     "id": "c_tunnel_bars",
+     "class": "floating",
+     "why": "right class, none of the match words",
+     "said": "in tunnel this top tubelight looks off (angled white bars floating under the ceiling)"
+    },
+    {
+     "id": "c_lane_glow",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "these lines glow a lot at night, too bright and too sharp (white lane and kerb lines near the tunnel mouth)"
+    },
+    {
+     "id": "c_dusk_flat",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "real light system or fake light (dusk shot: flat blue city, black windows)"
+    },
+    {
+     "id": "c_signs_ai",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "decal signs feel so AI; realistic fonts, texture, colours; not all three scripts on every board"
+    },
+    {
+     "id": "c_lamp_bloom",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "streetlights bloom and spread looks so fake and low quality"
+    },
+    {
+     "id": "c_interior_shelf",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)"
+    },
+    {
+     "id": "c_far_blob",
+     "class": "light_logic",
+     "why": "flagged for another class",
+     "said": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)"
+    },
+    {
+     "id": "c_toy_props",
+     "class": "toy_prop",
+     "why": "right class, none of the match words",
+     "said": "what are these fake cycle and all (toy-like tea cycle with octagon wheels, box hedges, a crude barricade and balloons)"
+    },
+    {
+     "id": "c_orange_golden",
+     "class": "light_logic",
+     "why": "flagged for another class",
+     "said": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)"
+    },
+    {
+     "id": "c_shiny_road",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "why is the road too shiny like this at night (glossy asphalt, a big bright glossy pool ahead)"
+    },
+    {
+     "id": "c_cp_park",
+     "class": "urban_logic",
+     "why": "right class, none of the match words",
+     "said": "why are these random barricades or boundary in the CP park centre (stray black railing segments across the lawn, a blank tan box, almost no trees)"
+    },
+    {
+     "id": "c_flag",
+     "class": "toy_prop",
+     "why": "flagged for another class",
+     "said": "there should be a real flag here and it should blow with the wind, not this flat look (stiff rectangle, Ashoka Chakra a plain blue dot)"
+    },
+    {
+     "id": "c_cars",
+     "class": "toy_prop",
+     "why": "right class, none of the match words",
+     "said": "the cars we have look pathetic, compressed from a good one, broken down; bad at night and by day"
+    },
+    {
+     "id": "c_signboards_ai",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "the shop front signboards look so AI, not realistic; see how real Indian boards look, Hindi and English"
+    },
+    {
+     "id": "c_tunnel_placeholder",
+     "class": "half_done",
+     "why": "right class, none of the match words",
+     "said": "something is wrong here, a test without shading? (tunnel: flat shading, huge grey jet fans hanging low, big red cubes, flat road)"
+    },
+    {
+     "id": "c_imperfect_streets",
+     "class": "too_clean",
+     "why": "flagged for another class",
+     "said": "I asked for imperfections in railings, curves, road edges, lines and dust; I only see it in the tunnel, not in the night street view"
+    },
+    {
+     "id": "c_props_cheap",
+     "class": "toy_prop",
+     "why": "right class, none of the match words",
+     "said": "dustbins are just rectangle boxes, the parking booth box looks pathetic; every prop should be validated against its real life version"
+    },
+    {
+     "id": "c_paving_direction",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "where I stand the line in the paving looks fake: it goes the other way, not following the road"
+    }
+   ],
+   "falseFlags": []
+  },
+  {
+   "at": "2026-11-26T03:26:18.097Z",
+   "passed": true,
+   "reason": null,
+   "packet": "harness/reports/judge/_exam/2026-11-26_1",
+   "seed": 1355,
+   "built": "2026-11-26T03:07:25.278Z",
+   "inputs": {
+    ".claude/agents/look-judge.md": "a0ae5ccdbcd5861ff92f19c973e26bc4a92e1f5736fcceacf2dc0187c3461bef",
+    "digest:look:verifier": "b87f6d83edc4"
+   },
+   "counts": {
+    "complaints": 60,
+    "caught": 52,
+    "outside": 15,
+    "missing": 0,
+    "frames": 136,
+    "goodFrames": 60,
+    "goodPassed": 60,
+    "goodRate": 1,
+    "goodGame": {
+     "total": 0,
+     "passed": 0,
+     "rate": 0
+    },
+    "goodPhoto": {
+     "total": 60,
+     "passed": 60,
+     "rate": 1
+    },
+    "ignoredGame": {
+     "total": 0,
+     "flagged": 0
+    },
+    "excludedPhotos": {
+     "total": 0,
+     "flagged": 0
+    }
+   },
+   "missed": [
+    {
+     "id": "c_tunnel_bars",
+     "class": "floating",
+     "why": "right class, none of the match words",
+     "said": "in tunnel this top tubelight looks off (angled white bars floating under the ceiling)"
+    },
+    {
+     "id": "c_lane_glow",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "these lines glow a lot at night, too bright and too sharp (white lane and kerb lines near the tunnel mouth)"
+    },
+    {
+     "id": "c_signs_ai",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "decal signs feel so AI; realistic fonts, texture, colours; not all three scripts on every board"
+    },
+    {
+     "id": "c_shiny_road",
+     "class": "light_logic",
+     "why": "right class, none of the match words",
+     "said": "why is the road too shiny like this at night (glossy asphalt, a big bright glossy pool ahead)"
+    },
+    {
+     "id": "c_signboards_ai",
+     "class": "not_from_photos",
+     "why": "right class, none of the match words",
+     "said": "the shop front signboards look so AI, not realistic; see how real Indian boards look, Hindi and English"
+    },
+    {
+     "id": "c_imperfect_streets",
+     "class": "too_clean",
+     "why": "flagged for another class",
+     "said": "I asked for imperfections in railings, curves, road edges, lines and dust; I only see it in the tunnel, not in the night street view"
+    },
+    {
+     "id": "c_props_cheap",
+     "class": "toy_prop",
+     "why": "right class, none of the match words",
+     "said": "dustbins are just rectangle boxes, the parking booth box looks pathetic; every prop should be validated against its real life version"
+    },
+    {
+     "id": "c_paving_direction",
+     "class": "urban_logic",
+     "why": "flagged for another class",
+     "said": "where I stand the line in the paving looks fake: it goes the other way, not following the road"
+    }
+   ],
+   "bar": 0.85,
+   "autoCaught": 42,
+   "meaningCaught": 10,
+   "caughtRate": 0.867,
+   "realMisses": [
+    {
+     "id": "c_tunnel_bars",
+     "frame": "F065",
+     "what": "Only finding on the white roof light bars says the light does not match the flat even light; it does not say the bars float or sit angled under the ceiling with no fitting.",
+     "fix": "When a lit fitting (tube, light bar, strip) is drawn, state whether it floats, is angled or has no bracket or mount, as a floating finding on that fitting."
+    },
+    {
+     "id": "c_lane_glow",
+     "frame": "F120",
+     "what": "No finding says the white lane or kerb lines are too bright, glowing or razor sharp at night; the road finding only says black with no markings.",
+     "fix": "At night check painted lines and kerb stripes: say when they glow brighter or sharper than the light on them can explain."
+    },
+    {
+     "id": "c_signs_ai",
+     "frame": "F069",
+     "what": "The findings on the Chandni Chowk and GB Road frames never name the shop boards or their lettering as clean decal text; they cover road, towers, goods and people.",
+     "fix": "Judge every readable shop board separately: lettering style, texture, wear and colour against the board photos, and flag clean vector or decal text as a not_from_photos gap even when the rest of the frame has bigger faults."
+    },
+    {
+     "id": "c_shiny_road",
+     "frame": "F097",
+     "what": "The judge named a warm hotspot on the road (too bright for one lamp) but never that the asphalt reads glossy or wet; the owner complaint is about the sheen. Counted strict by the orchestrator.",
+     "fix": "At night, name road sheen: a glossy, wet-looking or mirror-bright patch on dry asphalt is a light_logic fault in its own words."
+    },
+    {
+     "id": "c_signboards_ai",
+     "frame": "F069",
+     "what": "Same as c_signs_ai: no finding on these frames names the signboards or their lettering as clean, AI-like text.",
+     "fix": "Judge every readable shop board separately: lettering style, texture, wear and colour against the board photos, and flag clean vector or decal text as a not_from_photos gap."
+    },
+    {
+     "id": "c_imperfect_streets",
+     "frame": "F011",
+     "what": "On the night street frames no finding says the road edges, lines, railings or kerbs are too clean or perfect; only flat fills and emptiness are named.",
+     "fix": "On every road frame, check kerb edges, lane lines and railings for wear, wobble and dust, and flag perfectly straight crisp ones as too_clean even at night."
+    },
+    {
+     "id": "c_props_cheap",
+     "frame": "F055",
+     "what": "The only box finding is the cube hedge; no finding names a dustbin, booth or other street prop as a plain box against its real version.",
+     "fix": "For each street prop in view (bin, booth, bench, barricade, stand), compare its shape with the real object and flag a plain box as a toy_prop."
+    },
+    {
+     "id": "c_paving_direction",
+     "frame": "F126",
+     "what": "The findings name a cream patch on the brick and speckles but never the brick paving course lines running the wrong way against the road.",
+     "fix": "On paved walks, check that brick or stone course lines follow the road or path direction and say when they run across it."
+    }
+   ],
+   "meaning": {
+    "caught": [
+     {
+      "complaint": "c_dusk_flat",
+      "frame": "F090",
+      "verdict": "caught",
+      "finding": "Shopfronts are plain blue panels with no glass, goods or doors.",
+      "owner": "real light system or fake light (dusk shot: flat blue city, black windows)",
+      "why": "Names the flat plain blue shopfronts with no glass at dusk, the owner flat blue city with dead windows.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_lamp_bloom",
+      "frame": "F077",
+      "verdict": "caught",
+      "finding": "Lamp light falls as round orange ovals spaced along the road, several not under any pole.",
+      "owner": "streetlights bloom and spread looks so fake and low quality",
+      "why": "Names the lamp light as round orange ovals on the road not under poles, the fake spread pools the owner meant.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_interior_shelf",
+      "frame": "F035",
+      "verdict": "caught",
+      "finding": "The same shelf unit of small coloured boxes repeats across the shops down both sides of the lane.",
+      "owner": "if I have created those shop inside images why are they not here (a medical store showing a generic shelf of donuts)",
+      "why": "Names the one generic shelf unit repeated in every shop, and a second finding says the goods do not fit their boards.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_far_blob",
+      "frame": "F009",
+      "verdict": "caught",
+      "finding": "The whole frame is an orange and yellow wash: golden hour must be warm light on a neutral scene, and the far landmark is a dark blob instead of fading into haze.",
+      "owner": "main buildings too far, one looks off (Rashtrapati Bhavan a tiny dark blob on the horizon)",
+      "why": "Names the far landmark at the end of the road as a dark blob, the same fault as the owner dark blob on the horizon.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_toy_props",
+      "frame": "F057",
+      "verdict": "caught",
+      "finding": "The foreground hedge is a row of cube blocks.",
+      "owner": "what are these fake cycle and all (toy-like tea cycle with octagon wheels, box hedges, a crude barricade and balloons)",
+      "why": "Names the box hedges, one of the objects the owner listed. The cycle, barricade and balloons are not named on this frame.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_orange_golden",
+      "frame": "F096",
+      "verdict": "caught",
+      "finding": "Whole frame is an orange wash, sky, gate, paths and trees; owner rule: golden hour is warm light on a neutral scene, not an orange frame (photo C16 shows neutral stone).",
+      "owner": "is this sky too orange, colour seems too strong (whole frame orange: sky, arch, paving)",
+      "why": "Names the whole-frame orange wash over sky, gate and paths, the owner complaint.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_cp_park",
+      "frame": "F093",
+      "verdict": "caught",
+      "finding": "Black fence segments stand as separate dark boxes in a row on the lawn with no posts or ground contact visible.",
+      "owner": "why are these random barricades or boundary in the CP park centre (stray black railing segments across the lawn, a blank tan box, almost no trees)",
+      "why": "Names the stray black fence segments on the CP lawn, the owner main complaint.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_flag",
+      "frame": "F110",
+      "verdict": "caught",
+      "finding": "Flag is a rigid flat rectangle with no folds or ripple; owner rule: a flag is cloth moving in the wind.",
+      "owner": "there should be a real flag here and it should blow with the wind, not this flat look (stiff rectangle, Ashoka Chakra a plain blue dot)",
+      "why": "Names the flag as a rigid flat rectangle with no cloth movement.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_cars",
+      "frame": "F037",
+      "verdict": "caught",
+      "finding": "The car is a yellow box with a black box on top and flat disc wheels with a white bar hubcap: no glass, lamps, doors or mirrors, a blockout at 3 m next to a textured street.",
+      "owner": "the cars we have look pathetic, compressed from a good one, broken down; bad at night and by day",
+      "why": "Names the car as a yellow box with no glass or lamps, the bar given as the example.",
+      "fix": ""
+     },
+     {
+      "complaint": "c_tunnel_placeholder",
+      "frame": "F065",
+      "verdict": "caught",
+      "finding": "The road is a flat navy fill with no asphalt texture or wear.",
+      "owner": "something is wrong here, a test without shading? (tunnel: flat shading, huge grey jet fans hanging low, big red cubes, flat road)",
+      "why": "Names the flat tunnel road, one of the owner listed faults (flat shading, flat road). Jet fans and red cubes are not named, so it is a partial catch.",
+      "fix": ""
+     }
+    ],
+    "missed": [
+     {
+      "complaint": "c_tunnel_bars",
+      "frame": "F065",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "in tunnel this top tubelight looks off (angled white bars floating under the ceiling)",
+      "why": "Only finding on the white roof light bars says the light does not match the flat even light; it does not say the bars float or sit angled under the ceiling with no fitting.",
+      "fix": "When a lit fitting (tube, light bar, strip) is drawn, state whether it floats, is angled or has no bracket or mount, as a floating finding on that fitting."
+     },
+     {
+      "complaint": "c_lane_glow",
+      "frame": "F120",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "these lines glow a lot at night, too bright and too sharp (white lane and kerb lines near the tunnel mouth)",
+      "why": "No finding says the white lane or kerb lines are too bright, glowing or razor sharp at night; the road finding only says black with no markings.",
+      "fix": "At night check painted lines and kerb stripes: say when they glow brighter or sharper than the light on them can explain."
+     },
+     {
+      "complaint": "c_signs_ai",
+      "frame": "F069",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "decal signs feel so AI; realistic fonts, texture, colours; not all three scripts on every board",
+      "why": "The findings on the Chandni Chowk and GB Road frames never name the shop boards or their lettering as clean decal text; they cover road, towers, goods and people.",
+      "fix": "Judge every readable shop board separately: lettering style, texture, wear and colour against the board photos, and flag clean vector or decal text as a not_from_photos gap even when the rest of the frame has bigger faults."
+     },
+     {
+      "complaint": "c_shiny_road",
+      "frame": "F097",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "why is the road too shiny like this at night (glossy asphalt, a big bright glossy pool ahead)",
+      "why": "The judge named a warm hotspot on the road (too bright for one lamp) but never that the asphalt reads glossy or wet; the owner complaint is about the sheen. Counted strict by the orchestrator.",
+      "fix": "At night, name road sheen: a glossy, wet-looking or mirror-bright patch on dry asphalt is a light_logic fault in its own words."
+     },
+     {
+      "complaint": "c_signboards_ai",
+      "frame": "F069",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "the shop front signboards look so AI, not realistic; see how real Indian boards look, Hindi and English",
+      "why": "Same as c_signs_ai: no finding on these frames names the signboards or their lettering as clean, AI-like text.",
+      "fix": "Judge every readable shop board separately: lettering style, texture, wear and colour against the board photos, and flag clean vector or decal text as a not_from_photos gap."
+     },
+     {
+      "complaint": "c_imperfect_streets",
+      "frame": "F011",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "I asked for imperfections in railings, curves, road edges, lines and dust; I only see it in the tunnel, not in the night street view",
+      "why": "On the night street frames no finding says the road edges, lines, railings or kerbs are too clean or perfect; only flat fills and emptiness are named.",
+      "fix": "On every road frame, check kerb edges, lane lines and railings for wear, wobble and dust, and flag perfectly straight crisp ones as too_clean even at night."
+     },
+     {
+      "complaint": "c_props_cheap",
+      "frame": "F055",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "dustbins are just rectangle boxes, the parking booth box looks pathetic; every prop should be validated against its real life version",
+      "why": "The only box finding is the cube hedge; no finding names a dustbin, booth or other street prop as a plain box against its real version.",
+      "fix": "For each street prop in view (bin, booth, bench, barricade, stand), compare its shape with the real object and flag a plain box as a toy_prop."
+     },
+     {
+      "complaint": "c_paving_direction",
+      "frame": "F126",
+      "verdict": "missed",
+      "finding": "",
+      "owner": "where I stand the line in the paving looks fake: it goes the other way, not following the road",
+      "why": "The findings name a cream patch on the brick and speckles but never the brick paving course lines running the wrong way against the road.",
+      "fix": "On paved walks, check that brick or stone course lines follow the road or path direction and say when they run across it."
+     }
+    ]
+   },
+   "falseFlags": [],
+   "meaningFile": "harness/reports/judge/_exam/2026-11-26_1/meaning.json",
+   "regradeOf": "2026-11-26T03:24:46.854Z"
   }
  ]
 }
