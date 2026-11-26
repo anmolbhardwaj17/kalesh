@@ -7093,17 +7093,11 @@
     {
       "id": "car_dents",
       "task": "P2-467",
-      "date": "2026-11-27",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-467 febe9b3",
-      "commit": "febe9b3",
-      "source": {
-        "report": "harness/data/critic/P2-467/2026-11-27.json",
-        "role": "verifier",
-        "task": "P2-467",
-        "commit": "febe9b3"
-      },
+      "date": "2026-11-26",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "daae3e14",
       "sheet": "harness/reports/reality/car_dents.jpg",
       "refs": [
         "harness/design/reference/reality/car_dents/00.jpg",
@@ -7114,29 +7108,19 @@
       "scores": {
         "shape": 7,
         "size": 7,
-        "material": 5.5,
-        "wear": 5.5,
-        "detail": 6,
+        "material": 6.5,
+        "wear": 6.5,
+        "detail": 6.5,
         "mounting": 7,
-        "light": 6,
+        "light": 6.5,
         "game": 7
       },
-      "why": {
-        "shape": "the nose reads as a bent bonnet tent with bent grille slats and a pushed bumper (p2336_hit_close_front34, p2336_hit_close_nose",
-        "size": "dents stay inside part caps, glass and lamps untouched",
-        "material": "the bonnet tent is still pale and papery, nose chips are not crisp bright primer or bare steel as in photos 00 and 15 (p2336_hit_bay_front34",
-        "wear": "the side scrape is grey and tan blurred brush streaks with no chips or bare steel at 2.6 m (p2336_scrape_close_side) and a faint tan smear at 6 m (p2336_scrape_bay_side), not photo 07",
-        "detail": "creases and a torn bumper edge read close, paint chips do not",
-        "mounting": "the plate sits on the crushed bumper and is not floating (p2336_hit_close_nose",
-        "light": "the bonnet tent shades pale and flat where it faces the sun",
-        "game": "damage shows the hit at once"
-      },
-      "average": 6.38,
+      "average": 6.75,
       "meets": false,
       "pass": false,
-      "notes": "wear lines 5.5: scrape and chips are still smudge, not bright primer and bare steel",
+      "notes": "round 2: scrape reads as mid and dark grey streaks with ragged dark flakes at 2.6 m and a 1.8 m dark streak band at 6 m (photo 07 contrast); tent has a dark inner face, ridge line and metallic sheen, still a little pale at bay range; no bright steel by design on the mid grey paint",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-26",
@@ -7149,6 +7133,23 @@
             "size": 7,
             "material": 6,
             "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-467 febe9b3",
+          "average": 6.38,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 5.5,
+            "wear": 5.5,
             "detail": 6,
             "mounting": 7,
             "light": 6,
