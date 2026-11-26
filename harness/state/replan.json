@@ -1173,6 +1173,13 @@
         "by": "orchestrator",
         "note": "Street order: P2-434, P2-435, then PD-02 with P2-440, P2-442, P2-443, P2-428 between its tasks; decisions.md 2026-11-26"
       }
+    },
+    {
+      "id": "RP-96",
+      "msg": "mmwxry3mk",
+      "text": "Owner wants the whole map visible in play, even rough: bake the rest of the centre block (Ridge, Karol Bagh, Kashmere Gate, Nizamuddin, Laxmi Nagar side) at a rough level (real roads, ground, plain procedural buildings, trees) and bring the far blocks (airport, Mehrauli, Gurugram) forward from P7 and P8 with the floating origin P7-002 they need. Size it, keep frame budgets, run it beside PD-02 without stopping the street lane.",
+      "at": "2026-11-26T16:36:27.259Z",
+      "status": "open"
     }
   ]
 }
