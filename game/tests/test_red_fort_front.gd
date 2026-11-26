@@ -419,3 +419,61 @@ func test_the_far_levels_draw_the_wall_faces_whole() -> void:
 			elif d < -0.5:
 				inner += area
 		t.ok(inner > 1000.0 and outer >= 0.8 * inner, "level %d: the wall's outer faces cover %.0f m2 against %.0f m2 inside (at least 0.8)" % [lod, outer, inner])
+
+
+## P2-440 round 2 (the critic: a cream flood on the near grass bank with no lamp, "bright orange even tiles", a dark seam
+## at the wall's foot, flat green banks): the floods on the moat's bed throw a small pool that ends short of the outer
+## bank's toe; the revetment is the library's pitched rubble (no floor pattern) and its moulding goes down into the
+## slope; the moat's ground is the rough grass bank, not the mown lawn.
+func test_the_moat_floods_keep_off_the_bank_and_the_revetment_is_rubble() -> void:
+	var lm := _baked()
+	if lm.is_empty():
+		t.ok(false, "the baked Red Fort is there")
+		return
+	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
+	var r := KitBuild.build(lm)
+	# (the city wall's runs only, as moat_walls: the band's end at the barbican is a bank too)
+	var gates := Gate.frames(lm.kit)
+	var lines := []
+	for run: Dictionary in lm.kit.walls:
+		if Gate.barbican_run(run, gates) >= 0:
+			continue
+		var pts: Array = run.pts
+		for i in pts.size() - 1:
+			lines.append([Vector2(float(pts[i][0]), float(pts[i][2])), Vector2(float(pts[i + 1][0]), float(pts[i + 1][2]))])
+	var tops := []
+	for ring: Array in lm.kit.moat.rings:
+		tops.append_array(Moat._bank_lines(ring, lines))
+	var bank := float(lm.kit.moat.get("bankM", 6.0))
+	var wet := 0
+	var dark := 0
+	var worst := INF
+	for f: Array in r.get("fittings", []):
+		if f.size() < 6 or float(f[5]) >= 1.0:
+			continue
+		wet += 1
+		if float(f[4]) <= 0.0:
+			# (no room on the bed: it throws no pool)
+			dark += 1
+			continue
+		var p := Vector2((f[0] as Vector3).x, (f[0] as Vector3).z)
+		var d := INF
+		for line: Array in tops:
+			for i in line.size() - 1:
+				var a := Vector2((line[i] as Vector3).x, (line[i] as Vector3).z)
+				var b := Vector2((line[i + 1] as Vector3).x, (line[i + 1] as Vector3).z)
+				d = minf(d, Geometry2D.get_closest_point_to_segment(p, a, b).distance_to(p))
+		# (the pool's light is gone 8 m out times its reach, flood_light.gd spill_texture)
+		worst = minf(worst, d - bank - Moat.SPILL_GONE_M * float(f[5]))
+	t.ok(wet - dark >= 4, "%d floods on the moat's bed throw the small pool (reach at most %.2f, share %.2f), %d near the bank none" % [wet - dark, Moat.FLOOD_REACH, Moat.FLOOD_SPILL, dark])
+	t.ok(worst >= 0.0, "every moat flood's pool ends %.1f m or more short of the outer bank's toe" % worst)
+	t.ok(Moat.FLOOD_SPILL <= 0.5, "a moat flood spills under half a wall flood's light (%.2f)" % Moat.FLOOD_SPILL)
+	var Lib: GDScript = load("res://render/materials/material_library.gd")
+	var rb: Array = Lib.FORT_WASH.get("rubble", [])
+	t.ok(rb.size() == 4 and float(rb[0]) >= 0.3 and float(rb[1]) > 0.3 and float(rb[2]) > 0.0 and float(rb[3]) > 0.0, "the revetment is pitched rubble with damp, weeds and soot (%s)" % [rb])
+	t.ok(Moat.WASH.v < 0.45 and Moat.WASH.s < 0.55, "its wash a darker, duller red (value %.2f, saturation %.2f)" % [Moat.WASH.v, Moat.WASH.s])
+	t.ok(Moat.MOULD_BURY > 0.3, "the moulding at its head goes %.2f m down into the slope (no shadowed slot under it)" % Moat.MOULD_BURY)
+	var V: GDScript = load("res://world/systems/vegetation.gd")
+	var lawn := ShaderMaterial.new()
+	var moat_m: ShaderMaterial = V.moat_material(lawn)
+	t.ok(moat_m != lawn and float(moat_m.get_shader_parameter("wild")) == 1.0, "the moat's ground is the rough grass bank, not the mown lawn")

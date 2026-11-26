@@ -117,6 +117,14 @@ static func lawn_material(ground: Dictionary) -> ShaderMaterial:
 	return m
 
 
+## The moat's grass bank (P2-440 round 2): a copy of the lawn material (`lawn_material`) drawn rough (lawn.gdshader
+## `wild`: no mowing stripes, a duller green, dry patches, clumps and the near turf layer).
+static func moat_material(lawn: ShaderMaterial) -> ShaderMaterial:
+	var m := lawn.duplicate() as ShaderMaterial
+	m.set_shader_parameter("wild", 1.0)
+	return m
+
+
 ## The hero lawns that get the near turf layer (lawn.gdshader `hero_lawn`, P2-083): landmark id -> lawn radius in m
 ## from the landmark's position. Only CP Central Park (the lawn inside the Inner Circle road, whose block faces stand
 ## 116 m out): the board's cp_park_d15 read flat at the player's feet.

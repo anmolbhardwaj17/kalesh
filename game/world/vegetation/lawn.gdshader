@@ -14,6 +14,12 @@ uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool has_cover = false;
 // a hero lawn (world x, z of its middle, radius m, 1 on): the near turf layer below (P2-083, CP Central Park only)
 uniform vec4 hero_lawn = vec4(0.0, 0.0, 0.0, 0.0);
+// a rough grass bank, not a mown lawn (P2-440 round 2, the Red Fort's dry moat; 1 on; vegetation.gd moat_material; the
+// critic: "flat saturated green, no tufts, dry patches or near detail"; dated photos C6, C7 2025-02-15: rough uneven
+// grass in clumps, straw and bare patches, a dustier green): no mowing stripes, a duller green, more and bigger dry
+// patches, clumps of longer grass a hand to a metre across at every distance the screen draws, and the near turf
+// layer of the hero lawn everywhere near the camera
+uniform float wild = 0.0;
 
 varying vec3 wpos;
 
@@ -79,12 +85,24 @@ void fragment() {
 	vec3 green = lin(vec3(0.4, 0.49, 0.25)) * (0.78 + big * 0.3);
 	vec3 deep = lin(vec3(0.29, 0.38, 0.18));
 	vec3 col = mix(deep, green, smoothstep(0.25, 0.75, mid));
+	// (a rough bank: a dustier, duller green, every clump its own)
+	col = mix(col, mix(lin(vec3(0.34, 0.38, 0.22)), lin(vec3(0.44, 0.46, 0.29)), smoothstep(0.3, 0.7, nz(xz * 0.7 + 13.0))) * (0.85 + big * 0.3), wild * 0.6);
 	// mowing stripes: 4.5 m bands along the long axis, light and dark by the mower's direction, fading with distance
 	float stripe = step(0.5, fract(xz.x / 9.0 + big * 0.08));
-	col *= mix(1.0, mix(0.86, 1.1, stripe), 1.0 - smoothstep(150.0, 400.0, dist));
-	// dry and yellowed patches
-	float dry = smoothstep(0.62, 0.8, nz(xz * 0.09 + 31.0) + (mid - 0.5) * 0.3);
+	col *= mix(1.0, mix(0.86, 1.1, stripe), (1.0 - smoothstep(150.0, 400.0, dist)) * (1.0 - wild));
+	// dry and yellowed patches (more and bigger on a rough bank, with smaller ones round their edges)
+	float dry = smoothstep(0.62 - wild * 0.12, 0.8 - wild * 0.08, nz(xz * 0.09 + 31.0) + (mid - 0.5) * 0.3 + (nz(xz * 0.6 + 19.0) - 0.5) * 0.35 * wild);
 	col = mix(col, lin(vec3(0.6, 0.57, 0.35)) * (0.85 + mid * 0.25), dry * 0.75);
+	if (wild > 0.0) {
+		// clumps of longer grass, darker in their own shade, and straw between them: a hand to a metre across, the scale
+		// that still reads at 5 to 60 m (the lawn's blade grain is mipped away there)
+		float cl = smoothstep(0.5, 0.78, nz(xz * 0.9 + 47.0)) * (0.6 + 0.4 * nz(xz * 2.4 + 5.0));
+		float sb = smoothstep(0.55, 0.8, nz(xz * 1.7 + 83.0));
+		float band = 1.0 - smoothstep(60.0, 140.0, dist);
+		col = mix(col, col * vec3(0.72, 0.8, 0.66), cl * 0.6 * band * wild);
+		col = mix(col, lin(vec3(0.58, 0.54, 0.36)) * (0.85 + mid * 0.3), sb * (1.0 - cl) * 0.45 * band * wild);
+		col *= 1.0 + ((nz(xz * 3.1 + 71.0) - 0.5) * 0.3 + (nz(xz * 6.3 + 37.0) - 0.5) * 0.2) * band * wild;
+	}
 	// worn band at the paved edge and trodden lines (short-cuts) where the grass thins to dusty earth
 	float worn = 1.0 - smoothstep(0.4, 1.8 + mid * 1.2, road_d);
 	float path = smoothstep(0.86, 0.95, 1.0 - abs(nz(vec2(xz.x * 0.02 + xz.y * 0.013, xz.y * 0.02 - xz.x * 0.011) + 77.0) - 0.5) * 2.0) * step(0.6, nz(xz * 0.01 + 3.0));
@@ -115,8 +133,8 @@ void fragment() {
 	vec2 fw = fwidth(xz);
 	float pix = max(fw.x, fw.y);
 	vec2 hp = xz - hero_lawn.xy;
-	float hero = hero_lawn.w * (1.0 - smoothstep(hero_lawn.z - 4.0, hero_lawn.z, length(hp)));
-	float turf = hero * (1.0 - smoothstep(8.0, 15.0, dist));
+	float hero = max(hero_lawn.w * (1.0 - smoothstep(hero_lawn.z - 4.0, hero_lawn.z, length(hp))), wild);
+	float turf = hero * (1.0 - smoothstep(8.0 + wild * 6.0, 15.0 + wild * 10.0, dist));
 	vec3 turf_n = vec3(0.0);
 	if (turf > 0.0) {
 		float tone = vn(hp * 0.7 + 3.0) * 0.6 + vn(hp * 2.3 + 9.0) * 0.4;

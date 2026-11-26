@@ -30,10 +30,58 @@ const APRON_RUN := 3.6
 const APRON_SINK := 0.35
 const MOULD_H := 0.28
 const MOULD_OUT := 0.3
+## How far the moulding's foot goes down into the slope (the slope's face is out past the moulding's front 0.25 m under
+## its head).
+const MOULD_BURY := 0.45
 ## The revetment's and the coping's red lime wash: redder and brighter than the wall's dressed stone (C6, C7), drawn in
 ## the set's "wash" (material_library.gd FORT_WASH, red washed rubble).
-const WASH := Color("#80443a")
-const WASH_LIGHT := Color("#8a5146")
+## Round 2 (the critic: "bright orange", the photos' wash "darker red"): darker and duller.
+const WASH := Color("#5e3933")
+const WASH_LIGHT := Color("#704740")
+
+## The wall's ground floods on the moat's bed (P2-440 round 2, the critic on rf_moat_bridge_night: "a cream flood
+## washes the near grass bank and bed, about a third of the frame, no visible lamp"): each throws this share of a
+## flood's ground spill over a pool this fraction of its size (flood_light.gd note_fitting `reach`: the pool is gone
+## some 4.4 m out, the bank's toe stands 6.4 m out from the fitting).
+const FLOOD_SPILL := 0.4
+const FLOOD_REACH := 0.55
+## A moat flood's pool ends this far short of the outer bank's toe; one with less room than MIN_REACH throws none (the
+## round 1 pool at the barbican's end lay on the bank: the band's end is a bank too).
+const FLOOD_CLEAR_M := 0.5
+const FLOOD_MIN_REACH := 0.2
+## The spill's light is gone this far out from its fitting at reach 1 (flood_light.gd spill_texture).
+const SPILL_GONE_M := 8.0
+
+
+## The tops of the moat's outer banks (`_bank_lines` of every ring of the kit's moat), against the city wall's `runs`.
+static func bank_tops(kit: Dictionary, runs: Array) -> Array:
+	var moat: Variant = kit.get("moat")
+	if not moat is Dictionary:
+		return []
+	var lines := []
+	for run: Dictionary in runs:
+		var pts: Array = run.pts
+		for i in pts.size() - 1:
+			lines.append([Vector2(float(pts[i][0]), float(pts[i][2])), Vector2(float(pts[i + 1][0]), float(pts[i + 1][2]))])
+	var out := []
+	for ring: Array in moat.get("rings", []):
+		out.append_array(_bank_lines(ring, lines))
+	return out
+
+
+## The reach of a flood's spill on the moat's bed at `p` (flood_light.gd note_fitting `reach`): FLOOD_REACH, less where
+## the outer bank's toe (`bank_m` in from its top, `tops` from bank_tops) is nearer than its pool; 0 (no spill) where
+## there is no room for MIN_REACH.
+static func flood_reach(p: Vector3, tops: Array, bank_m: float) -> float:
+	var q := Vector2(p.x, p.z)
+	var d := INF
+	for line: Array in tops:
+		for i in line.size() - 1:
+			var a := Vector2((line[i] as Vector3).x, (line[i] as Vector3).z)
+			var b := Vector2((line[i + 1] as Vector3).x, (line[i + 1] as Vector3).z)
+			d = minf(d, Geometry2D.get_closest_point_to_segment(q, a, b).distance_to(q))
+	var r := minf(FLOOD_REACH, (d - bank_m - FLOOD_CLEAR_M) / SPILL_GONE_M)
+	return r if r >= FLOOD_MIN_REACH else 0.0
 
 ## The coping on the top of the moat's outer bank (P2-440): a low wall of washed red stone along every edge of its band
 ## but the ones under the wall, each straight run of edges one piece with mitred joins (no two faces in one plane), its
@@ -234,8 +282,11 @@ static func apron(m: KitMesh, a: Vector3, b: Vector3, o: Vector3, wa: bool, wb: 
 	# the moulding at its head (the wall's lowest course in the photos), level 0 and 1 only
 	if lod <= 1 and wa and wb:
 		m.use(keep, "course")
-		var mid := (top_a + top_b) * 0.5 + o * (MOULD_OUT * 0.5 - 0.05) + Vector3(0, MOULD_H * 0.5, 0)
-		m.box(mid, Vector3(top_a.distance_to(top_b), MOULD_H, MOULD_OUT + 0.1), Gate.RED, atan2(-(b.z - a.z), b.x - a.x), false, false)
+		# (round 2, the critic: "a dark open seam between the wall foot and the revetment top at 2 m": the moulding's
+		# underside stood 0.2 m proud of the slope's head over a shadowed slot) its foot goes MOULD_BURY down into the
+		# slope, so the revetment runs into it with no underside to see
+		var mid := (top_a + top_b) * 0.5 + o * (MOULD_OUT * 0.5 - 0.05) + Vector3(0, (MOULD_H - MOULD_BURY) * 0.5, 0)
+		m.box(mid, Vector3(top_a.distance_to(top_b), MOULD_H + MOULD_BURY, MOULD_OUT + 0.1), Gate.RED, atan2(-(b.z - a.z), b.x - a.x), false, false)
 	m.use(keep, mat)
 
 

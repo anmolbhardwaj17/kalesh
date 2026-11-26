@@ -57,6 +57,12 @@ static func build(m: KitMesh, kit: Dictionary, lm: Dictionary, lod: int) -> Dict
 	for run: Dictionary in runs:
 		total += _length(run)
 	var walked := {"m": 0.0, "total": maxf(1.0, total), "mids": []}
+	# (P2-440 round 2) the moat's outer bank tops: the floods on its bed keep their pools off the bank
+	var moat_kit: Variant = kit.get("moat")
+	if lod == 0 and moat_kit is Dictionary:
+		var tops := Moat.bank_tops(kit, runs)
+		var bank_m := float(moat_kit.get("bankM", 6.0))
+		walked["reach"] = func(p: Vector3) -> float: return Moat.flood_reach(p, tops, bank_m)
 	for run: Dictionary in runs:
 		_run(m, run, gates, lod, walked, kit)
 	for k in gates.size():
@@ -314,8 +320,10 @@ static func _run(m: KitMesh, run: Dictionary, gates: Array, lod: int, walked: Di
 				return OUT_FOOT + (OUT_TOP - OUT_FOOT) * y / maxf(1.0, ha)
 			Moat.apron(m, a3, b3, Vector3(out.x, 0, out.y), wa, wb, face, ea, eb, first, last, lod)
 		if lod == 0:
-			# (P2-440) in the moat the floods stand on the bed past the revetment's toe
-			Ground.wall_floods(m, a3, b3, float(hs[i]), out, walked, OUT_FOOT + (Moat.APRON_RUN + 0.6 if wa and wb else 0.0), FLOOD_EVERY_M)
+			# (P2-440) in the moat the floods stand on the bed past the revetment's toe, their spill a small dim pool on the
+			# bed (round 2: it lit the grass bank cream)
+			var wet := wa and wb
+			Ground.wall_floods(m, a3, b3, float(hs[i]), out, walked, OUT_FOOT + (Moat.APRON_RUN + 0.6 if wet else 0.0), FLOOD_EVERY_M, Moat.FLOOD_SPILL if wet else 1.0, walked.get("reach", Callable()) if wet else Callable())
 		since += a.distance_to(b)
 		# a bastion at a corner (the turn to the next piece) or after a long straight stretch
 		if i < n - 2:

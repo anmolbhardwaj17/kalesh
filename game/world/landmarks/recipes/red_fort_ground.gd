@@ -139,7 +139,10 @@ static func lamp(m: KitMesh, l: Dictionary) -> void:
 ## (P2-164) The ground floods along one piece of the city wall's outer foot (a to b, ground points, `out2` away from the
 ## fort), one every `every` metres of the walked wall, 1.4 m out from the foot of the batter (`out_foot` out from the
 ## wall line), aimed at the face 7 m up; (P2-441) the piece's outer face noted as washed (flood_light.gd).
-static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vector2, walked: Dictionary, out_foot: float, every: float) -> void:
+## `spill` and `reach_at`: the share of each flood's ground spill and its reach at the flood's foot (flood_light.gd
+## note_fitting; P2-440 round 2: the floods on the moat's bed throw a small, dim pool that stays off the grass bank, none
+## where the reach is 0); no `reach_at`: the full spill.
+static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vector2, walked: Dictionary, out_foot: float, every: float, spill := 1.0, reach_at := Callable()) -> void:
 	var o := Vector3(out2.x, 0, out2.y)
 	FloodLight.note_face(m, a + o * out_foot, b + o * out_foot)
 	var len := Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
@@ -152,7 +155,8 @@ static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vect
 		var t := (next - start) / maxf(len, 0.01)
 		var p := a.lerp(b, t)
 		var foot := p + o * (out_foot + 1.4)
-		wall_flood(m, foot, p + o * (out_foot * 0.5) + Vector3.UP * minf(7.0, h * 0.4))
+		var reach := float(reach_at.call(foot)) if reach_at.is_valid() else 1.0
+		wall_flood(m, foot, p + o * (out_foot * 0.5) + Vector3.UP * minf(7.0, h * 0.4), spill if reach > 0.0 else 0.0, maxf(reach, 0.1))
 		next += every
 	walked["flood"] = next
 
@@ -160,7 +164,7 @@ static func wall_floods(m: KitMesh, a: Vector3, b: Vector3, h: float, out2: Vect
 ## (P2-164) A ground flood at the foot of the city wall (the wall's own floods, lit by the wall's wash, lib_surface
 ## `flood`): a low concrete block with one housing turned up at the face, its lens drawn in the glow material. `foot`
 ## on the ground, `target` the point of the face it aims at. Leaves the part on its material.
-static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3) -> void:
+static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3, spill := 1.0, reach := 1.0) -> void:
 	var keep := m.part
 	var mat := m.mat
 	m.use(keep, "matte")
@@ -173,7 +177,7 @@ static func wall_flood(m: KitMesh, foot: Vector3, target: Vector3) -> void:
 	m.use(keep, "glow")
 	Gate._q(m, Vector3(-0.19, -0.12, -0.055), Vector3(0.19, -0.12, -0.055), Vector3(0.19, 0.12, -0.055), Vector3(-0.19, 0.12, -0.055), Vector3(0, 0, -1), LENS)
 	# (P2-441) its glare and spill (flood_light.gd)
-	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length())
+	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.055), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, Vector2(target.x - foot.x, target.z - foot.z).length(), spill, reach)
 	m.pop()
 	m.use(keep, mat)
 

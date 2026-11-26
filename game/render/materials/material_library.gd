@@ -133,7 +133,8 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	# (`render`: painted render up close, P2-298; `weather`: a monument's stone weathered by cause, P2-316; `lime`: a
 	# limewashed wall's brush, damp and flaking at the foot, P2-314)
 	# (`stains`: a lamp mast's runs from its collar, rust at its foot and the birds' droppings, P2-430 round 2)
-	for u: String in ["marks", "carve", "render", "weather", "lime", "stains"]:
+	# (`rubble`: pitched rubble under a lime wash on a sloped revetment, P2-440 round 2)
+	for u: String in ["marks", "carve", "render", "weather", "lime", "stains", "rubble"]:
 		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
 		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
 	# a floodlit wall's wash at night (`flood`: strength, foot and top of the lit face in the mesh's height; P2-164)
@@ -232,7 +233,13 @@ const FORT_RUBBLE := {"courses": [0.3, 0.55, 0.01, 0.0], "wear": 0.8, "age": [1.
 ## The red washed rubble of the moat's revetment and coping (P2-440; area board C6 and C7 2025-02-15: pitched rubble
 ## stones under a red lime wash, the joints darker, worn and damp at the foot): the library's dressed stone in small
 ## pieces, tinted by the vertex colour (red_fort_moat.gd WASH). A limewash render first drew a flat salmon slab at 2 m.
-const FORT_WASH := {"piece": [0.55, 0.36], "joint": 0.016, "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.6], "tone2": Color("#a89080")}
+## Round 2 (the critic: "bright orange even tiles on a bevelled grid"; photos C6, C7: "darker red washed rubble,
+## irregular joints, damp, soot and weeds"): the revetment's slope reads as a floor to the library (its normal is over
+## 0.7 up), so it drew paving; now pitched rubble (`rubble`: stones a hand to a forearm across with wandering joints, no
+## running bond, each its own shade, the joints filled by the wash, the toe damp to about 1.5 m, grass clumps on the toe
+## and a tuft here and there up the slope, a soot and grime film in patches, no floor spots), the wash darker
+## (red_fort_moat.gd WASH).
+const FORT_WASH := {"piece": [0.3, 0.26], "joint": 0.03, "wear": 0.9, "age": [1.0, 0.0, 0.9, 0.3], "tone2": Color("#cbb7ae"), "rubble": [0.55, 1.5, 0.8, 0.65]}
 
 
 ## The material set of the buildings inside the Red Fort (P2-364): the fort's own set (`fort`) with `plaster`
