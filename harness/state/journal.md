@@ -556,3 +556,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-26 17:22 [P2-465] added: Bichhoo dents: cost under budget and damage that reads as bent, chipped metal at chase range (type vehicle)
 - 2026-11-26 17:22 [P2-336] partial: Round 2 of 2: crash depths 36.4 and 98.9 mm (ratio 2.72), health -130.7 and -307.4, dent on the contact tick, 3 km/h touch nothing, glass and lamps 0 mm, test_dents 7 of 7, damage state 180 bytes, scrape streaks along the car, replay fixture ok, 0 console errors. Not met: 16 dents 0.419 ms against 0.05; the 60 km/h nose reads as stripes at chase range, no chips; scrapes faint. (follow-up P2-465, lane cars)
 - 2026-11-26 17:23 [P2-465] start (attempt 1): Bichhoo dents: cost under budget and damage that reads as bent, chipped metal at chase range
+- 2026-11-26 18:25 [P2-436] start (attempt 1): Corridor trees: layered neem and arjun crowns, fewer twins, soft leaf shadows
