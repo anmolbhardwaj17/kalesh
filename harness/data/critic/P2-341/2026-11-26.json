@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-341",
+  "commit": "2b13ed40",
+  "sha": "2b13ed40d9cf89a657f70cf2470777d49ed6f730",
+  "date": "2026-11-26",
+  "hash": "722258869de5e880",
+  "from": "harness/reports/critic/P2-341.md",
+  "imported": "2026-11-26T05:23:21.756Z",
+  "recorded": [
+    "veh_lamp_head",
+    "veh_lamp_tail"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_lamp_head",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7,
+        "wear": 6.5,
+        "detail": 7,
+        "mounting": 8,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "the file's own lamp, DRL bar plus projector pod, reads as the Scorpio N unit of head/01.jpg (p2341_bay_lamp_fl",
+        "size": "lamp width and height fit the wing and grille",
+        "material": "glossy dark lens with sky reflections by day, but the photo's lens shows layered clear plastic and the day lens here reads a flat dark",
+        "wear": "clean, no grime or lens haze at the lamp edge, no cause for it on a new car",
+        "detail": "projector and DRL bar visible, indicator strip orange; no inner louvre depth like the photo",
+        "mounting": "lamp seated in its pocket, pool light 0 mm from its mount (printed",
+        "light": "night low beam and DRL glow warm white, pool on the ground; off by day (lowOn false); a stray white dot above the windscreen (bay_lamp_fl_night",
+        "game": "reads as a real car front by day and night"
+      },
+      "note": "Average 7.3. Lowest line 6.5 (wear). A dot of light in the cabin at night sits next to the lamp view and is the one thing the player notices"
+    },
+    {
+      "id": "veh_lamp_tail",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 6.5,
+        "detail": 6.5,
+        "mounting": 8,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "the tall wrap tail lamp with cream reverse strip reads as the Scorpio N unit; the photo's LED chevron pattern is a plain lens here (p2341_tail_close",
+        "size": "size and position right on the quarter and tailgate corner",
+        "material": "red glossy lens with reflections, good by day",
+        "wear": "clean new lens, no dust or fade",
+        "detail": "no LED chevrons or inner structure, reverse strip is a flat cream band",
+        "mounting": "seated in its recess, no gaps",
+        "light": "night tail lit red but only a shade stronger than day, no bloom or spill (tail_close_night); brake lamps clearly brighter (bay_rear34_brake, lamp_brake 1 at 16.95 km/h",
+        "game": "reads as lamp, brake feedback works"
+      },
+      "note": "Average 7.2. Lowest 6.5 (detail, wear, light). Tail glow is the weak part: lit LED pattern of tail/04.jpg is missing"
+    }
+  ]
+}

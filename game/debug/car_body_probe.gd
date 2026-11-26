@@ -8,10 +8,13 @@
 ##                        car's own shapes gives the gap from the body surface to the hull
 ##   open {part, amount}  a hinged part to amount 0..1 (0 shuts it); answers the hinge report and the draw calls
 ##   lamps {low, high, hazard, fog}  the light switches; answers the lamp states
+##   paint {colour | seed, wear}  a respray (P2-341, as a garage would): a colour '#rrggbb', or the build sheet's paint
+##                        list picked by a seed (car_paint.gd), and the paint's wear 0..1; answers {paint, list, colours, wear}
 ## No class_name: loaded by path.
 extends RefCounted
 
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
+const CarPaint := preload("res://vehicles/platform/car_paint.gd")
 const PanelCheck := preload("res://vehicles/platform/body/panel_check.gd")
 ## A backdrop pixel through an arch: within this of the backdrop's own drawn colour in every channel (it is unshaded
 ## magenta; the look's grade tints it a little).
@@ -323,6 +326,28 @@ static func _white_in(tree: SceneTree, poly: PackedVector2Array, ref_px: Vector2
 static func lamps(v: Node, o: Dictionary) -> Dictionary:
 	var kit := kit_of(v)
 	return kit.set_lamps(o) if not o.is_empty() else kit.lamps()
+
+
+## A respray of the assembled body (P2-341): {colour: "#rrggbb"} or {seed: n} (the sheet's paint list by that seed).
+static func paint(v: Node, o: Dictionary) -> Dictionary:
+	var kit := kit_of(v)
+	var t: Resource = v.get("tune")
+	var list := str(t.get_meta("paints", "")) if t != null else ""
+	var c := Color(0.0, 0.0, 0.0, 0.0)
+	if o.has("colour"):
+		if not str(o.colour).is_valid_html_color():
+			return {"error": "paint: colour %s is not #rrggbb" % o.colour}
+		c = Color.html(str(o.colour))
+	elif o.has("seed"):
+		if list == "":
+			return {"error": "paint: the car's build sheet names no paint list"}
+		c = CarPaint.pick(list, int(o.seed))
+	if c.a <= 0.0 and o.has("wear"):
+		c = kit.paint_used
+	if c.a > 0.0:
+		kit.repaint(c, float(o.get("wear", -1.0)))
+	var cols: Array = CarPaint.colours(list).map(func(x: Color) -> String: return "#" + x.to_html(false)) if list != "" else []
+	return {"paint": "#" + (kit.paint_used as Color).to_html(false), "list": list, "colours": cols, "wear": kit.wear}
 
 
 static func _v(p: Vector3) -> Array:

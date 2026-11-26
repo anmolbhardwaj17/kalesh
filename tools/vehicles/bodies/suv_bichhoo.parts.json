@@ -12,6 +12,10 @@
   },
   "glass_tint": [0.03, 0.04, 0.05, 0.42],
   "_glass_doc": "P2-455: the file's glass at 0.82 opacity left 18 percent of the cabin behind it, and through both sides of the car 3 percent of the street beyond: the far windows read as flat dark brown blocks at 1 to 3 m (the bay's sand through two tinted panes). 0.42 is a light factory tint (Indian law: 70 percent of the light through the front glass, 50 through the side); the owner's photos show the seats and the far windows through the side glass.",
+  "lamp_mask": true,
+  "_lamp_doc": "P2-341: the file's lamps lit by their own pieces. A lamp node of this file holds its housing, bezel, bowls and LED as materials of one node, and its role regex (below, first match wins) names every piece of it; vehicle_p `lamp_mask` lights only the light pieces by the file's colour (the LED and the white bowls; the housing stays dark), so a lit head lamp reads as its projectors and strip, not one white blob (the P2-344 verifier's night shots). Roles stay on the lamp parts only (the file reuses its lamp materials on the mirrors and in the cabin: body/lamps.mjs lampRoles); a lens takes its lamp's role; the head lamp's mount is its LED's centre (emitterOf), where the pool light stands. Roles: the amber strip under the head lamp is the turn indicator (5); the tail lamp's red brake section (breaklight_l/r) and the high stop lamp are brake only (7); the red LED strip and the white reflector glow as the tail lamp (3).",
+  "role_clear": [{"parts": "^(lamp|lens)_tail_", "below_y": 0.7, "roles": [3, 7], "_why": "P2-341: the tail lamp node holds the bumper's reflector housing (white, y 0.46 to 0.55) and the brake section reaches down into it: lit as a tail or brake lamp it glowed pink-white in the bumper at night; a reflector is not lit, nor the clear cover over it (the reverse lamps keep role 4)"}],
+  "roles": {"indicator|indi": 5, "headlight_f\\.3$": 5, "rev": 4, "^breaklight": 7, "taillight|rear light": 3, "fog": 6, "head|front light|led": 1},
   "parts": {
     "lamp_tail_l": {"budget": 450, "_why": "P2-455: at the traffic levels a tail lamp and its lens held 1,800 of level 1's 11,600 triangles (the kind's cap); a lamp at 10 m reads with a quarter of that"},
     "lamp_tail_r": {"budget": 450},
@@ -35,6 +39,9 @@
   "marks": [
     {"id": "badge_grille", "cell": "mark", "on": "grille", "at": [-0.01, 0.979], "end": "nose", "upright": true, "size": [0.11, 0.11], "_why": "the Mahabali mark where the grille's mark was"},
     {"id": "badge_tail", "cell": "mark", "on": "tailgate", "at": [-0.01, 1.069], "end": "tail", "size": [0.1, 0.1], "_why": "the Mahabali mark where the tailgate's mark was"},
-    {"id": "badge_word", "cell": "word", "on": "tailgate", "at": [0.49, 1.142], "end": "tail", "size": [0.22, 0.026], "_why": "BICHHOO where the model name was"}
+    {"id": "badge_word", "cell": "word", "on": "tailgate", "at": [0.49, 1.142], "end": "tail", "size": [0.22, 0.026], "_why": "BICHHOO where the model name was"},
+    {"id": "badge_bonnet", "cell": "word", "on": "bonnet", "at": [-0.01, 1.094], "end": "nose", "size": [0.2, 0.02], "_why": "P2-341: BICHHOO on the bonnet's front lip over the grille (the body file's badge block: the word mark on the bonnet lip and the tailgate)"},
+    {"id": "plate_f", "cell": "plate", "on": "bumper_f", "at": [-0.01, 0.512], "end": "nose", "size": [0.43, 0.104], "thick": 0.004, "upright": true, "_why": "P2-341: the invented Delhi plate of the plate sheet over the file's blank front plate (0.43 by 0.115 m)"},
+    {"id": "plate_r", "cell": "plate", "on": "tailgate", "at": [-0.01, 0.909], "end": "tail", "size": [0.43, 0.104], "thick": 0.004, "upright": true, "_why": "P2-341: the same plate over the file's blank rear plate"}
   ]
 }

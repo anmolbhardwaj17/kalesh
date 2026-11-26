@@ -5,7 +5,9 @@
   "chassis": "ladder_suv",
   "body": "suv_bichhoo",
   "extra_mass_kg": 0,
-  "paint": "#c9ccce",
+  "paints": "suv",
+  "_paints": "P2-341 (owner 2026-11-25: \"i hoep these car can chnage colros as we need that so it looks random\"): a colour of the suv list of game/data/vehicles/vehicle_set.json by the car's seed (game/vehicles/platform/car_paint.gd); wear is the light wear of the body paint (vehicle_p).",
+  "wear": 0.1,
   "camera_view": "wide",
   "rim": "alloy_6"
 }

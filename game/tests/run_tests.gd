@@ -11,6 +11,7 @@ const SUITES := [
 	"res://tests/test_vehicle_replay.gd",
 	"res://tests/test_vehicle_models.gd",
 	"res://tests/test_chassis_fit.gd",
+	"res://tests/test_car_paint.gd",
 	"res://tests/test_suspension.gd",
 	"res://tests/test_drivetrain.gd",
 	"res://tests/test_rig.gd",

@@ -5,6 +5,9 @@
 // uniforms, CUSTOM0.a the lamp role) so a lit tail lamp's lens glows. A lens is never factory clean (P2-333 round 2,
 // the dated photos veh_lamp_head and veh_lamp_tail): a soft milky haze, a little yellowing on a clear lens, fine dust
 // specks in patches, all from object space noise (no textures); the specks fade out past 12 m.
+// An imported file's lens (`lamp_mask`, P2-341) takes its lamp's role from the intake (the lamp under it): a clear
+// head lens glows only faintly (its projectors and strip behind carry the light), a red lens a little with the tail lamp
+// and fully with the brake; role 7 (a high stop lamp's lens) only with the brake.
 // Night (P2-455): the glass reflects a warm city glow low over the horizon (`night_glow`), so it never reads pure black.
 // The vehicle_glass notes follow.
 // Vehicle glass (P2-054): dark tinted, see-through to the interior, a reflective rim at grazing angles. A coloured
@@ -22,6 +25,7 @@ uniform float lamp_brake = 0.0;
 uniform float lamp_reverse = 0.0;
 uniform float lamp_hazard = 0.0;
 uniform float lamp_fog = 0.0;
+uniform bool lamp_mask = false;
 // the city's night glow the glass reflects at the horizon (P2-455), linear
 uniform vec4 night_glow : source_color = vec4(0.22, 0.17, 0.13, 1.0);
 
@@ -64,14 +68,15 @@ float lens_on(float role) {
 		return 0.0;
 	}
 	if (!lamps_live) {
-		return role > 2.5 && role < 3.5 ? kit_night : 0.0;
+		return role > 2.5 && role < 3.5 ? kit_night * (lamp_mask ? 0.35 : 1.0) : 0.0;
 	}
 	if (role < 1.5) return low;
 	if (role < 2.5) return lamp_high;
-	if (role < 3.5) return max(low * 0.6, lamp_brake);
+	if (role < 3.5) return max(low * (lamp_mask ? 0.25 : 0.6), lamp_brake);
 	if (role < 4.5) return lamp_reverse;
 	if (role < 5.5) return lamp_hazard * step(0.5, fract(TIME * 1.4));
-	return lamp_fog;
+	if (role < 6.5) return lamp_fog;
+	return lamp_brake;
 }
 
 void fragment() {
@@ -92,7 +97,10 @@ void fragment() {
 		ROUGHNESS = 0.03 + haze * 1.2 + speck * 0.4;
 		METALLIC = 0.0;
 		SPECULAR = 0.95;
-		EMISSION = lc == 5 ? vec3(1.0, 0.95, 0.85) * 0.25 * on : lcol * 0.9 * on;
+		// a file's tail lens (lamp_mask) may be a clear outer cover over the red lamp: it glows the lamp's red, never its
+		// own grey (a clear cover lit by its own colour read as a white patch on braking)
+		vec3 tail_glow = lamp_mask && lc == 6 ? vec3(1.0, 0.03, 0.015) * 0.6 : lcol * 0.9;
+		EMISSION = lc == 5 ? vec3(1.0, 0.95, 0.85) * (lamp_mask ? 0.06 : 0.25) * on : tail_glow * on;
 	} else {
 		vec3 c = pow(COLOR.rgb, vec3(2.2));
 		float mx = max(c.r, max(c.g, c.b));

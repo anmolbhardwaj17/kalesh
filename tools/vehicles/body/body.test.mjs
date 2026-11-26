@@ -13,6 +13,7 @@ import { keepSides } from './sides.mjs';
 import { centreOffset, loadLevel, shadeView, VIEWS } from './shade.mjs';
 import { planesOf, validate } from './map.mjs';
 import { hingeOf } from './measure.mjs';
+import { emitterOf, lampRoles } from './lamps.mjs';
 
 const corner = (x, y, z) => [x, y, z, 0, 0, 1, 0.5, 0.5, 0.5, 0, 0, 0].slice(0, CORNER);
 const area = (poly) => {
@@ -176,6 +177,40 @@ describe('body intake', () => {
 // the skin's crown) and all of the inner face: looking down at the crown, the first face met is the inner face's back
 // (what vehicle_p draws near black: the shut-line slivers). keepSides moves the inner face along its normals (down,
 // into the car) by `push`; the skin, which sees out, never moves.
+describe('the lamps of an imported file (P2-341)', () => {
+  const tri = (role, x = 0) => [0, 1, 2].flatMap((k) => { const c = corner(x + k * 0.01, k * 0.01, 0); c[CORNER - 1] = role; return c; });
+  it('keeps a role on the lamp parts only (an indicator anywhere), keeps the cut flag, and lights a lens with its lamp', () => {
+    const buckets = new Map([
+      ['lamp_tail_l', { corners: [...tri(3), ...tri(3), ...tri(7)] }],
+      ['lens_tail_l', { corners: tri(0) }],
+      ['interior', { corners: [...tri(3), ...tri(64 + 6)] }],
+      ['mirror_l', { corners: [...tri(1), ...tri(5)] }],
+    ]);
+    const map = { parts: { lens_tail_l: { mount: { kind: 'in', parent: 'lamp_tail_l' } } } };
+    const r = lampRoles([...buckets.keys()], buckets, map);
+    const roles = (pid) => { const c = buckets.get(pid).corners; const out = []; for (let k = 0; k < c.length; k += CORNER) out.push(c[k + CORNER - 1]); return out; };
+    expect(roles('interior')).toEqual([0, 0, 0, 64, 64, 64]);
+    expect(roles('mirror_l')).toEqual([0, 0, 0, 5, 5, 5]);
+    expect(roles('lens_tail_l')).toEqual([3, 3, 3]);
+    expect(roles('lamp_tail_l').filter((x) => x === 7)).toHaveLength(3);
+    expect(r.lens).toEqual({ lens_tail_l: 3 });
+    expect(r.cleared).toBe(9);
+    // role_clear: a tail lamp's corners under a height lose the tail role (a bumper reflector)
+    const low = new Map([['lamp_tail_l', { corners: [...tri(3), ...tri(4)] }]]);
+    for (let k = 0; k < low.get('lamp_tail_l').corners.length; k += CORNER) low.get('lamp_tail_l').corners[k + 1] = 0.5;
+    lampRoles(['lamp_tail_l'], low, { parts: {}, role_clear: [{ parts: '^lamp_tail_', below_y: 0.7, roles: [3] }] });
+    const lc = low.get('lamp_tail_l').corners;
+    expect([0, 2, 3, 5].map((i) => lc[i * CORNER + CORNER - 1])).toEqual([0, 0, 4, 4]);
+  });
+  it('puts a head lamp mount at the centre of its light pieces, at their front', () => {
+    const l0 = { verts: [[0, 1, -1], [0.2, 1.2, -1.1], [5, 5, -3]], cols: [[1, 1, 1], [0.9, 0.9, 0.9], [0.02, 0.02, 0.02]], custom: new Uint8Array([0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]) };
+    expect(emitterOf(l0, 1, true)).toBeNull();
+    const many = { verts: [], cols: [], custom: [] };
+    for (let k = 0; k < 10; k++) { many.verts.push(k < 8 ? [0.1, 1, -1 - k * 0.001] : [9, 9, -9]); many.cols.push(k < 8 ? [1, 1, 1] : [0, 0, 0]); many.custom.push(0, 0, 0, 1); }
+    expect(emitterOf(many, 1, true)).toEqual([0.1, 1, -1.007]);
+  });
+});
+
 describe('the sheet keeper (P2-455 round 2)', () => {
   const K = 0.3;
   const COLS = 11;
