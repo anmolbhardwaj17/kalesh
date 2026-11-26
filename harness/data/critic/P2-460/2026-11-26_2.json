@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "critic",
+  "task": "P2-460",
+  "commit": "653ae847",
+  "sha": "653ae847f5dc5e392afa2898873af694b85bca3f",
+  "date": "2026-11-26",
+  "hash": "741d6593ebe0d511",
+  "from": "harness/reports/critic/P2-460_r2.md",
+  "imported": "2026-11-26T08:14:08.578Z",
+  "recorded": [
+    "veh_suv_bichhoo"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_suv_bichhoo",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 7.5,
+        "wear": 7,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "reads as the Scorpio N from 5 m and at 2 m (close_front34, bay_front34); grille, projector lamps, fog pocket, skid plate and roof rails all there",
+        "size": "stance, arches, wheels and steps match the sheet (bay_side",
+        "material": "grey paint reads as clearcoat paint, glass shows the cabin; the tailgate and the quarter are now smooth panels (close_rear, close_side), only a soft fold right of the badge remains",
+        "wear": "no door tick, bumper speck or wing speck (close_shut, close_front34), wear has a cause; a serrated shadow edge above and a dashed fringe under the plate (close_rear, same on the raw file",
+        "detail": "handle recesses keep their shape with less pinch than raw (close_shut), plate, wiper, badge and fuel flap read; the fold beside the BICHHOO badge and the plate-recess shadow crinkle still show at 1 to 2 m",
+        "mounting": "doors flush, wheels centred, steps seated",
+        "light": "night side reads at 1 m (close_side_night), head lamps shade and are not blown (close_front34_night); a white glare on the rear door glass (a reflection of the bay's yard lamp, close_side_night) looks like a dome light",
+        "game": "instantly the Bichhoo from every reachable view"
+      },
+      "note": "Average 7.25. The tailgate and quarter ripples that blocked round 1 are gone; the remaining faults are small (badge fold, plate crinkle, glass glare) and keep detail at 6.5"
+    }
+  ]
+}

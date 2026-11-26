@@ -6932,20 +6932,20 @@
       "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "critic P2-460 c1ec978",
-      "commit": "c1ec978",
+      "by": "critic P2-460 653ae84",
+      "commit": "653ae84",
       "source": {
-        "report": "harness/data/critic/P2-460/2026-11-26.json",
+        "report": "harness/data/critic/P2-460/2026-11-26_2.json",
         "role": "critic",
         "task": "P2-460",
-        "commit": "c1ec978"
+        "commit": "653ae84"
       },
       "sheet": "harness/reports/reality/veh_suv_bichhoo.jpg",
       "refs": [],
       "scores": {
         "shape": 7.5,
         "size": 8,
-        "material": 7,
+        "material": 7.5,
         "wear": 7,
         "detail": 6.5,
         "mounting": 7.5,
@@ -6953,21 +6953,21 @@
         "game": 7.5
       },
       "why": {
-        "shape": "reads as the Scorpio N from 5 m and at 2 m (close_front34); the bonnet and the lower front door show soft ripples in the grey paint",
-        "size": "stance, arches and wheels match the sheet (bichhoo_bay_side",
-        "material": "grey paint with clearcoat and mottle reads as paint, glass shows interior; the tailgate and quarter panels still ripple under the light (close_rear, close_side",
-        "wear": "door tick, bumper speck and front wing specks are gone (close_shut, close_front34), no cause-less slivers; the dented look of the tailgate and quarter is the remaining fault",
-        "detail": "door handles now keep their recess with no pinch (close_shut), plate, wiper and badge read; the tailgate panel is still visibly wavy at 1 to 3 m (close_rear, bay_rear34",
+        "shape": "reads as the Scorpio N from 5 m and at 2 m (close_front34, bay_front34); grille, projector lamps, fog pocket, skid plate and roof rails all there",
+        "size": "stance, arches, wheels and steps match the sheet (bay_side",
+        "material": "grey paint reads as clearcoat paint, glass shows the cabin; the tailgate and the quarter are now smooth panels (close_rear, close_side), only a soft fold right of the badge remains",
+        "wear": "no door tick, bumper speck or wing speck (close_shut, close_front34), wear has a cause; a serrated shadow edge above and a dashed fringe under the plate (close_rear, same on the raw file",
+        "detail": "handle recesses keep their shape with less pinch than raw (close_shut), plate, wiper, badge and fuel flap read; the fold beside the BICHHOO badge and the plate-recess shadow crinkle still show at 1 to 2 m",
         "mounting": "doors flush, wheels centred, steps seated",
-        "light": "cabin night dot is gone (close_side_night), the fog lamp pocket now shows its lens (p2341_bay_lamp_fl_night); head lamps still blow to white blobs and the night body is very dark (close_front34_night",
+        "light": "night side reads at 1 m (close_side_night), head lamps shade and are not blown (close_front34_night); a white glare on the rear door glass (a reflection of the bay's yard lamp, close_side_night) looks like a dome light",
         "game": "instantly the Bichhoo from every reachable view"
       },
-      "average": 7.25,
+      "average": 7.31,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.2. Round 2 faults tick, speck, pinch and night dot are fixed; the wavy tailgate and quarter remain and cap detail and material",
+      "notes": "Average 7.25. The tailgate and quarter ripples that blocked round 1 are gone; the remaining faults are small (badge fold, plate crinkle, glass glare) and keep detail at 6.5",
       "status": "redo",
-      "round": 5,
+      "round": 6,
       "history": [
         {
           "date": "2026-11-25",
@@ -7034,6 +7034,23 @@
             "detail": 7,
             "mounting": 7,
             "light": 6.5,
+            "game": 7.5
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "critic P2-460 c1ec978",
+          "average": 7.25,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7,
+            "wear": 7,
+            "detail": 6.5,
+            "mounting": 7.5,
+            "light": 7,
             "game": 7.5
           }
         }
