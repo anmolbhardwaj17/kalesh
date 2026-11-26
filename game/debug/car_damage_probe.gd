@@ -79,10 +79,14 @@ static func measure(d: RefCounted) -> Dictionary:
 	var lamp_mm := 0.0
 	var worst_ratio := 0.0
 	var t0 := Time.get_ticks_msec()
+	# the normals the bake moves the vertices along (P2-465 round 2: the creases and the tent; out of the body, welded)
+	var bk: RefCounted = d.get("bake")
+	var bases: Dictionary = bk.get("part_base") if bk != null else {}
 	for id: String in pack.order:
 		var l: Dictionary = pack.parts[id].levels[0]
 		var vs: PackedVector3Array = l.verts
 		var cu: PackedByteArray = l.custom
+		var base := int(bases.get(id, -1))
 		var most := 0.0
 		var cap := 0.0
 		var moved := 0
@@ -91,7 +95,8 @@ static func measure(d: RefCounted) -> Dictionary:
 		for i in vs.size():
 			var w := float(cu[i * 4 + 1]) / 255.0
 			var q := vs[i] + off
-			var m: float = (d.field.offset(q, maxf(w, 0.0)) as Vector3).length()
+			var nq: Vector3 = bk.normal_at(base + i) if base >= 0 else Vector3.ZERO
+			var m: float = (d.field.offset(q, maxf(w, 0.0), nq) as Vector3).length()
 			if m > 1e-6:
 				moved += 1
 			most = maxf(most, m)

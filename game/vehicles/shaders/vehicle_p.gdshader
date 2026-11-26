@@ -32,11 +32,13 @@
 //   scuffs on plastic and a painted bumper chipped to black. A pixel in an empty cell does nothing more, and dent_n 0
 //   (an undamaged car, every traffic car today) skips it all, the fetches too.
 // - P2-465: only the parts a dent reaches (`dent_parts`, set with the field: dent_bake.gd part_mask) fetch their moves
-//   and shade dents, and a vertex of no dent weight never fetches. The creases are a wave bent and faded along its
-//   lines by a second (`dent_e`) and run along the push too, so the bonnet and wings buckle on a head-on; chips are
-//   flakes along the creases, where it is deep and at a scrape's ragged edge, to the dark e-coat on a light paint (a
-//   pale primer on a dark one) with a pale rim of broken clear coat and bare steel in the deepest; a scrape is fine pale
-//   scratches (their mean where a scratch is under a pixel) with gouges to the primer and the steel.
+//   and shade dents, and a vertex of no dent weight never fetches.
+// - P2-465 round 2: the shape of bent metal, in the bake (the vertices move: the silhouette breaks) and the pixels
+//   alike (dent_slope): a stiff shoulder, kinked creases with sharp fold lines, and a tent ridge where the push runs
+//   along a face (the bonnet buckles up, the wings out); the creases and the tent move a vertex along its normal (the
+//   bake's normal texture). Chips flake off along the fold lines and worked edges, ragged, with a dark lifted rim, the
+//   pale primer inside and bare steel in the bigger ones; a scrape is fine pale scratches round a core rubbed to bare
+//   steel in streaks of varied width with gaps, and grey-brown smears off the wall beside it.
 // The vehicle_b notes follow.
 // Vehicle body material (P2-054), stylised B: one material per vehicle body. The build (tools/vehicles/build.mjs) bakes
 // each part's colour into COLOR (sRGB encoded: Godot keeps vertex colour in 8 bits) or an atlas cell (UV), its class into UV2.x and ambient occlusion into UV2.y.
@@ -148,12 +150,14 @@ float tnoise(vec3 p) {
 }
 
 // The dents' slope and marks at a pixel (its point before the move, its skin's normal, both in the dents' frame): the
-// analytic gradient of the height the field gives along the normal (the push and its creases), so the shading of a
-// dent does not follow the long triangles of a cut panel; out: the move over 0.12 m, the strongest crease ridge, the
-// scrape's direction weighted and its amount (on a face that looks at the push and lies along the scrape), the hollow.
-// The creases (P2-465): a wave across the dent (dent_d) whose lines a second wave (dent_e) bends and fades in and out
-// along their length, so a crushed nose reads as crumpled sheet, not even stripes; the wave runs along the push too,
-// so a face the push runs along (the bonnet and the wings on a head-on) buckles into creases across it.
+// analytic gradient of the height the field gives along the normal, so the shading of a dent does not follow the long
+// triangles of a cut panel; out: the move over 0.12 m, the strongest fold line, the scrape's direction weighted and its
+// amount (on a face that looks at the push and lies along the scrape), the hollow.
+// P2-465 round 2, the shape of bent metal (the same as the bake, dent_bake.gdshader, and dent_field.gd field(): its
+// FOLD, RISE, SHOULDER and TENT numbers): a push is a stiff shoulder (flat in the middle, a steep smooth wall towards
+// its rim; a scrape keeps its soft bowl); its creases are kinks, an uneven triangle wave (a steep short face, a long
+// flat one, sharp lines between) whose lines a second wave (dent_e) bends and fades along their length; a face the push
+// runs along (the bonnet, the wings and the bumper's top on a head-on) buckles out in a tent ridge across it.
 vec3 dent_slope(vec3 p, vec3 n, ivec4 ids, out float dmg, out float fold, out vec4 scr, out float cav) {
 	vec3 off = vec3(0.0);
 	cav = 0.0;
@@ -177,41 +181,58 @@ vec3 dent_slope(vec3 p, vec3 n, ivec4 ids, out float dmg, out float fold, out ve
 		if (s < 1.0) {
 			vec4 b = dent_b[i];
 			float k = 1.0 - s;
-			float h = b.w * k * k;
-			vec3 gh = d * (-4.0 * b.w * k * a.w);
+			float e = clamp((s - 0.45) * 1.8182, 0.0, 1.0);
+			float h = b.w * mix(1.0 - e * e * (3.0 - 2.0 * e), k * k, c.w);
+			vec3 gs = d * (2.0 * a.w);
+			vec3 gh = gs * (b.w * mix(-10.909 * e * (1.0 - e), -2.0 * k, c.w));
 			off += b.xyz * h;
-			gh_sum += gh * dot(b.xyz, n);
+			float bn = dot(b.xyz, n);
+			gh_sum += gh * bn;
+			float sh = smoothstep(0.0, 0.03, b.w);
 			// a scraped dent does not crease: its marks are the streaks (round 2: the folds of a row of scraped dents drew
 			// zig-zag highlights over the front wing and the doors)
-			float fa = 1.6 * (1.0 - c.w);
-			if (fa > 0.0) {
+			if (c.w < 1.0) {
 				vec4 fw = dent_d[i];
 				vec4 fe = dent_e[i];
-				vec3 gk = d * (-2.0 * a.w);
 				float v = dot(d, fe.xyz) + fe.w;
 				float sv = sin(v);
 				float cv = cos(v);
 				float u = dot(d, fw.xyz) + fw.w + 1.6 * sv;
 				vec3 gu = fw.xyz + fe.xyz * (1.6 * cv);
-				float su = sin(u);
-				float fd = 1.0 - abs(su);
+				float f = fract(u * 0.15915494);
+				bool rise = f < 0.3;
+				float tw = rise ? f * 6.6667 - 1.0 : 1.0 - (f - 0.3) * 2.8571;
 				float am = 0.6 + 0.4 * cv;
-				float g0 = fd * 0.8 - 0.4;
-				float g = g0 * am;
-				vec3 gg = gu * (-0.8 * sign(su) * cos(u) * am) + fe.xyz * (-0.4 * sv * g0);
-				float bk = fa * h * k * g;
-				vec3 gb = fa * (gh * (k * g) + gk * (h * g) + gg * (h * k));
-				float q = h * k * h * k + 1e-12;
+				// (the shading's creases a little deeper than the bake's: FOLD 1.3 moves the vertices)
+				float fa = 1.6 * (1.0 - c.w);
+				float g = tw * 0.4 * am;
+				vec3 gg = gu * ((rise ? 1.0610 : -0.4547) * 0.4 * am) - fe.xyz * (0.16 * sv * tw);
+				float hk = h * k;
+				float bk = fa * hk * g;
+				vec3 gb = fa * (gh * (k * g) - gs * (h * g) + gg * hk);
+				float q = hk * hk + 1e-12;
 				gb_sum += gb * q;
 				bk_sum += bk * q;
 				q_sum += q;
-				fold = max(fold, fd * fd * am * k * smoothstep(0.0, 0.03, b.w));
+				// the fold lines: the kinks at both ends of the steep face
+				float dk = min(min(f, 1.0 - f), abs(f - 0.3));
+				fold = max(fold, max(0.0, 1.0 - dk * 10.0) * am * k * sh * fa);
+				// the tent: a sharp ridge across a face the push runs along
+				float x = (s - 0.35 - 0.12 * sv) * 3.3333;
+				float ax = abs(x);
+				if (ax < 1.0) {
+					float t = (1.0 - abs(bn)) * (1.0 - c.w);
+					gh_sum -= (gs - fe.xyz * (0.12 * cv)) * (3.3333 * sign(x) * 2.0 * (1.0 - ax) * 0.5 * b.w * t);
+					fold = max(fold, (1.0 - ax * 4.0) * t * sh);
+				}
 			}
-			// the dent's hollow: it takes less light
-			cav = max(cav, h * k / 0.12 * 0.5);
+			// the shoulder's wall takes the light a little less (never the whole nose)
+			cav = max(cav, e * (1.0 - e) * 4.0 * sh * (1.0 - c.w) * 0.4);
 		}
 		if (c.w > 0.0) {
-			vec3 e = d - c.xyz * dot(d, c.xyz) * (1.0 - 1.0 / (1.0 + 1.5 * c.w));
+			// stretched along the scrape and (round 2) narrowed across it: a wall rubs a band, not the whole panel
+			float al = dot(d, c.xyz);
+			vec3 e = (d - c.xyz * al) * (1.0 + 2.0 * c.w) + c.xyz * (al / (1.0 + 1.5 * c.w));
 			float se = dot(e, e) * a.w;
 			if (se < 1.0) {
 				float face = clamp(-dot(n, dent_b[i].xyz) * 2.0 + 0.3, 0.0, 1.0) * length(cross(n, c.xyz));
@@ -224,16 +245,16 @@ vec3 dent_slope(vec3 p, vec3 n, ivec4 ids, out float dmg, out float fold, out ve
 	if (q_sum > 0.0) {
 		gh_sum -= gb_sum / q_sum;
 		// and the creases' valleys
-		cav = max(cav, max(0.0, -bk_sum / q_sum) / 0.015);
+		cav = max(cav, max(0.0, bk_sum / q_sum) / 0.02);
 	}
 	float l = length(off);
 	float sc = l > 0.12 ? 0.12 / l : 1.0;
 	dmg = min(l, 0.12) / 0.12;
 	scr = vec4(sw, sa);
 	vec3 gt = (gh_sum - n * dot(gh_sum, n)) * sc;
-	// overlapping dents add their slopes: held to about 40 degrees, so crossing creases never fold the light over
+	// overlapping dents add their slopes: held to about 45 degrees, so crossing creases never fold the light over
 	float gl = length(gt);
-	return gl > 0.85 ? gt * (0.85 / gl) : gt;
+	return gl > 1.0 ? gt * (1.0 / gl) : gt;
 }
 
 void vertex() {
@@ -489,12 +510,14 @@ void fragment() {
 			// a body-coloured bumper or cladding (class 9 with a light colour) is painted plastic: it chips to black
 			bool painted9 = c == 9 && (paint2.a > 0.0 || dot(v_lin, vec3(0.333)) > 0.12);
 			bool plastic = c == 1 || c == 2 || c == 8 || (c == 9 && !painted9);
-			// the scrape (P2-465): fine pale scratches along it in a ragged band (their mean where a scratch is under a
-			// pixel, so it never shimmers), a few gouges through to the primer and the metal, flakes lifted at its edge
+			// the scrape (P2-465 round 2): fine pale scratches along it in a ragged band (their mean where a scratch is
+			// under a pixel, so it never shimmers), a core rubbed to bare metal in streaks of varied width with gaps,
+			// grey-brown smears off the wall beside it, flakes lifted at its edge
 			float pale = 0.0;
-			float gouge = 0.0;
+			float core = 0.0;
+			float smear = 0.0;
+			float dark = 0.0;
 			float sedge = 0.0;
-			float gn = 0.5;
 			if (scr > 0.05) {
 				vec3 sx = sv.xyz / max(length(sv.xyz), 1e-5);
 				// across the scrape: the height over it (never from the skin's normal: across the long facets of the
@@ -505,61 +528,67 @@ void fragment() {
 				float along = dot(v_dp, sx);
 				float fine = 1.0 - smoothstep(0.0015, 0.005, dpx);
 				float sn = tnoise(vec3(across * 240.0, along * 2.5, 5.5));
-				gn = tnoise(vec3(across * 38.0 + 4.0, along * 0.8, 17.5));
-				float band = smoothstep(0.18, 0.55, scr + (gn - 0.5) * 0.3);
-				pale = mix(0.5, smoothstep(0.56, 0.8, sn), fine) * band;
-				gouge = smoothstep(0.72, 0.84, gn) * smoothstep(0.4, 0.8, scr);
-				sedge = smoothstep(0.1, 0.22, scr) * (1.0 - smoothstep(0.3, 0.5, scr));
+				// coarse streaks across (2.5 cm) that come and go along the scrape (gaps every half metre or so)
+				float gn = tnoise(vec3(across * 40.0 + 4.0, along * 1.6, 17.5));
+				float band = smoothstep(0.15, 0.45, scr + (gn - 0.5) * 0.35);
+				pale = mix(0.3, smoothstep(0.55, 0.78, sn), fine) * band;
+				// and dark scratches between the pale ones (rubber and wall dust in the grooves)
+				// (at range their mean leans dark: the scrape reads on a light paint too)
+				dark = mix(0.55, 1.0 - smoothstep(0.22, 0.4, sn), fine) * band;
+				core = smoothstep(0.5, 0.68, scr + (gn - 0.5) * 0.8) * mix(0.55, smoothstep(0.5, 0.7, sn), fine);
+				smear = band * (1.0 - core) * smoothstep(0.3, 0.55, gn);
+				sedge = smoothstep(0.1, 0.2, scr) * (1.0 - smoothstep(0.25, 0.4, scr)) * smoothstep(0.55, 0.75, gn);
 			}
-			// how hard the skin was worked here: the dent's depth, more at a panel edge and on a crease's ridge
-			float deep = clamp(dmg * (1.0 + v_edge * 0.8) + fold * dmg * 0.6, 0.0, 1.0);
-			// chips (P2-465): flakes of paint off along the creases, where it is deep and at the scrape's edge, big enough
-			// to read at chase range (4 cm) with small flecks near; edges by the noise's own pixel width, never speckle
-			float crease = smoothstep(0.65, 0.95, fold) * smoothstep(0.1, 0.45, dmg);
-			float want = max(max(smoothstep(0.3, 0.85, deep), crease), sedge * 0.6);
+			// chips (P2-465 round 2): flakes of paint off along the fold lines, at panel edges that were worked and at the
+			// scrape's edge, a few in the deepest middle; a ragged edge (two noises) with a darker rim of lifted paint and
+			// grime, the primer inside and bare steel in the middle of the bigger ones. Edges by the noise's own pixel
+			// width, never speckle.
+			float crease = smoothstep(0.35, 0.85, fold) * smoothstep(0.12, 0.45, dmg);
+			float want = max(max(crease, v_edge * smoothstep(0.4, 0.9, dmg) * 0.8), max(sedge * 0.6, smoothstep(0.95, 1.0, dmg) * 0.2));
 			float off_p = 0.0;
 			float rim = 0.0;
-			float chip_x = 0.0;
+			float off_m = 0.0;
 			if (want > 0.01) {
-				chip_x = tnoise(v_dp * 48.0 + 3.0) * 0.6 + tnoise(v_dp * 120.0 + 9.0) * 0.4 + want * 0.2;
-				float aw = max(0.004, 45.0 * dpx);
-				off_p = smoothstep(0.76 - aw, 0.76 + aw, chip_x);
-				rim = smoothstep(0.73 - aw, 0.73 + aw, chip_x) - off_p;
+				float chip_x = tnoise(v_dp * 19.0 + 3.0) * 0.62 + tnoise(v_dp * 97.0 + 9.0) * 0.38 + want * 0.34;
+				float aw = max(0.004, 30.0 * dpx);
+				off_p = smoothstep(0.8 - aw, 0.8 + aw, chip_x);
+				rim = smoothstep(0.74 - aw, 0.74 + aw, chip_x) - off_p;
+				off_m = smoothstep(0.9 - aw, 0.9 + aw, chip_x);
 			}
-			off_p = max(off_p, gouge * 0.9);
-			float off_m = max(off_p * smoothstep(0.6, 0.95, deep * 0.55 + crease * 0.45 + (chip_x - 0.76) * 2.0), gouge * smoothstep(0.82, 0.9, gn));
-			alb *= 1.0 - 0.25 * clamp(cav, 0.0, 1.0);
+			alb *= 1.0 - 0.3 * clamp(cav, 0.0, 1.0);
 			if (plastic) {
 				// pale scuffs on plastic: the black grain rubbed grey where it creased or scraped (bare plastic has no paint to
 				// chip: the chips' flecks drew a grey mottle that read as dirt on the grille, P2-465)
-				float scuff = clamp(fold * dmg * 0.6 + pale * 0.9 + gouge, 0.0, 1.0);
+				float scuff = clamp(fold * dmg * 0.8 + pale * 0.9 + core + off_p * 0.6, 0.0, 1.0);
 				alb = mix(alb, vec3(0.3, 0.29, 0.27), scuff * 0.7);
 				rough = mix(rough, 0.85, scuff);
 				spec = mix(spec, 0.25, scuff);
 			} else {
-				// the clear coat crazed in the creases: duller
-				rough = mix(rough, 0.55, clamp(fold * dmg * 1.5, 0.0, 1.0));
+				// the clear coat crazed along the folds: duller
+				rough = mix(rough, 0.6, clamp(fold * dmg * 1.5, 0.0, 1.0));
 				// scratched through the clear coat along the scrape: pale fine lines
-				alb = mix(alb, vec3(0.66, 0.65, 0.62), pale * 0.6);
+				alb = mix(alb, vec3(0.6, 0.59, 0.56), pale * 0.4);
 				rough = mix(rough, 0.55, pale);
-				// and grey-brown smears rubbed off the wall in coarse streaks: on a light paint the scrape reads at range
-				// by them (its pale scratches are close to a silver's own colour), on a dark one by the scratches
-				float smear = smoothstep(0.42, 0.72, gn) * smoothstep(0.18, 0.55, scr) * (1.0 - gouge);
-				alb = mix(alb, vec3(0.2, 0.185, 0.165), smear * 0.4);
-				// the clear coat's broken edge round a chip: a pale rim
-				alb = mix(alb, vec3(0.72, 0.71, 0.68), rim * (painted9 ? 0.25 : 0.55));
-				// under the paint: a light paint chips to the dark grey e-coat, a dark one to a pale primer; a painted
-				// bumper to its black plastic
-				float pl = dot(alb, vec3(0.2126, 0.7152, 0.0722));
-				vec3 under = painted9 ? vec3(0.035) : (pl > 0.12 ? vec3(0.07, 0.072, 0.075) : vec3(0.36, 0.36, 0.34));
-				alb = mix(alb, under, off_p);
-				rough = mix(rough, painted9 ? 0.7 : 0.75, off_p);
-				spec = mix(spec, 0.35, off_p);
-				if (!painted9) {
-					// bare steel in the middle of the deepest chips and along the hardest gouges
-					alb = mix(alb, vec3(0.6, 0.61, 0.63), off_m);
-					metal = mix(metal, 0.9, off_m);
-					rough = mix(rough, 0.3, off_m);
+				// grey-brown smears rubbed off the wall beside the core: a light paint reads the scrape at range by them
+				alb = mix(alb, vec3(0.1, 0.09, 0.078), smear * 0.8);
+				alb = mix(alb, vec3(0.12, 0.11, 0.1), dark * 0.45);
+				// the lifted edge round a chip: a dark rim (broken paint, grime under its lip)
+				alb = mix(alb, alb * 0.22 + vec3(0.01, 0.008, 0.006), rim * 0.9);
+				rough = mix(rough, 0.8, rim);
+				// under the paint: a pale grey primer, matte (a painted bumper: its grey adhesion primer, the black plastic in
+				// the middle of the bigger chips; round 1's black chips read as mud)
+				alb = mix(alb, painted9 ? vec3(0.3, 0.3, 0.29) : vec3(0.4, 0.4, 0.38), off_p);
+				rough = mix(rough, painted9 ? 0.75 : 0.85, off_p);
+				spec = mix(spec, 0.3, off_p);
+				if (painted9) {
+					alb = mix(alb, vec3(0.03), off_m);
+				} else {
+					// bare steel in the middle of the bigger chips (dull) and along the scrape's core (polished bright by the rub)
+					float m = max(off_m, core);
+					alb = mix(alb, mix(vec3(0.42, 0.42, 0.43), vec3(0.62, 0.62, 0.63), core), m);
+					metal = mix(metal, 0.9, m);
+					rough = mix(rough, mix(0.5, 0.25, core), m);
+					spec = mix(spec, 0.5, m);
 				}
 			}
 		}
