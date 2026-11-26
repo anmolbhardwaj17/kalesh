@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T08:15:04.952Z",
+  "updated": "2026-11-26T08:15:13.830Z",
   "phases": [
     {
       "id": "P0",
@@ -19047,17 +19047,24 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: Lal Mandir roof critic 6.31 (light 5, wear 5.5: unlit dark square at night, clean flat wash); 8 of 16 market fronts outside 15 degrees of photo 03 red; notes harness/reports/verify_notes/P2-433_round1.md"
       ],
       "created": "2026-11-25T21:08:48.165Z",
       "model": "opus",
       "type": "area",
-      "started": "2026-11-26T07:00:56.704Z",
+      "started": "2026-11-26T08:15:13.830Z",
       "zones": [
         "chandni_chowk_main"
+      ],
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Roof by night from lit sources (stair-head lamp, flood spill on the spires) and wear with causes on the terrace, a solid parapet band; market fronts by switching the trade_row rings to low_row_market (or the hardware kit taking the tint) and retinting the two brick fronts",
+          "at": "2026-11-26T08:15:13.830Z"
+        }
       ]
     },
     {
