@@ -522,3 +522,8 @@ Decision: the owner's note wins. PD-02 gets its own target board entry pd02_chow
 Also: the fountain enclosure of the photo is about 10 to 12 m across, the median between the two signed walking pieces about 4.4 m; it is built as an elongated octagon about 4.2 by 9 m off both pieces, no road change (blueprint pd02 section widthCheck).
 Why: a target made from the golden street's frames would judge PD-02 by another place's content; the owner asked for this place's own photos.
 By: builder P2-366.
+
+## 2026-11-27 Batched verifiers for small look tasks (owner)
+Decision: 2 or 3 small independent look tasks in one area share one verifier (one rules read, each branch checked in its own snapshot, own verdict and PR). One verifier each stays for shared-system changes, tasks others wait on, and last rounds.
+Why: Anmol asked whether one verifier per 3 or 4 builds would be more efficient; the orchestrator recommended this mix (a verifier's fixed start is about a third of its run; late failures and blocked dependants cost more), and he answered "Okay, sure, if you say so."
+By: orchestrator.
