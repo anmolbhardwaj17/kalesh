@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T08:16:31.866Z",
+  "updated": "2026-11-26T10:21:29.134Z",
   "phases": [
     {
       "id": "P0",
@@ -19049,7 +19049,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: Lal Mandir roof critic 6.31 (light 5, wear 5.5: unlit dark square at night, clean flat wash); 8 of 16 market fronts outside 15 degrees of photo 03 red; notes harness/reports/verify_notes/P2-433_round1.md"
@@ -19067,7 +19067,10 @@
           "approach": "Roof by night from lit sources (stair-head lamp, flood spill on the spires) and wear with causes on the terrace, a solid parapet band; market fronts by switching the trade_row rings to low_row_market (or the hardware kit taking the tint) and retinting the two brick fronts",
           "at": "2026-11-26T08:15:13.830Z"
         }
-      ]
+      ],
+      "done": "2026-11-26T10:21:29.115Z",
+      "summary": "Restyle rings with lots and place words market_red and market_red_faded (the kits had repainted the red in Janpath mauve and GB Road olive grey); the Lal Mandir roof a worn terrace with a solid parapet, tanks on a stand, railing, dish, roof lamps and a spire flood. Verifier on 01dfb9aa: 0 buildings over 4 floors within 150 m in the ten views (58 sightings before); market walls hue 14 to 26 against photo 03; critic lm_jain_temple 7.06 (lowest 6.5); 0 moved, 0 added, 0 gone, tint restyles only; test_placement_layers ok with 389 tiles; npm test and typecheck ok; 0 console errors.",
+      "commit": "a7b5107a"
     },
     {
       "id": "P2-434",
