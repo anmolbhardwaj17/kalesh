@@ -176,6 +176,7 @@
     "_doc": "Shaders that draw no world surface: listed so the registry test knows every shader file under game/.",
     "res://render/shaders/sky_b.gdshader": "the sky",
     "res://render/shaders/surface.gdshader": "the first stylised look, kept for the style switch (--style=stylised), not the game's look",
+    "res://vehicles/platform/damage/dent_bake.gdshader": "the dent bake of a damaged car (2D SubViewport, writes dent data, no world surface; P2-336)",
     "res://debug/reel_draw.gdshader": "the reel rig's 2D draw",
     "res://debug/ballast.gdshader": "the GPU ballast of the perf probes",
     "res://debug/glass_flag.gdshader": "debug only: the flat magenta stand-in for the vehicle glass while the heat probe counts glass pixels (P2-356, game/debug/heat_probe.gd)",

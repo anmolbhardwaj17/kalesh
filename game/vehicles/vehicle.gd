@@ -23,6 +23,7 @@ func _ready() -> void:
 	if is_player:
 		add_to_group("player")
 		extras = PlayerExtras.attach(self)
+		damage = CarDamage.attach(self)
 	# every vehicle, driven or not: PlayerMode looks here for a door to get in by (P1-022)
 	add_to_group("vehicles")
 	_query.exclude = [get_rid()]
@@ -61,7 +62,9 @@ func sim_step(dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	if is_player:
 		input.read()
+	if damage != null: damage.before(dt)
 	_step(dt)
+	if damage != null: damage.after()
 	cpu_us += Time.get_ticks_usec() - t0
 	cpu_ticks += 1
 	_update_wheels(dt)

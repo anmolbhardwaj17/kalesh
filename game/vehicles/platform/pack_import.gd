@@ -103,10 +103,28 @@ static func _marks(pack: Dictionary) -> void:
 		# a plate (P2-341: cell plate, kind plate) is the sheet's number plate, a badge a cut-out word or mark
 		var r := Plate.build({"idx": idx, "centre": mk.centre, "dir": mk.dir, "size": mk.size, "thick": float(mk.get("thick", 0.002)),
 			"kind": str(mk.get("kind", "badge")), "cell": str(mk.get("cell", "mark"))})
+		# it dents with the part it sits on (P2-336 round 2: a plate that stood still on a bumper pushed in 10 cm floated)
+		var w := _dent_weight(pack, str(mk.on))
+		for l: Dictionary in r.levels:
+			var cu: PackedByteArray = l.custom
+			for i in range(1, cu.size(), 4):
+				cu[i] = w
+			l.custom = cu
 		pack.parts[id] = {"idx": idx, "glass": false, "levels": r.levels, "mount": {"kind": "in", "parent": str(mk.on)}, "hull": "",
-			"damage": {"dent_m": 0.0, "breaks": "none", "hold_n": 9000.0, "mass_kg": 0.05}, "budget": 200}
+			"damage": {"dent_m": float(w) / 255.0 * 0.12, "breaks": "none", "hold_n": 9000.0, "mass_kg": 0.05}, "budget": 200}
 		order.append(id)
 	pack.atlas = Sheet.texture()
+
+
+## The dent weight byte (CUSTOM0.g) of a part: its level 0's largest (0 for an unknown part).
+static func _dent_weight(pack: Dictionary, id: String) -> int:
+	if not (pack.parts as Dictionary).has(id):
+		return 0
+	var cu: PackedByteArray = pack.parts[id].levels[0].custom
+	var w := 0
+	for i in range(1, cu.size(), 4):
+		w = maxi(w, cu[i])
+	return w
 
 
 ## An empty level in the pack's level format.

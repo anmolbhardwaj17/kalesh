@@ -1,0 +1,221 @@
+## The dent bake of one car (P2-336 round 2, harness/design/VEHICLE_PLATFORM.md section 11 "Dents"): each dent's effect
+## is worked out once, when the field changes, never per frame. A small SubViewport (2D only, HDR: half floats) draws one
+## quad with dent_bake.gdshader into the car's dent texture:
+## - one texel a body vertex: its move (the field's sum times its dent weight, as dent_field.gd offset()). The body
+##   meshes carry each vertex's slot in CUSTOM1 (slot + 1; 0 none): the merged body, its shadow level and a part apart
+##   (assembler.gd part_node: the same slots as the part's vertices in the merged body). vehicle_p.gdshader's vertex
+##   stage does one fetch.
+## - one texel a cell of a grid over the car (CELL m): the four dents that reach it most. A pixel fetches its cell and
+##   evaluates only those (the slope, the folds and the marks), and a pixel in an empty cell does nothing more.
+## An undamaged car (dent_n 0) skips both; the viewport draws only when bake() asks (UPDATE_ONCE), in the frame the
+## field changed, before the car's own pass.
+## - setup(kit): slots the body meshes, writes the point texture (pack points in the Lean frame, dent weight) and makes
+##   the viewport under the vehicle. materials(): the uniforms the body materials take (dent_vtx, the grid).
+## - bake(u): the field's uniforms (dent_field.gd uniforms()) into the bake and one draw.
+## - check(field, step): reads the baked texture back and compares it with the field's CPU sum (the probe).
+## No class_name: loaded by path.
+extends RefCounted
+
+const BAKE_SHADER := preload("res://vehicles/platform/damage/dent_bake.gdshader")
+const BodyPack := preload("res://vehicles/platform/body_pack.gd")
+## Texels a row of the dent texture.
+const W := 2048
+## The grid's cell (m) and its margin round the body's box.
+const CELL := 0.12
+const MARGIN := 0.08
+const ENC := 0.24
+const FORMAT := (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
+
+## The body pack (the kit's: no reference to the kit itself, which holds this bake, so neither outlives the car).
+var pack: Dictionary
+var n_slots := 0
+var n_body := 0
+## Part id -> the first slot (0-based) of its level 0 vertices in the merged body.
+var part_base := {}
+var viewport: SubViewport
+var rect: ColorRect
+var mat: ShaderMaterial
+var pos_tex: ImageTexture
+## Slot -> {point, weight} for the probe (the point texture's data).
+var _pts := PackedFloat32Array()
+var grid_o := Vector3.ZERO
+var grid_d := Vector3i.ONE
+var bakes := 0
+var setup_ms := 0
+
+
+## The bake of the assembled body of kit (assembler.gd), its viewport under host; null without a body mesh.
+static func make(k: RefCounted, host: Node) -> RefCounted:
+	var body: MeshInstance3D = k.get("body")
+	if body == null or body.mesh == null:
+		return null
+	var b: RefCounted = (load("res://vehicles/platform/damage/dent_bake.gd") as GDScript).new()
+	b.call("_setup", k, host)
+	return b
+
+
+func _setup(k: RefCounted, host: Node) -> void:
+	var t0 := Time.get_ticks_msec()
+	pack = k.get("pack")
+	var at := 0
+	for id: String in BodyPack.split(pack).body:
+		part_base[id] = at
+		at += ((pack.parts[id].levels[0] as Dictionary).verts as PackedVector3Array).size()
+	var body: MeshInstance3D = k.get("body")
+	var ba := body.mesh.surface_get_arrays(0)
+	n_body = (ba[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	if at != n_body:
+		push_warning("dent bake: the merged body has %d vertices, its parts %d" % [n_body, at])
+	var shadow := (k.get("lean") as Node3D).get_node_or_null("BodyShadow") as MeshInstance3D
+	var sa: Array = shadow.mesh.surface_get_arrays(0) if shadow != null and shadow.mesh != null else []
+	var n_sh := (sa[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() if not sa.is_empty() else 0
+	n_slots = n_body + n_sh
+	_pts.resize(n_slots * 4)
+	_fill(ba, 0)
+	body.mesh = slotted(body.mesh, _range(0, n_body), ba)
+	if n_sh > 0:
+		_fill(sa, n_body)
+		shadow.mesh = slotted(shadow.mesh, _range(n_body, n_sh), sa)
+	# the grid over the body's box
+	var box := body.get_aabb().grow(MARGIN)
+	grid_o = box.position
+	grid_d = Vector3i(ceili(box.size.x / CELL), ceili(box.size.y / CELL), ceili(box.size.z / CELL))
+	var n_cells := grid_d.x * grid_d.y * grid_d.z
+	var rows_v := maxi(1, ceili(float(n_slots) / W))
+	var rows := ceili(float(n_slots + n_cells) / W)
+	var data := PackedFloat32Array()
+	data.resize(W * rows_v * 4)
+	for i in n_slots * 4:
+		data[i] = _pts[i]
+	pos_tex = ImageTexture.create_from_image(Image.create_from_data(W, rows_v, false, Image.FORMAT_RGBAF, data.to_byte_array()))
+	viewport = SubViewport.new()
+	viewport.name = "DentBake"
+	viewport.size = Vector2i(W, rows)
+	viewport.disable_3d = true
+	viewport.use_hdr_2d = true
+	viewport.transparent_bg = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
+	mat = ShaderMaterial.new()
+	mat.shader = BAKE_SHADER
+	mat.set_shader_parameter("pos_tex", pos_tex)
+	mat.set_shader_parameter("width", W)
+	mat.set_shader_parameter("n_slots", n_slots)
+	mat.set_shader_parameter("grid_o", grid_o)
+	mat.set_shader_parameter("grid_cell", CELL)
+	mat.set_shader_parameter("grid_d", grid_d)
+	rect = ColorRect.new()
+	rect.position = Vector2.ZERO
+	rect.size = Vector2(W, rows)
+	rect.material = mat
+	viewport.add_child(rect)
+	host.add_child(viewport)
+	setup_ms = Time.get_ticks_msec() - t0
+
+
+## The point texture's rows for the vertices of arrays a from slot `from`: the point (Lean frame) and its dent weight.
+func _fill(a: Array, from: int) -> void:
+	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var cu: PackedByteArray = a[Mesh.ARRAY_CUSTOM0]
+	for i in v.size():
+		var j := (from + i) * 4
+		var p := v[i]
+		_pts[j] = p.x
+		_pts[j + 1] = p.y
+		_pts[j + 2] = p.z
+		_pts[j + 3] = float(cu[i * 4 + 1]) / 255.0 if cu.size() >= (i + 1) * 4 else 0.0
+
+
+static func _range(from: int, n: int) -> PackedFloat32Array:
+	var s := PackedFloat32Array()
+	s.resize(n)
+	for i in n:
+		s[i] = float(from + i + 1)
+	return s
+
+
+## A copy of mesh m (one surface, its material kept) with CUSTOM1 = slots (slot + 1 a vertex).
+static func slotted(m: Mesh, slots: PackedFloat32Array, arrays: Array = []) -> ArrayMesh:
+	var a := arrays if not arrays.is_empty() else m.surface_get_arrays(0)
+	a[Mesh.ARRAY_CUSTOM1] = slots
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, FORMAT)
+	out.surface_set_material(0, m.surface_get_material(0))
+	out.resource_name = m.resource_name
+	return out
+
+
+## The slots of a part node's mesh (assembler.gd part_node: the parts in `ids` order, level 0, as BodyPack.mesh lays them).
+func part_slots(ids: Array) -> PackedFloat32Array:
+	var s := PackedFloat32Array()
+	for id: String in ids:
+		var n := ((pack.parts[id].levels[0] as Dictionary).verts as PackedVector3Array).size()
+		var b := int(part_base.get(id, -1))
+		for i in n:
+			s.append(float(b + i + 1) if b >= 0 else 0.0)
+	return s
+
+
+## The uniforms the body materials take from the bake.
+func materials() -> Dictionary:
+	return {"dent_vtx": viewport.get_texture(), "dent_w": W, "dent_cells0": n_slots, "dent_go": grid_o, "dent_gi": 1.0 / CELL, "dent_gd": grid_d}
+
+
+## One draw of the bake with the field's uniforms u (dent_field.gd uniforms()).
+func bake(u: Dictionary) -> void:
+	mat.set_shader_parameter("dent_a", u.a)
+	mat.set_shader_parameter("dent_b", u.b)
+	mat.set_shader_parameter("dent_c", u.c)
+	mat.set_shader_parameter("dent_n", int(u.n))
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	bakes += 1
+
+
+## The baked texture read back against the field's CPU sum (every step-th slot): {checked, maxErrMm, moved (slots the
+## texture moves over 0.1 mm), mostMm, cellsUsed (grid cells with a dent), covered (moved slots whose cell lists a dent),
+## unbaked (texels with alpha 0)}.
+func check(field: RefCounted, step := 7) -> Dictionary:
+	var img := viewport.get_texture().get_image()
+	if img == null:
+		return {"error": "no baked image"}
+	img.convert(Image.FORMAT_RGBAF)
+	var err := 0.0
+	var moved := 0
+	var covered := 0
+	var most := 0.0
+	var unbaked := 0
+	var checked := 0
+	for s in range(0, n_slots, step):
+		var c := img.get_pixel(s % W, s / W)
+		if c.a < 0.5:
+			unbaked += 1
+			continue
+		var got := Vector3(c.r - 0.5, c.g - 0.5, c.b - 0.5) * ENC
+		var p := Vector3(_pts[s * 4], _pts[s * 4 + 1], _pts[s * 4 + 2])
+		var want: Vector3 = field.call("offset", p, _pts[s * 4 + 3])
+		err = maxf(err, (got - want).length())
+		checked += 1
+		if got.length() > 0.0001:
+			moved += 1
+			most = maxf(most, got.length())
+			if _cell(img, p).x > 0:
+				covered += 1
+	var used := 0
+	var n_cells := grid_d.x * grid_d.y * grid_d.z
+	for ci in n_cells:
+		var k := n_slots + ci
+		if img.get_pixel(k % W, k / W).r > 0.01:
+			used += 1
+	return {"checked": checked, "maxErrMm": snappedf(err * 1000.0, 0.001), "moved": moved, "mostMm": snappedf(most * 1000.0, 0.01),
+		"covered": covered, "cellsUsed": used, "cells": n_cells, "unbaked": unbaked, "bakes": bakes, "slots": n_slots,
+		"size": [img.get_width(), img.get_height()]}
+
+
+## The dent ids (index + 1, 0 none) of the cell at p in the baked image.
+func _cell(img: Image, p: Vector3) -> Vector4i:
+	var g := Vector3i(floori((p.x - grid_o.x) / CELL), floori((p.y - grid_o.y) / CELL), floori((p.z - grid_o.z) / CELL))
+	if g.x < 0 or g.y < 0 or g.z < 0 or g.x >= grid_d.x or g.y >= grid_d.y or g.z >= grid_d.z:
+		return Vector4i.ZERO
+	var k := n_slots + g.x + grid_d.x * (g.y + grid_d.y * g.z)
+	var c := img.get_pixel(k % W, k / W)
+	return Vector4i(roundi(c.r * 32.0), roundi(c.g * 32.0), roundi(c.b * 32.0), roundi(c.a * 32.0))

@@ -19,6 +19,8 @@ export const QUERIES = {
   // P2-162: the crowd stand-ins and the street animals (people as they dress on a Delhi street today)
   crowd_man_a: { cats: ['People of Delhi', 'Chandni Chowk'], q: ['Chandni Chowk street people 2023', 'Delhi market crowd men 2022'], must: 'delhi|chandni|chowk' },
   crowd_woman_a: { cats: ['Women of Delhi', 'Chandni Chowk'], q: ['Delhi market women shopping 2023', 'Chandni Chowk women street'], must: 'delhi|chandni|chowk' },
+  // P2-336: dented and scraped cars (the damage's look: bent metal with creases, chipped paint, scrape streaks)
+  car_dents: { cats: ['Car accidents in India', 'Damaged automobiles', 'Automobile damage'], q: ['dented car bumper', 'car crash front damage India', 'car door scrape scratch', 'damaged car Delhi'], must: 'car|accident|crash|dent|damage|collision|wreck' },
   animal_pigeon: { cats: ['Columba livia in Delhi', 'Columba livia in India'], q: ['pigeons Delhi'], must: 'pigeon|columba' },
   animal_street_dog: { cats: ['Stray dogs in Delhi', 'Indian pariah dog'], q: ['street dog Delhi sleeping'], must: 'dog' },
   plot_bins: { cats: ['Waste containers in India'], q: ['dustbin Delhi street', 'garbage bin India street'], must: 'bin|waste|garbage|dust|trash|litter' },
