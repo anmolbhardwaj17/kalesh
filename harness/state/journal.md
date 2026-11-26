@@ -647,3 +647,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:20 mentor message mmwy32q92 handled (triage answer): About 1.5 to 2 times more look work per day: second rounds and per-task verifiers were 44 percent of agent hours on 26 Nov; a typical look fix goes from 4 to 8 hours to about 2 to 3. The catch: some faults are found after merge and come back as fix tasks.
 - 2026-11-27 03:20 replan RP-106 from note mmwy33bpt: applied: Play opens the Bichhoo (P2-484); play copy c884c9c8
 - 2026-11-27 03:20 mentor message mmwy33bpt handled (triage direction): Done: the Play button now opens the Bichhoo with its headlamps, DRLs, tail lights and paint (P2-484, PR 291), and the play copy is rebuilt from main (c884c9c8). The raw Scorpio N stays a choice. Damage comes in later as those tasks merge.
+- 2026-11-27 03:22 [P2-485] added: Bichhoo scrape and torn edges read as metal up close, dent cost judged in a quiet window (type vehicle)
