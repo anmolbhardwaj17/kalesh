@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T16:48:36.330Z",
+  "updated": "2026-11-26T16:48:39.818Z",
   "phases": [
     {
       "id": "P0",
@@ -6974,7 +6974,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "RP-96 (2026-11-26): the far west roads are visible and drivable in normal play after P2-468 to P2-474 (frame roads with stylised surfaces, paint, verges and trees). This task stays the drive-through finish of those roads."
+      ],
       "created": "2026-11-15T03:12:00.067Z",
       "type": "area"
     },
