@@ -715,3 +715,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 04:55 [P2-513] start (attempt 1): Heavy lock with two slots: shots, scenarios and tests share the machine two at a time; a cost measure holds every slot
 - 2026-11-27 04:55 [P2-513] done: heavylock.mjs: SLOTS slots (kit.config heavySlots, default 2, KALESH_HEAVY_SLOTS); verify takes every slot (exclusive) while its perf scenarios measure. Checked: two shared runs of sleep 4 finished in 5 s (one at a time is 8); exclusive waited for a held slot as designed; node --check ok
 - 2026-11-27 04:56 [P2-514] added: Dashboard Play panel: no command list or key help under Play; the dashboard serves the current play copy (type tooling)
+- 2026-11-27 04:56 [P2-514] start (attempt 1): Dashboard Play panel: no command list or key help under Play; the dashboard serves the current play copy
