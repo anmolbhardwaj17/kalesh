@@ -636,3 +636,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:11 mentor message mmwy2ujni handled (triage answer): Godot can do anti-aliasing (MSAA, FXAA, SMAA, TAA). Our stylised B look just never turned it on. It smooths the jagged pixel stairs on edges. P2-478 tests the options on the golden street, cost and look, and picks one.
 - 2026-11-27 03:17 [P2-480] added: Small look fix template: 3 acceptance lines for owner fix tasks (type tooling)
 - 2026-11-27 03:17 [P2-481] added: Tripwire tests to warnings: file length, byte caps, rule-row and fixed crowd counts (type tooling)
+- 2026-11-27 03:17 [P2-482] added: Shared wear pass: grime, stains, edge wear and damp in one system every kit uses (type system)
