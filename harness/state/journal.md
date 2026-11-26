@@ -653,3 +653,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:23 mentor message mmwy38vt1 handled (triage direction): Started a second Fable review: on today's implementation, will the full map at Watch Dogs quality fit the M2's frame, memory, load and disk budgets, with a projection table and the changes to make now while they are cheap. Report: harness/reports/arch/scaling_review_2026-11-27.md.
 - 2026-11-27 03:23 [P2-337] start (attempt 1): Breaking parts: cracked glass and lamps, parts that hang and then fall
 - 2026-11-27 03:23 [P2-338] start (attempt 1): Wheel and engine damage: bent alignment, punctures, sag, smoke, a dead engine
+- 2026-11-27 03:26 mentor message mmwy3e05t handled (triage answer): Answered with the next note: you meant the reel engine.
