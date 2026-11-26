@@ -654,3 +654,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:23 [P2-337] start (attempt 1): Breaking parts: cracked glass and lamps, parts that hang and then fall
 - 2026-11-27 03:23 [P2-338] start (attempt 1): Wheel and engine damage: bent alignment, punctures, sag, smoke, a dead engine
 - 2026-11-27 03:26 mentor message mmwy3e05t handled (triage answer): Answered with the next note: you meant the reel engine.
+- 2026-11-27 03:26 replan RP-108 from note mmwy3e6di: open
+- 2026-11-27 03:26 mentor message mmwy3e6di handled (triage direction): The reel engine is parked (19 Nov, cut with the heavy reel system) until the golden street sign-off, which came on 26 Nov, so it is due to come back. Plan: a lean reel track of 3 to 4 tasks (engine cleanup, camera rig, one golden street reel), planned now and run after the golden street re-judge, beside PD-02.
