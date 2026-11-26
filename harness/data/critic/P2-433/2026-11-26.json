@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-433",
+  "commit": "e77c2177",
+  "sha": "e77c217777efad0862a9969b70b2e657b6cfc900",
+  "date": "2026-11-26",
+  "hash": "6799f321174e3be0",
+  "from": "harness/reports/critic/P2-433.md",
+  "imported": "2026-11-26T08:15:01.469Z",
+  "recorded": [
+    "lm_jain_temple"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_jain_temple",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 5,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "a flat terrace with corner turrets, three shikhara pyramids, a stair head and two tanks reads as a roof with fittings, not a box (pd01_top_day 4x crop",
+        "size": "the 32 by 41 m plan against the lanes and the court is right; spires small from 320 m",
+        "material": "one flat terracotta wash across the whole terrace, no slab joints or relief at 320 m (pd01_top_day",
+        "wear": "no soot, damp streak or fading on the terrace or the parapet, it is one clean orange (pd01_top_day crop); the old city roof beside it is as flat",
+        "detail": "parapet only reads as aliased white dashes at the edge, no railing, dishes, hoardings or water-tank stand, only about 6 fittings on 1300 m2 (pd01_top_day crop",
+        "mounting": "spires, tanks and stair head sit on the slab, nothing floats",
+        "light": "dusk and night the roof is a dark maroon square, spires, tanks and parapet are not readable and nothing on it is lit (pd01_top_dusk, pd01_top_night crops); the whole night top view is murky",
+        "game": "reads as a distinct red temple roof among beige blocks by day, nearly lost by night (pd01_top_night"
+      },
+      "note": "Average 6.25, lowest lines light 5 and wear 5.5. Next: wear streaks and slab relief on the terrace, a visible parapet band, a few warm lit points or a lighter night wash on the roof so it reads at dusk and night"
+    }
+  ]
+}

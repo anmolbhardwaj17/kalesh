@@ -12,6 +12,7 @@ extends RefCounted
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
+const Roof := preload("res://world/landmarks/recipes/jain_temple_roof.gd")
 
 ## The painted red of the walls, the plinth and the trim (sRGB; Street View 02: a brighter red than the fort's stone).
 const WALL := Color("#a8432c")
@@ -33,6 +34,10 @@ const PARAPET_Y := 10.6
 const STREET_M := 45.0
 ## The chamfer cut off every corner of the massing at the near level (m).
 const CHAMFER_M := 0.08
+## (P2-433 round 2, the critic on round 1: "dusk and night the roof is a dark maroon square ... nothing on it is lit")
+## The spires' night wash from the floods at their feet on the terrace (jain_temple_roof_fittings.gd): level 0's stone
+## (lib_surface `flood`, strongest low and falling off up the spire) and the far levels' (landmark_haze.gdshader).
+const SPIRE_FLOOD := {"matte": 0.8, "far": 0.5}
 ## Jain flag: red, yellow, white, green and blue bands.
 const FLAG := [Color("#c8262b"), Color("#f2c230"), Color("#f2f0ea"), Color("#2f8a3a"), Color("#1f4fa0")]
 
@@ -43,14 +48,15 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 	if ring.size() < 3:
 		return {"heightM": 0.0, "heightPart": "no footprint"}
 	var roof := WALL.darkened(0.25)
+	# (P2-433) the roof is a terrace inside a parapet with its fittings (jain_temple_roof.gd), never a slab capped at the
+	# parapet's top: the trim band caps the terrace, the parapet and its pedestals stand on it
 	if lod >= 3:
 		m.prism(ring, -0.3, PARAPET_Y, WALL, roof, false)
 	elif lod >= 1:
 		m.prism(ring, -0.3, PLINTH_H, PLINTH, Color(0, 0, 0, 0), false)
 		m.prism(ring, PLINTH_H, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
 		m.prism(ring, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(ring, ROOF_Y, ROOF_Y + 0.35, TRIM, Color(0, 0, 0, 0), false)
-		m.prism(ring, ROOF_Y + 0.35, PARAPET_Y, WALL, roof, false)
+		m.prism(ring, ROOF_Y, ROOF_Y + 0.35, TRIM, Roof.TERRACE, false)
 	else:
 		# up close every long edge is softened (P2-275, no razor edges): the corners cut by a chamfer, the plinth a hand
 		# proud of the walls with a bevelled top, the parapet's top bevelled; boxes (brackets, sills, the portal) chamfered
@@ -61,8 +67,7 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 		m.prism(cr, PLINTH_H, PLINTH_H + 0.18, TRIM, Color(0, 0, 0, 0), false)
 		m.prism(cr, PLINTH_H + 0.18, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
 		m.prism(cr, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(cr, ROOF_Y, ROOF_Y + 0.35, TRIM, Color(0, 0, 0, 0), false)
-		_soft_prism(m, cr, ROOF_Y + 0.35, PARAPET_Y, WALL, roof, 0.05)
+		m.prism(cr, ROOF_Y, ROOF_Y + 0.35, TRIM, Roof.TERRACE, false)
 	_colliders(m, ring)
 	var sides := _sides(kit, ring)
 	# the entrance: the street side nearest a street, at its middle
@@ -75,15 +80,19 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 		for k in sides.size():
 			var s: Dictionary = sides[k]
 			_side(m, s, lod, float(s.street) >= 0.0 and float(s.street) <= STREET_M, k == entry)
-	# corner chhatris on the parapet
-	if lod <= 2:
-		for q in ring:
-			var c := _inset(ring, q, 1.6)
-			if c != Vector2.INF:
-				Parts.chhatri(m, Vector3(c.x, PARAPET_Y, c.y), 1.3, 3.4, maxi(lod, 1), WALL, TRIM, 4, false)
 	# the shikharas over the sanctum: two tall spires and a smaller one between, set back from the entrance front
-	var top := PARAPET_Y
 	var spires := _spire_spots(ring, sides, entry)
+	# the terrace, the parapet, its wear and the roof fittings with their lamps; the corner chhatris on their pedestals
+	var lamps := []
+	if lod <= 2:
+		var roof_r := Roof.build(m, ring, _chamfer(ring, CHAMFER_M) if lod == 0 else ring, ROOF_Y + 0.35, PARAPET_Y, WALL, TRIM, lod, spires, sides[entry] if entry >= 0 else {}, sides)
+		lamps = roof_r.lamps
+		m.use("temple")
+		for c: Vector2 in roof_r.corners:
+			Parts.chhatri(m, Vector3(c.x, PARAPET_Y, c.y), 1.3, 3.4, maxi(lod, 1), WALL, TRIM, 4, false)
+	var top := PARAPET_Y
+	# (P2-433 round 2) the spires in a part of their own: the floods on the terrace wash them at night (SPIRE_FLOOD)
+	m.use("shikhara")
 	for sp: Dictionary in spires:
 		var at: Vector2 = sp.c
 		var h: float = sp.h
@@ -94,7 +103,11 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 		top = maxf(top, ROOF_Y + 1.4 + h)
 		if bool(sp.get("flag", false)) and lod <= 1:
 			_flag(m, Vector3(at.x, ROOF_Y + 1.4 + h * 0.9, at.y), 3.2, 1.6)
-	return {"heightM": top, "heightPart": "the kalash of the tallest shikhara"}
+	m.use("temple")
+	var out := {"heightM": top, "heightPart": "the kalash of the tallest shikhara", "flood": {"shikhara": SPIRE_FLOOD}}
+	if not lamps.is_empty():
+		out["lamps"] = {"roof_lamp": lamps}
+	return out
 
 
 ## A ring with every corner cut by a chamfer of `e` m along both its sides (corners of sides shorter than 3 e stay).
@@ -366,19 +379,6 @@ static func _clear(ring: PackedVector2Array, c: Vector2) -> float:
 		var q := Geometry2D.get_closest_point_to_segment(c, ring[k], ring[(k + 1) % ring.size()])
 		d = minf(d, c.distance_to(q))
 	return d if Geometry2D.is_point_in_polygon(c, ring) else -d
-
-
-## A corner pulled `by` m inside the ring along its bisector; INF when the corner is too flat to hold a chhatri.
-static func _inset(ring: PackedVector2Array, q: Vector2, by: float) -> Vector2:
-	var k := ring.find(q)
-	var p := ring[(k - 1 + ring.size()) % ring.size()]
-	var r := ring[(k + 1) % ring.size()]
-	var d1 := (p - q).normalized()
-	var d2 := (r - q).normalized()
-	if absf(d1.dot(d2)) > 0.6:
-		return Vector2.INF
-	var c := q + (d1 + d2).normalized() * by * 1.41
-	return c if _clear(ring, c) > 1.0 else Vector2.INF
 
 
 static func _square(c: Vector2, h: float) -> PackedVector2Array:

@@ -5242,81 +5242,47 @@
     },
     {
       "id": "lm_jain_temple",
-      "task": "P2-314",
-      "date": "2026-11-25",
+      "task": "P2-433",
+      "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-314 899b9a1",
-      "commit": "899b9a1",
+      "by": "verifier P2-433 01dfb9a",
+      "commit": "01dfb9a",
       "source": {
-        "report": "harness/data/critic/P2-314/2026-11-25.json",
+        "report": "harness/data/critic/P2-433/2026-11-26_2.json",
         "role": "verifier",
-        "task": "P2-314",
-        "commit": "899b9a1"
+        "task": "P2-433",
+        "commit": "01dfb9a"
       },
       "sheet": "harness/reports/reality/lm_jain_temple.jpg",
       "refs": [],
       "scores": {
         "shape": 7.5,
-        "size": 8.5,
+        "size": 7.5,
         "material": 7,
-        "wear": 7,
+        "wear": 6.5,
         "detail": 7,
-        "mounting": 7.5,
-        "light": 7,
-        "game": 8
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7.5
       },
       "why": {
-        "shape": "arched jaali bays, cream surrounds, stepped door, plinth band all read as the Lal Mandir north face; arches are faceted polygons at 1.5 m (v_jain_face",
-        "size": "bays, door and steps person-scale, the wall runs long enough to read as a temple (v_jain_graze",
-        "material": "limewash now has brush grain and cloud, no longer flat, but one saturated red-orange with the same mottle everywhere, a little painted rather than plastered (v_jain_face",
-        "wear": "damp tide band and flaking at the foot show along the whole wall; the flake patches are few and read as large light blobs rather than a scatter of small ones (v_jain_graze",
-        "detail": "jaali lattice, brass studs and a plaque at 2 m; door panels are flat brown slabs with no grain (v_jain_face",
-        "mounting": "steps and plinth sit on the grey walk with no gap or float; the foot soil is a plain darker band (v_jain_graze",
-        "light": "lit and shaded correctly in the afternoon shade, wall stays readable, no blow-out; the shaded wall shows less of the grain than the sunny one (v_jain_graze",
-        "game": "right place, right scale, the Chowk reads as Old Delhi from the walk (pd01c_chowk_walk_day"
+        "shape": "terrace with a solid dark parapet band, four corner turrets, three stepped shikhara, stair-head hut with rail and ladder, two tanks on a stand, reads as a real temple roof at 320 m and at 25 m (pd01_top_day crop, p433r2_close_day",
+        "size": "32 by 41 m plan against the lane and the court is right; tanks and hut at human scale (p433r2_close_day",
+        "material": "slab joints, patch relief and merlon parapet read at 25 m; at 320 m the terrace is still one flat salmon wash with faint spots (pd01_top_day crop",
+        "wear": "faint damp patches, joint lines, chipped paint on the spires (p433r2_close_night); no soot streaks under the parapet or tank stand and the terrace is still quite clean for a Chandni Chowk roof",
+        "detail": "parapet, turrets, ladder, rail, tank stand, a cable to the hut, vents; still no dishes or hoarding (p433r2_close_day",
+        "mounting": "spires, hut, tank stand sit on the slab and cast shadows; at night the black spire feet read slightly as hovering (p433r2_close_night",
+        "light": "at night the two tank lamps pool warm light with no visible fitting, and the spires are flooded evenly orange to the crest like an emissive, with no falloff or visible flood source (p433r2_lens_night, p433r2_close_night); dusk and night still read at 320 m (pd01_top_dusk, pd01_top_night crops",
+        "game": "the roof now reads as a distinct lit temple among dark blocks by day, dusk and night (pd01_top_night crop"
       },
-      "average": 7.44,
+      "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.44 over the 7.0 pass line, no line under 6. What kept it under 7.5: door wood grain, smaller scattered flakes, a less uniform red",
+      "notes": "Average 7.06, lowest line wear 6.5 then light 6.5. Round 1 lines light 5 and wear 5.5 are fixed to over the line. Next for P2-308: soot and damp streaks under the parapet, a spire flood with falloff and a visible lamp, dishes",
       "status": "redo",
-      "round": 6,
+      "round": 8,
       "history": [
-        {
-          "date": "2026-11-20",
-          "scorer": "critic",
-          "by": "verifier P2-275 065f2b9",
-          "average": 6.38,
-          "pass": false,
-          "scores": {
-            "shape": 6,
-            "size": 7,
-            "material": 6,
-            "wear": 5,
-            "detail": 6,
-            "mounting": 7,
-            "light": 7,
-            "game": 7
-          }
-        },
-        {
-          "date": "2026-11-20",
-          "scorer": "builder",
-          "by": "builder",
-          "average": 7,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 7,
-            "material": 7,
-            "wear": 7,
-            "detail": 7,
-            "mounting": 7,
-            "light": 7,
-            "game": 7
-          }
-        },
         {
           "date": "2026-11-21",
           "scorer": "critic",
@@ -5383,6 +5349,40 @@
             "mounting": 7.5,
             "light": 7.5,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "critic",
+          "by": "verifier P2-314 899b9a1",
+          "average": 7.44,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8.5,
+            "material": 7,
+            "wear": 7,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 7,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "verifier P2-433 e77c217",
+          "average": 6.31,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 5.5,
+            "detail": 6,
+            "mounting": 7,
+            "light": 5,
+            "game": 6.5
           }
         }
       ]

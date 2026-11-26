@@ -60,6 +60,13 @@ func test_walls_take_the_kits_photo_colours() -> void:
 	var brick := Color.html(lib.data.palette["brown_brick"])
 	var brgb := (roundi(brick.r * 255.0) << 16) | (roundi(brick.g * 255.0) << 8) | roundi(brick.b * 255.0)
 	t.ok(lib.wall_tint("bazaar", brgb) == brgb, "a brick word keeps its colour")
+	# (P2-433) a place word (Old Lajpat Rai Market's red from Street View 03) keeps its colour in every kit: the market
+	# and hardware kits repainted it in Janpath's mauve and GB Road's olive grey
+	for word: String in ["market_red", "market_red_faded"]:
+		var pc := Color.html(lib.data.palette[word])
+		var prgb := (roundi(pc.r * 255.0) << 16) | (roundi(pc.g * 255.0) << 8) | roundi(pc.b * 255.0)
+		for kit: String in lib.data.kits:
+			t.ok(lib.wall_tint(kit, prgb) == prgb, "kit %s keeps the place word %s as painted" % [kit, word])
 
 
 ## Bytes of a VRAM compressed texture of this format and size with its mipmaps.

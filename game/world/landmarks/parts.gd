@@ -264,23 +264,49 @@ static func fluted(m: KitMesh, c: Vector3, r0: float, r1: float, y0: float, y1: 
 ## A curvilinear temple tower (shikhara) on c: base width w, height h, a ribbed body in tiers, the amalaka disc and a
 ## kalash. (No pilot landmark uses it; it is in the kit for the temples of the signature tier.)
 static func shikhara(m: KitMesh, c: Vector3, w: float, h: float, lod: int, col: Color) -> void:
-	var tiers := 7 if lod == 0 else (4 if lod == 1 else 2)
+	# (P2-433: from the top view at 320 m four tiers read as a stepped pyramid) six in the middle distance
+	var tiers := 7 if lod == 0 else (6 if lod == 1 else 3)
 	var body := h * 0.82
 	for k in tiers:
 		var t0 := float(k) / tiers
 		var t1 := float(k + 1) / tiers
 		var hw0 := w * 0.5 * (1.0 - 0.62 * pow(t0, 1.6))
 		var hw1 := w * 0.5 * (1.0 - 0.62 * pow(t1, 1.6))
-		var poly := PackedVector2Array()
-		# a square with stepped (rathas) corners
-		for q in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
-			poly.append(Vector2(c.x + q.x * hw0 * 0.75, c.z + q.y * hw0))
-			poly.append(Vector2(c.x + q.x * hw0, c.z + q.y * hw0 * 0.75))
-		m.prism(poly, c.y + body * t0, c.y + body * t1 - (0.15 if lod == 0 else 0.0), col)
 		if lod == 0:
+			m.prism(_rathas(c, hw0), c.y + body * t0, c.y + body * t1 - 0.15, col)
 			m.box(c + Vector3(0, body * t1 - 0.08, 0), Vector3(hw1 * 2.1, 0.16, hw1 * 2.1), col.lightened(0.08))
+		else:
+			# (P2-433) the middle distance: one curved tapering body (each tier leans in to the next), no ledges: from the
+			# top view at 320 m stepped tiers cast thin shadow lines that read as smeared lettering
+			_loft(m, _rathas(c, hw0), _rathas(c, hw1), c.y + body * t0, c.y + body * t1, col)
+			if k == tiers - 1:
+				m.cap(_rathas(c, hw1), c.y + body * t1, col, true)
 	m.lathe(PackedVector2Array([Vector2(w * 0.12, body), Vector2(w * 0.2, body + h * 0.04), Vector2(w * 0.12, body + h * 0.08)]), seg(lod, 16), c, col)
 	kalash(m, c + Vector3(0, body + h * 0.08, 0), h * 0.04, lod, BRASS)
+
+
+## A square with stepped (rathas) corners about c, half width hw.
+static func _rathas(c: Vector3, hw: float) -> PackedVector2Array:
+	var poly := PackedVector2Array()
+	for q in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		poly.append(Vector2(c.x + q.x * hw * 0.75, c.z + q.y * hw))
+		poly.append(Vector2(c.x + q.x * hw, c.z + q.y * hw * 0.75))
+	return poly
+
+
+## The side faces between two outlines of the same point count (a at y0, b at y1), facing out.
+static func _loft(m: KitMesh, a: PackedVector2Array, b: PackedVector2Array, y0: float, y1: float, col: Color) -> void:
+	var ccw := KitMesh._area(a) < 0.0
+	var n := a.size()
+	for k in n:
+		var a0 := Vector3(a[k].x, y0, a[k].y)
+		var a1 := Vector3(a[(k + 1) % n].x, y0, a[(k + 1) % n].y)
+		var b0 := Vector3(b[k].x, y1, b[k].y)
+		var b1 := Vector3(b[(k + 1) % n].x, y1, b[(k + 1) % n].y)
+		if ccw:
+			m.quad(a0, a1, b1, b0, col)
+		else:
+			m.quad(a1, a0, b0, b1, col)
 
 
 ## A slab: a footprint (x, z) raised from y0 to y1, with a cornice band at the top at full detail.

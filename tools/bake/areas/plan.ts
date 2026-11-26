@@ -142,6 +142,8 @@ export interface BuildingPlan {
   worship: boolean;
   /** The variety rule changed it (colour, roof or floors) to differ from a neighbour. */
   varied: boolean;
+  /** (P2-433) A blueprint swatch's alternatives: the other colour words of its restyle ring the variety rule may take. */
+  swatchAlts?: string[];
 }
 
 /** The most floors a footprint can carry: a 4 m square takes four, a 6 m square seven, a 10 m square twelve (the narrow houses and lodges of the old city stand five floors on 25 m2). */
@@ -385,13 +387,20 @@ export function finishParcel(d: Draft): BuildingPlan {
   if (roof === 'gable' && floors > 2) roof = 'flat';
   const colourTag = f.tags['gen:tint'];
   const tagged = colourTag !== undefined ? view.colours.findIndex((c) => c.word === colourTag) : -1;
-  const colour = tagged >= 0 ? tagged : r.int(0, view.colours.length - 1);
+  // (P2-433) a word the blueprint asks for that the profile's colours lack: the palette's swatch, numbered past the
+  // profile's own colours (the variety rule keeps it); before, such a building took a random colour of the profile
+  const words = view.swatches ? Object.keys(view.swatches) : [];
+  const own = tagged < 0 && colourTag !== undefined ? words.indexOf(colourTag) : -1;
+  const colour = tagged >= 0 ? tagged : own >= 0 ? view.colours.length + own : r.int(0, view.colours.length - 1);
   const shadeF = 0.92 + r.next() * 0.14;
+  const rgb = own >= 0 ? (view.swatches as Readonly<Record<string, number>>)[colourTag as string] as number : (view.colours[colour] as { rgb: number }).rgb;
   const parapetM = roof === 'gable' || tagHeight !== null ? 0 : PARAPET_M;
   const groundM = tagHeight !== null ? tagHeight / floors : spec.groundM;
   const floorM = tagHeight !== null ? tagHeight / floors : spec.floorM;
   const height = tagHeight !== null ? tagHeight : spec.groundM + (floors - 1) * spec.floorM + parapetM;
-  return { id: f.id, profile: view.key, type, floors, height, groundM, floorM, parapetM, roof, colour, tint: shade((view.colours[colour] as { rgb: number }).rgb, shadeF), wear: d.wear, from, capped, cap, worship, varied: false };
+  const plan: BuildingPlan = { id: f.id, profile: view.key, type, floors, height, groundM, floorM, parapetM, roof, colour, tint: shade(rgb, shadeF), wear: d.wear, from, capped, cap, worship, varied: false };
+  if (own >= 0) plan.swatchAlts = (f.tags['gen:tints'] ?? '').split(' ').filter((w) => w && w !== colourTag && view.swatches?.[w] !== undefined);
+  return plan;
 }
 
 /**
@@ -442,7 +451,14 @@ export function applyVariety(tile: { tx: number; tz: number }, plans: BuildingPl
       const r = rngFor(tile.tx, tile.tz, p.id, 'variety');
       const tries: (() => void)[] = [];
       const base = { ...p };
-      if (view) {
+      // (a blueprint's own swatch, past the profile's colours, takes only another colour of its ring: the ring asked for it)
+      if (view && base.colour >= view.colours.length && view.swatches) {
+        const words = Object.keys(view.swatches);
+        for (const w of base.swatchAlts ?? []) tries.push(() => {
+          p.colour = view.colours.length + words.indexOf(w);
+          p.tint = shade((view.swatches as Readonly<Record<string, number>>)[w] as number, 0.92 + ((base.tint & 15) / 15) * 0.14);
+        });
+      } else if (view) {
         const start = r.int(0, view.colours.length - 1);
         for (let k = 0; k < view.colours.length; k++) {
           const c = (start + k) % view.colours.length;
