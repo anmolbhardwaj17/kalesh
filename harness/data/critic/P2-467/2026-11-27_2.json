@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-467",
+  "commit": "af027fd6",
+  "sha": "af027fd6dbed89c048f08b534e19426e7bbb8e03",
+  "date": "2026-11-27",
+  "hash": "3a26de199a4c157c",
+  "from": "harness/reports/critic/P2-467_r2.md",
+  "imported": "2026-11-26T21:52:13.570Z",
+  "recorded": [
+    "car_dents"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "car_dents",
+      "scores": {
+        "shape": 7.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "bonnet tent, bent grille slats and pushed bumper read as a real front hit (p2336_hit_close_front34",
+        "size": "dents stay inside part caps, glass and lamps untouched",
+        "material": "tent now shades as painted metal with creases; chips are dull grey flecks, torn grille edge has little bright primer or bare steel (p2336_hit_close_nose",
+        "wear": "side scrape reads at 6 m as a dark streak band (p2336_scrape_bay_side); at 2.6 m it is dark brown streaks with ragged flakes that look like soot or mud, no bright bare steel edge (p2336_scrape_close_side",
+        "detail": "ragged flakes and gouge lips read close, no crisp bright edges",
+        "mounting": "plate drops and tilts with the crushed bumper, not floating (p2336_hit_close_nose",
+        "light": "tent a little pale at bay range (p2336_hit_bay_front34",
+        "game": "hit reads at once at chase range"
+      },
+      "note": "average just under 7.0"
+    }
+  ]
+}

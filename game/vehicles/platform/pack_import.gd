@@ -102,7 +102,7 @@ static func _marks(pack: Dictionary) -> void:
 		var idx := order.size() + 1
 		# a plate (P2-341: cell plate, kind plate) is the sheet's number plate, a badge a cut-out word or mark
 		var r := Plate.build({"idx": idx, "centre": mk.centre, "dir": mk.dir, "size": mk.size, "thick": float(mk.get("thick", 0.002)),
-			"kind": str(mk.get("kind", "badge")), "cell": str(mk.get("cell", "mark"))})
+			"kind": str(mk.get("kind", "badge")), "cell": str(mk.get("cell", "mark")), "bend": true})
 		# it dents with the part it sits on (P2-336 round 2: a plate that stood still on a bumper pushed in 10 cm floated)
 		var w := _dent_weight(pack, str(mk.on))
 		for l: Dictionary in r.levels:
