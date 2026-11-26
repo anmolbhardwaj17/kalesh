@@ -12,6 +12,7 @@ extends RefCounted
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
+const Roof := preload("res://world/landmarks/recipes/jain_temple_roof.gd")
 
 ## The painted red of the walls, the plinth and the trim (sRGB; Street View 02: a brighter red than the fort's stone).
 const WALL := Color("#a8432c")
@@ -43,14 +44,15 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 	if ring.size() < 3:
 		return {"heightM": 0.0, "heightPart": "no footprint"}
 	var roof := WALL.darkened(0.25)
+	# (P2-433) the roof is a terrace inside a parapet with its fittings (jain_temple_roof.gd), never a slab capped at the
+	# parapet's top: the trim band caps the terrace, the parapet and its pedestals stand on it
 	if lod >= 3:
 		m.prism(ring, -0.3, PARAPET_Y, WALL, roof, false)
 	elif lod >= 1:
 		m.prism(ring, -0.3, PLINTH_H, PLINTH, Color(0, 0, 0, 0), false)
 		m.prism(ring, PLINTH_H, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
 		m.prism(ring, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(ring, ROOF_Y, ROOF_Y + 0.35, TRIM, Color(0, 0, 0, 0), false)
-		m.prism(ring, ROOF_Y + 0.35, PARAPET_Y, WALL, roof, false)
+		m.prism(ring, ROOF_Y, ROOF_Y + 0.35, TRIM, Roof.TERRACE, false)
 	else:
 		# up close every long edge is softened (P2-275, no razor edges): the corners cut by a chamfer, the plinth a hand
 		# proud of the walls with a bevelled top, the parapet's top bevelled; boxes (brackets, sills, the portal) chamfered
@@ -61,8 +63,7 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 		m.prism(cr, PLINTH_H, PLINTH_H + 0.18, TRIM, Color(0, 0, 0, 0), false)
 		m.prism(cr, PLINTH_H + 0.18, EAVE_Y, WALL, Color(0, 0, 0, 0), false)
 		m.prism(cr, EAVE_Y, ROOF_Y, WALL, Color(0, 0, 0, 0), false)
-		m.prism(cr, ROOF_Y, ROOF_Y + 0.35, TRIM, Color(0, 0, 0, 0), false)
-		_soft_prism(m, cr, ROOF_Y + 0.35, PARAPET_Y, WALL, roof, 0.05)
+		m.prism(cr, ROOF_Y, ROOF_Y + 0.35, TRIM, Roof.TERRACE, false)
 	_colliders(m, ring)
 	var sides := _sides(kit, ring)
 	# the entrance: the street side nearest a street, at its middle
@@ -75,15 +76,14 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 		for k in sides.size():
 			var s: Dictionary = sides[k]
 			_side(m, s, lod, float(s.street) >= 0.0 and float(s.street) <= STREET_M, k == entry)
-	# corner chhatris on the parapet
-	if lod <= 2:
-		for q in ring:
-			var c := _inset(ring, q, 1.6)
-			if c != Vector2.INF:
-				Parts.chhatri(m, Vector3(c.x, PARAPET_Y, c.y), 1.3, 3.4, maxi(lod, 1), WALL, TRIM, 4, false)
 	# the shikharas over the sanctum: two tall spires and a smaller one between, set back from the entrance front
-	var top := PARAPET_Y
 	var spires := _spire_spots(ring, sides, entry)
+	# the terrace, the parapet and the roof fittings; the corner chhatris on their pedestals (the pedestal corners)
+	if lod <= 2:
+		var corners := Roof.build(m, ring, _chamfer(ring, CHAMFER_M) if lod == 0 else ring, ROOF_Y + 0.35, PARAPET_Y, WALL, TRIM, lod, spires, sides[entry] if entry >= 0 else {})
+		for c: Vector2 in corners:
+			Parts.chhatri(m, Vector3(c.x, PARAPET_Y, c.y), 1.3, 3.4, maxi(lod, 1), WALL, TRIM, 4, false)
+	var top := PARAPET_Y
 	for sp: Dictionary in spires:
 		var at: Vector2 = sp.c
 		var h: float = sp.h
@@ -366,19 +366,6 @@ static func _clear(ring: PackedVector2Array, c: Vector2) -> float:
 		var q := Geometry2D.get_closest_point_to_segment(c, ring[k], ring[(k + 1) % ring.size()])
 		d = minf(d, c.distance_to(q))
 	return d if Geometry2D.is_point_in_polygon(c, ring) else -d
-
-
-## A corner pulled `by` m inside the ring along its bisector; INF when the corner is too flat to hold a chhatri.
-static func _inset(ring: PackedVector2Array, q: Vector2, by: float) -> Vector2:
-	var k := ring.find(q)
-	var p := ring[(k - 1 + ring.size()) % ring.size()]
-	var r := ring[(k + 1) % ring.size()]
-	var d1 := (p - q).normalized()
-	var d2 := (r - q).normalized()
-	if absf(d1.dot(d2)) > 0.6:
-		return Vector2.INF
-	var c := q + (d1 + d2).normalized() * by * 1.41
-	return c if _clear(ring, c) > 1.0 else Vector2.INF
 
 
 static func _square(c: Vector2, h: float) -> PackedVector2Array:

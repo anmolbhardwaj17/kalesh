@@ -4,18 +4,60 @@
  "evidence": "Golden street study P2-158 (2026-11-19): Esri World Imagery of the corridor (0.3 m a pixel, capture date not given), the owner's Street View frames of Netaji Subhash Marg (October 2025, harness/design/reference/owner/netaji_subhash_marg/01 to 06), the owner photos of the Chowk (harness/design/reference/owner/chandni_chowk_main/06 to 09, current per the owner 2026-11-18), the target photos harness/design/target/PD-01/ and final_network.json draft 24",
  "restyle": [
   {
-   "rings": [[[77.2355834, 28.6546787], [77.2363301, 28.6546786], [77.2363302, 28.6553193], [77.2355835, 28.6553193], [77.2355834, 28.6546787]]],
+   "rings": [[[77.2355834, 28.6546787], [77.2364017, 28.6546786], [77.2364018, 28.6553553], [77.2355835, 28.6553554], [77.2355834, 28.6546787]]],
    "types": {"low_row_market": 0.75, "trade_row": 0.25},
    "floors": [1, 3],
    "tints": ["painted_red", "red_orange_plaster", "brick_red"],
-   "evidence": "Old Lajpat Rai Market (the model of Radio Market), plot M2 and M3 of golden: low red-painted blocks of one to three storeys with AC units and dishes (Street View 03, October 2025; satellite: a grid of small flat roofs between the Radio Market lane, y 4.627, and the lane at y 4.706). Today the bake puts three to five storey shop-houses there (GOLDEN_STREET.md section 3). Types are market and hardware kits only: the building set of PD-01 (heritage_fort_precinct, districts.json, P2-121) allows office, hardware and market kits, and ZONE-01 stops the bake on any other."
+   "lots": true,
+   "evidence": "Old Lajpat Rai Market (the model of Radio Market), plot M2 and M3 of golden: low red-painted blocks of one to three storeys with AC units and dishes (Street View 03, October 2025; satellite: a grid of small flat roofs between the Radio Market lane, y 4.627, and the lane at y 4.706). Today the bake puts three to five storey shop-houses there (GOLDEN_STREET.md section 3). Types are market and hardware kits only: the building set of PD-01 (heritage_fort_precinct, districts.json, P2-121) allows office, hardware and market kits, and ZONE-01 stops the bake on any other. P2-433: game km x 0.600 to 0.680, y 4.631 to 4.706 (the east edge to the market footpath, the north edge to the lane), and the lots the generator cuts in its rows take it too."
   },
   {
-   "rings": [[[77.2359926, 28.6553824], [77.2363813, 28.6553824], [77.2363813, 28.655599], [77.2359926, 28.655599], [77.2359926, 28.6553824]]],
+   "rings": [[[77.2355834, 28.6543539], [77.2364017, 28.6543538], [77.2364017, 28.6546786], [77.2355834, 28.6546787], [77.2355834, 28.6543539]]],
+   "types": {"low_row_market": 0.5, "trade_row": 0.5},
+   "floors": [1, 3],
+   "tints": ["painted_red", "red_orange_plaster", "brick_red"],
+   "lots": true,
+   "evidence": "P2-433: plot M1 of golden, the Radio Market lane mouth with low red market blocks of one and two storeys on both corners (Street View 03, October 2025), and the blocks south of the lane that the fixed views pd01_top, pd01_market_fp_s and pd01_fortside_to_market see within 150 m (game km x 0.600 to 0.680, y 4.595 to 4.631): the market continues south of the lane as low red rows, never the four and five storey grey admin blocks of the precinct profile (look-judge PD-01 2026-11-25, v37)."
+  },
+  {
+   "rings": [[[77.2349697, 28.6546787], [77.2355834, 28.6546787], [77.2355835, 28.6553554], [77.2349697, 28.6553554], [77.2349697, 28.6546787]]],
+   "types": {"trade_row": 0.6, "low_row_market": 0.4},
+   "floors": [2, 3],
+   "tints": ["faded_pink", "painted_red", "brick_red", "red_orange_plaster"],
+   "lots": true,
+   "evidence": "P2-433: the back of Old Lajpat Rai Market west of plot M2 and M3 (game km x 0.540 to 0.600, y 4.631 to 4.706), seen from pd01_top and pd01_fortside_to_market within 150 m: the market grid of small flat roofs on the satellite runs on to the lanes of the old city, low trade rows of two and three storeys in old plaster and red paint (Street View 03 and 05, October 2025), not the 63 m grey admin slab and the five storey block the profiles drew."
+  },
+  {
+   "rings": [[[77.2349697, 28.6553554], [77.2364018, 28.6553553], [77.2364018, 28.655617], [77.2349697, 28.6556171], [77.2349697, 28.6553554]]],
    "types": {"trade_row": 0.6, "low_row_market": 0.4},
    "floors": [2, 4],
-   "tints": ["faded_pink", "brown_cream", "lime_plaster", "painted_red"],
-   "evidence": "Plot M5 of golden: the old market fronts north of the lane at y 4.706, two to four storeys with peeling plaster, blue tarp awnings, a telecom mast on one roof and the green and white arched shrine front (Street View 05, October 2025)."
+   "tints": ["faded_pink", "painted_red", "brick_red", "red_orange_plaster"],
+   "lots": true,
+   "evidence": "Plot M5 of golden: the old market fronts north of the lane at y 4.706, two to four storeys with peeling plaster, blue tarp awnings, a telecom mast on one roof and the green and white arched shrine front (Street View 05, October 2025). P2-433: the colours are the red and faded pink of the market side (Street View 03 and 05; the drive and footpath views read red-painted or old plaster, within 15 degrees of hue of the red of photo 03), no beige or lime; game km x 0.540 to 0.680 (the rows behind the front in view of the fixed views) and its lots, which stood at four and five storeys outside the old ring."
+  },
+  {
+   "rings": [[[77.2348674, 28.6557975], [77.2362586, 28.6557975], [77.2362586, 28.655987], [77.2348675, 28.655987], [77.2348674, 28.6557975]]],
+   "types": {"shop_house": 0.6, "bazaar_block": 0.4},
+   "floors": [3, 4],
+   "tints": ["faded_pink", "cream", "faded_green", "faded_blue"],
+   "lots": true,
+   "evidence": "P2-433: plot C1 of golden, the Chowk south fronts west of the Lal Mandir (game km x 0.530 to 0.666, y 4.755 to 4.776): shop-houses of three and four storeys with added floors (owner photos 06 and 07 of the Chowk; the layout study chandni_chowk_main_layout.md: three to five storeys, capped at four in PD-01 by the golden study), in the old fronts colours of the area profile."
+  },
+  {
+   "rings": [[[77.2348675, 28.6561043], [77.2365246, 28.6561042], [77.2365246, 28.6563388], [77.2348675, 28.6563389], [77.2348675, 28.6561043]]],
+   "types": {"shop_house": 0.6, "bazaar_block": 0.4},
+   "floors": [3, 4],
+   "tints": ["faded_pink", "painted_red", "brick_red", "red_orange_plaster"],
+   "lots": true,
+   "evidence": "P2-433: plot C2 of golden, the Chowk north fronts (game km x 0.530 to 0.692, y 4.789 to 4.815): shop-houses of three and four storeys (owner photos 06 and 07), the corner block on the crossing included, in the red and faded pink of the market side that the drive view reads with them (Street View 03); the lots here stood at five and six storeys (look-judge PD-01 2026-11-25, v37: grey blocks of four to six storeys from the drive view)."
+  },
+  {
+   "rings": [[[77.2348675, 28.6563389], [77.2365246, 28.6563388], [77.2365246, 28.6569253], [77.2348675, 28.6569254], [77.2348675, 28.6563389]]],
+   "types": {"trade_row": 0.6, "low_row_market": 0.4},
+   "floors": [2, 3],
+   "tints": ["painted_red", "red_orange_plaster", "brick_red", "faded_pink"],
+   "lots": true,
+   "evidence": "P2-433: the wholesale market blocks behind the Chowk north fronts west of Netaji Subhash Marg (game km x 0.530 to 0.692, y 4.815 to 4.880), seen from pd01_south_drive within 150 m: the layout study chandni_chowk_main_layout.md names Lajpat Rai Market and Bhagirath Palace there, deep blocks of small shops on internal lanes; built as low red-painted market rows of two and three storeys like Old Lajpat Rai Market on the same road (Street View 03, October 2025), never the four and five storey grey blocks the drive view showed (look-judge PD-01 2026-11-25, v37)."
   }
  ],
  "clear": [

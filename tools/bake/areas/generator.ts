@@ -179,7 +179,10 @@ export function planParcels(input: ParcelInput): ParcelPlan {
   };
   const infill = infillLots({ edges: input.edges.filter((e) => e.cls !== 'footway' && e.cls !== 'path' && e.cls !== 'steps' && e.cls !== 'cycleway'), raster, index: after, viewAt, onRoad, tileOf: (x, z) => tileOf(x + input.offset.x, z + input.offset.z) });
   lap('infill');
-  const lots: GraphFootprint[] = infill.lots.map((l) => ({ id: l.id, source: 'generator', ring: l.ring, area: l.area, height: null, levels: null, tags: { building: 'yes', 'gen:origin': 'infill', 'gen:profile': l.profile } }));
+  const cut: GraphFootprint[] = infill.lots.map((l) => ({ id: l.id, source: 'generator', ring: l.ring, area: l.area, height: null, levels: null, tags: { building: 'yes', 'gen:origin': 'infill', 'gen:profile': l.profile } }));
+  // (P2-433) the restyle rings that take their lots too: a lot keeps its outline and takes the ring's style
+  const lotRings = input.blueprints.map((b) => ({ ...b, restyle: (b.restyle ?? []).filter((r) => r.lots === true) })).filter((b) => b.restyle.length);
+  const lots = lotRings.length ? restyleFootprints(cut, lotRings, input.project).footprints : cut;
   const footprints = [...odd.footprints, ...lots].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   return {
     input, footprints, sampler, views, raster, odd, blueprint: { lines: bp.lines, blocks: bp.blocks, replaced: bp.replaced }, infill,

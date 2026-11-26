@@ -9,6 +9,7 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const LandmarkModel := preload("res://world/landmarks/landmark_model.gd")
 const PrincelyHouse := preload("res://world/landmarks/recipes/princely_house.gd")
+const TempleRoof := preload("res://world/landmarks/recipes/jain_temple_roof.gd")
 
 var t
 var tree: SceneTree
@@ -246,3 +247,53 @@ func test_every_level_meets_the_next_with_one_reach() -> void:
 	for row: Array in rows:
 		for mi: Node in row:
 			mi.free()
+
+
+## P2-433 (look-judge PD-01 2026-11-25, v25 to v27: from the top view "a plain red box ... no parapet, tanks or roof
+## detail"): the Lal Mandir's roof is a terrace inside a parapet, never a slab at the parapet's top; it carries its
+## fittings (the black tanks); and nothing above the terrace that faces the sky is a board, a plaque, a door or a jali
+## (the part "screens"): no lettered or board surface on a roof face, at every near level.
+func test_the_lal_mandir_roof_is_a_terrace_with_a_parapet_and_fittings() -> void:
+	var lm: Dictionary = {}
+	for c: Dictionary in cases():
+		if c.id == "lal_mandir":
+			lm = c
+	var r := KitBuild.build(lm)
+	var plan := 30.0 * 40.0
+	for lod in 3:
+		var terrace := 0.0
+		var at_top := 0.0
+		var dark := 0
+		var sky_boards := 0
+		var parts: Dictionary = r.levels[lod].parts
+		for part: String in parts:
+			for k: String in parts[part]:
+				var a: Array = parts[part][k]
+				var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+				var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
+				var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+				for i in range(0, idx.size(), 3):
+					var p0 := v[idx[i]]
+					var p1 := v[idx[i + 1]]
+					var p2 := v[idx[i + 2]]
+					var n := (p1 - p0).cross(p2 - p0)
+					var area := n.length() * 0.5
+					if area < 1e-6:
+						continue
+					var up := absf(n.normalized().y) > 0.9
+					var y := (p0.y + p1.y + p2.y) / 3.0
+					var col := cols[idx[i]]
+					if y > 9.9 and col.is_equal_approx(TempleRoof.TANK):
+						dark += 1
+					if not up:
+						continue
+					if absf(y - 9.95) < 0.02:
+						terrace += area
+					if absf(y - 10.6) < 0.02:
+						at_top += area
+					if y > 9.9 and part != "temple":
+						sky_boards += 1
+		t.ok(terrace >= plan * 0.6, "lal_mandir level %d: the terrace at 9.95 m covers %.0f m2 of the 1,200 m2 plan (60 percent at least)" % [lod, terrace])
+		t.ok(at_top <= plan * 0.15, "lal_mandir level %d: at the parapet's top only the coping and the pedestals (%.0f m2, 15 percent at most), no slab" % [lod, at_top])
+		t.ok(dark > 0, "lal_mandir level %d: the black roof tanks stand on the terrace (%d dark triangles over it)" % [lod, dark])
+		t.ok(sky_boards == 0, "lal_mandir level %d: no board, plaque, door or jali faces the sky over the terrace (%d triangles)" % [lod, sky_boards])

@@ -21,6 +21,11 @@ export interface ProfileView {
   frontage: [number, number];
   /** Wall colours: the palette word and its swatch as 0xRRGGBB. */
   colours: { word: string; rgb: number }[];
+  /**
+   * (P2-433) Every palette word's swatch (0xRRGGBB): a colour word a blueprint asks for that `colours` lacks is built
+   * from it (a restyle ring's red market in the fort precinct, whose own colours are greys and creams).
+   */
+  swatches?: Readonly<Record<string, number>>;
   wear: number;
   /** Shops on the street frontage of the ground floor. */
   shops: boolean;
@@ -93,12 +98,14 @@ export function viewOf(m: Merged, kind: 'area' | 'rule', palette: Readonly<Recor
   const words = getPath(v, 'buildings.colours');
   const colours = (Array.isArray(words) ? words : []).filter((w): w is string => typeof w === 'string' && typeof palette[w] === 'string').map((word) => ({ word, rgb: hex(palette[word] as string) }));
   if (!colours.length) colours.push({ word: 'cream', rgb: hex(palette['cream'] ?? '#e8dcc0') });
+  const swatches: Record<string, number> = {};
+  for (const [w, c] of Object.entries(palette)) if (typeof c === 'string') swatches[w] = hex(c);
   const setback = pair(getPath(v, 'buildings.setback_m'), [0, 3]);
   const gf = String(getPath(v, 'buildings.ground_floor') ?? '');
   const railings = getPath(v, 'house_railings');
   const freq = (k: string, d: number): number => (isObj(railings) && isObj(railings[k]) ? level((railings[k] as { frequency?: unknown }).frequency, d) : d);
   return {
-    key: `${kind}:${m.id}`, kind, id: m.id, archetype: m.archetype, mix, floors, pmf: floorPmf(floors), setback, frontage: pair(getPath(v, 'buildings.frontage_m'), [6, 20]), colours,
+    key: `${kind}:${m.id}`, kind, id: m.id, archetype: m.archetype, mix, floors, pmf: floorPmf(floors), setback, frontage: pair(getPath(v, 'buildings.frontage_m'), [6, 20]), colours, swatches,
     wear: Math.min(1, Math.max(0, num(getPath(v, 'wear'), 0.4))), shops: /shop|shutter|market|stall|store/i.test(gf), shopEvery: /a shop in every street bay/i.test(gf), balcony: freq('balcony_grilles', 0.5), parapet: freq('roof_parapets', 0.5),
     continuous: setback[1] <= 1 || /every street frontage|shutter to shutter|wall to wall/i.test(gf),
   };
