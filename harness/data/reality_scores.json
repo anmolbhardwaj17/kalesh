@@ -1234,17 +1234,17 @@
     },
     {
       "id": "lamp_street_pole",
-      "task": "P2-155",
-      "date": "2026-11-19",
+      "task": "P2-430",
+      "date": "2026-11-26",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-155 4262245",
-      "commit": "4262245",
+      "by": "verifier P2-430 f70c55f",
+      "commit": "f70c55f",
       "source": {
-        "report": "harness/data/critic/P2-155/2026-11-19_2.json",
+        "report": "harness/data/critic/P2-430/2026-11-26.json",
         "role": "verifier",
-        "task": "P2-155",
-        "commit": "4262245"
+        "task": "P2-430",
+        "commit": "f70c55f"
       },
       "sheet": "harness/reports/reality/lamp_street_pole.jpg",
       "refs": [
@@ -1254,31 +1254,31 @@
         "harness/design/reference/reality/lamp_street_pole/03.jpg"
       ],
       "scores": {
-        "shape": 7.5,
-        "size": 8,
-        "material": 7.5,
-        "wear": 7.5,
-        "detail": 7,
-        "mounting": 8,
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 7,
         "light": 7.5,
-        "game": 8
+        "game": 7
       },
       "view": "road",
       "why": {
-        "shape": "tapered pole, kinked curved arms and slab heads now seen on the head board; arms bend in straight kinks, the head is a flat slab",
-        "size": "Road bar 7.5, average 7.6, passes. The new head board shows the head is the weakest part. Next: an LED lens plate and vents on the slab, smoother arm curves",
-        "material": "weathered grey steel with a few rust specks, no paint layer",
-        "wear": "weathered steel and strap read, unchanged since round 2",
-        "detail": "the head board shows a plain flat slab with no lens, vents or bracket detail, so the head detail is thin",
-        "mounting": "Road bar 7.5, average 7.6, passes. The new head board shows the head is the weakest part. Next: an LED lens plate and vents on the slab, smoother arm curves",
-        "light": "no readable lamp glow on the head at night",
-        "game": "Road bar 7.5, average 7.6, passes. The new head board shows the head is the weakest part. Next: an LED lens plate and vents on the slab, smoother arm curves"
+        "shape": "tapered tubular mast with two swept arms and flat LED heads reads as the twin-arm mast of owner photo 01 (2025-10), arms a little short and straight against the photo (mast_corridor_2m_south_day, mast_street_head_2m_day",
+        "size": "about 10 m mast, heads over road and footpath (mast_street_q3_day, mast_corridor_10m_night",
+        "material": "grey painted steel with a faint grain, no galvanised sheen (mast_street_foot_2m_day",
+        "wear": "paint is one clean grey from foot to head; photo masts have grime and rust at the foot and bird stains under the heads, none here (mast_street_foot_2m_day, mast_street_head_side_day",
+        "detail": "fins, spigot and two LED modules on the head, but no door plate, no cable gland, no number tag, no foot flange bolts (mast_street_head_2m_day",
+        "mounting": "stands on the footpath with a collar and a cast shadow, foot sits flat (mast_street_foot_2m_day",
+        "light": "warm white LED lens glows and lights road and kerb in a pool, no light on the head's top (mast_corridor_2m_up_night, pd01_south_drive_nc_night",
+        "game": "reads as a Delhi road mast at play range, clean at 2 m (mast_corridor_2m_south_day"
       },
-      "average": 7.63,
-      "meets": true,
-      "pass": true,
-      "notes": "Road bar 7.5, average 7.6, passes. The new head board shows the head is the weakest part. Next: an LED lens plate and vents on the slab, smoother arm curves",
-      "status": "ok",
+      "average": 6.69,
+      "meets": false,
+      "pass": false,
+      "notes": "Average 6.7. Under 7.0 and the wear line is under 6. Next: rust and grime at the foot band, bird stains and water streaks under the heads, a door plate with bolts and a tag, a flange with four nuts",
+      "status": "redo",
       "round": 2,
       "history": [
         {
@@ -1310,6 +1310,23 @@
             "material": 7.5,
             "wear": 7.5,
             "detail": 7.5,
+            "mounting": 8,
+            "light": 7.5,
+            "game": 8
+          }
+        },
+        {
+          "date": "2026-11-19",
+          "scorer": "critic",
+          "by": "verifier P2-155 4262245",
+          "average": 7.63,
+          "pass": true,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 7.5,
+            "wear": 7.5,
+            "detail": 7,
             "mounting": 8,
             "light": 7.5,
             "game": 8
