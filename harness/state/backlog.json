@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T16:48:29.384Z",
+  "updated": "2026-11-26T16:48:32.873Z",
   "phases": [
     {
       "id": "P0",
@@ -11040,7 +11040,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "The one-bake part moved to P2-243 (2026-11-17); this task keeps the rest after the golden street gate."
+        "The one-bake part moved to P2-243 (2026-11-17); this task keeps the rest after the golden street gate.",
+        "RP-96 (2026-11-26): P2-468 streams the pilot set and the frame set side by side in normal play (a composite index, no rebake of the pilot). This task still makes one bake of both; the composite is retired when it lands."
       ],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "opus",
