@@ -432,3 +432,8 @@ Why: the rule asks that the player can read the road at night; lighting tree cro
 - Badges: BICHHOO also on the bonnet's front lip (the body file's badge block names the bonnet lip; the real car has no word there, so it is the parody's own); plates are the plate sheet's invented Delhi plate as pack marks (`cell: plate`) over the file's blank plates, front and rear.
 Why: the P2-344 verifier's night head lamps were flat white blobs (the whole lamp node glowed), the import left one fixed paint and blank plates, and the owner asked for random colours (2026-11-25).
 By: builder P2-341.
+
+## 2026-11-26 Corridor grade by light: a blue hour, a grey haze, a cool night horizon (P2-431)
+Decision: the dusk key is a blue-grey blue hour (sky top and horizon from the owner's dusk photo chandni_chowk_main 08, clouds and their city glow grey, the haze a warm dust grey kept off the sky with fog_sky_affect 0.12, the shade near neutral, a small warm shadow tint, the halo narrowed to 18 degrees); the afternoon haze and horizon are a pale dusty grey (warm hue kept, saturation down); the night horizon is a cool grey. Materials untouched. The check is by region (sky, walls, ground) against photo 08, not by frame mean, with the region view of the material probe; the top view, which sees no sky, takes its sky from a level view at the same place and height (pd01_top_sky).
+Why: look-judge PD-01 2026-11-25 read the dusk frames as one pink or orange tint and the day top view as one sepia; the owner's photo shows a cool sky over warm lit fronts and paving. The FIDELITY_BAR "distance haze warm (keep)" line still holds: the haze hue stays warm, only its saturation dropped.
+By: builder P2-431.
