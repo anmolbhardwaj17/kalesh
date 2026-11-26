@@ -1,0 +1,141 @@
+// P2-365: the people and the ambient sound of a zone (from the golden street's P2-162 script; GOLDEN_STREET.md section
+// 6 rows 6 and 10 to 13), in the light the game is started with (--query "time=15&people=on" day, "time=19&people=on"
+// dusk, "time=22&people=on" night: a harness run has people only when it asks). The zone's record in
+// harness/data/zone_views.json gives the views with their class (rows.row10.views, poses from `views`), the ranges of
+// each row and the close range targets (people.close). The camera stands in each view; nothing is moved or started by
+// the script: the zone wakes by itself when the camera comes near. Per view, over `samples` seconds: the people the
+// camera sees by the counting rule (inside the frustum, within 80 m, a clear ray to the head: people('view')), the
+// median taken, and people('check') (nobody in a live lane, inside geometry, off the ground or inside another person).
+// Then the zone's own numbers (people('info'): alive in the corridor, the drivers at the stand, clones side by side)
+// and the sound (audio('events') over the run: horns and vendor calls a minute, the longest silence). A row the zone
+// does not list is not checked.
+// Params: zone (required), shots (true: a shot per view, people_<view without the zone prefix>_<light>), only ([views]),
+// samples (5), strict (false: the numbers are printed and only the hard rules fail; true: every range fails the script).
+const S = window.__sim;
+const D = S.D;
+const P = window.__scriptParams || {};
+const Z = window.__zoneViews ? window.__zoneViews(P.zone) : { ok: false, reason: 'the driver has no __zoneViews (harness/bin/godotdriver.mjs)' };
+if (!Z.ok) return S.failed(`zone_people.js: ${Z.reason}`);
+const R = Z.zone.rows || {};
+const R10 = R.row10 || {};
+const PREFIX = `${Z.id.toLowerCase().replace(/[^a-z0-9]/g, '')}_`;
+// [name, x, z, heading, camera height m, class]: the views of row 10 in its order (the first one wakes the zone)
+const poseOf = new Map(Z.zone.views.map((v) => [v[0], v]));
+const VIEWS = Object.entries(R10.views || {}).map(([n, cls]) => [...poseOf.get(n), cls]);
+// row 10: [min, max] people in view by light and class, and the least walking
+const RANGES = R10.ranges || {};
+const within = (v, r) => v >= (r[0] === null ? -Infinity : r[0]) && v <= (r[1] === null ? Infinity : r[1]);
+const want = (r) => (r[1] === null ? `${r[0]} or more` : r[0] === null ? `${r[1]} or less` : `${r[0]} to ${r[1]}`);
+const samples = P.samples || 5;
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
+const hour = D.state().time ? D.state().time.hour : 15;
+const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
+const out = { light, hour, views: {} };
+const problems = [];
+const soft = [];
+const range = (ok, text) => { if (!ok) (P.strict ? problems : soft).push(text); };
+let first = true;
+for (const [name, x, z, heading, h, cls] of VIEWS) {
+  if (P.only && !P.only.includes(name)) continue;
+  const rad = (heading * Math.PI) / 180;
+  const fx = Math.sin(rad);
+  const fz = -Math.cos(rad);
+  await D.teleport([x - fx * 14, 0, z - fz * 14]);
+  await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
+  const y = D.state().player.pos[1];
+  await D.setCamera({ pos: [x, y + h, z], target: [x + fx * 40, y + h + 0.5, z + fz * 40] });
+  if (first) {
+    let info = null;
+    await S.until(async () => { info = await D.people('info'); return info && info.ready; }, { sim: 40, label: 'the people zone is awake' });
+    await D.audio('events', { reset: true });
+    await S.waitSim(3);
+    first = false;
+  }
+  await S.waitSim(1.5);
+  const counts = [];
+  const walking = [];
+  let last = null;
+  for (let i = 0; i < samples; i++) {
+    last = await D.people('view', { reach: 80 });
+    counts.push(last.count);
+    walking.push(last.walking);
+    await S.waitSim(1);
+  }
+  const check = await D.people('check');
+  const v = { class: cls, inView: median(counts), walking: median(walking), samples: counts, standing: last.standing, sitting: last.sitting, hidden: last.hidden, beyond80: last.far,
+    inLane: check.inLane, inGeometry: check.inGeometry, offGround: check.offGround, overlaps: check.overlaps, closest: check.closest };
+  out.views[name] = v;
+  S.log(`PEOPLE ${name} (${cls}, ${light}): in view ${v.inView} (walking ${v.walking}, standing ${v.standing}, sitting ${v.sitting}; hidden ${v.hidden}, beyond 80 m ${v.beyond80}); in lanes ${v.inLane}, inside geometry ${v.inGeometry}, off the ground ${v.offGround}, overlaps ${v.overlaps}, closest pair ${v.closest} m`);
+  if (check.inLane > 0 || check.inGeometry > 0 || check.offGround > 0 || check.overlaps > 0) problems.push(`${name}: ${check.inLane} people in a live lane, ${check.inGeometry} inside geometry, ${check.offGround} off the ground, ${check.overlaps} inside each other: ${JSON.stringify(check.bad).slice(0, 500)}`);
+  const r = (RANGES[light] || {})[cls];
+  if (r) {
+    range(v.inView >= r[0] && v.inView <= r[1], `${name}: ${v.inView} people in view, want ${r[0]} to ${r[1]} by ${light}`);
+    range(v.walking >= r[2], `${name}: ${v.walking} walking, want ${r[2]} or more`);
+  }
+  if (P.shots) await S.shot(`people_${name.startsWith(PREFIX) ? name.slice(PREFIX.length) : name}_${light}`);
+}
+// close range (1.5 to 3 m on foot, VERIFY.md "Severity rule"): the camera about 2.4 m from the first person each target
+// of people.close picks (for PD-01 a group at the market fronts, one at the forecourt, one in the Chowk and the people
+// waiting on the east footpath)
+if (P.shots) {
+  const listed = await D.people('info', { list: true });
+  // an open bound: [lo, hi] with null for none, both ends left out
+  const open = (v, b) => !b || ((b[0] === null || v > b[0]) && (b[1] === null || v < b[1]));
+  const match = (p, f) => (!f.kind || p.kind === f.kind) && (!f.pose || p.pose === f.pose) && open(p.pos[0], f.x) && open(p.pos[2], f.z);
+  const targets = ((Z.zone.people || {}).close || []).map(([name, f, off]) => [name, listed.people.find((p) => match(p, f)), off]);
+  for (const [name, t, off] of targets) {
+    if (!t) continue;
+    // from the offset of the target (south-east for most), a little above eye height, looking at the chest
+    await D.teleport([t.pos[0] + 16, 0, t.pos[2] + 16]);
+    await D.setCamera({ pos: [t.pos[0] + off[0], t.pos[1] + 1.55, t.pos[2] + off[1]], target: [t.pos[0], t.pos[1] + 1.15, t.pos[2]], fov: 55 });
+    await S.waitSim(1.0);
+    await S.shot(`people_close_${name}_${light}`);
+  }
+  // the animals: the first pigeon of a flock by day, a sleeping dog at night, from 2 m at knee height
+  const an = (await D.people('info')).animals;
+  for (const [id, at] of Object.entries(an.at || {})) {
+    await D.teleport([at[0] + 16, 0, at[2] + 16]);
+    await D.setCamera({ pos: [at[0] + 1.5, at[1] + 0.55, at[2] + 1.3], target: [at[0], at[1] + 0.12, at[2]], fov: 50 });
+    await S.waitSim(1.0);
+    await S.shot(`people_close_${id}_${light}`);
+  }
+}
+const info = await D.people('info');
+const R6 = (R.row6 || {}).drivers || null;
+const R11 = (R.row11 || {}).corridor || {};
+const R12 = R.row12 || {};
+const R13 = R.row13 || null;
+out.zone = { alive: info.alive, corridor: info.corridor, walking: info.walking, standing: info.standing, sitting: info.sitting, waiting: info.waiting, want: info.want, sex: info.sex, age: info.age,
+  looks: info.looks, distinct: info.distinct, clones: info.clones, byStand: info.byStand, byPath: info.byPath, skipped: info.skipped, tickUs: info.tickUs, bodies: info.bodies };
+S.log(`PEOPLE zone ${info.zone} (${light}): alive ${info.alive} (corridor ${info.corridor}), walking ${info.walking}, standing ${info.standing}, sitting ${info.sitting}; want ${JSON.stringify(info.want)}; sex ${JSON.stringify(info.sex)}, age ${JSON.stringify(info.age)}; ${info.distinct} distinct looks in colour, clones ${JSON.stringify(info.clones)}; drivers at the stand ${info.byStand.stand_drivers || 0}; tick ${JSON.stringify(info.tickUs)} us; draws ${info.bodies.draws}, triangles ${info.bodies.triangles}`);
+out.zone.animals = info.animals;
+S.log(`PEOPLE animals ${JSON.stringify(info.animals)}`);
+for (const [animal, r] of Object.entries(R12[light] || {})) {
+  const n = info.animals[animal] || 0;
+  range(within(n, r), animal === 'pigeon' ? `${n} pigeons on the forecourt, want some by ${light}` : `${n} ${animal}s, want ${want(r)} at ${light === 'night' ? 'night' : light}`);
+}
+S.log(`PEOPLE wake ${JSON.stringify(info.wakeMs)}`);
+S.log(`PEOPLE by stand ${JSON.stringify(info.byStand)} by path ${JSON.stringify(info.byPath)} skipped ${JSON.stringify(info.skipped)}`);
+if (info.clones.sideBySide > 0) problems.push(`${info.clones.sideBySide} pairs of people alike side by side (within 3 m)`);
+if (R11[light]) range(within(info.corridor, R11[light]), `${info.corridor} people alive in the corridor, want ${want(R11[light])} by ${light}`);
+if (R6 && R6.lights.includes(light)) range(within(info.byStand[R6.stand] || 0, R6.range), `${info.byStand[R6.stand] || 0} drivers at the stand, want ${want(R6.range)}`);
+// the sound
+const audio = await D.audio('info');
+const ev = audio.events;
+out.audio = { zone: audio.zone, active: audio.active, light: audio.light, beds: audio.beds, layers: audio.layers, bus: audio.bus, missing: audio.missing, sounds: audio.sounds, seconds: ev.seconds, kinds: ev.kinds, silence: ev.silence, masterMuted: audio.masterMuted };
+const kind = (k) => (ev.kinds[k] ? ev.kinds[k].perMin : 0);
+S.log(`AUDIO zone ${audio.zone} (${audio.light}): beds ${JSON.stringify(audio.beds)}; layers ${Object.entries(audio.layers).map(([k, l]) => `${k.replace('sfx_amb_layer_', '')} ${l.db} dB${l.playing ? '' : ' off'}`).join(', ')}; bus peak ${JSON.stringify(audio.bus && audio.bus.peakDb)} dB; over ${ev.seconds} s: horns ${kind('horn')} a minute, vendor calls ${kind('vendor')}, bells ${kind('bell')}, pigeons ${kind('pigeons')}, dog ${kind('dog')}; longest silence ${ev.silence.longestS} s; placeholders ${audio.sounds.placeholders} of ${audio.sounds.ids}, missing ${JSON.stringify(audio.missing)}`);
+if (!audio.active) problems.push('the ambient sound is not active in the zone');
+if (audio.missing.length) problems.push(`sounds with no file: ${audio.missing.join(', ')}`);
+const SOUND = R13 ? R13[light] || null : null;
+if (SOUND && ev.seconds >= R13.min_s) {
+  if (SOUND.horn) range(within(kind('horn'), SOUND.horn), `${kind('horn')} horns a minute, want ${want(SOUND.horn)}${light === 'night' ? ' at night' : ''}`);
+  if (SOUND.vendor) range(within(kind('vendor'), SOUND.vendor), `${kind('vendor')} vendor calls a minute, want ${want(SOUND.vendor)}`);
+  if (SOUND.silence_s !== undefined) range(ev.silence.longestS <= SOUND.silence_s, `a silence of ${ev.silence.longestS} s, want none over ${SOUND.silence_s} s`);
+}
+await D.setCamera(null);
+for (const s of soft) S.log(`OUT OF RANGE ${s}`);
+out.outOfRange = soft;
+if (problems.length) return S.failed(problems.join('; '), out);
+return S.ok(out);
