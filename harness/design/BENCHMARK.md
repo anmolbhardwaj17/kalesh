@@ -124,3 +124,21 @@ An **import flag** sets D to 0 for that view: any object, layout, grade or sign 
 - Every craft finding cites the game frame and names the craft line. It says "more wear at the step edges", never "add the planter from the frame".
 - If the photo set for a place has fewer than three dated photos, the checker stops and asks for photos. It does not fall back on the game frame.
 - The checker reports the two scores apart, with the worst line of each first.
+
+## Look judge: the frame pass (moved from look-judge.md, P2-445)
+
+The look judge reads this section before its first frame, in a zone packet and in the exam. The agent file keeps the steps and points here; the lines below are the detail, word for word as they stood in `.claude/agents/look-judge.md` "Every fault in every frame" and "Checks you missed in the exam of 2026-11-26" (P2-165).
+
+**Region questions** (step 1 of "Every fault in every frame"): sky and grade (one hue over all?); far landmarks (seated on the ground or hanging above the horizon?); road (its finish: gloss, sheen? paint and wear?); paving (which way its lines run against the road; a kerb or a flush edge where surfaces meet?); fronts (each board: a plain flat text card or real, worn? glass and what is inside; column spacing and corridor depth against the photos); stairs, doors, walks (where each leads: into an awning, board, wall?); fittings (what holds each); props, vehicles; plants (each crown's shape and colour, not only repeats); people (body shape, pose); shadow edges.
+
+**Checks you missed in the exam of 2026-11-26 (caught 49 of 60).** The cap is 8 findings a frame. Spend it on the specific faults below before the general ones: an "empty street", "too clean" or "flat surface" note never takes the place of one of these. Name each in the owner's plain words.
+
+- Shop interiors at night: do the goods fit the board's trade (a medical store shows medicines), and is the same shelf unit repeated across shops? Bright flat boxes that show the whole inside, evenly lit, are half_done.
+- Stairs: trace the climb from foot to top. An awning, board, balcony or wall over the climb is urban_logic.
+- Shadow edges on paving and road, at full size: a regular dotted, halftone or dithered edge is look_style.
+- Tree crowns on their own: top silhouette, leaf cluster shape and colour against neem or jamun photos, not only repeats. Cards, blobs, sparse crowns or a tree that looks half made are half_done.
+- People in frame: shoulders, arms and torso against a normal pose. Bulged shoulders or pinned arms are people.
+- Boards: a plain text-only board with no logo, mark or local script, or a hotel board that should be a vertical neon, is not_from_photos ("basic board").
+- Colonnades: pillar spacing and walkway depth against the study (4 to 5 m deep). A narrow or abrupt corridor is wrong_scale.
+- The far landmark: does its base sit on the ground? Sky under it or a gap at its base is floating ("floats above the horizon").
+- Paving: which way its bands and joint lines run. Lines that cross the walking direction or go against the road are urban_logic ("paving lines run the wrong direction").
