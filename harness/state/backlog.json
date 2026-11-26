@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T21:47:51.181Z",
+  "updated": "2026-11-26T21:47:54.618Z",
   "phases": [
     {
       "id": "P0",
@@ -20562,6 +20562,29 @@
       "notes": [],
       "created": "2026-11-26T21:47:51.180Z",
       "type": "system"
+    },
+    {
+      "id": "P2-483",
+      "phase": "P2",
+      "title": "Warm game for shots: keep one game process open between shoot calls",
+      "desc": "Process review 2026-11-27: a shoot call costs 2 to 3 minutes, mostly boot (8.7 s per scenario load now, 2.6 s on 14 Nov) and city load. Keep one hidden game process per checkout warm between shoot.mjs calls (reset state between scripts), and find why boot grew from 2.6 to 8.7 s.",
+      "accept": [
+        "Two shoot calls in a row: the second starts in under 15 s (times printed)",
+        "Boot time cause named with numbers",
+        "Shots identical warm and cold (diff printed)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:47:54.618Z",
+      "type": "tooling"
     }
   ]
 }
