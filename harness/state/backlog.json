@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T21:24:40.325Z",
+  "updated": "2026-11-26T21:47:44.253Z",
   "phases": [
     {
       "id": "P0",
@@ -20495,6 +20495,28 @@
       "notes": [],
       "created": "2026-11-26T19:22:07.568Z",
       "type": "prop"
+    },
+    {
+      "id": "P2-480",
+      "phase": "P2",
+      "title": "Small look fix template: 3 acceptance lines for owner fix tasks",
+      "desc": "FAST BUILD (owner 2026-11-27, process review harness/reports/process/process_review_2026-11-27.md): owner fix tasks pass on the complaint. Add a 'fix' type to harness/data/accept_templates.json with 3 lines (the fix shown at the owner's view before and after, its shots read, tests and scenarios green with 0 console errors); task.mjs add --type fix uses it; the brief digest for fix tasks drops the 'read against the rulebooks', wide shot and registry lines. Retag the open owner-walk fixes (P2-442, P2-443) to fix.",
+      "accept": [
+        "task.mjs add --type fix makes a task with exactly the 3 fix lines (printed)",
+        "brief of a fix task has no rulebook-read, wide-shot or registry line (printed)",
+        "vitest on the touched files green, one file at a time",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T21:47:44.252Z",
+      "type": "tooling"
     }
   ]
 }
