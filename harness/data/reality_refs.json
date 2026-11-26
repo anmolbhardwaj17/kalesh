@@ -2317,6 +2317,44 @@
         "lic": "CC BY-SA 2.0",
         "title": "Suzuki Alto 800 GL 2014.jpg"
       }
+    ],
+    "car_dents": [
+      {
+        "file": "harness/design/reference/reality/car_dents/00.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Red_Car_With_Severe_Sideswipe_Damage.jpg",
+        "date": "2026-10-22",
+        "basis": "exif",
+        "author": "SutKartonu",
+        "lic": "CC0",
+        "title": "Red Car With Severe Sideswipe Damage.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/car_dents/01.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Car_damage_on_fender_observed_in_a_parking_lot.jpg",
+        "date": "2026-04-10",
+        "basis": "exif",
+        "author": "Shixart1985",
+        "lic": "CC BY 2.0",
+        "title": "Car damage on fender observed in a parking lot.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/car_dents/07.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Opel_Vivaro_181300.jpg",
+        "date": "2026-03-07",
+        "basis": "exif",
+        "author": "Trop86",
+        "lic": "CC0",
+        "title": "Opel Vivaro 181300.jpg"
+      },
+      {
+        "file": "harness/design/reference/reality/car_dents/15.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Damaged_car_parked_on_gravel_with_broken_front_end_and_dirty_headlight.jpg",
+        "date": "2023-12-02",
+        "basis": "exif",
+        "author": "Shixart1985",
+        "lic": "CC BY 2.0",
+        "title": "Damaged car parked on gravel with broken front end and dirty headlight.jpg"
+      }
     ]
   }
 }

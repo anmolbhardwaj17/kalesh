@@ -1875,34 +1875,51 @@
     },
     {
       "id": "kit_stair",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-434",
+      "date": "2026-11-26",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "666e984b",
       "sheet": "harness/reports/reality/kit_stair.jpg",
       "refs": [
-        "harness/design/reference/reality/kit_stair/03.jpg",
-        "harness/design/reference/reality/kit_stair/00.jpg"
+        "harness/design/reference/reality/kit_stair/03.jpg"
       ],
       "scores": {
         "shape": 6,
-        "size": 6,
-        "material": 6,
+        "size": 7,
+        "material": 5,
         "wear": 5,
         "detail": 5,
-        "mounting": 6,
+        "mounting": 7,
         "light": 6,
         "game": 6
       },
-      "average": 5.75,
+      "average": 5.88,
+      "meets": false,
       "pass": false,
-      "notes": "Outside stair with green railing on the facade: present and readable. Steps thin and the stair floats a little off the wall; real ones are concrete with MS railings, stained and stacked with pots.",
+      "notes": "Round 2: stairs only on plain bays clear of doors, openings and awnings (moved, not dropped); first flight runs down to the street (foot piece), yard walls get a plain bay under the flight. Steps still thin slabs, no wear on treads.",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 5.75,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 6,
+            "material": 6,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 6,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     },
     {
       "id": "kit_tank",

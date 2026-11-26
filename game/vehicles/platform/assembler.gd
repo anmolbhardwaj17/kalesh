@@ -11,6 +11,7 @@
 ##   frees its node, so the car is back to its merged draw calls. Answers the hinge report.
 ## - drive(input, kmh): the lamp states of the player's car from the pedals and the gear (player_extras.gd, the
 ##   player's car only; a traffic car never steps it). set_lamps(opts): the light switches (low, high, hazard, fog).
+## - dent_materials(): the body materials the damage (damage/car_damage.gd, P2-336) sets its dent field on.
 ## - pool: the player's head lamp spots at the lamp mounts (P2-333), lit with the beams.
 ## No class_name: loaded by path.
 extends RefCounted
@@ -40,6 +41,9 @@ var amounts := {}
 var _hidden := {}
 var _mats: Array[ShaderMaterial] = []
 var _free_mats: Array[ShaderMaterial] = []
+## The player's dent bake (damage/dent_bake.gd, set by car_damage.gd): a part apart's mesh takes the slots of its
+## vertices in the merged body, so the baked dents move it where they move the shut part.
+var dent_bake: RefCounted = null
 ## The body paint's wear 0..1 (the build sheet's `wear`, P2-341) and the paint the car took (a list's pick or the
 ## sheet's colour).
 var wear := 0.0
@@ -218,11 +222,16 @@ func part_node(id: String) -> Node3D:
 		var m := BodyPack.mesh(pack, pair[0], 0, pair[1], offset - piv, "pack_part_" + id)
 		if m == null:
 			continue
+		if pair[2] == "Body" and dent_bake != null:
+			m = dent_bake.slotted(m, dent_bake.part_slots(pair[0]))
 		var mi := MeshInstance3D.new()
 		mi.name = pair[2]
 		mi.mesh = m
 		if pair[2] == "Glass":
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		else:
+			# its vertices are about the pivot: the dents (P2-336, Lean frame) read them back where the shut part is
+			mi.set_instance_shader_parameter("dent_shift", piv)
 		n.add_child(mi)
 	parts_root.add_child(n)
 	nodes[id] = n
@@ -451,6 +460,12 @@ func _lamp(k: String, v: float) -> void:
 	for m: ShaderMaterial in _mats + _free_mats:
 		m.set_shader_parameter(k, v)
 	_light_pool()
+
+
+## The body materials that draw dents (P2-336, damage/car_damage.gd): the merged body (its shadow mesh too) and the
+## parts apart. Glass and lamps never dent.
+func dent_materials() -> Array[ShaderMaterial]:
+	return [_mats[0], _free_mats[0]]
 
 
 ## The stripe test material on the paint (section 8; the bay_zebra_* views).

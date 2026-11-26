@@ -17,8 +17,8 @@
   "role_clear": [{"parts": "^(lamp|lens)_tail_", "below_y": 0.7, "roles": [3, 7], "_why": "P2-341: the tail lamp node holds the bumper's reflector housing (white, y 0.46 to 0.55) and the brake section reaches down into it: lit as a tail or brake lamp it glowed pink-white in the bumper at night; a reflector is not lit, nor the clear cover over it (the reverse lamps keep role 4)"}],
   "roles": {"indicator|indi": 5, "headlight_f\\.3$": 5, "rev": 4, "^breaklight": 7, "taillight|rear light": 3, "fog": 6, "head|front light|led": 1},
   "parts": {
-    "bumper_f": {"budget": 5000, "_why": "P2-460: the bumpers and the grille weigh more in the share of level 1 at 4,700 (the bumper_f budget 5,000, the grille 3,000, bumper_r 3,500): cut by the kind weights, the front bumper's openings and the grille opened most of the see-through pixels at 6 to 7 m (shade.mjs --holes: 2,690 against 2,112 weighted, from the P2-460 dump)"},
-    "grille": {"budget": 3000},
+    "bumper_f": {"budget": 5000, "damage": {"dent_m": 0.1}, "_damage_why": "P2-336 round 2: the kind's 6 cm cap read as a light knock on a 60 km/h head-on beside the dent photos (a crushed fascia goes back 10 cm and more); the front plate is a mark on this part and moves with it", "_why": "P2-460: the bumpers and the grille weigh more in the share of level 1 at 4,700 (the bumper_f budget 5,000, the grille 3,000, bumper_r 3,500): cut by the kind weights, the front bumper's openings and the grille opened most of the see-through pixels at 6 to 7 m (shade.mjs --holes: 2,690 against 2,112 weighted, from the P2-460 dump)"},
+    "grille": {"budget": 3000, "damage": {"dent_m": 0.08}, "_damage_why": "P2-336 round 2: the grille goes back with the bumper and the bonnet lip on a head-on (the kind's 3 cm left it standing proud of a crushed nose)"},
     "bumper_r": {"budget": 3500},
     "lamp_tail_l": {"budget": 300, "_why": "P2-460: 300 and the lens 150, the weights of the share of level 1 at 4,700. P2-455: at the traffic levels a tail lamp and its lens held 1,800 of level 1's 11,600 triangles (the kind's cap); a lamp at 10 m reads with a quarter of that"},
     "lamp_tail_r": {"budget": 300},

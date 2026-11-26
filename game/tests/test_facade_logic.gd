@@ -50,11 +50,56 @@ func test_a_stair_clears_doors_openings_and_awnings() -> void:
 	t.ok(float(g3[0]) < Facade.Stairs.STAIR_CLEAR_M, "a stair over a hardware shop runs into its opening or awning (%.2f m to %s)" % [g3[0], g3[1]])
 
 
+## A wall of bays: one column a bay (3 m apart along x), a ground floor bay of `parts[i]` and a blank first floor bay;
+## the columns of facade_logic.gd _columns.
+func _wall(parts: Array, kit := "gali") -> Dictionary:
+	var bays := []
+	for i in parts.size():
+		var g := _bay(str(parts[i]), 3.0 * i, 0.0, kit, 3.4 / 3.2)
+		g.key = i * 2
+		g["c"] = 7
+		var u := _bay("up_blank", 3.0 * i, 3.4, kit, 3.1 / 3.2)
+		u.key = i * 2 + 1
+		u["c"] = 7
+		bays.append(g)
+		bays.append(u)
+	return Facade._columns(bays)
+
+
+func test_a_stair_by_a_door_moves_to_a_clear_bay() -> void:
+	# the hash puts a stair over the door (bay 2): it moves to the nearest bay whose stair clears (bay 4 or 0: the
+	# plain bays beside the door and the shop are too close), not beside another stair
+	var cols := _wall(["gf_plain", "gf_shop", "gf_door", "gf_plain", "gf_plain", "gf_plain", "gf_plain"])
+	var at_x := {}
+	for col: Dictionary in cols.list:
+		at_x[roundi(float(col.bays[0].o.x))] = col
+	var hashed := func(col: Dictionary) -> int: return 1 if roundi(float(col.bays[0].o.x)) == 6 else 0
+	var stats := {}
+	var st := Facade.Stairs.plan(cols, hashed, stats)
+	var to := -1
+	for k: Vector4i in st.at:
+		to = roundi(float(cols.by[k].bays[0].o.x))
+	t.ok(int(stats.stairMoved) == 1 and int(stats.stairDropped) == 0 and to == 9, "the stair over the door moved to the plain bay beside it at 9 m (%s, stats %s)" % [to, stats])
+	t.ok(st.add.size() == 1 and st.add.has(7), "its blank bay takes the stair (%s)" % [st.add])
+	# its first flight reaches the ground: the ground floor 3.4 m, the floor it climbs from 3.1 m
+	t.ok(st.stretch.has(7) and absf(float(st.stretch[7]) - 3.4 / 3.2) < 0.01, "the first flight is drawn down to the ground (%s)" % [st.stretch])
+	# a wall with no clear bay drops it and says so
+	var stats2 := {}
+	var cols2 := _wall(["gf_shop", "gf_door", "gf_shop"])
+	var st2 := Facade.Stairs.plan(cols2, func(col: Dictionary) -> int: return 1 if roundi(float(col.bays[0].o.x)) == 3 else 0, stats2)
+	t.ok(st2.at.is_empty() and int(stats2.stairDropped) == 1, "a wall of shops and a door drops the stair (%s)" % [stats2])
+	# a stair already clear stays where the hash put it
+	var stats3 := {}
+	var st3 := Facade.Stairs.plan(cols, func(col: Dictionary) -> int: return 1 if roundi(float(col.bays[0].o.x)) == 15 else 0, stats3)
+	t.ok(int(stats3.stairKept) == 1 and st3.add.is_empty(), "a clear stair stays (%s)" % [stats3])
+
+
 func test_the_golden_street_facades_keep_the_rules() -> void:
 	var lib: RefCounted = Buildings.library()
 	var bt: BoardTrades = lib.boards
 	var stats := {}
 	var kept_stairs := 0
+	var moved_stairs := 0
 	var bad_stairs := 0
 	var upper_bad := 0
 	var blade_bad := 0
@@ -95,8 +140,15 @@ func test_the_golden_street_facades_keep_the_rules() -> void:
 						kept_stairs += 1
 						if not Facade.stair_clear(col, cols):
 							bad_stairs += 1
-					if spec.piece in Facade.UPPER_SIGNS and (int(b.rank) > Facade.TOP_SIGN_FLOOR or not gpart in Facade.SHOP_GROUND):
+					if spec.piece in Facade.UPPER_SIGNS and not (plan.swap as Dictionary).has(b.key) and (int(b.rank) > Facade.TOP_SIGN_FLOOR or not Facade.upper_ok(spec.piece, gpart)):
 						upper_bad += 1
+			# (round 2) the stairs moved to this column
+			for b: Dictionary in col.bays:
+				if int(b.rank) == 1 and (plan.add.get("%s.stair" % b.kit, {}) as Dictionary).has(b.key):
+					kept_stairs += 1
+					moved_stairs += 1
+					if not Facade.stair_clear(col, cols):
+						bad_stairs += 1
 		# every picked board: its text, the trade rule, and no twin near on a front facing its way
 		for pid: String in plan.pick:
 			var piece := pid.get_slice(".", 1)
@@ -110,10 +162,7 @@ func test_the_golden_street_facades_keep_the_rules() -> void:
 							continue
 						if Facade.twin_near(ft, b0.o, b0.n, grid):
 							twins += 1
-						var wc := Vector2i(floori(float(b0.o.x) / Facade.TWIN_M), floori(float(b0.o.z) / Facade.TWIN_M))
-						if not grid.has(wc):
-							grid[wc] = []
-						(grid[wc] as Array).append({"text": ft, "o": b0.o, "n": b0.n, "key": -5})
+						Facade.twin_add(grid, ft, b0.o, b0.n, -5)
 				continue
 			for key: int in plan.pick[pid]:
 				var b: Dictionary = by_key[key]
@@ -133,14 +182,38 @@ func test_the_golden_street_facades_keep_the_rules() -> void:
 						blade_bad += 1
 				if Facade.twin_near(text, b.o, b.n, grid, key):
 					twins += 1
-				var gc := Vector2i(floori(float(b.o.x) / Facade.TWIN_M), floori(float(b.o.z) / Facade.TWIN_M))
-				if not grid.has(gc):
-					grid[gc] = []
-				(grid[gc] as Array).append({"text": text, "o": b.o, "n": b.n, "key": key})
+				Facade.twin_add(grid, text, b.o, b.n, key)
 				picked += 1
 	print("    facade plan (slowest tile %.0f ms on a worker) on %d tiles: %s; stairs kept %d, by a door or awning %d; upper boards off the rule %d; boards picked %d, twins %d, blades off their trade %d" % [plan_ms, TILES.size() + 1, stats, kept_stairs, bad_stairs, upper_bad, picked, twins, blade_bad])
-	t.ok(int(stats.get("stairCols", 0)) > 0 and kept_stairs > 0, "the tiles keep outside stairs (%d of %d stair columns)" % [stats.get("stairKept", 0), stats.get("stairCols", 0)])
+	# (round 2) a stair by a door or awning moves to a clear bay of its wall: most stair columns keep a stair
+	var cols_n := int(stats.get("stairCols", 0))
+	var stood := int(stats.get("stairKept", 0)) + int(stats.get("stairMoved", 0))
+	t.ok(cols_n > 0 and stood * 2 >= cols_n and moved_stairs > 0, "the tiles keep most outside stairs: %d kept and %d moved of %d stair columns, %d dropped (%d over a neighbour's roof)" % [stats.get("stairKept", 0), stats.get("stairMoved", 0), cols_n, stats.get("stairDropped", 0), stats.get("stairDroppedHigh", 0)])
 	t.ok(bad_stairs == 0, "no kept stair stands by a door, opening or awning (%d)" % bad_stairs)
 	t.ok(upper_bad == 0, "no upper board above floor %d or over no shop (%d)" % [Facade.TOP_SIGN_FLOOR, upper_bad])
 	t.ok(picked > 100 and blade_bad == 0, "every picked board draws a cell of its own, blades over shops their trade (%d of %d off)" % [blade_bad, picked])
 	t.ok(twins == 0, "no board text twice within %d m on one front in a tile (%d)" % [Facade.TWIN_M, twins])
+
+
+
+
+
+func test_the_twin_band_follows_how_far_modules_stand_past_a_seam() -> void:
+	# (round 2) a fixed 50 m band hid half the board texts over most of a tile and missed the far reaches (1_-20: a
+	# building's modules about 150 m past its square); the band is the twin range plus the reach across each edge
+	var far := TileReader.read("res://world/tiles/1_-20.ktl")
+	if not far.ok:
+		t.ok(true, "no tile 1_-20 in this bake")
+		return
+	var r := Facade.Seams.reach_of(far)
+	var most := maxf(maxf(r[0], r[1]), maxf(r[2], r[3]))
+	t.ok(most > 100.0, "the modules of 1_-20 stand %.0f m past its square at most (%s)" % [most, r])
+	var tile := TileReader.read("res://world/tiles/2_-19.ktl")
+	var bands := Facade.Seams.bands(tile, Facade.TWIN_M)
+	t.ok(bands[0] >= Facade.TWIN_M + r[1] and bands[0] < 250.0, "2_-19's west band takes in 1_-20's reach east (%s)" % [bands])
+	var lines := Facade._lines(tile)
+	t.ok(lines.size() == 4 and float(lines[1][3]) >= Facade.TWIN_M, "every edge has a band of the twin range at least (%s)" % [lines])
+
+
+
+

@@ -10,6 +10,7 @@ const VehicleBody := preload("res://vehicles/vehicle_body.gd")
 const Susp := preload("res://vehicles/platform/suspension.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const PlayerExtras := preload("res://vehicles/platform/player_extras.gd")
+const CarDamage := preload("res://vehicles/platform/damage/car_damage.gd")
 ## What the body collides with: the world (1), vehicles (2) and characters on foot (4).
 const MASK := 7
 const SETTLE_REACH := 60.0  # how far below the wheel ray a settle looks for ground after place()
@@ -78,6 +79,7 @@ var _lean_node: Node3D
 var rig: RefCounted = null
 var body_kit: RefCounted = null  # a platform car's assembled body pack (P2-329, platform/assembler.gd; vehicle_body.gd)
 var extras: RefCounted = null  # the player's platform car only: exhaust and engine note (P2-328, platform/player_extras.gd)
+var damage: RefCounted = null  # the player's platform car with a body pack only: hits, dents, health (P2-336, platform/damage/car_damage.gd)
 var _built := false
 var _stepped := false
 var _settling := false

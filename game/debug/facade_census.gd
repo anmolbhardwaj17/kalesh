@@ -18,7 +18,7 @@ const BoardTrades := preload("res://world/kits/board_trades.gd")
 const PARTS := ["gf_shop", "gf_door", "gf_plain", "gf_colonnade", "gf_arcade", "gf_gate", "up_window", "up_balcony", "up_jharokha", "up_blank", "up_strip", "up_glass", "roof_parapet"]
 
 
-static func run(b: RefCounted, at: Variant, radius: float) -> Dictionary:
+static func run(b: RefCounted, at: Variant, radius: float, city: Node = null) -> Dictionary:
 	var lib: RefCounted = b.lib
 	var bt: BoardTrades = lib.boards
 	var r2 := radius * radius
@@ -47,11 +47,22 @@ static func run(b: RefCounted, at: Variant, radius: float) -> Dictionary:
 			else:
 				pieces.append(d)
 	var cols := Facade._columns(bays)
-	var rep := {"stairs": {"flights": 0, "near": 0, "door": 0, "opening": 0, "awning": 0, "noGround": 0, "pastWindow": 0, "bad": []},
+	var rep := {"stairs": {"flights": 0, "near": 0, "door": 0, "opening": 0, "awning": 0, "noGround": 0, "pastWindow": 0, "columns": 0,
+		"blankBays": 0, "perHundredBlank": 0.0, "groundBays": 0, "perHundredGround": 0.0, "floating": 0, "sunk": 0, "footChecked": 0, "footUnknown": 0, "bad": []},
 		"boards": {"signs": 0, "twins": 0, "twinBoards": 0, "aboveFloor2": 0, "aboveFloor2OverShop": 0, "noShop": 0, "wrongTrade": 0, "picked": 0,
 			"shopNamesNoShop": 0, "noShopFaces": 0, "bad": [], "twinList": []},
 		"mirrored": {"modules": 0}}
 	var signs := []
+	# (round 2) how many stairs a facade carries: flights and stair columns over the blank upper bays and the ground
+	# floor bays in the circle (emptiness as a number)
+	var stair_cols := {}
+	var flights := []
+	for bb: Dictionary in bays:
+		if bb.inside:
+			if str(bb.part) == "up_blank":
+				rep.stairs.blankBays += 1
+			elif str(bb.part).begins_with("gf_"):
+				rep.stairs.groundBays += 1
 	for p: Dictionary in pieces:
 		if not p.inside:
 			continue
@@ -60,8 +71,12 @@ static func run(b: RefCounted, at: Variant, radius: float) -> Dictionary:
 		var bay: Dictionary = _bay_in(col, p)
 		var rank := int(bay.get("rank", -1))
 		var gpart: String = str(col.ground.part) if not col.is_empty() and not (col.ground as Dictionary).is_empty() else ""
-		if piece == "stair":
+		if piece == "stair" or piece == "stair_foot":
+			p["foot"] = piece == "stair_foot"
+			p["yard"] = col.is_empty() or (col.ground as Dictionary).is_empty()
 			_stair(rep.stairs, p, col, bay, cols)
+			stair_cols[Vector2i(roundi(float(p.o.x) * 2.0), roundi(float(p.o.z) * 2.0))] = true
+			flights.append(p)
 			continue
 		if piece in Facade.UPPER_SIGNS or piece == "wallboards":
 			var bd: Dictionary = rep.boards
@@ -69,7 +84,9 @@ static func run(b: RefCounted, at: Variant, radius: float) -> Dictionary:
 				bd.aboveFloor2 += 1
 				if gpart == "gf_shop":
 					bd.aboveFloor2OverShop += 1
-			var shop := gpart in Facade.SHOP_GROUND if piece != "wallboards" else (not col.is_empty() and Facade._beside(col, cols, "gf_door"))
+			# (round 2) the boards of a plain wall stand on it, naming the businesses up the stair (shopNamesNoShop counts
+			# one that names a shop trade)
+			var shop := Facade.upper_ok(piece, gpart) if piece != "wallboards" else (not col.is_empty() and gpart == "gf_plain")
 			if not shop:
 				bd.noShop += 1
 				if (bd.bad as Array).size() < 12:
@@ -95,6 +112,12 @@ static func run(b: RefCounted, at: Variant, radius: float) -> Dictionary:
 		if float(p.det) < 0.0 and (piece in Facade.FRONT or piece in Facade.UPPER_SIGNS or piece in ["blade", "wallboards", "overboard", "small", "enamel", "notice", "wallsign"]):
 			rep.mirrored.modules += 1
 	_twins(rep.boards, signs)
+	if city != null:
+		_feet(rep.stairs, flights, city)
+	var sd: Dictionary = rep.stairs
+	sd.columns = stair_cols.size()
+	sd.perHundredBlank = snappedf(100.0 * float(sd.flights) / maxf(1.0, float(sd.blankBays)), 0.1)
+	sd.perHundredGround = snappedf(100.0 * float(sd.columns) / maxf(1.0, float(sd.groundBays)), 0.1)
 	return rep
 
 
@@ -161,10 +184,10 @@ static func _bay_in(col: Dictionary, p: Dictionary) -> Dictionary:
 static func _stair(st: Dictionary, p: Dictionary, col: Dictionary, bay: Dictionary, cols: Dictionary) -> void:
 	st.flights += 1
 	var rank := int(bay.get("rank", -1))
-	var row := {"x": snappedf(p.o.x, 0.1), "y": snappedf(p.o.y, 0.1), "z": snappedf(p.o.z, 0.1), "rank": rank}
+	var row := {"x": snappedf(p.o.x, 0.1), "y": snappedf(p.o.y, 0.1), "z": snappedf(p.o.z, 0.1), "rank": rank, "n": [snappedf(p.n.x, 0.01), snappedf(p.n.y, 0.01)]}
 	if col.is_empty() or (col.ground as Dictionary).is_empty() or rank < 1:
 		st.noGround += 1
-		if (st.bad as Array).size() < 12:
+		if (st.bad as Array).size() < 4:
 			row["why"] = "no ground bay"
 			(st.bad as Array).append(row)
 		return
@@ -187,6 +210,50 @@ static func _stair(st: Dictionary, p: Dictionary, col: Dictionary, bay: Dictiona
 		if (st.bad as Array).size() < 12:
 			row["why"] = "%s of %s at %.2f m" % [g[1], g[2], float(g[0])]
 			(st.bad as Array).append(row)
+
+
+## (round 2) Where each flight's foot stands (the bottom of its first riser, kit_fittings.gd _stair x -1.35, 0.55 m out
+## from the wall): on the landing of the flight under it, or on the ground (a ray down from just over it, the world's
+## colliders): `floating` counts a foot more than 0.1 m over both, `sunk` one more than 0.6 m under the ground.
+static func _feet(st: Dictionary, flights: Array, city: Node) -> void:
+	var tops := {}
+	for p: Dictionary in flights:
+		var c := Vector2i(roundi(float(p.o.x) * 2.0), roundi(float(p.o.z) * 2.0))
+		if not tops.has(c):
+			tops[c] = []
+		(tops[c] as Array).append(float(p.o.y))
+	for p: Dictionary in flights:
+		# the floor under the flight; a first flight runs on FOOT_EXTRA_M below it, into the street
+		var foot := float(p.o.y) - Facade.Stairs.MODULE_H * float(p.sy)
+		var extra := Facade.Stairs.Fittings.FOOT_EXTRA_M * float(p.sy) if p.get("foot", false) else 0.0
+		var c := Vector2i(roundi(float(p.o.x) * 2.0), roundi(float(p.o.z) * 2.0))
+		var landed := false
+		for y: float in tops[c]:
+			if absf(y - foot) < 0.3:
+				landed = true
+		if landed:
+			continue
+		var ax: Vector3 = p.ax
+		var at := Vector3(p.o.x, foot, p.o.z) + ax * -1.35 + Vector3(p.n.x, 0.0, p.n.y) * 0.55
+		var ray: Dictionary = city.ground_at(at.x, at.z, foot + 2.0, true)
+		if not ray.hit:
+			# no collider under it (a tile at the ring's edge): not judged
+			st.footUnknown += 1
+			continue
+		st.footChecked += 1
+		# over 0: the ground lies under the floor; a first flight reaches down `extra` further
+		var over := foot - extra - float(ray.y)
+		var row := {"x": snappedf(at.x, 0.1), "y": snappedf(foot, 0.01), "z": snappedf(at.z, 0.1), "ground": snappedf(float(ray.y), 0.01),
+			"yard": p.get("yard", false), "first": p.get("foot", false)}
+		if over > 0.1:
+			st.floating += 1
+			if (st.bad as Array).size() < 16:
+				(st.bad as Array).append(row.merged({"why": "foot %.2f m over the ground" % over}))
+		elif over < -(extra + 0.6):
+			# the floor under the flight more than 0.6 m under the street: steps buried
+			st.sunk += 1
+			if (st.bad as Array).size() < 16:
+				(st.bad as Array).append(row.merged({"why": "floor %.2f m under the ground" % -(over + extra)}))
 
 
 ## A board as the kit shader draws it: {o, n, piece, kit, text, trade (of its cell), room (its bay's), picked}, or {}.
@@ -241,7 +308,7 @@ static func _faces(bt: BoardTrades, p: Dictionary, piece: String) -> Array:
 				g = 0
 				tg = 0
 			if not ns.is_empty():
-				cell = int(ns[(pick + slot * 3) % ns.size()])
+				cell = int(ns[Facade.face_index(pick, slot, ns.size())])
 		if cell < 0:
 			var gn: int = Facade.GROUP_CELLS[g]
 			cell = (int(v2 * gn * 0.9999) + int(v1 * 7.0) * slot + slot * 3) % gn

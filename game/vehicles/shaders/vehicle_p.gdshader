@@ -18,6 +18,27 @@
 // - `zebra`: the stripe test of section 8 (paint reflects horizontal stripes of the sky; the bay_zebra_* views).
 // - `cabin_fill` (P2-455): the daylight through the glass on the interior (class 4), lighter on the faces that look
 //   up, so the seats and dash read as shapes behind the glass by day.
+// - Dents (P2-336, damage/dent_field.gd and dent_bake.gd, VEHICLE_PLATFORM.md section 11): worked out once, when the
+//   field changes, into the car's dent texture `dent_vtx` (dent_bake.gdshader), never per frame. The vertex stage
+//   fetches its move by its slot (CUSTOM1: slot + 1, 0 none; the move is the field's sum at the vertex, held to 0.12 m,
+//   times its dent weight CUSTOM0.g: the part's max dent over 0.12, 0 on glass, lamps and hinges, so no vertex goes past
+//   its part's cap). The pixel stage fetches the cell of the dent grid it is in (the same texture past the vertices'
+//   texels: the four dents that reach the cell most) and evaluates only those, from the uniform arrays (`dent_a` centre
+//   and 1 / radius squared, `dent_b` push direction and depth, `dent_c` scrape direction and amount, `dent_d` the folds'
+//   wave; in the body mesh's frame; a part apart adds its pivot, the instance uniform `dent_shift`): the normal bent by
+//   the field's analytic slope, the push and the folds across the dent (along a scrape on a scraped one; where dents
+//   overlap each one's folds count by its share, so crossing folds never add up to a zig-zag), chipped paint to primer
+//   and bare metal where it is deep, on a fold's ridge and at panel edges (CUSTOM0.b), streaks along a scrape, pale
+//   scuffs on plastic and a painted bumper chipped to black. A pixel in an empty cell does nothing more, and dent_n 0
+//   (an undamaged car, every traffic car today) skips it all, the fetches too.
+// - P2-465: only the parts a dent reaches (`dent_parts`, set with the field: dent_bake.gd part_mask) fetch their moves
+//   and shade dents, and a vertex of no dent weight never fetches.
+// - P2-465 round 2: the shape of bent metal, in the bake (the vertices move: the silhouette breaks) and the pixels
+//   alike (dent_slope): a stiff shoulder, kinked creases with sharp fold lines, and a tent ridge where the push runs
+//   along a face (the bonnet buckles up, the wings out); the creases and the tent move a vertex along its normal (the
+//   bake's normal texture). Chips flake off along the fold lines and worked edges, ragged, with a dark lifted rim, the
+//   pale primer inside and bare steel in the bigger ones; a scrape is fine pale scratches round a core rubbed to bare
+//   steel in streaks of varied width with gaps, and grey-brown smears off the wall beside it.
 // The vehicle_b notes follow.
 // Vehicle body material (P2-054), stylised B: one material per vehicle body. The build (tools/vehicles/build.mjs) bakes
 // each part's colour into COLOR (sRGB encoded: Godot keeps vertex colour in 8 bits) or an atlas cell (UV), its class into UV2.x and ambient occlusion into UV2.y.
@@ -62,6 +83,33 @@ uniform bool zebra = false;
 uniform bool lamp_mask = false;
 // the cabin's daylight share (P2-455): an interior vertex (class 4) adds its colour times this, by how much it looks up
 uniform float cabin_fill = 0.5;
+// the dents (P2-336): see the header
+uniform int dent_n = 0;
+// the dent field, one entry a dent (dent_field.gd uniforms): a (centre, 1 / radius squared), b (push direction, depth),
+// c (scrape direction, amount), d (the folds' wave vector, phase)
+uniform vec4 dent_a[16];
+uniform vec4 dent_b[16];
+uniform vec4 dent_c[16];
+uniform vec4 dent_d[16];
+// the second wave of a dent's creases (P2-465): it bends the crease lines and fades them in and out along their length
+uniform vec4 dent_e[16];
+// the parts a dent reaches (P2-465, dent_bake.gd part_mask): bit (id % 30) of word (id / 30), as part_hide
+uniform ivec4 dent_parts = ivec4(0);
+instance uniform vec3 dent_shift = vec3(0.0);
+// the baked dent texture (dent_bake.gd): dent_w texels a row, the vertices' moves, then from dent_cells0 the grid's cells
+// (dent_gd cells of 1 / dent_gi m from dent_go, x fastest)
+uniform sampler2D dent_vtx : filter_nearest, repeat_disable;
+uniform int dent_w = 2048;
+uniform int dent_cells0 = 0;
+uniform vec3 dent_go = vec3(0.0);
+uniform float dent_gi = 8.333;
+uniform ivec3 dent_gd = ivec3(1);
+// the dents' noise (P2-465, dent_bake.gd noise_tex): 32 cubed random values, filtered, repeating
+uniform sampler3D dent_noise : filter_linear, repeat_enable;
+// a probe switch (car('dents', {view})): bits 1 no move, 2 no bent normal, 4 skip the vertex block, 8 skip the pixel
+// block, 16 no marks (the slope only), 32 no slope (the grid fetch only) (the cost breakdown); 64 the marks' masks
+// (red the fold lines, green where chips are wanted, blue the chips)
+uniform int dent_view = 0;
 // the city's night glow the paint reflects low over the horizon (P2-455 round 2), linear: vehicle_p_glass's night_glow
 uniform vec4 night_glow : source_color = vec4(0.22, 0.17, 0.13, 1.0);
 
@@ -75,6 +123,9 @@ varying float v_role;
 varying float v_edge;
 // the vertex colour in linear (converted once a vertex, not once a pixel: a part's vertices share their colour)
 varying vec3 v_lin;
+// the dents (P2-336): the vertex in the dents' frame before the move, and its dent weight
+varying vec3 v_dp;
+varying float v_dw;
 
 float hash3(vec3 p) {
 	p = fract(p * 0.3183099 + 0.1);
@@ -94,6 +145,149 @@ vec3 srgb_to_lin(vec3 c) {
 	return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c));
 }
 
+// The dents' noise at p (in noise cells: one random value a cell, filtered): one fetch (P2-465)
+float tnoise(vec3 p) {
+	return textureLod(dent_noise, p * 0.03125, 0.0).r;
+}
+
+// The dents' slope and marks at a pixel (its point before the move, its skin's normal, both in the dents' frame): the
+// analytic gradient of the height the field gives along the normal, so the shading of a dent does not follow the long
+// triangles of a cut panel; out: the move over 0.12 m, the strongest fold line, the scrape's direction weighted and its
+// amount (on a face that looks at the push and lies along the scrape), the hollow.
+// P2-465 round 2, the shape of bent metal (the same as the bake, dent_bake.gdshader, and dent_field.gd field(): its
+// FOLD, RISE, SHOULDER and TENT numbers): a push is a stiff shoulder (flat in the middle, a steep smooth wall towards
+// its rim; a scrape keeps its soft bowl); its creases are kinks, an uneven triangle wave (a steep short face, a long
+// flat one, sharp lines between) whose lines a second wave (dent_e) bends and fades along their length; a face the push
+// runs along (the bonnet, the wings and the bumper's top on a head-on) buckles out in a tent ridge across it.
+vec3 dent_slope(vec3 p, vec3 n, ivec4 ids, out float dmg, out float fold, out vec4 scr, out float cav) {
+	vec3 off = vec3(0.0);
+	cav = 0.0;
+	vec3 gh_sum = vec3(0.0);
+	fold = 0.0;
+	vec3 sw = vec3(0.0);
+	float sa = 0.0;
+	// the creases' slope and valley: the strongest creasing push's (cb, round 2; the bake blends them by share)
+	vec3 gb_sum = vec3(0.0);
+	float bk_sum = 0.0;
+	float q_sum = 0.0;
+	int cb = -1;
+	float cb_hk = 0.0;
+	vec3 cb_d = vec3(0.0);
+	float cb_s = 0.0;
+	float cb_h = 0.0;
+	float cb_k = 0.0;
+	vec3 cb_gh = vec3(0.0);
+	vec3 cb_gs = vec3(0.0);
+	float cb_bn = 0.0;
+	float cb_sh = 0.0;
+	float cb_bw = 0.0;
+	float cb_cw = 0.0;
+	for (int j = 0; j < 4; j++) {
+		int i = ids[j];
+		if (i < 0) {
+			break;
+		}
+		vec4 a = dent_a[i];
+		vec3 d = p - a.xyz;
+		float s = dot(d, d) * a.w;
+		vec4 c = dent_c[i];
+		if (s < 1.0) {
+			vec4 b = dent_b[i];
+			float k = 1.0 - s;
+			float e = clamp((s - 0.45) * 1.8182, 0.0, 1.0);
+			float h = b.w * mix(1.0 - e * e * (3.0 - 2.0 * e), k * k, c.w);
+			vec3 gs = d * (2.0 * a.w);
+			vec3 gh = gs * (b.w * mix(-10.909 * e * (1.0 - e), -2.0 * k, c.w));
+			off += b.xyz * h;
+			float bn = dot(b.xyz, n);
+			gh_sum += gh * bn;
+			float sh = smoothstep(0.0, 0.03, b.w);
+			// a scraped dent does not crease: its marks are the streaks (round 2: the folds of a row of scraped dents drew
+			// zig-zag highlights over the front wing and the doors)
+			// (round 2: the creases of the strongest push only, after the loop: where pushes overlap the strongest's folds
+			// win, as the bigger blow buckled the panel last; and none where the push is under 2 mm, their fold under a
+			// millimetre: the 16 dent worst case spent most of its pixels on them)
+			float hk0 = h * k;
+			if (c.w < 1.0 && hk0 > max(0.002, cb_hk)) {
+				cb = i;
+				cb_hk = hk0;
+				cb_d = d;
+				cb_s = s;
+				cb_h = h;
+				cb_k = k;
+				cb_gh = gh;
+				cb_gs = gs;
+				cb_bn = bn;
+				cb_sh = sh;
+				cb_bw = b.w;
+				cb_cw = c.w;
+			}
+			// the shoulder's wall takes the light a little less (never the whole nose)
+			cav = max(cav, e * (1.0 - e) * 4.0 * sh * (1.0 - c.w) * 0.4);
+		}
+		if (c.w > 0.0) {
+			// stretched along the scrape and (round 2) narrowed across it: a wall rubs a band, not the whole panel
+			float al = dot(d, c.xyz);
+			vec3 e = (d - c.xyz * al) * (1.0 + 2.0 * c.w) + c.xyz * (al / (1.0 + 1.5 * c.w));
+			float se = dot(e, e) * a.w;
+			if (se < 1.0) {
+				float face = clamp(-dot(n, dent_b[i].xyz) * 2.0 + 0.3, 0.0, 1.0) * length(cross(n, c.xyz));
+				float ks = (1.0 - se) * c.w * face;
+				sw += c.xyz * ks;
+				sa = max(sa, ks);
+			}
+		}
+	}
+	if (cb >= 0) {
+		vec3 d = cb_d;
+		float h = cb_h;
+		float k = cb_k;
+		vec4 fw = dent_d[cb];
+		vec4 fe = dent_e[cb];
+		float v = dot(d, fe.xyz) + fe.w;
+		float sv = sin(v);
+		float cv = cos(v);
+		float u = dot(d, fw.xyz) + fw.w + 1.6 * sv;
+		vec3 gu = fw.xyz + fe.xyz * (1.6 * cv);
+		float f = fract(u * 0.15915494);
+		bool rise = f < 0.3;
+		float tw = rise ? f * 6.6667 - 1.0 : 1.0 - (f - 0.3) * 2.8571;
+		float am = 0.6 + 0.4 * cv;
+		// (the shading's creases a little deeper than the bake's: FOLD 1.3 moves the vertices)
+		float fa = 1.6 * (1.0 - cb_cw);
+		float g = tw * 0.4 * am;
+		vec3 gg = gu * ((rise ? 1.0610 : -0.4547) * 0.4 * am) - fe.xyz * (0.16 * sv * tw);
+		float hk = h * k;
+		bk_sum = fa * hk * g;
+		gb_sum = fa * (cb_gh * (k * g) - cb_gs * (h * g) + gg * hk);
+		q_sum = 1.0;
+		// the fold lines: the kinks at both ends of the steep face
+		float dk = min(min(f, 1.0 - f), abs(f - 0.3));
+		fold = max(0.0, 1.0 - dk * 10.0) * am * k * cb_sh * fa;
+		// the tent: a sharp ridge across a face the push runs along
+		float x = (cb_s - 0.35 - 0.12 * sv) * 3.3333;
+		float ax = abs(x);
+		if (ax < 1.0) {
+			float t = (1.0 - abs(cb_bn)) * (1.0 - cb_cw);
+			gh_sum -= (cb_gs - fe.xyz * (0.12 * cv)) * (3.3333 * sign(x) * 2.0 * (1.0 - ax) * 0.5 * cb_bw * t);
+			fold = max(fold, (1.0 - ax * 4.0) * t * cb_sh);
+		}
+	}
+	if (q_sum > 0.0) {
+		gh_sum -= gb_sum / q_sum;
+		// and the creases' valleys
+		cav = max(cav, max(0.0, bk_sum / q_sum) / 0.02);
+	}
+	float l = length(off);
+	float sc = l > 0.12 ? 0.12 / l : 1.0;
+	dmg = min(l, 0.12) / 0.12;
+	scr = vec4(sw, sa);
+	vec3 gt = (gh_sum - n * dot(gh_sum, n)) * sc;
+	// overlapping dents add their slopes: held to about 45 degrees, so crossing creases never fold the light over
+	float gl = length(gt);
+	return gl > 1.0 ? gt * (1.0 / gl) : gt;
+}
+
 void vertex() {
 	v_cls = mod(UV2.x, 16.0);
 	v_tex = mod(floor(UV2.x / 16.0 + 0.01), 2.0);
@@ -104,7 +298,24 @@ void vertex() {
 	v_inst = per_instance ? INSTANCE_CUSTOM : vec4(0.0);
 	v_role = round(CUSTOM0.a * 255.0);
 	v_edge = CUSTOM0.b;
+	v_dp = VERTEX + dent_shift;
 	int pid = int(round(CUSTOM0.r * 255.0));
+	// the dents (P2-465): only a part a dent reaches (dent_parts, the bit of its id as part_hide) fetches its move and
+	// shades its dents; every other vertex and pixel of a dented car does nothing more (a crash dents a few parts)
+	bool dpart = false;
+	if (dent_n > 0 && pid > 0) {
+		int dw = pid / 30;
+		int dm = dw == 0 ? dent_parts.x : (dw == 1 ? dent_parts.y : (dw == 2 ? dent_parts.z : dent_parts.w));
+		dpart = ((dm >> (pid - dw * 30)) & 1) == 1;
+	}
+	v_dw = dpart ? CUSTOM0.g : 0.0;
+	// (a vertex of no dent weight never moves: no fetch)
+	if (dpart && CUSTOM1.x > 0.5 && v_dw > 0.0 && (dent_view & 4) == 0) {
+		// the move only, baked (dent_bake.gd): the normal stays the skin's, the pixels bend it (dent_slope)
+		int s = int(CUSTOM1.x + 0.5) - 1;
+		vec4 t = texelFetch(dent_vtx, ivec2(s % dent_w, s / dent_w), 0);
+		VERTEX += (t.xyz - 0.5) * (0.24 * t.a) * ((dent_view & 1) == 1 ? 0.0 : 1.0);
+	}
 	if (pid > 0) {
 		int w = pid / 30;
 		int m = w == 0 ? part_hide.x : (w == 1 ? part_hide.y : (w == 2 ? part_hide.z : part_hide.w));
@@ -296,6 +507,138 @@ void fragment() {
 		spec = mix(spec, 0.3, min(1.0, film + sd * 0.25));
 		// grime in the creases (where the build's occlusion is low)
 		alb *= 1.0 - (1.0 - v_ao) * wr * 0.45;
+	}
+	// a pixel's width on the skin (m), taken where the flow is uniform (dent_n is a uniform): the dents' marks fade
+	// to their mean where they are under a pixel (P2-465)
+	float dpx = 0.0;
+	if (dent_n > 0) {
+		dpx = length(fwidth(v_dp));
+	}
+	// the dents' slope and marks (P2-336), per pixel: never on lamps, the cabin, tyres, rims or a part with no weight
+	if (dent_n > 0 && (dent_view & 8) == 0 && v_dw > 0.001 && c != 5 && c != 6 && c != 7 && c != 4 && c != 10 && c != 11) {
+		// the dents that reach this pixel's cell (dent_bake.gd): none, nothing more
+		ivec3 gc = ivec3(floor((v_dp - dent_go) * dent_gi));
+		ivec4 ids = ivec4(-1);
+		if (all(greaterThanEqual(gc, ivec3(0))) && all(lessThan(gc, dent_gd))) {
+			int k = dent_cells0 + gc.x + dent_gd.x * (gc.y + dent_gd.y * gc.z);
+			ids = ivec4(round(texelFetch(dent_vtx, ivec2(k % dent_w, k / dent_w), 0) * 32.0)) - 1;
+		}
+		float dmg = 0.0;
+		float fold = 0.0;
+		vec4 sv = vec4(0.0);
+		float cav = 0.0;
+		vec3 gt = vec3(0.0);
+		vec3 on = vec3(0.0, 1.0, 0.0);
+		if (ids.x >= 0 && (dent_view & 32) == 0) {
+			on = normalize(transpose(mat3(MODEL_MATRIX)) * wn);
+			gt = dent_slope(v_dp, on, ids, dmg, fold, sv, cav);
+		}
+		float scr = sv.w;
+		if (dmg + scr > 0.0005 && (dent_view & 16) == 0) {
+			if ((dent_view & 2) == 0) {
+				NORMAL = normalize(NORMAL - mat3(VIEW_MATRIX) * (mat3(MODEL_MATRIX) * (gt * min(1.0, v_dw * 1.6))));
+			}
+			// a body-coloured bumper or cladding (class 9 with a light colour) is painted plastic: it chips to black
+			bool painted9 = c == 9 && (paint2.a > 0.0 || dot(v_lin, vec3(0.333)) > 0.12);
+			bool plastic = c == 1 || c == 2 || c == 8 || (c == 9 && !painted9);
+			// the scrape (P2-465 round 2): fine pale scratches along it in a ragged band (their mean where a scratch is
+			// under a pixel, so it never shimmers), a core rubbed to bare metal in streaks of varied width with gaps,
+			// grey-brown smears off the wall beside it, flakes lifted at its edge
+			float pale = 0.0;
+			float core = 0.0;
+			float smear = 0.0;
+			float dark = 0.0;
+			float sedge = 0.0;
+			if (scr > 0.05) {
+				vec3 sx = sv.xyz / max(length(sv.xyz), 1e-5);
+				// across the scrape: the height over it (never from the skin's normal: across the long facets of the
+				// gentle cut a normal-made axis jumped and drew zig-zag streaks on the curved front wing)
+				vec3 ac = abs(sx.y) < 0.95 ? vec3(0.0, 1.0, 0.0) - sx * sx.y : vec3(1.0, 0.0, 0.0) - sx * sx.x;
+				ac /= max(length(ac), 1e-4);
+				float across = dot(v_dp, ac);
+				float along = dot(v_dp, sx);
+				float fine = 1.0 - smoothstep(0.0015, 0.005, dpx);
+				float sn = tnoise(vec3(across * 240.0, along * 2.5, 5.5));
+				// coarse streaks across (2.5 cm) that come and go along the scrape (gaps every half metre or so)
+				float gn = tnoise(vec3(across * 40.0 + 4.0, along * 1.6, 17.5));
+				float band = smoothstep(0.15, 0.45, scr + (gn - 0.5) * 0.35);
+				pale = mix(0.3, smoothstep(0.55, 0.78, sn), fine) * band;
+				// and dark scratches between the pale ones (rubber and wall dust in the grooves)
+				// (at range their mean leans dark: the scrape reads on a light paint too)
+				dark = mix(0.55, 1.0 - smoothstep(0.22, 0.4, sn), fine) * band;
+				core = smoothstep(0.6, 0.78, scr + (gn - 0.5) * 0.8) * mix(0.45, smoothstep(0.55, 0.75, sn), fine);
+				smear = band * (1.0 - core) * smoothstep(0.3, 0.55, gn);
+				sedge = smoothstep(0.1, 0.2, scr) * (1.0 - smoothstep(0.25, 0.4, scr)) * smoothstep(0.55, 0.75, gn);
+			}
+			// chips (P2-465 round 2): flakes of paint off along the fold lines, at panel edges that were worked and at the
+			// scrape's edge, a few in the deepest middle; a ragged edge (two noises) with a darker rim of lifted paint and
+			// grime, the primer inside and bare steel in the middle of the bigger ones. Edges by the noise's own pixel
+			// width, never speckle.
+			// (round 2: flecks, not a field: the first wide mask flaked half the bonnet's tent to primer, which read as frost)
+			float crease = smoothstep(0.5, 1.0, fold) * smoothstep(0.15, 0.5, dmg);
+			float want = max(max(crease, smoothstep(0.7, 1.0, v_edge) * smoothstep(0.5, 0.95, dmg) * 0.5), max(sedge * 0.6, smoothstep(0.95, 1.0, dmg) * 0.15));
+			float off_p = 0.0;
+			float rim = 0.0;
+			float off_m = 0.0;
+			if (want > 0.01) {
+				// (round 2: a third, finer noise frays the flake's edge; the bare steel only in the middle of the biggest)
+				float chip_x = tnoise(v_dp * 19.0 + 3.0) * 0.56 + tnoise(v_dp * 71.0 + 9.0) * 0.26 + tnoise(v_dp * 173.0 + 1.0) * 0.18 + want * 0.22;
+				float aw = max(0.004, 30.0 * dpx);
+				off_p = smoothstep(0.82 - aw, 0.82 + aw, chip_x);
+				rim = smoothstep(0.765 - aw, 0.765 + aw, chip_x) - off_p;
+				off_m = smoothstep(0.95 - aw, 0.95 + aw, chip_x);
+			}
+			alb *= 1.0 - 0.3 * clamp(cav, 0.0, 1.0);
+			if (plastic) {
+				// pale scuffs on plastic: the black grain rubbed grey where it creased or scraped (bare plastic has no paint to
+				// chip: the chips' flecks drew a grey mottle that read as dirt on the grille, P2-465)
+				float scuff = clamp(fold * dmg * 0.5 + pale * 0.9 + core + off_p * 0.6, 0.0, 1.0);
+				alb = mix(alb, vec3(0.13, 0.125, 0.118), scuff * 0.75);
+				rough = mix(rough, 0.85, scuff);
+				spec = mix(spec, 0.25, scuff);
+			} else {
+				// the clear coat crazed along the folds: duller and less glossy (round 2: rougher alone, the bonnet's tent
+				// took a broad haze of the sky and read as frost)
+				float craze = clamp(fold * dmg * 1.5, 0.0, 1.0);
+				rough = mix(rough, 0.42, craze);
+				spec = mix(spec, 0.32, craze);
+				// scratched through the clear coat along the scrape: pale fine lines
+				alb = mix(alb, vec3(0.6, 0.59, 0.56), pale * 0.4);
+				rough = mix(rough, 0.55, pale);
+				// grey-brown smears rubbed off the wall beside the core: a light paint reads the scrape at range by them
+				alb = mix(alb, vec3(0.1, 0.09, 0.078), smear * 0.8);
+				alb = mix(alb, vec3(0.12, 0.11, 0.1), dark * 0.45);
+				// the lifted edge round a chip: a dark rim (broken paint, grime under its lip)
+				alb = mix(alb, alb * 0.22 + vec3(0.01, 0.008, 0.006), rim * 0.9);
+				rough = mix(rough, 0.8, rim);
+				// under the paint: a grey primer, matte, a step darker than a light paint and lighter than a dark one (a painted
+				// bumper: its grey adhesion primer, the black plastic in the middle of the bigger chips; round 1's black chips
+				// read as mud, round 2's first pale primer as frost on a silver car)
+				float pl = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+				vec3 primer = pl > 0.2 ? vec3(0.17, 0.175, 0.18) : vec3(0.34, 0.34, 0.33);
+				alb = mix(alb, painted9 ? vec3(0.16, 0.16, 0.155) : primer, off_p);
+				rough = mix(rough, painted9 ? 0.75 : 0.85, off_p);
+				spec = mix(spec, 0.3, off_p);
+				if (painted9) {
+					alb = mix(alb, vec3(0.03), off_m);
+				} else {
+					// bare steel in the middle of the biggest chips and along the scrape's core: dull and rubbed, never a
+					// mirror (round 2's first polished steel caught the sky and read as white frost)
+					float m = max(off_m, core);
+					alb = mix(alb, mix(vec3(0.3, 0.3, 0.31), vec3(0.4, 0.4, 0.41), core), m);
+					metal = mix(metal, 0.75, m);
+					rough = mix(rough, mix(0.55, 0.42, core), m);
+					spec = mix(spec, 0.4, m);
+				}
+			}
+			// probe view 64: the marks' masks (red the fold lines, green where chips are wanted, blue the chips)
+			if ((dent_view & 64) != 0) {
+				alb = vec3(clamp(fold, 0.0, 1.0), want, off_p);
+				metal = 0.0;
+				rough = 1.0;
+				spec = 0.0;
+			}
+		}
 	}
 	alb *= mix(0.72, 1.0, v_ao);
 	if (!FRONT_FACING && dist < 15.0) {

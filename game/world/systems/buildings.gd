@@ -21,6 +21,8 @@ const ShellCut := preload("res://world/kits/shell_cut.gd")
 const Facade := preload("res://world/kits/facade_logic.gd")
 const ONLY := ["building"]
 const CELL_M := 125.0
+## (P2-434) how far under the open ground a plain bay under a yard wall's stair starts
+const UNDER_SINK_M := 0.3
 ## visibility range ends, measured from a cell's middle (a 125 m cell reaches about 88 m from it)
 const MODULE_RANGE_M := 200.0
 const PIECE_RANGE_M := 120.0
@@ -205,6 +207,10 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	var plan := Facade.plan(tile, library, rooms, back, layers.get("drops", {})) if facade else {"drop": {}, "pick": {}}
 	var drops_of: Dictionary = plan.drop
 	var picks_of: Dictionary = plan.pick
+	# (round 2) pieces the plan adds (moved stairs, an AC or cables where a board went), first flights down to the ground
+	var adds_of: Dictionary = plan.get("add", {})
+	var stretch_of: Dictionary = plan.get("stretch", {})
+	var swaps_of: Dictionary = plan.get("swap", {})
 	var front_of: Dictionary = plan.get("front", {})
 	var gone_keys: Dictionary = plan.get("gone", {})
 	var folds := []
@@ -251,6 +257,13 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 			for ap: String in BACK_PARTS:
 				var am: Mesh = library.mesh_of("%s.%s" % [typ, ap])
 				back_alt.append(_lists(lists, meta, am, "%s.%s" % [typ, ap], false) if am != null else null)
+		# (P2-434) a first floor window bay a stair moved to: drawn as the type's blank bay with the stair, no window pieces
+		var swap_to := []
+		if not swaps_of.is_empty() and part in Facade.Stairs.SWAP_PARTS:
+			var bm: Mesh = library.mesh_of("%s.up_blank" % mid.get_slice(".", 0))
+			var sm: Mesh = library.mesh_of("%s.stair_foot" % kit)
+			if bm != null and sm != null:
+				swap_to = [_lists(lists, meta, bm, "%s.up_blank" % mid.get_slice(".", 0), false), _lists(lists, meta, sm, "%s.stair_foot" % kit, false)]
 		var pieces := []
 		# the pieces this part of the kit carries (facade_logic.gd specs: pieces of one slot, the front sign board P2-048,
 		# share the slot's hash and take back to back ranges of it; wall paint and posters only on solid wall, P2-076)
@@ -258,8 +271,11 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 		var spill_kinds := []
 		for spec: Dictionary in Facade.specs(library, kit, part):
 			var pid := "%s.%s" % [kit, spec.piece]
+			# (P2-434 round 2) a stair's first flight is the foot piece, run on down to the street
+			var foot_m: Mesh = library.mesh_of("%s.stair_foot" % kit) if spec.piece == "stair" else null
 			pieces.append([float(spec.hi), bool(spec.column), _lists(lists, meta, library.mesh_of(pid), pid, spec.piece in SMALL), int(spec.salt), float(spec.lo), str(spec.spill), drops_of.get(pid, {}),
-				str(spec.piece) if spec.piece in Facade.FRONT else ""])
+				str(spec.piece) if spec.piece in Facade.FRONT else "", adds_of.get(pid, {}),
+				_lists(lists, meta, foot_m, "%s.stair_foot" % kit, false) if foot_m != null else null])
 			# goods out front by the shop's trade (P2-056): the spill slot's whole share decides whether a shop puts goods
 			# out, its room which kind (interior_rooms.gd SPILL), from the kinds this kit has
 			if spec.spill != "":
@@ -278,6 +294,11 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 					(back_alt[which][cell] as Array).append(key)
 					total += 1
 					continue
+			if not swap_to.is_empty() and swaps_of.has(key):
+				(swap_to[0][cell] as Array).append(key)
+				(swap_to[1][cell] as Array).append(key)
+				total += 2
+				continue
 			(outs[0][cell] as Array).append(key)
 			total += 1
 			for pc: Array in pieces:
@@ -286,14 +307,47 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 				var on := h < float(pc[0]) and h >= float(pc[4])
 				if pc[5] != "":
 					on = h < spill_all and Rooms.spill(int(rooms.get(key, -1)), spill_kinds, h / spill_all) == pc[5]
+				if not on and (pc[8] as Dictionary).has(key):
+					on = true
 				if on and ((pc[6] as Dictionary).has(key) or gone_keys.has(key)):
 					on = false
 				if pc[7] != "" and front_of.has(key):
 					# (P2-434) the plan hung another front board here (a painted board for a flex sheet whose cells ran out)
 					on = pc[7] == front_of[key]
 				if on:
-					(pc[2][cell] as Array).append(key)
+					((pc[9] if pc[9] != null and stretch_of.has(key) else pc[2])[cell] as Array).append(key)
 					total += 1
+	# (P2-434) a yard wall's stair gets the type's gf_plain under it (the shell paints shutters on a ground floor with no
+	# module), from the open ground (sunk UNDER_SINK_M) to the first floor: a placement of its own after the tile's
+	var unders: Dictionary = plan.get("under", {})
+	var under_n := 0
+	if not unders.is_empty():
+		var upi := xfs.size()
+		var uxf := PackedFloat32Array()
+		var udata := PackedInt32Array()
+		var j := 0
+		for key: int in unders:
+			var pxf: PackedFloat32Array = xfs[key >> 20]
+			var typ := str(placements[key >> 20].module).get_slice(".", 0)
+			var um: Mesh = library.mesh_of("%s.gf_plain" % typ)
+			if um == null or pxf.is_empty():
+				continue
+			var b := (key & 0xfffff) * 12
+			var u := pxf.slice(b, b + 12)
+			var y0 := float(unders[key]) - UNDER_SINK_M
+			var ys := (u[7] - y0) / Vector3(u[1], u[5], u[9]).length() / 3.2
+			for c3 in [1, 5, 9]:
+				u[c3] *= ys
+			u[7] = y0
+			uxf.append_array(u)
+			udata.append((datas[key >> 20] as PackedInt32Array)[key & 0xfffff])
+			var cell := (1 if u[3] >= CELL_M else 0) + (2 if u[11] >= CELL_M else 0)
+			(_lists(lists, meta, um, "%s.gf_plain" % typ, false)[cell] as Array).append((upi << 20) | j)
+			total += 1
+			j += 1
+		under_n = j
+		xfs.append(uxf)
+		datas.append(udata)
 	# the placement layers of the tile (placement_layers.gd, written by the placement pass): a placement that lies in
 	# one plane with another is stepped off it by the layer table, or left out
 	var moves_all: Dictionary = layers.get("moves", {})
@@ -304,6 +358,7 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 		var moves: Dictionary = moves_all.get(m.id, {})
 		var drops: Dictionary = drops_all.get(m.id, {})
 		var picks: Dictionary = picks_of.get(m.id, {})
+		var stretch: Dictionary = stretch_of if str(m.id).ends_with(".stair_foot") else {}
 		var mk: String = library.kit_of.get(m.id, "")
 		var fold_w := -1.0
 		if fold and Rooms.folds(mk, str(m.id).get_slice(".", 1)):
@@ -331,6 +386,12 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 				var b := i * 12
 				for j in 12:
 					buf[o + j] = xf[b + j]
+				if stretch.has(key):
+					# (P2-434) a stair's first flight down to the ground: its y axis scaled to the ground floor's height
+					var ys := float(stretch[key]) / Vector3(buf[o + 1], buf[o + 5], buf[o + 9]).length()
+					buf[o + 1] *= ys
+					buf[o + 5] *= ys
+					buf[o + 9] *= ys
 				if not moves.is_empty() and moves.has(key):
 					var mv: Vector3 = moves[key]
 					buf[o + 3] += mv.x
@@ -355,7 +416,8 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	for k: String in kit_n:
 		if top == "" or int(kit_n[k]) > int(kit_n[top]):
 			top = k
-	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": top if top != "" else Library.SHELL_KIT, "folds": folds}
+	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": top if top != "" else Library.SHELL_KIT, "folds": folds,
+		"under": under_n}
 
 
 ## The shell UV2 with every wall tint repainted: the colour its modules took (same building, same baked tint), else the

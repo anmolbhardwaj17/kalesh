@@ -98,7 +98,7 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 			rep.byKit[kit] = bk
 	if o.get("facade", false):
 		var t1 := Time.get_ticks_usec()
-		rep["facade"] = FacadeCensus.run(b, at, sqrt(r2))
+		rep["facade"] = FacadeCensus.run(b, at, sqrt(r2), city)
 		rep["shells"] = FacadeCensus.shells(b, at, sqrt(r2))
 		rep["facadeMs"] = snappedf(float(Time.get_ticks_usec() - t1) / 1000.0, 0.1)
 	return {"ok": true, "result": rep}

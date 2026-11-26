@@ -22,6 +22,8 @@ const Modules := preload("res://world/kits/kit_modules.gd")
 const Rooms := preload("res://world/kits/interior_rooms.gd")
 const BoardTrades := preload("res://world/kits/board_trades.gd")
 const Stairs := preload("res://world/kits/facade_stairs.gd")
+const Seams := preload("res://world/kits/facade_seams.gd")
+const Ground := preload("res://world/kits/facade_ground.gd")
 
 ## pieces that are boards on the upper floors (kit_modules.gd PIECES from up_window, up_blank)
 const UPPER_SIGNS := ["vboard", "band", "upflex", "upboards", "stack"]
@@ -33,17 +35,22 @@ const SHOP_GROUND := ["gf_shop", "gf_door", "gf_colonnade", "gf_arcade"]
 const TWIN_M := 30.0
 const TWIN_FACING := 0.7
 ## how far past its tile's square a building's facade may stand (m; tile/cutter.ts shellTile: a market block of tile
-## 4_-18 fronts the street 46 m into 5_-18)
+## 4_-18 fronts the street 46 m into 5_-18) when the tiles' own reach is not known (facade_seams.gd measures it)
 const SEAM_OVER_M := 50.0
 ## cells per sign group of a kit's sign atlas (surface_b.gdshaderinc SIGN_GRID .y), G_FASCIA .. G_NOTICE
 const GROUP_CELLS := [20, 8, 8, 4, 8, 4, 8, 8]
 const G_VERT := 4
 const G_SMALL := 6
+## (round 2) ground floor parts with no shop whose upper floors 1 and 2 may carry the boards that name no shop (the
+## businesses up the stair: a corridor wall over a gate or a plain wall was left bare, w05)
+const WALL_GROUND := ["gf_door", "gf_plain", "gf_gate"]
 ## the boards whose cell this plan picks
 const FRONT := ["board", "board_tilt", "board_lamp", "flex", "glow"]
 ## the boards of a bay with no shop that name no shop trade (each board of the piece a cell of the NO_SHOP entry from
 ## the seed and its slot, surface_b.gdshaderinc); the upper ones only over a stair door
 const NO_SHOP_PIECES := ["wallboards", "overboard", "band", "upflex", "upboards", "stack"]
+## the seeds a board piece of a bay with no shop may take (face_index: 8 shifts by 3 slot spreads)
+const SEEDS := 24
 ## the sign faces of the pieces (kit_pieces.gd _sign): [group, slot] each, for the census
 const SLOTS := {"wallboards": [[0, 4], [6, 4], [6, 5], [1, 3]], "overboard": [[0, 5]], "band": [[0, 1]], "upflex": [[1, 1]],
 	"upboards": [[6, 1], [6, 2], [2, 1], [0, 3]], "stack": [[1, 2], [0, 2]]}
@@ -88,12 +95,15 @@ static func bay_hash(x: float, z: float, hy: int, salt: int) -> float:
 	return float(h & 0xffff) / 65536.0
 
 
-## The plan of a tile: {drop: {piece id: {key: true}}, pick: {piece id: {key: pick}}, stats}. `rooms` (key -> room
-## code, buildings.gd room_codes) may change: a shop whose trade has no board cell left takes another trade. `back`
-## (x, z of a colonnade or arcade bay, tile metres -> the part it is drawn as on a back face, or ""; buildings.gd
-## cells_of) swaps those bays as cells_of draws them: no pieces on them, and the ground the census sees. `gone`
-## (group id -> {key: true}, the placement layers' drops: a group is named by the first module id of its mesh, so any
-## module drop's key counts) are bays left out: a column with its shop left out has none.
+## The plan of a tile: {drop: {piece id: {key: true}}, pick: {piece id: {key: pick}}, add: {piece id: {key: true}} (pieces
+## the bay hash did not put there: a stair moved to a clear bay, an AC or cables where a board went), swap: {key: true}
+## (a first floor window bay drawn as its type's blank bay, for a stair moved there: facade_stairs.gd), stretch: {key: y
+## scale} (an outside stair's first flight, drawn to reach the ground), stats}. `rooms` (key -> room code, buildings.gd
+## room_codes) may change: a shop whose trade has no board cell left takes another trade. `back` (x, z of a colonnade
+## or arcade bay, tile metres -> the part it is drawn as on a back face, or ""; buildings.gd cells_of) swaps those bays
+## as cells_of draws them: no pieces on them, and the ground the census sees. `gone` (group id -> {key: true}, the
+## placement layers' drops: a group is named by the first module id of its mesh, so any module drop's key counts) are
+## bays left out: a column with its shop left out has none.
 static func plan(tile: Dictionary, library: RefCounted, rooms: Dictionary, back := Callable(), gone: Dictionary = {}) -> Dictionary:
 	# the module keys the placement layers leave out: no piece hangs on them either (goods of a shop that is not there)
 	var left_out := {}
@@ -101,20 +111,50 @@ static func plan(tile: Dictionary, library: RefCounted, rooms: Dictionary, back 
 	var lines := _lines(tile)
 	var cols := _columns(bays)
 	var drop := {}
-	var stats := {"stairCols": 0, "stairKept": 0, "upperDropped": 0, "wallboardsDropped": 0, "bladesDropped": 0,
-		"vboardsDropped": 0, "picked": 0, "retraded": 0, "frontsDropped": 0}
+	var add := {}
+	var stats := {"upperDropped": 0, "wallboardsDropped": 0, "bladesDropped": 0, "vboardsDropped": 0, "picked": 0, "retraded": 0,
+		"frontsDropped": 0, "acFill": 0, "cableFill": 0}
 	var spec_of := {}
+	# the outside stairs first (facade_stairs.gd): kept where they clear, else moved along the wall to a clear bay
+	var gone_gf: Dictionary = left_out.get("gf", {})
+	left_out.erase("gf")
+	var stair_spec := func(col: Dictionary) -> int:
+		var first := Stairs.first_bay(col)
+		if first.is_empty() or ((col.ground as Dictionary).is_empty() and gone_gf.has(Vector2i(roundi(float(first.o.x) * 4.0), roundi(float(first.o.z) * 4.0)))):
+			return -1
+		var sp := _spec(spec_of, library, str(first.kit), "up_blank", "stair")
+		if sp.is_empty():
+			return -1
+		if str(first.part) == "up_blank":
+			return 1 if on(sp, first.o.x, first.o.z, first.o.y) else 0
+		# a window bay may become its type's blank bay for a stair moved there
+		return 0 if str(first.part) in Stairs.SWAP_PARTS and library.mesh_of("%s.up_blank" % first.type) != null else -1
+	# the open ground of the tile, read once a tile and only when a yard wall asks (facade_ground.gd)
+	var open_ground := [null]
+	var terrain := func(x: float, z: float) -> float:
+		if open_ground[0] == null:
+			open_ground[0] = Ground.new(tile)
+		return (open_ground[0] as Ground).height(x, z)
+	var st := Stairs.plan(cols, stair_spec, stats, terrain if tile.has("bytes") else Callable())
+	var at: Dictionary = st.at
+	var swap: Dictionary = st.swap
+	for col: Dictionary in cols.list:
+		if not at.has(col.key):
+			continue
+		for b: Dictionary in col.bays:
+			if (st.add as Dictionary).has(b.key):
+				_add(add, "%s.stair" % b.kit, b.key, true)
 	var signs := []
 	var walls := []
 	for col: Dictionary in cols.list:
 		var ground: Dictionary = col.ground
 		var gpart: String = ground.part if not ground.is_empty() else ""
-		var stair_ok := -1
+		var stair := at.has(col.key)
 		for b: Dictionary in col.bays:
 			var sk := "%s.%s" % [b.kit, b.part]
 			if not spec_of.has(sk):
 				spec_of[sk] = specs(library, b.kit, b.part)
-			if b.get("back", false):
+			if b.get("back", false) or swap.has(b.key):
 				continue
 			for spec: Dictionary in spec_of[sk]:
 				var piece: String = spec.piece
@@ -123,28 +163,69 @@ static func plan(tile: Dictionary, library: RefCounted, rooms: Dictionary, back 
 				var pid := "%s.%s" % [b.kit, piece]
 				var keep := true
 				if piece == "stair":
-					if stair_ok < 0:
-						stair_ok = 1 if stair_clear(col, cols) else 0
-						stats.stairCols += 1
-						stats.stairKept += stair_ok
-					keep = stair_ok == 1
+					keep = stair
 				elif piece in UPPER_SIGNS:
-					keep = int(b.rank) >= 1 and int(b.rank) <= TOP_SIGN_FLOOR and gpart in SHOP_GROUND
+					# (a board on a blank bay of a stair's column stands in its flight)
+					keep = int(b.rank) >= 1 and int(b.rank) <= TOP_SIGN_FLOOR and upper_ok(piece, gpart) and not stair
 					if not keep:
 						stats.upperDropped += 1
-				elif piece == "wallboards":
-					keep = _beside(col, cols, "gf_door")
-					if not keep:
-						stats.wallboardsDropped += 1
+				elif stair and int(b.rank) == 0 and piece in ["wallboards", "cables"]:
+					# boards and cables behind or through the flight of a stair over a plain bay
+					keep = false
+					stats.wallboardsDropped += 1 if piece == "wallboards" else 0
 				if not keep:
 					_add(drop, pid, b.key, true)
 				elif piece in FRONT or piece == "blade" or piece == "vboard":
 					signs.append({"pid": pid, "piece": piece, "bay": b, "col": col})
-				elif piece in NO_SHOP_PIECES and (not piece in UPPER_SIGNS or gpart == "gf_door"):
+				elif piece in NO_SHOP_PIECES and (not piece in UPPER_SIGNS or gpart in WALL_GROUND):
+					# the boards of a plain wall, over a door or over a stair door name the businesses up the stair
 					walls.append({"pid": pid, "piece": piece, "bay": b, "col": col})
 	var front := {}
 	var pick := _picks(signs + walls, cols, library, rooms, drop, stats, lines, front, spec_of)
-	return {"drop": drop, "pick": pick, "front": front, "gone": left_out, "stats": stats}
+	_fill(cols, library, spec_of, drop, add, at, stats)
+	return {"drop": drop, "pick": pick, "add": add, "swap": swap, "stretch": st.stretch, "under": st.under, "front": front, "gone": left_out, "stats": stats}
+
+
+## True when an upper board `piece` may hang over a column whose ground floor bay is `gpart` (on floors 1 and 2): over a
+## shop or a stair door, or a board that names no shop over a plain wall, a door or a gate.
+static func upper_ok(piece: String, gpart: String) -> bool:
+	return gpart in SHOP_GROUND or (piece in NO_SHOP_PIECES and gpart in WALL_GROUND)
+
+
+## The spec of `piece` on a part of a kit (specs), or {}.
+static func _spec(spec_of: Dictionary, library: RefCounted, kit: String, part: String, piece: String) -> Dictionary:
+	var sk := "%s.%s" % [kit, part]
+	if not spec_of.has(sk):
+		spec_of[sk] = specs(library, kit, part)
+	for spec: Dictionary in spec_of[sk]:
+		if spec.piece == piece:
+			return spec
+	return {}
+
+
+## Detail where a board went, so a wall is not left bare (round 2 of P2-434: a corridor wall read blank): a sill board
+## of an upper window (band, upflex) that went gives the sill an AC unit now and then (the sill slot's own piece), a
+## wall of boards on a plain bay with no text left free gives the bay its cables. Not on a stair's column.
+static func _fill(cols: Dictionary, library: RefCounted, spec_of: Dictionary, drop: Dictionary, add: Dictionary, at: Dictionary, stats: Dictionary) -> void:
+	for col: Dictionary in cols.list:
+		if at.has(col.key):
+			continue
+		for b: Dictionary in col.bays:
+			var kit := str(b.kit)
+			var part := str(b.part)
+			if part == "up_window" or part == "up_strip":
+				var gone_sill := false
+				for piece: String in ["band", "upflex"]:
+					if (drop.get("%s.%s" % [kit, piece], {}) as Dictionary).has(b.key):
+						gone_sill = true
+				if gone_sill and bay_hash(b.o.x, b.o.z, roundi(float(b.o.y) * 2.0), 9311) < 0.5 and not _spec(spec_of, library, kit, part, "ac").is_empty():
+					_add(add, "%s.ac" % kit, b.key, true)
+					stats.acFill += 1
+			elif part == "gf_plain" and (drop.get("%s.wallboards" % kit, {}) as Dictionary).has(b.key):
+				var cs := _spec(spec_of, library, kit, part, "cables")
+				if not cs.is_empty() and not on(cs, b.o.x, b.o.z, b.o.y):
+					_add(add, "%s.cables" % kit, b.key, true)
+					stats.cableFill += 1
 
 
 ## Every module instance of the tile: {key (placement << 20 | instance), kit, part, o (origin), n (outward normal,
@@ -165,11 +246,18 @@ static func _bays(tile: Dictionary, library: RefCounted, back := Callable(), gon
 		var kit: String = library.kit_of[mid]
 		var part := mid.get_slice(".", 1)
 		var xf := TileReader.floats(tile, int(p.xforms), cnt * 12)
+		var data := TileReader.ints(tile, int(p.data), cnt) if p.has("data") else PackedInt32Array()
 		var swap := back.is_valid() and (part == "gf_colonnade" or part == "gf_arcade")
 		for i in cnt:
 			if left_out.has((pi << 20) | i):
+				if part.begins_with("gf_"):
+					# (a ground bay the layers leave out: its column is no yard wall, facade_stairs.gd plan)
+					left_out["gf"] = (left_out.get("gf", {}) as Dictionary).merged({Vector2i(roundi(xf[i * 12 + 3] * 4.0), roundi(xf[i * 12 + 11] * 4.0)): true})
 				continue
 			var b := bay(xf, i, (pi << 20) | i, kit, part)
+			b["type"] = mid.get_slice(".", 0)
+			# the building's wall colour (facade.ts packData: 0xRRGGBBWW): the bays of one building share it
+			b["c"] = (data[i] >> 8) & 0xffffff if i < data.size() else -1
 			if swap:
 				var alt: String = back.call(xf[i * 12 + 3], xf[i * 12 + 11])
 				if alt != "":
@@ -223,38 +311,9 @@ static func _columns(bays: Array) -> Dictionary:
 	return {"list": list, "by": by, "grid": grid}
 
 
-## The columns beside `col` on its wall (the bays left and right of it, the same facing, within 0.4 m of where a bay
-## of its own width would stand).
+## The columns beside `col` on its wall (facade_stairs.gd beside).
 static func beside(col: Dictionary, cols: Dictionary) -> Array:
-	var b0: Dictionary = col.bays[0]
-	var o: Vector3 = b0.o
-	var ax: Vector3 = b0.ax
-	var out := []
-	for s: float in [-1.0, 1.0]:
-		var want := o + ax * 3.0 * s
-		var c := Vector2i(floori(want.x / 2.0), floori(want.z / 2.0))
-		var best: Dictionary = {}
-		var bd := 0.8
-		for dx in range(-1, 2):
-			for dz in range(-1, 2):
-				for other: Dictionary in cols.grid.get(c + Vector2i(dx, dz), []):
-					if is_same(other, col):
-						continue
-					var ob: Dictionary = other.bays[0]
-					if (ob.n as Vector2).dot(b0.n) < 0.95:
-						continue
-					var d := Vector2(float(ob.o.x) - want.x, float(ob.o.z) - want.z).length()
-					if d >= 0.4:
-						continue
-					# (a column with a ground floor bay first: the upper floors of a wall a few millimetres off are its own)
-					if (other.ground as Dictionary).is_empty():
-						d += 0.4
-					if d < bd:
-						bd = d
-						best = other
-		if not best.is_empty():
-			out.append(best)
-	return out
+	return Stairs.beside(col, cols)
 
 
 static func _beside(col: Dictionary, cols: Dictionary, part: String) -> bool:
@@ -264,23 +323,11 @@ static func _beside(col: Dictionary, cols: Dictionary, part: String) -> bool:
 	return false
 
 
-## True when an outside stair on this column clears every door, gate, shop opening and awning of the ground floor
-## bays under it and beside it by STAIR_CLEAR_M (facade_stairs.gd; its flight stands in front of the ground floor bay,
-## the floors over the first climb in front of the blank bays of their own column). No ground floor bay: no stair.
+## True when an outside stair on this column clears every door, gate, shop opening and awning of the ground floor bays
+## under and beside it by STAIR_CLEAR_M, its first flight reaching the ground (facade_stairs.gd foot_scale, clear).
 static func stair_clear(col: Dictionary, cols: Dictionary) -> bool:
-	if (col.ground as Dictionary).is_empty():
-		return false
-	var first: Dictionary = {}
-	for b: Dictionary in col.bays:
-		if int(b.rank) == 1:
-			first = b
-	if first.is_empty() or str(first.part) != "up_blank":
-		return false
-	var grounds := [col.ground]
-	for other: Dictionary in beside(col, cols):
-		if not (other.ground as Dictionary).is_empty():
-			grounds.append(other.ground)
-	return Stairs.stair_gap(first, grounds)[0] >= Stairs.STAIR_CLEAR_M
+	var foot := Stairs.foot_scale(col, cols)
+	return foot > 0.0 and Stairs.clear(col, cols, foot)
 
 
 static func _add(d: Dictionary, pid: String, key: int, v: Variant) -> void:
@@ -326,22 +373,25 @@ static func _picks(signs: Array, cols: Dictionary, library: RefCounted, rooms: D
 	if bt == null or bt.masks.is_empty():
 		return pick
 	# the front boards first (a shop may change trade, and its blade then names the new one), each kind by rows
+	# (the sort keys once a sign: worked out in the compare they cost the plan a third of its time)
+	for sg: Dictionary in signs:
+		sg["ord"] = _order(sg.piece)
+		sg["rk"] = _row_key(sg.bay)
 	signs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		var fa := 0 if a.piece in FRONT else (2 if a.piece in NO_SHOP_PIECES else 1)
-		var fb := 0 if b.piece in FRONT else (2 if b.piece in NO_SHOP_PIECES else 1)
-		if fa != fb:
-			return fa < fb
-		var ka: Vector3 = _row_key(a.bay)
-		var kb: Vector3 = _row_key(b.bay)
+		if int(a.ord) != int(b.ord):
+			return int(a.ord) < int(b.ord)
+		var ka: Vector3 = a.rk
+		var kb: Vector3 = b.rk
 		return ka < kb if ka != kb else str(a.pid) < str(b.pid))
 	var grid := {}
+	var seed_faces := {}
 	# bay key -> the text its front board took (its blade may repeat it: one shop, one name)
 	var fronts := {}
 	for s: Dictionary in signs:
 		var b: Dictionary = s.bay
 		var kit: String = b.kit
 		if s.piece in NO_SHOP_PIECES:
-			_wall_seed(s, bt, grid, lines, pick, drop, stats)
+			_wall_seed(s, bt, grid, lines, pick, drop, stats, seed_faces)
 			continue
 		var room := int(rooms.get(b.key, -1))
 		var cand := candidates(bt, kit, s.piece, b.part, room)
@@ -387,10 +437,7 @@ static func _picks(signs: Array, cols: Dictionary, library: RefCounted, rooms: D
 		stats.picked += 1
 		if s.piece in FRONT:
 			fronts[b.key] = str(got[1])
-		var c := Vector2i(floori(float(b.o.x) / TWIN_M), floori(float(b.o.z) / TWIN_M))
-		if not grid.has(c):
-			grid[c] = []
-		(grid[c] as Array).append({"text": str(got[1]), "o": b.o, "n": b.n, "key": b.key})
+		twin_add(grid, str(got[1]), b.o, b.n, int(b.key))
 	return pick
 
 
@@ -406,24 +453,56 @@ static func wall_faces(bt: BoardTrades, kit: String, piece: String, seed: int) -
 		if ns.is_empty() and tg <= 2:
 			ns = bt.no_shop(kit, 0)
 			g = 0
-		out.append("" if ns.is_empty() else bt.text(kit, g, int(ns[(seed + int(gs[1]) * 3) % ns.size()])))
+		out.append("" if ns.is_empty() else bt.text(kit, g, int(ns[face_index(seed, int(gs[1]), ns.size())])))
 	return out
+
+
+## The cell (of `n` that name no shop) a board in `slot` of a piece with this seed shows, as surface_b.gdshaderinc does:
+## the seed's low 3 bits shift every board, its high bits set each slot apart (round 2: with the slots tied, a wall of
+## four boards had only as many looks as one of its groups has cells, and most walls of boards found none free).
+static func face_index(seed: int, slot: int, n: int) -> int:
+	return ((seed & 7) + slot * (3 + (seed >> 3))) % n
+
+
+## The order the boards take their cells in: the front boards (a shop may change trade, and its blade then names the
+## new one), the blades and vertical boards, then the walls of boards on plain walls (four boards a piece: given the
+## few texts that name no shop first, so a plain wall is not left bare; round 2), then the other boards with no shop.
+static func _order(piece: String) -> int:
+	if piece in FRONT:
+		return 0
+	if piece == "wallboards":
+		return 2
+	return 3 if piece in NO_SHOP_PIECES else 1
 
 
 ## A seed for a board piece of a bay with no shop: its faces differ from each other and from every text near (the
 ## twin rule, the tile edges); none: the piece goes.
-static func _wall_seed(s: Dictionary, bt: BoardTrades, grid: Dictionary, lines: Array, pick: Dictionary, drop: Dictionary, stats: Dictionary) -> void:
+static func _wall_seed(s: Dictionary, bt: BoardTrades, grid: Dictionary, lines: Array, pick: Dictionary, drop: Dictionary, stats: Dictionary, memo: Dictionary = {}) -> void:
 	var b: Dictionary = s.bay
-	var start := int(bay_hash(b.o.x, b.o.z, roundi(float(b.o.y) * 2.0), 7717) * 24.0)
-	for j in 24:
-		var seed := (start + j) % 24
-		var texts := wall_faces(bt, b.kit, s.piece, seed)
+	var start := int(bay_hash(b.o.x, b.o.z, roundi(float(b.o.y) * 2.0), 7717) * float(SEEDS))
+	# the faces of every seed of this kit's piece, worked out once a plan (they cost the plan half its time)
+	var mk := "%s.%s" % [b.kit, s.piece]
+	if not memo.has(mk):
+		var all := []
+		for sd in SEEDS:
+			all.append(wall_faces(bt, b.kit, s.piece, sd))
+		memo[mk] = all
+	# a text that stands near already, or belongs across a tile edge, fails every seed that shows it
+	var bad := {}
+	for j in SEEDS:
+		var seed := (start + j) % SEEDS
+		var texts: Array = memo[mk][seed]
 		var ok := true
 		var seen := {}
 		for t: String in texts:
 			if t == "":
 				continue
-			if seen.has(t) or not _side_ok(t, b.o, lines) or twin_near(t, b.o, b.n, grid):
+			if seen.has(t):
+				ok = false
+				break
+			if not bad.has(t):
+				bad[t] = not _side_ok(t, b.o, lines) or twin_near(t, b.o, b.n, grid)
+			if bad[t]:
 				ok = false
 				break
 			seen[t] = true
@@ -431,11 +510,8 @@ static func _wall_seed(s: Dictionary, bt: BoardTrades, grid: Dictionary, lines: 
 			continue
 		_add(pick, s.pid, b.key, seed)
 		stats.noShopSeeded = int(stats.get("noShopSeeded", 0)) + 1
-		var c := Vector2i(floori(float(b.o.x) / TWIN_M), floori(float(b.o.z) / TWIN_M))
-		if not grid.has(c):
-			grid[c] = []
 		for t: String in seen:
-			(grid[c] as Array).append({"text": t, "o": b.o, "n": b.n, "key": b.key})
+			twin_add(grid, t, b.o, b.n, int(b.key))
 		return
 	_add(drop, s.pid, b.key, true)
 	stats.wallsDropped = int(stats.get("wallsDropped", 0)) + 1
@@ -460,42 +536,22 @@ static func _free(cand: Array, b: Dictionary, grid: Dictionary, lines := []) -> 
 	return []
 
 
-## The tile's square: [[axis (0 x, 2 z), its edge in tile metres, the same in world metres]] of its four edges
-## (tile.origin is the corner).
+## The tile's square with the twin band of each edge (facade_seams.gd lines).
 static func _lines(tile: Dictionary) -> Array:
-	var size := float(tile.get("size", 250.0))
-	var org: Vector3 = tile.get("origin", Vector3.ZERO)
-	return [[0, 0.0, org.x], [0, size, org.x + size], [2, 0.0, org.z], [2, size, org.z + size]]
+	return Seams.lines(tile, TWIN_M, SEAM_OVER_M)
 
 
-## (tiles are planned apart) True when this tile may hang a text at `o` (tile metres): near a tile edge (within TWIN_M
-## and SEAM_OVER_M, as a building's modules may stand past its tile's square) a text belongs to the tile on one side
-## of that edge only, by a hash of the text and the edge's place, so the two tiles never both hang it there.
 static func _side_ok(text: String, o: Vector3, lines: Array) -> bool:
-	for l: Array in lines:
-		var ax: int = l[0]
-		var at: float = l[1]
-		var v := o.x if ax == 0 else o.z
-		if absf(v - at) < TWIN_M + SEAM_OVER_M:
-			# this tile lies east (south) of its west (north) edge, west (north) of the other
-			var side := 1 if at == 0.0 else 0
-			if (hash([text, ax, roundi(float(l[2]))]) & 1) != side:
-				return false
-	return true
+	return Seams.side_ok(text, o, lines)
 
 
-## True when a board of this text stands within TWIN_M of `o` on a front facing within TWIN_FACING of `n` (but on the
-## bay `key` itself: a shop's blade and front board may name it twice).
+## True when a board of this text stands within TWIN_M of `o` on a front facing its way (facade_seams.gd twin_near).
 static func twin_near(text: String, o: Vector3, n: Vector2, grid: Dictionary, key := -1) -> bool:
-	if text == "":
-		return false
-	var c := Vector2i(floori(o.x / TWIN_M), floori(o.z / TWIN_M))
-	for dx in range(-1, 2):
-		for dz in range(-1, 2):
-			for e: Dictionary in grid.get(c + Vector2i(dx, dz), []):
-				if str(e.text) == text and int(e.get("key", -2)) != key and (e.n as Vector2).dot(n) > TWIN_FACING and Vector2(float(e.o.x) - o.x, float(e.o.z) - o.z).length() < TWIN_M:
-					return true
-	return false
+	return Seams.twin_near(text, o, n, grid, TWIN_M, TWIN_FACING, key)
+
+
+static func twin_add(grid: Dictionary, text: String, o: Vector3, n: Vector2, key: int) -> void:
+	Seams.twin_add(grid, text, o, n, key, TWIN_M)
 
 
 ## Another trade for a shop whose own has no free board: the next of its kit's order that boards allow, no shop on its

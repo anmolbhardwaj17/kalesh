@@ -127,10 +127,12 @@ func test_every_module_mesh_is_finite_and_inside_its_bay() -> void:
 		var u2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
 		var bad := 0
 		var out := 0
+		# (P2-434 round 2) a stair's first flight runs on 0.8 m below the floor under it, to the street
+		var low := -3.5 - (0.8 if id.ends_with(".stair_foot") else 0.0)
 		for p in v:
 			if not (is_finite(p.x) and is_finite(p.y) and is_finite(p.z)):
 				bad += 1
-			elif absf(p.x) > 1.9 or p.z < -2.2 or p.z > 2.6 or p.y < -3.5 or p.y > 6.5:
+			elif absf(p.x) > 1.9 or p.z < -2.2 or p.z > 2.6 or p.y < low or p.y > 6.5:
 				out += 1
 		var codes := 0
 		for q in u2:
@@ -273,7 +275,8 @@ func test_buildings_group_the_test_tiles_by_module_and_cell() -> void:
 					bad += 1
 		print("    %s: %d baked instances, %d drawn (%d kit pieces), %d groups, %d unknown" % [path.get_file(), baked, drawn, drawn - base, out.groups.size(), out.unknown])
 		t.ok(int(out.unknown) == 0, "%s: every baked module id has a mesh (%d unknown)" % [path.get_file(), out.unknown])
-		t.ok(base == baked, "%s: every baked instance is drawn once (%d of %d)" % [path.get_file(), base, baked])
+		# (P2-434 round 2) plus the plain ground floor bays drawn under the stairs of yard walls
+		t.ok(base == baked + int(out.get("under", 0)), "%s: every baked instance is drawn once (%d of %d and %d under yard stairs)" % [path.get_file(), base, baked, int(out.get("under", 0))])
 		t.ok(bad == 0, "%s: every instance in its cell with colour and wear in 0..1 (%d bad)" % [path.get_file(), bad])
 		t.ok(drawn > base, "%s: the kits add their pieces (boards, stairs, tanks, railings)" % path.get_file())
 

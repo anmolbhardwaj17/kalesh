@@ -116,6 +116,10 @@ const PIECES := {
 	"goods_sacks": {"from": ["gf_shop"], "share": "goods_sacks", "column": false, "slot": "spill"},
 	"goods_rack": {"from": ["gf_shop"], "share": "goods_rack", "column": false, "slot": "spill"},
 	"stair": {"from": ["up_blank"], "share": "stair", "column": true},
+	## (P2-434 round 2) the first flight of an outside stair, from the ground: the same stair with its flight run on
+	## FOOT_EXTRA_M below the floor under it (the street before a house sits up to 0.8 m under its floor; the foot hung
+	## in the air). Never placed by the bay hash (no part): facade_logic.gd plan draws it for every first flight.
+	"stair_foot": {"from": [], "share": "stair", "column": true},
 	"tank": {"from": ["roof_parapet"], "share": "tank", "column": true},
 	"rail": {"from": ["roof_parapet"], "share": "roof_rail", "column": true},
 	"ac": {"from": ["up_window", "up_strip"], "share": "ac", "column": false, "slot": "sill"},
@@ -224,6 +228,7 @@ static func sink(design: String, o: Dictionary, kit: String) -> M:
 			Goods.goods(m, design.trim_prefix("goods_"))
 			m.spill = false
 		"stair": F._stair(m, o)
+		"stair_foot": F._stair(m, {"foot": true})
 		"tank": P._tank(m, o)
 		"rail": P._rail(m, o)
 		"ac": P._ac(m, o)

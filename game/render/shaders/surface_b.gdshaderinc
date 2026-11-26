@@ -1069,7 +1069,9 @@ void fragment() {
 					}
 					int nn = sign_trade[tn * 4];
 					if (nn > 0) {
-						cell = sign_pick_k(tn, (k_pick + slot * 3) % nn);
+						// (round 2) the seed's low 3 bits shift every board, its high bits each slot apart, so the boards of a
+						// piece are not tied to each other (facade_logic.gd face_index)
+						cell = sign_pick_k(tn, ((k_pick % 8) + slot * (3 + k_pick / 8)) % nn);
 					}
 				}
 				vec4 R = SIGN_RECT[g8];

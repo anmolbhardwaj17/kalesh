@@ -5,7 +5,8 @@
 // stairs, twins, floors, trades, mirrored boards, the far shells' boards), then re-shoots the look judge's fault views
 // at their cameras (params.jobs: {key, hour, cam, target, player}; default the PD-01 2026-11-25 views v07, v08, v10,
 // v03, v09, v15, b01_out_day, b02_in_day) with the census round each view's target (params.radius, default 45 m).
-// With --style-off=facade the same census counts the city as before P2-434 (the A/B).
+// With --style-off=facade the same census counts the city as before P2-434 (the A/B). Round 2: the ring keeps at least
+// params.minFlights (250) stair flights, none by a door, opening or awning, none with its foot in the air or buried.
 // Use: shoot.mjs --query "time=15&spawn=pd01_auto_stand" --hud off --script <this> [--params '{"jobs": [...]}']
 const S = window.__sim;
 const D = S.D;
@@ -35,7 +36,10 @@ await settle('the city ring is attached');
 const ring = await D.city('boards', { facade: true });
 log.push(`ring census ${JSON.stringify(short(ring))}`);
 for (const b of bad(ring)) log.push(`  ring ${JSON.stringify(b)}`);
-const totals = { stairNear: (ring.facade?.stairs?.near || 0), twins: ring.facade?.boards?.twins || 0, above: ring.facade?.boards?.aboveFloor2 || 0,
+// (round 2) a stair that clashes moves to a clear bay instead of going: the ring keeps its stairs (emptiness as a number:
+// round 1 dropped 1000 flights to 49), and every flight's foot stands on the ground or on the landing under it
+const ringFlights = ring.facade?.stairs?.flights || 0;
+const totals = { ringFlights, stairNear: (ring.facade?.stairs?.near || 0), stairFloat: ring.facade?.stairs?.floating || 0, stairSunk: ring.facade?.stairs?.sunk || 0, twins: ring.facade?.boards?.twins || 0, above: ring.facade?.boards?.aboveFloor2 || 0,
   noShop: ring.facade?.boards?.noShop || 0, wrong: ring.facade?.boards?.wrongTrade || 0, mirrored: (ring.facade?.mirrored?.modules || 0) + (ring.shells?.mirroredBays || 0),
   shellUpper: ring.shells?.upperSignBays || 0 };
 let hour = null;
@@ -54,6 +58,8 @@ for (const j of JOBS) {
   log.push(`${j.key} census within ${R} m of the target ${JSON.stringify(short(c))}`);
   for (const b of bad(c)) log.push(`  ${j.key} ${JSON.stringify(b)}`);
   totals.stairNear += c.facade?.stairs?.near || 0;
+  totals.stairFloat += c.facade?.stairs?.floating || 0;
+  totals.stairSunk += c.facade?.stairs?.sunk || 0;
   totals.twins += c.facade?.boards?.twins || 0;
   totals.above += c.facade?.boards?.aboveFloor2 || 0;
   totals.noShop += c.facade?.boards?.noShop || 0;
@@ -63,5 +69,6 @@ for (const j of JOBS) {
 }
 await D.setCamera(null);
 log.push(`TOTALS ${JSON.stringify(totals)}`);
-const ok = totals.stairNear === 0 && totals.twins === 0 && totals.above === 0 && totals.noShop === 0 && totals.wrong === 0 && totals.mirrored === 0 && totals.shellUpper === 0;
+const MIN_RING_FLIGHTS = P.minFlights ?? 250;
+const ok = (P.jobs ? true : ringFlights >= MIN_RING_FLIGHTS) && totals.stairNear === 0 && totals.stairFloat === 0 && totals.stairSunk === 0 && totals.twins === 0 && totals.above === 0 && totals.noShop === 0 && totals.wrong === 0 && totals.mirrored === 0 && totals.shellUpper === 0;
 return { ok, reason: ok ? '' : `facade faults left ${JSON.stringify(totals)}`, log };

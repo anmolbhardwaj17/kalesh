@@ -120,12 +120,18 @@ static func _grille_door(m: M, _o := {}) -> void:
 
 
 ## An outside stair up to a floor (moved from kit_pieces.gd, P2-076, to keep that file under the line limit).
-static func _stair(m: M, _o: Dictionary) -> void:
-	# an outside stair from the floor below up to this floor, a landing across the bay, railings on the open side
-	var n := 11
+## (P2-434 round 2) how far the first flight of a stair (`foot`) runs on below the floor under it, to the street
+const FOOT_EXTRA_M := 0.8
+
+
+static func _stair(m: M, o: Dictionary) -> void:
+	# an outside stair from the floor below up to this floor, a landing across the bay, railings on the open side; the
+	# first flight (`foot`) runs on down past the floor below to the street, two more steps in the same run
+	var foot: bool = o.get("foot", false)
+	var n := 13 if foot else 11
 	var x0 := -1.35
 	var x1 := 1.0
-	var y0 := -M.MODULE_H
+	var y0 := -M.MODULE_H - (FOOT_EXTRA_M if foot else 0.0)
 	var z0 := 0.1
 	var z1 := 1.0
 	m.paint(M.CONCRETE, M.WALL, Color(0.8, 0.8, 0.8))
@@ -144,8 +150,10 @@ static func _stair(m: M, _o: Dictionary) -> void:
 	# the flight's underside and its outer stringer
 	m.quad(Vector3(x0, y0 - 0.15, z1), Vector3(x0, y0 - 0.15, z0), Vector3(x1, -0.15, z0), Vector3(x1, -0.15, z1))
 	m.quad(Vector3(x0, y0 - 0.15, z1), Vector3(x1, -0.15, z1), Vector3(x1, 0.0, z1), Vector3(x0, y0 + 0.28, z1))
-	# the landing
-	m.box(Vector3(-1.5, -0.14, 0.05), Vector3(1.5, 0.0, z1 + 0.1), false, true)
+	# the landing (the foot piece's, over a ground floor bay: 6 mm up and in, out of the plane of the bay's top band;
+	# the upper flights' are stepped by the placement layers)
+	var lx := 1.494 if foot else 1.5
+	m.box(Vector3(-lx, -0.14, 0.05), Vector3(lx, 0.006 if foot else 0.0, z1 + 0.1), false, true)
 	m.paint(M.IRON, M.ACCENT, P.WHITE)
 	# the handrail along the flight: a slanted strip (a box from bar() would fill the flight's whole bounding box)
 	var zr := z1 + 0.05
