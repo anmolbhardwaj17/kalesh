@@ -697,3 +697,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:51 [P2-509] added: Kit and prop libraries baked to mesh resources offline: boot back under 3 s (type system)
 - 2026-11-27 03:51 [P2-510] added: Landmarks, kits and textures loaded by district: video memory under 1.2 GB (type system)
 - 2026-11-27 03:51 [P2-511] added: Incremental bake passes: hash per kit and tile, rerun only what changed (type tooling)
+- 2026-11-27 03:51 [P2-512] added: Generated binaries out of git: test tiles and per-tile JSON to LFS or regenerated (type tooling)
