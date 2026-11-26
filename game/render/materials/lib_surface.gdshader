@@ -82,6 +82,12 @@ uniform vec4 weather = vec4(0.0);
 // paving: the coat darker and richer, its top ragged), z the top of the band at the foot where the coat has flaked
 // off in patches (an older white coat or the grey lime plaster under it, a pale lifted rim), with contact_mode 1
 uniform vec4 lime = vec4(0.0);
+// a lamp mast's stains, each from its cause (P2-430 round 2, the critic: "one clean grey from foot to head"; owner photo
+// 01, 2025-10): x the height of the collar under the arms (m over the foot; runs start there), y the foot's rust and wet
+// grime (water stands on the base plate round the nuts and wicks up the shroud), z the droppings of the birds that sit
+// on the arms and heads (splats on the tops, pale drips down the pole), w the strength of the runs from the collar
+// (zinc salts and the soot the heads gather, carried down by the rain); 0: none
+uniform vec4 stains = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 // (P2-164) a floodlit wall at night: the warm wash of a row of ground floods at its foot (the Red Fort's walls, lit as
@@ -700,6 +706,45 @@ void fragment() {
 					float rub = tb * smoothstep(0.55, 0.8, lib_fbm(vec2(pa.x * 1.2, pa.y * 6.0) + 97.0));
 					col = mix(col, LIB_GRIME * 1.4, rub * 0.75);
 					r = mix(r, 0.6, rub);
+				}
+				if (stains.x > 0.0) {
+					// (P2-430 round 2) a mast's stains, round its pole by lanes (the angle about its axis)
+					float ang = atan(v_l.z, v_l.x);
+					float upr = 1.0 - smoothstep(0.45, 0.8, abs(n.y));
+					float below = stains.x - hgt;
+					// runs from the collar: each lane its own length (0.5 to 3.5 m), darkest under the lip, ragged at the end
+					float lane = lime_vn(vec2(ang * 7.0 + v_seed * 11.0, 1.5));
+					float lw = smoothstep(0.32, 0.52, lime_vn(vec2(ang * 19.0 + v_seed * 5.0, 4.5)));
+					float len = 0.8 + 4.0 * lane;
+					float run = step(0.0, below) * (1.0 - smoothstep(len * 0.35, len, below)) * lw * upr;
+					run *= 0.65 + 0.35 * lime_vn(vec2(ang * 31.0, hgt * 2.5));
+					col = mix(col, col * vec3(0.4, 0.36, 0.32) + vec3(0.014, 0.008, 0.003), run * stains.w * 0.9);
+					r = mix(r, 0.82, run * stains.w * 0.5);
+					// the foot: rust where water stands on the plate (round the nuts and along its edge) and a ragged band of
+					// rust and wet grime up the shroud, its top wandering lane to lane
+					float rtop = 0.1 + 0.25 * lime_vn(vec2(ang * 5.0 + 3.0, 2.0));
+					float band = 1.0 - smoothstep(rtop * 0.5, rtop, hgt);
+					float blot = smoothstep(0.35, 0.7, lib_fbm(v_l.xz * 11.0 + vec2(hgt * 6.0) + 13.0));
+					vec3 rust = vec3(0.13, 0.055, 0.022) * (0.75 + 0.5 * grain);
+					float foot = band * (0.45 + 0.55 * blot) * stains.y;
+					col = mix(col, rust, foot * 0.9);
+					// a wet dark rim at the very foot, and grime splashed higher in patches
+					float wet = (1.0 - smoothstep(0.0, 0.05, hgt)) * upr;
+					float gr = (1.0 - smoothstep(0.1, 0.45 + 0.2 * lane, hgt)) * smoothstep(0.45, 0.75, lib_fbm(vec2(ang * 3.0, hgt * 4.0) + 29.0));
+					col = mix(col, LIB_GRIME * 2.2, max(wet * 0.6, gr * 0.45) * stains.y);
+					r = mix(r, 0.95, foot);
+					m = mix(m, 0.0, foot);
+					h -= foot * 0.0006;
+					// droppings: white-grey splats on the tops high up (the arms, the heads, the collar's lip), and pale
+					// drips down the pole from the arm roots in a few lanes, short
+					float hi = smoothstep(stains.x - 0.4, stains.x - 0.1, hgt);
+					float splat = smoothstep(0.76, 0.84, lime_vn(v_l.xz * 58.0 + vec2(v_l.y * 7.0) + 41.0)) * smoothstep(0.55, 0.85, lime_vn(v_l.xz * 9.0 + 3.0)) * smoothstep(0.25, 0.7, n.y) * hi;
+					float pl = smoothstep(0.78, 0.9, lime_vn(vec2(ang * 13.0 + 17.0, 2.0)));
+					float drip = step(0.0, below) * (1.0 - smoothstep(0.1, 0.35 + 0.5 * lane, below)) * pl * upr;
+					float bird = max(splat, drip * 0.75) * stains.z;
+					col = mix(col, vec3(0.42, 0.41, 0.38) * (0.85 + 0.3 * grain), bird * 0.7);
+					r = mix(r, 0.9, bird);
+					m = mix(m, 0.0, bird);
 				}
 				if (carve.x > 0.0 && fw > 0.5 && hgt < carve.x + carve.y * 1.5) {
 					// the carved octagram (two squares, one turned 45 degrees) and its inner line, cut into each face

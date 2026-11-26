@@ -38,8 +38,15 @@ for (const [name, v] of Object.entries(data.views)) {
   const row = { shot: file };
   // the frame's mean display luma (the readability floor of a night shot, 0.15)
   let fsum = 0;
-  for (let i = 0; i < w * h; i++) fsum += luma(img[i * 3], img[i * 3 + 1], img[i * 3 + 2]);
+  let blown = 0;
+  for (let i = 0; i < w * h; i++) {
+    const l = luma(img[i * 3], img[i * 3 + 1], img[i * 3 + 2]);
+    fsum += l;
+    if (l > 0.95) blown++;
+  }
   row.frameLuma = r3(fsum / (w * h));
+  // (P2-441 round 2) the share of the frame blown out (display luma over 0.95): a lit slab, not a pool
+  row.blownPct = r3((100 * blown) / (w * h));
   // the fort side, the median and the forecourt edge: east of the market side's kerb (km x 0.690) and not a market
   // side pole (its arm reaching east); poles further west stand on other streets
   const counted = v.singles.filter((s) => !s.market && s.km[0] >= 0.69);
@@ -87,7 +94,7 @@ for (const [name, v] of Object.entries(data.views)) {
   row.spill = v.spill.map((s) => {
     const a = mean(s.foot.map((q) => patch(img, w, h, q[0], q[1])[0]));
     const b = mean(s.out10.map((q) => patch(img, w, h, q[0], q[1])[0]));
-    return { id: s.id, at: s.at.map(Math.round), footLuma: r3(a), out10Luma: r3(b), ratio: r3(a / b) };
+    return { id: s.id, at: s.at.map(Math.round), footLuma: r3(a), out10Luma: r3(b), ratio: r3(a / b), cornered: !!s.cornered };
   });
   out.views[name] = row;
 }
@@ -96,7 +103,7 @@ if (asJson) {
   process.exit(0);
 }
 for (const [name, r] of Object.entries(out.views)) {
-  console.log(`${name}_${out.light} (${r.shot}): frame mean luma ${r.frameLuma}`);
+  console.log(`${name}_${out.light} (${r.shot}): frame mean luma ${r.frameLuma}, blown (luma over 0.95) ${r.blownPct} percent`);
   console.log(`  single-arm poles in frame (fort side, median, forecourt): ${r.singleArmPoles}${r.singleArmAt.length ? ' at ' + JSON.stringify(r.singleArmAt) : ''}; market side ${r.marketSidePoles}; masts in frame ${r.mastsInFrame}`);
   console.log(`  zone lamp heads within 1 m of a crown: ${r.headsInCrowns}; crown pixels ${r.crowns.pixels}, max luma ${r3(r.crowns.max)}, p99.5 ${r3(r.crowns.p995)}`);
   for (const p of r.pools || []) console.log(`  pool mast ${JSON.stringify(p.km)}: road within 5 m luma ${p.poolLuma} (${p.samples} samples), mid-span ${p.midLuma} (next lamp ${p.nextM} m), ratio ${p.ratio} (linear ${p.linearRatio})`);
@@ -104,5 +111,5 @@ for (const [name, r] of Object.entries(out.views)) {
   if (r.wall) console.log(`  fort wall: base over top ${r.wall.baseOverTop} (${r.wall.columns} columns), stone saturation ${r.wall.saturation}; ${Object.entries(r.wall.parts).map(([k, g]) => `${k} ${g.baseOverTop} sat ${g.saturation} (${g.columns})`).join(', ')}`);
   if (r.faces.length) console.log(`  washed faces in frame ${r.faces.length}, with no fitting within 20 m ${r.facesOver20m}; nearest fitting m: ${r.faces.map((f) => f.nearestFittingM).join(', ')}`);
   for (const g of r.glare) console.log(`  glare ${g.id} at ${g.dM} m px ${g.px}: lens luma ${g.luma}, 8 px out ${g.ring}`);
-  for (const s of r.spill) console.log(`  spill ${s.id} ${JSON.stringify(s.at)}: foot luma ${s.footLuma}, 10 m out ${s.out10Luma}, ratio ${s.ratio}`);
+  for (const s of r.spill) console.log(`  spill ${s.id} ${JSON.stringify(s.at)}: foot luma ${s.footLuma}, 10 m out ${s.out10Luma}, ratio ${s.ratio}${s.cornered ? ' (an inner corner: 10 m out is at the foot of the next lit face, not judged)' : ''}`);
 }

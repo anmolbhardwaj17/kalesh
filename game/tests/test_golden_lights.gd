@@ -119,7 +119,8 @@ func test_tree_crowns_keep_clear_of_lamp_heads() -> void:
 
 
 ## P2-441 (owner walk 2026-11-26): a lit face's nearest flood fitting (flood_light.gd faces), the fittings and faces a
-## recipe notes, the spill's falloff from the face's foot, and the far wash's foot and top on a washed part.
+## recipe notes, the spill's falloff from the fitting (round 2: clamped, faint at the face's foot, gone 10 m out), a
+## plinth's group throwing one spill, and the far wash's foot and top on a washed part.
 func test_flood_fittings_faces_and_spill() -> void:
 	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
 	var m := RefCounted.new()
@@ -128,15 +129,30 @@ func test_flood_fittings_faces_and_spill() -> void:
 	FL.note_face(m, Vector3(-10, 0, -4), Vector3(40, 0, -4))
 	FL.note_face(m, Vector3(100, 0, -4), Vector3(140, 0, -4))
 	var fits: Array = m.get_meta("fittings")
-	t.ok(fits.size() == 2 and (fits[0] as Array).size() == 4 and is_equal_approx(float(fits[0][3]), 3.4), "the fittings are noted with their aim, kind and distance to the face")
+	t.ok(fits.size() == 2 and (fits[0] as Array).size() == 5 and is_equal_approx(float(fits[0][3]), 3.4) and is_equal_approx(float(fits[0][4]), 1.0), "the fittings are noted with their aim, kind, distance to the face and spill share")
 	var faces: Array = FL.faces({"fittings": fits, "litFaces": m.get_meta("lit_faces")})
 	t.ok(faces.size() == 2, "both faces listed")
 	t.ok(absf(float(faces[0][2]) - 1.4) < 0.01, "a face with its floods in front: nearest fitting 1.4 m (%s)" % faces[0][2])
 	t.ok(float(faces[1][2]) > 20.0, "a face with no fitting near is told (%s m)" % faces[1][2])
 	var img: Image = FL.spill_texture().get_image()
-	var foot := img.get_pixel(32, 6).r
-	var mid := img.get_pixel(32, 32).r
-	var out := img.get_pixel(32, 62).r
-	t.ok(foot > mid and mid > out and out < 0.02, "the spill is brightest at the face's foot and gone out by its far edge (%.2f, %.2f, %.2f)" % [foot, mid, out])
-	t.ok(img.get_pixel(2, 6).r < foot * 0.5, "the spill is soft at its ends along the face")
+	# the fitting at v SPILL_BACK over the box's depth; 1.5 m toward the face, 10 m out (the night checks' samples)
+	var depth: float = FL.SPILL_BACK + FL.SPILL_OUT
+	var row := func(zm: float) -> int: return clampi(int((zm + FL.SPILL_BACK) / depth * 64.0), 0, 63)
+	var at_fit := img.get_pixel(32, row.call(0.0)).r
+	var near := img.get_pixel(32, row.call(-1.5)).r
+	var face := img.get_pixel(32, row.call(-4.0)).r
+	var out10 := img.get_pixel(32, row.call(8.9)).r
+	t.ok(near > 0.5 and near >= at_fit * 0.9 and near > face and face > 0.05, "the spill is strongest round the fitting, dimmer under its housing, faint at the face's foot (%.2f, %.2f, %.2f)" % [at_fit, near, face])
+	t.ok(near > out10 * 6.0 and out10 < 0.08, "gone by 9 m out (%.2f against %.2f near)" % [out10, near])
+	var peak := 0.0
+	for y in 64:
+		for x in 64:
+			peak = maxf(peak, img.get_pixel(x, y).r)
+	t.ok(peak <= 1.0 and img.get_pixel(1, row.call(-1.5)).r < near * 0.3, "clamped at 1 and soft at its ends along the face (peak %.2f)" % peak)
+	t.ok(FL.SPILL_NORMAL_FADE >= 0.65, "steep faces (a moat's wall, a batter) take no spill")
+	var g := RefCounted.new()
+	for i in 3:
+		FL.note_fitting(g, Vector3(i * 0.9, 0.5, 0), Vector3(0, 0.3, 1).normalized(), 1, 9.0, 3.0 if i == 1 else 0.0)
+	var shares := (g.get_meta("fittings") as Array).map(func(f: Array) -> float: return float(f[4]))
+	t.ok(shares == [0.0, 3.0, 0.0], "a plinth's group throws one spill, on its middle housing")
 	t.ok(FL.OWN.has("niche") and FL.OWN.has("glow"), "lamp-lit niches and lenses keep their own surface at every level")

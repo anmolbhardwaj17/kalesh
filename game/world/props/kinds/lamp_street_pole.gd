@@ -5,14 +5,24 @@
 ## arms that rise out of it and curve over to east and west, 1.55 m each, with flat LED heads tilted a little up whose
 ## lenses face down (the street lamp lens shader: dull by day, lit at night). Galvanised grey gone dull, rust running
 ## from the collar and the arm roots, road dust and splash up the shroud (library galvanised metal with its age).
-## Small street lamp budget (FIDELITY_BAR row 2: 300 at level 0).
+## Round 2 (P2-430, the critic 6.69: "paint one clean grey from foot to head ... no door plate, no cable gland, no number
+## tag, no foot flange bolts"). Wear recipe, every mark from its cause (lib_surface `stains` and `age`): runs from the
+## collar down the pole where the rain carries the zinc salts and the heads' soot; rust on the base plate round the nuts
+## and a ragged band of rust and wet grime up the shroud's foot where water stands; the droppings of the birds that sit
+## on the arms (splats on the tops, pale drips under the arm roots); road dust splashed up the shroud; the city's grime
+## film. Detail: a square base plate with four hex nuts on its foundation bolts, the feeder box's door plate (PWD's
+## stencilled lamp number, the danger mark, an electrician's sticker half torn: `mast_door.png`, its lock and hinge),
+## the cable's conduit and gland out of the box's foot into the shroud.
+## Budget: two street lamps on one pole (FIDELITY_BAR row 2: 300 a lamp), 600 at level 0 (decisions.md 2026-11-26).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
 const SOURCE := "code_model"
 const LOD_M := [35.0, 110.0, 320.0]
 const SHADOW := [true, true, false]
-const OPTS := {"metal_galvanised": {"wear": 0.7, "contact": 1, "age": [4.0, 0.4, 0.75, 0.65]}}
+const OPTS := {"metal_galvanised": {"wear": 0.7, "contact": 1, "age": [4.0, 0.4, 0.75, 0.75], "stains": [8.75, 1.0, 0.9, 1.0]},
+	"print_sign": {"wear": 0.75, "fade": 0.35, "sheen": 0.1, "tone2": Color("#5f625c")}}
+const IMAGES := {"print_sign": "mast_door.png"}
 const COLLISION := {"shape": "capsule", "radius": 0.14, "height": 9.4}
 ## The lens centres: the night lights of a scene, and their energy and reach.
 const LIGHTS := [Vector3(-1.75, 9.27, 0.0), Vector3(1.75, 9.27, 0.0)]
@@ -50,12 +60,31 @@ static func build(lod: int) -> PM:
 	var m := PM.new()
 	m.use("metal_galvanised")
 	if lod < 2:
-		# the base plate and the octagonal shroud over the foundation bolts
-		m.box(Vector3(-0.18, 0.0, -0.18), Vector3(0.18, 0.025, 0.18))
-		m.lathe(PackedVector2Array([Vector2(0.16, 0.025), Vector2(0.115, 0.45)]), 8, false, PI / 8.0)
+		# the base plate on its foundation bolts and the octagonal shroud over the pole's foot
+		m.box(Vector3(-0.22, 0.0, -0.22), Vector3(0.22, 0.028, 0.22), 0.006 if lod == 0 else 0.0)
+		m.lathe(PackedVector2Array([Vector2(0.16, 0.028), Vector2(0.115, 0.45)]), 8, false, PI / 8.0)
 	if lod == 0:
+		# a hex nut on each foundation bolt at the plate's corners
+		for c: Vector2 in [Vector2(-0.17, -0.17), Vector2(0.17, -0.17), Vector2(-0.17, 0.17), Vector2(0.17, 0.17)]:
+			m.push(Transform3D(Basis(), Vector3(c.x, 0.0, c.y)))
+			m.prism(6, 0.026, 0.026, 0.028, 0.056, 0.0, false, 0.3)
+			m.pop()
 		# the feeder box on the road face (+Z, the side the lamp's road is on in a placement turned to face it)
 		m.box(Vector3(-0.08, 0.8, 0.07), Vector3(0.08, 1.22, 0.17), 0.006)
+		# its lock boss and the hinge pins on the door's edges, and the cable's gland and conduit down into the shroud
+		m.box(Vector3(0.052, 0.98, 0.17), Vector3(0.07, 1.04, 0.188))
+		for hy: float in [0.86, 1.15]:
+			m.box(Vector3(-0.082, hy, 0.155), Vector3(-0.072, hy + 0.05, 0.172))
+		m.push(Transform3D(Basis(), Vector3(0.0, 0.0, 0.115)))
+		m.prism(6, 0.019, 0.019, 0.77, 0.8, 0.0, false, 0.0, false)
+		m.pop()
+		m.tube(PackedVector3Array([Vector3(0.0, 0.775, 0.115), Vector3(0.0, 0.6, 0.112), Vector3(0.0, 0.44, 0.085)]), 0.011, 4, false)
+	if lod == 0:
+		# the door plate on the box's face, a layer step proud of it (game/world/kits/layers.gd): its print
+		m.use("print_sign")
+		var z := 0.17 + 0.0045
+		m.picture(Vector3(-0.072, 0.81, z), Vector3(0.072, 0.81, z), Vector3(0.072, 1.21, z), Vector3(-0.072, 1.21, z), Vector3.BACK)
+		m.use("metal_galvanised")
 	var sides := 8 if lod < 2 else 4
 	m.lathe(PackedVector2Array([Vector2(0.1, 0.45 if lod < 2 else 0.0), Vector2(0.05, H)]), sides, false, PI / sides)
 	if lod == 0:

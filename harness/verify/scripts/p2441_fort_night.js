@@ -1,7 +1,8 @@
 // P2-441 and P2-430: the Red Fort's night views (its floods, their glare, the light they spill at the walls' feet). Each
 // view: [name, camera x, z, height over the ground, target x, z, target height over the ground]. Shots fn_<view>_<light>.
 // Use: node harness/bin/shoot.mjs --query "time=22" --hud off --script harness/verify/scripts/p2441_fort_night.js
-//      [--params '{"only":["fn_gate_plaza"]}']
+//      [--params '{"only":["fn_gate_plaza"]}']; with "pose": true it stages the first view of `only` and leaves the camera
+//      there (a look proof pose, harness/look_proof/poses.json, P2-441 round 2)
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -39,6 +40,7 @@ for (const [name, x, z, h, tx, tz, th] of VIEWS) {
   await D.setCamera({ pos: [x, y + h, z], target: [tx, ty, tz] });
   await S.waitSim(2);
   out.views[name] = { camera: D.state().camera };
+  if (P.pose) return S.ok({ pose: name });
   await S.shot(`${name}_${light}`);
 }
 await D.setCamera(null);

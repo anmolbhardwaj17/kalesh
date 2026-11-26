@@ -208,7 +208,8 @@ static func lamp(m: KitMesh, l: Dictionary) -> void:
 	# (P2-441) the stretch of face it lights, along the face either side of its aim (the face's foot under the target)
 	var side := Vector3(target.x - q.x, 0.0, target.z - q.z).normalized().cross(Vector3.UP)
 	FloodLight.note_face(m, Vector3(target.x, q.y, target.z) - side * 4.0, Vector3(target.x, q.y, target.z) + side * 4.0)
-	for dz: float in ([-0.9, 0.0, 0.9] if not l.court else [-0.6, 0.6]):
+	var group: Array = [-0.9, 0.0, 0.9] if not l.court else [-0.6, 0.6]
+	for dz: float in group:
 		var qq := q + Vector3(0, 0, dz)
 		m.use(keep, "matte")
 		m.box(qq + Vector3(0, 0.12, 0), Vector3(0.7, 0.4, 0.55), Color("#8d8a82"))
@@ -221,7 +222,8 @@ static func lamp(m: KitMesh, l: Dictionary) -> void:
 		m.use(keep, "glow")
 		Gate._q(m, Vector3(-0.21, -0.14, -0.065), Vector3(0.21, -0.14, -0.065), Vector3(0.21, 0.14, -0.065), Vector3(-0.21, 0.14, -0.065), Vector3(0, 0, -1), LENS)
 		# (P2-441) its glare and spill (flood_light.gd)
-		FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.065), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 1, Vector2(target.x - qq.x, target.z - qq.z).length())
+		# (round 2) one spill for the plinth's group, on its middle housing
+		FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.065), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 1, Vector2(target.x - qq.x, target.z - qq.z).length(), float(group.size()) if dz == group[int(group.size() * 0.5)] else 0.0)
 		m.pop()
 	m.use(keep, mat)
 

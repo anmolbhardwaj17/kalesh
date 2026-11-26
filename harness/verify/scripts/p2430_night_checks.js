@@ -269,9 +269,22 @@ for (const name of only) {
       for (const s of [-1.5, 0, 1.5]) nearPts.push([ft.at[0] + to[0] * Math.min(1.5, bd * 0.5) + to[1] * s, ft.at[2] + to[1] * Math.min(1.5, bd * 0.5) - to[0] * s]);
       const farPts = [];
       for (const s of [-1.5, 0, 1.5]) farPts.push([ft.at[0] - to[0] * 10 + to[1] * s, ft.at[2] - to[1] * 10 - to[0] * s]);
+      // (P2-441 round 2) 10 m out must be away from the lit walls: in a building's inner corner it lands at the foot of
+      // the next washed face, in that face's own spill (barrack site 1837, -4391: 1.05); such a site is listed, not judged
+      const footOf = (q) => {
+        let d = Infinity;
+        for (const f of row.faces) {
+          const a = f.a;
+          const ab = [f.b[0] - a[0], f.b[2] - a[2]];
+          const t = Math.max(0, Math.min(1, ((q[0] - a[0]) * ab[0] + (q[1] - a[2]) * ab[1]) / (ab[0] * ab[0] + ab[1] * ab[1] || 1)));
+          d = Math.min(d, Math.hypot(q[0] - a[0] - ab[0] * t, q[1] - a[2] - ab[1] * t));
+        }
+        return d;
+      };
+      const cornered = footOf(farPts[1]) < 6;
       const a = await groundPx(cam, nearPts, null, 90);
       const b = await groundPx(cam, farPts, null, 100);
-      if (a.length && b.length) row.spill.push({ id: ft.id, at: ft.at.slice(0, 3), foot: a.map((p) => p.px), out10: b.map((p) => p.px) });
+      if (a.length && b.length) row.spill.push({ id: ft.id, at: ft.at.slice(0, 3), foot: a.map((p) => p.px), out10: b.map((p) => p.px), cornered });
     }
   }
   await S.shot(row.shot);

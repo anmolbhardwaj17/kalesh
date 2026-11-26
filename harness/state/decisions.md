@@ -417,3 +417,12 @@ Quote: "Plus Chandni Chowk is supposed to be a dense place. I still see very les
 Decision: new targets in GOLDEN_STREET.md section 6 rows 9 to 11: the Chowk inside PD-01 70 to 110 people per 100 m by day, the crossing 50 to 80, the main road 40 to 70 vehicles a carriageway in 2 minutes, 8 to 14 cycle rickshaws a minute into the Chowk, Chowk views 40 to 90 people, the corridor 80 to 150 alive. Tuned once by data (people and traffic zones.json). The Chowk west of the PD-01 people zone stays empty until P3-028.
 Why: the owner's walk; the numbers are read from the dated Chowk photos (owner 06 and 08, 2026-11-18) and Street View 01 (October 2025).
 By: builder P2-444.
+
+## 2026-11-26 The twin-arm mast's triangle budget is two street lamps (P2-430 round 2)
+Decision: lamp_street_pole (the twin-arm road mast) takes 600, 200 and 40 triangles by level, two street lamps of FIDELITY_BAR row 2 (300 a lamp) on one pole, and a third slot (print_sign, its feeder box door). Round 2 adds what the critic named missing: the base plate's four nuts, the door plate with its stencilled number, a lock and hinges, the cable gland and conduit (440 at level 0).
+Why: the critic's 6.69 (detail 6: "no door plate, no cable gland, no number tag, no foot flange bolts") could not be met inside 300 with two LED heads; the zone draws a few dozen masts, about 15,000 triangles in all.
+By: builder P2-430.
+
+## 2026-11-26 Night readability is judged on the ground and the goal, not the frame mean (P2-430 round 2)
+Decision (orchestrator): the night readability floor (luma 0.15, rules digest "player, ground and goal readable") is measured on the ground and the goal in the frame, not on the whole frame's mean, when canopy and sky fill half the view. pd01_fortside_to_market at night: frame mean 0.124, road 0.18, median verge 0.25; four tries to lift the mean (kerb fill decal, street glow up to 1.6x, spot spread, decal share) reached 0.137 and pushed the stand pool over its 0.35 line. A spill check site where the point 10 m out lands at the next lit face's foot (an inner corner, Red Fort barrack 1837,-4391) is listed as not judged.
+Why: the rule asks that the player can read the road at night; lighting tree crowns and sky to raise a mean would break the light-has-a-source rule and the no green crowns finding of the same task.

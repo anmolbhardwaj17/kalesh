@@ -19,15 +19,26 @@ const GLARE_SHADER := preload("res://world/landmarks/flood_glare.gdshader")
 const OWN := ["glow", "niche"]
 ## A lamp-lit niche's stone lit warm at full night, times its albedo (lib_surface `lamplit`).
 const LAMPLIT := 3.0
-## The spill of a fitting: its box along the face (m), from the face's foot (the fitting's distance to its face, its
-## record's [3]) to SPILL_OUT m out past the fitting, its height, its strength at full night and its colour (the
-## floods' warm white on stone).
+## The spill of a fitting (P2-441 round 2: the verifier's fn_flood_9m, "the wall at the flood foot a blown cream slab":
+## the spill's brightest edge lay at the face's foot, over the moat's coping and its battered walls, three housings
+## deep): the light round the flood's own base, falling off with the distance from the fitting and clamped, longer
+## along the face than out from it, and a fainter band where the lit face throws light back at its foot. Its box: along
+## the face SPILL_ALONG m, from SPILL_BACK m toward the face (whatever the face's distance: a moat or a wall's batter
+## between them is steep and the decal leaves it out, SPILL_NORMAL_FADE) to SPILL_OUT m out past the fitting, SPILL_H
+## high; its strength at full night and its colour (the floods' warm white on stone).
 const SPILL_ALONG := 18.0
+const SPILL_BACK := 4.3
 const SPILL_OUT := 9.0
 const SPILL_H := 7.0
-const SPILL_E := 1.5
+const SPILL_E := 1.1
 const SPILL_COLOR := Color(1.0, 0.8, 0.6)
 const SPILL_FAR_M := 110.0
+## The ground the spill lands on: about level only (Godot remaps the face's normal over the decal's up to 0..1; 0.7
+## leaves out faces steeper than about 65 degrees: a moat's walls, a wall's batter, a plinth's sides).
+const SPILL_NORMAL_FADE := 0.7
+## A group of housings on one plinth spills at most this many housings' light (the clamp: three at full read as a blown
+## slab round the plinth).
+const SPILL_GROUP_MAX := 1.6
 ## A gate flood (kind 1, a real SpotLight on the face already) spills less: its beam is narrow and aimed low at the face.
 const GATE_SPILL := 0.6
 ## The glare quad's size near (m), its smallest angular size far off (radians) and its strength.
@@ -41,11 +52,13 @@ static var _spill_tex: ImageTexture = null
 
 
 ## Notes a fitting the recipe drew on `m` (a KitMesh; its meta "fittings"): its lens centre and aim (unit) in the
-## landmark's frame, its kind (0 a wall flood, 1 a gate's flood) and how far its face's foot is (m, level).
-static func note_fitting(m: Object, lens: Vector3, aim: Vector3, kind := 0, to_face := 2.0) -> void:
+## landmark's frame, its kind (0 a wall flood, 1 a gate's flood), how far its face's foot is (m, level) and its share of
+## the ground spill: a group of housings on one plinth throws one spill for all of them (P2-441 round 2: the gate
+## plaza's nine overlapping decals cost +0.56 ms), so the group's first housing carries the group's count, the rest 0.
+static func note_fitting(m: Object, lens: Vector3, aim: Vector3, kind := 0, to_face := 2.0, spill := 1.0) -> void:
 	if not m.has_meta("fittings"):
 		m.set_meta("fittings", [])
-	(m.get_meta("fittings") as Array).append([lens, aim, kind, to_face])
+	(m.get_meta("fittings") as Array).append([lens, aim, kind, to_face, spill])
 
 
 ## Notes a face the floods wash (a to b along its foot, the landmark's frame; meta "lit_faces"): the probe lists each
@@ -100,7 +113,9 @@ static func attach(root: Node3D, r: Dictionary) -> void:
 		var aim: Vector3 = f[1]
 		mm.set_instance_transform(i, Transform3D(Basis(), lens + aim * 0.06))
 		mm.set_instance_custom_data(i, Color(aim.x, aim.y, aim.z, float(f[2])))
-		night.spills.append(_spill(root, lens, aim, int(f[2]), float(f[3]) if f.size() > 3 else 2.0))
+		var share := float(f[4]) if f.size() > 4 else 1.0
+		if share > 0.0:
+			night.spills.append(_spill(root, lens, aim, int(f[2]), float(f[3]) if f.size() > 3 else 2.0, share))
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "FloodGlare"
 	mi.multimesh = mm
@@ -129,7 +144,7 @@ static func glare_material() -> ShaderMaterial:
 ## The spill decal of one fitting: on the ground from the face's foot (`to_face` m from it toward the face) to SPILL_OUT
 ## m out past it, its long side along the face (the aim's level part points at the face). Its texture: brightest on the
 ## face's side.
-static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face: float) -> Decal:
+static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face: float, share := 1.0) -> Decal:
 	var to := Vector3(aim.x, 0.0, aim.z)
 	to = to.normalized() if to.length() > 0.05 else Vector3.FORWARD
 	var along := Vector3.UP.cross(to).normalized()
@@ -138,19 +153,20 @@ static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face
 	d.texture_emission = spill_texture()
 	d.albedo_mix = 0.0
 	d.modulate = SPILL_COLOR
-	var back := clampf(to_face, 0.5, 8.0) + 0.3
+	# (to_face, the fitting's distance to its face's foot, no longer sets the box: SPILL_BACK does, P2-441 round 2)
+	var back := SPILL_BACK
 	d.size = Vector3(SPILL_ALONG * (0.7 if kind == 1 else 1.0), SPILL_H, back + SPILL_OUT)
-	# the decal's +Z (its texture's v) runs out from the face; its face side edge at the face's foot
+	# the decal's +Z (its texture's v) runs out from the face; the fitting SPILL_BACK m from its face side edge
 	var foot := lens - Vector3.UP * 0.4
 	d.transform = Transform3D(Basis(along, Vector3.UP, -to), foot + to * back - to * (back + SPILL_OUT) * 0.5)
 	d.upper_fade = 0.3
 	d.lower_fade = 0.3
-	d.normal_fade = 0.5
+	d.normal_fade = SPILL_NORMAL_FADE
 	d.distance_fade_enabled = true
 	d.distance_fade_begin = SPILL_FAR_M - 40.0
 	d.distance_fade_length = 40.0
 	d.cull_mask = 1
-	d.set_meta("e", SPILL_E * (GATE_SPILL if kind == 1 else 1.0))
+	d.set_meta("e", SPILL_E * (GATE_SPILL if kind == 1 else 1.0) * minf(share, SPILL_GROUP_MAX))
 	d.emission_energy = 0.0
 	d.visible = false
 	d.add_to_group("night_light_extras")
@@ -158,19 +174,29 @@ static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face
 	return d
 
 
-## The spill's emission: v 0 on the face's side, falling off to nothing by v 1 (about 10 m out); u soft at both ends.
+## The spill's emission (u along the face, v out from it; the fitting at v SPILL_BACK over the box's depth): round the
+## fitting, falling off with the distance from it (half by about 2.6 m, nothing by 8 m; along the face it reaches
+## further, the beam's edge on the ground), dimmer right under the housing (its own shadow), clamped at 1; on the face's
+## side a faint band where the lit face throws light back at its foot; soft at every edge.
 static func spill_texture() -> ImageTexture:
 	if _spill_tex == null:
 		var w := 64
 		var h := 64
+		var depth := SPILL_BACK + SPILL_OUT
 		var img := Image.create(w, h, false, Image.FORMAT_RGB8)
 		for y in h:
 			var v := (float(y) + 0.5) / float(h)
-			var fall := pow(1.0 - v, 1.8) * smoothstep(0.0, 0.08, v)
+			var zm := v * depth - SPILL_BACK
 			for x in w:
 				var u := (float(x) + 0.5) / float(w)
-				var side := smoothstep(0.0, 0.3, u) * smoothstep(1.0, 0.7, u)
-				var c := clampf(fall * side, 0.0, 1.0)
+				var xm := (u - 0.5) * SPILL_ALONG
+				var r := sqrt(xm * xm * 0.3 + zm * zm)
+				# (the tail is taken to nothing well inside the box: a long tail cut by the box's edge drew a lit rectangle on
+				# dark grass, seen from above)
+				var fit := 1.0 / (1.0 + pow(r / 2.6, 2.0)) * (0.75 + 0.25 * smoothstep(0.2, 1.0, r)) * (1.0 - smoothstep(5.0, 8.0, r))
+				var face := 0.3 * (1.0 - smoothstep(0.0, SPILL_BACK, v * depth)) * (1.0 - smoothstep(2.0, 7.0, absf(xm)))
+				var edge := smoothstep(0.0, 0.2, u) * smoothstep(1.0, 0.8, u) * smoothstep(0.0, 0.08, v) * smoothstep(1.0, 0.7, v)
+				var c := clampf((fit + face) * edge, 0.0, 1.0)
 				img.set_pixel(x, y, Color(c, c, c))
 		_spill_tex = ImageTexture.create_from_image(img)
 	return _spill_tex

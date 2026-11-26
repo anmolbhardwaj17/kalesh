@@ -1475,6 +1475,45 @@
       ]
     },
     {
+      "name": "fn_gate_plaza",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-441 round 2 (shot with --query time=22): the Lahori Gate from the forecourt plaza at 22:00: its floods, their glare and the spill at the walls' feet (harness/verify/scripts/p2441_fort_night.js, staged by the script itself).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2441_fort_night.js", "timeout": 120000, "params": {"only": ["fn_gate_plaza"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "fn_barrack_40m",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-441 round 2 (shot with --query time=22): a museum barrack inside the fort at 40 m at 22:00: the floods round its foot and their spill (harness/verify/scripts/p2441_fort_night.js, staged by the script itself).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2441_fort_night.js", "timeout": 120000, "params": {"only": ["fn_barrack_40m"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "fn_owner_32",
+      "group": "area_pd01",
+      "size": [1920, 1080],
+      "_note": "P2-441 round 2 (shot with --query time=22): the owner's view of 2026-11-26 (his screenshot 32): 31 m over the west wall looking east inside, at 22:00 (harness/verify/scripts/p2441_fort_night.js, staged by the script itself).",
+      "steps": [
+        {"script": "harness/verify/scripts/p2441_fort_night.js", "timeout": 120000, "params": {"only": ["fn_owner_32"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
       "name": "pd01_chowk_mouth_w",
       "group": "area_pd01",
       "size": [1920, 1080],

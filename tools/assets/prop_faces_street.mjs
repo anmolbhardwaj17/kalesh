@@ -14,6 +14,8 @@
 //   police_booth_face.png     1024 x 1024 the Delhi Police booth's tin board, three posters and the 112 sticker
 //   bus_stop_face.png         2048 x 1024 the shelter's name board, two ad panels and the route list
 //   billboard_flex.png        2112 x 1056 the torn flex left on the billboard: a faded jeweller's ad, 4.1 x 2.05 m
+//   mast_door.png             256 x 704   the road mast's feeder box door (P2-430 round 2), 0.144 x 0.40 m: PWD's lamp
+//                                         number stencilled, the danger mark, an electrician's sticker half torn
 import { fitLine } from '../kits/signtext.mjs';
 
 const WHITE = '#f3f1ea';
@@ -439,7 +441,33 @@ export function kioskStockSvg({ w = 1024, h = 1024 } = {}) {
     + scuffs([[40, 60, 70, 4], [300, 140, 50, -6], [700, 30, 60, 3], [900, 120, 40, -8]], '#ffffff', 0.3));
 }
 
+/** The road mast's feeder box door (P2-430 round 2; owner Street View 01 of Netaji Subhash Marg, 2025-10, and the
+ * Delhi road masts of the reference board): the door's gap and its hinge side, the lamp's number stencilled by the
+ * PWD in white on a black band, a red danger mark with 440 V, an electrician's sticker torn half off, a chalked line. */
+export function mastDoorSvg({ w = 256, h = 704 } = {}) {
+  const grey = '#7c807c';
+  const door = `<rect width="${w}" height="${h}" fill="${grey}"/>`
+    + `<rect x="10" y="10" width="${w - 20}" height="${h - 20}" rx="6" fill="none" stroke="#3d403d" stroke-width="7"/>`
+    + `<rect x="16" y="16" width="${w - 32}" height="${h - 32}" rx="4" fill="none" stroke="#a4a8a2" stroke-width="2" opacity="0.6"/>`
+    // (the lock's boss is the model's own, at x 220 to 252, y 299 to 405: a worn ring round it)
+    + '<ellipse cx="236" cy="352" rx="24" ry="62" fill="#5d605c" opacity="0.6"/>';
+  const band = '<rect x="22" y="70" width="212" height="150" fill="#1d1d1c" opacity="0.9"/>'
+    + fitLine('anton', 'PWD', { x: 128, y: 126, maxW: 180, size: 52, attrs: 'fill="#e9e6da" opacity="0.88"' }).svg
+    + fitLine('anton', 'SL 27/14', { x: 128, y: 196, maxW: 196, size: 56, attrs: 'fill="#e9e6da" opacity="0.88"' }).svg;
+  const danger = '<g transform="translate(112 290)"><path d="M 0 -48 L 50 40 L -50 40 Z" fill="#e2b21c" stroke="#b5201b" stroke-width="7" stroke-linejoin="round"/>'
+    + '<path d="M 6 -26 L -10 6 L 4 6 L -6 32 L 14 -4 L 0 -4 L 10 -26 Z" fill="#1b1b1b"/></g>'
+    + fitLine('mukta_b', 'खतरा 440 वोल्ट', { x: 110, y: 374, maxW: 168, size: 30, attrs: 'fill="#b5201b"' }).svg;
+  const stick = '<g transform="translate(40 450) rotate(-3)"><rect width="176" height="150" fill="#f4ef8a"/><rect width="176" height="44" fill="#1e44a0"/>'
+    + fitLine('mukta', 'बिजली मिस्त्री', { x: 88, y: 32, maxW: 160, size: 28, attrs: `fill="${WHITE}"` }).svg
+    + fitLine('hind', 'वायरिंग • मोटर', { x: 88, y: 82, maxW: 160, size: 22, attrs: 'fill="#1b1b1b"' }).svg
+    + fitLine('oswald', '98110 43', { x: 88, y: 128, maxW: 160, size: 30, attrs: 'fill="#b5201b"' }).svg
+    + torn(0, 116, 176, 40, grey, 7) + '</g>';
+  return svg(w, h, door + band + danger + stick + scuffs([[30, 250, 60, 8], [150, 420, 50, -12], [60, 640, 120, 3]], '#d8d6cc', 0.5)
+    + '<path d="M 36 660 q 40 -8 90 4" stroke="#e6e4da" stroke-width="4" fill="none" opacity="0.5"/>' + grime(0, 0, w, h, 'gmd', 0.55));
+}
+
 export const STREET_FACES = {
+  'mast_door.png': mastDoorSvg,
   'kiosk_stock.png': kioskStockSvg,
   'sign_post_face.png': signPostSvg,
   'electric_pole_posters.png': polePostersSvg,

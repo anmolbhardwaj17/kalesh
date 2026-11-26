@@ -132,7 +132,8 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	# its marks and a carved star (`marks`: kick band, salt line, hand band, tyre rub; `carve`: P2-155 round 3)
 	# (`render`: painted render up close, P2-298; `weather`: a monument's stone weathered by cause, P2-316; `lime`: a
 	# limewashed wall's brush, damp and flaking at the foot, P2-314)
-	for u: String in ["marks", "carve", "render", "weather", "lime"]:
+	# (`stains`: a lamp mast's runs from its collar, rust at its foot and the birds' droppings, P2-430 round 2)
+	for u: String in ["marks", "carve", "render", "weather", "lime", "stains"]:
 		var v: Variant = opts.get(u, s.get(u, [0.0, 0.0, 0.0, 0.0]))
 		m.set_shader_parameter(u, v if v is Vector4 else Vector4(float(v[0]), float(v[1]), float(v[2]), float(v[3])))
 	# a floodlit wall's wash at night (`flood`: strength, foot and top of the lit face in the mesh's height; P2-164)
