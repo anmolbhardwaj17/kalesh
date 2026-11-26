@@ -640,3 +640,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 03:17 [P2-483] added: Warm game for shots: keep one game process open between shoot calls (type tooling)
 - 2026-11-27 03:18 [P2-484] added: Play opens the Bichhoo: default play car suv_bichhoo, play copy tiles from another checkout (type tooling)
 - 2026-11-27 03:18 [P2-484] start (attempt 1): Play opens the Bichhoo: default play car suv_bichhoo, play copy tiles from another checkout
+- 2026-11-27 03:19 [P2-484] done: Play button opens the Bichhoo (suv_bichhoo: lamps, DRLs, tail lights, paint); the raw Scorpio N stays a play choice; playcopy --tiles-from <checkout> builds a copy when the main checkout holds a task bake. Self-checked: playcopy.test 7/7, tileset.test 14/14

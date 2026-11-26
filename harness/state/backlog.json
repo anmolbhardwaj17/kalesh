@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T21:48:36.211Z",
+  "updated": "2026-11-26T21:49:21.348Z",
   "phases": [
     {
       "id": "P0",
@@ -20603,12 +20603,15 @@
       "agent": "orchestrator",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T21:48:29.068Z",
       "type": "tooling",
-      "started": "2026-11-26T21:48:36.211Z"
+      "started": "2026-11-26T21:48:36.211Z",
+      "done": "2026-11-26T21:49:21.325Z",
+      "summary": "Play button opens the Bichhoo (suv_bichhoo: lamps, DRLs, tail lights, paint); the raw Scorpio N stays a play choice; playcopy --tiles-from <checkout> builds a copy when the main checkout holds a task bake. Self-checked: playcopy.test 7/7, tileset.test 14/14",
+      "commit": "c2b5f689"
     }
   ]
 }
