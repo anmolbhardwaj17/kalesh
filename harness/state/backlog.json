@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T03:50:22.285Z",
+  "updated": "2026-11-26T03:51:48.071Z",
   "phases": [
     {
       "id": "P0",
@@ -19773,7 +19773,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Also from P2-456: snapinputs.mjs provideInputs deletes the tracked PNGs in harness/reports/map inside a worktree (restored by hand with git checkout)."
+        "Also from P2-456: snapinputs.mjs provideInputs deletes the tracked PNGs in harness/reports/map inside a worktree (restored by hand with git checkout).",
+        "Also: playcopy.mjs --verified run from the main checkout while it sits on a task branch built that branch's merge commit 30bf8df0 (a failed round 1 under a merge from main) as the owner's Play copy. --verified should read origin/main, or refuse when HEAD is not main. Workaround: playcopy.mjs <origin/main sha>."
       ],
       "created": "2026-11-26T03:44:17.570Z",
       "type": "tooling"
