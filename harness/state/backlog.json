@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T23:39:26.990Z",
+  "updated": "2026-11-26T23:39:30.403Z",
   "phases": [
     {
       "id": "P0",
@@ -17342,7 +17342,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T10:04:25.564Z",
@@ -17353,7 +17353,10 @@
       "started": "2026-11-26T20:51:51.269Z",
       "zones": [
         "PD-02"
-      ]
+      ],
+      "done": "2026-11-26T23:39:30.384Z",
+      "summary": "PD-02 restyle rings (bazaar kit, plaster colours from dated photos), Central Baptist Church footprint to its 21 m block, zone views ground check. Fold census 834 folds 0 unfolded; 0 asphalt on the Chowk in 7 eye views; godot test 434/0 (orchestrator rerun); side by side read. Critic and quiet-window frame cost (11.1 to 13.5 ms under load, PD-01 reference 13.4 in the same window) come at the next checkpoint and the PD-02 gate (FAST BUILD). Kiosk spacing to P2-372, shutters to P2-435",
+      "commit": "7dd3fcac"
     },
     {
       "id": "P2-371",
