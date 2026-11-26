@@ -34,6 +34,21 @@ uniform float lod_far_m = 85.0;
 uniform vec3 view_pos = vec3(0.0);
 uniform float shadow_lod_m = 0.0;
 const float LOD_BAND = 3.0;
+// (P2-436 round 2, owner note) the crown ellipsoid of the tree mesh at scale 1 (plant_meshes.gd broad crown 4.6 to
+// 11.4 m high, 4.5 m round; the neem and arjun builds sit inside it) and how far a card's normal leans to it
+const vec3 CROWN_C = vec3(0.0, 8.1, 0.0);
+const vec3 CROWN_R = vec3(4.4, 3.3, 4.4);
+const float CROWN_WRAP = 0.6;
+// (P2-436 round 2) the mip bias of a tree card's cut in the sun's shadow pass
+const float SHADOW_MIP_BIAS = 2.5;
+// the shade in the crown at `cn` (position over the crown ellipsoid, 1 on its surface): darker with depth into it and
+// toward its underside
+float crown_occ(vec3 cn) {
+	float d = length(cn);
+	float depth = smoothstep(0.2, 1.0, d);
+	float under = smoothstep(-0.85, 0.35, cn.y);
+	return mix(0.34, 1.0, depth) * mix(0.62, 1.0, under);
+}
 // (P2-436 round 2) the leaf litter image (asset tex_leaf_litter_dust, leaves on white) on the soil of a tree's pit
 uniform sampler2D litter_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float litter_tex_on = 0.0;
@@ -44,6 +59,9 @@ varying float v_bark;
 varying vec4 v_vc;
 varying vec4 v_cu;
 varying vec3 v_obj;
+// (P2-436 round 2, owner 2026-11-26: "no proper shade" in the crowns) the crown's own light: 1 on its sun-facing
+// outside, down to about 0.35 deep in its core and under it (crown_occ)
+varying float v_occ;
 
 vec3 lin(vec3 c) {
 	return pow(max(c, vec3(0.0)), vec3(2.2));
@@ -92,6 +110,28 @@ void vertex() {
 	v_bark = COLOR.a;
 	float w = UV2.y;
 	vec3 p = VERTEX;
+	// (P2-436 round 2, owner note 2026-11-26: the crown read as flat paper cut-outs, every card lit the same) a tree's
+	// card or branch sits somewhere in the whole crown (CROWN_C, CROWN_R at scale 1, before the deform): deep in it and
+	// under it the leaves are in the crown's own shade, and a card's light wraps the whole crown (its normal leans to
+	// the crown's surface direction), not only its own mass
+	v_occ = 1.0;
+	if (v_part < 1.1) {
+		vec3 cn = (p - CROWN_C) / CROWN_R;
+		float tg = v_part < 0.5 ? v_part : v_part - 1.0;
+		int msk = tg > 0.0 ? int(round(tg * 100.0)) : 0;
+		if (v_part > 0.5) {
+			if (msk == 4) {
+				// the far impostor's cards cross the crown's middle: its mean shade, no depth
+				v_occ = 0.8;
+			} else {
+				v_occ = crown_occ(cn);
+				NORMAL = normalize(mix(NORMAL, normalize(cn * vec3(1.0, 1.25, 1.0)), CROWN_WRAP));
+			}
+		} else {
+			// branches in the crown are in its shade; the trunk below it is not
+			v_occ = mix(1.0, crown_occ(cn) * 0.9, smoothstep(crown_foot - 0.5, crown_foot + 1.5, p.y));
+		}
+	}
 	// (P2-436) the instance's form (vegetation.gd FORMS): a tree's in INSTANCE_CUSTOM.w, a shrub's in its draw (its w is
 	// the bloom). The leaf masses (one draw per mass, CUSTOM0.b) move as a whole, so every form has its own silhouette; a
 	// mass now and then folds into the crown (a notch, never a hole), and none moves far out past the planted crown
@@ -214,6 +254,10 @@ void fragment() {
 		// (P2-436) where the trunk meets the ground: soil splash and damp, darker and browner in the last 30 cm
 		float foot = 1.0 - smoothstep(-0.05, 0.3, v_obj.y);
 		col = mix(col, col * vec3(0.62, 0.55, 0.48), foot * (1.0 - lime));
+		// (P2-436 round 2, owner note: "trunks read flat brown") a round trunk darkens toward its outline (the bark turns
+		// away and its fissures close up there), and inside the crown it is in the leaves' shade (v_occ)
+		float rim = 1.0 - abs(dot(normalize(NORMAL), normalize(VIEW)));
+		col *= mix(1.0, 0.62, rim * rim) * v_occ;
 		rough = 0.95;
 		spec = 0.2;
 	} else if (v_part < 1.5) {
@@ -229,6 +273,12 @@ void fragment() {
 			t.a *= 1.0 - smoothstep(0.38, 0.5, length(lc - 0.5));
 		}
 		alpha = t.a;
+		// (P2-436 round 2, owner note: "ground shadows are dotted specks") in the sun's shadow pass (orthographic) a
+		// tree card cuts its shape from a coarser mip: the shade under a crown is soft dappled masses with sun flecks
+		// between them, not every leaflet's speck
+		if (PROJECTION_MATRIX[3][3] > 0.5 && v_part < 1.1) {
+			alpha = texture(leaf_tex, UV, SHADOW_MIP_BIAS).a * 1.2;
+		}
 		// per clump tone (sun side, new growth) and per tree draw; leaves pass some light
 		float tone = v_vc.r * (0.88 + 0.24 * fract(v_cu.z * 7.13 + v_vc.b));
 		vec3 leaf = v_col * tone * (0.7 + 0.45 * t.r);
@@ -236,7 +286,8 @@ void fragment() {
 			// (P2-436) a tree card: the coarser mips lose leaf cover, so their alpha is lifted (the crown keeps its mass
 			// at 15 to 60 m instead of thinning to sky); a tint per form (warmer or bluer, lighter or darker within the
 			// species) and lighter yellow-green new growth on some masses, so a crown is never one green
-			alpha = min(1.0, alpha * (1.0 + 0.2 * clamp(textureQueryLod(leaf_tex, UV).x - 1.0, 0.0, 4.0) * smoothstep(10.0, 35.0, length(VERTEX))));
+			// (round 2, owner note: "too much sky through the crowns", "specks") lifted more and from nearer
+			alpha = min(1.0, alpha * (1.0 + 0.3 * clamp(textureQueryLod(leaf_tex, UV).x - 1.0, 0.0, 4.0) * smoothstep(6.0, 25.0, length(VERTEX))));
 			float fg = h12(vec2(v_cu.w * 3.71 + 8.1, 4.0));
 			leaf *= mix(vec3(0.95, 1.0, 1.06), vec3(1.06, 1.02, 0.88), fg) * (0.92 + 0.16 * h12(vec2(v_cu.w * 5.17 + 2.3, 11.0)));
 			float ng = step(0.7, h12(vec2(v_vc.b * 53.0, v_cu.w * 1.9 + 0.5)));
@@ -280,10 +331,10 @@ void fragment() {
 		// Delhi foliage carries dust: a little less saturated and darker than the clean leaf colour
 		leaf = mix(leaf, vec3(dot(leaf, vec3(0.3, 0.55, 0.15))), 0.18) * 0.88;
 		col = leaf;
-		ao = v_vc.g;
-		back = v_col * 0.3 * ao;
+		ao = v_vc.g * v_occ;
+		back = v_col * 0.3 * ao * v_occ;
 		rough = 0.72;
-		spec = 0.32;
+		spec = 0.32 * v_occ;
 		// (P2-436 round 2, critic: "cards near the sun go pale and washed out") the arjun's cards (atlas cells 6 and 7,
 		// the right half's lower row): its leathery leaves are matt, and the light through a card is capped, so a card
 		// against the sun stays a deep green instead of a grey sheen
@@ -323,8 +374,14 @@ void fragment() {
 				vec3 lt = texture(litter_tex, v_obj.xz * 2.2 + vec2(v_cu.z * 3.1, v_cu.z * 1.7)).rgb;
 				// the image's white is bare ground: leaves where it is not
 				float leafy = 1.0 - smoothstep(0.55, 0.8, min(lt.r, min(lt.g, lt.b)) + 0.25 * lt.b);
-				vec3 dry = mix(lt, vec3(dot(lt, vec3(0.3, 0.55, 0.15))), 0.4) * 0.62;
-				col = mix(soil, dry, leafy * 0.85);
+				vec3 dry = mix(lt, vec3(dot(lt, vec3(0.3, 0.55, 0.15))), 0.55) * 0.55;
+				// (round 2 shot: a pit full to the rim read as a printed carpet of orange leaves) leaves drift in soft heaps
+				// against the kerb and the trunk, bare trodden earth between, and a film of road dust greys them
+				float heap = smoothstep(0.35, 0.65, texture(noise_tex, v_obj.xz * 0.9 + v_cu.z * 7.3).g);
+				float rim = smoothstep(0.45, 0.66, length(v_obj.xz));
+				leafy *= clamp(heap * 0.8 + rim * 0.5, 0.0, 1.0);
+				dry = mix(dry, lin(vec3(0.52, 0.47, 0.4)), 0.25);
+				col = mix(soil, dry, leafy * 0.8);
 			}
 			// damp and dark right at the trunk, where the watering goes
 			float r = length(v_obj.xz);
