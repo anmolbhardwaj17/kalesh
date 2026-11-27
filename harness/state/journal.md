@@ -1168,3 +1168,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 02:37 phase P11 edited: planned false
 - 2026-11-28 02:37 phase P13 edited: planned false
 - 2026-11-28 02:37 [P2-209] done: Ran the plan_P2-090_phase_edits.md commands: P7, P8, P10, P11 renamed and re-pointed to the ground each act needs on the final map, P9 and P12 goals fixed; P7 and P8 goals now say they finish the rough pass P2-468 to P2-476 zone by zone, sized by ZONE_BATCHES.md (RP-96, RP-97); planned false on P6, P7, P8, P10, P11, P13. Checked: the grep over every phase name, goal and exit line for Vasant Kunj, Shahdara, Noida, Karol Bagh, 'about 5 minutes' and '0.5 of real' prints nothing; the six phases read planned false in the live backlog. Plan file deleted (6800e322).
+- 2026-11-28 02:38 [P2-473] start (attempt 1): Trees on the frame: avenue rows by road class, parks and OSM trees
