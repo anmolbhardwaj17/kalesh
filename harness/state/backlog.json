@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:46:15.904Z",
+  "updated": "2026-11-27T19:52:59.661Z",
   "phases": [
     {
       "id": "P0",
@@ -24425,7 +24425,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-471: also rerun frame_ground in the quiet window (ground cost on minus off; at load 17 to 41 it read 0.07 to 0.68 ms against the 0.2 ms line, each window swinging 1 to 2 ms)."
+      ],
       "created": "2026-11-27T14:56:57.915Z",
       "type": "system"
     },
