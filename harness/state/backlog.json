@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T16:13:25.678Z",
+  "updated": "2026-11-27T16:13:29.625Z",
   "phases": [
     {
       "id": "P0",
@@ -17972,7 +17972,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "P2-577: B5 part 2 is P2-595 (CP-04, CP-06, CP-07 and the Bangla Sahib site); the CP reference is P2-583."
@@ -17981,7 +17981,10 @@
       "model": "opus",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-27T15:46:58.855Z"
+      "started": "2026-11-27T15:46:58.855Z",
+      "done": "2026-11-27T16:13:29.597Z",
+      "summary": "cp05 place in the new janpath blueprint (stall line, Rafiq's stand with neem and tea stall, sightlines, per100m props and life), 3 facts, 7 fixed views and 21 board views, target entry cp05_janpath_market with 5 dated Commons photos, delta of 6 kinds, 6 trades with cards, shop kit market. Blueprint READY waits for the first CP-05 build task, which adds the restyle with its bake. Checked (orchestrator): vitest 52/52, zone_ground CP-05 7/7, targetboard check ok. PR 345.",
+      "commit": "dc16e64a"
     },
     {
       "id": "P2-391",
