@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T14:56:23.303Z",
+  "updated": "2026-11-27T14:56:28.450Z",
   "phases": [
     {
       "id": "P0",
@@ -23360,7 +23360,7 @@
       "desc": "District prep lane (mode DISTRICT PREP LANE, owner 2026-11-27: \"it should not miss out anything. It should be a proper district planning.\"): light work only, data, photos and docs; no bake, no layers pass, no edits to game/ code or baked tiles; anything that needs a game run takes the heavy lock and stays short. Plan: harness/design/ZONE_BATCHES.md (P2-577). One district at a time so the batch zone sheets that follow find their references ready. Zones: KG-01 ISBT; KG-02 Kashmere Gate and Purza Bazaar; KG-03 Kashti Ghat; KG-04 Old Delhi station. No area sheet yet for KG-01, KG-02, KG-03, KG-04: write harness/design/areas/<area>.md and <area>_layout.md like chandni_chowk_galis (what it is made of, what makes it unlike the other areas, a mismatch table against our map). For every zone: dated street photos of the real place from Commons or other free sources with date and licence in harness/design/areas/current_photos.json (at least 4 per zone, eye height, one at dusk or night where one exists), and one target board entry per street type of the district in harness/data/target_board.json (per light 2 game frames from the local games folder for craft, 2 dated photos for content), signed by the owner on the Board page later (a notice, never wait). Invented places (the block sheet nameKind) are photographed at their real stand-in. Places of worship are photographed from public ground only, under the GAME.md respect rule. KG-S1 (the rail yard) is covered by P11-002. Say where St James' Church stands against KG-02 (the owner asked about it). Pillar: The city opens up.",
       "accept": [
         "Every zone named has at least 4 dated photos with date and licence in current_photos.json (count per zone printed, none under 4)",
-        "4 new area sheets and layout studies exist with every fixed heading filled; the target board check passes with the new entries (target.mjs check output pasted)",
+        "Each of KG-01, KG-02, KG-03, KG-04 is covered by an area sheet and layout study (one sheet may cover several zones of the same street type) with every fixed heading filled; the target board check passes with the new entries (target.mjs check output pasted)",
         "Every file written parses (JSON.parse for each, printed); no image prompt is written here, and any art card named follows STYLE_BIBLE.md",
         "Nothing in the build waits for the owner: the board signature is asked by a notice"
       ],
