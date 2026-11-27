@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:57:33.376Z",
+  "updated": "2026-11-27T19:57:37.513Z",
   "phases": [
     {
       "id": "P0",
@@ -20657,7 +20657,8 @@
         "From P2-594: harness/state/plan_B1.json holds B1's 15 build and gate tasks (PD-04 to PD-06; PD-07 stays as P2-376 to P2-381 unless this task folds it in); add them from that file. The PD-04 fronts task carries the restyle, the drawn area meethi_baoli and the rebake. Fatehpuri Masjid needs a real landmark recipe (stand-in today).",
         "From P2-595: harness/state/plan_B5.json holds B5's 21 tasks (B5-CP04-F is the existing P2-286: widen it). ZONE_BATCHES.md says Bangla Sahib is 240 m west of CP-06; the projected real site is about 500 m (km -2.0, 1.475): correct the row.",
         "From P2-596: harness/state/plan_B2.json holds B2's 17 tasks.",
-        "From P2-597: harness/state/plan_B4.json holds B4's 17 tasks (B4-CP01-F is the existing P2-111: widen it)."
+        "From P2-597: harness/state/plan_B4.json holds B4's 17 tasks (B4-CP01-F is the existing P2-111: widen it).",
+        "From P2-598: harness/state/plan_B6.json holds B6's 15 tasks."
       ],
       "created": "2026-11-26T16:46:11.376Z",
       "type": "planner"
