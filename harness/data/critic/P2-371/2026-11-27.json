@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-371",
+  "commit": "b1b23b83",
+  "sha": "b1b23b832cb121e525dd93656d97404e2743f917",
+  "date": "2026-11-27",
+  "hash": "8ce21c0dab3f5af9",
+  "from": "harness/reports/critic/P2-371.md",
+  "imported": "2026-11-27T15:16:07.061Z",
+  "recorded": [
+    "lm_gurudwara"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_gurudwara",
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "white marble front, big gold dome with finial, small domes and the Nishan Sahib flag read as Sis Ganj Sahib from the Chowk (p2371_domes_c7_day); photo C7 has a cluster of three domes on a pink block, here one big dome on a plain white slab",
+        "size": "gate arch about 6 m, dome about 29 m, steps and counters at human size (p2371_gate_3m_day",
+        "material": "marble has veining and block joints, but the gold on the dome is flat yellow and the red arch bands are a flat paint",
+        "wear": "marble is new-clean with no soot, rain stain or hand wear; a 400-year Chandni Chowk front is never this clean",
+        "detail": "arch, steps, lantern, door leaves, kiosk counters with blue boards, grilled windows; the boards carry blank stripes, not script, the counter windows are dark grids with no shoes or head covers (p2371_counter_2m_day), the window rows repeat",
+        "mounting": "steps, counters and arch sit on the plot with contact shadow",
+        "light": "reads in sun and shade; the forecourt in the shade is dark",
+        "game": "a player knows it for a gurudwara from the dome and flag; the khaki neighbour block beside it (p2371_domes_c7_day) is a flat brick wall and spoils the view"
+      },
+      "note": ""
+    }
+  ]
+}
