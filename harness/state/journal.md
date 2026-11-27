@@ -1200,3 +1200,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 03:40 [P2-646] done: districts.json KG.evening.01 now KG.evening.04 (the Old Delhi station row has dusk frames; P2-586 left rows 01 and 02 without dusk). Checked: zonemap.test 27/27; boardSlots lists KG.evening.03 and .04.
 - 2026-11-28 03:40 [P2-647] added: Sunehri Masjid ground-floor arches read as flat black holes at 3 m (type landmark)
 - 2026-11-28 03:40 [P2-648] added: Traffic e-rickshaw reads as a grey slab with a box driver at kerb distance (type vehicle)
+- 2026-11-28 03:41 [P2-648] tagged: lane cars, look auto
