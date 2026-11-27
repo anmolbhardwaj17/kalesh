@@ -291,6 +291,8 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 	var rate_x := tune.stop_rate_x
 	var engine_off := input.engine == 0.0
 	var stop := false
+	if _env:
+		_env_step = absf(v.dot(xf.basis.z)) * dt
 	_sj = Vector3.ZERO
 	_st = Vector3.ZERO
 	_braked = 0
@@ -311,8 +313,13 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 			susp_x[i] = -_down[i]
 			susp_len[i] = minf(rest + _down[i], susp_len[i] + 0.02)
 			susp_force[i] = 0.0
+			if _env:
+				_gy[i] = NAN
+				_env_e[i] = 0.0
 			continue
 		var x := rest - ((hard - cp).dot(up) - radius)
+		if _env:
+			x += _envelope(i, cp.y, radius)
 		if _dmg_on:
 			# a flat tyre (P2-338): its radius less, so the spring holds the corner lower
 			x -= _flatm[i]
@@ -336,7 +343,7 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 			var d := minf(x, bump) - (bump - last)
 			f += rate_x * rate * d * d / (2.0 * last)
 			if x > bump:
-				f += (rate_x + Susp.SOLID_X) * rate * (x - bump)
+				f += _solid[i] * (x - bump)
 		if _arb_of[i] >= 0:
 			f += _arb_k[i] * (x - susp_x[_arb_of[i]])
 		var nrm := _nrm[i]
@@ -356,6 +363,26 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 		_sj += j
 		_st += r.cross(j)
 	return stop
+
+
+## The tyre over a step (P2-549): a ray finds a kerb's top the tick the wheel centre passes its edge, but a tyre of
+## radius r meets the edge sqrt(2 r h - h^2) before it and climbs it on its circle. A rise of the hit (g, m) is taken
+## as that climb: the effective ground starts the rise under the hit and comes up along the circle as the wheel rolls
+## (_env_step a tick), so a kerb is a firm ramp over its climb, never one tick. A slope's rise in one tick is shorter
+## than the wheel's roll, so it passes at once; a drop is the hit's own. Answers the compression to add (m, <= 0).
+func _envelope(i: int, g: float, r: float) -> float:
+	var g0 := _gy[i]
+	_gy[i] = g
+	if is_nan(g0) or absf(g - g0) > r:
+		_env_e[i] = 0.0
+		return 0.0
+	var e := minf(0.0, _env_e[i] - (g - g0))
+	if e < 0.0:
+		var p := minf(-e, r)
+		var d := sqrt(p * (2.0 * r - p)) - _env_step
+		e = -(r - sqrt(r * r - d * d)) if d > 0.0 else 0.0
+	_env_e[i] = e
+	return e
 
 
 ## Wheel i's ray (its RayCast3D, P2-357) missed: a ray exactly on a shared edge of a triangle mesh can miss both
