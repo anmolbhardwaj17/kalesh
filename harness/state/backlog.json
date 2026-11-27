@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T12:50:47.472Z",
+  "updated": "2026-11-27T12:54:12.802Z",
   "phases": [
     {
       "id": "P0",
@@ -22794,12 +22794,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T11:29:43.460Z",
       "type": "vehicle",
-      "started": "2026-11-27T11:49:50.885Z"
+      "started": "2026-11-27T11:49:50.885Z",
+      "done": "2026-11-27T12:54:12.777Z",
+      "summary": "ladder_suv gets per-axle wheelhouse_m (0.10/0.11) and tyre hop 11 Hz; the tyre envelope also covers drops (a wheel rolls off an edge on its circle). car_ride: Bichhoo over the kerb top 9.0/18.6/24.7 mm at 20/40/60 km/h (was 260/260/1,445), settles in 1 to 1.5 cycles, 0 wheels off at 40 km/h; small cars unchanged; the Bichhoo is judged now. The platform replay fixture re-recorded on purpose (suv_mule ends 66 mm further on). Checked (orchestrator, main merged in): car_ride, suv_motion, bichhoo_accel, car_accel 4/4 with 0 console errors, godot test 507/0",
+      "commit": "ee7ccae4"
     }
   ]
 }
