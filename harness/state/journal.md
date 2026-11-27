@@ -842,3 +842,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:42 replan RP-118 from note mmwytns7t: applied: P2-546 added
 - 2026-11-27 15:42 mentor message mmwytns7t handled (triage direction): Not planned before: added P2-546 (priority 2): traffic steers, turns its body and front wheels into a lane change or a pass, no sideways slide; checked frame by frame at the golden street.
 - 2026-11-27 15:43 [P2-547] added: Red Fort night lights: square glowing pools on the lawns, walls barely lit (owner screenshot) (type bug)
+- 2026-11-27 15:43 [P2-548] added from note mmwytpb3w (triage broken): Red Fort night lights: square glowing pools, walls barely lit
+- 2026-11-27 15:43 mentor message mmwytpb3w handled (triage broken): Added P2-547 at priority 1: the ground lights throw square glowing pools and barely light the walls; fix so fittings wash the walls and pools are small, round and fade smoothly. Your screenshot is saved as the before view.
