@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:06:50.976Z",
+  "updated": "2026-11-27T21:06:54.790Z",
   "phases": [
     {
       "id": "P0",
@@ -301,7 +301,7 @@
     {
       "id": "P12",
       "name": "Act 4: Jalaawatan (M39 to M52)",
-      "goal": "Pillar 1 (three lives, one city: exile together, the truth about the fire between Bittu and Danny), pillar 2 (the bulldozers at dawn, the playable fire night, Loha Pul) and pillar 3 (the east of the river and Malcha Mahal). Fourteen missions from STORY_OUTLINE.md. Controversy comes from systems (demolitions, fake encounters), never from a community.",
+      "goal": "Pillar 1 (three lives, one city: exile together, the truth about the fire between Bittu and Danny), pillar 2 (the bulldozers at dawn, the playable fire night, Loha Pul, the river chase) and pillar 3 (the Yamuna floodplain and the Bela basti, Gali Kabadi Wali behind Laxmi Nagar, the Sethi Seva hospital by AIIMS, the Loha Pul and Purana Yard, Rangrez Gali, Malcha Mahal and the Upper Ridge Road). Fourteen missions from STORY_OUTLINE.md. Every leg is inside the travel budget. Controversy comes from systems (demolitions, fake encounters), never from a community.",
       "exit": [
         "M39 to M52 are required in milestones.json with beats, each passes verify --milestone with its play script, the four fun criteria, the driving share check and the respect rule check",
         "both versions of M47 are playable and the second choice (M50) is saved",
