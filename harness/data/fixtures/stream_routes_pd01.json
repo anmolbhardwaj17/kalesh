@@ -1,6 +1,6 @@
 {
   "_doc": "P2-508: the streaming drives through the golden street PD-01 (stream_200_pd01, stream_140_pd01), cut from stream_routes.json routes.across by harness/bin/worstcase.mjs route. pd01_200: a 60 s drive at 200 km/h that enters PD-01 at enterS; pd01_140: from 150 m before PD-01 to the end of the drive. Rerun after tools/fixtures/gen_stream_routes.mjs.",
-  "bakeHash": "05ec4734077f47",
+  "bakeHash": "05208bcffb9a98",
   "pd01EntryM": 5754,
   "routes": {
     "pd01_200": {
