@@ -20,24 +20,32 @@
 ##                           P2-327 (the drivetrain, game/debug/engine_routes.gd): engine (full throttle on the straight:
 ##                           0 to 100, the shifts, the rpm range, the top speed), coast (foot off from opts.kmh 100 for
 ##                           5 s), ramp (the north flyover ramp at opts.kmh 100 with full throttle over its grade)
+##                           P2-342 (the drive feel, game/debug/feel_routes.gd): squat (launch pitch), walk_circle (the
+##                           kerb to kerb turning circle at opts.kmh 5), lock_ladder (full lock at opts.speeds: roll,
+##                           tipped), handbrake_turn (opts.runs handbrake turns at opts.kmh 50 aimed at 90 degrees)
 ##   cost {n, id}            n more vehicles (not the player; opts.id the tune or platform car they are, default the
 ##                           player's car) drive on the straight: cost per vehicle per tick (the median physics
 ##                           iteration with them less without, over n; run it windowed at time scale 4); opts.rig
 ##                           fixes their rig pose level (full, wheels, none; default auto: from the camera, P2-349)
 ##   camrec {on}             records every drawn frame: camera height over the vehicle, camera inside geometry, a wall
-##                           between the vehicle and the camera; {on: false} stops and answers the numbers
+##                           between the vehicle and the camera; {on: false} stops and answers the numbers; P2-342:
+##                           opts.ahead (m) also counts the frames where the road point that far ahead is off screen
+##                           (aheadOffFrames, aheadWorst)
 extends Node
 
 const Course := preload("res://bench/physics/course.gd")
 const Routes := preload("res://debug/vehicle_routes.gd")
 const SuspRoutes := preload("res://debug/susp_routes.gd")
 const EngineRoutes := preload("res://debug/engine_routes.gd")
+const FeelRoutes := preload("res://debug/feel_routes.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const ACTIONS := ["throttle", "brake", "steer_left", "steer_right", "handbrake"]
 
 var _rec := false
 var _rec_out := {}
+var _rec_ahead := 0.0
+var _down := PhysicsRayQueryParameters3D.new()
 var _sphere := PhysicsShapeQueryParameters3D.new()
 var _ray := PhysicsRayQueryParameters3D.new()
 
@@ -48,6 +56,7 @@ func _ready() -> void:
 	_sphere.shape = s
 	_sphere.collision_mask = 1
 	_ray.collision_mask = 1
+	_down.collision_mask = 1
 
 
 func hook(a: Array) -> Dictionary:
@@ -89,6 +98,12 @@ func hook(a: Array) -> Dictionary:
 			if bool(o.get("on", false)):
 				_rec = true
 				_rec_out = {"frames": 0, "minAboveM": 1e9, "insideFrames": 0, "blockedFrames": 0, "worst": [], "minDistM": 1e9}
+				# P2-342: opts.ahead (m) also checks a road point that far ahead of the vehicle is on screen each frame
+				_rec_ahead = float(o.get("ahead", 0.0))
+				if _rec_ahead > 0.0:
+					_rec_out["aheadM"] = _rec_ahead
+					_rec_out["aheadOffFrames"] = 0
+					_rec_out["aheadWorst"] = []
 				return {"ok": true, "result": {"recording": true}}
 			_rec = false
 			return {"ok": true, "result": _rec_out}
@@ -234,6 +249,14 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			return await EngineRoutes.coast(self, v, o)
 		"ramp":
 			return await EngineRoutes.ramp(self, v, o)
+		"squat":
+			return await FeelRoutes.squat(self, v, o)
+		"walk_circle":
+			return await FeelRoutes.walk_circle(self, v, o)
+		"lock_ladder":
+			return await FeelRoutes.lock_ladder(self, v, o)
+		"handbrake_turn":
+			return await FeelRoutes.handbrake_turn(self, v, o)
 		"kerb":
 			var x: float = Course.SLAB_SIDE[0] - v.tune.half_track() + 0.25
 			var r: Dictionary = await _lane(v, "kerb", x, 30.0, -30.0, -105.0, 40.0)
@@ -246,7 +269,7 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			var first: float = deck_z0 - Course.DECK_SEG + 10.0
 			var last: float = deck_z0 - Course.DECK_SEG * (Course.DECK_SEGS - 1) - 10.0
 			return await _lane(v, "flyover", Course.FLYOVER_X, 140.0, first, last, 100.0)
-	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable, bounce, circle, dive, spin, engine, coast, ramp)" % test}
+	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable, bounce, circle, dive, spin, engine, coast, ramp, squat, walk_circle, lock_ladder, handbrake_turn)" % test}
 
 
 ## Full throttle from rest on the straight, then full brake. `until`: "top" (until the speed stops growing) or a speed
@@ -502,6 +525,32 @@ func _process(_delta: float) -> void:
 		_rec_out.insideFrames += 1
 	if blocked:
 		_rec_out.blockedFrames += 1
+	if _rec_ahead > 0.0:
+		_ahead_frame(v, cam, space)
 	if (inside or blocked or above < 0.5) and (_rec_out.worst as Array).size() < 20:
 		(_rec_out.worst as Array).append({"t": snappedf(_clock().t, 0.01), "above": snappedf(above, 0.01), "inside": inside, "blocked": blocked,
 			"cam": [snappedf(cp.x, 0.01), snappedf(cp.y, 0.01), snappedf(cp.z, 0.01)], "car": [snappedf(vp.x, 0.01), snappedf(vp.y, 0.01), snappedf(vp.z, 0.01)]})
+
+
+## P2-342: the road point opts.ahead metres ahead of the vehicle (the ground under it, found by a ray down) must be in
+## front of the camera and inside the drawn frame.
+func _ahead_frame(v: Node, cam: Camera3D, space: PhysicsDirectSpaceState3D) -> void:
+	var f := -(v as Node3D).global_transform.basis.z
+	f.y = 0.0
+	if f.length_squared() < 1e-6:
+		return
+	var foot: Vector3 = v.foot_position()
+	var pt := foot + f.normalized() * _rec_ahead
+	_down.from = pt + Vector3.UP * 20.0
+	_down.to = pt + Vector3.DOWN * 40.0
+	_down.exclude = [(v as CollisionObject3D).get_rid()]
+	var hit := space.intersect_ray(_down)
+	if not hit.is_empty():
+		pt = hit.position
+	var rect := get_viewport().get_visible_rect()
+	var on := not cam.is_position_behind(pt) and rect.has_point(cam.unproject_position(pt))
+	if not on:
+		_rec_out.aheadOffFrames += 1
+		if (_rec_out.aheadWorst as Array).size() < 10:
+			(_rec_out.aheadWorst as Array).append({"t": snappedf(_clock().t, 0.01), "pt": [snappedf(pt.x, 0.01), snappedf(pt.y, 0.01), snappedf(pt.z, 0.01)],
+				"screen": [roundf(cam.unproject_position(pt).x), roundf(cam.unproject_position(pt).y)], "behind": cam.is_position_behind(pt)})

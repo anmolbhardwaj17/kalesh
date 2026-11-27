@@ -16,9 +16,15 @@ var t
 var tree: SceneTree
 
 
+## The P2-327 gearbox numbers the hand checks below are worked from (final drive 3.73, a 0.3 s shift, launch at
+## 1,400 rpm); the chassis data carries the drive feel tune of P2-342 (3.91, 0.25 s, 1,600 rpm).
 func _train(drive: Dictionary = {"layout": "rear", "front_share": 0.0}) -> Drivetrain:
 	var c: Dictionary = ChassisSpec.load_id("ladder_suv").spec
-	return Drivetrain.from_block(Drivetrain.block(c.engines.d22_130, c.gearbox, drive, 0.369, 1.2, 0.015)) as Drivetrain
+	var gb: Dictionary = (c.gearbox as Dictionary).duplicate(true)
+	gb.final_drive = 3.73
+	gb.shift_time_s = 0.3
+	gb.launch_rpm = 1400
+	return Drivetrain.from_block(Drivetrain.block(c.engines.d22_130, gb, drive, 0.369, 1.2, 0.015)) as Drivetrain
 
 
 ## The tread speed (m/s) that turns the engine at rpm in a gear.
@@ -195,7 +201,9 @@ func test_fit_writes_the_block_and_old_tunes_keep_the_gear_table() -> void:
 	t.near(float(tune.drivetrain.drag_area_m2), 1.2, 1e-6, "with the body's 1.2 m2 drag area")
 	t.ok(str(tune.drivetrain.layout) == "rear" and float(tune.drivetrain.front_share) == 0.0, "rear drive")
 	var rep: Dictionary = tune.get_meta("platform_fit")
-	t.near(float(rep.drivetrain.wheelForce1st2000N), 10940.0, 110.0, "the report's 1st gear force at 2,000 rpm")
+	var fd := float(ChassisSpec.load_id("ladder_suv").spec.gearbox.final_drive)
+	var f1 := 300.0 * 4.10 * fd * 0.88 / 0.369
+	t.near(float(rep.drivetrain.wheelForce1st2000N), f1, f1 * 0.01, "the report's 1st gear force at 2,000 rpm (%.0f N with the chassis's final drive %.2f)" % [f1, fd])
 	for id: String in ["car", "auto", "scooter", "patrol_car"]:
 		var old: Tune = load("res://data/vehicles/%s.tres" % id)
 		t.ok(old.drivetrain.is_empty(), "%s has no drivetrain block (the gear table drives it)" % id)

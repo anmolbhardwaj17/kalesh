@@ -12,7 +12,9 @@
 // Prints per shot the windows, the median and 95th percentile step, the largest, and the share of windows whose step
 // is over the limit (2 px). A shot passes when its 95th percentile is 2 px or less.
 // usage: node tools/look/shadow_steps.mjs <shot.png> [more shots] [--ref <same view, sun shadow off> per shot]
-//        [--top 0.45] [--limit 2] [--window 11] [--json]
+//        [--top 0.45] [--limit 2] [--window 11] [--json] [--rise]
+//        --rise (P2-478): the step counted is the spread less the edge's own rise width (25% to 75% of its contrast,
+//        across it): under a soft filter averaged by a temporal AA a one-texel tread inside a wider ramp is not seen
 //        node tools/look/shadow_steps.mjs --texel <poses.json>  (the hard filter bound on leaf shadows, texelSteps below;
 //        tools/look/shadow_texel_poses.json: v07 and pd01_market_fp_n at 4096 and 8192, old and new splits)
 import fs from 'node:fs';
@@ -91,7 +93,19 @@ function chainsOf(L, w, h, y0, mm, o, across) {
       const ia = across ? v * w + Math.min(w - 1, t + 1) : Math.min(h - 1, t + 1) * w + v;
       const ib = across ? v * w + Math.max(0, t - 1) : Math.max(0, t - 1) * w + v;
       if (Math.abs(L[ia] - L[ib]) * 0.5 > Math.abs(L[i1] - L[i0])) continue;
-      list.push({ v: v + a / (a - b), s: Math.sign(b - a) });
+      // (P2-478) the edge's rise: pixels from 25% to 75% of the local range along this direction (a soft edge is wide)
+      let rise = 0;
+      if (o.rise) {
+        const at = (k) => L[across ? k * w + t : t * w + k];
+        const lim = across ? h - 1 : w - 1;
+        const q1 = lo + 0.25 * (hi - lo), q3 = lo + 0.75 * (hi - lo);
+        const up = b > a;
+        let k0 = v, k1 = v + 1;
+        while (k0 > 0 && v - k0 < 12 && (up ? at(k0) > q1 : at(k0) < q3)) k0--;
+        while (k1 < lim && k1 - v < 12 && (up ? at(k1) < q3 : at(k1) > q1)) k1++;
+        rise = k1 - k0 - 1;
+      }
+      list.push({ v: v + a / (a - b), s: Math.sign(b - a), rise });
     }
     samples.set(t, list);
   }
@@ -100,7 +114,7 @@ function chainsOf(L, w, h, y0, mm, o, across) {
   for (let t = 0; t < lenT; t++) {
     for (const [k, smp] of (samples.get(t) || []).entries()) {
       if (used.has(`${t}:${k}`)) continue;
-      const chain = [{ t, v: smp.v }];
+      const chain = [{ t, v: smp.v, rise: smp.rise }];
       used.add(`${t}:${k}`);
       let cur = smp;
       for (let u = t + 1; u < lenT; u++) {
@@ -109,7 +123,7 @@ function chainsOf(L, w, h, y0, mm, o, across) {
         next.sort((p, q) => Math.abs(p.q.v - cur.v) - Math.abs(q.q.v - cur.v));
         used.add(`${u}:${next[0].j}`);
         cur = next[0].q;
-        chain.push({ t: u, v: cur.v });
+        chain.push({ t: u, v: cur.v, rise: cur.rise });
       }
       if (chain.length >= o.chainMin) chains.push(chain);
     }
@@ -123,20 +137,29 @@ export function edgeSteps(L, w, h, opts = {}) {
   const y0 = Math.floor(h * o.top);
   const mm = minMax(L, w, h, 4);
   const steps = [];
+  const rises = [];
   let chains = 0;
   for (const across of [true, false]) {
     for (const c of chainsOf(L, w, h, y0, mm, o, across)) {
       chains++;
       for (let i = 0; i + o.window <= c.length; i += Math.ceil(o.window / 2)) {
         const part = c.slice(i, i + o.window);
-        steps.push(residualSpread(part.map((p) => p.t), part.map((p) => p.v)));
+        const st = residualSpread(part.map((p) => p.t), part.map((p) => p.v));
+        if (!o.rise) { steps.push(st); continue; }
+        // (P2-478) a step shows only where the edge is sharper than the step: a ramp as wide as the tread or wider
+        // turns the saw into a gentle wave. The visible step is the spread less the edge's mean rise width.
+        const rw = part.reduce((acc, p) => acc + p.rise, 0) / part.length;
+        rises.push(rw);
+        steps.push(Math.max(0, st - rw));
       }
     }
   }
   steps.sort((a, b) => a - b);
   const q = (f) => (steps.length ? steps[Math.min(steps.length - 1, Math.floor(f * steps.length))] : 0);
   const r2 = (v) => Math.round(v * 100) / 100;
-  return { windows: steps.length, chains, p50: r2(q(0.5)), p95: r2(q(0.95)), max: r2(steps.length ? steps[steps.length - 1] : 0), over: r2(steps.filter((s) => s > o.limit).length / Math.max(1, steps.length)), limit: o.limit, ok: q(0.95) <= o.limit };
+  rises.sort((a, b) => a - b);
+  const riseP50 = rises.length ? r2(rises[Math.floor(rises.length / 2)]) : null;
+  return { windows: steps.length, chains, riseP50, p50: r2(q(0.5)), p95: r2(q(0.95)), max: r2(steps.length ? steps[steps.length - 1] : 0), over: r2(steps.filter((s) => s > o.limit).length / Math.max(1, steps.length)), limit: o.limit, ok: q(0.95) <= o.limit };
 }
 
 /** With `ref`, the same view shot with the sun's shadow off (--style-off=sunshadow): the measure runs on the shadow
@@ -255,10 +278,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     else if (argv[i] === '--json') opts.json = true;
     else if (argv[i] === '--ref') opts.refs = (opts.refs || []).concat(argv[++i]);
     else if (argv[i] === '--window') opts.window = Number(argv[++i]);
+    else if (argv[i] === '--rise') opts.rise = true;
     else files.push(argv[i]);
   }
   const out = {};
   for (const [k, f] of files.entries()) out[f] = await measureFile(f, { ...opts, ref: opts.refs ? opts.refs[k] : undefined });
   if (opts.json) console.log(JSON.stringify(out, null, 1));
-  else for (const [f, r] of Object.entries(out)) console.log(`${r.ok ? 'ok  ' : 'STEP'} ${f}: step p95 ${r.p95} px (limit ${r.limit}), p50 ${r.p50}, max ${r.max}, ${Math.round(r.over * 100)}% of ${r.windows} windows over the limit, ${r.chains} edge chains`);
+  else for (const [f, r] of Object.entries(out)) console.log(`${r.ok ? 'ok  ' : 'STEP'} ${f}: step p95 ${r.p95} px (limit ${r.limit}), p50 ${r.p50}, max ${r.max}, ${Math.round(r.over * 100)}% of ${r.windows} windows over the limit, ${r.chains} edge chains${r.riseP50 != null ? `; visible step (spread less the edge's rise width, --rise), rise p50 ${r.riseP50} px` : ''}`);
 }

@@ -1,0 +1,31 @@
+{
+ "note": "golden_pd01_frame_day with the default metalfx@0.77 (soft Low shadow, blur 1.4) against tmp_golden_pd01_frame_day_noaa (--style-off=aa-off, hard shadow), one verify run",
+ "logs": {
+  "golden_pd01_frame_day": [
+   "48.05 pd01_top_day: p95 6.76 ms (cpu; cpu 6.76, gpu cost 2.91), 144.84 fps, 483 calls, 471k tris; load max 5.7, clean; ok",
+   "58.68 pd01_market_fp_n_day: p95 9.88 ms (cpu; cpu 9.88, gpu cost 6.25), 117.67 fps, 1742 calls, 3160k tris; load max 5.2, clean; ok",
+   "69.08 pd01_market_fp_s_day: p95 9.31 ms (cpu; cpu 9.31, gpu cost 5.93), 125.51 fps, 1783 calls, 3581k tris; load max 4.8, clean; ok",
+   "79.48 pd01_crossing_chowk_day: p95 9.18 ms (cpu; cpu 9.18, gpu cost 5.75), 128.04 fps, 1713 calls, 3088k tris; load max 4.5, clean; ok",
+   "89.85 pd01_chowk_mouth_w_day: p95 9.39 ms (cpu; cpu 9.39, gpu cost 7.63), 133.56 fps, 1554 calls, 2885k tris; load max 4.1, clean; ok",
+   "100.40 pd01_chowk_to_fort_day: p95 9.15 ms (cpu; cpu 9.15, gpu cost 7.67), 130.71 fps, 1435 calls, 3612k tris; load max 3.9, clean; ok",
+   "110.75 pd01_to_lahori_day: p95 6.67 ms (cpu; cpu 6.67, gpu cost 5.16), 144.92 fps, 846 calls, 2289k tris; load max 4.3, clean; ok",
+   "121.15 pd01_fortside_to_market_day: p95 9.71 ms (cpu; cpu 9.71, gpu cost 7.15), 121.92 fps, 1802 calls, 2963k tris; load max 3.9, clean; ok",
+   "131.55 pd01_stand_day: p95 8.43 ms (cpu; cpu 8.43, gpu cost 7.13), 138.6 fps, 1613 calls, 2691k tris; load max 4.0, clean; ok",
+   "142.95 pd01_south_drive_day: p95 8.83 ms (cpu; cpu 8.83, gpu cost 7.22), 142.87 fps, 1710 calls, 2931k tris; load max 4.0, clean; ok",
+   "144.67 day: worst p95 9.88 ms, median 9.18 ms over 10 views; reference 14.72 / 14.462 ms; load max 5.7, ref 14.72 ms x1.03 of quiet, clean"
+  ],
+  "tmp_golden_pd01_frame_day_noaa": [
+   "108.97 pd01_top_day: p95 5.56 ms (cpu; cpu 5.56, gpu cost 5.12), 144.92 fps, 381 calls, 423k tris; load max 7.8, NOT CLEAN (load 7.8 over the quiet limit 6); ok",
+   "149.55 pd01_market_fp_n_day: p95 9.93 ms (cpu; cpu 9.93, gpu cost 8.44), 118.92 fps, 1612 calls, 3092k tris; load max 5.8, clean; ok",
+   "159.92 pd01_market_fp_s_day: p95 9.83 ms (cpu; cpu 9.83, gpu cost 7.88), 128.58 fps, 1619 calls, 3500k tris; load max 5.8, clean; ok",
+   "170.27 pd01_crossing_chowk_day: p95 9.82 ms (cpu; cpu 9.82, gpu cost 7.55), 130.39 fps, 1569 calls, 3221k tris; load max 5.8, clean; ok",
+   "180.63 pd01_chowk_mouth_w_day: p95 9.23 ms (cpu; cpu 9.23, gpu cost 7.24), 138.89 fps, 1422 calls, 2926k tris; load max 5.5, clean; ok",
+   "191.18 pd01_chowk_to_fort_day: p95 8.86 ms (cpu; cpu 8.86, gpu cost 7.19), 138.91 fps, 1321 calls, 3426k tris; load max 5.4, clean; ok",
+   "201.53 pd01_to_lahori_day: p95 6.9 ms (cpu; cpu 6.9, gpu cost 5.16), 144.87 fps, 834 calls, 2263k tris; load max 5.1, clean; ok",
+   "216.92 pd01_fortside_to_market_day: p95 10.94 ms (cpu; cpu 10.94, gpu cost 8.03), 120.26 fps, 1638 calls, 2891k tris; load max 5.8, clean; warn",
+   "227.28 pd01_stand_day: p95 8.93 ms (cpu; cpu 8.93, gpu cost 7.22), 138.31 fps, 1538 calls, 2815k tris; load max 5.6, clean; ok",
+   "238.68 pd01_south_drive_day: p95 8.96 ms (cpu; cpu 8.96, gpu cost 6.93), 144 fps, 1598 calls, 2921k tris; load max 5.5, clean; ok",
+   "240.40 day: worst p95 10.94 ms, median 9.23 ms over 10 views; reference 14.631 / 14.462 ms; load max 7.8, ref 14.63 ms x1.03 of quiet, NOT CLEAN (load 7.8 over the quiet limit 6)"
+  ]
+ }
+}

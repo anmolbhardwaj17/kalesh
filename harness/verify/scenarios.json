@@ -300,6 +300,35 @@
       "_note": "P2-508: the stream_140 drive at 140 km/h through PD-01 on the rich street (route pd01_140: from 150 m before PD-01 on past the Red Fort), 10 s recorded, then the perf window while it streams. Measures only (frames over 33 ms counted, the worst named, the load printed); the scene kind city budgets apply to its perf window. Not in quick."
     },
     {
+      "name": "aa_compare",
+      "perfWindow": true,
+      "query": "time=15&traffic=on&people=on",
+      "scene": "city",
+      "solo": true,
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/aa_compare.js",
+          "timeout": 1500000
+        }
+      ],
+      "_note": "P2-478 (scaling review 2026-11-27, change 4): every anti-aliasing and upscaling mode of game/render/anti_alias.gd (off, FXAA, SMAA, MSAA 2x, TAA, MetalFX temporal and FSR 2 at 0.67 and 0.77) measured at the worst-case frame of P2-508 (pd01_market_fp_n with the full-density stand-ins) in one session, each warmed before its window, the load printed with every number; the temporal modes again under the soft Low sun shadow filter; then shots of every mode at v07 and the corridor trees. Measures and shoots only. Not in quick."
+    },
+    {
+      "name": "aa_motion",
+      "query": "time=15&traffic=on&people=on",
+      "scene": "city",
+      "solo": true,
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/aa_motion.js",
+          "timeout": 900000
+        }
+      ],
+      "_note": "P2-478: the anti-aliasing motion check: a scripted drive at 35 km/h on Netaji Subhash Marg past the corridor trees and the market, chase camera, traffic and people on; a burst of 5 shots 250 ms apart per mode (off with the hard sun shadow, the chosen temporal mode with the soft Low filter), read for ghost trails, tree and wire crawl and shadow shimmer. Shoots only. Not in quick."
+    },
+    {
       "name": "worst_case_frame",
       "perfWindow": true,
       "query": "time=15&traffic=on&people=on",
@@ -1051,6 +1080,239 @@
         }
       ],
       "_note": "P1-021. The scooter (two wheels with the hidden stabiliser): 30 s full throttle on the straight, then a 12 s slalom at 40 km/h (2 m either side, 24 m wave): no fall, roll of the physics body under 10 degrees on the straight and 15 in the slalom, the drawn body leans into it. Runs in the course scene (load('course')) after vehicle('use') swaps in the tune, headless, at time scale 4; the probe is the debug hook vehicle('run') (game/debug/vehicle_probe.gd), which presses the InputMap actions and measures in sim ticks."
+    },
+    {
+      "name": "suv_accel",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "accel",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: 0 to 100 km/h in 11 to 13 s, input answered in 1 tick. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_top",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "top",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: top speed 150 to 170 km/h. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_brake",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "brake",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: 100 to 0 in 40 to 46 m. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_lock",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "lock",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: turning circle kerb to kerb 10.5 to 11.5 m at 5 km/h full right lock (vehicle(run walk_circle)). GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_kerb",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "kerb",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: the one-sided 0.15 m course kerb at 40 km/h: under 8 degrees of roll, no flip. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_flyover",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "flyover",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: the flyover deck joints at 100 km/h: 0 wheel-off ticks outside the joint window. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_motion",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_motion.js",
+          "timeout": 600000,
+          "params": {
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342 criterion 2. The Bichhoo body motion on the course, input only: roll 3 to 5 degrees on a 30 m circle at about 0.7 g, dive 1.5 to 3 degrees under the full brake from 100 km/h, squat 1 to 2.5 degrees at a launch, full lock at 20, 40, 60, 80 km/h never tips, 5 handbrake turns at 50 km/h each within 25 degrees of a 90 degree aim; three chase shots suv_motion_roll, suv_motion_dive, suv_motion_squat."
+    },
+    {
+      "name": "suv_chase_cam_floor",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/chase_cam_floor.js",
+          "timeout": 180000,
+          "params": {
+            "id": "suv_bichhoo",
+            "ahead": 30
+          }
+        }
+      ],
+      "_note": "P2-342 criterion 3. chase_cam_floor with the Bichhoo (its body camera hints set the chase rig): every drawn frame the camera is 0.5 m or more above the car, not inside geometry, no wall between, and a road point 30 m ahead of the car is on screen (vehicle(camrec) aheadOffFrames). Shots suv_bichhoo_cam_*. Lockstep."
+    },
+    {
+      "name": "suv_street_drive",
+      "perfWindow": true,
+      "query": "time=15&traffic=on&people=on&spawn=chandni_bollards_nsm&vehicle=suv_bichhoo",
+      "scene": "city",
+      "solo": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_street_drive.js",
+          "timeout": 600000,
+          "params": {
+            "kmh": 34,
+            "clipKmh": 32,
+            "lengthM": 300,
+            "windowMs": 30000,
+            "bollards": [
+              [
+                1347.21,
+                -4291.34
+              ],
+              [
+                1347.01,
+                -4289.88
+              ],
+              [
+                1346.17,
+                -4282.72
+              ],
+              [
+                1345.99,
+                -4281.18
+              ],
+              [
+                1345.79,
+                -4279.86
+              ],
+              [
+                1345.62,
+                -4278.4
+              ],
+              [
+                1345.46,
+                -4276.88
+              ],
+              [
+                1344.64,
+                -4270.41
+              ],
+              [
+                1344.48,
+                -4269.03
+              ],
+              [
+                1344.3,
+                -4267.47
+              ],
+              [
+                1344.06,
+                -4265.88
+              ],
+              [
+                1343.33,
+                -4260.04
+              ],
+              [
+                1343.17,
+                -4258.72
+              ],
+              [
+                1342.97,
+                -4257.43
+              ],
+              [
+                1342.82,
+                -4256.15
+              ],
+              [
+                1342.66,
+                -4254.74
+              ],
+              [
+                1342.44,
+                -4253.36
+              ],
+              [
+                1342.21,
+                -4250.3
+              ],
+              [
+                1341.9,
+                -4248.87
+              ],
+              [
+                1341.76,
+                -4247.48
+              ],
+              [
+                1340.46,
+                -4237.94
+              ],
+              [
+                1340.26,
+                -4236.67
+              ],
+              [
+                1340.11,
+                -4235.4
+              ]
+            ]
+          }
+        }
+      ],
+      "_note": "P2-342 criterion 4. The owner drive in the city: --vehicle=suv_bichhoo at spawn pin chandni_bollards_nsm, inputs only: south on Netaji Subhash Marg about 300 m, a stop for the crossing, a bollard or barricade clipped at 25 to 40 km/h, drive on. End shot: a dent on the nose and a loose or cracked part; health 600 to 1,000; p95 frame time 10 ms or less with the gentle-cut player body (load printed). The owner command: npm run play -- --vehicle=suv_bichhoo --spawn=chandni_bollards_nsm. Bollards: the east kerb line of Netaji Subhash Marg south of the crossing, from the dress files of tiles 5_-18 and 5_-17 (bollard_striped). Solo, a perf window."
     },
     {
       "name": "chase_cam_auto",
@@ -2148,6 +2410,7 @@
     {"name": "golden_pd01_vehicle_cost_traffic", "perfWindow": true, "query": "time=15", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 600000, "params": {"layers": ["Agent*"], "traffic": {"zone": "pd01", "seed": 7}, "budgetMs": 0.4, "shotPrefix": "golden_pd01_vehicle_cost_traffic", "poses": [{"id": "market_fp_n", "tp": [1261.6, 218.0, -4161.3], "pos": [1306.5, 218.3, -4187.8], "target": [1313.4, 218.8, -4227.2]}, {"id": "stand", "tp": [1261.6, 218.0, -4161.3], "pos": [1323.5, 218.5, -4168.8], "target": [1338.5, 219.0, -4205.9]}, {"id": "fortside_to_market", "tp": [1261.6, 218.0, -4161.3], "pos": [1340.6, 217.9, -4229.8], "target": [1300.8, 218.4, -4233.3]}]}}], "_note": "P2-292 split of golden_pd01_vehicle_cost: the zone pd01's moving traffic bodies alone (stream layer Agent*), same poses and method. A diagnostic: the budget line is the whole golden_pd01_vehicle_cost. Not in quick."},
     {"name": "golden_pd01_vehicle_cost_parked", "perfWindow": true, "query": "time=15", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 600000, "params": {"layers": ["Plots_parked_*", "Plots_vehicles_*"], "traffic": {"zone": "pd01", "seed": 7}, "budgetMs": 0.4, "shotPrefix": "golden_pd01_vehicle_cost_parked", "poses": [{"id": "market_fp_n", "tp": [1261.6, 218.0, -4161.3], "pos": [1306.5, 218.3, -4187.8], "target": [1313.4, 218.8, -4227.2]}, {"id": "stand", "tp": [1261.6, 218.0, -4161.3], "pos": [1323.5, 218.5, -4168.8], "target": [1338.5, 219.0, -4205.9]}, {"id": "fortside_to_market", "tp": [1261.6, 218.0, -4161.3], "pos": [1340.6, 217.9, -4229.8], "target": [1300.8, 218.4, -4233.3]}]}}], "_note": "P2-292 split of golden_pd01_vehicle_cost: the plot pass's parked vehicles alone (Plots_parked_*, Plots_vehicles_*), with the zone's traffic running, same poses and method. A diagnostic: the budget line is the whole golden_pd01_vehicle_cost. Not in quick."},
     {"name": "golden_pd01_frame_day", "perfWindow": true, "query": "time=15&traffic=on&people=on", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_frame.js", "timeout": 1200000}], "_note": "P2-163 perf. The golden street's frame cost at its ten fixed views (GOLDEN_STREET.md section 7) at 15:00 with life on: per view a plain 3 s window (cpu p95, fps, draw calls) and the GPU cost at full clock by the ballast method; the view's p95 is the larger. 10.0 ms warn, 12.0 fail, fps floor 55, draw calls warn 2,500 fail 3,500 (section 6 row 15). Perf window per view; a view that is not clean is not judged. Run in one quiet session: perfwindow.mjs --session. Not in quick."},
+
     {"name": "golden_pd01_frame_dusk", "perfWindow": true, "query": "time=19&traffic=on&people=on", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_frame.js", "timeout": 1200000}], "_note": "P2-163 perf. The golden street's frame cost at its ten fixed views (GOLDEN_STREET.md section 7) at 19:00 with life on: per view a plain 3 s window (cpu p95, fps, draw calls) and the GPU cost at full clock by the ballast method; the view's p95 is the larger. 10.0 ms warn, 12.0 fail, fps floor 55, draw calls warn 2,500 fail 3,500 (section 6 row 15). Perf window per view; a view that is not clean is not judged. Run in one quiet session: perfwindow.mjs --session. Not in quick."},
     {"name": "golden_pd01_frame_night", "perfWindow": true, "query": "time=22&traffic=on&people=on", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_frame.js", "timeout": 1200000}], "_note": "P2-163 perf. The golden street's frame cost at its ten fixed views (GOLDEN_STREET.md section 7) at 22:00 with life on: per view a plain 3 s window (cpu p95, fps, draw calls) and the GPU cost at full clock by the ballast method; the view's p95 is the larger. 10.0 ms warn, 12.0 fail, fps floor 55, draw calls warn 2,500 fail 3,500 (section 6 row 15). Perf window per view; a view that is not clean is not judged. Run in one quiet session: perfwindow.mjs --session. Not in quick."},
     {"name": "golden_pd01_lights_cost", "query": "time=22", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_lamps_cost.js", "timeout": 600000, "params": {"budgetMs": 0.8, "poses": [{"id": "pd01_to_lahori", "tp": [1335.6, 0, -4306.3], "pos": [1349.6, 217.5, -4307.8], "target": [1389.4, 218.0, -4312.0]}, {"id": "pd01_stand", "tp": [1333.9, 0, -4175.9], "pos": [1335.6, 217.8, -4189.8], "target": [1340.5, 218.3, -4229.5]}, {"id": "pd01_south_drive", "tp": [1351.3, 0, -4416.8], "pos": [1350.6, 217.9, -4402.8], "target": [1348.5, 218.4, -4362.8]}, {"id": "fn_gate_plaza", "tp": [1416.2, 0, -4320.8], "pos": [1430.0, 216.5, -4318.0], "target": [1523.0, 230.7, -4299.0]}]}}], "_note": "P2-430 and P2-441 perf. The night light extras of the golden street and the fort front: the street lamp rig (its real lights, pool decals, coronas) and the landmarks' flood glare and spill, on minus off (the street glow stays, the readability floor), ballast method, median of 4 alternating pairs, at pd01_to_lahori, pd01_stand, pd01_south_drive and the Lahori Gate from the plaza at 22:00: 0.8 ms at most (GOLDEN_STREET.md section 6 row 15, FIDELITY_BAR lights line). Not in quick."},

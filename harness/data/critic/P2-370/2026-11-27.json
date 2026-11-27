@@ -1,0 +1,91 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-370",
+  "commit": "2d3d6090",
+  "sha": "2d3d60900564830c2b51bd361360a3f026971a4a",
+  "date": "2026-11-27",
+  "hash": "f43410b9f867f689",
+  "from": "harness/reports/critic/checkpoint_2026-11-27_2.md",
+  "imported": "2026-11-27T02:01:30.900Z",
+  "recorded": [
+    "kit_shop",
+    "kit_balcony",
+    "kit_board"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "kit_shop",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "open shop bay with striped awning, framed shelf of cloth and a poster reads as a Chowk sari shop (pd02_west_fronts_day, right",
+        "size": "bay width and counter height fit a doorway beside the kiosk, shopkeeper scale ok",
+        "material": "shelves and fabric read, awning stripes are clean and flat (pd02_west_fronts_day",
+        "wear": "no stains, no dust on the shelves, awning has no fade (pd02_west_fronts_day",
+        "detail": "goods, poster and AC box present, one shop repeats the same shelf along the row (pd02_west_fronts_day",
+        "mounting": "bays sit flush under the balconies with no gap (pd02_west_fronts_day",
+        "light": "shop interior is lit even in shade, no depth (pd02_west_fronts_day",
+        "game": "a shop front a player reads as a shop"
+      },
+      "note": "Average 6.69. Next: wear on awnings, varied shelf goods"
+    },
+    {
+      "id": "kit_balcony",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "slab balconies with blue and green railings and an outside stair read as Delhi walk-ups (pd02_west_fronts_day, left",
+        "size": "floor heights and rail height believable (pd02_west_fronts_day",
+        "material": "railings plain flat colour, slabs clean concrete (pd02_west_fronts_day",
+        "wear": "no rust, no washing, no cables on the slabs (pd02_west_fronts_day",
+        "detail": "rails and stairs present, no clutter on balconies (pd02_west_fronts_day",
+        "mounting": "attached to the face, none float (pd02_west_fronts_day",
+        "light": "shadows under slabs read (pd02_west_fronts_day",
+        "game": "gives the street a skyline"
+      },
+      "note": "Average 6.44. Next: clutter and washing, rust on rails"
+    },
+    {
+      "id": "kit_board",
+      "scores": {
+        "shape": 7,
+        "size": 6.5,
+        "material": 6.5,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "boards with a legible word (SHYAM MOBILE POINT) read as shop signs (pd02_west_fronts_day",
+        "size": "tall vertical boards are thin and long, some read as stripes (pd02_dome_from_east_day",
+        "material": "flat colour fields with print, no peeling (pd02_west_fronts_day",
+        "wear": "no fade or dirt (pd02_dome_from_east_day",
+        "detail": "one word each, Hindi lines are small blocks (pd02_dome_from_east_day",
+        "mounting": "hang on the face with brackets (pd02_west_fronts_day",
+        "light": "lit like paint, no glow at day, fine (pd02_west_fronts_day",
+        "game": "helps read the shop trade"
+      },
+      "note": "Average 6.5. Next: wear and layered older boards"
+    }
+  ]
+}

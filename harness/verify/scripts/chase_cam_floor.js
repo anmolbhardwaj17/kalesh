@@ -7,7 +7,10 @@
 // are named <id>_cam_*. No data: the car.
 const S = window.__sim;
 const D = S.D;
-const id = (window.__scriptData && window.__scriptData.id) || 'car';
+// P2-342: or the step's params ({id, ahead}); ahead (m) also checks a road point that far ahead is on screen every frame.
+const P = window.__scriptParams || {};
+const id = P.id || (window.__scriptData && window.__scriptData.id) || 'car';
+const ahead = Number(P.ahead || 0);
 const pre = id === 'car' ? '' : `${id}_`;
 await D.load('course');
 await S.frames(3);
@@ -22,7 +25,7 @@ const keepLane = () => {
   D.input('steer', p.speed < -0.5 ? -s : s);
 };
 const t0 = D.clock().t;
-await D.vehicle('camrec', { on: true });
+await D.vehicle('camrec', ahead > 0 ? { on: true, ahead } : { on: true });
 await S.waitSim(0.5);
 await S.shot(`${pre}cam_start`);
 D.input('throttle', -1);
@@ -53,7 +56,8 @@ if (!(r.frames >= 1100)) problems.push(`only ${r.frames} frames recorded`);
 if (!(r.minAboveM >= 0.5)) problems.push(`the camera came ${r.minAboveM.toFixed(3)} m above the vehicle (want 0.5 or more)`);
 if (r.insideFrames) problems.push(`the camera was inside geometry on ${r.insideFrames} frames: ${JSON.stringify(r.worst.slice(0, 3))}`);
 if (r.blockedFrames) problems.push(`a wall stood between the vehicle and the camera on ${r.blockedFrames} frames: ${JSON.stringify(r.worst.slice(0, 3))}`);
+if (ahead > 0 && r.aheadOffFrames !== 0) problems.push(`the road point ${ahead} m ahead was off screen on ${r.aheadOffFrames} frames: ${JSON.stringify((r.aheadWorst || []).slice(0, 3))}`);
 if (!(atWall.pos[2] > 141.8)) problems.push(`the car did not reach the wall (z ${atWall.pos[2].toFixed(2)})`);
 if ((await D.vehicle('info')).tune.id !== id) problems.push(`the player vehicle is not the ${id}`);
 if (!(drive.pos[1] > 3)) problems.push(`the car was not on the flyover deck at the last shot (y ${drive.pos[1].toFixed(2)})`);
-return problems.length ? S.failed(problems.join('; '), r) : S.ok({ frames: r.frames, minAboveM: r.minAboveM, minDistM: r.minDistM, simS: D.clock().t - t0 });
+return problems.length ? S.failed(problems.join('; '), r) : S.ok({ frames: r.frames, minAboveM: r.minAboveM, minDistM: r.minDistM, aheadOffFrames: r.aheadOffFrames, simS: D.clock().t - t0 });

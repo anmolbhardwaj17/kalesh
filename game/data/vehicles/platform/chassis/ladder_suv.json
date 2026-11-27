@@ -39,8 +39,8 @@
   "roll": {"_doc": "deg_per_g: the body roll the fit solves the anti-roll bars for (the front and rear anti_roll_n_per_m above give only their share). axis_height_m: the roll axis height under the centre of mass (front wishbones low, the rear live axle high); the side forces act there (P2-325).", "deg_per_g": 5, "axis_height_m": 0.25},
   "pitch": {"_doc": "anti_dive: the share of the brake and drive pitch moment the suspension links carry (double wishbones in front, the live axle's links behind; P2-325). 0 is a plain spring.", "anti_dive": 0.25},
   "steering": {
-    "_doc": "turning_circle_m kerb to kerb; ackermann the share of full Ackermann geometry; rate and return as the V2 car; cut_max and cut_kmh the lock lost with speed (as the V2 car). P2-326: ackermann 0.5 (was 0.8) turns the inner wheel 4.5 degrees more than the outer at full lock, inside the 2 to 6 degrees of a real road car; 0.8 gave 7.8.",
-    "turning_circle_m": 10.8,
+    "_doc": "turning_circle_m is the fit's geometric circle kerb to kerb (P2-342: 9.6 m, so the circle the Bichhoo drives at walking speed is 10.5 to 11.5 m: the V2 vehicle drives a circle about 1.5 m wider than the geometry at full lock, cause not found yet, not the tyre side stiffness: side_damp 0.2 to 0.3 moved it 0.16 m); ackermann the share of full Ackermann geometry; rate and return as the V2 car; cut_max and cut_kmh the lock lost with speed (as the V2 car). P2-326: ackermann 0.5 (was 0.8) turns the inner wheel 4.5 degrees more than the outer at full lock, inside the 2 to 6 degrees of a real road car; 0.8 gave 7.8.",
+    "turning_circle_m": 9.6,
     "ackermann": 0.5,
     "rate_rad_s": 1.1,
     "return_rad_s": 1.85,
@@ -62,12 +62,12 @@
   "gearbox": {
     "ratios": [4.10, 2.25, 1.40, 1.00, 0.80, 0.66],
     "reverse": 3.90,
-    "final_drive": 3.73,
+    "final_drive": 3.91,
     "efficiency": 0.88,
     "shift_up_rpm": 3900,
     "shift_down_rpm": 1500,
-    "shift_time_s": 0.3,
-    "launch_rpm": 1400
+    "shift_time_s": 0.25,
+    "launch_rpm": 1600
   },
   "drive": {"layout": "rear", "front_share": 0.0},
   "wheels": {
