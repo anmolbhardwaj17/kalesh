@@ -90,7 +90,7 @@ async function run(target, startZ) {
     target, startZ, contactKmh: atContact == null ? null : +atContact.toFixed(1), afterKmh: Number.isFinite(minAfter) ? +minAfter.toFixed(1) : null,
     deltaKmh: atContact == null ? null : +(atContact - minAfter).toFixed(1), healthBefore: h0, healthAfter: h1,
     originMaxZ: +maxZ.toFixed(3), wheelsTouching: f.wheelsTouching, pitchDeg: f.pitchDeg, rollDeg: f.rollDeg,
-    check: b.check.ok, errors: b.check.errors.slice(0, 4), hidden: b.body.hidden, prevKmh: +prev.toFixed(1), restZ: +D.state().player.pos[2].toFixed(3),
+    check: b.check.ok, errors: b.check.errors.slice(0, 4), hidden: b.body.hidden, apartByDamage: (await D.car('breaks')).apart, prevKmh: +prev.toFixed(1), restZ: +D.state().player.pos[2].toFixed(3),
     loss: h0 != null && h1 != null ? +(h0 - h1).toFixed(2) : null, dents: dm.count, dentKmh: firstHit ? firstHit.kmh : null,
     contactTick: firstHit ? firstHit.contactTick : null, dentTick: firstHit ? firstHit.firstHitTick : null, noseDent, impacts: dm.impacts, cost: dm.cost,
     noseMm: dm.measure.noseMm, noseCapMm: dm.measure.noseCapMm, overCap: dm.measure.overCap, worstCapRatio: dm.measure.worstCapRatio,
@@ -115,7 +115,8 @@ for (const target of SPEEDS) {
   if (r.wheelsTouching !== 4) problems.push(`${target} km/h: ${r.wheelsTouching} wheels down after the hit`);
   if (Math.abs(r.rollDeg || 0) > 10) problems.push(`${target} km/h: rolled ${r.rollDeg} degrees`);
   if (!r.check) problems.push(`${target} km/h: body_pack_check fails after the hit: ${r.errors.join(', ')}`);
-  if (r.hidden && r.hidden.length) problems.push(`${target} km/h: parts apart after the hit: ${r.hidden}`);
+  // P2-337: a part the damage made hang (its own node, its mounted parts with it) is apart on purpose
+  if (r.hidden && r.hidden.length && !(r.apartByDamage && r.apartByDamage.length)) problems.push(`${target} km/h: parts apart after the hit: ${r.hidden}`);
   await S.shot(`platform_crash_wall_${target}`);
   // the nose at the wall from the side (the car stands after the brake)
   const pp = D.state().player.pos;

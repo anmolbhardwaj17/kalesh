@@ -29,6 +29,8 @@ signal tile_bad(key: Vector2i, error: String)
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const AttachQueue := preload("res://world/streaming/attach_queue.gd")
+## (P2-509) the boot profile the city fills (laps, these prepare and attach sums), reported under info().boot
+const BootProfile := preload("res://core/boot_profile.gd")
 const READING := 0
 const ATTACHING := 1
 const LIVE := 2
@@ -71,6 +73,8 @@ var threaded := true
 ## The whole core step of the last frame in ms, and totals for reports.
 var frame_ms := 0.0
 var totals := {"read": 0, "live": 0, "gone": 0, "bad": 0, "readMsMax": 0.0, "readMsSum": 0.0}
+## The worker prepare time per system id over every read so far, in usec (the boot profile, P2-509).
+var prepare_us := {}
 var _reading: Array[Vector2i] = []
 var _to_read: Array[Vector2i] = []
 var _wanted := {}
@@ -241,6 +245,7 @@ func info() -> Dictionary:
 		"queue": {"reading": _reading.size(), "waiting": _to_read.size(), "attach": queue.pending("attach"), "dispose": queue.pending("dispose")},
 		"ready": ring_ready(), "burst": burst, "cap": {"tiles": plan.cap_tiles, "bytes": plan.cap_bytes},
 		"errors": errors, "bad": bad.size(), "totals": totals, "lastBurst": last_burst,
+		"boot": BootProfile.info(), "baked": BootProfile.Baked.info(),
 	}
 
 
@@ -363,6 +368,10 @@ func _collect() -> void:
 			tile_bad.emit(key, str(out.error))
 			continue
 		var ms := float(out.thread_us) / 1000.0
+		var su: Dictionary = out.get("sys_us", {})
+		for k: String in su:
+			prepare_us[k] = int(prepare_us.get(k, 0)) + int(su[k])
+		prepare_us["read"] = int(prepare_us.get("read", 0)) + int(out.thread_us)
 		if burst and float(out.get("job_us", 0)) / 1000.0 > _burst_job_ms:
 			_burst_job_ms = float(out.get("job_us", 0)) / 1000.0
 			_burst_job_worst = {"tile": e.id, "systems": out.get("sys_us", {})}

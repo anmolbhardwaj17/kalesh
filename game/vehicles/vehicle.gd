@@ -99,6 +99,13 @@ func _step(dt: float) -> void:
 	var v := linear_velocity
 	var w := angular_velocity
 	input.update(tune, v.dot(-b.z) * 3.6, dt, DriveInput.driven_ms(wheel_spin, _drives, tune.radius, _axle_mode))
+	if _dmg_on:
+		# a damaged engine (P2-338): its power share (0 when it has stopped: no drive, no engine braking, no reverse);
+		# hands off (no steer input at all), the free wheel lets the bent wheel's aligning moment take back most of its
+		# bias (_align: the share of each wheel's bias left)
+		input.engine *= _power
+		input.engine_front *= _power
+		_align = 1.0 - _self_align if absf(input.steer_in) < 0.001 else 1.0
 	var inv_i := get_inverse_inertia_tensor()
 	var inv_mass := 1.0 / mass
 	var rest := tune.rest
@@ -193,7 +200,12 @@ func _step(dt: float) -> void:
 		var nrm := _nrm[i]
 		var r := _r[i]
 		var axle := right
-		if _steers[i] == 1 and steer != 0.0:
+		if _dmg_on:
+			# a bent wheel (P2-338): its toe (and camber thrust) on top of the steer
+			var ang := _toe[i] * _align + (_wsteer[i] if _steers[i] == 1 else 0.0)
+			if ang != 0.0:
+				axle = right.rotated(up, -ang)
+		elif _steers[i] == 1 and steer != 0.0:
 			axle = right.rotated(up, -_wsteer[i])
 		axle = (axle - nrm * axle.dot(nrm)).normalized()
 		var f := nrm.cross(axle)
@@ -212,6 +224,8 @@ func _step(dt: float) -> void:
 		elif brk > 0.0:
 			fi = clampf(-v_roll / (inv_mass + f.dot((inv_i * r.cross(f)).cross(r))) / maxf(1.0, braked), -brk, brk)
 		var cap := susp_force[i] * dt * (g_front if front else g_rear)
+		if _dmg_on:
+			cap *= _gripk[i]
 		var sq := fi * fi * 0.25 + side * side
 		var k := cap / sqrt(sq) if sq > cap * cap else 1.0
 		var fk := fi * k
@@ -235,6 +249,12 @@ func _step(dt: float) -> void:
 		var js := axle * side
 		sum_j += js
 		sum_t += rr.cross(js)
+		if _dmg_on and _flatd[i] > 0.0:
+			# a flat's extra rolling drag at its own corner (P2-338): it pulls the car toward the flat, more with speed
+			var fr := _flatd[i] * _rolling() * susp_force[i] * (1.0 + v_roll * v_roll / (_flat_v0 * _flat_v0)) * dt
+			var jr := -f * clampf(v_roll * 0.5 / inv_mass, -fr, fr)
+			sum_j += jr
+			sum_t += r.cross(jr)
 	# anti-spin: quadratic yaw damping, off on the handbrake so a drift stays free
 	if not hb:
 		sum_t -= up * (w.dot(up) * absf(w.dot(up)) * tune.yaw_damp * dt)
@@ -291,6 +311,9 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 			susp_force[i] = 0.0
 			continue
 		var x := rest - ((hard - cp).dot(up) - radius)
+		if _dmg_on:
+			# a flat tyre (P2-338): its radius less, so the spring holds the corner lower
+			x -= _flatm[i]
 		_hit[i] = 1
 		wheel_hits[i] = cp
 		_r[i] = cp - com
@@ -370,7 +393,14 @@ func _update_wheels(dt: float) -> void:
 		var ma := _model_axle[i]
 		var at := ma + Vector3(0, rest - susp_len[i], 0) if not is_nan(ma.x) else _hard[i] - Vector3(0, susp_len[i], 0) - lean_at
 		var yaw := -_wsteer[i] if _steers[i] == 1 else 0.0
+		if _dmg_on:
+			yaw -= _toe_vis[i]
 		if rig == null:
 			_wheel_nodes[i].transform = Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, _spin[i]), at)
 		else:
 			rig.set_wheel(i, at, yaw, _spin[i], dt if i == _n - 1 else -1.0)
+
+
+## The rolling drag coefficient of the drivetrain (P2-338: a flat's extra drag), 0.015 without one.
+func _rolling() -> float:
+	return float(input.train.rolling) if input.train != null else 0.015

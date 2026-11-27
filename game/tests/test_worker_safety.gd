@@ -92,7 +92,7 @@ func test_streamed_systems_prepare_on_a_worker() -> void:
 	var key := Vector2i(9, -5)
 	var systems := [GroundRoads.new(holder, mats), Buildings.new(holder, mats), Colliders.new(holder), Lanes.new()]
 	if not index.infra.is_empty():
-		systems.append(Infra.new(holder, index.infra))
+		systems.append(Infra.new(holder, index.infra, TEST_TILES))
 	for sys: Object in systems:
 		var out := {}
 		var done: bool = await _off_main(func() -> void:
@@ -145,6 +145,17 @@ func test_landmark_kits_build_on_a_worker() -> void:
 		for lm: Dictionary in LandmarkCases.cases():
 			out[lm.id] = KitBuild.build(lm))
 	t.ok(done and out.size() == LandmarkCases.cases().size(), "every landmark recipe builds on a worker without the main thread")
+
+
+## (P2-509) The baked store on a worker: a landmark entry written, then read back (ResourceLoader.load of the stored
+## resource) while the main thread does not flush.
+func test_baked_store_reads_and_writes_on_a_worker() -> void:
+	var lm: Dictionary = LandmarkCases.cases()[0]
+	var out := {}
+	var done: bool = await _off_main(func() -> void:
+		out["built"] = KitBuild.cached(lm)
+		out["read"] = KitBuild.cached(lm))
+	t.ok(done and (out.get("read", {}) as Dictionary).get("levels", []).size() == KitBuild.LEVELS, "a landmark is written to and read from the baked store on a worker without the main thread")
 
 
 func test_parked_picks_read_the_warm_cache_on_a_worker() -> void:
