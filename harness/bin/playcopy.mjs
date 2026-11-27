@@ -24,7 +24,7 @@
 //                                                 and prints the start, the vehicle, the tiles and any error line
 // Options: --force (rebuild a commit that already has a copy), --keep N (copies kept, default 3), --stale-frame (a complete
 // frame set whose bake hash the commit does not name yet is cloned anyway and marked STALE, for a play before the next
-// merge; never for verification). KALESH_PLAY_PARK=1 keeps the --play window off screen (harness proofs only).
+// merge; never for verification), --tiles-from <checkout> (take the tile sets from that checkout, P2-484). KALESH_PLAY_PARK=1 keeps the --play window off screen (harness proofs only).
 // Writes harness/reports/play/current.json. Older copies stay (newest N). The browser build (vite, dist/) is retired:
 // harness/bin/browser.mjs stays for a later web demo.
 import fs from 'node:fs';
@@ -87,12 +87,13 @@ export const GREY_COMMAND = 'npm run play -- --grey';
 /** Game (user) args that may be given before `--` on the play command line: they go after it. */
 /** The owner's Play button start (owner 2026-11-20: "it should open car, and meera in game"): Meera in a car on
  * Netaji Subhash Marg by the golden street. --lead is read by the game from P2-289 on; before that the game ignores it. */
-export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera', vehicle: 'suv_n_raw' };
+export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera', vehicle: 'suv_bichhoo' };
 /** Play choices the owner can copy (P2-289): the lead (--lead=bittu|meera|danny), the start pin (--spawn=<pin>, game/data/
  * spawn_pins.json) and the vehicle (--vehicle=car|auto|scooter|patrol_car or a platform car id such as suv_mule, else the
  * pin's). Shown on the dashboard. */
 export const PLAY_CHOICES = [
-  { label: 'Meera in the full-detail Scorpio N on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
+  { label: 'Meera in the Mahabali Bichhoo on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
+  { label: 'Meera in the full-detail Scorpio N (raw import) at the same start', command: 'npm run play -- --vehicle=suv_n_raw' },
   { label: 'The platform test SUV (suv_mule) in the city', command: 'npm run play -- --vehicle=suv_mule' },
   { label: 'The full-detail Scorpio N on the test course', command: 'npm run play -- --scene=course --vehicle=suv_n_raw' },
   // P2-455: the game's own Bichhoo (the imported body cut for play), reachable from the dashboard by id
@@ -128,7 +129,8 @@ export function playArgs(extra, defaultSpawn = PLAY_START.spawn, defaultLead = P
   const plain = !game.some((a) => /^--(lead|spawn|vehicle|scene)=/.test(a));
   if (!grey && !game.some((a) => a.startsWith('--spawn='))) game.push(`--spawn=${defaultSpawn}`);
   if (!grey && defaultLead && !game.some((a) => a.startsWith('--lead='))) game.push(`--lead=${defaultLead}`);
-  // owner 2026-11-26: the plain Play button opens the real game in the full-detail Scorpio N (suv_n_raw); a run that
+  // owner 2026-11-27 (P2-484): the plain Play button opens the real game in the Bichhoo (suv_bichhoo, lamps, DRLs, paint);
+  // owner 2026-11-26 had it in the full-detail Scorpio N (suv_n_raw), still a choice; a run that
   // names a lead, start, vehicle or scene keeps its own vehicle
   if (!grey && plain && defaultVehicle) game.push(`--vehicle=${defaultVehicle}`);
   return { engine, game, grey };
@@ -153,7 +155,7 @@ function gitLog(n) {
 }
 
 /** Unpacks the game/ folder of a commit into dest and imports it once (headless), so a window run starts at once. */
-async function buildCopy(sha, dest, { staleFrame = false } = {}) {
+async function buildCopy(sha, dest, { staleFrame = false, tilesFrom = ROOT } = {}) {
   const tar = path.join(COPY_ROOT, `.tmp-${sha}-${process.pid}.tar`);
   const tmp = path.join(COPY_ROOT, `.tmp-${sha}-${process.pid}`);
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -164,11 +166,11 @@ async function buildCopy(sha, dest, { staleFrame = false } = {}) {
     execFileSync('tar', ['-xf', tar, '-C', tmp]);
     if (!fs.existsSync(path.join(tmp, 'game', 'project.godot'))) throw new Error(`commit ${sha} has no game/project.godot`);
     // the baked tiles are gitignored: the copy gets the full set from the main checkout when it is the one the commit expects (P1-018)
-    const tiles = provideTiles(tmp, ROOT);
+    const tiles = provideTiles(tmp, tilesFrom);
     if (!tiles.ok) throw new Error(tiles.reason);
     if (tiles.status !== 'none') console.log(`tiles: ${tiles.status} (${tiles.reason})`);
     // P2-206: the grey test's frame set, cloned the same way. A copy without it still plays the city; --grey refuses.
-    const frame = provideTiles(tmp, ROOT, SETS.frame, { allowStale: staleFrame });
+    const frame = provideTiles(tmp, tilesFrom, SETS.frame, { allowStale: staleFrame });
     if (frame.status !== 'none') console.log(`frame tiles: ${frame.status} (${frame.reason})`);
     const g = await resolveGodot({ allowDownload: true });
     const r = spawnSync(g.path, ['--headless', '--path', path.join(tmp, 'game'), '--import'], { encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024 });
@@ -297,6 +299,10 @@ async function main() {
   const wantPlay = flag('--play');
   const force = flag('--force');
   const staleFrame = flag('--stale-frame');
+  // P2-484: take the tile sets from another checkout (a worktree whose bake matches the commit) when the main checkout
+  // holds a task's bake
+  const tilesFromOpt = opt('--tiles-from', null);
+  const tilesFrom = tilesFromOpt ? path.resolve(tilesFromOpt) : ROOT;
   const keep = Math.max(2, Number(opt('--keep', 3)) || 3);
   const extra = wantPlay ? argv.splice(0) : [];
   const wantGrey = wantPlay ? playArgs(extra).grey : flag('--grey');
@@ -333,7 +339,7 @@ async function main() {
     const dest = path.join(COPY_ROOT, sha);
     const have = !force && fs.existsSync(path.join(dest, 'game', 'project.godot'));
     if (!have) {
-      await buildCopy(sha, dest, { staleFrame });
+      await buildCopy(sha, dest, { staleFrame, tilesFrom });
       console.log(`built ${sha} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     }
     // Current first, then the older ones; drop copies past `keep`.

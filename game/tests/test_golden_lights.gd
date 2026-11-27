@@ -129,7 +129,7 @@ func test_flood_fittings_faces_and_spill() -> void:
 	FL.note_face(m, Vector3(-10, 0, -4), Vector3(40, 0, -4))
 	FL.note_face(m, Vector3(100, 0, -4), Vector3(140, 0, -4))
 	var fits: Array = m.get_meta("fittings")
-	t.ok(fits.size() == 2 and (fits[0] as Array).size() == 5 and is_equal_approx(float(fits[0][3]), 3.4) and is_equal_approx(float(fits[0][4]), 1.0), "the fittings are noted with their aim, kind, distance to the face and spill share")
+	t.ok(fits.size() == 2 and (fits[0] as Array).size() == 6 and is_equal_approx(float(fits[0][3]), 3.4) and is_equal_approx(float(fits[0][4]), 1.0) and is_equal_approx(float(fits[0][5]), 1.0), "the fittings are noted with their aim, kind, distance to the face, spill share and reach")
 	var faces: Array = FL.faces({"fittings": fits, "litFaces": m.get_meta("lit_faces")})
 	t.ok(faces.size() == 2, "both faces listed")
 	t.ok(absf(float(faces[0][2]) - 1.4) < 0.01, "a face with its floods in front: nearest fitting 1.4 m (%s)" % faces[0][2])

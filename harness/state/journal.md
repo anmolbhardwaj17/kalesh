@@ -628,3 +628,99 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 02:54 [P2-440] start (attempt 2): Red Fort moat: a wide dry moat with grassy sloped banks, not a thin deep slot (owner walk 2026-11-26) [approach: Round 2: night flood moved onto a visible fitting with its spill clamped off the grass bank; revetment rebuilt as darker washed red rubble with irregular joints, damp, soot and weeds; revetment top run into the wall face; bank grass toned down with dry patches and a near detail layer] [zones red_fort_surroundings: layout study, blueprint and target frames ready]
 - 2026-11-27 02:57 mentor message mmwy2ckx8 handled (triage answer): Opened the two round 1 sheets: dated photos beside the game, and before and after. Round 2 (running now) fixes the flat green grass, the bright even revetment, the wall-foot seam and the cream night flood.
 - 2026-11-27 02:59 mentor message mmwy2ey6c handled (triage answer): 4 agents: 2 street builders (PD-02 fronts, moat round 2) as you asked, and 2 verifiers checking finished work (facade logic, Bichhoo damage). The car builder slot is empty until its verdict. Only 3 game or test runs are live; the rest of the list are finished wait loops. Load is high (14), so runs queue on the heavy lock. Say the word and I will hold new starts to 2 agents at a time.
+- 2026-11-27 03:02 replan RP-103 from note mmwy2fula: applied: Batched verifiers for small look tasks (CLAUDE.md GOLDEN STREET FIRST rules, decisions.md 2026-11-27)
+- 2026-11-27 03:02 mentor message mmwy2fula handled (triage direction): Yes, a mix: small independent look tasks in one area share one verifier; shared-system changes, tasks others wait on and last rounds keep their own. Recorded in the project rules.
+- 2026-11-27 03:05 mentor message mmwy2ic84 handled (triage answer): Running a Fable process review now: root causes of the slowdown with evidence, what to cut, and what changed since the 2026-11-21 review. Report: harness/reports/process/process_review_2026-11-27.md.
+- 2026-11-27 03:05 replan RP-104 from note mmwy2m0g8: applied: Fable process slowness review started (report harness/reports/process/process_review_2026-11-27.md); Fable budget 60
+- 2026-11-27 03:05 mentor message mmwy2m0g8 handled (triage direction): Started the Fable review (budget raised 59 to 60 for it). It reads the logs, timings and rules only, no game runs, and ranks the causes by hours lost with the cuts to apply first.
+- 2026-11-27 03:11 mentor message mmwy2ujni handled (triage answer): Godot can do anti-aliasing (MSAA, FXAA, SMAA, TAA). Our stylised B look just never turned it on. It smooths the jagged pixel stairs on edges. P2-478 tests the options on the golden street, cost and look, and picks one.
+- 2026-11-27 03:17 [P2-480] added: Small look fix template: 3 acceptance lines for owner fix tasks (type tooling)
+- 2026-11-27 03:17 [P2-481] added: Tripwire tests to warnings: file length, byte caps, rule-row and fixed crowd counts (type tooling)
+- 2026-11-27 03:17 [P2-482] added: Shared wear pass: grime, stains, edge wear and damp in one system every kit uses (type system)
+- 2026-11-27 03:17 [P2-483] added: Warm game for shots: keep one game process open between shoot calls (type tooling)
+- 2026-11-27 03:18 [P2-484] added: Play opens the Bichhoo: default play car suv_bichhoo, play copy tiles from another checkout (type tooling)
+- 2026-11-27 03:18 [P2-484] start (attempt 1): Play opens the Bichhoo: default play car suv_bichhoo, play copy tiles from another checkout
+- 2026-11-27 03:19 [P2-484] done: Play button opens the Bichhoo (suv_bichhoo: lamps, DRLs, tail lights, paint); the raw Scorpio N stays a play choice; playcopy --tiles-from <checkout> builds a copy when the main checkout holds a task bake. Self-checked: playcopy.test 7/7, tileset.test 14/14
+- 2026-11-27 03:20 [P2-434] failed attempt 2: Round 2: city_facade_logic stairFloat 4 on fault tiles (fails twice); boards removed over plain wall and doors that name a trade (Main Bazar Tailors, gali, w05); test_placement_layers 3 failures; stair across a barred window (v10); critic kit_stair 5.94 recorded; notes harness/reports/verify_notes/P2-434_round2.md
+- 2026-11-27 03:20 replan RP-105 from note mmwy31st2: applied: FAST BUILD mode (CLAUDE.md, decisions.md 2026-11-27); tasks P2-480 fix template, P2-481 tripwires to warnings, P2-482 shared wear pass, P2-483 warm game for shots
+- 2026-11-27 03:20 mentor message mmwy31st2 handled (triage direction): Done: FAST BUILD is on. Tasks merge on their own green checks plus my rerun and shot read; one verifier checks main every 3 or 4 merges; one round by default; owner fixes pass on the complaint; wear no longer fails tasks until the shared wear system (P2-482). Follow-ups P2-480 to P2-483.
+- 2026-11-27 03:20 mentor message mmwy32q92 handled (triage answer): About 1.5 to 2 times more look work per day: second rounds and per-task verifiers were 44 percent of agent hours on 26 Nov; a typical look fix goes from 4 to 8 hours to about 2 to 3. The catch: some faults are found after merge and come back as fix tasks.
+- 2026-11-27 03:20 replan RP-106 from note mmwy33bpt: applied: Play opens the Bichhoo (P2-484); play copy c884c9c8
+- 2026-11-27 03:20 mentor message mmwy33bpt handled (triage direction): Done: the Play button now opens the Bichhoo with its headlamps, DRLs, tail lights and paint (P2-484, PR 291), and the play copy is rebuilt from main (c884c9c8). The raw Scorpio N stays a choice. Damage comes in later as those tasks merge.
+- 2026-11-27 03:22 [P2-485] added: Bichhoo scrape and torn edges read as metal up close, dent cost judged in a quiet window (type vehicle)
+- 2026-11-27 03:22 [P2-467] partial: Round 2 of 2: critic car_dents 6.88 (wear 6); scrape at 2.6 m reads as dirt, no bright primer or steel; torn nose edges lack bright metal; dent cost not judged in a clean window (4-dent margin about 0) (follow-up P2-485, lane cars)
+- 2026-11-27 03:23 replan RP-107 from note mmwy38vt1: applied: Fable architecture scaling review started (harness/reports/arch/scaling_review_2026-11-27.md); Fable budget 61
+- 2026-11-27 03:23 mentor message mmwy38vt1 handled (triage direction): Started a second Fable review: on today's implementation, will the full map at Watch Dogs quality fit the M2's frame, memory, load and disk budgets, with a projection table and the changes to make now while they are cheap. Report: harness/reports/arch/scaling_review_2026-11-27.md.
+- 2026-11-27 03:23 [P2-337] start (attempt 1): Breaking parts: cracked glass and lamps, parts that hang and then fall
+- 2026-11-27 03:23 [P2-338] start (attempt 1): Wheel and engine damage: bent alignment, punctures, sag, smoke, a dead engine
+- 2026-11-27 03:26 mentor message mmwy3e05t handled (triage answer): Answered with the next note: you meant the reel engine.
+- 2026-11-27 03:26 replan RP-108 from note mmwy3e6di: open
+- 2026-11-27 03:26 mentor message mmwy3e6di handled (triage direction): The reel engine is parked (19 Nov, cut with the heavy reel system) until the golden street sign-off, which came on 26 Nov, so it is due to come back. Plan: a lean reel track of 3 to 4 tasks (engine cleanup, camera rig, one golden street reel), planned now and run after the golden street re-judge, beside PD-02.
+- 2026-11-27 03:28 replan RP-108 done: Superseded the same day by the owner's correction (mmwy3g0ps): the reel engine is built properly from the Fable reel audit, not as a 4-task lean track
+- 2026-11-27 03:28 replan RP-109 from note mmwy3g0ps: open
+- 2026-11-27 03:28 mentor message mmwy3g0ps handled (triage direction): You are right, sorry. The Fable reel audit of 15 Nov (harness/design/audits/2026-11-15_REEL_AUDIT.md: your brief, 27 findings, the target design and the ordered plan) is the plan. The planner now rebuilds the reel track from it as a proper reusable engine, no task cap, and I will show you the task list.
+- 2026-11-27 03:37 added 22 tasks: P2-486, P2-487, P2-488, P2-489, P2-490, P2-491, P2-492, P2-493, P2-494, P2-495, P2-496, P2-497, P2-498, P2-499, P2-500, P2-501, P2-502, P2-503, P2-504, P2-505, P2-506, P2-507
+- 2026-11-27 03:37 [P2-486] tagged: lane reel, look auto
+- 2026-11-27 03:37 [P2-487] tagged: lane reel, look auto
+- 2026-11-27 03:37 [P2-488] tagged: lane reel, look auto
+- 2026-11-27 03:37 [P2-489] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-490] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-491] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-492] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-493] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-494] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-495] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-496] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-497] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-498] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-499] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-500] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-501] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-502] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-503] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-504] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-505] tagged: lane reel, look auto
+- 2026-11-27 03:38 [P2-506] tagged: lane reel, look auto
+- 2026-11-27 03:39 [P2-507] tagged: lane reel, look auto
+- 2026-11-27 03:39 [P2-497] edited: title, accept
+- 2026-11-27 03:40 [P3-003] deps now: P3-001, P2-165, P2-487, P2-492
+- 2026-11-27 03:40 [P3-003] edited: desc+
+- 2026-11-27 03:40 [P3-009] deps now: P3-003, P3-004, P2-289, P2-489, P2-503, P2-504
+- 2026-11-27 03:40 [P3-009] edited: desc+
+- 2026-11-27 03:40 [P2-497] edited: accept+
+- 2026-11-27 03:41 replan RP-109 done: Reel engine reopened as a reusable system from the Fable audit: 22 lane-reel tasks P2-486 to P2-507 (game/cine core, harness/cine library, reel layer); first reel draft P2-495, to the owner P2-501; P3-003 and P3-009 rebased on game/cine; DEFERRED rows and decisions.md 2026-11-27 updated
+- 2026-11-27 03:50 [P2-508] added: Worst-case frame scenario and a CPU split by system, plus streaming at speed through PD-01 (type tooling)
+- 2026-11-27 03:50 [P2-478] moved P2 -> P2, priority 1
+- 2026-11-27 03:50 [P2-478] edited: desc+, accept+
+- 2026-11-27 03:50 [P2-012] moved P2 -> P2, priority 1
+- 2026-11-27 03:50 [P2-012] edited: desc+, accept+
+- 2026-11-27 03:51 [P2-509] added: Kit and prop libraries baked to mesh resources offline: boot back under 3 s (type system)
+- 2026-11-27 03:51 [P2-510] added: Landmarks, kits and textures loaded by district: video memory under 1.2 GB (type system)
+- 2026-11-27 03:51 [P2-511] added: Incremental bake passes: hash per kit and tile, rerun only what changed (type tooling)
+- 2026-11-27 03:51 [P2-512] added: Generated binaries out of git: test tiles and per-tile JSON to LFS or regenerated (type tooling)
+- 2026-11-27 03:51 order set: P2-509, P2-508, P2-478, P2-012, P2-510, P2-511, P2-512
+- 2026-11-27 03:51 replan RP-110 from note mmwy48i07: applied: Scaling review changes queued at priority 1 in order: P2-509 boot under 3 s, P2-508 worst-case frame and CPU split, P2-478 AA and upscaling, P2-012 far rings, P2-510 load by district, P2-511 incremental bake, P2-512 generated binaries out of git
+- 2026-11-27 03:51 mentor message mmwy48i07 handled (triage direction): Yes, anti-aliasing is planned: P2-478, now priority 1, compares MSAA, FXAA, SMAA, TAA and upscaling (MetalFX, FSR 2) on the golden street, picks one and retunes the looks tuned without it. The 5 scaling changes are queued as priority 1 (P2-508 to P2-512 plus P2-478 and P2-012); the first, faster boot (P2-509), takes the next free street builder within the hour.
+- 2026-11-27 04:12 [P2-440] done: Moat section 22 m wide and 2.5 m deep with a 6 m grassy outer bank, a washed red rubble revetment with a damp weedy toe, the wall-foot seam closed, night floods kept off the bank (owner walk note fixed). Map line unchanged. Checked: godot test 432/0, landmark_heroes ok 0 console errors (orchestrator rerun), terrain and pilot_place 21/21, shots read; critic round 1 6.25 recorded, rescore at the next main verifier pass (FAST BUILD)
+- 2026-11-27 04:15 [P2-509] start (attempt 1): Kit and prop libraries baked to mesh resources offline: boot back under 3 s
+- 2026-11-27 04:39 mentor message mmwy5zx4q handled (triage answer): Nothing is broken. Only about 9 real processes run (3 game or test runs and their helpers); the rest of the list were finished or duplicate wait loops left by agents. I stopped 5 stale ones and added a rule: agents use the background notification instead of polling loops, and stop their own waiters before handing back.
+- 2026-11-27 04:43 mentor message mmwy64fyk handled (triage answer): It is 04:43 now, so by 04:00 Saturday (about 23 hours): roughly 15 to 20 merges across three builders. Likely: the golden street fixes and their re-judge, boot under 3 s, the worst-case frame and anti-aliasing choice, PD-02 fronts and anchors, the rough whole map's first two steps, and the car damage, drive feel and build sheet. Not yet: the PD-02 gate, the six car imports, the first reel.
+- 2026-11-27 04:43 mentor message mmwy64ts9 handled (triage answer): By 10:30 today (about 6 hours): the three running tasks merged (PD-02 fronts, boot under 3 s, car breaking parts with wheel and engine damage), the main checkpoint with any fix tasks, and the next round started: facade logic fix and shop fronts on the street, the worst-case frame measure, car drive feel. About 4 to 6 merges.
+- 2026-11-27 04:43 [P2-483] moved P2 -> P2, priority 1
+- 2026-11-27 04:43 order set: P2-509, P2-483, P2-508, P2-478, P2-012, P2-510, P2-511, P2-512
+- 2026-11-27 04:44 replan RP-111 from note mmwy65j8h: applied: Builder time-box 90 minutes in FAST BUILD (CLAUDE.md); P2-483 warm game for shots moved to priority 1, right after P2-509
+- 2026-11-27 04:44 mentor message mmwy65j8h handled (triage direction): Yes, per task it is still slow: builder runs take 2 to 4 hours, mostly in game runs (8.7 s boot each, a queue on the one game lock). FAST BUILD only removed the second rounds and verifiers. Now: boot under 3 s (P2-509, running) and a warm game for shots (P2-483, next) cut the run time itself, and builders now report at 90 minutes, with bigger tasks split.
+- 2026-11-27 04:50 mentor message mmwy6d8in handled (triage answer): Measured from three builders' logs: the model works only 11 to 32 minutes of a 1 to 4 hour run (10 to 20 percent); 80 to 90 percent is waiting on game runs, bakes and tests, mostly queued behind the one game lock every builder and verifier shares. More builders do not speed game-bound work. Fixes: faster boot (P2-509, running), a warm game for shots (P2-483, next), and letting runs that measure no cost share the machine two at a time.
+- 2026-11-27 04:55 [P2-513] added: Heavy lock with two slots: shots, scenarios and tests share the machine two at a time; a cost measure holds every slot (type tooling)
+- 2026-11-27 04:55 [P2-513] start (attempt 1): Heavy lock with two slots: shots, scenarios and tests share the machine two at a time; a cost measure holds every slot
+- 2026-11-27 04:55 [P2-513] done: heavylock.mjs: SLOTS slots (kit.config heavySlots, default 2, KALESH_HEAVY_SLOTS); verify takes every slot (exclusive) while its perf scenarios measure. Checked: two shared runs of sleep 4 finished in 5 s (one at a time is 8); exclusive waited for a held slot as designed; node --check ok
+- 2026-11-27 04:56 [P2-514] added: Dashboard Play panel: no command list or key help under Play; the dashboard serves the current play copy (type tooling)
+- 2026-11-27 04:56 [P2-514] start (attempt 1): Dashboard Play panel: no command list or key help under Play; the dashboard serves the current play copy
+- 2026-11-27 04:57 [P2-514] done: Removed the play command list and F8 key help under Play (index and classic); the dashboard restarted on main e3dda1f8 with HARNESS_ROOT at the main checkout and shows the current play copy 861d14e0 (api/state checked)
+- 2026-11-27 04:57 replan RP-112 from note mmwy6k6fl: applied: Dashboard Play panel trimmed and dashboard restarted on main (P2-514, PR 295)
+- 2026-11-27 04:57 mentor message mmwy6k6fl handled (triage direction): Done: the command list and the key help are gone from under Play. The dashboard was also running a day-old copy of itself; it now runs on the latest main and shows and launches the current build (861d14e0, with the moat and the Bichhoo).
+- 2026-11-27 04:57 mentor message mmwy6k8zg handled (triage answer): Its answer: yes, unless we change five things now. The map size is fine (streaming holds 14 to 22 tiles anywhere); one busy view at full density would reach 12 to 15 ms against the 12 ms fail line, boot would grow to 20 to 35 s and video memory to 1.6 to 2.4 GB. You said yes to the five fixes; they are queued at priority 1 and the first (boot under 3 s) is running. Report: harness/design/audits/2026-11-27_SCALING_REVIEW.md.
+- 2026-11-27 04:58 replan RP-113 from note mmwy6obxx: applied: Lane 2 is the scaling lane until P2-509, P2-483, P2-508, P2-478, P2-012, P2-510, P2-511, P2-512 are done
+- 2026-11-27 04:58 mentor message mmwy6obxx handled (triage direction): Lane 2 now works only on the scaling fixes, in order, until they are done (boot, warm game, worst-case frame, anti-aliasing, far rings, load by district, faster bakes); the main checkout keeps the golden fixes and PD-02; the car lane keeps the cars. Each fix comes with a measured before and after, so we know the game fits before the next districts copy the recipe.
+- 2026-11-27 04:59 mentor message mmwy6po1i handled (triage answer): About 15 to 20 builder runs of up to 90 minutes in one lane: roughly 30 hours. Estimate: fixes 1 to 4 (boot, warm game, worst-case frame, anti-aliasing) by Friday night; all 7 by Sunday morning. They speed up as they land, since 1 and 2 make every later run cheaper.
+- 2026-11-27 05:09 [P2-370] done: PD-02 restyle rings (bazaar kit, plaster colours from dated photos), Central Baptist Church footprint to its 21 m block, zone views ground check. Fold census 834 folds 0 unfolded; 0 asphalt on the Chowk in 7 eye views; godot test 434/0 (orchestrator rerun); side by side read. Critic and quiet-window frame cost (11.1 to 13.5 ms under load, PD-01 reference 13.4 in the same window) come at the next checkpoint and the PD-02 gate (FAST BUILD). Kiosk spacing to P2-372, shutters to P2-435

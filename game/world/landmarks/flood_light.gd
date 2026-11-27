@@ -55,10 +55,12 @@ static var _spill_tex: ImageTexture = null
 ## landmark's frame, its kind (0 a wall flood, 1 a gate's flood), how far its face's foot is (m, level) and its share of
 ## the ground spill: a group of housings on one plinth throws one spill for all of them (P2-441 round 2: the gate
 ## plaza's nine overlapping decals cost +0.56 ms), so the group's first housing carries the group's count, the rest 0.
-static func note_fitting(m: Object, lens: Vector3, aim: Vector3, kind := 0, to_face := 2.0, spill := 1.0) -> void:
+## `reach` scales the spill's box and pool (P2-440 round 2: a flood on a moat's bed lit the grass bank 6 m off cream,
+## "no visible lamp"; a moat flood throws a pool about half as far, on the bed only).
+static func note_fitting(m: Object, lens: Vector3, aim: Vector3, kind := 0, to_face := 2.0, spill := 1.0, reach := 1.0) -> void:
 	if not m.has_meta("fittings"):
 		m.set_meta("fittings", [])
-	(m.get_meta("fittings") as Array).append([lens, aim, kind, to_face, spill])
+	(m.get_meta("fittings") as Array).append([lens, aim, kind, to_face, spill, reach])
 
 
 ## Notes a face the floods wash (a to b along its foot, the landmark's frame; meta "lit_faces"): the probe lists each
@@ -115,7 +117,7 @@ static func attach(root: Node3D, r: Dictionary) -> void:
 		mm.set_instance_custom_data(i, Color(aim.x, aim.y, aim.z, float(f[2])))
 		var share := float(f[4]) if f.size() > 4 else 1.0
 		if share > 0.0:
-			night.spills.append(_spill(root, lens, aim, int(f[2]), float(f[3]) if f.size() > 3 else 2.0, share))
+			night.spills.append(_spill(root, lens, aim, int(f[2]), float(f[3]) if f.size() > 3 else 2.0, share, float(f[5]) if f.size() > 5 else 1.0))
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "FloodGlare"
 	mi.multimesh = mm
@@ -144,7 +146,7 @@ static func glare_material() -> ShaderMaterial:
 ## The spill decal of one fitting: on the ground from the face's foot (`to_face` m from it toward the face) to SPILL_OUT
 ## m out past it, its long side along the face (the aim's level part points at the face). Its texture: brightest on the
 ## face's side.
-static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face: float, share := 1.0) -> Decal:
+static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face: float, share := 1.0, reach := 1.0) -> Decal:
 	var to := Vector3(aim.x, 0.0, aim.z)
 	to = to.normalized() if to.length() > 0.05 else Vector3.FORWARD
 	# (P2-462) the decal's +X: up cross out (-to), so X, up and out are a right-handed turn of the decal's frame (it
@@ -156,11 +158,11 @@ static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face
 	d.albedo_mix = 0.0
 	d.modulate = SPILL_COLOR
 	# (to_face, the fitting's distance to its face's foot, no longer sets the box: SPILL_BACK does, P2-441 round 2)
-	var back := SPILL_BACK
-	d.size = Vector3(SPILL_ALONG * (0.7 if kind == 1 else 1.0), SPILL_H, back + SPILL_OUT)
+	var back := SPILL_BACK * reach
+	d.size = Vector3(SPILL_ALONG * (0.7 if kind == 1 else 1.0) * reach, SPILL_H, back + SPILL_OUT * reach)
 	# the decal's +Z (its texture's v) runs out from the face; the fitting SPILL_BACK m from its face side edge
 	var foot := lens - Vector3.UP * 0.4
-	d.transform = Transform3D(Basis(along, Vector3.UP, -to), foot + to * back - to * (back + SPILL_OUT) * 0.5)
+	d.transform = Transform3D(Basis(along, Vector3.UP, -to), foot + to * back - to * (back + SPILL_OUT * reach) * 0.5)
 	d.upper_fade = 0.3
 	d.lower_fade = 0.3
 	d.normal_fade = SPILL_NORMAL_FADE

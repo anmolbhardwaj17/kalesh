@@ -1,12 +1,17 @@
 // A fort's dry moat along the wall lines the map draws (P2-311 round 2; layout fact red_fort_surroundings
 // wall_from_moat: "the fort wall rises straight out of a dry grass moat of 20 to 25 m on the west and south sides").
-// The registry's wall heights are measured from the moat bed (the Red Fort: 33 m on the city side, en.wikipedia), so
-// over the ground outside the moat the wall stands the height less the moat's depth (about 21 m in the dated forecourt
-// photo, target board pd01_day_p2 2023-11-29). The band runs from just inside the wall line (under the wall's body, so
-// the cut never shows behind it) out to the moat's width, on the stretches of the high city side; the roads, the water,
-// the fort's own buildings (a barbican stands on its causeway at the forecourt's level) and the pads laid before stay
-// out. Its inset ring (BANK_M in) is forced into the ground too, so the bank is a steep step the kit's retaining wall
-// hides (game/world/landmarks/recipes/red_fort_ground.gd). Pure.
+// P2-440 (owner walk 2026-11-26: "these ditches in front of Redfort look so fake, so thin, so deep"): the section is the
+// dated photos' (C6, C7 2025-02-15; C9 2026-04-03): a wide, shallow grass ditch, its bed about 2.5 m under the ground
+// outside, the outer bank a grassed slope (bankM of run) up to a low red coping, the wall side a stone revetment the
+// kit draws (red_fort.gd `_apron`). The registry's wall heights are measured from the old moat's footing (the Red Fort:
+// 33 m on the city side, en.wikipedia), `sunkM` of which stands under the ground outside, so over it the wall stands
+// the height less sunkM on the front (21 m in the dated forecourt photo, target board pd01_day_p2 2023-11-29); the
+// silted bed is only depthM down, so over the bed it stands 21 m plus the depth. The band runs from just inside the wall
+// line (under the wall's body, so the cut never shows behind it) out to the moat's width, on the stretches of the high
+// city side; the roads, the water, the fort's own buildings (a barbican stands on its causeway at the forecourt's level)
+// and the pads laid before stay out. The terrain lowers the band by the bank profile (`bankShare`) of the distance to
+// the band's outer edges (`bank.edges`, every edge not under the wall), so the bed is flat and the outer bank a slope;
+// the contour rings (`bank.contours`) are forced into the ground so the slope is drawn in clean steps. Pure.
 import { EndType, FillRule, JoinType, differenceD, inflatePathsD, unionD } from 'clipper2-ts';
 import type { PathD, PathsD } from 'clipper2-ts';
 import { pointSegment, ringArea, segmentCrossing } from '../geom.ts';
@@ -14,10 +19,13 @@ import type { P2 } from '../geom.ts';
 
 /** The band starts this far inside the wall line (m): under the wall's body (its inner face stands 2.2 m in). */
 export const MOAT_INSIDE_M = 2.0;
-/** The bank: the bed starts this far in from the band's edge (m); the retaining wall stands just past it. */
-export const MOAT_BANK_M = 1.5;
-/** ... and this far out from the wall line (m): inside the wall's outer foot (4 m out), so the step is under it. */
-export const MOAT_BED_FROM_WALL_M = 3.5;
+/** An edge of the band this near a front wall line (m) runs under the wall's body: no bank there (red_fort_ground.gd
+ * UNDER_WALL_M keeps its coping off the same edges). */
+export const MOAT_UNDER_WALL_M = 3.5;
+/** The outer bank's run when the registry gives none (m). */
+export const MOAT_BANK_DEFAULT_M = 6;
+/** The contour rings of the bank, as shares of its run (the last is the bank's toe, where the bed starts). */
+export const MOAT_CONTOURS = [0.12, 0.3, 0.5, 0.7, 0.88, 1.0];
 /** A stretch of wall has a moat where its height is at least this share of the way from the back to the front height. */
 export const MOAT_FRONT_SHARE = 0.75;
 /** Clearances (m): roads, water, the fort's buildings and the pads laid before. */
@@ -44,6 +52,17 @@ const PRECISION = 3;
 export interface MoatSpec {
   widthM: number;
   depthM: number;
+  /** The outer bank's run from the band's edge to the flat bed (m). */
+  bankM: number;
+  /** How much of the registry's wall height stands under the ground outside the moat (m). */
+  sunkM: number;
+}
+
+/** The outer bank of a moat band: the edges it rises to, its run and its contour rings (block metres). */
+export interface MoatBank {
+  edges: [P2, P2][];
+  runM: number;
+  contours: P2[][];
 }
 
 const toPath = (ring: readonly P2[]): PathD => ring.map((p) => ({ x: p.x, y: p.z }));
@@ -52,22 +71,37 @@ const inflate = (paths: PathsD, d: number): PathsD => inflatePathsD(paths, d, Jo
 const unite = (a: PathsD): PathsD => unionD(a, [], FillRule.NonZero, PRECISION);
 const minus = (a: PathsD, b: PathsD): PathsD => (b.length ? differenceD(a, b, FillRule.NonZero, PRECISION) : a);
 
-/** The moat edit of a registry entry (extent moat_width_m and moat_depth_m), or null. */
+/** The moat edit of a registry entry (extent moat_width_m and moat_depth_m; moat_bank_m, the outer bank's run, and
+ * wall_sunk_m, the wall's height under the ground outside, default to MOAT_BANK_DEFAULT_M and the depth), or null. */
 export function moatSpec(extent: Readonly<Record<string, unknown>> | null | undefined): MoatSpec | null {
   const w = Number(extent?.['moat_width_m'] ?? 0);
   const d = Number(extent?.['moat_depth_m'] ?? 0);
-  return w > 0 && d > 0 ? { widthM: w, depthM: d } : null;
+  if (!(w > 0 && d > 0)) return null;
+  const bank = Number(extent?.['moat_bank_m'] ?? MOAT_BANK_DEFAULT_M);
+  const sunk = Number(extent?.['wall_sunk_m'] ?? d);
+  return { widthM: w, depthM: d, bankM: bank > 0 ? Math.min(bank, w / 2) : MOAT_BANK_DEFAULT_M, sunkM: sunk >= 0 ? sunk : d };
+}
+
+/**
+ * How far down the bed's depth a point of the band lies at `dist` m from the outer bank's edge (0 at the edge, 1 on
+ * the flat bed past the run): half a straight slope and half an eased one, so the bank's top and toe are rounded and
+ * its steepest stretch is 1.25 times its mean slope.
+ */
+export function bankShare(dist: number, runM: number): number {
+  const t = runM > 0 ? Math.max(0, Math.min(1, dist / runM)) : 1;
+  return 0.5 * t + 0.5 * t * t * (3 - 2 * t);
 }
 
 /** How far up from the back height to the front height a wall height is (0 at the back, 1 at the front). */
 const frontShare = (h: number, frontH: number, backH: number): number => (frontH > backH ? Math.max(0, Math.min(1, (h - backH) / (frontH - backH))) : 1);
 
 /**
- * The wall's height over the ground outside the moat: the registry's height from the moat bed less the depth on the
- * front, blended to the back height on the flanks (the river side has no moat: its 18 m stand on the bank).
+ * The wall's height over the ground outside the moat: the registry's height from its footing less the height under
+ * the ground outside (`sunkM`) on the front, blended to the back height on the flanks (the river side has no moat:
+ * its 18 m stand on the bank).
  */
-export function visibleHeight(h: number, frontH: number, backH: number, depthM: number): number {
-  return Math.round((h - depthM * frontShare(h, frontH, backH)) * 10) / 10;
+export function visibleHeight(h: number, frontH: number, backH: number, sunkM: number): number {
+  return Math.round((h - sunkM * frontShare(h, frontH, backH)) * 10) / 10;
 }
 
 /** The outward normal of segment ab: the side away from the fort's middle. */
@@ -89,7 +123,8 @@ function outers(paths: PathsD, minArea: number): P2[][] {
 /**
  * The moat band along a fort's wall lines: a strip from MOAT_INSIDE_M inside each front stretch out to the width, a
  * wedge at each outer corner, the roads, water, the fort's buildings and the pads kept out. `heights` are the
- * registry's (from the bed). Returns the band's rings and, for each, its inset ring (the top of the bed).
+ * registry's (from the footing). Returns the band's rings and its outer bank (the edges not under the wall, the run,
+ * the contour rings inset from the band's edge).
  */
 export function moatAlongWalls(
   walls: readonly { pts: readonly P2[]; heights: readonly number[] }[],
@@ -98,7 +133,7 @@ export function moatAlongWalls(
   backH: number,
   spec: MoatSpec,
   keepOut: { roads: PathsD; water: PathsD; parts: readonly (readonly P2[])[]; pads: PathsD },
-): { rings: P2[][]; beds: P2[][] } {
+): { rings: P2[][]; bank: MoatBank } {
   const pieces: PathsD = [];
   const w = spec.widthM;
   // the fort's buildings: its gates, barbicans and rooms, not the long thin outlines the map draws of the wall itself
@@ -149,18 +184,27 @@ export function moatAlongWalls(
       prev = o;
     }
   }
-  if (!pieces.length) return { rings: [], beds: [] };
+  if (!pieces.length) return { rings: [], bank: { edges: [], runM: spec.bankM, contours: [] } };
   let band = minus(unite(pieces), cut);
   // no strip narrower than MOAT_MIN_WIDE_M (a sliver between the wall and a path at its foot), and only pieces that
   // reach the wall: a ditch cut off from the wall by a path is no moat
   band = inflate(inflate(band, -MOAT_MIN_WIDE_M / 2), MOAT_MIN_WIDE_M / 2);
   const rings = outers(band, MIN_RING_M2).filter((r) => r.some((q) => front.some(([a, b]) => pointSegment(q, a, b).d <= MOAT_INSIDE_M + 1.5)));
-  // the bed: in from the band's edge by the bank, and from the wall line by MOAT_BED_FROM_WALL_M (the map draws the
-  // wall's own outline as a building, whose ground stays up: the step from it down to the bed stays under the wall)
-  const wallZone = unite(front.flatMap(([a, b]) => inflatePathsD([toPath([a, b])], MOAT_BED_FROM_WALL_M, JoinType.Miter, EndType.Square, 2, PRECISION)));
-  const beds: P2[][] = [];
-  for (const r of rings) beds.push(...outers(minus(inflate([toPath(r)], -MOAT_BANK_M), wallZone), 4));
-  return { rings, beds };
+  // the outer bank: every edge of the band but those under the wall (the band starts MOAT_INSIDE_M inside its line),
+  // and the contour rings inset from the band's edge (on the wall's side they lie under its body or on the flat bed)
+  const edges: [P2, P2][] = [];
+  for (const r of rings) {
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i] as P2;
+      const b = r[(i + 1) % r.length] as P2;
+      const mid = { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 };
+      if (Math.hypot(b.x - a.x, b.z - a.z) < 0.01 || front.some(([p, q]) => pointSegment(mid, p, q).d < MOAT_UNDER_WALL_M)) continue;
+      edges.push([a, b]);
+    }
+  }
+  const contours: P2[][] = [];
+  for (const share of MOAT_CONTOURS) contours.push(...outers(inflate(rings.map(toPath), -spec.bankM * share), 4));
+  return { rings, bank: { edges, runM: spec.bankM, contours } };
 }
 
 /** True when another wall line crosses the ray from the middle of ab out along o within MOAT_SHADOW_M. */
@@ -190,32 +234,33 @@ function outlinesPart(pts: readonly P2[], parts: readonly (readonly P2[])[]): bo
 }
 
 /**
- * What the placement keeps of a cut moat: its band and bed rings as ground pieces of class moat, the surroundings
- * row, the kit's moat, and the walls' heights turned into heights over the ground outside the moat (the kit adds the
- * depth back where the wall rises out of the bed). Changes `walls` in place.
+ * What the placement keeps of a cut moat: its band rings as ground pieces of class moat (each with the bank, so the
+ * terrain gives the bed and the outer slope), the surroundings row, the kit's moat, and the walls' heights turned into
+ * heights over the ground outside the moat (the kit adds the drop to the bed back where the wall rises out of it).
+ * Changes `walls` in place.
  */
 export function layMoat(
   landmark: string,
   walls: { heights: number[] }[],
-  cut: { rings: P2[][]; beds: P2[][] },
+  cut: { rings: P2[][]; bank: MoatBank },
   spec: MoatSpec,
   frontH: number,
   backH: number,
   source: string,
   ref: string,
 ): {
-  ground: { landmark: string; cls: 'moat'; ring: P2[]; depth: number; material: string }[];
+  ground: { landmark: string; cls: 'moat'; ring: P2[]; depth: number; material: string; bank: MoatBank }[];
   surroundings: { kind: 'moat'; source: 'rule'; ref: string; size: number; note: string }[];
-  moat: { rings: P2[][]; depthM: number; widthM: number } | null;
+  moat: { rings: P2[][]; depthM: number; widthM: number; bankM: number; sunkM: number } | null;
 } {
-  const ground = [...cut.rings, ...cut.beds].map((ring) => ({ landmark, cls: 'moat' as const, ring, depth: spec.depthM, material: 'moat' }));
-  for (const wl of walls) wl.heights = wl.heights.map((h) => visibleHeight(h, frontH, backH, spec.depthM));
+  const ground = cut.rings.map((ring) => ({ landmark, cls: 'moat' as const, ring, depth: spec.depthM, material: 'moat', bank: cut.bank }));
+  for (const wl of walls) wl.heights = wl.heights.map((h) => visibleHeight(h, frontH, backH, spec.sunkM));
   const size = cut.rings.reduce((sum, r) => sum + Math.abs(ringArea(r)), 0);
-  const note = `a dry moat ${spec.widthM} m wide and ${spec.depthM} m deep along the wall's front (${frontH} m from its bed); edit: ${source}`;
+  const note = `a dry moat ${spec.widthM} m wide and ${spec.depthM} m deep along the wall's front, its outer bank a ${spec.bankM} m grass slope (the wall ${frontH} m from its footing, ${spec.sunkM} m of it under the ground outside); edit: ${source}`;
   return {
     ground,
     surroundings: size > 0 ? [{ kind: 'moat', source: 'rule', ref, size: Math.round(size * 10) / 10, note }] : [],
-    moat: cut.rings.length ? { rings: cut.rings, depthM: spec.depthM, widthM: spec.widthM } : null,
+    moat: cut.rings.length ? { rings: cut.rings, depthM: spec.depthM, widthM: spec.widthM, bankM: spec.bankM, sunkM: spec.sunkM } : null,
   };
 }
 

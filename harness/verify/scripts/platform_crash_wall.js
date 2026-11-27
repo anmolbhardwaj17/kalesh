@@ -136,8 +136,11 @@ const by = Object.fromEntries(sum.runs.map((r) => [r.target, r]));
   const pass = cal.reduce((a, b) => a + b, 0) / cal.length;
   const speed = pass / CAL_REF_US;
   const judged = last.impactUsNoContact / speed;
-  const clean = speed <= 1.25;
-  sum.impactCost = { rawUsNoContact: last.impactUsNoContact, rawUsContact: last.impactUsContact, passUs: +pass.toFixed(2), speed: +speed.toFixed(3),
+  // P2-467: judged only with the machine's load under 6 too (printed; the quiet limit of the perf window)
+  const PWL = window.__perfWindow;
+  const load = PWL && typeof PWL.load === 'function' ? PWL.load() : null;
+  const clean = speed <= 1.25 && (load == null || load < 6);
+  sum.impactCost = { rawUsNoContact: last.impactUsNoContact, rawUsContact: last.impactUsContact, passUs: +pass.toFixed(2), speed: +speed.toFixed(3), load,
     judgedUsNoContact: +judged.toFixed(3), judgedUsContact: +(last.impactUsContact / speed).toFixed(3), clean, ticks: last.ticks, contactTicks: last.contactTicks,
     verdict: clean ? (judged < 5 ? 'ok' : 'fail') : judged < 10 ? 'not_judged' : 'fail' };
   // P2-465: the ticks with a contact are judged too (under 5 us a tick at a quiet boot's speed)

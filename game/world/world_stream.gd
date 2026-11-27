@@ -137,7 +137,8 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	var lawn := Vegetation.lawn_material(ground)
 	Vegetation.set_hero_lawn(lawn, index.landmarks)
 	stand_ins["lawn"] = lawn
-	stand_ins["moat"] = lawn
+	# (P2-440 round 2) the moat's banks and bed rough grass, not the mown lawn
+	stand_ins["moat"] = Vegetation.moat_material(lawn)
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
 	buildings.layers_dir = Buildings.Layers.source(dir, index.bake_hash)

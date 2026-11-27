@@ -414,7 +414,6 @@
     <button class="play" id="play" type="button">Play the latest build</button>
     <div class="playChoices" id="playChoices"></div>
     <div class="small muted" id="playInfo" style="margin-top:6px;text-align:center"></div>
-    <div class="small muted" id="playKeys" style="margin-top:4px;text-align:center">In game: F8 fly mode. WASD move, Q E down up, Shift fast, Ctrl slow, arrows or trackpad look, T top view, M places. F8 again lands you on the road.</div>
     <div class="sidelinks">
     <a class="play" id="inspectorLink" href="/inspector/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Map inspector</a>
     <a class="play" id="propsLink" href="/props" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Props: real vs game</a>
@@ -620,9 +619,8 @@ function renderSide() {
   const pcHtml = (pl.choices || []).filter((c) => c.id && c.button).map((c) => `<button class="play alt" type="button" data-play-choice="${esc(c.id)}" title="${esc(c.label)}">${esc(c.button)}</button>`).join('');
   if ($('#playChoices').innerHTML !== pcHtml) $('#playChoices').innerHTML = pcHtml;
   $('#playInfo').innerHTML = (pl.sha ? `Build ${esc(pl.sha)}, made ${esc(ago(pl.builtAt))}` : 'No stable copy yet: Play builds one first')
-    + ` · <a href="#" data-playcopy="1" style="color:inherit">${pl.building ? 'building a new copy...' : 'Refresh'}</a>`
-    // P2-289: the lead and vehicle choices, one command each to copy into a terminal in the project folder
-    + (pl.choices || []).map((c) => `<div class="small muted" title="${esc(c.label)}">${esc(c.label)}: <code>${esc(c.command)}</code></div>`).join('');
+    + ` · <a href="#" data-playcopy="1" style="color:inherit">${pl.building ? 'building a new copy...' : 'Refresh'}</a>`;
+    // P2-514 (owner 2026-11-27): no command list under Play; the other starts stay in playcopy.mjs PLAY_CHOICES for the terminal
   // The side tools fold on a phone (closed by default there), so the For you now box shows on the first screen.
   const sm = $('#sideMore'); if (!sm.dataset.init) { sm.dataset.init = '1'; sm.open = innerWidth > 860; }
   // P2-222 (2): red only for owner actions. Needs you counts what he can do now (dashview.mjs forYouItems badge).

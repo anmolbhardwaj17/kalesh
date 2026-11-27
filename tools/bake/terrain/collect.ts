@@ -48,6 +48,9 @@ export interface LandmarkGround {
   material: string;
   /** A forecourt that stands a kerb over the carriageway it meets (P2-275; terrain/surface.ts FORECOURT_KERB_M). */
   kerb?: boolean;
+  /** A moat's outer bank (P2-440, landmarks/moat.ts): the band goes down by `depth` times the bank profile of the
+   * distance to its edges; its contour rings are forced into the triangulation so the slope comes in clean steps. */
+  bank?: { edges: readonly (readonly [P2, P2])[]; runM: number; contours: readonly (readonly P2[])[] };
 }
 
 export interface TerrainInput {
@@ -372,6 +375,10 @@ export function collect(input: TerrainInput, opt: TerrainOptions): Collected {
   // the bed of a moat so it has a floor to lower
   for (const g of input.landmarks ?? []) rings([g.ring], -1);
   for (const g of input.landmarks ?? []) for (const h of g.holes ?? []) rings([h], -1);
+  // a moat's bank contours (P2-440): once per bank (the band's pieces share one), before the bed's points below
+  const banks = new Set<NonNullable<LandmarkGround['bank']>>();
+  for (const g of input.landmarks ?? []) if (g.bank) banks.add(g.bank);
+  for (const b of banks) for (const c of b.contours) rings([c], -1);
   for (const g of input.landmarks ?? []) {
     if (g.cls !== 'moat') continue;
     let x0 = Infinity;
