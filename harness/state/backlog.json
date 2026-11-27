@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T00:58:45.553Z",
+  "updated": "2026-11-27T00:58:48.977Z",
   "phases": [
     {
       "id": "P0",
@@ -21295,13 +21295,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T22:20:23.350Z",
       "type": "tooling",
       "order": 30,
-      "started": "2026-11-26T23:40:35.297Z"
+      "started": "2026-11-26T23:40:35.297Z",
+      "done": "2026-11-27T00:58:48.956Z",
+      "summary": "worst_case_frame scenario with stand-ins (far ring, 60 traffic, about 280 people, 16 physics cars, TAA) and a CPU split by system; stream_200_pd01 and stream_140_pd01. Quiet: market p95 10.71 ms, 1,620 draws, 3.40 M triangles, 889 MB video memory; game CPU 3.2 to 5.2 ms once the parked window's forced draw is split out: the frame is GPU bound. Stream drives: 70 to 90 ms logic stutters near PD-01 (new task). Self-checked: worstcase.test 17/17, typecheck ok. The split numbers get a quiet rerun in the daily session",
+      "commit": "561bc606"
     },
     {
       "id": "P2-509",
