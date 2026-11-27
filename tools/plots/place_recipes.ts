@@ -30,6 +30,8 @@ export const POLE_PAD = 0.55;
 
 /** A row, zigzag or parallel pair of one kind loses every DEROW_EVERY-th member (its gap then doubles: the run is cut). */
 export const DEROW_EVERY = 7;
+/** The blocked code of a landmark's quiet ground (dress_input.mjs, P2-371): only points with `quiet` stand there (P2-372). */
+export const QUIET = 5;
 /** Metres of the neighbouring tiles each tile's search takes in. */
 export const DEROW_MARGIN = 20;
 
@@ -299,9 +301,12 @@ export function placeRecipes(c: Ctx): void {
     const y = set !== 'open' && d.onSet ? d.onSet(set, x, z) : NaN;
     return Number.isFinite(y) ? y : yAt(x, z);
   };
-  const blockedAt = (x: number, z: number): boolean => {
+  const blockedAt = (x: number, z: number, quiet = false): boolean => {
     const k = cellOf(g, x, z);
-    return k < 0 || (d.blocked[k] as number) > 0;
+    if (k < 0) return true;
+    const b = d.blocked[k] as number;
+    // (P2-372) a landmark's quiet ground (code 5) takes only the points that belong to it
+    return b > 0 && !(quiet && b === QUIET);
   };
   /** The walk depth at an edge point: metres inward to the end of its set (at most 30). */
   const depthAt = (x: number, z: number, nx: number, nz: number, set: string): number => {
@@ -327,7 +332,7 @@ export function placeRecipes(c: Ctx): void {
       const y = setY(set, t.x, t.z);
       for (const [x, z] of pts) {
         if (!onSet(set, x, z)) return why('ground');
-        if (blockedAt(x, z)) return why('blocked');
+        if (blockedAt(x, z, t.quiet)) return why('blocked');
         if (c.occAt(x, z)) return why('taken');
         if (lanes.clearance(x, z, y) < DRESS_LANE_CLEAR) return why('lane');
       }

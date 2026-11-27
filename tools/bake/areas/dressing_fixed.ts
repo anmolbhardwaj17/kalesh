@@ -53,7 +53,7 @@ export function layPoints(points: PointEntry[], data: DressData, fit: FitFn, see
           const x = bx + Math.cos(a0 + (k * 2 * Math.PI) / m) * rad;
           const z = bz + Math.sin(a0 + (k * 2 * Math.PI) / m) * rad;
           for (const set of pt.set) {
-            const t: Try = { kind: kindId, edge: `${set}:point`, x, z, fx, fz, hu, hv, ex: x, ez: z, nx: 0, nz: 0, keep: 0 };
+            const t: Try = { kind: kindId, edge: `${set}:point`, x, z, fx, fz, hu, hv, ex: x, ez: z, nx: 0, nz: 0, keep: 0, ...(pt.quiet ? { quiet: true } : {}) };
             if (!fit(t, true)) continue;
             if (kind.on) out.push({ k: kind.on, x, z, yaw: yawOf(fx, fz), s: sc, area: pt.area, cls: kind.on, edge: t.edge, t, ...(formal ? { f: true } : {}) });
             out.push({ k: kindId, x, z, yaw: yawOf(fx, fz), s: sc, area: pt.area, cls: kindId, edge: t.edge, t, ...(formal ? { f: true } : {}) });
@@ -310,6 +310,9 @@ export function layMedian(spec: MedianSpec, edges: Edge[], data: DressData, fit:
       for (const sg of [1, -1]) put(pc, spec.plant, sg * a, 0, pc.ux, pc.uz, s, free);
     }
   };
+  // the bed's moves along its piece, nearest first (P2-372: spec.shiftM, default 3 m)
+  const shifts = [0];
+  for (let m = 1; m <= Math.max(0, Math.round(spec.shiftM ?? 3)); m++) shifts.push(m, -m);
   pieces.forEach((whole, i) => {
     const type = spec.pattern[i % spec.pattern.length] as string;
     let use = whole.len - 2 * spec.endM;
@@ -326,7 +329,7 @@ export function layMedian(spec: MedianSpec, edges: Edge[], data: DressData, fit:
       // the longest bed the ground takes (a lamp pole by the strip shortens it); none: the piece gets screens instead
       let laid: Try | null = null;
       let len = top;
-      for (const shift of [0, 1, -1, 2, -2, 3, -3]) {
+      for (const shift of shifts) {
         const room = use - 2 * Math.abs(shift);
         const cx = whole.cx + whole.ux * shift;
         const cz = whole.cz + whole.uz * shift;
@@ -367,6 +370,9 @@ export function layMedian(spec: MedianSpec, edges: Edge[], data: DressData, fit:
         // a planter with its sapling at each end, outside the fence
         const end = len / 2 + spec.endPlanterM / 2 + 0.1;
         if (end + 0.6 <= use / 2 + 0.05) for (const sg of [1, -1]) put(pc, spec.sapling, sg * end, 0, pc.ux, pc.uz, spec.bigScale);
+        // (P2-372) a plain urn beyond each end urn where the piece has room (spec.endPairM: metres past the first)
+        const pair = spec.endPairM ?? 0;
+        if (pair > 0 && end + pair + 0.6 <= use / 2 + 0.05) for (const sg of [1, -1]) put(pc, spec.planter, sg * (end + pair), 0, pc.ux, pc.uz, spec.smallScale);
         return;
       }
       kind = 'screens';

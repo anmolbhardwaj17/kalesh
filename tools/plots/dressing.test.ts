@@ -392,6 +392,30 @@ describe('the golden street: blueprint points and planted beds (P2-160)', () => 
     expect(dirOf(0)[1]).toBeCloseTo(-1, 9);
   });
 
+  it('lets only a quiet point ask for a landmark\'s quiet ground, and gives PD-02 its own ring before cc_main (P2-372)', () => {
+    const asked: boolean[] = [];
+    const fit: FitFn = (t: Try) => { asked.push(!!t.quiet); return true; };
+    layPoints([
+      { id: 'urn', kind: 'veg_planter_sapling', area: 'x', at: [0, 1], set: ['chowk'], head: 0, quiet: true },
+      { id: 'bin', kind: 'dustbin_street', area: 'x', at: [5, 1], set: ['chowk'], head: 0 },
+    ], DATA, fit, 3);
+    expect(asked).toEqual([true, false]);
+    // the first ring a place falls in wins (dress_input.mjs areaOf): the zone's ring comes first, cc_main keeps the rest
+    const ids = DATA.rings.map((r) => r.id);
+    expect(ids.indexOf('pd02_chowk')).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf('pd02_chowk')).toBeLessThan(ids.indexOf('cc_main'));
+    const pd02 = blueprintPer100(ROOT, DATA.rings.find((r) => r.id === 'pd02_chowk')!.per100_from);
+    expect(pd02.cc_jaali_screen).toBe(12);
+    expect(pd02.cc_median_fence_m).toBeUndefined();
+    // its kiosks and lamps stand only on the line off the walking pieces, never by a shop front (P2-370)
+    const plan = planOf(DATA, 'pd02_chowk', 'ring_pd02_chowk', 490, pd02);
+    for (const k of ['cc_kiosk_sandstone', 'cc_lamp_heritage']) {
+      const es = plan.entries.filter((e) => e.e.kind === k);
+      expect(es.length).toBeGreaterThan(0);
+      expect(es.every((e) => e.e.edges.every((g: string) => g === 'chowk:other'))).toBe(true);
+    }
+  });
+
   it('lays a mixed police line in its order, each member its own footprint apart plus the gap (P2-432)', () => {
     const seq = ['barricade_water_red', 'plot_barricade', 'plot_barricade', 'barricade_water_red', 'plot_barricade'];
     // a line east along z 2, the members facing north (their length along the line)
