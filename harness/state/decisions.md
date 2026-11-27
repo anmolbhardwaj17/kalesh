@@ -808,3 +808,6 @@ Steering hubs of the imported packs carry the game parody mark facing the driver
 JP-02 Kiran Mohalla and JP-04 Gali Kabadi Wali share one area sheet and names file (laxmi_nagar_back_lanes), the same house-lane street type; each zone keeps its own board entry. The P2-586 rows that called the KG fly places 700 to 770 m off were corrected: fly places are in the world frame (India Gate offset 621.6, 467.2) and match their zone centres; the KG landmark pins are about 65 to 75 m off. Why: one frame for every comparison.
 ## 2026-11-28 Plates as filmed (P2-488)
 Plates render for their own duration (no beat snapping or transition overlap): the beat grid and the cuts belong to motion.mjs, so a plate is the shot as filmed. A plate layer longer than its plate is an error, since slow playback is gone and a longer shot must be rendered longer in the game.
+
+## 2026-11-28 Raisina and Lutyens sheets grouped (P2-588)
+RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and names file, lutyens_compounds; each zone keeps its own board entry. RL-01 and RL-H1 reuse the india_gate_kartavya_path sheet with zone tags on its photos. Why: the same walled-compound street type, one sheet per street type.

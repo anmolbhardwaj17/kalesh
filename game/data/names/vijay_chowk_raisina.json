@@ -1,0 +1,450 @@
+{
+ "area": "vijay_chowk_raisina",
+ "note": "Invented sign names for Vijay Chowk and the Raisina slope (RL-02): visitor and direction boards, gate and guard-room boards, notices on the public walks, parking and bus boards, invented offices and a visitors reception. No shop signs: the zone has none. No real ministry, minister or party appears (P2-588).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Visitors Gate 1",
+    "deva": "आगंतुक द्वार 1"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Visitors Gate 2",
+    "deva": "आगंतुक द्वार 2"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Visitors Gate 3"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Pedestrian Walk to the Lawns",
+    "deva": "लॉन की ओर पैदल मार्ग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "To Central Secretariat Metro",
+    "deva": "केंद्रीय सचिवालय मेट्रो की ओर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "To the Forecourt",
+    "deva": "अग्रांगण की ओर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Exit Towards Kartavya Walk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Way to the Parade Ground"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Main Gate: No Entry for Vehicles"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Staff Gate Pass Holders Only",
+    "deva": "कर्मचारी द्वार केवल पास धारकों के लिए"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Gate Closed After Sunset"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Service Gate: Deliveries 9 to 11"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Security Check Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Keep Left at the Barrier"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Photography Allowed on the Public Walk Only"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Please Keep the Lawns Clean",
+    "deva": "कृपया लॉन साफ रखें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Climb on the Walls"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Drones Are Not Allowed"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Silence Zone: Offices Ahead"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Walk on the Paved Path",
+    "deva": "पक्के रास्ते पर चलें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Parking: Tow Away Zone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Closed for Rehearsal"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Dogs Must Be on a Leash"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Drinking Water Ahead",
+    "deva": "पीने का पानी आगे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Official Cars Only: Bay A"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Official Cars Only: Bay B"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Staff Parking: Pass Required"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Coaches: Drop Only"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Two Wheeler Stand: Staff"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Press Vehicles: Bay C"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Directorate of Works and Records"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Office of the Joint Secretary, Estates"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Central Registry Counter"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Passes and Permits: Room 12"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Public Grievance Cell",
+    "deva": "जन शिकायत कक्ष"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Records Annexe: Block C"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Mail Receipt Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Cash and Accounts Wing"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Library and Reading Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Dispensary: Staff Health Unit"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "reception",
+   "text": {
+    "latn": "Visitors Reception",
+    "deva": "आगंतुक स्वागत"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "reception",
+   "text": {
+    "latn": "Appointments Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "reception",
+   "text": {
+    "latn": "Security Desk: Show Your Pass"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "reception",
+   "text": {
+    "latn": "Lost and Found"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "reception",
+   "text": {
+    "latn": "Information Kiosk",
+    "deva": "सूचना केंद्र"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plaque",
+   "text": {
+    "latn": "Foundation Stone Laid in the Year 1912"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plaque",
+   "text": {
+    "latn": "Built of Dholpur Stone"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plaque",
+   "text": {
+    "latn": "Raisina Slope Walk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plaque",
+   "text": {
+    "latn": "Gift of the Garden Society"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plaque",
+   "text": {
+    "latn": "Heritage Walk Starts Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plaque",
+   "text": {
+    "latn": "The Dome From the Slope"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Shuttle Bus to Metro Station"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Cluster Bus Stop: Secretariat"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Auto Stand: Fixed Fares Posted"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Cycle Rickshaw Not Allowed Beyond Here"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "traffic",
+   "text": {
+    "latn": "VIP Movement: Route Closed"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "traffic",
+   "text": {
+    "latn": "Diversion Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "traffic",
+   "text": {
+    "latn": "Speed Limit 30"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "traffic",
+   "text": {
+    "latn": "Zebra Crossing: Stop for Walkers"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "traffic",
+   "text": {
+    "latn": "Roundabout: Give Way to the Right"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "traffic",
+   "text": {
+    "latn": "Police Help Booth"
+   },
+   "weight": 2
+  }
+ ]
+}

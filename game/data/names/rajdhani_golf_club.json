@@ -1,0 +1,439 @@
+{
+ "area": "rajdhani_golf_club",
+ "note": "Invented sign names for the Rajdhani Golf Club (RL-S2): tee and hole boards, fairway and heritage boards for the tombs on the course, club house veranda, caddie and pro shop boards, notices and warnings. Inspired by the Delhi Golf Club; no real club names or players (P2-588).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 1: Par 4: 380 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 2: Par 3: 165 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 3: Par 5: 520 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 4: Par 4: 400 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 5: Par 4: 365 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 6: Par 3: 180 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 7: Par 5: 540 Yards: The Tomb Hole"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 8: Par 4: 410 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 9: Par 4: 390 Yards"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Back Nine: Tee 10"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Ladies Tee"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Championship Tees"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Fairway Ahead: Keep Behind the Rope"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Out of Bounds"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Water Hazard"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Golf Carts Keep to the Path"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Practice Putting Green"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Driving Range: Balls Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Beware of Flying Balls",
+    "deva": "गोल्फ गेंद से सावधान"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Local Rule: Free Drop From the Wall"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Protected Monument on the Course"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Tomb Garden: Please Do Not Climb"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Fifteenth Century Tomb: Heritage Board"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Archaeology Board: Visitors Welcome 9 to 5"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Ball in the Tomb Wall: Take a Drop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Old Stone Bridge"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Club House: Members and Guests"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Veranda Tea and Lunch"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Locker Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Pro Shop"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Caddie Master"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Starter's Box"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Scoreboard and Draw Sheet"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Reception: Please Register"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "Trophy Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "clubhouse",
+   "text": {
+    "latn": "The Nineteenth Hole"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "caddie",
+   "text": {
+    "latn": "Caddies Waiting Area"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "caddie",
+   "text": {
+    "latn": "Caddie Camp: Staff Only"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "caddie",
+   "text": {
+    "latn": "Bag Drop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "caddie",
+   "text": {
+    "latn": "Buggy Park"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Members Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Guest Parking: Register at the Gate"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Drivers Wait Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "No Parking on the Verge"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Main Gate: Members and Guests"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Service Gate"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Pedestrian Gate: Walkers Welcome 5 to 7 am"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Gate Closed at Dusk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Dress Code: Collared Shirts"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Spikes Not Allowed on the Veranda"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Silence Please: Players on the Green"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Course Closed Today for Maintenance"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Evening Walk: Keep to the Perimeter Path"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Mobile Phones on Silent"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 11: Par 3: 150 Yards"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 12: Par 5: 505 Yards"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 13: Par 4: 370 Yards"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 14: Par 4: 395 Yards"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 15: Par 3: 175 Yards"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tee",
+   "text": {
+    "latn": "Tee 18: Par 5: 550 Yards: Home"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "course",
+   "text": {
+    "latn": "Cart Path Only After Rain"
+   },
+   "weight": 1
+  }
+ ]
+}
