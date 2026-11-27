@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:36:10.769Z",
+  "updated": "2026-11-27T21:40:50.425Z",
   "phases": [
     {
       "id": "P0",
@@ -20556,7 +20556,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-472 (do first): regenerate the far routes (node tools/fixtures/gen_far_routes.mjs; stream_far_200 fixture is for composite 0f00522c911119, the city is 1afa089160c8bc); pick walk-up spots at Dhaula Kuan and Cyber City that do not frame flyover piers; fix the 12 'Parameter material is null' errors under --style-off=vegetation. Polish for P2-308: hedges read as separate shrubs, not clipped; flowers and marigold beds read flat from 10 m (shared vegetation mesh)."
@@ -20566,7 +20566,10 @@
       "type": "look",
       "lane": "map",
       "order": 60,
-      "started": "2026-11-27T21:08:03.998Z"
+      "started": "2026-11-27T21:08:03.998Z",
+      "done": "2026-11-27T21:40:50.401Z",
+      "summary": "70,872 trees on the frame: OSM 2,447 through the warp, avenue rows 19,996 by zone set and road class, median 533, fill 47,896 in parks, ruins, compounds and open ground; every tree and bush check 0; data gitignored (vegetation:frame). Far route fixtures regenerated for composite 1afa089160c8bc. Frame p95 under load 7.98 to 8.36 ms at five views; stream_far_200 0 frames over 33 ms. Checked (orchestrator): frametrees and frameplan tests 6/6, 3/3 after merging main, Qutub before and after sheet read (tree-lined avenue with whitewashed trunks). Open: ridge_forest canopy in P2-557; streaming step p99 0.88 vs 0.85 ms at load 24 to P2-621; null material errors under style-off and walk-up spots moved to P2-474. PR #378.",
+      "commit": "6936c28f8"
     },
     {
       "id": "P2-474",
