@@ -1038,3 +1038,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 21:12 [P2-367] tagged: lane prep, look auto
 - 2026-11-27 21:12 [P2-368] tagged: lane prep, look auto
 - 2026-11-27 21:12 [P2-390] tagged: lane prep, look auto
+- 2026-11-27 21:15 [P2-578] done: Lane prep in partials.mjs (tag only, never inferred; prepCandidates), task.mjs next and tag refuse bad flags with usage and exit 2, agents.mjs and the dashboard know prep. 42 prep tasks tagged by the orchestrator (P2-367, P2-368, P2-390, P2-582 to P2-620); next --lane prep gives P2-367, next --lane main gives P2-372. Checked (orchestrator): vitest partials and agents in the 49/49 run; a bad lane exits 2. PR 342.

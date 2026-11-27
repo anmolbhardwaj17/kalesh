@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:42:57.408Z",
+  "updated": "2026-11-27T15:45:21.454Z",
   "phases": [
     {
       "id": "P0",
@@ -23222,12 +23222,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.540Z",
       "type": "tooling",
-      "started": "2026-11-27T15:09:19.233Z"
+      "started": "2026-11-27T15:09:19.233Z",
+      "done": "2026-11-27T15:45:21.376Z",
+      "summary": "Lane prep in partials.mjs (tag only, never inferred; prepCandidates), task.mjs next and tag refuse bad flags with usage and exit 2, agents.mjs and the dashboard know prep. 42 prep tasks tagged by the orchestrator (P2-367, P2-368, P2-390, P2-582 to P2-620); next --lane prep gives P2-367, next --lane main gives P2-372. Checked (orchestrator): vitest partials and agents in the 49/49 run; a bad lane exits 2. PR 342.",
+      "commit": "6d6f03dc5"
     },
     {
       "id": "P2-579",
