@@ -148,5 +148,8 @@ func test_offline_step_arguments() -> void:
 	var o := Tool.parse(PackedStringArray(["--only=kits/bazaar,landmarks", "--check", "--tiles=res://x/"]))
 	t.ok(o.only == [["kits", "bazaar"], ["landmarks", ""]] and o.check and o.tiles == "res://x/", "parsed (%s)" % o)
 	t.ok(Tool.wanted([], "infra", "1_2"), "no --only: everything")
+	var c := Tool.parse(PackedStringArray(["--city=res://world/tiles_city/"]))
+	t.ok(c.city == "res://world/tiles_city/" and c.tiles == "res://world/tiles/", "(P2-553) --city names the composite, the pilot folder stays (%s)" % c)
+	t.ok(Tool.parse(PackedStringArray([])).city == "", "no --city: the composite is left alone")
 	t.ok(Tool.wanted(o.only, "kits", "bazaar") and not Tool.wanted(o.only, "kits", "gali") and Tool.wanted(o.only, "kits"), "a named kit only")
 	t.ok(Tool.wanted(o.only, "landmarks", "red_fort") and not Tool.wanted(o.only, "infra"), "a whole library")

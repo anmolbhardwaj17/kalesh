@@ -938,3 +938,15 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 18:57 [P2-570] added: Owner car: Mercedes-Benz S-Class W222 AMG through the body intake (type vehicle)
 - 2026-11-27 18:57 [P2-571] added: Owner car: Volvo S90 through the body intake (decimate and shrink textures first) (type vehicle)
 - 2026-11-27 19:07 mentor message mmwz10cik handled (triage answer): I held new starts so the session could be cleared; starting three now: Red Fort night lights (main), whole map at speed and in the play copy (map), the Triber import (cars).
+- 2026-11-27 19:07 [P2-547] start (attempt 1): Red Fort night lights: square glowing pools on the lawns, walls barely lit (owner screenshot)
+- 2026-11-27 19:07 [P2-553] start (attempt 1): Composite at speed: stream_far_200, the frame's baked store, snapshot and play copy
+- 2026-11-27 19:07 [P2-452] start (attempt 1): Imported car 5 of 6: Renault Triber as mpv_tribe through the body intake, with its own wheels
+- 2026-11-27 19:11 mentor message mmwz158rz handled (triage answer): Yes: the block under 'Next goal command (2026-11-27, paste after /clear)' in harness/state/GOAL_PROMPT.md, starting /goal Kalesh: resume ... The handoff it reads is written and pushed.
+- 2026-11-27 19:13 mentor message mmwz14gtb handled (triage answer): Session cleared. Resuming the four builders from their working trees now.
+- 2026-11-27 19:39 [P2-572] added: PD-02 gurudwara polish: forecourt reads as asphalt, flat repeated windows, khaki block east of it (type landmark)
+- 2026-11-27 19:42 [P2-371] done: Round 2: Sis Ganj Sahib front in the owner's white marble (new Lib.surface image option), large gold domes at the front corners seen from the Chowk as in photo C7, gateway passage with door leaves, lantern and gilded hall door, forecourt and steps, sandstone fountain plinth, pd02_dome_from_east re-aimed; main merged in, one layers pass. Checked: test:godot ok (builder 510 passed; orchestrator rerun on 4533b26b exit 0), LANDMARK levels 9713/1355/763/721 signature tier, worship true, combatArena false, zone views 0 console errors; orchestrator read pd02_gurudwara_front_day and p2371_side_by_side_day. Left (P2-572): forecourt reads as asphalt in shade, flat repeated window rows, khaki neighbour block, night re-shots; critic score for lm_gurudwara at the next checkpoint.
+- 2026-11-27 19:43 [P2-372] start (attempt 1): PD-02 street dressing by recipe and points, with the M04 main road scooter route kept clear
+- 2026-11-27 19:48 [P2-573] added: Undrawn wheel contacts on city_far_drive: probe blind spot or real holes in the rim and frame (type system)
+- 2026-11-27 19:48 [P2-553] partial: city_far_drive (real inputs) fails on 207 to 217 undrawn wheel contacts (0.5 percent), first on the rim; probe blind spot or real hole not proven (follow-up P2-573, lane map)
+- 2026-11-27 19:49 [P2-554] start (attempt 1): Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge
+- 2026-11-27 19:50 [P2-574] added: Course 0 to 100 runs quick for every small car (Tribe 19 percent, Desire, Yatriga, Balloono 7 to 9 percent) (type vehicle)

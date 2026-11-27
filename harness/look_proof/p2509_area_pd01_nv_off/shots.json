@@ -1,0 +1,67 @@
+{
+  "views": {
+    "pd01_crossing_chowk": {
+      "file": "pd01_crossing_chowk.png",
+      "at": "2026-11-27T00:15:05.471Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "pd01_market_fp_n": {
+      "file": "pd01_market_fp_n.png",
+      "at": "2026-11-27T00:15:20.372Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "pd01_fortside_to_market": {
+      "file": "pd01_fortside_to_market.png",
+      "at": "2026-11-27T00:15:35.271Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "pd01_stand": {
+      "file": "pd01_stand.png",
+      "at": "2026-11-27T00:15:50.315Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "pd01_to_lahori": {
+      "file": "pd01_to_lahori.png",
+      "at": "2026-11-27T00:16:05.102Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "pd01_south_drive": {
+      "file": "pd01_south_drive.png",
+      "at": "2026-11-27T00:16:20.659Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "fn_gate_plaza": {
+      "file": "fn_gate_plaza.png",
+      "at": "2026-11-27T00:16:35.155Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "fn_barrack_40m": {
+      "file": "fn_barrack_40m.png",
+      "at": "2026-11-27T00:16:50.124Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "fn_owner_32": {
+      "file": "fn_owner_32.png",
+      "at": "2026-11-27T00:17:04.012Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    },
+    "pd01_chowk_mouth_w": {
+      "file": "pd01_chowk_mouth_w.png",
+      "at": "2026-11-27T00:17:18.541Z",
+      "query": "debug=1&verify=1&style-off=baked,preload,vegetation",
+      "error": null
+    }
+  },
+  "commit": "861d14e0",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-27T00:17:18.942Z"
+}

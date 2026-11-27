@@ -34,7 +34,7 @@ const RANGES := {
 ## The fade band of a switch, as a share of its distance.
 const FADE := 0.1
 ## Wear (the look's grime mask) per recipe (STYLE_BIBLE.md "Landmark tiers"): the Red Fort sooted, India Gate clean.
-const WEAR := {"red_fort": 0.35, "red_fort_interior": 0.3, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4}
+const WEAR := {"red_fort": 0.35, "red_fort_interior": 0.3, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4, "gurudwara": 0.12}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*). "roof_lamp"
 ## (P2-433 round 2): the Lal Mandir's stair-head and tank-stand lamps, lit from the lamps its recipe draws.
 const LIT := ["gate", "gate0", "gate1", "masjid", "canopy", "roof_lamp"]
@@ -121,7 +121,7 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	# (P2-364) the buildings inside the fort: its stone, the barracks' lime and rubble, the palaces' marble
 	if _recipe_mats.has("red_fort"):
 		_recipe_mats["red_fort_interior"] = lib.fort_interior(_recipe_mats["red_fort"], materials["matte"])
-	# (P2-430) the washed string course and the lamp-lit niche of every set (flood_light.gd)
+	# (P2-430) the washed string course and the lamp-lit niche of every set (flood_light.gd; P2-371 the recipes' extra surfaces first)
 	FloodLight.materials(materials, _recipe_mats)
 	for lm: Dictionary in KitBuild.with_interiors(index.landmarks):
 		if not KitBuild.has_recipe(lm):

@@ -6,7 +6,8 @@
 ##                           plaster, painted and bare metal, earth, water, wood, plastic), shared per id and options.
 ##                           For props and kits: `Lib.surface("metal_painted")` tints by vertex colour;
 ##                           opts {tone: Color (sRGB, as drawn), tone2, wear, contact, piece: Vector2, cull: false, age: [scale, splash m, runs, grime],
-##                           marks: [kick band m, salt line m, hand band m, tyre rub m], carve: [star centre m, half size, line, depth]}.
+##                           marks: [kick band m, salt line m, hand band m, tyre rub m], carve: [star centre m, half size, line, depth],
+##                           image: [owner image asset id, metres a repeat, strength] (P2-371: its pattern over the tint)}.
 ##   Lib.tile(name, cover)   the id of a bake tile material (road, footpath, wall, ...): the look gives the tile
 ##                           stand-in that material (stylised_b.gd material_for).
 ##   Lib.tag(material, id)   marks a material some other shader family made (roads, facades, tunnels) with its id;
@@ -18,6 +19,9 @@ extends RefCounted
 
 const FILE := "res://data/materials.json"
 const SURFACE := preload("res://render/materials/lib_surface.gdshader")
+const AssetImages := preload("res://core/asset_images.gd")
+## The side (px) an owner's surface image is held at (`image`): a 2048 px slab seen at 3 m needs no more than its mip 1.
+const IMAGE_PX := 1024
 const NOISE := "res://world/kits/textures/kit_noise.png"
 ## Metadata on a material: its library id.
 const META := "lib_id"
@@ -146,6 +150,14 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	m.set_shader_parameter("lamplit", float(opts.get("lamplit", 0.0)))
 	# the day's bounce off the sunlit ground in front of a monument's face (`bounce`, P2-422)
 	m.set_shader_parameter("bounce", float(opts.get("bounce", 0.0)))
+	# (P2-371 round 2) an owner's surface image by asset id (`image`: [id, metres a repeat, strength]; lib_surface
+	# `img_on`): the image over its own mean, laid over the tint. Not delivered yet: the procedural surface alone.
+	var im: Variant = opts.get("image")
+	if im is Array and (im as Array).size() >= 3:
+		var tex := AssetImages.texture(str(im[0]), IMAGE_PX)
+		if tex != null:
+			m.set_shader_parameter("img_tex", tex)
+			m.set_shader_parameter("img_on", Vector4(float(im[2]), maxf(0.1, float(im[1])), 0.0, 0.0))
 	m.set_shader_parameter("detail", _detail)
 	_apply_cover(m)
 	_cache[key] = m
@@ -200,7 +212,17 @@ const LANDMARK_PLASTER := {"cp_circle": "kit_limewash"}
 ## is off for it, as its fixed buff turned the dark stone olive.
 const LANDMARK_STONE_OPTS := {"india_gate": {"courses": [0.95, 1.9, 0.014, 1.5], "wear": 0.15},
 	"red_fort": {"courses": [0.5, 1.4, 0.018, 0.0], "wear": 0.85, "age": [1.0, 0.0, 0.9, 0.0], "tone2": Color("#dad5d0"),
-		"weather": [1.8, 0.9, 0.9, 0.85], "bounce": 1.6}}
+		"weather": [1.8, 0.9, 0.9, 0.85], "bounce": 1.6},
+	# (P2-371 round 2, the orchestrator: "a long flat beige brick wall, like a fort wall, not the white marble face"):
+	# Gurdwara Sis Ganj Sahib's front in white marble slabs 0.6 m by 1.2 m with hairline joints, the owner's marble image
+	# (tex_marble_white_gurudwara) laid over the tint, kept clean (a temple's marble is washed: faint runs, a light film
+	# low down), the street's bounce on its north face in the afternoon shade
+	"gurudwara": {"courses": [0.6, 1.2, 0.003, 0.0], "wear": 0.2, "age": [1.0, 0.0, 0.3, 0.12], "tone2": Color("#f1eee8"),
+		"image": ["tex_marble_white_gurudwara", 1.7, 0.85], "bounce": 1.2}}
+## More surfaces of a recipe's set by key (P2-371 round 2): [library id, options]. The gurudwara's fountain chowk and
+## the gateway's piers in red sandstone, dressed (the owner's tex_sandstone_red_dressed over the tint, 0.45 m courses).
+const LANDMARK_EXTRA := {"gurudwara": {"sandstone": ["kit_stone", {"courses": [0.45, 0.9, 0.006, 0.0], "wear": 0.5,
+	"age": [1.0, 0.0, 0.5, 0.3], "image": ["tex_sandstone_red_dressed", 1.8, 0.9]}]}}
 ## A landmark whose walls are painted render, with its own wear (P2-298): [library id, surface options]. The Jain Lal
 ## Mandir (blueprint golden M6, Street View 02: red-painted walls on a red plinth; its kit_stone blocks read as a flat
 ## repeated block texture at 2 m): painted plaster, worn (patches of newer paint, chips), grime at its foot (contact by
@@ -241,6 +263,17 @@ const FORT_RUBBLE := {"courses": [0.3, 0.55, 0.01, 0.0], "wear": 0.8, "age": [1.
 ## (red_fort_moat.gd WASH).
 const FORT_WASH := {"piece": [0.3, 0.26], "joint": 0.03, "wear": 0.9, "age": [1.0, 0.0, 0.9, 0.3], "tone2": Color("#cbb7ae"), "rubble": [0.55, 1.5, 0.8, 0.65]}
 
+
+
+## Adds LANDMARK_EXTRA's surfaces to each recipe's set in `recipe_mats` (a copy of the kit's `kit` set when the recipe has
+## none yet), each a copy of the stand-in `matte` tagged with its library id and options (P2-371 round 2).
+static func landmark_extra(kit: Dictionary, recipe_mats: Dictionary) -> void:
+	for recipe: String in LANDMARK_EXTRA:
+		var set: Dictionary = recipe_mats.get(recipe, kit.duplicate())
+		for key: String in LANDMARK_EXTRA[recipe]:
+			var spec: Array = LANDMARK_EXTRA[recipe][key]
+			set[key] = tag((kit["matte"] as Material).duplicate(), str(spec[0]), (spec[1] as Dictionary).duplicate(true))
+		recipe_mats[recipe] = set
 
 ## The material set of the buildings inside the Red Fort (P2-364): the fort's own set (`fort`) with `plaster`
 ## (FORT_LIME), `marble` (FORT_MARBLE) and `rubble` (FORT_RUBBLE), each a copy of the stand-in `matte`. The fort's own

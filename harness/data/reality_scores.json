@@ -7540,6 +7540,34 @@
       "status": "redo",
       "round": 1,
       "history": []
+    },
+    {
+      "id": "lm_gurudwara",
+      "task": "P2-371",
+      "date": "2026-11-27",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "9584cf05",
+      "sheet": "harness/reports/reality/lm_gurudwara.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 6,
+        "game": 7
+      },
+      "average": 6.44,
+      "meets": false,
+      "pass": false,
+      "notes": "Round 2: white marble slabs with the owner's marble image, gold domes on corner kiosks seen from the Chowk as in photo day_p1, gateway passage with gilded hall door, counters and steps. Wear clean; neighbour wall and shaded forecourt read dark.",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

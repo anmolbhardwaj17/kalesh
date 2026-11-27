@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkSet, expectedTiles, provideTiles, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS } from './tileset.mjs';
-import { playArgs, frameState, frameRecord, choiceArgs, PLAY_CHOICES } from './playcopy.mjs';
+import { checkSet, expectedTiles, provideTiles, provideComposite, provideLod, provideBaked, BAKED_DIR, checkComposite, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS, COMPOSITE_DIR } from './tileset.mjs';
+import { playArgs, frameState, frameRecord, choiceArgs, PLAY_CHOICES, cityBootOk, compositeTiles } from './playcopy.mjs';
 import { treeHash } from './lib.mjs';
 
 // P1-018: a snapshot worktree or play copy gets the gitignored full tile set from the main checkout only when its bake
@@ -177,5 +177,78 @@ describe('the frame tile set of the grey test (P2-206)', () => {
   it('P2-289: a --lead and a --vehicle given on the play command win over the owner start and go to the game', () => {
     expect(playArgs(['--lead=danny', '--vehicle=auto'])).toEqual({ engine: [], game: ['--lead=danny', '--vehicle=auto', '--spawn=chandni_bollards_nsm'], grey: false });
     expect(playArgs(['--', '--spawn=cp_auto_stand', '--lead=bittu'])).toEqual({ engine: [], game: ['--spawn=cp_auto_stand', '--lead=bittu'], grey: false });
+  });
+});
+
+describe('the composite city and the far meshes of a copy (P2-553)', () => {
+  const sets = (root, p, f) => {
+    put(root, HASH_FILE, JSON.stringify({ bakeHash: p }));
+    put(root, SETS.frame.hash, JSON.stringify({ bakeHash: f }));
+  };
+  const comp = (root, p, f, rim = ['3_4']) => {
+    fs.rmSync(path.join(root, COMPOSITE_DIR), { recursive: true, force: true });
+    for (const n of rim) put(root, `${COMPOSITE_DIR}/${n}.ktl`, `rim-${n}`.padEnd(9, '.'));
+    const tiles = [{ id: '0_0', set: 'pilot', file: 'tiles/0_0.ktl', bytes: 10 }, ...rim.map((n) => ({ id: n, set: 'rim', file: `tiles_city/${n}.ktl`, bytes: 9 })), { id: '9_9', set: 'frame', file: 'tiles_frame/9_9.ktl', bytes: 12 }];
+    put(root, `${COMPOSITE_DIR}/index.json`, JSON.stringify({ stage: 'city', pilot: { bakeHash: p }, frame: { bakeHash: f }, compositeHash: `c-${p}-${f}`, tiles }));
+  };
+
+  it('clones the composite made from the two bakes the commit names, and keeps it after', () => {
+    sets(dest, 'p1', 'f1');
+    comp(main, 'p1', 'f1');
+    expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'copied', compositeHash: 'c-p1-f1' });
+    expect(fs.readFileSync(path.join(dest, COMPOSITE_DIR, '3_4.ktl'), 'utf8')).toMatch(/^rim-3_4/);
+    expect(compositeTiles(dest)).toBe(3);
+    comp(main, 'p2', 'f1');
+    expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'kept' });
+  });
+
+  it('refuses a composite of another bake or with a rim tile cut short, with the rebuild command', () => {
+    sets(dest, 'p1', 'f1');
+    comp(main, 'p1', 'f0');
+    const r = provideComposite(dest, main);
+    expect(r).toMatchObject({ ok: false, status: 'mismatch' });
+    expect(r.reason).toMatch(/frame bake f0.*f1.*npm run rimtiles/);
+    comp(main, 'p1', 'f1');
+    fs.writeFileSync(path.join(main, COMPOSITE_DIR, '3_4.ktl'), 'x');
+    expect(checkComposite(main, 'p1', 'f1').reason).toMatch(/3_4\.ktl is 1 bytes/);
+    expect(provideComposite(dest, main).ok).toBe(false);
+    expect(fs.existsSync(path.join(dest, COMPOSITE_DIR))).toBe(false);
+  });
+
+  it('expects no composite when the commit names no frame set', () => {
+    put(dest, HASH_FILE, JSON.stringify({ bakeHash: 'p1' }));
+    comp(main, 'p1', 'f1');
+    expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'none' });
+  });
+
+  it('brings the far meshes of the same bake, and only when they differ', () => {
+    bake(main, 'p1'); bake(dest, 'p1');
+    expect(provideLod(dest, main)).toMatchObject({ status: 'none' });
+    put(main, `${TILES_DIR}/lod/index.json`, JSON.stringify({ bakeHash: 'p1', n: 1 }));
+    put(main, `${TILES_DIR}/lod/shells/0_0.kfl`, 'far');
+    expect(provideLod(dest, main)).toMatchObject({ status: 'copied' });
+    expect(fs.readFileSync(path.join(dest, TILES_DIR, 'lod/shells/0_0.kfl'), 'utf8')).toBe('far');
+    expect(provideLod(dest, main)).toMatchObject({ status: 'kept' });
+    put(main, `${TILES_DIR}/lod/index.json`, JSON.stringify({ bakeHash: 'p1', n: 2 }));
+    expect(provideLod(dest, main)).toMatchObject({ status: 'copied' });
+    bake(dest, 'p0');
+    expect(provideLod(dest, main)).toMatchObject({ status: 'skipped' });
+  });
+
+  it('a copy gets the baked store of its source', () => {
+    expect(provideBaked(dest, main)).toEqual({ status: 'none', libs: 0 });
+    put(main, `${BAKED_DIR}/infra_tiles_frame/1_2.abc.res`, 'x');
+    put(dest, `${BAKED_DIR}/old/1.res`, 'y');
+    expect(provideBaked(dest, main)).toEqual({ status: 'copied', libs: 1 });
+    expect(fs.existsSync(path.join(dest, BAKED_DIR, 'old'))).toBe(false);
+  });
+
+  it('a city boot passes on the composite with every tile and no error line', () => {
+    const hello = { booted: true, city: { sets: {} }, indexTiles: 2000, errors: 0, engineErrors: 0 };
+    expect(cityBootOk(hello, 2000)).toEqual({ ok: true, why: [] });
+    expect(cityBootOk({ ...hello, city: null }, 2000).why.join()).toMatch(/pilot streamed alone/);
+    expect(cityBootOk({ ...hello, indexTiles: 314 }, 2000).why.join()).toMatch(/314 tiles in the index, the composite lists 2000/);
+    expect(cityBootOk({ ...hello, engineErrors: 2 }, 2000).ok).toBe(false);
+    expect(cityBootOk(hello, null).ok).toBe(false);
   });
 });

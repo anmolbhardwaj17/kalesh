@@ -1,7 +1,7 @@
 {
  "_doc": "P2-511 incremental placement pass (node harness/bin/shimmer.mjs layers, tools/shimmer/layers_plan.mjs): per tile the keys its layers file was made with (the tile bytes hash, the pass global key, the key of each kit it places). A tile whose keys match is not run again.",
  "version": 1,
- "bakeHash": "0bc6df466336bd",
+ "bakeHash": "05ec4734077f47",
  "lib": "ef6a3b0e",
  "global": "8ea24f59b254cc66b13663a0b67c9feb",
  "tiles": {
@@ -1916,7 +1916,7 @@
    }
   },
   "3_-17": {
-   "tile": "bf1c819ea633a63a",
+   "tile": "4a59f60954c3fb3a",
    "global": "8ea24f59b254cc66b13663a0b67c9feb",
    "kits": {
     "bazaar": "f9c94945d14e04ae8c2a437d93aacca5",
@@ -1925,7 +1925,7 @@
    }
   },
   "3_-18": {
-   "tile": "b29ba479b508e78d",
+   "tile": "1146bdbede74cc03",
    "global": "8ea24f59b254cc66b13663a0b67c9feb",
    "kits": {
     "bazaar": "f9c94945d14e04ae8c2a437d93aacca5",
@@ -2134,7 +2134,7 @@
    }
   },
   "4_-17": {
-   "tile": "46fb4428e103388f",
+   "tile": "b2f816ca09882fa2",
    "global": "8ea24f59b254cc66b13663a0b67c9feb",
    "kits": {
     "bazaar": "f9c94945d14e04ae8c2a437d93aacca5",
@@ -2145,7 +2145,7 @@
    }
   },
   "4_-18": {
-   "tile": "69c054c1eff45297",
+   "tile": "64c5bb01421a1d12",
    "global": "8ea24f59b254cc66b13663a0b67c9feb",
    "kits": {
     "bazaar": "f9c94945d14e04ae8c2a437d93aacca5",
@@ -2353,7 +2353,7 @@
    }
   },
   "5_-17": {
-   "tile": "b6bfcb6cf5b9d9ad",
+   "tile": "7581d701982c0506",
    "global": "8ea24f59b254cc66b13663a0b67c9feb",
    "kits": {
     "hardware": "01597d67cd8ef5d64592e68d4547c522",
