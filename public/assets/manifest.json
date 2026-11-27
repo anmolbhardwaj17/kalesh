@@ -1043,6 +1043,78 @@
       "w": 1024,
       "h": 1024,
       "ingestedAt": "2026-11-27T10:50:53.395Z"
+    },
+    "tex_flower_border_marigold": {
+      "path": "assets/textures/tex_flower_border_marigold.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T10:57:13.416Z"
+    },
+    "tex_ground_dry_earth_delhi": {
+      "path": "assets/textures/tex_ground_dry_earth_delhi.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T10:57:20.966Z"
+    },
+    "tex_ground_ridge_scrub_rock": {
+      "path": "assets/textures/tex_ground_ridge_scrub_rock.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T10:57:28.820Z"
+    },
+    "tex_paver_chequer_red_cream": {
+      "path": "assets/textures/tex_paver_chequer_red_cream.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T10:57:42.749Z"
+    },
+    "tex_leaf_card_kikar": {
+      "path": "assets/textures/tex_leaf_card_kikar.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T11:01:45.781Z"
+    },
+    "tex_water_yamuna": {
+      "path": "assets/textures/tex_water_yamuna.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T10:58:24.749Z"
+    },
+    "tex_bark_kikar": {
+      "path": "assets/textures/tex_bark_kikar.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T10:58:33.062Z"
+    },
+    "tex_barricade_police_stripe": {
+      "path": "assets/textures/tex_barricade_police_stripe.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T11:01:47.480Z"
+    },
+    "tex_marble_white_gurudwara": {
+      "path": "assets/textures/tex_marble_white_gurudwara.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T10:59:40.121Z"
+    },
+    "tex_wall_boundary_precast": {
+      "path": "assets/textures/tex_wall_boundary_precast.webp",
+      "w": 2048,
+      "h": 1024,
+      "ingestedAt": "2026-11-27T11:01:47.969Z"
+    },
+    "tex_fx_exhaust_smoke": {
+      "path": "assets/textures/tex_fx_exhaust_smoke.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T11:01:46.925Z"
+    },
+    "tex_sandstone_red_dressed": {
+      "path": "assets/textures/tex_sandstone_red_dressed.webp",
+      "w": 2048,
+      "h": 2048,
+      "ingestedAt": "2026-11-27T11:00:23.707Z"
     }
   },
   "audio": {
