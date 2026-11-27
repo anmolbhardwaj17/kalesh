@@ -1158,3 +1158,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 02:36 phase P7 edited: name, goal, exit
 - 2026-11-28 02:36 phase P8 edited: name, goal, exit
 - 2026-11-28 02:36 phase P9 edited: goal
+- 2026-11-28 02:36 phase P10 edited: name, goal, exit+

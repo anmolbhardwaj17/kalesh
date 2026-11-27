@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:06:43.459Z",
+  "updated": "2026-11-27T21:06:47.294Z",
   "phases": [
     {
       "id": "P0",
@@ -247,15 +247,18 @@
     },
     {
       "id": "P10",
-      "name": "Act 3: Gaddari (M25 to M38)",
-      "goal": "Pillar 1 (three lives, one city: Khanna's betrayal reaches all three, and the encounter choice is carried forward), pillar 2 (the fake encounter order, the runway chase as the merged peak) and pillar 3 (Vasant Kunj, Khan Market, Nizamuddin, Malcha Mahal and the airport open through the story). Fourteen missions from STORY_OUTLINE.md.",
+      "name": "Act 3: Gaddari (M25 to M38), with the ground it needs",
+      "goal": "Pillar 1 (three lives, one city: Khanna's betrayal reaches all three, and the encounter choice is carried forward), pillar 2 (the fake encounter order, the runway chase as the merged peak) and pillar 3 (Nawab Market, Nizamuddin, Hauz Khas and Mehrauli with Qutub, the Sanjay Van edge and Khanna's farmhouse on Amrai Lane, press row at ITO, the airport with Udaan City and the apron, and Sardar Patel Marg with Malcha Mahal at its real place on Bistdari Road open through the story). Fourteen missions from STORY_OUTLINE.md. The phase builds its own ground on the final map: the Act 3 blocks of the block sheet (RL-04, JP-05, SS-04 to SS-06, HM-01 to HM-07, AR-01, AR-02, RG-01, RG-02, RG-04, and the sets HM-S1 and AR-S1), with MG Road, Aurobindo Marg south of Hauz Khas and Sardar Patel Marg as drive-through roads, each block next to the missions that use it.",
       "exit": [
         "M25 to M38 are required in milestones.json with beats, each passes verify --milestone with its play script, the four fun criteria, the driving share check and the respect rule check",
         "the encounter choice (M32) is saved and both versions of M33 are playable",
         "the big scenes of Act 3 run as cutscenes with skip tests",
         "Act 3 plays in order from the end of Act 2",
         "the Act 3 playtest checklist is on the dashboard",
-        "verify --all is green"
+        "verify --all is green",
+        "every block built in this phase is an Act 3 block of the block sheet, has its study, blueprint and target frames first, and is used by a mission, chain or activity of this phase",
+        "the travel budget check passes for every Act 3 leg on the built roads",
+        "the joins AIIMS to Hauz Khas and Hauz Khas to Qutub are driven with no feeling of a jump (sheet of shots every 300 m read by the verifier)"
       ],
       "milestones": [
         "M25",
