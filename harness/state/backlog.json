@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:03:02.526Z",
+  "updated": "2026-11-27T15:03:06.551Z",
   "phases": [
     {
       "id": "P0",
@@ -10990,7 +10990,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "P2-577: block_sheet.json 'uses' text disagrees with milestones.json blocks on 17 blocks (table in harness/design/ZONE_BATCHES.md); milestones.json is the checked list, fix the sheet text when blocks become checked data."
+      ],
       "created": "2026-11-16T04:28:11.636Z",
       "model": "sonnet",
       "order": 380,
