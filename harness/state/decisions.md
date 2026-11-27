@@ -757,7 +757,13 @@ By: builder P2-635.
 Decision: target board entries built from dated, licensed photos of the real place and game frames from the local games folder count as approved by the owner. No Board page signature and no notice are asked for them. The orchestrator relays his words from inbox mmwzcw9lj with `targetboard.mjs sign` for every new entry when its task merges. The prep lane's tasks no longer add a sign notice.
 Why: the owner, 2026-11-28: "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved". All 246 unsigned frames of 23 entries were signed that day.
 By: orchestrator, owner's words.
+## 2026-11-28 A bus goes round an empty car; a long wait takes a stoppable gap (P2-629)
+Decision: kinds that keep their lane (the bus, kinds.json lane_change false) still move over when they stand behind a vehicle nobody drives, never behind a driven body. An agent queued over 6 s behind such a car takes a gap in the lane beside that the body coming up there can stop for (its speed x 0.3 s plus its braking distance plus 1 m), not only the 16 m clear look. The narrow-road scenario runs on the ring traffic, since the zone pd01 flows keep to two-lane-a-way roads.
+Why: a bus queued behind the empty car for ever and scooters waited 40 s and more in dense flow; the owner's order (see it, slow, stop, pass when the lane beside is clear) still holds, and the gap rule leaves the body behind its own brake to spare.
+By: builder P2-629.
 
+## 2026-11-28 Frame planting recipes (P2-472)
+full: Lutyens sets and arterial roads from motorway to tertiary; light: market sets and minor roads; scrub: ridge_forest, riverside, rail_land; none: the airfield except its traffic islands (light). Why: owner note "flowers have this border and all"; Delhi Lutyens and arterial medians are fully planted.
 ## 2026-11-28 One reel rulebook (P2-486)
 Decision: harness/design/REELS.md is the one reel rulebook; CINEMATOGRAPHY.md is a 4-line pointer to it. A new owner note replaces its line there and never sits beside it; the old line and its date come here. The director and editor files point at REELS.md, name the preflight and the reel critic, and say makers never score.
 Why: the reel audit (2026-11-15, R4): "every one of your notes was appended as a patch. The old line was never deleted. An agent reading both picks one at random." Kept by replan RP-109 (decisions.md 2026-11-27 "Reel engine reopened").
@@ -782,6 +788,8 @@ Changed owner lines, with the later owner words they follow:
 Removed, merged or moved rule rows (rules.json, scope reel): re_english_text merged into re_creator_voice; ci_why_this_layer merged into ci_relevance; ci_location_titles merged into ci_text_placement; ci_type_rejected moved into re_never (the never table); ci_type_liked dropped (its soft shadow and top-left parts were rejected; its one-line subtitle and top-right title live in ci_titles_cut_in, ci_text_placement and ci_text_sizes); ci_four_cut_types dropped (replaced by ci_cut_on_beat). The complaint ledger rows r_reel_captions and r_reel_graphics now point at re_never. New rows: re_one_rulebook, re_no_ai_agents, re_makers_never_score, re_ten_steps, re_draft_gates, re_ready_time, re_never, ci_plan_line, ci_one_take, ci_live_camera, ci_no_slow_playback, re_reel_ready, re_both_shapes, ci_flow, re_poster_cover_only, re_one_path, re_sameness, re_module_boundary. Every pending row now names a task of the reel lane (P2-487 to P2-507); none names a skipped task P2-167 to P2-182.
 By: planner P2-486.
 
+## 2026-11-28 Cine core boundary (P2-487)
+The cine core lives in game/cine and never names game/debug: cam_path (maths), shot (schema, validator, old storyboard loader), cine_camera (render step and sim clock play with hand-back), cine_look (render quality). The reel rig keeps staging, markers and collider checks; the matte and the forced draw moved to game/debug/reel_matte.gd and reel_drawer.gd. In play, hour keys are not applied and an anchor is world only until the follow mode task. Criterion 2 ("same frames") is proven by identical per-frame camera poses, since pixels of two runs differ by run-to-run noise above 0.5 of 255 with no code change.
 - 2026-11-28 Owner takes no photos (inbox mmwzfi48j: 'i wont take photos u find online only'). Every reference is found online; no task, sheet or report lists owner photos as wanted; a missing dated photo gets a labelled stand-in and a later online search.
 
 ## 2026-11-28 Station cinemas placed (P2-585)

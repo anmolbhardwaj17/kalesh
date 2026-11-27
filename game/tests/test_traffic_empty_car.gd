@@ -185,3 +185,73 @@ func test_the_traffic_sees_the_player_and_the_car_it_left() -> void:
 		t.ok(b.has("still") and is_equal_approx(float(b.hl), 2.395) and is_equal_approx(float(b.hw), 0.95), "the empty car is still, with the car's box (%s)" % [[b.hl, b.hw]])
 		t.ok((b.f as Vector3).is_equal_approx(Vector3(1, 0, 0)), "facing where it faces (%s)" % b.f)
 	root.free()
+
+
+## Two lanes the same way, 3.3 m apart: s1.1:0 on x = 0 and s1.2:0 on x = 3.3 (to the right of a body heading north).
+class TwoLanes extends NoLanes:
+	func piece(id: String) -> Dictionary:
+		if id in ["s1.1:0", "s1.2:0"]:
+			return {"kind": "lane", "modes": ["car", "auto", "two_wheeler"], "length": 200.0, "width": 3.3}
+		return {}
+
+	func closest_on(id: String, _x: float, _y: float, z: float, _r: float) -> Dictionary:
+		return {"pos": Vector3(3.3, 0.0, z), "t": 40.0} if id == "s1.2:0" else {}
+
+
+class WideHost extends NarrowHost:
+	func _init() -> void:
+		lanes = TwoLanes.new()
+
+
+## An agent of kind `k` at (0, 0) heading north on s1.1:0, standing `wait` seconds.
+func _queued(hl: float, hw: float, k: Dictionary, wait: float) -> Dictionary:
+	var a := _body(0, 0, hl, hw)
+	k.merge({"horn": 0.0})
+	a.merge({"k": k, "piece": "s1.1:0", "from": "", "held": false, "wait": wait, "horn_at": 0.0, "horn_t": -99.0, "lc": 0.0,
+		"s": 40.0, "speed": 0.0, "mode": "car", "id": 0, "lat": 0.0, "bias": 0.0})
+	return a
+
+
+## (P2-629) A bus keeps its lane (kinds.json lane_change false), so behind an empty car it queued for ever: standing
+## behind a vehicle nobody drives it moves over to a clear lane beside, and from where it stands its pull-out clears
+## the car (the car stops limiting its room once it is on its curve).
+func test_a_bus_goes_round_an_empty_car_on_a_clear_lane() -> void:
+	var host := WideHost.new()
+	var bus := _queued(6.0, 1.3, {"lane_change": false, "brake": 3.5}, 3.0)
+	host.bodies = [bus, _parked(0, -(6.0 + TG.GAP_M + TG.STILL_GAP_M + 2.395), 0)]
+	host.grid = TG.grid(host.bodies, 24.0)
+	Habits.step(host, bus, 0, {"kind": "lane", "length": 200.0}, 1.0 / 60.0, 1, 9.0, true)
+	t.ok(str(bus.piece) == "s1.2:0" and str(bus.from) == "s1.1:0", "the bus moves over to the clear lane (piece %s)" % bus.piece)
+	if str(bus.piece) == "s1.2:0":
+		Habits._curve(bus, 0.0)
+		var ra: Vector2 = Habits.room_ahead(host, bus, 0)
+		t.ok(int(ra.y) != 1, "on its pull-out the car no longer limits its room (room %.2f m, body %d)" % [ra.x, int(ra.y)])
+	# behind a body that is driven (a slow auto, no empty car) it keeps its lane as before
+	var host2 := WideHost.new()
+	var bus2 := _queued(6.0, 1.3, {"lane_change": false, "brake": 3.5}, 3.0)
+	var auto := _body(0, -11.0, 1.32, 0.7)
+	auto.merge({"k": {}})
+	host2.bodies = [bus2, auto]
+	host2.grid = TG.grid(host2.bodies, 24.0)
+	Habits.step(host2, bus2, 0, {"kind": "lane", "length": 200.0}, 1.0 / 60.0, 1, 9.0, true)
+	t.ok(str(bus2.piece) == "s1.1:0", "behind a driven body the bus keeps its lane (piece %s)" % bus2.piece)
+	host.free()
+	host2.free()
+
+
+## (P2-629) A scooter queued behind an empty car, a car coming up the lane beside at 9 m/s: the old look (16 m clear
+## behind) never found such a gap in dense flow (40 s waits). Queued over PATIENT_S it takes a gap the car can stop
+## for (its bumper 13.1 m back), never one it cannot (9.1 m back), and before PATIENT_S it waits for the long gap.
+func test_a_scooter_queued_behind_an_empty_car_takes_a_gap_the_car_behind_can_stop_for() -> void:
+	for run: Array in [[16.0, 7.0, true], [12.0, 7.0, false], [16.0, 3.0, false]]:
+		var host := WideHost.new()
+		var me := _queued(0.95, 0.3, {"lane_change": true, "brake": 5.5}, float(run[1]))
+		var coming := _body(3.3, float(run[0]), 1.95, 0.87)
+		coming.merge({"speed": 9.0, "k": {"brake": 5.0}}, true)
+		host.bodies = [me, coming, _parked(0, -(0.95 + TG.GAP_M + TG.STILL_GAP_M + 2.395), 0)]
+		host.grid = TG.grid(host.bodies, 24.0)
+		Habits.step(host, me, 0, {"kind": "lane", "length": 200.0}, 1.0 / 60.0, 2, 8.5, true)
+		var moved := str(me.piece) == "s1.2:0"
+		t.ok(moved == bool(run[2]), "queued %.0f s, a car at 9 m/s %.0f m behind in the lane beside: it %s" % [run[1], run[0], "moves over" if run[2] else "waits"])
+		host.free()
+

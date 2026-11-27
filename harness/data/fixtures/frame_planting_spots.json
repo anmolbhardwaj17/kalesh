@@ -1,0 +1,85 @@
+{
+ "_doc": "P2-472 walk-up spots of the frame planting (tools/vegetation/frame_spots.mjs on the frame planting of frame bake 130115d1226b21): camera 8 m down a planted hedge row, 1.7 m up, looking back along it; the player parked 40 m behind the camera.",
+ "spots": [
+  {
+   "id": "ix_dhaula_kuan_spot",
+   "view": "ix_dhaula_kuan",
+   "fromViewM": 40,
+   "bush": [
+    -3651.78,
+    246.94,
+    1829.3
+   ],
+   "cam": [
+    -3647.38,
+    248.64,
+    1835.98
+   ],
+   "player": [
+    -3629.77,
+    247.44,
+    1862.7
+   ]
+  },
+  {
+   "id": "ix_nizamuddin_spot",
+   "view": "ix_nizamuddin",
+   "fromViewM": 129,
+   "bush": [
+    1671.69,
+    209.78,
+    3104.22
+   ],
+   "cam": [
+    1668.79,
+    211.48,
+    3096.76
+   ],
+   "player": [
+    1657.21,
+    210.28,
+    3066.93
+   ]
+  },
+  {
+   "id": "join_vikas_marg_spot",
+   "view": "join_vikas_marg",
+   "fromViewM": 454,
+   "bush": [
+    3740.7,
+    206.48,
+    -1149.22
+   ],
+   "cam": [
+    3733.54,
+    208.18,
+    -1152.79
+   ],
+   "player": [
+    3704.89,
+    206.98,
+    -1167.05
+   ]
+  },
+  {
+   "id": "ix_cyber_city_spot",
+   "view": "ix_cyber_city",
+   "fromViewM": 45,
+   "bush": [
+    -6153.74,
+    240.41,
+    6544.78
+   ],
+   "cam": [
+    -6158.49,
+    242.11,
+    6538.34
+   ],
+   "player": [
+    -6177.5,
+    240.91,
+    6512.6
+   ]
+  }
+ ]
+}
