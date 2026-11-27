@@ -563,6 +563,10 @@ export function marksOf(map, order, levels, toPack) {
     return best;
   };
   for (const mk of map.marks || []) {
+    if (mk.end === 'driver') {
+      out.push(driverMark(mk, map, order, levels, toPack));
+      continue;
+    }
     const want = mk.end === 'nose' ? -1 : 1;
     const c = toPack([mk.at[0], mk.at[1], 0]);
     const [w, h] = mk.size;
@@ -586,6 +590,84 @@ export function marksOf(map, order, levels, toPack) {
     out.push({ id: mk.id, cell: mk.cell, on: mk.on, centre: [c[0], c[1], cz].map((x) => +x.toFixed(4)), dir: dir.map((x) => +(x / l).toFixed(4)), size: [w, h], thick, ...(mk.cell === 'plate' ? { kind: 'plate' } : {}) });
   }
   return out;
+}
+
+/**
+ * A mark that faces the driver (P2-638, map `marks` with `end: "driver"` and `at3` [x, y, z] in the fitted file's metres):
+ * a steering hub's cover over the relief an erased maker mark left in the hub plate. Its face looks along the area
+ * weighted normal of the cabin's player level faces within the mark's reach that face the driver's eye (gentle.cabin.eye),
+ * and it stands 3 mm proud of the most outward of them under its footprint (rays along that normal at nine points).
+ */
+export function driverMark(mk, map, order, levels, toPack) {
+  const eye = map.gentle?.cabin?.eye;
+  if (!eye) throw new Error(`mark_no_eye:${mk.id}`);
+  const c = toPack(mk.at3);
+  const [w, h] = mk.size;
+  const reach = Math.max(w, h) * 0.6;
+  const tris = [];
+  order.forEach((pid, pi) => {
+    const l0 = levels[pi][0];
+    if (!l0 || pid.startsWith('glass_') || pid.startsWith('lens_')) return;
+    for (let t = 0; t < l0.idx.length; t += 3) {
+      const a = l0.verts[l0.idx[t]];
+      const b = l0.verts[l0.idx[t + 1]];
+      const d = l0.verts[l0.idx[t + 2]];
+      if ([a, b, d].some((v) => Math.hypot(v[0] - c[0], v[1] - c[1], v[2] - c[2]) < reach * 2)) tris.push([a, b, d]);
+    }
+  });
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const unit = (a) => {
+    const l = Math.hypot(...a) || 1;
+    return a.map((x) => x / l);
+  };
+  const toEye = unit(sub(eye, c));
+  const n = [0, 0, 0];
+  for (const [a, b, d] of tris) {
+    const m = [(a[0] + b[0] + d[0]) / 3, (a[1] + b[1] + d[1]) / 3, (a[2] + b[2] + d[2]) / 3];
+    if (Math.hypot(...sub(m, c)) > reach) continue;
+    const f = cross(sub(b, a), sub(d, a));
+    // either winding: the side that faces the driver
+    const s = dot(f, toEye) >= 0 ? 1 : -1;
+    for (let k = 0; k < 3; k++) n[k] += f[k] * s;
+  }
+  const dir = Math.hypot(...n) > 1e-9 ? unit(n) : toEye;
+  // the footprint's frame as plate.gd builds it: x across (UP x dir, negated), y up the face
+  const xax = unit(cross([0, 1, 0], dir)).map((v) => -v);
+  const yax = unit(cross(xax, dir));
+  const hit = (o, d) => {
+    let best = Infinity;
+    for (const [a, b, e] of tris) {
+      const e1 = sub(b, a);
+      const e2 = sub(e, a);
+      const p = cross(d, e2);
+      const det = dot(e1, p);
+      if (Math.abs(det) < 1e-12) continue;
+      const tv = sub(o, a);
+      const u = dot(tv, p) / det;
+      if (u < 0 || u > 1) continue;
+      const q = cross(tv, e1);
+      const v = dot(d, q) / det;
+      if (v < 0 || u + v > 1) continue;
+      const t = dot(e2, q) / det;
+      if (t > 0 && t < best) best = t;
+    }
+    return best;
+  };
+  const back = dir.map((v) => -v);
+  let top = -Infinity;
+  for (const fx of [-0.45, 0, 0.45]) {
+    for (const fy of [-0.45, 0, 0.45]) {
+      const p = [0, 1, 2].map((k) => c[k] + xax[k] * w * fx + yax[k] * h * fy + dir[k] * 0.1);
+      const t = hit(p, back);
+      if (Number.isFinite(t)) top = Math.max(top, 0.1 - t);
+    }
+  }
+  if (!Number.isFinite(top)) throw new Error(`mark_no_face:${mk.id}`);
+  const thick = mk.thick ?? 0.002;
+  const centre = [0, 1, 2].map((k) => c[k] + dir[k] * (top + 0.003 + thick));
+  return { id: mk.id, cell: mk.cell, on: mk.on, centre: centre.map((x) => +x.toFixed(4)), dir: dir.map((x) => +x.toFixed(4)), size: [w, h], thick };
 }
 
 /**
@@ -676,10 +758,29 @@ export function gentleCut(m, order, g) {
       const ix = parts[pi];
       const ahead = [];
       const behind = [];
+      // cabin fine boxes (cabin.fine [{at, size, err}], pack space, P2-638): a trim the cabin's error pulls under the
+      // body panel behind it (the Bichhoo's right A-pillar: the door's painted back face came through as black ticks
+      // and a light streak) is cut apart at its own error, its edge locked on both sides as the panels' fine boxes
+      const cf = cc.fine || [];
+      const fineGroups = cf.map(() => []);
       for (let t = 0; t < ix.length; t += 3) {
-        const z = (m.v[ix[t] * STRIDE + 2] + m.v[ix[t + 1] * STRIDE + 2] + m.v[ix[t + 2] * STRIDE + 2]) / 3;
-        (z < cc.split_z ? ahead : behind).push(ix[t], ix[t + 1], ix[t + 2]);
+        const c3 = [0, 1, 2].map((a) => (m.v[ix[t] * STRIDE + a] + m.v[ix[t + 1] * STRIDE + a] + m.v[ix[t + 2] * STRIDE + a]) / 3);
+        const k = cf.findIndex((f) => [0, 1, 2].every((a) => Math.abs(c3[a] - f.at[a]) <= f.size[a] / 2));
+        if (k >= 0) fineGroups[k].push(ix[t], ix[t + 1], ix[t + 2]);
+        else (c3[2] < cc.split_z ? ahead : behind).push(ix[t], ix[t + 1], ix[t + 2]);
       }
+      let cabinFine = 0;
+      fineGroups.forEach((gr, k) => {
+        if (!gr.length) return;
+        const out = cut(Uint32Array.from(gr), cf[k].err ?? 0.0002);
+        cabinFine += out.length / 3;
+        for (const v of out) {
+          all.push(v);
+          ll.lock[v] = 1;
+        }
+        // the box's edge stays put in the halves' cuts too
+        for (const v of gr) ll.lock[v] = 1;
+      });
       // each half stops at its error or at its count (max_ahead, max_behind), whichever it meets first; the file's open
       // borders can hold a half far over its count (the Bichhoo's dashboard 79,000), so a half still over it is cut
       // again with its borders free but the split's edge and the layer locks held, never past max_err (about 1 cm at
@@ -699,7 +800,7 @@ export function gentleCut(m, order, g) {
       const b = behind.length ? fit(cut(Uint32Array.from(behind), cc.rear_err ?? 0.001, cc.max_behind ?? 0), cc.max_behind ?? 0, cc.rear_max_err ?? cc.max_err ?? 0.002) : [];
       for (const v of a) all.push(v);
       for (const v of b) all.push(v);
-      cabinTris = { file: ix.length / 3, ahead: [ahead.length / 3, a.length / 3], behind: [behind.length / 3, b.length / 3] };
+      cabinTris = { file: ix.length / 3, ahead: [ahead.length / 3, a.length / 3], behind: [behind.length / 3, b.length / 3], ...(cf.length ? { fine: cabinFine } : {}) };
       return;
     }
     if (cabin) {
@@ -921,7 +1022,9 @@ function mountsOf(map, order, levels, nd, wheels, toPack, flat) {
   for (const s of ['seat_driver', 'seat_front', 'seat_rear_l', 'seat_rear_c', 'seat_rear_r']) m[s] = { pos: at(s, [0, 0.6, wb * 0.4]), dir: F };
   // the steering wheel: the centre of the file's wheel nodes (map `steering`), else in front of the driver's seat
   let sw = null;
-  if (map.steering) {
+  // P2-638: the map's own wheel centre (mounts.steering_wheel, file metres) when the `steering` nodes are not the wheel
+  if (Array.isArray(own.steering_wheel)) sw = P(own.steering_wheel);
+  else if (map.steering) {
     const re = new RegExp(map.steering, 'i');
     const pts = [];
     for (const p of flat.parts) if (re.test(p.label)) for (let i = 0; i < p.pos.length; i += 3) pts.push([p.pos[i], p.pos[i + 1], p.pos[i + 2]]);

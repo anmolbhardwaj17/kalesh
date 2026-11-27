@@ -699,6 +699,7 @@
   },
   "fill": [],
   "marks": [
+    {"id": "badge_hub", "cell": "maroota", "on": "interior", "end": "driver", "at3": [0.33, 1.0, -0.605], "size": [0.1, 0.088], "_why": "P2-638: the Maroota mark on the steering hub over the relief the erased chrome S and oval left in the hub plate (movsteer_1.0.0)"},
     {
       "id": "badge_grille",
       "cell": "maroota",
