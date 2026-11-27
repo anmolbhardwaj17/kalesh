@@ -729,3 +729,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 05:10 [P2-508] start (attempt 1): Worst-case frame scenario and a CPU split by system, plus streaming at speed through PD-01
 - 2026-11-27 05:16 [P2-515] added: Red Fort 14 m view: a red ragged silhouette with white domes floats in the sky (type bug)
 - 2026-11-27 05:17 [P2-516] added: Red Fort wall moulding at night: a hard black slit along the wall and a flat orange wash above it (type bug)
+- 2026-11-27 06:28 [P2-517] added: Logic stutters of 70 to 90 ms when the car reaches PD-01 at speed (type bug)
