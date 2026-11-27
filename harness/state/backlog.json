@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:08:58.031Z",
+  "updated": "2026-11-27T23:17:55.224Z",
   "phases": [
     {
       "id": "P0",
@@ -25441,13 +25441,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T23:08:50.101Z",
       "type": "bug",
       "lane": "cars",
-      "started": "2026-11-27T23:08:58.031Z"
+      "started": "2026-11-27T23:08:58.031Z",
+      "done": "2026-11-27T23:17:55.203Z",
+      "summary": "Each parody mark is a 12-triangle slab on every level; the P2-638 hub badge took Bichhoo traffic level 2 to 902 vs 900. A driver-facing mark is now l0_only (intake.mjs driverMark, pack_import.gd _marks), so the badge exists only on the player level; budget unchanged. Checked (orchestrator): test_pack_import 6/6 (failed before on test_bichhoo_gentle_pack), body.test 25/25. Builder: cam_cockpit_bichhoo still shows the badge. The Balloono, Tribe and Yatriga badges get l0_only at their next rebuild (noted on P2-653). PR #392.",
+      "commit": "1a01e8f2d"
     }
   ]
 }
