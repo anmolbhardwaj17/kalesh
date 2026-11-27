@@ -7450,6 +7450,34 @@
           }
         }
       ]
+    },
+    {
+      "id": "veh_sedan_desire",
+      "task": "P2-448",
+      "date": "2026-11-27",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "dc228207",
+      "sheet": "harness/reports/reality/veh_sedan_desire.jpg",
+      "refs": [],
+      "scores": {
+        "shape": 7,
+        "size": 8,
+        "material": 6,
+        "wear": 5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 6,
+        "game": 6
+      },
+      "average": 6.5,
+      "meets": false,
+      "pass": false,
+      "notes": "P2-448 builder self score (unverified): bichhoo_bay_front34/rear34/side/chase_desire and night front34 beside add_00..02. Shape and size from the file (needs within 1 percent, tyre 1.9). Body paint glossy and even, light wear 0.1. Plates invented. Weak: a dark void where the maker's S backing was in the grille (3 m close view), boot trunk liner shows a dark square when open, tyres plain.",
+      "status": "redo",
+      "round": 1,
+      "history": []
     }
   ]
 }

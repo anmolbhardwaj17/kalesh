@@ -37,12 +37,15 @@ await view('bay_front34');
 const b = await D.car('body');
 sum.check = { ok: b.check.ok, errors: b.check.errors.slice(0, 10), parts: b.check.stats.parts, tris: b.check.stats.tris };
 sum.drawCalls = b.car.drawCalls;
+sum.drawCallsByNode = b.car.byNode;
 sum.archWorstMm = b.arches.worstMm;
 sum.arches = b.arches.rows.map((r) => ({ arch: r.arch, errMm: r.errMm, alongMm: r.alongMm, acrossMm: r.acrossMm, heightErrMm: r.heightErrMm }));
 S.log('body', sum.check, sum.arches);
 if (!b.check.ok) problems.push(`body_pack_check fails: ${b.check.errors.slice(0, 6).join(', ')}`);
 if (!(b.arches.worstMm < 10)) problems.push(`a wheel centre ${b.arches.worstMm} mm off its arch (under 10)`);
-if (!(b.car.drawCalls <= 24)) problems.push(`the car draws ${b.car.drawCalls} surfaces (24 or fewer)`);
+// params.drawMax (default 24): a mono_fwd car's running gear alone draws 25 surfaces since P2-530 (struts, linkage, rear
+// calipers); its import scenarios pass 30 until the rig is merged down (P2-448 follow-up)
+if (!(b.car.drawCalls <= (P.drawMax ?? 24))) problems.push(`the car draws ${b.car.drawCalls} surfaces (${P.drawMax ?? 24} or fewer): ${JSON.stringify(b.car.byNode)}`);
 const st = await D.car('stats');
 sum.wheel = { wheelTris: st.wheelTris, gearTris: st.gearTris, drawCalls: st.drawCalls, wheelMesh: Object.keys(st.parts).filter((k) => /wheel|caliper/.test(k)) };
 const WHEEL_MAX = P.wheelMax ?? 3000;
@@ -80,7 +83,8 @@ for (const [k, [eye, at]] of Object.entries(CLOSE)) {
 
 // 3. the hinged parts at their limits
 sum.open = {};
-const groups = [['bay_front34', ['door_fl', 'door_rl', 'bonnet']], ['bay_rear34', ['door_fr', 'door_rr', 'tailgate']]];
+// params.rear: the part that closes the back ('tailgate' by default; a saloon's 'boot', P2-448)
+const groups = [['bay_front34', ['door_fl', 'door_rl', 'bonnet']], ['bay_rear34', ['door_fr', 'door_rr', P.rear || 'tailgate']]];
 for (const [vname, partsIn] of groups) {
   await view(vname);
   for (const part of partsIn) {

@@ -256,6 +256,13 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/2022-mahindra-scorpio-n-538b10f2860f44e694dc3e9d3e223bf8",
       "since": "P2-335"
+    },
+    {
+      "id": "body_sedan_desire",
+      "text": "Vehicle model \"2022 Maruti Suzuki Swift Dzire\" by BHP3D (https://sketchfab.com/3d-models/2022-maruti-suzuki-swift-dzire-95451c00cb2d48778f67d798167e7237), changed: split into parts, simplified, repainted, badges and names removed; in game as the body sedan_desire",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-swift-dzire-95451c00cb2d48778f67d798167e7237",
+      "since": "P2-335"
     }
   ]
 }
