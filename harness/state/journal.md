@@ -872,3 +872,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:58 [P2-474] deps now: P2-469, P2-470, P2-471, P2-473, P2-554, P2-557, P2-556, P2-476
 - 2026-11-27 15:58 [P2-559] added: New to play: drive Kashmere Gate to Cyber City in the stylised look, and precision at the far corner (type map)
 - 2026-11-27 15:58 [P2-552] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-553] tagged: lane map, look auto
