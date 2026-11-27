@@ -1258,3 +1258,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:29 [P2-658] added: High-voltage power lines and telecom towers from the map data, with beacons on the tall ones (type map)
 - 2026-11-28 05:29 replan RP-131 from note mmwzn8ejg: applied: Added P2-658, map lane, priority 2, started now
 - 2026-11-28 05:29 mentor message mmwzn8ejg handled (triage direction): Right, we have none yet. Added P2-658: high-voltage pylon lines from the real map data with sagging cables, red and white telecom towers with dishes, rooftop antenna masts, and red beacons on the tall ones. Starting it now in the map lane.
+- 2026-11-28 05:29 [P2-658] tagged: lane map, look auto
