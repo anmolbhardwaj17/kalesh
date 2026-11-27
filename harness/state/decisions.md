@@ -820,3 +820,6 @@ RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and name
 The traffic e-rickshaw is a procedural model (proc_veh_erickshaw) like the bus, truck and loader, because no owner model exists; picked, painted and worn by the vehicle set, its stand-in kept for --vehicle-models=off; the asset id model_veh_erickshaw still replaces it when delivered.
 ## 2026-11-28 South spine references (P2-589)
 Seven area sheets, one per zone, because the seven zones have different street types. Photos with people as the subject (a medical camp, shrine worshippers, a qawwali performance) were left out under the GAME.md respect rule. Lights with no free dated photo stay open with a labelled stand-in line, never an owner photo request.
+
+## 2026-11-28 The Maroota Sultan, the owner car (P2-568)
+The Mercedes 560 SEL file comes in as the Maroota Sultan, fitted by its wheelbase (5.278 m long with US bumpers), left hand drive as drawn, on a new sedan_rwd chassis (M117 class engine, 4-speed box as a named proxy, brake 42 m stand-in). Owner 2026-11-28: "can u make mercedes 560 sel as a main car in play latest build": normal play starts in the Sultan; harness runs keep the pin car; --vehicle still wins.

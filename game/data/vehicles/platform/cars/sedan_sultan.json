@@ -1,0 +1,17 @@
+{
+  "_doc": "Build sheet sedan_sultan (P2-568): the Maroota Sultan, the owner's own car, parody of the Mercedes-Benz 560 SEL (W126), its body the imported model pack sedan_sultan (tools/vehicles/bodies/sedan_sultan.parts.json through the body intake, public/assets/vehicles/packs/sedan_sultan.glb) with the file's own wheels, on the sedan_rwd chassis with the M117 5.6 V8 and the 4-speed automatic (m117_560). extra_mass_kg is the driver. zero_100_s is the sheet's 7.2 s (the catalyst car from 1987, en and de.wikipedia) that sedan_sultan_accel holds it to within 15 percent; brake_100_m is a named stand-in (no page gave the 560 SEL's stop): the chassis figure 42 m. Not in traffic yet. The car bay: vehicle('use', {id: 'sedan_sultan'}); the street: --vehicle=sedan_sultan.",
+  "id": "sedan_sultan",
+  "name": "Maroota Sultan",
+  "chassis": "sedan_rwd",
+  "body": "sedan_sultan",
+  "engine": "m117_560",
+  "extra_mass_kg": 75,
+  "paints": "car",
+  "_paints": "A colour of the car list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd), as the other imported cars.",
+  "wear": 0.15,
+  "camera_view": "wide",
+  "rim": "alloy_6",
+  "zero_100_s": 7.2,
+  "brake_100_m": 42,
+  "_brake_100_m": "stand-in: the sedan_rwd chassis figure; no public source read gives the 560 SEL's 100 to 0"
+}
