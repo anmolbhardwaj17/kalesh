@@ -265,7 +265,7 @@ export function buildBrief(ctx, t, taskText, opts = {}) {
   if (rm.notes) out.push(`- Area notes: ${rm.notes} (the lines that name this task are under Knowledge below; read the rest before you change that area).`);
   if (LOOK_TYPES.includes(type)) out.push('- harness/design/OWNER_EYE.md, WORLD_LOGIC.md, REALITY_MATCH.md and FIDELITY_BAR.md in full; the layout study of the place (harness/design/areas/<area>_layout.md) before building it.');
   if (type === 'map') out.push('- harness/design/MAP_REPAIR.md (the sections the task names) and harness/design/map/roads/ROAD_RULES.md.');
-  if (type === 'reel') out.push('- harness/design/REELS.md and harness/design/CINEMATOGRAPHY.md.');
+  if (type === 'reel') out.push('- harness/design/REELS.md (the one reel rulebook).');
   if (role === 'verifier') out.push('- harness/design/VERIFY.md "Visual review rubric (verifier agent)" and "Severity rule".');
   out.push(`- docs/READ_MAP.md "${area || '?'}": only the lines under Read map below.`, '');
 

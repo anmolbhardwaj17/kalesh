@@ -797,3 +797,6 @@ Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, 
 
 ## 2026-11-28 St James Church placed in KG-02 (P2-586)
 Its geotag projects to x 100, z -5848, inside the KG-02 ring about 160 m south-east of the gate, not at the B11 edge as ZONE_BATCHES.md guessed. It stays a candidate for the owner pick (DEFERRED.md); the KG-02 zone sheet (P2-606) builds it only if picked, in its 2024 red and white paint. Why: OSM, the geotag and the real street decide.
+
+## 2026-11-28 Plates as filmed (P2-488)
+Plates render for their own duration (no beat snapping or transition overlap): the beat grid and the cuts belong to motion.mjs, so a plate is the shot as filmed. A plate layer longer than its plate is an error, since slow playback is gone and a longer shot must be rendered longer in the game.

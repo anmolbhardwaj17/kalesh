@@ -1,10 +1,10 @@
 ## The reel camera rig (P2-107): the debug hook reel(cmd, opts) of docs/GAME_HOOKS.md (stage, play, status), driven by
-## harness/bin/reel.mjs, which renders each storyboard shot (harness/design/CINEMATOGRAPHY.md "Storyboard format") with
+## harness/cine/plates.mjs (CLI: reel.mjs plates), which renders each storyboard shot (harness/design/REELS.md "The shot file") with
 ## Movie Maker at a fixed 60 fps. A child of the debug server, made on first use; never loaded in a normal game.
 ## Staging hides the HUD and overlays, renders the root viewport at the shot size, raises the render quality, stands
 ## the (hidden) player at the stage point with seeded traffic, holds the sim and waits for the world round it. Play
 ## draws a magenta marker frame, the shot one frame per drawn frame, a second marker, then the event `reel:end`. Every
-## shot frame checks the camera against the world colliders and the traffic bodies: reel.mjs fails a render on any.
+## shot frame checks the camera against the world colliders and the traffic bodies: the plate render fails on any.
 ## The camera itself is the cine core (P2-487, docs/ARCHITECTURE.md "Cine core"): the shot spec of game/cine/shot.gd
 ## played frame by frame by game/cine/cine_camera.gd, the render quality of game/cine/cine_look.gd. This rig keeps the
 ## staging, the marker frames and the collider checks; still shots are reel_still.gd, the holdout matte (P2-119, `matte`
@@ -18,7 +18,7 @@ const CineLook := preload("res://cine/cine_look.gd")
 const ReelMatte := preload("res://debug/reel_matte.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const FPS := 60.0
-## Marker frames bracket the shot in the movie file: reel.mjs finds them by colour and keeps the frames between.
+## Marker frames bracket the shot in the movie file: harness/cine/plates.mjs finds them by colour and keeps the frames between.
 const MARKER := Color(1.0, 0.0, 1.0)
 const LOAD_LIMIT_S := 150.0
 const STABLE_FRAMES := 20
