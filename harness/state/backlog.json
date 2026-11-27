@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:42:41.092Z",
+  "updated": "2026-11-27T23:51:10.242Z",
   "phases": [
     {
       "id": "P0",
@@ -17558,7 +17558,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T10:04:25.565Z",
@@ -17566,7 +17566,10 @@
       "type": "look",
       "lane": "main",
       "order": 120,
-      "started": "2026-11-27T22:50:42.590Z"
+      "started": "2026-11-27T22:50:42.590Z",
+      "done": "2026-11-27T23:51:10.215Z",
+      "summary": "PD-02 by the hour: the dressing lights 16 lamp heads to 60 m (ahead first, was 6), heritage posts warm white 1.4 instead of amber, the gurudwara lit by its own terrace uplights and the memorial by inner uplights (warm white, steady); pool centre over midway paving 7 of 8 pairs 4.6 to 19.8 (one 1.75 beside an open shop), cast and sheen 0 flags at 19 and 22, walk 36 shots 0 errors. Also registers road_stud.gdshader (main red from P2-640). Checked (orchestrator, merged with main): test_landmark_kit, test_materials, test_module_size pass; west_fronts before and after sheet read (warm white pools instead of one orange wash). Perf unjudged under load (P2-621). Polish (P2-308): the gateway inner door, the upper jaali windows dark at dusk. PR #394.",
+      "commit": "1a01e8f2d"
     },
     {
       "id": "P2-375",
