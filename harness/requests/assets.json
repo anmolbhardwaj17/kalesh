@@ -7199,7 +7199,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.306Z"
+      "created": "2026-11-27T10:52:31.306Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.772Z",
+        "verdict": "ok",
+        "note": "Good dusty earth, low-contrast detail, tiles well. A few small green tufts repeat in a visible grid when tiled 2x2.",
+        "ingestedAt": "2026-11-27T10:57:20.966Z",
+        "fit": "pending",
+        "fitNote": "scene check: verges at 15 and 60 m, watch the tuft repeat; if it stamps, ask for a version without tufts"
+      }
     },
     {
       "id": "tex_paver_chequer_red_cream",
@@ -7223,7 +7231,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.353Z"
+      "created": "2026-11-27T10:52:31.353Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.980Z",
+        "verdict": "ok",
+        "note": "Good red and cream chequer pavers, the Delhi footpath look, tiles cleanly. Pale streaks repeat slightly.",
+        "ingestedAt": "2026-11-27T10:57:42.749Z",
+        "fit": "pending",
+        "fitNote": "scene check: footpaths at 2, 15 and 60 m, day and night, check the streaks and that the tile size reads as real pavers (about 30 cm)"
+      }
     },
     {
       "id": "tex_ground_ridge_scrub_rock",
@@ -7247,7 +7263,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.392Z"
+      "created": "2026-11-27T10:52:31.392Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.820Z",
+        "verdict": "ok",
+        "note": "Good rock and dry grass for the Ridge, tiles without a clear seam. Large pale rocks repeat a little.",
+        "ingestedAt": "2026-11-27T10:57:28.820Z",
+        "fit": "pending",
+        "fitNote": "scene check: ridge floor at 15 and 60 m, check rock repeat, day and night"
+      }
     },
     {
       "id": "tex_leaf_card_kikar",
@@ -7258,9 +7282,9 @@
       "target": {
         "w": 2048,
         "h": 2048,
-        "tileable": true,
+        "tileable": false,
         "normalMap": true,
-        "alpha": false,
+        "alpha": true,
         "out": "textures/tex_leaf_card_kikar.webp"
       },
       "placeholder": {
@@ -7272,7 +7296,15 @@
       "priority": 1,
       "batch": "B5-owner-picks",
       "created": "2026-11-27T10:52:31.435Z",
-      "promptAt": "2026-11-27T10:52:37.657Z"
+      "promptAt": "2026-11-27T10:52:37.657Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.867Z",
+        "verdict": "ok",
+        "note": "Good kikar sprig with thorns and pods. Upload had a black backdrop and no transparency, so target set to alpha, not tileable, and black keyed to transparent for a clean edge.",
+        "ingestedAt": "2026-11-27T11:01:45.781Z",
+        "fit": "pending",
+        "fitNote": "scene check: on a ridge tree card, check no dark fringe at the edge, alpha cutout or hash at 15 and 60 m"
+      }
     },
     {
       "id": "tex_water_yamuna",
@@ -7296,7 +7328,15 @@
       "used_by": [],
       "priority": 1,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.478Z"
+      "created": "2026-11-27T10:52:31.478Z",
+      "review": {
+        "at": "2026-11-27T11:02:02.123Z",
+        "verdict": "ok",
+        "note": "Good murky olive-green river water with foam and leaves, right for the Yamuna. Faint seam at the middle when tiled.",
+        "ingestedAt": "2026-11-27T10:58:24.749Z",
+        "fit": "pending",
+        "fitNote": "scene check: under the bridges, animated or scrolled at 15 and 60 m, check the seam and sky reflection at night"
+      }
     },
     {
       "id": "tex_flower_border_marigold",
@@ -7321,7 +7361,15 @@
       "priority": 1,
       "batch": "B5-owner-picks",
       "created": "2026-11-27T10:52:31.521Z",
-      "promptAt": "2026-11-27T10:52:40.311Z"
+      "promptAt": "2026-11-27T10:52:40.311Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.678Z",
+        "verdict": "ok",
+        "note": "Good marigold, salvia and canna border, even and seamless, strong Delhi colour.",
+        "ingestedAt": "2026-11-27T10:57:13.416Z",
+        "fit": "pending",
+        "fitNote": "scene check: on a Lutyens median strip at 15 and 60 m, check the red spots do not stamp a grid"
+      }
     },
     {
       "id": "tex_bark_kikar",
@@ -7345,7 +7393,15 @@
       "used_by": [],
       "priority": 2,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.564Z"
+      "created": "2026-11-27T10:52:31.564Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.585Z",
+        "verdict": "ok",
+        "note": "Good dark fissured bark, even detail, tiles without a visible seam.",
+        "ingestedAt": "2026-11-27T10:58:33.062Z",
+        "fit": "pending",
+        "fitNote": "scene check: on a ridge trunk at 2 and 15 m, day and night, no stamping of the pale flakes"
+      }
     },
     {
       "id": "tex_wall_boundary_precast",
@@ -7355,7 +7411,7 @@
       "generate": "square 1024x1024",
       "target": {
         "w": 2048,
-        "h": 2048,
+        "h": 1024,
         "tileable": true,
         "normalMap": true,
         "alpha": false,
@@ -7369,7 +7425,15 @@
       "used_by": [],
       "priority": 2,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.607Z"
+      "created": "2026-11-27T10:52:31.607Z",
+      "review": {
+        "at": "2026-11-27T11:02:02.074Z",
+        "verdict": "ok",
+        "note": "Good whitewashed precast boundary wall with mould and rust. The upload is 2:1, so target set to 2048x1024 so it is not stretched. It tiles sideways only (cap at the top, dust at the base).",
+        "ingestedAt": "2026-11-27T11:01:47.969Z",
+        "fit": "pending",
+        "fitNote": "scene check: edge wall, repeat in U only at 2:1, check pillars read at real spacing, day and night"
+      }
     },
     {
       "id": "tex_barricade_police_stripe",
@@ -7380,7 +7444,7 @@
       "target": {
         "w": 2048,
         "h": 2048,
-        "tileable": true,
+        "tileable": false,
         "normalMap": true,
         "alpha": false,
         "out": "textures/tex_barricade_police_stripe.webp"
@@ -7394,7 +7458,15 @@
       "priority": 2,
       "batch": "B5-owner-picks",
       "created": "2026-11-27T10:52:31.647Z",
-      "promptAt": "2026-11-27T10:52:37.697Z"
+      "promptAt": "2026-11-27T10:52:37.697Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.630Z",
+        "verdict": "ok",
+        "note": "Good worn red and white barricade with mesh. It is a single object on a grey backdrop, not a tile, so target set to not tileable.",
+        "ingestedAt": "2026-11-27T11:01:47.480Z",
+        "fit": "pending",
+        "fitNote": "scene check: map it to a barricade quad or crop the object; the grey backdrop and mesh gaps need an alpha cut or a mesh model, check at 5 m"
+      }
     },
     {
       "id": "tex_marble_white_gurudwara",
@@ -7418,7 +7490,15 @@
       "used_by": [],
       "priority": 2,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.685Z"
+      "created": "2026-11-27T10:52:31.685Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.915Z",
+        "verdict": "ok",
+        "note": "Good warm white marble with soft veining, no text. A faint horizontal line shows at the tile join.",
+        "ingestedAt": "2026-11-27T10:59:40.121Z",
+        "fit": "pending",
+        "fitNote": "scene check: Sis Ganj front at 2 and 15 m, check the horizontal join line when tiled"
+      }
     },
     {
       "id": "tex_fx_exhaust_smoke",
@@ -7429,9 +7509,9 @@
       "target": {
         "w": 2048,
         "h": 2048,
-        "tileable": true,
+        "tileable": false,
         "normalMap": true,
-        "alpha": false,
+        "alpha": true,
         "out": "textures/tex_fx_exhaust_smoke.webp"
       },
       "placeholder": {
@@ -7443,7 +7523,15 @@
       "priority": 3,
       "batch": "B5-owner-picks",
       "created": "2026-11-27T10:52:31.728Z",
-      "promptAt": "2026-11-27T10:52:37.737Z"
+      "promptAt": "2026-11-27T10:52:37.737Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.728Z",
+        "verdict": "ok",
+        "note": "Good soft smoke puff with real transparency. Target fixed to alpha, not tileable, re-ingested from the original.",
+        "ingestedAt": "2026-11-27T11:01:46.925Z",
+        "fit": "pending",
+        "fitNote": "scene check: as a particle on the auto exhaust, billboard, fade out, check dark core is not too black at night"
+      }
     },
     {
       "id": "tex_sandstone_red_dressed",
@@ -7467,7 +7555,15 @@
       "used_by": [],
       "priority": 3,
       "batch": "B5-owner-picks",
-      "created": "2026-11-27T10:52:31.768Z"
+      "created": "2026-11-27T10:52:31.768Z",
+      "review": {
+        "at": "2026-11-27T11:02:02.028Z",
+        "verdict": "ok",
+        "note": "Good red sandstone blocks with pale veins, tiles well, right Delhi colour.",
+        "ingestedAt": "2026-11-27T11:00:23.707Z",
+        "fit": "pending",
+        "fitNote": "scene check: gate plinth and fountain base at 2 and 15 m, check the pale vein streaks do not stamp"
+      }
     }
   ]
 }
