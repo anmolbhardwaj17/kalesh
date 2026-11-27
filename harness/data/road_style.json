@@ -34,6 +34,11 @@
     "paharganj_station": { "wear": 0.8, "paint": 0.35, "kerb": "plain", "kerb_share": 0.0, "drains": 0.5 },
     "gb_road_ajmeri_gate": { "wear": 0.8, "paint": 0.3, "kerb": "black_yellow", "kerb_share": 0.6, "drains": 0.3 }
   },
+  "footway": {
+    "_doc": "The footway (footpath top) outside the plots cover image (P2-469): one plain paver per zone archetype, drawn by game/world/plots/ground_cover.gdshader where the cover image has no data. grey: grey concrete interlocking pavers; red: red-brown interlocking pavers; tiles: grey cement tiles 0.6 m square; worn: worn concrete with broken old pavers and earth.",
+    "default": "grey",
+    "archetypes": { "lutyens_bungalow": "red", "lutyens_government": "red", "princely_houses": "red", "central_vista_offices": "red", "ceremonial_avenue": "red", "old_city_dense": "worn", "old_city_lanes": "worn", "old_city_bazaar": "worn", "hotel_strip": "worn", "government_quarters": "tiles", "rail_land": "tiles", "industrial": "tiles", "heritage_fort_precinct": "tiles" }
+  },
   "evidence": {
     "ito": "sheet ito 'Road surface and markings': asphalt of mixed age, patched and oil-stained, thick white lane lines, faded stop lines and zebra bars; kerbs yellow and black painted, black and white at the bus bay (profile footpath.kerb)",
     "cp_outer_circle": "sheet cp_outer_circle 'Road surface and markings': grey and black asphalt that wears faster, white lane lines, patches show; raised medians with black and yellow kerbs on the radials (layout study)",
@@ -46,6 +51,7 @@
     "chandni_chowk_galis": "sheet chandni_chowk_galis 'Road surface and markings': patched concrete, stone setts or asphalt, wet patches, no markings; a drainage channel runs down one side",
     "paharganj_station": "sheet paharganj_station 'Road surface and markings': Main Bazaar patched asphalt or concrete with no lane lines, DB Gupta Road painted dashes, faded lines under the flyover; low broken concrete kerbs, no markings",
     "gb_road_ajmeri_gate": "sheet gb_road_ajmeri_gate 'Road surface and markings': patched grey asphalt, few readable markings; raised stone kerb painted black and yellow in segments at the forecourt",
-    "archetypes": "estimates for ground in no drawn area, from the nearest sheet of the same archetype (old city from the Chandni Chowk sheets, colonial_cbd from CP, ceremonial_avenue from Kartavya Path, institutional_offices from ITO). The zones of the district map (P2-121): the Lutyens, princely and Central Vista zones from the India Gate and Jantar Mantar sheets (good grey asphalt, clear lines, black and yellow kerbs on the avenues), the hotel strip from the Paharganj sheet, the quarters between the offices and the old city"
+    "archetypes": "estimates for ground in no drawn area, from the nearest sheet of the same archetype (old city from the Chandni Chowk sheets, colonial_cbd from CP, ceremonial_avenue from Kartavya Path, institutional_offices from ITO). The zones of the district map (P2-121): the Lutyens, princely and Central Vista zones from the India Gate and Jantar Mantar sheets (good grey asphalt, clear lines, black and yellow kerbs on the avenues), the hotel strip from the Paharganj sheet, the quarters between the offices and the old city",
+    "footway": "the paver of the footway by archetype: grey concrete tile and grey interlocking pavers as the common walk (sheet ito 'Footpaths': Safdar Hashmi Marg grey paver, the metro walk grey concrete tile), red-brown interlocking pavers on the NDMC avenues (sheet ito 'Footpaths': Bhairon Marg; the India Gate and Jantar Mantar sheets for Lutyens and the Central Vista), grey cement tiles 0.6 m square on the Red Fort walks (blueprint golden F1, Street View 01 and 06, October 2025) and the quarters, worn concrete and broken pavers in the old city (the Chandni Chowk galis sheet, ground_cover.gdshader cover old_city)"
   }
 }
