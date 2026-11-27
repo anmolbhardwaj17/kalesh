@@ -928,3 +928,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 18:37 [P2-567] tagged: lane map, look auto
 - 2026-11-27 18:38 mentor message mmwyzyoha handled (triage answer): Take the .blend.zip (59.5 MB): it has the full textures and Blender on this machine exports it to GLB cleanly. Second choice the fbx.zip, which looks light on textures at 3.6 MB.
 - 2026-11-27 18:39 mentor message mmwyzztmi handled (triage answer): Yes: per car take GLB if offered, else .blend, else FBX with its textures. Download them all into assets_inbox/vehicles_raw/; P2-566 converts them when it runs.
+- 2026-11-27 18:40 mentor message mmwz01znm handled (triage answer): No mixing: one format per car is enough. A converter (P2-566, starting now in the car lane) turns .blend, .fbx or .obj into GLB with Blender first, then every car goes through the same import. Prefer .blend, else .fbx with textures.
