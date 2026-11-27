@@ -140,6 +140,9 @@ export interface PointEntry {
    * their own footprints apart plus a gap drawn in it (m), not a fixed `step`. */
   kinds?: string[];
   gap?: [number, number];
+  /** P2-372: it may stand on a landmark's quiet ground (blocked code 5 of dress_input.mjs: the gurudwara's forecourt,
+   * the fountain chowk), which keeps every recipe off; only the place's own furniture is a point with this flag. */
+  quiet?: boolean;
 }
 
 /** A planted bed of the Chowk median (P2-160, blueprint plot C3): a stadium of fence bays round shrubs, laid on a walk
@@ -199,6 +202,11 @@ export interface MedianSpec {
   /** The big planter's scale (with its sapling) and the small ones'. */
   bigScale: number;
   smallScale: number;
+  /** P2-372: metres a bed may move along its piece from the middle to clear a lamp pole by the strip (default 3; whole
+   * metres, tried nearest first). */
+  shiftM?: number;
+  /** P2-372: a plain urn this many metres beyond each end urn of a bed, where the piece has room (none when 0). */
+  endPairM?: number;
 }
 
 export interface DressData {
@@ -283,6 +291,8 @@ export interface Try {
   nz: number;
   keep: number;
   depth?: [number, number];
+  /** P2-372: a blueprint point's member that may stand on quiet ground (PointEntry.quiet). */
+  quiet?: boolean;
 }
 /** Says whether a candidate fits, and takes its ground when it does unless `take` is false (a probe). */
 export type FitFn = (t: Try, take?: boolean) => boolean;
