@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { launchGame, freePort, portOpen } from './godotclient.mjs';
+import { launchGame, freePort, portOpen, GodotDebugClient, lineSplitter } from './godotclient.mjs';
 import { resolveGodot, godotConfig, errorLines } from './godot.mjs';
 import { makeGame, makeWindow, evaluateIn } from './godotshim.mjs';
 import { waitWithBudget } from './budgetwait.mjs';
@@ -90,25 +90,8 @@ export async function startServer() {
  * Never throws: a run that could not start is a page whose waitReady says why.
  */
 export async function openPage(browser, spec = {}, { width = 1280, height = 720 } = {}) {
-  const log = { errors: [], warnings: [], failedRequests: [], lines: [], eventErrors: [] };
-  const headless = !!spec.headless;
-  const page = {
-    kind, headless, size: [width, height], log, binary: browser?.binary, run: null, client: null, startError: null, closed: false,
-    asyncErrors: [],
-    evaluate: async (fnOrSrc, arg) => {
-      if (page.closed || page.exited) throw new Error('the game has been closed (Godot exited)');
-      return evaluateIn(page.win, fnOrSrc, arg);
-    },
-    waitForTimeout: (ms) => sleep(ms),
-    close: () => closePage(page),
-  };
-  const onLog = (line) => {
-    log.lines.push(line);
-    if (log.lines.length > 400) log.lines.splice(0, log.lines.length - 400);
-    const k = classifyLine(line);
-    if (k === 'error') log.errors.push({ text: line.trim() });
-    else if (k === 'warning' && log.warnings.length < 50) log.warnings.push(line.trim());
-  };
+  const { page, log, onLog } = newPage(browser, !!spec.headless, width, height);
+  const headless = page.headless;
   try {
     page.run = await launchGame({
       // spec.quitAfter: a longer cap for a scenario whose step budgets need it (verify.mjs), never a shorter one
@@ -130,18 +113,93 @@ export async function openPage(browser, spec = {}, { width = 1280, height = 720 
     log.errors.push({ text: `godot did not start: ${String(e.message || e).slice(0, 600)}` });
     page.exited = true;
   }
+  wireGame(page);
+  return { page, log };
+}
+
+/** A page object with its log (shared by openPage and attachPage). */
+function newPage(browser, headless, width, height) {
+  const log = { errors: [], warnings: [], failedRequests: [], lines: [], eventErrors: [] };
+  const page = {
+    kind, headless, size: [width, height], log, binary: browser?.binary, run: null, client: null, startError: null, closed: false,
+    asyncErrors: [],
+    evaluate: async (fnOrSrc, arg) => {
+      if (page.closed || page.exited) throw new Error('the game has been closed (Godot exited)');
+      return evaluateIn(page.win, fnOrSrc, arg);
+    },
+    waitForTimeout: (ms) => sleep(ms),
+    close: () => closePage(page),
+  };
+  const onLog = (line) => {
+    log.lines.push(line);
+    if (log.lines.length > 400) log.lines.splice(0, log.lines.length - 400);
+    const k = classifyLine(line);
+    if (k === 'error') log.errors.push({ text: line.trim() });
+    else if (k === 'warning' && log.warnings.length < 50) log.warnings.push(line.trim());
+  };
+  return { page, log, onLog };
+}
+
+function wireGame(page) {
   const game = page.client
     ? makeGame(page.client, { onAsyncError: (m, e) => page.asyncErrors.push(`${m}: ${String(e.message || e)}`) })
     : { ready: false, version: '', debug: undefined };
   page.game = game;
-  page.win = makeWindow(game, { onConsoleError: (text) => log.errors.push({ text: `console.error in a script: ${text}` }) });
+  page.win = makeWindow(game, { onConsoleError: (text) => page.log.errors.push({ text: `console.error in a script: ${text}` }) });
+}
+
+/**
+ * P2-483: a page on a game that is already running (the warm game of harness/bin/warmgame.mjs): a new debug client on
+ * its port, its engine output read from the keeper's log file from now on. close() parks the game (warm({idle: true}))
+ * and disconnects; it never quits it. warm: {port, logFile, godotPid}. Never throws, like openPage.
+ */
+export async function attachPage(browser, warm, { width = 1280, height = 720 } = {}) {
+  const { page, log, onLog } = newPage(browser, false, width, height);
+  page.warm = warm;
+  page.tail = tailLog(warm.logFile, onLog);
+  const client = new GodotDebugClient();
+  try {
+    await client.connect(warm.port, { timeoutMs: 5000 });
+    page.client = client;
+    client.listeners.add((s) => { for (const e of s.events || []) if (e.type === 'error') log.eventErrors.push(e); });
+    const r = client.hello?.renderer;
+    if (r && browser?.gl) Object.assign(browser.gl, { renderer: `Godot ${browser.version} ${r.adapter || '?'} (${r.driver || '?'}, ${r.method || '?'})`, vendor: r.vendor || '' });
+  } catch (e) {
+    page.startError = `the warm game did not answer: ${String(e.message || e).split('\n')[0]}`;
+    log.errors.push({ text: page.startError });
+    page.exited = true;
+  }
+  wireGame(page);
   return { page, log };
+}
+
+/** Follows a growing log file from its current end: onLine for each new line; stop() reads what is left and ends. */
+export function tailLog(file, onLine) {
+  let pos = 0;
+  try { pos = fs.statSync(file).size; } catch { /* not there yet */ }
+  const push = lineSplitter(onLine);
+  const read = () => {
+    try {
+      const size = fs.statSync(file).size;
+      if (size < pos) pos = 0; // a new keeper started a new log
+      if (size === pos) return;
+      const fd = fs.openSync(file, 'r');
+      try { const buf = Buffer.alloc(size - pos); fs.readSync(fd, buf, 0, buf.length, pos); pos = size; push(buf); } finally { fs.closeSync(fd); }
+    } catch { /* gone */ }
+  };
+  const timer = setInterval(read, 100);
+  return { read, stop() { clearInterval(timer); read(); push('\n'); } };
 }
 
 /** Ends the run: quit() and wait, kill after 10 s. Error events that no ERROR line already reported count as errors. */
 async function closePage(page) {
   if (page.closed) return;
   page.closed = true;
+  if (page.warm && page.client && !page.client.closed) {
+    // a warm game is parked, never quit (P2-483); its last output lines reach the log through the tail
+    try { await Promise.race([page.client.call('warm', { idle: true }), sleep(5000)]); } catch { /* gone */ }
+  }
+  page.tail?.stop();
   const run = page.run;
   if (run && !page.exited) {
     try { await Promise.race([page.client.call('quit'), sleep(5000)]); } catch { /* already gone */ }

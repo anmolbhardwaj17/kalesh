@@ -570,3 +570,8 @@ By: builder P2-509.
 Decision: the worst-case scenario uses cost stand-ins (far ring as plain boxes on a plain material, the 60-vehicle traffic ring, the people zone scaled 1.35x, TAA); its scenarios measure only and fail only when a stand-in did not load. Measured: market view p95 10.71 ms quiet (base 9.33), 1,620 draws, 3.40 M triangles, 889 MB video memory; game CPU 3.2 to 5.2 ms once the parked window's forced draw is split out, so the frame is GPU bound and anti-aliasing with upscaling (P2-478) matters more than script work.
 Why: the scaling review (2026-11-27) projected 12 to 15 ms and CPU bound from numbers that counted the forced draw as CPU.
 By: builder P2-508.
+
+## 2026-11-27 Warm game: soft reset by default, opt-in for now (P2-483)
+Decision: `shoot.mjs --warm` keeps one parked game per checkout between calls; the default reset is soft (the city stays, the player goes back to its spawn pin, the day clock to 15:00), and `--warm` stays opt-in until it is made the default for shoot, verify and lookproof.
+Why: a warm call takes 2.1 s (soft reset 0.2 to 0.3 s) against 7.0 s cold; a full scene reload costs 5.4 s, about a cold call, and the soft reset's extra difference (7.6 percent of pixels against 4.6 percent cold to cold) is time-driven life, not the city.
+By: builder P2-483.
