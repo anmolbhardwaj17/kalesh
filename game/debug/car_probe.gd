@@ -27,6 +27,9 @@
 ## The panel cutter (P2-332, game/vehicles/platform/body/panels.gd), a panelled body (test_saloon) in the car bay:
 ##   open also answers edgeMm (the part's border depth) and swing (panel_check.gd: its sweep from shut to the angle)
 ##   liner {show}                the white backdrop light check through the front left arch, with and without liners
+##   model {path}                a raw car GLB (an absolute path, e.g. the converter's output, P2-566) on the pad where
+##                               the car stands, with the file's own materials and textures (the car hidden; path ''
+##                               puts it back): parts, surfaces, materials, textured, tris, size (carbay_model.gd)
 ## The body loft (P2-331, game/vehicles/platform/body/loft.gd), in the car bay:
 ##   loft {body, level, zebra}   shows a body's lofted skin where the car stands (the car hidden; body '' puts it
 ##                               back) at level 0 player, 1 traffic, 2, 3; the stripe test in the bay_zebra_* views
@@ -54,6 +57,7 @@ const RowProbe := preload("res://debug/car_row_probe.gd")
 const PartsProbe := preload("res://debug/car_parts_probe.gd")
 const DamageProbe := preload("res://debug/car_damage_probe.gd")
 const SheetProbe := preload("res://debug/car_sheet_probe.gd")
+const RawModel := preload("res://scenes/carbay/carbay_model.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
 ## Extra exhaust pictures for the cost probe (exhaust {copies}): the cost of one is the A/B over n of them.
@@ -130,6 +134,12 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if bay.view_name != "":
 				bay.view(bay.view_name)
 			return {"ok": true, "result": {"block": b, "rig": rig_report(v0)}}
+		"model":
+			var mb := get_tree().current_scene
+			if mb == null or not mb.has_method("view"):
+				return {"ok": false, "error": "car(model): runs in the car bay (load('carbay'))"}
+			var mr: Dictionary = RawModel.show(mb, mb.player(), str(o.get("path", "")))
+			return {"ok": not mr.has("error"), "result": mr} if not mr.has("error") else {"ok": false, "error": "car(model): %s" % mr.error}
 		"rig", "stats":
 			var v := _vehicle()
 			if v == null or v.get("rig") == null:
