@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:06:03.258Z",
+  "updated": "2026-11-27T21:06:07.388Z",
   "phases": [
     {
       "id": "P0",
@@ -20538,7 +20538,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-472 (do first): regenerate the far routes (node tools/fixtures/gen_far_routes.mjs; stream_far_200 fixture is for composite 0f00522c911119, the city is 1afa089160c8bc); pick walk-up spots at Dhaula Kuan and Cyber City that do not frame flyover piers; fix the 12 'Parameter material is null' errors under --style-off=vegetation. Polish for P2-308: hedges read as separate shrubs, not clipped; flowers and marigold beds read flat from 10 m (shared vegetation mesh)."
+      ],
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "look",
