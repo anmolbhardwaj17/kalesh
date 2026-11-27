@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:17:28.605Z",
+  "updated": "2026-11-27T19:17:34.499Z",
   "phases": [
     {
       "id": "P0",
@@ -20430,7 +20430,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-469: a dust drift band runs across a lane at merge noses (Nizamuddin) from lane-edge code 0 or 3 next to another road. No street lamps at 5 of the 9 frame views, so those night shots are dark. The flyover kit_structure at Dhaula Kuan measures flat (detail 0.0058)."
@@ -20440,7 +20440,10 @@
       "type": "map",
       "lane": "map",
       "order": 30,
-      "started": "2026-11-27T18:34:00.586Z"
+      "started": "2026-11-27T18:34:00.586Z",
+      "done": "2026-11-27T19:17:34.434Z",
+      "summary": "Stop line census (tools/bake/frame/stopcensus.ts, harness/reports/map/stop_census.json) on lane model 1b779623141068: 551 arms that stop, 551 with a stop line, 0 missing; zebras 542 of 542; no bake needed, tiles_frame.hash unchanged 130115d1226b21. Lane lines are drawn by road_b.gdshader, not baked. stop_line_views shots at Dhaula Kuan and Kashmere Gate show stop lines and zebras. Checked (orchestrator): stopcensus tests 4/4. Follow-ups noted on P2-471: add stopcensus to the frame bake as a gate; the Kashmere Gate zebras read notched at 12 m (polish).",
+      "commit": "f903e988"
     },
     {
       "id": "P2-471",
