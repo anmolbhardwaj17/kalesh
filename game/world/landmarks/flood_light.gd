@@ -4,9 +4,9 @@
 ## landmark from the fittings its recipe drew (red_fort_ground.gd `wall_flood` and `lamp` note them here):
 ## - a glare halo on each fitting's lens (flood_glare.gdshader): a soft core and flare, strongest looking into its beam,
 ##   a point far off; one MultiMesh a landmark;
-## - the light its beam and the lit face throw back on the ground at the face's foot: a projected Decal per fitting,
-##   emission only (as the street lamps' far pools, street_lamp_meshes.gd), warm, brightest at the foot and gone some
-##   10 m out, faded on upright faces, culled past SPILL_FAR_M;
+## - the light it throws on the ground round its own foot: a projected Decal per fitting, emission only (as the street
+##   lamps' far pools, street_lamp_meshes.gd), warm, a small round pool falling off smoothly (P2-547: gone by POOL_R),
+##   dimmer than the face it washes, faded on upright faces, culled past SPILL_FAR_M;
 ## - the materials the recipes' night light needs: the string course in the lodges' stone that takes the wall's wash
 ##   ("course"), and a niche lit by a lamp inside it ("niche", lib_surface `lamplit`: the Lahori Gate's arches, night
 ##   photo C17 2023-05-08).
@@ -19,19 +19,22 @@ const GLARE_SHADER := preload("res://world/landmarks/flood_glare.gdshader")
 const OWN := ["glow", "niche"]
 ## A lamp-lit niche's stone lit warm at full night, times its albedo (lib_surface `lamplit`).
 const LAMPLIT := 3.0
-## The spill of a fitting (P2-441 round 2: the verifier's fn_flood_9m, "the wall at the flood foot a blown cream slab":
-## the spill's brightest edge lay at the face's foot, over the moat's coping and its battered walls, three housings
-## deep): the light round the flood's own base, falling off with the distance from the fitting and clamped, longer
-## along the face than out from it, and a fainter band where the lit face throws light back at its foot. Its box: along
-## the face SPILL_ALONG m, from SPILL_BACK m toward the face (whatever the face's distance: a moat or a wall's batter
-## between them is steep and the decal leaves it out, SPILL_NORMAL_FADE) to SPILL_OUT m out past the fitting, SPILL_H
-## high; its strength at full night and its colour (the floods' warm white on stone).
-const SPILL_ALONG := 18.0
-const SPILL_BACK := 4.3
-const SPILL_OUT := 9.0
+## The spill of a fitting (P2-547, owner 2026-11-27 at the Chhatta Chowk's east face from 16 m up: "lights inside
+## Redford look very fake ... ground just beneath it or next to it doesn't glow smoothly. Plus, these lights are
+## expanding all where"): an uplighter's light is on the face it points at; on the ground it throws only a small round
+## pool round its own foot, a little toward the face, brightest there and falling off smoothly to nothing at POOL_R m
+## (GATE_POOL_R for a gate's plinth of housings), times the fitting's `reach`. The pool is round in the ground plane
+## and reaches 0 well inside its square box (POOL_EDGE of the box's half side), so no box edge reads from any view,
+## above included (P2-441's box, 18 by 13 m with the light running out to its sides, drew square and banded pools
+## brighter than the walls). Its strength at full night (SPILL_E: its middle about the washed face's light, some 0.6
+## sRGB luma at the owner's view) and its colour (the fittings' warm white).
+const POOL_R := 3.2
+const GATE_POOL_R := 3.6
+const POOL_TOWARD := 0.6
+const POOL_EDGE := 0.85
 const SPILL_H := 7.0
-const SPILL_E := 1.1
-const SPILL_COLOR := Color(1.0, 0.8, 0.6)
+const SPILL_E := 0.25
+const SPILL_COLOR := Color(1.0, 0.82, 0.62)
 const SPILL_FAR_M := 110.0
 ## The ground the spill lands on: about level only (Godot remaps the face's normal over the decal's up to 0..1; 0.7
 ## leaves out faces steeper than about 65 degrees: a moat's walls, a wall's batter, a plinth's sides).
@@ -145,26 +148,23 @@ static func glare_material() -> ShaderMaterial:
 	return _glare_mat
 
 
-## The spill decal of one fitting: on the ground from the face's foot (`to_face` m from it toward the face) to SPILL_OUT
-## m out past it, its long side along the face (the aim's level part points at the face). Its texture: brightest on the
-## face's side.
+## The spill decal of one fitting: a square box round its pool (the fitting's foot, POOL_TOWARD m toward its face but
+## not past half the way), the texture's v running out from the face. Its texture: the round pool (spill_texture).
 static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face: float, share := 1.0, reach := 1.0) -> Decal:
 	var to := Vector3(aim.x, 0.0, aim.z)
 	to = to.normalized() if to.length() > 0.05 else Vector3.FORWARD
 	# (P2-462) the decal's +X: up cross out (-to), so X, up and out are a right-handed turn of the decal's frame (it
-	# projects down its -Y); UP.cross(to) negated the basis, a mirror (city_mirror). The texture is even along u.
+	# projects down its -Y); UP.cross(to) negated the basis, a mirror (city_mirror). The pool is round: any turn will do.
 	var along := Vector3.UP.cross(-to).normalized()
 	var d := Decal.new()
 	d.name = "FloodSpill"
 	d.texture_emission = spill_texture()
 	d.albedo_mix = 0.0
 	d.modulate = SPILL_COLOR
-	# (to_face, the fitting's distance to its face's foot, no longer sets the box: SPILL_BACK does, P2-441 round 2)
-	var back := SPILL_BACK * reach
-	d.size = Vector3(SPILL_ALONG * (0.7 if kind == 1 else 1.0) * reach, SPILL_H, back + SPILL_OUT * reach)
-	# the decal's +Z (its texture's v) runs out from the face; the fitting SPILL_BACK m from its face side edge
+	var side := 2.0 * pool_radius(kind, reach) / POOL_EDGE
+	d.size = Vector3(side, SPILL_H, side)
 	var foot := lens - Vector3.UP * 0.4
-	d.transform = Transform3D(Basis(along, Vector3.UP, -to), foot + to * back - to * (back + SPILL_OUT * reach) * 0.5)
+	d.transform = Transform3D(Basis(along, Vector3.UP, -to), foot + to * minf(POOL_TOWARD, maxf(to_face, 0.0) * 0.5))
 	d.upper_fade = 0.3
 	d.lower_fade = 0.3
 	d.normal_fade = SPILL_NORMAL_FADE
@@ -180,29 +180,32 @@ static func _spill(root: Node3D, lens: Vector3, aim: Vector3, kind: int, to_face
 	return d
 
 
-## The spill's emission (u along the face, v out from it; the fitting at v SPILL_BACK over the box's depth): round the
-## fitting, falling off with the distance from it (half by about 2.6 m, nothing by 8 m; along the face it reaches
-## further, the beam's edge on the ground), dimmer right under the housing (its own shadow), clamped at 1; on the face's
-## side a faint band where the lit face throws light back at its foot; soft at every edge.
+## A fitting's pool radius (m, where its light is gone): a gate's plinth throws a wider one; `reach` scales it.
+static func pool_radius(kind: int, reach := 1.0) -> float:
+	return (GATE_POOL_R if kind == 1 else POOL_R) * reach
+
+
+## The pool's light at `x` = the distance from its middle over its radius (1 at the middle, 0 from x 1 on): a smooth
+## bell, (1 - x^2)^3, its slope 0 at the middle and at the edge (no rim, no step), a touch dimmer right under the
+## housing (its own shadow).
+static func pool(x: float) -> float:
+	if x >= 1.0:
+		return 0.0
+	var k := 1.0 - x * x
+	return k * k * k * (1.0 - 0.12 * exp(-pow(x / 0.12, 2.0)))
+
+
+## The spill's emission: the round pool (pool()) over the box, gone at POOL_EDGE of its half side and black from there
+## to every edge.
 static func spill_texture() -> ImageTexture:
 	if _spill_tex == null:
-		var w := 64
-		var h := 64
-		var depth := SPILL_BACK + SPILL_OUT
-		var img := Image.create(w, h, false, Image.FORMAT_RGB8)
-		for y in h:
-			var v := (float(y) + 0.5) / float(h)
-			var zm := v * depth - SPILL_BACK
-			for x in w:
-				var u := (float(x) + 0.5) / float(w)
-				var xm := (u - 0.5) * SPILL_ALONG
-				var r := sqrt(xm * xm * 0.3 + zm * zm)
-				# (the tail is taken to nothing well inside the box: a long tail cut by the box's edge drew a lit rectangle on
-				# dark grass, seen from above)
-				var fit := 1.0 / (1.0 + pow(r / 2.6, 2.0)) * (0.75 + 0.25 * smoothstep(0.2, 1.0, r)) * (1.0 - smoothstep(5.0, 8.0, r))
-				var face := 0.3 * (1.0 - smoothstep(0.0, SPILL_BACK, v * depth)) * (1.0 - smoothstep(2.0, 7.0, absf(xm)))
-				var edge := smoothstep(0.0, 0.2, u) * smoothstep(1.0, 0.8, u) * smoothstep(0.0, 0.08, v) * smoothstep(1.0, 0.7, v)
-				var c := clampf((fit + face) * edge, 0.0, 1.0)
+		var n := 128
+		var img := Image.create(n, n, false, Image.FORMAT_RGB8)
+		for y in n:
+			var v := (float(y) + 0.5) / float(n) * 2.0 - 1.0
+			for x in n:
+				var u := (float(x) + 0.5) / float(n) * 2.0 - 1.0
+				var c := pool(sqrt(u * u + v * v) / POOL_EDGE)
 				img.set_pixel(x, y, Color(c, c, c))
 		_spill_tex = ImageTexture.create_from_image(img)
 	return _spill_tex

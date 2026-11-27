@@ -121,7 +121,7 @@ static func crowns(rig: Node) -> Array:
 
 
 ## (P2-441) Every built landmark's washed faces (flood_light.gd faces: [a, b, distance to the nearest fitting]) and its
-## fittings' lenses, in world metres: {id: {faces, fittings}}.
+## fittings' lenses, in world metres: {id: {faces, fittings}}; a fitting [x, y, z, kind, pool x, pool z, pool radius].
 static func floods(rig: Node) -> Dictionary:
 	var out := {}
 	var stream: Node = rig.get("_stream")
@@ -143,6 +143,11 @@ static func floods(rig: Node) -> Dictionary:
 		var fits: Array = []
 		for ft: Array in r.fittings:
 			var p: Vector3 = (ft[0] as Vector3) + o
-			fits.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), int(ft[2])])
+			# (P2-547) and its ground pool's middle and radius (m; radius 0: no pool, its group's spill is on another)
+			var aim: Vector3 = ft[1]
+			var to := Vector3(aim.x, 0.0, aim.z).normalized() if Vector2(aim.x, aim.z).length() > 0.05 else Vector3.FORWARD
+			var c := p + to * minf(FloodLight.POOL_TOWARD, maxf(float(ft[3]), 0.0) * 0.5)
+			var pr: float = FloodLight.pool_radius(int(ft[2]), float(ft[5]) if ft.size() > 5 else 1.0) if (float(ft[4]) if ft.size() > 4 else 1.0) > 0.0 else 0.0
+			fits.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), int(ft[2]), snappedf(c.x, 0.01), snappedf(c.z, 0.01), snappedf(pr, 0.01)])
 		out[id] = {"faces": faces, "fittings": fits}
 	return out
