@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T14:22:23.601Z",
+  "updated": "2026-11-27T14:27:46.347Z",
   "phases": [
     {
       "id": "P0",
@@ -22421,12 +22421,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T10:13:21.216Z",
       "type": "bug",
-      "started": "2026-11-27T13:37:51.576Z"
+      "started": "2026-11-27T13:37:51.576Z",
+      "done": "2026-11-27T14:27:46.328Z",
+      "summary": "Flood fittings' box-shaped spill decals replaced by small round pools (flood_light.gd pool(), POOL_R 3.2 m, gate 3.6 m, soft edge); moat spill radius follows. Owner's view (16 m over the inner lawns at the Chhatta Chowk) before and after: square 13 x 10 m patches at 0.97 luma gone, round pools about 6 m across at 0.58 against the face wash 0.47; straight-down pool_rings largest ring step 0.046 (limit 0.08). test_golden_lights 4/4, Godot suite 511/511, typecheck and build ok, 0 console errors. verify --quick red only on the known inspector test P2-560 (vitest 2474/2475). Checked (orchestrator): pool_rings vitest 2/2, test_golden_lights 4/4 rerun, before/after sheet and the straight-down shot read. Polish: inner floods stand about 7 m off the faces they wash (P2-308); floods under the Chhatta Chowk roof at z -4278; moat view not re-shot.",
+      "commit": "913c36d7"
     },
     {
       "id": "P2-548",
