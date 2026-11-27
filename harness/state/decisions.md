@@ -692,3 +692,15 @@ By: builder P2-451.
 Decision: a rim tile is the pilot tile as it is plus the frame tile cut in plan to outside the pilot ground, the plan union of the pilot's floor faces of the square and its eight neighbours (road strips hang over their squares), holes under 0.5 m2 filled and larger ones left to the frame's ground (the pilot left 1,100 m2 by the Yamuna at 11_-1 without ground). The frame's buildings, landmarks, placements and pins are never taken (no frame-only tile has any: they are copies of the pilot's). A frame lane is cut exactly at a pilot lane end lying on it, so the bridge links meet at 0.000 m; frame lane ids carry `f:` in the composite. Two additions beyond the task text: (1) three frame tiles next to the pilot are written joined too (set `framerim`, a new file, the frame file untouched), because the frame faces of a full pilot neighbour hung over them (158 FRAME-19 misses without); (2) a two-sided `retaining` wall with colliders stands along the pilot ground's edge where the two grounds meet 0.05 m or more apart (2.5 km, up to 14.6 m at a rail embankment), so the join adds no see-through seams (on the 78 joined squares 1,476 seam pairs against 1,023 in the pilot set alone and 618 in the frame set alone; 8,806 without the wall).
 Why: the composite must have ground under every point and no seam at the join (FRAME-19, rr_no_seam_in_tiles) without rewriting either bake. The wall is a stand-in for the edge layer look (P2-556) and the Yamuna (P2-555).
 By: builder P2-552.
+
+## 2026-11-27 The city scene streams the composite city by default (P2-468)
+Decision: without --tiles the city scene opens game/world/tiles_city/ (P2-552's composite index) through
+game/world/streaming/city_index.gd, falling back to the pilot set when either bake on disk is not the one the composite
+was made from, and to the test block when no set exists. The composite is one tile_index.gd: pilot squares read the
+pilot files byte for byte, every dressing layer reads the pilot folder (`index.layers`), frame lanes take the `f:`
+prefix in lanes.gd, the 44 bridges join the graph, infra records come from the set of each tile (rim tiles: the pilot's
+plus the frame's off the pilot ground, tools/bake/frame/riminfra.ts), and the frame edge layer is built per 1 km cell
+after boot, never on a pilot tile or on the pilot ground of a rim tile (tiles_city/edges_keep.json). Traffic puts no
+agent down on an `f:` piece. Why: the owner's RP-96 note wants the whole map in normal play; one index keeps the
+streaming core and every system unchanged, and a stale composite must never break the golden street.
+

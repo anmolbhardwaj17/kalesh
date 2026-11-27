@@ -37,7 +37,7 @@ export const UPRIGHT_SHARE = 0.05;
 export const PILOT_ONLY_MATS: ReadonlySet<string> = new Set(['building', 'landmark', 'landmark_red']);
 /** Materials that are not the pilot ground (structures, paint, roofs): left out of the pilot ground's plan. */
 export const NOT_FLOOR_MATS: ReadonlySet<string> = new Set([
-  'building', 'landmark', 'landmark_red', 'pier', 'barrier', 'retaining', 'fascia', 'abutment', 'underside', 'platform', 'fob', 'bollard', 'wall', 'ceiling', 'marking', 'joint',
+  'building', 'landmark', 'landmark_red', 'pier', 'barrier', 'retaining', 'skirt', 'fascia', 'abutment', 'underside', 'platform', 'fob', 'bollard', 'wall', 'ceiling', 'marking', 'joint',
 ]);
 /** Collider chunks stay at this size or under (tile/colliders.ts CHUNK_LIMIT). */
 export const RIM_CHUNK_LIMIT = 600;

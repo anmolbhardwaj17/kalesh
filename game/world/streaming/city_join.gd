@@ -1,0 +1,44 @@
+## The composite city's joins (P2-468, city_index.gd): what the city scene adds when its index holds more than one
+## set. The lane graph reads a frame tile's ids with the frame prefix and takes the bridge links across the pilot
+## outline (lanes.gd prefix, add_bridges); the frame set's edge layer (exits, closed arms, closures, map edge) is
+## built off the boot path for the tiles off the pilot (game/world/systems/city_edges.gd). Traffic and people keep to
+## the pilot set in this pass (traffic_ring.gd puts no agent down on a frame piece; the people zones are pilot zones).
+extends RefCounted
+
+const CityIndex := preload("res://world/streaming/city_index.gd")
+const CityEdges := preload("res://world/systems/city_edges.gd")
+
+
+## Sets up the joins on a city whose systems exist (before its first tile is read). Nothing for a one-set index.
+static func attach(city: Node3D) -> void:
+	var index: RefCounted = city.index
+	if index.sets.is_empty():
+		return
+	for key: Vector2i in index.sets:
+		var pre := CityIndex.lane_prefix(index, key)
+		if pre != "":
+			city.lanes.prefix[key] = pre
+	city.lanes.add_bridges(index.bridges)
+	var edges: Node3D = CityEdges.new()
+	edges.start(city, CityIndex.FRAME_DIR, index.frame_bake_hash)
+	city.add_child(edges)
+	city.set_meta("city_edges", edges)
+
+
+## What state().world.city reports: tiles by set, the hashes, the bridges and the edge layer; null for one set.
+static func info(city: Node3D) -> Variant:
+	var index: RefCounted = city.index
+	if index.sets.is_empty():
+		return null
+	var by := {}
+	for key: Vector2i in index.sets:
+		var s := str(index.sets[key])
+		by[s] = int(by.get(s, 0)) + 1
+	var live := {}
+	for id: Variant in city.core.live_ids():
+		var p := str(id).split("_")
+		var s := str(index.sets.get(Vector2i(int(p[0]), int(p[1])), ""))
+		live[s] = int(live.get(s, 0)) + 1
+	var edges: Variant = city.get_meta("city_edges", null)
+	return {"sets": by, "live": live, "compositeHash": index.composite_hash, "pilotBake": index.bake_hash, "frameBake": index.frame_bake_hash,
+		"bridges": index.bridges.size(), "edges": (edges as Node).call("info") if edges != null and is_instance_valid(edges) else null}

@@ -79,7 +79,7 @@ func test_city_scene_and_spawn_arg() -> void:
 	var live := tree.root.get_node("GameArgs")
 	if live.tiles == "":
 		t.ok(live.tiles_for("scaffold") == "" and live.tiles_for("course") == "", "only the city streams without --tiles")
-		t.ok(live.tiles_for("city") in [GameArgs.CITY_TILES, GameArgs.CITY_TILES_FALLBACK], "the city streams the full set or the test block (%s)" % live.tiles_for("city"))
+		t.ok(live.tiles_for("city") in [GameArgs.CITY_TILES, GameArgs.CITY_TILES_PILOT, GameArgs.CITY_TILES_FALLBACK], "the city streams the composite, the pilot set or the test block (%s)" % live.tiles_for("city"))
 
 
 func test_arch_name_and_setup() -> void:

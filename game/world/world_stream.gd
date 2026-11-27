@@ -46,8 +46,8 @@ const FarRing := preload("res://world/systems/far_ring.gd")
 ## The kit landmarks within this distance of the start are built before the game says ready (no hero pops in).
 const LANDMARK_READY_M := 1800.0
 const TileReader := preload("res://world/streaming/tile_reader.gd")
-## Stand-in nodes of the scaffold scene that the tiles replace.
-const STAND_INS := ["Ground", "Road", "NorthPost", "GroundCollider"]
+const CityJoin := preload("res://world/streaming/city_join.gd")
+const STAND_INS := ["Ground", "Road", "NorthPost", "GroundCollider"]  # the scaffold's stand-ins the tiles replace
 ## A ring that is not attached after this much wall time is reported and the game goes on.
 const RING_WAIT_S := 30.0
 ## A ground ray starts this far above the highest thing a tile can hold and ends this far below its lowest ground.
@@ -101,13 +101,14 @@ var _fly_places := {}
 var _fly_landmarks := []
 
 
-## Opens the folder and builds the core with its systems. False (with the reason printed) when the index is missing.
+## Opens the folder and builds the core with its systems; false (the reason printed) when the index is missing.
 func setup(dir: String, build_landmarks := true) -> bool:
 	_t0 = StreamCore.BootProfile.start()
 	index = TileIndex.open(dir)
 	if index.error != "":
 		print("tiles: %s" % index.error)
 		return false
+	dir = index.layers  # (P2-468) the dressing layers' folder: the pilot's for the composite city (city_index.gd)
 	frame = WorldFrame.from_index(index.raw)
 	core = StreamCore.new()
 	core.name = "Stream"
@@ -134,12 +135,10 @@ func setup(dir: String, build_landmarks := true) -> bool:
 			stand_ins["footpath"] = ground["walkway"]
 			var gm: ShaderMaterial = ground["walkway"]
 			Lib.set_cover(gm.get_shader_parameter("cover_field"), gm.get_shader_parameter("cover_rect"))
-	# the lawns (P2-037): mown grass with worn edges instead of the flat green
-	var lawn := Vegetation.lawn_material(ground)
+	var lawn := Vegetation.lawn_material(ground)  # the lawns (P2-037): mown grass with worn edges, not flat green
 	Vegetation.set_hero_lawn(lawn, index.landmarks)
 	stand_ins["lawn"] = lawn
-	# (P2-440 round 2) the moat's banks and bed rough grass, not the mown lawn
-	stand_ins["moat"] = Vegetation.moat_material(lawn)
+	stand_ins["moat"] = Vegetation.moat_material(lawn)  # (P2-440 round 2) the moat's banks and bed rough grass
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
 	buildings.layers_dir = Buildings.Layers.source(dir, index.bake_hash)
@@ -148,7 +147,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	var systems: Array = [ground_roads, buildings, colliders, lanes]
 	# the infrastructure kits (P2-034): drawn from infra.json, the tiles' plain shapes stay colliders only
 	if not index.infra.is_empty():
-		infra = Infra.new(self, index.infra, index.folder)
+		infra = Infra.new(self, index.infra, dir, index.infra_store, index.infra_pilot, index.infra_lazy)
 		ground_roads.skip.append_array(GroundRoads.KIT_ENVELOPES)
 		systems.append(infra)
 	if not index.plots.is_empty():
@@ -176,7 +175,8 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
 	_lane_systems(dir)
-	if not "far" in off.split(","): FarRing.attach(self, index.folder, index.bake_hash, core)
+	if not "far" in off.split(","): FarRing.attach(self, dir, index.bake_hash, core)
+	CityJoin.attach(self)
 	LifeSystems.attach(self)
 	StreamCore.BootProfile.lap("setup")
 	return true
@@ -364,8 +364,7 @@ func _exit_tree() -> void:
 
 ## The streaming focus follows the node the player controls (the vehicle or the character on foot).
 func _process(_delta: float) -> void:
-	# (in this order; the plots' parked model vehicles change distance bands as the camera moves, P2-096)
-	for sys: Variant in [infra, buildings, plots, dressing]:
+	for sys: Variant in [infra, buildings, plots, dressing]:  # in this order (plots' parked vehicles, P2-096)
 		if sys != null:
 			sys.tick()
 	if not booted:
@@ -470,6 +469,7 @@ func info() -> Dictionary:
 	out["triangles"] = int(ground_roads.triangles) + (int(buildings.triangles) if buildings != null else 0) + (int(infra.triangles) if infra != null else 0)
 	out["grey"] = grey
 	out["edges"] = grey_edges.info() if grey_edges != null else null
+	out["city"] = CityJoin.info(self)  # (P2-468) the composite city: tiles by set, bridges, the edge layer
 	out["infra"] = infra.info() if infra != null else {"tiles": 0, "triangles": 0, "nodes": 0}
 	out["buildings"] = buildings.info() if buildings != null else {"tiles": 0, "triangles": 0}  # area kits (P2-010)
 	out["farRing"] = (get_node("FarRing") as Node).call("info") if has_node("FarRing") else null  # far rings (P2-012)

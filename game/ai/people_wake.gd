@@ -16,7 +16,7 @@ const Layout := preload("res://ai/people_layout.gd")
 static func prep_step(pp: Node) -> bool:
 	match int(pp._prep):
 		0:
-			pp.scan.load_things(pp.city.index, pp.city.index.folder, pp._bounds)
+			pp.scan.load_things(pp.city.index, pp.city.index.layers, pp._bounds)
 		1:
 			pp.scan.props = pp.city.get("dressing")
 			pp.scan.load_lanes(pp.city.lanes, pp._bounds)

@@ -138,7 +138,7 @@ func _survey(city: Node, o: Dictionary) -> Dictionary:
 	var step := maxf(0.25, float(o.get("step", 0.5)))
 	var scan := Scan.new()
 	var rect := Rect2(Vector2(minf(r[0], r[2]), minf(r[1], r[3])), Vector2(absf(float(r[2]) - float(r[0])), absf(float(r[3]) - float(r[1]))))
-	scan.load_things(city.index, city.index.folder, rect)
+	scan.load_things(city.index, city.index.layers, rect)
 	scan.props = city.get("dressing")
 	var drawn := DrawnSurface.new(city.index)
 	var space: PhysicsDirectSpaceState3D = city.get_world_3d().direct_space_state
@@ -185,7 +185,7 @@ func _probe_at(city: Node, o: Dictionary) -> Dictionary:
 	var x := float(at[0])
 	var z := float(at[1])
 	var scan := Scan.new()
-	scan.load_things(city.index, city.index.folder, Rect2(x - 5.0, z - 5.0, 10.0, 10.0))
+	scan.load_things(city.index, city.index.layers, Rect2(x - 5.0, z - 5.0, 10.0, 10.0))
 	scan.props = city.get("dressing")
 	var space: PhysicsDirectSpaceState3D = city.get_world_3d().direct_space_state
 	var out: Dictionary = scan.probe(space, city.lanes, x, z, float(o.get("y", 216.5)), 0.0)
