@@ -893,3 +893,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 16:05 replan RP-119 from note mmwyubn94: applied: FOUR LANES mode on (CLAUDE.md), map lane in .worktrees/map
 - 2026-11-27 16:05 mentor message mmwyubn94 handled (triage direction): Yes: a fourth builder now runs the whole-map pass in its own lane (P2-552 first), beside the street, PD-02 and car lanes.
 - 2026-11-27 16:05 mentor message mmwyueoow handled (triage answer): The fourth lane runs only the whole-map pass: rim tiles and the composite index, the frame at speed, far rings, roads, ground, the Yamuna, planting, trees and forest, landmark stand-ins, then the fly and drive checks.
+- 2026-11-27 16:05 [P2-560] added: Inspector 'Open in game' test cannot reach the game it starts (page.test.mjs, 1.2 s connect timeout) (type bug)
