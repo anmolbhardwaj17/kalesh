@@ -719,6 +719,319 @@
      ]
     }
    }
+  },
+  {
+   "id": "st01_transit_forecourt",
+   "district": "ST",
+   "name": "The Ajmeri Gate forecourt of New Delhi station",
+   "street": "A transit forecourt: a long two storey station colonnade on an 8 to 10 m apron with a yellow and black kerb, auto, e-rickshaw and cab rows 4 to 6 wide, a drop-off road under an arch sign, high mast lights, a foot over bridge, and a Mughal city gate standing at the road beyond",
+   "zones": [
+    "ST-01"
+   ],
+   "areas": [],
+   "note": "Own target of ST-01 (P2-368; the owner asks for own target frames from dated photos of each place, 2026-11-25). Content frames show the place itself: the Ajmeri Gate side colonnade by day (2022) and in low sun (2022-04-19), the arch sign over the entry road (2025), the forecourt at 19:30 with the auto rows (2022), and the owner's three photos of Ajmeri Gate (2026-11-14). No dated dusk photo of the forecourt is on Commons: dusk holds the low sun colonnade, the owner's hazy gate photo and a wanted line. Game frames are craft only (finish, light, density, wear). `areas` stays empty on purpose (P2-366): the area gb_road_ajmeri_gate also holds ST-02 (GB Road); the board views of this entry name zone ST-01 and the judge reads this entry by its zones.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "st01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_city-hall-covered-entry_gta.jpg",
+       "game": "GTA V",
+       "shot": "04",
+       "why": "A covered public entry by day: the bar for a long colonnade and its shade line, stone and paint wear at the column feet, people under the arcade.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_union-square-plaza_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "35",
+       "why": "A busy open plaza by day: the bar for a wide paved apron with crowds, kerbs and street furniture at its edge, and how its ground reads at 1.7 m.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/day_p1_colonnade-kerb-erickshaws.jpg",
+       "title": "New Delhi Railway Station Ajmeri Gate side, India. 03.jpg",
+       "date": "2022-04-13",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_Railway_Station_Ajmeri_Gate_side,_India._03.jpg",
+       "why": "The Ajmeri Gate side colonnade itself (sheet C3): two storeys of white columns on a red brick base, the green and yellow monument wrap and the NEW DELHI letters in three scripts, the apron with its yellow and black kerb, e-rickshaws, an auto and a cycle rickshaw at the kerb, a red promo balloon. The views st01_dropoff_bay and st01_rows.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/day_p2_arch-sign-over-road.jpg",
+       "title": "New Delhi railway station ajmeri gate entrance.jpg",
+       "date": "2025-07-22",
+       "author": "KhubsuratInsaan",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_ajmeri_gate_entrance.jpg",
+       "why": "The entry road under the NEW DELHI arch sign (sheet C10, 2025): a box girder gantry on two posts with the name in three scripts, the 24/7 parking board, autos and cycle rickshaws waiting with their canopies, a red umbrella stall, trees beyond. The view st01_auto_dropoff.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_o1",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/ajmeri_gate/01_front_arch_street.jpg",
+       "title": "Ajmeri Gate from the front (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 01 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "The gate front: a pointed arch in red sandstone in a grey rubble wall, sandstone panels with blind arches, crenellated parapet, the iron grille in the arch, a red police booth, scooters and handcarts, the iron fence. The views st01_gate_west and st01_gate_close.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_o3",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/ajmeri_gate/03_side_bastion_tree_plaza.jpg",
+       "title": "Ajmeri Gate side, bastion, tree and plaza (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 03 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "The octagonal bastion in dressed grey stone with red bands and arrow slits, the small paved plaza with a big tree in a round stone planter, a heritage lamp post, railings: the island the gate stands on.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of the Ajmeri Gate forecourt (the colonnade with its lights coming on and the auto rows filling). Until one exists, dusk content is the low sun colonnade and the owner's hazy gate photo; requested from the owner with the Board page notice of P2-368.",
+     "frames": [
+      {
+       "id": "st01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
+       "signed": null
+      },
+      {
+       "id": "st01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for the forecourt as the stalls and the colonnade light up.",
+       "signed": null
+      },
+      {
+       "id": "st01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/dusk_p1_colonnade-low-sun.jpg",
+       "title": "New Delhi railway station from Ajmeri Gate side.jpg",
+       "date": "2022-04-19",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_from_Ajmeri_Gate_side.jpg",
+       "why": "The colonnade in warm low sun (sheet C7; the time of day is not given, the light is late): an auto in the foreground, travellers and porters on the apron, the colonnade and its wrap, a lamp pole. Content only: the light is set by the game frames.",
+       "signed": null
+      },
+      {
+       "id": "st01_dusk_o2",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/ajmeri_gate/02_three_quarter_bastion_traffic.jpg",
+       "title": "Ajmeri Gate three quarter view with traffic (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 02 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "The gate at the road in winter haze: the round bastion with merlons, the railing round the island, green and yellow autos, a car and scooters passing, shops and a mosque minaret beyond. Content only (what stands where at the gate road); the hazy flat light is not a dusk light.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "st01_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic in a city street: the bar for headlights and tail lights, wet looking asphalt and lit fronts at night.",
+       "signed": null
+      },
+      {
+       "id": "st01_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night with traffic: the bar for street light pools, signs and the glow over a busy crossing.",
+       "signed": null
+      },
+      {
+       "id": "st01_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p1_colonnade-lit-auto-rows.jpg",
+       "title": "New Delhi railway station at night 01.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_01.jpg",
+       "why": "The forecourt at 19:29 (sheet C8): the colonnade lit white from inside, the red lit station name on the roof line, autos and cars packed in rows in front, a high mast pole, a dark sky.",
+       "signed": null
+      },
+      {
+       "id": "st01_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p2_auto-rows-mast-lights.jpg",
+       "title": "New Delhi railway station at night 04.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_04.jpg",
+       "why": "The forecourt road at 19:30 (sheet C9): autos with hoardings on their backs in a queue, the high mast cluster and street lamps glaring white, a green direction sign, the lit station front with its ad wrap.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cp05_janpath_market",
+   "district": "CP",
+   "name": "Pahadi Market on Janpath and Rafiq's auto stand",
+   "street": "A planned white CBD avenue with a market footpath: a divided road under a dense tree canopy, a planted median with black and yellow kerbs, a 3 m paver footpath with a red and white strip, a one storey row of small shops with boards at one height, stalls and goods on the footpath, and an auto stand under a neem tree",
+   "zones": [
+    "CP-05"
+   ],
+   "areas": [],
+   "note": "Own target of CP-05 (P2-390). Content frames show the Janpath market itself: the Tibetan Market row by day (2025-02-18, 15:05) and at 17:55 after rain with its blue sign (2022-08-16), and Janpath under its trees at 17:43 (2022-08-16). No current night photo of Janpath is on Commons: the night light holds the white CP colonnade at night (2019, the same district and the same planned white CBD) and a wanted line. The stand and its neem tree are invented (block sheet); no photo shows them. Game frames are craft only. `areas` stays empty on purpose (P2-366): the area janpath also holds CP-04.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp05_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_dorset-drive-avenue_gta.jpg",
+       "game": "GTA V",
+       "shot": "09",
+       "why": "A tree lined avenue by day: the bar for a canopy over a wide road, dappled light, verges and kerbs.",
+       "signed": null
+      },
+      {
+       "id": "cp05_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_vespucci-vendors_gta.jpg",
+       "game": "GTA V",
+       "shot": "36",
+       "why": "Vendors along a walk by day: the bar for stalls, hung goods and people at the edge of a footpath.",
+       "signed": null
+      },
+      {
+       "id": "cp05_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/day_p1_tibetan-market-row.jpg",
+       "title": "Tibetan Market, at Janpath in New Delhi 01.jpg",
+       "date": "2025-02-18",
+       "author": "Pinakpani",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Tibetan_Market,_at_Janpath_in_New_Delhi_01.jpg",
+       "why": "The market row at 15:04: one storey shops with printed boards at one height (shop numbers, Indian and Tibetan handicrafts), thangkas and goods at the shutters, the paver footpath with its red strip, shopkeepers at the doors, the avenue trees beyond. The views cp05_stalls_north and cp05_stalls_south.",
+       "signed": null
+      },
+      {
+       "id": "cp05_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/day_p2_market-row-verge-kerb.jpg",
+       "title": "Tibetan Market, at Janpath in New Delhi 03.jpg",
+       "date": "2025-02-18",
+       "author": "Pinakpani",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Tibetan_Market,_at_Janpath_in_New_Delhi_03.jpg",
+       "why": "The row and the kerb at 15:07: men sitting on the black and yellow kerb under the trees, a sign on a pole, shoppers on the footpath: the life of the stand corner.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "cp05_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
+       "signed": null
+      },
+      {
+       "id": "cp05_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue with trees: the bar for the canopy, the long view down a planned road and the light under the trees.",
+       "signed": null
+      },
+      {
+       "id": "cp05_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/dusk_p1_tibetan-market-sign.jpg",
+       "title": "Tibet Market, Janpath in New Delhi 01.jpg",
+       "date": "2022-08-16",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Tibet_Market,_Janpath_in_New_Delhi_01.jpg",
+       "why": "The market at 17:55 after rain: the blue TIBETAN MARKET sign on its pole, the row of shutters and boards, parked scooters at the kerb, a wet road, the planted verge with black and yellow bollards.",
+       "signed": null
+      },
+      {
+       "id": "cp05_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/dusk_p2_janpath-avenue-bus.jpg",
+       "title": "Janpath, a road in New Delhi 06.jpg",
+       "date": "2022-08-16",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_06.jpg",
+       "why": "Janpath at 17:43: an orange DTC bus, autos and cars on the wet road, the dense canopy over both footpaths and the median, the white edge line and a grey kerb. The views cp05_auto_stand and cp05_across.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A dated night photo of the Janpath market footpath or a CP auto stand at night (2019 or later). Until one exists, night content is the CP colonnade at night; requested from the owner with the Board page notice of P2-390.",
+     "frames": [
+      {
+       "id": "cp05_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A shopping street at night: the bar for lit shop fronts, signs and pools of light on the footpath.",
+       "signed": null
+      },
+      {
+       "id": "cp05_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A wet street at night: the bar for reflections, street light and the dark between pools.",
+       "signed": null
+      },
+      {
+       "id": "cp05_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/night_p1_cp-colonnade-night.jpg",
+       "title": "Delhi cp night.jpg",
+       "date": "2019-09-01",
+       "author": "Koolmubeen",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_cp_night.jpg",
+       "why": "Connaught Place at 20:24: the white colonnade block lit at night, a white LED street light, the black and yellow kerb, cars on the road. The light of the planned white CBD at night, a short walk north of the market.",
+       "signed": null
+      }
+     ]
+    }
+   }
   }
  ]
 }
