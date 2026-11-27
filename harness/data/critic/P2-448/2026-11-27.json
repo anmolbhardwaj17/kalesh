@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-448",
+  "commit": "813c6604",
+  "sha": "813c660455573a558b364d2952f2e9f6f8539d15",
+  "date": "2026-11-27",
+  "hash": "cd601b04c8e41f76",
+  "from": "../verify/harness/reports/critic/P2-448.md",
+  "imported": "2026-11-27T08:13:05.903Z",
+  "recorded": [
+    "veh_sedan_desire"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_sedan_desire",
+      "scores": {
+        "shape": 7.5,
+        "size": 8,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "facelift grille, swept headlamps, tall boot and tail lamps match photos 1 and 3 (bichhoo_bay_front34_desire, bay_rear_desire); the shoulder line is a little soft beside photo 1",
+        "size": "length, height and wheel size read right beside the photos (bichhoo_bay_side_desire",
+        "material": "paint is a flat satin blue with faint mottling and no clear coat sheen or sky reflection, the photo's paint is glossy (bichhoo_bay_front34_desire",
+        "wear": "a few dark flecks only; no road film on the sills, no brake dust, no scuff on the bumper corners, the Delhi photos show all three (bay_front_desire",
+        "detail": "mesh grille, fog lamps, plate, door handles, mirrors, red calipers and open-spoke alloys are there; the chrome strip over the plate and the boot badge area are bare (bay_rear_desire",
+        "mounting": "all four wheels sit in the arches with even gaps and the body rests on the bay floor (bichhoo_bay_side_desire",
+        "light": "headlamps and the night read work (bichhoo_bay_front34_night_desire) but the body shows no highlight along the shoulder at night",
+        "game": "right car for Delhi traffic and the taxi body, no brand mark at 1600 px in bay_front or bay_rear"
+      },
+      "note": "Average 7.06. Next: clear coat and sky reflection on the paint, sill grime, plate chrome strip"
+    }
+  ]
+}

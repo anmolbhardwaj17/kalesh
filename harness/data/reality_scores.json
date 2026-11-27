@@ -7455,29 +7455,63 @@
       "id": "veh_sedan_desire",
       "task": "P2-448",
       "date": "2026-11-27",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "dc228207",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-448 813c660",
+      "commit": "813c660",
+      "source": {
+        "report": "harness/data/critic/P2-448/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-448",
+        "commit": "813c660"
+      },
       "sheet": "harness/reports/reality/veh_sedan_desire.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
+        "shape": 7.5,
         "size": 8,
-        "material": 6,
-        "wear": 5,
+        "material": 6.5,
+        "wear": 6,
         "detail": 7,
-        "mounting": 7,
-        "light": 6,
-        "game": 6
+        "mounting": 7.5,
+        "light": 6.5,
+        "game": 7.5
       },
-      "average": 6.5,
+      "why": {
+        "shape": "facelift grille, swept headlamps, tall boot and tail lamps match photos 1 and 3 (bichhoo_bay_front34_desire, bay_rear_desire); the shoulder line is a little soft beside photo 1",
+        "size": "length, height and wheel size read right beside the photos (bichhoo_bay_side_desire",
+        "material": "paint is a flat satin blue with faint mottling and no clear coat sheen or sky reflection, the photo's paint is glossy (bichhoo_bay_front34_desire",
+        "wear": "a few dark flecks only; no road film on the sills, no brake dust, no scuff on the bumper corners, the Delhi photos show all three (bay_front_desire",
+        "detail": "mesh grille, fog lamps, plate, door handles, mirrors, red calipers and open-spoke alloys are there; the chrome strip over the plate and the boot badge area are bare (bay_rear_desire",
+        "mounting": "all four wheels sit in the arches with even gaps and the body rests on the bay floor (bichhoo_bay_side_desire",
+        "light": "headlamps and the night read work (bichhoo_bay_front34_night_desire) but the body shows no highlight along the shoulder at night",
+        "game": "right car for Delhi traffic and the taxi body, no brand mark at 1600 px in bay_front or bay_rear"
+      },
+      "average": 7.06,
       "meets": false,
       "pass": false,
-      "notes": "P2-448 builder self score (unverified): bichhoo_bay_front34/rear34/side/chase_desire and night front34 beside add_00..02. Shape and size from the file (needs within 1 percent, tyre 1.9). Body paint glossy and even, light wear 0.1. Plates invented. Weak: a dark void where the maker's S backing was in the grille (3 m close view), boot trunk liner shows a dark square when open, tyres plain.",
+      "notes": "Average 7.06. Next: clear coat and sky reflection on the paint, sill grime, plate chrome strip",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-27",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.5,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6,
+            "wear": 5,
+            "detail": 7,
+            "mounting": 7,
+            "light": 6,
+            "game": 6
+          }
+        }
+      ]
     }
   ]
 }
