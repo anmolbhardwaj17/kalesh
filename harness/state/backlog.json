@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:51:14.715Z",
+  "updated": "2026-11-27T23:51:18.298Z",
   "phases": [
     {
       "id": "P0",
@@ -25493,6 +25493,28 @@
       ],
       "created": "2026-11-27T23:42:28.113Z",
       "type": "look"
+    },
+    {
+      "id": "P2-656",
+      "phase": "P2",
+      "title": "Main red: test_streaming build and dispose leaves nodes after dispose on the test block",
+      "desc": "Found on main 5523669b (2026-11-28, .worktrees/verify): test_streaming test_build_and_dispose_on_the_test_block fails 'dispose frees every node, body, lane and lane grid cell'. Likely a system added today that does not free on dispose (road studs P2-640, frame trees P2-473, indicators P2-634 or the cine core P2-487): bisect with git, fix the leak, no behaviour change. Pillar: The city opens up (a green main keeps every lane moving).",
+      "accept": [
+        "GODOT_TEST_ONLY=test_streaming passes (output pasted)",
+        "The commit that introduced it is named (bisect output) and the fix frees what it built",
+        "A full npm run test:godot shows no streaming or leak failure",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T23:51:18.297Z",
+      "type": "bug"
     }
   ]
 }
