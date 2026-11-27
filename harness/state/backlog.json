@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:59:03.862Z",
+  "updated": "2026-11-27T21:59:07.869Z",
   "phases": [
     {
       "id": "P0",
@@ -25136,7 +25136,9 @@
       "kind": "fix",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Corrected by P2-587: the grey fly places are NOT off; they sit in the world frame (zone_map frame plus India Gate's offset x 621.6, z 467.2) at their zone centres. Only the Kashmere Gate landmark pin (about 65 m) and the Old Delhi station pin (about 75 m) are off the real spots once that offset is taken out; geotags go through projection.ts then warp.ts realToGame. Do not move the fly places. Acceptance 1 and 3 apply to the two pins only."
+      ],
       "created": "2026-11-27T21:32:19.462Z",
       "type": "map",
       "lane": "map"
