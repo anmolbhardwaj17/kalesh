@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:40:11.526Z",
+  "updated": "2026-11-27T23:42:28.115Z",
   "phases": [
     {
       "id": "P0",
@@ -25464,6 +25464,29 @@
       "done": "2026-11-27T23:17:55.203Z",
       "summary": "Each parody mark is a 12-triangle slab on every level; the P2-638 hub badge took Bichhoo traffic level 2 to 902 vs 900. A driver-facing mark is now l0_only (intake.mjs driverMark, pack_import.gd _marks), so the badge exists only on the player level; budget unchanged. Checked (orchestrator): test_pack_import 6/6 (failed before on test_bichhoo_gentle_pack), body.test 25/25. Builder: cam_cockpit_bichhoo still shows the badge. The Balloono, Tribe and Yatriga badges get l0_only at their next rebuild (noted on P2-653). PR #392.",
       "commit": "1a01e8f2d"
+    },
+    {
+      "id": "P2-655",
+      "phase": "P2",
+      "title": "Landmarks at night: fake flat glow on the Lal Mandir spires and the Red Fort pavilions, and no haze on far landmarks",
+      "desc": "Owner 2026-11-28 (mmwzmluvo, screenshots harness/reports/owner/2026-11-28_lal_mandir_glow.png, _red_fort_pavilion_glow.png, _landmarks_no_haze.png). (1) The Digambar Jain Lal Mandir spires opposite the Red Fort glow as one flat even orange from top to bottom: night floods must come from real fittings with falloff (bright near the lamp, darker away, shadowed recesses and tiers), the stone colour kept, no self-lit look; match a dated night photo. (2) Inside the Red Fort the pavilions (Diwan-i-Aam) read as flat salmon with every pillar lit the same: same rule, uplights from the ground lamps with falloff up the columns, dark between, the roof and chhatris dimmer. (3) Landmarks at distance keep full clarity and glow at night (the Jain temple and Jama Masjid seen sharp from the Red Fort while the city around fades): landmark floods, emission and far LOD must take the same fog and haze as the city (the flood quads and emission likely skip fog: fog_disabled or emission added after fog). Far landmarks should fade into the night haze like their neighbours. Pillar: Filmi, never cheap.",
+      "accept": [
+        "The owner's three views re-shot at the same poses and read: spires and pavilions show falloff and shadowed recesses, no even flat glow (luma top, middle and base of a spire printed, ratio at least 2 between lit and recessed parts)",
+        "Far landmarks at 1 to 3 km at night carry the same fog factor as buildings at the same distance (sampled contrast against the sky printed, within 20 percent of a plain building at that distance)",
+        "Side by side with a dated online night photo of the Lal Mandir and of the Diwan-i-Aam lit (sheet read)",
+        "Frame p95 at the Red Fort night view printed with the load; 0 console errors",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-655, then --compare P2-655; the sheets are read)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "fix",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T23:42:28.113Z",
+      "type": "look"
     }
   ]
 }

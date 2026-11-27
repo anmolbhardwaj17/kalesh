@@ -1241,3 +1241,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:09 mentor message mmwzmim0i handled (triage direction): Yes, a task exists (P2-442, aviation lights). It only covered temple spires, so I widened it to all tall buildings, towers, masts and chimneys: red lamps on the top corners, blinking in sync, seen from far.
 - 2026-11-28 05:09 [P2-442] tagged: lane map, look auto
 - 2026-11-28 05:10 [P2-442] start (attempt 1): Aviation beacon: a blinking red light on the temple spire tips at night (owner walk 2026-11-26)
+- 2026-11-28 05:12 [P2-655] added: Landmarks at night: fake flat glow on the Lal Mandir spires and the Red Fort pavilions, and no haze on far landmarks (type look)
