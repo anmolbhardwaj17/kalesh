@@ -16,6 +16,9 @@ const FOLIAGE := preload("res://world/vegetation/foliage.gdshader")
 const LAWN := preload("res://world/vegetation/lawn.gdshader")
 const NOISE := "res://world/kits/textures/kit_noise.png"
 const DIR := "res://data/vegetation/"
+## (P2-472) The frame tiles' planting (planted verges, medians and roundabout beds, tools/vegetation/frame.mjs): next to
+## the frame set, not committed, read for the composite city's `frame` tiles (set_frame) in the same record layout.
+const FRAME_DIR := "res://world/tiles_frame/veg/"
 const CELL_M := 62.5
 ## Visibility ranges (m): shrubs and hedge blocks fade out; trees stay to the edge of the loaded ring.
 const TREE_M := 900.0
@@ -72,6 +75,9 @@ var trees := 0
 var plants := 0
 var nodes := 0
 var bake_hash := ""
+## (P2-472) the frame planting's tiles (id -> count) and the keys of the composite's frame tiles that read it
+var frame_tiles := {}
+var frame_keys := {}
 ## (P2-430) the crown of the tree mesh at scale 1 before its species deform: [radius, lowest y, highest y] of its leaf
 ## cards (crown_extent), the lamp heads the crowns keep clear of (world metres, set_clear) and the attached tiles' parts.
 var crown := Vector3(CROWN_X, 4.6, 11.4)
@@ -229,12 +235,36 @@ static func _hex(s: String) -> Color:
 	return Color(s) if s.begins_with("#") else Color(0.3, 0.42, 0.2)
 
 
+## (P2-472) Reads the frame planting for the composite city's `frame` tiles (index.sets, city_index.gd). Its bake must be
+## the frame set's (`frame_bake`); else it stays off with a warning.
+func set_frame(sets: Dictionary, frame_bake: String) -> void:
+	frame_keys.clear()
+	frame_tiles = {}
+	var f := FRAME_DIR + "index.json"
+	if sets.is_empty() or not FileAccess.file_exists(f):
+		return
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(f))
+	if typeof(d) != TYPE_DICTIONARY:
+		return
+	if frame_bake != "" and str(d.get("bakeHash", "")) != frame_bake:
+		push_warning("vegetation: the frame planting is of frame bake %s, the frame set is %s; rerun npm run vegetation:frame" % [d.get("bakeHash", ""), frame_bake])
+		return
+	frame_tiles = d.get("tiles", {})
+	for key: Vector2i in sets:
+		if str(sets[key]) == "frame":
+			frame_keys[key] = true
+
+
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
 	var part := {"groups": [], "trees": 0, "plants": 0, "nodes": [], "next": 0, "origin": tile.get("origin", Vector3.ZERO)}
-	if not tiles.has(tid):
-		return part
 	var path := DIR + "%s.json" % tid
+	if frame_keys.has(tile.key):
+		if not frame_tiles.has(tid):
+			return part
+		path = FRAME_DIR + "%s.json" % tid
+	elif not tiles.has(tid):
+		return part
 	if not FileAccess.file_exists(path):
 		return part
 	var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))

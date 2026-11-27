@@ -345,7 +345,7 @@
    "ref": "B6-LIGHTS",
    "type": "area",
    "title": "B6 lights by the hour: ITO crossing, press row and the court front at dusk and night",
-   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): street poles and the median doubles on the avenues, the crossing signals and gantry lamps, the Metro canopy, lit office windows that go dark after 21:00, the lit hospital board and white flood (it02_dusk_p1), the roof name frames lit, the floodlit dome, guard booth bulbs. No night photo of the three zones exists on Commons: the night is judged against the dusk frames and the CP night frames of the same office class until an owner photo arrives.",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): street poles and the median doubles on the avenues, the crossing signals and gantry lamps, the Metro canopy, lit office windows that go dark after 21:00, the lit hospital board and white flood (it02_dusk_p1), the roof name frames lit, the floodlit dome, guard booth bulbs. No night photo of the three zones exists on Commons: the night is judged against the dusk frames and the CP night frames of the same office class until a dated online photo is found (owner 2026-11-28: no owner photos).",
    "accept": [
     "Fixed views it01_crossing, it01_metro_gate, it02_mamc_gate, it02_press_row, its1_front and its1_gate shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, no dark scene",
     "The top views it01_top, it02_top and its1_top shot at 22:00 and read: the lit roads and dark compounds",

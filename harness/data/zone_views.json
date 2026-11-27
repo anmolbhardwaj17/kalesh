@@ -1959,5 +1959,480 @@
     }
    }
   }
+ },
+ "PD-08": {
+  "_note": "Jama Masjid, steps and gates (P2-600, block sheet: the mosque on its hill is quiet ground, no combat, never entered in play; the steps are the old city's meeting place and its best view; anchor three domes, two minarets, the long steps). box_km: the four PD-08 tiles 1_-17, 1_-18, 2_-17, 2_-18 (x 0.25 to 0.75, y 4.0 to 4.5). The mosque (lm_jama_masjid, relation/3926057, Q233678) stands at [0.392, 4.187]; OSM puts Gate 1 south [0.399, 4.093], Gate 2 east [0.491, 4.198] and Gate 3 north [0.387, 4.274] (the P2-582 study had Gate 1 and Gate 3 the other way round). Views stand on the signed pieces round the hill (Jama Masjid Road, the food road, the east gali and the Meena Bazaar walk); pd08_photo_spot is the upper landing of the east steps, camera 6.7 m (about 5 m of steps plus eye height) over the gali at the gate foot. No drawn area yet: the place pd08 is kept in harness/data/blueprints/chandni_chowk_galis.json until B3-PD08-F draws jama_masjid_steps. Check: node tools/plots/zone_ground.mjs --zone PD-08.",
+  "area": "chandni_chowk_galis",
+  "box_km": [
+   0.25,
+   0.75,
+   4,
+   4.5
+  ],
+  "views": [
+   [
+    "pd08_top",
+    1071.6,
+    -3752.8,
+    -1,
+    320
+   ],
+   [
+    "pd08_east_steps",
+    1151.6,
+    -3729.8,
+    268,
+    1.7
+   ],
+   [
+    "pd08_photo_spot",
+    1116.6,
+    -3728.8,
+    50,
+    6.7
+   ],
+   [
+    "pd08_gate1_south",
+    1071.6,
+    -3618.4,
+    300,
+    1.7
+   ],
+   [
+    "pd08_gate3_north",
+    1002.1,
+    -3862.8,
+    173,
+    1.7
+   ],
+   [
+    "pd08_west_road",
+    915.6,
+    -3662.8,
+    90,
+    1.7
+   ],
+   [
+    "pd08_south_gali",
+    1120.8,
+    -3672.8,
+    290,
+    1.7
+   ],
+   [
+    "pd08_north_path",
+    1130.6,
+    -3862.8,
+    215,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no PD-08 rings yet: the PD-08 dressing task draws pd08_foot along the walks at the foot of the hill (the Meena Bazaar walk end, the east gali, the food road under Gate 1, about 450 m in the box) and pd08_ring along Jama Masjid Road round the west and north (about 520 m).",
+   "pd08_foot": {
+    "group": "foot",
+    "m": 450
+   },
+   "pd08_ring": {
+    "group": "ring",
+    "m": 520
+   }
+  },
+  "places": [
+   "pd08_east_steps",
+   "pd08_gate1_south",
+   "pd08_gate3_north"
+  ],
+  "report": {
+   "blueprint": "pd08",
+   "file": "harness/reports/zones/PD-08_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the PD-08 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd08 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "pd08_ring",
+     "allow": [
+      "car",
+      "auto",
+      "scooter",
+      "moto",
+      "cycle_rick",
+      "erick",
+      "cycle"
+     ]
+    },
+    "no_car": {
+     "ring": "pd08_foot",
+     "deny": [
+      "car"
+     ],
+     "_note": "the walks at the foot are scooter and foot only in final_network.json (w44830357.0, w1077602476.0, w44195470.1); the steps and the platform carry no vehicle at all"
+    }
+   },
+   "row10": {
+    "views": {
+     "pd08_east_steps": "steps",
+     "pd08_photo_spot": "steps",
+     "pd08_gate1_south": "road",
+     "pd08_gate3_north": "road",
+     "pd08_west_road": "road",
+     "pd08_south_gali": "gali",
+     "pd08_north_path": "walk"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: the steps hold sitters and climbers all day, densest at dusk (Ramadan evenings and Friday noon fuller still); pd08 day_p3 (2019-01-24, the east steps and gate), day_p1 (2023-03-06, Gate 1 from the road), dusk_p2 (2023-04-08, the Ramadan evening crowd), night_p2 (2024-11-27, the night market from the steps)",
+    "ranges": {
+     "day": {
+      "steps": [
+       20,
+       80,
+       0
+      ],
+      "road": [
+       10,
+       40,
+       0
+      ],
+      "gali": [
+       2,
+       12,
+       0
+      ],
+      "walk": [
+       5,
+       25,
+       0
+      ]
+     },
+     "dusk": {
+      "steps": [
+       30,
+       120,
+       0
+      ],
+      "road": [
+       15,
+       60,
+       0
+      ],
+      "gali": [
+       3,
+       15,
+       0
+      ],
+      "walk": [
+       8,
+       35,
+       0
+      ]
+     },
+     "night": {
+      "steps": [
+       5,
+       40,
+       0
+      ],
+      "road": [
+       8,
+       40,
+       0
+      ],
+      "gali": [
+       1,
+       8,
+       0
+      ],
+      "walk": [
+       3,
+       20,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "PD-11": {
+  "_note": "Daryaganj: Itwari Kitab Bazaar and Dilruba Talkies (P2-600, invented names; block sheet: books on the pavement on Sunday, small presses, a single-screen cinema, Ira Bose works above a press; anchor Delhi Gate in the road and the cinema's hand-painted hoarding). box_km: the two PD-11 tiles 3_-13 and 4_-13 (x 0.75 to 1.25, y 3.0 to 3.25). Delhi Gate (OSM way/973086054, Q5253759, ASI N-DL-3) stands at [1.087, 3.132] in the junction of Netaji Subhash Marg, Asaf Ali Road and the Daryaganj link road. The real Sunday book market moved in 2019 to Mahila Haat (way/1454838166, [0.667, 3.065]), 83 m west of the box: the game keeps the book trestles on the Asaf Ali Road pavement inside the box. The real Golcha cinema stands about 200 m north of the box (bus stop node/5732543215 [1.062, 3.391]); Dilruba Talkies stands in for it at [1.118, 3.222]. No drawn area yet: the place pd11 is kept in harness/data/blueprints/chandni_chowk_galis.json until B3-PD11-F draws daryaganj_kitab_bazaar. Dusk and night board photos are STAND-INS from the old city (the target board says so). Check: node tools/plots/zone_ground.mjs --zone PD-11.",
+  "area": "chandni_chowk_galis",
+  "box_km": [
+   0.75,
+   1.25,
+   3,
+   3.25
+  ],
+  "views": [
+   [
+    "pd11_top",
+    1621.6,
+    -2652.8,
+    -1,
+    320
+   ],
+   [
+    "pd11_delhi_gate",
+    1700.6,
+    -2702.8,
+    185,
+    1.7
+   ],
+   [
+    "pd11_cinema",
+    1711.6,
+    -2767.8,
+    112,
+    1.7
+   ],
+   [
+    "pd11_book_pavement",
+    1471.6,
+    -2639.3,
+    82,
+    1.7
+   ],
+   [
+    "pd11_metro_gate",
+    1561.6,
+    -2606.7,
+    20,
+    1.7
+   ],
+   [
+    "pd11_ansari_road",
+    1861.6,
+    -2663.8,
+    270,
+    1.7
+   ],
+   [
+    "pd11_daryaganj_road",
+    1774.6,
+    -2606.8,
+    315,
+    1.7
+   ],
+   [
+    "pd11_gate_from_south",
+    1681.6,
+    -2557.8,
+    15,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no PD-11 rings yet: the PD-11 dressing task draws pd11_road along both footways of Asaf Ali Road and Netaji Subhash Marg in the box (about 1100 m of footway) and pd11_ansari along Ansari Road and the link road (about 420 m).",
+   "pd11_road": {
+    "group": "road",
+    "m": 1100
+   },
+   "pd11_ansari": {
+    "group": "ansari",
+    "m": 420
+   }
+  },
+  "places": [
+   "pd11_delhi_gate",
+   "pd11_cinema",
+   "pd11_book_pavement"
+  ],
+  "report": {
+   "blueprint": "pd11",
+   "file": "harness/reports/zones/PD-11_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the PD-11 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd11 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "pd11_road",
+     "allow": [
+      "car",
+      "bus",
+      "auto",
+      "scooter",
+      "moto",
+      "cycle_rick",
+      "erick",
+      "cycle",
+      "van"
+     ]
+    }
+   },
+   "row10": {
+    "views": {
+     "pd11_delhi_gate": "road",
+     "pd11_cinema": "footpath",
+     "pd11_book_pavement": "footpath",
+     "pd11_metro_gate": "road",
+     "pd11_ansari_road": "footpath",
+     "pd11_daryaganj_road": "road",
+     "pd11_gate_from_south": "road"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: weekday traffic and a thin pavement crowd; Sunday (game day 7) the book pavement fills (pd11 day_p1 and day_p2, 2022-08-28, the Sunday book market); dusk and night ranges from the stand-in frames and general knowledge (presses shut by 20:00, the cinema crowd at the 21:00 show)",
+    "ranges": {
+     "day": {
+      "road": [
+       6,
+       30,
+       0
+      ],
+      "footpath": [
+       6,
+       35,
+       0
+      ]
+     },
+     "dusk": {
+      "road": [
+       8,
+       35,
+       0
+      ],
+      "footpath": [
+       8,
+       40,
+       0
+      ]
+     },
+     "night": {
+      "road": [
+       2,
+       15,
+       0
+      ],
+      "footpath": [
+       2,
+       20,
+       0
+      ]
+     }
+    },
+    "sunday": {
+     "footpath": [
+      30,
+      120,
+      0
+     ],
+     "_note": "pd11_book_pavement on game day 7 from 10:00 to 17:00 (the PD-11 life task)"
+    }
+   }
+  }
+ },
+ "PD-S1": {
+  "_note": "Red Fort: Lahori Gate, the covered bazaar, the ramparts (P2-600, block sheet: the finale, a climb and fight up the ramparts at dawn; seen from outside for the whole game, entered once; anchor the flag on the rampart). Reach S: 4 eye views of the outside and the approach inside the fort only; the covered bazaar arcade and the rampart stairs and walk come with M65 and M66. box_km: the PD-S1 tiles 4_-19 and 4_-20 (x 1.0 to 1.25, y 4.5 to 5.0). Every piece in the box is a set piece (status set, foot only, final_network.json w803023461, w80429911, w320362001, w80429861): walk_status ['set'] lets zone_ground count them (a mission set's own paths, ROAD_RULES.md). The box misses the west: Lahori Gate and its flag (way/80429907, [0.909, 4.762]) and most of Chhatta Chowk (way/80429800, [0.970, 4.766]) stand 30 to 90 m west of x 1.0, in the PD-01 tiles, so the views look west at them. Edge item: Salimgarh Fort (way/80431096, Q2336156, [1.305, 5.344]) is backdrop, 340 m north of the box. The study: harness/data/blueprints/red_fort_surroundings.json place pds1. Check: node tools/plots/zone_ground.mjs --zone PD-S1.",
+  "area": "red_fort_surroundings",
+  "box_km": [
+   1,
+   1.25,
+   4.5,
+   5
+  ],
+  "walk_status": [
+   "set"
+  ],
+  "views": [
+   [
+    "pds1_top",
+    1721.6,
+    -4292.8,
+    -1,
+    320
+   ],
+   [
+    "pds1_chhatta_mouth",
+    1661.6,
+    -4293.3,
+    270,
+    1.7
+   ],
+   [
+    "pds1_naubat_khana",
+    1687.1,
+    -4312.8,
+    110,
+    1.7
+   ],
+   [
+    "pds1_flag_view",
+    1651.6,
+    -4193.2,
+    310,
+    1.7
+   ],
+   [
+    "pds1_barracks_road",
+    1675.6,
+    -4152.8,
+    10,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no PD-S1 ring yet: the PD-S1 dressing task draws pds1_paths along the fort paths in the box (w803023461.1 to .3, w80429911.0, w320362001.0 and .1, w80429861.0, about 1000 m).",
+   "pds1_paths": {
+    "group": "paths",
+    "m": 1000
+   }
+  },
+  "places": [
+   "pds1_chhatta_mouth",
+   "pds1_naubat_khana"
+  ],
+  "report": {
+   "blueprint": "pds1",
+   "file": "harness/reports/zones/PD-S1_placement.json"
+  },
+  "_life": "no life record: a mission set has no free-roam traffic zone; the M65 and M66 tasks set their own actors. zone_life.js refuses the zone",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pds1 per100m.life names the evidence)",
+   "row10": {
+    "views": {
+     "pds1_chhatta_mouth": "path",
+     "pds1_naubat_khana": "path",
+     "pds1_flag_view": "lawn",
+     "pds1_barracks_road": "path"
+    },
+    "_ranges": "[min, max] people in view as the set is first seen (tourists by day; the fort shuts at dusk, guards only at night); pds1 day_p1 (2025-02-15, Chhatta Chowk), dusk_p1 (2019-08-24, Chhatta Chowk after dusk), night_p1 (2020-09-30, the fort lit at night). The M65 dawn has its own counts",
+    "ranges": {
+     "day": {
+      "path": [
+       10,
+       60,
+       0
+      ],
+      "lawn": [
+       3,
+       25,
+       0
+      ]
+     },
+     "dusk": {
+      "path": [
+       2,
+       15,
+       0
+      ],
+      "lawn": [
+       0,
+       6,
+       0
+      ]
+     },
+     "night": {
+      "path": [
+       0,
+       3,
+       0
+      ],
+      "lawn": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }

@@ -758,6 +758,8 @@ Decision: target board entries built from dated, licensed photos of the real pla
 Why: the owner, 2026-11-28: "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved". All 246 unsigned frames of 23 entries were signed that day.
 By: orchestrator, owner's words.
 
+## 2026-11-28 Frame planting recipes (P2-472)
+full: Lutyens sets and arterial roads from motorway to tertiary; light: market sets and minor roads; scrub: ridge_forest, riverside, rail_land; none: the airfield except its traffic islands (light). Why: owner note "flowers have this border and all"; Delhi Lutyens and arterial medians are fully planted.
 ## 2026-11-28 One reel rulebook (P2-486)
 Decision: harness/design/REELS.md is the one reel rulebook; CINEMATOGRAPHY.md is a 4-line pointer to it. A new owner note replaces its line there and never sits beside it; the old line and its date come here. The director and editor files point at REELS.md, name the preflight and the reel critic, and say makers never score.
 Why: the reel audit (2026-11-15, R4): "every one of your notes was appended as a patch. The old line was never deleted. An agent reading both picks one at random." Kept by replan RP-109 (decisions.md 2026-11-27 "Reel engine reopened").
@@ -784,3 +786,7 @@ By: planner P2-486.
 
 ## 2026-11-28 Cine core boundary (P2-487)
 The cine core lives in game/cine and never names game/debug: cam_path (maths), shot (schema, validator, old storyboard loader), cine_camera (render step and sim clock play with hand-back), cine_look (render quality). The reel rig keeps staging, markers and collider checks; the matte and the forced draw moved to game/debug/reel_matte.gd and reel_drawer.gd. In play, hour keys are not applied and an anchor is world only until the follow mode task. Criterion 2 ("same frames") is proven by identical per-frame camera poses, since pixels of two runs differ by run-to-run noise above 0.5 of 255 with no code change.
+- 2026-11-28 Owner takes no photos (inbox mmwzfi48j: 'i wont take photos u find online only'). Every reference is found online; no task, sheet or report lists owner photos as wanted; a missing dated photo gets a labelled stand-in and a later online search.
+
+## 2026-11-28 Station cinemas placed (P2-585)
+Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, tile -5_-15), not ST-03 or ST-05 as ZONE_BATCHES.md guessed. Imperial Cinema goes at the west end of ST-03 on Main Bazar near Chuna Mandi (not in OSM; estimate 28.6408, 77.2108); the ST-03 zone sheet (P2-604) confirms the spot. Why: OSM and the real street decide.

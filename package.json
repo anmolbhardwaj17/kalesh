@@ -11,6 +11,7 @@
     "landmarks": "node tools/bake/landmarks/build.mjs",
     "plots": "node harness/bin/passcache.mjs plots tools/plots/build.mjs",
     "vegetation": "node harness/bin/passcache.mjs vegetation tools/vegetation/build.mjs",
+    "vegetation:frame": "node harness/bin/passcache.mjs vegetation_frame tools/vegetation/frame.mjs",
     "libs": "node tools/libs/bake.mjs",
     "passes": "npm run plots && npm run vegetation && node tools/libs/bake.mjs && node harness/bin/shimmer.mjs layers",
     "build": "node harness/bin/godot.mjs check && node tools/libs/bake.mjs",
