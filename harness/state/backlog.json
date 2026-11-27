@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:07:24.639Z",
+  "updated": "2026-11-27T23:08:46.203Z",
   "phases": [
     {
       "id": "P0",
@@ -25358,12 +25358,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T22:48:42.394Z",
       "type": "bug",
-      "started": "2026-11-27T22:48:51.557Z"
+      "started": "2026-11-27T22:48:51.557Z",
+      "done": "2026-11-27T23:08:46.182Z",
+      "summary": "assembler.gd 621 to 571 lines (hinge report and body stats moved to assembler_report.gd, no behaviour change); ai/indicator_glow.gdshader listed in materials.json not_world. Checked (orchestrator): test_module_size and test_materials 12/12. Builder: test_module_size failed before (621 lines) and passes after; car_indicators and traffic_indicators 2/2 on rerun (one blink flake at load 28); full test:godot 529 passed, 3 failed: two timing flakes under load (pass alone) and test_bichhoo_gentle_pack 902 vs 900 triangles from P2-638 (P2-654). PR #391.",
+      "commit": "bdce759a4"
     },
     {
       "id": "P2-652",
