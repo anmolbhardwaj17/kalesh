@@ -1439,6 +1439,18 @@
         "by": "orchestrator",
         "note": "P3-005 moved to P2 priority 2; P2-543 added"
       }
+    },
+    {
+      "id": "RP-116",
+      "msg": "mmwytclwm",
+      "text": "When are we going to start working on the new districts, man? Also, those anti-aliasing and all, we had some 7 items, right? What's up with those?",
+      "at": "2026-11-27T10:05:26.882Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T10:05:26.882Z",
+        "by": "orchestrator",
+        "note": "Scaling pause ended 2026-11-27: main lane back on the golden fixes, the whole map and PD-02; scaling follow-ups P2-533, P2-534, P2-536, P2-542, P2-544 queued"
+      }
     }
   ]
 }
