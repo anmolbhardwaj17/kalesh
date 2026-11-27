@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:54:47.973Z",
+  "updated": "2026-11-27T21:57:11.068Z",
   "phases": [
     {
       "id": "P0",
@@ -21045,7 +21045,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Stale reel wording left for this task (code and its docs, out of P2-486's docs-only scope): docs/ARCHITECTURE.md 'Reel motion engine' paper border; harness/bin/motion.mjs and motion_lib.mjs paper border comments; harness/bin/reel.mjs soft shadow text card; harness/bin/brief_lib.mjs line 268 still lists CINEMATOGRAPHY.md for reel briefs (point it at REELS.md only); harness/assets/fonts/README.md names Magnuvo for the title (REELS.md: KALESH is the owner wordmark, never typed)."
@@ -21053,7 +21053,10 @@
       "created": "2026-11-26T22:07:31.284Z",
       "type": "tooling",
       "lane": "reel",
-      "started": "2026-11-27T21:33:40.680Z"
+      "started": "2026-11-27T21:33:40.680Z",
+      "done": "2026-11-27T21:57:11.044Z",
+      "summary": "reel.mjs is a thin CLI (plates, scout); motion.mjs is the one path to a cut, both over the new harness/cine (plates, compose, grade, audio, ff); paper border, default drop shadow, boil default, slow playback and plate zoom creep deleted; Helvetica title, orange rule and ffmpeg assembly gone; validateEdit refuses rate other than 1, plate scale keys, plates longer than their source and subtitles over 42 characters or on two lines; brief_lib reel briefs name REELS.md only; the font README drops Magnuvo. Checked (orchestrator): harness/cine, motion_lib and reel_lib tests 39 passed and 1 render test skipped (it passed under the heavy lock for the builder), brief.test 22/22 after merging main. PR #381.",
+      "commit": "6936c28f8"
     },
     {
       "id": "P2-489",
