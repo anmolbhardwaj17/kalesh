@@ -1012,3 +1012,4 @@
 {"id":"mmwytgrgj","ts":"2026-11-27T10:06:25.795Z","text":"Do we have any task in the pipeline which needs fable, like for proper thinking and all? If yes, tell me.","source":"terminal"}
 {"id":"mmwytilv6","ts":"2026-11-27T10:07:51.858Z","text":"whole map plan I understand, but I thought we already did that.","source":"terminal"}
 {"id":"mmwytk08j","ts":"2026-11-27T10:08:57.139Z","text":"Okay, so you have divided this thing into 7 parts. Are those all proper? Properly decided what needs to be done and all, properly clean way? Or do you think it needs a proper checkup again? Maybe we are missing something. That's why I'm asking.","source":"terminal"}
+{"id":"mmwytl6aa","ts":"2026-11-27T10:09:51.635Z","text":"Can we do this fresh planner on Fable rather than Opus so that it can figure out more edge cases much stronger output?","source":"terminal"}
