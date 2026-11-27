@@ -825,3 +825,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:31 mentor message mmwyt73da handled (triage answer): Done: Play now opens the Baleno (PR 324); the play copy is built at 7cc94ae1.
 - 2026-11-27 15:31 mentor message mmwytaa4u handled (triage answer): Yes, in the plan: climbing onto cars, autos, barriers and low roofs (P3-008, mantle to 2.2 m) and the vault over low things exists from P1-022; they come in the on-foot phase.
 - 2026-11-27 15:32 [P2-541] start (attempt 1): golden_pd01_solid: SCRIPT ERROR 'Left operand of is is a previously freed instance' on main
+- 2026-11-27 15:33 [P2-544] added: People GPU cost margin at the golden street crossing chowk (0.6 ms line) (type system)
