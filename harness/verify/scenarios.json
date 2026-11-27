@@ -1932,6 +1932,52 @@
       "_note": "P2-509. The baked libraries for the infrastructure kits: the ITO flyover's tiles read their kit surfaces from the store at boot and while the vehicle drives over the flyover (route ito_flyover, real inputs), none built in script. Shots baked_libs_ito_start, baked_libs_ito_drive."
     },
     {
+      "name": "kit_residency",
+      "query": "spawn=chandni_chowk_east",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/kit_residency.js",
+          "timeout": 180000,
+          "data": "harness/data/fixtures/stream_routes.json",
+          "params": {"maxMB": 1200, "places": ["india_gate"]}
+        }
+      ],
+      "_note": "P2-510. Video memory by district: boots on the golden street, reads city('vram') (engine totals, texture bytes per owner, the kit residency set), teleports to India Gate (under 2 s with the district swap) and reads again. Each place under 1,200 MB of video memory. Shots kit_residency_golden, kit_residency_india_gate."
+    },
+    {
+      "name": "kit_residency_drive",
+      "query": "spawn=chandni_bollards_nsm",
+      "scene": "city",
+      "solo": true,
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/kit_residency_drive.js",
+          "timeout": 600000,
+          "data": "harness/data/fixtures/district_routes.json",
+          "params": {"kmh": 80, "maxMB": 1200, "route": "golden_cp"}
+        }
+      ],
+      "_note": "P2-510. The kit residency set on a drive: the car from the golden street (pin chandni_bollards_nsm) to Connaught Place at 80 km/h on route golden_cp of district_routes.json (tools/fixtures/gen_district_routes.mjs), real inputs only. Every frame recorded and each over 33 ms printed with its split; the set's own tick at most 4 ms, every kit loaded ahead (no bind at a tile's attach), kits loaded and freed on the way, video memory under 1,200 MB at the end; the machine load printed. Shots kit_residency_drive_start, kit_residency_drive_cp."
+    },
+    {
+      "name": "kit_residency_drive_off",
+      "query": "spawn=chandni_bollards_nsm&style-off=residency",
+      "scene": "city",
+      "solo": true,
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/kit_residency_drive.js",
+          "timeout": 600000,
+          "data": "harness/data/fixtures/district_routes.json",
+          "params": {"kmh": 80, "maxMB": 1200, "route": "golden_cp"}
+        }
+      ],
+      "_note": "P2-510. The A/B of kit_residency_drive: the same drive with every kit loaded from boot (--style-off=residency): the long frames and video memory without the residency set, so a long frame of kit_residency_drive that shows here too is not the set's. Not in quick."
+    },
+    {
       "name": "city_path_cp_radial_60",
       "query": "light=afternoon",
       "perf": true,
