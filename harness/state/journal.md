@@ -1108,3 +1108,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 00:16 [P2-637] added: Sign names files for the five new Purani Dilli areas (names.test red on main) (type content)
 - 2026-11-28 00:18 [P2-635] start (attempt 1): golden_pd01_empty_car unstable: a traffic body passes the empty car without slowing in some runs
 - 2026-11-28 00:18 [P2-637] start (attempt 1): Sign names files for the five new Purani Dilli areas (names.test red on main)
+- 2026-11-28 00:21 [P2-637] done: Sign names for meethi_baoli (68 names, 14 kinds), bazaar_dastarkhwan (69, 15), daryaganj_kitab_bazaar (62, 12), jama_masjid_steps (62, 14, dignified boards near the mosque), sitara_itwar_bazaar (61, 14): invented, Latin and Devanagari, no Urdu script yet (left for a later pass rather than guess the spelling). Checked (orchestrator): names.test 81/81, names sampled. PR 360.
