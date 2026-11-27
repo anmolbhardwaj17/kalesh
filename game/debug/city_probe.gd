@@ -36,6 +36,9 @@
 ##   boards {at: [x, z], radiusM, list}  the shop board census (P2-362, game/debug/board_census.gd): every front board of
 ##                            the live tiles, its bay's room and the cells the kit shader can draw on it: {boards, shops,
 ##                            matched, mismatched, noRoom, byKit, byTrade, bad, list}
+##   shops {at: [x, z], radiusM, hours: [h], list}  the shop census by hour (P2-435, game/debug/shop_census.gd): every
+##                            shop front of the live tiles, open or shut at each hour by the shop hours of the kit shader
+##                            (game/world/kits/shop_hours.gd): {shops, byKit, hours: [{hour, kitShut, open, share}]}
 ##   surface {points: [[x, z]]}  for each point a ray down from above everything against the colliders, and the highest
 ##                            drawn surface there: [{x, z, hit, colliderY, drawn, drawnY, material, gapM}]
 ##   watch {on}               starts ({on: true}) or stops ({on: false}) a per-tick record of the player against the drawn
@@ -177,6 +180,9 @@ func hook(a: Array) -> Dictionary:
 		"boards":
 			# (P2-362) the shop board census: every front board of the live tiles against its bay's room (board_census.gd)
 			return load("res://debug/board_census.gd").run(city, o)
+		"shops":
+			# (P2-435) the shop census by hour: open and shut fronts of the live tiles at each hour (shop_census.gd)
+			return load("res://debug/shop_census.gd").run(city, o)
 		"tunnel_tex":
 			# the owner's images in the tunnel materials (P2-074): {on: false} shows the procedural surfaces (the A/B)
 			if city.infra == null:
@@ -198,7 +204,7 @@ func hook(a: Array) -> Dictionary:
 			out["readMs"] = _ds.read_ms if _ds != null else 0.0
 			out["offCells"] = _off_cells()
 			return {"ok": true, "result": out}
-	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, boards, tunnel_tex, watch)" % cmd}
+	return {"ok": false, "error": "city(cmd, opts): unknown cmd '%s' (pins, landmarks, kit, geo, screen, mirror, surface, boards, shops, tunnel_tex, watch)" % cmd}
 
 
 ## The named debug child node, made from `script` on first use.

@@ -1,0 +1,67 @@
+## (P2-435) The shop census by hour of the live city: debug hook city('shops', {at: [x, z], radiusM, box, hours, list}).
+## Every shop front (a kit module of design "shop") of the streamed tiles within radiusM of `at`, open or shut at each
+## hour by the shop hours the kit shader draws (game/world/kits/shop_hours.gd, the copy of shop_hours.gdshaderinc): the
+## hour's light from the day curve (game/render/day_cycle.gd), its kit_shut, and each shop's shutter from its bay's
+## place and its trade. A shop counts open when its shutter is less than half down. Reads only.
+extends RefCounted
+
+const ShopHours := preload("res://world/kits/shop_hours.gd")
+const DayCycle := preload("res://render/day_cycle.gd")
+const Rooms := preload("res://world/kits/interior_rooms.gd")
+const HOURS := [7.0, 8.0, 10.0, 12.0, 15.0, 18.0, 19.0, 20.0, 21.0, 22.0, 0.0]
+
+
+## {shops, byKit: {kit: n}, byTrade: {trade: n}, hours: [{hour, kitShut, open, share}], list (with `list`: per shop
+## {x, z, kit, trade, shut: [per hour]})}
+static func run(city: Node, o: Dictionary) -> Dictionary:
+	var b: RefCounted = city.get("buildings")
+	if b == null or b.get("root") == null:
+		return {"ok": false, "error": "city(shops): no buildings system in this city"}
+	var lib: RefCounted = b.lib
+	var at: Variant = o.get("at", null)
+	var r2 := float(o.get("radiusM", 0.0))
+	r2 *= r2
+	# (or a box [x0, x1, z0, z1] in world metres: the golden corridor, harness/data/zone_views.json box_km)
+	var box: Variant = o.get("box", null)
+	var hours: Array = o.get("hours", HOURS)
+	var shuts := []
+	for h: Variant in hours:
+		shuts.append(ShopHours.kit_shut(DayCycle.at(float(h))))
+	var opened := []
+	opened.resize(hours.size())
+	opened.fill(0)
+	var rep := {"shops": 0, "byKit": {}, "byTrade": {}, "hours": [], "list": []}
+	for n: Node in (b.root as Node).get_children():
+		var mmi := n as MultiMeshInstance3D
+		if mmi == null or not mmi.has_meta("module") or mmi.multimesh == null:
+			continue
+		var mid := str(mmi.get_meta("module"))
+		if str(lib.design_of.get(mid, "")) != "shop":
+			continue
+		var kit := str(lib.kit_of.get(mid, mid.get_slice(".", 0)))
+		var mm := mmi.multimesh
+		for i in mm.instance_count:
+			var p := mmi.global_transform * mm.get_instance_transform(i).origin
+			if at is Array and r2 > 0.0 and Vector2(p.x - float(at[0]), p.z - float(at[1])).length_squared() > r2:
+				continue
+			if box is Array and (p.x < float(box[0]) or p.x > float(box[1]) or p.z < float(box[2]) or p.z > float(box[3])):
+				continue
+			var ca := mm.get_instance_custom_data(i).a
+			var room := ShopHours.shop_room(ca)
+			var trade: String = Rooms.ROOMS[room] if room >= 0 and room < Rooms.ROOMS.size() else ""
+			rep.shops = int(rep.shops) + 1
+			rep.byKit[kit] = int(rep.byKit.get(kit, 0)) + 1
+			rep.byTrade[trade] = int(rep.byTrade.get(trade, 0)) + 1
+			var row := []
+			for k in hours.size():
+				var s := ShopHours.shut(p, ca, float(shuts[k]))
+				row.append(snappedf(s, 0.01))
+				if s < 0.5:
+					opened[k] = int(opened[k]) + 1
+			if o.get("list", false):
+				(rep.list as Array).append({"x": snappedf(p.x, 0.01), "z": snappedf(p.z, 0.01), "kit": kit, "trade": trade, "shut": row})
+	for k in hours.size():
+		var n_shops := maxi(int(rep.shops), 1)
+		(rep.hours as Array).append({"hour": hours[k], "kitShut": snappedf(float(shuts[k]), 0.001), "open": opened[k],
+			"share": snappedf(float(opened[k]) / float(n_shops), 0.001)})
+	return {"ok": true, "result": rep}

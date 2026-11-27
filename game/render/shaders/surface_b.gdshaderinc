@@ -1196,7 +1196,8 @@ void fragment() {
 				vec2 gx = (room_uv(hx, rb) - iu) * blur;
 				vec2 gy = (room_uv(hy, rb) - iu) * blur;
 				vec3 day = nt < 0.999 ? room_tone(room_tex_grad(room, iu, gx, gy), h.z) : vec3(0.0);
-				vec3 ngt = nt > 0.001 ? room_tone(room_tex_grad(room + ROOM_N, iu, gx, gy), h.z * 0.6) : vec3(0.0);
+				// (P2-435) a lit shop room falls off toward its back from the tubes at its front (back to front 0.62, was 0.75)
+				vec3 ngt = nt > 0.001 ? room_tone(room_tex_grad(room + ROOM_N, iu, gx, gy), h.z * (win ? 0.6 : 0.9)) : vec3(0.0);
 				// (the night images share one orange grade; Delhi shops burn white tubes: pulled part way to neutral)
 				ngt = mix(ngt, vec3(luma(ngt)), 0.3) * vec3(0.93, 1.0, 1.12);
 				// by day the room is lit by the street's daylight through its front and its own tubes: the street's fill

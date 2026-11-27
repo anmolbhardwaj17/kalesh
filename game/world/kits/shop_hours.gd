@@ -1,0 +1,60 @@
+## (P2-435) The shop hours of game/render/shaders/shop_hours.gdshaderinc in GDScript, for the census (debug hook
+## city('shops'), game/debug/shop_census.gd) and the tests: the project global kit_shut for an hour's light, and how far
+## each shop's shutter is down from its bay's place and its trade. The shader stays the one that draws; this copy must
+## give the same answer (test_shop_hours.gd reads the shader's tables and compares them with these).
+extends RefCounted
+
+## the share of each trade (interior_rooms.gd ROOMS order) still open at night, and already open at first light: the
+## same numbers as SHOP_LATE and SHOP_EARLY of shop_hours.gdshaderinc
+const SHOP_LATE := [0.2, 0.75, 0.3, 0.3, 0.15, 0.0, 1.0, 0.2, 0.1, 0.35, 0.8, 0.25, 0.9, 0.2]
+const SHOP_EARLY := [0.0, 0.35, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6, 0.0, 0.95, 0.0]
+## interior_rooms.gd FOLD: a shop drawn as a folded room carries its room code plus this
+const ROOM_FOLD := 32
+
+
+## The shader's hash12 (Dave Hoskins), in single floats as near as GDScript allows.
+static func hash12(p: Vector2) -> float:
+	var p3 := Vector3(fposmod(p.x * 0.1031, 1.0), fposmod(p.y * 0.1031, 1.0), fposmod(p.x * 0.1031, 1.0))
+	var d := p3.dot(Vector3(p3.y, p3.z, p3.x) + Vector3(33.33, 33.33, 33.33))
+	p3 += Vector3(d, d, d)
+	return fposmod((p3.x + p3.y) * p3.z, 1.0)
+
+
+## The shop room of a bay's custom data (its fourth float), or -1.
+static func shop_room(custom_a: float) -> int:
+	var r := int(floor(custom_a * 0.5)) - 1 if custom_a >= 2.0 else -1
+	return r - ROOM_FOLD if r >= ROOM_FOLD else r
+
+
+## How far down a shop's shutter is (0 open, 1 shut) at the global kit_shut, as shop_shut() of the shader.
+static func shut(o: Vector3, custom_a: float, kit_shut: float) -> float:
+	var c := Vector2(floor(o.x * 4.0), floor(o.z * 4.0))
+	var h1 := hash12(c * 0.71 + Vector2(11.3, 4.7))
+	var h2 := hash12(c * 0.43 + Vector2(2.9, 17.1))
+	var h3 := hash12(c * 0.29 + Vector2(23.5, 8.3))
+	var room := shop_room(custom_a)
+	var known := room >= 0 and room < 14
+	var day := 1.0 if h1 <= 0.04 else 0.0
+	var t0 := 0.05 + 0.85 * h2
+	if kit_shut > 1.0:
+		var early: float = SHOP_EARLY[room] if known else 0.2
+		return maxf(day, (1.0 if h3 >= early else 0.0) * smoothstep(t0, t0 + 0.05, kit_shut - 1.0))
+	var late: float = SHOP_LATE[room] if known else 0.2
+	return maxf(day, (1.0 if h3 >= late else 0.0) * smoothstep(t0, t0 + 0.05, kit_shut))
+
+
+## The dawn weight of a light preset (stylised_b.gd _dawn_weight): 1 at first light, 0 by mid morning and by night.
+static func dawn_weight(light: Resource) -> float:
+	if float(light.sun_azimuth_deg) > 180.0 or float(light.sun_elevation_deg) < -5.0:
+		return 0.0
+	return clampf((20.0 - float(light.sun_elevation_deg)) / 13.0, 0.0, 1.0) * clampf((0.7 - float(light.night)) / 0.3, 0.0, 1.0)
+
+
+## The project global kit_shut for a light preset (stylised_b.gd light_environment sets it from this): 0 by day, rising
+## to 1 as the night comes, 1 plus the dawn left from first light.
+static func kit_shut(light: Resource) -> float:
+	# (P2-435) the shops close from 20:00 (night 0.935 on the day curve) to 20:30 (night 1): the market's fronts stay open
+	# through the dusk and the early evening, three in four or more until 20:00 (they shut from 19:00 before)
+	var shut_night := clampf((float(light.night) - 0.93) / 0.07, 0.0, 1.0)
+	var shut_dawn := dawn_weight(light)
+	return shut_night if shut_night >= shut_dawn else 1.0 + shut_dawn

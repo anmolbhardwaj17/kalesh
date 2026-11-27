@@ -2,12 +2,15 @@
 // built (rolled up by day) to 1 down to the step, from its bay's place, its trade (the room code in the custom data:
 // interior_rooms.gd encode, ROOMS order) and kit_shut (0 by day to 1 at night; over 1 in the morning, 2 at first light).
 // Each shop closes at its own point of the evening; SHOP_LATE is the
-// share of a trade still open at night (the bazaars stay lit into the night, owner photo 02 and the layout study: about
-// half the shops open, sweets, tea and chemists nearly all, hardware and offices few); a few shops stay shut on any day.
+// share of a trade still open at night (the bazaars stay lit into the night, owner photo 02 and the layout study; about
+// one in three since P2-435, below); a few shops stay shut on any day.
 // The goods out front go in with the shutter, and (round 2) the shop's own front boards and their light on the
 // pavement go dark with it (surface_b.gdshaderinc board_dark, sign_pool.gdshader). One copy for the kit shaders and the
 // sign pools: the includer declares `global uniform float kit_shut` and `hash12` first.
-const float SHOP_LATE[14] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4 };
+// (P2-435) about one shop in three open at 22:00 (GOLDEN_STREET.md: "a few shop interiors glow", the Radio Market's
+// shutters down with 1 to 3 left open; the look-judge PD-01 census): was about half; tea, sweets, chemists, hotel desks
+// still nearly all, jewellers and hardware few
+const float SHOP_LATE[14] = { 0.2, 0.75, 0.3, 0.3, 0.15, 0.0, 1.0, 0.2, 0.1, 0.35, 0.8, 0.25, 0.9, 0.2 };
 // (round 2) the share of each trade already open at dawn (kit_shut over 1, stylised_b.gd light_environment): the tea
 // stalls and the halwais' morning fry, a chemist now and then, the hotel desks; the bazaar itself opens through the
 // morning (owner's time picker P2-319: at dawn round 1 showed the phone and cloth shops open as at night)
