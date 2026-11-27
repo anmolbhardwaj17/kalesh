@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:26:03.573Z",
+  "updated": "2026-11-27T15:26:09.782Z",
   "phases": [
     {
       "id": "P0",
@@ -23070,7 +23070,9 @@
       "kind": "polish",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Checkpoint 2026-11-27: lm_gurudwara critic 6.81 (shape 7, size 8, material 6.5, wear 6, detail 6.5, mounting 7, light 7, game 6.5); P2-371 criterion 2 (7.0) rides on this task. Also: script on the counter boards, shoes and head covers behind the counter windows, stain and weathering on the marble, the three-dome cluster of photo C7. The khaki block is in its own priority 1 task."
+      ],
       "created": "2026-11-27T14:09:03.066Z",
       "type": "landmark"
     },
