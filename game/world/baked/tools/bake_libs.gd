@@ -1,7 +1,7 @@
 ## Offline step of the baked libraries (P2-509), run by tools/libs/bake.mjs (and so by `npm run build`), never by the game:
 ##   godot --headless --path game -s res://world/baked/tools/bake_libs.gd [-- --tiles=res://world/tiles/ --only=<lib>[/<id>] --check]
 ## Brings every entry of the store (baked_libs.gd) up to date for the tile folder: the area kits' module surfaces, the
-## landmark recipes of the folder's landmarks and the infrastructure kits of its tiles. An entry whose key matches is
+## landmark recipes of the folder's landmarks, the infrastructure kits of its tiles and their plot dressing (P2-518). An entry whose key matches is
 ## left alone, so after a source change only what that source builds is made again. `--only=kits/bazaar` (or
 ## `landmarks/red_fort`, `infra/-2_-14`, or a whole library) drops those entries first and builds them again: the dev
 ## path for one kit. `--check` builds nothing and lists the stale entries. Prints one `bake_libs:` line per library and
@@ -13,6 +13,8 @@ const Library := preload("res://world/kits/module_library.gd")
 const KitBuild := preload("res://world/landmarks/kit_build.gd")
 const TileIndex := preload("res://world/streaming/tile_index.gd")
 const Infra := preload("res://world/systems/infra.gd")
+const PlotStatic := preload("res://world/plots/plot_dress_static.gd")
+const PlotKit := preload("res://world/plots/plot_kit.gd")
 
 var _ran := false
 
@@ -64,7 +66,7 @@ func run(o: Dictionary) -> String:
 	if not o.check:
 		for one: Array in o.only:
 			# ("infra" is the tile folder's own library, Infra.store_of)
-			var lib: String = Baked.lib_for(one[0], o.tiles) if one[0] in ["infra", "landmarks"] else one[0]
+			var lib: String = Baked.lib_for(one[0], o.tiles) if one[0] in ["infra", "landmarks", "plots"] else one[0]
 			if one[1] != "":
 				print("bake_libs: dropped %d file(s) of %s/%s" % [Baked.drop(lib, one[1]), lib, one[1]])
 			elif DirAccess.dir_exists_absolute(Baked.DIR + lib):
@@ -108,6 +110,19 @@ func run(o: Dictionary) -> String:
 		_line(infra.store, t2, todo.size())
 		infra = null
 		host.free()
+	if wanted(o.only, "plots") and not (index.plots.get("tiles", {}) as Dictionary).is_empty():
+		var t3 := Time.get_ticks_msec()
+		var lib := PlotStatic.store_of(o.tiles)
+		var todo := []
+		for tid: String in index.plots.tiles:
+			var path: String = o.tiles + "plots/%s.json" % tid
+			if wanted(o.only, "plots", tid) and FileAccess.file_exists(path) and not Baked.has(lib, tid, PlotStatic.key_of(path)):
+				todo.append(tid)
+		stale.append_array(todo.map(func(t: String) -> String: return lib + "/" + t))
+		if not o.check:
+			PlotKit.warm()
+			_pool(todo.size(), func(i: int) -> void: PlotStatic.of(o.tiles, todo[i]))
+		_line(lib, t3, todo.size())
 	if o.check:
 		print("bake_libs: %d stale%s" % [stale.size(), (": " + ", ".join(PackedStringArray(stale))) if not stale.is_empty() else ""])
 	print("bake_libs: done in %d ms" % (Time.get_ticks_msec() - t0))

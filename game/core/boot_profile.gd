@@ -11,6 +11,8 @@ static var _laps: Array = []
 static var _last := 0
 static var _start := 0
 static var _done := {}
+## (P2-518) the stream core's bursts before ready (the spawn ring, the car's ring): their lastBurst records
+static var _bursts: Array = []
 ## Engine ms of the first frame the game drew (GameArgs connects it at start), -1 before.
 static var _first_frame := -1
 
@@ -25,9 +27,21 @@ static func first_frame() -> void:
 static func start() -> int:
 	_laps = []
 	_done = {}
+	_bursts = []
 	_start = Time.get_ticks_msec()
 	_last = _start
 	return _start
+
+
+## True from the city's setup to its ready (the boot's own bursts).
+static func booting() -> bool:
+	return _start > 0 and _done.is_empty()
+
+
+## Records one finished burst of the stream core while the boot runs (none after ready).
+static func burst(b: Dictionary) -> void:
+	if _done.is_empty() and _start > 0:
+		_bursts.append(b.duplicate())
 
 
 ## Ends a lap: the ms since the last lap (or the start) under `name`. Returns the engine time in ms.
@@ -52,16 +66,27 @@ static func finish(core: Object) -> String:
 	for l: Array in _laps:
 		laps[l[0]] = l[1]
 	_done = {"laps": laps, "startedAtMs": _start, "prepareMs": prep, "attachMs": attach, "baked": Baked.info(), "preload": load("res://core/boot_preload.gd").info(),
-		"firstFrameMs": _first_frame, "readyAtMs": Time.get_ticks_msec()}
+		"firstFrameMs": _first_frame, "readyAtMs": Time.get_ticks_msec(), "framesDrawn": Engine.get_frames_drawn(), "pipelines": _pipelines(), "bursts": _bursts}
 	return " (boot: %s; prepare %s)" % [_join(laps, 0.0), _join(prep, 50.0)]
 
 
 ## What `state().world.boot` reports: {laps: {setup, first_ring, landmarks, rooms} ms, startedAtMs (engine ms at the
 ## city's setup), prepareMs: {system: worker ms summed over the boot's tiles}, attachMs: {"system:op": ms}, baked:
 ## baked_libs.gd info(), preload: boot_preload.gd info() {files, ms}, firstFrameMs and readyAtMs (engine ms of the first
-## drawn frame and of ready)}; {} before ready.
+## drawn frame and of ready), framesDrawn by ready and pipelines (render pipelines compiled by ready, by source)}; {}
+## before ready; bursts: the stream core's bursts before ready (stream_core.gd last_burst each).
 static func info() -> Dictionary:
 	return _done
+
+
+## (P2-518) Render pipelines compiled so far by source {canvas, mesh, surface, draw, specialization}: what the first
+## frames of the city wait on.
+static func _pipelines() -> Dictionary:
+	return {"canvas": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS),
+		"mesh": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_MESH),
+		"surface": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SURFACE),
+		"draw": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_DRAW),
+		"specialization": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_SPECIALIZATION)}
 
 
 ## "a 12, b 30" for the entries at or over `floor`, longest first. Pure.

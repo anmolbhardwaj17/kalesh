@@ -1,5 +1,5 @@
 // P2-509: the baked libraries at work. The game boots at the scenario's spawn pin and the script reads the boot
-// profile (state().world.boot): the libraries named in params.boot (kits, landmarks, infra) came from the store
+// profile (state().world.boot): the libraries named in params.boot (kits, landmarks, infra, plots: P2-518) came from the store
 // (game/world/baked/lib/, tools/libs/bake.mjs) with nothing built in script, and the time to ready. Then the vehicle
 // drives params.route of city_routes.json (real inputs) while the ring streams on, and the libraries in params.drive
 // must have read their new entries from the store too. Shots baked_libs_<params.tag>_start and _drive show the street

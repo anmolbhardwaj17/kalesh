@@ -176,3 +176,19 @@ func test_parked_picks_read_the_warm_cache_on_a_worker() -> void:
 					n += 1
 		out["n"] = n)
 	t.ok(done, "parked picks after the main thread's warm read only the cache (%d models warm, %d picks)" % [warm.size(), int(out.get("n", 0))])
+
+
+## (P2-518) The boot loads the parked models on a Thread of its own (boot_preload.gd) while the scene loads: from a cold
+## cache that warm must finish with the main thread spinning, or the boot would wait on it.
+func test_parked_warm_runs_cold_on_a_thread() -> void:
+	VehicleSet.VehicleModels.clear()
+	var th := Thread.new()
+	th.start(func() -> Array: return VehicleSet.warm("parked"))
+	var t0 := Time.get_ticks_msec()
+	while th.is_alive() and Time.get_ticks_msec() - t0 < SPIN_MS * 2:
+		OS.delay_usec(500)
+	var done := not th.is_alive()
+	while th.is_alive():
+		await tree.process_frame
+	var got: Array = th.wait_to_finish()
+	t.ok(done and got.size() > 0, "the parked models load cold on a thread without the main thread (%d models, %d ms)" % [got.size(), Time.get_ticks_msec() - t0])

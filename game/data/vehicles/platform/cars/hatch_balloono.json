@@ -1,0 +1,18 @@
+{
+  "_doc": "Build sheet hatch_balloono (P2-450): the Maroota Balloono, the common Delhi premium hatch, its body the imported model pack hatch_balloono (tools/vehicles/bodies/hatch_balloono.parts.json through the body intake, public/assets/vehicles/packs/hatch_balloono.glb) with the file's own wheels, on the mono_fwd chassis with the K12N engine (the same 1.2 DualJet and 5-speed as the Desire). extra_mass_kg is the driver. No public source gives the 2022 Baleno 1.2's 0 to 100 km/h or 100 to 0 m (the body file's sheet names the pages read; P2-450 also read the CarDekho 2022 road test, which gives none): zero_100_s is the Desire's measured 12.0 s (Autocar India 2020, the same K12N engine and 5-speed) times the mass ratio with a driver ((955 + 75) / (898 + 75) = 1.059): 12.7 s, as hatch_mule (P2-447) holds the same engine to; brake_100_m is the Desire's 44.66 m (CarDekho 2019, the same maker's platform). Both named here as stand-ins for the check, not Balloono figures (decisions.md 2026-11-27 P2-450). The car bay: vehicle('use', {id: 'hatch_balloono'}); the street: --vehicle=hatch_balloono.",
+  "id": "hatch_balloono",
+  "name": "Maroota Balloono",
+  "chassis": "mono_fwd",
+  "body": "hatch_balloono",
+  "engine": "k12n_88",
+  "extra_mass_kg": 75,
+  "paints": "car",
+  "_paints": "A colour of the car list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd), as the Desire and the Yatriga.",
+  "wear": 0.1,
+  "camera_view": "wide",
+  "rim": "alloy_6",
+  "zero_100_s": 12.7,
+  "_zero_100_s": "stand-in: the Desire's 12.0 s scaled by the mass ratio (same engine and gearbox), as hatch_mule; no public source gives the Balloono's",
+  "brake_100_m": 44.66,
+  "_brake_100_m": "stand-in: the Desire's figure (same maker's platform, 185 against 195 mm tyres); no public source gives the Balloono's"
+}

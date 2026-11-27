@@ -664,3 +664,17 @@ By: builder P2-535.
 - Why: at 200 km/h into PD-01 the first stand-in body cost 22 to 33 ms (pipelines made as its node entered the tree), the crowd's and animals' first nodes 12 to 25 ms a tick, and every painted copy of a model mesh 4 to 10 ms (read back from the GPU). Made at the start they cost frames nobody drives through; stream_200_pd01 went from 1 to 3 frames over 33 ms to 0.
 By: builder P2-540.
 
+## 2026-11-27: Plot dressing from the baked store, one frame before the city's setup, the boot preload held to ready (P2-518)
+Decision: the still part of each tile's plot dressing (walls, props, paint, walk solids) is a fourth baked library (plots_<folder>, keyed by its builder's sources and the tile file's md5; the parked vehicles stay live). At boot the game draws one frame before the city's setup, compiles world_stream.gd's script tree on the main thread while the preload threads load, warms the parked vehicle models on a thread, holds the preloaded kit textures until the city is ready, and reads the boot's tiles on high priority pool tasks (teleports stay low priority).
+Why: first frame 3.4 to 1.6 s and the city load 2.4 to 1.8 s (the first ring 1.5 to 0.6 s once the kit residency stopped loading the textures the preload had just let go). A drawn frame of the scene before the setup is what a player sees as the game starting; the threaded GDScript load was tried and was slower (1.0 s against 0.7 s on the main thread).
+By: builder P2-518.
+
+## 2026-11-27: The Balloono's 0 to 100 and 100 to 0 are named stand-ins (P2-450)
+Decision: hatch_balloono_accel holds the Balloono to 12.7 s (the Desire's 12.0 s, same K12N engine and 5-speed, times the mass ratio with a driver, as hatch_mule) and hatch_balloono_brake to the Desire's 44.66 m, both within 15 percent, and the build sheet names them as stand-ins. No public source gives a timed 0 to 100 or a braking distance for the 2022 Baleno 1.2 (P2-446's sheet lists the pages read; the CarDekho 2022 road test read in P2-450 gives none).
+Why: criterion 4 asks for the sheet's figures or the name of the missing one; a check against the sister car keeps the course honest until a road test appears.
+By: builder P2-450.
+
+## 2026-11-27: Import intake map keys `recolour` and `wheels.hub` (P2-450)
+Decision: the Baleno file paints things the real car does not have (blue calipers, the tail lamps' red housing texture inside the head lamps, a cyan belt strip, a mid grey tyre) and holds every wheel's discs and front calipers in one node; the parts map gets `recolour` (vertex colours to one colour with the luminance kept, or flat in a box) and `wheels.hub` (each drawn wheel takes that node's triangles near its own hub), instead of editing the raw file.
+Why: the raw files stay the owner's untouched downloads; both keys are small, data-driven and reusable by the next three imports.
+By: builder P2-450.
