@@ -2129,7 +2129,7 @@
         "mmwhwjb67"
       ],
       "said": "looks too cartoony, kiddish colours; captions too rounded, not a modern way to show subtitles",
-      "rule": "ci_type_rejected",
+      "rule": "re_never",
       "reel": "typo_2, typo_3, typo_4 samples",
       "class": "reel"
     },
@@ -2199,7 +2199,7 @@
       "date": "2026-11-15",
       "inbox": "mmwhwhnz7",
       "said": "what you have made looks pathetic: the font looks bad, things look bad",
-      "rule": "ci_why_this_layer",
+      "rule": "re_never",
       "reel": "the Indian retro graphic drafts",
       "class": "reel"
     },

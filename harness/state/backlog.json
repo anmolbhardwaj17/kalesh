@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:57:00.429Z",
+  "updated": "2026-11-27T20:05:34.802Z",
   "phases": [
     {
       "id": "P0",
@@ -20657,7 +20657,8 @@
         "From P2-594: harness/state/plan_B1.json holds B1's 15 build and gate tasks (PD-04 to PD-06; PD-07 stays as P2-376 to P2-381 unless this task folds it in); add them from that file. The PD-04 fronts task carries the restyle, the drawn area meethi_baoli and the rebake. Fatehpuri Masjid needs a real landmark recipe (stand-in today).",
         "From P2-595: harness/state/plan_B5.json holds B5's 21 tasks (B5-CP04-F is the existing P2-286: widen it). ZONE_BATCHES.md says Bangla Sahib is 240 m west of CP-06; the projected real site is about 500 m (km -2.0, 1.475): correct the row.",
         "From P2-596: harness/state/plan_B2.json holds B2's 17 tasks.",
-        "From P2-597: harness/state/plan_B4.json holds B4's 17 tasks (B4-CP01-F is the existing P2-111: widen it)."
+        "From P2-597: harness/state/plan_B4.json holds B4's 17 tasks (B4-CP01-F is the existing P2-111: widen it).",
+        "From P2-598: harness/state/plan_B6.json holds B6's 15 tasks."
       ],
       "created": "2026-11-26T16:46:11.376Z",
       "type": "planner"
@@ -20890,12 +20891,13 @@
       "agent": "planner",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Id mapping for the rule rows and template lines (RP-109): P2-167 -> P2-486; P2-168 -> P2-488; P2-169 -> P2-494; P2-170 -> P2-491 (sources, brief, cover, caption) and P2-492 (text, end card); P2-171 -> P2-489; P2-172 -> P2-490; P2-173 -> P2-493; P2-174 -> P2-497; P2-175 -> P2-502; P2-176 -> P2-498; P2-177 -> P2-496; P2-178 -> P2-499; P2-179 -> P2-500 (the DRAFT stamp is in P2-491); P2-180 -> P2-495 (draft) and P2-501 (release); P2-181 -> P2-507; P2-182 -> P2-504.",
         "start forced over open deps P2-434:todo, P2-442:todo, P2-443:todo, P2-428:todo: Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now while his usage lasts, if it does not lag the machine. P2-486 is docs only (no game run), so it does not wait for the golden fixes; the code tasks P2-487 on still wait for a free builder slot.",
-        "Rulebook written (branch task/P2-486-reel-rulebook): REELS.md is the one reel rulebook, CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 audit R4 contradictions resolved; reel rows of rules.json 53 to 65 (6 merged or dropped, 18 new), 0 on skipped P2-167 to P2-182 (was 35); reel_owner template line on P2-500; digest lines rl_* rewritten; director.md and editor.md say makers never score. Reason and the list of moved rules: decisions.md 2026-11-28 'One reel rulebook (P2-486)'."
+        "Rulebook written (branch task/P2-486-reel-rulebook): REELS.md is the one reel rulebook, CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 audit R4 contradictions resolved; reel rows of rules.json 53 to 65 (6 merged or dropped, 18 new), 0 on skipped P2-167 to P2-182 (was 35); reel_owner template line on P2-500; digest lines rl_* rewritten; director.md and editor.md say makers never score. Reason and the list of moved rules: decisions.md 2026-11-28 'One reel rulebook (P2-486)'.",
+        "done forced over open deps P2-434:todo, P2-442:todo, P2-443:todo, P2-428:todo: Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now; P2-486 is docs only and does not need the golden fixes"
       ],
       "created": "2026-11-26T22:07:31.283Z",
       "type": "planner",
@@ -20911,9 +20913,23 @@
             "P2-443:todo",
             "P2-428:todo"
           ]
+        },
+        {
+          "at": "2026-11-27T20:05:34.637Z",
+          "cmd": "done",
+          "reason": "Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now; P2-486 is docs only and does not need the golden fixes",
+          "deps": [
+            "P2-434:todo",
+            "P2-442:todo",
+            "P2-443:todo",
+            "P2-428:todo"
+          ]
         }
       ],
-      "started": "2026-11-27T19:46:15.904Z"
+      "started": "2026-11-27T19:46:15.904Z",
+      "done": "2026-11-27T20:05:34.637Z",
+      "summary": "REELS.md is the one reel rulebook; CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 contradictions resolved in favour of the owner's later words; director.md and editor.md name REELS.md, the preflight and the reel critic, makers never score; 35 rule rows and 1 template line re-pointed off skipped P2-167..182 (now 0). Checked (orchestrator): rules.mjs validate ok (314 rules); 6 test files 98/98. Stale wording in reel code left for P2-488. PR #367.",
+      "commit": "e1defbf5e"
     },
     {
       "id": "P2-487",
@@ -23871,7 +23887,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
@@ -23879,7 +23895,10 @@
       "created": "2026-11-27T14:55:29.561Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-27T19:20:55.104Z"
+      "started": "2026-11-27T19:20:55.104Z",
+      "done": "2026-11-27T19:57:33.346Z",
+      "summary": "B6 sheets: new ito.json blueprint (places it01, it02, its1 and b6_delta: 6 new code_model kinds lm_khooni_darwaza, lm_vikas_minar, lm_high_court, kit_roof_letters, asi_board, sign_gantry; 1 new trade card), 9 facts, zone views 8, 8, 5 (IT-S1 outside and approach only), 63 board views, plan_B6.json with 15 tasks. READY waits for each zone's first build task (restyle) and night photos (none on Commons; dusk stands in, labelled). Positions from the local osm.json (all Overpass mirrors down). Checked (orchestrator): zone_ground 8/8, 8/8, 5/5; tests 189/189. PR 366.",
+      "commit": "e1defbf5"
     },
     {
       "id": "P2-599",
@@ -23898,14 +23917,15 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
       ],
       "created": "2026-11-27T14:55:29.561Z",
       "type": "tooling",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-27T19:57:45.815Z"
     },
     {
       "id": "P2-600",
