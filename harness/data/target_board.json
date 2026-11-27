@@ -565,6 +565,160 @@
      ]
     }
    }
+  },
+  {
+   "id": "pd07_old_city_lane",
+   "district": "PD",
+   "name": "The old city wholesale lanes: Kagazi Bazaar, the Hauz Qazi chowk and Kitab Sadak",
+   "street": "A wholesale bazaar lane of the old city, 4 to 10 m wall to wall: shop platforms and goods at the edge, autos, cycle rickshaws, handcarts and porters in one clear way, cable bundles at every storey, no footpath and no markings",
+   "zones": [
+    "PD-07",
+    "PD-05",
+    "PD-06"
+   ],
+   "areas": [],
+   "note": "Own target of PD-07 (owner 2026-11-25: own target frames from dated photos of this place; the golden street look is not the target), shared by PD-05 and PD-06, the other galis zones of the area. Content frames show Chawri Bazar (Kagazi Bazaar) itself: from a rickshaw in the jam (2019), the east end toward Jama Masjid at 17:56 (2023), a lit shop at 18:10 (2024), Lal Kuan (2022) and the deep Metro escalator (2025). No current night photo of these lanes is on Commons: the night light holds one old city bazaar lane at night (Matia Mahal, PD-08, the same lane kind) and a wanted line. Game frames are craft only (finish, light, density, wear). `areas` stays empty on purpose (P2-366): the board views of area chandni_chowk_galis name zone PD-07, and the judge reads this entry by its zones.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd07_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/16c_simmet-alley-stalls_gta.jpg",
+       "game": "GTA V",
+       "shot": "16c",
+       "why": "A back lane with market stalls by day: the bar for goods and stalls at the lane edge, bunting and boards overhead, the wear on the ground and walls.",
+       "signed": null
+      },
+      {
+       "id": "pd07_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/16_tenderloin-alley_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "16",
+       "why": "A narrow lane between tall walls by day: the bar for the strip of sky, fire escapes and cables, patched ground, how close walls read at 1.7 m.",
+       "signed": null
+      },
+      {
+       "id": "pd07_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-07/day_p1_kagazi-rickshaw-lane.jpg",
+       "title": "Chawri Bazaar Rickshaw.jpg",
+       "date": "2019-04-20",
+       "author": "Unstable.atom",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chawri_Bazaar_Rickshaw.jpg",
+       "why": "Chawri Bazar from a cycle rickshaw in the jam: red rickshaw frames and canopies, scooters and riders packed in one clear way, painted boards and grey fronts above. The density and the height of the view from a vehicle (the view pd07_auto_shortcut).",
+       "signed": null
+      },
+      {
+       "id": "pd07_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-07/day_p2_lal-kuan-haveli-fronts.jpg",
+       "title": "Zeenat Mahal at Lal Kuan in Old Delhi.jpg",
+       "date": "2022-06-18",
+       "author": "Beqwiq",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Zeenat_Mahal_at_Lal_Kuan_in_Old_Delhi.jpg",
+       "why": "Lal Kuan (the 9 m arm): a worn haveli front with jharokhas and arched windows over shops, blue tarps, red flex boards, a dense cable mesh at first floor, a loaded handcart.",
+       "signed": null
+      },
+      {
+       "id": "pd07_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-07/day_p3_metro-deep-escalator.jpg",
+       "title": "Chawri Bazar metro station gate number 2.jpg",
+       "date": "2025-08-08",
+       "author": "KhubsuratInsaan",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chawri_Bazar_metro_station_gate_number_2.jpg",
+       "why": "The long escalator up out of Chawri Bazar Metro, granite walls and steel: the deepest station of the block sheet and the stair head anchor.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd07_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense shopping street at dusk: many small lights, signs coming on, warm pools on the ground. The bar for the lanes as the boards light.",
+       "signed": null
+      },
+      {
+       "id": "pd07_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it (light only; the street itself is wide).",
+       "signed": null
+      },
+      {
+       "id": "pd07_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-07/dusk_p1_kagazi-east-to-jama-masjid.jpg",
+       "title": "Jama Masjid in 2023 from Chawari Bazar.jpg",
+       "date": "2023-04-03",
+       "author": "ThePerfectYellow",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid_in_2023_from_Chawari_Bazar.jpg",
+       "why": "The east end of Chawri Bazar at 17:56: the Jama Masjid dome over the lane, cable bundles and poles, a green bin truck, a goods tempo with Hindi lettering, rickshaws, grey shop-houses. The sightline jama_masjid_from_kagazi.",
+       "signed": null
+      },
+      {
+       "id": "pd07_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-07/dusk_p2_kagazi-shop-lit.jpg",
+       "title": "Jain Coffee House in Chawri bazaar.jpg",
+       "date": "2024-02-02",
+       "author": "Kaafi asmaan",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jain_Coffee_House_in_Chawri_bazaar.jpg",
+       "why": "A Chawri Bazar shop at 18:10: a deep narrow room under a bare tube light, steel pots and counters, worn wood: the shop interior light of a lane at dusk.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "a street-level photo of Chawri Bazar or Nai Sarak at night, 2019 on (the night light has one content frame)",
+     "frames": [
+      {
+       "id": "pd07_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: dark walls, a few warm windows and pools, headlights. The bar for a lane after the shutters come down.",
+       "signed": null
+      },
+      {
+       "id": "pd07_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A narrow lane at night lit by strips and signs: how a close lane reads at 1.7 m with only sign and shop light.",
+       "signed": null
+      },
+      {
+       "id": "pd07_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-07/night_p1_old-city-bazaar-night.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "An old city bazaar lane at night (Matia Mahal, Ramadan): neon boards stacked up the fronts, string lights, cables across, a dense crowd. The busy end of the PD-07 night; a wholesale lane is quieter on an ordinary night.",
+       "signed": null
+      }
+     ]
+    }
+   }
   }
  ]
 }

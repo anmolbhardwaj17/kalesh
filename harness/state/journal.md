@@ -991,3 +991,57 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:43 [P2-622] added: npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs) (type bug)
 - 2026-11-27 20:43 [P2-622] start (attempt 1): npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs)
 - 2026-11-27 20:46 [P2-622] done: asset_library.mjs sync added lm_gurudwara (P2-371 had regenerated the reality catalog without a sync). asset_plan.test.mjs 13 of 13 (was 2 failed), sync covers 262 of 262 catalog kinds. The entry keeps the default sandstone slots: the material library has no marble material (the front is kit_stone with the owner's marble image); P2-572 can add one.
+- 2026-11-27 20:54 [P2-623] added: Checkpoint 2026-11-27 records: critic scores for lm_gurudwara and veh_mpv_tribe, the last two route fixtures for bake 05ec4734077f47 (type tooling)
+- 2026-11-27 20:54 [P2-623] start (attempt 1): Checkpoint 2026-11-27 records: critic scores for lm_gurudwara and veh_mpv_tribe, the last two route fixtures for bake 05ec4734077f47
+- 2026-11-27 20:55 [P2-623] done: Critic records from the checkpoint (lm_gurudwara 6.81 fail, veh_mpv_tribe 7.19) and stream_routes_pd01.json, district_routes.json regenerated for bake 05ec4734077f47. Checked: worstcase.test.mjs 17/17.
+- 2026-11-27 20:55 [P2-624] added: A plain building stands inside the gurudwara's landmark zone (pilot_place test red) and a flat khaki block spoils the first sight of Sis Ganj Sahib (type bug)
+- 2026-11-27 20:56 [P2-625] added: material_audit: 4 console errors 'Parameter material is null' in verify --quick (type bug)
+- 2026-11-27 21:09 [P2-582] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-583] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-584] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-585] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-586] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-587] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-588] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-589] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-590] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-591] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-592] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-593] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-594] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-595] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-596] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-597] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-598] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-599] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-600] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-601] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-602] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-603] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-604] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-605] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-606] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-607] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-608] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-609] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-610] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-611] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-612] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-613] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-614] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-615] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-616] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-617] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-618] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-619] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-620] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-367] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-368] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-390] tagged: lane prep, look auto
+- 2026-11-27 21:15 [P2-578] done: Lane prep in partials.mjs (tag only, never inferred; prepCandidates), task.mjs next and tag refuse bad flags with usage and exit 2, agents.mjs and the dashboard know prep. 42 prep tasks tagged by the orchestrator (P2-367, P2-368, P2-390, P2-582 to P2-620); next --lane prep gives P2-367, next --lane main gives P2-372. Checked (orchestrator): vitest partials and agents in the 49/49 run; a bad lane exits 2. PR 342.
+- 2026-11-27 21:16 [P2-367] partial: studygate says PD-07 blueprint MISSING: a blueprint counts only when it draws (restyle ring, blocks or clear rings), which is a bake input the prep lane may not change; P2-376 adds the restyle and rebakes (follow-up P2-376, lane prep)
+- 2026-11-27 21:16 [P2-368] start (attempt 1): ST-01 zone study (Ajmeri Gate forecourt): blueprint, facts, fixed views, forecourt target frames, delta kinds, light slot
+- 2026-11-27 21:16 [P2-390] start (attempt 1): CP-05 zone study (Pahadi Market on Janpath, Rafiq's stand): blueprint, facts, fixed views, target frames, light slot
+- 2026-11-27 21:18 mentor message mmwz5ogen handled (triage answer): Answered in the terminal: car lane about midday 28 Nov (Alto, exhaust, camera, the four owner cars, small-car acceleration); district plan audit done (82 of 82 blocks, 43 tasks added), PD-07 study merged, ST-01 and CP-05 studies running.
+- 2026-11-27 21:18 mentor message mmwz5oowl handled (triage answer): Answered in the terminal: car lane about midday 28 Nov (Alto, exhaust, camera, the four owner cars, small-car acceleration); district plan audit done (82 of 82 blocks, 43 tasks added), PD-07 study merged, ST-01 and CP-05 studies running.
+- 2026-11-27 21:23 [P2-626] added: PD-02 dressing left over: the busiest-view perf pose, walk shots, a close prop shot, material_audit and the bollard zigzag (type prop)
