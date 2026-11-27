@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:05:16.733Z",
+  "updated": "2026-11-27T23:05:20.131Z",
   "phases": [
     {
       "id": "P0",
@@ -24568,7 +24568,8 @@
       "notes": [
         "From P2-471: also rerun frame_ground in the quiet window (ground cost on minus off; at load 17 to 41 it read 0.07 to 0.68 ms against the 0.2 ms line, each window swinging 1 to 2 ms).",
         "From P2-472: Dhaula Kuan p95 with frame planting (10.8 then 16.0 ms under load 30 to 48; vegetation off 10.4) and stream_far_200 (one 51.8 ms frame) need the quiet window.",
-        "From P2-473: stream_far_200 streaming step p99 0.88 ms against 0.85 at load 23.8, 0 frames over 33 ms."
+        "From P2-473: stream_far_200 streaming step p99 0.88 ms against 0.85 at load 23.8, 0 frames over 33 ms.",
+        "From P2-648: golden_pd01_life traffic tick cost 1.4 and 1.8 ms vs the 1.0 line at load 14 to 23; rerun quiet."
       ],
       "created": "2026-11-27T14:56:57.915Z",
       "type": "system"
