@@ -12,11 +12,15 @@ const EngineAudio := preload("res://vehicles/platform/engine_audio.gd")
 const RigExhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
 const Rig := preload("res://vehicles/platform/rig/rig.gd")
 const ContactShadow := preload("res://vehicles/platform/contact_shadow.gd")
+const IndicatorTick := preload("res://vehicles/platform/indicator_tick.gd")
+## (P2-634) The indicator stalk's actions (project.godot: Q left, E right, X hazards; the pad's d-pad left, right, up).
+const IND_KEYS := ["indicator_left", "indicator_right", "hazard"]
 
 var vehicle: Node
 var fx: Node3D = null
 var audio: Node = null
 var shadow: Decal = null
+var tick: Node = null
 
 
 ## The extras of a vehicle, or null when it is not a platform car with a drivetrain.
@@ -42,6 +46,11 @@ static func attach(v: Node) -> RefCounted:
 	au.setup(v, str(rep.get("engine", "")))
 	v.add_child(au)
 	e.audio = au
+	# P2-634: the indicator relay's tick
+	var tk: Node = IndicatorTick.new()
+	tk.name = "IndicatorTick"
+	v.add_child(tk)
+	e.tick = tk
 	return e
 
 
@@ -54,10 +63,22 @@ func step(dt: float) -> void:
 		audio.step(dt)
 	# the lamp states of the assembled body (P2-329): only the player's car steps them
 	if vehicle.body_kit != null:
+		# P2-634: the stalk (the player's keys, edges only) and the relay's tick as the lamps change
+		var ind: RefCounted = vehicle.body_kit.ind
+		if bool(vehicle.get("is_player")):
+			ind.keys(_held(IND_KEYS[0]), _held(IND_KEYS[1]), _held(IND_KEYS[2]))
+		var was := bool(ind.lit_l) or bool(ind.lit_r)
 		vehicle.body_kit.drive(vehicle.input, vehicle.kmh())
+		var now := bool(ind.lit_l) or bool(ind.lit_r)
+		if now != was and tick != null:
+			tick.relay(now)
 	if fx != null and dead:
 		fx.step(0.0, 0.0, dt)
 		fx.haze.emitting = false
 	elif fx != null and int(vehicle.rig.last_level) != Rig.NONE:
 		var train: RefCounted = vehicle.input.train
 		fx.step(float(train.rpm) if train != null else float(vehicle.tune.drivetrain.idle_rpm), float(train.engine_load) if train != null else 0.0, dt)
+
+
+static func _held(action: String) -> bool:
+	return InputMap.has_action(action) and Input.is_action_pressed(action)
