@@ -291,6 +291,8 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 	var rate_x := tune.stop_rate_x
 	var engine_off := input.engine == 0.0
 	var stop := false
+	if _env:
+		_env_step = absf(v.dot(xf.basis.z)) * dt
 	_sj = Vector3.ZERO
 	_st = Vector3.ZERO
 	_braked = 0
@@ -311,8 +313,21 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 			susp_x[i] = -_down[i]
 			susp_len[i] = minf(rest + _down[i], susp_len[i] + 0.02)
 			susp_force[i] = 0.0
+			if _env:
+				_gy[i] = NAN
+				_env_e[i] = 0.0
 			continue
 		var x := rest - ((hard - cp).dot(up) - radius)
+		if _env:
+			var raw := x
+			x += _envelope(i, cp.y, radius)
+			# P2-563: the longer ray found ground past full droop and no edge holds the tyre: the wheel hangs
+			if raw < -_down[i] and x < -_down[i]:
+				_hit[i] = 0
+				susp_x[i] = -_down[i]
+				susp_len[i] = minf(rest + _down[i], susp_len[i] + 0.02)
+				susp_force[i] = 0.0
+				continue
 		if _dmg_on:
 			# a flat tyre (P2-338): its radius less, so the spring holds the corner lower
 			x -= _flatm[i]
@@ -336,7 +351,7 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 			var d := minf(x, bump) - (bump - last)
 			f += rate_x * rate * d * d / (2.0 * last)
 			if x > bump:
-				f += (rate_x + Susp.SOLID_X) * rate * (x - bump)
+				f += _solid[i] * (x - bump)
 		if _arb_of[i] >= 0:
 			f += _arb_k[i] * (x - susp_x[_arb_of[i]])
 		var nrm := _nrm[i]
@@ -356,6 +371,47 @@ func _springs(xf: Transform3D, up: Vector3, right: Vector3, com: Vector3, v: Vec
 		_sj += j
 		_st += r.cross(j)
 	return stop
+
+
+## The tyre over a step (P2-549): a ray finds a kerb's top the tick the wheel centre passes its edge, but a tyre of
+## radius r meets the edge sqrt(2 r h - h^2) before it and climbs it on its circle. A rise of the hit (g, m) is taken
+## as that climb: the effective ground starts the rise under the hit and comes up along the circle as the wheel rolls
+## (_env_step a tick), so a kerb is a firm ramp over its climb, never one tick. A slope's rise in one tick is shorter
+## than the wheel's roll, so it passes at once. A drop (P2-563) is the mirror: the tyre stays on the edge it rolls off
+## while its centre runs s past it, the contact falling r - sqrt(r^2 - s^2), from half a tick's roll at the tick the
+## ray sees the lower ground (the centre passed the edge somewhere in that tick) until the tyre meets the ground
+## below. A slope's fall in one tick is less than that, so it passes at once too. Answers the compression to add (m).
+func _envelope(i: int, g: float, r: float) -> float:
+	var g0 := _gy[i]
+	_gy[i] = g
+	if is_nan(g0) or absf(g - g0) > r:
+		_env_e[i] = 0.0
+		_env_s[i] = 0.0
+		return 0.0
+	var e := _env_e[i] - (g - g0)
+	if e < 0.0:
+		var p := minf(-e, r)
+		var d := sqrt(p * (2.0 * r - p)) - _env_step
+		e = -(r - sqrt(r * r - d * d)) if d > 0.0 else 0.0
+		_env_s[i] = 0.0
+	elif e > 0.0:
+		var s: float
+		var h: float
+		if _env_e[i] <= 0.0:
+			# a new edge (the ground fell under the hit): the centre passed it somewhere in this tick
+			h = e
+			s = _env_step * 0.5
+		else:
+			# still on the edge: its height over the hit is what is left plus what the contact fell so far
+			s = _env_s[i]
+			h = e + (r - sqrt(r * r - s * s))
+			s += _env_step
+		e = maxf(0.0, h - (r - sqrt(r * r - s * s))) if s < r else 0.0
+		_env_s[i] = s if e > 0.0 else 0.0
+	else:
+		_env_s[i] = 0.0
+	_env_e[i] = e
+	return e
 
 
 ## Wheel i's ray (its RayCast3D, P2-357) missed: a ray exactly on a shared edge of a triangle mesh can miss both

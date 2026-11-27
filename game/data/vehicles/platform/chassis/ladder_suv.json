@@ -17,12 +17,13 @@
     "front_share": 0.56,
     "unsprung_corner_kg": 45
   },
+  "_ride": "P2-563 (as P2-549 for mono_fwd and van_rwd): wheelhouse_m, the tyre may rise that far behind the arch lip into the wheelhouse (a real SUV's liner sits above the black arch flare; the imported Bichhoo measures only the flare's lip), so the fit keeps the bump travel: it cut 100 mm front to 53 and the car stood on its stops, a 0.15 m kerb threw it 0.26 m up at 20 and 40 km/h and 1.45 m at 60. The spring and damper numbers stay as P2-342 set them (k = m (2 pi f)^2, c = 2 zeta sqrt(k m) on the sheet masses, ride 1.25 Hz front and 1.45 rear, damping 0.28 bump and 0.55 rebound).",
   "front": {
     "kind": "double_wishbone_coil",
     "ride_hz": 1.25,
     "damping_bump": 0.28,
     "damping_rebound": 0.55,
-    "travel_bump_m": 0.10,
+    "travel_bump_m": 0.10, "wheelhouse_m": 0.10,
     "travel_droop_m": 0.11,
     "anti_roll_n_per_m": 22000,
     "bump_stop": {"last_m": 0.025, "rate_x": 4}
@@ -32,7 +33,7 @@
     "ride_hz": 1.45,
     "damping_bump": 0.28,
     "damping_rebound": 0.55,
-    "travel_bump_m": 0.11,
+    "travel_bump_m": 0.11, "wheelhouse_m": 0.11,
     "travel_droop_m": 0.13,
     "anti_roll_n_per_m": 8000,
     "bump_stop": {"last_m": 0.025, "rate_x": 4}
@@ -79,6 +80,8 @@
     "mass_kg": 28
   },
   "tyres": {
+    "_hop_hz": "P2-563 hop_hz: the wheel hop frequency of the unsprung corner (passenger cars 10 to 20 Hz: arxiv.org/pdf/2609.22205; a quarter car with 43 kg on a 100 kN/m tyre, 7.7 Hz: arxiv.org/pdf/2101.12629); 11 Hz on the 45 kg corner (a heavy SUV corner and a live rear axle sit at the low end of the band) gives the tyre's radial rate 215 kN/m (a 255/60 R18 SUV tyre is about 200 to 300 kN/m), the only give past full bump. Before it the stop past full bump was 14 times the spring rate.",
+    "hop_hz": 11,
     "_doc": "The V2 grip numbers per axle (game/vehicles/tyre_model.gd); tuned in the drive feel task. P2-325: the grip is a road tyre's friction (about 1 g), not the V2 car's arcade 3.1 and 2.2: with the real roll axis of the suspension per axle a tall SUV on 3 g tyres tips over at full lock, as a real one would. The forward grip counts half in the grip circle, so braking still has 2 g.",
     "grip_front": 1.05,
     "grip_rear": 1.0,

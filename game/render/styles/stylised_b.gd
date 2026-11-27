@@ -33,6 +33,7 @@ const NIGHT_FLAT_COOL := 0.5
 const RoadLook := preload("res://render/road_look.gd")
 const Lib := preload("res://render/materials/material_library.gd")
 const AA := preload("res://render/anti_alias.gd")
+const ShopHours := preload("res://world/kits/shop_hours.gd")
 ## A sky uniform change smaller than this (a colour channel or a number) is not worth a radiance rebuild.
 const SKY_EPS := 0.004
 const Geo := preload("res://scenes/standin/geo.gd")
@@ -134,9 +135,8 @@ func light_environment(env: Environment, sync := true) -> void:
 	# through the golden hour and the dusk, shutting through the evening (night 0.75 at dusk to 1, the late trades open);
 	# round 2: from first light kit_shut is 1 plus the dawn left (2 at first light), the early trades' state, and the
 	# bazaar opens shop by shop through the morning (the time picker's dawn showed the night's late shops open)
-	var shut_night := clampf((float(light.night) - 0.75) / 0.25, 0.0, 1.0)
-	var shut_dawn := _dawn_weight()
-	RenderingServer.global_shader_parameter_set("kit_shut", shut_night if shut_night >= shut_dawn else 1.0 + shut_dawn)
+	# (P2-435: one copy of the rule, game/world/kits/shop_hours.gd, which the shop census reads too)
+	RenderingServer.global_shader_parameter_set("kit_shut", ShopHours.kit_shut(light))
 	_room_light()
 	if not _lean():
 		return

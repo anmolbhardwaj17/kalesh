@@ -14,6 +14,13 @@ const STEPS := 10
 const SLAB_SQUARE := [30.0, 50.0, -70.0, -60.0]
 ## Slab whose west edge runs along a lane (one side of the car climbs it): x 60.2 to 70, z -90 to -60.
 const SLAB_SIDE := [60.2, 70.0, -90.0, -60.0]
+## The ride lane (P2-549): a long kerb slab the whole car drives up onto and off again (x 444 to 456, z -160 to -60),
+## then a raised median across the lane (two 0.3 m kerbs and their fill, 1.2 m deep, z -261.2 to -260), all KERB high
+## like the bake's KERB_RAISE. The lane runs north along RIDE_X from z 100 (the run up), clear of the gali (x 300 to
+## 345) and the circle (x 350 to 410, z -830 to -770).
+const RIDE_X := 450.0
+const RIDE_SLAB := [444.0, 456.0, -160.0, -60.0]
+const RIDE_MEDIAN := [444.0, 456.0, -261.2, -260.0]
 const FLYOVER_X := 100.0
 const FLYOVER_HALF := 5.0
 const FLYOVER_H := 6.0
@@ -103,7 +110,7 @@ func _pad() -> void:
 
 
 func _kerbs() -> void:
-	for s in [SLAB_SQUARE, SLAB_SIDE]:
+	for s in [SLAB_SQUARE, SLAB_SIDE, RIDE_SLAB, RIDE_MEDIAN]:
 		geo.box(Vector3(s[0], 0, s[2]), Vector3(s[1], KERB, s[3]), PATH)
 
 

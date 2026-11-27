@@ -100,6 +100,17 @@ var _cb := PackedFloat64Array()
 var _cr := PackedFloat64Array()
 var _up := PackedFloat64Array()
 var _down := PackedFloat64Array()
+## The rate past full bump per wheel (Susp.solid_rate, P2-549).
+var _solid := PackedFloat64Array()
+## The tyre's climb over a step (P2-549, on with a tyre rate): per wheel the ground height its ray hit last tick (NAN:
+## none yet) and how far the tyre's effective ground sits under the hit (m, < 0 climbing a step) or over it (> 0
+## rolling off an edge, P2-563), the distance the centre has rolled past that edge, and the distance the wheels roll
+## this tick.
+var _env := false
+var _gy := PackedFloat64Array()
+var _env_e := PackedFloat64Array()
+var _env_s := PackedFloat64Array()
+var _env_step := 0.0
 var _arb_of := PackedInt32Array()
 var _arb_k := PackedFloat64Array()
 var _ack := PackedFloat64Array()
@@ -200,6 +211,10 @@ func setup(t: Tune) -> void:
 	for i in _n:
 		# the reach as the old query had it: rest + radius, or rest + full droop + radius per axle
 		_reach[i] = t.rest + _down[i] + t.radius if _axle_mode else t.rest + t.radius
+		# P2-563: with the tyre's envelope the ray reaches a tyre radius further, so a wheel rolling off an edge sees
+		# the ground below it (a hit past full droop still hangs the wheel, as a miss did)
+		if _env:
+			_reach[i] += t.radius
 		var ray := RayCast3D.new()
 		ray.name = "Ray%d" % i
 		ray.enabled = false
@@ -222,6 +237,14 @@ func _setup_axles(t: Tune) -> void:
 	_cr = tb.rebound
 	_up = tb.up
 	_down = tb.down
+	_solid = tb.solid
+	_env = _axle_mode and t.tyre_rate > 0.0
+	_gy.resize(_n)
+	_gy.fill(NAN)
+	_env_e.resize(_n)
+	_env_e.fill(0.0)
+	_env_s.resize(_n)
+	_env_s.fill(0.0)
 	_arb_of = tb.arb_of
 	_arb_k = tb.arb_k
 	_ack = tb.ack
@@ -241,6 +264,9 @@ func place(x: float, z: float, h: float = NAN, y: float = NAN) -> void:
 	_carry_speed = 0.0
 	_settling = true
 	lean = 0.0
+	# staging: the next hit is the ground, not a step (P2-549)
+	_gy.fill(NAN)
+	_env_e.fill(0.0)
 	# staging moves the springs at once: no kerb strike read from it (P2-338)
 	if damage != null:
 		damage.hush()

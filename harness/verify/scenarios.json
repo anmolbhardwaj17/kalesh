@@ -1330,6 +1330,25 @@
       "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: the flyover deck joints at 100 km/h: 0 wheel-off ticks outside the joint window. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
     },
     {
+      "name": "car_ride",
+      "query": "style=none",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/car_ride.js",
+          "timeout": 900000,
+          "params": {
+            "cars": ["hatch_balloono", "sedan_desire", "mpv_yatriga", "suv_bichhoo"],
+            "speeds": [20, 40, 60],
+            "judge": ["hatch_balloono", "sedan_desire", "mpv_yatriga", "suv_bichhoo"],
+            "maxCycles": 1.5,
+            "maxRiseMm": 60
+          }
+        }
+      ],
+      "_note": "P2-549. The ride over a kerb and a median in the course scene (the ride lane, course.gd RIDE_*): each car at 20, 40 and 60 km/h, input only (vehicle(run, {test: ride})): heave, rise, pitch, wheel travel, airborne ticks and settle per event (up the 0.15 m kerb, off it, over the 1.2 m median). The small cars (mono_fwd: Balloono, Desire, Yatriga) are judged: every event settles within 1.5 cycles, no launch (the body under 60 mm over the highest ground a tyre stands on), no wheel off the ground climbing the kerb at 40 km/h; P2-563: the Bichhoo (ladder_suv, now with wheelhouse_m and hop_hz) is judged too. Then the Balloono's frame sequence over the median at 40 km/h in the chase camera (car_ride_ride_0 to _5)."
+    },
+    {
       "name": "suv_motion",
       "query": "style=none",
       "steps": [
