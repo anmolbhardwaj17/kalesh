@@ -757,3 +757,7 @@ By: builder P2-635.
 Decision: target board entries built from dated, licensed photos of the real place and game frames from the local games folder count as approved by the owner. No Board page signature and no notice are asked for them. The orchestrator relays his words from inbox mmwzcw9lj with `targetboard.mjs sign` for every new entry when its task merges. The prep lane's tasks no longer add a sign notice.
 Why: the owner, 2026-11-28: "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved". All 246 unsigned frames of 23 entries were signed that day.
 By: orchestrator, owner's words.
+## 2026-11-28 A bus goes round an empty car; a long wait takes a stoppable gap (P2-629)
+Decision: kinds that keep their lane (the bus, kinds.json lane_change false) still move over when they stand behind a vehicle nobody drives, never behind a driven body. An agent queued over 6 s behind such a car takes a gap in the lane beside that the body coming up there can stop for (its speed x 0.3 s plus its braking distance plus 1 m), not only the 16 m clear look. The narrow-road scenario runs on the ring traffic, since the zone pd01 flows keep to two-lane-a-way roads.
+Why: a bus queued behind the empty car for ever and scooters waited 40 s and more in dense flow; the owner's order (see it, slow, stop, pass when the lane beside is clear) still holds, and the gap rule leaves the body behind its own brake to spare.
+By: builder P2-629.
