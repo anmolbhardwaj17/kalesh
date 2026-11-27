@@ -783,3 +783,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 11:52 [P2-524] partial: Time-box: city_lod_140 4 frames over 33 ms (logic 22 to 29 ms), stream_200 step p99 1.09 ms over 1 ms, far_ring_cost not run (follow-up P2-531, lane main)
 - 2026-11-27 11:53 [P2-531] start (attempt 1): Far city rings part 3: city_lod_140 frames over 33 ms, stream_200 step 1.09 ms, far ring cost rows
 - 2026-11-27 11:53 [P2-510] start (attempt 1): Landmarks, kits and textures loaded by district: video memory under 1.2 GB
+- 2026-11-27 11:54 [P2-530] start (attempt 1): Car lane: small car rig left over: row cost, full lock end stop, steering rack and tie rods
