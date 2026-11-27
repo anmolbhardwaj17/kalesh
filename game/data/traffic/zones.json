@@ -2,6 +2,34 @@
  "_doc": "Traffic zones (P2-161, game/ai/traffic_zone.gd; the seed of the P3 traffic system, which will lay zones over the whole city from the lane model). A zone is a stretch of the lane model with flows through it: centre_km (game km of the signed road map) and radius m (an agent past it is taken out, out of the player's sight; bounds_km [west, south, east, north] cuts a long arm shorter), activate_m and sleep_m (the zone starts when the player comes this near its centre and stops beyond the second; only with traffic on: game arg --traffic=on, the default outside harness runs), light (the factor on every flow by the light of the day clock: day 5.5 to 17 h, dusk to 19.5 h, night after; a source may carry its own), speeds (kind: cruise m/s on this zone's roads, over the kind's own: an arterial runs faster than a town street), spares (kind: bodies made ready at the start, so a source's first vehicles cost no frame), sources (each puts vehicles down at the start of the first loaded piece of `at`, never where a body stands: perMin with a mix, or one kind everyS seconds from phase s), mixes (kind: share; dealt from a shuffled deck, so the shares hold over a short run), turns (junction path id: weight; 0 never taken; a path not listed is taken only when it is the straightest way on: zone traffic goes through, it does not wander into side lanes), counters (a line across the named pieces at at_km: how many agents of each kind passed, the flow and the mix of the life metric), metrics (rings in game km the life metric counts parked vehicles in, game/debug/life_probe.gd).",
  "version": 1,
  "zones": {
+  "pd02": {
+   "name": "Chandni Chowk east half (PD-02): cycle rickshaws on the walking pieces",
+   "from": "blueprint pd02 row 7 and harness/data/access.json chandni_chowk_main_nmv (the signed lane model: the Chowk pieces take cycles, walkers and emergency vehicles only, 09:00 to 21:00): cycle rickshaws, mostly on the inner lane by the median beds, about 12 a minute into the zone by day (owner photo 01, C12: three or four in a frame); no car, auto, e-rickshaw or two-wheeler on any Chowk piece (zone_life.js counts a two-wheeler on a car-free gali as a motor vehicle too, so the gali two-wheelers stay off the Chowk zone, decisions.md 2026-11-28). P2-373",
+   "centre_km": [0.255, 4.8],
+   "radius": 320,
+   "bounds_km": [-0.012, 4.775, 0.522, 4.847],
+   "activate_m": 300,
+   "sleep_m": 520,
+   "light": {"day": 1, "dusk": 1.2, "night": 0.3},
+   "speeds": {},
+   "spares": {"cycle_rick": 10},
+   "sources": [
+    {"id": "eb_inner", "at": ["s5620.3:0"], "perMin": 5, "mix": "chowk"},
+    {"id": "eb_outer", "at": ["s5620.2:0"], "perMin": 1, "mix": "chowk"},
+    {"id": "wb_inner", "at": ["s3639.3:0"], "perMin": 5, "mix": "chowk"},
+    {"id": "wb_outer", "at": ["s3639.2:0"], "perMin": 1, "mix": "chowk"}
+   ],
+   "mixes": {"chowk": {"cycle_rick": 1}},
+   "turns": {},
+   "counters": [],
+   "metrics": {
+    "corridor_m": 490,
+    "rings_km": {
+     "corridor": [[0.02, 4.7976], [0.513, 4.7712], [0.513, 4.8044], [0.02, 4.832]],
+     "chowk_inside": [[0.02, 4.7976], [0.513, 4.7712], [0.513, 4.8044], [0.02, 4.832]]
+    }
+   }
+  },
   "pd01": {
    "name": "Netaji Subhash Marg at the Red Fort crossing and the mouth of Chandni Chowk (PD-01, the golden street)",
    "from": "GOLDEN_STREET.md section 6 row 9: day mix on the main road autos 25 to 35 percent, two-wheelers 30 to 40, cars 15 to 25, e-rickshaws 5 to 15, about one bus a minute; 40 to 70 vehicles pass the stand line on each carriageway in 2 minutes by day (P2-444, owner 2026-11-26: \"Chandni Chowk is supposed to be a dense place. I still see very less people and crowd traffic.\": the four main road sources 12 a minute each, were 9; the Chowk's cycle rickshaws 10 a minute, were 7); in the Chowk only cycle rickshaws (the lane model lets no motor vehicle in); no car turns at the crossing",

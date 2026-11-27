@@ -804,3 +804,6 @@ Its geotag projects to x 100, z -5848, inside the KG-02 ring about 160 m south-e
 
 ## 2026-11-28 Plates as filmed (P2-488)
 Plates render for their own duration (no beat snapping or transition overlap): the beat grid and the cuts belong to motion.mjs, so a plate is the shot as filmed. A plate layer longer than its plate is an error, since slow playback is gone and a longer shot must be rendered longer in the game.
+
+## 2026-11-28 PD-02 life (P2-373)
+No two-wheelers on Chowk pieces: the signed access rule chandni_chowk_main_nmv allows cycle, foot and emergency only. Night people 3 to 12 at 22 h (the Chowk is shut), replacing the 20 to 60 of P2-366. The across views pd02_gurudwara_front and pd02_dariba_mouth get their own class (4 to 40 day, 4 to 48 dusk, 0 to 10 night): they hold only 25 to 30 m of street. No worship sound until a licensed recording (sfx_amb_kirtan_sis_ganj requested).
