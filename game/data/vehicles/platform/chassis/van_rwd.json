@@ -4,11 +4,11 @@
   "name": "Small van, engine under the front seats, rear drive",
   "frame": "monocoque",
   "fit": {
-    "_doc": "From the van_ekko sheet: wheelbase 2.35 m, tracks 1.28 and 1.29 m, ground clearance 0.16 m, tyre radius 0.292 m (155 R13 LT); each range reaches at least 3 percent past them.",
+    "_doc": "From the van_ekko sheet: wheelbase 2.35 m, tracks 1.28 and 1.29 m, ground clearance 0.16 m, tyre radius 0.292 m (155 R13 LT); each range reaches at least 3 percent past them. P2-451: ground clearance up to 0.30 m, as the fit checks the floor between the axles (the imported Eeco measures 0.285 m there) while the sheet's 0.16 m is the lowest point (the rear axle).",
     "wheelbase_m": [2.25, 2.45],
     "track_front_m": [1.22, 1.36],
     "track_rear_m": [1.22, 1.36],
-    "ground_clearance_m": [0.15, 0.20],
+    "ground_clearance_m": [0.15, 0.30],
     "tyre_radius_m": [0.27, 0.31]
   },
   "mass": {

@@ -132,3 +132,47 @@ func test_assembler_on_the_mule_chassis() -> void:
 	var bad: Dictionary = kit.open("roof", 1.0)
 	t.ok(bad.has("error"), "a fixed part does not open")
 	v.free()
+
+
+## P2-451: a sliding door (mount kind `slide`, slide_mount.gd): body_pack_check takes it and names a bad one; it steps
+## out over the first SLIDE_POP of the amount, then runs back along its track; the assembler makes it its own node at
+## that place and shuts it back into the merged meshes.
+func test_slide_mount() -> void:
+	var p := _copy(_pack())
+	var box: AABB = BodyPack.part_aabb(p.parts.door_rl)
+	var slide := {"kind": "slide", "pivot": Vector3(box.position.x, box.position.y, box.position.z), "axis": Vector3.BACK,
+		"out_m": 0.05, "side": -1.0, "travel_m": 0.7}
+	p.parts.door_rl.mount = slide
+	var r: Dictionary = BodyPack.check(p)
+	t.ok(r.ok, "a pack with a sliding rear door passes (%s)" % [r.errors])
+	var bad := slide.duplicate()
+	bad.travel_m = 3.0
+	p.parts.door_rl.mount = bad
+	t.ok(_has(BodyPack.check(p).errors, "pack_bad_slide:door_rl"), "a track longer than 2 m is named")
+	bad = slide.duplicate()
+	bad.pivot = box.position + Vector3(0, 0, -1.0)
+	p.parts.door_rl.mount = bad
+	t.ok(_has(BodyPack.check(p).errors, "pack_pivot_outside:door_rl"), "a track start off the door is named")
+	t.ok(BodyPack.slide_offset(slide, 0.0).is_zero_approx(), "shut: no move")
+	t.ok(BodyPack.slide_offset(slide, 0.1).is_equal_approx(Vector3(-0.025, 0, 0)), "half way out at amount 0.1, to its own side")
+	t.ok(BodyPack.slide_offset(slide, 0.2).is_equal_approx(Vector3(-0.05, 0, 0)), "fully out at SLIDE_POP, not slid yet")
+	t.ok(BodyPack.slide_offset(slide, 0.6).is_equal_approx(Vector3(-0.05, 0, 0.35)), "half its travel at 0.6")
+	t.ok(BodyPack.slide_offset(slide, 1.0).is_equal_approx(Vector3(-0.05, 0, 0.7)), "open: out and back by its travel")
+	# the assembler: the door its own node at the slid place, shut again into the merged meshes
+	var v: RigidBody3D = Vehicle.new()
+	v.tune_path = PlatformCars.path_of("suv_mule")
+	v.is_player = false
+	tree.root.add_child(v)
+	var kit: RefCounted = v.body_kit
+	kit.pack = _copy(kit.pack)
+	kit.pack.parts.door_rl.mount = slide
+	var o: Dictionary = kit.open("door_rl", 1.0)
+	t.ok(bool(o.apart) and str(o.kind) == "slide", "the open sliding door is its own node (%s)" % [o])
+	t.near(float(o.slideM), 0.7, 0.0005, "it ran its whole track")
+	t.near(float(o.outM), 0.05, 0.0005, "it stands out from the body")
+	t.ok("door_rl" in kit.hidden_ids() and "glass_door_rl" in kit.hidden_ids(), "the door and its glass leave the merged meshes")
+	var n: Node3D = kit.nodes["door_rl"]
+	t.ok(n.position.is_equal_approx(kit.pivot_of("door_rl") + Vector3(-0.05, 0, 0.7)), "the node stands at the slid place")
+	kit.open("door_rl", 0.0)
+	t.ok(kit.hidden_ids().is_empty(), "shut again: back in the merged meshes")
+	v.free()

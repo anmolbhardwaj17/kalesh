@@ -433,7 +433,8 @@ func tick() -> void:
 			# (after the boot: the scan's workers would slow the first ring)
 			lib.residency.scan(root.get("index"), lib.kit_of)
 			var tgt: Variant = core.get("target")
-			if tgt is Node3D and is_instance_valid(tgt):
+			# (P2-541) validity first: vehicle('use') frees the focus node and the city sets the new one after this tick
+			if is_instance_valid(tgt) and tgt is Node3D:
 				lib.residency.near((tgt as Node3D).global_position)
 		lib.residency.tick()
 	if lib != null and lib.poll_rooms():

@@ -827,3 +827,79 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:32 [P2-541] start (attempt 1): golden_pd01_solid: SCRIPT ERROR 'Left operand of is is a previously freed instance' on main
 - 2026-11-27 15:33 [P2-544] added: People GPU cost margin at the golden street crossing chowk (0.6 ms line) (type system)
 - 2026-11-27 15:33 [P2-540] done: Last PD-01 hitches named and fixed: first-use pipeline cost when a stand-in traffic body, crowd body or animal enters the tree (22 to 33 ms), ArrayMesh.duplicate() reading meshes back from the GPU for every painted body (4 to 10 ms, twice with the headlight pool), the bus mesh on first use (10 to 15 ms). Model bodies now share their mesh with paint as surface overrides; costly traffic kinds, crowd and animal nodes made at game start one a tick. Checked (orchestrator, main merged in): godot test 494/0; stream_200_pd01 ok (p95 8.1 ms, load 5.0, clean, 0 frames over 33 ms); stream_140_pd01 ok; hooks_contract and golden_pd01_people ok; golden_pd01_people_cost timed out loading tiles under three builders (people cost margin moved to its own task)
+- 2026-11-27 15:34 [P2-435] start (attempt 1): Shop fronts by the hour: open by day, lit from inside at night, sign light from the sign
+- 2026-11-27 15:35 mentor message mmwytbnur handled (triage answer): Three builders: Eeco import (cars), the freed-instance traffic bug (lane 2), and from now the street lane is back on the golden fixes and the whole map (P2-435 first).
+- 2026-11-27 15:35 replan RP-116 from note mmwytclwm: applied: Scaling pause ended 2026-11-27: main lane back on the golden fixes, the whole map and PD-02; scaling follow-ups P2-533, P2-534, P2-536, P2-542, P2-544 queued
+- 2026-11-27 15:35 mentor message mmwytclwm handled (triage direction): The scaling fixes are built (AA, warm game, worst-case frame, two lock slots, faster boot, faster bake, far rings, load by district, the stutters); follow-ups are queued. The main lane is back on the street now: P2-435, then the whole map P2-468 to P2-474 and PD-02 P2-371 to P2-375.
+- 2026-11-27 15:36 mentor message mmwytgrgj handled (triage answer): No open task is tagged for Fable and the budget is spent (61 of 61). Candidates where it would pay off: the whole-map plan P2-468, the zone batch pace check P2-477, and the blocked props intake P2-155. Your call to raise the limit.
+- 2026-11-27 15:37 mentor message mmwytilv6 handled (triage answer): You are right: the rough whole-map pass was planned on 2026-11-26 (RP-96, seven tasks P2-468 to P2-474) and reuses the already baked frame tiles. It needs no Fable run; my suggestion was wrong.
+- 2026-11-27 15:39 mentor message mmwytk08j handled (triage answer): A planner is reviewing P2-468 to P2-476 against today's scaling changes (far rings, district loading, boot store, bake passes); its fixes get applied before P2-468 starts.
+- 2026-11-27 15:40 mentor message mmwytl6aa handled (triage answer): Done: the Opus review is stopped and the review now runs on Fable (budget raised to 62, used 62).
+- 2026-11-27 15:41 [P2-545] added: Exhaust smoke looks fake: tailpipe haze and smoke that read as real exhaust (type vehicle)
+- 2026-11-27 15:41 replan RP-117 from note mmwytmk40: applied: P2-545 added at priority 1, car lane after P2-451
+- 2026-11-27 15:41 mentor message mmwytmk40 handled (triage direction): Added P2-545 at priority 1: rework the exhaust haze and smoke so it reads as real (faint by day, soft puffs on throttle, drifts with speed, lit by the scene); it runs in the car lane right after the Eeco.
+- 2026-11-27 15:42 [P2-546] added: Traffic slides sideways when it changes lane or passes the player: steer, turn the body, then go (type bug)
+- 2026-11-27 15:42 replan RP-118 from note mmwytns7t: applied: P2-546 added
+- 2026-11-27 15:42 mentor message mmwytns7t handled (triage direction): Not planned before: added P2-546 (priority 2): traffic steers, turns its body and front wheels into a lane change or a pass, no sideways slide; checked frame by frame at the golden street.
+- 2026-11-27 15:43 [P2-547] added: Red Fort night lights: square glowing pools on the lawns, walls barely lit (owner screenshot) (type bug)
+- 2026-11-27 15:43 [P2-548] added from note mmwytpb3w (triage broken): Red Fort night lights: square glowing pools, walls barely lit
+- 2026-11-27 15:43 mentor message mmwytpb3w handled (triage broken): Added P2-547 at priority 1: the ground lights throw square glowing pools and barely light the walls; fix so fittings wash the walls and pools are small, round and fade smoothly. Your screenshot is saved as the before view.
+- 2026-11-27 15:43 [P2-548] skipped: Duplicate of P2-547 (same owner note, made by the inbox triage)
+- 2026-11-27 15:50 [P2-549] added: Baleno bounces when it crosses a divider or kerb: suspension tune for the small cars (type vehicle)
+- 2026-11-27 15:50 [P2-550] added from note mmwyty9fb (triage broken): Baleno bounces over a divider
+- 2026-11-27 15:50 mentor message mmwyty9fb handled (triage broken): Added P2-549 at priority 1: measure and tune the small cars' suspension over kerbs and dividers (the front drive chassis still has stand-in ride numbers); it goes in the car lane next, before the exhaust fix.
+- 2026-11-27 15:50 [P2-550] skipped: Duplicate of P2-549 (same owner note, made by the inbox triage)
+- 2026-11-27 15:51 mentor message mmwytzik2 handled (triage answer): Partly: makers do not publish spring and damper rates, but weights, axle split, tyres and travel are public and small cars sit in known ride frequency and damping ranges; P2-549 now computes the numbers from those (with sources) instead of guessing.
+- 2026-11-27 15:55 [P2-551] added: Eeco follow-ups: front lid opens onto an empty bay, blue through the bumper grille, tail lamp roles, row cost in a quiet window (type vehicle)
+- 2026-11-27 15:56 [P2-468] deps now: -
+- 2026-11-27 15:56 [P2-552] added: Rim tiles: the 75 partial pilot tiles joined to the frame, one composite index on disk (type map)
+- 2026-11-27 15:56 [P2-468] deps now: P2-552
+- 2026-11-27 15:56 [P2-468] edited: desc+, accept
+- 2026-11-27 15:56 [P2-553] added: Composite at speed: stream_far_200, the frame's baked store, snapshot and play copy (type system)
+- 2026-11-27 15:56 [P2-554] added: Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge (type map)
+- 2026-11-27 15:57 [P2-469] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-470] edited: title, desc+, accept
+- 2026-11-27 15:57 [P2-471] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-555] added: The Yamuna outside the pilot: a rough water sheet in the channel (type look)
+- 2026-11-27 15:57 [P2-556] added: Edge layer in the stylised look: walls, gates, booms and barricades from the material library (type look)
+- 2026-11-27 15:57 [P2-472] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-473] edited: title, desc+
+- 2026-11-27 15:57 [P2-557] added: Ridge and Sanjay Van forest: road edge crowns and one canopy mass per tile (type look)
+- 2026-11-27 15:57 [P2-476] edited: title, desc+, accept+
+- 2026-11-27 15:57 [P2-476] deps now: P2-468
+- 2026-11-27 15:57 [P2-558] added: Far landmark stand-ins, part 2: Humayun's Tomb, Shiv Murti, Akshardham, Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls (type landmark)
+- 2026-11-27 15:57 [P2-474] edited: title, desc+, accept
+- 2026-11-27 15:58 [P2-474] deps now: P2-469, P2-470, P2-471, P2-473, P2-554, P2-557, P2-556, P2-476
+- 2026-11-27 15:58 [P2-559] added: New to play: drive Kashmere Gate to Cyber City in the stylised look, and precision at the far corner (type map)
+- 2026-11-27 15:58 [P2-552] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-553] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-554] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-555] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-556] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-557] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-558] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-559] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-468] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-469] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-470] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-471] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-472] tagged: lane map, look auto
+- 2026-11-27 15:59 [P2-473] tagged: lane map, look auto
+- 2026-11-27 15:59 [P2-474] tagged: lane map, look auto
+- 2026-11-27 15:59 [P2-476] tagged: lane map, look auto
+- 2026-11-27 16:00 [P2-451] done: Eeco imported as van_ekko on van_rwd: pack check ok (40 parts; front doors and tailgate hinged, sliding side doors on a new slide mount with its test), wheels fitted to the sheet (wheels.fit), needs within 2 percent (width 1.4 over by the shell), player level 248k with wheels, traffic 6.2k/2.0k/0.7k/0.1k, cabin 220, 11 draw calls, see-through gaps 155 px; 0 to 100 13.0 s and 100 to 0 44.5 m on named stand-ins; row cost ratio 1.11 (not judged, load 17). Checked (orchestrator, main merged in): platform_van_ekko, van_ekko_accel, van_ekko_brake, van_accel 4/4 with 0 console errors, godot test 501/0, front34 and open shots read. The builder's flagged delete was only its own symlink and a scratch script (raw Eeco file intact). Left over in P2-551
+- 2026-11-27 16:03 [P2-552] start (attempt 1): Rim tiles: the 75 partial pilot tiles joined to the frame, one composite index on disk
+- 2026-11-27 16:04 [P2-549] start (attempt 1): Baleno bounces when it crosses a divider or kerb: suspension tune for the small cars
+- 2026-11-27 16:05 replan RP-119 from note mmwyubn94: applied: FOUR LANES mode on (CLAUDE.md), map lane in .worktrees/map
+- 2026-11-27 16:05 mentor message mmwyubn94 handled (triage direction): Yes: a fourth builder now runs the whole-map pass in its own lane (P2-552 first), beside the street, PD-02 and car lanes.
+- 2026-11-27 16:05 mentor message mmwyueoow handled (triage answer): The fourth lane runs only the whole-map pass: rim tiles and the composite index, the frame at speed, far rings, roads, ground, the Yamuna, planting, trees and forest, landmark stand-ins, then the fly and drive checks.
+- 2026-11-27 16:05 [P2-560] added: Inspector 'Open in game' test cannot reach the game it starts (page.test.mjs, 1.2 s connect timeout) (type bug)
+- 2026-11-27 16:06 mentor message mmwyujqtf handled (triage answer): 15 tasks at about 2 to 2.5 hours each with checks, plus some second parts: about 40 hours of running, so 2 days if it runs non stop. First playable whole map (streaming with roads and ground) in about 8 to 10 hours.
+- 2026-11-27 16:07 mentor message mmwyul0o3 handled (triage answer): P2-553 is not a feature: it makes the whole map load smoothly when you drive fast (flyovers on the new tiles are built while you drive, which freezes the frame), and it puts the whole map into the play copy and the test snapshots so you can actually open it.
+- 2026-11-27 16:08 mentor message mmwyulvk8 handled (triage answer): Not yet: three builders are mid-run and their reports come back to this session. No new builders from now; once they merge (about 17:45 to 18:00 IST) I write the handoff and tell you it is safe to clear.
+- 2026-11-27 16:09 mentor message mmwyumshs handled (triage answer): Yes: the new goal prompt is on main in harness/state/GOAL_PROMPT.md, section 'Next goal command (2026-11-27)'; the handoff section it reads is written when the current builders merge.
+- 2026-11-27 16:11 [P2-541] done: The script error came from buildings.gd:436 checking 'tgt is Node3D' before is_instance_valid: vehicle('use') frees the old car and the city's focus points at it for one frame; validity is checked first now (same guard in hole_watch.gd). New test test_kit_residency 'the buildings tick passes over a freed focus' fails before, passes after. tileset.test.mjs updated for the Baleno play default. Checked (orchestrator, main merged in): godot test 502/0, golden_pd01_solid and hooks_contract ok with 0 console errors, tileset vitest 14/14. The inspector page test failing on main is P2-560
+- 2026-11-27 16:18 mentor message mmwyuyh6y handled (triage answer): This session has no browser tools, so no agent here can drive Chrome. Run /chrome (the Claude in Chrome extension, logged in to ChatGPT) and tell me; then an agent makes the 7 planting textures (neem and broad leaf cards, neem and arjun bark, mown lawn, leaf litter, clipped hedge) from their ready prompts, saves them and the art reviewer checks them in.
+- 2026-11-27 16:19 mentor message mmwyuzyyq handled (triage answer): Nothing waits on them (stand-ins are in place). Most useful before the whole-map planting and trees (P2-472, P2-473, about a day from now) and the golden tree polish. Upload them on the dashboard's art cards so they land under the right id; the reviewer checks them in.
+- 2026-11-27 16:21 mentor message mmwyv28sx handled (triage answer): Five arrived (arjun bark, mown lawn, clipped hedge, broad leaf card, bougainvillea); neem leaf, neem bark and leaf litter did not. A reviewer is checking the five, and an art director is picking up to 12 more textures you should make (batch B5-owner-picks) and finding why Needs you looks empty.
+- 2026-11-27 16:21 mentor message mmwyv2pk5 handled (triage answer): Five arrived (arjun bark, mown lawn, clipped hedge, broad leaf card, bougainvillea); neem leaf, neem bark and leaf litter did not. A reviewer is checking the five, and an art director is picking up to 12 more textures you should make (batch B5-owner-picks) and finding why Needs you looks empty.

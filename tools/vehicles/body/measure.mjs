@@ -125,6 +125,23 @@ export function hingeOf(pts, mount) {
   return { kind: 'hinge', pivot: [0, best[1], zl], axis: front ? [-1, 0, 0] : [1, 0, 0], limits_deg: mount.limits_deg || [0, 55], edge };
 }
 
+/**
+ * A sliding door's mount (P2-451, map mount {kind: 'slide', dir, out_m, travel_m}): the track starts at the door's front
+ * bottom edge on its outermost side (pivot), runs along `dir` (unit, pack frame: [0, 0, 1] straight back), and the door
+ * first steps out `out_m` away from the body (to the door's own side) before it slides `travel_m` along the track.
+ */
+export function slideOf(pts, mount) {
+  const [lo, hi] = boxOf(pts);
+  const d = mount.dir || [0, 0, 1];
+  const n = Math.hypot(d[0], d[1], d[2]) || 1;
+  const axis = d.map((v) => v / n);
+  const near = pts.filter((p) => Math.abs(p[2] - lo[2]) <= 0.05);
+  let best = near[0] || lo;
+  for (const p of near) if (Math.abs(p[0]) > Math.abs(best[0])) best = p;
+  const side = (lo[0] + hi[0]) / 2 < 0 ? -1 : 1;
+  return { kind: 'slide', pivot: [best[0], lo[1], lo[2]], axis, out_m: mount.out_m ?? 0.05, side, travel_m: mount.travel_m ?? 0.7 };
+}
+
 /** Damage by part kind (game/vehicles/platform/packs/mule_suv.gd DAMAGE): max dent m, how it breaks, hold N, mass kg. */
 export const DAMAGE = {
   bumper: [0.06, 'hang_fall', 1500, 6.0], bonnet: [0.12, 'flap_fly', 3000, 14.0], door: [0.08, 'swing_fall', 4000, 22.0],
