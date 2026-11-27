@@ -155,3 +155,7 @@ Read from the photos; each item is a check against OSM and satellite.
 - Road width at the Ajmeri Gate about 10 to 12 m with a parking edge on both sides (1, 5 to 7); the effective lanes are two plus parking.
 - Footpath: none to 1.5 m of broken concrete at the shops, 8 to 10 m apron at the station.
 - Dividers: none in the photos at the gate road; a painted yellow and black kerb at the station edge (15, 21, 22).
+
+## GB Road zone photos (P2-585, 2026-11-28)
+
+Dated photos of GB Road itself (zone ST-02) are in `current_photos.json` key `st02_gb_road`: the hardware and steel fronts with carved balconies along the Ajmeri Gate end (Varun Shiv Kapur, 2015) and Ajmeri Gate at the road's south end (2017). They are the newest free ones on Commons. No free dusk or night photo exists. Respect rule: the photos and the target board entry `st02_gb_road` show the street and its hardware trade from public ground only.
