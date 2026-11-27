@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T22:34:16.658Z",
+  "updated": "2026-11-27T22:48:24.679Z",
   "phases": [
     {
       "id": "P0",
@@ -17524,7 +17524,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T10:04:25.565Z",
@@ -17532,7 +17532,10 @@
       "type": "area",
       "lane": "main",
       "order": 100,
-      "started": "2026-11-27T21:57:28.001Z"
+      "started": "2026-11-27T21:57:28.001Z",
+      "done": "2026-11-27T22:48:24.645Z",
+      "summary": "pd02 rows in the traffic, people and ambience zones (first in data order so they win near Sis Ganj); only cycles and cycle rickshaws in the Chowk (signed access rule), 11 rickshaws in view median; people along the Chowk views day 31 to 41, dusk 1.15x day, night 5 to 12 (shut), 0 in lanes or geometry; the across views get their own range; sound bed on, longest silence 0 s, kirtan recording requested; people GPU 0.37 to 0.44 ms (vehicle cost unjudged under load). Checked (orchestrator): data parses after merging main; side by side read: counts pass but the near 20 m reads far thinner than the photo and crowd bodies are faceless stand-ins (P2-649, P2-650). PR #387.",
+      "commit": "8615cebfc"
     },
     {
       "id": "P2-374",
