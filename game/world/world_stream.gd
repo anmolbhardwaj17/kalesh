@@ -155,6 +155,8 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	var off := str(ga.get("style_off")) if ga != null else ""
 	if not Vegetation.load_index().is_empty() and index.count() > 50 and not "vegetation" in off.split(","):
 		vegetation = Vegetation.new(self, index.bake_hash)
+		# (P2-472) the composite city's frame tiles read the frame planting
+		vegetation.set_frame(index.sets, str(index.frame_bake_hash))
 		systems.append(vegetation)
 	# the street dressing by recipe (P2-013): `--style-off=recipes` leaves it out (the cost A/B)
 	var dress_index := Dressing.load_index(dir)

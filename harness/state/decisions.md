@@ -758,6 +758,8 @@ Decision: target board entries built from dated, licensed photos of the real pla
 Why: the owner, 2026-11-28: "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved". All 246 unsigned frames of 23 entries were signed that day.
 By: orchestrator, owner's words.
 
+## 2026-11-28 Frame planting recipes (P2-472)
+full: Lutyens sets and arterial roads from motorway to tertiary; light: market sets and minor roads; scrub: ridge_forest, riverside, rail_land; none: the airfield except its traffic islands (light). Why: owner note "flowers have this border and all"; Delhi Lutyens and arterial medians are fully planted.
 ## 2026-11-28 One reel rulebook (P2-486)
 Decision: harness/design/REELS.md is the one reel rulebook; CINEMATOGRAPHY.md is a 4-line pointer to it. A new owner note replaces its line there and never sits beside it; the old line and its date come here. The director and editor files point at REELS.md, name the preflight and the reel critic, and say makers never score.
 Why: the reel audit (2026-11-15, R4): "every one of your notes was appended as a patch. The old line was never deleted. An agent reading both picks one at random." Kept by replan RP-109 (decisions.md 2026-11-27 "Reel engine reopened").
