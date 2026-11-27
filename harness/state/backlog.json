@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T18:57:54.140Z",
+  "updated": "2026-11-27T19:17:28.605Z",
   "phases": [
     {
       "id": "P0",
@@ -24674,13 +24674,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T18:31:54.796Z",
       "type": "bug",
       "lane": "map",
-      "started": "2026-11-27T18:33:46.272Z"
+      "started": "2026-11-27T18:33:46.272Z",
+      "done": "2026-11-27T19:17:28.545Z",
+      "summary": "materials.json registers far_floor.gdshader (P2-554) and exhaust_smoke.gdshader (P2-545, also missing); the composite city's edge layer draws no edges.json labels (grey test review text) and counts them as labelsLeftOut. test_materials 9/10 before, 10/10 after; city_no_place_labels FAIL before ('71 place labels are drawn in normal play'), ok after (0 drawn, 71 left out), 0 console errors; the T3 view kept as a permanent test view. Checked (orchestrator, 9bcc384b): test_materials 10/10, before and after shots read.",
+      "commit": "f903e988"
     },
     {
       "id": "P2-633",
