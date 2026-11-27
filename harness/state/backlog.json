@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:40:50.425Z",
+  "updated": "2026-11-27T21:40:54.164Z",
   "phases": [
     {
       "id": "P0",
@@ -20596,7 +20596,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-472 and P2-473: fix the 12 'Parameter material is null' engine errors under --style-off=vegetation; pick walk-up spots at Dhaula Kuan and Cyber City that do not frame flyover piers. P2-475 must keep building masses clear of the frame trees (read game/world/tiles_frame/veg/ or rerun vegetation:frame after it)."
+      ],
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "map",
