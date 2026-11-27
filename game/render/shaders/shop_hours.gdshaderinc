@@ -2,12 +2,16 @@
 // built (rolled up by day) to 1 down to the step, from its bay's place, its trade (the room code in the custom data:
 // interior_rooms.gd encode, ROOMS order) and kit_shut (0 by day to 1 at night; over 1 in the morning, 2 at first light).
 // Each shop closes at its own point of the evening; SHOP_LATE is the
-// share of a trade still open at night (the bazaars stay lit into the night, owner photo 02 and the layout study: about
-// half the shops open, sweets, tea and chemists nearly all, hardware and offices few); a few shops stay shut on any day.
+// share of a trade still open at night (the bazaars stay lit into the night, owner photo 02 and the layout study; about
+// about half in the Chowk, fewer on the market fronts: shop_late, P2-435); a few shops stay shut on any day.
 // The goods out front go in with the shutter, and (round 2) the shop's own front boards and their light on the
 // pavement go dark with it (surface_b.gdshaderinc board_dark, sign_pool.gdshader). One copy for the kit shaders and the
 // sign pools: the includer declares `global uniform float kit_shut` and `hash12` first.
 const float SHOP_LATE[14] = { 0.3, 0.8, 0.5, 0.45, 0.3, 0.0, 1.0, 0.45, 0.2, 0.65, 0.9, 0.4, 0.95, 0.4 };
+// (P2-435) the kit's share of SHOP_LATE (shop_hours.gd KIT_LATE, set per kit material): the Chowk's bazaar keeps about
+// half its shops lit at night (owner photo 02), the market fronts of Netaji Subhash Marg few (GOLDEN_STREET.md: "a few
+// shop interiors glow", the Radio Market's shutters down with 1 to 3 left open)
+uniform float shop_late = 1.0;
 // (round 2) the share of each trade already open at dawn (kit_shut over 1, stylised_b.gd light_environment): the tea
 // stalls and the halwais' morning fry, a chemist now and then, the hotel desks; the bazaar itself opens through the
 // morning (owner's time picker P2-319: at dawn round 1 showed the phone and cloth shops open as at night)
@@ -36,7 +40,7 @@ float shop_shut(vec3 o, float custom_a) {
 		float early = known ? SHOP_EARLY[room] : 0.2;
 		return max(day, step(early, h3) * smoothstep(t0, t0 + 0.05, kit_shut - 1.0));
 	}
-	float late = known ? SHOP_LATE[room] : 0.2;
+	float late = (known ? SHOP_LATE[room] : 0.2) * shop_late;
 	float night = step(late, h3) * smoothstep(t0, t0 + 0.05, kit_shut);
 	return max(day, night);
 }

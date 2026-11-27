@@ -453,6 +453,20 @@ static func pool(m: M, ground: Array, wall: Array) -> void:
 		m.front(wall[0], wall[1], wall[2], wall[3], 0.065, Rect2(0, 0, 1, 1))
 
 
+## (P2-435) An open shop's light on the walk in front (box [half width, z0, z1, ground y], module_library.gd
+## SHOP_MOUTH_POOL): a flat quad low under the bay's ground (the walk in front can lie well under the shop's plinth), a
+## margin wider and longer than the lit box; sign_pool.gdshader (`project`) places the light by the surface behind.
+static func mouth_pool(m: M, box: Array) -> void:
+	m.paint(M.BOARD, M.OWN, WHITE)
+	# (a lit surface over the quad, seen from above, lies behind a point of the quad farther from the eye and to the side:
+	# the quad reaches back under the shop and out to the sides by about twice the height it lies under)
+	var w: float = box[0] + 1.6
+	var y := -1.5
+	var z0: float = box[1] - 3.0
+	var z1: float = box[2] + 0.4
+	m.quad(Vector3(-w, y, z0), Vector3(-w, y, z1), Vector3(w, y, z1), Vector3(w, y, z0), PackedVector2Array([Vector2(0, 0), Vector2(0, 1), Vector2(1, 1), Vector2(1, 0)]))
+
+
 static func _tank(m: M, _o: Dictionary) -> void:
 	# a black plastic water tank on a steel stand, behind the parapet
 	var c := Vector3(0.55, M.PARAPET_H, -1.5)
