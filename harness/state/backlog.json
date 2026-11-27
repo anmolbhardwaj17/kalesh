@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T22:16:12.791Z",
+  "updated": "2026-11-27T22:26:43.151Z",
   "phases": [
     {
       "id": "P0",
@@ -25063,7 +25063,8 @@
       "attempts": 1,
       "notes": [
         "Owner reference image 2026-11-28: a grey cast-aluminium road stud (rounded trapezoid body, about 10 x 10 cm, 2 cm high) with an amber prismatic retro-reflector face (diamond facets) on a yellow edge line. Match this shape and material for the passive kind; find dated Delhi photos of the same stud online (owner takes no photos).",
-        "Owner 2026-11-28 (mmwzjayi9): every vehicle's headlights light the studs, not only the player's (traffic beside, ahead, oncoming). Passed to the builder in round 2."
+        "Owner 2026-11-28 (mmwzjayi9): every vehicle's headlights light the studs, not only the player's (traffic beside, ahead, oncoming). Passed to the builder in round 2.",
+        "Rounds 1 and 2 (commit on branch task/P2-640-road-studs): placement by IRC 35-2015 and area grade works and is tested (test_road_studs 6 suites); studs draw within about 10 m; the night glint card does not render (no shine in the beam on Janpath, no amber blink on Ring Road) even with gain 20 and a 3 px floor. A forced red emission on every body showed nothing before the card left skip_vertex_transform, so the fault is in how the MultiMesh card or body is drawn. Next: draw the card unlit at a fixed 0.3 m with flat emission; feed one lamp as plain vec3 uniforms (vec4 arrays may not reach the GPU); read the shader compile log. Lamp list already takes the player plus up to 16 nearby moving traffic (owner note mmwzjayi9). Perf A/B (--style-off=studs) not run."
       ],
       "created": "2026-11-27T20:57:38.780Z",
       "type": "look",
