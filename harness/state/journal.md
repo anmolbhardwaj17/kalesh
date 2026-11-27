@@ -854,3 +854,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:56 [P2-468] deps now: -
 - 2026-11-27 15:56 [P2-552] added: Rim tiles: the 75 partial pilot tiles joined to the frame, one composite index on disk (type map)
 - 2026-11-27 15:56 [P2-468] deps now: P2-552
+- 2026-11-27 15:56 [P2-468] edited: desc+, accept
