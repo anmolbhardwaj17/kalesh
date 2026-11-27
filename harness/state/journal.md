@@ -1148,3 +1148,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 02:21 [P2-639] tagged: lane cars, look auto
 - 2026-11-28 02:21 [P2-634] start (attempt 1): Working indicators: the player's turn signals and hazards, and traffic signalling its turns and lane changes
 - 2026-11-28 02:27 [P2-640] added: Road studs: retro-reflective cat's eyes on edge and lane lines, solar blinking studs on expressways and rich areas, broken or missing in poorer areas (type look)
+- 2026-11-28 02:27 [P2-640] tagged: lane map, look auto
