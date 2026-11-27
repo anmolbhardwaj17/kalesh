@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:56:21.327Z",
+  "updated": "2026-11-27T23:58:59.526Z",
   "phases": [
     {
       "id": "P0",
@@ -19572,7 +19572,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-28 (mmwzn0v4w): too many beacons. Only buildings about 60 m or more that are the tallest within about 300 m, named skyscrapers and landmark towers, masts, chimneys and the named temple spires; 1 to 2 lamps per building; far beacons fade with the night haze; count per km2 printed before and after on the owner's skyline view."
@@ -19582,7 +19582,10 @@
       "type": "prop",
       "order": 70,
       "lane": "map",
-      "started": "2026-11-27T23:40:11.526Z"
+      "started": "2026-11-27T23:40:11.526Z",
+      "done": "2026-11-27T23:58:59.507Z",
+      "summary": "Red aviation beacons: one MultiMesh of camera-facing red lamps, off by day, 0.5 Hz blink per site, far lamps fade and shrink. Owner limit (2026-11-28 'too much'): only buildings 60 m or more that are the tallest within 500 m, 1 or 2 lamps each (18 sites, 39 lamps; the first cut had 210 sites and 2,320 lamps), the Lal Mandir spire tips and the Signature Bridge pylon. Checked (orchestrator, merged with main): tools/beacons tests 6/6, test_materials and test_module_size pass; the after skyline shot read (a few red points, three on the spires). Left: a street view with an open line to the spires at 200 m and a CP tower group at 1 km; masts, chimneys and power pylons have no models yet; old-city generator buildings at 65 m (P2-657). PR #397.",
+      "commit": "eaa90e410"
     },
     {
       "id": "P2-443",
