@@ -92,6 +92,8 @@ var _ready_dirty := true
 var _anchor := Vector3.ZERO
 var _anchor_usec := 0
 var _sky_cells: Array = []
+## the same cells as a set (P2-554: the skyline ring with a radius tests its cells by it)
+var _sky_set := {}
 ## ring -> {r: its radius, at: the focus (x, z)} of its last far plan
 var _far_last := {}
 var _ids: Array = []
@@ -118,6 +120,16 @@ func setup(tile_index: RefCounted) -> void:
 	for key: Vector2i in index.tiles:
 		cells[Vector2i(floori(key.x / per), floori(key.y / per))] = true
 	_sky_cells = cells.keys()
+	_sky_set = cells
+
+
+## (P2-554) Adds 1 km cells to the skyline ring past the tiles (the far ring's ground skirt past the map's edge).
+func add_sky_cells(keys: Array) -> void:
+	for key: Vector2i in keys:
+		if not _sky_set.has(key):
+			_sky_set[key] = true
+			_sky_cells.append(key)
+	_plan_dirty = true
 
 
 ## Adds a streamed system. The order of the calls is the order its steps run in for one tile.
@@ -487,6 +499,8 @@ func _far_rings() -> void:
 			continue
 		_far_last[ring] = {"r": r, "at": here}
 		var exists := func(key: Vector2i) -> bool: return index.has(key)
+		if ring == RingPlan.RING_SKYLINE:
+			exists = func(key: Vector2i) -> bool: return _sky_set.has(key)  # (P2-554) 1 km cells, not tiles
 		var now := {}
 		for key in plan.wanted(focus.x, focus.z, heading, speed, exists, ring, _sky_cells):
 			now[key] = true

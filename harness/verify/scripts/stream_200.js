@@ -78,11 +78,19 @@ if (!(r.tilesRead >= 20)) problems.push(`only ${r.tilesRead} tiles were read: th
 if (!(r.chunkFrames > 100)) problems.push(`only ${r.chunkFrames} frames attached collider chunks`);
 if (r.heldMax > r.capTiles) problems.push(`${r.heldMax} tiles held, over the cap ${r.capTiles}`);
 if (end.errors.length) problems.push(`tile errors: ${end.errors.join('; ')}`);
+// (P2-554) {farMB}: the far ring's file bytes held at once (shells, skyline and skirt; its running peak) stay under farMB
+const farEnd = D.state().world.farRing;
+const farPeakMB = farEnd ? Math.round((farEnd.bytesPeak / 1048576) * 10) / 10 : null;
+if (P.farMB != null) {
+  if (!farEnd) problems.push('no far ring in this world: npm run farlod:city');
+  else if (!(farPeakMB <= P.farMB)) problems.push(`the far ring held ${farPeakMB} MB at its peak, over ${P.farMB} MB`);
+  else if (!farEnd.composite) problems.push(`the far ring is the pilot's (${farEnd.folder}), not the composite's: npm run farlod:city`);
+}
 const summary = {
   frames: r.frames, frameMs: r.frameMs, over33: r.over33, attachMs: r.attachMs, coreMs: r.coreMs, chunksMax: r.chunksMax, chunkFrames: r.chunkFrames,
   meshFrames: r.meshFrames, tilesRead: r.tilesRead, tilesGone: r.tilesGone, readMsMax: r.readMsMax, readMsAvg: r.readMsAvg, heldMax: r.heldMax,
   heldMBMax: r.heldMBMax, capMB: start.cap ? Math.round(start.cap.bytes / 1048576) : null, seconds: SECONDS, bakedInfra: bakedDrive, infraBuiltInScript: builtInScript,
-  liveMax: r.liveMax, drawCalls: r.drawCalls, worstStepMs: r.worstStepMs, overBudget: r.overBudget, movedM: Math.round(moved),
+  liveMax: r.liveMax, drawCalls: r.drawCalls, farPeakMB, farEnd: farEnd ? { bytesMB: Math.round((farEnd.bytes / 1048576) * 10) / 10, sky: farEnd.sky, skirt: farEnd.skirt, shells: { held: farEnd.shells.held, bytes: farEnd.shells.bytes }, folder: farEnd.folder, composite: farEnd.composite } : null, worstStepMs: r.worstStepMs, overBudget: r.overBudget, movedM: Math.round(moved),
 };
 summary.over33 = r.over33;
 summary.worst = Array.isArray(r.worstList) ? r.worstList[0] || null : null;
@@ -94,6 +102,7 @@ summary.load = load0 != null && load1 != null ? Math.max(load0, load1) : load1 ?
 summary.loads = [load0, load1];
 summary.judged = PW ? summary.load <= PW.config.quietLoad : null;
 const w = summary.worst;
+S.log(`far ring: peak ${farPeakMB} MB held${P.farMB != null ? ` (line ${P.farMB} MB)` : ''}, at the end ${JSON.stringify(summary.farEnd)}`);
 S.log(`${summary.route}: ${r.over33} frame(s) over 33 ms; worst ${w ? `${w.ms} ms at ${w.t} s of sim (logic ${w.logicMs}, draw ${w.drawMs}, streaming ${w.coreMs}, render cpu ${w.renderCpuMs}, compiles ${w.pipelineCompiles})` : '-'}; load ${summary.load} (quiet limit ${PW ? PW.config.quietLoad : '-'}): ${summary.judged ? 'quiet' : 'NOT JUDGED, needs the daily quiet session'}`);
 if (P.measureOnly) {
   summary.findings = problems;
