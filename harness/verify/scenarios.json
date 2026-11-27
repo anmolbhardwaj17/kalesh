@@ -300,6 +300,35 @@
       "_note": "P2-508: the stream_140 drive at 140 km/h through PD-01 on the rich street (route pd01_140: from 150 m before PD-01 on past the Red Fort), 10 s recorded, then the perf window while it streams. Measures only (frames over 33 ms counted, the worst named, the load printed); the scene kind city budgets apply to its perf window. Not in quick."
     },
     {
+      "name": "aa_compare",
+      "perfWindow": true,
+      "query": "time=15&traffic=on&people=on",
+      "scene": "city",
+      "solo": true,
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/aa_compare.js",
+          "timeout": 1500000
+        }
+      ],
+      "_note": "P2-478 (scaling review 2026-11-27, change 4): every anti-aliasing and upscaling mode of game/render/anti_alias.gd (off, FXAA, SMAA, MSAA 2x, TAA, MetalFX temporal and FSR 2 at 0.67 and 0.77) measured at the worst-case frame of P2-508 (pd01_market_fp_n with the full-density stand-ins) in one session, each warmed before its window, the load printed with every number; the temporal modes again under the soft Low sun shadow filter; then shots of every mode at v07 and the corridor trees. Measures and shoots only. Not in quick."
+    },
+    {
+      "name": "aa_motion",
+      "query": "time=15&traffic=on&people=on",
+      "scene": "city",
+      "solo": true,
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/aa_motion.js",
+          "timeout": 900000
+        }
+      ],
+      "_note": "P2-478: the anti-aliasing motion check: a scripted drive at 35 km/h on Netaji Subhash Marg past the corridor trees and the market, chase camera, traffic and people on; a burst of 5 shots 250 ms apart per mode (off with the hard sun shadow, the chosen temporal mode with the soft Low filter), read for ghost trails, tree and wire crawl and shadow shimmer. Shoots only. Not in quick."
+    },
+    {
       "name": "worst_case_frame",
       "perfWindow": true,
       "query": "time=15&traffic=on&people=on",
@@ -2148,6 +2177,7 @@
     {"name": "golden_pd01_vehicle_cost_traffic", "perfWindow": true, "query": "time=15", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 600000, "params": {"layers": ["Agent*"], "traffic": {"zone": "pd01", "seed": 7}, "budgetMs": 0.4, "shotPrefix": "golden_pd01_vehicle_cost_traffic", "poses": [{"id": "market_fp_n", "tp": [1261.6, 218.0, -4161.3], "pos": [1306.5, 218.3, -4187.8], "target": [1313.4, 218.8, -4227.2]}, {"id": "stand", "tp": [1261.6, 218.0, -4161.3], "pos": [1323.5, 218.5, -4168.8], "target": [1338.5, 219.0, -4205.9]}, {"id": "fortside_to_market", "tp": [1261.6, 218.0, -4161.3], "pos": [1340.6, 217.9, -4229.8], "target": [1300.8, 218.4, -4233.3]}]}}], "_note": "P2-292 split of golden_pd01_vehicle_cost: the zone pd01's moving traffic bodies alone (stream layer Agent*), same poses and method. A diagnostic: the budget line is the whole golden_pd01_vehicle_cost. Not in quick."},
     {"name": "golden_pd01_vehicle_cost_parked", "perfWindow": true, "query": "time=15", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 600000, "params": {"layers": ["Plots_parked_*", "Plots_vehicles_*"], "traffic": {"zone": "pd01", "seed": 7}, "budgetMs": 0.4, "shotPrefix": "golden_pd01_vehicle_cost_parked", "poses": [{"id": "market_fp_n", "tp": [1261.6, 218.0, -4161.3], "pos": [1306.5, 218.3, -4187.8], "target": [1313.4, 218.8, -4227.2]}, {"id": "stand", "tp": [1261.6, 218.0, -4161.3], "pos": [1323.5, 218.5, -4168.8], "target": [1338.5, 219.0, -4205.9]}, {"id": "fortside_to_market", "tp": [1261.6, 218.0, -4161.3], "pos": [1340.6, 217.9, -4229.8], "target": [1300.8, 218.4, -4233.3]}]}}], "_note": "P2-292 split of golden_pd01_vehicle_cost: the plot pass's parked vehicles alone (Plots_parked_*, Plots_vehicles_*), with the zone's traffic running, same poses and method. A diagnostic: the budget line is the whole golden_pd01_vehicle_cost. Not in quick."},
     {"name": "golden_pd01_frame_day", "perfWindow": true, "query": "time=15&traffic=on&people=on", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_frame.js", "timeout": 1200000}], "_note": "P2-163 perf. The golden street's frame cost at its ten fixed views (GOLDEN_STREET.md section 7) at 15:00 with life on: per view a plain 3 s window (cpu p95, fps, draw calls) and the GPU cost at full clock by the ballast method; the view's p95 is the larger. 10.0 ms warn, 12.0 fail, fps floor 55, draw calls warn 2,500 fail 3,500 (section 6 row 15). Perf window per view; a view that is not clean is not judged. Run in one quiet session: perfwindow.mjs --session. Not in quick."},
+
     {"name": "golden_pd01_frame_dusk", "perfWindow": true, "query": "time=19&traffic=on&people=on", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_frame.js", "timeout": 1200000}], "_note": "P2-163 perf. The golden street's frame cost at its ten fixed views (GOLDEN_STREET.md section 7) at 19:00 with life on: per view a plain 3 s window (cpu p95, fps, draw calls) and the GPU cost at full clock by the ballast method; the view's p95 is the larger. 10.0 ms warn, 12.0 fail, fps floor 55, draw calls warn 2,500 fail 3,500 (section 6 row 15). Perf window per view; a view that is not clean is not judged. Run in one quiet session: perfwindow.mjs --session. Not in quick."},
     {"name": "golden_pd01_frame_night", "perfWindow": true, "query": "time=22&traffic=on&people=on", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_frame.js", "timeout": 1200000}], "_note": "P2-163 perf. The golden street's frame cost at its ten fixed views (GOLDEN_STREET.md section 7) at 22:00 with life on: per view a plain 3 s window (cpu p95, fps, draw calls) and the GPU cost at full clock by the ballast method; the view's p95 is the larger. 10.0 ms warn, 12.0 fail, fps floor 55, draw calls warn 2,500 fail 3,500 (section 6 row 15). Perf window per view; a view that is not clean is not judged. Run in one quiet session: perfwindow.mjs --session. Not in quick."},
     {"name": "golden_pd01_lights_cost", "query": "time=22", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_lamps_cost.js", "timeout": 600000, "params": {"budgetMs": 0.8, "poses": [{"id": "pd01_to_lahori", "tp": [1335.6, 0, -4306.3], "pos": [1349.6, 217.5, -4307.8], "target": [1389.4, 218.0, -4312.0]}, {"id": "pd01_stand", "tp": [1333.9, 0, -4175.9], "pos": [1335.6, 217.8, -4189.8], "target": [1340.5, 218.3, -4229.5]}, {"id": "pd01_south_drive", "tp": [1351.3, 0, -4416.8], "pos": [1350.6, 217.9, -4402.8], "target": [1348.5, 218.4, -4362.8]}, {"id": "fn_gate_plaza", "tp": [1416.2, 0, -4320.8], "pos": [1430.0, 216.5, -4318.0], "target": [1523.0, 230.7, -4299.0]}]}}], "_note": "P2-430 and P2-441 perf. The night light extras of the golden street and the fort front: the street lamp rig (its real lights, pool decals, coronas) and the landmarks' flood glare and spill, on minus off (the street glow stays, the readability floor), ballast method, median of 4 alternating pairs, at pd01_to_lahori, pd01_stand, pd01_south_drive and the Lahori Gate from the plaza at 22:00: 0.8 ms at most (GOLDEN_STREET.md section 6 row 15, FIDELITY_BAR lights line). Not in quick."},

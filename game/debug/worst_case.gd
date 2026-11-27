@@ -1,7 +1,7 @@
 ## P2-508: the worst-case frame load (bench('worst', opts) of docs/GAME_HOOKS.md; harness/verify/scripts/worst_case_frame.js).
 ## The scaling review's (harness/design/audits/2026-11-27_SCALING_REVIEW.md) full-density stand-ins on top of the street:
 ##   {on: true, at: [x, z], y, ring: {innerM 200, outerM 900, cellM 125, perCell 36}, cars: [[x, z, heading deg]...],
-##    people: 300, aa: "taa"|"fxaa"|"msaa2"|"off"}
+##    people: 300, aa: a game/render/anti_alias.gd mode (off, fxaa, smaa, msaa2, taa, metalfx@s, fsr2@s, fsr1@s)}
 ##   ring    a stand-in far ring: one merged mesh of building shells (boxes 8 to 40 m tall) per cell whose centre is
 ##           innerM to outerM from `at`, the cost P2-012's merged shells would add (a plain material: a cost stand-in, not
 ##           the look). `y` the ground height to stand them on (the shells sink 6 m into it)
@@ -15,6 +15,7 @@
 extends Node
 
 const Vehicle := preload("res://vehicles/vehicle.gd")
+const AntiAlias := preload("res://render/anti_alias.gd")
 
 var _ring: Node3D = null
 var _cars: Array[Node] = []
@@ -153,14 +154,13 @@ func _scale_people(target: int) -> Dictionary:
 	return out
 
 
+## Any anti_alias.gd mode (P2-478: off, fxaa, smaa, msaa2, taa, metalfx@s, fsr2@s, fsr1@s); the first call keeps the
+## look's own mode, put back by {on: false}.
 func _set_aa(mode: String) -> String:
 	var vp := get_viewport()
 	if _aa.is_empty():
-		_aa = {"taa": vp.use_taa, "ss": vp.screen_space_aa, "msaa": vp.msaa_3d}
-	vp.use_taa = mode == "taa"
-	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if mode == "fxaa" else Viewport.SCREEN_SPACE_AA_DISABLED
-	vp.msaa_3d = Viewport.MSAA_2X if mode == "msaa2" else Viewport.MSAA_DISABLED
-	return mode
+		_aa = {"mode": AntiAlias.current(vp)}
+	return str(AntiAlias.apply(vp, mode).mode)
 
 
 func _clear() -> void:
@@ -178,10 +178,7 @@ func _clear() -> void:
 			people._sleep()
 	_people_data = {}
 	if not _aa.is_empty():
-		var vp := get_viewport()
-		vp.use_taa = bool(_aa.taa)
-		vp.screen_space_aa = _aa.ss
-		vp.msaa_3d = _aa.msaa
+		AntiAlias.apply(get_viewport(), str(_aa.mode))
 	_aa = {}
 	_info = {}
 

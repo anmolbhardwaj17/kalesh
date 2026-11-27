@@ -27,6 +27,19 @@ describe('shadow_steps', () => {
     expect(r.p95).toBeGreaterThan(2.5);
     expect(r.ok).toBe(false);
   });
+  it('--rise: the same 4 px staircase inside a 6 px soft ramp is not a visible step, a hard one still is', () => {
+    const stair = (x) => 70 + 4 * Math.floor((0.13 * x) / 4);
+    const soft = new Float32Array(200 * 120);
+    for (let y = 0; y < 120; y++) for (let x = 0; x < 200; x++) {
+      const cover = Math.min(1, Math.max(0, (y + 0.5 - stair(x)) / 6 + 0.5));
+      soft[y * 200 + x] = 0.7 * (1 - cover) + 0.2 * cover;
+    }
+    const s = edgeSteps(soft, 200, 120, { top: 0.3, rise: true });
+    const h = edgeSteps(image(200, 120, stair), 200, 120, { top: 0.3, rise: true });
+    expect(s.riseP50).toBeGreaterThan(2);
+    expect(s.p95).toBeLessThan(2);
+    expect(h.p95).toBeGreaterThan(2);
+  });
   it('texelSteps: the shadow texel on screen halves with twice the atlas and grows with the shadow reach', () => {
     const pose = { cam: [0, 1.7, 0], target: [0, 1.2, -40], ground: 0, fov: 70, size: [1280, 720] };
     const sun = { azimuth: 235, elevation: 52 };
