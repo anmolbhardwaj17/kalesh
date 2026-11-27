@@ -1098,3 +1098,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 00:08 [P2-633] added: Hailey Road near Agrasen ki Baoli as the divided road it is today (owner yes), if the latest evidence confirms it (type map)
 - 2026-11-28 00:08 replan RP-121 from note mmwzbr8q9: applied: Added a map task: confirm Hailey Road's current layout from the newest evidence, and if it is a divided road, widen it in the map and the CP-07 study; else leave it.
 - 2026-11-28 00:08 mentor message mmwzbr8q9 handled (triage direction): Got it: Hailey Road becomes the divided road if the newest satellite and photos confirm it; otherwise it stays. Added as a map lane task.
+- 2026-11-28 00:09 [P2-634] added: Working indicators: the player's turn signals and hazards, and traffic signalling its turns and lane changes (type vehicle)
