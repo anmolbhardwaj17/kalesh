@@ -851,3 +851,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:50 [P2-550] skipped: Duplicate of P2-549 (same owner note, made by the inbox triage)
 - 2026-11-27 15:51 mentor message mmwytzik2 handled (triage answer): Partly: makers do not publish spring and damper rates, but weights, axle split, tyres and travel are public and small cars sit in known ride frequency and damping ranges; P2-549 now computes the numbers from those (with sources) instead of guessing.
 - 2026-11-27 15:55 [P2-551] added: Eeco follow-ups: front lid opens onto an empty bay, blue through the bumper grille, tail lamp roles, row cost in a quiet window (type vehicle)
+- 2026-11-27 15:56 [P2-468] deps now: -
