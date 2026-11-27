@@ -1,3 +1,23 @@
+# Goal prompt: four lanes (2026-11-27)
+
+## Next goal command (2026-11-27, paste after /clear)
+
+Read "Where it stopped (2026-11-27)" below first; it is written at the handoff, when every builder of the session has merged.
+
+```
+/goal Kalesh: resume from harness/state/GOAL_PROMPT.md "Where it stopped (2026-11-27)", then finish the golden street fixes, the rough whole map, PD-02 (Chandni Chowk east half) to its zone gate and the car lane, unattended, in four lanes. Complete only when all of these are true and shown in the transcript:
+
+1. Each lane resumed from the handoff: every task named there merged, done or partial with a follow-up.
+2. Golden street (main checkout): P2-435 shop fronts by the hour, P2-434 facade logic (its last round), P2-442, P2-443, P2-428, P2-547 Red Fort night lights (owner screenshot), P2-546 traffic that slides sideways. Then a golden-scope re-judge: verdict written, every finding fixed or listed with a fix task, a dashboard notice with day, dusk and night shots.
+3. Rough whole map (.worktrees/map, lane map), the plan reviewed on Fable (decisions.md 2026-11-27): P2-552, P2-468, P2-553, P2-554, P2-469, P2-471, P2-470, P2-555, P2-556, P2-472, P2-473, P2-557, P2-476, P2-474, P2-559. The play copy refreshed with a notice to the owner when P2-468 and P2-553 merge and at each later step. P2-475 and P2-558 after the PD-02 gate.
+4. PD-02 (.worktrees/lane2): P2-371 to P2-375 built from its own study and targets, to its zone gate: look-judge verdict in three lights, measured cost, notice to the owner. Then P2-477 checks the zone batches against PD-02's measured pace.
+5. Car lane (.worktrees/cars): P2-549 small car ride over kerbs, the imports Triber and Alto (P2-452, P2-453), P2-545 exhaust smoke, P2-543 lower chase camera and a C key camera cycle, P3-005 getting into the car, then the car follow-ups P2-539, P2-551, P2-532, P2-526.
+6. The owner's notes of 2026-11-27 (P2-543, P2-545, P2-546, P2-547, P2-549) each shown fixed at his own view, before and after.
+7. Between tasks, the scaling follow-ups P2-533, P2-534, P2-536, P2-542, P2-544 and the bug P2-560 fill a lane that would otherwise wait.
+
+How to work: follow CLAUDE.md and its modes (FAST BUILD; FOUR LANES: main street, lane2 PD-02, cars, map; GOLDEN STREET FIRST, LIGHT PROCESS working rules). First run node harness/bin/task.mjs status. Register every agent with agents.mjs set and clear it at hand-back. Opus for builders and planners, Sonnet for verifiers, Fable only when the owner adds runs. Builders time-boxed at 90 minutes; merge once the task's own checks are green, the orchestrator has rerun them and read its shots; leftovers go to a follow-up task. A Sonnet checkpoint verifier on main every 3 or 4 merges, critic scores only through reality.mjs critic. Launch every agent with the unchanged output of task.mjs brief made just before launch. Never run npm install while builders run. Read every shot at about 1600 px before showing it; keepshot.mjs for shots that move the game forward; playcopy.mjs after merges. Never wait for Anmol. One PR per task, merge commits only; never mention Claude or Anthropic in git. Record Anmol's messages first. Plain English, no em dashes. End every turn with node harness/bin/task.mjs status.
+```
+
 # Goal prompt: after the golden street
 
 Paste the block below after `/goal` (saved 2026-11-26, after the golden sign-off).

@@ -5205,9 +5205,9 @@
       "target": {
         "w": 1024,
         "h": 1024,
-        "tileable": true,
+        "tileable": false,
         "normalMap": true,
-        "alpha": false,
+        "alpha": true,
         "out": "textures/tex_leaf_card_broad.webp"
       },
       "placeholder": {
@@ -5219,7 +5219,15 @@
       "priority": 2,
       "batch": "B4-golden-planting",
       "created": "2026-11-15T07:38:47.333Z",
-      "promptAt": "2026-11-19T21:20:58.770Z"
+      "promptAt": "2026-11-19T21:20:58.770Z",
+      "review": {
+        "at": "2026-11-27T10:52:36.596Z",
+        "verdict": "ok",
+        "note": "Good peepal and jamun sprays, clean cut edges. Upload had real transparency; card said alpha false so ingest filled it black. Card fixed and re-ingested with alpha.",
+        "ingestedAt": "2026-11-27T10:52:21.107Z",
+        "fit": "pending",
+        "fitNote": "scene check: no crown uses it yet; check peepal and jamun crowns at 10 and 30 m, day and dusk"
+      }
     },
     {
       "id": "tex_bark_neem",
@@ -5277,7 +5285,15 @@
       "priority": 3,
       "batch": "B5-lutyens-planting",
       "created": "2026-11-15T07:38:47.410Z",
-      "promptAt": "2026-11-19T21:20:58.811Z"
+      "promptAt": "2026-11-19T21:20:58.811Z",
+      "review": {
+        "at": "2026-11-27T10:52:36.672Z",
+        "verdict": "ok",
+        "note": "Pale flaking arjun bark, seamless. A few cream flake patches repeat visibly when tiled 2x2; fine at trunk scale.",
+        "ingestedAt": "2026-11-27T10:50:42.803Z",
+        "fit": "pending",
+        "fitNote": "scene check: no arjun trunk uses it yet; check at 2 m, tile about 1 m, flakes should not stamp a grid"
+      }
     },
     {
       "id": "tex_grass_lawn_mown",
@@ -5302,7 +5318,15 @@
       "priority": 2,
       "batch": "B4-golden-planting",
       "created": "2026-11-15T07:38:47.449Z",
-      "promptAt": "2026-11-19T21:20:58.729Z"
+      "promptAt": "2026-11-19T21:20:58.729Z",
+      "review": {
+        "at": "2026-11-27T10:52:36.710Z",
+        "verdict": "ok",
+        "note": "Even mown lawn with dry spots, seamless, no stamping.",
+        "ingestedAt": "2026-11-27T10:50:25.999Z",
+        "fit": "pending",
+        "fitNote": "scene check: India Gate lawns not using it yet; check at 15 and 60 m for tiling, tile about 2 m"
+      }
     },
     {
       "id": "tex_leaf_litter_dust",
@@ -5350,9 +5374,9 @@
       "target": {
         "w": 1024,
         "h": 1024,
-        "tileable": true,
+        "tileable": false,
         "normalMap": true,
-        "alpha": false,
+        "alpha": true,
         "out": "textures/tex_bougainvillea_card.webp"
       },
       "placeholder": {
@@ -5364,7 +5388,15 @@
       "priority": 2,
       "batch": "B4-golden-planting",
       "created": "2026-11-15T07:38:47.523Z",
-      "promptAt": "2026-11-19T21:20:58.692Z"
+      "promptAt": "2026-11-19T21:20:58.692Z",
+      "review": {
+        "at": "2026-11-27T10:52:36.635Z",
+        "verdict": "ok",
+        "note": "Good bougainvillea clusters, nice faded bracts. Transparency fixed the same way (card said alpha false).",
+        "ingestedAt": "2026-11-27T10:52:21.540Z",
+        "fit": "pending",
+        "fitNote": "scene check: no consumer yet; check on medians and walls at 5 and 20 m"
+      }
     },
     {
       "id": "tex_hedge_clipped",
@@ -5389,7 +5421,15 @@
       "priority": 3,
       "batch": "B5-lutyens-planting",
       "created": "2026-11-15T07:38:47.562Z",
-      "promptAt": "2026-11-19T21:20:58.849Z"
+      "promptAt": "2026-11-19T21:20:58.849Z",
+      "review": {
+        "at": "2026-11-27T10:52:36.749Z",
+        "verdict": "ok",
+        "note": "Dense clipped hedge, seamless, good small dark leaves.",
+        "ingestedAt": "2026-11-27T10:50:53.395Z",
+        "fit": "pending",
+        "fitNote": "scene check: no hedge uses it yet; check at 2 and 15 m on Kartavya Path"
+      }
     },
     {
       "id": "model_cart_tea_cycle",
@@ -7136,6 +7176,394 @@
       "priority": 3,
       "batch": "B cars",
       "created": "2026-11-25T17:31:58.384Z"
+    },
+    {
+      "id": "tex_ground_dry_earth_delhi",
+      "kind": "texture",
+      "intent": "Verges, plot edges and the ground by district, seen on every street at all distances",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Bare dry Delhi roadside earth seen from above: pale buff-brown compacted dust, fine cracks, scattered small grit and a few crushed brick chips, faint tyre scuff marks, tiny dry grass tufts in two or three places, no litter, no puddles. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_ground_dry_earth_delhi.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.306Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.772Z",
+        "verdict": "ok",
+        "note": "Good dusty earth, low-contrast detail, tiles well. A few small green tufts repeat in a visible grid when tiled 2x2.",
+        "ingestedAt": "2026-11-27T10:57:20.966Z",
+        "fit": "pending",
+        "fitNote": "scene check: verges at 15 and 60 m, watch the tuft repeat; if it stamps, ask for a version without tufts"
+      }
+    },
+    {
+      "id": "tex_paver_chequer_red_cream",
+      "kind": "texture",
+      "intent": "Footpaths across the whole map, the Delhi signature paving",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Delhi footpath paving seen from above: square cement interlocking pavers in the red and cream chequer pattern, 30 cm squares with thin dusty grout lines, slightly uneven, corners chipped, a film of road dust, a few darker stains, one or two sunken pavers. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_paver_chequer_red_cream.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.353Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.980Z",
+        "verdict": "ok",
+        "note": "Good red and cream chequer pavers, the Delhi footpath look, tiles cleanly. Pale streaks repeat slightly.",
+        "ingestedAt": "2026-11-27T10:57:42.749Z",
+        "fit": "pending",
+        "fitNote": "scene check: footpaths at 2, 15 and 60 m, day and night, check the streaks and that the tile size reads as real pavers (about 30 cm)"
+      }
+    },
+    {
+      "id": "tex_ground_ridge_scrub_rock",
+      "kind": "texture",
+      "intent": "Ridge forest floor, large areas of the western and central ridge",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Delhi Ridge ground seen from above: grey-brown quartzite rock outcrops breaking through dry pale earth, scattered thorny scrub litter, dry yellow grass blades, small stones, dead acacia twigs and pods, no green lawn. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_ground_ridge_scrub_rock.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.392Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.820Z",
+        "verdict": "ok",
+        "note": "Good rock and dry grass for the Ridge, tiles without a clear seam. Large pale rocks repeat a little.",
+        "ingestedAt": "2026-11-27T10:57:28.820Z",
+        "fit": "pending",
+        "fitNote": "scene check: ridge floor at 15 and 60 m, check rock repeat, day and night"
+      }
+    },
+    {
+      "id": "tex_leaf_card_kikar",
+      "kind": "texture",
+      "intent": "Leaf card for the Ridge forest of kikar and babool, hundreds of trees",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. A single sprig of Delhi Ridge kikar (Prosopis juliflora) foliage: feathery fine small leaflets in dusty olive green, thin zigzag twigs with a few long pale thorns, two dry bean pods hanging. One sprig only, filling the frame, on a plain pure black background, even lighting, not tileable, 2048 x 2048, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": false,
+        "normalMap": true,
+        "alpha": true,
+        "out": "textures/tex_leaf_card_kikar.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.435Z",
+      "promptAt": "2026-11-27T10:52:37.657Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.867Z",
+        "verdict": "ok",
+        "note": "Good kikar sprig with thorns and pods. Upload had a black backdrop and no transparency, so target set to alpha, not tileable, and black keyed to transparent for a clean edge.",
+        "ingestedAt": "2026-11-27T11:01:45.781Z",
+        "fit": "pending",
+        "fitNote": "scene check: on a ridge tree card, check no dark fringe at the edge, alpha cutout or hash at 15 and 60 m"
+      }
+    },
+    {
+      "id": "tex_water_yamuna",
+      "kind": "texture",
+      "intent": "Yamuna water surface under the bridges and along the east bank",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Surface of the Yamuna river in Delhi seen from above: murky olive green and brown water, soft slow ripples, pale oily sheen, a few floating dried leaves and foam streaks near the bottom edge, no boats, no reflections of buildings, no sky. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_water_yamuna.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.478Z",
+      "review": {
+        "at": "2026-11-27T11:02:02.123Z",
+        "verdict": "ok",
+        "note": "Good murky olive-green river water with foam and leaves, right for the Yamuna. Faint seam at the middle when tiled.",
+        "ingestedAt": "2026-11-27T10:58:24.749Z",
+        "fit": "pending",
+        "fitNote": "scene check: under the bridges, animated or scrolled at 15 and 60 m, check the seam and sky reflection at night"
+      }
+    },
+    {
+      "id": "tex_flower_border_marigold",
+      "kind": "texture",
+      "intent": "Planted verges and flower borders on the Lutyens avenues and medians",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. A planted flower border in a Delhi roadside divider seen from above and slightly front: dense low bed of orange and yellow marigolds with red salvia, canna leaves in green, dark watered soil showing in gaps, a little dust on the leaves, no people, no pots. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_flower_border_marigold.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 1,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.521Z",
+      "promptAt": "2026-11-27T10:52:40.311Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.678Z",
+        "verdict": "ok",
+        "note": "Good marigold, salvia and canna border, even and seamless, strong Delhi colour.",
+        "ingestedAt": "2026-11-27T10:57:13.416Z",
+        "fit": "pending",
+        "fitNote": "scene check: on a Lutyens median strip at 15 and 60 m, check the red spots do not stamp a grid"
+      }
+    },
+    {
+      "id": "tex_bark_kikar",
+      "kind": "texture",
+      "intent": "Ridge trunks seen close, thousands of trees",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Bark of a Delhi Ridge kikar (Prosopis juliflora) tree: dark brown grey, rough shallow-furrowed and scaly, twisting grain, a few short pale thorn scars, dusty film, a dry crack or two. Wood grain runs straight up and down, about 1 m of trunk per tile. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_bark_kikar.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.564Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.585Z",
+        "verdict": "ok",
+        "note": "Good dark fissured bark, even detail, tiles without a visible seam.",
+        "ingestedAt": "2026-11-27T10:58:33.062Z",
+        "fit": "pending",
+        "fitNote": "scene check: on a ridge trunk at 2 and 15 m, day and night, no stamping of the pale flakes"
+      }
+    },
+    {
+      "id": "tex_wall_boundary_precast",
+      "kind": "texture",
+      "intent": "Edge walls around plots, depots and the city edge",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Delhi boundary and edge wall: precast concrete panels with a slim vertical-groove pattern between square pillars, whitewash faded to grey cream, rain streaks, black mould near the base, a few chipped corners showing rebar rust, dust at the bottom. Straight-on view. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_wall_boundary_precast.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.607Z",
+      "review": {
+        "at": "2026-11-27T11:02:02.074Z",
+        "verdict": "ok",
+        "note": "Good whitewashed precast boundary wall with mould and rust. The upload is 2:1, so target set to 2048x1024 so it is not stretched. It tiles sideways only (cap at the top, dust at the base).",
+        "ingestedAt": "2026-11-27T11:01:47.969Z",
+        "fit": "pending",
+        "fitNote": "scene check: edge wall, repeat in U only at 2:1, check pillars read at real spacing, day and night"
+      }
+    },
+    {
+      "id": "tex_barricade_police_stripe",
+      "kind": "texture",
+      "intent": "Police barricades and boom gates at junctions and gates",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. One Delhi police road barricade, painted steel pipe frame: diagonal red and white stripes on welded tubes with flat steel mesh infill, paint chipped to bare metal at the edges, dust and mud near the bottom, no lettering, no logos. Straight-on view, plain mid-grey background, the barricade fills the frame, not tileable, 2048 x 2048, even lighting, no text, no letters.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": false,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_barricade_police_stripe.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.647Z",
+      "promptAt": "2026-11-27T10:52:37.697Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.630Z",
+        "verdict": "ok",
+        "note": "Good worn red and white barricade with mesh. It is a single object on a grey backdrop, not a tile, so target set to not tileable.",
+        "ingestedAt": "2026-11-27T11:01:47.480Z",
+        "fit": "pending",
+        "fitNote": "scene check: map it to a barricade quad or crop the object; the grey backdrop and mesh gaps need an alpha cut or a mesh model, check at 5 m"
+      }
+    },
+    {
+      "id": "tex_marble_white_gurudwara",
+      "kind": "texture",
+      "intent": "Gurudwara Sis Ganj Sahib front and the fountain chowk",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Polished white and cream Makrana marble slab for a Sikh gurudwara front: soft warm grey veining, subtle pink tint, clean but with a faint dusty sheen and a few hairline cracks, lightly worn near the base. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_marble_white_gurudwara.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 2,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.685Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.915Z",
+        "verdict": "ok",
+        "note": "Good warm white marble with soft veining, no text. A faint horizontal line shows at the tile join.",
+        "ingestedAt": "2026-11-27T10:59:40.121Z",
+        "fit": "pending",
+        "fitNote": "scene check: Sis Ganj front at 2 and 15 m, check the horizontal join line when tiled"
+      }
+    },
+    {
+      "id": "tex_fx_exhaust_smoke",
+      "kind": "texture",
+      "intent": "Car exhaust smoke sprite, used as a particle on every vehicle",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. A single soft puff of grey exhaust smoke from a Delhi auto-rickshaw: light blue-grey wisps with a darker core, soft feathered edges, no hard outline. Centred on a pure black background, not tileable, 2048 x 2048, no text, no letters.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": false,
+        "normalMap": true,
+        "alpha": true,
+        "out": "textures/tex_fx_exhaust_smoke.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.728Z",
+      "promptAt": "2026-11-27T10:52:37.737Z",
+      "review": {
+        "at": "2026-11-27T11:02:01.728Z",
+        "verdict": "ok",
+        "note": "Good soft smoke puff with real transparency. Target fixed to alpha, not tileable, re-ingested from the original.",
+        "ingestedAt": "2026-11-27T11:01:46.925Z",
+        "fit": "pending",
+        "fitNote": "scene check: as a particle on the auto exhaust, billboard, fade out, check dark core is not too black at night"
+      }
+    },
+    {
+      "id": "tex_sandstone_red_dressed",
+      "kind": "texture",
+      "intent": "Gates, plinths and the fountain chowk base",
+      "prompt": "stylised realistic game art, real proportions, clean simplified shapes, rich warm colour, soft hazy sunlight, hand-tuned colour, no outlines, no text. Dressed Mughal red sandstone blocks, as on Delhi gates and fountain plinths: warm red-orange stone with pale cream banding, mortar joints in a regular running bond, soot above the joints, worn edges, lime streaks. Seamless tileable, 2048 x 2048, flat top-down or front view, even lighting, no baked shadows, no perspective, no text, no letters, no logos.",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 2048,
+        "h": 2048,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_sandstone_red_dressed.webp"
+      },
+      "placeholder": {
+        "color": "#1f2533",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [],
+      "priority": 3,
+      "batch": "B5-owner-picks",
+      "created": "2026-11-27T10:52:31.768Z",
+      "review": {
+        "at": "2026-11-27T11:02:02.028Z",
+        "verdict": "ok",
+        "note": "Good red sandstone blocks with pale veins, tiles well, right Delhi colour.",
+        "ingestedAt": "2026-11-27T11:00:23.707Z",
+        "fit": "pending",
+        "fitNote": "scene check: gate plinth and fountain base at 2 and 15 m, check the pale vein streaks do not stamp"
+      }
     }
   ]
 }
