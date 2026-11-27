@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T16:40:49.697Z",
+  "updated": "2026-11-27T17:13:53.852Z",
   "phases": [
     {
       "id": "P0",
@@ -23188,7 +23188,8 @@
       "attempts": 0,
       "notes": [
         "Checkpoint 2026-11-27: veh_mpv_tribe critic 7.19 (wear 6): add road dust and sill grime, and make the grille diamond a non-brand shape.",
-        "From P2-453: also run platform_row_cost_hatch_aalu and platform_row_cost_mpv_tribe in a quiet window; the hatch_aalu silver #c9cbcd reads almost white in the paint sheet."
+        "From P2-453: also run platform_row_cost_hatch_aalu and platform_row_cost_mpv_tribe in a quiet window; the hatch_aalu silver #c9cbcd reads almost white in the paint sheet.",
+        "From P2-545 (merged): run platform_exhaust_cost and platform_smoke_cost in a quiet window (exhaust 0.054 ms, engine smoke 0.081 ms against 0.05, measured at load 15 to 34); if still over, cut the puff quad size. Make the Bichhoo diesel puff a little stronger by day (alpha about 0.5); the black engine smoke column less clumpy; the grey engine smoke a little pale at night; a faint straight edge on the Balloono day puff at the bay pit edge; add a chase shot of the exhaust on a real street with --vehicle. platform_engine_damage failed 2 of 3 runs under load and passed once (no physics change in P2-545): confirm it in the quiet window."
       ],
       "created": "2026-11-27T14:20:51.457Z",
       "type": "vehicle",
