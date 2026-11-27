@@ -13,6 +13,7 @@ const PrincelyHouse := preload("res://world/landmarks/recipes/princely_house.gd"
 const TempleRoof := preload("res://world/landmarks/recipes/jain_temple_roof.gd")
 const TempleWear := preload("res://world/landmarks/recipes/jain_temple_roof_wear.gd")
 const FloodLight := preload("res://world/landmarks/flood_light.gd")
+const Landmarks := preload("res://world/systems/landmarks.gd")
 
 var t
 var tree: SceneTree
@@ -383,3 +384,26 @@ func test_the_sis_ganj_levels_fit_the_signature_budget() -> void:
 	t.ok(int(tris[0]) <= 12000, "level 0: %d triangles, 12,000 at most for a signature" % tris[0])
 	t.ok(int(tris[1]) <= 1500, "level 1 (180 to 700 m): %d triangles, 1,500 at most for a signature" % tris[1])
 	t.ok((r.get("colliders", []) as Array).size() >= 4, "level 0 has the body, the steps and the fountain's plinth as colliders")
+
+
+## P2-374: the gurudwara is lit at night from its own fittings only (respect rule; night_p1 2024-03-12): two uplights by
+## each of the three big domes on the terrace and two inside the memorial's enclosure, each drawn (the part "lamp" at
+## level 0, the one the look lights, landmarks.gd LIT), each aimed up at what it lights and within its reach.
+func test_the_sis_ganj_lamps_are_its_own_fittings() -> void:
+	var lm: Dictionary = {}
+	for c: Dictionary in cases():
+		if c.id == "sis_ganj":
+			lm = c
+	var r := KitBuild.build(lm)
+	var lamps: Array = (r.get("lamps", {}) as Dictionary).get("lamp", [])
+	t.ok(lamps.size() == 8, "8 lamps: 6 by the domes and 2 in the memorial (%d)" % lamps.size())
+	t.ok((r.levels[0].parts as Dictionary).has("lamp"), "level 0 draws the fittings in the part the look lights")
+	t.ok(not (r.levels[1].parts as Dictionary).has("lamp"), "no fitting past level 0")
+	t.ok(Landmarks.LIT.has("lamp"), "the part \"lamp\" is one the look lights (landmarks.gd LIT)")
+	var up := 0
+	for l: Dictionary in lamps:
+		var p: Vector3 = l.p
+		var at: Vector3 = l.at
+		if at.y > p.y + 1.5 and p.distance_to(at) < float(l.range) * 0.8:
+			up += 1
+	t.ok(up == lamps.size(), "every lamp aims up at what it lights, within its reach (%d of %d)" % [up, lamps.size()])

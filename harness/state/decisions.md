@@ -815,3 +815,6 @@ Plates render for their own duration (no beat snapping or transition overlap): t
 No two-wheelers on Chowk pieces: the signed access rule chandni_chowk_main_nmv allows cycle, foot and emergency only. Night people 3 to 12 at 22 h (the Chowk is shut), replacing the 20 to 60 of P2-366. The across views pd02_gurudwara_front and pd02_dariba_mouth get their own class (4 to 40 day, 4 to 48 dusk, 0 to 10 night): they hold only 25 to 30 m of street. No worship sound until a licensed recording (sfx_amb_kirtan_sis_ganj requested).
 ## 2026-11-28 Raisina and Lutyens sheets grouped (P2-588)
 RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and names file, lutyens_compounds; each zone keeps its own board entry. RL-01 and RL-H1 reuse the india_gate_kartavya_path sheet with zone tags on its photos. Why: the same walled-compound street type, one sheet per street type.
+
+## 2026-11-28 PD-02 night light (P2-374)
+The heritage posts light warm white (LED behind milky glass, dated night photo), not the stall bulbs amber; each lamp kind can set its own light colour. Sis Ganj is lit at night only from fittings drawn on it (terrace uplights at the domes, uplights inside the memorial), warm white, steady, no colour (respect rule).
