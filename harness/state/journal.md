@@ -1201,3 +1201,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 03:40 [P2-647] added: Sunehri Masjid ground-floor arches read as flat black holes at 3 m (type landmark)
 - 2026-11-28 03:40 [P2-648] added: Traffic e-rickshaw reads as a grey slab with a box driver at kerb distance (type vehicle)
 - 2026-11-28 03:41 [P2-648] tagged: lane cars, look auto
+- 2026-11-28 03:41 [P2-645] start (attempt 1): Play copy and snapshot carry the frame planting (tiles_frame/veg)
