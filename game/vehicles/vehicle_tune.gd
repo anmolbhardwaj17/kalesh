@@ -67,6 +67,9 @@ extends Resource
 ## The bump stop: over its last `stop_last` metres of bump its rate climbs to stop_rate_x times the spring rate.
 @export var stop_last := 0.025
 @export var stop_rate_x := 4.0
+## The tyre's radial rate (N/m, P2-549): past full bump the stop is solid and only the tyre gives, so the corner's rate
+## there is this. 0 keeps the solid stop of P2-325 ((stop_rate_x + SOLID_X) times the spring rate more).
+@export var tyre_rate := 0.0
 ## Anti-roll bars: [left wheel index, right wheel index, rate N/m] per bar.
 @export var anti_roll: Array = []
 ## Share of the drive and brake pitch moment that reaches the body (1: the forward impulse acts at the contact point,
