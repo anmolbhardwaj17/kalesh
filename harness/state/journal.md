@@ -1106,3 +1106,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 00:16 [P2-635] added: golden_pd01_empty_car unstable: a traffic body passes the empty car without slowing in some runs (type bug)
 - 2026-11-28 00:16 [P2-636] added: Snapshots copy a stale whole-map composite (tiles_city), so city scenarios fail falsely in checkpoints (type tooling)
 - 2026-11-28 00:16 [P2-637] added: Sign names files for the five new Purani Dilli areas (names.test red on main) (type content)
+- 2026-11-28 00:18 [P2-635] start (attempt 1): golden_pd01_empty_car unstable: a traffic body passes the empty car without slowing in some runs
