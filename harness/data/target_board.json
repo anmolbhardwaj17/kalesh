@@ -8437,6 +8437,1170 @@
      "wanted": "A second night photo of a tomb on a golf course; a labelled stand-in until a dated online photo is found."
     }
    }
+  },
+  {
+   "id": "ss01_aiims_gates",
+   "district": "SS",
+   "name": "AIIMS gates and the Seva hospital",
+   "street": "A hospital gate and pavement on a ring road: cream plaster boundary wall with a yellow kerb line and cones, big blocks behind, chemists and lodges across the road, a Metro hall under the road, a low flyover",
+   "zones": [
+    "SS-01"
+   ],
+   "areas": [
+    "aiims_gates"
+   ],
+   "note": "Own target of SS-01 (P2-589). The hospital pavement is not in any free photo; the road, the blocks, the Metro hall and the night campus are. Patients, families and staff are not subjects. Safdarjung Hospital (owner pick) is the stand-in for the invented Seva hospital block.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "ss01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/05_footpath-kerb-road_gta.jpg",
+       "game": "GTA V",
+       "shot": "05",
+       "why": "Paving, kerb and road edge close: the bar for the footway and the yellow kerb line.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3db89318e467734943db3cfc02eb1cb5bd07a9f692e6e0ef971f2c47a34b427e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/08_footpath-people_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "08",
+       "why": "A footpath with people standing and walking: the bar for a waiting pavement.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "10a085a42121f8bdaa9052847b63c77b5754116c0c53afb50720af39de828eda",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-01/day_p1_aiims-road-cones.jpg",
+       "title": "AIIMS DELHI Building.jpg",
+       "date": "2025-06-01",
+       "author": "Baap8969",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:AIIMS_DELHI_Building.jpg",
+       "why": "The road along the hospital wall (2025): cones, kerb line, cream and brick blocks, trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8ac9df107e798096ff9acd99361ee5462379f68a1d1847a180cb8a771d56542c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-01/day_p2_safdarjung-new-block.jpg",
+       "title": "Sports injury centre Safdarjung hospital.jpg",
+       "date": "2025-05-09",
+       "author": "Imjha1",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Sports_injury_centre_Safdarjung_hospital.jpg",
+       "why": "A new hospital block with a canopy over the entrance (2025): glass, steel, a lamp pole, cones.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4f34356b730d428b425a8ef89745e106ae01400bdf595e5cdf236dc9fbd79f95",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/SS-01/day_p3_aiims-flyover-south.jpg",
+       "title": "AIIMS flyover, seen from south.JPG",
+       "date": "2010-12-13",
+       "author": "Prateek Karandikar",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:AIIMS_flyover,_seen_from_south.JPG",
+       "why": "The flyover at the hospital from the south (2010, old): road width, railings, kerb stripes.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7b0f076fdde2fe76496eac1d0b7bbc41e7902cef2ff0b21cd5637aa8b24b4688",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of the AIIMS road or gate found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The night photo shows the lit campus."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "ss01_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A lit night road: the bar for the lit street in front of the hospital.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night with pools of light: the bar for the dim walk and lamps.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-01/night_p1_aiims-campus-night.jpg",
+       "title": "AIIMS.jpg",
+       "date": "2016-06-06",
+       "author": "Abhijitp96",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:AIIMS.jpg",
+       "why": "A hospital campus at night (2016, old): lit ward windows, a lit covered walk, dark lawns.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b9f4f1bc4adb0d967bddeb9e0ab4f2e69a1445279e41b13e191c1fa3602e7342",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A second dated night photo of the AIIMS road or gate pavement with the lamps on; a labelled stand-in until a dated online photo is found."
+    }
+   }
+  },
+  {
+   "id": "ss02_fauji_haat",
+   "district": "SS",
+   "name": "Fauji Market and Rajdhani Haat",
+   "street": "A craft haat and covered market: thatch roofed stall gates with woven walls, paved walks under trees, bunting, hung goods, a red entrance arch",
+   "zones": [
+    "SS-02"
+   ],
+   "areas": [
+    "fauji_haat"
+   ],
+   "note": "Own target of SS-02 (P2-589). Invented place photographed at its real stand-in, Dilli Haat INA. The covered market lanes have no free photo.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "ss02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_ferry-flea-market_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "36",
+       "why": "A flea market at street level: the bar for goods on stalls and a paved walk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "2516c87b33b6011745328ebd8abf1659dad3bb36219cd31d70787df5bd61df01",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_chinatown-lantern-street_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "01",
+       "why": "A sign heavy street with lanterns and trees: the bar for bunting and hung goods.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a550cadc179577fab2b4922ce158b4616150dc0237bddcb383b99d32fef6d6c2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-02/day_p1_haat-thatched-gate.jpg",
+       "title": "Visitors at Aadi Mahotsav in Dilli Hut IMG 20210214 153402.jpg",
+       "date": "2021-02-14",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Visitors_at_Aadi_Mahotsav_in_Dilli_Hut_IMG_20210214_153402.jpg",
+       "why": "The haat stall gate with a thatch roof and woven wall pattern (2021).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "88a10ce8f9344d49f2aa66f081b144aa884f4cd6404ecafdb967da694aff7469",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-02/day_p2_haat-carved-panels.jpg",
+       "title": "Dilli Haat, INA, New Delhi.jpg",
+       "date": "2017-02-03",
+       "author": "Tonyystarcreations",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Dilli_Haat,_INA,_New_Delhi.jpg",
+       "why": "Carved painted wood panels on a stall (2017, old): the goods of the craft lanes.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d98bb7e1666856ffe496fa6421c378d050e4b0bd311e979c76aa6756d5e3d09b",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/SS-02/day_p3_haat-metro-board.jpg",
+       "title": "Dilli Haat - INA metro station.jpg",
+       "date": "2022-09-21",
+       "author": "Santosh4118",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Dilli_Haat_-_INA_metro_station.jpg",
+       "why": "The Metro name board of the stand-in station (2022).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7983218d5ddd0d489ad5afe567731933cff6cf7e4aa048b04709eec41a30f941",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "ss02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A shopping street at dusk with lit signs: the bar for stall lights coming on.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for the light on the facades.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-02/dusk_p1_haat-arch-dusk.jpg",
+       "title": "Dilli Haat - INA.jpg",
+       "date": "2026-06-14",
+       "author": "JyotiPN",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Dilli_Haat_-_INA.jpg",
+       "why": "The entrance arch and paved walk at dusk (2026): trees, wires, a pink sky.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "2c7e9317e8d688ded6ebcd58712d2ab3c5c29d4e4e6c77fa6b7c2ad7a57e1d3b",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-02/dusk_p2_haat-stalls-dusk.jpg",
+       "title": "New normal days in Aadi Mahotsav-Dilli haat INA during COVID-19 pandemic in Delhi IMG 20210214 175427 01.jpg",
+       "date": "2021-02-14",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Aadi_Mahotsav-Dilli_haat_INA_during_COVID-19_pandemic_in_Delhi_IMG_20210214_175427_01.jpg",
+       "why": "Stall gates under bunting with lit signs and a screen at dusk (2021).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "be0c18f7a6e7407d79778b060d51fd342a4d3fa56c067c0fc7924d8727983e3c",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of the haat or the market found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The dusk frames show the lit stalls."
+    }
+   }
+  },
+  {
+   "id": "ss03_nalini_nagar_market",
+   "district": "SS",
+   "name": "Nalini Nagar Market",
+   "street": "A street market in a government colony: a yellow gate arch with a banyan, clothes racks and trinket hooks under tarpaulin, lit stalls at night",
+   "zones": [
+    "SS-03"
+   ],
+   "areas": [
+    "nalini_nagar_market"
+   ],
+   "note": "Own target of SS-03 (P2-589). Invented place photographed at its real stand-in, Sarojini Nagar Market. Brand boards in the night photo are not copied. Safdarjung Tomb (owner pick) is 559 m away and is on the area sheet only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "ss03_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_simmet-alley-market_gta.jpg",
+       "game": "GTA V",
+       "shot": "01",
+       "why": "A dense market street with stacked signs and wear: the bar for the stall rows.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9ade335034cd8312bd8cd5862172b6a494ff3f58d7dfac82dfdd78a06d94e2e6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_vespucci-vendors_gta.jpg",
+       "game": "GTA V",
+       "shot": "36",
+       "why": "Vendors on a footpath, close: the bar for racks and goods on the walk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b1a43a2b86d741403c43c0df3bc674c2c18f701d8e2af47bd83e9ac423714db1",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/day_p1_market-gate-banyan.jpg",
+       "title": "Sarojini Nagar Market.jpg",
+       "date": "2025-11-18",
+       "author": "Kishy-edits",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Sarojini_Nagar_Market.jpg",
+       "why": "The yellow gate arch with a banyan above it, old cracked walls, shoppers (2025).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "21408c5afd5288e7045ed06384c3160467bd1cda2b883775b474010610d9cddf",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/day_p2_market-metro-gate.jpg",
+       "title": "Sarojini Nagar metro station (Delhi).jpg",
+       "date": "2022-11-23",
+       "author": "Santosh4118",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Sarojini_Nagar_metro_station_(Delhi).jpg",
+       "why": "The Metro gate with garlands and a lattice wall (2022): the gate beside the market.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b16521cebb44cf0a5af70e2ee501dd571910d5d8ff4f22b24d2570fb0469b9a4",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of the market found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The night photos show the lit stalls."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "ss03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A shopping street at night with lit signs: the bar for night stalls.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "A shop front at night: the bar for lit fronts and fairy lights.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/night_p1_market-cloth-rack.jpg",
+       "title": "Cloth Stall at Sarojini Nagar Market, Delhi.jpg",
+       "date": "2024-10-17",
+       "author": "Dev Jadiya",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Cloth_Stall_at_Sarojini_Nagar_Market,_Delhi.jpg",
+       "why": "A lit clothes rack with a SALE card and shoppers with bags (2024), after dark.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "179f398fdfeb8f7fae9c015fe3266e87dc8df9b63db9f65d7c1cfcecae2c3979",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/night_p2_market-earrings-rack.jpg",
+       "title": "Earrings Stall at Sarojini Nagar Market, Delhi.jpg",
+       "date": "2024-10-17",
+       "author": "Dev Jadiya",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Earrings_Stall_at_Sarojini_Nagar_Market,_Delhi.jpg",
+       "why": "A rack of earrings on hooks with price tags under a bright lamp (2024), night.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d241cc2341e1a5a61954945aa1256c67d4d830f178f9a03d03700c079cc942a7",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ss04_gali_qawwal",
+   "district": "SS",
+   "name": "Gali Qawwal, Nizamuddin",
+   "street": "The lane to a shrine: rose petal and chadar stalls under tarpaulin, packed four storey houses, wires, a lit dome over the roofline; photographed from public ground only",
+   "zones": [
+    "SS-04"
+   ],
+   "areas": [
+    "gali_qawwal_nizamuddin"
+   ],
+   "note": "Own target of SS-04 (P2-589). Photographed from public ground only, no worshippers as subjects; the shrine is quiet ground and is not entered. Three of five photos are old (2009 to 2018): form and goods only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "ss04_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/16_tenderloin-alley_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "16",
+       "why": "A narrow alley in daylight: the bar for a tight lane with wires and wear.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5bf0b5982f4ef8559887579fafb79e129d045cf52e82dc295a7a534631b85522",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/16c_simmet-alley-stalls_gta.jpg",
+       "game": "GTA V",
+       "shot": "16c",
+       "why": "A back lane with market stalls in it: the bar for stalls inside a lane.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "022f9ab081336051f38f2c5c94dbb385db0dca676937603ab1789470fca27c74",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-04/day_p1_lane-petal-stalls.jpg",
+       "title": "Hazrat Nizamuddin Dargah in Delhi 07.jpg",
+       "date": "2018-10-03",
+       "author": "Indrajit Das",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Hazrat_Nizamuddin_Dargah_in_Delhi_07.jpg",
+       "why": "The lane with rose petal and chadar stalls, a signboard, white domes and wires (2018, old).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "823a1385957ce4a2d72fb4eef0e2ef145cbaf0425dde32d63a5e21d840ec7c3c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-04/day_p2_sabz-burj-road.jpg",
+       "title": "Sabz Burj, Nizamuddin Basti, Delhi.jpg",
+       "date": "2024-02-14",
+       "author": "Tamjeed Ahmed",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Sabz_Burj,_Nizamuddin_Basti,_Delhi.jpg",
+       "why": "The road past Sabz Burj with parked cars and bare trees (2024).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cdf47dae30e4ed3583b4c5d484ff0fd0557ace4e37bd0a0e34373c85156f13fa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/SS-04/day_p3_basti-houses-baoli.jpg",
+       "title": "Baoli and adjacent basti at Nizamuddin Dargah (3544981917).jpg",
+       "date": "2009-03-31",
+       "author": "Varun Shiv Kapur from New Delhi, India",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Baoli_and_adjacent_basti_at_Nizamuddin_Dargah_(3544981917).jpg",
+       "why": "The packed four storey houses around the stepwell (2009, old).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8fee5c06a09288d1877c87f781849c33f2301f777dbb89e5696332b5bac0cecc",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "ss04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A shopping street at dusk: the bar for lit signs and warm light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for the light on the walls.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-04/dusk_p1_shrine-dome-lit.jpg",
+       "title": "Dargah Hazrat Nizamuddin Auliya.jpg",
+       "date": "2023-10-05",
+       "author": "Zuck28",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Dargah_Hazrat_Nizamuddin_Auliya.jpg",
+       "why": "The dome strung with lights in the evening sky (2023), seen from outside.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8017a998baf2abb9826f6a720fd1871fec6684af0cf51f001b85009cd782c68c",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the shrine lane with the stalls lit (2019 or later); a labelled stand-in until a dated online photo is found."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "ss04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A neon alley at night: the bar for a lit lane at night.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: the bar for dim lamps in a narrow lane.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-04/night_p1_lane-chadar-shop-night.jpg",
+       "title": "Offerings for Aulia.jpg",
+       "date": "2015-11-21",
+       "author": "Ramesh Lalwani",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Offerings_for_Aulia.jpg",
+       "why": "A covered lane shop at night with hung chadars and petal trays (2015, old).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5e1582fd4b3b5d45dbbd717c402beaa806d9433e8664290966772f360177f4e8",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the shrine lane stalls (2019 or later); a labelled stand-in until a dated online photo is found."
+    }
+   }
+  },
+  {
+   "id": "ss05_humayun_forecourt",
+   "district": "SS",
+   "name": "Humayun's Tomb forecourt",
+   "street": "A heritage garden forecourt: a red sandstone gateway with white inlay, rough flagstone walks, a long water channel, a white dome on a red arcaded base",
+   "zones": [
+    "SS-05"
+   ],
+   "areas": [
+    "humayun_forecourt"
+   ],
+   "note": "Own target of SS-05 (P2-589). Public visiting ground only. One day photo and one dusk photo are heavily colour graded or old: layout and light only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "ss05_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A long stone wall beside a path: the bar for stone joints and wear.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_kortz-plaza_gta.jpg",
+       "game": "GTA V",
+       "shot": "35",
+       "why": "A wide paved forecourt in front of a landmark: the bar for the apron.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "13c5616eed4ffdebe4f068df76d3604bb64a28ca321be88a8b98927845005a6f",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-05/day_p1_gateway-red-sandstone.jpg",
+       "title": "Humayun Tomb entrance gate.jpg",
+       "date": "2024-10-07",
+       "author": "Arif Rais",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Humayun_Tomb_entrance_gate.jpg",
+       "why": "The garden gateway in red sandstone with white bands and chhatris (2024).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "403ccbb99b2b24f76bc7703cb01e5b47cc2825a489161ad3aa7e67b0fec89eec",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-05/day_p2_tomb-paved-walk.jpg",
+       "title": "Humayun’s Tomb 14.jpg",
+       "date": "2024-02-15",
+       "author": "Mhdasm",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Humayun’s_Tomb_14.jpg",
+       "why": "The rough stone paved walk along the arcaded base (2024).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a4795c31a36e3a081130ab096829c36d63cf8b790427f13dd6ef4bcd3f5e9bba",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/SS-05/day_p3_tomb-axis-channel.jpg",
+       "title": "East Gate view of Humayun's Tomb.jpg",
+       "date": "2024-12-25",
+       "author": "1857 Camara Man",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:East_Gate_view_of_Humayun's_Tomb.jpg",
+       "why": "The central water channel and the red paths leading to the tomb (2024; colours graded, layout only).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d3ebbb3e5a636b2c3b43d46cf3413357dcf2049e926d9d2a84f7c91a02692612",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "ss05_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_mission-dolores-park_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "13",
+       "why": "A park edge in low light: the bar for lawns and trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bc30568d1985e199e61ba1b212e1d1436610973756d1a296281c904bd7ed5c56",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park edge with hedges and trees: the bar for the garden edge.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6d3499ed03b9203f324f9a8628aa3dc78461cd85074df8420363f90797d9dee6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-05/dusk_p1_tomb-evening-lawn.jpg",
+       "title": "Evening View of The Humayun Tomb (Makbara-e-Humayun).jpg",
+       "date": "2019-07-28",
+       "author": "P M G Bashir Asdaque",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Evening_View_of_The_Humayun_Tomb_(Makbara-e-Humayun).jpg",
+       "why": "The tomb from the lawn in late monsoon light (2019): white dome, red walls, big clouds.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "775003da5d66933fd1e4fe52446c46dc0ae8a0acc800748d6c0d1c72c0d4ebd5",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-05/dusk_p2_tomb-low-sun-haze.jpg",
+       "title": "IHumayun's tomb evening.jpg",
+       "date": "2022-10-28",
+       "author": "Rohit Sharna",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:IHumayun's_tomb_evening.jpg",
+       "why": "The tomb with a low sun in haze and the star shaped pool (2022).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "862ae91d75418b8bc65da63ce150aa214ebbe1bb3834f5ade803c52085d0bf44",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss05_dusk_p3",
+       "kind": "photo",
+       "file": "harness/design/target/SS-05/dusk_p3_tomb-blue-hour-lit.jpg",
+       "title": "Humayun's Tomb dome lit up in the evening.jpg",
+       "date": "2018-09-25",
+       "author": "Adil Ansar",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Humayun's_Tomb_dome_lit_up_in_the_evening.jpg",
+       "why": "The dome lit at blue hour with the water channel in front (2018, old).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "54fbdb4fe649fc709ba45642c6677f0958b5b17e74383e28cd354c6d7c42defe",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of the forecourt found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The dusk frames show the lit dome."
+    }
+   }
+  },
+  {
+   "id": "ss06_nizamuddin_station",
+   "district": "SS",
+   "name": "Nizamuddin station",
+   "street": "A railway station front and platforms: glass curtain wall with a curved name beam, green direction boards, a footbridge over platforms, long trains, porters",
+   "zones": [
+    "SS-06"
+   ],
+   "areas": [
+    "nizamuddin_station"
+   ],
+   "note": "Own target of SS-06 (P2-589). Two photos are old (2014 and 2015). No free dusk or night photo found.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "ss06_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/37_bus-stop_gta.jpg",
+       "game": "GTA V",
+       "shot": "37",
+       "why": "A bus stop with people waiting: the bar for the bus bay and shelter.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f0ffc4a8ad922f4b3133897f239ee0ce312ea7e0323008ab96a86dfdf42f17de",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss06_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_union-square-plaza_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "35",
+       "why": "A paved plaza in front of a big building: the bar for the station forecourt.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "eca15efcd1f2fd2efa8c50f6f77f100705e8f3847f03aed1aa67b266d9b730f7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss06_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-06/day_p1_station-front-2025.jpg",
+       "title": "Hazrat nizamudin railway station.jpg",
+       "date": "2025-06-21",
+       "author": "Krishnav25",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Hazrat_nizamudin_railway_station.jpg",
+       "why": "The glass fronted station building with its curved name beam and forecourt (2025).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "23d510552e826ff3d7ac2360a0d2a040706db4152d22efd74e8be78a53029aed",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss06_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-06/day_p2_platforms-from-footbridge.jpg",
+       "title": "Nizamuddin rly stn.jpg",
+       "date": "2014-09-05",
+       "author": "Nikhilb239",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Nizamuddin_rly_stn.jpg",
+       "why": "The platforms and trains from the foot overbridge (2014, old).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8cf7bb9359d5bfda5e0effe04aab32974db0c00ca1200161dabe6e2273d9ba92",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss06_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/SS-06/day_p3_platform-morning-train.jpg",
+       "title": "A train in India.jpg",
+       "date": "2024-12-01",
+       "author": "oatsy40",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:A_train_in_India.jpg",
+       "why": "A platform with a long train, canopy fans and waiting passengers (2024).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "06dd3db9d26deaf2ed15ab50bb49376d2a07303efe87b1da17afc4b4c3d9ccba",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk or night photo of the station found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+    },
+    "night": {
+     "open": "No free night photo of the station found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+    }
+   }
+  },
+  {
+   "id": "ss07_rangrez_gali",
+   "district": "SS",
+   "name": "Rangrez Gali",
+   "street": "A street of three storey government flats with whole end wall murals: arches through the blocks, painted black and yellow kerb stripes, quiet and clean",
+   "zones": [
+    "SS-07"
+   ],
+   "areas": [
+    "rangrez_gali"
+   ],
+   "note": "Own target of SS-07 (P2-589). Invented place photographed at its real stand-in, the Lodhi Art District. The painted walls in the game are our own art, never copies of the real murals.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "ss07_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/20_tenderloin-fronts_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "20",
+       "why": "Building fronts with units and wires: the bar for plain flats with wear.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f4e95057281f5565a7939fce6817391bb7d1dfb16c9d9dc48eac296fb6bc891c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/20_little-bighorn-fronts_gta.jpg",
+       "game": "GTA V",
+       "shot": "20",
+       "why": "Messy building fronts: the bar for flat blocks seen from the road.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ff20005e39e1c2a9ea7ae5abd9c72a2877f52d45e0f10478dcad3a19496af02b",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-07/day_p1_mural-lace-red.jpg",
+       "title": "PXL 20231130 071550829 Wall Mural Art Lodhi Art District Lodhi Rd, Gokalpuri, Institutional Area, Lodi Colony, New Delhi, Delhi 110003 01.jpg",
+       "date": "2023-11-30",
+       "author": "Sourabh.biswas003",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:PXL_20231130_071550829_Wall_Mural_Art_Lodhi_Art_District_Lodhi_Rd,_Gokalpuri,_Institutional_Area,_Lodi_Colony,_New_Delhi,_Delhi_110003_01.jpg",
+       "why": "A lace pattern mural over a whole flat block end with an arch through it (2023).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9a4a8833e4a23e9371d2830d1dd2a2449acb8b3cee99fe35f759b11a8de81c8e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-07/day_p2_mural-pink-silhouettes.jpg",
+       "title": "PXL 20231130 071550829 Wall Mural Art Lodhi Art District Lodhi Rd, Gokalpuri, Institutional Area, Lodi Colony, New Delhi, Delhi 110003 12.jpg",
+       "date": "2023-11-30",
+       "author": "Sourabh.biswas003",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:PXL_20231130_071550829_Wall_Mural_Art_Lodhi_Art_District_Lodhi_Rd,_Gokalpuri,_Institutional_Area,_Lodi_Colony,_New_Delhi,_Delhi_110003_12.jpg",
+       "why": "Pink flats with black silhouettes of leaves and people, an arch gate and a car (2023).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "91b97d6cc4a27d7a4b91d520a5b0bfd4250eb96b5f0b472b53d0a002b2d6d6ec",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/SS-07/day_p3_mural-orange-faces.jpg",
+       "title": "PXL 20231130 071550829 Wall Mural Art Lodhi Art District Lodhi Rd, Gokalpuri, Institutional Area, Lodi Colony, New Delhi, Delhi 110003 26.jpg",
+       "date": "2023-11-30",
+       "author": "Sourabh.biswas003",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:PXL_20231130_071550829_Wall_Mural_Art_Lodhi_Art_District_Lodhi_Rd,_Gokalpuri,_Institutional_Area,_Lodi_Colony,_New_Delhi,_Delhi_110003_26.jpg",
+       "why": "Orange flats with painted faces and animals on both sides of an arch (2023).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8c2bae4d64273bae9ef3b83d5134c85806a11a7bdf1a8b6644d55dfffe8a26c5",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "ss07_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for the avenue light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park and tree edge: the bar for the avenue canopy.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6d3499ed03b9203f324f9a8628aa3dc78461cd85074df8420363f90797d9dee6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-07/dusk_p1_colony-avenue-dusk.jpg",
+       "title": "Second Ave, Lodhi Colony.jpg",
+       "date": "2026-06-04",
+       "author": "Theodorenerdfinch",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Second_Ave,_Lodhi_Colony.jpg",
+       "why": "A tree lined colony avenue at dusk with parked cars and bollards (2026).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01c3ff06e3824db5f45b4bbb55edcad927a6ee26629f3c3fd94b13819d28cf12",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the mural block road with the lamps on; a labelled stand-in until a dated online photo is found."
+    },
+    "night": {
+     "open": "No free night photo of the mural flats found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+    }
+   }
   }
  ]
 }
