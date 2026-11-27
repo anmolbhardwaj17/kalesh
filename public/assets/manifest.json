@@ -1013,6 +1013,36 @@
       "w": 1024,
       "h": 1024,
       "ingestedAt": "2026-11-26T14:20:15.448Z"
+    },
+    "tex_bougainvillea_card": {
+      "path": "assets/textures/tex_bougainvillea_card.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-27T10:52:21.540Z"
+    },
+    "tex_grass_lawn_mown": {
+      "path": "assets/textures/tex_grass_lawn_mown.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-27T10:50:25.999Z"
+    },
+    "tex_leaf_card_broad": {
+      "path": "assets/textures/tex_leaf_card_broad.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-27T10:52:21.107Z"
+    },
+    "tex_bark_arjun": {
+      "path": "assets/textures/tex_bark_arjun.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-27T10:50:42.803Z"
+    },
+    "tex_hedge_clipped": {
+      "path": "assets/textures/tex_hedge_clipped.webp",
+      "w": 1024,
+      "h": 1024,
+      "ingestedAt": "2026-11-27T10:50:53.395Z"
     }
   },
   "audio": {
