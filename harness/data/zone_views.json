@@ -200,6 +200,212 @@
    }
   }
  },
+ "PD-04": {
+  "_note": "Meethi Baoli (P2-594, block sheet: spice wholesale, sacks, porters; anchor Katra Girdhari, the courtyard market with the best roof in the old city; edge item Fatehpuri Masjid closing the Chowk view west). box_km: the two PD-04 tiles -4_-20 and -3_-20 (x -1 to -0.5, y 4.75 to 5). pd04_katra_roof stands over the court at 13 m (the rooftop view stamp: the camera holds roof height over the court ground). The study: harness/data/blueprints/chandni_chowk_galis.json place pd04. Check: node tools/plots/zone_ground.mjs --zone PD-04.",
+  "area": "chandni_chowk_galis",
+  "box_km": [-1, -0.5, 4.75, 5],
+  "views": [
+   ["pd04_top", -128.4, -4407.8, -1, 320],
+   ["pd04_katra_gate", -169.4, -4443.8, 180, 1.7],
+   ["pd04_baoli_east", -328.4, -4428.1, 87, 1.7],
+   ["pd04_katra_court", -168.4, -4418.8, 175, 1.7],
+   ["pd04_katra_roof", -167.4, -4404.8, 95, 13],
+   ["pd04_fatehpuri", 91.6, -4385.4, 272, 1.7],
+   ["pd04_bariyan_arch", -8.4, -4322, 51, 1.7],
+   ["pd04_naya_bans", -296.4, -4397.8, 0, 1.7]
+  ],
+  "rings": {
+   "_note": "The plot pass has no B1 rings yet: the zone dressing task draws them; until then zone_report finds nothing to count.",
+   "pd04_baoli": {
+    "group": "baoli",
+    "m": 394
+   }
+  },
+  "places": ["pd04_katra_gate"],
+  "report": {
+   "blueprint": "pd04",
+   "file": "harness/reports/zones/PD-04_placement.json"
+  },
+  "_life": "no life record yet: the lanes have no traffic zone in game/data/traffic/zones.json (the zone life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd04 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "pd04_baoli",
+     "allow": ["auto", "scooter", "moto", "cycle_rick", "erick", "cycle"]
+    },
+    "no_car": {
+     "ring": "pd04_baoli",
+     "deny": ["car"]
+    }
+   },
+   "row8": {
+    "kinds": ["handcart"],
+    "areas": ["pd04_baoli"],
+    "ring": "pd04_baoli",
+    "per100": [6, 15]
+   },
+   "row10": {
+    "views": {
+     "pd04_katra_gate": "lane",
+     "pd04_baoli_east": "lane",
+     "pd04_katra_court": "lane",
+     "pd04_katra_roof": "lane",
+     "pd04_fatehpuri": "lane",
+     "pd04_bariyan_arch": "lane",
+     "pd04_naya_bans": "lane"
+    },
+    "_ranges": "[min, max] people in view, and the least walking",
+    "ranges": {
+     "day": {
+      "lane": [30, 90, 0]
+     },
+     "dusk": {
+      "lane": [15, 50, 0]
+     },
+     "night": {
+      "lane": [2, 15, 0]
+     }
+    }
+   }
+  }
+ },
+ "PD-05": {
+  "_note": "Jhalar Bazaar and Kucha Zargaran (P2-594, block sheet: the wedding trim lane and the silver lane with the paratha lane between; anchor paratha smoke at the lane mouth and the jewellers' scales; owner pick Gali Paranthe Wali). box_km: the two PD-05 tiles 0_-19 and 1_-19 (x 0 to 0.5, y 4.5 to 4.75); Gali Tawe Wali stands just north in tile 0_-20, so pd05_paratha_mouth looks into it from the box. The study: chandni_chowk_galis.json place pd05. Check: node tools/plots/zone_ground.mjs --zone PD-05.",
+  "area": "chandni_chowk_galis",
+  "box_km": [0, 0.5, 4.5, 4.75],
+  "views": [
+   ["pd05_top", 871.6, -4157.8, -1, 320],
+   ["pd05_paratha_mouth", 731.6, -4281.8, 300, 1.7],
+   ["pd05_jhalar_east", 830.6, -4228.8, 111, 1.7],
+   ["pd05_zargaran_scales", 1016.4, -4232.8, 185, 1.7],
+   ["pd05_zargaran_north", 1015.6, -4097.8, 355, 1.7],
+   ["pd05_gali_ahar", 923.6, -4107.8, 24, 1.7],
+   ["pd05_kucha_seth", 958.6, -4056.8, 106, 1.7],
+   ["pd05_south_mouth", 1035.6, -4050.8, 184, 1.7]
+  ],
+  "rings": {
+   "_note": "The plot pass has no B1 rings yet: the zone dressing task draws them; until then zone_report finds nothing to count.",
+   "pd05_jhalar": {
+    "group": "jhalar",
+    "m": 304
+   },
+   "pd05_zargaran": {
+    "group": "zargaran",
+    "m": 254
+   }
+  },
+  "places": ["pd05_paratha_mouth"],
+  "report": {
+   "blueprint": "pd05",
+   "file": "harness/reports/zones/PD-05_placement.json"
+  },
+  "_life": "no life record yet: the lanes have no traffic zone in game/data/traffic/zones.json (the zone life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd05 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "pd05_zargaran",
+     "allow": ["scooter", "moto", "cycle"]
+    },
+    "no_car": {
+     "ring": "pd05_zargaran",
+     "deny": ["car"]
+    }
+   },
+   "row10": {
+    "views": {
+     "pd05_paratha_mouth": "lane",
+     "pd05_jhalar_east": "lane",
+     "pd05_zargaran_scales": "lane",
+     "pd05_zargaran_north": "lane",
+     "pd05_gali_ahar": "lane",
+     "pd05_kucha_seth": "lane",
+     "pd05_south_mouth": "lane"
+    },
+    "_ranges": "[min, max] people in view, and the least walking",
+    "ranges": {
+     "day": {
+      "lane": [30, 90, 0]
+     },
+     "dusk": {
+      "lane": [30, 80, 0]
+     },
+     "night": {
+      "lane": [10, 35, 0]
+     }
+    }
+   }
+  }
+ },
+ "PD-06": {
+  "_note": "Kucha Gulab Rai and Kucha Shayar (P2-594, block sheet: the fire building and its godown, haveli courtyards, the end of the roof route; anchor the scorched godown door and the poet's haveli with its blue arch). box_km: the two PD-06 tiles -2_-19 and -1_-19 (x -0.5 to 0, y 4.5 to 4.75); Kitab Sadak on its east edge is PD-07 and has no PD-06 view. The study: chandni_chowk_galis.json place pd06. Check: node tools/plots/zone_ground.mjs --zone PD-06.",
+  "area": "chandni_chowk_galis",
+  "box_km": [-0.5, 0, 4.5, 4.75],
+  "views": [
+   ["pd06_top", 371.6, -4157.8, -1, 320],
+   ["pd06_godown_door", 341.6, -4152.6, 99, 1.7],
+   ["pd06_gulab_rai", 320.6, -4085.8, 352, 1.7],
+   ["pd06_poet_haveli", 409.6, -4114.6, 105, 1.7],
+   ["pd06_kucha_shayar", 285.6, -4109.8, 335, 1.7],
+   ["pd06_danny_cellar", 342.6, -4223.8, 0, 1.7],
+   ["pd06_maliwara", 504.6, -4165.8, 44, 1.7],
+   ["pd06_haveli_gali", 391.6, -4088.8, 90, 1.7]
+  ],
+  "rings": {
+   "_note": "The plot pass has no B1 rings yet: the zone dressing task draws them; until then zone_report finds nothing to count.",
+   "pd06_shayar": {
+    "group": "shayar",
+    "m": 274
+   },
+   "pd06_gulab_rai": {
+    "group": "gulab_rai",
+    "m": 238
+   }
+  },
+  "places": ["pd06_godown_door"],
+  "report": {
+   "blueprint": "pd06",
+   "file": "harness/reports/zones/PD-06_placement.json"
+  },
+  "_life": "no life record yet: the lanes have no traffic zone in game/data/traffic/zones.json (the zone life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd06 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "pd06_shayar",
+     "allow": ["auto", "scooter", "moto", "cycle"]
+    },
+    "no_car": {
+     "ring": "pd06_shayar",
+     "deny": ["car"]
+    }
+   },
+   "row10": {
+    "views": {
+     "pd06_godown_door": "lane",
+     "pd06_gulab_rai": "lane",
+     "pd06_poet_haveli": "lane",
+     "pd06_kucha_shayar": "lane",
+     "pd06_danny_cellar": "lane",
+     "pd06_maliwara": "lane",
+     "pd06_haveli_gali": "lane"
+    },
+    "_ranges": "[min, max] people in view, and the least walking",
+    "ranges": {
+     "day": {
+      "lane": [10, 35, 0]
+     },
+     "dusk": {
+      "lane": [12, 40, 0]
+     },
+     "night": {
+      "lane": [2, 12, 0]
+     }
+    }
+   }
+  }
+ },
  "PD-07": {
   "_note": "Kagazi Bazaar and Kitab Sadak (P2-367, block sheet: brass, paper, wedding cards, schoolbooks; the deepest Metro station; anchor the crossroads with the Metro stair and the brass pots stacked to the first floor; the M01 gali shortcut runs through it). box_km: the hull of the four PD-07 tiles -2_-17, -1_-17, 0_-17, -1_-18 (x -0.5 to 0.25, y 4.0 to 4.5); every view stands inside one of the four. The study and its numbers: harness/data/blueprints/chandni_chowk_galis.json place pd07. Every eye view stands on walkable ground of final_network.json: node tools/plots/zone_ground.mjs --zone PD-07.",
   "area": "chandni_chowk_galis",
