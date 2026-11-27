@@ -948,3 +948,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 19:43 [P2-372] start (attempt 1): PD-02 street dressing by recipe and points, with the M04 main road scooter route kept clear
 - 2026-11-27 19:48 [P2-573] added: Undrawn wheel contacts on city_far_drive: probe blind spot or real holes in the rim and frame (type system)
 - 2026-11-27 19:48 [P2-553] partial: city_far_drive (real inputs) fails on 207 to 217 undrawn wheel contacts (0.5 percent), first on the rim; probe blind spot or real hole not proven (follow-up P2-573, lane map)
+- 2026-11-27 19:49 [P2-554] start (attempt 1): Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge
