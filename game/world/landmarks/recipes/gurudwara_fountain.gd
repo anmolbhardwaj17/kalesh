@@ -10,6 +10,7 @@ extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 
 const SANDSTONE := Color("#8a4536")
 const COPING := Color("#e3d2b4")
@@ -26,6 +27,15 @@ const CUT := 1.3
 const PLINTH_Y := 0.85
 const COPE_Y := 0.97
 const RAIL_Y := 1.7
+## (P2-374) The memorial's own light at night (night_p1, 2024-03-12: the enclosure glows warm from inside, the column
+## lit white from below, no colour and no show): two ground uplights on the floor inside, at either end, aimed at the
+## column's bowl. The part "lamp" is lit by the look from the lamps the kit notes (uplight(), stylised_b.gd _floodlight).
+const UP_AT := 2.7
+const UP_E := 3.5
+const UP_RANGE := 7.0
+const UP_ANGLE := 42.0
+const HOUSING := Color("#3a3a38")
+const LENS := Color("#fff2d6")
 
 
 ## `g` the kit's gurudwara input: fountain [x, ground y, z] m from the landmark's foot, alongDeg the median's bearing.
@@ -52,6 +62,8 @@ static func build(m: KitMesh, g: Dictionary, lod: int) -> void:
 		m.prism(foot[0] if foot.size() == 1 else ring, -0.05, 0.22, SANDSTONE.darkened(0.22), Color(0, 0, 0, 0), false)
 		m.use("fountain")
 		_parapet(m, ring)
+		for side: float in [-1.0, 1.0]:
+			uplight(m, Vector3(side * UP_AT, PLINTH_Y, 0.0), Vector3(0.0, PLINTH_Y + 2.6, 0.0), UP_RANGE, UP_ANGLE, UP_E)
 	_column(m, lod)
 	m.pop()
 
@@ -113,3 +125,26 @@ static func _column(m: KitMesh, lod: int) -> void:
 	y += 0.42
 	m.lathe(PackedVector2Array([Vector2(0.24, y), Vector2(0.2, y + 0.9), Vector2(0.13, y + 2.0), Vector2(0.2, y + 2.15), Vector2(0.12, y + 2.3), Vector2(0.0, y + 2.75)]),
 		Parts.seg(lod * 2, 12), c, WHITE)
+
+
+## (P2-374) A small ground uplight at `foot` (the current frame) aimed at `target`: a dark housing on a short stem with
+## its warm lens in the glow surface, drawn in the part "lamp" (the look lights it, landmarks.gd LIT), its glare noted
+## (flood_light.gd, no ground spill: the SpotLight lights the ground itself). The light goes on the kit's meta
+## "lamp_list" as {p, at, range, angle, energy} in the landmark's frame (gurudwara.gd build: the recipe's `lamps`).
+static func uplight(m: KitMesh, foot: Vector3, target: Vector3, rng: float, angle: float, energy: float) -> void:
+	var keep := m.part
+	var mat := m.mat
+	var lens_at := foot + Vector3(0, 0.22, 0)
+	m.use("lamp", "metal")
+	m.box(foot + Vector3(0, 0.06, 0), Vector3(0.14, 0.12, 0.14), HOUSING)
+	var aim := (target - lens_at).normalized()
+	m.push(Transform3D(Basis.looking_at(aim, Vector3.UP if absf(aim.y) < 0.95 else Vector3.FORWARD), lens_at))
+	m.box(Vector3(0, 0, 0.06), Vector3(0.2, 0.2, 0.16), HOUSING)
+	m.use("lamp", "glow")
+	m.box(Vector3(0, 0, -0.025), Vector3(0.15, 0.15, 0.01), LENS)
+	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.03), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, target.distance_to(foot), 0.0, 0.1)
+	m.pop()
+	if not m.has_meta("lamp_list"):
+		m.set_meta("lamp_list", [])
+	(m.get_meta("lamp_list") as Array).append({"p": m.xf * lens_at, "at": m.xf * target, "range": rng, "angle": angle, "energy": energy})
+	m.use(keep, mat)

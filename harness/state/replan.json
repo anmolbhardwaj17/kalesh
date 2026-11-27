@@ -1607,6 +1607,18 @@
         "by": "orchestrator",
         "note": "P2-442 widened to every tall structure"
       }
+    },
+    {
+      "id": "RP-130",
+      "msg": "mmwzn0v4w",
+      "text": "bro adding this red beacons on all buildings top will maps it look off, we should ahve a limit of it like on certain buildings or monuments, skyscrapers or something like that becasue what i see is too much (screenshot of a night skyline with red dots on every tower)",
+      "at": "2026-11-27T23:53:55.981Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:53:55.981Z",
+        "by": "orchestrator",
+        "note": "P2-442 limited to tall standouts, masts, chimneys and named spires; 1 to 2 lamps per building; far beacons fade"
+      }
     }
   ]
 }

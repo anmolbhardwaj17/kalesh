@@ -749,7 +749,8 @@ export function gentleCut(m, order, g) {
   order.forEach((pid, pi) => {
     const cabin = pid.startsWith('interior');
     const err = g.part_err?.[pid] ?? g.err ?? 0.001;
-    const cut = (ix, e, n = 0) => MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, ll.lock, n * 3, e, ['LockBorder'])[0];
+    // a count over the part's own (the Sultan's cabin ahead of the split, 9,278 against max_ahead 40,000, P2-568) is the part's
+    const cut = (ix, e, n = 0) => MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, ll.lock, Math.min(n * 3, ix.length), e, ['LockBorder'])[0];
     if (cabin && g.cabin) {
       // P2-630 (gentle.cabin): the cockpit view sees the cabin at 0.3 to 1 m, where the old free-border cut to 10,000
       // left the dashboard, the wheel, the gauges and the headliner jagged. The cabin is cut as the panels are, open

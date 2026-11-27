@@ -1,0 +1,904 @@
+{
+  "_doc": "Parts map of the Maroota Sultan (P2-568): the owner's Mercedes-Benz 560 SEL (W126) file (downloaded 2026-11-27, converted by P2-566 from Mercedes_Benz_560_SEL.blend with --drop '^Plane$') into the pack sedan_sultan on the sedan_rwd chassis. Frame: the fitted file (metres, front -Z, x right, y up from the tyres' contact, centred on the file's box), as node tools/vehicles/build.mjs --body sedan_sultan --view draws it. The file faces +Z (rot [0, 180, 0]); its doors are Cube (front left), Cube.002 (rear left), Cube.001 (front right), Cube.003 (rear right) with their own glass, mirror and trim; Plane.001 the bonnet with the grille's chrome, Plane.002 the front bumper, Plane.003 the rear bumper, Door.002 the boot lid, Top-Door the sunroof panel, Lights every lamp housing and lens in one node (split by region), Rear-Lights the rear lamp faces, Body-Chassis-Origine the shell with the cabin fused. Settings of the player level, budgets and glass from the Desire (sedan_desire.parts.json).",
+  "id": "sedan_sultan",
+  "source": {
+    "file": "owner_2026-11-27/Mercedes_Benz_560_SEL.blend/mercedes_benz_560_sel.glb",
+    "length_m": 5.278,
+    "rot": [
+      0,
+      180,
+      0
+    ],
+    "licence": "not stated: the owner downloaded the file (2026-11-27) and the .blend names no author or licence; to confirm before a public build",
+    "_length": "P2-568: the file is the US car (its plates are 0.30 by 0.16 m US cards, its bumpers the US 5 mph ones: de.wikipedia Baureihe 126, Exportmodelle für Nordamerika: \"die Stoßfänger voluminöser\"). Fitted to the sheet length 5.16 m its wheelbase measured 3.006 m against the sheet 3.075 m (2.2 percent short), its roof and width short too; fitted by the wheelbase (5.16 x 3.075 / 3.006 = 5.278 m, the US bumpers longer than the European 5.16 m) the wheelbase, width and height meet the sheet.",
+    "credit": "Vehicle model \"Mercedes Benz 560 SEL\" (.blend, downloaded by the owner 2026-11-27, author not named in the file), changed: split into parts, simplified, repainted, badges and names removed"
+  },
+  "body": "sedan_sultan",
+  "name": "Maroota Sultan (imported body)",
+  "drop": [],
+  "erase": [
+    {
+      "pieces": true,
+      "at": [
+        0.001,
+        0.883,
+        -2.45
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "max_m": 0.1,
+      "parts": "^Plane\\.001\\|.*\\|chassis\\.0$",
+      "_why": "the maker star standing on the grille shell (324 triangles, 0.095 m)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0,
+        0.807,
+        -2.489
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "max_m": 0.05,
+      "parts": "^Plane\\.001\\|.*\\|chassis\\.5$",
+      "_why": "the star stand on the grille shell (90 triangles)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.001,
+        0.84,
+        -2.449
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "max_m": 0.04,
+      "parts": "^Plane\\.001\\|.*\\|chassis\\.1$",
+      "_why": "the star stand cap (12 triangles)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.001,
+        0.907,
+        2.513
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "max_m": 0.11,
+      "parts": "^Door\\.002\\|.*\\|chassis\\.0$",
+      "_why": "the maker star on the boot lid (102 triangles, 0.104 m)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.527,
+        0.877,
+        2.492
+      ],
+      "size": [
+        0.26,
+        0.04,
+        0.04
+      ],
+      "max_m": 0.04,
+      "parts": "^Door\\.002\\|.*\\|chassis\\.0$",
+      "_why": "the model lettering on the boot lid, right of the star seen from behind (seven chrome letters, 0.03 m each)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.739,
+        1.36,
+        1.992
+      ],
+      "size": [
+        0.03,
+        0.6,
+        0.04
+      ],
+      "max_m": 0.3,
+      "parts": "^Body-Chassis-Origine\\|.*\\|chassis\\.0$",
+      "_why": "the power antenna mast, drawn out 0.6 m over the left rear wing (it set the height to 1.56 m); retracted as parked, its base stays"
+    },
+    {
+      "at": [
+        -0.8665,
+        0.334,
+        -1.683
+      ],
+      "size": [
+        0.037,
+        0.09,
+        0.09
+      ],
+      "parts": "^(FL|FR)\\|.*\\|Rim$",
+      "_why": "the maker star standing 2 to 3 cm proud at the centre of the wheel face (x 0.852 to 0.878, part of the face piece): its triangles go, the flat 0.133 m cap disc behind (x 0.846) stays as a plain cap (bay_wheel_fl)"
+    },
+    {
+      "at": [
+        0.8665,
+        0.334,
+        -1.683
+      ],
+      "size": [
+        0.037,
+        0.09,
+        0.09
+      ],
+      "parts": "^(FL|FR)\\|.*\\|Rim$",
+      "_why": "the maker star standing 2 to 3 cm proud at the centre of the wheel face (x 0.852 to 0.878, part of the face piece): its triangles go, the flat 0.133 m cap disc behind (x 0.846) stays as a plain cap (bay_wheel_fl)"
+    }
+  ],
+  "wheels": {
+    "nodes": "^(FL|FR|BL|BR)\\|",
+    "visual": {
+      "r": "^FR\\|",
+      "l": "^FL\\|"
+    },
+    "_doc": "The file's front right (FR) and front left (FL) wheels drawn on the platform's wheel nodes; no caliper in the file."
+  },
+  "steering": "^Wheel\\|",
+  "flange": "cut",
+  "belt_y": 0.98,
+  "rules": [
+    {
+      "part": "drop",
+      "nodes": "^(FL|FR|BL|BR)\\|"
+    },
+    {
+      "part": "mirror_l",
+      "nodes": "^Cube\\|.*\\|chassis\\.3$",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            -1.074,
+            0.869,
+            -0.818
+          ],
+          [
+            -0.915,
+            1.176,
+            -0.409
+          ]
+        ]
+      },
+      "_why": "the mirror base is one piece with the door window seal"
+    },
+    {
+      "part": "mirror_r",
+      "nodes": "^Cube\\.001\\|.*\\|chassis\\.3$",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            0.915,
+            0.869,
+            -0.818
+          ],
+          [
+            1.074,
+            1.176,
+            -0.409
+          ]
+        ]
+      }
+    },
+    {
+      "part": "mirror_l",
+      "nodes": "^Cube\\|",
+      "region": {
+        "box": [
+          [
+            -1.074,
+            0.869,
+            -0.767
+          ],
+          [
+            -0.818,
+            1.176,
+            -0.46
+          ]
+        ]
+      }
+    },
+    {
+      "part": "mirror_r",
+      "nodes": "^Cube\\.001\\|",
+      "region": {
+        "box": [
+          [
+            0.818,
+            0.869,
+            -0.767
+          ],
+          [
+            1.074,
+            1.176,
+            -0.46
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_door_fl",
+      "nodes": "^Cube\\|.*\\|Glass$"
+    },
+    {
+      "part": "glass_door_fr",
+      "nodes": "^Cube\\.001\\|.*\\|Glass$"
+    },
+    {
+      "part": "glass_door_rl",
+      "nodes": "^Cube\\.002\\|.*\\|Glass$"
+    },
+    {
+      "part": "glass_door_rr",
+      "nodes": "^Cube\\.003\\|.*\\|Glass$"
+    },
+    {
+      "part": "glass_screen",
+      "nodes": "^Window\\|"
+    },
+    {
+      "part": "glass_rear",
+      "nodes": "^Rear-Glass\\|"
+    },
+    {
+      "part": "interior",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|Glass$",
+      "region": {
+        "box": [
+          [
+            -0.75,
+            0.8,
+            -1.05
+          ],
+          [
+            0.05,
+            1.15,
+            -0.5
+          ]
+        ]
+      },
+      "_why": "the instrument glass (the file has no fixed quarter glass: the rear doors carry it)"
+    },
+    {
+      "part": "lamp_head_l",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|Glass$",
+      "side": "l"
+    },
+    {
+      "part": "lamp_head_r",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|Glass$",
+      "side": "r"
+    },
+    {
+      "part": "lamp_head_l",
+      "nodes": "^Lights\\|",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1.227,
+            0.307,
+            -2.762
+          ],
+          [
+            0,
+            1.023,
+            -2.046
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_head_r",
+      "nodes": "^Lights\\|",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.307,
+            -2.762
+          ],
+          [
+            1.227,
+            1.023,
+            -2.046
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_tail_l",
+      "nodes": "^Lights\\||^Rear-Lights\\|",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1.227,
+            0.307,
+            2.046
+          ],
+          [
+            0,
+            1.023,
+            2.762
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_tail_r",
+      "nodes": "^Lights\\||^Rear-Lights\\|",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.307,
+            2.046
+          ],
+          [
+            1.227,
+            1.023,
+            2.762
+          ]
+        ]
+      }
+    },
+    {
+      "part": "door_fl",
+      "nodes": "^Cube\\|"
+    },
+    {
+      "part": "door_fr",
+      "nodes": "^Cube\\.001\\|"
+    },
+    {
+      "part": "door_rl",
+      "nodes": "^Cube\\.002\\|"
+    },
+    {
+      "part": "door_rr",
+      "nodes": "^Cube\\.003\\|"
+    },
+    {
+      "part": "boot",
+      "nodes": "^Door\\.002\\|"
+    },
+    {
+      "part": "roof",
+      "nodes": "^Top-Door\\|"
+    },
+    {
+      "part": "interior",
+      "nodes": "^Wheel\\||^Carpets\\||^Inside-Mirror\\||^Rear-Glass-Details\\|"
+    },
+    {
+      "part": "grille",
+      "nodes": "^Plane\\.001\\|",
+      "region": {
+        "box": [
+          [
+            -0.46,
+            0.409,
+            -2.762
+          ],
+          [
+            0.46,
+            1.023,
+            -2.25
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bonnet",
+      "nodes": "^Plane\\.001\\|"
+    },
+    {
+      "part": "bumper_f",
+      "nodes": "^Plane\\.002\\|"
+    },
+    {
+      "part": "bumper_r",
+      "nodes": "^Plane\\.003\\||^Exhaust\\|"
+    },
+    {
+      "part": "bumper_r",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|(chassis\\.4|Plate\\.001)$",
+      "region": {
+        "box": [
+          [
+            -0.409,
+            0.511,
+            2.353
+          ],
+          [
+            0.409,
+            0.869,
+            2.762
+          ]
+        ]
+      },
+      "_why": "the rear plate recess and its blank card between the tail lamps"
+    },
+    {
+      "part": "interior",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|chassis\\.(7|8|9|11|12|13|21)$"
+    },
+    {
+      "part": "underbody",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|chassis\\.10$"
+    },
+    {
+      "part": "grille",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|chassis\\.14$"
+    },
+    {
+      "part": "wing_fl",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|primary$",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            -1.227,
+            0.102,
+            -2.762
+          ],
+          [
+            -0.307,
+            1.074,
+            -1.013
+          ]
+        ]
+      }
+    },
+    {
+      "part": "wing_fr",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|primary$",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            0.307,
+            0.102,
+            -2.762
+          ],
+          [
+            1.227,
+            1.074,
+            -1.013
+          ]
+        ]
+      }
+    },
+    {
+      "part": "wing_fl",
+      "nodes": "^Body-Chassis-Origine\\|",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1.227,
+            0,
+            -2.762
+          ],
+          [
+            -0.307,
+            1.074,
+            -1.013
+          ]
+        ]
+      }
+    },
+    {
+      "part": "wing_fr",
+      "nodes": "^Body-Chassis-Origine\\|",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0.307,
+            0,
+            -2.762
+          ],
+          [
+            1.227,
+            1.074,
+            -1.013
+          ]
+        ]
+      }
+    },
+    {
+      "part": "roof",
+      "nodes": "^Body-Chassis-Origine\\|.*\\|primary$",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            -1.227,
+            1.043,
+            -1.637
+          ],
+          [
+            1.227,
+            2.046,
+            1.943
+          ]
+        ]
+      }
+    },
+    {
+      "part": "roof",
+      "nodes": "^Body-Chassis-Origine\\|",
+      "region": {
+        "box": [
+          [
+            -1.227,
+            1.043,
+            -1.637
+          ],
+          [
+            1.227,
+            2.046,
+            1.943
+          ]
+        ]
+      }
+    },
+    {
+      "part": "quarter_l",
+      "side": "l"
+    },
+    {
+      "part": "quarter_r",
+      "side": "r"
+    },
+    {
+      "part": "roof"
+    }
+  ],
+  "parts": {
+    "door_fl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_fr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "bonnet": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "rear",
+        "limits_deg": [
+          0,
+          55
+        ]
+      }
+    },
+    "boot": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          70
+        ]
+      }
+    },
+    "mirror_l": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fl"
+      }
+    },
+    "mirror_r": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_fl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fl"
+      }
+    },
+    "glass_door_fr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_rl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rl"
+      }
+    },
+    "glass_door_rr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rr"
+      }
+    },
+    "lamp_tail_l": {
+      "budget": 300
+    },
+    "lamp_tail_r": {
+      "budget": 300
+    },
+    "bumper_f": {
+      "budget": 4000
+    },
+    "grille": {
+      "budget": 3000
+    },
+    "bumper_r": {
+      "budget": 3500
+    },
+    "interior": {
+      "budget": 2500
+    },
+    "underbody": {
+      "budget": 1200
+    }
+  },
+  "mounts": {
+    "seat_driver": [
+      -0.368,
+      0.491,
+      0
+    ],
+    "seat_front": [
+      0.368,
+      0.491,
+      0
+    ],
+    "seat_rear_l": [
+      -0.409,
+      0.511,
+      0.972
+    ],
+    "seat_rear_c": [
+      0,
+      0.511,
+      0.972
+    ],
+    "seat_rear_r": [
+      0.409,
+      0.511,
+      0.972
+    ],
+    "exhaust": [
+      -0.511,
+      0.307,
+      2.475
+    ],
+    "fuel_filler": [
+      0.921,
+      0.941,
+      1.79
+    ],
+    "frame_f": [
+      0,
+      0.358,
+      -1.688
+    ],
+    "frame_r": [
+      0,
+      0.358,
+      1.391
+    ],
+    "_doc": "Left hand drive as the file (its steering wheel at x -0.36); seats from the file cushions; frames at the file axles."
+  },
+  "budget": {
+    "_doc": "As the Desire.",
+    "l0": 262000,
+    "car": 277000,
+    "scale": 1,
+    "l1": 5000,
+    "l2": 2000,
+    "l3": 720,
+    "far": 120,
+    "wheel": [
+      4500,
+      320,
+      80,
+      30
+    ],
+    "caliper": 400
+  },
+  "glass_tint": [
+    0.03,
+    0.04,
+    0.05,
+    0.42
+  ],
+  "lamp_mask": true,
+  "roles": {
+    "Rear-Lights": 3
+  },
+  "fill": [],
+  "marks": [
+    {
+      "id": "badge_hub",
+      "cell": "maroota",
+      "on": "interior",
+      "end": "driver",
+      "at3": [
+        -0.368,
+        0.89,
+        -0.501
+      ],
+      "size": [
+        0.08,
+        0.07
+      ],
+      "_why": "the Maroota mark on the steering hub (the file draws the hub plate with its texture; a driver mark is l0_only, P2-654)"
+    },
+    {
+      "id": "badge_grille",
+      "cell": "maroota",
+      "on": "grille",
+      "at": [
+        0,
+        0.75
+      ],
+      "end": "nose",
+      "upright": true,
+      "size": [
+        0.08,
+        0.07
+      ],
+      "_why": "the Maroota mark on the grille face below the erased standing star (at the star height its dark back showed over the bonnet in the bonnet view)"
+    },
+    {
+      "id": "badge_tail",
+      "cell": "maroota",
+      "on": "boot",
+      "at": [
+        0,
+        0.907
+      ],
+      "end": "tail",
+      "size": [
+        0.11,
+        0.1
+      ],
+      "_why": "the Maroota mark where the boot lid star was"
+    },
+    {
+      "id": "plate_f",
+      "cell": "plate",
+      "on": "bumper_f",
+      "at": [
+        0,
+        0.378
+      ],
+      "end": "nose",
+      "size": [
+        0.3,
+        0.075
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the invented Delhi plate over the file blank front plate (a 0.30 by 0.16 m card, a US size)"
+    },
+    {
+      "id": "plate_r",
+      "cell": "plate",
+      "on": "bumper_r",
+      "at": [
+        -0.01,
+        0.685
+      ],
+      "end": "tail",
+      "size": [
+        0.3,
+        0.075
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the same plate in the rear recess (0.30 by 0.16 m card)"
+    }
+  ],
+  "gentle": {
+    "cabin": {
+      "eye": [
+        -0.373,
+        1.11,
+        1.684
+      ],
+      "split_z": 1.884,
+      "err": 0.0004,
+      "rear_err": 0.003,
+      "max_ahead": 40000,
+      "max_behind": 8000
+    },
+    "_cabin_doc": "P2-630: the cockpit view's cabin (intake.mjs gentleCut): cut with its open borders locked, ahead of split_z (the driver's eye z plus 0.2 m: dashboard, wheel, binnacle, front headliner) at err, behind it at rear_err, each stopped at max_ahead or max_behind; eye (the pack's eye_driver mount) keeps what the driver sees in the hidden part strip. The old free-border cut to 10,000 (interior) left the dash, wheel and gauges jagged at 0.5 to 1 m.",
+    "sides": {
+      "push_m": 0.008,
+      "sheet_m": 0.003,
+      "gap_m": 0.0005,
+      "skin_m": 0.008
+    },
+    "corners": 0,
+    "err": 0.0002,
+    "max_err": 0.0025,
+    "interior": 10000,
+    "layer_m": 0.002,
+    "normals": "surface",
+    "weld": true,
+    "mid": 12000,
+    "fine": [],
+    "part_err": {
+      "boot": 0.0004,
+      "wing_fl": 0.0001,
+      "wing_fr": 0.0001,
+      "bonnet": 0.0001
+    },
+    "_part_err_doc": "As the Bichhoo (P2-460 round 2): the bonnet and the wings near their full file, the boot lid at 0.0004, so their glossy paint shows no wave at 1 to 3 m.",
+    "_fine_doc": "As the Bichhoo (P2-460 round 2): the handle recesses cut at 0.00015 (about 0.7 mm); at the general error the cup's rim drew as a crumpled polygon round the handle at 1.3 m (bichhoo_close_shut_desire, first build). Boxes in pack space (the front axle at z 0: the fitted file's z plus 1.214).",
+    "_err": "P2-568: err 0.0002 as the Baleno and the Eeco; the file is light (85,499 raw), so the player level is 57,531 triangles."
+  },
+  "needs": {
+    "_doc": "The shell, trim and seats; with sedan_rwd running gear (560 kg) they make the sheet 1,830 kg kerb mass.",
+    "mass_kg": 1270,
+    "mass_centre": {
+      "height_m": 0.58,
+      "behind_front_axle_m": 1.45
+    }
+  }
+}

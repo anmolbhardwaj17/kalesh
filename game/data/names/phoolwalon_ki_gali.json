@@ -1,0 +1,965 @@
+{
+ "area": "phoolwalon_ki_gali",
+ "note": "Invented sign names for Phoolwalon ki Gali (HM-04), the Mehrauli bazaar of flower sellers, a bus stand, old shops and Professor Bakshi map shop. All invented; no real shop, family or trust (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab Phoolwale",
+    "deva": "गुलाब फूलवाले"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab Bhandar",
+    "deva": "गुलाब भंडार"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab Flower Shop"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab Mala Stall",
+    "deva": "गुलाब माला स्टॉल"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Genda Phoolwale",
+    "deva": "गेंदा फूलवाले"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Genda Bhandar",
+    "deva": "गेंदा भंडार"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Genda Flower Shop"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Genda Mala Stall",
+    "deva": "गेंदा माला स्टॉल"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Mala Phoolwale",
+    "deva": "माला फूलवाले"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Mala Bhandar",
+    "deva": "माला भंडार"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Mala Flower Shop"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Mala Mala Stall",
+    "deva": "माला माला स्टॉल"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gajra Phoolwale",
+    "deva": "गजरा फूलवाले"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gajra Bhandar",
+    "deva": "गजरा भंडार"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gajra Flower Shop"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gajra Mala Stall",
+    "deva": "गजरा माला स्टॉल"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Phoolwale",
+    "deva": "फूल फूलवाले"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Bhandar",
+    "deva": "फूल भंडार"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Flower Shop"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Mala Stall",
+    "deva": "फूल माला स्टॉल"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Chameli Phoolwale"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Chameli Bhandar"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Chameli Flower Shop"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Chameli Mala Stall"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Attar House",
+    "deva": "अत्तर हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Attar Bhandar",
+    "deva": "अत्तर भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Attar Shop",
+    "deva": "अत्तर शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Itr House",
+    "deva": "इत्र हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Itr Bhandar",
+    "deva": "इत्र भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Itr Shop",
+    "deva": "इत्र शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Gulab House",
+    "deva": "गुलाब हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Gulab Shop",
+    "deva": "गुलाब शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Khushbu House"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Khushbu Bhandar"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "itr",
+   "text": {
+    "latn": "Khushbu Shop"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mehrauli Sweets",
+    "deva": "महरौली मिठाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mehrauli Mithai Ghar",
+    "deva": "महरौली मिठाई घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mehrauli Halwai",
+    "deva": "महरौली हलवाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gali Sweets",
+    "deva": "गली मिठाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gali Mithai Ghar",
+    "deva": "गली मिठाई घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gali Halwai",
+    "deva": "गली हलवाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shanti Sweets",
+    "deva": "शांति मिठाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shanti Mithai Ghar",
+    "deva": "शांति मिठाई घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shanti Halwai",
+    "deva": "शांति हलवाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Raj Sweets"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Raj Mithai Ghar"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Raj Halwai"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Mehrauli Dhaba",
+    "deva": "महरौली ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Mehrauli Chai Tapri",
+    "deva": "महरौली चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Mehrauli Tea Corner",
+    "deva": "महरौली चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjab Dhaba",
+    "deva": "पंजाब ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjab Chai Tapri",
+    "deva": "पंजाब चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjab Tea Corner",
+    "deva": "पंजाब चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Gali Dhaba",
+    "deva": "गली ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Gali Chai Tapri",
+    "deva": "गली चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Gali Tea Corner",
+    "deva": "गली चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Bus Stand Dhaba",
+    "deva": "बस स्टैंड ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Bus Stand Chai Tapri",
+    "deva": "बस स्टैंड चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Bus Stand Tea Corner",
+    "deva": "बस स्टैंड चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Gali General Store",
+    "deva": "गली जनरल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Gali Kirana",
+    "deva": "गली किराना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Gali Provision Store",
+    "deva": "गली प्रोविज़न स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Mehrauli General Store",
+    "deva": "महरौली जनरल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Mehrauli Kirana",
+    "deva": "महरौली किराना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Mehrauli Provision Store",
+    "deva": "महरौली प्रोविज़न स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Shanti General Store",
+    "deva": "शांति जनरल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Shanti Kirana",
+    "deva": "शांति किराना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Shanti Provision Store",
+    "deva": "शांति प्रोविज़न स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "medical",
+   "text": {
+    "latn": "Jan Seva Medical Store",
+    "deva": "जन सेवा मेडिकल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "medical",
+   "text": {
+    "latn": "Jan Seva Dawai Ghar",
+    "deva": "जन सेवा दवाई घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "medical",
+   "text": {
+    "latn": "Shanti Medical Store",
+    "deva": "शांति मेडिकल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "medical",
+   "text": {
+    "latn": "Shanti Dawai Ghar",
+    "deva": "शांति दवाई घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "medical",
+   "text": {
+    "latn": "Gali Medical Store",
+    "deva": "गली मेडिकल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "medical",
+   "text": {
+    "latn": "Gali Dawai Ghar",
+    "deva": "गली दवाई घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Bakshi Map Shop",
+    "deva": "बख्शी नक्शा शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Bakshi Maps and Prints"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Bakshi Stamp and Coin Shop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Old Delhi Map Shop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Old Delhi Maps and Prints"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Old Delhi Stamp and Coin Shop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Mehrauli Map Shop",
+    "deva": "महरौली नक्शा शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Mehrauli Maps and Prints"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Mehrauli Stamp and Coin Shop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Naksha Map Shop",
+    "deva": "नक्शा नक्शा शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Naksha Maps and Prints"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "maps",
+   "text": {
+    "latn": "Naksha Stamp and Coin Shop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Gali Cycle Repair",
+    "deva": "गली साइकिल मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Gali Auto Garage",
+    "deva": "गली ऑटो गैराज"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Mehrauli Cycle Repair",
+    "deva": "महरौली साइकिल मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Mehrauli Auto Garage",
+    "deva": "महरौली ऑटो गैराज"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Shanti Cycle Repair",
+    "deva": "शांति साइकिल मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Shanti Auto Garage",
+    "deva": "शांति ऑटो गैराज"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Mehrauli Bus Stand",
+    "deva": "महरौली बस स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Mehrauli Bus Terminal Enquiry",
+    "deva": "महरौली बस टर्मिनल पूछताछ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Mehrauli Auto Stand",
+    "deva": "महरौली ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Bus Bus Stand",
+    "deva": "बस बस स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Bus Bus Terminal Enquiry",
+    "deva": "बस बस टर्मिनल पूछताछ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Bus Auto Stand",
+    "deva": "बस ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Gali Bus Stand",
+    "deva": "गली बस स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Gali Bus Terminal Enquiry",
+    "deva": "गली बस टर्मिनल पूछताछ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Gali Auto Stand",
+    "deva": "गली ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Gali Tailors"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Gali Cloth House",
+    "deva": "गली कपड़ा हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Gali Ready Made"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Mehrauli Tailors"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Mehrauli Cloth House",
+    "deva": "महरौली कपड़ा हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Mehrauli Ready Made"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Noor Tailors"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Noor Cloth House",
+    "deva": "नूर कपड़ा हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Noor Ready Made"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Mehrauli Fruit Mandi",
+    "deva": "महरौली फल मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Mehrauli Sabzi Mandi",
+    "deva": "महरौली सब्ज़ी मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Mehrauli Fruit Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Gali Fruit Mandi",
+    "deva": "गली फल मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Gali Sabzi Mandi",
+    "deva": "गली सब्ज़ी मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Gali Fruit Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Amrit Fruit Mandi",
+    "deva": "अमृत फल मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Amrit Sabzi Mandi",
+    "deva": "अमृत सब्ज़ी मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Amrit Fruit Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Bus Stand This Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Flower Rates Today"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Parking in Front of Shops"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Maps Repaired and Framed"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Tomb Path Left"
+   },
+   "weight": 1
+  }
+ ]
+}

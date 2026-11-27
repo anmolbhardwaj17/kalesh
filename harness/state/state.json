@@ -1,8 +1,8 @@
 {
-  "currentTask": null,
-  "updated": "2026-11-27T23:30:58.954Z",
-  "lastTaskDone": "P2-652",
-  "tasksDoneSinceArtPass": 4,
+  "currentTask": "P2-591",
+  "updated": "2026-11-27T23:56:21.332Z",
+  "lastTaskDone": "P2-590",
+  "tasksDoneSinceArtPass": 0,
   "designSignoff": {
     "at": "2026-11-10T15:10:59.599Z",
     "quote": "yes, I sign off on this game design"

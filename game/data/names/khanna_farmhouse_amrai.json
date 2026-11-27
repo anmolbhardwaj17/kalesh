@@ -1,0 +1,801 @@
+{
+ "area": "khanna_farmhouse_amrai",
+ "note": "Invented sign names and notices for Amrai Lane (HM-S1), a farmhouse lane of high walls: house name plates, security boards and warnings, a gate of dogs and cameras. All invented; no real owner, family or agency (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Amrai Farm House",
+    "deva": "अमराई फार्म हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Amrai Kothi",
+    "deva": "अमराई कोठी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Amrai Estate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Amrai Villa"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Kothi Farm House",
+    "deva": "कोठी फार्म हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Kothi Kothi",
+    "deva": "कोठी कोठी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Kothi Estate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Kothi Villa"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Farm Farm House",
+    "deva": "फार्म फार्म हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Farm Kothi",
+    "deva": "फार्म कोठी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Farm Estate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Farm Villa"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Bagh Farm House",
+    "deva": "बाग फार्म हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Bagh Kothi",
+    "deva": "बाग कोठी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Bagh Estate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Bagh Villa"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Aam Bagh Farm House"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Aam Bagh Kothi"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Aam Bagh Estate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "plate",
+   "text": {
+    "latn": "Aam Bagh Villa"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Amrai Lane Security Office",
+    "deva": "अमराई गली सिक्योरिटी कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Amrai Lane Guard Room",
+    "deva": "अमराई गली गार्ड रूम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Amrai Lane Private Security"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Amrai Lane Watch Post"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Farm Security Office",
+    "deva": "फार्म सिक्योरिटी कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Farm Guard Room",
+    "deva": "फार्म गार्ड रूम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Farm Private Security"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Farm Watch Post"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Kothi Security Office",
+    "deva": "कोठी सिक्योरिटी कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Kothi Guard Room",
+    "deva": "कोठी गार्ड रूम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Kothi Private Security"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Kothi Watch Post"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Gate Security Office",
+    "deva": "गेट सिक्योरिटी कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Gate Guard Room",
+    "deva": "गेट गार्ड रूम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Gate Private Security"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Gate Watch Post"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Beware of Dogs Gate One"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Beware of Dogs Gate Two"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Beware of Dogs Side Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Beware of Dogs Farm Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Private Property Gate One"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Private Property Gate Two"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Private Property Side Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Private Property Farm Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Entry Gate One"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Entry Gate Two"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Entry Side Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Entry Farm Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Camera Watch Gate One"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Camera Watch Gate Two"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Camera Watch Side Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Camera Watch Farm Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Amrai Kennel",
+    "deva": "अमराई केनेल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Amrai Dog Training"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Amrai Pet Care"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Farm Kennel",
+    "deva": "फार्म केनेल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Farm Dog Training"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Farm Pet Care"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Kothi Kennel",
+    "deva": "कोठी केनेल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Kothi Dog Training"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dog",
+   "text": {
+    "latn": "Kothi Pet Care"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Amrai Pool Lawn",
+    "deva": "अमराई पूल लॉन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Amrai Pool House",
+    "deva": "अमराई पूल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Amrai Pool Party"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Farm Pool Lawn",
+    "deva": "फार्म पूल लॉन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Farm Pool House",
+    "deva": "फार्म पूल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Farm Pool Party"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Kothi Pool Lawn",
+    "deva": "कोठी पूल लॉन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Kothi Pool House",
+    "deva": "कोठी पूल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pool",
+   "text": {
+    "latn": "Kothi Pool Party"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Amrai Delivery Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Amrai Deliveries Gate One"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Amrai Tradesmen Entry"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Farm Delivery Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Farm Deliveries Gate One"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Farm Tradesmen Entry"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Gate Delivery Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Gate Deliveries Gate One"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Gate Tradesmen Entry"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Amrai Provision Store",
+    "deva": "अमराई प्रोविज़न स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Amrai General Store",
+    "deva": "अमराई जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Lane Provision Store",
+    "deva": "गली प्रोविज़न स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Lane General Store",
+    "deva": "गली जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Farm Provision Store",
+    "deva": "फार्म प्रोविज़न स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Farm General Store",
+    "deva": "फार्म जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Amrai Nursery"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Amrai Plants and Pots"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Amrai Garden Centre",
+    "deva": "अमराई बाग सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Farm Nursery"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Farm Plants and Pots"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Farm Garden Centre",
+    "deva": "फार्म बाग सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Bagh Nursery"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Bagh Plants and Pots"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Bagh Garden Centre",
+    "deva": "बाग बाग सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Amrai Chai Tapri",
+    "deva": "अमराई चाय टपरी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Amrai Tea Stall",
+    "deva": "अमराई चाय स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Lane Chai Tapri",
+    "deva": "गली चाय टपरी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Lane Tea Stall",
+    "deva": "गली चाय स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Guard Chai Tapri",
+    "deva": "गार्ड चाय टपरी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Guard Tea Stall",
+    "deva": "गार्ड चाय स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Private Road No Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Beware of Dogs",
+    "deva": "कुत्तों से सावधान"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "CCTV in Operation"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Visitors Report to Gate"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Photography"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Servants Entry Side Gate"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Amrai Lane Residents Only"
+   },
+   "weight": 1
+  }
+ ]
+}
