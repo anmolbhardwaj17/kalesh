@@ -39,7 +39,7 @@ describe('provideInputs (P2-306)', () => {
     put(snap, 'harness/reports/map/old_left_over.json', '{}');
     put(snap, 'data/pilot_centre/stale.json', '{}');
     const out = provideInputs(snap, main);
-    expect(out.map((o) => o.path)).toEqual(['data/loose.bin', 'data/pilot_centre', 'data/ual', 'harness/reports/map']);
+    expect(out.map((o) => o.path)).toEqual(['data/loose.bin', 'data/pilot_centre', 'data/ual', 'harness/reports/map', 'game/world/baked/lib']);
     for (const f of ['data/pilot_centre/osm.json', 'data/ual/clips/walk.glb', 'data/loose.bin', 'harness/reports/map/lanes.json', 'harness/reports/map/zoning/summary.json', 'harness/reports/map/repairs.jsonl']) {
       expect(fs.readFileSync(path.join(snap, f), 'utf8'), f).toBe(fs.readFileSync(path.join(main, f), 'utf8'));
     }
