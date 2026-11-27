@@ -12,6 +12,7 @@ extends RefCounted
 
 const Lib := preload("res://render/materials/material_library.gd")
 const PlotKit := preload("res://world/plots/plot_kit.gd")
+const Static := preload("res://world/plots/plot_dress_static.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const Geo := preload("res://scenes/standin/geo.gd")
 const Finish := preload("res://world/kits/mesh_finish.gd")
@@ -48,7 +49,7 @@ const NOISE := "res://world/kits/textures/kit_noise.png"
 const FAR_M := 300.0
 const NEAR_M := 150.0
 const VEHICLE_M := 230.0
-const SMALL := ["barricade", "work_sign", "stand_sign", "pipes", "rebar", "cement_bags", "bricks", "trench", "pit", "earth_heap", "sand_heap", "mixer", "bins", "generator", "bench", "cart_icecream", "cart_tea", "balloon_seller", "sign_green"]
+const SMALL := Static.SMALL
 ## Tile materials the ground shader draws (ground_cover.gdshader `surface`; `chowk`: paved wall to wall, P2-159).
 const GROUND_SURFACES := {"ground": 0, "forecourt": 1, "pad": 1, "walkway": 2, "chowk": 3}
 
@@ -183,101 +184,58 @@ func prepare(tile: Dictionary) -> Variant:
 	var part := {"meshes": [], "triangles": 0, "vehicles": 0, "walls": 0, "nodes": [], "models": 0, "groups": {}, "skipped": 0, "parked": [], "solid": [], "walk": []}
 	if not tiles.has(tid):
 		return part
-	var path := folder + "plots/%s.json" % tid
-	if not FileAccess.file_exists(path):
+	# (P2-518) the walls, props and paint from the baked store (plot_dress_static.gd), the parked vehicles live
+	var st := Static.of(folder, tid)
+	if st.is_empty():
 		return part
-	var rec: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if typeof(rec) != TYPE_DICTIONARY:
-		return part
-	var far := Geo.Sink.new()
-	var near := Geo.Sink.new()
-	# walls, posts, plinths and site props never meet at a bare right angle (P2-083 step 2)
-	far.soft = true
-	near.soft = true
-	# no two faces in one plane where the small props meet (P2-076 round 3, mesh_finish.gd); the far sink (walls, posts,
-	# large props) is not finished here (150 to 250 ms a dense tile: stream_teleport 3.3 s), its overlaps held to a
-	# recorded count in test_mesh_finish.gd until the walls are built to meet (P2-076 follow-up)
-	far.finishing = false
-	near.finishing = true
-	var q_far := {}
-	var q_near := {}
 	var veh := {}
 	var groups: Dictionary = part.groups
 	# parked footprints put down so far in this tile (grid cells of FIT_CELL_M -> [footprint])
 	var occupied := {}
 	var kit := Buildings.kit_of_tile(tile.key)
-	for w: Array in rec.get("w", []):
-		var flat: Array = w[1]
-		var pts := PackedVector3Array()
-		for k in range(0, flat.size() - 2, 3):
-			pts.append(Vector3(float(flat[k]), float(flat[k + 1]), float(flat[k + 2])))
-		if pts.size() < 2:
-			continue
-		# the finish draw the generator gave the whole street side (one style per street), else one from the place
-		var v := float(w[2]) if w.size() > 2 else fposmod(sin(pts[0].x * 12.9898 + pts[0].z * 78.233) * 43758.5453, 1.0)
-		PlotKit.wall(far, q_far, str(w[0]), pts, v)
-		part.walls += 1
-		if str(w[0]) == "strip_chowk": (part.walk as Array).append_array(PlotKit.Walk.walk_solids(pts))  # solid (P2-310)
-	for p: Array in rec.get("p", []):
+	part.walls = int(st.walls)
+	part.walk = (st.walk as Array).duplicate()
+	for p: Array in st.vehicles:
 		var k := str(p[0])
 		var xf := Transform3D(Basis(Vector3.UP, float(p[4])), Vector3(float(p[1]), float(p[2]), float(p[3])))
 		var v := float(p[5])
-		if protos.has(k):
-			if models_on and VehicleSet.has_parked(k):
-				# a delivered model at its own size (never scaled to the slot): the first of a few picks for this spot
-				# whose real footprint is clear of the vehicles already put down; none fits: the slot stays empty
-				var seed := hash([k, roundi(xf.origin.x * 10.0), roundi(xf.origin.z * 10.0), tid])
-				var fitted := false
-				for attempt in FIT_TRIES:
-					var pk := VehicleSet.parked_pick(k, seed + attempt * 7919, kit)
-					if pk.is_empty():
-						break
-					var dims: Array = ((pk.model as Dictionary).get("meta", {}) as Dictionary).get("dims", [])
-					var fp := _footprint(xf, dims, k)
-					if _clear(occupied, fp):
-						(part.solid as Array).append(Solid.parked_box(xf, _occupy(occupied, fp), dims, k))
-						_add_parked(groups, pk, xf)
-						(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
-						part.vehicles += 1
-						part.models += 1
-						fitted = true
-						break
-				if not fitted:
-					part.skipped += 1
-				continue
-			(part.solid as Array).append(Solid.parked_box(xf, _occupy(occupied, _footprint(xf, [], k)), [], k))
-			var list: Array = protos[k]
-			_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
-			(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
-			part.vehicles += 1
-		else:
-			var s: Geo.Sink = near if k in SMALL else far
-			s.push(xf)
-			PlotKit.prop(s, q_near if k in SMALL else q_far, k, v)
-			s.pop()
-	var paint := PlotKit.Quads.new()
-	for l: Array in rec.get("l", []):
-		var a := Vector3(float(l[0]), float(l[1]) + 0.012, float(l[2]))
-		var b := Vector3(float(l[3]), float(l[4]) + 0.012, float(l[5]))
-		var d := Vector3(b.x - a.x, 0, b.z - a.z)
-		var len := d.length()
-		if len < 0.1:
+		if not protos.has(k):
 			continue
-		var side := Vector3(-d.z, 0, d.x) / len * 0.05
-		var col := Color("#f2f0e8") if int(l[6]) == 0 else Color("#e8c23a")
-		# wound so the face looks up (Quads.quad: counter-clockwise seen from the normal's side)
-		paint.quad(a + side, b + side, b - side, a - side, Vector2(0, 0), Vector2(len, 0), Vector2(len, 1), Vector2(0, 1), col)
-	_add(part, _mesh(far, q_far), _tris(far, q_far), "static", FAR_M, true)
-	_add(part, _mesh(near, q_near), _tris(near, q_near), "small", NEAR_M, true)
+		if models_on and VehicleSet.has_parked(k):
+			# a delivered model at its own size (never scaled to the slot): the first of a few picks for this spot
+			# whose real footprint is clear of the vehicles already put down; none fits: the slot stays empty
+			var seed := hash([k, roundi(xf.origin.x * 10.0), roundi(xf.origin.z * 10.0), tid])
+			var fitted := false
+			for attempt in FIT_TRIES:
+				var pk := VehicleSet.parked_pick(k, seed + attempt * 7919, kit)
+				if pk.is_empty():
+					break
+				var dims: Array = ((pk.model as Dictionary).get("meta", {}) as Dictionary).get("dims", [])
+				var fp := _footprint(xf, dims, k)
+				if _clear(occupied, fp):
+					(part.solid as Array).append(Solid.parked_box(xf, _occupy(occupied, fp), dims, k))
+					_add_parked(groups, pk, xf)
+					(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
+					part.vehicles += 1
+					part.models += 1
+					fitted = true
+					break
+			if not fitted:
+				part.skipped += 1
+			continue
+		(part.solid as Array).append(Solid.parked_box(xf, _occupy(occupied, _footprint(xf, [], k)), [], k))
+		var list: Array = protos[k]
+		_merge(veh, list[clampi(int(v * list.size()), 0, list.size() - 1)], xf)
+		(part.parked as Array).append([k, tile.origin.x + xf.origin.x, tile.origin.z + xf.origin.z])
+		part.vehicles += 1
+	_add(part, Static.mesh_of(st.far, materials), int(st.farTris), "static", FAR_M, true)
+	_add(part, Static.mesh_of(st.near, materials), int(st.nearTris), "small", NEAR_M, true)
 	var vt := 0
 	for k: String in veh:
 		vt += (veh[k][0] as PackedVector3Array).size() / 3
 	_add(part, _veh_mesh(veh), vt, "vehicles", VEHICLE_M, true)
-	if not paint.empty():
-		var pm := ArrayMesh.new()
-		pm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Finish.finish(paint.arrays(), PackedInt32Array(), {"weld": false}).arrays)
-		pm.surface_set_material(0, materials["paint_lines"])
-		_add(part, pm, paint.i.size() / 3, "paint", NEAR_M, false)
+	if not (st.paint as Array).is_empty():
+		_add(part, Static.mesh_of([["paint_lines", st.paint]], materials), int(st.paintTris), "paint", NEAR_M, false)
 	return part
 
 
@@ -380,34 +338,11 @@ func _veh_mesh(veh: Dictionary) -> ArrayMesh:
 	return mesh if mesh.get_surface_count() > 0 else null
 
 
-func _mesh(s: Geo.Sink, q: Dictionary) -> ArrayMesh:
-	if s.vertex_count() == 0 and q.is_empty():
-		return null
-	var mesh := s.to_mesh(materials)
-	for k: String in q:
-		var quads: PlotKit.Quads = q[k]
-		if quads.empty():
-			continue
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, Finish.finish(quads.arrays(), PackedInt32Array(), {"weld": false}).arrays)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, materials[k])
-	return mesh if mesh.get_surface_count() > 0 else null
-
-
 static func _add(part: Dictionary, mesh: ArrayMesh, tris: int, level: String, range_m: float, shadow: bool) -> void:
 	if mesh == null:
 		return
 	part.meshes.append({"mesh": mesh, "level": level, "range": range_m, "shadow": shadow})
 	part.triangles += tris
-
-
-## Triangles of a sink and its quads.
-static func _tris(s: Geo.Sink, q: Dictionary) -> int:
-	var n := 0
-	for k: String in s.batches:
-		n += s.batches[k].idx.size() / 3
-	for k: String in q:
-		n += (q[k] as PlotKit.Quads).i.size() / 3
-	return n
 
 
 ## One mesh node a step (walls and props, the small props, the vehicles, the paint), so a dense tile spreads its

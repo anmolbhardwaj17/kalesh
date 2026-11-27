@@ -1914,10 +1914,10 @@
           "script": "harness/verify/scripts/baked_libs.js",
           "timeout": 180000,
           "data": "harness/data/fixtures/city_routes.json",
-          "params": {"tag": "chandni", "route": "chandni_main", "boot": ["kits", "landmarks"], "drive": ["kits", "landmarks"]}
+          "params": {"tag": "chandni", "route": "chandni_main", "boot": ["kits", "landmarks", "plots"], "drive": ["kits", "landmarks", "plots"]}
         }
       ],
-      "_note": "P2-509. The baked libraries at work on the golden street: the area kits and the Red Fort's and the Jain temple's landmarks read from the store (game/world/baked/lib/, tools/libs/bake.mjs), none built in script, at boot and while the auto drives Chandni Chowk (route chandni_main, real inputs). Shots baked_libs_chandni_start, baked_libs_chandni_drive."
+      "_note": "P2-509. The baked libraries at work on the golden street: the area kits and the Red Fort's and the Jain temple's landmarks read from the store (game/world/baked/lib/, tools/libs/bake.mjs), none built in script, at boot and while the auto drives Chandni Chowk (route chandni_main, real inputs). Shots baked_libs_chandni_start, baked_libs_chandni_drive. P2-518: the plot dressing (walls, props, paint) of each tile read from the store too (library plots_tiles)."
     },
     {
       "name": "baked_libs_infra",
