@@ -1,0 +1,14 @@
+{
+  "_doc": "Build sheet preset (P2-343): the lifted Bichhoo, plus 50 mm on soft springs (more travel), steel wheels (the platform's code wheel steel_8 at the file's 255/60 R18), the bull bar front bumper (its own part, 28 kg) and the second paint (cladding, bumpers, the bar) black. Main paint from the car's list.",
+  "base": "suv_bichhoo",
+  "name": "Mahabali Bichhoo (lifted)",
+  "build": {
+    "paint": {"second": "#151617"},
+    "rims": {"design": "steel_8"},
+    "parts": {"bumper_f": "bull_bar"},
+    "ride_height_mm": 50,
+    "springs": "soft",
+    "exhaust": {"tip": "wide"},
+    "plate": "DL 3C BH 4040"
+  }
+}

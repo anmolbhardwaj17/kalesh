@@ -18,6 +18,9 @@ extends RefCounted
 
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
 const CarPaint := preload("res://vehicles/platform/car_paint.gd")
+const BullBar := preload("res://vehicles/platform/body/parts/bull_bar.gd")
+## The build sheet's finishes (P2-343, build_sheet.gd) as the shader's paint_finish.
+const FINISH := {"solid": 0, "metallic": 1, "matt": 2}
 const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
 const GLASS_SHADER := preload("res://vehicles/shaders/vehicle_p_glass.gdshader")
 ## A hull's convex radius (Jolt's margin): small, so the hull's corners stay on the body's.
@@ -51,6 +54,8 @@ var dent_bake: RefCounted = null
 ## The body paint's wear 0..1 (the build sheet's `wear`, P2-341) and the paint the car took (a list's pick or the
 ## sheet's colour).
 var wear := 0.0
+## The build sheet the car was built from (P2-343, the fit report's `build` block; {} for a car with none).
+var sheet := {}
 var paint_used := Color(0.0, 0.0, 0.0, 0.0)
 var _lamps := {"lamp_low": -1.0, "lamp_high": 0.0, "lamp_brake": 0.0, "lamp_reverse": 0.0, "lamp_hazard": 0.0, "lamp_fog": 0.0}
 var _switch := {"low": -1.0, "high": 0.0, "hazard": 0.0, "fog": 0.0}
@@ -81,9 +86,17 @@ static func attach(v: Node3D, lean_node: Node3D, t: Resource, paint: Color) -> R
 	var pk := BodyPack.load_id(str(t.get_meta("body_pack")), ctx)
 	if pk.is_empty():
 		return null
+	# the build sheet (P2-343): its part variants join the pack as their own parts, its ride height lifts the body
+	var bs: Dictionary = t.get_meta("build_sheet", {})
+	for pv: Dictionary in bs.get("parts", []):
+		if str(pv.get("part", "")) == BullBar.ID:
+			var with_bar := BullBar.add(pk, pv)
+			if not with_bar.is_empty():
+				pk = with_bar
 	var a: RefCounted = (load("res://vehicles/platform/assembler.gd") as GDScript).new()
 	a.set("wear", float(t.get_meta("wear", 0.0)))
-	a.build(v, lean_node, pk, Vector3(0.0, 0.0, ctx.frontAxleZ), paint_of(v, t, paint), bool(v.get("is_player")))
+	a.set("sheet", bs)
+	a.build(v, lean_node, pk, Vector3(0.0, float(bs.get("rideM", 0.0)), ctx.frontAxleZ), paint_of(v, t, paint), bool(v.get("is_player")))
 	return a
 
 
@@ -93,6 +106,10 @@ static func paint_of(v: Node3D, t: Resource, paint: Color) -> Color:
 	var own: Variant = v.get("body_color") if v != null else null
 	if own is Color and (own as Color).a > 0.0:
 		return own
+	# a build sheet's main paint (P2-343)
+	var bp: Dictionary = (t.get_meta("build_sheet", {}) as Dictionary).get("sheet", {}).get("paint", {}) if t != null else {}
+	if str(bp.get("main", "")) != "":
+		return Color.html(str(bp.main))
 	if t != null and str(t.get_meta("paints", "")) != "":
 		var c := CarPaint.pick(str(t.get_meta("paints")), CarPaint.seed_of(v), t.get_meta("paint_weights", []))
 		if c.a > 0.0:
@@ -148,10 +165,26 @@ func _material(sh: Shader, paint: Color, player: bool) -> ShaderMaterial:
 	if sh == GLASS_SHADER and pack.get("glass_tint") is Array and (pack.glass_tint as Array).size() == 4:
 		var gt: Array = pack.glass_tint
 		m.set_shader_parameter("tint", Color(float(gt[0]), float(gt[1]), float(gt[2]), float(gt[3])))
+	# the build sheet's paint (P2-343): the second colour (class 9: cladding, bumpers, a bull bar), the finish, the glass
+	var sp: Dictionary = (sheet.get("sheet", {}) as Dictionary).get("paint", {})
+	if sh == SHADER and not sp.is_empty():
+		if str(sp.get("second", "")) != "":
+			m.set_shader_parameter("paint2", Color.html(str(sp.second)))
+		m.set_shader_parameter("paint_finish", int(FINISH.get(str(sp.get("finish", "solid")), 0)))
+	if sh == GLASS_SHADER and float(sp.get("glass_tint", -1.0)) >= 0.0:
+		m.set_shader_parameter("tint", glass_tint(m.get_shader_parameter("tint"), float(sp.glass_tint)))
 	m.set_shader_parameter("lamps_live", player)
 	# an imported file's lamps light only on their light pieces (P2-341, vehicle_p lamp_mask)
 	m.set_shader_parameter("lamp_mask", bool(pack.get("lamp_mask", false)))
 	return m
+
+
+## The glass tint of a build sheet's level 0..1 (P2-343) over the pack's own: darker and less see-through, toward a
+## limo film at 1.
+static func glass_tint(own: Variant, level: float) -> Color:
+	var c: Color = own if own is Color else Color(0.05, 0.065, 0.08, 0.6)
+	var k := clampf(level, 0.0, 1.0)
+	return Color(c.r * (1.0 - 0.7 * k), c.g * (1.0 - 0.7 * k), c.b * (1.0 - 0.7 * k), lerpf(c.a, 0.94, k))
 
 
 ## A new paint on the body (P2-341: a respray; the car bay's paint sheet), and its wear when w is 0..1: every body

@@ -28,6 +28,7 @@ const ChassisSpec := preload("res://vehicles/platform/chassis_spec.gd")
 const BodyNeeds := preload("res://vehicles/platform/body_needs.gd")
 const Susp := preload("res://vehicles/platform/suspension.gd")
 const Drivetrain := preload("res://vehicles/platform/drivetrain.gd")
+const BuildSheet := preload("res://vehicles/platform/build_sheet.gd")
 
 const G := 9.8
 ## One sim tick (SimClock): the brake caps are impulses per wheel and tick.
@@ -58,10 +59,24 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var engine_id: String = str(chassis.engine) if str(n.engine) == "" else str(n.engine)
 	if not (chassis.engines as Dictionary).has(engine_id):
 		return _fail("fit_engine_unknown", ["the body asks for engine %s; the chassis has %s" % [engine_id, ", ".join((chassis.engines as Dictionary).keys())]])
+	# the build sheet's mods (P2-343, build_sheet.gd), read after the body: a sheet that does not build is refused with
+	# its named reasons; what it changes (ride, springs, torque, tyre, parts) is applied below
+	var has_build := sheet.get("build") is Dictionary
+	var bs := BuildSheet.read(sheet.get("build", {}))
+	var bctx := BuildSheet.ctx_of(n)
+	if has_build:
+		var be := BuildSheet.validate(bs, bctx)
+		if not be.is_empty():
+			return _fail(be[0].get_slice(":", 0), be)
+	var fx := BuildSheet.effects(bs, bctx)
+	var ride_m := float(fx.ride_m)
+	if not (fx.tyre as Dictionary).is_empty():
+		r_tyre = float(fx.tyre.radius_m)
+		w_tyre = float(fx.tyre.width_m)
 	var L := float(n.wheelbase_m)
 	var tf := float(n.track_front_m)
 	var tr := float(n.track_rear_m)
-	var sill := float(n.sill_clearance_m)
+	var sill := float(n.sill_clearance_m) + ride_m
 	for c: Array in [["wheelbase_m", L, "fit_wheelbase_out_of_range"], ["track_front_m", tf, "fit_track_front_out_of_range"],
 			["track_rear_m", tr, "fit_track_rear_out_of_range"], ["ground_clearance_m", sill, "fit_clearance_out_of_range"],
 			["tyre_radius_m", r_tyre, "fit_tyre_radius_out_of_range"]]:
@@ -77,13 +92,23 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var m_sheet := float(sheet.get("extra_mass_kg", 0.0))
 	var mc: Dictionary = n.mass_centre
 	var ch_x := (1.0 - float(cm.front_share)) * L
-	var ch_y := float(cm.centre_height_m)
+	# the ride height lifts everything the springs carry (the chassis's sprung share and the body)
+	var ch_y := float(cm.centre_height_m) + ride_m
 	var b_x := float(mc.behind_front_axle_m)
-	var b_y := float(mc.height_m)
-	var M := m_ch + m_body + m_sheet
+	var b_y := float(mc.height_m) + ride_m
+	# the sheet's part variants (a bull bar) at their own place: [behind the front axle, height over the ground at stock ride]
+	var m_parts := 0.0
+	var mx_parts := 0.0
+	var my_parts := 0.0
+	for pv: Dictionary in fx.parts:
+		var at: Array = pv.at if pv.at is Array and (pv.at as Array).size() == 2 else [b_x, float(mc.height_m)]
+		m_parts += float(pv.kg)
+		mx_parts += float(pv.kg) * float(at[0])
+		my_parts += float(pv.kg) * (float(at[1]) + ride_m)
+	var M := m_ch + m_body + m_sheet + m_parts
 	# the sheet's mass (driver, fittings) sits at the body's centre
-	var x_cg := (m_ch * ch_x + (m_body + m_sheet) * b_x) / M
-	var y_cg := (m_ch * ch_y + (m_body + m_sheet) * b_y) / M
+	var x_cg := (m_ch * ch_x + (m_body + m_sheet) * b_x + mx_parts) / M
+	var y_cg := (m_ch * ch_y + (m_body + m_sheet) * b_y + my_parts) / M
 	var share_f := 1.0 - x_cg / L
 	var axle_f := M * share_f
 	var axle_r := M - axle_f
@@ -94,8 +119,11 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		return _fail("fit_axle_too_light", ["an axle carries less than its unsprung mass (front %.0f kg, rear %.0f kg)" % [axle_f, axle_r]])
 
 	# springs: rate = (2 pi f)^2 times the sprung corner mass, per axle; the V2 vehicle has one stiffness (the mean)
-	var fr: Dictionary = chassis.front
-	var rr: Dictionary = chassis.rear
+	var fr: Dictionary = (chassis.front as Dictionary).duplicate()
+	var rr: Dictionary = (chassis.rear as Dictionary).duplicate()
+	# the sheet's springs (soft, stock, firm) scale the ride frequency of both axles
+	fr.ride_hz = float(fr.ride_hz) * float(fx.spring_x)
+	rr.ride_hz = float(rr.ride_hz) * float(fx.spring_x)
 	var k_f := pow(TAU * float(fr.ride_hz), 2.0) * corner_f
 	var k_r := pow(TAU * float(rr.ride_hz), 2.0) * corner_r
 	var k_mean := (k_f + k_r) * 0.5
@@ -109,7 +137,7 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var arch := {}
 	for side: Array in [["front", bump_f], ["rear", bump_r]]:
 		var bump: float = side[1]
-		var up: float = bump if is_nan(float(n.arch_centre_up_m)) else float(n.arch_centre_up_m)
+		var up: float = bump if is_nan(float(n.arch_centre_up_m)) else float(n.arch_centre_up_m) + ride_m
 		var spare := arch_r - (r_tyre + bump - up)
 		var cut := 0.0
 		if spare < ARCH_SPARE_M - 1e-9:
@@ -155,7 +183,13 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var linear_damp := drag_n / (M * v_ref)
 
 	# engine and gears: the mean torque over the shift band, the force share and the redline speed per gear
-	var eng: Dictionary = chassis.engines[engine_id]
+	var eng: Dictionary = (chassis.engines[engine_id] as Dictionary).duplicate(true)
+	# the sheet's engine stage: the whole torque curve times its factor (the engine brake stays)
+	if float(fx.torque_x) != 1.0:
+		var tq := []
+		for pt: Array in eng.torque_nm:
+			tq.append([pt[0], float(pt[1]) * float(fx.torque_x)])
+		eng.torque_nm = tq
 	var gb: Dictionary = chassis.gearbox
 	var ratios: Array = gb.ratios
 	var fd := float(gb.final_drive)
@@ -215,7 +249,7 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	if sheet.has("wear"):
 		t.set_meta("wear", clampf(float(sheet.wear), 0.0, 1.0))
 	t.camera_view = str(sheet.get("camera_view", "wide"))
-	t.inertia = _inertia(M, m_ch, u, m_body + m_sheet, BodyNeeds.box(n), Vector2(b_x, b_y), Vector2(ch_x, ch_y), Vector2(x_cg, y_cg), L, (tf + tr) * 0.5, r_tyre)
+	t.inertia = _inertia(M, m_ch, u, m_body + m_sheet + m_parts, BodyNeeds.box(n), Vector2(b_x, b_y), Vector2(ch_x, ch_y), Vector2(x_cg, y_cg), L, (tf + tr) * 0.5, r_tyre)
 	# the drivetrain gives real drag and rolling resistance (P2-327): no linear damping on top
 	t.linear_damp = 0.0
 	t.drivetrain = Drivetrain.block(eng, gb, chassis.drive, r_tyre, float(n.drag_area_m2), float(chassis.drag.rolling))
@@ -247,7 +281,9 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	t.damp_rebound = [cc_f * float(fr.damping_rebound), cc_f * float(fr.damping_rebound), cc_r * float(rr.damping_rebound), cc_r * float(rr.damping_rebound)]
 	t.travel_up = [bump_f, bump_f, bump_r, bump_r]
 	t.travel_down = [droop_f, droop_f, droop_r, droop_r]
-	t.stop_last = float(stop.last_m)
+	# the bump stop lives in the last part of the travel: a short travel (a lowered build sheet, P2-343) keeps it in the
+	# last half, so the car does not stand on its stops at rest
+	t.stop_last = minf(float(stop.last_m), minf(bump_f, bump_r) * 0.5)
 	t.stop_rate_x = float(stop.rate_x)
 	t.anti_roll = [[0, 1, roll.front], [2, 3, roll.rear]]
 	t.roll_influence = roll.influence
@@ -314,8 +350,25 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		# (inches) from the chassis wheels, the drawn brake disc
 		"rig": {"rim": str(sheet.get("rim", "alloy_6")), "rimIn": _rim_size(str(wh.get("rim", "17 x 7"))).x,
 			"rimWidthIn": _rim_size(str(wh.get("rim", "17 x 7"))).y, "discM": float(br.get("disc_m", 0.30)),
-			"exhaust": exhaust_block(chassis.get("exhaust", {}), eng, n, BodyNeeds.box(n))},
+			"exhaust": exhaust_block(chassis.get("exhaust", {}), eng, n, BodyNeeds.box(n), float(fx.tip_x), ride_m)},
 	}
+	# the build sheet (P2-343): the sheet as read and what it applied; platform_cars.gd adds what it changed against
+	# the stock car (`changed`)
+	if has_build:
+		var rim := str(bs.rims.design)
+		report["build"] = {"sheet": bs, "rideM": ride_m, "springX": fx.spring_x, "torqueX": fx.torque_x, "stage": fx.stage,
+			"exhaustDb": fx.exhaust_db, "wearX": fx.wear_x, "tyre": fx.tyre, "parts": fx.parts, "partsKg": m_parts}
+		report.mass["partsKg"] = m_parts
+		if rim != "stock":
+			report.rig.rim = rim
+			report.rig.ownWheels = false
+			if int(bs.rims.size_in) > 0:
+				report.rig.rimIn = float(bs.rims.size_in)
+			elif not (bctx.tyre as Dictionary).is_empty():
+				report.rig.rimIn = float(bctx.tyre.rim_in)
+		if not (fx.tyre as Dictionary).is_empty():
+			report.rig.rimIn = float(fx.tyre.rim_in)
+		t.set_meta("build_sheet", report.build)
 	t.set_meta("platform_fit", report)
 	# the body's ends when its needs give the overhangs (an imported body, P2-335): the rig's frame stays inside them
 	if n.has("front_overhang_m") and n.has("rear_overhang_m"):
@@ -329,12 +382,14 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 ## over the ground at ride, z back; the body box is centred on the centre of mass along its length, so its rear face is
 ## at half its length). A body with no exit mount gets one on the chassis's side: 30 percent of its width out, just
 ## under the sill, flush with the rear face.
-static func exhaust_block(ex: Dictionary, eng: Dictionary, n: Dictionary, box: Vector3) -> Dictionary:
+static func exhaust_block(ex: Dictionary, eng: Dictionary, n: Dictionary, box: Vector3, tip_x := 1.0, ride_m := 0.0) -> Dictionary:
 	var side := -1.0 if str(ex.get("side", "rear_right")) == "rear_left" else 1.0
 	var at: Array = n.get("exhaust_exit_m", [])
 	var exit := Vector3(side * box.x * 0.3, float(n.sill_clearance_m) - 0.035, 0.0) if at.size() != 3 else Vector3(float(at[0]), float(at[1]), float(at[2]))
 	exit.z += box.z * 0.5
-	return {"pipes": int(ex.get("pipes", 1)), "side": "rear_left" if side < 0.0 else "rear_right", "tipM": float(ex.get("tip_m", 0.06)),
+	# the body's exit mount rides with the body (the build sheet's ride height, P2-343)
+	exit.y += ride_m
+	return {"pipes": int(ex.get("pipes", 1)), "side": "rear_left" if side < 0.0 else "rear_right", "tipM": float(ex.get("tip_m", 0.06)) * tip_x,
 		"exit": [snappedf(exit.x, 0.0001), snappedf(exit.y, 0.0001), snappedf(exit.z, 0.0001)], "fuel": str(eng.get("fuel", "petrol")),
 		"cylinders": int(eng.get("cylinders", 4))}
 

@@ -86,6 +86,10 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 	_mat.resource_name = "veh_rig"
 	_mat.set_shader_parameter("paint", Color(0, 0, 0, 0))
 	_mat.set_shader_parameter("wear", WEAR)
+	# the build sheet's rim colour (P2-343): class 11 on the code wheel and the imported one alike
+	var rc := str(((t.get_meta("build_sheet", {}) as Dictionary).get("sheet", {}) as Dictionary).get("rims", {}).get("colour", "")) if t.has_meta("build_sheet") else ""
+	if rc != "":
+		_mat.set_shader_parameter("rim_tint", Color.html(rc))
 	var n: int = (L.hubs as Array).size()
 	for arr in [_yaw, _angle, _last_angle, drawn_rate]:
 		arr.resize(n)
@@ -164,6 +168,9 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 ## material, from its pack (pack_import.gd).
 func imported_wheels(t: Resource) -> Dictionary:
 	var id := str(t.get_meta("body_pack", "")) if t.has_meta("body_pack") else ""
+	# a build sheet's code rim (P2-343: steel_8, alloy_6) in place of the body's own wheel
+	if t.has_meta("platform_fit") and ((t.get_meta("platform_fit") as Dictionary).get("rig", {}) as Dictionary).get("ownWheels", true) == false:
+		return {}
 	if not PackImport.exists(id):
 		return {}
 	var pk := PackImport.load_pack(id)

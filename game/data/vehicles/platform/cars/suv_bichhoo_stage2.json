@@ -1,0 +1,6 @@
+{
+  "_doc": "A measurement fixture (P2-343): the stock Bichhoo with engine stage 2 only (torque times 1.25, the exhaust 3.5 dB louder), for the course A/B of scenario platform_build_drive.",
+  "base": "suv_bichhoo",
+  "name": "Mahabali Bichhoo (stage 2)",
+  "build": {"engine_stage": 2}
+}
