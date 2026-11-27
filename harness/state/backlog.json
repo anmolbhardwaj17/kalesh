@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T17:13:58.718Z",
+  "updated": "2026-11-27T17:15:08.714Z",
   "phases": [
     {
       "id": "P0",
@@ -23419,13 +23419,16 @@
       "agent": "art-director",
       "priority": 2,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.550Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T16:40:49.697Z"
+      "started": "2026-11-27T16:40:49.697Z",
+      "done": "2026-11-27T17:15:08.678Z",
+      "summary": "Connaught Place references: dated Commons photos with licences, none before 2019 (CP-01 9, CP-02 8, CP-03 8, CP-04 10, CP-06 12, CP-07 12; plus Bangla Sahib 3, Statesman House 2, Palika Kendra 3, Sacred Heart 2); agrasen_baoli_hailey_lanes sheet and layout study; 6 target board entries, unsigned, wanted lines where dusk or night photos are missing; cp_west_edge_sites.md places Sacred Heart Cathedral (Ashok Place, about 1.2 km west of the Inner Circle) and Gole Dak Khana (the roundabout beside it, about 1.1 km west), from general knowledge, to confirm on OSM in P2-276. Gole Dak Khana has no post-2019 photo. Checked (orchestrator): targetboard check ok (18 entries, 222 frames), target and studygate tests 37/37, JSON parse. PR 350.",
+      "commit": "45cb2d1b"
     },
     {
       "id": "P2-584",
