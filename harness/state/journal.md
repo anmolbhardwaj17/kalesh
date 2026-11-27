@@ -1065,3 +1065,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 21:50 [P2-627] added: test_module_size red on main: game/world/world_stream.gd at 609 lines (limit 600) after P2-554 (type bug)
 - 2026-11-27 21:50 [P2-624] start (attempt 1): A plain building stands inside the gurudwara's landmark zone (pilot_place test red) and a flat khaki block spoils the first sight of Sis Ganj Sahib
 - 2026-11-27 21:50 [P2-576] start (attempt 1): Traffic shoves the player's empty car out of its way instead of stopping and going round it
+- 2026-11-27 21:51 [P2-627] start (attempt 1): test_module_size red on main: game/world/world_stream.gd at 609 lines (limit 600) after P2-554
