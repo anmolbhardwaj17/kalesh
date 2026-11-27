@@ -939,3 +939,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 18:57 [P2-571] added: Owner car: Volvo S90 through the body intake (decimate and shrink textures first) (type vehicle)
 - 2026-11-27 19:07 mentor message mmwz10cik handled (triage answer): I held new starts so the session could be cleared; starting three now: Red Fort night lights (main), whole map at speed and in the play copy (map), the Triber import (cars).
 - 2026-11-27 19:07 [P2-547] start (attempt 1): Red Fort night lights: square glowing pools on the lawns, walls barely lit (owner screenshot)
+- 2026-11-27 19:07 [P2-553] start (attempt 1): Composite at speed: stream_far_200, the frame's baked store, snapshot and play copy
