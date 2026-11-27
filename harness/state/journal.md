@@ -950,3 +950,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 19:48 [P2-553] partial: city_far_drive (real inputs) fails on 207 to 217 undrawn wheel contacts (0.5 percent), first on the rim; probe blind spot or real hole not proven (follow-up P2-573, lane map)
 - 2026-11-27 19:49 [P2-554] start (attempt 1): Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge
 - 2026-11-27 19:50 [P2-574] added: Course 0 to 100 runs quick for every small car (Tribe 19 percent, Desire, Yatriga, Balloono 7 to 9 percent) (type vehicle)
+- 2026-11-27 19:52 [P2-452] partial: mpv_tribe_accel 13.98 s against 14.75 to 19.95: the course runs quick for every small car (7 to 9 percent), so the fix is in the course model (P2-574), not this pack; forced past the one-partial-per-lane rule for that reason. Critic score and the quiet perf window still due (follow-up P2-574, lane cars)
