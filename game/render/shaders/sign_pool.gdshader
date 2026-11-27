@@ -14,6 +14,16 @@ global uniform float kit_shut;
 uniform vec3 tint = vec3(1.0, 0.78, 0.5);
 uniform float gain = 0.7;
 uniform float wall_gain = 0.45;
+/// (P2-435) how far below the ground quad a surface still takes the pool (m): a sign's pool stops at the kerb (the road
+/// below gets none); an open shop's mouth pool reaches down off its plinth onto the walk or the earth in front
+uniform float drop = 0.11;
+/// (P2-435) 1 for an open shop's mouth pool (kit_pieces.gd mouth_pool): the light is placed by the surface behind each
+/// pixel in the module's frame, lit inside pool_box [half width, z0, z1, ground y] (the quad lies low and wide under it,
+/// so a walk well under the shop's plinth, seen from above, still lies behind the quad), not by the quad's own UV
+uniform int project = 0;
+uniform vec4 pool_box = vec4(1.35, 0.45, 2.4, 0.03);
+/// 0 drops the mouth pool (its quad collapses in vertex(): no cost), the tube halos stay (module_library.gd shop_pool)
+uniform int pool_on = 1;
 /// 1 for a vertical sign's spill: lit only when the bay's vertical cell is a glow box
 uniform int vertical_cells = 0;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -24,6 +34,9 @@ varying vec3 wn;
 varying float halo;
 // (P2-103) a tube light's glow (kit_pieces.gd tube_glow): a halo quad painted green, a strip along its v
 varying float tubeh;
+// (P2-435) the module's frame for a projected pool: its origin and the inverse of its basis
+varying vec3 m_o;
+varying mat3 m_inv;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -48,6 +61,11 @@ void vertex() {
 	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	halo = COLOR.r < 0.5 ? 1.0 : 0.0;
 	tubeh = COLOR.g > 0.5 ? 1.0 : 0.0;
+	m_o = MODEL_MATRIX[3].xyz;
+	m_inv = project == 1 ? inverse(mat3(MODEL_MATRIX)) : mat3(1.0);
+	if (project == 1 && pool_on == 0 && halo < 0.5) {
+		lit = 0.0;
+	}
 	if (kit_night <= 0.001 || lit < 0.5) {
 		// by day (or for an unlit vertical sign) the quad collapses to a point: no pixel is drawn at all
 		VERTEX = vec3(0.0);
@@ -87,11 +105,24 @@ void fragment() {
 		float clear = smoothstep(-0.02, 0.08, -vp.z / vp.w + VERTEX.z);
 		// (P2-104: a tube's halo a third softer than a globe's; at the globe's level the shop edges bloomed hot at night)
 		a = (core * 0.42 + skirt * 0.1) * (tubeh > 0.5 ? 0.62 : 1.0) * clear * smoothstep(1.2, 3.5, length(VERTEX));
+	} else if (abs(n.y) > 0.5 && project == 1) {
+		// (P2-435) an open shop's light on the walk: the surface behind the pixel in the module's frame, lit within the
+		// box in front of the opening, strongest at the threshold; from a little over the bay's ground down `drop` under it
+		vec3 l = m_inv * (surf - m_o);
+		float u = l.x / pool_box.x;
+		float v = (l.z - pool_box.y) / (pool_box.z - pool_box.y);
+		float hy = l.y - pool_box.w;
+		// (soft all round: the light spreads from the opening and dies out on the walk, no edge where the box ends)
+		float across = 1.0 - smoothstep(0.25, 1.0, abs(u));
+		float vc = clamp(v, 0.0, 1.0);
+		float out_ = smoothstep(-0.2, 0.15, v) * (1.0 - vc) * (1.0 - vc) * exp(-1.2 * vc);
+		float on = smoothstep(-drop, -drop + 0.2, hy) * (1.0 - smoothstep(0.16, 0.26, hy));
+		a = across * out_ * gain * on * flat_k;
 	} else if (abs(n.y) > 0.5) {
 		// the pool on the ground: the surface must be at the quad's height (not the road below the kerb, not a body)
 		float across = 1.0 - pow(abs(UV.x * 2.0 - 1.0), 2.0);
 		float out_ = smoothstep(0.0, 0.12, UV.y) * pow(1.0 - clamp(UV.y, 0.0, 1.0), 1.6);
-		float on = smoothstep(-0.11, -0.06, d * sign(n.y)) * (1.0 - smoothstep(0.16, 0.26, d * sign(n.y))) * (1.0 - smoothstep(0.35, 0.6, side));
+		float on = smoothstep(-drop, -drop + 0.05, d * sign(n.y)) * (1.0 - smoothstep(0.16, 0.26, d * sign(n.y))) * (1.0 - smoothstep(0.35, 0.6, side));
 		a = across * out_ * gain * on * flat_k;
 	} else {
 		// the spill on the wall: round, soft, reaching what stands up to a metre out (boards, awning, shutter drum)

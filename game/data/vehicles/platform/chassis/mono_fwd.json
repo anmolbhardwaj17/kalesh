@@ -19,12 +19,13 @@
     "front_share": 0.75,
     "unsprung_corner_kg": 30
   },
+  "_ride": "P2-549: k = m (2 pi f)^2 per corner and c = 2 zeta sqrt(k m) (chassis_fit.gd) on the sheet masses; ride_hz (rear 10 to 15 percent over the front) and damping 0.28 bump, 0.55 rebound sit in the passenger car band (road cars 1 to 1.5 Hz: hpacademy.com/courses/suspension-tuning-and-optimization/foundation-concepts-suspension-frequency; damping ratio 0.2 to 0.4 and rebound over bump: bamason2.github.io/ttc066-module/notes/Section_5.html), kept as P2-447 set them. travel_bump_m is the small car class (no maker publishes it). wheelhouse_m: the tyre may rise that far behind the arch lip into the wheelhouse (a real car's liner; the imported bodies measure only the lip, 25 mm over the Balloono's tyre), so the fit keeps the bump travel (it cut it to 1 mm on the Balloono, 25 mm on the Desire: the cars stood on their bump stops, the kerb bounce of the owner note 2026-11-27).",
   "front": {
     "kind": "macpherson_coil",
     "ride_hz": 1.35,
     "damping_bump": 0.28,
     "damping_rebound": 0.55,
-    "travel_bump_m": 0.08,
+    "travel_bump_m": 0.08, "wheelhouse_m": 0.08,
     "travel_droop_m": 0.09,
     "anti_roll_n_per_m": 15000,
     "bump_stop": {"last_m": 0.02, "rate_x": 4}
@@ -34,7 +35,7 @@
     "ride_hz": 1.5,
     "damping_bump": 0.28,
     "damping_rebound": 0.55,
-    "travel_bump_m": 0.09,
+    "travel_bump_m": 0.09, "wheelhouse_m": 0.09,
     "travel_droop_m": 0.10,
     "anti_roll_n_per_m": 4000,
     "bump_stop": {"last_m": 0.02, "rate_x": 4}
@@ -117,6 +118,8 @@
     "mass_kg": 16
   },
   "tyres": {
+    "_hop_hz": "P2-549 hop_hz: the wheel hop frequency of the unsprung corner (passenger cars 10 to 20 Hz: arxiv.org/pdf/2609.22205; a quarter car with 43 kg on a 100 kN/m tyre, 7.7 Hz: arxiv.org/pdf/2101.12629); 12 Hz on the 30 kg corner gives the tyre's radial rate 171 kN/m, the only give past full bump (the stop is solid). Before it the stop past full bump was 14 times the spring rate, about 320 kN/m on the Balloono, and threw the body.",
+    "hop_hz": 12,
     "_doc": "Road tyre grip as ladder_suv (P2-325: about 1 g).",
     "grip_front": 1.05,
     "grip_rear": 1.0,

@@ -35,7 +35,7 @@ static func wheel_table(t: Resource, hard: PackedVector3Array, steers: PackedByt
 	var n := hard.size()
 	var on: bool = t.axle_springs()
 	var cols := {}
-	for k: String in ["rate", "preload", "bump", "rebound", "up", "down", "arb_k", "ack"]:
+	for k: String in ["rate", "preload", "bump", "rebound", "up", "down", "arb_k", "ack", "solid"]:
 		var a := PackedFloat64Array()
 		a.resize(n)
 		a.fill(0.0)
@@ -59,6 +59,7 @@ static func wheel_table(t: Resource, hard: PackedVector3Array, steers: PackedByt
 			cols.rebound[i] = _at(t.damp_rebound, i, 0.0)
 			cols.up[i] = _at(t.travel_up, i, t.travel)
 			cols.down[i] = _at(t.travel_down, i, t.travel)
+			cols.solid[i] = solid_rate(cols.rate[i], t.stop_rate_x, t.tyre_rate)
 	if on:
 		for bar: Array in t.anti_roll:
 			var a := int(bar[0])
@@ -78,9 +79,16 @@ static func _at(a: Array, i: int, fallback: float) -> float:
 	return float(a[i]) if i < a.size() else fallback
 
 
+## The rate added past full bump (N/m) to a wheel of spring rate `rate`: with a tyre rate (P2-549) the corner's whole
+## rate there is the tyre's (the stop is solid, the spring's own rate is already counted); without one the near solid
+## stop of P2-325, (rate_x + SOLID_X) times the spring rate.
+static func solid_rate(rate: float, rate_x: float, tyre: float) -> float:
+	return maxf(0.0, tyre - rate) if tyre > 0.0 else (rate_x + SOLID_X) * rate
+
+
 ## Spring and bump stop force (N) at compression x from the ride position: pre is the preload, bump the travel up to
-## full bump.
-static func spring(x: float, rate: float, pre: float, bump: float, last: float, rate_x: float) -> float:
+## full bump; solid the rate past full bump (solid_rate; NAN: the P2-325 stop).
+static func spring(x: float, rate: float, pre: float, bump: float, last: float, rate_x: float, solid := NAN) -> float:
 	var f := pre + rate * x
 	var s0 := bump - last
 	if x > s0 and last > 0.0:
@@ -88,7 +96,7 @@ static func spring(x: float, rate: float, pre: float, bump: float, last: float, 
 		# the stop's rate climbs linearly over its last metres: force = rate_x k d^2 / (2 last)
 		f += rate_x * rate * d * d / (2.0 * last)
 		if x > bump:
-			f += (rate_x + SOLID_X) * rate * (x - bump)
+			f += ((rate_x + SOLID_X) * rate if is_nan(solid) else solid) * (x - bump)
 	return f
 
 

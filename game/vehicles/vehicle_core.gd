@@ -100,6 +100,15 @@ var _cb := PackedFloat64Array()
 var _cr := PackedFloat64Array()
 var _up := PackedFloat64Array()
 var _down := PackedFloat64Array()
+## The rate past full bump per wheel (Susp.solid_rate, P2-549).
+var _solid := PackedFloat64Array()
+## The tyre's climb over a step (P2-549, on with a tyre rate): per wheel the ground height its ray hit last tick (NAN:
+## none yet) and how far the tyre's effective ground still sits under the hit (m, <= 0), and the distance the wheels
+## roll this tick.
+var _env := false
+var _gy := PackedFloat64Array()
+var _env_e := PackedFloat64Array()
+var _env_step := 0.0
 var _arb_of := PackedInt32Array()
 var _arb_k := PackedFloat64Array()
 var _ack := PackedFloat64Array()
@@ -222,6 +231,12 @@ func _setup_axles(t: Tune) -> void:
 	_cr = tb.rebound
 	_up = tb.up
 	_down = tb.down
+	_solid = tb.solid
+	_env = _axle_mode and t.tyre_rate > 0.0
+	_gy.resize(_n)
+	_gy.fill(NAN)
+	_env_e.resize(_n)
+	_env_e.fill(0.0)
 	_arb_of = tb.arb_of
 	_arb_k = tb.arb_k
 	_ack = tb.ack
@@ -241,6 +256,9 @@ func place(x: float, z: float, h: float = NAN, y: float = NAN) -> void:
 	_carry_speed = 0.0
 	_settling = true
 	lean = 0.0
+	# staging: the next hit is the ground, not a step (P2-549)
+	_gy.fill(NAN)
+	_env_e.fill(0.0)
 	# staging moves the springs at once: no kerb strike read from it (P2-338)
 	if damage != null:
 		damage.hush()

@@ -23,6 +23,8 @@
 ##                           P2-342 (the drive feel, game/debug/feel_routes.gd): squat (launch pitch), walk_circle (the
 ##                           kerb to kerb turning circle at opts.kmh 5), lock_ladder (full lock at opts.speeds: roll,
 ##                           tipped), handbrake_turn (opts.runs handbrake turns at opts.kmh 50 aimed at 90 degrees)
+##                           P2-549 (game/debug/ride_routes.gd): ride (the course ride lane at opts.kmh 40: up a 0.15 m
+##                           kerb, off it, over a 1.2 m median: heave, pitch, wheel travel, airborne ticks, settle)
 ##   cost {n, id}            n more vehicles (not the player; opts.id the tune or platform car they are, default the
 ##                           player's car) drive on the straight: cost per vehicle per tick (the median physics
 ##                           iteration with them less without, over n; run it windowed at time scale 4); opts.rig
@@ -38,6 +40,7 @@ const Routes := preload("res://debug/vehicle_routes.gd")
 const SuspRoutes := preload("res://debug/susp_routes.gd")
 const EngineRoutes := preload("res://debug/engine_routes.gd")
 const FeelRoutes := preload("res://debug/feel_routes.gd")
+const RideRoutes := preload("res://debug/ride_routes.gd")
 const Vehicle := preload("res://vehicles/vehicle.gd")
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
 const ACTIONS := ["throttle", "brake", "steer_left", "steer_right", "handbrake"]
@@ -259,6 +262,8 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			return await FeelRoutes.lock_ladder(self, v, o)
 		"handbrake_turn":
 			return await FeelRoutes.handbrake_turn(self, v, o)
+		"ride":
+			return await RideRoutes.ride(self, v, o)
 		"kerb":
 			var x: float = Course.SLAB_SIDE[0] - v.tune.half_track() + 0.25
 			var r: Dictionary = await _lane(v, "kerb", x, 30.0, -30.0, -105.0, 40.0)
@@ -271,7 +276,7 @@ func _run(v: Node, test: String, o: Dictionary) -> Dictionary:
 			var first: float = deck_z0 - Course.DECK_SEG + 10.0
 			var last: float = deck_z0 - Course.DECK_SEG * (Course.DECK_SEGS - 1) - 10.0
 			return await _lane(v, "flyover", Course.FLYOVER_X, 140.0, first, last, 100.0)
-	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable, bounce, circle, dive, spin, engine, coast, ramp, squat, walk_circle, lock_ladder, handbrake_turn)" % test}
+	return {"error": "unknown test '%s' (straight, lock, kerb, flyover, gali, stable, bounce, circle, dive, spin, engine, coast, ramp, squat, walk_circle, lock_ladder, handbrake_turn, ride)" % test}
 
 
 ## Full throttle from rest on the straight, then full brake. `until`: "top" (until the speed stops growing) or a speed

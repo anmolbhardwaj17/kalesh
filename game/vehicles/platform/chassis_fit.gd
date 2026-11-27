@@ -136,17 +136,21 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var bump_r := float(rr.travel_bump_m)
 	var arch_r := float(n.arch_radius_m)
 	var arch := {}
-	for side: Array in [["front", bump_f], ["rear", bump_r]]:
+	for side: Array in [["front", bump_f, fr], ["rear", bump_r, rr]]:
 		var bump: float = side[1]
 		var up: float = bump if is_nan(float(n.arch_centre_up_m)) else float(n.arch_centre_up_m) + ride_m
 		var spare := arch_r - (r_tyre + bump - up)
+		# P2-549: an axle's wheelhouse_m is how far the tyre may rise behind the arch's lip into the wheelhouse (a real
+		# car's liner sits above the lip; the imported bodies measure only the lip, 25 mm over the tyre on the Balloono)
+		var house := float((side[2] as Dictionary).get("wheelhouse_m", 0.0))
 		var cut := 0.0
-		if spare < ARCH_SPARE_M - 1e-9:
-			cut = ARCH_SPARE_M - spare
+		if spare + house < ARCH_SPARE_M - 1e-9:
+			cut = ARCH_SPARE_M - spare - house
 			if bump - cut <= 0.0:
 				return _fail("fit_tyre_too_big_for_arch", ["the %s tyre (radius %.3f m) does not fit the arch (radius %.3f m) even at rest" % [side[0], r_tyre, arch_r]])
 			notes.append("%s bump travel cut by %.3f m so the tyre clears the arch by %.3f m" % [side[0], cut, ARCH_SPARE_M])
-		arch[side[0]] = {"centreUpM": snappedf(up, 0.0001), "spareAtBumpM": snappedf(spare + cut, 0.0001), "bumpCutM": snappedf(cut, 0.0001)}
+		arch[side[0]] = {"centreUpM": snappedf(up, 0.0001), "spareAtBumpM": snappedf(spare + cut, 0.0001), "bumpCutM": snappedf(cut, 0.0001),
+			"behindLipM": snappedf(maxf(0.0, -(spare + cut)), 0.0001)}
 	bump_f -= float(arch.front.bumpCutM)
 	bump_r -= float(arch.rear.bumpCutM)
 	# the V2 spring is symmetric about its unloaded length: the travel holds the static sag plus the bump of each axle
@@ -287,6 +291,9 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	# last half, so the car does not stand on its stops at rest
 	t.stop_last = minf(float(stop.last_m), minf(bump_f, bump_r) * 0.5)
 	t.stop_rate_x = float(stop.rate_x)
+	# P2-549: past full bump only the tyre gives; its radial rate from the wheel hop frequency of the unsprung corner
+	var hop := float((chassis.get("tyres", {}) as Dictionary).get("hop_hz", 0.0))
+	t.tyre_rate = u * pow(TAU * hop, 2.0) if hop > 0.0 else 0.0
 	t.anti_roll = [[0, 1, roll.front], [2, 3, roll.rear]]
 	t.roll_influence = roll.influence
 	t.ackermann = ack

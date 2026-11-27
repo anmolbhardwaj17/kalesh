@@ -135,6 +135,10 @@ void fragment() {
 	// opening), darker toward the back and low down; at night the lit room by its night image
 	float lamp = mix(1.0, 0.7, r_h.z) * mix(1.0, 0.8, r_h.y);
 	vec3 own = alb * (kit_room_day * 0.55 + vec3(0.006, 0.0065, 0.007)) * lamp * (1.0 - nt);
-	vec3 night = ngt * (1.0 + grain) * (1.0 - 0.18 * foot) * 0.5 * mix(1.0, 0.8, r_h.z);
+	// (P2-435) at night the room is lit by its tubes on the jambs at the front: it falls off toward the back (to about a third
+	// at the back wall) and a little toward the ceiling's far corners, so a lit shop reads deep, not as an evenly lit box
+	// showing its whole inside (look-judge PD-01 b01_out_night); its front as bright as before (0.5)
+	float reach = 1.0 - 0.65 * smoothstep(0.0, 1.0, r_h.z);
+	vec3 night = ngt * (1.0 + grain) * (1.0 - 0.18 * foot) * 0.5 * reach;
 	EMISSION = own + night * nt;
 }

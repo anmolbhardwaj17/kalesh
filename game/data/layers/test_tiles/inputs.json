@@ -2,77 +2,77 @@
  "_doc": "P2-511 incremental placement pass (node harness/bin/shimmer.mjs layers, tools/shimmer/layers_plan.mjs): per tile the keys its layers file was made with (the tile bytes hash, the pass global key, the key of each kit it places). A tile whose keys match is not run again.",
  "version": 1,
  "bakeHash": "18752b7a421eb2",
- "lib": "d74e15b3",
- "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+ "lib": "ef6a3b0e",
+ "global": "e674ca3a602a22520c56292954b632ef",
  "tiles": {
   "-3_-6": {
    "tile": "d2938d492326dfae",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "bazaar": "21d4c4d8ee9a82cf4a8fd16a7d306c16",
-    "colonnade": "718f00c4fcd8bdfae4d45ac672b48e54",
-    "gali": "fa1d5a88101f4354eea971a8552cd664",
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "bazaar": "f9c94945d14e04ae8c2a437d93aacca5",
+    "colonnade": "10435e95d24036aef8703987c38ead24",
+    "gali": "7b8a6caea3bb583ab589baec292e9ae6",
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   },
   "-3_-7": {
    "tile": "58bfaabd9710b4c4",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "bazaar": "21d4c4d8ee9a82cf4a8fd16a7d306c16",
-    "colonnade": "718f00c4fcd8bdfae4d45ac672b48e54",
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "bazaar": "f9c94945d14e04ae8c2a437d93aacca5",
+    "colonnade": "10435e95d24036aef8703987c38ead24",
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   },
   "-3_-8": {
    "tile": "8a833bfd1d5ee2a0",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   },
   "-4_-7": {
    "tile": "34ea3ff877cc108d",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "bazaar": "21d4c4d8ee9a82cf4a8fd16a7d306c16",
-    "gali": "fa1d5a88101f4354eea971a8552cd664",
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "bazaar": "f9c94945d14e04ae8c2a437d93aacca5",
+    "gali": "7b8a6caea3bb583ab589baec292e9ae6",
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   },
   "-4_-8": {
    "tile": "0842c9b80a4f6b14",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   },
   "8_-5": {
    "tile": "8731eb9c02aa2063",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "hardware": "b4bb190a8124830c7663c384ab60d900",
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "hardware": "01597d67cd8ef5d64592e68d4547c522",
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   },
   "8_-6": {
    "tile": "f4ecb5062f50c65a",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "gali": "fa1d5a88101f4354eea971a8552cd664",
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "gali": "7b8a6caea3bb583ab589baec292e9ae6",
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   },
   "9_-5": {
    "tile": "14d891125518b572",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {}
   },
   "9_-6": {
    "tile": "470fad233a33b287",
-   "global": "e6674256ebe1fb6c8d248c08c7a43bc5",
+   "global": "e674ca3a602a22520c56292954b632ef",
    "kits": {
-    "office": "bb9be0b2ff3cf2662766740df50aa65c"
+    "office": "32e71a81e8910726d743c41f3ef940e0"
    }
   }
  }
