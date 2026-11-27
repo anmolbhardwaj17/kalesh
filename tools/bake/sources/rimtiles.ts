@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EndType, FillRule, JoinType, inflatePaths, intersect, union } from 'clipper2-ts';
+import { EndType, FillRule, JoinType, difference, inflatePaths, intersect, union } from 'clipper2-ts';
 import type { Paths64 } from 'clipper2-ts';
 import type { P2 } from '../geom.ts';
 import { GapRaster } from '../frame/groundgaps.ts';
@@ -16,6 +16,8 @@ import {
 } from '../frame/rimtiles.ts';
 import type { ClipCount, LaneBridge, LaneCut, LaneEnd } from '../frame/rimtiles.ts';
 import { FloorLookup, skirtAlong, skirtMesh } from '../frame/rimskirt.ts';
+import { blockedEdgeSites, carveEndsOf, carveOfTiles, carveTile, planPts } from '../frame/rimcarve.ts';
+import type { EdgeSiteLite } from '../frame/rimcarve.ts';
 import { hashText } from '../graph/checks.ts';
 import { rimInfra } from '../frame/riminfra.ts';
 import type { InfraRecs } from '../frame/riminfra.ts';
@@ -28,7 +30,7 @@ const TILE = 250;
 const S = CLIP_SCALE;
 const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(file, 'utf8')) as T;
 
-interface IndexTile { id: string; x: number; z: number; file: string; bytes: number; hash: string; origin: [number, number, number] }
+interface IndexTile { id: string; x: number; z: number; file: string; bytes: number; hash: string; origin: [number, number, number]; overhangM?: number }
 interface TileIndexFile { bakeHash: string; offset: [number, number]; tiles: IndexTile[] }
 
 export interface RimRun {
@@ -399,6 +401,33 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
   };
   log(`[ends] ${openAtOutline.length} open pilot lane ends and starts in the ${boundary.size} tiles at the outline (${ends.length} ends): ${bridgedPilot.size} bridged, ${nearUnbridged} within 1 m of a frame lane but not joined, ${far.length} with no frame lane within 1 m (${farEnds} ends, ${far.length - farEnds} starts), each listed with a site or a reason`);
 
+  // (P2-567) the join carve (frame/rimcarve.ts): the frame road past every bridged end, cut out of the rim tiles' pilot
+  // floor and out of the pilot ground region; and the frame barriers across pilot lanes open to a vehicle they stop
+  const framePts = new Map<string, [number, number][]>();
+  for (const [id, res] of laneRes) for (const l of res.lanes) framePts.set(l.id, planPts(l, pilot(id).origin));
+  for (const L of frameLanesNear.values()) for (const l of L.lanes) framePts.set(FRAME_LANE_PREFIX + l.id, planPts(l, L.origin));
+  const carveEnds = carveEndsOf(bridges, pilotOpen, framePts);
+  const carveTiles = new Set<string>();
+  for (const e of carveEnds) for (const [dx, dz] of [[0, 0], ...N8]) carveTiles.add(`${Math.floor(e.x / TILE) + (dx as number)}_${Math.floor(e.z / TILE) + (dz as number)}`);
+  const carve = carveOfTiles(carveEnds, [...carveTiles].sort().map((id) => ({
+    frame: fTiles.has(id) ? decodeContent(new Uint8Array(fs.readFileSync(path.join(fDir, (fTiles.get(id) as IndexTile).file)))) : null,
+    pilot: pTiles.has(id) ? pilot(id) : null,
+    pilotIsRim: rimSet.has(id),
+  })));
+  const carveCount = { faces: newCount(), colliders: newCount(), tiles: 0 };
+  const carveOut = (paths: Paths64): Paths64 => (carve.length ? difference(paths, carve, FillRule.NonZero) : paths);
+  for (const id of rim) {
+    const [x, z] = xz(id);
+    const c = carveTile(pilot(id), carve, { minX: x * TILE - 260, maxX: (x + 1) * TILE + 260, minZ: z * TILE - 260, maxZ: (z + 1) * TILE + 260 }, carveCount);
+    if (c) pContent.set(id, c);
+  }
+  const carveM2 = areaM2(carve);
+  log(`[carve] ${carveEnds.length} bridged ends: the frame road past them carved through the pilot ground, ${carveM2.toFixed(1)} m2 in ${carve.length} pieces; ${carveCount.tiles} rim tiles' pilot floor cut (faces ${carveCount.faces.cut} cut, ${carveCount.faces.dropped} dropped; colliders ${carveCount.colliders.cut} cut, ${carveCount.colliders.dropped} dropped)`);
+  const blockedSites = fs.existsSync(path.join(fDir, 'edges.json'))
+    ? blockedEdgeSites(readJson<{ sites: EdgeSiteLite[] }>(path.join(fDir, 'edges.json')).sites, (x, z) => [[0, 0], ...N8].map(([dx, dz]) => pLanes.get(`${x + (dx as number)}_${z + (dz as number)}`)).filter((q) => !!q) as { origin: [number, number, number]; lanes: TileLane[] }[], TILE)
+    : new Map<number, string[]>();
+  log(`[edges] ${blockedSites.size} frame edge sites stand across pilot lanes open to a vehicle they stop (shut_road_mouth_stops_vehicle; most stand on the pilot ground anyway), never built in the composite`);
+
   // pass 2: the rim tiles, written; FRAME-19 on them; the frame faces left inside the pilot ground
   if (!opts.dry) {
     fs.rmSync(out, { recursive: true, force: true });
@@ -415,7 +444,7 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
   const colCount: ClipCount = newCount();
   const records: Record<string, unknown>[] = [];
   let insideM2 = 0, insideWorst = 0, bytesMax = 0, bytesMaxId = '';
-  const rimHash = new Map<string, { hash: string; bytes: number; origin: [number, number, number] }>();
+  const rimHash = new Map<string, { hash: string; bytes: number; origin: [number, number, number]; overhangM: number }>();
   const pilotLookAround = (x: number, z: number): FloorLookup => {
     const look = new FloorLookup();
     for (const [dx, dz] of [[0, 0], ...N8]) {
@@ -446,21 +475,21 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
   const infraCount = { kept: 0, dropped: 0 };
   // (P2-468) the frame edge layer's boxes, strips and labels on the joined squares that stand off the pilot ground
   const edgesFile = path.join(fDir, 'edges.json');
-  const edges = fs.existsSync(edgesFile) ? readJson<{ bakeHash: string; boxes: number[][]; strips: { pts: number[] }[]; labels: { x: number; z: number }[] }>(edgesFile) : null;
-  const edgeItems = new Map<string, { kind: 'boxes' | 'strips' | 'labels'; i: number; pts: [number, number][] }[]>();
+  const edges = fs.existsSync(edgesFile) ? readJson<{ bakeHash: string; boxes: number[][]; strips: { pts: number[]; site?: number }[]; labels: { x: number; z: number; site?: number }[] }>(edgesFile) : null;
+  const edgeItems = new Map<string, { kind: 'boxes' | 'strips' | 'labels'; i: number; pts: [number, number][]; site: number }[]>();
   if (edges) {
-    const put = (kind: 'boxes' | 'strips' | 'labels', i: number, pts: [number, number][]): void => {
+    const put = (kind: 'boxes' | 'strips' | 'labels', i: number, pts: [number, number][], site: number): void => {
       const [x0, z0] = pts[0] as [number, number];
       const tid = `${Math.floor(x0 / TILE)}_${Math.floor(z0 / TILE)}`;
       if (!edgeItems.has(tid)) edgeItems.set(tid, []);
-      (edgeItems.get(tid) as { kind: 'boxes' | 'strips' | 'labels'; i: number; pts: [number, number][] }[]).push({ kind, i, pts });
+      (edgeItems.get(tid) as { kind: 'boxes' | 'strips' | 'labels'; i: number; pts: [number, number][]; site: number }[]).push({ kind, i, pts, site });
     };
-    edges.boxes.forEach((b, i) => put('boxes', i, [[b[0] as number, b[2] as number]]));
-    edges.strips.forEach((st, i) => { const pts: [number, number][] = []; for (let k = 0; k + 2 < st.pts.length; k += 3) pts.push([st.pts[k] as number, st.pts[k + 2] as number]); if (pts.length) put('strips', i, pts); });
-    edges.labels.forEach((l, i) => put('labels', i, [[l.x, l.z]]));
+    edges.boxes.forEach((b, i) => put('boxes', i, [[b[0] as number, b[2] as number]], b[9] ?? -1));
+    edges.strips.forEach((st, i) => { const pts: [number, number][] = []; for (let k = 0; k + 2 < st.pts.length; k += 3) pts.push([st.pts[k] as number, st.pts[k + 2] as number]); if (pts.length) put('strips', i, pts, st.site ?? -1); });
+    edges.labels.forEach((l, i) => put('labels', i, [[l.x, l.z]], l.site ?? -1));
   }
   const edgesKeep: Record<string, { boxes: number[]; strips: number[]; labels: number[] }> = {};
-  const edgeCount = { kept: 0, onPilotGround: 0 };
+  const edgeCount = { kept: 0, onPilotGround: 0, acrossPilotLanes: 0 };
   const insideEroded = { m2: 0 };
   const skirtTotal = { lengthM: 0, maxStepM: 0 };
   for (const id of [...rim, ...[...frameOnlyNear].sort()]) {
@@ -469,14 +498,22 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
     const Fc = decodeContent(new Uint8Array(fs.readFileSync(path.join(fDir, (fTiles.get(id) as IndexTile).file))));
     // a frame tile round the pilot is the base of its own square: its faces clipped as a rim tile's are, its lanes whole
     const P: TileContent = isRim ? pilot(id) : { ...Fc, meshes: [], colliders: [], placements: [], lanes: [], pins: [] };
-    const paths = isRim ? (regions.get(id) as Paths64) : regionPaths(id);
-    const region = new Region(paths, { minX: x * TILE - 260, maxX: (x + 1) * TILE + 260, minZ: z * TILE - 260, maxZ: (z + 1) * TILE + 260 });
+    const ground = isRim ? (regions.get(id) as Paths64) : regionPaths(id);
+    const box = { minX: x * TILE - 260, maxX: (x + 1) * TILE + 260, minZ: z * TILE - 260, maxZ: (z + 1) * TILE + 260 };
+    // the pilot ground as the pilot baked it decides infra and the edge layer; the frame's faces are cut to it less the carve
+    const groundRegion = new Region(ground, box);
+    const paths = carveOut(ground);
+    const region = carve.length ? new Region(paths, box) : groundRegion;
     const shift: [number, number, number] = [Fc.origin[0] - P.origin[0], Fc.origin[1] - P.origin[1], Fc.origin[2] - P.origin[2]];
-    const ri = rimInfra(isRim ? pInfra[id] : undefined, fInfra[id], (px, pz) => region.at(px, pz));
+    const ri = rimInfra(isRim ? pInfra[id] : undefined, fInfra[id], (px, pz) => groundRegion.at(px, pz));
     if (Object.keys(ri.recs).length) cityInfra[id] = ri.recs;
     const keep = { boxes: [] as number[], strips: [] as number[], labels: [] as number[] };
     for (const it of edgeItems.get(id) ?? []) {
-      if (it.pts.every(([px, pz]) => region.at(px, pz) === 'out')) {
+      if (blockedSites.has(it.site)) {
+        edgeCount.acrossPilotLanes++;
+        continue;
+      }
+      if (it.pts.every(([px, pz]) => groundRegion.at(px, pz) === 'out')) {
         keep[it.kind].push(it.i);
         edgeCount.kept++;
       } else edgeCount.onPilotGround++;
@@ -578,7 +615,10 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
     const bytes = encodeT1(content);
     decodeT1(bytes); // the magnitude rule on what is written
     const hash = bytesHash(bytes);
-    rimHash.set(id, { hash, bytes: bytes.length, origin: content.origin });
+    // (P2-567) how far its faces reach past its square: the city checks (drawn_surface.gd) ask the neighbours that far
+    let over = 0;
+    for (const m of content.meshes) for (let i = 0; i + 2 < m.pos.length; i += 3) over = Math.max(over, -(m.pos[i] as number), (m.pos[i] as number) - TILE, -(m.pos[i + 2] as number), (m.pos[i + 2] as number) - TILE);
+    rimHash.set(id, { hash, bytes: bytes.length, origin: content.origin, overhangM: Math.round(over * 100) / 100 });
     if (bytes.length > bytesMax) {
       bytesMax = bytes.length;
       bytesMaxId = id;
@@ -699,19 +739,19 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
   const tiles = ids.map((id) => {
     const [x, z] = xz(id);
     if (rimSet.has(id)) {
-      const r = rimHash.get(id) as { hash: string; bytes: number; origin: [number, number, number] };
-      return { id, x, z, set: 'rim', file: `tiles_city/${id}.ktl`, bytes: r.bytes, hash: r.hash, origin: r.origin, pilotHash: (pTiles.get(id) as IndexTile).hash, frameHash: fTiles.get(id)?.hash ?? null };
+      const r = rimHash.get(id) as { hash: string; bytes: number; origin: [number, number, number]; overhangM: number };
+      return { id, x, z, set: 'rim', file: `tiles_city/${id}.ktl`, bytes: r.bytes, hash: r.hash, origin: r.origin, overhangM: r.overhangM, pilotHash: (pTiles.get(id) as IndexTile).hash, frameHash: fTiles.get(id)?.hash ?? null };
     }
     if (joined.has(id)) {
-      const r = rimHash.get(id) as { hash: string; bytes: number; origin: [number, number, number] };
-      return { id, x, z, set: 'framerim', file: `tiles_city/${id}.ktl`, bytes: r.bytes, hash: r.hash, origin: r.origin, pilotHash: null, frameHash: (fTiles.get(id) as IndexTile).hash };
+      const r = rimHash.get(id) as { hash: string; bytes: number; origin: [number, number, number]; overhangM: number };
+      return { id, x, z, set: 'framerim', file: `tiles_city/${id}.ktl`, bytes: r.bytes, hash: r.hash, origin: r.origin, overhangM: r.overhangM, pilotHash: null, frameHash: (fTiles.get(id) as IndexTile).hash };
     }
     if (pTiles.has(id)) {
       const t = pTiles.get(id) as IndexTile;
-      return { id, x, z, set: 'pilot', file: `tiles/${t.file}`, bytes: t.bytes, hash: t.hash, origin: t.origin };
+      return { id, x, z, set: 'pilot', file: `tiles/${t.file}`, bytes: t.bytes, hash: t.hash, origin: t.origin, overhangM: t.overhangM ?? 0 };
     }
     const t = fTiles.get(id) as IndexTile;
-    return { id, x, z, set: 'frame', file: `tiles_frame/${t.file}`, bytes: t.bytes, hash: t.hash, origin: t.origin };
+    return { id, x, z, set: 'frame', file: `tiles_frame/${t.file}`, bytes: t.bytes, hash: t.hash, origin: t.origin, overhangM: t.overhangM ?? 0 };
   });
   const compositeHash = hashText([`pilot:${pIndex.bakeHash}`, `frame:${fIndex.bakeHash}`, ...tiles.map((t) => `${t.id}:${t.set}:${t.hash}`), ...bridges.map((b) => `${b.from}>${b.to}`)].join('\n'));
   const ms = Math.round(performance.now() - t0);
@@ -724,6 +764,7 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
     largestRim: { id: bytesMaxId, bytes: bytesMax },
     coords: coord,
     skirt: { lengthM: Math.round(skirtTotal.lengthM), tallestM: Math.round(skirtTotal.maxStepM * 100) / 100 },
+    carve: { ends: carveEnds.length, pieces: carve.length, m2: Math.round(carveM2 * 10) / 10, rimTilesCut: carveCount.tiles, faces: carveCount.faces, colliders: carveCount.colliders },
     seams,
     tiles: records,
   };
@@ -738,11 +779,11 @@ export function runRimTiles(root: string, opts: { dry?: boolean; seams?: boolean
   if (!opts.dry) {
     fs.writeFileSync(path.join(out, 'index.json'), `${JSON.stringify(index, null, 1)}\n`);
     fs.writeFileSync(path.join(out, 'infra.json'), `${JSON.stringify({ _doc: 'The infrastructure records of the rim and framerim tiles (P2-468, tools/bake/frame/riminfra.ts): a rim tile\'s pilot records plus the frame records off the pilot ground. The game reads the pilot\'s infra.json for pilot tiles and the frame\'s for frame tiles.', version: 1, stage: 'city', compositeHash, kept: infraCount.kept, dropped: infraCount.dropped, tiles: cityInfra })}\n`);
-    fs.writeFileSync(path.join(out, 'edges_keep.json'), `${JSON.stringify({ _doc: 'The frame edge layer on the rim and framerim tiles (P2-468): per tile the indices of edges.json boxes, strips and labels that stand off the pilot ground (every plan point outside it). game/world/systems/city_edges.gd draws only these there, all of a frame tile and none of a pilot tile.', version: 1, edgesBakeHash: edges?.bakeHash ?? '', compositeHash, kept: edgeCount.kept, onPilotGround: edgeCount.onPilotGround, tiles: edgesKeep })}\n`);
+    fs.writeFileSync(path.join(out, 'edges_keep.json'), `${JSON.stringify({ _doc: 'The frame edge layer on the rim and framerim tiles (P2-468): per tile the indices of edges.json boxes, strips and labels that stand off the pilot ground (every plan point outside it). game/world/systems/city_edges.gd draws only these there, all of a frame tile and none of a pilot tile.', version: 1, edgesBakeHash: edges?.bakeHash ?? '', compositeHash, kept: edgeCount.kept, onPilotGround: edgeCount.onPilotGround, acrossPilotLanes: edgeCount.acrossPilotLanes, sitesAcrossPilotLanes: Object.fromEntries(blockedSites), tiles: edgesKeep })}\n`);
     fs.writeFileSync(path.join(out, 'census.json'), `${JSON.stringify({ _doc: 'The census of the last rim tile run (tools/bake/sources/rimtiles.ts).', compositeHash, ms, ...census }, null, 1)}\n`);
   }
   const same = fs.readFileSync(path.join(world, 'tiles.hash'), 'utf8') === hashBefore.pilot && fs.readFileSync(path.join(world, 'tiles_frame.hash'), 'utf8') === hashBefore.frame;
-  log(`[edges] the frame edge layer on the joined squares: ${edgeCount.kept} items off the pilot ground kept, ${edgeCount.onPilotGround} on it left out`);
+  log(`[edges] the frame edge layer on the joined squares: ${edgeCount.kept} items off the pilot ground kept, ${edgeCount.onPilotGround} on it left out, ${edgeCount.acrossPilotLanes} of sites across pilot lanes left out`);
   log(`[infra] ${Object.keys(cityInfra).length} rim and framerim tiles with infra records: ${infraCount.kept} frame records off the pilot ground kept, ${infraCount.dropped} on it left out`);
   log(`[index] ${tiles.length} squares: ${tiles.filter((t) => t.set === 'pilot').length} pilot, ${rim.length} rim, ${joined.size - rim.length} framerim, ${tiles.filter((t) => t.set === 'frame').length} frame; pilot bake ${pIndex.bakeHash}, frame bake ${fIndex.bakeHash}, composite hash ${compositeHash}; tiles.hash and tiles_frame.hash ${same ? 'unchanged' : 'CHANGED'}; ${ms} ms`);
   return { out, compositeHash, census, ms };
