@@ -920,3 +920,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 18:24 mentor message mmwyzh8fw handled (triage answer): Not yet: it is built but not merged; the Play copy also has to carry the new combined tile set. Once its tests pass I merge it and put the whole map into the Play copy by hand, and post a notice (about 30 to 45 minutes).
 - 2026-11-27 18:27 [P2-564] added: Imported car critic rows and small details: Yatriga, Balloono, Ekko (type vehicle)
 - 2026-11-27 18:27 [P2-565] added: Night market road nearly black in the foreground (p2435 v04): street light pools on the road (type look)
+- 2026-11-27 18:33 mentor message mmwyzst51 handled (triage answer): GLB (glTF binary, one file with textures inside) into assets_inbox/vehicles_raw/. Best: doors, bonnet, boot and wheels as separate parts, real metre scale, under about 1 to 2 million triangles, and note the licence and source link.
