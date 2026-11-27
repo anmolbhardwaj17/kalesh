@@ -1,0 +1,19 @@
+{
+ "_doc": "Ground class grid of the whole map (P2-471), written by tools/bake/areas/write_groundclass.mjs from the district zone map (harness/data/areas/zone_map.json, ZoneField); do not edit by hand. Cells of cell_m metres in the bake frame (origin India Gate, x east, z south) from x0, z0; the game adds its world frame offset. file: w * h bytes row by row from z0, the class of the open ground (classes, by index). A belt of the zone map is a dither of its two classes by a fixed hash, the weights as odds. Read by game/world/plots/ground_class.gd for the ground and far ring shaders; the pilot's plots cover image wins inside its rect.",
+ "x0": -9630,
+ "z0": -6970,
+ "cell_m": 10,
+ "w": 1526,
+ "h": 1476,
+ "classes": [
+  "built",
+  "lawn",
+  "ridge",
+  "sand",
+  "dry_grass",
+  "airside",
+  "apron"
+ ],
+ "file": "ground_class.bin",
+ "bytes": 2252376
+}

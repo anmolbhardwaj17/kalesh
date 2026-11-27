@@ -16,6 +16,7 @@ const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const SHADER := preload("res://world/lod/far_lod.gdshader")
 const FLOOR_SHADER := preload("res://world/lod/far_floor.gdshader")
+const GroundClass := preload("res://world/plots/ground_class.gd")
 ## (P2-554) The composite city's far meshes (npm run farlod:city), keyed by its compositeHash.
 const CITY_DIR := "res://world/tiles_city/"
 ## (P2-554) The skyline and the skirt load within this many metres of the focus (and EDGE_PAST_SKY_M past the edge).
@@ -114,6 +115,9 @@ func _init() -> void:
 	skirt_mat = ShaderMaterial.new()
 	skirt_mat.shader = SHADER
 	skirt_mat.set_shader_parameter("edge_m", 1.0e9)
+	# (P2-471) the bare ground takes the ground class of its district zone, the same tone the near ground has
+	for m: ShaderMaterial in [shells_mat, sky_mat, skirt_mat]:
+		GroundClass.apply(m)
 
 
 ## (P2-554) The horizon floor: one disc under the camera, drawn behind everything (far_floor.gdshader). Its height is
