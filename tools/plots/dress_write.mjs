@@ -97,8 +97,8 @@ export function writeDress({ root, tilesDir, index, plan, grid, walkY, groundY, 
     // (P2-353) kinds laid under the critic bar for a builder's look only (DRESS_PREVIEW): never a counted result
     preview: plan.dressPreview ?? [],
     screenRings: (plan.dressScreenRings ?? []).map((r) => ({ ...r, x: Math.round(r.x * 100) / 100, z: Math.round(r.z * 100) / 100 })),
-    // (P2-160) props per kind in each golden street ring and place (the placement report reads it)
-    byArea: (plan.dress ?? []).filter((p) => /^(pd01_|cc_main)/.test(p.area ?? '')).reduce((m, p) => { const a = (m[p.area] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
+    // (P2-160) props per kind in each golden street ring and place, and each zone's (P2-372: pdNN_; the placement report reads it)
+    byArea: (plan.dress ?? []).filter((p) => /^(pd0\d_|cc_main)/.test(p.area ?? '')).reduce((m, p) => { const a = (m[p.area] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
     points: (plan.dress ?? []).filter((p) => String(p.edge ?? '').endsWith(':point')).reduce((m, p) => { const a = (m[p.area ?? '(none)'] ??= {}); a[p.k] = (a[p.k] ?? 0) + 1; return m; }, {}),
     refusals: Object.fromEntries(Object.entries(plan.stats).filter(([k]) => k.startsWith('dress_refused') || k === 'dress_religious_dropped' || k.startsWith('life_'))),
   };

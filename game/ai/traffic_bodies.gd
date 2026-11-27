@@ -12,12 +12,16 @@ const VehicleSet := preload("res://vehicles/vehicle_set.gd")
 const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 const Pool := preload("res://vehicles/headlight_pool.gd")
 const DATA := "res://data/traffic/kinds.json"
+## (P2-546) Under this many metres from the camera a delivered body draws its own wheels, so the front ones steer.
+const NEAR_M := 40.0
 ## The kinds ring mode draws for each access mode (the traffic hook's start with count and radius).
 const RING_KIND := {"car": "car_any", "auto": "auto", "two_wheeler": "two_wheeler"}
 
 static var _kinds := {}
 static var _meshes := {}
 static var _early := {}
+static var _cam_at := Vector3(INF, INF, INF)
+static var _cam_frame := -1
 
 
 ## Every kind by id (read once): the fields of kinds.json with `id` and `class` filled in.
@@ -71,6 +75,13 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 			mats.append(VehicleModels.glass() if src.surface_get_name(s) == "veh_glass" else VehicleModels.material(pk.model, pk.paint, float(pk.wear), true))
 		a.mats = mats
 		a.pool = Pool.quad(float(a.hl), float(a.hw) < 0.5)
+		# (P2-546) near the camera the body without wheels and the model's own wheels, so the front ones steer
+		var m: Dictionary = pk.model
+		if (m.get("wheels", []) as Array).size() >= 2 and m.get("body") is ArrayMesh and m.body != src:
+			var body_mats: Array[Material] = []
+			for s in (m.body as ArrayMesh).get_surface_count():
+				body_mats.append(VehicleModels.glass() if (m.body as ArrayMesh).surface_get_name(s) == "veh_glass" else VehicleModels.material(m, pk.paint, float(pk.wear), true))
+			a.near = {"body": m.body, "mats": body_mats, "wheels": m.wheels, "wheel_mat": VehicleModels.material(m, pk.paint, float(pk.wear), true)}
 		return src
 	var shape := str(body.get("standin", body.get("set", "car")))
 	var variant := id % 3
@@ -107,8 +118,64 @@ static func dress(m: MeshInstance3D, a: Dictionary) -> void:
 		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		p.visibility_range_end = m.visibility_range_end
 		m.add_child(p)
+	if a.get("near") is Dictionary:
+		_near(m, a.near)
 	a.erase("mats")
 	a.erase("pool")
+	a.erase("near")
+
+
+## (P2-546) The near look of a body: the merged mesh (wheels in it) only from NEAR_M on, and under NEAR_M the body
+## without wheels with each wheel on its own pivot at its axle; the front pivots (ahead of the middle) steer. The
+## pivots are kept on the node's meta "wheels" as [pivot, front, radius].
+static func _near(m: MeshInstance3D, n: Dictionary) -> void:
+	m.visibility_range_begin = NEAR_M
+	var b := MeshInstance3D.new()
+	b.name = "near"
+	b.mesh = n.body
+	b.visibility_range_end = NEAR_M
+	var mats: Array = n.mats
+	for s in mats.size():
+		b.set_surface_override_material(s, mats[s])
+	m.add_child(b)
+	var front_z := INF
+	for w: Dictionary in n.wheels:
+		front_z = minf(front_z, (w.pos as Vector3).z)
+	var pivots := []
+	for w: Dictionary in n.wheels:
+		var pv := Node3D.new()
+		pv.position = w.pos
+		var wm := MeshInstance3D.new()
+		wm.mesh = w.mesh
+		wm.visibility_range_end = NEAR_M
+		wm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for s in (w.mesh as Mesh).get_surface_count():
+			wm.set_surface_override_material(s, n.wheel_mat)
+		pv.add_child(wm)
+		b.add_child(pv)
+		pivots.append([pv, (w.pos as Vector3).z < front_z + 0.3 and (w.pos as Vector3).z < -0.2, maxf(0.1, float(w.r))])
+	m.set_meta("wheels", pivots)
+
+
+## (P2-546) Turns a body's own wheels: the front ones by its steer (a.steer, radians, left), every one rolled by the
+## metres it moved, near the camera only. Bodies with their wheels in one mesh (stand-ins) have none.
+static func turn_wheels(a: Dictionary, moved: float) -> void:
+	var node: Variant = a.node
+	if not is_instance_valid(node) or not (node as Node).has_meta("wheels"):
+		return
+	a.roll = fmod(float(a.get("roll", 0.0)) + moved, 1000.0)
+	# only the bodies near the camera (where the wheels are drawn on their own) turn them: the camera is read once a frame
+	var f := Engine.get_process_frames()
+	if f != _cam_frame:
+		_cam_frame = f
+		var cam := (node as Node).get_viewport().get_camera_3d() if (node as Node).is_inside_tree() else null
+		_cam_at = cam.global_position if cam != null else Vector3(INF, INF, INF)
+	if (a.p as Vector3).distance_squared_to(_cam_at) > NEAR_M * NEAR_M * 1.3:
+		return
+	var steer := float(a.get("steer", 0.0))
+	for w: Array in (node as Node).get_meta("wheels"):
+		var spin := Basis(Vector3.RIGHT, -float(a.roll) / float(w[2]))
+		(w[0] as Node3D).basis = Basis(Vector3.UP, steer) * spin if bool(w[1]) else spin
 
 
 ## (P2-540) True for a kind whose first body costs a frame: a stand-in shape (its node's pipelines made as it enters

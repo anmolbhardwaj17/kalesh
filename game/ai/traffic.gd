@@ -5,8 +5,9 @@
 ## kind and on any piece (a footprint scan, traffic_geo.gd), gives way where two paths cross, stops behind the stop
 ## line of a red signal (traffic_signals.gd; a few two-wheelers and autos creep or jump, as its kind's data says),
 ## sounds its horn when the green comes and the queue has not moved, and moves over to the lane beside it past a body
-## that stands or crawls. Kinematic: the player is a body the agents wait for, never one they push; each body carries a
-## kinematic box the player's vehicle and the player on foot hit (traffic_solid.gd, P2-292).
+## that stands or crawls. Kinematic: the player, and a vehicle nobody drives (traffic_player.gd), are bodies the agents
+## wait for and pass, never ones they push; each body carries a kinematic box the player's vehicle and the player on
+## foot hit (traffic_solid.gd, P2-292).
 ## Two ways to run it:
 ##   a zone (traffic_zone.gd, game/data/traffic/zones.json): flows through a street by the light of the day, with
 ##     signals; started by start({zone}) or by itself when the player comes near (game arg --traffic=on, the default
@@ -28,6 +29,7 @@ const Habits := preload("res://ai/traffic_habits.gd")
 const Ring := preload("res://ai/traffic_ring.gd")
 const Audit := preload("res://ai/traffic_audit.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
+const PlayerBodies := preload("res://ai/traffic_player.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 ## The bumper to bumper gap kept to a body ahead when stopped, metres, and the time gap added at speed, seconds.
@@ -240,7 +242,8 @@ func info(with_agents := true) -> Dictionary:
 			var p: Dictionary = lanes.piece(a.piece)
 			var pos: Vector3 = a.p if bool(a.vis) else Vector3.ZERO
 			list.append({"id": a.id, "mode": a.mode, "kind": a.kind, "piece": a.piece, "modes": p.get("modes", []), "cls": p.get("cls", ""),
-				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat})
+				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat, "yaw": a.get("yaw", 0.0), "steer": a.get("steer", 0.0), "head": [(a.get("hd", a.f) as Vector3).x, (a.get("hd", a.f) as Vector3).z],
+				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", "")})
 	return {"on": running, "auto": auto, "count": agents.size(), "agents": list, "audit": audit, "models": models_used, "overlaps": overlaps(),
 		"zone": zone.info(now) if zone != null else null, "signals": signals.info(),
 		"cost": {"tickMs": snappedf(float(_cost.us) / maxf(1.0, float(_cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(_cost.max) / 1000.0, 0.001), "ticks": _cost.n}}
@@ -278,15 +281,9 @@ func _tick(dt: float) -> void:
 	_dirty = false
 	bodies.resize(0)
 	bodies.append_array(agents)
-	# the player is a body too (traffic waits behind the player's vehicle or for a person on the road); it is never
-	# stepped here
-	var pl := get_tree().get_first_node_in_group("player") as Node3D
-	if pl != null and pl.is_inside_tree():
-		var pf := -pl.global_transform.basis.z
-		pf.y = 0.0
-		pf = pf.normalized() if pf.length_squared() > 1e-6 else Vector3.FORWARD
-		var veh := pl.has_method("foot_position")
-		bodies.append({"p": pl.global_position, "f": pf, "l": Vector3(pf.z, 0.0, -pf.x), "hl": 1.9 if veh else 0.35, "hw": 0.85 if veh else 0.35, "vis": true, "speed": 0.0})
+	# the player is a body too (traffic waits behind the player's vehicle or for a person on the road), and so is a
+	# vehicle nobody drives (P2-576: the car the player left in a lane); they are never stepped here
+	PlayerBodies.append(bodies, get_tree())
 	if fresh:
 		grid = TG.grid(bodies, CELL_M)
 		by_piece.clear()
@@ -360,7 +357,7 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 		return false
 	var k: Dictionary = a.k
 	var cruise: float = float(k.speed) * float(a.v0) * (0.5 if float(p.width) < TG.NARROW_M - 0.8 else 1.0) * (0.8 if float(a.hl) > 3.0 else 1.0)
-	var fr := TG.free_ahead(i, bodies, grid, CELL_M)
+	var fr := Habits.room_ahead(self, a, i)
 	var free := minf(fr.x, _gap_ahead(a, i, p))
 	# a red signal ahead: how far the front may still go
 	var hold := INF
@@ -533,8 +530,8 @@ func count_entry(a: Dictionary, p: Dictionary) -> void:
 		audit.turns[key] = int(audit.turns.get(key, 0)) + 1
 
 
-## Stands the body on the piece at distance s, facing along it, `lat` metres left of the lane's middle (kept left in
-## a narrow shared lane), and keeps its footprint (p, f, l) for the scan.
+## Stands the body on the piece at distance s, facing along it turned by its curve across the lane (P2-546), `lat`
+## metres left of the lane's middle (kept left in a narrow shared lane), and keeps its footprint (p, f, l) for the scan.
 func place(a: Dictionary, p: Dictionary) -> void:
 	var fr := TG.frame(p, float(a.s), float(a.hw), zone == null)
 	var dir: Vector3 = fr[1]
@@ -548,7 +545,7 @@ func place(a: Dictionary, p: Dictionary) -> void:
 	a.f = flat
 	a.l = left
 	a.vis = true
-	(a.node as Node3D).global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), pos)
+	(a.node as Node3D).global_transform = Habits.pose(a, dir, pos)
 	Solid.put(a.node, bool(a.far))
 
 

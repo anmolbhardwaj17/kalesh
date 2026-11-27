@@ -1,22 +1,37 @@
-## The vehicle chase camera (GAME.md "Movement and camera feel"), the old game's rig kept in decisions.md ("KEEP ...
-## chase camera numbers"): wide chase 6.6 m behind and 2.5 m up, close chase 4.5 m and 2.05 m, look-ahead 4.0 and 3.2 m;
-## with speed it pulls back, drops a little, looks further ahead and widens the FOV from 70 by up to 21 degrees.
+## The vehicle chase camera (GAME.md "Movement and camera feel"). P2-543 lowered the old game's rig toward a GTA V or
+## Watch Dogs 2 chase (STYLE_BIBLE "Vehicle camera"): far chase 6.8 m behind and 1.9 m up, near chase 4.8 m and 1.65 m,
+## look-ahead 4.0 and 3.2 m at 1 m over the vehicle origin (about 4.5 degrees down, was 8); with speed it pulls back,
+## drops a little, looks further ahead and widens the FOV from 70 by up to 21 degrees.
 ## Position and look follow with frame-rate independent lerps, the horizontal lag is capped, the camera never goes under
 ## 0.5 m above the vehicle, and a ray from a pivot over the roof pulls it in front of walls (it never sits inside
-## geometry) and lifts it over the roof when that brings it close. V toggles wide and close (blended over 0.6 s on an arc over the roof), C looks back while held. A sudden
-## stop above 16 km/h shakes it a little. Follows on _physics_process after the vehicle (process_physics_priority 10).
-## A new target (another vehicle) snaps the camera to it in the view its tune names (`camera_view`: the auto starts close).
+## geometry) and lifts it over the roof when that brings it close. C (pad Back) cycles the views: near chase ("close"),
+## far chase ("wide"), bonnet and cockpit (P2-543, mount_views.gd: on the body, inside the vehicle's own hull, never in
+## the world's); the two chase views blend over 0.6 s on an arc over the roof, a cut to or from a mounted view is
+## instant. V looks back while held (from the near chase rig in a mounted view). The choice is kept per vehicle kind
+## (car, suv, auto, scooter: `by_kind`) on this node, so it survives getting out and back in. A sudden stop above
+## 16 km/h shakes the chase a little. Follows on _physics_process after the vehicle (process_physics_priority 10).
+## A new target (another vehicle) snaps the camera to it in the view kept for its kind, else the view its tune names
+## (`camera_view`: the auto starts close).
 ## A platform car's body may carry camera hints (P2-342: the tune's meta `camera_rigs`, platform_cars.gd camera_rigs):
-## its own [back, up, look-ahead] of each view, so a tall body gets the same view over its roof; other vehicles keep
-## the exported rigs.
+## its own [back, up, look-ahead] of each chase view, so a tall body gets the same view over its roof; other vehicles
+## keep the exported rigs.
 extends Camera3D
 
+const MountViews := preload("res://camera/mount_views.gd")
+## The C cycle (P2-543): near chase, far chase, bonnet, cockpit.
+const CYCLE: Array[String] = ["close", "wide", "bonnet", "cockpit"]
+const CHASE: Array[String] = ["close", "wide"]
+const ALL_LAYERS := 0xFFFFF
+
 @export var target_path: NodePath
-## [back, up, look-ahead] of each view.
-@export var wide := Vector3(6.6, 2.5, 4.0)
-@export var close := Vector3(4.5, 2.05, 3.2)
+## [back, up, look-ahead] of each chase view.
+@export var wide := Vector3(6.8, 1.9, 4.0)
+@export var close := Vector3(4.8, 1.65, 3.2)
 ## At full speed: added distance, height change, added look-ahead.
-@export var at_speed := Vector3(0.3, -0.25, 3.0)
+@export var at_speed := Vector3(0.3, -0.2, 3.0)
+## The mounted views' FOV at rest and its widening at full speed.
+@export var mount_fov := 72.0
+@export var mount_fov_gain := 8.0
 ## Speed (km/h) at which the speed effects reach full strength.
 @export var full_kmh := 130.0
 @export var base_fov := 70.0
@@ -39,6 +54,10 @@ extends Camera3D
 
 var view := "wide"
 var looking_back := false
+## The view kept per vehicle kind (mount_views.gd kind_of): the player's last choice in that kind of vehicle.
+var by_kind := {}
+## The kind of the vehicle followed now.
+var kind := ""
 ## The last pull-in by a wall: 1 when free, smaller when a wall moved the camera in.
 var wall_free := 1.0
 
@@ -50,7 +69,6 @@ var _shake := 0.0
 var _shake_t := 0.0
 var _fresh := true
 var _sphere := PhysicsShapeQueryParameters3D.new()
-var _view_was := false
 var _target_id := 0
 var _wide := Vector3.ZERO
 var _close := Vector3.ZERO
@@ -75,20 +93,42 @@ func target() -> Node3D:
 	return get_node_or_null(target_path) as Node3D
 
 
+## Switches to a view of CYCLE and keeps it for the vehicle kind followed now.
 func set_view(v: String) -> void:
-	if v == view or not (v in ["wide", "close"]):
+	if not (v in CYCLE):
 		return
+	if kind != "":
+		by_kind[kind] = v
+	if v == view:
+		return
+	var both_chase := view in CHASE and v in CHASE
 	view = v
-	_blend = 0.0
-	_from = global_position
+	if both_chase:
+		_blend = 0.0
+		_from = global_position
+	else:
+		_blend = 1.0
+		_fresh = true
+
+
+## The next view of the C cycle.
+func cycle_view() -> void:
+	set_view(CYCLE[(CYCLE.find(view) + 1) % CYCLE.size()])
+
+
+func is_mounted() -> bool:
+	return not (view in CHASE)
+
+
+## C is read per drawn frame (a tap held for a frame or two may span no physics tick under load); on foot C crouches,
+## so only the camera that draws reads it.
+func _process(_delta: float) -> void:
+	if current and InputMap.has_action("camera_view") and Input.is_action_just_pressed("camera_view"):
+		cycle_view()
 
 
 func _read_keys() -> void:
-	var pressed := InputMap.has_action("camera_view") and Input.is_action_pressed("camera_view")
-	if pressed and not _view_was:
-		set_view("close" if view == "wide" else "wide")
-	_view_was = pressed
-	looking_back = InputMap.has_action("look_back") and Input.is_action_pressed("look_back")
+	looking_back = current and InputMap.has_action("look_back") and Input.is_action_pressed("look_back")
 
 
 ## Snaps to the rig at once on the next follow (after a teleport or a scene start).
@@ -105,7 +145,10 @@ func follow(dt: float) -> void:
 		_fresh = true
 		_blend = 1.0
 		var t = car.get("tune")
-		if t != null and "camera_view" in t and str(t.camera_view) in ["wide", "close"]:
+		kind = MountViews.kind_of(car)
+		if by_kind.has(kind):
+			view = str(by_kind[kind])
+		elif t != null and "camera_view" in t and str(t.camera_view) in CYCLE:
 			view = str(t.camera_view)
 		_wide = wide
 		_close = close
@@ -122,6 +165,17 @@ func follow(dt: float) -> void:
 	flat = flat.normalized()
 	var kmh: float = absf(float(car.speed)) * 3.6 if "speed" in car else 0.0
 	var s := smoothstep(0.0, 1.0, clampf(kmh / full_kmh, 0.0, 1.0))
+	if is_mounted() and not looking_back:
+		_last_kmh = kmh
+		_shake = 0.0
+		wall_free = 1.0
+		_fresh = true
+		global_transform = MountViews.view_xform(car, view)
+		fov = mount_fov + mount_fov_gain * s
+		var clear := view == "cockpit" and MountViews.tag_glass(car)
+		cull_mask = ALL_LAYERS & ~MountViews.GLASS_LAYER if clear else ALL_LAYERS
+		return
+	cull_mask = ALL_LAYERS
 	var rig := (_wide if view == "wide" else _close) + at_speed * s
 	var dir := -flat if looking_back else flat
 	var want := p - dir * rig.x + Vector3.UP * rig.y

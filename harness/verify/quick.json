@@ -663,7 +663,9 @@
         "city_access_traffic",
         "city_access_gps",
         "golden_pd01_life",
-        "golden_pd01_solid"
+        "golden_pd01_solid",
+        "golden_pd01_pass",
+        "golden_pd01_empty_car"
       ]
     },
     {

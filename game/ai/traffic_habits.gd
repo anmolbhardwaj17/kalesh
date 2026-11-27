@@ -3,23 +3,33 @@
 ## its kind's `horn` share, a moment after the change, later the further back); a driver stopped behind a body that
 ## stands in its lane (not a red) does too, every few seconds. Moving over: an agent held up by a body that stands, or
 ## that crawls well under the agent's own speed, moves to the lane beside it when no body is in that lane's way,
-## sideways no faster than a vehicle steers; it keeps its place across the lane (`bias`: two-wheelers ride side by
-## side). An agent that stands very long far from the player with no red ahead is taken out (counted: `stuck`).
+## on a steered curve (its body turns toward the new lane and straightens, P2-546); it keeps its place across the
+## lane (`bias`: two-wheelers ride side by side). An agent that stands very long far from the player with no red
+## ahead is taken out (counted: `stuck`).
 ## Static: the traffic node holds the state. Every draw comes from the traffic's seeded rng.
 extends RefCounted
 
 const LaneRouter := preload("res://ai/lane_router.gd")
 const TG := preload("res://ai/traffic_geo.gd")
+const Bodies := preload("res://ai/traffic_bodies.gd")
 
 ## Seconds an agent stands behind a body before it looks at the lane beside it, and between two tries.
 const BLOCKED_S := 2.5
 const CHANGE_REST_S := 6.0
 ## No moving over this near the end of a piece (the junction mouth), metres.
 const END_KEEP_M := 30.0
-## Sideways speed while moving over: this share of the forward speed, inside these limits, m/s.
-const SIDE_K := 0.35
-const SIDE_MIN := 0.5
-const SIDE_MAX := 1.3
+## (P2-546) A move across the lane is a steered curve: about this many seconds of driving at the speed it starts at,
+## and never steeper than this slope at its middle (0.75: about 37 degrees, a pull-out at walking pace).
+const CURVE_S := 2.6
+const CURVE_MAX_SLOPE := 0.75
+## (P2-546) Under this speed (m/s) a body on a long curve takes the rest on a tight one (a pull-out at walking pace),
+## and the corner of a turned body passes another's side by at least CLEAR_M metres.
+const CRAWL_V := 2.0
+## (P2-546) A turned body turns about its rear axle, this share of its half length behind its middle.
+const PIVOT_K := 0.6
+const CLEAR_M := 0.15
+## (P2-546) The most a traffic body's front wheels turn, radians (about 34 degrees).
+const STEER_MAX := 0.6
 ## Seconds between two horns of one driver.
 const HORN_REST_S := 6.0
 
@@ -41,9 +51,12 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 	# the lane beside: held up by a body that stands, or that crawls
 	a.lc = maxf(0.0, float(a.lc) - dt)
 	if float(a.lc) <= 0.0 and lead >= 0 and not bool(a.held) and str(a.from) == "" and bool(k.get("lane_change", true)) and str(p.kind) == "lane":
-		var lead_v := float((t.bodies[lead] as Dictionary).get("speed", 0.0))
+		var lead_b: Dictionary = t.bodies[lead]
+		var lead_v := float(lead_b.get("speed", 0.0))
 		var blocked := float(a.wait) > BLOCKED_S
-		var slow := near and float(a.speed) < cruise * 0.8 and lead_v < cruise * 0.7
+		# (P2-576) behind a vehicle nobody drives it stops first and then goes round (the owner's order: see it, slow,
+		# stop behind it, pass when the lane beside is clear), never swings out at speed
+		var slow := near and float(a.speed) < cruise * 0.8 and lead_v < cruise * 0.7 and not lead_b.has("still")
 		if (blocked or slow) and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
 			_move_over(t, a, i)
 	# a jam that never clears, out of the player's sight
@@ -54,18 +67,167 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 			t.lost(a, "stuck")
 
 
-## Across the lane: toward its own place, sideways only as fast as a vehicle steers, and while it moves over to the
-## lane beside it only while no body is in the band it still has to cross (it waits there otherwise).
+## Across the lane: toward its own place on a steered curve (P2-546). The sideways move is tied to the distance
+## driven, never to time: a body that stands does not move sideways, and one that moves runs a smooth S (a cubic of the
+## metres driven over the curve's length, which grows with its speed when the curve starts; from a standing start the
+## smoothstep). a.yaw (radians, left of the lane) is the curve's own slope, so the body faces the way it goes. A body
+## that slows under CRAWL_V on a long curve takes the rest on a tighter one from where it is, its turn kept (a pull-out
+## round a body that stands). While it moves over to the lane beside it goes on only while no body is in the band it
+## still has to cross: before it begins it drives straight on; nosed out at a crawl it stops turned and waits; at
+## speed it keeps to its curve (the band was free when it began).
 static func slide(t: Node, a: Dictionary, i: int, dt: float) -> void:
 	var off := float(a.lat) - float(a.bias)
-	if absf(off) <= 0.02:
+	if absf(off) <= 0.02 and float(a.get("cu", 1.0)) >= 1.0:
+		a.lat = a.bias
 		a.from = ""
+		a.yaw = 0.0
 		return
 	var moving := str(a.from) != ""
-	if moving and not TG.side_free(i, t.bodies, t.grid, t.CELL_M, -off, 1.0, 1.5):
+	var speed := float(a.speed)
+	# a new curve from where it stands (a lane change, or its place across the lane moved), or a tighter one when slow
+	if float(a.get("cu", 1.0)) >= 1.0 or absf(float(a.get("cb", INF)) - float(a.bias)) > 0.01:
+		_curve(a, 0.0)
+	elif speed < CRAWL_V and (1.0 - float(a.cu)) * float(a.cl) > curve_length(a, absf(off)) + 0.5:
+		_curve(a, tan(float(a.get("yaw", 0.0))))
+	var step := speed * dt
+	if step <= 0.0:
+		a.yaw = 0.0 if float(a.cu) <= 0.0 and float(a.get("cm", 0.0)) == 0.0 else float(a.get("yaw", 0.0))
 		return
-	var rate := clampf(float(a.speed) * SIDE_K, SIDE_MIN if moving else 0.0, SIDE_MAX)
-	a.lat = move_toward(float(a.lat), float(a.bias), rate * dt)
+	if moving and not TG.side_free(i, t.bodies, t.grid, t.CELL_M, -off, 1.0, 1.5, float(a.cu) > 0.0):
+		if float(a.cu) <= 0.0:
+			# not begun: it goes on straight beside the body and looks again
+			a.yaw = 0.0
+			return
+		if speed < CRAWL_V:
+			# nosed out with a body in the band it still has to cross: it takes this step back, stops turned where
+			# it is and waits (no sideways move and no straight step with its body turned)
+			a.s = float(a.s) - step
+			a.dist = float(a.dist) - step
+			a.speed = 0.0
+			a.free = 0.0
+			return
+		# at speed it keeps to its curve: the band was free when it began
+	var u := minf(1.0, float(a.cu) + step / float(a.cl))
+	a.cu = u
+	var c := curve_at(a, u)
+	a.lat = c.x
+	a.yaw = atan(c.y)
+	if u >= 1.0:
+		a.lat = a.bias
+		a.from = ""
+		a.yaw = 0.0
+
+
+## Starts a curve from where the agent is (its lat) to its place (bias), leaving at slope `slope` (dlat/ds).
+static func _curve(a: Dictionary, slope: float) -> void:
+	var across := float(a.bias) - float(a.lat)
+	a.c0 = a.lat
+	a.cb = a.bias
+	a.cu = 0.0
+	a.cl = curve_length(a, absf(across))
+	# a turn already toward its place, no steeper than the cubic takes without going past it
+	a.cm = clampf(slope, 0.0, 2.0 * absf(across) / float(a.cl)) * signf(across) if slope * across > 0.0 else 0.0
+
+
+## The curve at progress u (0..1): Vector2(lat, dlat/ds). A cubic Hermite from (c0, slope cm) to (cb, slope 0) over
+## cl metres: the smoothstep when it leaves straight.
+static func curve_at(a: Dictionary, u: float) -> Vector2:
+	var p0 := float(a.c0)
+	var p1 := float(a.cb)
+	var length := float(a.cl)
+	var m0 := float(a.get("cm", 0.0)) * length
+	var u2 := u * u
+	var u3 := u2 * u
+	var lat := (2.0 * u3 - 3.0 * u2 + 1.0) * p0 + (u3 - 2.0 * u2 + u) * m0 + (3.0 * u2 - 2.0 * u3) * p1
+	var d := (6.0 * u2 - 6.0 * u) * p0 + (3.0 * u2 - 4.0 * u + 1.0) * m0 + (6.0 * u - 6.0 * u2) * p1
+	return Vector2(lat, d / length)
+
+
+## The length of a curve across `across` metres for agent a, from its speed now: about CURVE_S seconds of driving,
+## never so short that the turn passes CURVE_MAX_SLOPE (the steepest a slow pull-out turns) nor under its own length.
+static func curve_length(a: Dictionary, across: float) -> float:
+	var steep := across * 1.5 / CURVE_MAX_SLOPE
+	return maxf(maxf(steep, float(a.hl) * 2.0 + 1.0), float(a.speed) * CURVE_S)
+
+
+## (P2-546) The room ahead of agent i (the footprint scan: Vector2(room, body)). While it moves over, a body it leaves
+## (in its way where it is, not where it goes) stops limiting its room once its curve takes the turned body's inner
+## front corner past that body's side before the corner reaches it; until then it brakes for it as before.
+static func room_ahead(t: Node, a: Dictionary, i: int) -> Vector2:
+	var fr: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M)
+	if str(a.from) == "" or int(fr.y) < 0 or float(a.get("cu", 1.0)) >= 1.0:
+		return fr
+	var aim := float(a.bias) - float(a.lat)
+	var fr2: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M, aim)
+	if int(fr2.y) == int(fr.y) or not _clears(a, t.bodies[int(fr.y)], fr.x, signf(aim)):
+		return fr
+	return fr2
+
+
+## True when agent a, on its curve from where it is, gets its inner front corner (toward the side `dir`, +1 left) past
+## body b's near side by CLEAR_M before that corner comes within `room` metres ahead (the bumper gap to b now).
+static func _clears(a: Dictionary, b: Dictionary, room: float, dir: float) -> bool:
+	var hl := float(a.hl)
+	var hw := float(a.hw)
+	var r: Vector3 = (b.p as Vector3) - (a.p as Vector3)
+	# its near side, a turned body's corner included
+	var edge := r.dot(a.l) * dir + TG.side_reach(a, b) + CLEAR_M
+	var lat0 := float(a.lat)
+	var u0 := float(a.cu)
+	var length := float(a.cl)
+	for n in 13:
+		# the middle's travel: the turned corner trails it, so look up to a body length past the gap
+		var x := (room + hl) * float(n + 1) / 13.0
+		var u := minf(1.0, u0 + x / length)
+		var c := curve_at(a, u)
+		var y := atan(absf(c.y))
+		var d := hl * PIVOT_K
+		var fwd := x + (d + hl) * cos(y) - d - hw * sin(y) - hl
+		var side := (c.x - lat0) * dir + (d + hl) * sin(y) - hw * cos(y)
+		if fwd >= room - 0.1:
+			return side >= edge
+	return false
+
+
+## (P2-546) The way the body at `pos` faces: the lane's heading `dir` turned by its curve across the lane (a.yaw,
+## left); keeps its steer and where it stood (a.at). The footprint (a.f, a.l) stays the lane's: a turned
+## footprint changed what the scans let through (2026-11-27 run: stuck agents, a bus into a scooter).
+static func facing(a: Dictionary, dir: Vector3, pos: Vector3) -> Vector3:
+	var yaw := float(a.get("yaw", 0.0))
+	var look := dir if absf(yaw) < 1e-5 else dir.rotated(Vector3.UP, yaw)
+	var moved := (pos - (a.get("at", pos) as Vector3)).length()
+	var flat := Vector3(look.x, 0.0, look.z).normalized()
+	steer(a, flat, moved)
+	a.at = pos
+	Bodies.turn_wheels(a, moved if moved < 5.0 else 0.0)
+	return look
+
+
+## (P2-546) Where the body at path point `pos` is drawn: turned about its rear axle (PIVOT_K of its half length
+## behind its middle), as a car steers, so its tail stays in its lane and only its nose goes toward the new one. The
+## rear axle runs on the curve, so the body faces the way that point goes. Keeps the drawn middle in a.dp (the
+## overlap test reads it with a.hd).
+static func pose(a: Dictionary, dir: Vector3, pos: Vector3) -> Transform3D:
+	var look := facing(a, dir, pos)
+	var at := pos
+	if absf(float(a.get("yaw", 0.0))) > 1e-5:
+		var d := float(a.hl) * PIVOT_K
+		at = pos + (Vector3(look.x, 0.0, look.z).normalized() - Vector3(dir.x, 0.0, dir.z).normalized()) * d
+	a.dp = at
+	return Transform3D(Basis.looking_at(look, Vector3.UP), at)
+
+
+## (P2-546) The front wheels' angle (a.steer, radians, left) the body's turn asks for: its heading's change over the
+## metres it moved, through a wheelbase of about 60 percent of its length, eased so a bend of the lane line reads as
+## a steer and not a twitch. a.hd keeps the last heading.
+static func steer(a: Dictionary, h: Vector3, moved: float) -> void:
+	var was: Vector3 = a.get("hd", h)
+	a.hd = h
+	if moved < 0.01 or moved > 5.0:
+		return
+	var turn := was.signed_angle_to(h, Vector3.UP)
+	var want := clampf(atan(float(a.hl) * 1.2 * turn / moved), -STEER_MAX, STEER_MAX)
+	a.steer = lerpf(float(a.get("steer", 0.0)), want, clampf(moved * 0.5, 0.05, 1.0))
 
 
 ## Moves the agent to the lane beside its own when one is there, open to its mode and free; else it waits a little
@@ -94,6 +256,7 @@ static func _move_over(t: Node, a: Dictionary, i: int) -> void:
 		a.erase("go")
 		# where it stands now, measured from the new lane's middle
 		a.lat = -shift
+		a.cu = 1.0
 		var room := maxf(0.0, float(q.width) * 0.5 - float(a.hw) - 0.12)
 		a.bias = clampf(float(a.bias), -room, room)
 		a.lc = CHANGE_REST_S

@@ -719,6 +719,2836 @@
      ]
     }
    }
+  },
+  {
+   "id": "st01_transit_forecourt",
+   "district": "ST",
+   "name": "The Ajmeri Gate forecourt of New Delhi station",
+   "street": "A transit forecourt: a long two storey station colonnade on an 8 to 10 m apron with a yellow and black kerb, auto, e-rickshaw and cab rows 4 to 6 wide, a drop-off road under an arch sign, high mast lights, a foot over bridge, and a Mughal city gate standing at the road beyond",
+   "zones": [
+    "ST-01"
+   ],
+   "areas": [],
+   "note": "Own target of ST-01 (P2-368; the owner asks for own target frames from dated photos of each place, 2026-11-25). Content frames show the place itself: the Ajmeri Gate side colonnade by day (2022) and in low sun (2022-04-19), the arch sign over the entry road (2025), the forecourt at 19:30 with the auto rows (2022), and the owner's three photos of Ajmeri Gate (2026-11-14). No dated dusk photo of the forecourt is on Commons: dusk holds the low sun colonnade, the owner's hazy gate photo and a wanted line. Game frames are craft only (finish, light, density, wear). `areas` stays empty on purpose (P2-366): the area gb_road_ajmeri_gate also holds ST-02 (GB Road); the board views of this entry name zone ST-01 and the judge reads this entry by its zones.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "st01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_city-hall-covered-entry_gta.jpg",
+       "game": "GTA V",
+       "shot": "04",
+       "why": "A covered public entry by day: the bar for a long colonnade and its shade line, stone and paint wear at the column feet, people under the arcade.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_union-square-plaza_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "35",
+       "why": "A busy open plaza by day: the bar for a wide paved apron with crowds, kerbs and street furniture at its edge, and how its ground reads at 1.7 m.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/day_p1_colonnade-kerb-erickshaws.jpg",
+       "title": "New Delhi Railway Station Ajmeri Gate side, India. 03.jpg",
+       "date": "2022-04-13",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_Railway_Station_Ajmeri_Gate_side,_India._03.jpg",
+       "why": "The Ajmeri Gate side colonnade itself (sheet C3): two storeys of white columns on a red brick base, the green and yellow monument wrap and the NEW DELHI letters in three scripts, the apron with its yellow and black kerb, e-rickshaws, an auto and a cycle rickshaw at the kerb, a red promo balloon. The views st01_dropoff_bay and st01_rows.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/day_p2_arch-sign-over-road.jpg",
+       "title": "New Delhi railway station ajmeri gate entrance.jpg",
+       "date": "2025-07-22",
+       "author": "KhubsuratInsaan",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_ajmeri_gate_entrance.jpg",
+       "why": "The entry road under the NEW DELHI arch sign (sheet C10, 2025): a box girder gantry on two posts with the name in three scripts, the 24/7 parking board, autos and cycle rickshaws waiting with their canopies, a red umbrella stall, trees beyond. The view st01_auto_dropoff.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_o1",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/ajmeri_gate/01_front_arch_street.jpg",
+       "title": "Ajmeri Gate from the front (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 01 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "The gate front: a pointed arch in red sandstone in a grey rubble wall, sandstone panels with blind arches, crenellated parapet, the iron grille in the arch, a red police booth, scooters and handcarts, the iron fence. The views st01_gate_west and st01_gate_close.",
+       "signed": null
+      },
+      {
+       "id": "st01_day_o3",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/ajmeri_gate/03_side_bastion_tree_plaza.jpg",
+       "title": "Ajmeri Gate side, bastion, tree and plaza (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 03 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "The octagonal bastion in dressed grey stone with red bands and arrow slits, the small paved plaza with a big tree in a round stone planter, a heritage lamp post, railings: the island the gate stands on.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of the Ajmeri Gate forecourt (the colonnade with its lights coming on and the auto rows filling). Until one exists, dusk content is the low sun colonnade and the owner's hazy gate photo; requested from the owner with the Board page notice of P2-368.",
+     "frames": [
+      {
+       "id": "st01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
+       "signed": null
+      },
+      {
+       "id": "st01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for the forecourt as the stalls and the colonnade light up.",
+       "signed": null
+      },
+      {
+       "id": "st01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/dusk_p1_colonnade-low-sun.jpg",
+       "title": "New Delhi railway station from Ajmeri Gate side.jpg",
+       "date": "2022-04-19",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_from_Ajmeri_Gate_side.jpg",
+       "why": "The colonnade in warm low sun (sheet C7; the time of day is not given, the light is late): an auto in the foreground, travellers and porters on the apron, the colonnade and its wrap, a lamp pole. Content only: the light is set by the game frames.",
+       "signed": null
+      },
+      {
+       "id": "st01_dusk_o2",
+       "kind": "owner",
+       "file": "harness/design/reference/owner/ajmeri_gate/02_three_quarter_bastion_traffic.jpg",
+       "title": "Ajmeri Gate three quarter view with traffic (owner)",
+       "date": "2026-11-14",
+       "by": "owner",
+       "source": "owner photo 02 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
+       "why": "The gate at the road in winter haze: the round bastion with merlons, the railing round the island, green and yellow autos, a car and scooters passing, shops and a mosque minaret beyond. Content only (what stands where at the gate road); the hazy flat light is not a dusk light.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "st01_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic in a city street: the bar for headlights and tail lights, wet looking asphalt and lit fronts at night.",
+       "signed": null
+      },
+      {
+       "id": "st01_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night with traffic: the bar for street light pools, signs and the glow over a busy crossing.",
+       "signed": null
+      },
+      {
+       "id": "st01_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p1_colonnade-lit-auto-rows.jpg",
+       "title": "New Delhi railway station at night 01.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_01.jpg",
+       "why": "The forecourt at 19:29 (sheet C8): the colonnade lit white from inside, the red lit station name on the roof line, autos and cars packed in rows in front, a high mast pole, a dark sky.",
+       "signed": null
+      },
+      {
+       "id": "st01_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p2_auto-rows-mast-lights.jpg",
+       "title": "New Delhi railway station at night 04.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_04.jpg",
+       "why": "The forecourt road at 19:30 (sheet C9): autos with hoardings on their backs in a queue, the high mast cluster and street lamps glaring white, a green direction sign, the lit station front with its ad wrap.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cp05_janpath_market",
+   "district": "CP",
+   "name": "Pahadi Market on Janpath and Rafiq's auto stand",
+   "street": "A planned white CBD avenue with a market footpath: a divided road under a dense tree canopy, a planted median with black and yellow kerbs, a 3 m paver footpath with a red and white strip, a one storey row of small shops with boards at one height, stalls and goods on the footpath, and an auto stand under a neem tree",
+   "zones": [
+    "CP-05"
+   ],
+   "areas": [],
+   "note": "Own target of CP-05 (P2-390). Content frames show the Janpath market itself: the Tibetan Market row by day (2025-02-18, 15:05) and at 17:55 after rain with its blue sign (2022-08-16), and Janpath under its trees at 17:43 (2022-08-16). No current night photo of Janpath is on Commons: the night light holds the white CP colonnade at night (2019, the same district and the same planned white CBD) and a wanted line. The stand and its neem tree are invented (block sheet); no photo shows them. Game frames are craft only. `areas` stays empty on purpose (P2-366): the area janpath also holds CP-04.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp05_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_dorset-drive-avenue_gta.jpg",
+       "game": "GTA V",
+       "shot": "09",
+       "why": "A tree lined avenue by day: the bar for a canopy over a wide road, dappled light, verges and kerbs.",
+       "signed": null
+      },
+      {
+       "id": "cp05_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_vespucci-vendors_gta.jpg",
+       "game": "GTA V",
+       "shot": "36",
+       "why": "Vendors along a walk by day: the bar for stalls, hung goods and people at the edge of a footpath.",
+       "signed": null
+      },
+      {
+       "id": "cp05_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/day_p1_tibetan-market-row.jpg",
+       "title": "Tibetan Market, at Janpath in New Delhi 01.jpg",
+       "date": "2025-02-18",
+       "author": "Pinakpani",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Tibetan_Market,_at_Janpath_in_New_Delhi_01.jpg",
+       "why": "The market row at 15:04: one storey shops with printed boards at one height (shop numbers, Indian and Tibetan handicrafts), thangkas and goods at the shutters, the paver footpath with its red strip, shopkeepers at the doors, the avenue trees beyond. The views cp05_stalls_north and cp05_stalls_south.",
+       "signed": null
+      },
+      {
+       "id": "cp05_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/day_p2_market-row-verge-kerb.jpg",
+       "title": "Tibetan Market, at Janpath in New Delhi 03.jpg",
+       "date": "2025-02-18",
+       "author": "Pinakpani",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Tibetan_Market,_at_Janpath_in_New_Delhi_03.jpg",
+       "why": "The row and the kerb at 15:07: men sitting on the black and yellow kerb under the trees, a sign on a pole, shoppers on the footpath: the life of the stand corner.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "cp05_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
+       "signed": null
+      },
+      {
+       "id": "cp05_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue with trees: the bar for the canopy, the long view down a planned road and the light under the trees.",
+       "signed": null
+      },
+      {
+       "id": "cp05_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/dusk_p1_tibetan-market-sign.jpg",
+       "title": "Tibet Market, Janpath in New Delhi 01.jpg",
+       "date": "2022-08-16",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Tibet_Market,_Janpath_in_New_Delhi_01.jpg",
+       "why": "The market at 17:55 after rain: the blue TIBETAN MARKET sign on its pole, the row of shutters and boards, parked scooters at the kerb, a wet road, the planted verge with black and yellow bollards.",
+       "signed": null
+      },
+      {
+       "id": "cp05_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/dusk_p2_janpath-avenue-bus.jpg",
+       "title": "Janpath, a road in New Delhi 06.jpg",
+       "date": "2022-08-16",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_06.jpg",
+       "why": "Janpath at 17:43: an orange DTC bus, autos and cars on the wet road, the dense canopy over both footpaths and the median, the white edge line and a grey kerb. The views cp05_auto_stand and cp05_across.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A dated night photo of the Janpath market footpath or a CP auto stand at night (2019 or later). Until one exists, night content is the CP colonnade at night; requested from the owner with the Board page notice of P2-390.",
+     "frames": [
+      {
+       "id": "cp05_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A shopping street at night: the bar for lit shop fronts, signs and pools of light on the footpath.",
+       "signed": null
+      },
+      {
+       "id": "cp05_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A wet street at night: the bar for reflections, street light and the dark between pools.",
+       "signed": null
+      },
+      {
+       "id": "cp05_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-05/night_p1_cp-colonnade-night.jpg",
+       "title": "Delhi cp night.jpg",
+       "date": "2019-09-01",
+       "author": "Koolmubeen",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_cp_night.jpg",
+       "why": "Connaught Place at 20:24: the white colonnade block lit at night, a white LED street light, the black and yellow kerb, cars on the road. The light of the planned white CBD at night, a short walk north of the market.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pd03_chowk_west",
+   "district": "PD",
+   "name": "Chandni Chowk, west half toward Fatehpuri Masjid",
+   "street": "The old bazaar road in its west half: a 15 to 20 m road of colonial and Mughal-era shop-houses with banks and arcaded fronts, wires and signs layered over it, closing at the red sandstone mosque gate of Fatehpuri",
+   "zones": [
+    "PD-03"
+   ],
+   "areas": [],
+   "note": "PD-03 (P2-582). The Chowk west of Town Hall to the Fatehpuri forecourt, the witness shop (M05) and rooftop route (M63, M67). The golden street frames of PD-01 show the east end by the fort; these show the west half. Own target of this zone (owner 2026-11-25: own target frames of each place, from dated photos). Game frames are craft only (finish, light, density, wear); every content frame is a dated Commons photo. A stand-in photo says so in its why line and its light carries a wanted line.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd03_chowk_west_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_chinatown-lantern-street_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "01",
+       "why": "A sign heavy shopping street by day from a low vantage: layered fronts, signs and dressing. The bar for a dense front.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/08_vinewood-footpath-people_gta.jpg",
+       "game": "GTA V",
+       "shot": "08",
+       "why": "A footpath with people by day: how a crowd, kerb and shop edge read together. The bar for street life at walking height.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-03/day_p1_sbi-heritage-front.jpg",
+       "title": "State Bank of India, Chandni Chowk branch, Delhi 01.jpg",
+       "date": "2022-09-10",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India,_Chandni_Chowk_branch,_Delhi_01.jpg",
+       "why": "A heritage bank front on the Chowk (2022): cream plaster two storeys, tall arched windows, banks signs, a deep cornice. What a civic front of the west half looks like and how plain it is beside the shops.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-03/day_p2_shopfront-garlands.jpg",
+       "title": "Shop in Chandni Chowk 3.jpg",
+       "date": "2019-08-12",
+       "author": "SimónK",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Shop_in_Chandni_Chowk_3.jpg",
+       "why": "A Chandni Chowk shopfront at eye height (2019): hanging garlands and goods to the ceiling, the counter at the lane edge, a crowd at the front. The density of one shop.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd03_chowk_west_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-03/dusk_p1_fatehpuri-forecourt-dusk.jpg",
+       "title": "Fatehpuri Masjid CC.jpg",
+       "date": "2019-08-18",
+       "author": "VasudhaBhati2013",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Fatehpuri_Masjid_CC.jpg",
+       "why": "The west end of the Chowk (2019-08-18 17:53): the red sandstone Fatehpuri gate and minarets over a red paved forecourt, street lamp masts, evening sky, walkers. What closes the street.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-03/dusk_p2_chowk-lane-wires-dusk.jpg",
+       "title": "Chandni Chowk Area.jpg",
+       "date": "2025-04-03",
+       "author": "Pecha tenzin",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+       "why": "A Chandni Chowk lane at 17:43 (2025): tangled wires over a narrow bazaar street, boards and shutters, scooters, a crowd. Stand-in for the Chowk side lanes at dusk.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated dusk photo along the Chowk itself (the road, not a lane), with the shop lights coming on."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd03_chowk_west_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "Shopfronts at night: lit boards, glass, shutters and the dark between. The bar for lit fronts.",
+       "signed": null
+      },
+      {
+       "id": "pd03_chowk_west_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-03/night_p1_old-delhi-night-bazaar.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "An Old Delhi bazaar street at night in Ramadan (2023, the place is not named, so a stand-in): neon and lit boards on both sides, a dense crowd, smoke, wires. The lit sign density of a Chowk night. The EXIF time of day is not trusted; the lit crowd is night.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated night photo of Chandni Chowk west (the road with its lit fronts), 2019 on."
+    }
+   }
+  },
+  {
+   "id": "pd04_spice_katra",
+   "district": "PD",
+   "name": "Meethi Baoli: spice and dry fruit lanes and the katra courtyard",
+   "street": "A wholesale spice and dry fruit lane (Khari Baoli is the stand-in for the invented Meethi Baoli): sack heaps and handcarts on a 6 to 8 m road under 3 to 4 storey godown fronts, with a courtyard katra behind arched gates",
+   "zones": [
+    "PD-04"
+   ],
+   "areas": [],
+   "note": "PD-04 (P2-582). Katra Girdhari: a three storey courtyard market with the best roof in the old city (M17, M63). The block sheet nameKind is invented, so it is photographed at its real stand-in, Khari Baoli and a haveli courtyard in the Ballimaran and Khazanchi lanes. Own target of this zone (owner 2026-11-25: own target frames of each place, from dated photos). Game frames are craft only (finish, light, density, wear); every content frame is a dated Commons photo. A stand-in photo says so in its why line and its light carries a wanted line.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd04_spice_katra_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/16c_simmet-alley-stalls_gta.jpg",
+       "game": "GTA V",
+       "shot": "16c",
+       "why": "A back lane with market stalls by day: goods stacked at the lane edge, boards overhead, worn ground. The bar for stacks, sacks and stall wear.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/21_shop-door-front_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "21",
+       "why": "A shop door and front at close range: shutter, frame, sign and wear. The bar for one trade front.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-04/day_p1_khari-baoli-carts-sacks.jpg",
+       "title": "33 - Old Delhi Khari Baoli.jpg",
+       "date": "2026-02-16",
+       "author": "Misa.stefanovic.07",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:33_-_Old_Delhi_Khari_Baoli.jpg",
+       "why": "Khari Baoli (2026-02-16 07:55): handcarts, e-rickshaws, sacks and bales in the road, four storey fronts with cables, shutters, signs and A/C boxes. The stand-in street.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-04/day_p2_khari-baoli-sacks-porters.jpg",
+       "title": "36 - Old Delhi Khari Baoli.jpg",
+       "date": "2026-02-16",
+       "author": "Misa.stefanovic.07",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:36_-_Old_Delhi_Khari_Baoli.jpg",
+       "why": "Khari Baoli (2026-02-16 08:12): porters on carts with white sacks, godown fronts, wires over the road, the light of a hazy morning.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-04/day_p3_haveli-courtyard-arches.jpg",
+       "title": "20191205 Haveli Khazanchi, Gali Khazanchi, Old Delhi 0631 6740.jpg",
+       "date": "2019-12-05",
+       "author": "Jakub Hałun",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:20191205_Haveli_Khazanchi,_Gali_Khazanchi,_Old_Delhi_0631_6740.jpg",
+       "why": "Haveli Khazanchi courtyard (2019): scalloped arches, thin pillars, peeling plaster, blue tarps over the ruined floor. The katra courtyard stand-in.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd04_spice_katra_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-04/dusk_p1_lane-wires-dusk.jpg",
+       "title": "Chandni Chowk Area.jpg",
+       "date": "2025-04-03",
+       "author": "Pecha tenzin",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+       "why": "A lane at 17:43 (2025): the only dated dusk photo of an old city lane we hold; stand-in for the Khari Baoli end.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated dusk photo of Khari Baoli or a katra courtyard, 2019 on."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd04_spice_katra_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: sparse lamps, deep dark, a few lit doors. The bar for a dim lane.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A neon alley at night: tight walls, many lit signs, wet ground. The bar for a narrow lit lane.",
+       "signed": null
+      },
+      {
+       "id": "pd04_spice_katra_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-04/night_p1_old-delhi-night-bazaar.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "An Old Delhi bazaar at night (2023): stand-in for the lit lane. Spice lanes close early, so the night is dim with shutters down; this shows the lit core only.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated night photo of Khari Baoli or a katra, shutters down and a few bulbs."
+    }
+   }
+  },
+  {
+   "id": "pd08_jama_masjid_steps",
+   "district": "PD",
+   "name": "Jama Masjid, steps and gates (from public ground)",
+   "street": "A great mosque seen from the street and its steps: a high red sandstone gate on long stairs, a crowd on the steps, rickshaws and stalls below, domes and minarets above (public ground only)",
+   "zones": [
+    "PD-08"
+   ],
+   "areas": [],
+   "note": "PD-08 (P2-582). Jama Masjid from the outside: the first sight, the stamp and the photo spot down to the Red Fort. Photographed from public ground and the steps only; no interior frames (GAME.md respect rule: a place of worship is never a stage). Own target of this zone (owner 2026-11-25: own target frames of each place, from dated photos). Game frames are craft only (finish, light, density, wear); every content frame is a dated Commons photo. A stand-in photo says so in its why line and its light carries a wanted line.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd08_jama_masjid_steps_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_kortz-plaza_gta.jpg",
+       "game": "GTA V",
+       "shot": "35",
+       "why": "A broad stone plaza by day: paving, steps, scale against people. The bar for big paved ground and stair edges.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A stone wall and path in daylight: block joints, edge wear, grit. The bar for a heavy masonry wall seen close.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-08/day_p1_gate1-from-road.jpg",
+       "title": "Jama masjid gate 1 delhi.jpg",
+       "date": "2023-03-06",
+       "author": "J ansari",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_masjid_gate_1_delhi.jpg",
+       "why": "Gate 1 side from the road (2023-03-06): the red sandstone gate, the wall, a minaret, autos and people at the base, a bright sky.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-08/day_p2_market-below-the-steps.jpg",
+       "title": "Old Delhi market, Jama Masjid.jpg",
+       "date": "2024-03-25",
+       "author": "Benison P Baby",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
+       "why": "The market below the mosque (2024-03-25 16:35): lit bunting over a crowded street, signs, scooters, the gate above the stalls.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-08/day_p3_east-steps-gate.jpg",
+       "title": "The Meena Bazaar Gate of the Jama Masjid, New Delhi.jpg",
+       "date": "2019-01-24",
+       "author": "Aditya Oberai",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:The_Meena_Bazaar_Gate_of_the_Jama_Masjid,_New_Delhi.jpg",
+       "why": "The east gate seen from the Meena Bazaar steps (2019): the high gateway, stair width, people on the steps, a grey sky. The scale of the steps.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd08_jama_masjid_steps_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-08/dusk_p1_domes-lit-dusk.jpg",
+       "title": "Jama Masjid evening December 2025.jpg",
+       "date": "2025-12-22",
+       "author": "Musical starlight",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid_evening_December_2025.jpg",
+       "why": "The mosque at dusk (2025-12-22 17:54): lit domes and minarets, arches, the crowd at the base, the sky.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-08/dusk_p2_ramadan-evening-crowd.jpg",
+       "title": "Jama Masjid, Delhi at evening of Ramadan.jpg",
+       "date": "2023-04-08",
+       "author": "Sdnphotoholic",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_at_evening_of_Ramadan.jpg",
+       "why": "The forecourt at the evening of Ramadan (2023-04-08 19:18): a crowd at the base of the mosque, the lit minarets.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd08_jama_masjid_steps_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A wet night street: lamp reflections, sheen on the road, haze. The bar for night ground light.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-08/night_p1_night-view-lit-arcade.jpg",
+       "title": "Jama Masjid, a night-view.jpg",
+       "date": "2019-12-07",
+       "author": "ThePoeticFrame",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_a_night-view.jpg",
+       "why": "The mosque at night (2019-12-07): the lit central arch and arcade across a dark forecourt, minarets in the dark.",
+       "signed": null
+      },
+      {
+       "id": "pd08_jama_masjid_steps_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-08/night_p2_night-market-from-steps.jpg",
+       "title": "Jama Masjid, Delhi 3.jpg",
+       "date": "2024-11-27",
+       "author": "Sripathroy",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_3.jpg",
+       "why": "The night market seen from the steps (2024-11-27): a lit street of stalls, many lamps, a crowd on the stairs.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pd09_food_lane",
+   "district": "PD",
+   "name": "Bazaar Dastarkhwan: kebab and food lanes under the mosque",
+   "street": "A food lane by the Jama Masjid gates: a 5 to 8 m road lined with restaurants and food shops, a tandoor or kebab grill at the lane mouth, smoke, bunting and lit boards, seats on the road edge",
+   "zones": [
+    "PD-09"
+   ],
+   "areas": [],
+   "note": "PD-09 (P2-582). The dhaba with seats (hub), kebab smoke and tandoor at the lane mouth (M05, M08). Karim's nihari (2022-06-28, Commons) shows the food of the place; no eye-height photo of the food lane exists on Commons, so the lane frames are the market below Gate 1, an old city gali and the Ramadan evening street. Own target of this zone (owner 2026-11-25: own target frames of each place, from dated photos). Game frames are craft only (finish, light, density, wear); every content frame is a dated Commons photo. A stand-in photo says so in its why line and its light carries a wanted line.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd09_food_lane_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_vespucci-vendors_gta.jpg",
+       "game": "GTA V",
+       "shot": "36",
+       "why": "Vendors along a promenade by day: stalls, awnings, crowd. The bar for vendor rows and how they crowd the edge.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_ferry-flea-market_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "36",
+       "why": "A flea market with stalls and tents: goods on tables and the ground, crowd density. The bar for a stall ground.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-09/day_p1_gate1-market-food-signs.jpg",
+       "title": "Old Delhi market, Jama Masjid.jpg",
+       "date": "2024-03-25",
+       "author": "Benison P Baby",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
+       "why": "The street below Jama Masjid Gate 1 (2024-03-25 16:35): restaurant and food boards (a kulfi and tukda sign), lights over the street, a dense crowd.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-09/day_p2_old-city-gali-shops.jpg",
+       "title": "Narrow Lane of Ballimaran, Old Delhi (Gali-E-Ghalib).jpg",
+       "date": "2025-11-01",
+       "author": "Shadabgdg",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Narrow_Lane_of_Ballimaran,_Old_Delhi_(Gali-E-Ghalib).jpg",
+       "why": "A narrow Old Delhi lane (2025-11-01 15:23): shop fronts, a walker, wires, worn walls. The width and wear of a food gali.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd09_food_lane_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-09/dusk_p1_ramadan-evening-crowd.jpg",
+       "title": "Jama Masjid, Delhi at evening of Ramadan.jpg",
+       "date": "2023-04-08",
+       "author": "Sdnphotoholic",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_at_evening_of_Ramadan.jpg",
+       "why": "The evening of Ramadan at Jama Masjid (2023-04-08 19:18): people gathering to break the fast; the scale of the evening crowd at the food end.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated dusk photo of a kebab lane near Jama Masjid Gate 1 with the grills lit."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd09_food_lane_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A neon alley at night: tight walls, many lit signs, wet ground. The bar for a narrow lit lane.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "Shopfronts at night: lit boards, glass, shutters and the dark between. The bar for lit fronts.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-09/night_p1_old-delhi-night-bazaar.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "An Old Delhi bazaar at night in Ramadan (2023): a lit sharbat board, neon, smoke and a dense crowd.",
+       "signed": null
+      },
+      {
+       "id": "pd09_food_lane_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-09/night_p2_night-market-from-steps.jpg",
+       "title": "Jama Masjid, Delhi 3.jpg",
+       "date": "2024-11-27",
+       "author": "Sripathroy",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_3.jpg",
+       "why": "The night market below the steps (2024-11-27): lamps and stalls in a long lit street.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pd10_stall_bazaar",
+   "district": "PD",
+   "name": "Sitara Bazaar and the Itwar Bazaar ground at the east steps",
+   "street": "A stall bazaar at the foot of the mosque steps: tarp stalls and carts spilling down the stairs and into a 8 to 10 m road, boutique fronts behind them, the gate above",
+   "zones": [
+    "PD-10"
+   ],
+   "areas": [],
+   "note": "PD-10 (P2-582). The east steps seen from the road with the stalls spilling down: the M01 pickup, fixer jobs (stolen goods) and the Sunday-only market (M01, M05, M10). Sitara Bazaar is the invented nameKind; Meena Bazaar and the steps are its stand-in. Own target of this zone (owner 2026-11-25: own target frames of each place, from dated photos). Game frames are craft only (finish, light, density, wear); every content frame is a dated Commons photo. A stand-in photo says so in its why line and its light carries a wanted line.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd10_stall_bazaar_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_ferry-flea-market_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "36",
+       "why": "A flea market with stalls and tents: goods on tables and the ground, crowd density. The bar for a stall ground.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_simmet-alley-market_gta.jpg",
+       "game": "GTA V",
+       "shot": "01",
+       "why": "A dense market street at street level by day: stacked signs, worn kerb and footpath. The bar for sign density and wear.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-10/day_p1_meena-bazaar-gate-steps.jpg",
+       "title": "The Meena Bazaar Gate of the Jama Masjid, New Delhi.jpg",
+       "date": "2019-01-24",
+       "author": "Aditya Oberai",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:The_Meena_Bazaar_Gate_of_the_Jama_Masjid,_New_Delhi.jpg",
+       "why": "The Meena Bazaar gate and steps (2019-01-24 15:53): the high gateway, the stairs and the people on them, the street at the foot.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-10/day_p2_boutique-front-lit.jpg",
+       "title": "Boutiques dans le vieux Delhi (4).jpg",
+       "date": "2019-11-28",
+       "author": "Ji-Elle",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Boutiques_dans_le_vieux_Delhi_(4).jpg",
+       "why": "A boutique front in an Old Delhi bazaar at eye height (2019-11-28): glass-front shop with gold lettering boards and lit goods; the shop type of the bazaar behind the stalls.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-10/day_p3_market-below-the-steps.jpg",
+       "title": "Old Delhi market, Jama Masjid.jpg",
+       "date": "2024-03-25",
+       "author": "Benison P Baby",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
+       "why": "The market under the mosque (2024-03-25 16:35): bunting, signs and stalls crowding the road.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd10_stall_bazaar_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-10/dusk_p1_ramadan-evening-crowd.jpg",
+       "title": "Jama Masjid, Delhi at evening of Ramadan.jpg",
+       "date": "2023-04-08",
+       "author": "Sdnphotoholic",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_at_evening_of_Ramadan.jpg",
+       "why": "The evening crowd at the steps (2023-04-08 19:18).",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated dusk photo of the stalls on the east steps with lamps coming on."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd10_stall_bazaar_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: sparse lamps, deep dark, a few lit doors. The bar for a dim lane.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A neon alley at night: tight walls, many lit signs, wet ground. The bar for a narrow lit lane.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-10/night_p1_night-market-from-steps.jpg",
+       "title": "Jama Masjid, Delhi 3.jpg",
+       "date": "2024-11-27",
+       "author": "Sripathroy",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_3.jpg",
+       "why": "The night market from the steps (2024-11-27): a river of lit stalls and people.",
+       "signed": null
+      },
+      {
+       "id": "pd10_stall_bazaar_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-10/night_p2_old-delhi-night-bazaar.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "An Old Delhi bazaar at night (2023): lit boards and crowd.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pd11_daryaganj_road",
+   "district": "PD",
+   "name": "Daryaganj: the Sunday book bazaar, Delhi Gate and the cinema road",
+   "street": "A 12 to 20 m city road with a Sunday pavement book market: trestles and tarps along the kerb, shoppers in the road, a 1638 stone city gate standing at the road edge, mid-rise commercial fronts and a cinema hoarding behind",
+   "zones": [
+    "PD-11"
+   ],
+   "areas": [],
+   "note": "PD-11 (P2-582). Itwari Kitab Bazaar and Dilruba Talkies: Delhi Gate in the road, the hand-painted hoarding (M09, M10, M12, M14, M55). Dilruba Talkies is the invented name; no dated photo of a Daryaganj cinema is on Commons. Own target of this zone (owner 2026-11-25: own target frames of each place, from dated photos). Game frames are craft only (finish, light, density, wear); every content frame is a dated Commons photo. A stand-in photo says so in its why line and its light carries a wanted line.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pd11_daryaganj_road_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_vespucci-vendors_gta.jpg",
+       "game": "GTA V",
+       "shot": "36",
+       "why": "Vendors along a promenade by day: stalls, awnings, crowd. The bar for vendor rows and how they crowd the edge.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue by day: lane marks, kerbs, trees, traffic. The bar for a road with real kerb and lane finish.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-11/day_p1_sunday-book-trestles.jpg",
+       "title": "Daryaganj Book Market in Daryaganj, New Delhi 19.jpg",
+       "date": "2022-08-28",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Daryaganj_Book_Market_in_Daryaganj,_New_Delhi_19.jpg",
+       "why": "The Sunday book market (2022-08-28 11:35): trestle tables of books under a blue tarp and a SALE banner, shoppers browsing, a pavement and street trees behind.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-11/day_p2_sunday-book-stalls-crowd.jpg",
+       "title": "Daryaganj Book Market in Daryaganj, New Delhi 04.jpg",
+       "date": "2022-08-28",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Daryaganj_Book_Market_in_Daryaganj,_New_Delhi_04.jpg",
+       "why": "The same market (2022-08-28 11:23): stacked books on tables and the ground, a mixed crowd, red tarps, kerb and road.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-11/day_p3_delhi-gate-iron-railing.jpg",
+       "title": "Delhi Gate, Old Delhi.jpg",
+       "date": "2024-04-27",
+       "author": "Tamjeed Ahmed",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate,_Old_Delhi.jpg",
+       "why": "Delhi Gate (2024-04-27 11:57): the sandstone and rubble gate behind an iron railing, a paved apron, traffic and a mast beyond. view delhi_gate_in_road.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pd11_daryaganj_road_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-11/dusk_p1_lane-wires-dusk.jpg",
+       "title": "Chandni Chowk Area.jpg",
+       "date": "2025-04-03",
+       "author": "Pecha tenzin",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+       "why": "Stand-in only: an Old Delhi lane at 17:43 (2025). The Daryaganj road has no dated dusk photo.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated dusk photo of Asaf Ali Road or Daryaganj with the cinema hoarding lit."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pd11_daryaganj_road_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A wet night street: lamp reflections, sheen on the road, haze. The bar for night ground light.",
+       "signed": null
+      },
+      {
+       "id": "pd11_daryaganj_road_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-11/night_p1_old-delhi-night-bazaar.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "Stand-in only: an Old Delhi bazaar at night (2023). The Daryaganj road at night is unphotographed on Commons.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated night photo of Daryaganj (the road, the cinema hoarding, Delhi Gate lit), 2019 on."
+    }
+   }
+  },
+  {
+   "id": "pds1_red_fort_set",
+   "district": "PD",
+   "name": "Red Fort: Lahori Gate, the covered bazaar, the ramparts",
+   "street": "The outside and approach of the fort: a red sandstone wall with bastions and a moat strip, the Lahori Gate forecourt, and the arched covered bazaar (Chhatta Chowk) of shops under a long vault",
+   "zones": [
+    "PD-S1"
+   ],
+   "areas": [],
+   "note": "PD-S1 (P2-582). The flag on the rampart; the covered bazaar arcade and the rampart stair and walk (M65, M66). Outside and approach only here; interior rooms are built with the mission that enters them. The PD-01 frames hold the forecourt from the road; these hold the arcade, the wall and the gate. Own target of this zone (owner 2026-11-25: own target frames of each place, from dated photos). Game frames are craft only (finish, light, density, wear); every content frame is a dated Commons photo. A stand-in photo says so in its why line and its light carries a wanted line.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "pds1_red_fort_set_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_city-hall-covered-entry_gta.jpg",
+       "game": "GTA V",
+       "shot": "04",
+       "why": "A covered public entry by day: the bar for a long arcade, its shade line and the stone around it.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A stone wall and path in daylight: block joints, edge wear, grit. The bar for a heavy masonry wall seen close.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-S1/day_p1_chhatta-chowk-arcade.jpg",
+       "title": "Chhatta Chowk market inside the Red fort 01.jpg",
+       "date": "2025-02-15",
+       "author": "Pinakpani",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chhatta_Chowk_market_inside_the_Red_fort_01.jpg",
+       "why": "The covered bazaar (2025-02-15 10:06): a long vaulted arcade with scalloped niches, shop stalls both sides, people walking toward the bright gate.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/PD-S1/day_p2_rampart-and-moat.jpg",
+       "title": "Walls and entry gates of Red Fort in Delhi 05.jpg",
+       "date": "2025-02-15",
+       "author": "Pinakpani",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_05.jpg",
+       "why": "The wall and moat strip (2025-02-15 09:47): red sandstone rampart with crenellations and a bastion, grass in the dry moat, a hazy sky.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/PD-S1/day_p3_lahori-gate-arch.jpg",
+       "title": "Lahori Gate, Red Fort, Delhi.jpg",
+       "date": "2021-10-08",
+       "author": "Ranjeet Chauhan",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Lahori_Gate,_Red_Fort,_Delhi.jpg",
+       "why": "The Lahori Gate arch from outside (2021-10-08 12:30): the deep pointed arch and its dark passage, red stone.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "pds1_red_fort_set_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-S1/dusk_p1_chhatta-chowk-after-dusk.jpg",
+       "title": "Chhatta Chowk, Red Fort (After Dusk).jpg",
+       "date": "2019-08-24",
+       "author": "MyFatBrother21",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chhatta_Chowk,_Red_Fort_(After_Dusk).jpg",
+       "why": "The covered bazaar after dusk (2019-08-24 18:39): lit stalls under the vault, warm light on the ribs of the arches, people.",
+       "signed": null
+      }
+     ],
+     "wanted": "A second dated dusk photo of the Lahori Gate approach or the rampart in the last light."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "pds1_red_fort_set_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A wet night street: lamp reflections, sheen on the road, haze. The bar for night ground light.",
+       "signed": null
+      },
+      {
+       "id": "pds1_red_fort_set_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-S1/night_p1_fort-lit-at-night.jpg",
+       "title": "EVENING SHOT OF RED FORT-NEW DELHI-1.jpg",
+       "date": "2020-09-30",
+       "author": "Chinmaykp25",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:EVENING_SHOT_OF_RED_FORT-NEW_DELHI-1.jpg",
+       "why": "The fort wall lit at night (2020-09-30): the lit gate towers and wall against a dark sky, visitors small at the base.",
+       "signed": null
+      }
+     ],
+     "wanted": "A dated night photo of the Lahori Gate forecourt, 2019 on."
+    }
+   }
+  },
+  {
+   "id": "cp01_inner_circle_park",
+   "district": "CP",
+   "name": "Inner Circle and Central Park",
+   "street": "The white colonnade ring around a public park: two storey cream blocks with a colonnade of white columns, a paver footpath and a green railing, a clipped hedge and lawn in the middle, black and yellow kerbs, a Metro stair mouth at the park edge",
+   "zones": [
+    "CP-01"
+   ],
+   "areas": [],
+   "note": "Own target of CP-01 (P2-583). Content frames show the Inner Circle itself: the colonnade by day (2019, 2020), the Central Park lawn edge at 17:56 (2021), the lit corner block at 20:24 (2019) and the colonnade corridor at night (2026). The flag in the park is not in any photo; the lawn and hedge frame is the stand-in. The Metro hall under the park is covered by the escalator photo in the area list only. Game frames are craft only. `areas` stays empty on purpose (P2-366): the area cp_inner_circle is shared with the outer-circle entries.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_city-hall-covered-entry_gta.jpg",
+       "game": "GTA V",
+       "shot": "04",
+       "why": "A covered civic arcade by day: the bar for columns, shade and the depth of a colonnade.",
+       "signed": null
+      },
+      {
+       "id": "cp01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_mission-dolores-park_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "13",
+       "why": "A city park with lawn, paths and people by day: the bar for a lawn, planting and trees round a public space.",
+       "signed": null
+      },
+      {
+       "id": "cp01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-01/day_p1_colonnade-railing-footpath.jpg",
+       "title": "Connaught place, Delhi.jpg",
+       "date": "2019-03-14",
+       "author": "Kushared (Mohammed Sardar)",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Connaught_place,_Delhi.jpg",
+       "why": "The colonnade at 08:31 (2019): white columns, shop signs under the arcade, a green railing along the footpath, a bicycle and a parked car on the broad road.",
+       "signed": null
+      },
+      {
+       "id": "cp01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-01/day_p2_footpath-flowerbed.jpg",
+       "title": "Empty connaught place, inner circle at New Delhi during the COVID-19 pandemic in DelhiIMG 20200321 163957.jpg",
+       "date": "2020-03-21",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Empty_connaught_place,_inner_circle_at_New_Delhi_during_the_COVID-19_pandemic_in_DelhiIMG_20200321_163957.jpg",
+       "why": "The footpath at 16:39 (2020): a paver strip with a tactile guide line, the green railing round the park, a flower bed on the verge, trees and the colonnade far down the curve.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A second dated dusk photo of the Inner Circle colonnade with the shop signs coming on (2019 or later). Until one exists, dusk content is the Central Park lawn at 17:56 (2021); requested from the owner through the Board page notice of P2-583.",
+     "frames": [
+      {
+       "id": "cp01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
+       "signed": null
+      },
+      {
+       "id": "cp01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue with trees at dusk: the long view and the light under the trees.",
+       "signed": null
+      },
+      {
+       "id": "cp01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-01/dusk_p1_central-park-lawn-hedge.jpg",
+       "title": "New normal days in Connaught Place, New Delhi during COVID-19 pandemic in Delhi IMG 20210309 165217 05.jpg",
+       "date": "2021-03-06",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Connaught_Place,_New_Delhi_during_COVID-19_pandemic_in_Delhi_IMG_20210309_165217_05.jpg",
+       "why": "Central Park at 17:56 (2021): the clipped hedge and flower bed at the lawn edge, a low stone sign, palms and a low warm sun, a stream of walkers on the path.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "cp01_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "A lit shopfront at night: the bar for signs, glass and the pool of light on the footpath.",
+       "signed": null
+      },
+      {
+       "id": "cp01_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A wet crossing at night: reflections, street lights and the dark between them.",
+       "signed": null
+      },
+      {
+       "id": "cp01_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-01/night_p1_corner-block-night.jpg",
+       "title": "Delhi cp night.jpg",
+       "date": "2019-09-01",
+       "author": "Koolmubeen",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_cp_night.jpg",
+       "why": "A corner block at 20:24 (2019): the white block lit from below with a pediment and glowing signs, a white LED street lamp, the black and yellow kerb on the circle and cars with headlights.",
+       "signed": null
+      },
+      {
+       "id": "cp01_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-01/night_p2_colonnade-corridor-night.jpg",
+       "title": "Corridor at Connaught Place at night, New Delhi.jpg",
+       "date": "2026-09-09",
+       "author": "ADARSH23456789",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Corridor_at_Connaught_Place_at_night,_New_Delhi.jpg",
+       "why": "The colonnade corridor at night (2026): lit shop signs between the columns, green accent light on the upper storey, a crowd on the footpath, an orange-lit arch at the end.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cp02_cinema_corner",
+   "district": "CP",
+   "name": "Outer Circle west: the cinema corner",
+   "street": "The Outer Circle carriageway at a cinema block: a broad road (three lanes) with a black and yellow kerb, a long white corner block with a rooftop name and a painted poster board, parked cars under big trees along the colonnade, an auto crossing at a signal, green railing of the park, foot subway stair mouths",
+   "zones": [
+    "CP-02"
+   ],
+   "areas": [],
+   "note": "Own target of CP-02 (P2-583). The cinema in the game (Rajmahal) is invented, so a real cinema corner of the same circle stands in: a closed cinema block with a rooftop name (2020-05-23). Content frames: that corner, the crossing at 14:42 (2022) and the west arc with parked cars (2020). No current dusk photo of the west arc exists on Commons: the dusk light holds the Central Park lawn at 17:56 (same circle) and a wanted line. The night light holds a lit corner at 22:06 (2026) and the lit corner block (2019). Game frames are craft only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/31_union-square-junction_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "31",
+       "why": "A big junction by day with a signal, crossing and fronts: the bar for a busy corner.",
+       "signed": null
+      },
+      {
+       "id": "cp02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/20_little-bighorn-fronts_gta.jpg",
+       "game": "GTA V",
+       "shot": "20",
+       "why": "A run of fronts and signs by day: the bar for sign density on a block face.",
+       "signed": null
+      },
+      {
+       "id": "cp02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-02/day_p1_cinema-corner.jpg",
+       "title": "Closed PVR Plaza - Connaught Place in fourth phase of the lockdown Economic impact of the COVID-19 pandemic in Delhi IMG 20200523 124156(1).jpg",
+       "date": "2020-05-23",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Closed_PVR_Plaza_-_Connaught_Place_in_fourth_phase_of_the_lockdown_Economic_impact_of_the_COVID-19_pandemic_in_Delhi_IMG_20200523_124156(1).jpg",
+       "why": "The cinema corner at 12:41 (2020-05-23, closed): a white block with a curved corner and a rooftop name, a painted poster board, small signs over the arcade, shutters down, a broad road with a black and yellow kerb and a person pushing a cart.",
+       "signed": null
+      },
+      {
+       "id": "cp02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-02/day_p2_outer-circle-crossing.jpg",
+       "title": "Everyday Buzz at Connaught Place, Delhi.jpg",
+       "date": "2022-11-19",
+       "author": "Thesocialtalks",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Everyday_Buzz_at_Connaught_Place,_Delhi.jpg",
+       "why": "The crossing at 14:42 (2022): green and yellow autos at a signal, people crossing a wide road, the green railing of the park and a canopy of trees.",
+       "signed": null
+      },
+      {
+       "id": "cp02_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/CP-02/day_p3_outer-circle-arc-parked.jpg",
+       "title": "Deserted outer circle of Connaught Place in the wake of the novel coronavirus outbreak.IMG 20200428 172744.jpg",
+       "date": "2020-03-21",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Deserted_outer_circle_of_Connaught_Place_in_the_wake_of_the_novel_coronavirus_outbreak.IMG_20200428_172744.jpg",
+       "why": "The west arc at 16:25 (2020): a row of parked cars along the colonnade under trees, a black and yellow kerb, a wide road with broken lane lines.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of the Outer Circle west arc or the cinema corner with the signs lit (2019 or later). Until one exists, dusk content is the Central Park lawn at 17:56, the same circle; requested from the owner through the Board page notice of P2-583.",
+     "frames": [
+      {
+       "id": "cp02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk with lit signs coming on: the bar for the split of sky and lit fronts.",
+       "signed": null
+      },
+      {
+       "id": "cp02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light: sky, warm and cool split.",
+       "signed": null
+      },
+      {
+       "id": "cp02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-01/dusk_p1_central-park-lawn-hedge.jpg",
+       "title": "New normal days in Connaught Place, New Delhi during COVID-19 pandemic in Delhi IMG 20210309 165217 05.jpg",
+       "date": "2021-03-06",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Connaught_Place,_New_Delhi_during_COVID-19_pandemic_in_Delhi_IMG_20210309_165217_05.jpg",
+       "why": "Same circle at 17:56 (2021): the warm low light on the park hedge and palms, a stream of walkers.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "cp02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic on a wide road: head lights, tail lights and the dark between.",
+       "signed": null
+      },
+      {
+       "id": "cp02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit shopping street at night: signs and pools of light.",
+       "signed": null
+      },
+      {
+       "id": "cp02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-02/night_p1_corner-autos-night.jpg",
+       "title": "Looking towards Radial Road Number 3, Connaught Place, New Delhi.jpg",
+       "date": "2026-04-02",
+       "author": "Dgp4004",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Looking_towards_Radial_Road_Number_3,_Connaught_Place,_New_Delhi.jpg",
+       "why": "A corner of the circle at 22:06 (2026): a pale block with arched windows and a lit coffee sign, auto rickshaws and cars on a dark road, a street lamp, a tree at the edge.",
+       "signed": null
+      },
+      {
+       "id": "cp02_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-02/night_p2_corner-block-night.jpg",
+       "title": "Delhi cp night.jpg",
+       "date": "2019-09-01",
+       "author": "Koolmubeen",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_cp_night.jpg",
+       "why": "The lit corner block at 20:24 (2019): pediment, glowing signs, the black and yellow kerb and a white street lamp.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cp03_barakhamba_mouth",
+   "district": "CP",
+   "name": "Outer Circle east: the Barakhamba mouth and Shanti Market",
+   "street": "Where the white circle meets the towers: a wide divided road under a continuous tree canopy with black and yellow median kerbs and zebra crossings, green road signs in three scripts, tall boundary walls, and tall office towers with a round, stepped tower on the corner",
+   "zones": [
+    "CP-03"
+   ],
+   "areas": [],
+   "note": "Own target of CP-03 (P2-583). The round tower of the block sheet is photographed at Statesman House (2023), the real stepped round tower on Barakhamba Road. Content frames: Statesman House by day, Kasturba Gandhi Marg at 17:35 (2022) and Barakhamba Road at 18:32 and 18:34 (2022). No current night photo of Barakhamba Road is on Commons: the night light holds the lit Outer Circle corner at 22:06 (2026) and a wanted line. Shanti Market has no photo. Game frames are craft only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp03_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_dorset-drive-avenue_gta.jpg",
+       "game": "GTA V",
+       "shot": "09",
+       "why": "A tree lined avenue by day: the bar for a canopy over a wide road.",
+       "signed": null
+      },
+      {
+       "id": "cp03_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/31_occupation-ave-junction_gta.jpg",
+       "game": "GTA V",
+       "shot": "31",
+       "why": "A junction with towers by day: the bar for crossings, signs and tall fronts.",
+       "signed": null
+      },
+      {
+       "id": "cp03_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-03/day_p1_statesman-house.jpg",
+       "title": "Statesman House, Connaught Lane, Barakhamba Road, New Delhi, Delhi - 110001.jpg",
+       "date": "2023-02-18",
+       "author": "Kool Nerd 123",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Statesman_House,_Connaught_Lane,_Barakhamba_Road,_New_Delhi,_Delhi_-_110001.jpg",
+       "why": "Statesman House (2023): a stepped curved concrete face with a deep recess and a name band, cars in front, trees and an older white block beside it.",
+       "signed": null
+      },
+      {
+       "id": "cp03_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-03/day_p2_kg-marg-sign-zebra.jpg",
+       "title": "Kasturba Gandhi Marg 01.jpg",
+       "date": "2022-08-31",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kasturba_Gandhi_Marg_01.jpg",
+       "why": "Kasturba Gandhi Marg at 17:35 (2022): a green road sign in three scripts, a zebra crossing, a truck and autos, a black and yellow kerb and a hedge.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "cp03_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light: the sky and warm and cool split.",
+       "signed": null
+      },
+      {
+       "id": "cp03_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue with trees: the long view and the light under the trees.",
+       "signed": null
+      },
+      {
+       "id": "cp03_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-03/dusk_p1_barakhamba-canopy.jpg",
+       "title": "Barakhamba Road in New Delhi 01.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_01.jpg",
+       "why": "Barakhamba Road at 18:32 (2022): a wide divided road, a blurred car, black and yellow kerbs, a zebra crossing and a canopy closing over the road with a tower at the end.",
+       "signed": null
+      },
+      {
+       "id": "cp03_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-03/dusk_p2_barakhamba-median.jpg",
+       "title": "Barakhamba Road in New Delhi 06.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_06.jpg",
+       "why": "Barakhamba Road at 18:34 (2022): the median with its kerb and markers, a long tunnel of trees, boundary walls and a scooter.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A dated night photo of Barakhamba Road or the Statesman House corner (2019 or later). Until one exists, night content is the lit Outer Circle corner at 22:06 (2026); requested from the owner through the Board page notice of P2-583.",
+     "frames": [
+      {
+       "id": "cp03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A night junction with traffic: head lights, tail lights and signals.",
+       "signed": null
+      },
+      {
+       "id": "cp03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "A city at night from above: the bar for lit towers against the dark.",
+       "signed": null
+      },
+      {
+       "id": "cp03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-02/night_p1_corner-autos-night.jpg",
+       "title": "Looking towards Radial Road Number 3, Connaught Place, New Delhi.jpg",
+       "date": "2026-04-02",
+       "author": "Dgp4004",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Looking_towards_Radial_Road_Number_3,_Connaught_Place,_New_Delhi.jpg",
+       "why": "The Outer Circle at 22:06 (2026): the lit pale block, autos and cars on a dark road, a street lamp.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cp04_patal_bazaar_janpath",
+   "district": "CP",
+   "name": "Patal Bazaar and the Janpath mouth",
+   "street": "A park-top stair mouth over an underground market, on a planned white CBD avenue: a sunken paved entrance walk with a sign board and a police barricade, a divided road under a dense canopy with black and yellow kerbs and a black rail on the median, a low two storey market row beside it",
+   "zones": [
+    "CP-04"
+   ],
+   "areas": [],
+   "note": "Own target of CP-04 (P2-583). Patal Bazaar is invented, so its real stand-in is Palika Bazaar (Gate 1, 2023, the one dated photo after 2019 on Commons; the inside is not photographed). Content frames: the Gate 1 walk, the Tibetan market row with its black rail (2020) and Janpath at 17:52 and 17:55 after rain (2022). The night light holds the colonnade corridor at night (2026) and a wanted line. Game frames are craft only: the underground concourse frame is for the car park and the market ring.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp04_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_embarcadero-walkway_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "04",
+       "why": "A paved public walk: the bar for paving, edges and people.",
+       "signed": null
+      },
+      {
+       "id": "cp04_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/19_pavilion-tunnel_gta.jpg",
+       "game": "GTA V",
+       "shot": "19",
+       "why": "A covered tunnel or underpass by day: the bar for a stair mouth and underground light.",
+       "signed": null
+      },
+      {
+       "id": "cp04_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-04/day_p1_palika-bazaar-gate1.jpg",
+       "title": "পালিকা বাজার, দিল্লি.jpg",
+       "date": "2023-08-13",
+       "author": "শরদিন্দু ভট্টাচার্য্য",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:পালিকা_বাজার,_দিল্লি.jpg",
+       "why": "Palika Bazaar Gate 1 (2023): a wide paved walk sunk into the lawn, a signboard over the stair, a yellow police barricade, students walking in, a stone retaining wall with planted pots.",
+       "signed": null
+      },
+      {
+       "id": "cp04_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-04/day_p2_tibetan-row-railing.jpg",
+       "title": "Janpath1.jpg",
+       "date": "2020-05-07",
+       "author": "User:आशीष भटनागर",
+       "lic": "Public domain",
+       "source": "https://commons.wikimedia.org/wiki/File:Janpath1.jpg",
+       "why": "The Tibetan market row at 18:01 (2020): a low two storey stall row with name boards at one height, a black railing along a painted black and yellow kerb, a big tree above.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "cp04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk with lit signs: the split of sky and lit fronts.",
+       "signed": null
+      },
+      {
+       "id": "cp04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue with trees: the long view and the light under the trees.",
+       "signed": null
+      },
+      {
+       "id": "cp04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-04/dusk_p1_janpath-boards.jpg",
+       "title": "Janpath, a road in New Delhi 12.jpg",
+       "date": "2022-08-16",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_12.jpg",
+       "why": "Janpath at 17:55 after rain (2022): green direction boards (Connaught Place, Jantar Mantar), an auto and cars on a wet road, a black rail on the kerb, tall towers behind the canopy.",
+       "signed": null
+      },
+      {
+       "id": "cp04_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-04/dusk_p2_janpath-sign-pole.jpg",
+       "title": "Janpath, a road in New Delhi 10.jpg",
+       "date": "2022-08-16",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_10.jpg",
+       "why": "Janpath at 17:52 (2022): wet asphalt with leaves, a yellow sign pole, a black rail on the median, towers at the end of the street.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A dated night photo of the Palika Bazaar Gate 1 walk or the Janpath mouth (2019 or later). Until one exists, night content is the colonnade corridor at night (2026), the same district; requested from the owner through the Board page notice of P2-583.",
+     "frames": [
+      {
+       "id": "cp04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit shopping street at night.",
+       "signed": null
+      },
+      {
+       "id": "cp04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A wet street at night: reflections and the dark between pools.",
+       "signed": null
+      },
+      {
+       "id": "cp04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-01/night_p2_colonnade-corridor-night.jpg",
+       "title": "Corridor at Connaught Place at night, New Delhi.jpg",
+       "date": "2026-09-09",
+       "author": "ADARSH23456789",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Corridor_at_Connaught_Place_at_night,_New_Delhi.jpg",
+       "why": "The CP corridor at night (2026): lit shop signs between columns, a pavement crowd, the light of the planned white CBD at night.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cp06_protest_road",
+   "district": "CP",
+   "name": "Jantar Mantar and the protest road",
+   "street": "A government avenue of the planned white CBD: a wide divided road under big trees with a black and yellow median kerb, a red jali boundary wall, rows of parked taxis, police barricades, direction boards, and the observatory behind its low wall; a concrete tower (Palika Kendra) over the trees",
+   "zones": [
+    "CP-06"
+   ],
+   "areas": [],
+   "note": "Own target of CP-06 (P2-583). Content frames: Sansad Marg at 13:24 (2022), the Jantar Mantar instrument (2021), Vakil Lane at 17:54 (2022) and a road full of people with a national flag at 19:34 (2026), used for protest density and evening lamp light only (reference only, never shipped; real crowd, no one named). The anchor of the block sheet is red banners tied to railings; no photo shows them. Palika Kendra and Akashvani Bhawan are in the area photos. The night light reuses the 19:34 frame and carries a wanted line. Game frames are craft only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp06_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue with trees: the bar for a canopy over a wide road.",
+       "signed": null
+      },
+      {
+       "id": "cp06_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/05_footpath-kerb-road_gta.jpg",
+       "game": "GTA V",
+       "shot": "05",
+       "why": "A footpath, kerb and road: the bar for the edge of a wide street.",
+       "signed": null
+      },
+      {
+       "id": "cp06_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-06/day_p1_sansad-marg-taxis.jpg",
+       "title": "Sansad Marg, a street in New Delhi, India 03.jpg",
+       "date": "2022-08-25",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Sansad_Marg,_a_street_in_New_Delhi,_India_03.jpg",
+       "why": "Sansad Marg at 13:24 (2022): white taxis in a row at the kerb under big trees, a red jali boundary wall, yellow barricades, a green sign.",
+       "signed": null
+      },
+      {
+       "id": "cp06_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-06/day_p2_sansad-marg-median.jpg",
+       "title": "Sansad Marg, a street in New Delhi, India 07.jpg",
+       "date": "2022-08-25",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Sansad_Marg,_a_street_in_New_Delhi,_India_07.jpg",
+       "why": "Sansad Marg at 13:26 (2022): the black and yellow median kerb with white lines, parked cars along the verge, blue direction boards, a long canopy.",
+       "signed": null
+      },
+      {
+       "id": "cp06_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/CP-06/day_p3_jantar-mantar-instrument.jpg",
+       "title": "Delhi Jantar Mantar.jpg",
+       "date": "2021-09-10",
+       "author": "Birsoni",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Jantar_Mantar.jpg",
+       "why": "A Jantar Mantar instrument (2021): a pale ochre stone ramp with arched openings in a lawn, trees and two visitors.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "cp06_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "cp06_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue: the long view and the light under the trees.",
+       "signed": null
+      },
+      {
+       "id": "cp06_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-06/dusk_p1_crowd-flag-lamp.jpg",
+       "title": "Jantar Mantar Protest.jpg",
+       "date": "2026-07-21",
+       "author": "Alnitak-Alnilam-Mintaka",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_Protest.jpg",
+       "why": "A crowd with a national flag on the road at 19:34 (2026): a sodium street lamp, trees, phone lights. Density and evening light only.",
+       "signed": null
+      },
+      {
+       "id": "cp06_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-06/dusk_p2_vakil-lane.jpg",
+       "title": "Vakil Lane, in New Delhi 01.jpg",
+       "date": "2022-08-24",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Vakil_Lane,_in_New_Delhi_01.jpg",
+       "why": "Vakil Lane at 17:54 (2022): a narrow tree-lined lane, a brick wall with a ventilated block, a scooter and a car in the shade.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A dated night photo of Sansad Marg or the Jantar Mantar railings with banners (2019 or later). Until one exists, night content is the 19:34 crowd under a street lamp; requested from the owner through the Board page notice of P2-583.",
+     "frames": [
+      {
+       "id": "cp06_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A wet crossing at night.",
+       "signed": null
+      },
+      {
+       "id": "cp06_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic on a wide road.",
+       "signed": null
+      },
+      {
+       "id": "cp06_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-06/night_p1_crowd-flag-lamp.jpg",
+       "title": "Jantar Mantar Protest.jpg",
+       "date": "2026-07-21",
+       "author": "Alnitak-Alnilam-Mintaka",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_Protest.jpg",
+       "why": "The road at 19:34 (2026) in the last light: a sodium lamp over a crowd, dark trees. The nearest night photo of this place.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cp07_stepwell_hailey",
+   "district": "CP",
+   "name": "Agrasen ki Baoli and the Hailey lanes",
+   "street": "A stepwell between office towers and the quiet wide road that leads to it: a divided road under a full canopy with black and yellow kerbs and a hedge verge, a low domed gate pavilion and rubble wall at the baoli gate, then a 60 by 15 m cut with three levels of arched niches, a stair on the axis and a dark well",
+   "zones": [
+    "CP-07"
+   ],
+   "areas": [],
+   "note": "Own target of CP-07 (P2-583). The place is real: all frames are the place itself. Content frames: Hailey Road at 10:36 (2022), the gate pavilion and outer wall (2019), the rim view at 17:51 (2025), Banga Bhawan at 18:40 (2022) and the wide view into the cut (2023). No night photo exists on Commons (the baoli closes at dusk): the night light holds the darkest view of the cut with a wanted line. Game frames are craft only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "cp07_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/11_coit-tower-door-close_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "11",
+       "why": "A stone doorway close up: the bar for stone, edges and wear on a monument.",
+       "signed": null
+      },
+      {
+       "id": "cp07_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A stone wall and path: the bar for rubble stone and ground at a gate.",
+       "signed": null
+      },
+      {
+       "id": "cp07_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-07/day_p1_hailey-road.jpg",
+       "title": "Hailey Road in New Delhi 01.jpg",
+       "date": "2022-09-10",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Hailey_Road_in_New_Delhi_01.jpg",
+       "why": "Hailey Road at 10:36 (2022): a wide empty dual carriageway, a black and yellow verge kerb, green direction boards and a full canopy.",
+       "signed": null
+      },
+      {
+       "id": "cp07_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-07/day_p2_gate-pavilion.jpg",
+       "title": "Agrasen ki Baoli at Haily Road, New Delhi 05.jpg",
+       "date": "2019-06-04",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_at_Haily_Road,_New_Delhi_05.jpg",
+       "why": "The gate pavilion (2019): a low domed stone pavilion with two arches on red pillars, dappled shade under a tree, a paved yard.",
+       "signed": null
+      },
+      {
+       "id": "cp07_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/CP-07/day_p3_outer-wall-board.jpg",
+       "title": "Agrasen ki Baoli at Haily Road, New Delhi 09.jpg",
+       "date": "2019-06-04",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_at_Haily_Road,_New_Delhi_09.jpg",
+       "why": "The outer rubble wall (2019): niches in grey stone, a red sandstone board on a plinth, a bicycle and a scooter against the wall.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "cp07_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "cp07_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park edge in low light: the bar for trees and the ground at the edge of a quiet place.",
+       "signed": null
+      },
+      {
+       "id": "cp07_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-07/dusk_p1_baoli-rim-view.jpg",
+       "title": "Agrasen ki Baoli at Haily Lane, New Delhi 01.jpg",
+       "date": "2025-02-15",
+       "author": "Pinakpani",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_at_Haily_Lane,_New_Delhi_01.jpg",
+       "why": "The baoli from the rim at 17:51 (2025): two long stone walls with arched niches going down to a dark well, tree tops and a tower beyond.",
+       "signed": null
+      },
+      {
+       "id": "cp07_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-07/dusk_p2_banga-bhawan-dusk.jpg",
+       "title": "Banga Bhawan I in Hailey Road, New Delhi 01.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Banga_Bhawan_I_in_Hailey_Road,_New_Delhi_01.jpg",
+       "why": "Banga Bhawan at 18:40 (2022): the pink arch-screen face in dusk light under trees, a gate, a silver car and a guard.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A dated night photo of Hailey Road or the baoli gate lit (2019 or later; the monument closes at dusk, so a road shot is more likely). Until one exists, night content is the darkest view of the cut at 17:51 (2023), where the well is a black arch; requested from the owner through the Board page notice of P2-583.",
+     "frames": [
+      {
+       "id": "cp07_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: the bar for a dark narrow place and the few lights in it.",
+       "signed": null
+      },
+      {
+       "id": "cp07_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/18_under-freeway_gta.jpg",
+       "game": "GTA V",
+       "shot": "18",
+       "why": "A dark underpass: the bar for depth and the dark at the end of a view.",
+       "signed": null
+      },
+      {
+       "id": "cp07_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/CP-07/night_p1_baoli-dark-stair.jpg",
+       "title": "Wide view of Agrasen Ki Baoli.jpg",
+       "date": "2023-05-21",
+       "author": "Shikhers",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Wide_view_of_Agrasen_Ki_Baoli.jpg",
+       "why": "The cut at 17:51 (2023): three levels of niches in shade, the stair on the axis and the dark arch of the well at the end.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "it01_ito_crossing",
+   "district": "IT",
+   "name": "ITO crossing and Vikas Marg",
+   "street": "A wide office crossing under a flyover: slab government towers behind compound walls and hedges, a Metro entrance, orange barricades and police on the road, a green direction board in a tree canopy",
+   "zones": [
+    "IT-01"
+   ],
+   "areas": [],
+   "note": "Own target of IT-01 (P2-584). All frames are the place or its feeder roads (Safdar Hashmi Marg and Todarmal Lane at Mandi House, 500 m from the crossing). The crossing itself has no free dated photo from street level; the sheet ito.md says so. Game frames are craft only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue by day: the bar for a big road and its kerb, median and lamps.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/31_union-square-junction_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "31",
+       "why": "A big junction: the bar for crossing paint, signals and how a wide crossing reads.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/day_p1_ito-metro-gate.jpg",
+       "title": "ITO - Income Tax Office metro station (Delhi).jpg",
+       "date": "2022-11-23",
+       "author": "Santosh4118",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:ITO_-_Income_Tax_Office_metro_station_(Delhi).jpg",
+       "why": "The ITO Metro entrance (2022): concrete canopy, station sign, steel rail and scooters on the ramp.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/day_p2_vikas-minar.jpg",
+       "title": "Vikas Minar, New Delhi, Delhi.jpg",
+       "date": "2025-02-15",
+       "author": "Kool Nerd 123",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Vikas_Minar,_New_Delhi,_Delhi.jpg",
+       "why": "Vikas Minar (2025): the 23-storey slab with its window grid and wires.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/day_p3_safdar-hashmi-marg.jpg",
+       "title": "Safdar Hashmi Marg in New Delhi 03.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Safdar_Hashmi_Marg_in_New_Delhi_03.jpg",
+       "why": "Safdar Hashmi Marg (2022): wide road under a tree canopy, barricades, a police car, a zebra crossing.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of the ITO crossing itself with the lights on (2019 or later). Until then the late-light view is Todarmal Lane at 18:26 (2022), grey and flat.",
+     "frames": [
+      {
+       "id": "it01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "it01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk: the bar for lamps coming on and the warm and cool balance.",
+       "signed": null
+      },
+      {
+       "id": "it01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/dusk_p1_todarmal-lane.jpg",
+       "title": "Todarmal Lane in New Delhi 01.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Todarmal_Lane_in_New_Delhi_01.jpg",
+       "why": "Todarmal Lane at 18:26 (2022): brick compound wall, a green direction board, a yellow silence-zone sign.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of the ITO crossing or its feeder roads from 2019 or later was found on Commons. Requested from the owner through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "it02_press_row_zafar_marg",
+   "district": "IT",
+   "name": "Press row and Khooni Darwaza, Bahadur Shah Zafar Marg",
+   "street": "A busy government road with a squat rubble gate sitting in its median under peepal trees, hospital and newspaper gates along the kerb",
+   "zones": [
+    "IT-02"
+   ],
+   "areas": [],
+   "note": "Own target of IT-02 (P2-584). No free dated photo of the newspaper buildings was found: the content frames are Khooni Darwaza, its twin Delhi Gate at the south end of the road, and the Maulana Azad Medical College gate on the same road. The press buildings are written from general knowledge in the sheet and flagged low confidence.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A stone wall and path: the bar for rubble stone and ground at a gate.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/05_tenderloin-footpath_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "05",
+       "why": "A worn footpath and kerb: the bar for ground at the edge of a road.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/day_p1_khooni-darwaza.jpg",
+       "title": "Khooni Darwaza - Wide View.jpg",
+       "date": "2021-09-28",
+       "author": "IshiSenpai",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Khooni_Darwaza_-_Wide_View.jpg",
+       "why": "Khooni Darwaza (2021): squat rubble gate, iron grille, ASI board, green median.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/day_p2_delhi-gate-front.jpg",
+       "title": "Delhi Gate Front.jpg",
+       "date": "2021-09-28",
+       "author": "IshiSenpai",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Front.jpg",
+       "why": "Delhi Gate (2021): crenellated rubble and red sandstone gate, dappled shade.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/day_p3_delhi-gate-auto.jpg",
+       "title": "Delhi Gate, an ASI monument in Delhi 01.jpg",
+       "date": "2022-08-28",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate,_an_ASI_monument_in_Delhi_01.jpg",
+       "why": "Delhi Gate across the road (2022): an auto, iron railing, trees.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of Bahadur Shah Zafar Marg with the press buildings (2019 or later).",
+     "frames": [
+      {
+       "id": "it02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "it02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk: lamps coming on.",
+       "signed": null
+      },
+      {
+       "id": "it02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/dusk_p1_mamc-gate.jpg",
+       "title": "Maulana Azad Medical College entry, New Delhi.jpg",
+       "date": "2021-10-22",
+       "author": "TheAafi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Maulana_Azad_Medical_College_entry,_New_Delhi.jpg",
+       "why": "The Maulana Azad Medical College gate on the road at 18:04 (2021): lit lamps, walkers, a blue board.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of Bahadur Shah Zafar Marg or Khooni Darwaza from 2019 or later was found. Requested through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "it03_kotla_ruins",
+   "district": "IT",
+   "name": "Feroz Shah Kotla ruins",
+   "street": "A stepped rubble ruin with a stone pillar on top, arched cells, a stepwell and a bare earth court inside a high wall",
+   "zones": [
+    "IT-03"
+   ],
+   "areas": [],
+   "note": "Own target of IT-03 (P2-584). The place is real; all frames are the place. No dusk or night photo exists on Commons: the ruin closes at dusk.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it03_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/11_coit-tower-door-close_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "11",
+       "why": "A stone doorway close up: the bar for stone, edges and wear.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A stone wall and path: the bar for rubble stone and ground.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-03/day_p1_stepped-ruin-pillar.jpg",
+       "title": "Ashoka Pillar 2024.jpg",
+       "date": "2024-10-13",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Ashoka_Pillar_2024.jpg",
+       "why": "The stepped ruin with the Ashoka pillar (2024): rows of arched cells in rough stone.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-03/day_p2_stepwell.jpg",
+       "title": "Baoli(Stepwell) in Firoj Shah Kotla.jpg",
+       "date": "2024-10-13",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Baoli(Stepwell)_in_Firoj_Shah_Kotla.jpg",
+       "why": "The stepwell inside the kotla (2024): round shaft, niches, green water.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-03/day_p3_cell-wall.jpg",
+       "title": "A wall of Firoj Shah Kotla.jpg",
+       "date": "2024-10-13",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:A_wall_of_Firoj_Shah_Kotla.jpg",
+       "why": "A cell wall (2024): pointed arches in plastered rubble, stone paving.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of the kotla from 2019 or later was found; the ruin closes at dusk. Requested through the Board page notice of P2-584."
+    },
+    "night": {
+     "open": "No free night photo of the kotla was found. The game night is a dark stone place with a few lamps; requested from the owner through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "it04_purana_qila_lake",
+   "district": "IT",
+   "name": "Purana Qila lake and the zoo gate",
+   "street": "A still lake under a broken fort wall, a lit gate with two round towers, a gravel avenue between clipped hedges",
+   "zones": [
+    "IT-04"
+   ],
+   "areas": [],
+   "note": "Own target of IT-04 (P2-584). The zoo gate on Mathura Road has no free dated photo from 2019 on Commons (the zoo files found were small); the zoo side is written from general knowledge and flagged low confidence. The one night frame is dated by the uploader without a time.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it04_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/15_golden-gate-park-lake_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "15",
+       "why": "A park lake: the bar for still water, its edge and the trees round it.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/12_palace-of-fine-arts_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "12",
+       "why": "A monument over water: the bar for a big stone building and its reflection.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/day_p1_lake-fort-wall.jpg",
+       "title": "Lake side view of Old Fort.jpg",
+       "date": "2022-08-08",
+       "author": "Arjunfotografer",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Lake_side_view_of_Old_Fort.jpg",
+       "why": "The lake and the fort wall (2022): still water, stepped edge, the broken rampart.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/day_p2_talaqi-darwaza.jpg",
+       "title": "Talaqi Darwaza, Purana Qila.jpg",
+       "date": "2025-11-16",
+       "author": "Axshazxaf",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Talaqi_Darwaza,_Purana_Qila.jpg",
+       "why": "Talaqi Darwaza (2025): the north gate framed by trees along a stone path.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/day_p3_west-gate.jpg",
+       "title": "WestGate of Purana Qilla - Delhi.jpg",
+       "date": "2019-03-15",
+       "author": "Kushared (Muhammed Sardar)",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:WestGate_of_Purana_Qilla_-_Delhi.jpg",
+       "why": "The west gate (2019): two round bastions, red sandstone and white inlay, guards walking in.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A sharper dusk photo of the lake edge or the gate with lamps (2019 or later). The late light frame here is the approach avenue at 17:49 under a heavy sky.",
+     "frames": [
+      {
+       "id": "it04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park edge in low light: trees and ground at the edge of a quiet place.",
+       "signed": null
+      },
+      {
+       "id": "it04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk: warm lamps against a cool sky.",
+       "signed": null
+      },
+      {
+       "id": "it04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/dusk_p1_avenue-hedges.jpg",
+       "title": "Purana Qila (Q1151529) -New Delhi -N-DL-37 1.jpg",
+       "date": "2019-09-23",
+       "author": "Pawan.kamrani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Purana_Qila_(Q1151529)_-New_Delhi_-N-DL-37_1.jpg",
+       "why": "The approach avenue at 17:49 (2019): gravel road, clipped hedges, walkers, the gate at the far end.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A second dated night photo of the lit gate or the lake (2019 or later).",
+     "frames": [
+      {
+       "id": "it04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A night crossing: the bar for lamp light on ground.",
+       "signed": null
+      },
+      {
+       "id": "it04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "A city at night from above: the bar for the distant glow.",
+       "signed": null
+      },
+      {
+       "id": "it04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/night_p1_west-gate-lit.jpg",
+       "title": "Purana quila entrance.jpg",
+       "date": "2020-03-12",
+       "author": "RahulGarg0126",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Purana_quila_entrance.jpg",
+       "why": "The west gate lit at night (2020): warm light under the towers against a blue sky.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "it05_raj_ghat",
+   "district": "IT",
+   "name": "Raj Ghat",
+   "street": "A memorial garden: a low black stone platform with wreaths and an open lamp, cream arcaded walls, red sandstone gates, wide lawns and shade trees",
+   "zones": [
+    "IT-05"
+   ],
+   "areas": [],
+   "note": "Own target of IT-05 (P2-584). A memorial, photographed from public ground. No dusk or night photo on Commons: it closes at dusk. The pillar of the sheet is the platform and its flame.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it05_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_mission-dolores-park_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "13",
+       "why": "A park: the bar for lawns, paths and tree shade.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_union-square-plaza_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "35",
+       "why": "A paved plaza: the bar for large flat stone ground.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-05/day_p1_platform-morning.jpg",
+       "title": "Raj Ghat – Memorial of Mahatma Gandhi.jpg",
+       "date": "2022-04-27",
+       "author": "Mbigul",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Raj_Ghat_–_Memorial_of_Mahatma_Gandhi.jpg",
+       "why": "The black platform at 07:32 (2022): wreaths, the lamp, frangipani trees, the arcaded wall.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-05/day_p2_platform-front.jpg",
+       "title": "Samadhi of Mahatma Gandhi at Rajghat, Delhi.jpg",
+       "date": "2023-02-13",
+       "author": "Snehrashmi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Samadhi_of_Mahatma_Gandhi_at_Rajghat,_Delhi.jpg",
+       "why": "The platform from the front (2023): grey paving, lawn, cream wall with arches.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-05/day_p3_rajghat-gate.jpg",
+       "title": "Rajghat, the garden and memorials in Delhi 01.jpg",
+       "date": "2019-06-04",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Rajghat,_the_garden_and_memorials_in_Delhi_01.jpg",
+       "why": "The Rajghat gate (2019): red sandstone wall with cut name letters, white iron gate.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of Raj Ghat from 2019 or later was found; the garden closes at dusk. Requested through the Board page notice of P2-584."
+    },
+    "night": {
+     "open": "No free night photo of Raj Ghat or the Ring Road outside it was found. Requested through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "its1_high_court",
+   "district": "IT",
+   "name": "The High Court on Sher Shah Road",
+   "street": "A cream and red sandstone court block with a central dome behind a hedge, a green railing and a car park",
+   "zones": [
+    "IT-S1"
+   ],
+   "areas": [],
+   "note": "Own target of IT-S1 (P2-584). STAND-IN: Commons holds no photo of the Delhi High Court from 2019 or later (only documents and a logo), so the content frames are the Supreme Court of India on Tilak Marg, about 1.5 km away, which has the same dome-and-wings form the block sheet asks for. Confirm the High Court front with an owner photo.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "its1_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/12_city-hall-overview_gta.jpg",
+       "game": "GTA V",
+       "shot": "12",
+       "why": "A civic building seen from the street: the bar for a big institutional front and its dome.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_city-hall-covered-entry_gta.jpg",
+       "game": "GTA V",
+       "shot": "04",
+       "why": "A civic entry: the bar for stone steps, columns and a guarded door.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/day_p1_front-railing-cars.jpg",
+       "title": "Supreme Court of India front view 06.jpg",
+       "date": "2019-01-09",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_front_view_06.jpg",
+       "why": "Supreme Court front (2019, stand-in): cream wings with red bands behind a green railing and cars.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/day_p2_dome-close.jpg",
+       "title": "Supreme Court of India.jpg",
+       "date": "2019-12-11",
+       "author": "Subhashish Panigrahi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India.jpg",
+       "why": "The dome close (2019, stand-in): cream dome on a red sandstone drum with small chhatris.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/day_p3_lawn-hedge.jpg",
+       "title": "Garden of the Supreme Court of India 01.jpg",
+       "date": "2019-07-19",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Supreme_Court_of_India_01.jpg",
+       "why": "The lawn and hedge in front (2019, stand-in).",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of the Delhi High Court itself.",
+     "frames": [
+      {
+       "id": "its1_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "its1_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park edge in low light.",
+       "signed": null
+      },
+      {
+       "id": "its1_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/dusk_p1_front-haze.jpg",
+       "title": "Supreme Court of India front view 01.jpg",
+       "date": "2019-01-08",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_front_view_01.jpg",
+       "why": "Supreme Court front at 17:38 (2019, stand-in): pale dusk haze, the dome and wings behind cars and a hedge.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of the court (High or Supreme) from 2019 or later was found. Requested through the Board page notice of P2-584."
+    }
+   }
   }
  ]
 }

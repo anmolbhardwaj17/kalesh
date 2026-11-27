@@ -77,4 +77,6 @@ static func overlaps(t: Node, n: int) -> void:
 		if (audit.overlapList as Array).size() < 10:
 			var A: Dictionary = t.bodies[int(h[0])]
 			var B: Dictionary = t.bodies[int(h[1])]
-			audit.overlapList.append({"a": A.get("kind", ""), "b": B.get("kind", ""), "m": h[2], "piece": A.get("piece", ""), "t": snappedf(float(t.now), 0.1)})
+			audit.overlapList.append({"a": A.get("kind", ""), "b": B.get("kind", ""), "m": h[2], "piece": A.get("piece", ""), "t": snappedf(float(t.now), 0.1),
+				"yaw": [snappedf(rad_to_deg(float(A.get("yaw", 0.0))), 0.1), snappedf(rad_to_deg(float(B.get("yaw", 0.0))), 0.1)],
+				"move": [str(A.get("from", "")) != "", str(B.get("from", "")) != ""], "v": [snappedf(float(A.get("speed", 0.0)), 0.1), snappedf(float(B.get("speed", 0.0)), 0.1)]})

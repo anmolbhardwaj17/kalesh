@@ -79,4 +79,28 @@ describe('zone_ground.mjs', () => {
     const rows = zoneGround(z.zone, net.pieces, { offset: tileOffset(ROOT) });
     expect(rows.filter((r) => !r.ok)).toEqual([]);
   });
+
+  it('the real ST-01 and CP-05 records (P2-368, P2-390): one eye view at 1.4 m in an auto, the rest at 1.7 m, 1 top view, all inside box_km and the zone tiles, every eye view on walkable ground', () => {
+    const net = JSON.parse(fs.readFileSync(path.join(ROOT, NETWORK_FILE), 'utf8'));
+    const [ox, oz] = tileOffset(ROOT);
+    for (const [id, tiles, auto, eyes] of [
+      ['ST-01', ['-3_-14', '-3_-15', '-2_-14', '-2_-15'], 'st01_auto_dropoff', 7],
+      ['CP-05', ['-5_-7', '-4_-7'], 'cp05_auto_stand', 6],
+    ]) {
+      const z = loadZone(id, ROOT);
+      expect(z.ok, z.reason).toBe(true);
+      expect(z.zone.views.filter((v) => v[3] === -1), id).toHaveLength(1);
+      const eye = z.zone.views.filter((v) => v[3] !== -1);
+      expect(eye, id).toHaveLength(eyes);
+      expect(eye.filter((v) => v[4] === 1.4).map((v) => v[0]), id).toEqual([auto]);
+      expect(eye.filter((v) => v[4] === 1.7), id).toHaveLength(eyes - 1);
+      const set = new Set(tiles);
+      for (const v of z.zone.views) {
+        const kx = (v[1] - ox) / 1000, ky = -(v[2] - oz) / 1000;
+        expect(set.has(`${Math.floor(kx / 0.25)}_${-Math.ceil(ky / 0.25)}`), v[0]).toBe(true);
+      }
+      const rows = zoneGround(z.zone, net.pieces, { offset: [ox, oz] });
+      expect(rows.filter((r) => !r.ok), id).toEqual([]);
+    }
+  });
 });

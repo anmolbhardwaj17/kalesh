@@ -1,0 +1,148 @@
+{
+ "_doc": "Blueprint of the drawn area gb_road_ajmeri_gate (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (P2-382, the first ST-01 area task, draws them and adds the restyle, then rebakes), so the bake changes nothing. It holds the zone study place of the Ajmeri Gate forecourt (P2-368 st01), which the bake ignores. GB Road itself (ST-02) gets its own place when its study runs.",
+ "area": "gb_road_ajmeri_gate",
+ "evidence": "gb_road_ajmeri_gate.md (current photos C1 to C17, sources 1 to 30) and gb_road_ajmeri_gate_layout.md; the owner photos ajmeri_gate/01 to 03 (OWNER_PHOTOS.md); the zone place below names its own photos",
+ "blocks": [],
+ "st01": {
+  "_doc": "The ST-01 zone study (P2-368): the Ajmeri Gate side forecourt of New Delhi station from the colonnade east to Bhavbhuti Marg, the drop-off road and its arch sign, JLN Marg north to the Asaf Ali Road and GB Road crossing, Asaf Ali Road east to Ajmeri Gate on its island, tiles -3_-14, -3_-15, -2_-14 and -2_-15 (x -0.75 to -0.25, y 3.25 to 3.75). Same keys as pd07 in chandni_chowk_galis.json (format note `_places` in _format.json); the bake ignores this place and reads only blocks, clear and restyle. Its own target: dated photos of this place (harness/design/target/ST-01/, target board entry st01_transit_forecourt) and the owner's three gate photos, never the golden street look. Positions are game km (x east, y north) on final_network.json; world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2.",
+  "zone": "ST-01",
+  "task": "P2-368",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/gb_road_ajmeri_gate_layout.md (plan: Ajmeri Gate [1], the crossing [10], the station Ajmeri Gate side [13], the bus terminal [14], the taxi and auto stand [15], car parks [16][17], metro gates [18][19], the foot overbridge [20]); gb_road_ajmeri_gate.md (current photos C1 to C11, Footpaths, Street lamps, Map notes); the owner photos ajmeri_gate/01 to 03; the block sheet row ST-01 (harness/design/map/block_sheet.json); the ST-01 target frames (harness/data/target_board.json st01_transit_forecourt)",
+  "corridor": {
+   "x": [-0.75, -0.25],
+   "y": [3.25, 3.75],
+   "lengthM": 380,
+   "_note": "the walkable spine inside the zone box: Bhavbhuti Marg from the arch sign to Barron Road 64 m (13.2 m one way) plus 41 m of its 6.6 m stretch, the 4.5 m link from JLN Marg 61 m, JLN Marg from the link to the crossing about 110 m, Asaf Ali Road from the crossing to the gate split 255 m minus the 90 m already in the crossing; the forecourt apron is 85 m of front. The 3.5 m service and foot pieces of the station complex (51 pieces, 2.8 km, open to scooters and walkers, block ST-01) stay as they are: the plot pass reads them as the forecourt's walks."
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked: never moved; a difference goes into the fronts, the apron or the island, never the road).",
+   "bhavbhuti": "Bhavbhuti Marg, the drop-off road: w590609991.0 (6.6 m, one way north) from the 4.5 m link at [-0.552, 3.418] north to [-0.554, 3.487]; w590609989.1 and .0 (6.6 m, two way) from [-0.552, 3.418] south to [-0.558, 3.381]; then w621264146.0 and w590609988.0 (13.2 m, one way south, open) past the forecourt to Barron Road at [-0.563, 3.317]; w590609988.1 (drive) on south out of the zone",
+   "link": "the 4.5 m one way link w38699590.0 and .1 (open): from JLN Marg at the U-turn gap SX15 [-0.5, 3.44] west to Bhavbhuti Marg at [-0.552, 3.418]; the M01 right turn into the forecourt (grey fly place fix_t10)",
+   "jln": "JLN Marg w80418096.0 (6.6 m one way south-east, open) from the crossing [-0.562, 3.554] down to the U-turn gap [-0.495, 3.45], and w590609992.1 and .0 back north-west from [-0.266, 3.304]",
+   "asaf_ali": "Asaf Ali Road, the road round the gate: w978263409.1 and w28103855.3 (13.2 m, open) from the crossing [-0.556, 3.582] east to [-0.468, 3.592], then w28103855.2, .1, .0 (13.2 m, drive) south-east past the gate to the split at [-0.323, 3.511], where it runs on as the one way pair w1076797982.0 (3.3 m) and w1076797983.0 (6.6 m) to the south-east (IT district)",
+   "gb_road": "GB Road w744248529.0 to w744248532.2 (6.6 m, open, block ST-01) from the crossing at [-0.567, 3.585] north to [-0.572, 3.696], where ST-02 takes it over",
+   "barron": "Barron Road w706277644.0 to .2 (6 m, open, no cars) east from Bhavbhuti Marg at [-0.563, 3.317]",
+   "flyover": "the Station flyover w34940853.0 and w80414550.0 (6.6 m, level 1, block ST-05) lands at the crossing from the west over the yard",
+   "foot_bridge": "the North foot bridge ST-L2 (footLayers, level 1, 8.4 m): its east stair lands at [-0.763, 3.388], 13 m west of the zone box, and it runs west over the platforms; the Concourse foot bridge ST-L1 lies further west (x -0.87)",
+   "raised_deck": "w463710719.0, a 3.5 m level 1 piece east of Bhavbhuti Marg from [-0.549, 3.423] south to [-0.537, 3.221]: a raised deck road of the station complex (the car park ramp in the map data); the forecourt views see its edge"
+  },
+  "section": {
+   "_doc": "West to east across the forecourt at the station entrance (y 3.35), then the gate road at the gate. width_m: the signed network width where a piece exists; photos_m: what the photos and the area sheet show. tile: the game tile; photo: the target frame or sheet tile it is read from (dated).",
+   "forecourt": [
+    {"part": "colonnade", "x": [-0.650, -0.634], "width_m": 16, "tile": "-3_-14", "what": "the station front: a long two storey colonnade of white columns on a red brick base, the painted wrap along the upper floor, the NEW DELHI letters in three scripts on the roof line; the arcade walk under it runs on the 3.5 m piece w736467347 (open, scooters and walkers)", "photo": "st01_day_p1 (2022-04-13), st01_dusk_p1 (2022-04-19), sheet C2 to C7"},
+    {"part": "apron", "x": [-0.634, -0.625], "width_m": 9, "photos_m": [8, 10], "tile": "-3_-14", "what": "the paved apron in grey tile and concrete, bounded on the road side by a raised kerb painted black and yellow in segments; travellers with luggage, porters in red, a tea stall, the prepaid booth", "photo": "st01_day_p1, sheet Footpaths (15, 21, 22)"},
+    {"part": "rows", "x": [-0.622, -0.575], "width_m": 47, "tile": "-3_-14", "what": "the auto, e-rickshaw and cab rows, painted bays 4 to 6 wide, nose to the apron; nobody in a line: drivers call fares from the rows", "photo": "st01_night_p1 (2022-09-15 19:29), st01_night_p2, sheet 16 and 17 (OLD, rows only)"},
+    {"part": "drop-off bay", "x": [-0.5734, -0.5657], "width_m": 5, "tile": "-3_-14", "what": "the M01 drop-off: a 5 m bay cut into the forecourt off the west (right) kerb of the 13.2 m one way, 35 m long; a stopped auto leaves the through lane clear", "photo": "st01_day_p2 (2025-07-22, the entry road)"},
+    {"part": "drop-off road", "x": [-0.567, -0.554], "width_m": 13.2, "tile": "-3_-14", "what": "Bhavbhuti Marg one way south, worn dark grey asphalt, white edge lines, a speed hump at the arch sign", "photo": "sheet Road surface (9, 18)"},
+    {"part": "east fronts", "x": [-0.552, -0.53], "tile": "-3_-14", "what": "the shop row facing the forecourt across the road: dhabas, bag shops, chemists and phone shops for travellers, three and four storey hotel fronts above", "photo": "wanted: a dated photo of the fronts opposite the Ajmeri Gate side exit"}
+   ],
+   "gate_road": [
+    {"part": "Asaf Ali Road", "pieces": ["w28103855.0", "w28103855.1", "w28103855.2"], "width_m": 13.2, "tile": ["-2_-15", "-2_-14"], "what": "two lanes each way, patched grey asphalt, autos and tempos parked on both edges, few markings", "photo": "owner ajmeri_gate/02, sheet Road surface (1, 5 to 7, OLD for surfaces)"},
+    {"part": "gate island", "at": [-0.33, 3.55], "tile": "-2_-15", "what": "the gate on a wedge island between Asaf Ali Road (centre line 29 m south-west of the gate, its kerb 22 m off) and Hanuman Mandir Road (6 m, backdrop, 21 m north-east): a paved plaza with an iron railing, a big tree in a round stone planter, a heritage lamp, the police booth", "photo": "owner ajmeri_gate/01 to 03"},
+    {"part": "Hanuman Mandir Road", "pieces": ["w264592550.3"], "width_m": 6, "tile": "-2_-15", "what": "backdrop (shut at its mouth): the old city side of the island; the island's north-east railing faces it", "photo": "owner ajmeri_gate/02 (shops behind the gate)"}
+   ]
+  },
+  "plots": [
+   {"id": "F1", "side": "west", "x": [-0.650, -0.634], "y": [3.300, 3.385], "what": "the station Ajmeri Gate side front: 85 m of two storey colonnade", "buildings": "white columns two storeys high on a red brick base, an orange-red end block with arched windows, the green and yellow monument wrap on the upper floor, NEW DELHI in Hindi, English and Urdu on the roof line, the station clock over the main entrance bay", "frontage": "the arcade walk, the entrance gate at [-0.63, 3.35] (final_network gates), kiosks under the arcade", "trades": ["tea_stall", "phones", "chemist"], "evidence": "st01_day_p1, st01_dusk_p1, st01_night_p1; sheet Buildings (12 to 15, 19)"},
+   {"id": "F2", "side": "south", "x": [-0.634, -0.575], "y": [3.300, 3.306], "what": "the south edge of the forecourt: the prepaid auto booth, a tea stall with benches, the cycle rickshaw stand", "buildings": "a booth and kiosks, no building", "frontage": "booth window, tea counter, benches", "trades": ["tea_stall"], "evidence": "st01_day_p2 (cycle rickshaws, a red umbrella stall), sheet Vendors (16, 17)"},
+   {"id": "F3", "side": "east", "x": [-0.552, -0.530], "y": [3.320, 3.390], "what": "the shop row facing the forecourt across Bhavbhuti Marg, to the Barron Road corner", "buildings": "three and four storey hotel and shop fronts, flex boards, AC units, a cable band at first floor", "frontage": "dhabas with a tandoor at the front, bag and suitcase shops with stock hung out, chemists, phone recharge shops, a sweets and namkeen shop", "trades": ["dhaba", "bags", "chemist", "phones", "sweet", "tea_stall"], "evidence": "layout study Kiosks, vendors (tea stalls and cart sellers at the forecourt); wanted: a dated photo of these fronts"},
+   {"id": "F4", "side": "island", "x": [-0.345, -0.315], "y": [3.535, 3.565], "what": "Ajmeri Gate on its island (the landmark task builds the gate)", "buildings": "the gate: a pointed arch in red sandstone in a grey rubble wall, about 10 m tall, crenellated parapet, round and octagonal bastions in grey stone with red bands (OSM footprint 186 m2)", "frontage": "the iron grille in the arch, the railing round the island, the police booth, the plaza tree", "trades": [], "evidence": "owner ajmeri_gate/01, 02, 03; harness/data/landmarks_markers.json ajmeri_gate_q12413243"},
+   {"id": "F5", "side": "south-west of the gate road", "x": [-0.52, -0.39], "y": [3.42, 3.58], "what": "the walled school grounds between JLN Marg and Asaf Ali Road (the 1.8 m path w260320121.0 loops through it): the Anglo Arabic School and its playground", "buildings": "a two storey old school block in red and cream, an arched gate with a sign over an iron grille, open earth and trees", "frontage": "compound wall and the gate on JLN Marg", "trades": [], "evidence": "layout study Plan [4][5][8]; sheet Boundaries (8, OLD)"},
+   {"id": "F6", "side": "north", "x": [-0.60, -0.55], "y": [3.59, 3.70], "what": "the first 110 m of GB Road north of the crossing, inside ST-01", "buildings": "old three to five storey row, no setbacks, hardware and machinery shops with flex boards stacked on two levels, a cable band at first floor", "frontage": "shutters, stock at the threshold, handcarts loading", "trades": ["hardware"], "evidence": "layout study Blocks and floors (owner gb_road 02, 03, 06); facts continuous_row, flex_boards_two_levels"}
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchors of ST-01: the station clock, and Ajmeri Gate standing in the road.",
+   "station_clock": {"plot": "F1", "at": [-0.636, 3.35], "world": [-14.4, -2882.8], "note": "a round clock face about 2 m across on the parapet over the main entrance bay, white face, black hands, lit from behind at night; the M01 timer reads against it ('before 6:10'). No dated photo shows a clock on the Ajmeri Gate side front: block sheet anchor, wanted line on the target board"},
+   "ajmeri_gate": {"plot": "F4", "at": [-0.33, 3.55], "world": [291.6, -3082.8], "source": "final_network.json gates (ST, 'Ajmeri Gate', city gate standing in the road); real position OSM way/973086049 (historic=city_gate, operator ASI, footprint centre 28.6462557 N, 77.2240103 E, 186 m2), Wikidata Q12413243 (28.6461111 N, 77.2238889 E, 20 m from the OSM centre), ASI N-DL-2; registry line ajmeri_gate_q12413243 in harness/data/landmarks_markers.json (tier marker, flag fallback_name_match); principal axis 129.6 deg", "note": "not in the landmark registry proper (harness/data/landmarks/): the landmark task lifts it from the markers list"},
+   "arch_sign": {"at": [-0.5575, 3.388], "world": [64.1, -2920.8], "note": "the NEW DELHI arch sign over Bhavbhuti Marg at the head of the drop-off road: a box girder gantry on two posts at x -0.5625 and -0.5525, the name in three scripts, about 7 m clear (st01_day_p2)"},
+   "high_mast": {"at": [-0.598, 3.340], "world": [23.6, -2872.8], "note": "the lamp mast cluster: one high mast about 25 m with a ring of 8 to 12 heads in the middle of the rows, glaring white at night (st01_night_p2; sheet Street lamps 16 to 18)"},
+   "dropoff_bay": {"corners": [[-0.5657, 3.368], [-0.5684, 3.333], [-0.5734, 3.333], [-0.5707, 3.368]], "world": [[55.9, -2900.8], [53.2, -2865.8], [48.2, -2865.8], [50.9, -2900.8]], "note": "the M01 drop-off bay, 35 m by 5 m off the west kerb of the 13.2 m one way; the auto enters from the arch sign heading south"}
+  },
+  "sightlines": [
+   {"id": "gate_from_crossing", "what": "Ajmeri Gate seen east down Asaf Ali Road from the crossing (view st01_gate_west)", "band": "Asaf Ali Road from x -0.55 to the gate, both carriageways", "rule": "no hoarding, truss or banner across the road above 5 m between x -0.48 and the gate; parked tempos keep off the island railing"},
+   {"id": "colonnade_from_bay", "what": "the colonnade, its NEW DELHI letters and the station clock from the drop-off bay (view st01_dropoff_bay)", "band": "the rows between y 3.33 and 3.37", "rule": "no bus or truck parked in the rows; autos and cabs only, so the letters and the clock show over their roofs"}
+  ],
+  "wires": {"what": "few on the forecourt (mast lights and poles on their own feeds); the cable band starts on GB Road and the old city side of the gate road", "rule": "nothing over the drop-off road under 7 m (the arch sign is the one thing across it)"},
+  "parking": {"what": "the forecourt is the stand: autos, e-rickshaws and white cabs in painted rows nose to the apron, cycle rickshaws at the south edge; private cars only drop and go in the bay; on Asaf Ali Road autos and tempos park on both edges", "evidence": "st01_night_p1, st01_day_p1; sheet Parking and vehicles"},
+  "signage": {"scripts": "Hindi, English and Urdu on the official station signs; Hindi and English on shops", "mix": "official red and white station lettering, Indian Railways and parking boards (st01_day_p2: '24/7 parking, general parking, entry / exit'), a green direction board on a pole (st01_night_p2); shops on F3 in flex and acrylic boxes; hardware flex stacked two high on GB Road (layout study Signage)"},
+  "trades": {
+   "_doc": "The shop trades of ST-01, each with its room net card (tex_room_<trade>_net and _net_night, harness/requests/assets.json; game/world/kits/room_nets.gd). Trades with a card already keep it; the new ones are named tex_room_gb_road_ajmeri_gate_<trade>_net and _night for the art task (not registered yet).",
+   "kit": {"forecourt": "hotel", "gb_road": "hardware", "note": "the forecourt's shops (F1 kiosks, F2, F3) use the hotel kit (the station and Paharganj kit: chemist, tea_stall, phones, hotel_reception in its TRADES); the ST-01 build task turns its folded rooms on (interior_rooms.gd FOLDED gets \"hotel\": [\"gf_shop\"]) and adds bags and dhaba to TRADES.hotel. The GB Road fronts F6 stay on the hardware kit (shader rooms) until the ST-02 task."},
+   "rows": [
+    {"trade": "tea_stall", "card": "tex_room_tea_stall_net", "what": "tea counters under the arcade, at the south edge and on F3", "plots": ["F1", "F2", "F3"]},
+    {"trade": "chemist", "card": "tex_room_chemist_net", "what": "chemists for travellers", "plots": ["F1", "F3"]},
+    {"trade": "phones", "card": "tex_room_phones_net", "what": "phone recharge and accessory shops", "plots": ["F1", "F3"]},
+    {"trade": "sweet", "card": "tex_room_sweet_net", "what": "sweets and namkeen in boxes for the train", "plots": ["F3"]},
+    {"trade": "hardware", "card": "tex_room_hardware_net", "what": "the GB Road hardware and machinery shops at the crossing", "plots": ["F6"]},
+    {"trade": "bags", "card": "tex_room_gb_road_ajmeri_gate_bags_net", "night": "tex_room_gb_road_ajmeri_gate_bags_night", "new": true, "what": "suitcases, trolley bags and holdalls stacked to the ceiling and hung over the door", "plots": ["F3"]},
+    {"trade": "dhaba", "card": "tex_room_gb_road_ajmeri_gate_dhaba_net", "night": "tex_room_gb_road_ajmeri_gate_dhaba_night", "new": true, "what": "eating houses: steel tables and benches, a tandoor and big pots at the front, a menu board with thali prices", "plots": ["F3"]}
+   ]
+  },
+  "delta": {
+   "_doc": "Every kind the ST-01 plots want that asset set PD-01 lacks (node harness/bin/asset_library.mjs plans PD-01, 30 kinds). At most 6 go to the ST-01 props, each with its planned source (harness/data/asset_library.json sources); the rest are polish rows. The gate is a landmark (its own task), the colonnade a building, the foot bridge an infra kind: none of them is a prop.",
+   "props": [
+    {"kind": "parked_auto", "source": "owner_upload", "what": "green and yellow autos in the rows, nose to the apron, some with hoardings on the back (library, outside set PD-01)", "photos": "st01_night_p1, st01_night_p2, st01_dusk_p1", "for": "P2-384"},
+    {"kind": "parked_taxi", "source": "owner_upload", "what": "white cabs in the rows and at the bay (library)", "photos": "st01_day_p1, sheet C2, C3", "for": "P2-384"},
+    {"kind": "luggage_pile", "source": "code_model", "new": true, "what": "travellers' luggage set down on the apron: two to five suitcases, holdalls and a bedding roll tied with rope, about 1.2 by 0.8 m and up to 1 m high, a family sitting on it", "photos": "st01_dusk_p1, st01_day_p1 (travellers with bags on the apron)", "for": "P2-384"},
+    {"kind": "porter_trolley", "source": "code_model", "new": true, "what": "the porters' flat iron hand trolley, about 1.6 by 0.7 m on two wheels with a long handle, loaded with luggage or standing empty by the colonnade", "photos": "block sheet purpose (porters in red); wanted: a dated close photo", "for": "P2-384"},
+    {"kind": "lamp_high_mast", "source": "code_model", "new": true, "what": "a high mast about 25 m with a ring of 8 to 12 floodlight heads and a service ladder, on a plinth in the rows", "photos": "st01_night_p2; sheet Street lamps (16, 17, 18)", "for": "P2-384 (the anchors of P2-382)"},
+    {"kind": "station_arch_sign", "source": "code_model", "new": true, "what": "the entry gantry over the drop-off road: two square posts and a box girder about 12 m long, the name in Hindi, English and Urdu, 7 m clear", "photos": "st01_day_p2 (2025-07-22)", "for": "P2-384 (the anchors of P2-382)"}
+   ],
+   "polish": [
+    {"kind": "parked_erick", "source": "code_model", "what": "e-rickshaws in red, blue and green at the kerb: a library kind outside PD-01 the dressing task places as it is (no intake)", "photos": "st01_day_p1", "for": "P2-385 dressing"},
+    {"kind": "parked_cycle_rick", "source": "code_model", "what": "cycle rickshaws with their canopies at the south edge and the entry road: a library kind placed as it is", "photos": "st01_day_p2", "for": "P2-385 dressing"},
+    {"kind": "promo_balloon", "source": "code_model", "what": "the tethered red and white promo balloons over the apron", "photos": "st01_day_p1", "for": "P2-308 polish batch"},
+    {"kind": "plot_booth", "source": "code_model", "what": "the prepaid auto booth at the south edge (library)", "photos": "wanted", "for": "P2-308 polish batch"},
+    {"kind": "kerb_paint_yb", "source": "code_parametric", "what": "the black and yellow painted kerb segments of the apron: a road_kerb paint style, not a prop", "photos": "st01_day_p1, sheet C4 to C6", "for": "P2-308 polish batch"},
+    {"kind": "plot_cart_tea", "source": "code_model", "what": "tea carts at the arcade ends (library)", "photos": "layout study Kiosks", "for": "P2-308 polish batch"},
+    {"kind": "veg_tree_peepal", "source": "code_model", "what": "the big tree in the round stone planter on the gate island (library; placed with the gate by the landmark task)", "photos": "owner ajmeri_gate/03", "for": "the Ajmeri Gate landmark task"}
+   ]
+  },
+  "per100m": {
+   "props": {
+    "forecourt": {
+     "_doc": "per 100 m of the apron front (ring st01_forecourt, the apron and the rows behind it)",
+     "lamp_street_pole": [3, 4], "_lamp_street_pole": "curved arm poles along the station front (sheet Street lamps 21, 22; st01_day_p1)",
+     "parked_auto": [25, 45], "_parked_auto": "the rows full (st01_night_p1, p2: a hundred taxis per the block sheet across the whole forecourt)",
+     "parked_taxi": [6, 15], "_parked_taxi": "st01_day_p1",
+     "parked_erick": [4, 10], "_parked_erick": "st01_day_p1",
+     "parked_cycle_rick": [2, 6], "_parked_cycle_rick": "st01_day_p2",
+     "parked_moto": [4, 10], "_parked_moto": "st01_day_p1",
+     "tea_stall": [1, 2], "_tea_stall": "layout study Kiosks",
+     "sign_post": [2, 4], "_sign_post": "st01_day_p2, st01_night_p2",
+     "dustbin_street": [1, 3], "_dustbin_street": "sheet Typical clutter (forecourt cleaner, wear 0.4)",
+     "stall_tarp": [0, 2], "_stall_tarp": "st01_day_p2 (a red umbrella stall)",
+     "handcart": [0, 2], "_handcart": "sheet Vendors",
+     "luggage_pile": [3, 8], "_luggage_pile": "st01_dusk_p1, st01_day_p1 (families waiting on their bags)",
+     "porter_trolley": [2, 5], "_porter_trolley": "block sheet purpose (porters in red)"
+    },
+    "gate_road": {
+     "_doc": "per 100 m of Asaf Ali Road from the crossing to the gate (ring st01_gate_road, both edges)",
+     "lamp_street_pole": [3, 4], "_lamp_street_pole": "owner ajmeri_gate/02 (tall poles with curved arms)",
+     "electric_pole": [2, 4], "kit_cables": [2, 5], "_kit_cables": "owner ajmeri_gate/02 (wires across on the old city side)",
+     "parked_auto": [3, 8], "parked_moto": [6, 14], "_parked_moto": "owner ajmeri_gate/01, 02",
+     "handcart": [1, 3], "_handcart": "owner ajmeri_gate/01",
+     "plot_barricade": [1, 3], "_plot_barricade": "yellow Delhi Police barricades at the gate and the junction mouths (sheet Boundaries 4, 24, 26)"
+    },
+    "once": {
+     "_doc": "counted once in the places st01_dropoff and st01_gate (zone_views.json ST-01 places; report.once names the group when the dressing task draws them)",
+     "lamp_high_mast": [1, 1], "station_arch_sign": [1, 1], "plot_booth": [1, 1],
+     "police_booth": [1, 1], "_police_booth": "the red booth at the gate (owner ajmeri_gate/01)",
+     "wall_railing": [1, 1], "_wall_railing": "the iron railing round the gate island (owner ajmeri_gate/01 to 03), one run",
+     "veg_tree_peepal": [1, 1], "_veg_tree_peepal": "the big tree in the round stone planter on the island (owner ajmeri_gate/03)"
+    }
+   },
+   "life": {
+    "_doc": "GOLDEN_STREET.md section 6 rows for the forecourt; the zone_views.json ST-01 rows hold the ranges the scripts check",
+    "7": {"what": "vehicles inside the forecourt", "from": "autos, cabs, e-rickshaws, cycle rickshaws, scooters; no buses or trucks in the rows; private cars drop and go", "evidence": "st01_day_p1, st01_night_p1"},
+    "9": {"what": "porters", "from": "4 to 10 per 100 m of apron by day in red shirts with a brass arm badge, luggage on the head or on a flat trolley; fewer at night", "evidence": "block sheet purpose (porters in red); st01_dusk_p1"},
+    "10": {"what": "people in view", "from": "forecourt day 30 to 120, dusk 30 to 120, night 10 to 50; gate road day 8 to 40", "evidence": "st01_day_p1, st01_day_p2, st01_dusk_p1; night st01_night_p1, p2 (19:30)"},
+    "11": {"what": "behaviour", "from": "nobody in a line: drivers walk up to travellers and call fares, travellers cross the rows anywhere, a cop at the booth, families sitting on luggage on the apron", "evidence": "block sheet purpose; sheet Vendors and street life"},
+    "12": {"what": "animals", "from": "a stray dog or two on the apron, pigeons on the colonnade cornice", "evidence": "general; no photo shows them"}
+   }
+  },
+  "views": {"record": "harness/data/zone_views.json ST-01: 7 eye views (6 at 1.7 m, st01_auto_dropoff at 1.4 m in an auto entering the drop-off) and 1 top view at 320 m, each on walkable ground of final_network.json (node tools/plots/zone_ground.mjs --zone ST-01)", "board": "harness/data/benchmark.json views st01_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone ST-01", "target": "harness/data/target_board.json st01_transit_forecourt (its own frames: harness/design/target/ST-01/ and the owner's ajmeri_gate photos)"},
+  "uses": "M01 (step 4: the drop-off at the Ajmeri Gate forecourt before 6:10; step 5: the second passenger hails here), M07 (the three lives first meet: Danny finds Bittu at the stand, Meera arrives in a patrol car, the stand-off in the forecourt, Danny slips away through the station crowd), M08 (the elder at the auto stand, out through the galis), M51 (Station district, act 4); station fares; chain 13"
+ }
+}
