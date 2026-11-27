@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T16:13:29.625Z",
+  "updated": "2026-11-27T16:13:33.521Z",
   "phases": [
     {
       "id": "P0",
@@ -17753,7 +17753,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-368: add the ST-01 restyle to harness/data/blueprints/gb_road_ajmeri_gate.json so studygate counts the blueprint (READY), checked by this task's bake. Ajmeri Gate's network point stands on an island 29 m off Asaf Ali Road, not in the carriageway (moving it is a map bend: owner first). P2-383 lifts the gate from landmarks_markers.json into the registry."
+      ],
       "created": "2026-11-25T10:04:25.566Z",
       "model": "opus",
       "type": "area",
