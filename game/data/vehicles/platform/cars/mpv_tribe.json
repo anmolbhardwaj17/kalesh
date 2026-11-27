@@ -1,0 +1,17 @@
+{
+  "_doc": "Build sheet mpv_tribe (P2-452): the Raunak Tribe, a seven seat MPV under four metres (parody of the Renault Triber), its body the imported model pack mpv_tribe (tools/vehicles/bodies/mpv_tribe.parts.json through the body intake, public/assets/vehicles/packs/mpv_tribe.glb) with the file's own wheels, on the mono_fwd chassis with the 1.0 three-cylinder (br10_72, its gearbox a stand-in: no published ratios). extra_mass_kg is the driver. zero_100_s is the sheet's 17.35 s (Autocar India 2020 road test, the manual) that mpv_tribe_accel holds it to within 15 percent. No public source gives the Triber's 100 to 0 m (the body file's sheet names the pages read): brake_100_m is mono_fwd's 44.5 m (the Dzire and Ertiga sheets), a named stand-in for the check, not a Tribe figure (decisions.md 2026-11-27 P2-452). The car bay: vehicle('use', {id: 'mpv_tribe'}); the street: --vehicle=mpv_tribe.",
+  "id": "mpv_tribe",
+  "name": "Raunak Tribe",
+  "chassis": "mono_fwd",
+  "body": "mpv_tribe",
+  "engine": "br10_72",
+  "extra_mass_kg": 75,
+  "paints": "car",
+  "_paints": "A colour of the car list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd), as the other imported family cars.",
+  "wear": 0.1,
+  "camera_view": "wide",
+  "rim": "alloy_6",
+  "zero_100_s": 17.35,
+  "brake_100_m": 44.5,
+  "_brake_100_m": "stand-in: mono_fwd's stop_from_100_m (the Dzire's 44.66 and the Ertiga's 44.49 m); no public source gives the Triber's"
+}
