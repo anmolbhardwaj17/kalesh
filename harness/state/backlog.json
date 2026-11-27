@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T01:19:30.250Z",
+  "updated": "2026-11-27T01:19:33.754Z",
   "phases": [
     {
       "id": "P0",
@@ -16322,7 +16322,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.797Z",
@@ -16330,7 +16330,10 @@
       "type": "system",
       "lane": "cars",
       "order": 60,
-      "started": "2026-11-26T21:53:49.032Z"
+      "started": "2026-11-26T21:53:49.032Z",
+      "done": "2026-11-27T01:19:33.735Z",
+      "summary": "Wheel damage (toe and camber bends, punctures with the tyre squashed, sag), engine health with grey then black smoke (24 particles, no shadow), dead engine. Bent toe 1.9 deg drifts 3.62 m, a 5.25 percent steer holds it; puncture 31.5 mm lower, top speed 30 percent down; black smoke 0 to 100 in 1.87x; camber 6.0 deg; repair() returns stock. Checked (orchestrator): platform_pull, platform_engine_damage, car_accel, car_brake, auto_tip, scooter_stable ok, godot test 458/0",
+      "commit": "9117d026"
     },
     {
       "id": "P2-339",
