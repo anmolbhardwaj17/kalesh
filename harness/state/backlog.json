@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T18:44:57.821Z",
+  "updated": "2026-11-27T18:46:46.605Z",
   "phases": [
     {
       "id": "P0",
@@ -24704,6 +24704,31 @@
       "notes": [],
       "created": "2026-11-27T18:39:55.691Z",
       "type": "vehicle"
+    },
+    {
+      "id": "P2-635",
+      "phase": "P2",
+      "title": "golden_pd01_empty_car unstable: a traffic body passes the empty car without slowing in some runs",
+      "desc": "Checkpoint 2026-11-28 on ce1a4df6 (load 20 to 30): two runs, two different faults. Run 1 passed the script but logged 2 console errors at exit ('1 shaders of type SceneForwardClusteredShaderRD were never freed', '1 RID allocations were leaked at exit', a known load pattern) and its staging walk stalled at 10.8 of 12 m. Run 2 failed: '1 bodies that reached the car passed it without stopping or slowing to a crawl (1.5 m/s)'. Find which body kind passes (likely a two-wheeler squeezing past, or an agent whose scan missed the parked car's turned box) and make the rule hold every run; make the staging walk reliable. A flakecheck of 3 runs passes.",
+      "accept": [
+        "golden_pd01_empty_car passes 3 runs of 3 with real inputs, 0 console errors (or only the known exit leak lines, noted), every body that reaches the car stops, crawls or queues (printed per run)",
+        "The staging walk reaches its mark in every run",
+        "Traffic scenarios and golden_pd01_solid stay green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [
+        "P2-576"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:46:46.603Z",
+      "type": "bug"
     }
   ]
 }
