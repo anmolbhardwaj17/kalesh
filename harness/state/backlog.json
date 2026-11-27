@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T12:34:43.967Z",
+  "updated": "2026-11-27T12:50:47.472Z",
   "phases": [
     {
       "id": "P0",
@@ -17410,7 +17410,8 @@
       "status": "doing",
       "attempts": 1,
       "notes": [
-        "Checkpoint 2026-11-27: the view pd02_dome_from_east has no dome in frame: re-aim it at the Sis Ganj Sahib dome or rename it."
+        "Checkpoint 2026-11-27: the view pd02_dome_from_east has no dome in frame: re-aim it at the Sis Ganj Sahib dome or rename it.",
+        "Orchestrator round 1 read (pd02_gurudwara_front_day, p2371_side_by_side_day): the front reads as a long flat beige brick wall with rows of plain arched windows, like a fort wall, not the white marble face of Sis Ganj Sahib; the gold domes are small and hidden behind the parapet; the gateway is a dark void; a dark band across the forecourt. Round 2 (blocker a player sees at a famous place): a white marble front (the owner's tex_marble_white_gurudwara on main; add a kit path for an asset texture by id), the gold domes and finials large and seen from the Chowk as in photo C7, door leaves or a lit hall in the gateway, forecourt paving, pd02_dome_from_east re-aimed. Then merge main in and run the layers pass once."
       ],
       "created": "2026-11-25T10:04:25.564Z",
       "model": "opus",
