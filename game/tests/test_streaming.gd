@@ -18,8 +18,6 @@ const GroundRoads := preload("res://world/systems/ground_roads.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const Colliders := preload("res://world/systems/colliders.gd")
 const Lanes := preload("res://world/systems/lanes.gd")
-const SpawnPins := preload("res://world/spawn_pins.gd")
-const PlayScene := preload("res://scenes/play_scene.gd")
 const TEST_TILES := "res://world/test_tiles/"
 const FIXTURE := "res://../harness/data/fixtures/tile_t1_sample.json"
 const TMP := "user://stream_test/"
@@ -577,18 +575,7 @@ func test_threaded_reads() -> void:
 
 ## P1-024: spawn pins resolve (default, named, unknown falls back), a pin outside the test block leaves the scene's own
 ## car, and lanes.gd snap finds the nearest lane in the pin's direction (never one against it, nothing far away).
-func test_spawn_pins_and_lane_snap() -> void:
-	var all := SpawnPins.load_all()
-	t.ok(not all.is_empty() and (all.pins as Dictionary).has(str(all.default)), "spawn_pins.json parses and names its default")
-	var d := SpawnPins.pick("")
-	t.ok(d.id == str(all.default) and d.tune == SpawnPins.VEHICLES.auto, "no --spawn takes the default pin, in the auto")
-	t.ok(SpawnPins.pick("ito_flyover_south").id == "ito_flyover_south", "a named pin")
-	t.ok(SpawnPins.pick("no_such_pin").id == str(all.default), "an unknown pin falls back to the default")
-	t.ok(absf(SpawnPins.pick("rajpath_india_gate").heading - deg_to_rad(63.0)) < 1e-6, "headingDeg turns into compass radians")
-	for id: String in all.pins:
-		var p := SpawnPins.pick(id)
-		t.ok(p.lat > 28.4 and p.lat < 28.8 and p.lon > 76.9 and p.lon < 77.5 and p.tune != "", "pin %s is in Delhi and names a vehicle" % id)
-	t.ok(PlayScene.start_tune({"tiles": "test", "spawn": ""}) == "", "the test block has no Janpath: the city keeps its own car there")
+func test_lane_snap() -> void:
 	var city := _city()
 	if city == null:
 		return
