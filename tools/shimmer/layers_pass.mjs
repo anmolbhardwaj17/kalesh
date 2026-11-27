@@ -8,6 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { SETS, pinSet } from '../../harness/bin/genstore.mjs';
 import { MANIFEST, NOT_TILES, adoptable, entryOf, kitsLine, manifestOf, planLine, planOf, restamp, shards, staleTiles } from './layers_plan.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -164,6 +165,9 @@ export async function layersPass(flags, root = DEFAULT_ROOT) {
   console.log(`layers ${folder}: ran ${ran.size} of ${tindex.tiles.length} tiles in ${secs(tRun)} s, kept ${r.keep.length} (${restamped} restamped), removed ${r.gone.length}; whole pass ${secs(Date.now() - t0)} s (plan ${secs(tPlan)} s)`);
   console.log(`layers ${folder}: ${idx.tiles} tiles, ${idx.instances} placements, ${idx.fights} fights, ${idx.left} left, ${idx.moves} stepped, ${idx.drops} left out (bake ${idx.bakeHash}, library ${idx.lib})`);
   console.log(`layers digest ${folderDigest(out)}`);
+  // P2-512: the layers folders are gitignored; their pin (game/data/layers/<folder>.pin) and the shared store carry them
+  const gset = SETS.find((s) => path.join(root, s.dir) === out);
+  if (gset) { const p = pinSet(root, gset); if (p.status === 'pinned') console.log(`layers pin ${gset.pin}: ${p.digest.slice(0, 12)}${p.changed ? ' (written: commit it)' : ' (unchanged)'}`); }
   if (missed.length) console.error(`layers: no result for ${missed.length} tiles (${missed.slice(0, 10).join(', ')}): they stay stale`);
   if (idx.leftTiles.length) console.log(`  tiles with fights left: ${idx.leftTiles.join(', ')}`);
   return bad.length || missed.length ? 1 : idx.left ? 1 : 0;

@@ -1,0 +1,54 @@
+{
+ "_doc": "P2-512 generated set layers_test: game/data/layers/test_tiles is gitignored; this pin names its files (sha256, bytes). node harness/bin/genstore.mjs ensure gives a checkout these files from the store; rebuild: node harness/bin/shimmer.mjs layers --set test",
+ "set": "layers_test",
+ "dir": "game/data/layers/test_tiles",
+ "digest": "485440b90480cdb8d1f047aa3ba9979d84b2930136a98ed4d55a1698059d3271",
+ "files": 11,
+ "bytes": 75929,
+ "list": {
+  "-3_-6.json": [
+   "20826a1188c09690708e7d539c5cf3c8b125bf573a4bc0b6be88a4af26c20eab",
+   23827
+  ],
+  "-3_-7.json": [
+   "d781977149656abb326da80017041c063e6da8fa27aea5727cc5cd669ffb89e0",
+   5762
+  ],
+  "-3_-8.json": [
+   "bf0005319ecac190e700b60128682058f12dc3e32193b966a7f724b91f11f728",
+   641
+  ],
+  "-4_-7.json": [
+   "0c0ae7e8d77c333c6c39c1c5a549db57f7cc681e8e649bd36e9432bca341213f",
+   12165
+  ],
+  "-4_-8.json": [
+   "385e2004af158751ab5a6819d30b4cc549835cee6d8ac80c7e1f8a05a2f64d8f",
+   792
+  ],
+  "8_-5.json": [
+   "25080e21cde1b652ce9f5d0298313dc817eb8eb05f347e72b903326eadf42f30",
+   16570
+  ],
+  "8_-6.json": [
+   "9d58355f42b966d7c88c756db6e227cf950d5c007da40b1bc5cfb7c830c9bd36",
+   9633
+  ],
+  "9_-5.json": [
+   "04e4bcd0167ca1c35acace69b6edfd74c421e6a4e5614d8ef5f6f9c19ba5f3eb",
+   142
+  ],
+  "9_-6.json": [
+   "6e8eda15fc522b8e8e3f5bc70c19bd66e1edb43ba5187105a824899d12db7ec2",
+   3611
+  ],
+  "index.json": [
+   "190a4ce025d3598f0d1997c90af07ad820d4c5f46a3b49070936df494ba44bcd",
+   494
+  ],
+  "inputs.json": [
+   "eea3b374a682358d81d9d15ead3e8060c4b615ec5b35e1688b3d59f6d3ea4651",
+   2292
+  ]
+ }
+}

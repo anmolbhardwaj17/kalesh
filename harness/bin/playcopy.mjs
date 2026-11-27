@@ -34,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, R, PATHS, readJSON } from './lib.mjs';
 import { resolveGodot, errorLines, stripAnsi, windowArgs, windowEnv, startWindowHider, startFocusGuard } from './godot.mjs';
 import { provideTiles, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
+import { ensure as ensureGenerated, storeDir } from './genstore.mjs';
 import { zoneCounts } from './zones.mjs';
 
 export const COPY_ROOT = R('harness', 'reports', 'play');
@@ -165,6 +166,9 @@ async function buildCopy(sha, dest, { staleFrame = false, tilesFrom = ROOT } = {
     execFileSync('git', ['archive', '--format=tar', '-o', tar, sha, 'game', 'public'], { cwd: ROOT });
     execFileSync('tar', ['-xf', tar, '-C', tmp]);
     if (!fs.existsSync(path.join(tmp, 'game', 'project.godot'))) throw new Error(`commit ${sha} has no game/project.godot`);
+    // P2-512: the test tile block and the layers JSON are gitignored: the commit's pins name them, the shared store gives them
+    const gen = ensureGenerated(tmp, { store: storeDir(ROOT) }).filter((r) => !['ok', 'none', 'restored'].includes(r.status));
+    if (gen.length) throw new Error(gen.map((r) => `${r.set} ${r.status}: ${r.reason}`).join('; '));
     // the baked tiles are gitignored: the copy gets the full set from the main checkout when it is the one the commit expects (P1-018)
     const tiles = provideTiles(tmp, tilesFrom);
     if (!tiles.ok) throw new Error(tiles.reason);

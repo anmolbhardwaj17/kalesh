@@ -25,6 +25,7 @@ import { waitForPredicate, waitForError } from './waitpredicate.mjs';
 import { LOAD_PER_CORE_MAX } from './perfgate.mjs';
 import { ROW_RATIO_MAX, judgeCost, judgeRatio, pairStats, pairText, perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 import { ROOT, config } from './lib.mjs';
+import { ensure as ensureGenerated } from './genstore.mjs';
 import { loadZone } from '../../tools/plots/zone_views.mjs';
 
 export const kind = 'godot';
@@ -74,6 +75,8 @@ export function engineArgs(env = process.env) {
 
 /** The engine; `gl` is filled from the first game's hello (adapter, driver). */
 export async function launch() {
+  // P2-512: the test tile block and the layers JSON are gitignored; give this checkout the set its pins name first
+  if (!process.env.HARNESS_EXPORTED_APP) for (const r of ensureGenerated(ROOT)) if (!['ok', 'none'].includes(r.status)) console.log(`genstore ${r.set}: ${r.status} (${r.reason})`);
   // HARNESS_EXPORTED_APP: run the scenarios on an exported build (godotclient.mjs launchGame), no engine lookup.
   const exportedBin = process.env.HARNESS_EXPORTED_APP || '';
   const g = exportedBin ? { path: exportedBin, cfg: godotConfig() } : await resolveGodot({ allowDownload: true });

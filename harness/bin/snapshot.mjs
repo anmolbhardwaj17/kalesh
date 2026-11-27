@@ -8,6 +8,7 @@
 // P2-306: the gitignored test inputs (data/pilot*, data/ual, the other data/ folders, harness/reports/map without its
 // pictures) are cloned from the main checkout too (snapinputs.mjs), so npm test in the snapshot runs the same tests as
 // in the main checkout; the last line says whether the builder's quick run covers the snapshot (freshreport --tree).
+// P2-512: the generated sets (game/world/test_tiles/, game/data/layers/) come from the shared store by their pins (genstore.mjs).
 // Snapshot the builder's commit before any score, rule or merge commit lands on top of it.
 // Usage: node harness/bin/snapshot.mjs [<commit>] [--name verify2]   (--name: a second snapshot folder for the lane 2 verifier)
 import fs from 'node:fs';
@@ -17,6 +18,7 @@ import { ROOT, R } from './lib.mjs';
 import { provideTiles } from './tileset.mjs';
 import { provideInputs } from './snapinputs.mjs';
 import { provideDress } from './snapdress.mjs';
+import { ensure as ensureGenerated, storeDir } from './genstore.mjs';
 
 const USAGE = 'Usage: node harness/bin/snapshot.mjs [<commit>] [--name <folder>]   (default HEAD into .worktrees/verify; --name verify2 for the lane 2 verifier)';
 const sh = (c, cwd = ROOT) => execSync(c, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -45,6 +47,12 @@ if (!fs.existsSync(nm)) fs.symlinkSync(R('node_modules'), nm, 'dir');
 const tiles = provideTiles(WT, ROOT);
 if (!tiles.ok) { console.log(`SNAPSHOT ${sha} at ${WT} STOPPED: ${tiles.reason}`); process.exit(1); }
 if (tiles.status !== 'none') console.log(`tiles: ${tiles.status} (${tiles.reason})`);
+// P2-512: the generated sets (test tile block, per-tile layers JSON) are gitignored; the commit's pins name them and the
+// shared store gives them (the post-checkout hook did it already when the commit has the hooks; this covers the rest).
+const gen = ensureGenerated(WT, { store: storeDir(ROOT) });
+const genBad = gen.filter((r) => !['ok', 'none', 'restored'].includes(r.status));
+if (genBad.length) { console.log(`SNAPSHOT ${sha} at ${WT} STOPPED: ${genBad.map((r) => `${r.set} ${r.status}: ${r.reason}`).join('; ')}`); process.exit(1); }
+if (gen.some((r) => r.status !== 'none')) console.log(`generated sets: ${gen.map((r) => `${r.set} ${r.status}`).join(', ')}`);
 // The street dressing (game/world/tiles/dress.json and dress/) is regenerated without a rebake, so the tile check above keeps
 // an older copy: clone the main checkout's dress when it is consistent and made for these tiles (P2-315, snapdress.mjs).
 const dress = provideDress(WT, ROOT);

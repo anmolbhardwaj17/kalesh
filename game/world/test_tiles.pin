@@ -1,0 +1,62 @@
+{
+ "_doc": "P2-512 generated set test_tiles: game/world/test_tiles is gitignored; this pin names its files (sha256, bytes). node harness/bin/genstore.mjs ensure gives a checkout these files from the store; rebuild: npm run bake -- pilot --tiles 8_-6,9_-6,8_-5,9_-5,-4_-7,-3_-7,-4_-8,-3_-8,-3_-6 --out game/world/test_tiles --offline && node harness/bin/genstore.mjs pin test_tiles",
+ "set": "test_tiles",
+ "dir": "game/world/test_tiles",
+ "digest": "98a74300ba2d104a93777bd5b7eff0c4546b6f573beafb57aee37798ce5e74d9",
+ "files": 13,
+ "bytes": 12830083,
+ "list": {
+  "-3_-6.ktl": [
+   "9e18265ec4dfa1a2d6dfe971fc78776d96ff3ca283aa3e3096c7d42f760ad7c5",
+   2136752
+  ],
+  "-3_-7.ktl": [
+   "bd8c8473801b7fd08574adc6900caa2d3c1c7bd8bfa6b69afe8643fdb51543fa",
+   1497261
+  ],
+  "-3_-8.ktl": [
+   "dc509f21e6d8117e6114db1dc1d3cb282f7a36bc02f58e8f6638a3c540e9a9a7",
+   1099300
+  ],
+  "-4_-7.ktl": [
+   "3052d92be885b7185fabbc7ebc648aca4f012a48d6dd9019d6192d8b504ae207",
+   1287964
+  ],
+  "-4_-8.ktl": [
+   "f01f6c3072ea6f3657702143b04c3c60a3f7e86863415b5d300190ffe7ba66dd",
+   999776
+  ],
+  "8_-5.ktl": [
+   "2709ddd86181a582fe420ffc7e01b5608f7af3c60e90ea13dbbceec42be6a076",
+   1387680
+  ],
+  "8_-6.ktl": [
+   "619b1e9263303a67deb002a61fe2bee906de11b17faf2ac2f74a45f99fdf7699",
+   864976
+  ],
+  "9_-5.ktl": [
+   "b91a31090edff05bcb4780d7fb60689a953d3c3359272bad24f5473c7269c8f1",
+   1634820
+  ],
+  "9_-6.ktl": [
+   "916a9906ef6e196db886daf71c5016fd71153c8ab12856054bf3807ee57b5624",
+   1474592
+  ],
+  "access.json": [
+   "5ef3d3b43cde1749e31c86319ac616a41fa6554b7406522c92ab08c457847a17",
+   54878
+  ],
+  "index.json": [
+   "134163d4d89a2a6dda8b1ae2869d3abc2680d91c92cd8c04d282e6f12d292e32",
+   6806
+  ],
+  "infra.json": [
+   "edb413056539f827896664e6bfe7ee9fb327b1dacf92c5b37e04f5279b8c5b0f",
+   61095
+  ],
+  "landmarks.json": [
+   "b5674ba44a0278197aae51c8956d4eff8754642c41e4b18925007d34a64d9ef6",
+   324183
+  ]
+ }
+}

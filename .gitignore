@@ -65,3 +65,10 @@ harness/design/reference/games/**/*.jp*g
 harness/design/reference/games/**/*.webp
 # P2-249: the index of those local frames (sources, why, confidence) stays local with them
 harness/design/reference/games/frames.json
+# P2-512 generated sets: the test tile block and the per-tile layers JSON are gitignored; each commit carries a pin
+# (game/world/test_tiles.pin, game/data/layers/*.pin) and harness/bin/genstore.mjs gives a checkout the files from the
+# shared content store .genstore/ of the main checkout (git hooks in .githooks/, npm run build, npm test, snapshot, play copy)
+game/world/test_tiles/
+game/data/layers/tiles/
+game/data/layers/test_tiles/
+.genstore/
