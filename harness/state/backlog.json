@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:54:42.995Z",
+  "updated": "2026-11-27T19:54:46.928Z",
   "phases": [
     {
       "id": "P0",
@@ -24785,12 +24785,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T18:46:46.603Z",
       "type": "bug",
-      "started": "2026-11-27T18:48:14.277Z"
+      "started": "2026-11-27T18:48:14.277Z",
+      "done": "2026-11-27T19:54:46.892Z",
+      "summary": "Root cause: e-rickshaw 152, behind a scooter slowing into the queue, swung out 10.9 m behind the empty car at 3.53 m/s (the 'slow' habit); second fault: the pull-out check used the scan's room, 2 m short of the real gap, so a scooter stood behind the car for good. Fix: traffic_geo still_ahead (a car nobody drives in the path within 24 m) blocks a swing-out at speed; room_ahead judges a pull-out from the real bumper gap; the staging walk mark at 4 m and a missed mark fails the run. golden_pd01_empty_car 3/3 at load 11 to 16, 0 console errors, the car moved 0 m, 0 contacts, the walk reached its mark every run; test_traffic_empty_car failed 2 before, 7/7 after. Checked (orchestrator, 4d61c248): test_traffic 23/23, test_traffic_empty_car 7/7. Left in P2-629: one staging lane where an auto never moves over; golden_pd01_solid staging under load.",
+      "commit": "7fcf72dc"
     },
     {
       "id": "P2-636",
