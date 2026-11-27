@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:27:21.641Z",
+  "updated": "2026-11-27T10:27:25.089Z",
   "phases": [
     {
       "id": "P0",
@@ -20406,8 +20406,8 @@
     {
       "id": "P2-473",
       "phase": "P2",
-      "title": "Trees on the frame: avenue rows by road class, parks, OSM trees and the Ridge forest",
-      "desc": "Replan RP-96 step 6 of 7 (the owner's bar: trees in every area). The same vegetation build on the frame-only tiles, now for trees: avenue rows along arterial and Lutyens-type roads by zone set (neem, peepal, jamun, arjun, gulmohar from the build's species table), trees in parks and ruins zones, OSM natural=tree nodes and tree_row ways from the frame extract (data/frame/osm/frame.osm.pbf) carried through the warp (tools/bake/frame/warp.ts), and the Ridge and Sanjay Van (zone set ridge_forest) as a dense kikar and babool forest. Uses the layered crowns of P2-436. Far views past the loaded ring stay as they are (the LOD rings of P2-012 are later). Scope: frame-only tiles, the rough nine views. Pillar 3.",
+      "title": "Trees on the frame: avenue rows by road class, parks and OSM trees",
+      "desc": "Replan RP-96 step 6 of 7 (the owner's bar: trees in every area). The same vegetation build on the frame-only tiles, now for trees: avenue rows along arterial and Lutyens-type roads by zone set (neem, peepal, jamun, arjun, gulmohar from the build's species table), trees in parks and ruins zones, OSM natural=tree nodes and tree_row ways from the frame extract (data/frame/osm/frame.osm.pbf) carried through the warp (tools/bake/frame/warp.ts), and the Ridge and Sanjay Van (zone set ridge_forest) as a dense kikar and babool forest. Uses the layered crowns of P2-436. Far views past the loaded ring stay as they are (the LOD rings of P2-012 are later). Scope: frame-only tiles, the rough nine views. Pillar 3. REVIEW 2026-11-27 (Fable): the Ridge and Sanjay Van forest moved to its own task. The far rings exist now (P2-554): trees past the full ring are the far meshes' zone colour.",
       "accept": [
         "Tree counts per district printed; from 120 m over ix_ridge_cross and lm_hanuman_statue the ridge_forest zones show canopy over 60 percent of their ground (measured on the shot); 0 trees on a road, footpath or kerb",
         "Committed planting data for trees 25 MB or less (printed)",
