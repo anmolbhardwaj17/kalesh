@@ -58,6 +58,9 @@ var susp_x := PackedFloat32Array()
 var wheel_spin := PackedFloat32Array()
 var wheel_slip := PackedFloat32Array()
 var wheel_locked := PackedByteArray()
+## The drive force each wheel's tyre put on the road this tick (N, after the grip circle; 0 on a wheel the engine does
+## not drive). P2-447: the probes read which axle the engine drives.
+var wheel_drive := PackedFloat32Array()
 
 var _n := 0
 var _hard := PackedVector3Array()
@@ -176,7 +179,7 @@ func setup(t: Tune) -> void:
 		arr.resize(_n)
 	for arr in [_steers, _drives, _front, _hit]:
 		arr.resize(_n)
-	for arr in [_spin, susp_len, susp_force, susp_x, wheel_spin, wheel_slip]:
+	for arr in [_spin, susp_len, susp_force, susp_x, wheel_spin, wheel_slip, wheel_drive]:
 		arr.resize(_n)
 	wheel_locked.resize(_n)
 	for i in _n:

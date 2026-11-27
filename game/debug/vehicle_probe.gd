@@ -120,6 +120,8 @@ func info(v: Node) -> Dictionary:
 		"camera": {"view": cam.view, "lookingBack": cam.looking_back, "fov": cam.fov} if cam != null and "view" in cam else null,
 		# the drivetrain (P2-327): null for a tune that drives the gear table
 		"rpm": eng.get("rpm"), "load": eng.get("load"), "engine": eng if not eng.is_empty() else null,
+		# P2-447: the drive force each tyre put on the road on the last tick (N; front left, front right, then the rear)
+		"wheelDriveN": Array(v.wheel_drive).map(func(f: float) -> float: return roundf(f)) if "wheel_drive" in v else null,
 	}
 
 
