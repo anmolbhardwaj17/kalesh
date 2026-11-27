@@ -62,6 +62,7 @@
     { "match": "^veh_suv_bichhoo$", "height": [1.7, 2.0], "footprint": [4.4, 4.9], "note": "P2-339: the Bichhoo SUV (Scorpio N class), 4.662 by 1.917 by 1.857 m from the dimension sheet" },
     { "match": "^lm_jain_temple$", "height": [10, 32], "footprint": [20, 60], "note": "P2-275 the Digambar Jain Lal Mandir: two storeys to a 10.6 m parapet, shikharas to about 24 m, a 32 by 41 m plan" },
     { "match": "^lm_jama_masjid$", "height": [35, 50], "footprint": [60, 120], "note": "40 m minarets" },
+    { "match": "^lm_gurudwara$", "height": [20, 35], "footprint": [30, 90], "note": "P2-628: Gurudwara Sis Ganj Sahib front, built 29.12 m to the dome finial (P2-371)" },
     { "match": "^lm_war_memorial$", "height": [12, 20], "footprint": [5, 250], "note": "15.5 m obelisk inside the circles" },
     { "match": "^lm_cp_circle$", "height": [8, 30], "footprint": [100, 700] },
     { "match": "^lm_(hyderabad|baroda|patiala|jaipur|bikaner)_house$", "height": [10, 30], "footprint": [30, 140], "note": "P2-121 princely houses: two tall storeys, 12 to 15 m to the parapet, the dome over it; plans 45 m (Baroda) to 130 m (Hyderabad) across" },
