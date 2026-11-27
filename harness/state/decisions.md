@@ -823,6 +823,8 @@ The traffic e-rickshaw is a procedural model (proc_veh_erickshaw) like the bus, 
 ## 2026-11-28 South spine references (P2-589)
 Seven area sheets, one per zone, because the seven zones have different street types. Photos with people as the subject (a medical camp, shrine worshippers, a qawwali performance) were left out under the GAME.md respect rule. Lights with no free dated photo stay open with a labelled stand-in line, never an owner photo request.
 
+## 2026-11-28 Hauz Khas and Mehrauli references (P2-590)
+Where no recent free photo exists, old Commons photos are labelled stand-ins (the HM-07 baraat photos are Pushkar 2008 and Odisha 2018, not Delhi); no photo requests, per the owner (he takes no photos).
 ## 2026-11-28 The Maroota Sultan, the owner car (P2-568)
 The Mercedes 560 SEL file comes in as the Maroota Sultan, fitted by its wheelbase (5.278 m long with US bumpers), left hand drive as drawn, on a new sedan_rwd chassis (M117 class engine, 4-speed box as a named proxy, brake 42 m stand-in). Owner 2026-11-28: "can u make mercedes 560 sel as a main car in play latest build": normal play starts in the Sultan; harness runs keep the pin car; --vehicle still wins.
 ## 2026-11-28 Studs: white lane studs only on fast roads, glints keep their colour (P2-652)
