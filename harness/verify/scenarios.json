@@ -941,7 +941,7 @@
           "timeout": 900000
         }
       ],
-      "_note": "P2-330 perf. The GPU cost of the bay's test row (40 parked in bands, 16 traffic bodies of suv_mule's versions) in bay_row: car('rowshow') on against off, the perf window method of platform_exhaust_cost (quiet machine, same-run reference, 8 alternating pairs, the largest dropped); budget 0.4 ms (the vehicles line of section 9). GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged."
+      "_note": "P2-330 perf. The GPU cost of the bay's test row (40 parked in bands, 16 traffic bodies of suv_mule's versions) in bay_row: car('rowshow') on against off, the perf window method of platform_exhaust_cost (quiet machine, same-run reference, 8 alternating pairs, the largest dropped). P2-464: the reference row of the platform bodies, a record: the 0.4 ms street target (the vehicles line of section 9, P2-454) is printed, not judged (params budgetMs makes it a gate). GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged."
     },
     {
       "name": "platform_row_cost_bichhoo",
@@ -953,7 +953,7 @@
           "params": {"car": "suv_bichhoo"}
         }
       ],
-      "_note": "P2-344 perf. platform_row_cost with the imported Bichhoo (pack suv_bichhoo, its own wheels merged into the traffic levels): budget 0.4 ms in bay_row, the perf window method, the machine load printed."
+      "_note": "P2-344 perf. platform_row_cost with the imported Bichhoo (pack suv_bichhoo, its own wheels merged into the traffic levels): in bay_row, the perf window method. P2-464: the suv_mule row is measured after it in the same session and window, and the Bichhoo passes at a cost ratio of 1.35 or less (decisions 2026-11-26; perfwindow.mjs judgeRatio), not judged at load over 6; prints both rows, the ratio, the load and the 0.4 ms street target (P2-454). Run with --jobs 1."
     },
     {
       "name": "platform_row_cost_bands",
@@ -965,7 +965,7 @@
           "params": {"car": "suv_bichhoo", "bands": true}
         }
       ],
-      "_note": "P2-455 perf. platform_row_cost_bichhoo with the parked cost split by band (car('rowshow', {kind: 'band:<name>:colour|shadow'}), 4 pairs each): which band of the bay row costs what. A record for the budget, not a gate."
+      "_note": "P2-455 perf. platform_row_cost_bichhoo with the parked cost split by band (car('rowshow', {kind: 'band:<name>:colour|shadow'}), 4 pairs each): which band of the bay row costs what. A record for the budget, not a gate (the mule row and the ratio are measured as in platform_row_cost_bichhoo)."
     },
     {
       "name": "platform_car_cost",

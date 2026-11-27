@@ -23,7 +23,7 @@ import { makeGame, makeWindow, evaluateIn } from './godotshim.mjs';
 import { waitWithBudget } from './budgetwait.mjs';
 import { waitForPredicate, waitForError } from './waitpredicate.mjs';
 import { LOAD_PER_CORE_MAX } from './perfgate.mjs';
-import { judgeCost, pairStats, pairText, perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
+import { ROW_RATIO_MAX, judgeCost, judgeRatio, pairStats, pairText, perfWindowConfig, readLoad, refKey, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 import { ROOT, config } from './lib.mjs';
 import { loadZone } from '../../tools/plots/zone_views.mjs';
 
@@ -459,6 +459,8 @@ function scriptGlobals(ctx) {
         pairText,
         verdict: (o = {}) => windowVerdict({ limit: cfg.quietLoad, maxRefRatio: cfg.maxRefRatio, quietRefMs, ...o }),
         judge: judgeCost,
+        judgeRatio: (o = {}) => judgeRatio({ limit: cfg.quietLoad, ...o }),
+        ratioMax: ROW_RATIO_MAX,
         text: windowText,
       };
     })(),

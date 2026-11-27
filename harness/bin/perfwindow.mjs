@@ -31,6 +31,9 @@
 //       harness/reports/perf/session_<date>.json: the wait, each scenario's numbers, and its perf window verdict. With no
 //       clean window in the time it records "not judged" and exits 0 (--anyway still runs them, every number not judged).
 //       It never asks anyone to pause anything: the other project keeps running and the session waits for it.
+//   node harness/bin/perfwindow.mjs --ratio <body ms>/<mule ms> [--load <n>] [--max-ratio 1.35]
+//       judges a platform car row against the suv_mule row of the same session (P2-464, judgeRatio): ok at ratio <= the
+//       line, fail over it (exit 1), not judged at load over the quiet limit. Wrong flag: this usage, exit 2.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -153,6 +156,24 @@ export function judgeCost({ ms, budget, clean, label = 'cost' }) {
   return ms <= budget ? { level: 'ok', message: `${label} ${ms.toFixed(3)} ms, budget ${budget} ms` } : { level: 'fail', message: `${label} ${ms.toFixed(3)} ms, budget ${budget} ms` };
 }
 
+/** The ratio line of a platform car row (decisions.md 2026-11-26 "Platform car row cost judged against the mule row"). */
+export const ROW_RATIO_MAX = 1.35;
+
+/**
+ * A cost judged against a reference cost of the same session (P2-464): the platform car body's row against the suv_mule
+ * row, measured in the same quiet window. 'ok' at ratio <= maxRatio, else 'fail'; 'not_judged' when the load read around
+ * the two rows went over the quiet limit (`loadMax` > `limit`), when the window was not clean (`clean` false) or when the
+ * reference has no positive reading. Returns {level, ratio, maxRatio, message}.
+ */
+export function judgeRatio({ ms, refMs, maxRatio = ROW_RATIO_MAX, loadMax = null, limit = PERF_WINDOW_DEFAULTS.quietLoad, clean = true, label = 'cost', refLabel = 'reference' }) {
+  const ratio = num(ms) && num(refMs) && refMs > 0 ? r3(ms / refMs) : null;
+  const nums = `${label} ${num(ms) ? ms.toFixed(3) : '-'} ms against ${refLabel} ${num(refMs) ? refMs.toFixed(3) : '-'} ms: ratio ${ratio == null ? '-' : ratio.toFixed(2)}, line ${maxRatio}`;
+  if (num(loadMax) && loadMax > limit) return { level: 'not_judged', ratio, maxRatio, message: `${nums}; not judged: load ${loadMax.toFixed(1)} over the quiet limit ${limit}` };
+  if (clean === false) return { level: 'not_judged', ratio, maxRatio, message: `${nums}; not judged: not a quiet window` };
+  if (ratio == null) return { level: num(ms) ? 'not_judged' : 'fail', ratio, maxRatio, message: `${nums}; ${num(ms) ? `not judged: no ${refLabel} reading` : 'no reading'}` };
+  return { level: ratio <= maxRatio ? 'ok' : 'fail', ratio, maxRatio, message: nums };
+}
+
 /** "load 2.1 at start (limit 6, waited 0 s), max 2.4; ref 19.80 ms x1.01; clean" for logs and reports. */
 export function windowText(w) {
   if (!w) return 'perf window n/a';
@@ -223,7 +244,7 @@ function HEADER_USAGE() {
   return out.join('\n');
 }
 
-const CLI_FLAGS = new Set(['session', 'wait-min', 'poll-min', 'anyway', 'build', 'dry', 'now', 'help', 'h']);
+const CLI_FLAGS = new Set(['session', 'wait-min', 'poll-min', 'anyway', 'build', 'dry', 'now', 'ratio', 'load', 'max-ratio', 'help', 'h']);
 const CLI_BOOLS = new Set(['anyway', 'build', 'dry', 'now', 'help', 'h']);
 
 /** Parses the CLI. Returns {opts} or {error}. */
@@ -239,7 +260,16 @@ export function parseSessionArgs(argv) {
     o[m[1]] = v;
   }
   if (o.help || o.h) return { opts: o };
-  if (!o.now && !o.session) return { error: 'name --session <scenarios> or --now' };
+  if (o.ratio != null) {
+    const m = /^([0-9.]+)\/([0-9.]+)$/.exec(String(o.ratio));
+    if (!m || !(Number(m[1]) >= 0) || !(Number(m[2]) > 0)) return { error: `--ratio wants <body ms>/<mule ms>, got ${o.ratio}` };
+    o.bodyMs = Number(m[1]);
+    o.muleMs = Number(m[2]);
+    for (const k of ['load', 'max-ratio']) if (o[k] != null && !(Number(o[k]) >= 0)) return { error: `--${k} must be a number, got ${o[k]}` };
+    return { opts: o };
+  }
+  if (o.load != null || o['max-ratio'] != null) return { error: '--load and --max-ratio go with --ratio' };
+  if (!o.now && !o.session) return { error: 'name --session <scenarios>, --ratio or --now' };
   for (const k of ['wait-min', 'poll-min']) if (o[k] != null && !(Number(o[k]) >= 0)) return { error: `--${k} must be a number of minutes, got ${o[k]}` };
   if (o.session) o.scenarios = String(o.session).split(',').map((x) => x.trim()).filter(Boolean);
   if (o.session && !o.scenarios.length) return { error: '--session needs at least one scenario name' };
@@ -256,6 +286,11 @@ async function cli(argv) {
   if (error) { console.log(`perfwindow: ${error}\n\n${SESSION_USAGE}`); return 2; }
   if (opts.help || opts.h) { console.log(SESSION_USAGE); return 0; }
   const cfg = perfWindowConfig();
+  if (opts.ratio != null) {
+    const v = judgeRatio({ ms: opts.bodyMs, refMs: opts.muleMs, maxRatio: opts['max-ratio'] != null ? Number(opts['max-ratio']) : ROW_RATIO_MAX, loadMax: opts.load != null ? Number(opts.load) : null, limit: cfg.quietLoad, label: 'body row', refLabel: 'mule row' });
+    console.log(`${v.level === 'not_judged' ? 'NOT JUDGED' : v.level.toUpperCase()}: ${v.message}`);
+    return v.level === 'fail' ? 1 : 0;
+  }
   if (opts.now) {
     const l = readLoad();
     console.log(`load ${l} (limit ${cfg.quietLoad}): ${l <= cfg.quietLoad ? 'a quiet window' : 'not quiet'}`);
