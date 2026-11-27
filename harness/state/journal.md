@@ -951,3 +951,43 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 19:49 [P2-554] start (attempt 1): Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge
 - 2026-11-27 19:50 [P2-574] added: Course 0 to 100 runs quick for every small car (Tribe 19 percent, Desire, Yatriga, Balloono 7 to 9 percent) (type vehicle)
 - 2026-11-27 19:52 [P2-452] partial: mpv_tribe_accel 13.98 s against 14.75 to 19.95: the course runs quick for every small car (7 to 9 percent), so the fix is in the course model (P2-574), not this pack; forced past the one-partial-per-lane rule for that reason. Critic score and the quiet perf window still due (follow-up P2-574, lane cars)
+- 2026-11-27 19:52 [P2-453] start (attempt 1): Imported car 6 of 6: 2020 Maruti Suzuki Alto 800 as hatch_aalu through the body intake, with its own wheels
+- 2026-11-27 19:57 [P2-547] done: Flood fittings' box-shaped spill decals replaced by small round pools (flood_light.gd pool(), POOL_R 3.2 m, gate 3.6 m, soft edge); moat spill radius follows. Owner's view (16 m over the inner lawns at the Chhatta Chowk) before and after: square 13 x 10 m patches at 0.97 luma gone, round pools about 6 m across at 0.58 against the face wash 0.47; straight-down pool_rings largest ring step 0.046 (limit 0.08). test_golden_lights 4/4, Godot suite 511/511, typecheck and build ok, 0 console errors. verify --quick red only on the known inspector test P2-560 (vitest 2474/2475). Checked (orchestrator): pool_rings vitest 2/2, test_golden_lights 4/4 rerun, before/after sheet and the straight-down shot read. Polish: inner floods stand about 7 m off the faces they wash (P2-308); floods under the Chhatta Chowk roof at z -4278; moat view not re-shot.
+- 2026-11-27 19:58 mentor message mmwz2tr8k handled (triage answer): Two tracks. Rough whole map (map lane) now: far rings, then road surfaces, ground by district, verges, trees, a fly menu for every district, then plain building masses (P2-554, P2-567, P2-469 to P2-475). Full quality zones: PD-02 Chandni Chowk now (P2-372 to P2-375), then PD-07 Kagazi Bazaar and ST-01 Ajmeri Gate; CP-05 Connaught Place is the fourth, sized from those three.
+- 2026-11-27 19:59 [P2-546] start (attempt 1): Traffic slides sideways when it changes lane or passes the player: steer, turn the body, then go
+- 2026-11-27 20:00 [P2-575] added: Route fixtures stale after the P2-371 bake: regenerate stream_routes, city_routes and city_paths for bake 05ec4734077f47 (type tooling)
+- 2026-11-27 20:00 [P2-575] start (attempt 1): Route fixtures stale after the P2-371 bake: regenerate stream_routes, city_routes and city_paths for bake 05ec4734077f47
+- 2026-11-27 20:01 [P2-575] done: P2-371 rebaked the pilot in lane2 (05ec4734077f47) without regenerating the route fixtures, and the main checkout still held bake 0bc6df466336bd. Cloned lane2's tiles into the main checkout (old set kept in the scratchpad), ran gen_stream_routes, gen_city_routes and gen_city_paths. Checked: tileset.mjs check TILES ok 389 tiles, no FIXTURE STALE; snapshot.mjs of 9f3b7415 ok (godot import ok).
+- 2026-11-27 20:03 [P2-576] added from note mmwz2ziyn (triage broken): Traffic shoves the player's empty car out of its way instead of stopping and going round it
+- 2026-11-27 20:03 mentor message mmwz2ziyn handled (triage broken): Got it. Filed as a priority 1 bug: traffic will treat your empty car as an obstacle, stop behind it and steer round it (or queue on a narrow road), and never push it. It follows the lane change fix that is running now.
+- 2026-11-27 20:03 [P2-576] deps now: P2-546
+- 2026-11-27 20:06 mentor message mmwz33hkx handled (triage answer): Two full district builds at once would collide on the shared pilot bake and the machine is at load 11 to 12 of 12 cores. Proposed instead: a fifth lane for the next districts' zone studies (PD-07, ST-01, CP-05), light work, so their builds start the moment PD-02 is done. Waiting for a yes.
+- 2026-11-27 20:09 replan RP-120 from note mmwz37hcq: applied: DISTRICT PREP LANE on (project rules Modes, decisions.md): a fifth agent audits ZONE_BATCHES.md against all 82 blocks, then runs the zone studies in batch order, P2-367, P2-368, P2-390 first.
+- 2026-11-27 20:09 mentor message mmwz37hcq handled (triage direction): Started: a district prep lane. First a full audit of the district plan against all 82 blocks so nothing is missed, then the zone studies in batch order.
+- 2026-11-27 20:09 [P2-577] added: District plan audit: every one of the 82 blocks in the zone batches, with nothing missed (type planner)
+- 2026-11-27 20:09 [P2-577] start (attempt 1): District plan audit: every one of the 82 blocks in the zone batches, with nothing missed
+- 2026-11-27 20:25 added 43 tasks: P2-578, P2-579, P2-580, P2-581, P2-582, P2-583, P2-584, P2-585, P2-586, P2-587, P2-588, P2-589, P2-590, P2-591, P2-592, P2-593, P2-594, P2-595, P2-596, P2-597, P2-598, P2-599, P2-600, P2-601, P2-602, P2-603, P2-604, P2-605, P2-606, P2-607, P2-608, P2-609, P2-610, P2-611, P2-612, P2-613, P2-614, P2-615, P2-616, P2-617, P2-618, P2-619, P2-620
+- 2026-11-27 20:25 [P2-579] tagged: lane auto, look false
+- 2026-11-27 20:25 [P2-580] tagged: lane auto, look false
+- 2026-11-27 20:25 [P2-581] tagged: lane auto, look false
+- 2026-11-27 20:26 [P2-582] edited: accept
+- 2026-11-27 20:26 [P2-583] edited: accept
+- 2026-11-27 20:26 [P2-584] edited: accept
+- 2026-11-27 20:26 [P2-585] edited: accept
+- 2026-11-27 20:26 [P2-586] edited: accept
+- 2026-11-27 20:26 [P2-587] edited: accept
+- 2026-11-27 20:26 [P2-588] edited: accept
+- 2026-11-27 20:26 [P2-589] edited: accept
+- 2026-11-27 20:26 [P2-590] edited: accept
+- 2026-11-27 20:26 [P2-591] edited: accept
+- 2026-11-27 20:26 [P2-592] edited: accept
+- 2026-11-27 20:26 [P2-621] added: Quiet window perf for the whole map: stream_far_200, far_ring_cost_dk, boot cost and the perf scenario (type system)
+- 2026-11-27 20:27 [P2-593] edited: accept
+- 2026-11-27 20:27 [P2-554] partial: Perf not judged: every number taken at load 11 to 31 with five other agents running (far_ring_cost and boot cost unrun or noisy; stream_far_200 3 frames over 33 ms at load 22). Forced past the one-partial-per-lane rule because only a quiet window can close it, and the lanes are kept busy by the owner's request. (follow-up P2-621, lane map)
+- 2026-11-27 20:28 [P2-567] start (attempt 1): Whole map join: carve frame roads through the pilot ground at bridged ends, the M1147 mouth posts, boot cost of the city index
+- 2026-11-27 20:36 [P2-577] done: ZONE_BATCHES.md rewritten: coverage table 82 of 82 blocks (79 in 25 batches, 3 solo; reach A 67, S 8, H 7), all 67 missions map to batches, 31 owner picks, 41 landmarks, 31 Metro and 10 rail stations, 22 interchanges and 5 corridors each have a block; every batch names study, build and gate tasks; 43 tasks added (P2-578 prep lane tag, P2-579 to P2-581 real buildings beyond the pilot, P2-582 to P2-593 district references, P2-594 to P2-620 batch zone sheets); estimate 721 to 1,179 street hours, 24 to 39 days on both street lanes; 3 DEFERRED rows. Checked (orchestrator): the coverage one-liner prints 82 of 82, missing none, 67 of 67 missions.
+- 2026-11-27 20:39 [P2-578] start (attempt 1): Lane prep in the task tool: next, tag and partials know the district prep lane
+- 2026-11-27 20:39 [P2-367] start (attempt 1): PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views, gali target frames, delta kinds, light slot
+- 2026-11-27 20:43 [P2-622] added: npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs) (type bug)
+- 2026-11-27 20:43 [P2-622] start (attempt 1): npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs)
+- 2026-11-27 20:46 [P2-622] done: asset_library.mjs sync added lm_gurudwara (P2-371 had regenerated the reality catalog without a sync). asset_plan.test.mjs 13 of 13 (was 2 failed), sync covers 262 of 262 catalog kinds. The entry keeps the default sandstone slots: the material library has no marble material (the front is kit_stone with the owner's marble image); P2-572 can add one.

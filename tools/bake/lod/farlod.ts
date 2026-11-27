@@ -466,3 +466,71 @@ export function decodeKFL1(bytes: Uint8Array): { mesh: FarMesh; origin: V3 } {
   for (let i = 0; i < t * 3; i++) { m.idx.push(dv.getUint32(o, true)); o += 4; }
   return { mesh: m, origin };
 }
+
+// ---- the ground skirt past the map's edge (P2-554)
+
+/** How far the skirt runs past the map's edge, metres (until the region beyond the map, P2-039). */
+export const SKIRT_M = 3000;
+/** The skirt's colour: the bare ground's far colour half way to the haze (#e0cfae), so it reads as land in the haze. */
+export const SKIRT_RGB: V3 = [188, 174, 143];
+/** The skirt stands this far under the edge's ground, and drops this share of its distance from the edge. */
+export const SKIRT_SINK_M = 1.0;
+export const SKIRT_DROP = 0.01;
+/** Squares next to the map are cut into quads of this side (the edge's ground is followed), the rest are whole. */
+export const SKIRT_FINE_M = 50;
+
+/**
+ * The map squares (`map`: "tx_tz" keys of `size` metre squares) and the skirt squares round them: every square within
+ * `reach` metres of a map square (its nearest corner) that is not one, grouped by the `cell` metre cell it lies in.
+ * Returns the skirt squares per cell key "cx_cz", each list sorted, and the map's boundary squares.
+ */
+export function skirtSquares(map: Set<string>, size: number, reach: number, cell: number): { cells: Map<string, [number, number][]>; boundary: [number, number][] } {
+  const keys = [...map].map((k) => k.split('_').map(Number) as [number, number]);
+  const boundary = keys.filter(([x, z]) => {
+    for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) if (!map.has(`${x + dx}_${z + dz}`)) return true;
+    return false;
+  });
+  const n = Math.ceil(reach / size);
+  const out = new Map<string, [number, number][]>();
+  const seen = new Set<string>();
+  for (const [bx, bz] of boundary) {
+    for (let dz = -n; dz <= n; dz++) for (let dx = -n; dx <= n; dx++) {
+      const x = bx + dx, z = bz + dz, k = `${x}_${z}`;
+      if (map.has(k) || seen.has(k)) continue;
+      // the gap between the two squares (0 when they touch)
+      const gx = Math.max(0, Math.abs(dx) - 1) * size, gz = Math.max(0, Math.abs(dz) - 1) * size;
+      if (Math.hypot(gx, gz) > reach) continue;
+      seen.add(k);
+      const ck = `${Math.floor((x * size) / cell)}_${Math.floor((z * size) / cell)}`;
+      if (!out.has(ck)) out.set(ck, []);
+      (out.get(ck) as [number, number][]).push([x, z]);
+    }
+  }
+  for (const list of out.values()) list.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  return { cells: out, boundary };
+}
+
+/**
+ * The skirt of one cell: each square a flat-shaded run of quads whose corners stand at the ground of the nearest map
+ * point (`edge(x, z)` gives {h, d}: that ground height and the distance to it) less SKIRT_SINK_M and SKIRT_DROP of the
+ * distance, so the skirt never stands over the map's edge and falls gently away into the haze. Squares that touch the
+ * map are cut into SKIRT_FINE_M quads so the skirt follows the edge's ground.
+ */
+export function skirtMesh(squares: [number, number][], size: number, fine: (tx: number, tz: number) => boolean, edge: (x: number, z: number) => { h: number; d: number }, origin: V3): FarMesh {
+  const m = emptyMesh();
+  const [ox, oy, oz] = origin;
+  const y = (x: number, z: number): number => {
+    const e = edge(x, z);
+    return e.h - SKIRT_SINK_M - SKIRT_DROP * e.d;
+  };
+  for (const [tx, tz] of squares) {
+    const step = fine(tx, tz) ? SKIRT_FINE_M : size;
+    const n = Math.max(1, Math.round(size / step));
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const x0 = tx * size + (i * size) / n, x1 = tx * size + ((i + 1) * size) / n;
+      const z0 = tz * size + (j * size) / n, z1 = tz * size + ((j + 1) * size) / n;
+      quad(m, [[x0 - ox, y(x0, z0) - oy, z0 - oz], [x1 - ox, y(x1, z0) - oy, z0 - oz], [x1 - ox, y(x1, z1) - oy, z1 - oz], [x0 - ox, y(x0, z1) - oy, z1 - oz]], [0, 1, 0], SKIRT_RGB);
+    }
+  }
+  return m;
+}

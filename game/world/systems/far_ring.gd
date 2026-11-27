@@ -2,7 +2,9 @@
 ##   shells   ring 1: one baked mesh per 250 m tile (its buildings as height field blocks on its ground, made of
 ##            125 m raster cells merged per tile so a shell is one draw), loaded as the tile comes within about
 ##            900 m and shown while the tile's full detail is not live;
-##   skyline  ring 2: one baked mesh per 1 km cell of the map, all loaded at the start, drawn past `edge_m`.
+##   skyline  ring 2: one baked mesh per 1 km cell of the map, loaded within SKY_M of the focus (P2-554; all at the
+##            start before), drawn past `edge_m`; with it the ground skirt past the map's edge (P2-554, its own
+##            cells, drawn at every distance) and the horizon floor (far_floor.gdshader: the land on into the haze).
 ## The meshes are written by tools/bake/lod/build.ts into <tile folder>/lod/ (KFL1 files). The core says which cells
 ## come and go (register_ring, ring_enter, ring_exit); this file reads a file on a worker, makes its mesh there and
 ## adds the node on the main thread, at most ATTACH_PER_FRAME a frame. The hand-over between the rings and the
@@ -13,6 +15,16 @@ extends Node3D
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const SHADER := preload("res://world/lod/far_lod.gdshader")
+const FLOOR_SHADER := preload("res://world/lod/far_floor.gdshader")
+## (P2-554) The composite city's far meshes (npm run farlod:city), keyed by its compositeHash.
+const CITY_DIR := "res://world/tiles_city/"
+## (P2-554) The skyline and the skirt load within this many metres of the focus (and EDGE_PAST_SKY_M past the edge).
+const SKY_M := 4000.0
+const SKY_PAST_EDGE_M := 3000.0
+## The skirt's pseudo ring in the load queue.
+const RING_SKIRT := 3
+## The horizon floor's disc radius, metres (to well past where the earth would hide it).
+const FLOOR_M := 1.0e6
 ## Where the shells hand over to the skyline, metres from the camera over the ground, at the default full ring.
 const EDGE_M := 850.0
 ## The edge stays this far past the full ring when the full ring grows (fly mode, RingPlan.fly_reach).
@@ -34,6 +46,13 @@ var sky_mat: ShaderMaterial = null
 var shells := {}
 ## cell key -> MeshInstance3D
 var sky := {}
+## (P2-554) cell key -> MeshInstance3D: the ground skirt past the map's edge
+var skirt := {}
+var skirt_mat: ShaderMaterial = null
+var floor_node: MeshInstance3D = null
+var legacy := false
+## the most file bytes held at once (shells, sky and skirt) since the start
+var bytes_peak := 0
 ## node -> its ground square (Rect2 in world x, z) for the edge test
 var _rect := {}
 var meta := {}
@@ -41,15 +60,16 @@ var edge_m := EDGE_M
 var _jobs := {}
 var _ready_list: Array = []
 var _mutex := Mutex.new()
-var _tris := {"shells": 0, "sky": 0}
-var _bytes := {"shells": 0, "sky": 0}
+var _tris := {"shells": 0, "sky": 0, "skirt": 0}
+var _bytes := {"shells": 0, "sky": 0, "skirt": 0}
 ## running counts: shell tiles entered and left, shells hidden under a full tile and shown again
 var _count := {"entered": 0, "left": 0, "hid": 0, "showed": 0}
 
 
 ## Adds the far rings to a streamed world (game/world/world_stream.gd) when its folder has them. Null otherwise, with
 ## the reason printed (a folder baked before the far rings, or one whose far meshes belong to another bake).
-static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node) -> Node3D:
+## `legacy` keeps the P2-012 ring (every skyline cell at the start, no skirt or floor; `--style-off=farcity`).
+static func attach(world: Node3D, folder: String, bake_hash: String, stream: Node, legacy := false) -> Node3D:
 	var f := folder + "lod/index.json"
 	if not FileAccess.file_exists(f):
 		print("far ring: %s has no far meshes (node tools/bake/lod/build.ts)" % folder)
@@ -69,7 +89,18 @@ static func attach(world: Node3D, folder: String, bake_hash: String, stream: Nod
 	world.add_child(out)
 	stream.plan.radius[RingPlan.RING_SHELLS] = EDGE_M + 50.0
 	stream.register_ring(RingPlan.RING_SHELLS, out)
+	out.legacy = legacy
+	if legacy:
+		stream.register_ring(RingPlan.RING_SKYLINE, out)
+		return out
+	stream.plan.radius[RingPlan.RING_SKYLINE] = SKY_M
+	var extra: Array = []
+	for id: String in (parsed.get("skirt", {}) as Dictionary):
+		var p := id.split("_")
+		extra.append(Vector2i(int(p[0]), int(p[1])))
+	stream.add_sky_cells(extra)
 	stream.register_ring(RingPlan.RING_SKYLINE, out)
+	out._make_floor()
 	return out
 
 
@@ -79,6 +110,47 @@ func _init() -> void:
 	sky_mat = ShaderMaterial.new()
 	sky_mat.shader = SHADER
 	sky_mat.set_shader_parameter("sky", true)
+	# the skirt never hands over: drawn at every distance (it stands where no tile is)
+	skirt_mat = ShaderMaterial.new()
+	skirt_mat.shader = SHADER
+	skirt_mat.set_shader_parameter("edge_m", 1.0e9)
+
+
+## (P2-554) The horizon floor: one disc under the camera, drawn behind everything (far_floor.gdshader). Its height is
+## the map's lowest far ground less 20 m (the skirt cells' and skyline cells' lowest origin).
+func _make_floor() -> void:
+	var low := INF
+	for part: String in ["sky", "skirt"]:
+		var cells: Dictionary = meta.get(part, {})
+		for id: String in cells:
+			var o: Array = (cells[id] as Dictionary).get("origin", [])
+			if o.size() == 3:
+				low = minf(low, float(o[1]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	var v := PackedVector3Array([Vector3.ZERO])
+	var idx := PackedInt32Array()
+	const SEG := 48
+	for i in SEG:
+		var a := TAU * i / SEG
+		v.append(Vector3(cos(a) * FLOOR_M, 0.0, sin(a) * FLOOR_M))
+	for i in SEG:
+		idx.append_array([0, 1 + i, 1 + (i + 1) % SEG])
+	arrays[Mesh.ARRAY_VERTEX] = v
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := ShaderMaterial.new()
+	mat.shader = FLOOR_SHADER
+	mat.set_shader_parameter("floor_y", (low if is_finite(low) else 200.0) - 20.0)
+	floor_node = MeshInstance3D.new()
+	floor_node.name = "far_floor"
+	floor_node.mesh = mesh
+	floor_node.material_override = mat
+	floor_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	floor_node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	floor_node.custom_aabb = AABB(Vector3(-1.0e7, -1.0e5, -1.0e7), Vector3(2.0e7, 2.0e5, 2.0e7))
+	add_child(floor_node)
 
 
 func ring_enter(ring: int, cell: Vector2i) -> void:
@@ -90,10 +162,14 @@ func ring_enter(ring: int, cell: Vector2i) -> void:
 		_count.entered += 1
 		_load(ring, cell, dir + "lod/shells/%s.kfl" % id)
 	elif ring == RingPlan.RING_SKYLINE:
-		if sky.has(cell) or not (meta.get("sky", {}) as Dictionary).has(id):
-			return
-		sky[cell] = null
-		_load(ring, cell, dir + "lod/sky/%s.kfl" % id)
+		var has_sky := (meta.get("sky", {}) as Dictionary).has(id)
+		var has_skirt := (meta.get("skirt", {}) as Dictionary).has(id)
+		if has_sky and not sky.has(cell):
+			sky[cell] = null
+			_load(ring, cell, dir + "lod/sky/%s.kfl" % id)
+		if has_skirt and not skirt.has(cell):
+			skirt[cell] = null
+			_load(RING_SKIRT, cell, dir + "lod/skirt/%s.kfl" % id)
 
 
 func ring_exit(ring: int, cell: Vector2i) -> void:
@@ -106,6 +182,19 @@ func ring_exit(ring: int, cell: Vector2i) -> void:
 			_rect.erase(e.node)
 			(e.node as Node).queue_free()
 		shells.erase(cell)
+	elif ring == RingPlan.RING_SKYLINE:
+		# (P2-554) the skyline and the skirt of a cell past SKY_M go
+		for part: Array in [[sky, "sky"], [skirt, "skirt"]]:
+			var d: Dictionary = part[0]
+			if not d.has(cell):
+				continue
+			var mi: Variant = d[cell]
+			if mi != null:
+				_tris[part[1]] -= int((mi as Node).get_meta("tris", 0))
+				_bytes[part[1]] -= int((mi as Node).get_meta("bytes", 0))
+				_rect.erase(mi)
+				(mi as Node).queue_free()
+			d.erase(cell)
 
 
 func _load(ring: int, cell: Vector2i, path: String) -> void:
@@ -170,6 +259,8 @@ func _process(delta: float) -> void:
 		shells_mat.set_shader_parameter("edge_m", e)
 		sky_mat.set_shader_parameter("edge_m", e)
 		core.plan.radius[RingPlan.RING_SHELLS] = e + 50.0
+		if not legacy:
+			core.plan.radius[RingPlan.RING_SKYLINE] = maxf(SKY_M, e + SKY_PAST_EDGE_M)
 	# a shell shows while its tile's full detail is not live, and fades out under it
 	var step := delta / FADE_S
 	var cam := get_viewport().get_camera_3d()
@@ -228,19 +319,26 @@ func _collect() -> void:
 			push_warning("far ring: %s" % r.error)
 			continue
 		var is_sky: bool = r.ring == RingPlan.RING_SKYLINE
-		if (is_sky and not sky.has(r.cell)) or (not is_sky and not shells.has(r.cell)) or r.mesh == null:
+		var is_skirt: bool = int(r.ring) == RING_SKIRT
+		if (is_sky and not sky.has(r.cell)) or (is_skirt and not skirt.has(r.cell)) or (not is_sky and not is_skirt and not shells.has(r.cell)) or r.mesh == null:
 			continue  # the cell left while it was read
 		var mi := MeshInstance3D.new()
 		mi.mesh = r.mesh
-		mi.material_override = sky_mat if is_sky else shells_mat
+		mi.material_override = sky_mat if is_sky else (skirt_mat if is_skirt else shells_mat)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		mi.position = r.origin
-		mi.name = "far_%s_%d_%d" % ["sky" if is_sky else "shell", r.cell.x, r.cell.y]
+		mi.name = "far_%s_%d_%d" % ["sky" if is_sky else ("skirt" if is_skirt else "shell"), r.cell.x, r.cell.y]
+		mi.set_meta("tris", int(r.tris))
+		mi.set_meta("bytes", int(r.bytes))
 		add_child(mi)
 		var box: AABB = (r.mesh as ArrayMesh).get_aabb()
 		_rect[mi] = Rect2(r.origin.x + box.position.x, r.origin.z + box.position.z, box.size.x, box.size.z)
-		if is_sky:
+		if is_skirt:
+			skirt[r.cell] = mi
+			_tris.skirt += int(r.tris)
+			_bytes.skirt += int(r.bytes)
+		elif is_sky:
 			sky[r.cell] = mi
 			_tris.sky += int(r.tris)
 			_bytes.sky += int(r.bytes)
@@ -253,6 +351,7 @@ func _collect() -> void:
 			mi.visible = s.vis > 0.0
 			_tris.shells += int(r.tris)
 			_bytes.shells += int(r.bytes)
+		bytes_peak = maxi(bytes_peak, int(_bytes.shells) + int(_bytes.sky) + int(_bytes.skirt))
 
 
 func _exit_tree() -> void:
@@ -275,6 +374,13 @@ func info() -> Dictionary:
 	for cell: Vector2i in sky:
 		if sky[cell] != null:
 			sky_loaded += 1
+	var skirt_loaded := 0
+	for cell: Vector2i in skirt:
+		if skirt[cell] != null:
+			skirt_loaded += 1
 	return {"edgeM": edge_m, "shells": {"held": shells.size(), "shown": shown, "pending": pending, "tris": _tris.shells, "bytes": _bytes.shells},
-		"sky": {"cells": sky.size(), "loaded": sky_loaded, "tris": _tris.sky, "bytes": _bytes.sky}, "bakeHash": meta.get("bakeHash", ""),
+		"sky": {"cells": sky.size(), "loaded": sky_loaded, "tris": _tris.sky, "bytes": _bytes.sky},
+		"skirt": {"cells": skirt.size(), "loaded": skirt_loaded, "tris": _tris.skirt, "bytes": _bytes.skirt},
+		"bytes": int(_bytes.shells) + int(_bytes.sky) + int(_bytes.skirt), "bytesPeak": bytes_peak, "skyM": core.plan.radius[RingPlan.RING_SKYLINE],
+		"folder": dir, "composite": bool(meta.get("composite", false)), "floor": floor_node != null and floor_node.visible, "bakeHash": meta.get("bakeHash", ""),
 		"counts": _count.duplicate()}

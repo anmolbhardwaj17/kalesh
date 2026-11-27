@@ -175,7 +175,16 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
 	_lane_systems(dir)
-	if not "far" in off.split(","): FarRing.attach(self, dir, index.bake_hash, core)
+	if not "far" in off.split(","):
+		# (P2-554) the composite city's own far meshes cover the whole map (npm run farlod:city); the pilot's otherwise
+		var far: Node3D = null
+		# `--style-off=farcity` keeps the P2-012 far ring (the pilot's meshes, every skyline cell at the start, no skirt or
+		# floor): the before of P2-554 for the boot A/B
+		var legacy := "farcity" in off.split(",")
+		if index.composite_hash != "" and not legacy:
+			far = FarRing.attach(self, FarRing.CITY_DIR, index.composite_hash, core)
+		if far == null:
+			FarRing.attach(self, dir, index.bake_hash, core, legacy)
 	CityJoin.attach(self)
 	LifeSystems.attach(self)
 	StreamCore.BootProfile.lap("setup")
