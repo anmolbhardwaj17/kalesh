@@ -22,6 +22,8 @@ uniform float drop = 0.11;
 /// so a walk well under the shop's plinth, seen from above, still lies behind the quad), not by the quad's own UV
 uniform int project = 0;
 uniform vec4 pool_box = vec4(1.35, 0.45, 2.4, 0.03);
+/// 0 drops the mouth pool (its quad collapses in vertex(): no cost), the tube halos stay (module_library.gd shop_pool)
+uniform int pool_on = 1;
 /// 1 for a vertical sign's spill: lit only when the bay's vertical cell is a glow box
 uniform int vertical_cells = 0;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -61,6 +63,9 @@ void vertex() {
 	tubeh = COLOR.g > 0.5 ? 1.0 : 0.0;
 	m_o = MODEL_MATRIX[3].xyz;
 	m_inv = project == 1 ? inverse(mat3(MODEL_MATRIX)) : mat3(1.0);
+	if (project == 1 && pool_on == 0 && halo < 0.5) {
+		lit = 0.0;
+	}
 	if (kit_night <= 0.001 || lit < 0.5) {
 		// by day (or for an unlit vertical sign) the quad collapses to a point: no pixel is drawn at all
 		VERTEX = vec3(0.0);

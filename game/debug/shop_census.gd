@@ -18,6 +18,9 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 	if b == null or b.get("root") == null:
 		return {"ok": false, "error": "city(shops): no buildings system in this city"}
 	var lib: RefCounted = b.lib
+	# (A/B) {pool: true|false} turns the open shops' pools on the walk on or off first (module_library.gd set_shop_pool)
+	if o.has("pool"):
+		lib.set_shop_pool(bool(o.pool))
 	var at: Variant = o.get("at", null)
 	var r2 := float(o.get("radiusM", 0.0))
 	r2 *= r2
@@ -69,4 +72,5 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		var n_shops := maxi(int(rep.shops), 1)
 		(rep.hours as Array).append({"hour": hours[k], "kitShut": snappedf(float(shuts[k]), 0.001), "open": opened[k],
 			"share": snappedf(float(opened[k]) / float(n_shops), 0.001), "openByKit": kit_open[k]})
+	rep["pool"] = bool(lib.shop_pool)
 	return {"ok": true, "result": rep}

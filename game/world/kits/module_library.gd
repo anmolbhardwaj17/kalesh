@@ -28,30 +28,25 @@ const ShopHours := preload("res://world/kits/shop_hours.gd")
 const ROOM_SHADER := preload("res://render/shaders/room_b.gdshader")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
 ## wall spill [x0, y0, x1, y1] or [], colour, vertical (lit only when the bay's vertical cell is a glow box)]. The light is
-## a second surface drawn additive (game/render/shaders/sign_pool.gdshader). (P2-435) No sign throws a spill quad on its
-## wall any more: the soft round spill read as a white oval pasted on the facade round every blade and box (look-judge
-## PD-01 v04, v05, v12, v17). A sign lights its wall by its own glow (the board's emission and the look's bloom); a front
-## board keeps its pool on the pavement. The vertical signs (vboard, vsign) throw no light surface at all.
+## a second surface drawn additive (sign_pool.gdshader). (P2-435) No wall spill any more (white ovals round the blades,
+## look-judge PD-01): a sign lights its wall by its own glow and bloom; vboard and vsign have no light surface.
 const POOLS := {
 	"glow": [[1.45, 2.1], [], Color(1.0, 0.86, 0.66), false],
 	"board_lamp": [[1.5, 2.1], [], Color(1.0, 0.72, 0.42), false],
 	"flex": [[1.5, 2.1], [], Color(1.0, 0.8, 0.56), false],
 }
-## (P2-435) An open shop's light on the pavement in front of it at night (its tube lights and lit room; the tube light
-## material's ground pool, gone with the shutter): [half width, z0, z1, ground y] in the module frame, the lit box the
-## shader projects onto whatever lies under it (sign_pool.gdshader `project`, `pool_box`).
+## (P2-435) An open shop's light on the walk at night (the tube light material's projected pool, gone with the shutter):
+## [half width, z0, z1, ground y] in the module frame (sign_pool.gdshader `project`, `pool_box`).
 const SHOP_MOUTH_POOL := [1.6, 0.45, 2.8, 0.03]
-## the light of a door's bulkhead lamp (a warm white bulb behind frosted glass)
-const DOOR_LIGHT := Color(1.0, 0.8, 0.58)
+const DOOR_LIGHT := Color(1.0, 0.8, 0.58)  # a door's bulkhead lamp: a warm white bulb behind frosted glass
 const KITS_PATH := "res://world/kits/kits.json"
 const TEX_DIR := "res://world/kits/textures/"
 ## tools/bake/areas/facade.ts PARTS, in its order
 const PARTS := ["gf_shop", "gf_door", "gf_plain", "gf_colonnade", "gf_arcade", "gf_gate", "up_window", "up_balcony", "up_jharokha", "up_blank", "up_strip", "up_glass", "roof_parapet"]
 ## the kit whose layers the far shells use (a middle wear, plain plaster)
 const SHELL_KIT := "hotel"
-## signs the shell walls of a kit's tiles carry (P2-048 fix round 3; kit_b shell_signs, shell_glow): how thickly, and
-## the share of the boards over shutters that are lit boxes. The old city, GB Road and Paharganj are wall to wall
-## boards (owner photos, signboards.md), Janpath and the offices carry fewer, Connaught Place few, Lutyens none.
+## signs on a kit's shell walls (P2-048; kit_b shell_signs, shell_glow): how thick, and the share of lit boxes over
+## shutters. Old city, GB Road, Paharganj wall to wall (owner photos); Janpath, offices fewer; CP few; Lutyens none.
 const SHELL_SIGNS := {
 	"gali": [1.0, 0.08], "bazaar": [0.95, 0.25], "hardware": [1.0, 0.1], "hotel": [1.0, 0.45],
 	"market": [0.55, 0.2], "office": [0.35, 0.3], "colonnade": [0.15, 0.6], "lutyens": [0.0, 0.0],
@@ -312,6 +307,14 @@ const COURSE_M := 0.085
 
 ## The additive glow round a shop's tube lights (P2-103): one material a kit (P2-435: its shop_late), a tube's cool white.
 var _tube_lights := {}
+## (P2-435) the open shops' pools on the walk (SHOP_MOUTH_POOL) on or off: --shop-pool=on|off, live by set_shop_pool
+static var shop_pool := not OS.get_cmdline_user_args().has("--shop-pool=off")
+
+
+func set_shop_pool(on: bool) -> void:
+	shop_pool = on
+	for m: ShaderMaterial in _tube_lights.values():
+		m.set_shader_parameter("pool_on", 1 if on else 0)
 
 
 func tube_light_material(kit := "") -> ShaderMaterial:
@@ -322,14 +325,12 @@ func tube_light_material(kit := "") -> ShaderMaterial:
 		_tube_light.resource_name = "kit_tube_light"
 		_tube_light.set_shader_parameter("shop_late", ShopHours.late_of(kit))
 		_tube_light.set_shader_parameter("tint", Vector3(0.78, 0.9, 1.0))
-		# (P2-435) the ground pool of an open shop's mouth (SHOP_MOUTH_POOL): what its tubes and lit room put on the
-		# pavement, a little under a lit sign's pool
+		# (P2-435) the open shop's mouth pool (SHOP_MOUTH_POOL), a little under a lit sign's pool
 		_tube_light.set_shader_parameter("gain", 0.3)
 		_tube_light.set_shader_parameter("drop", 1.4)
 		_tube_light.set_shader_parameter("project", 1)
-		var b: Array = SHOP_MOUTH_POOL
-		_tube_light.set_shader_parameter("pool_box", Vector4(b[0], b[1], b[2], b[3]))
-		_tube_light.set_shader_parameter("wall_gain", 0.0)
+		_tube_light.set_shader_parameter("pool_box", Vector4(SHOP_MOUTH_POOL[0], SHOP_MOUTH_POOL[1], SHOP_MOUTH_POOL[2], SHOP_MOUTH_POOL[3]))
+		_tube_light.set_shader_parameter("pool_on", 1 if shop_pool else 0)
 	return _tube_lights[kit]
 
 

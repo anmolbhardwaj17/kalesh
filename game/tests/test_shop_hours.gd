@@ -79,6 +79,12 @@ func test_an_open_shop_lights_the_pavement_in_front() -> void:
 	var tube: ShaderMaterial = lib.tube_light_material()
 	t.ok(lit > 0, "shop fronts with tubes carry a pool on the pavement (%d of %d)" % [lit, shops])
 	t.ok(float(tube.get_shader_parameter("gain")) > 0.2, "the tube light material lights its pool")
+	# (the A/B setting: --shop-pool=off, or set_shop_pool live, drops the pool and keeps the tube halos)
+	var was: bool = lib.shop_pool
+	lib.set_shop_pool(false)
+	t.ok(int(tube.get_shader_parameter("pool_on")) == 0, "set_shop_pool(false) turns the pool off on the kit's tube material")
+	lib.set_shop_pool(was)
+	t.ok(int(tube.get_shader_parameter("pool_on")) == (1 if was else 0), "and back")
 
 
 func test_the_gdscript_hours_carry_the_shader_tables() -> void:
