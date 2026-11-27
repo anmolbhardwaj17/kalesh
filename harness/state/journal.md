@@ -789,3 +789,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 12:19 [P2-448] start (attempt 1): Imported car 1 of 6: 2022 Maruti Suzuki Swift Dzire as sedan_desire through the body intake, with its own wheels
 - 2026-11-27 12:54 [P2-533] added: suv_street_drive p95 10.6 ms against the 10 ms warn line at the golden street (type system)
 - 2026-11-27 12:57 [P2-531] partial: suv_street_drive p95 10.61 ms against the 10 ms warn line (follow-up P2-533, lane main)
+- 2026-11-27 12:58 [P2-512] start (attempt 1): Generated binaries out of git: test tiles and per-tile JSON to LFS or regenerated
