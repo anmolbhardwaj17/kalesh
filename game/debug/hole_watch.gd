@@ -53,9 +53,9 @@ func _after_draw() -> void:
 	if city == null or not city.booted:
 		return
 	var pts: Array[Dictionary] = []
-	var target: Node3D = city.core.target as Node3D
-	if target != null and is_instance_valid(target):
-		pts.append({"what": "follow", "at": target.global_position})
+	var target: Variant = city.core.target
+	if is_instance_valid(target) and target is Node3D:
+		pts.append({"what": "follow", "at": (target as Node3D).global_position})
 	var fly := get_node_or_null("/root/FlyMode")
 	if fly != null and bool(fly.on) and fly.camera != null and is_instance_valid(fly.camera):
 		pts.append({"what": "camera", "at": fly.camera.global_position})
