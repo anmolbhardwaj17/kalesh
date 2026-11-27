@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T13:07:00.197Z",
+  "updated": "2026-11-27T13:08:33.462Z",
   "phases": [
     {
       "id": "P0",
@@ -22869,7 +22869,9 @@
       "kind": "task",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner downloads: Audi R8 as r8.fbx plus r8.textures.rar; Mercedes Benz 560 SEL as a .blend.zip (59.5 MB, full textures). The converter takes .blend (blender --background file.blend --python export), .fbx and .obj, unzips .zip (and .rar if a tool is present, else reports), and exports one GLB per car."
+      ],
       "created": "2026-11-27T13:04:41.257Z",
       "type": "tooling"
     },
