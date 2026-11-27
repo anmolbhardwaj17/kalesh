@@ -263,6 +263,13 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-swift-dzire-95451c00cb2d48778f67d798167e7237",
       "since": "P2-335"
+    },
+    {
+      "id": "body_mpv_yatriga",
+      "text": "Vehicle model \"2022 Suzuki Ertiga\" by BHP3D (https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b), changed: split into parts, simplified, repainted, badges and names removed; in game as the body mpv_yatriga",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b",
+      "since": "P2-335"
     }
   ]
 }

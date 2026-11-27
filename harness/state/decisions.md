@@ -644,3 +644,8 @@ By: builder P2-448.
 ## 2026-11-27 P2-512 not merged
 - Decision: P2-512 (generated binaries out of git) is built on its branch but not merged; the measured cause of repo growth is look_proof task shots and map renders, now P2-536.
 - Why: repogrowth.mjs showed 112.5 MB a day, of which the generated tile sets are 1.1 MB. Three git hooks and a shared store on every commit for 1 percent is not worth the risk to the three worktrees.
+
+## 2026-11-27: The Yatriga's 0 to 100 figure is the petrol manual road test, 12.1 s (P2-449)
+Decision: the mpv_yatriga sheet's zero_100_s is 12.1 s (Autocar India 2019 road test, the petrol manual column; Zigwheels 2019 gives 12 s), not the 13.9 s of the 2022 CNG review, and mpv_yatriga_accel holds the car to it within 15 percent (11.02 s measured, 9 percent quick, like the Dzire's 7 percent).
+Why: the 13.9 s is the heavier CNG car in its petrol mode; the build sheet drives the petrol manual at the base kerb mass, so the CNG figure held it to the wrong car (11.02 s failed its 11.81 s floor).
+By: builder P2-449.

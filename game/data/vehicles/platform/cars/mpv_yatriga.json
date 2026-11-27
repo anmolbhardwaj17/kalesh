@@ -1,0 +1,16 @@
+{
+  "_doc": "Build sheet mpv_yatriga (P2-449): the Maroota Yatriga, a seven seat MPV and a common Delhi taxi body, its body the imported model pack mpv_yatriga (tools/vehicles/bodies/mpv_yatriga.parts.json through the body intake, public/assets/vehicles/packs/mpv_yatriga.glb) with the file's own wheels, on the mono_fwd chassis with the K15C engine. extra_mass_kg is the driver. zero_100_s is the sheet's figure (Autocar India 2019 road test, 12.10 s, the petrol manual; P2-449 replaced the 13.9 s of the 2022 CNG review, a heavier car in petrol mode) that mpv_yatriga_accel holds it to within 15 percent; brake_100_m the sheet's 44.49 m (Zigwheels 2019 road test, the same body) for mpv_yatriga_brake. The car bay: vehicle('use', {id: 'mpv_yatriga'}); the street: --vehicle=mpv_yatriga.",
+  "id": "mpv_yatriga",
+  "name": "Maroota Yatriga",
+  "chassis": "mono_fwd",
+  "body": "mpv_yatriga",
+  "engine": "k15c_103",
+  "extra_mass_kg": 75,
+  "paints": "car",
+  "_paints": "A colour of the car list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd): the list holds the whites twice, so the Yatriga is most often white, as on Delhi's taxi stands.",
+  "wear": 0.1,
+  "camera_view": "wide",
+  "rim": "alloy_6",
+  "zero_100_s": 12.1,
+  "brake_100_m": 44.49
+}
