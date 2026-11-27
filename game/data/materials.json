@@ -106,6 +106,7 @@
     "character_lead": {"class": "character", "family": "lead_look", "detail": "image", "depth": "geometry", "rough": true, "wear": [], "exempt": "people stay clean (STYLE_BIBLE.md Materials and shading: grime never goes on people)"},
     "landmark_jali": {"class": "stone", "family": "jali", "detail": "procedural", "depth": "geometry", "rough": true, "wear": ["edge", "dust", "variation"],
       "debt": {"contact": "a screen set in its arch: the arch's frame covers its edge and the sill box of parts_fill.gd jali stands at its foot; no seam grime of its own"}},
+    "far_city": {"class": "stone", "family": "far_lod", "detail": "procedural", "depth": "none", "rough": false, "wear": [], "exempt": "the far city rings (P2-012, P2-524): block shells past the streamed ring (about 200 m and beyond, faded out under a live tile) and the skyline past 850 m, under the city's haze: a block's colour and its window pattern are all that read there, no surface is readable"},
     "landmark_far": {"class": "stone", "family": "landmark_haze", "detail": "procedural", "depth": "geometry", "rough": true, "wear": ["variation"], "exempt": "a landmark's far levels (350 m and beyond) under their own haze: no surface is readable there"},
 
     "emit_lamp_head": {"class": "emitter", "family": "lamp_head", "exempt": "light emitter: a street lamp's lens"},
@@ -145,6 +146,7 @@
     "res://vehicles/shaders/vehicle_p_glass.gdshader": "vehicle_glass",
     "res://vehicles/platform/exhaust_shimmer.gdshader": "overlay_exhaust_shimmer",
     "res://characters/rig/lead_look.gdshader": "character_lead",
+    "res://world/lod/far_lod.gdshader": "far_city",
     "res://world/landmarks/landmark_haze.gdshader": "landmark_far",
     "res://world/landmarks/landmark_haze_far.gdshader": "landmark_far",
     "res://world/landmarks/landmark_haze_air.gdshader": "landmark_far",
@@ -184,7 +186,6 @@
     "res://vehicles/shaders/headlight_pool.gdshader": "light, not a surface: the added glow a moving vehicle's headlamps throw on the road at night (P2-292, game/vehicles/headlight_pool.gd)",
     "res://characters/crowd/crowd_body.gdshader": "the street's people (P2-162): bodies skinned from a bone texture, clothes from the look texture",
     "res://ai/animal.gdshader": "the street's pigeons and dogs (P2-162), stand-in meshes",
-    "res://vehicles/platform/body/stripe.gdshader": "the stripe test of the body loft (P2-331): a debug material of the car bay's bay_zebra_* views, never on a car in the street",
-    "res://world/lod/far_lod.gdshader": "the far city rings (P2-012): plain coloured block shells and skyline cells past the streamed ring, vertex colour only, no library material; library materials for the far ring are P2-524's"
+    "res://vehicles/platform/body/stripe.gdshader": "the stripe test of the body loft (P2-331): a debug material of the car bay's bay_zebra_* views, never on a car in the street"
   }
 }

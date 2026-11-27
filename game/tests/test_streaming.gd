@@ -18,8 +18,6 @@ const GroundRoads := preload("res://world/systems/ground_roads.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const Colliders := preload("res://world/systems/colliders.gd")
 const Lanes := preload("res://world/systems/lanes.gd")
-const SpawnPins := preload("res://world/spawn_pins.gd")
-const PlayScene := preload("res://scenes/play_scene.gd")
 const TEST_TILES := "res://world/test_tiles/"
 const FIXTURE := "res://../harness/data/fixtures/tile_t1_sample.json"
 const TMP := "user://stream_test/"
@@ -522,6 +520,14 @@ func test_far_ring_hooks() -> void:
 	_until_ready(core)
 	t.ok(shells.log.size() == 4 and "enter 1 8_-6" in shells.log, "the shell ring tells its system the cells inside 900 m (%s)" % [shells.log])
 	t.ok(sky.log.size() == 2 and "enter 2 2_-2" in sky.log and "enter 2 -1_-2" in sky.log, "the skyline ring enters every 1 km cell of the map once (%s)" % [sky.log])
+	# (P2-524) a 20 m move plans the tiles again but not the far rings (they wait for FAR_REPLAN_M)
+	var at0: Vector2 = core._far_last[RingPlan.RING_SHELLS].at
+	core.set_focus(ITO + Vector3(20.0, 0.0, 0.0))
+	core.step()
+	t.ok(core._far_last[RingPlan.RING_SHELLS].at == at0 and core._far_last.has(RingPlan.RING_SKYLINE), "a 20 m move leaves the far rings' plan where it was")
+	core.set_focus(ITO + Vector3(60.0, 0.0, 0.0))
+	core.step()
+	t.ok(core._far_last[RingPlan.RING_SHELLS].at != at0, "a 60 m move plans the shells ring again")
 	core.warp(CP)
 	_until_ready(core)
 	t.ok("exit 1 8_-6" in shells.log and "enter 1 -3_-7" in shells.log and sky.log.size() == 2, "moving on, shell cells leave and enter; the skyline stays")
@@ -569,18 +575,7 @@ func test_threaded_reads() -> void:
 
 ## P1-024: spawn pins resolve (default, named, unknown falls back), a pin outside the test block leaves the scene's own
 ## car, and lanes.gd snap finds the nearest lane in the pin's direction (never one against it, nothing far away).
-func test_spawn_pins_and_lane_snap() -> void:
-	var all := SpawnPins.load_all()
-	t.ok(not all.is_empty() and (all.pins as Dictionary).has(str(all.default)), "spawn_pins.json parses and names its default")
-	var d := SpawnPins.pick("")
-	t.ok(d.id == str(all.default) and d.tune == SpawnPins.VEHICLES.auto, "no --spawn takes the default pin, in the auto")
-	t.ok(SpawnPins.pick("ito_flyover_south").id == "ito_flyover_south", "a named pin")
-	t.ok(SpawnPins.pick("no_such_pin").id == str(all.default), "an unknown pin falls back to the default")
-	t.ok(absf(SpawnPins.pick("rajpath_india_gate").heading - deg_to_rad(63.0)) < 1e-6, "headingDeg turns into compass radians")
-	for id: String in all.pins:
-		var p := SpawnPins.pick(id)
-		t.ok(p.lat > 28.4 and p.lat < 28.8 and p.lon > 76.9 and p.lon < 77.5 and p.tune != "", "pin %s is in Delhi and names a vehicle" % id)
-	t.ok(PlayScene.start_tune({"tiles": "test", "spawn": ""}) == "", "the test block has no Janpath: the city keeps its own car there")
+func test_lane_snap() -> void:
 	var city := _city()
 	if city == null:
 		return

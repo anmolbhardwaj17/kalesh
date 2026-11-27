@@ -1,41 +1,59 @@
-## city('lod') (P2-012): the far rings' numbers for the harness.
+## city('lod') (P2-012, P2-524): the far rings' numbers for the harness.
 ##   {}                 what the far ring holds (world_stream info farRing), the triangles drawn last frame and the
 ##                      no-LOD estimate round the focus: the triangles the tiles within `radius` (default 900 m, the
-##                      shells ring) would draw at full detail: their baked meshes (index.json triangles) plus their
-##                      facade module instances at the triangles a module instance has on the live tiles. People,
-##                      vehicles, trees and props are left out of the estimate (they are drawn in the measured count),
-##                      so the cut it gives is a floor.
+##                      shells ring) would draw at full detail. Per tile: its baked meshes (index.json triangles), its
+##                      facade module instances (placements) and its streamed items (the vegetation index's trees and
+##                      bushes, dress.json's props, plots.json's items), each at the full detail triangles of one such
+##                      item on the live tiles (`per`, below). Landmarks, the infrastructure kits, people and vehicles
+##                      are left out (drawn, not in the estimate), so the cut it gives is a floor.
+##                      `noLod.base` is the P2-012 estimate (meshes and modules only) for comparison.
+##   {calibrate: true}  measures `per` again (otherwise once a session, on the first call with live tiles): the full
+##                      detail triangles of one item of each kind on the live tiles: module MultiMeshes at their
+##                      mesh's triangles; trees, bushes and hedges (Veg slots 0 to 2, never the shadow copy) at LOD 0 of
+##                      their one mesh; the dressing's lod0 MultiMeshes (every level holds the tile's props of the
+##                      kind) and the plot meshes, parked models left out (their bands hold the same vehicles).
+##                      Walks the scene once (about 10 ms): call it before a measured window. Then a call is a loop
+##                      over index rows (well under 1 ms, `probeMs`).
 ##   {far: bool}        shows or hides the far rings (the cost A/B: the same view with and without them).
+##   {watch: true, everyS: 1, radius}  samples itself every everyS of sim from the game's own frame (no hook round
+##                      trip per sample: a call a second during city_lod_140's recording landed a frame over 33 ms);
+##                      {watch: false} stops and answers {samples: [{t, drawn, noLod, noLodBase, cut, cutBase, tiles,
+##                      shells, focus, probeMs}]} (P2-524).
 extends RefCounted
 
 const WorldFrame := preload("res://geo/world_frame.gd")
+const VEG_INDEX := "res://data/vegetation/index.json"
+
+## {per: {module, veg, dress, plots}, counts: {veg, dress, plots: {tile id: items}}, folder}
+static var _cal := {}
+## the running watch: {samples, every, next, radius, cb}
+static var _watch := {}
 
 
 static func run(city: Node, o: Dictionary) -> Dictionary:
+	var t0 := Time.get_ticks_usec()
 	var far: Node3D = city.get_node_or_null("FarRing")
 	if o.has("far"):
 		if far == null:
 			return {"ok": false, "error": "city(lod): no far ring in this world (bake it: node tools/bake/lod/build.ts)"}
 		far.visible = bool(o.far)
+	if o.has("watch"):
+		return _set_watch(city, o)
+	var folder: String = city.index.folder
+	if _cal.get("folder", "") != folder:
+		_cal = {"folder": folder, "counts": _counts(folder)}
+	if bool(o.get("calibrate", false)) or not _cal.has("per"):
+		var per := _per(city, _cal.counts)
+		if per.module > 0.0:
+			_cal.per = per
+	var per: Dictionary = _cal.get("per", {"module": 0.0, "veg": 0.0, "dress": 0.0, "plots": 0.0, "liveTiles": 0})
+	var counts: Dictionary = _cal.counts
 	var radius := float(o.get("radius", 900.0))
 	var focus: Vector3 = city.core.focus
-	# triangles of a facade module instance at full detail, from the live tiles' module MultiMeshes
-	var inst := 0
-	var inst_tris := 0
-	for n: Node in city.find_children("buildings_*", "MultiMeshInstance3D", true, false):
-		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
-		if mm == null or mm.mesh == null:
-			continue
-		var t := 0
-		for s in mm.mesh.get_surface_count():
-			var il: int = mm.mesh.surface_get_array_index_len(s)
-			t += (il if il > 0 else int(mm.mesh.surface_get_array_len(s))) / 3
-		inst += mm.instance_count
-		inst_tris += mm.instance_count * t
-	var per := float(inst_tris) / float(inst) if inst > 0 else 0.0
 	var tiles := 0
 	var mesh_tris := 0
 	var placements := 0
+	var items := {"veg": 0, "dress": 0, "plots": 0}
 	for t: Dictionary in city.index.raw.get("tiles", []):
 		var key := Vector2i(int(t.x), int(t.z))
 		if WorldFrame.tile_distance(key, focus.x, focus.z) > radius:
@@ -43,9 +61,124 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		tiles += 1
 		mesh_tris += int(t.get("triangles", 0))
 		placements += int(t.get("placements", 0))
-	var no_lod := mesh_tris + roundi(placements * per)
+		for k: String in items:
+			items[k] += int((counts[k] as Dictionary).get(str(t.id), 0))
+	var base := mesh_tris + roundi(placements * float(per.module))
+	var item_tris := roundi(items.veg * float(per.veg) + items.dress * float(per.dress) + items.plots * float(per.plots))
+	var no_lod := base + item_tris
 	var drawn := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
 	return {"ok": true, "result": {"far": far.call("info") if far != null else null, "farVisible": far.visible if far != null else false,
 		"drawnTris": drawn, "noLod": {"radiusM": radius, "tiles": tiles, "meshTris": mesh_tris, "placements": placements,
-		"moduleTrisPerInstance": snappedf(per, 0.1), "tris": no_lod}, "cut": 1.0 - float(drawn) / float(no_lod) if no_lod > 0 else 0.0,
-		"focus": [snappedf(focus.x, 0.1), snappedf(focus.z, 0.1)]}}
+		"moduleTrisPerInstance": snappedf(float(per.module), 0.1), "items": items, "itemTris": item_tris, "per": per, "base": base, "tris": no_lod},
+		"cut": 1.0 - float(drawn) / float(no_lod) if no_lod > 0 else 0.0, "cutBase": 1.0 - float(drawn) / float(base) if base > 0 else 0.0,
+		"focus": [snappedf(focus.x, 0.1), snappedf(focus.z, 0.1)], "probeMs": snappedf((Time.get_ticks_usec() - t0) / 1000.0, 0.01)}}
+
+
+## Item counts per tile id of the three streamed item kinds, from their index files (read once a session).
+static func _counts(folder: String) -> Dictionary:
+	var out := {"veg": {}, "dress": {}, "plots": {}}
+	var veg: Variant = _json(VEG_INDEX)
+	if veg is Dictionary:
+		out.veg = (veg as Dictionary).get("tiles", {})
+	var dress: Variant = _json(folder + "dress.json")
+	if dress is Dictionary:
+		var d: Dictionary = (dress as Dictionary).get("tiles", {})
+		for id: String in d:
+			out.dress[id] = int((d[id] as Array)[0]) if d[id] is Array else int(d[id])
+	var plots: Variant = _json(folder + "plots.json")
+	if plots is Dictionary:
+		out.plots = (plots as Dictionary).get("tiles", {})
+	return out
+
+
+static func _json(path: String) -> Variant:
+	if not FileAccess.file_exists(path):
+		return null
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
+
+## Triangles of a mesh at full detail (LOD 0: the index of every surface).
+static func _tris(mesh: Mesh) -> int:
+	if mesh == null:
+		return 0
+	var t := 0
+	for s in mesh.get_surface_count():
+		var il: int = mesh.surface_get_array_index_len(s)
+		t += (il if il > 0 else int(mesh.surface_get_array_len(s))) / 3
+	return t
+
+
+## The full detail triangles of one item of each kind, measured on the live tiles (see the header).
+static func _per(city: Node, counts: Dictionary) -> Dictionary:
+	var sums := {"veg": 0, "dress": 0, "plots": 0}
+	var live := {"veg": {}, "dress": {}, "plots": {}}
+	var inst := 0
+	var inst_tris := 0
+	for n: Node in city.find_children("buildings_*", "MultiMeshInstance3D", true, false):
+		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+		if mm != null and mm.mesh != null:
+			inst += mm.instance_count
+			inst_tris += mm.instance_count * _tris(mm.mesh)
+	for n: Node in city.find_children("Veg_*", "MultiMeshInstance3D", true, false):
+		var p := String(n.name).split("_")  # Veg_slot_cell_x_y_build
+		if p.size() < 6 or int(p[1]) > 2:
+			continue
+		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+		if mm != null:
+			sums.veg += mm.instance_count * _tris(mm.mesh)
+			live.veg["%s_%s" % [p[3], p[4]]] = true
+	for n: Node in city.find_children("Dress_*", "MultiMeshInstance3D", true, false):
+		var p := String(n.name).split("_")  # Dress_kind_lod<n>_x_y (the kind may hold _)
+		if p.size() < 5:
+			continue
+		live.dress["%s_%s" % [p[p.size() - 2], p[p.size() - 1]]] = true
+		if p[p.size() - 3] != "lod0":
+			continue
+		var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+		if mm != null:
+			sums.dress += mm.instance_count * _tris(mm.mesh)
+	for n: Node in city.find_children("Plots_*", "GeometryInstance3D", true, false):
+		var p := String(n.name).split("_")  # Plots_level_x_y; Plots_parked_* left out
+		if p.size() < 4 or p[1] == "parked":
+			continue
+		live.plots["%s_%s" % [p[p.size() - 2], p[p.size() - 1]]] = true
+		if n is MeshInstance3D:
+			sums.plots += _tris((n as MeshInstance3D).mesh)
+		elif n is MultiMeshInstance3D and (n as MultiMeshInstance3D).multimesh != null:
+			var mm: MultiMesh = (n as MultiMeshInstance3D).multimesh
+			sums.plots += mm.instance_count * _tris(mm.mesh)
+	var out := {"module": float(inst_tris) / float(inst) if inst > 0 else 0.0, "liveTiles": live.veg.size()}
+	for k: String in sums:
+		var items := 0
+		for id: String in live[k]:
+			items += int((counts[k] as Dictionary).get(id, 0))
+		out[k] = snappedf(float(sums[k]) / float(items), 0.1) if items > 0 else 0.0
+	return out
+
+
+static func _set_watch(city: Node, o: Dictionary) -> Dictionary:
+	var tree := city.get_tree()
+	if _watch.has("cb") and tree.process_frame.is_connected(_watch.cb):
+		tree.process_frame.disconnect(_watch.cb)
+	var samples: Array = _watch.get("samples", [])
+	_watch = {}
+	if not bool(o.watch):
+		return {"ok": true, "result": {"samples": samples}}
+	var every := maxf(0.1, float(o.get("everyS", 1.0)))
+	var w := {"samples": [], "every": every, "next": SimClock.t + every, "radius": float(o.get("radius", 900.0))}
+	var cb := func() -> void: _watch_tick(city, w)
+	w["cb"] = cb
+	_watch = w
+	tree.process_frame.connect(cb)
+	return {"ok": true, "result": {"watching": true, "everyS": every}}
+
+
+static func _watch_tick(city: Node, w: Dictionary) -> void:
+	if not is_instance_valid(city) or SimClock.t < float(w.next):
+		return
+	w.next = SimClock.t + float(w.every)
+	var r: Dictionary = run(city, {"radius": w.radius}).result
+	var f: Variant = r.far
+	(w.samples as Array).append({"t": snappedf(SimClock.t, 0.1), "drawn": r.drawnTris, "noLod": r.noLod.tris, "noLodBase": r.noLod.base,
+		"cut": snappedf(r.cut, 0.0001), "cutBase": snappedf(r.cutBase, 0.0001), "tiles": r.noLod.tiles,
+		"shells": (f as Dictionary).shells.shown if f is Dictionary else 0, "focus": r.focus, "probeMs": r.probeMs})
