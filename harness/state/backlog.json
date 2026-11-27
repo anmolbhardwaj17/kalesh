@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T07:41:08.384Z",
+  "updated": "2026-11-27T07:42:13.762Z",
   "phases": [
     {
       "id": "P0",
@@ -19655,7 +19655,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T22:10:48.925Z",
@@ -19664,7 +19664,10 @@
       "lane": "cars",
       "look": true,
       "order": 100,
-      "started": "2026-11-27T06:49:23.104Z"
+      "started": "2026-11-27T06:49:23.104Z",
+      "done": "2026-11-27T07:42:13.742Z",
+      "summary": "Dzire imported as sedan_desire on mono_fwd: pack check ok (33 parts, doors, bonnet and boot on hinges), needs within 1.9 percent of the sheet, file wheels under 1 mm off centre; player level 230k triangles, traffic levels 4.9k/2.0k/0.7k/0.1k with a 199 triangle cabin; 0 to 100 in 11.17 s (sheet 12.0), 100 to 0 in 42.78 m (44.66); row cost ratio 1.23 to the mule (0.4 ms street line not met, same as the mule); credits written. Checked (orchestrator, main merged in): platform_sedan_desire, sedan_desire_accel, sedan_desire_brake, car_accel 4/4 with 0 console errors, godot test 482/0, front34 and front shots read. Critic score due at the next checkpoint (FAST BUILD). Left over: grille badge void, 30 draw calls against 24, black square in the open boot (P2-535)",
+      "commit": "fc12ddbe"
     },
     {
       "id": "P2-449",
