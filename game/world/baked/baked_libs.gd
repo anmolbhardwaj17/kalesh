@@ -14,7 +14,8 @@
 ##
 ## `--style-off=baked` turns the store off (every library built in script, nothing written): the A/B of boot cost and
 ## pixels. An exported build trusts its baked files (its scripts are compiled, so their text cannot be hashed).
-## Thread safe: the landmark and infra builds read and write it from worker threads.
+## Thread safe: the landmark and infra builds read and write it from worker threads (a read off the main thread loads
+## on a Thread of its own, `_load`).
 extends RefCounted
 
 const DIR := "res://world/baked/lib/"
@@ -158,12 +159,24 @@ static func read(lib: String, id: String, key: String) -> Variant:
 			_count(lib, "miss", 0)
 			return null
 		p = DIR + lib + "/" + any[0]
-	var r := ResourceLoader.load(p, "", ResourceLoader.CACHE_MODE_IGNORE)
+	var r := _load(p)
 	if r == null or not r.has_meta("data") or (str(r.get_meta("key", "")) != key and not OS.has_feature("template")):
 		_count(lib, "stale", 0)
 		return null
 	_count(lib, "hit", Time.get_ticks_usec() - t0, "readMs")
 	return r.get_meta("data")
+
+
+## (P2-523) A stored file loaded off the main thread on a Thread of its own. ResourceLoader.load on a WorkerThreadPool
+## thread (Godot 4.7.2) leaks a load token at every call, and with CACHE_MODE_IGNORE a second load of the same path from
+## the pool returns null and leaks the loaded resource (so a tile read twice built its entry again in script and wrote it
+## back, and the tests failed at exit on 'Pages in use'). The same load on a plain Thread or the main thread is clean.
+static func _load(p: String) -> Resource:
+	if OS.get_thread_caller_id() == OS.get_main_thread_id():
+		return ResourceLoader.load(p, "", ResourceLoader.CACHE_MODE_IGNORE)
+	var th := Thread.new()
+	th.start(func() -> Resource: return ResourceLoader.load(p, "", ResourceLoader.CACHE_MODE_IGNORE), Thread.PRIORITY_NORMAL)
+	return th.wait_to_finish()
 
 
 ## Writes an entry (never in an exported build, never with the store off) and removes its files under other keys.

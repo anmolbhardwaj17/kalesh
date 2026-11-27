@@ -2,7 +2,8 @@
 ## The scaling review's (harness/design/audits/2026-11-27_SCALING_REVIEW.md) full-density stand-ins on top of the street:
 ##   {on: true, at: [x, z], y, ring: {innerM 200, outerM 900, cellM 125, perCell 36}, cars: [[x, z, heading deg]...],
 ##    people: 300, aa: a game/render/anti_alias.gd mode (off, fxaa, smaa, msaa2, taa, metalfx@s, fsr2@s, fsr1@s)}
-##   ring    a stand-in far ring: one merged mesh of building shells (boxes 8 to 40 m tall) per cell whose centre is
+##   ring    (P2-012: the world's real far rings when it has them, game/world/systems/far_ring.gd) or
+##           a stand-in far ring: one merged mesh of building shells (boxes 8 to 40 m tall) per cell whose centre is
 ##           innerM to outerM from `at`, the cost P2-012's merged shells would add (a plain material: a cost stand-in, not
 ##           the look). `y` the ground height to stand them on (the shells sink 6 m into it)
 ##   cars    one V2 physics car (vehicle.gd, not the player) at each point, driving slow circles (throttle 0.35, full lock)
@@ -54,6 +55,13 @@ func apply(o: Dictionary) -> Dictionary:
 ## Cells of cellM whose centre lies innerM to outerM from `at`; one MeshInstance3D a cell (one draw a cell, as a merged
 ## far shell would be), perCell boxes, seeded by the cell so every run builds the same ring.
 func _build_ring(at: Vector2, y: float, r: Dictionary) -> Dictionary:
+	# (P2-012) the real far rings replace the stand-in once the world has them: they are drawn in the base window too,
+	# so the worst window carries their cost without a second ring (`standIn: true` builds the boxes anyway)
+	var city := get_tree().get_first_node_in_group("world_stream")
+	var real: Node = city.get_node_or_null("FarRing") if city != null else null
+	if real != null and not bool(r.get("standIn", false)):
+		var fi: Dictionary = real.call("info")
+		return {"real": true, "cells": int(fi.shells.held) + int(fi.sky.cells), "shells": fi.shells, "sky": fi.sky, "edgeM": fi.edgeM}
 	var inner := float(r.get("innerM", 200.0))
 	var outer := float(r.get("outerM", 900.0))
 	var cell := float(r.get("cellM", 125.0))

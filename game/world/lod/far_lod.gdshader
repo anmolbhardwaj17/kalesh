@@ -1,0 +1,79 @@
+// The far rings of the city (P2-012, game/world/systems/far_ring.gd): block shells per tile out to `edge_m` and the
+// skyline per 1 km cell past it, both baked height fields (tools/bake/lod/farlod.ts) with the colour of each block or
+// ground kind in CUSTOM0 (RGBA8, sRGB). Lit by the sun and drawn through the engine's own fog like the near city, so
+// the far city takes the same warm haze (FIDELITY_BAR row 10).
+// The hand-over at `edge_m` (metres from the camera over the ground) is a screen door cross-fade over `band_m`: the
+// shells keep a fragment where the noise is under the weight, the skyline where it is over, with the same noise, so
+// the two never draw the same pixel and never leave one empty. `vis` (per shell tile) fades a shell out under a full
+// tile that has come live, by the same door.
+shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_disabled;
+
+// the walls carry windows as the near shells' facade UV does (bays of 3 m, floors of 3.2 m): a little darker by day,
+// a share of them lit at night (kit_night, the share rising with the night as lit_window in surface_b.gdshaderinc);
+// where a window is under about a pixel the pattern turns into its mean, so the far city never shimmers
+global uniform float kit_night;
+uniform bool sky = false;
+uniform float edge_m = 850.0;
+uniform float band_m = 80.0;
+// the far city's colours at about the share the near city's textured surfaces read at (the landmark skyline's gain)
+uniform float gain = 0.78;
+instance uniform float vis = 1.0;
+uniform float bay_m = 3.0;
+uniform float floor_m = 3.2;
+uniform float window_dark = 0.3;
+uniform float window_glow = 0.55;
+uniform vec3 window_light : source_color = vec3(1.0, 0.74, 0.46);
+
+varying vec3 tint;
+varying vec3 wpos;
+varying vec3 wnrm;
+
+void vertex() {
+	vec3 c = CUSTOM0.rgb;
+	tint = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)) * gain;
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
+}
+
+float hash12(vec2 p) {
+	vec3 q = fract(vec3(p.xyx) * 0.1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+// interleaved gradient noise: an even screen door that the anti-aliasing resolves to a smooth blend
+float ign(vec2 p) {
+	return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
+}
+
+void fragment() {
+	float d = length(wpos.xz - CAMERA_POSITION_WORLD.xz);
+	float w = 1.0 - smoothstep(edge_m - band_m, edge_m, d);
+	float n = ign(FRAGCOORD.xy);
+	if (sky) {
+		if (n < w) discard;
+	} else if (n >= w * vis) {
+		discard;
+	}
+	vec3 alb = tint;
+	// derivatives outside any branch (the wall mask multiplies instead)
+	float wall = 1.0 - step(0.5, abs(wnrm.y));
+	vec2 along = normalize(vec2(-wnrm.z, wnrm.x) + vec2(1e-5));
+	vec2 c = vec2(dot(wpos.xz, along) / bay_m, wpos.y / floor_m);
+	vec2 f = fract(c);
+	float px = max(fwidth(c.x), fwidth(c.y));
+	float far = smoothstep(0.2, 0.5, px);
+	float win = step(0.22, f.x) * step(f.x, 0.78) * step(0.3, f.y) * step(f.y, 0.82);
+	// the window share of a wall (0.56 by 0.52 of a bay)
+	float share = 0.29;
+	alb *= 1.0 - window_dark * wall * mix(win, share, far);
+	if (kit_night > 0.001) {
+		float lit_share = 0.15 + 0.45 * kit_night;
+		float lit = step(hash12(floor(c) * vec2(1.0, 7.31) + along * 17.0), lit_share);
+		EMISSION = window_light * window_glow * kit_night * wall * mix(win * lit, share * lit_share, far);
+	}
+	ALBEDO = alb;
+	ROUGHNESS = 0.95;
+	SPECULAR = 0.2;
+}

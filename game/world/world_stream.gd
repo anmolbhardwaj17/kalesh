@@ -42,6 +42,7 @@ const FlyPlaces := preload("res://world/fly_places.gd")
 const LaneRouter := preload("res://ai/lane_router.gd")
 const LifeSystems := preload("res://world/life_systems.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
+const FarRing := preload("res://world/systems/far_ring.gd")
 ## The kit landmarks within this distance of the start are built before the game says ready (no hero pops in).
 const LANDMARK_READY_M := 1800.0
 const TileReader := preload("res://world/streaming/tile_reader.gd")
@@ -154,8 +155,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		plots = PlotDress.new(self, dir, index.plots, ground)
 		buildings.back_faces = index.plots.get("back_faces", [])
 		systems.append(plots)
-	# trees, shrubs and hedges (P2-037) from the committed planting of this bake
-	# `--style-off=vegetation` leaves it out (the cost A/B)
+	# trees, shrubs and hedges (P2-037) from the committed planting of this bake; `--style-off=vegetation` leaves it out
 	var off := str(ga.get("style_off")) if ga != null else ""
 	if not Vegetation.load_index().is_empty() and index.count() > 50 and not "vegetation" in off.split(","):
 		vegetation = Vegetation.new(self, index.bake_hash)
@@ -176,6 +176,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
 	_lane_systems(dir)
+	if not "far" in off.split(","): FarRing.attach(self, index.folder, index.bake_hash, core)
 	LifeSystems.attach(self)
 	StreamCore.BootProfile.lap("setup")
 	return true
@@ -470,9 +471,8 @@ func info() -> Dictionary:
 	out["grey"] = grey
 	out["edges"] = grey_edges.info() if grey_edges != null else null
 	out["infra"] = infra.info() if infra != null else {"tiles": 0, "triangles": 0, "nodes": 0}
-	# the area kits (P2-010): live tiles, shell triangles, module instances and MultiMesh nodes
-	out["buildings"] = buildings.info() if buildings != null else {"tiles": 0, "triangles": 0}
-	# the plot edges (P2-038): live tiles, triangles, parked vehicles and wall runs
+	out["buildings"] = buildings.info() if buildings != null else {"tiles": 0, "triangles": 0}  # area kits (P2-010)
+	out["farRing"] = (get_node("FarRing") as Node).call("info") if has_node("FarRing") else null  # far rings (P2-012)
 	out["plots"] = plots.info() if plots != null else {"tiles": 0, "triangles": 0, "vehicles": 0, "walls": 0, "nodes": 0}
 	out["vegetation"] = vegetation.info() if vegetation != null else {"tiles": 0, "trees": 0, "plants": 0, "nodes": 0, "bakeHash": ""}
 	out["dressing"] = dressing.info() if dressing != null else {"tiles": 0, "props": 0, "life": 0, "nodes": 0}
