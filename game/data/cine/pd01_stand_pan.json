@@ -1,0 +1,60 @@
+{
+  "_doc": "P2-487: the first cine shot played in normal play (scenario cine_play). From the golden street fixed view pd01_stand (harness/data/zone_views.json: eye 1323.5, -4168.8 at 1.7 m, looking south down Netaji Subhash Marg to the Red Fort crossing) the camera cranes up over the east walk and comes down behind the auto at the stand, then eases into the chase camera behind the player's auto (hand_back.blend_s). Ground 216.1 m at the stand (the player's auto at 1332.2, -4190.4).",
+  "id": "pd01_stand_pan",
+  "length_s": 4.0,
+  "ease": "inout",
+  "subject": {
+    "kind": "place",
+    "id": "pd01_auto_stand"
+  },
+  "anchor": {
+    "kind": "world"
+  },
+  "keys": [
+    {
+      "t": 0.0,
+      "pos": [
+        1323.5,
+        217.9,
+        -4168.8
+      ],
+      "look": [
+        1338.48,
+        216.7,
+        -4205.89
+      ],
+      "fov": 60
+    },
+    {
+      "t": 2.0,
+      "pos": [
+        1328.5,
+        221.5,
+        -4177.0
+      ],
+      "look": [
+        1336.0,
+        217.0,
+        -4198.0
+      ],
+      "fov": 55
+    },
+    {
+      "t": 4.0,
+      "pos": [
+        1333.5,
+        220.0,
+        -4186.0
+      ],
+      "look": [
+        1332.5,
+        217.0,
+        -4200.0
+      ],
+      "fov": 58
+    }
+  ],
+  "hand_back": {
+    "blend_s": 1.2
+  }
+}
