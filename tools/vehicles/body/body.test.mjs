@@ -15,6 +15,8 @@ import { centreOffset, holesOf, loadLevel, shadeView, specksOf, VIEWS } from './
 import { planesOf, validate } from './map.mjs';
 import { hingeOf } from './measure.mjs';
 import { emitterOf, lampRoles } from './lamps.mjs';
+import { recolour } from './intake.mjs';
+import { nearWheel } from './wheel.mjs';
 
 const corner = (x, y, z) => [x, y, z, 0, 0, 1, 0.5, 0.5, 0.5, 0, 0, 0].slice(0, CORNER);
 const area = (poly) => {
@@ -374,4 +376,25 @@ describe.skipIf(!fs.existsSync(PACK))('the Bichhoo pack', () => {
     for (const v of ['bay_front34', 'bay_rear34', 'bay_side']) holes += holesOf(lv, g, l1, g1, VIEWS[v], { oz, w: 800 }).holes;
     expect(holes).toBeLessThan(1500);
   }, 180000);
+});
+
+// P2-450: map `recolour` and `wheels.hub`
+describe('recolour and the hub node (P2-450)', () => {
+  const part = () => ({ label: 'misc_misc.1_0|misc_misc.1_0|misc.1', pos: new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0, 0, 5, 0.1, 0, 5, 0, 0.1]), col: new Float32Array([0.1, 0.1, 0.8, 1, 0.2, 0.2, 1, 1, 0.1, 0.1, 0.8, 1, 0.1, 0.1, 0.8, 1, 0.1, 0.1, 0.8, 1, 0.1, 0.1, 0.8, 1]), idx: new Uint32Array([0, 1, 2, 3, 4, 5]) });
+  it('turns a part to one colour with its luminance kept, and only inside a box when given', () => {
+    const p = part();
+    recolour([p], [{ parts: '^misc_misc\\.1_', rgb: [0.05, 0.05, 0.05] }]);
+    expect(p.col[2]).toBeLessThan(0.1);
+    expect(p.col[4]).toBeGreaterThan(p.col[0]);
+    const q = part();
+    recolour([q], [{ parts: '^misc_', rgb: [0.03, 0.03, 0.03], at: [5, 0.05, 0.05], size: [0.2, 0.2, 0.2] }]);
+    expect(q.col[2]).toBeCloseTo(0.8);
+    expect(q.col[12 + 2]).toBeCloseTo(0.03);
+  });
+  it('takes only the hub node triangles near a wheel', () => {
+    const p = part();
+    const near = nearWheel(p, { centre: [5, 0, 0], r: 0.3 });
+    expect([...near.idx]).toEqual([3, 4, 5]);
+    expect(p.idx.length).toBe(6);
+  });
 });
