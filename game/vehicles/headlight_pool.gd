@@ -24,6 +24,25 @@ static func with_pool(mesh: ArrayMesh, half_len: float, narrow: bool) -> ArrayMe
 	if _cache.has(key):
 		return _cache[key]
 	var out := mesh.duplicate() as ArrayMesh
+	_add_quad(out, half_len, narrow)
+	_cache[key] = out
+	return out
+
+
+## (P2-540) The pool alone, as its own mesh (a traffic body draws it as a child instance beside the shared model
+## mesh): copying a model's mesh to add the surface read its buffers back from the GPU, 4 to 10 ms a new paint as a
+## zone filled. Cached per length and width.
+static func quad(half_len: float, narrow: bool) -> ArrayMesh:
+	var key := "q|%.2f|%s" % [half_len, narrow]
+	if _cache.has(key):
+		return _cache[key]
+	var out := ArrayMesh.new()
+	_add_quad(out, half_len, narrow)
+	_cache[key] = out
+	return out
+
+
+static func _add_quad(out: ArrayMesh, half_len: float, narrow: bool) -> void:
 	var w: Array = WIDTH["narrow" if narrow else "wide"]
 	var z0 := -half_len + 0.2
 	var z1 := z0 - BEAM_M
@@ -37,8 +56,6 @@ static func with_pool(mesh: ArrayMesh, half_len: float, narrow: bool) -> ArrayMe
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	out.surface_set_name(out.get_surface_count() - 1, "veh_headlight_pool")
 	out.surface_set_material(out.get_surface_count() - 1, material())
-	_cache[key] = out
-	return out
 
 
 static func material() -> ShaderMaterial:
