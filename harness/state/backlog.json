@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:06:39.843Z",
+  "updated": "2026-11-27T21:06:43.459Z",
   "phases": [
     {
       "id": "P0",
@@ -217,7 +217,7 @@
     {
       "id": "P9",
       "name": "Act 2: Paisa (M11 to M24)",
-      "goal": "Pillar 1 (three lives, one city: the forced alliance and the first crossing at ISBT), pillar 2 (the GB Road raid, the tower heist as the merged peak) and pillar 3 (Laxmi Nagar, Daryaganj, Kashmere Gate, Delhi Gymkhana and Gurugram open through the story). Fourteen missions from STORY_OUTLINE.md, with the RELEASE systems they need. The GB Road missions follow the GB Road line of the respect rule.",
+      "goal": "Pillar 1 (three lives, one city: the forced alliance and the first crossing at ISBT), pillar 2 (the GB Road raid, the tower heist as the merged peak) and pillar 3 (Laxmi Nagar, Daryaganj, Kashmere Gate, the Rajdhani Gymkhana, AIIMS with the Sethi Seva hospital, Mehmaanpur and Gurugram open through the story; the phone of M12 is unlocked at Patal Bazaar). Fourteen missions from STORY_OUTLINE.md, with the RELEASE systems they need. The Metro is fast travel from this act and the flooded underpasses arrive with the monsoon state. Every leg is inside the travel budget. The GB Road missions follow the GB Road line of the respect rule.",
       "exit": [
         "M11 to M24 are required in milestones.json with beats, each passes verify --milestone with its play script, the four fun criteria, the driving share check and the respect rule check",
         "the big scenes of Act 2 run as cutscenes with skip tests",
