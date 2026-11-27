@@ -270,6 +270,13 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b",
       "since": "P2-335"
+    },
+    {
+      "id": "body_hatch_balloono",
+      "text": "Vehicle model \"2022 Maruti Suzuki Baleno\" by BHP3D (https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5), changed: split into parts, simplified, repainted, badges and names removed; in game as the body hatch_balloono",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5",
+      "since": "P2-335"
     }
   ]
 }

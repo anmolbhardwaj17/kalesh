@@ -1,0 +1,1144 @@
+{
+  "_doc": "Parts map of the Maroota Balloono (P2-450, car 3 of 6 of the import batch): the owner's 2022 Maruti Suzuki Baleno file (BHP3D, CC BY 4.0) into the pack hatch_balloono on the mono_fwd chassis. Frame: the fitted file (metres, front -Z, x right, y up from the front tyres' contact, centred on the file's box), as `node tools/vehicles/build.mjs --body hatch_balloono --view` draws it. Not the Dzire's node names, though by the same maker: nodes are named by their own words (chassis: the front shell; bumrof: the roof and the rear bumper; door: front left, mc: front right, door.002 rear left, door.003 rear right; boot: the tailgate; heagligh and kasa: the head lamps with the fog lamps; secret and margau: the tail lamps; glass: the windscreen, the head lamp lenses and the rear quarter glass; misc: the brake discs and the front calipers; suzuki: the dashboard; wiper: the cowl and wipers). Its materials `reflector.N` are textured trim, not lamps (classes). The painted shell's front is one piece with the left wing fused to the front bumper (cut by the two split rules along the right wing's own edge); the right wing, the bonnet, the sides and the sills are their own pieces.",
+  "id": "hatch_balloono",
+  "source": {
+    "file": "2022_maruti_suzuki_baleno.glb",
+    "length_m": 3.99,
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  "body": "hatch_balloono",
+  "name": "Maroota Balloono (imported body)",
+  "drop": [],
+  "erase": [
+    {
+      "pieces": true,
+      "at": [
+        -0.006,
+        0.712,
+        -1.982
+      ],
+      "size": [
+        0.15,
+        0.15,
+        0.03
+      ],
+      "max_m": 0.14,
+      "parts": "^grill2_reflector\\.4_",
+      "_why": "the maker's S in the grille (its own chrome piece, 823 triangles, 0.136 m round)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.006,
+        0.711,
+        -1.972
+      ],
+      "size": [
+        0.17,
+        0.17,
+        0.04
+      ],
+      "max_m": 0.165,
+      "parts": "^grill2_grill\\.2_",
+      "_why": "the plate behind the S (1,088 triangles, 0.16 by 0.153 m): it goes with the S, the grille's slats behind it stay (the Dzire's recipe)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.01,
+        0.95,
+        1.972
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.03
+      ],
+      "max_m": 0.09,
+      "parts": "^boot_reflector\\.4_",
+      "_why": "the maker's S on the tailgate (578 triangles, 0.081 m round)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.395,
+        0.97,
+        1.925
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.07
+      ],
+      "max_m": 0.04,
+      "parts": "^boot_reflector\\.4_",
+      "_why": "the model name lettering, tailgate left (six letters of about 0.03 m)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.821,
+        0.327,
+        -1.187
+      ],
+      "size": [
+        0.03,
+        0.06,
+        0.06
+      ],
+      "max_m": 0.046,
+      "parts": "^wheel[^|]*_reflector\\.4_",
+      "_why": "the maker's S on a centre cap (822 triangles, 0.0442 m) and the cap's disc under it (235 triangles, 0.0456 m, its texture carries the S too); the flat backing disc behind (grill.2, 0.053 m) stays as the cap"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.82,
+        0.327,
+        -1.187
+      ],
+      "size": [
+        0.03,
+        0.06,
+        0.06
+      ],
+      "max_m": 0.046,
+      "parts": "^wheel[^|]*_reflector\\.4_",
+      "_why": "the maker's S on a centre cap (822 triangles, 0.0442 m) and the cap's disc under it (235 triangles, 0.0456 m, its texture carries the S too); the flat backing disc behind (grill.2, 0.053 m) stays as the cap"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.821,
+        0.327,
+        1.34
+      ],
+      "size": [
+        0.03,
+        0.06,
+        0.06
+      ],
+      "max_m": 0.046,
+      "parts": "^wheel[^|]*_reflector\\.4_",
+      "_why": "the maker's S on a centre cap (822 triangles, 0.0442 m) and the cap's disc under it (235 triangles, 0.0456 m, its texture carries the S too); the flat backing disc behind (grill.2, 0.053 m) stays as the cap"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.82,
+        0.327,
+        1.34
+      ],
+      "size": [
+        0.03,
+        0.06,
+        0.06
+      ],
+      "max_m": 0.046,
+      "parts": "^wheel[^|]*_reflector\\.4_",
+      "_why": "the maker's S on a centre cap (822 triangles, 0.0442 m) and the cap's disc under it (235 triangles, 0.0456 m, its texture carries the S too); the flat backing disc behind (grill.2, 0.053 m) stays as the cap"
+    }
+  ],
+  "wheels": {
+    "nodes": "^wheel",
+    "visual": {
+      "r": "^wheel_",
+      "l": "^wheel\\.003_"
+    },
+    "hub": "^misc_",
+    "caliper": "^misc\\.1$",
+    "_doc": "The file's front right (wheel_) and front left (wheel.003_) wheels drawn on the platform's wheel nodes (owner 2026-11-25); the brake discs (material reflector.2) and the front calipers (material misc.1) are one node for all four wheels (misc), so `hub` takes the triangles of that node near each drawn wheel (wheel.mjs, P2-450)."
+  },
+  "steering": "^suzuki_grain\\.1_",
+  "flange": "cut",
+  "belt_y": 1,
+  "rules": [
+    {
+      "part": "drop",
+      "nodes": "^wheel|^misc_"
+    },
+    {
+      "part": "mirror_l",
+      "nodes": "^door_",
+      "region": {
+        "box": [
+          [
+            -1.05,
+            0.95,
+            -0.72
+          ],
+          [
+            -0.8,
+            1.2,
+            -0.38
+          ]
+        ]
+      }
+    },
+    {
+      "part": "mirror_r",
+      "nodes": "^mc_",
+      "region": {
+        "box": [
+          [
+            0.8,
+            0.95,
+            -0.72
+          ],
+          [
+            1.05,
+            1.2,
+            -0.38
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_door_fl",
+      "nodes": "^door_glass"
+    },
+    {
+      "part": "glass_door_fr",
+      "nodes": "^mc_glass\\.004"
+    },
+    {
+      "part": "glass_door_rl",
+      "nodes": "^door\\.002_glass"
+    },
+    {
+      "part": "glass_door_rr",
+      "nodes": "^door\\.003_glass"
+    },
+    {
+      "part": "glass_rear",
+      "nodes": "^boot_glass\\.001",
+      "region": {
+        "box": [
+          [
+            -0.8,
+            1.15,
+            1.3
+          ],
+          [
+            0.8,
+            1.5,
+            2.1
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_gate_l",
+      "nodes": "^boot_(tailght|left rear light|right rear light|glass\\.003)",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -0.6,
+            0.85,
+            1.8
+          ],
+          [
+            0,
+            0.98,
+            2
+          ]
+        ]
+      },
+      "_why": "the inner section of the left tail lamp, on the tailgate (it opens with it)"
+    },
+    {
+      "part": "lamp_gate_r",
+      "nodes": "^boot_(tailght|left rear light|right rear light|glass\\.003)",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.85,
+            1.8
+          ],
+          [
+            0.6,
+            0.98,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_screen",
+      "nodes": "^glass_glass",
+      "region": {
+        "box": [
+          [
+            -0.8,
+            0.95,
+            -1.2
+          ],
+          [
+            0.8,
+            1.45,
+            -0.3
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lens_head_l",
+      "nodes": "^glass_glass",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.3,
+            -2.1
+          ],
+          [
+            0,
+            1,
+            -1.3
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lens_head_r",
+      "nodes": "^glass_glass",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.3,
+            -2.1
+          ],
+          [
+            1,
+            1,
+            -1.3
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_quarter_l",
+      "nodes": "^glass_glass",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            1,
+            0.9
+          ],
+          [
+            0,
+            1.5,
+            1.6
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_quarter_r",
+      "nodes": "^glass_glass",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            1,
+            0.9
+          ],
+          [
+            1,
+            1.5,
+            1.6
+          ]
+        ]
+      }
+    },
+    {
+      "part": "interior",
+      "nodes": "^glass_glass"
+    },
+    {
+      "part": "lens_tail_l",
+      "nodes": "^redglass|^revesglas",
+      "side": "l"
+    },
+    {
+      "part": "lens_tail_r",
+      "nodes": "^redglass|^revesglas",
+      "side": "r"
+    },
+    {
+      "part": "lamp_fog_l",
+      "nodes": "^heagligh",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.2,
+            -2.1
+          ],
+          [
+            0,
+            0.55,
+            -1.5
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_fog_r",
+      "nodes": "^kasa",
+      "region": {
+        "box": [
+          [
+            0,
+            0.2,
+            -2.1
+          ],
+          [
+            1,
+            0.55,
+            -1.5
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_head_l",
+      "nodes": "^heagligh"
+    },
+    {
+      "part": "lamp_head_r",
+      "nodes": "^kasa"
+    },
+    {
+      "part": "lamp_tail_l",
+      "nodes": "^secret"
+    },
+    {
+      "part": "lamp_tail_r",
+      "nodes": "^margau"
+    },
+    {
+      "part": "door_fl",
+      "nodes": "^door_"
+    },
+    {
+      "part": "door_fr",
+      "nodes": "^mc_"
+    },
+    {
+      "part": "door_rl",
+      "nodes": "^door\\.002_"
+    },
+    {
+      "part": "door_rr",
+      "nodes": "^door\\.003_"
+    },
+    {
+      "part": "tailgate",
+      "nodes": "^boot_"
+    },
+    {
+      "part": "interior",
+      "nodes": "^suzuki_|^seat|^carry|^carpet|^introof|^piller|^intbump"
+    },
+    {
+      "part": "wipers",
+      "nodes": "^wiper_",
+      "region": {
+        "box": [
+          [
+            -0.8,
+            0.95,
+            -1.25
+          ],
+          [
+            0.8,
+            1.15,
+            -0.85
+          ]
+        ]
+      },
+      "_why": "the cowl and the two wipers (33,000 triangles of the file)"
+    },
+    {
+      "part": "grille",
+      "nodes": "^grill2_"
+    },
+    {
+      "part": "bonnet",
+      "nodes": "^chassis_primary",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.9,
+            -1.95
+          ],
+          [
+            1,
+            1.1,
+            -0.9
+          ]
+        ]
+      },
+      "_why": "the bonnet is its own piece of the shell (centre y 0.95, z -1.47)"
+    },
+    {
+      "part": "bumper_f",
+      "nodes": "^chassis_primary",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            -1.2,
+            -0.1,
+            -2.1
+          ],
+          [
+            1.2,
+            0.7,
+            -1.3
+          ]
+        ]
+      },
+      "_why": "below the wing in front of the arch: the left wing is one piece with the bumper"
+    },
+    {
+      "part": "bumper_f",
+      "nodes": "^chassis_primary",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            -1.2,
+            0.65,
+            -2.1
+          ],
+          [
+            1.2,
+            1.1,
+            -1.2
+          ]
+        ],
+        "planes": [
+          [
+            0,
+            1.18,
+            1,
+            -0.632
+          ],
+          [
+            0,
+            -1.367,
+            1,
+            -2.67
+          ]
+        ]
+      },
+      "_why": "in front of the wing's front edge, traced from the right wing (its own piece): z -1.52 at y 0.75, -1.58 at 0.8, -1.37 at 0.95"
+    },
+    {
+      "part": "wing_fl",
+      "nodes": "^chassis_primary",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.25,
+            -2
+          ],
+          [
+            -0.3,
+            1.06,
+            -0.7
+          ]
+        ]
+      }
+    },
+    {
+      "part": "wing_fr",
+      "nodes": "^chassis_primary",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0.3,
+            0.25,
+            -2
+          ],
+          [
+            1,
+            1.06,
+            -0.7
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bumper_f",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            -0.1,
+            -2.1
+          ],
+          [
+            1.2,
+            1.1,
+            -1.5
+          ]
+        ]
+      }
+    },
+    {
+      "part": "quarter_l",
+      "nodes": "^chassis_primary",
+      "side": "l",
+      "_why": "the shell's side pieces whole (the split rules above leave each triangle to its own centre, so the roof box would take the C-pillar's top in a ragged line)"
+    },
+    {
+      "part": "quarter_r",
+      "nodes": "^chassis_primary",
+      "side": "r"
+    },
+    {
+      "part": "bumper_r",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            -0.1,
+            1.65
+          ],
+          [
+            1.2,
+            0.8,
+            2.1
+          ]
+        ]
+      }
+    },
+    {
+      "part": "roof",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            1.3,
+            -0.6
+          ],
+          [
+            1.2,
+            2.2,
+            1.7
+          ]
+        ]
+      }
+    },
+    {
+      "part": "quarter_l",
+      "side": "l"
+    },
+    {
+      "part": "quarter_r",
+      "side": "r"
+    },
+    {
+      "part": "roof"
+    }
+  ],
+  "parts": {
+    "door_fl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_fr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "bonnet": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "rear",
+        "limits_deg": [
+          0,
+          55
+        ]
+      }
+    },
+    "tailgate": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "top",
+        "limits_deg": [
+          0,
+          80
+        ]
+      }
+    },
+    "mirror_l": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fl"
+      }
+    },
+    "mirror_r": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_fl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fl"
+      }
+    },
+    "glass_door_fr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_rl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rl"
+      }
+    },
+    "glass_door_rr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rr"
+      }
+    },
+    "glass_rear": {
+      "mount": {
+        "kind": "in",
+        "parent": "tailgate"
+      }
+    },
+    "lamp_tail_l": {
+      "budget": 300
+    },
+    "lamp_tail_r": {
+      "budget": 300
+    },
+    "bumper_f": {
+      "budget": 5000
+    },
+    "grille": {
+      "budget": 3000
+    },
+    "bumper_r": {
+      "budget": 3500
+    },
+    "interior": {
+      "budget": 2500
+    },
+    "lamp_gate_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "tailgate"
+      },
+      "budget": 200
+    },
+    "lamp_gate_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "tailgate"
+      },
+      "budget": 200
+    },
+    "lens_head_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_l"
+      }
+    },
+    "lens_head_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_r"
+      }
+    },
+    "lens_tail_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_l"
+      },
+      "budget": 150
+    },
+    "lens_tail_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_r"
+      },
+      "budget": 150
+    }
+  },
+  "mounts": {
+    "seat_driver": [
+      0.34,
+      0.5,
+      -0.05
+    ],
+    "seat_front": [
+      -0.34,
+      0.5,
+      -0.05
+    ],
+    "seat_rear_l": [
+      -0.4,
+      0.53,
+      0.85
+    ],
+    "seat_rear_c": [
+      0,
+      0.53,
+      0.85
+    ],
+    "seat_rear_r": [
+      0.4,
+      0.53,
+      0.85
+    ],
+    "exhaust": [
+      -0.45,
+      0.22,
+      1.98
+    ],
+    "fuel_filler": [
+      -0.84,
+      0.95,
+      1.25
+    ],
+    "frame_f": [
+      0,
+      0.35,
+      -1.19
+    ],
+    "frame_r": [
+      0,
+      0.35,
+      1.2
+    ]
+  },
+  "gentle": {
+    "sides": {
+      "push_m": 0.008,
+      "sheet_m": 0.003,
+      "gap_m": 0.0005,
+      "skin_m": 0.008
+    },
+    "corners": 0,
+    "err": 0.0002,
+    "max_err": 0.0025,
+    "interior": 10000,
+    "layer_m": 0.002,
+    "normals": "surface",
+    "weld": true,
+    "mid": 12000,
+    "fine": [
+      {
+        "part": "^door_fl$",
+        "at": [
+          -0.84,
+          0.894,
+          1.3
+        ],
+        "size": [
+          0.14,
+          0.13,
+          0.3
+        ],
+        "err": 0.00015,
+        "_what": "the front left door handle's recess"
+      },
+      {
+        "part": "^door_fr$",
+        "at": [
+          0.84,
+          0.894,
+          1.3
+        ],
+        "size": [
+          0.14,
+          0.13,
+          0.3
+        ],
+        "err": 0.00015,
+        "_what": "the front right door handle's recess"
+      },
+      {
+        "part": "^door_rl$",
+        "at": [
+          -0.825,
+          0.948,
+          2.21
+        ],
+        "size": [
+          0.14,
+          0.13,
+          0.3
+        ],
+        "err": 0.00015,
+        "_what": "the rear left door handle's recess"
+      },
+      {
+        "part": "^door_rr$",
+        "at": [
+          0.835,
+          0.948,
+          2.21
+        ],
+        "size": [
+          0.14,
+          0.13,
+          0.3
+        ],
+        "err": 0.00015,
+        "_what": "the rear right door handle's recess"
+      }
+    ],
+    "part_err": {
+      "wing_fl": 0.0001,
+      "wing_fr": 0.0001,
+      "bonnet": 0.0001,
+      "tailgate": 0.0004
+    },
+    "_fine_doc": "As the Dzire: the handle recesses cut at 0.00015 (about 0.7 mm); at the general error the cups drew pinched round each handle at 1.3 m (bichhoo_close_side_balloono, first build). Boxes in pack space (the front axle at z 0: the fitted file's z plus 1.187; the handles at fitted z 0.11 and 1.02).",
+    "_err": "P2-450: the Baleno file welds to 636,614; at the Dzire's 0.001 the player level came to 125,782, under the 200,000 floor; 0.0002 gives about 206,000."
+  },
+  "budget": {
+    "_doc": "As the Dzire and the Yatriga.",
+    "l0": 262000,
+    "car": 277000,
+    "scale": 1,
+    "l1": 5000,
+    "l2": 2000,
+    "l3": 720,
+    "far": 120,
+    "wheel": [
+      4500,
+      320,
+      80,
+      30
+    ],
+    "caliper": 400
+  },
+  "glass_tint": [
+    0.03,
+    0.04,
+    0.05,
+    0.42
+  ],
+  "lamp_mask": true,
+  "roles": {
+    "indicator|indi|bulbind": 5,
+    "rev": 4,
+    "taillight|tailight|tailght|rear light": 3,
+    "fog": 6,
+    "head|front light|led": 1
+  },
+  "fill": [],
+  "marks": [
+    {
+      "id": "badge_grille",
+      "cell": "maroota",
+      "on": "grille",
+      "at": [
+        -0.006,
+        0.711
+      ],
+      "end": "nose",
+      "upright": true,
+      "size": [
+        0.18,
+        0.16
+      ],
+      "_why": "P2-535 recipe: the Maroota mark over the grille's erased S and its plate"
+    },
+    {
+      "id": "badge_tail",
+      "cell": "maroota",
+      "on": "tailgate",
+      "at": [
+        0.01,
+        0.95
+      ],
+      "end": "tail",
+      "size": [
+        0.1,
+        0.088
+      ],
+      "_why": "the Maroota mark over the tailgate's erased S"
+    },
+    {
+      "id": "plate_f",
+      "cell": "plate",
+      "on": "bumper_f",
+      "at": [
+        -0.004,
+        0.497
+      ],
+      "end": "nose",
+      "size": [
+        0.5,
+        0.115
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the invented Delhi plate over the file's blank front plate (0.57 by 0.15 m card)"
+    },
+    {
+      "id": "plate_r",
+      "cell": "plate",
+      "on": "bumper_r",
+      "at": [
+        0.01,
+        0.6
+      ],
+      "end": "tail",
+      "size": [
+        0.47,
+        0.11
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the same plate over the file's blank rear plate on the bumper (0.5 by 0.12 m)"
+    }
+  ],
+  "needs": {
+    "_doc": "The shell, trim and seats (the chassis file's running gear is 380 kg): with mono_fwd's 380 kg they make the sheet's 955 kg kerb mass (top manual). Centre of the shell's mass as the Dzire's.",
+    "mass_kg": 575,
+    "mass_centre": {
+      "height_m": 0.58,
+      "behind_front_axle_m": 1.15
+    }
+  },
+  "classes": {
+    "^reflector\\.": "trim",
+    "^misc\\.1 ": "metal",
+    "rubber_grill": "trim"
+  },
+  "recolour": [
+    {
+      "parts": "^misc_misc\\.1_",
+      "rgb": [
+        0.05,
+        0.05,
+        0.052
+      ],
+      "_why": "the file paints the front calipers blue; the Indian 2022 Baleno's are bare dark cast iron (dated photo add_00: dark behind the alloy)"
+    },
+    {
+      "parts": "^wheel[^|]*_grill\\.2_",
+      "at": [
+        0.821,
+        0.327,
+        -1.187
+      ],
+      "size": [
+        0.02,
+        0.056,
+        0.056
+      ],
+      "rgb": [
+        0.03,
+        0.03,
+        0.032
+      ],
+      "_why": "the centre cap's backing disc: its texture draws the maker's S, which its vertex colours kept as a blotch at 1.4 m (bichhoo_bay_wheel_fl); one dark enamel colour"
+    },
+    {
+      "parts": "^wheel[^|]*_grill\\.2_",
+      "at": [
+        -0.82,
+        0.327,
+        -1.187
+      ],
+      "size": [
+        0.02,
+        0.056,
+        0.056
+      ],
+      "rgb": [
+        0.03,
+        0.03,
+        0.032
+      ],
+      "_why": "the centre cap's backing disc: its texture draws the maker's S, which its vertex colours kept as a blotch at 1.4 m (bichhoo_bay_wheel_fl); one dark enamel colour"
+    },
+    {
+      "parts": "\\|door\\.10$",
+      "rgb": [
+        0.55,
+        0.56,
+        0.58
+      ],
+      "_why": "the file's belt line strips (material door.10) are a placeholder cyan (0, 0.8, 0.8): a teal line along the door glass at 1 to 3 m (bichhoo_close_side); the real car's belt trim is bright metal"
+    },
+    {
+      "parts": "^chassis_sell\\.[34]_",
+      "rgb": [
+        0.045,
+        0.045,
+        0.05
+      ],
+      "_why": "the head lamps' inner housings (chassis sell.4, the tail lamps' red housing texture, 18,700 red vertices) and a red-brown strip (sell.3) drew red bits beside the white DRL (bichhoo_close_front34); the 2022 Baleno's head lamp is black and chrome inside, no red (dated photo add_00)"
+    },
+    {
+      "parts": "^wheel[^|]*_wheel\\.[45]_",
+      "rgb": [
+        0.03,
+        0.03,
+        0.032
+      ],
+      "_why": "the tyre's tread (wheel.5) and sidewalls (wheel.4) are mid grey textures (57 to 59 sRGB mean) that read brown-grey in the sun; a tyre is near black (its sidewall pattern kept by the luminance scale)"
+    }
+  ]
+}
