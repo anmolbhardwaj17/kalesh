@@ -45,6 +45,7 @@ const FENCE_SHADER := preload("res://world/plots/fence.gdshader")
 const GROUND_SHADER := preload("res://world/plots/ground_cover.gdshader")
 const STYLE_B := preload("res://render/styles/stylised_b.gd")
 const RoadLook := preload("res://render/road_look.gd")
+const GroundClass := preload("res://world/plots/ground_class.gd")
 const NOISE := "res://world/kits/textures/kit_noise.png"
 ## Visibility ranges (m): walls, pumps and vehicles; car park paint and the small props (SMALL, drawn only to NEAR_M).
 const FAR_M := 300.0
@@ -144,6 +145,8 @@ static func ground_materials(dir: String, data: Dictionary) -> Dictionary:
 	var noise: Texture2D = load(NOISE)
 	# outside the cover image the footway draws its zone's plain paver (P2-469, game/data/road_style.bin)
 	var pave: Array = RoadLook.footway_grid()
+	# outside it the open ground takes its district zone's ground class (P2-471, game/data/ground_class.bin)
+	GroundClass.cover_rect = Vector4(float(cover.x0), float(cover.z0), w * float(cover.res), h * float(cover.res))
 	var out := {}
 	for name: String in GROUND_SURFACES:
 		var m := ShaderMaterial.new()
@@ -159,6 +162,7 @@ static func ground_materials(dir: String, data: Dictionary) -> Dictionary:
 			m.set_shader_parameter("pave_tex", pave[0])
 			m.set_shader_parameter("pave_rect", pave[1])
 			m.set_shader_parameter("has_pave", true)
+		GroundClass.apply(m)
 		out[name] = m
 	return out
 
