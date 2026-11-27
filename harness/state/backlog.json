@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T14:29:17.603Z",
+  "updated": "2026-11-27T14:30:43.637Z",
   "phases": [
     {
       "id": "P0",
@@ -23096,6 +23096,28 @@
       "notes": [],
       "created": "2026-11-27T14:20:51.457Z",
       "type": "vehicle"
+    },
+    {
+      "id": "P2-575",
+      "phase": "P2",
+      "title": "Route fixtures stale after the P2-371 bake: regenerate stream_routes, city_routes and city_paths for bake 05ec4734077f47",
+      "desc": "P2-371 rebaked the pilot (tiles.hash 05ec4734077f47) in lane2 but did not regenerate the route fixtures; the main checkout still held bake 0bc6df466336bd, so snapshot.mjs stopped and stream scenarios on main would fail on the hash. Orchestrator: cloned lane2's tiles into the main checkout (old set kept aside), ran the three generators.",
+      "accept": [
+        "tileset.mjs check prints TILES ok and no FIXTURE STALE line on main",
+        "snapshot.mjs of main succeeds",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T14:30:43.636Z",
+      "type": "tooling"
     }
   ]
 }
