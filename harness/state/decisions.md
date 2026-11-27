@@ -804,3 +804,7 @@ Its geotag projects to x 100, z -5848, inside the KG-02 ring about 160 m south-e
 
 ## 2026-11-28 Parody badges on steering hubs (P2-638)
 Steering hubs of the imported packs carry the game parody mark facing the driver: Maroota on the Maroota family and the Tribe, the Mahabali mark on an enamel disc (sheet cell mark_cap) on the Bichhoo. Why: the erased maker marks left reliefs in the hub plates, and a real hub always carries a badge, so a cover badge reads truer than a smoothed blank hub.
+## 2026-11-28 Jamna paar sheets grouped (P2-587)
+JP-02 Kiran Mohalla and JP-04 Gali Kabadi Wali share one area sheet and names file (laxmi_nagar_back_lanes), the same house-lane street type; each zone keeps its own board entry. The P2-586 rows that called the KG fly places 700 to 770 m off were corrected: fly places are in the world frame (India Gate offset 621.6, 467.2) and match their zone centres; the KG landmark pins are about 65 to 75 m off. Why: one frame for every comparison.
+## 2026-11-28 Plates as filmed (P2-488)
+Plates render for their own duration (no beat snapping or transition overlap): the beat grid and the cuts belong to motion.mjs, so a plate is the shot as filmed. A plate layer longer than its plate is an error, since slow playback is gone and a longer shot must be rendered longer in the game.

@@ -1,13 +1,13 @@
-// Pure logic of the reel motion engine (P2-119; harness/bin/motion.mjs renders, harness/motion/ is the Remotion
-// composition, .claude/agents/editor.md writes the edit.json it reads). No node or browser imports: the composition
-// bundles this file too. Tested in motion_lib.test.mjs.
+// Pure logic of the reel motion engine (P2-119; harness/bin/motion.mjs is the CLI, harness/cine/compose.mjs renders,
+// harness/motion/ is the Remotion composition, .claude/agents/editor.md writes the edit.json it reads). No node or
+// browser imports: the composition bundles this file too (and harness/cine/grade.mjs, pure). Tested in motion_lib.test.mjs.
 //
 // edit.json (one per reel, harness/reports/reels/<date>/edit.json):
 // { date, duration_s, fps (60), bpm, offset_s (0: the time of beat 0), preset: "simple" | "dark_collage",
 //   grade: { lut: "clean" | "crime" | null, vignette (0..1) } (over the preset's), music: null | path,
 //   bed_rise, bed_hit (times of the placeholder bed's riser and impact),
 //   plates: { <id>: { shot: <plate shot id>, build: null | <sha> } },
-//   cutouts: { <id>: { plate: <plate id>, matte: <matte id>, at_s, border_px } },
+//   cutouts: { <id>: { plate: <plate id>, matte: <matte id>, at_s, choke_px (1), min_share (0.03) } },
 //   layers: [ { id, type, from, to, z, ...type fields, keys: [ { t, x, y, size, scale, rot, opacity, reveal, ease } ],
 //               step_fps, boil, depth, land: { ...overrides for the 16:9 cut } } ],
 //   cuts: [ { at, type, why } ] }
@@ -16,15 +16,21 @@
 // "dark_collage" (key art and story reels: the crime LUT, deeper vignette); the graphics are the edit's own layers.
 // Times (from, to, key t, cut at) are seconds (a number) or beats ("b6", "b6.5"). Positions x, y are fractions of the
 // frame (layer centre); size is a fraction of the frame's short side (1080 px in both cuts).
-// Layer types: plate (live footage, cover fit; `rate`, `start_s`, `tint`, `halftone`, `look` {contrast, saturate,
-// brightness}, `tear` {dir, seed, tilt} with the `reveal` key), cutout (a game render cut out by its matte, with a paper border),
-// art (an image: the owner's art or a marked placeholder), paper (a torn paper piece: colour, halftone, optional
+// Layer types: plate (live footage at 1x, cover fit; `start_s`, `tint`, `halftone`, `look` {contrast, saturate,
+// brightness}, `tear` {dir, seed, tilt} with the `reveal` key; no playback rate and no scale keys: REELS.md "No
+// playback under 1x and no digital zoom creep", a slower or closer shot is rendered so in the game), cutout (a game
+// render cut out by its matte: clean edge, no outline, border or shadow), art (an image: the owner's art or a marked
+// placeholder, keyed, no outline, border or shadow), paper (a torn paper piece: colour, halftone, optional
 // image inside), tear (the next plate revealed behind a torn paper edge that travels across the frame), flash (an
 // impact frame), texture (grain, halftone, cracks over everything), location (the owner's location title),
-// subtitle (one line in a translucent black box), title (KALESH).
+// subtitle (one line of at most SUBTITLE_MAX characters in a translucent black box), title (a text title layer).
+// Stop motion is opt-in: a layer steps only with its own `step_fps` and boils only with its own `boil`.
+import { LUT_NAMES } from '../cine/grade.mjs';
 
 export const TYPES = ['plate', 'cutout', 'art', 'paper', 'tear', 'flash', 'texture', 'location', 'subtitle', 'title'];
 export const EASES = ['linear', 'in', 'out', 'inout', 'back', 'snap', 'hold'];
+/** The longest subtitle line (REELS.md "Text rules": at most one short line on screen, at most 42 characters). */
+export const SUBTITLE_MAX = 42;
 
 /** Seconds of a time value: a number of seconds or a beat "b<n>" on the edit's grid. */
 export function toSec(edit, v) {
@@ -174,15 +180,19 @@ export function textSystem(w, h) {
   };
 }
 
-/** Problems with an edit.json: { errors, warnings }. plateIds: the plates that exist (null skips the check). */
-export function validateEdit(edit, plateIds = null) {
+/**
+ * Problems with an edit.json: { errors, warnings }. plateIds: the plates that exist (null skips the check);
+ * plateSeconds: { <plate id>: length in s } (optional): a plate layer that plays past the end of its plate is an error
+ * (at 1x there is nothing to stretch it with: render the shot longer).
+ */
+export function validateEdit(edit, plateIds = null, plateSeconds = null) {
   const errors = []; const warnings = [];
   if (!edit || typeof edit !== 'object') return { errors: ['edit.json must be an object'], warnings };
   if (!(Number(edit.duration_s) > 0)) errors.push('duration_s must be above 0');
   if (!(Number(edit.bpm) > 0)) errors.push('bpm must be above 0 (cuts and moves land on its beat grid)');
   if (!Array.isArray(edit.layers) || !edit.layers.length) errors.push('layers must be a list');
   if (edit.preset !== undefined && !PRESETS[edit.preset]) errors.push(`unknown preset ${edit.preset} (${Object.keys(PRESETS).join(', ')})`);
-  if (edit.grade?.lut && !LUTS[edit.grade.lut]) errors.push(`unknown grade lut ${edit.grade.lut} (${Object.keys(LUTS).join(', ')})`);
+  if (edit.grade?.lut && !LUT_NAMES.includes(edit.grade.lut)) errors.push(`unknown grade lut ${edit.grade.lut} (${LUT_NAMES.join(', ')})`);
   const ids = new Set();
   for (const [i, L] of (edit.layers || []).entries()) {
     const id = L?.id || `#${i}`;
@@ -201,10 +211,25 @@ export function validateEdit(edit, plateIds = null) {
       if (k.ease && !EASES.includes(k.ease)) errors.push(`layer ${id}: unknown ease ${k.ease}`);
     }
     if ((L.type === 'plate' || L.type === 'tear') && plateIds && !plateIds.includes(L.plate)) errors.push(`layer ${id}: no plate ${L.plate}`);
+    const plateS = (L.type === 'plate' || L.type === 'tear') && plateSeconds ? plateSeconds[L.plate] : undefined;
+    if (plateS !== undefined && Number(L.start_s || 0) + (to - from) > plateS + 1 / 60 + 1e-9) {
+      errors.push(`layer ${id}: plays ${(Number(L.start_s || 0) + to - from).toFixed(2)} s of plate ${L.plate}, which is ${plateS.toFixed(2)} s long (render the shot longer)`);
+    }
     if (L.type === 'cutout' && !(edit.cutouts || {})[L.cutout]) errors.push(`layer ${id}: no cutout ${L.cutout} in cutouts`);
     if (L.type === 'location' && (!Array.isArray(L.lines) || !L.lines.length)) errors.push(`layer ${id}: a location title needs lines`);
     if (L.type === 'location' && to - from > 3.05) warnings.push(`layer ${id}: a location title holds 2 to 3 s (owner)`);
-    if (L.type === 'subtitle' && String(L.text || '').includes('\n')) errors.push(`layer ${id}: a subtitle is one line (owner)`);
+    if (L.type === 'subtitle') {
+      const text = String(L.text || '');
+      if (/[\r\n]/.test(text)) errors.push(`layer ${id}: a subtitle is one line (owner)`);
+      if ([...text].length > SUBTITLE_MAX) errors.push(`layer ${id}: a subtitle is at most ${SUBTITLE_MAX} characters, this one is ${[...text].length}`);
+    }
+    if ((L.type === 'plate' || L.type === 'tear') && L.rate !== undefined && Number(L.rate) !== 1) {
+      errors.push(`layer ${id}: plates play at 1x (no slow playback: a slower shot is rendered slower in the game)`);
+    }
+    if ((L.type === 'plate' || L.type === 'tear') && [...(L.keys || []), ...(L.land?.keys || [])].some((k) => k.scale !== undefined && Number(k.scale) !== 1)) {
+      errors.push(`layer ${id}: no scale keys on a plate (no digital zoom creep: a closer shot is rendered closer in the game)`);
+    }
+    if (L.type === 'title' && /^\s*kalesh\s*$/i.test(String(L.text || ''))) warnings.push(`layer ${id}: KALESH is never typed: the end card is the owner's wordmark as an art layer (REELS.md)`);
     if (['location', 'subtitle', 'title'].includes(L.type) && L.step_fps) errors.push(`layer ${id}: text never steps (titles appear whole)`);
   }
   if (Number.isFinite(Number(edit.duration_s)) && Number(edit.bpm) > 0) {
@@ -251,45 +276,6 @@ export function sheetTimes(duration, cuts = [], every = 0.25, fps = 60) {
   for (const c of cuts) { const f = Math.min(Math.round(duration * fps) - 1, Math.round(c.at * fps)); set.set(f, `cut ${c.type || ''}`.trim()); }
   return [...set.entries()].sort((a, b) => a[0] - b[0]).map(([frame, label]) => ({ frame, t: frame / fps, label }));
 }
-
-/**
- * The crime-thriller grade as a 3D LUT (.cube text): deeper blacks (a toe), a gentle S curve, greens and blues pulled
- * toward a desaturated olive and slate, shadows warmed toward blood red brown, highlights toward cream.
- */
-export function crimeLut(size = 33) {
-  const lines = ['TITLE "kalesh crime"', `LUT_3D_SIZE ${size}`];
-  const sc = (x) => { const s = x * x * (3 - 2 * x); return 0.55 * s + 0.45 * x; };
-  for (let b = 0; b < size; b++) for (let g = 0; g < size; g++) for (let r = 0; r < size; r++) {
-    let R = r / (size - 1); let G = g / (size - 1); let B = b / (size - 1);
-    const L = 0.2126 * R + 0.7152 * G + 0.0722 * B;
-    // desaturate toward luma (greens and blues most)
-    const greenish = Math.max(0, G - Math.max(R, B)); const blueish = Math.max(0, B - R);
-    const desat = 0.32 + 0.4 * Math.min(1, greenish * 3) + 0.25 * Math.min(1, blueish * 2);
-    R += (L - R) * desat; G += (L - G) * desat; B += (L - B) * desat;
-    // toe: crush the blacks; S curve
-    const toe = (x) => Math.max(0, (x - 0.035) / 0.965);
-    R = sc(toe(R)); G = sc(toe(G)); B = sc(toe(B));
-    // split tone: shadows to red brown, highlights to cream
-    const l2 = 0.2126 * R + 0.7152 * G + 0.0722 * B;
-    const sh = (1 - l2) ** 2; const hi = l2 ** 2;
-    R += 0.05 * sh + 0.03 * hi; G += -0.012 * sh + 0.012 * hi; B += -0.03 * sh - 0.035 * hi;
-    lines.push([R, G, B].map((x) => Math.min(1, Math.max(0, x)).toFixed(5)).join(' '));
-  }
-  return `${lines.join('\n')}\n`;
-}
-
-/** A clean grade for bright progress reels: a gentle S curve and a touch of warmth, colours kept. */
-export function cleanLut(size = 33) {
-  const lines = ['TITLE "kalesh clean"', `LUT_3D_SIZE ${size}`];
-  const sc = (x) => { const s = x * x * (3 - 2 * x); return 0.25 * s + 0.75 * x; };
-  for (let b = 0; b < size; b++) for (let g = 0; g < size; g++) for (let r = 0; r < size; r++) {
-    const R = sc(r / (size - 1)) * 1.01; const G = sc(g / (size - 1)); const B = sc(b / (size - 1)) * 0.985;
-    lines.push([R, G, B].map((x) => Math.min(1, Math.max(0, x)).toFixed(5)).join(' '));
-  }
-  return `${lines.join('\n')}\n`;
-}
-
-export const LUTS = { crime: crimeLut, clean: cleanLut };
 
 /**
  * The placeholder music bed (until the owner's Indian tracks arrive, REELS.md "Music palette"): a dark half-time pulse

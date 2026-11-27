@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, spawnSync } from 'node:child_process';
 import { ROOT, R } from './lib.mjs';
-import { provideTiles, provideComposite, provideLod, SETS } from './tileset.mjs';
+import { provideTiles, provideComposite, provideLod, provideVeg, vegLine, SETS } from './tileset.mjs';
 import { provideInputs } from './snapinputs.mjs';
 import { provideDress } from './snapdress.mjs';
 
@@ -51,6 +51,9 @@ if (tiles.status !== 'none') console.log(`tiles: ${tiles.status} (${tiles.reason
 // city streams the pilot alone, so a missing one is printed, never a stop.
 const frameSet = provideTiles(WT, ROOT, SETS.frame);
 if (frameSet.status !== 'none') console.log(`frame tiles: ${frameSet.status} (${frameSet.reason})${frameSet.ok ? '' : '  <-- the city streams the pilot alone'}`);
+// P2-645: the frame planting (tiles_frame/veg/, `npm run vegetation:frame`) when it is of the frame bake the snapshot carries; else a warning.
+const vl = vegLine(provideVeg(WT, ROOT));
+if (vl) console.log(vl);
 const comp = frameSet.ok ? provideComposite(WT, ROOT) : { status: 'none', reason: 'no frame set' };
 console.log(`composite city: ${comp.status} (${comp.reason})`);
 for (const set of [SETS.pilot, SETS.frame]) {

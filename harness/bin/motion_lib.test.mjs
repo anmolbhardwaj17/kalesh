@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   toSec, beatGrid, ease, sampleKeys, boil, tornReveal, tornRect, textSystem, validateEdit, resolveEdit, forOrientation,
-  sheetTimes, crimeLut, cleanLut, placeholderBed, wavBytes, stillness, PRESETS,
+  sheetTimes, placeholderBed, wavBytes, stillness, PRESETS, SUBTITLE_MAX,
 } from './motion_lib.mjs';
 import { injectReelHook, shotPasses, RIG_INJECT_TAG } from './reel_lib.mjs';
 
@@ -88,7 +88,7 @@ describe('edit.json', () => {
   const good = {
     ...E, preset: 'dark_collage', cutouts: { g: { plate: 'p', matte: 'm', at_s: 1 } },
     layers: [
-      { id: 'a', type: 'plate', plate: 'p', from: 'b0', to: 'b4', keys: [{ t: 'b0', scale: 1 }, { t: 'b4', scale: 1.1, ease: 'out' }] },
+      { id: 'a', type: 'plate', plate: 'p', from: 'b0', to: 'b4', keys: [{ t: 'b0', dim: 0 }, { t: 'b4', dim: 0.3, ease: 'out' }] },
       { id: 'c', type: 'cutout', cutout: 'g', from: 'b2', to: 'b4' },
       { id: 'l', type: 'location', from: 0.2, to: 2.7, lines: ['INDIA GATE'] },
     ],
@@ -111,6 +111,33 @@ describe('edit.json', () => {
     for (const s of ['unknown preset', 'unknown type blob', 'to must be after from', 'no plate zz', 'one line', 'never steps', 'time order']) expect(all).toContain(s);
     expect(v.warnings.join(' ')).toContain('off the half-beat grid');
   });
+  it('fails a subtitle over the character limit or over one line, naming the layer', () => {
+    const sub = (text) => validateEdit({ ...good, layers: [...good.layers, { id: 'sub1', type: 'subtitle', from: 1, to: 3, text }] }, ['p']).errors.join(' | ');
+    expect(SUBTITLE_MAX).toBe(42);
+    expect(sub('x'.repeat(42))).toBe('');
+    expect(sub('x'.repeat(43))).toMatch(/layer sub1: a subtitle is at most 42 characters, this one is 43/);
+    expect(sub('one\ntwo')).toMatch(/layer sub1: a subtitle is one line/);
+  });
+  it('refuses slow playback and digital zoom creep on plates, naming the layer', () => {
+    const slow = { id: 'slow', type: 'plate', plate: 'p', from: 0, to: 2, rate: 62 / 100 };
+    const creep = { id: 'creep', type: 'plate', plate: 'p', from: 0, to: 2, keys: [{ t: 0, scale: 1 }, { t: 2, scale: 105 / 100 }] };
+    const landCreep = { id: 'lc', type: 'tear', plate: 'p', from: 0, to: 2, land: { keys: [{ t: 0, scale: 110 / 100 }] } };
+    const all = validateEdit({ ...good, layers: [slow, creep, landCreep] }, ['p']).errors.join(' | ');
+    expect(all).toMatch(/layer slow: plates play at 1x/);
+    expect(all).toMatch(/layer creep: no scale keys on a plate/);
+    expect(all).toMatch(/layer lc: no scale keys on a plate/);
+    // a cutout or art piece may still scale; a plate at exactly 1x passes
+    const ok = validateEdit({ ...good, layers: [{ id: 'p1', type: 'plate', plate: 'p', from: 0, to: 2, rate: 1 }, { id: 'c', type: 'cutout', cutout: 'g', from: 0, to: 2, keys: [{ t: 0, scale: 120 / 100 }] }] }, ['p']);
+    expect(ok.errors).toEqual([]);
+  });
+  it('fails a plate layer that plays past the end of its plate', () => {
+    const L = { id: 'long', type: 'plate', plate: 'p', from: 0, to: 5 };
+    expect(validateEdit({ ...good, layers: [L] }, ['p'], { p: 3.2 }).errors.join(' ')).toMatch(/layer long: plays 5.00 s of plate p, which is 3.20 s long/);
+    expect(validateEdit({ ...good, layers: [{ ...L, to: 3.2 }] }, ['p'], { p: 3.2 }).errors).toEqual([]);
+  });
+  it('warns when KALESH is typed as a title', () => {
+    expect(validateEdit({ ...good, layers: [...good.layers, { id: 'tt', type: 'title', from: 1, to: 2, text: 'KALESH' }] }, ['p']).warnings.join(' ')).toMatch(/layer tt: KALESH is never typed/);
+  });
   it('resolves beats, presets and the 16:9 overrides', () => {
     const r = resolveEdit({ ...good, layers: [...good.layers, { id: 'x', type: 'art', from: 'b1', keys: [{ t: 'b1', x: 0 }], land: { keys: [{ t: 'b2', x: 1 }] } }] });
     expect(r.layers[0].keys[1].t).toBeCloseTo(2.5);
@@ -123,19 +150,11 @@ describe('edit.json', () => {
   });
 });
 
-describe('sheet, grade, bed, stillness', () => {
+describe('sheet, bed, stillness', () => {
   it('samples every 0.25 s plus the cuts', () => {
     const s = sheetTimes(2, [{ at: 0.6, type: 'hard' }], 0.25, 60);
     expect(s.length).toBe(9);
     expect(s.find((x) => x.frame === 36).label).toBe('cut hard');
-  });
-  it('writes valid LUTs that crush the blacks', () => {
-    for (const lut of [crimeLut(9), cleanLut(9)]) {
-      const rows = lut.trim().split('\n').filter((l) => /^[\d.]+ [\d.]+ [\d.]+$/.test(l));
-      expect(rows.length).toBe(729);
-    }
-    const first = crimeLut(9).trim().split('\n')[2].split(' ').map(Number);
-    expect(Math.max(...first)).toBeLessThan(0.06); // black stays near black (a faint red brown)
   });
   it('makes a bed of the right length with a hit', () => {
     const b = placeholderBed({ duration_s: 2, bpm: 96, rate: 8000, hitAt: 1.5, riseFrom: 1.0 });
