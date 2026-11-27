@@ -6,10 +6,10 @@
   "kind": "veh_suv_bichhoo",
   "draw": "box",
   "camera": {
-    "_doc": "Camera hints (VEHICLE_PLATFORM.md section 3; P2-342): the chase rigs over this body (game/vehicles/platform/platform_cars.gd camera_rigs). top_m is the top of the roof rails (the sheet's 1.857 m); over_top_m, back_m and ahead_m are [wide, close]: the camera over that top, behind the centre of mass, and the look-ahead. The ordinary car's rig sits 1.29 m (wide) and 0.84 m (close) over its roof; the Bichhoo's taller, squarer tail gets a little more height, distance and look-ahead so the road 30 m ahead shows over the roof rails.",
+    "_doc": "Camera hints (VEHICLE_PLATFORM.md section 3; P2-342): the chase rigs over this body (game/vehicles/platform/platform_cars.gd camera_rigs). top_m is the top of the roof rails (the sheet's 1.857 m); over_top_m, back_m and ahead_m are [wide, close]: the camera over that top, behind the centre of mass, and the look-ahead. P2-543 lowered both toward a GTA V or Watch Dogs 2 chase (STYLE_BIBLE \"Vehicle camera\"): the ordinary car's rig sits about 0.7 m (far) and 0.45 m (near) over its roof; the Bichhoo's taller, squarer tail gets a little more height, distance and look-ahead so the road 30 m ahead still shows over the roof rails.",
     "top_m": 1.857,
-    "over_top_m": [1.4, 1.0],
-    "back_m": [6.9, 4.8],
+    "over_top_m": [0.8, 0.55],
+    "back_m": [7.0, 5.1],
     "ahead_m": [4.4, 3.4]
   },
   "sheet": {

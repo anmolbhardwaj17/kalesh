@@ -2,7 +2,7 @@
 ## grey under 300 engine health, black under 150 and once it has stopped, rising from the bonnet's front shut line and
 ## running back over it (from
 ## the engine bay when the bonnet is gone). One CPUParticles3D of N particles in world space (a trail when moving), no
-## shadow, lit by the scene. At most MAX_DRAWN cars
+## shadow, the exhaust's lit soft smoke (exhaust_smoke.gdshader, P2-545). At most MAX_DRAWN cars
 ## draw theirs (the first to smoke; a car that stops smoking gives its place up).
 ## No class_name: loaded by path.
 extends Node3D
@@ -49,7 +49,10 @@ func build(half_w: float) -> void:
 	p.spread = 30.0
 	p.initial_velocity_min = 0.35
 	p.initial_velocity_max = 0.8
-	p.gravity = Vector3(0, 0.6, 0)
+	# it rises and leans with the wind
+	p.gravity = Vector3(ExhaustFx.WIND.x, 0.6, ExhaustFx.WIND.z)
+	p.angular_velocity_min = -20.0
+	p.angular_velocity_max = 20.0
 	p.damping_min = 0.4
 	p.damping_max = 0.7
 	p.angle_min = -180.0
@@ -57,8 +60,9 @@ func build(half_w: float) -> void:
 	var sc := Curve.new()
 	sc.add_point(Vector2(0, 0.25))
 	sc.add_point(Vector2(1, 1))
-	p.scale_amount_min = 0.45
-	p.scale_amount_max = 0.7
+	# the smoke shader's puff fades out well inside its quad (no card edge): a bigger quad for the same column
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 0.95
 	p.scale_amount_curve = sc
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 0.0))
@@ -66,24 +70,12 @@ func build(half_w: float) -> void:
 	g.add_point(0.12, Color(1, 1, 1, 1.0))
 	g.add_point(0.55, Color(1.05, 1.05, 1.05, 0.6))
 	p.color_ramp = g
-	var quad := QuadMesh.new()
-	quad.size = Vector2(1, 1)
-	var mat := StandardMaterial3D.new()
-	# lit by the scene (per vertex: four a quad), so it is grey by day and dark at night by the light that falls on it;
-	# unshaded, it stood out pale against the night sky whatever its colour
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
-	mat.roughness = 1.0
-	mat.metallic_specular = 0.0
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.vertex_color_use_as_albedo = true
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	mat.albedo_texture = ExhaustFx._soft_dot()
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.disable_receive_shadows = true
-	# the scene's fog lifted the smoke toward its own colour: at night black smoke read paler than the sky
-	mat.disable_fog = true
-	quad.material = mat
-	p.mesh = quad
+	# the exhaust's smoke (P2-545, exhaust_smoke.gdshader): lit by the scene (grey by day, dark at night by the light
+	# that falls on it, warm under a lamp), noise broken with soft edges into the bonnet and the ground, no fog (the
+	# scene's fog lifted black smoke paler than the night sky)
+	p.mesh = ExhaustFx.smoke_quad()
+	# a dense column: less of the noise's breakup than the thin exhaust (at 0.75 the black column fell into blobs)
+	((p.mesh as QuadMesh).material as ShaderMaterial).set_shader_parameter("breakup", 0.4)
 	add_child(p)
 
 

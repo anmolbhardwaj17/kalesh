@@ -121,7 +121,7 @@ In a vehicle:
 - Throttle W (RT), brake and reverse S (LT), steer A and D (left stick). SLICE
 - Handbrake: Space (A). SLICE
 - Horn: H (click left stick). The horn is a verb: traffic and people react. SLICE
-- Look back: C (click right stick). Camera view toggle (wide or close chase): V (back). SLICE
+- Camera view cycle: C (Back on the pad): near chase, far chase, bonnet, cockpit, kept per vehicle kind (owner 2026-11-27, P2-543). Look back: V (X on the pad) while held. SLICE
 - Call a barricade ahead (cop, in a pursuit): B (RB). SLICE
 - Shoot from a vehicle (drive-by, aim to the side): RELEASE
 

@@ -34,12 +34,10 @@ const GreyBuildings := preload("res://world/systems/grey_buildings.gd")
 const GreyPlaces := preload("res://world/systems/grey_places.gd")
 const GreyHud := preload("res://ui/grey_hud.gd")
 ## The place list of the grey drivable test (P2-200, tools/fixtures/gen_grey_fly.mjs): x z world points.
-const GREY_PLACES := "res://data/grey_fly_places.json"
 const AccessWatch := preload("res://world/access_watch.gd")
 const Traffic := preload("res://ai/traffic.gd")
 const Gps := preload("res://ui/gps.gd")
-const FlyPlaces := preload("res://world/fly_places.gd")
-const LaneRouter := preload("res://ai/lane_router.gd")
+const FlyWorld := preload("res://world/fly_world.gd")
 const LifeSystems := preload("res://world/life_systems.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const FarRing := preload("res://world/systems/far_ring.gd")
@@ -97,8 +95,7 @@ var _t0 := 0
 var _teleports := 0
 ## Fly mode (P2-183): the node the streaming focus follows instead of the player while flying, or null.
 var fly_node: Node3D = null
-var _fly_places := {}
-var _fly_landmarks := []
+var _fly := FlyWorld.new()
 
 
 ## Opens the folder and builds the core with its systems; false (the reason printed) when the index is missing.
@@ -546,24 +543,11 @@ func fly_ground(x: float, z: float) -> float:
 
 
 func fly_places() -> Dictionary:
-	if _fly_places.is_empty() and grey:
-		# P2-200: the grey test's own list (x z world points from the final road map), no spawn pins
-		var inside_grey := func(x: float, z: float) -> bool: return index.has(WorldFrame.tile_of(x, z))
-		_fly_places = FlyPlaces.resolve(FlyPlaces.load_file(GREY_PLACES), {}, Callable(), inside_grey)
-	if _fly_places.is_empty():
-		var to_world := func(lat: float, lon: float) -> Dictionary: return frame.geo_to_world(lat, lon)
-		var inside := func(x: float, z: float) -> bool: return index.has(WorldFrame.tile_of(x, z))
-		_fly_places = FlyPlaces.for_frame(to_world, inside)
-	return _fly_places
+	return _fly.places(index, frame, grey)
 
 
 func fly_name(x: float, z: float) -> String:
-	if _fly_landmarks.is_empty():
-		for lm: Dictionary in index.landmarks:
-			var pos: Variant = lm.get("pos")
-			if pos is Array and (pos as Array).size() == 3:
-				_fly_landmarks.append({"name": str(lm.get("name", lm.get("id", ""))), "x": float(pos[0]), "z": float(pos[2])})
-	return FlyPlaces.name_at(x, z, fly_places().places, _fly_landmarks)
+	return _fly.name_at(index, frame, grey, x, z)
 
 
 ## Leaving fly mode: loads the ring under (x, z) and stands the player on the nearest lane at grade (a road, not a
@@ -580,19 +564,7 @@ func fly_drop(player: Node3D, x: float, z: float) -> Dictionary:
 	core.set_reach()
 	core.warp(hold.global_position)
 	await _ring()
-	# a lane the player's mode may use (an auto is not dropped on a car-free street), else any lane at grade
-	var mode := LaneRouter.mode_of_player(player)
-	var at_grade := func(p: Dictionary) -> bool: return int(p.layer) == 0 and str(p.kind) == "lane" and (p.pts as PackedVector3Array).size() >= 2
-	var allowed := func(p: Dictionary) -> bool:
-		return at_grade.call(p) and (LaneRouter.walkable(p) if mode == "foot" else mode in (p.get("modes", Lanes.ALL_MODES) as Array))
-	var c := {}
-	for accept: Callable in [allowed, at_grade]:
-		for reach: float in [60.0, 150.0, 400.0]:
-			c = lanes.closest(x, 0.0, z, reach, accept)
-			if not c.is_empty():
-				break
-		if not c.is_empty():
-			break
+	var c := FlyWorld.drop_lane(lanes, player, x, z)
 	if c.is_empty() or player == null:
 		fly_follow(null)
 		hold.queue_free()

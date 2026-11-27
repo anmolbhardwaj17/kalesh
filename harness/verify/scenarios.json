@@ -1152,6 +1152,44 @@
       "_note": "P2-328 perf. The GPU cost of the exhaust picture at its worst (haze full, a puff each second, the shimmer at full heat: car('exhaust', {fx: 'all'})) against none (fx 'off') in bay_rear34 with the body: the perf window method (ballast, quiet machine, same-run reference, 8 alternating pairs, the largest dropped); budget 0.05 ms. GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged. Shot bay_rear34_exhaust_all."
     },
     {
+      "name": "platform_exhaust_chase_bichhoo",
+      "query": "light=afternoon",
+      "viewport": [
+        1600,
+        900
+      ],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_exhaust_chase.js",
+          "timeout": 420000,
+          "params": {
+            "car": "suv_bichhoo",
+            "tag": "bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-545. The exhaust of the Bichhoo (diesel) at the owner's play view (the chase camera) in the car bay by day (15:30) and at night (21:00): the cold start close behind (exh_bichhoo_cold_*), a warm idle (exh_bichhoo_idle_*, exh_bichhoo_idle_close_*) and 0.5 s into a pull away at 70 percent throttle (exh_bichhoo_pull_*, exh_bichhoo_pull_close_*). Checks: 24 particles or fewer, no shadow, each effect under 5 percent of the chase frame, the haze emits at idle, a puff on the pull away."
+    },
+    {
+      "name": "platform_exhaust_chase_balloono",
+      "query": "light=afternoon",
+      "viewport": [
+        1600,
+        900
+      ],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_exhaust_chase.js",
+          "timeout": 420000,
+          "params": {
+            "car": "hatch_balloono",
+            "tag": "balloono"
+          }
+        }
+      ],
+      "_note": "P2-545. The exhaust of the Balloono (petrol) at the owner's play view (the chase camera) in the car bay by day (15:30) and at night (21:00): the cold start close behind (exh_balloono_cold_*), a warm idle (exh_balloono_idle_*, exh_balloono_idle_close_*) and 0.5 s into a pull away at 70 percent throttle (exh_balloono_pull_*, exh_balloono_pull_close_*). Checks: 24 particles or fewer, no shadow, each effect under 5 percent of the chase frame, the haze emits at idle, a puff on the pull away."
+    },
+    {
       "name": "platform_fit_city",
       "query": "spawn=chandni_bollards_nsm&vehicle=suv_mule",
       "lockstep": true,
@@ -1401,6 +1439,60 @@
         }
       ],
       "_note": "P2-342 criterion 3. chase_cam_floor with the Bichhoo (its body camera hints set the chase rig): every drawn frame the camera is 0.5 m or more above the car, not inside geometry, no wall between, and a road point 30 m ahead of the car is on screen (vehicle(camrec) aheadOffFrames). Shots suv_bichhoo_cam_*. Lockstep."
+    },
+    {
+      "name": "cam_views_bichhoo",
+      "query": "spawn=chandni_bollards_nsm&vehicle=suv_bichhoo&time=15",
+      "lockstep": true,
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_city.js",
+          "timeout": 420000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"id": "suv_bichhoo", "tag": "bichhoo"}
+        }
+      ],
+      "_note": "P2-543. The Bichhoo's camera views on Netaji Subhash Marg by day (15:00), real C key events (fly('key')): the far chase at the start, then C goes bonnet, cockpit, near, far (shots cam_bichhoo_<view>); each chase view looks 3 to 6.5 degrees down (logged with its height); a drive in the near chase with vehicle(camrec): never inside geometry, no wall between (cam_bichhoo_close_drive); the cockpit survives F out, C on foot (a crouch) and F in (cam_bichhoo_cockpit_again); the auto starts in its own near chase and the Bichhoo comes back in the cockpit kept for its kind; close shots at 2.5 m, sim held: cam_bichhoo_close_front, _close_side, _close_rear. Lockstep."
+    },
+    {
+      "name": "cam_views_gali_bichhoo",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_gali.js",
+          "timeout": 420000,
+          "params": {"id": "suv_bichhoo", "tag": "bichhoo"}
+        }
+      ],
+      "_note": "P2-543. The Bichhoo in the course gali (3 m between 2.5 m walls) in each view of the C cycle (picked with real C key events): up the lane to the end wall and 8 m back looking back (V held); every drawn frame (vehicle(camrec)) the camera is not inside geometry and no wall stands between the car and it; the chase views 0.5 m or more over the car. Shots gali_bichhoo_<view>. Lockstep."
+    },
+    {
+      "name": "cam_views_balloono",
+      "query": "spawn=chandni_bollards_nsm&vehicle=hatch_balloono&time=15",
+      "lockstep": true,
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_city.js",
+          "timeout": 420000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"id": "hatch_balloono", "tag": "balloono"}
+        }
+      ],
+      "_note": "P2-543. The Balloono's camera views on Netaji Subhash Marg by day (15:00), real C key events (fly('key')): the far chase at the start, then C goes bonnet, cockpit, near, far (shots cam_balloono_<view>); each chase view looks 3 to 6.5 degrees down (logged with its height); a drive in the near chase with vehicle(camrec): never inside geometry, no wall between (cam_balloono_close_drive); the cockpit survives F out, C on foot (a crouch) and F in (cam_balloono_cockpit_again); the auto starts in its own near chase and the Balloono comes back in the cockpit kept for its kind; close shots at 2.5 m, sim held: cam_balloono_close_front, _close_side, _close_rear. Lockstep."
+    },
+    {
+      "name": "cam_views_gali_balloono",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_gali.js",
+          "timeout": 420000,
+          "params": {"id": "hatch_balloono", "tag": "balloono"}
+        }
+      ],
+      "_note": "P2-543. The Balloono in the course gali (3 m between 2.5 m walls) in each view of the C cycle (picked with real C key events): up the lane to the end wall and 8 m back looking back (V held); every drawn frame (vehicle(camrec)) the camera is not inside geometry and no wall stands between the car and it; the chase views 0.5 m or more over the car. Shots gali_balloono_<view>. Lockstep."
     },
     {
       "name": "suv_street_drive",
@@ -2666,6 +2758,8 @@
     {"name": "golden_pd01_life", "query": "time=15", "scene": "city", "lockstep": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_life.js", "timeout": 900000, "params": {"seed": 7}}], "_note": "P2-161. The life of the golden street (GOLDEN_STREET.md section 6 rows 4 to 7 and 9), day: the zone pd01 started with seed 7 and settled 60 s. Parked, counted from what the plot pass draws: two-wheelers 18 to 30 per 100 m on the market side in rows of 4 to 10, cars 4 to 10 per 100 m in the strip, 6 to 8 autos at the stand, 4 to 10 cycle rickshaws and e-rickshaws at the Chowk mouth, 1 or 2 official vehicles, 0 in a moving lane, 0 motor vehicles inside the Chowk. Then a 2 minute run, 30 s in each of the views pd01_south_drive, pd01_market_fp_n, pd01_stand and pd01_crossing_chowk: median traffic vehicles in view 8 to 20 (frustum, 120 m, clear ray; pd01_market_fp_n over one whole 72 s signal cycle after the run, P2-307), 0 bodies inside each other, 0 off their lane, 0 on a piece their mode may not use, 0 motor vehicles on a car-free piece, 0 turns at the crossing, cycle rickshaws at 10 km/h or less, 0 fronts past a stop line on red, 5 or more stopped at the red, some crept, jumped or set off early, a horn at a green, the heads' countdown in step with the phase on every sample, 40 to 70 vehicles past the stand line of each carriageway (P2-444, was 30 to 60), the day mix (autos 25 to 35 percent, two-wheelers 30 to 40, cars 15 to 25, e-rickshaws 5 to 15, 1 to 3 buses), and the traffic tick 1.0 ms or less. Shots <view>_life_day. Lockstep: the same seed gives the same run."},
     {"name": "golden_pd01_solid", "query": "time=15", "scene": "city", "lockstep": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_solid.js", "timeout": 600000, "params": {"seed": 7}}], "_note": "P2-292. Solid traffic on the golden street: the zone pd01 runs; the player's car is driven (real throttle and steer) at the last car or auto of a red queue and must stop against it (drive stuck, contact, at most 0.15 m inside its box, its middle never past the vehicle's rear); then on foot (F) the player jogs at a parked auto of the stand rank and must stop against it (at most 0.1 m inside). traffic('solid') reads the colliders and the player's contact. Shots golden_pd01_solid_car and golden_pd01_solid_foot."},
     {"name": "golden_pd01_pass", "query": "time=15", "scene": "city", "lockstep": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_pass.js", "timeout": 600000, "params": {"seed": 7}}], "_note": "P2-546. Traffic passes the stopped player on a steered path: the zone pd01 runs; the player's car stands on a lane 25 m ahead of a moving car or auto; every body within 35 m is read each frame. A passer (turns off its lane and ends ahead) faces within 5 degrees of the path it drives on every sample, its front wheels steer, and no body moves sideways while it stands. Shots golden_pd01_pass_chase_<n> (the owner's chase view of 2026-11-27, kept as a permanent test view), golden_pd01_pass_close and golden_pd01_pass_top."},
+    {"name": "golden_pd01_empty_car", "query": "time=15", "scene": "city", "lockstep": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_empty_car.js", "timeout": 900000, "params": {"seed": 7, "watchS": 60}}], "_note": "P2-576. Traffic goes round the player's empty car, never shoves it (owner note 2026-11-27): the zone pd01 runs; the player's car stands on a lane with a lane beside it 30 m ahead of a moving car, auto or bus; real inputs: driven 8 m and stopped in the lane, out (F), walked 6 m to the kerb side. 60 s of traffic: the car moves under 5 cm, 0 contacts with any traffic box, every body that reaches it stops and then passes or queues, none goes through it, every turned body faces within 5 degrees of its path. A two-wheeler may crawl (under 1.5 m/s) instead of stopping before it squeezes round. Shots golden_pd01_empty_car_<n> (through a pass) and _end (a fixed camera 10 m behind the car on the kerb side at eye height, the owner's view, kept as a permanent test view)."},
+    {"name": "golden_pd01_empty_car_narrow", "query": "time=15", "scene": "city", "lockstep": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_empty_car.js", "timeout": 900000, "params": {"seed": 7, "watchS": 45, "narrow": true}}], "_note": "P2-576. golden_pd01_empty_car on a lane with no lane beside it: the traffic queues behind the empty car (at least one), none passes it in its lane band or goes through it, the car moves under 5 cm, 0 contacts. Shots golden_pd01_empty_car_narrow_<n> and _end. Not in quick."},
     {"name": "golden_pd01_life_dusk", "query": "time=19&traffic=on", "scene": "city", "lockstep": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_life.js", "timeout": 900000, "params": {"auto": true, "full": false}}], "_note": "P2-161. The golden street's traffic by dusk (GOLDEN_STREET.md section 6 row 9): the game runs with traffic=on and the zone pd01 starts by itself when the player comes near. A 2 minute run, 30 s in each of the four views: median traffic vehicles in view 10 to 24, 0 bodies inside each other, 0 off their lane, 0 access breaks, 0 fronts past a stop line on red, the countdown in step. Shots <view>_life_dusk. Not in quick."},
     {"name": "golden_pd01_life_night", "query": "time=22&traffic=on", "scene": "city", "lockstep": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/golden_pd01_life.js", "timeout": 900000, "params": {"auto": true, "full": false}}], "_note": "P2-161. The golden street's traffic by night (GOLDEN_STREET.md section 6 row 9): the game runs with traffic=on and the zone pd01 starts by itself when the player comes near. A 2 minute run, 30 s in each of the four views: median traffic vehicles in view 2 to 8, 0 bodies inside each other, 0 off their lane, 0 access breaks, 0 fronts past a stop line on red, the countdown in step. Shots <view>_life_night. Not in quick."},
     {"name": "golden_pd01_vehicle_cost", "perfWindow": true, "query": "time=15", "scene": "city", "solo": true, "allOnly": true, "steps": [{"script": "harness/verify/scripts/city_buildings_busiest.js", "timeout": 600000, "params": {"layers": ["Agent*", "Plots_parked_*", "Plots_vehicles_*"], "traffic": {"zone": "pd01", "seed": 7}, "budgetMs": 0.4, "shotPrefix": "golden_pd01_vehicle_cost", "poses": [{"id": "market_fp_n", "tp": [1261.6, 218.0, -4161.3], "pos": [1306.5, 218.3, -4187.8], "target": [1313.4, 218.8, -4227.2]}, {"id": "stand", "tp": [1261.6, 218.0, -4161.3], "pos": [1323.5, 218.5, -4168.8], "target": [1338.5, 219.0, -4205.9]}, {"id": "fortside_to_market", "tp": [1261.6, 218.0, -4161.3], "pos": [1340.6, 217.9, -4229.8], "target": [1300.8, 218.4, -4233.3]}]}}], "_note": "P2-161 perf. The GPU cost of the golden street's vehicles (the zone pd01's traffic bodies and every parked vehicle of the plot pass) in three of its fixed views: the frame with those layers shown minus hidden (stream layers Agent*, Plots_parked_*, Plots_vehicles_*), the ballast method of city_buildings_busiest in a perf window; 0.4 ms at most (perf_budgets.json systems.gpuMs.vehicles, GOLDEN_STREET.md section 6 row 15). Not in quick."},

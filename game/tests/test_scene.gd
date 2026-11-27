@@ -82,8 +82,9 @@ func test_north_post_ahead_of_camera_facing_north() -> void:
 		t.ok(cam.is_position_in_frustum(post.global_position), "north post is inside the camera frustum"))
 
 
-## The chase camera rig (P1-020): wide 6.6 m behind and 2.5 m up at rest with FOV 70; V's close view 4.5 m and 2.05 m;
-## C looks back from in front of the car; never under 0.5 m above the car.
+## The chase camera rig (P1-020, lowered by P2-543): far 6.8 m behind and 1.9 m up at rest with FOV 70; the near view
+## 4.8 m and 1.65 m; V looks back from in front of the car; never under 0.5 m above the car. The C cycle: near, far,
+## bonnet, cockpit, kept per vehicle kind.
 func test_chase_camera_views() -> void:
 	_with_main(func(main: Node3D) -> void:
 		var cam = main.get_node("ChaseCamera")
@@ -92,16 +93,38 @@ func test_chase_camera_views() -> void:
 		var p: Vector3 = car.global_position
 		cam.snap()
 		cam.follow(1.0 / 60.0)
-		t.near(cam.global_position.z - p.z, 6.6, 1e-3, "wide view: 6.6 m behind (south of) the car facing north")
-		t.near(cam.global_position.y - p.y, 2.5, 1e-3, "wide view: 2.5 m up")
+		t.near(cam.global_position.z - p.z, 6.8, 1e-3, "far view: 6.8 m behind (south of) the car facing north")
+		t.near(cam.global_position.y - p.y, 1.9, 1e-3, "far view: 1.9 m up")
+		var pitch := rad_to_deg(asin((-cam.global_transform.basis.z).y))
+		t.ok(pitch < -3.5 and pitch > -6.0, "far view looks %.2f degrees down (GTA V or WD2 chase, 3.5 to 6; was 8)" % pitch)
 		t.near(cam.fov, 70.0, 1e-3, "FOV 70 at rest")
 		cam.set_view("close")
 		for i in 120:
 			cam.follow(1.0 / 60.0)
-		t.near(cam.global_position.z - p.z, 4.5, 0.01, "close view: 4.5 m behind after the blend")
-		t.near(cam.global_position.y - p.y, 2.05, 0.01, "close view: 2.05 m up after the blend")
+		t.near(cam.global_position.z - p.z, 4.8, 0.01, "near view: 4.8 m behind after the blend")
+		t.near(cam.global_position.y - p.y, 1.65, 0.01, "near view: 1.65 m up after the blend")
 		cam.looking_back = true
 		cam.follow(1.0 / 60.0)
 		t.ok(cam.global_position.z < p.z - 3.0, "look back: the camera sits in front of (north of) the car (z %.2f)" % cam.global_position.z)
 		t.ok((-cam.global_transform.basis.z).z > 0.5, "look back: it looks south, behind the car")
-		t.ok(cam.global_position.y >= p.y + 0.5, "never under 0.5 m above the car"))
+		cam.looking_back = false
+		cam.follow(1.0 / 60.0)
+		t.ok(cam.global_position.y >= p.y + 0.5, "never under 0.5 m above the car")
+		# the C cycle: near -> far -> bonnet -> cockpit -> near
+		var seen: Array[String] = []
+		for i in 4:
+			cam.cycle_view()
+			cam.follow(1.0 / 60.0)
+			seen.append(cam.view)
+		t.ok(",".join(seen) == "wide,bonnet,cockpit,close", "C cycles far, bonnet, cockpit, then back to near (%s)" % ",".join(seen))
+		cam.cycle_view()
+		cam.cycle_view()
+		cam.follow(1.0 / 60.0)
+		var fwd: Vector3 = -cam.global_transform.basis.z
+		t.ok(fwd.z < -0.95, "bonnet: looks north along the car")
+		t.ok(cam.global_position.z < p.z - 0.3 and cam.global_position.y > p.y, "bonnet: over the front half of the car")
+		cam.cycle_view()
+		cam.follow(1.0 / 60.0)
+		t.ok(cam.global_position.x > p.x + 0.2, "cockpit: the driver's seat is on the right (x %.2f)" % (cam.global_position.x - p.x))
+		t.ok(absf(cam.global_position.z - p.z) < 1.0, "cockpit: inside the cabin")
+		t.ok(str(cam.by_kind.get(cam.kind, "")) == "cockpit", "the choice is kept for the %s" % cam.kind))

@@ -1,0 +1,377 @@
+{
+ "_doc": "Draft plan of batch B1 (PD-04, PD-05, PD-06; PD-07 has its own tasks P2-376 to P2-381) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-594 for the planner (P2-477) to add. ref is a local id; deps name refs of this plan or real task ids. Order: the props round first (it needs only this study), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json PD-04, PD-05, PD-06; board views pd04_ to pd06_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B1",
+ "task": "P2-594",
+ "made": "2026-11-27",
+ "zones": [
+  "PD-04",
+  "PD-05",
+  "PD-06"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": 2.8,
+   "anchor": [
+    1,
+    3.25
+   ],
+   "dressing": [
+    1.9,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.8
+   ]
+  },
+  "lights": [
+   1.5,
+   2.8
+  ],
+  "gate": [
+   2,
+   3
+  ]
+ },
+ "tasks": [
+  {
+   "ref": "B1-PROPS",
+   "phase": "P2",
+   "title": "B1 delta props round: spice sack row, haveli gate arch, pigeon loft, tawa stall, jeweller counter and gota trim display, one critic batch",
+   "desc": "Batch B1 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/chandni_chowk_galis.json b1_delta.props, each a code_model by its what line and photos; register the four new room net cards of b1_delta.trades_new (tex_room_chandni_chowk_galis_<trade>_net and _night: spices, wedding_trim, paratha, optician) with assets.mjs, procedural placeholders until art arrives. No placement here: the anchor and dressing tasks place them. Wanted photos named in b1_delta (pigeon loft, jeweller counter, Kinari fronts): one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with source code_model and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (spice_sack_row pd04_baoli_east, haveli_gate_arch pd04_katra_gate and pd06_poet_haveli, pigeon_loft pd04_katra_roof, tawa_stall pd05_paratha_mouth, jeweller_counter_scale pd05_zargaran_scales, gota_trim_display pd05_jhalar_east); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The four new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders in game/world/kits/room_nets.gd; tests green, 0 console errors"
+   ],
+   "deps": [
+    "P2-594"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "prop",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD04-F",
+   "phase": "P2",
+   "title": "PD-04 fronts, ground and folded rooms: Meethi Baoli from the old city kits at the signed lane widths",
+   "desc": "Fronts and ground of PD-04 (ZONE_BATCHES.md recipe step 1; time-box 90 minutes, fronts and anchor are separate runs). The blueprint restyle that makes the zone draw (the first bake input of the zone: studygate counts the blueprint only from here) and one rebake at the end. First, PD-04 gets its own drawn area: add meethi_baoli (archetype old_city_bazaar) to harness/data/areas/areas.geojson over the PD-04 ring of PD.json zones, move the place pd04 and the pd04_ facts from chandni_chowk_galis to meethi_baoli.json and meethi_baoli_layout_facts.json, rename harness/design/areas/meethi_baoli_layout_study.md to meethi_baoli_layout.md and update zone_views.json PD-04 area and the 24 board views (area meethi_baoli). Plots, trades, kits and lane sections: chandni_chowk_galis.json place pd04 (plots, trades.rows and trades.kit, section.lanes photos_m). No road moves (final_network.json is signed). Not the golden street look: the zone's own target frames.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-04 prints READY (output pasted)",
+    "Every plot of place pd04 has fronts of its kit and trade with its room net card; lane wall to wall widths at pd04_katra_gate, pd04_baoli_east, pd04_katra_court within the section photos_m ranges (measured, printed)",
+    "Fixed views pd04_top, pd04_katra_gate, pd04_baoli_east, pd04_katra_court, pd04_katra_roof, pd04_fatehpuri, pd04_bariyan_arch, pd04_naya_bans shot at hour 15 and read (zone_views.js zone=PD-04); no seam, float or z-fight at 1.5 to 3 m in pd04_katra_gate and pd04_baoli_east",
+    "The pd04_ facts of chandni_chowk_galis_layout_facts.json that need the fronts (trades, quiet homes or sack edge) checked by eye in the shots and listed; tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-594",
+    "P2-477"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "area",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD04-A",
+   "phase": "P2",
+   "title": "PD-04 anchor: Katra Girdhari, its court and roof",
+   "desc": "Anchor of PD-04 (block sheet anchor; chandni_chowk_galis.json pd04.anchors and sightlines). Katra Girdhari: the gate arch (haveli_gate_arch) in the south front of Meethi Baoli at [-0.79, 4.907], the 3 m lane PD-A1, the court about 24 by 20 m with arcades, two corner stairs, three storeys round it and the shared flat roof with a low parapet, tanks and the pigeon loft (chain 7); the roof walkable from the court stair at [-0.776, 4.862] (roof route start, M63). Fatehpuri Masjid closing the Chowk west stays the existing stand-in (its recipe is a follow-up).",
+   "accept": [
+    "Anchor pieces at their blueprint pd04.anchors positions within 1 m (printed), none on a road piece (no road moved)",
+    "Fixed views pd04_katra_gate, pd04_katra_court, pd04_katra_roof, pd04_fatehpuri at hours 15, 19 and 22 shot and read; the anchor reads at 1 to 3 m and 10 m (shots read)",
+    "Sightlines of pd04.sightlines hold in their views (nothing in the bands, printed)",
+    "reality.mjs score of each anchor piece --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD04-F",
+    "B1-PROPS"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "landmark",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD04-D",
+   "phase": "P2",
+   "title": "PD-04 street dressing by recipe and points: Meethi Baoli",
+   "desc": "Dressing of PD-04: a ring per lane of zone_views.json PD-04 rings (before cc_main in harness/data/dressing.json, the first ring wins), a recipe from pd04.per100m.props, the once points, the clear way of the section kept open. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-04: every per100m row of pd04 inside its range on its ring (table pasted)",
+    "Clear way: no prop leaves less than the section photos_m clear_way minimum on any lane (printed per lane)",
+    "Fixed views pd04_katra_gate, pd04_baoli_east, pd04_katra_court, pd04_katra_roof, pd04_fatehpuri, pd04_bariyan_arch, pd04_naya_bans shot at hour 15 and read; no prop through a wall, a front or another prop",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD04-F",
+    "B1-PROPS"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "prop",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD04-L",
+   "phase": "P2",
+   "title": "PD-04 life by data: carts, porters and goods tricycles and the sound bed",
+   "desc": "Life of PD-04 by data (traffic zone in game/data/traffic/zones.json, life.home, crowd targets): the rows of zone_views.json PD-04 (row7, row10, row8) with the evidence of pd04.per100m.life.",
+   "accept": [
+    "zone_life.js zone=PD-04: row7 vehicles only of the allowed kinds, no car on the no_car ring (printed)",
+    "zone_people.js zone=PD-04: people in view inside the row10 ranges at 15, 19 and 22 for pd04_katra_gate, pd04_baoli_east, pd04_katra_court, pd04_katra_roof (table pasted)",
+    "row8 handcarts 6 to 15 per 100 m on ring pd04_baoli (printed)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD04-D"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "area",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD05-F",
+   "phase": "P2",
+   "title": "PD-05 fronts, ground and folded rooms: Jhalar Bazaar and Kucha Zargaran from the old city kits at the signed lane widths",
+   "desc": "Fronts and ground of PD-05 (ZONE_BATCHES.md recipe step 1; time-box 90 minutes, fronts and anchor are separate runs). The blueprint restyle that makes the zone draw (the first bake input of the zone: studygate counts the blueprint only from here) and one rebake at the end. Plots, trades, kits and lane sections: chandni_chowk_galis.json place pd05 (plots, trades.rows and trades.kit, section.lanes photos_m). No road moves (final_network.json is signed). Not the golden street look: the zone's own target frames.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-05 prints READY (output pasted)",
+    "Every plot of place pd05 has fronts of its kit and trade with its room net card; lane wall to wall widths at pd05_paratha_mouth, pd05_jhalar_east, pd05_zargaran_scales within the section photos_m ranges (measured, printed)",
+    "Fixed views pd05_top, pd05_paratha_mouth, pd05_jhalar_east, pd05_zargaran_scales, pd05_zargaran_north, pd05_gali_ahar, pd05_kucha_seth, pd05_south_mouth shot at hour 15 and read (zone_views.js zone=PD-05); no seam, float or z-fight at 1.5 to 3 m in pd05_paratha_mouth and pd05_jhalar_east",
+    "The pd05_ facts of chandni_chowk_galis_layout_facts.json that need the fronts (trades, quiet homes or sack edge) checked by eye in the shots and listed; tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-594",
+    "P2-477"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "area",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD05-A",
+   "phase": "P2",
+   "title": "PD-05 anchor: the paratha mouth (Gali Paranthe Wali) and the jewellers' scales",
+   "desc": "Anchor of PD-05 (block sheet anchor; chandni_chowk_galis.json pd05.anchors and sightlines). The paratha mouth and Gali Paranthe Wali (owner pick, LANDMARKS_BY_DISTRICT.md): the corner paratha shop with seats at [0.091, 4.758] with its tawa_stall, smoke from the existing smoke system and a queue; paratha fronts along Gali Tawe Wali w44141276 to Chandni Chowk; the jewellers' scales: jeweller_counter_scale at the Z1 front [0.392, 4.68] on Kucha Zargaran.",
+   "accept": [
+    "Anchor pieces at their blueprint pd05.anchors positions within 1 m (printed), none on a road piece (no road moved)",
+    "Fixed views pd05_paratha_mouth, pd05_zargaran_scales, pd05_zargaran_north at hours 15, 19 and 22 shot and read; the anchor reads at 1 to 3 m and 10 m (shots read)",
+    "Sightlines of pd05.sightlines hold in their views (nothing in the bands, printed)",
+    "reality.mjs score of each anchor piece --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD05-F",
+    "B1-PROPS"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "landmark",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD05-D",
+   "phase": "P2",
+   "title": "PD-05 street dressing by recipe and points: Jhalar Bazaar and Kucha Zargaran",
+   "desc": "Dressing of PD-05: a ring per lane of zone_views.json PD-05 rings (before cc_main in harness/data/dressing.json, the first ring wins), a recipe from pd05.per100m.props, the once points, the clear way of the section kept open. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-05: every per100m row of pd05 inside its range on its ring (table pasted)",
+    "Clear way: no prop leaves less than the section photos_m clear_way minimum on any lane (printed per lane); foot circuit 1 open end to end",
+    "Fixed views pd05_paratha_mouth, pd05_jhalar_east, pd05_zargaran_scales, pd05_zargaran_north, pd05_gali_ahar, pd05_kucha_seth, pd05_south_mouth shot at hour 15 and read; no prop through a wall, a front or another prop",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD05-F",
+    "B1-PROPS"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "prop",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD05-L",
+   "phase": "P2",
+   "title": "PD-05 life by data: the walking crowd and scooters and the sound bed",
+   "desc": "Life of PD-05 by data (traffic zone in game/data/traffic/zones.json, life.home, crowd targets): the rows of zone_views.json PD-05 (row7, row10) with the evidence of pd05.per100m.life.",
+   "accept": [
+    "zone_life.js zone=PD-05: row7 vehicles only of the allowed kinds, no car on the no_car ring (printed)",
+    "zone_people.js zone=PD-05: people in view inside the row10 ranges at 15, 19 and 22 for pd05_paratha_mouth, pd05_jhalar_east, pd05_zargaran_scales, pd05_zargaran_north (table pasted)",
+    "No actor through a front or another actor over a 60 s run in pd05_paratha_mouth (flakecheck 3 runs)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD05-D"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "area",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD06-F",
+   "phase": "P2",
+   "title": "PD-06 fronts, ground and folded rooms: Kucha Gulab Rai and Kucha Shayar from the old city kits at the signed lane widths",
+   "desc": "Fronts and ground of PD-06 (ZONE_BATCHES.md recipe step 1; time-box 90 minutes, fronts and anchor are separate runs). The blueprint restyle that makes the zone draw (the first bake input of the zone: studygate counts the blueprint only from here) and one rebake at the end. Plots, trades, kits and lane sections: chandni_chowk_galis.json place pd06 (plots, trades.rows and trades.kit, section.lanes photos_m). No road moves (final_network.json is signed). Not the golden street look: the zone's own target frames.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-06 prints READY (output pasted)",
+    "Every plot of place pd06 has fronts of its kit and trade with its room net card; lane wall to wall widths at pd06_godown_door, pd06_gulab_rai, pd06_poet_haveli within the section photos_m ranges (measured, printed)",
+    "Fixed views pd06_top, pd06_godown_door, pd06_gulab_rai, pd06_poet_haveli, pd06_kucha_shayar, pd06_danny_cellar, pd06_maliwara, pd06_haveli_gali shot at hour 15 and read (zone_views.js zone=PD-06); no seam, float or z-fight at 1.5 to 3 m in pd06_godown_door and pd06_gulab_rai",
+    "The pd06_ facts of chandni_chowk_galis_layout_facts.json that need the fronts (trades, quiet homes or sack edge) checked by eye in the shots and listed; tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-594",
+    "P2-477"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "area",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD06-A",
+   "phase": "P2",
+   "title": "PD-06 anchor: the scorched godown door, the fire building and the poet's blue arch",
+   "desc": "Anchor of PD-06 (block sheet anchor; chandni_chowk_galis.json pd06.anchors and sightlines). The scorched godown door at the end of the godown court PD-A3 [-0.255, 4.616] (kit_door with a soot and scorch decal, the arch smoke-stained), the fire building at [-0.247, 4.612] (four storeys, blackened windows, the roof route end reachable, M63), the poet's haveli with its blue arch (haveli_gate_arch, tint blue) at [-0.2, 4.58], Danny's cellar door at [-0.275, 4.7].",
+   "accept": [
+    "Anchor pieces at their blueprint pd06.anchors positions within 1 m (printed), none on a road piece (no road moved)",
+    "Fixed views pd06_godown_door, pd06_poet_haveli, pd06_danny_cellar at hours 15, 19 and 22 shot and read; the anchor reads at 1 to 3 m and 10 m (shots read)",
+    "Sightlines of pd06.sightlines hold in their views (nothing in the bands, printed)",
+    "reality.mjs score of each anchor piece --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD06-F",
+    "B1-PROPS"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "landmark",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD06-D",
+   "phase": "P2",
+   "title": "PD-06 street dressing by recipe and points: Kucha Gulab Rai and Kucha Shayar",
+   "desc": "Dressing of PD-06: a ring per lane of zone_views.json PD-06 rings (before cc_main in harness/data/dressing.json, the first ring wins), a recipe from pd06.per100m.props, the once points, the clear way of the section kept open. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-06: every per100m row of pd06 inside its range on its ring (table pasted)",
+    "Clear way: no prop leaves less than the section photos_m clear_way minimum on any lane (printed per lane)",
+    "Fixed views pd06_godown_door, pd06_gulab_rai, pd06_poet_haveli, pd06_kucha_shayar, pd06_danny_cellar, pd06_maliwara, pd06_haveli_gali shot at hour 15 and read; no prop through a wall, a front or another prop",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD06-F",
+    "B1-PROPS"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "prop",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-PD06-L",
+   "phase": "P2",
+   "title": "PD-06 life by data: a quiet residential quarter and the sound bed",
+   "desc": "Life of PD-06 by data (traffic zone in game/data/traffic/zones.json, life.home, crowd targets): the rows of zone_views.json PD-06 (row7, row10) with the evidence of pd06.per100m.life.",
+   "accept": [
+    "zone_life.js zone=PD-06: row7 vehicles only of the allowed kinds, no car on the no_car ring (printed)",
+    "zone_people.js zone=PD-06: people in view inside the row10 ranges at 15, 19 and 22 for pd06_godown_door, pd06_gulab_rai, pd06_poet_haveli, pd06_kucha_shayar (table pasted)",
+    "No actor through a front or another actor over a 60 s run in pd06_godown_door (flakecheck 3 runs)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD06-D"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "area",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-LIGHTS",
+   "phase": "P2",
+   "title": "B1 in day, dusk and night: lamp pools, shop glow and the lanes by the hour (PD-04, PD-05, PD-06)",
+   "desc": "Lights by the hour for the batch (one task per batch): sodium lamps at the road mouths of Meethi Baoli and shop tubes only; the trim and jeweller glow of PD-05 and the paratha fire; dark residential galis in PD-06 with a few door bulbs. Against each zone's target frames per light.",
+   "accept": [
+    "All 72 board views (pd04_ to pd06_<view>_<day|dusk|night>) shot with benchmark.mjs and their sheets read",
+    "Night: no blown-out glow, no black lane (luma of each eye view at 22 printed, inside the look_rules range)",
+    "PD-06 night stays dark between door bulbs, PD-05 night is the brightest of the three (luma printed per zone)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B1-PD04-A",
+    "B1-PD05-A",
+    "B1-PD06-A",
+    "B1-PD04-L",
+    "B1-PD05-L",
+    "B1-PD06-L"
+   ],
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "type": "look",
+   "model": "opus",
+   "batch": "B1"
+  },
+  {
+   "ref": "B1-GATE",
+   "phase": "P2",
+   "title": "B1 zone gate: PD-04, PD-05 and PD-06, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (PD-04: pd04_top, pd04_katra_gate, pd04_baoli_east, pd04_katra_court, pd04_katra_roof, pd04_fatehpuri, pd04_bariyan_arch, pd04_naya_bans; PD-05: pd05_top, pd05_paratha_mouth, pd05_jhalar_east, pd05_zargaran_scales, pd05_zargaran_north, pd05_gali_ahar, pd05_kucha_seth, pd05_south_mouth; PD-06: pd06_top, pd06_godown_door, pd06_gulab_rai, pd06_poet_haveli, pd06_kucha_shayar, pd06_danny_cellar, pd06_maliwara, pd06_haveli_gali) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus the zone scripts zone_views.js, zone_life.js and zone_people.js for each zone",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final PD-04, PD-05, PD-06 (or the failing zone named with its second round task); the owner shown one view per zone"
+   ],
+   "deps": [
+    "B1-LIGHTS"
+   ],
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "type": "audit",
+   "model": "opus",
+   "batch": "B1"
+  }
+ ]
+}

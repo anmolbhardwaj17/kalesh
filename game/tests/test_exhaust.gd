@@ -203,10 +203,14 @@ func test_exhaust_picture_logic() -> void:
 	t.near(ExhaustFx.heat_weight(17.75), 1.0, 1e-6, "full shimmer in golden light")
 	t.near(ExhaustFx.heat_weight(22.0), 0.0, 1e-6, "none at night")
 	t.ok(ExhaustFx.heat_weight(10.0) == 0.0 and ExhaustFx.heat_weight(19.2) == 0.0, "none in the morning or after sunset")
-	# P2-460 round 2: the unshaded haze takes the day's light, a dim grey at night (no milky glow under the bumper)
-	t.near(ExhaustFx.smoke_light(14.0), 1.0, 1e-6, "the haze full by day")
-	t.near(ExhaustFx.smoke_light(21.0), 0.16, 1e-6, "the haze dim at night")
-	t.ok(ExhaustFx.smoke_light(18.75) > 0.16 and ExhaustFx.smoke_light(18.75) < 1.0, "ramped through the dusk")
+	# P2-545: the haze is faint warm (hard to see by day), thicker and whiter cold, thinner as the rpm rises
+	var warm := ExhaustFx.haze_colour(1.0, 0.0)
+	var cold := ExhaustFx.haze_colour(1.0, ExhaustFx.COLD_S)
+	t.ok(warm.a <= 0.08, "a warm idle haze is faint (alpha %.3f)" % warm.a)
+	t.ok(cold.a > warm.a * 2.0 and cold.v > warm.v, "a cold engine's haze is thicker and whiter")
+	t.ok(ExhaustFx.haze_colour(0.3, 0.0).a < warm.a, "thinner off idle")
+	t.ok(ExhaustFx.puff_colour("diesel").a <= 0.5 and ExhaustFx.puff_colour("diesel").v >= 0.2, "a diesel puff is a soft grey, never a solid black")
+	t.ok(ExhaustFx.puff_colour("petrol").a < ExhaustFx.puff_colour("diesel").a, "a petrol puff is fainter than a diesel's")
 	t.near(ExhaustFx.haze_ratio(800.0, 800.0, 0.0), 1.0, 1e-6, "full haze at idle")
 	t.near(ExhaustFx.haze_ratio(1700.0, 800.0, 0.0), 0.0, 1e-6, "no haze by twice idle")
 	var fx := ExhaustFx.new()
@@ -224,12 +228,12 @@ func test_exhaust_picture_logic() -> void:
 	for i in 60:
 		slow += int(fx.gate(0.3 + 0.7 * i / 59.0, 1400.0, DT))
 	t.ok(slow == 0, "a slow squeeze fires none (%d)" % slow)
-	# high rpm and a petrol engine never puff
+	# high rpm never puffs; a petrol engine puffs too (a faint one, puff_colour)
 	fx.gate(0.0, 3000.0, 3.0)
 	t.ok(not fx.gate(1.0, 3000.0, DT), "no puff from high rpm")
 	fx.fuel = "petrol"
 	fx.gate(0.0, 800.0, 3.0)
-	t.ok(not fx.gate(1.0, 1400.0, DT), "a petrol engine never puffs")
+	t.ok(fx.gate(1.0, 1400.0, DT), "a petrol engine gives its faint puff")
 	fx.free()
 
 
