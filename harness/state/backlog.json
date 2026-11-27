@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:35:18.878Z",
+  "updated": "2026-11-27T10:41:25.342Z",
   "phases": [
     {
       "id": "P0",
@@ -22253,12 +22253,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T09:50:01.990Z",
       "type": "bug",
-      "started": "2026-11-27T10:02:35.127Z"
+      "started": "2026-11-27T10:02:35.127Z",
+      "done": "2026-11-27T10:41:25.315Z",
+      "summary": "The script error came from buildings.gd:436 checking 'tgt is Node3D' before is_instance_valid: vehicle('use') frees the old car and the city's focus points at it for one frame; validity is checked first now (same guard in hole_watch.gd). New test test_kit_residency 'the buildings tick passes over a freed focus' fails before, passes after. tileset.test.mjs updated for the Baleno play default. Checked (orchestrator, main merged in): godot test 502/0, golden_pd01_solid and hooks_contract ok with 0 console errors, tileset vitest 14/14. The inspector page test failing on main is P2-560",
+      "commit": "ff78d6cb"
     },
     {
       "id": "P2-542",
