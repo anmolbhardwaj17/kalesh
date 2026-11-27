@@ -27,6 +27,7 @@ const Parts := preload("res://vehicles/platform/rig/rig_parts.gd")
 const Exhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
 const Mono := preload("res://vehicles/platform/rig/rig_mono.gd")
 const MonoParts := preload("res://vehicles/platform/rig/rig_mono_parts.gd")
+const Steer := preload("res://vehicles/platform/rig/rig_steer.gd")
 const PackImport := preload("res://vehicles/platform/pack_import.gd")
 ## The platform shader (P2-329): rims in class 11, the gear's grime from the wear.
 const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
@@ -58,6 +59,11 @@ var _shaft_len := {}
 var _arm2_len := {}
 var _damper_len := {}
 var _beam_len := 1.0
+## The steering linkage (P2-530, rig_steer.gd): per front wheel its tie rod and ride length; the rack's last travel.
+var tie_rods := {}
+var rack: MeshInstance3D
+var _tie_len := {}
+var rack_travel := 0.0
 ## The drawn spin rate of each wheel (rad/s, positive rolling forward) from the last two poses: what the eye sees.
 var drawn_rate := PackedFloat32Array()
 ## The ride lengths the meshes are built at (scaled to the posed length): per arm, coil and the prop.
@@ -99,6 +105,9 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 		Mono.extend(L, kinds)
 	else:
 		L["kinds"] = kinds
+	# the steering linkage (P2-530) on the monocoque rigs; the ladder rig's waits for its frame brackets (P2-530 follow-up)
+	if kinds.frame == "monocoque":
+		Steer.extend(L, float(t.max_steer), float(t.ackermann))
 	root = Node3D.new()
 	root.name = "RunningGear"
 	lean.add_child(root)
@@ -148,16 +157,23 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 			_append(kg, cal_lv)
 		if _strut():
 			MonoParts.strut_lower(kg, L.corners[i])
+		if L.has("steer"):
+			Steer.steering_arm(kg, L.steer.corners[i])
 		var k := _mi("Knuckle", kg.mesh(_mat, "rig_knuckle"), false, true)
 		hubs[i].add_child(k)
 		knuckles[i] = k
+		if L.has("steer"):
+			_tie_len[i] = float(L.steer.corners[i].len)
+			var tr := _mi("TieRod%d" % i, Steer.tie_rod(_tie_len[i]).mesh(_mat, "rig_tie_rod"), false, true)
+			root.add_child(tr)
+			tie_rods[i] = tr
 		var c: Dictionary = L.corners[i]
 		var pose := Layout.front_pose(c, L.hubs[i])
 		var lo_len := _xy_len((pose.lbj as Vector3) - (c.lowerPivot as Vector3))
 		if _strut():
 			# one lower arm; the strut's spring, rod and top mount ride on the hub (they steer with the knuckle)
 			_arm_len[i] = [lo_len]
-			var la1 := _mi("LowerArm%d" % i, Parts.arm(lo_len, Mono.LOWER_SPREAD, true).mesh(_mat, "rig_arm_lower"), false, true)
+			var la1 := _mi("LowerArm%d" % i, Parts.arm(lo_len, Mono.LOWER_SPREAD, true, 0.0, Mono.LOWER_NECK).mesh(_mat, "rig_arm_lower"), false, true)
 			root.add_child(la1)
 			arms[i] = [la1]
 			_coil_len[i] = float(Mono.strut_pose(c, (L.hubs[i] as Vector3).y).coilLen)
@@ -208,6 +224,10 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 	else:
 		fg = Parts.frame(L)
 		Exhaust.add(fg, L)
+	if L.has("steer"):
+		Steer.housing(fg, L)
+		rack = _mi("RackEnds", Steer.rack_ends(L).mesh(_mat, "rig_rack"), false, true)
+		root.add_child(rack)
 	frame = _mi("Frame", fg.mesh(_mat, "rig_frame"), false, true)
 	root.add_child(frame)
 	pose(0.0)
@@ -317,6 +337,8 @@ func pose(dt: float, wheels_only := false) -> void:
 		_last_angle[i] = _angle[i]
 	if wheels_only:
 		return
+	if rack != null:
+		_pose_steer()
 	for i: int in L.front:
 		var c: Dictionary = L.corners[i]
 		var p := Layout.front_pose(c, _pos[i], Basis(Vector3.BACK, lean[i]) if bent else Basis.IDENTITY)
@@ -511,3 +533,18 @@ func _pose_leaves(rl: Array, bf: Transform3D) -> void:
 		(coils[i] as Node3D).transform = Transform3D(Mono.aim_y_right(eye, c, _coil_len[i]), eye)
 		(leaf_rear[i] as Node3D).transform = Transform3D(Mono.aim_y_right(c, p.shackle, _arm2_len[i]), c)
 		(dampers[i] as Node3D).transform = Transform3D(Layout.aim_y(p.foot, p.damperTop, _damper_len[i]), p.foot)
+
+
+## The rack's travel from the front hubs and each tie rod from its inner joint to the steering arm (P2-530).
+func _pose_steer() -> void:
+	var fl: Array = L.front
+	var yaw := []
+	for i: int in fl:
+		yaw.append(_yaw[i])
+	rack_travel = Steer.travel(L, PackedVector3Array([_pos[fl[0]], _pos[fl[1]]]), yaw, float(L.steer.stop))
+	rack.transform = Transform3D(Basis.IDENTITY, Vector3(rack_travel, float(L.steer.rackY), float(L.steer.rackZ)))
+	for i: int in fl:
+		var c: Dictionary = L.steer.corners[i]
+		var j: Vector3 = (c.joint as Vector3) + Vector3(rack_travel, 0, 0)
+		var o := Steer.outer(_pos[i], _yaw[i], c.end)
+		(tie_rods[i] as Node3D).transform = Transform3D(Layout.aim_y(j, o, _tie_len[i]), j)
