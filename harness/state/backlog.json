@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:53:03.233Z",
+  "updated": "2026-11-27T19:53:06.920Z",
   "phases": [
     {
       "id": "P0",
@@ -20466,7 +20466,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-469: frame open ground is flat and repeats (material audit detail 0.0086 to 0.010 at Kashmere Gate, t3_fork, Qutub; 10 walkshot repeat flags on the earth and grass texture in AR-01); a hard green-to-earth line at the plots cover image's east edge.",
@@ -20477,7 +20477,10 @@
       "type": "look",
       "lane": "map",
       "order": 40,
-      "started": "2026-11-27T19:18:19.056Z"
+      "started": "2026-11-27T19:18:19.056Z",
+      "done": "2026-11-27T19:53:06.871Z",
+      "summary": "Ground classes from the zone map at game time (no frame bake): tools/bake/areas/groundclass.ts writes game/data/ground_class.bin (10 m cells, 1526 x 1476, 2.2 MB; built, lawn, ridge, sand, dry_grass, airside, apron; belts dithered); ground_cover.gdshader and far_lod.gdshader read it; the pilot's cover image wins inside its rect. 200 of 200 sample points on their zone's class; worst tile-line luma step 0.0137 over nine views (control 0.0006 to 0.0109); ring step 0.0055 at Dhaula Kuan and 0.0 at the Ridge; video memory +2.4 MB. Cost provisional (load 17 to 41): rerun in P2-621. Checked (orchestrator): groundclass tests 3/3, the grid up to date, test_materials 10/10, the Ridge eye shot read. Leftovers moved to P2-472: lookproof set, walk shots, the rule table, a class_at test.",
+      "commit": "7fcf72dc"
     },
     {
       "id": "P2-472",
