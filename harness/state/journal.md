@@ -943,3 +943,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 19:07 [P2-452] start (attempt 1): Imported car 5 of 6: Renault Triber as mpv_tribe through the body intake, with its own wheels
 - 2026-11-27 19:11 mentor message mmwz158rz handled (triage answer): Yes: the block under 'Next goal command (2026-11-27, paste after /clear)' in harness/state/GOAL_PROMPT.md, starting /goal Kalesh: resume ... The handoff it reads is written and pushed.
 - 2026-11-27 19:13 mentor message mmwz14gtb handled (triage answer): Session cleared. Resuming the four builders from their working trees now.
+- 2026-11-27 19:39 [P2-572] added: PD-02 gurudwara polish: forecourt reads as asphalt, flat repeated windows, khaki block east of it (type landmark)
