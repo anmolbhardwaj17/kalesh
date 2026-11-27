@@ -764,3 +764,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 09:37 [P2-526] added: Car lane: bring the Bichhoo row under 1.35 times the mule row (type system)
 - 2026-11-27 09:37 [P2-447] start (attempt 1): Small car chassis as data: mono_fwd (front drive) and van_rwd, with an engine per car
 - 2026-11-27 09:39 [P2-523] done: Baked store reads off the main thread load on a short-lived plain Thread: ResourceLoader.load on a WorkerThreadPool thread leaks a load token in Godot 4.7.2 and a second load returns null, which rebuilt landmarks in script. test_worker_safety now reads an entry twice on a worker (hit >= 2, stale 0): failed before, passes after. Builder: npm test ok (730 s). Checked (orchestrator): godot test ok, no PagedAllocator error
+- 2026-11-27 09:39 [P2-511] start (attempt 1): Incremental bake passes: hash per kit and tile, rerun only what changed
