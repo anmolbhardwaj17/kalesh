@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T05:55:26.730Z",
+  "updated": "2026-11-27T05:57:25.972Z",
   "phases": [
     {
       "id": "P0",
@@ -21432,13 +21432,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T22:21:07.872Z",
       "type": "tooling",
       "order": 50,
-      "started": "2026-11-27T04:09:36.133Z"
+      "started": "2026-11-27T04:09:36.133Z",
+      "done": "2026-11-27T05:57:25.950Z",
+      "summary": "Post-bake passes keyed by their inputs: layers per tile and kit (a hotel kit change reran 15 of 389 tiles in 454 s against about 51 min), plots and vegetation through passcache. No-change npm run passes 5.2 s (orchestrator rerun: 0 of 389 stale, digest 188053e3e1c58d3d). Output identical to a full run (digests and diff -r). Checked (orchestrator): vitest tools/shimmer and tools/passcache 51/51, npm test ok (vitest, godot test, testguard). verify --quick hung on a heavy lock deadlock (P2-529), left to the next checkpoint",
+      "commit": "fb6926cc"
     },
     {
       "id": "P2-512",
