@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:17:07.970Z",
+  "updated": "2026-11-27T02:17:11.810Z",
   "phases": [
     {
       "id": "P0",
@@ -16471,7 +16471,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-326: at full lock the front arm legs dip up to 2.6 cm into the inner tyre sidewall at ride and 4 cm in bump (counted in test_rig): fix with geometry or a steering stop before the street drive."
@@ -16481,7 +16481,10 @@
       "type": "system",
       "lane": "cars",
       "order": 70,
-      "started": "2026-11-27T01:20:05.714Z"
+      "started": "2026-11-27T01:20:05.714Z",
+      "done": "2026-11-27T02:17:11.790Z",
+      "summary": "Bichhoo tuned through chassis and body data: 0 to 100 in 12.75 s, top 163.4 km/h, 100 to 0 in 41.39 m, turning circle 11.22 m, kerb roll 6.81 deg; roll 3.39 deg at 0.71 g, dive 2.07, squat 1.48; never tips at full lock to 80 km/h; chase view fitted (flakecheck 5/5); suv_street_drive: bollard at 31.6 km/h, lamps cracked, bumper loose, health 853, p95 9.7 ms clean. Owner command: npm run play -- --vehicle=suv_bichhoo --spawn=chandni_bollards_nsm. Checked (orchestrator, merged main): suv_motion, suv_accel, suv_lock, car_accel, car_brake, auto_tip, scooter_stable, platform_crash_parts 8/8",
+      "commit": "1abda632"
     },
     {
       "id": "P2-343",
