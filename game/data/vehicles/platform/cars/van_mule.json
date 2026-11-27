@@ -1,0 +1,13 @@
+{
+  "_doc": "Build sheet van_mule (P2-447): the van_rwd chassis (rear drive) under the mule_van box body, with the Eeco's engine and gearbox (engine: k12n_eeco, picked by this file). extra_mass_kg is the driver. zero_100_s is the figure the van_accel scenario holds it to (within 15 percent): no timed figure for the Eeco was found (van_ekko sheet), so it is the Dzire's 12.0 s (sedan_desire sheet) scaled by mass over power with a driver ((970 + 75) / (898 + 75) x 66 / 59.4 = 1.19): 14.3 s. The owner blog figure of about 15.6 s the sheet names (not used) lies inside the band.",
+  "id": "van_mule",
+  "name": "Mule van",
+  "chassis": "van_rwd",
+  "body": "mule_van",
+  "engine": "k12n_eeco",
+  "extra_mass_kg": 75,
+  "paint": "#c9c6bd",
+  "camera_view": "wide",
+  "rim": "steel_8",
+  "zero_100_s": 14.3
+}

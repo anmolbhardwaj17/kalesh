@@ -14,6 +14,10 @@
 ## 17 draw calls for four wheels. Arms, springs, frame, prop and knuckles hide past HIDE_M and cast no shadow; the
 ## wheels cast shadows. One vehicle_p material for every part (vertex colour, class and occlusion; rig_geo.gd; the
 ## rims in class 11 and some road grime since P2-329).
+## The chassis file picks the rig (P2-527, rig_mono.gd): a monocoque car (mono_fwd, van_rwd) draws MacPherson struts and
+## one lower arm a side in front, a twist beam (trailing arms, the cross beam, springs and dampers) or a live axle on
+## leaf springs behind, drive shafts and no prop shaft on front drive, a short prop shaft on the rear drive van, and
+## the front subframe, engine, gearbox and tank of rig_mono_parts.gd in place of the ladder frame. 19 or 20 draw calls.
 ## No class_name: loaded by path.
 extends RefCounted
 
@@ -21,6 +25,8 @@ const Layout := preload("res://vehicles/platform/rig/rig_layout.gd")
 const Wheel := preload("res://vehicles/platform/rig/rig_wheel.gd")
 const Parts := preload("res://vehicles/platform/rig/rig_parts.gd")
 const Exhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
+const Mono := preload("res://vehicles/platform/rig/rig_mono.gd")
+const MonoParts := preload("res://vehicles/platform/rig/rig_mono_parts.gd")
 const PackImport := preload("res://vehicles/platform/pack_import.gd")
 ## The platform shader (P2-329): rims in class 11, the gear's grime from the wear.
 const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
@@ -42,6 +48,16 @@ var coils := {}
 var beam: MeshInstance3D
 var prop: MeshInstance3D
 var frame: MeshInstance3D
+## The monocoque rig's parts (P2-527): per front wheel its drive shaft, per rear wheel its twist beam arm or the rear
+## half of its leaf, and its damper; their ride lengths.
+var shafts := {}
+var rear_arms := {}
+var leaf_rear := {}
+var dampers := {}
+var _shaft_len := {}
+var _arm2_len := {}
+var _damper_len := {}
+var _beam_len := 1.0
 ## The drawn spin rate of each wheel (rad/s, positive rolling forward) from the last two poses: what the eye sees.
 var drawn_rate := PackedFloat32Array()
 ## The ride lengths the meshes are built at (scaled to the posed length): per arm, coil and the prop.
@@ -78,6 +94,11 @@ static func wants(t: Resource) -> bool:
 ## Builds the running gear under lean from the tune and answers the hub nodes in wheel order.
 func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 	L = Layout.from_tune(t)
+	var kinds := Mono.kinds(((t.get_meta("platform_fit") as Dictionary).get("rig", {}) as Dictionary))
+	if kinds.frame == "monocoque":
+		Mono.extend(L, kinds)
+	else:
+		L["kinds"] = kinds
 	root = Node3D.new()
 	root.name = "RunningGear"
 	lean.add_child(root)
@@ -125,12 +146,31 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 		var kg := Wheel.knuckle(L, left, cal_lv == null)
 		if cal_lv != null:
 			_append(kg, cal_lv)
+		if _strut():
+			MonoParts.strut_lower(kg, L.corners[i])
 		var k := _mi("Knuckle", kg.mesh(_mat, "rig_knuckle"), false, true)
 		hubs[i].add_child(k)
 		knuckles[i] = k
 		var c: Dictionary = L.corners[i]
 		var pose := Layout.front_pose(c, L.hubs[i])
 		var lo_len := _xy_len((pose.lbj as Vector3) - (c.lowerPivot as Vector3))
+		if _strut():
+			# one lower arm; the strut's spring, rod and top mount ride on the hub (they steer with the knuckle)
+			_arm_len[i] = [lo_len]
+			var la1 := _mi("LowerArm%d" % i, Parts.arm(lo_len, Mono.LOWER_SPREAD, true).mesh(_mat, "rig_arm_lower"), false, true)
+			root.add_child(la1)
+			arms[i] = [la1]
+			_coil_len[i] = float(Mono.strut_pose(c, (L.hubs[i] as Vector3).y).coilLen)
+			var sm := _mi("Strut%d" % i, MonoParts.strut_upper(_coil_len[i]).mesh(_mat, "rig_strut"), false, true)
+			hubs[i].add_child(sm)
+			coils[i] = sm
+			if bool(L.kinds.shafts):
+				var inner: Vector3 = L.shaftInner.l if left else L.shaftInner.r
+				_shaft_len[i] = inner.distance_to(L.hubs[i])
+				var dm := _mi("DriveShaft%d" % i, MonoParts.drive_shaft(_shaft_len[i]).mesh(_mat, "rig_drive_shaft"), false, true)
+				root.add_child(dm)
+				shafts[i] = dm
+			continue
 		var up_len := _xy_len((pose.ubj as Vector3) - (c.upperPivot as Vector3))
 		_arm_len[i] = [lo_len, up_len]
 		var la := _mi("LowerArm%d" % i, Parts.arm(lo_len, Layout.LOWER_SPREAD, true, lo_len * float(c.coilFrac)).mesh(_mat, "rig_arm_lower"), false, true)
@@ -144,20 +184,30 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 		coils[i] = cm
 	var rl: Array = L.rear
 	var bf := Layout.beam_frame(L.hubs[rl[0]], L.hubs[rl[1]]) if rl.size() == 2 else Transform3D.IDENTITY
-	beam = _mi("AxleBeam", Parts.beam(L).mesh(_mat, "rig_beam"), false, false)
-	root.add_child(beam)
-	for i: int in rl:
+	if L.kinds.rear == "twist_beam":
+		_build_twist(rl)
+	else:
+		beam = _mi("AxleBeam", Parts.beam(L).mesh(_mat, "rig_beam"), false, false)
+		root.add_child(beam)
+	if L.kinds.rear == "leaf_axle":
+		_build_leaves(rl, bf)
+	for i: int in (rl if L.kinds.rear == "coil_axle" else []):
 		var p := Layout.rear_pose(L.rearSprings[i], bf)
 		_coil_len[i] = float(p.coilLen)
 		var cm := _mi("Coil%d" % i, Parts.coilover(_coil_len[i], true).mesh(_mat, "rig_coil_rear"), false, true)
 		root.add_child(cm)
 		coils[i] = cm
-	_prop_len = (L.gearboxOut as Vector3).distance_to(bf * Layout.PINION)
-	prop = _mi("PropShaft", Parts.prop(_prop_len).mesh(_mat, "rig_prop"), false, true)
-	root.add_child(prop)
+	if bool(L.kinds.prop):
+		_prop_len = (L.gearboxOut as Vector3).distance_to(bf * Layout.PINION)
+		prop = _mi("PropShaft", Parts.prop(_prop_len).mesh(_mat, "rig_prop"), false, true)
+		root.add_child(prop)
 	# the exhaust hangs from the frame (P2-328): one static mesh with it
-	var fg := Parts.frame(L)
-	Exhaust.add(fg, L)
+	var fg: RefCounted
+	if L.kinds.frame == "monocoque":
+		fg = MonoParts.frame(L)
+	else:
+		fg = Parts.frame(L)
+		Exhaust.add(fg, L)
 	frame = _mi("Frame", fg.mesh(_mat, "rig_frame"), false, true)
 	root.add_child(frame)
 	pose(0.0)
@@ -272,14 +322,28 @@ func pose(dt: float, wheels_only := false) -> void:
 		var p := Layout.front_pose(c, _pos[i], Basis(Vector3.BACK, lean[i]) if bent else Basis.IDENTITY)
 		var pair: Array = arms[i]
 		(pair[0] as Node3D).transform = Transform3D(Layout.aim_arm(c.lowerPivot, p.lbj, _arm_len[i][0]), c.lowerPivot)
+		if pair.size() == 1:
+			var sp := Mono.strut_pose(c, _pos[i].y)
+			(coils[i] as Node3D).transform = Transform3D(Layout.aim_y(sp.seat, sp.top, _coil_len[i]), sp.seat)
+			if shafts.has(i):
+				var inner: Vector3 = L.shaftInner.l if _pos[i].x < 0.0 else L.shaftInner.r
+				(shafts[i] as Node3D).transform = Transform3D(Layout.aim_y(inner, _pos[i], _shaft_len[i]), inner)
+			continue
 		(pair[1] as Node3D).transform = Transform3D(Layout.aim_arm(c.upperPivot, p.ubj, _arm_len[i][1]), c.upperPivot)
 		(coils[i] as Node3D).transform = Transform3D(Layout.aim_y(p.seat, p.top, _coil_len[i]), p.seat)
-	beam.transform = bf
-	for i: int in rl:
-		var p := Layout.rear_pose(L.rearSprings[i], bf)
-		(coils[i] as Node3D).transform = Transform3D(Layout.aim_y(p.seat, p.top, _coil_len[i]), p.seat)
-	var go: Vector3 = L.gearboxOut
-	prop.transform = Transform3D(Layout.aim_y(go, bf * Layout.PINION, _prop_len), go)
+	if L.kinds.rear == "twist_beam":
+		_pose_twist(rl)
+	else:
+		beam.transform = bf
+	if L.kinds.rear == "leaf_axle":
+		_pose_leaves(rl, bf)
+	elif L.kinds.rear == "coil_axle":
+		for i: int in rl:
+			var p := Layout.rear_pose(L.rearSprings[i], bf)
+			(coils[i] as Node3D).transform = Transform3D(Layout.aim_y(p.seat, p.top, _coil_len[i]), p.seat)
+	if prop != null:
+		var go: Vector3 = L.gearboxOut
+		prop.transform = Transform3D(Layout.aim_y(go, bf * Layout.PINION, _prop_len), go)
 
 
 ## The wheel damage onto the rig (P2-338): each hub's lean and each tyre's flat (m); a tyre made round again clears its
@@ -311,9 +375,16 @@ func drawn_coil_len(i: int) -> float:
 ## The coil length the physics gives a wheel's spring: the corner posed from the physics wheel centres (Lean frame).
 func physics_coil_len(i: int, centres: PackedVector3Array) -> float:
 	if knuckles.has(i):
+		if _strut():
+			return float(Mono.strut_pose(L.corners[i], centres[i].y).coilLen)
 		return float(Layout.front_pose(L.corners[i], centres[i]).coilLen)
 	var rl: Array = L.rear
-	return float(Layout.rear_pose(L.rearSprings[i], Layout.beam_frame(centres[rl[0]], centres[rl[1]])).coilLen)
+	var bf := Layout.beam_frame(centres[rl[0]], centres[rl[1]])
+	if L.kinds.rear == "twist_beam":
+		return float(Mono.twist_pose(L.twist[i], centres[i]).coilLen)
+	if L.kinds.rear == "leaf_axle":
+		return float(Mono.leaf_pose(L.leaves[i], bf).coilLen)
+	return float(Layout.rear_pose(L.rearSprings[i], bf).coilLen)
 
 
 ## The drawn tyre's radius at the tread (from its mesh).
@@ -335,7 +406,8 @@ func stats() -> Dictionary:
 			gear += tri
 		if mi.is_visible_in_tree():
 			calls += mi.mesh.get_surface_count()
-	return {"wheelTris": _tris(wheels[0].mesh), "gearTris": gear, "drawCalls": calls, "parts": parts, "meshes": _meshes().size()}
+	return {"wheelTris": _tris(wheels[0].mesh), "gearTris": gear, "drawCalls": calls, "parts": parts, "meshes": _meshes().size(),
+		"kinds": L.kinds}
 
 
 func _meshes() -> Array[MeshInstance3D]:
@@ -366,3 +438,76 @@ func _mi(nm: String, mesh: Mesh, shadow: bool, hide_far: bool) -> MeshInstance3D
 
 static func _xy_len(d: Vector3) -> float:
 	return Vector2(d.x, d.y).length()
+
+
+func _strut() -> bool:
+	return str((L.get("kinds", {}) as Dictionary).get("front", "")) == "strut"
+
+
+## The twist beam (P2-527): an arm per rear wheel, the cross beam, a spring and a damper a side.
+func _build_twist(rl: Array) -> void:
+	var bpts := []
+	for i: int in rl:
+		var a: Dictionary = L.twist[i]
+		var p := Mono.twist_pose(a, L.hubs[i])
+		_arm2_len[i] = (a.pivot as Vector3).distance_to(p.end)
+		var right := float(a.side) > 0.0
+		var am := _mi("TwistArm%d" % i, MonoParts.twist_arm(_arm2_len[i], absf((a.stub as Vector3).x), float(L.discR), right).mesh(_mat, "rig_twist_arm"), false, true)
+		root.add_child(am)
+		rear_arms[i] = am
+		_coil_len[i] = float(p.coilLen)
+		var sm := _mi("Coil%d" % i, MonoParts.spring(_coil_len[i]).mesh(_mat, "rig_coil_rear"), false, true)
+		root.add_child(sm)
+		coils[i] = sm
+		_damper_len[i] = float(p.damperLen)
+		var dm := _mi("Damper%d" % i, MonoParts.damper(_damper_len[i]).mesh(_mat, "rig_damper"), false, true)
+		root.add_child(dm)
+		dampers[i] = dm
+		bpts.append(p.beam)
+	_beam_len = (bpts[0] as Vector3).distance_to(bpts[1])
+	beam = _mi("TwistBeam", MonoParts.twist_beam(_beam_len).mesh(_mat, "rig_twist_beam"), false, true)
+	root.add_child(beam)
+
+
+func _pose_twist(rl: Array) -> void:
+	var bpts := {}
+	for i: int in rl:
+		var a: Dictionary = L.twist[i]
+		var p := Mono.twist_pose(a, _pos[i])
+		var pv: Vector3 = a.pivot
+		(rear_arms[i] as Node3D).transform = Transform3D(Mono.aim_y_right(pv, p.end, _arm2_len[i]), pv)
+		(coils[i] as Node3D).transform = Transform3D(Layout.aim_y(p.seat, p.top, _coil_len[i]), p.seat)
+		(dampers[i] as Node3D).transform = Transform3D(Layout.aim_y(p.foot, p.damperTop, _damper_len[i]), p.foot)
+		bpts[float(a.side)] = p.beam
+	# the cross beam from the left arm to the right one
+	var bl: Vector3 = bpts[-1.0]
+	beam.transform = Transform3D(Mono.aim_x(bl, bpts[1.0], _beam_len), bl)
+
+
+## The leaf springs and dampers of a live axle (P2-527): each leaf in two halves, the front one is the spring the
+## checks read (coils).
+func _build_leaves(rl: Array, bf: Transform3D) -> void:
+	for i: int in rl:
+		var p := Mono.leaf_pose(L.leaves[i], bf)
+		_coil_len[i] = float(p.coilLen)
+		_arm2_len[i] = float(p.rearLen)
+		var fm := _mi("Leaf%d" % i, MonoParts.leaf_half(_coil_len[i], true).mesh(_mat, "rig_leaf_front"), false, true)
+		root.add_child(fm)
+		coils[i] = fm
+		var rm := _mi("LeafRear%d" % i, MonoParts.leaf_half(_arm2_len[i], false).mesh(_mat, "rig_leaf_rear"), false, true)
+		root.add_child(rm)
+		leaf_rear[i] = rm
+		_damper_len[i] = float(p.damperLen)
+		var dm := _mi("Damper%d" % i, MonoParts.damper(_damper_len[i]).mesh(_mat, "rig_damper"), false, true)
+		root.add_child(dm)
+		dampers[i] = dm
+
+
+func _pose_leaves(rl: Array, bf: Transform3D) -> void:
+	for i: int in rl:
+		var p := Mono.leaf_pose(L.leaves[i], bf)
+		var eye: Vector3 = p.eye
+		var c: Vector3 = p.clamp
+		(coils[i] as Node3D).transform = Transform3D(Mono.aim_y_right(eye, c, _coil_len[i]), eye)
+		(leaf_rear[i] as Node3D).transform = Transform3D(Mono.aim_y_right(c, p.shackle, _arm2_len[i]), c)
+		(dampers[i] as Node3D).transform = Transform3D(Layout.aim_y(p.foot, p.damperTop, _damper_len[i]), p.foot)

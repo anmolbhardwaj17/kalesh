@@ -35,6 +35,12 @@ static func engine(probe: Node, v: Node, o: Dictionary) -> Dictionary:
 	var prev_rpm: float = v.input.train.rpm
 	var open := -1
 	var slip_rpm := []
+	# P2-447: the drive force per wheel (N), summed over the 0 to 100 run and over its first second (the launch)
+	var nw: int = v.wheel_drive.size()
+	var drive_sum := PackedFloat64Array()
+	var launch_sum := PackedFloat64Array()
+	drive_sum.resize(nw)
+	launch_sum.resize(nw)
 	while t < 60 * 150:
 		var p := n.global_position
 		probe._drive(1.0, 0.0, probe._steer_to(v, Vector3(x, 0.0, p.z - 40.0), 1.0))
@@ -57,6 +63,11 @@ static func engine(probe: Node, v: Node, o: Dictionary) -> Dictionary:
 			open = -1
 		last_gear = tr.gear
 		prev_rpm = rpm
+		if t100 < 0:
+			for i in nw:
+				drive_sum[i] += v.wheel_drive[i]
+				if t <= 60:
+					launch_sum[i] += v.wheel_drive[i]
 		if t100 < 0 and kmh >= 100.0:
 			t100 = t
 		if t % SAMPLE_TICKS == 0:
@@ -85,6 +96,8 @@ static func engine(probe: Node, v: Node, o: Dictionary) -> Dictionary:
 		"computedTopKmh": (rep.get("drivetrain", {}) as Dictionary).get("topSpeedKmh"),
 		"shifts": shifts, "minRpmMoving": snappedf(lo, 0.1), "maxRpmMoving": snappedf(hi, 0.1), "launchRpm": slip_rpm[0] if not slip_rpm.is_empty() else null,
 		"stopS": snappedf(bt / 60.0, 0.01), "trace": trace,
+		"wheelDriveN": Array(drive_sum).map(func(f: float) -> float: return roundf(f / maxf(1.0, t100 if t100 > 0 else t))),
+		"launchWheelDriveN": Array(launch_sum).map(func(f: float) -> float: return roundf(f / 60.0)),
 	}
 
 

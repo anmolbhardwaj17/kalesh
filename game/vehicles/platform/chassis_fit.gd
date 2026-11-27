@@ -56,9 +56,10 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 	var wh: Dictionary = chassis.wheels
 	var r_tyre: float = wh.radius_m if is_nan(float(n.tyre_radius_m)) else n.tyre_radius_m
 	var w_tyre: float = wh.width_m if is_nan(float(n.tyre_width_m)) else n.tyre_width_m
-	var engine_id: String = str(chassis.engine) if str(n.engine) == "" else str(n.engine)
+	# the engine (P2-447): the car file's `engine` first, then the body's, then the chassis's own
+	var engine_id: String = engine_of(chassis, n, sheet)
 	if not (chassis.engines as Dictionary).has(engine_id):
-		return _fail("fit_engine_unknown", ["the body asks for engine %s; the chassis has %s" % [engine_id, ", ".join((chassis.engines as Dictionary).keys())]])
+		return _fail("fit_engine_unknown", ["the car asks for engine %s; the chassis %s has %s" % [engine_id, chassis.get("id", ""), ", ".join((chassis.engines as Dictionary).keys())]])
 	# the build sheet's mods (P2-343, build_sheet.gd), read after the body: a sheet that does not build is refused with
 	# its named reasons; what it changes (ride, springs, torque, tyre, parts) is applied below
 	var has_build := sheet.get("build") is Dictionary
@@ -190,7 +191,8 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		for pt: Array in eng.torque_nm:
 			tq.append([pt[0], float(pt[1]) * float(fx.torque_x)])
 		eng.torque_nm = tq
-	var gb: Dictionary = chassis.gearbox
+	# an engine entry may carry its own gearbox (P2-447: each small car's engine and box as one entry)
+	var gb: Dictionary = gearbox_of(chassis, engine_id)
 	var ratios: Array = gb.ratios
 	var fd := float(gb.final_drive)
 	var eff := float(gb.efficiency)
@@ -308,7 +310,7 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 
 	var report := {
 		"ok": true, "car": t.id, "chassis": str(chassis.get("id", "")), "body": str(needs_in.get("id", sheet.get("body", ""))),
-		"engine": engine_id,
+		"engine": engine_id, "gearboxOwn": (chassis.engines[engine_id] as Dictionary).has("gearbox"),
 		"hardpoints": {"wheelbaseM": snappedf(L, 0.0001), "trackFrontM": snappedf(tf, 0.0001), "trackRearM": snappedf(tr, 0.0001),
 			"frontAxleZ": snappedf(-x_cg, 0.0001), "rearAxleZ": snappedf(L - x_cg, 0.0001), "wheels": t.wheels},
 		"mass": {"totalKg": snappedf(M, 0.01), "chassisKg": m_ch, "bodyKg": m_body, "sheetKg": m_sheet,
@@ -350,6 +352,9 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		# (inches) from the chassis wheels, the drawn brake disc
 		"rig": {"rim": str(sheet.get("rim", "alloy_6")), "rimIn": _rim_size(str(wh.get("rim", "17 x 7"))).x,
 			"rimWidthIn": _rim_size(str(wh.get("rim", "17 x 7"))).y, "discM": float(br.get("disc_m", 0.30)),
+			# the parts the rig draws (P2-527, rig_mono.gd kinds): the chassis's frame, suspension kinds and drive layout
+			"frame": str(chassis.get("frame", "ladder")), "front": str((chassis.get("front", {}) as Dictionary).get("kind", "")),
+			"rear": str((chassis.get("rear", {}) as Dictionary).get("kind", "")), "drive": str(layout),
 			"exhaust": exhaust_block(chassis.get("exhaust", {}), eng, n, BodyNeeds.box(n), float(fx.tip_x), ride_m)},
 	}
 	# the build sheet (P2-343): the sheet as read and what it applied; platform_cars.gd adds what it changed against
@@ -375,6 +380,23 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		report.hardpoints["bodyFrontZ"] = snappedf(-x_cg - float(n.front_overhang_m), 0.0001)
 		report.hardpoints["bodyRearZ"] = snappedf(L - x_cg + float(n.rear_overhang_m), 0.0001)
 	return {"ok": true, "error": "", "errors": [], "tune": t, "report": report}
+
+
+## The engine id a car drives (P2-447): the build sheet's `engine`, else the body's needs `engine`, else the chassis's.
+static func engine_of(chassis: Dictionary, n: Dictionary, sheet: Dictionary) -> String:
+	if str(sheet.get("engine", "")) != "":
+		return str(sheet.engine)
+	if str(n.get("engine", "")) != "":
+		return str(n.engine)
+	return str(chassis.get("engine", ""))
+
+
+## The gearbox of an engine entry (P2-447): its own `gearbox` block when it has one, else the chassis's.
+static func gearbox_of(chassis: Dictionary, engine_id: String) -> Dictionary:
+	var e: Variant = (chassis.get("engines", {}) as Dictionary).get(engine_id)
+	if e is Dictionary and (e as Dictionary).get("gearbox") is Dictionary:
+		return e.gearbox
+	return chassis.gearbox
 
 
 ## The exhaust of the visible running gear (P2-328, rig/rig_exhaust.gd): the chassis's exhaust (pipes, side, tip

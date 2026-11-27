@@ -1,0 +1,136 @@
+{
+  "_doc": "Chassis spec mono_fwd (harness/design/VEHICLE_PLATFORM.md section 2, P2-447): a monocoque small car, engine across the front, front drive. The shell is the body's mass; this file is the running gear (engine, gearbox, suspension, wheels, brakes, fuel system). It holds the five front drive cars of P2-446 (Aalu on the Alto 800, Desire on the Dzire, Balloono on the Baleno, Tribe on the Triber, Yatriga on the Ertiga): every fit range holds all five sheets with at least 3 percent to spare (game/tests/test_small_chassis.gd prints the table). Each car picks its engine (engine: <id> in its car file); each engine entry carries its own gearbox (gear ratios are the published set where one was found, else a stand-in named in its _doc). The default engine is the K12N of the Dzire and the Baleno. Units: metres, kilograms, newtons, seconds, rpm. Front is -Z, right is +X, up is +Y, never mirrored. Ranges are [low, high].",
+  "id": "mono_fwd",
+  "name": "Monocoque small car, front engine, front drive",
+  "frame": "monocoque",
+  "fit": {
+    "_doc": "From the five sheets: wheelbase 2.36 (Alto 800) to 2.74 m (Ertiga), front track 1.295 to 1.53 m, rear track 1.29 to 1.525 m, ground clearance 0.16 to 0.182 m, tyre radius 0.268 (145/80 R12) to 0.311 m (185/65 R15); each range reaches at least 3 percent past the extremes.",
+    "wheelbase_m": [2.28, 2.83],
+    "track_front_m": [1.25, 1.58],
+    "track_rear_m": [1.25, 1.58],
+    "ground_clearance_m": [0.15, 0.20],
+    "tyre_radius_m": [0.255, 0.33]
+  },
+  "mass": {
+    "_doc": "kg is the running gear without the shell (the shell is the body's mass), unsprung corners included; centre_height_m over the ground at the ride position; front_share of this mass on the front axle (engine and gearbox across the front).",
+    "kg": 380,
+    "centre_height_m": 0.40,
+    "front_share": 0.75,
+    "unsprung_corner_kg": 30
+  },
+  "front": {
+    "kind": "macpherson_coil",
+    "ride_hz": 1.35,
+    "damping_bump": 0.28,
+    "damping_rebound": 0.55,
+    "travel_bump_m": 0.08,
+    "travel_droop_m": 0.09,
+    "anti_roll_n_per_m": 15000,
+    "bump_stop": {"last_m": 0.02, "rate_x": 4}
+  },
+  "rear": {
+    "kind": "torsion_beam_coil",
+    "ride_hz": 1.5,
+    "damping_bump": 0.28,
+    "damping_rebound": 0.55,
+    "travel_bump_m": 0.09,
+    "travel_droop_m": 0.10,
+    "anti_roll_n_per_m": 4000,
+    "bump_stop": {"last_m": 0.02, "rate_x": 4}
+  },
+  "roll": {"_doc": "A small car's roll gradient; the roll axis low (struts in front, the twist beam's axis higher behind).", "deg_per_g": 5.5, "axis_height_m": 0.12},
+  "pitch": {"anti_dive": 0.15},
+  "steering": {
+    "_doc": "turning_circle_m kerb to kerb (Baleno and Dzire 4.8 m radius, Alto 4.6 m); the rest as ladder_suv.",
+    "turning_circle_m": 9.6,
+    "ackermann": 0.5,
+    "rate_rad_s": 1.1,
+    "return_rad_s": 1.85,
+    "cut_max": 0.6,
+    "cut_kmh": 170
+  },
+  "engine": "k12n_88",
+  "engines": {
+    "k12n_88": {
+      "_doc": "1.2 K12N DualJet petrol four of the Baleno and the Dzire: 66 kW at 6,000 rpm, 113 N m at 4,400 rpm (both sheets). Gearbox: the 5-speed of the Z12E Dzire (suzukiyemen.com, the stand-in on the sedan_desire sheet; no India ratios were found).",
+      "idle_rpm": 800,
+      "redline_rpm": 6300,
+      "torque_nm": [[800, 78], [1500, 92], [2500, 103], [3500, 110], [4400, 113], [5200, 111], [6000, 105], [6300, 99]],
+      "engine_brake_nm": 25,
+      "cylinders": 4,
+      "fuel": "petrol",
+      "gearbox": {"ratios": [3.545, 1.905, 1.24, 0.906, 0.697], "reverse": 3.273, "final_drive": 4.389, "efficiency": 0.92,
+        "shift_up_rpm": 6000, "shift_down_rpm": 2200, "shift_time_s": 0.3, "launch_rpm": 1800}
+    },
+    "f8d_48": {
+      "_doc": "0.8 F8D petrol three of the Alto 800: 35.3 kW at 6,000 rpm, 69 N m at 3,500 rpm (hatch_aalu sheet). Gearbox: a stand-in 5-speed (no published ratios found).",
+      "idle_rpm": 850,
+      "redline_rpm": 6300,
+      "torque_nm": [[850, 45], [1500, 56], [2500, 65], [3500, 69], [4500, 66], [5500, 60], [6000, 56], [6300, 52]],
+      "engine_brake_nm": 15,
+      "cylinders": 3,
+      "fuel": "petrol",
+      "gearbox": {"ratios": [3.416, 1.894, 1.28, 0.914, 0.757], "reverse": 3.272, "final_drive": 4.235, "efficiency": 0.92,
+        "shift_up_rpm": 6000, "shift_down_rpm": 2200, "shift_time_s": 0.3, "launch_rpm": 1800}
+    },
+    "br10_72": {
+      "_doc": "1.0 Energy petrol three of the Triber: 53 kW at 6,250 rpm, 96 N m at 3,500 rpm (mpv_tribe sheet). Gearbox: a stand-in 5-speed (no published ratios found).",
+      "idle_rpm": 800,
+      "redline_rpm": 6500,
+      "torque_nm": [[800, 62], [1500, 78], [2500, 90], [3500, 96], [4500, 93], [5500, 87], [6250, 81], [6500, 76]],
+      "engine_brake_nm": 20,
+      "cylinders": 3,
+      "fuel": "petrol",
+      "gearbox": {"ratios": [3.727, 2.048, 1.393, 1.029, 0.82], "reverse": 3.545, "final_drive": 4.214, "efficiency": 0.92,
+        "shift_up_rpm": 6200, "shift_down_rpm": 2200, "shift_time_s": 0.3, "launch_rpm": 1800}
+    },
+    "k15c_103": {
+      "_doc": "1.5 K15C Smart Hybrid petrol four of the Ertiga: 75.8 kW at 6,000 rpm, 136.8 N m at 4,400 rpm (mpv_yatriga sheet). Gearbox: the published 5-speed set on that sheet (Indonesia K15B 5MT, same body).",
+      "idle_rpm": 750,
+      "redline_rpm": 6300,
+      "torque_nm": [[750, 95], [1500, 113], [2500, 125], [3500, 133], [4400, 136.8], [5200, 133], [6000, 120.6], [6300, 112]],
+      "engine_brake_nm": 30,
+      "cylinders": 4,
+      "fuel": "petrol",
+      "gearbox": {"ratios": [3.909, 2.043, 1.407, 1.065, 0.769], "reverse": 3.25, "final_drive": 4.353, "efficiency": 0.92,
+        "shift_up_rpm": 6000, "shift_down_rpm": 2200, "shift_time_s": 0.3, "launch_rpm": 1800}
+    }
+  },
+  "gearbox": {
+    "_doc": "The default engine's box (an engine entry without its own gearbox uses this one).",
+    "ratios": [3.545, 1.905, 1.24, 0.906, 0.697],
+    "reverse": 3.273,
+    "final_drive": 4.389,
+    "efficiency": 0.92,
+    "shift_up_rpm": 6000,
+    "shift_down_rpm": 2200,
+    "shift_time_s": 0.3,
+    "launch_rpm": 1800
+  },
+  "drive": {"layout": "front", "front_share": 1.0},
+  "wheels": {
+    "tyre": "185/65 R15",
+    "radius_m": 0.311,
+    "width_m": 0.185,
+    "rim": "15 x 5.5",
+    "mass_kg": 16
+  },
+  "tyres": {
+    "_doc": "Road tyre grip as ladder_suv (P2-325: about 1 g).",
+    "grip_front": 1.05,
+    "grip_rear": 1.0,
+    "grip_handbrake": 0.5,
+    "side_front": 1.2,
+    "side_rear": 1.1,
+    "side_damp": 0.2
+  },
+  "brakes": {
+    "_doc": "stop_from_100_m: the Dzire (44.66 m) and the Ertiga (44.49 m) sheets.",
+    "stop_from_100_m": 44.5,
+    "front_share": 0.68,
+    "handbrake_share_of_rear": 0.5,
+    "disc_m": 0.24
+  },
+  "drag": {"rolling": 0.013},
+  "exhaust": {"pipes": 1, "side": "rear_right", "tip_m": 0.045, "sound": "small petrol with a quiet silencer"}
+}

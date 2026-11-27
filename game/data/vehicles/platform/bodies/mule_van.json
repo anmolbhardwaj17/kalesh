@@ -1,0 +1,20 @@
+{
+  "_doc": "Body mule_van (P2-447): the plain box test body of the van_rwd chassis, numbers only, at the Ekko's sheet (the Eeco: wheelbase 2.35 m, tracks 1.28 and 1.29 m, ground clearance 0.16 m, 155 R13 LT tyres, 3.675 by 1.475 by 1.825 m). The vehicle draws the plain box sized from the needs, so the chassis drives before any import. mass_kg is the shell, trim and seats: with the chassis's 360 kg it makes the Eeco's 970 kg kerb mass. drag_area_m2: Cd about 0.45 times about 2.3 m2 (a flat fronted van). exhaust_exit_m: the tip under the rear bumper (rear right on the hatch, rear left on the van). The fields are as mule_suv's (body_needs.gd).",
+  "id": "mule_van",
+  "name": "Mule van (plain box test body)",
+  "draw": "box",
+  "needs": {
+    "wheelbase_m": 2.35,
+    "track_front_m": 1.28,
+    "track_rear_m": 1.29,
+    "sill_clearance_m": 0.16,
+    "mass_kg": 610,
+    "mass_centre": {"height_m": 0.78, "behind_front_axle_m": 1.2},
+    "box_m": [1.475, 1.665, 3.675],
+    "drag_area_m2": 1.05,
+    "arch_radius_m": 0.33,
+    "tyre_radius_m": 0.292,
+    "tyre_width_m": 0.155,
+    "exhaust_exit_m": [-0.45, 0.2, 0.01]
+  }
+}

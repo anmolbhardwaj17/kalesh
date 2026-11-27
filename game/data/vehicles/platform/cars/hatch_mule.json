@@ -1,0 +1,13 @@
+{
+  "_doc": "Build sheet hatch_mule (P2-447): the mono_fwd chassis (front drive) under the mule_hatch box body, with the Baleno's engine and gearbox (engine: k12n_88, picked by this file; chassis_fit.gd engine_of). extra_mass_kg is the driver. zero_100_s is the figure the fwd_accel scenario holds it to (within 15 percent): no timed figure for the 2022 Baleno 1.2 was found (hatch_balloono sheet), so it is the Dzire's 12.0 s (sedan_desire sheet, Autocar India 2020: the same K12N engine and 5-speed) times the mass ratio with a driver ((955 + 75) / (898 + 75) = 1.059): 12.7 s.",
+  "id": "hatch_mule",
+  "name": "Mule hatch",
+  "chassis": "mono_fwd",
+  "body": "mule_hatch",
+  "engine": "k12n_88",
+  "extra_mass_kg": 75,
+  "paint": "#6b7078",
+  "camera_view": "wide",
+  "rim": "alloy_6",
+  "zero_100_s": 12.7
+}

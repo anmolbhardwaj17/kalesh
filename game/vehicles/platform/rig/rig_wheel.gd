@@ -187,7 +187,7 @@ static func _steel(g: Geo, rim_r: float, rim_w: float) -> void:
 static func knuckle(L: Dictionary, left: bool, caliper := true) -> Geo:
 	var g := Geo.new()
 	g.mirror = left
-	var bj := Layout.BJ
+	var bj := float(L.get("bj", Layout.BJ))
 	var dr := float(L.discR)
 	g.set_paint(CAST, Geo.CLS_DARK, 0.7)
 	# the upright: a cast column inboard of the disc, a little wider at the spindle
@@ -197,7 +197,9 @@ static func knuckle(L: Dictionary, left: bool, caliper := true) -> Geo:
 	# ball joint studs on the steering axis (the wheel centre's vertical line)
 	g.set_paint(Color(0.42, 0.42, 0.43), Geo.CLS_METAL, 0.7)
 	g.tube(Vector3(0, -bj - 0.02, 0), Vector3(0, -bj + 0.024, 0), 0.014, 8)
-	g.tube(Vector3(0, bj - 0.024, 0), Vector3(0, bj + 0.02, 0), 0.014, 8)
+	# (a strut knuckle, P2-527, has no upper ball joint: the strut is clamped to its top, rig_mono_parts.gd)
+	if str((L.get("kinds", {}) as Dictionary).get("front", "")) != "strut":
+		g.tube(Vector3(0, bj - 0.024, 0), Vector3(0, bj + 0.02, 0), 0.014, 8)
 	# the caliper: a block over the rotor's rear edge, both sides of it, and its bracket to the upright (an imported
 	# wheel brings its own caliper: P2-335)
 	if not caliper:

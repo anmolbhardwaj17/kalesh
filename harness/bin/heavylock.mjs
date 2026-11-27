@@ -6,6 +6,10 @@
 // Slots (P2-513, owner 2026-11-27 "so we can't do anything about it"): the lock has SLOTS slots (kit.config.json
 // heavySlots, default 2; KALESH_HEAVY_SLOTS overrides). Shots, scenarios and tests take one slot, so two heavy checks
 // share the machine; a run that measures cost calls exclusive() and holds every slot while it measures.
+// No deadlock (P2-529): plain acquire() never waits while it holds a slot, and exclusive() first gives up the slot its
+// process (or the heavylock parent that started it, KALESH_HEAVY_HOLDER) holds, then takes slot 0, 1, ... in index
+// order. Every holder that waits while holding takes slots in the same order, so no two runs wait on each other.
+// KALESH_HEAVY_LOCK_DIR puts the slots in another directory (the unit tests use a scratch one).
 import { execSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STALE_MS = 90 * 60 * 1000;
+const POLL_MS = Number(process.env.KALESH_HEAVY_POLL_MS) > 0 ? Number(process.env.KALESH_HEAVY_POLL_MS) : 0; // tests only
+const wait = (ms) => new Promise((r) => setTimeout(r, POLL_MS || ms));
 function slotCount() {
   const env = Number(process.env.KALESH_HEAVY_SLOTS);
   if (env >= 1) return Math.floor(env);
@@ -22,9 +28,11 @@ function slotCount() {
 export const SLOTS = slotCount();
 
 function lockDir(slot = 0) {
+  const name = slot ? `kalesh-heavy.lock.${slot}` : 'kalesh-heavy.lock';
+  if (process.env.KALESH_HEAVY_LOCK_DIR) return path.join(path.resolve(process.env.KALESH_HEAVY_LOCK_DIR), name);
   let common;
   try { common = execSync('git rev-parse --git-common-dir', { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { common = path.join(ROOT, '.git'); }
-  return path.join(path.resolve(ROOT, common), slot ? `kalesh-heavy.lock.${slot}` : 'kalesh-heavy.lock');
+  return path.join(path.resolve(ROOT, common), name);
 }
 /** Takes slot `slot` if it is free or stale; true when this process now holds it. */
 function tryTake(slot, label) {
@@ -37,12 +45,15 @@ function tryTake(slot, label) {
     } catch (e) {
       if (e.code !== 'EEXIST') throw e;
       const o = readOwner(dir);
+      // P2-529: a slot whose owner file is not written yet is being taken right now (mkdir, then write), not stale
+      if (!o && young(dir)) return false;
       const old = o && Date.now() - Date.parse(o.at) > STALE_MS;
       if (!o || !alive(o.pid) || old) { fs.rmSync(dir, { recursive: true, force: true }); continue; }
       return o.pid === process.pid;
     }
   }
 }
+function young(dir) { try { return Date.now() - fs.statSync(dir).mtimeMs < 10000; } catch { return false; } }
 function releaseSlot(slot) { const dir = lockDir(slot); const o = readOwner(dir); if (o && o.pid === process.pid) fs.rmSync(dir, { recursive: true, force: true }); }
 const held = new Set();
 
@@ -66,9 +77,10 @@ export async function acquire(label = 'heavy check') {
       const owners = Array.from({ length: SLOTS }, (_, k) => readOwner(lockDir(k))).filter(Boolean).map((o) => `"${o.label}" (pid ${o.pid})`);
       console.log(`heavylock: waiting for a free slot of ${SLOTS}: ${owners.join(', ')}`); told = true;
     }
-    await new Promise((r) => setTimeout(r, 5000));
+    await wait(5000);
   }
   process.env.KALESH_HEAVY_LOCK = '1';
+  process.env.KALESH_HEAVY_HOLDER = String(process.pid); // a child that calls exclusive() gives this slot up while it waits
   reg?.({ purpose: label, kind: 'heavy' });
   const release = () => { for (const k of held) releaseSlot(k); held.clear(); };
   process.on('exit', release);
@@ -76,22 +88,43 @@ export async function acquire(label = 'heavy check') {
   return release;
 }
 
-/** P2-513: hold every slot (a run that measures cost). Waits until the other slots are free; returns a release for the
- *  extra slots only (the slot from acquire stays held). A process that holds no slot yet takes them all. */
+/** P2-513: hold every slot (a run that measures cost); returns a release that gives back exactly what was held before.
+ *  P2-529: the slots this process holds (or its heavylock parent holds, when the run was started under the CLI) are
+ *  given up first, then slot 0, 1, ... are taken in index order, so two cost runs never each hold one slot and wait for
+ *  the other's (the 63 min deadlock of P2-511). The release hands the earlier slots back to their earlier owners. */
 export async function exclusive(label = 'cost measure') {
   if (process.env.KALESH_HEAVY_SLOTS_HELD === 'all') return () => {};
-  const extra = [];
+  const parent = process.env.KALESH_HEAVY_LOCK === '1' ? Number(process.env.KALESH_HEAVY_HOLDER) || 0 : 0;
+  const before = new Map(); // slot -> its owner record before this call (ours or our heavylock parent's)
+  for (let k = 0; k < SLOTS; k++) {
+    const o = readOwner(lockDir(k));
+    if (o && (o.pid === process.pid || (parent && o.pid === parent && o.pid !== process.pid))) before.set(k, o);
+  }
+  for (const k of before.keys()) { fs.rmSync(lockDir(k), { recursive: true, force: true }); held.delete(k); }
   let told = false;
   for (let k = 0; k < SLOTS; k++) {
-    if (held.has(k)) continue;
     while (!tryTake(k, `${label} (exclusive)`)) {
       if (!told) { console.log(`heavylock: ${label} waits for every slot to measure alone`); told = true; }
-      await new Promise((r) => setTimeout(r, 3000));
+      await wait(3000);
     }
-    held.add(k); extra.push(k);
+    held.add(k);
   }
   process.env.KALESH_HEAVY_SLOTS_HELD = 'all';
-  return () => { for (const k of extra) { releaseSlot(k); held.delete(k); } delete process.env.KALESH_HEAVY_SLOTS_HELD; };
+  console.log(`heavylock: ${label} holds every slot (${SLOTS}) and measures alone`);
+  let done = false;
+  const release = () => {
+    if (done) return; done = true;
+    for (let k = 0; k < SLOTS; k++) {
+      const o = before.get(k);
+      if (o) { // still ours: hand it back to its earlier owner without letting go of the directory
+        try { fs.writeFileSync(path.join(lockDir(k), 'owner.json'), JSON.stringify(o)); } catch { /* removed meanwhile */ }
+        if (o.pid !== process.pid) held.delete(k);
+      } else { releaseSlot(k); held.delete(k); }
+    }
+    delete process.env.KALESH_HEAVY_SLOTS_HELD;
+  };
+  process.on('exit', release);
+  return release;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
