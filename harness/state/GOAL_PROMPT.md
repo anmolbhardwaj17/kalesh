@@ -1,5 +1,17 @@
 # Goal prompt: four lanes (2026-11-27)
 
+## Where it stopped (2026-11-27, about 19:25 IST, owner cleared the session)
+
+Four builders were stopped mid run by the clear. Their work is uncommitted in each checkout's working tree: resume each with `task.mjs next` (it prints RESUME) or spawn the builder with "continue this task from the current working tree" plus `task.mjs brief <id>`. Check `git status --short` in each first.
+- Main checkout, branch task/P2-547-red-fort-night-lights: P2-547 Red Fort night lights (owner screenshot harness/reports/owner/2026-11-27_red_fort_night_lights.png). Started 19:08.
+- .worktrees/lane2, branch task/P2-371-pd02-anchors: P2-371 round 2 (white marble front, large gold domes, gateway doors, forecourt paving, pd02_dome_from_east). Round 1 committed 9584cf05 (not merged: the front read as a beige fort wall). It was running the layers pass (about an hour). After it: merge, then P2-372 to P2-375.
+- .worktrees/map, branch task/P2-553-city-at-speed: P2-553 (stream_far_200, the frame store, snapshot and play copy carry tiles_city). Then P2-554 far rings on the whole map, P2-567 join carve, P2-469 onward.
+- .worktrees/cars, branch task/P2-452-triber: P2-452 the Triber import. Then P2-453 Alto, P2-545 exhaust smoke, P2-543 camera, P3-005 car entry, P2-568 to P2-571 the owner's downloaded cars (converted by P2-566 in assets_inbox/vehicles_raw/owner_2026-11-27/).
+
+Merged 2026-11-27 (PRs 306 to 333): far rings in three parts, lock deadlock, incremental bake, boot part 2, load by district (kits), the PD-01 stutters, the Dzire, Ertiga, Baleno and Eeco with Maroota badges and the merged rig, the small car and Bichhoo kerb ride, the car format converter, shop fronts by the hour, rim tiles and the whole map in normal play. The play copy 5b8b6013 carries the whole map (tiles_city copied in by hand; P2-553 automates it). Notice N46 told the owner.
+
+Open owner notes as tasks: P2-543 camera, P2-545 exhaust, P2-546 traffic slide, P2-547 Red Fort lights, P3-005 car entry. Last checkpoint ee7ccae4 red only on the inspector test (P2-560). Fable budget 62 of 62.
+
 ## Next goal command (2026-11-27, paste after /clear)
 
 Read "Where it stopped (2026-11-27)" below first; it is written at the handoff, when every builder of the session has merged.

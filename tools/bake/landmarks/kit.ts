@@ -17,7 +17,7 @@ import type { PlaceFootprint, Placement } from './place.ts';
 import { partHeight, simplifyRing } from './massing.ts';
 import { FORT_MARKER_OUT_M, fortInside, isFortWall } from './fortinterior.ts';
 
-export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house' | 'jain_temple';
+export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house' | 'jain_temple' | 'gurudwara';
 
 /** The landmarks the kit builds, by registry id (the pilot heroes, Jama Masjid as a signature, the India Gate canopy). */
 export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
@@ -38,7 +38,15 @@ export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
   // P2-275: the Digambar Jain Lal Mandir at the Chandni Chowk end of Netaji Subhash Marg (golden street plot M6): its
   // red temple with the shikhara spires, the front on the Chowk and the red railing on its plinth along the road
   sri_digambar_lal_jain_temple_way_265824666: 'jain_temple',
+  // P2-371: Gurdwara Sis Ganj Sahib, the PD-02 anchor (blueprint pd02 plot S3): its front on the Chowk with the gold
+  // domes, the steps, the counters and the Nishan Sahib, and the fountain chowk before it (plot K2), one kit
+  gurdwara_sis_ganj_sahib_q5620491: 'gurudwara',
 };
+/** (P2-371) The fountain chowk (Bhai Mati Das Chowk) the gurudwara's kit builds in the median before it: the centre
+ * from the PD-02 study (blueprint pd02 plot K2, game km [0.254, 4.8027]) in the placement's block metres (x = km x *
+ * 1000, z = -(km y * 1000); world metres add the block offset 621.6, 467.2: world 875.6, -4335.5), and the bearing of
+ * the median there (the Chowk's centre line, 3.1 degrees south of east). */
+export const FOUNTAIN_CHOWK = { x: 254, z: -4802.7, alongDeg: 93.1 } as const;
 /** A marker this close to the War Memorial's centre (the eternal flame of Amar Jawan Jyoti) is built by its kit (m). */
 const WAR_MEMORIAL_SHARED_M = 25;
 
@@ -119,6 +127,9 @@ export interface KitInput {
    * face a street get the front, the others are party walls.
    */
   temple?: { sides: { a: XZ; b: XZ; streetM: number }[] };
+  /** (P2-371) The gurudwara's front bearing (the registry's, deg) and the fountain chowk before it: its centre (x,
+   * ground y, z; m from the foot) and the bearing of the median it stands in. */
+  gurudwara?: { frontDeg: number; fountain: [number, number, number]; alongDeg: number };
 }
 
 /** The point inside a ring farthest from its outline (to `step` m) and its distance to the outline. */
@@ -457,7 +468,10 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       sectors,
       ...(recipe === 'war_memorial' ? { rings: groundRings(p.x, p.z, WAR_MEMORIAL_RADII, at, y0) } : {}),
       ...(recipe === 'princely_house' && axisRing ? { house: houseOf(axisRing, p) } : {}),
-      ...(recipe === 'jain_temple' && axisRing ? { temple: { sides: templeSides(simplifyRing(axisRing, 0.15), ground, loc) } } : {}),
+      ...((recipe === 'jain_temple' || recipe === 'gurudwara') && axisRing ? { temple: { sides: templeSides(simplifyRing(axisRing, 0.15), ground, loc) } } : {}),
+      ...(recipe === 'gurudwara'
+        ? { gurudwara: { frontDeg: r2(p.frontBearingDeg ?? p.yawDeg ?? 0), fountain: [r2(FOUNTAIN_CHOWK.x - p.x), r2(at(FOUNTAIN_CHOWK.x, FOUNTAIN_CHOWK.z) - y0), r2(FOUNTAIN_CHOWK.z - p.z)] as [number, number, number], alongDeg: FOUNTAIN_CHOWK.alongDeg } }
+        : {}),
     });
   }
   return { inputs, takenParts, builtBy, cleared };

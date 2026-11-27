@@ -22,6 +22,12 @@
 //                                                 and no India Gate pin, so it opens at Rafiq's stand in the auto
 //   node harness/bin/playcopy.mjs --check-grey [--shot <png>]   boots the current copy with --grey off screen (debug on)
 //                                                 and prints the start, the vehicle, the tiles and any error line
+//   node harness/bin/playcopy.mjs --check-city [--dir <checkout>] [--shot <png>]   P2-553: boots the current copy (or a
+//                                                 snapshot checkout) in the default city off screen: the composite with
+//                                                 every tile of tiles_city/index.json in the index and 0 error lines
+// P2-553: a copy also gets the composite city (game/world/tiles_city/, made from the two sets the commit names) and the
+// far meshes (<set>/lod/) from the tile source, and the baked store (game/world/baked/lib/, so the first run builds nothing in
+// script); without the composite the copy's city streams the pilot alone.
 // Options: --force (rebuild a commit that already has a copy), --keep N (copies kept, default 3), --stale-frame (a complete
 // frame set whose bake hash the commit does not name yet is cloned anyway and marked STALE, for a play before the next
 // merge; never for verification), --tiles-from <checkout> (take the tile sets from that checkout, P2-484). KALESH_PLAY_PARK=1 keeps the --play window off screen (harness proofs only).
@@ -33,7 +39,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, R, PATHS, readJSON } from './lib.mjs';
 import { resolveGodot, errorLines, stripAnsi, windowArgs, windowEnv, startWindowHider, startFocusGuard } from './godot.mjs';
-import { provideTiles, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
+import { provideTiles, provideComposite, provideLod, provideBaked, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
 import { zoneCounts } from './zones.mjs';
 
 export const COPY_ROOT = R('harness', 'reports', 'play');
@@ -172,6 +178,8 @@ async function buildCopy(sha, dest, { staleFrame = false, tilesFrom = ROOT } = {
     // P2-206: the grey test's frame set, cloned the same way. A copy without it still plays the city; --grey refuses.
     const frame = provideTiles(tmp, tilesFrom, SETS.frame, { allowStale: staleFrame });
     if (frame.status !== 'none') console.log(`frame tiles: ${frame.status} (${frame.reason})`);
+    // P2-553: the composite city the game streams by default (tiles_city/, made from the two sets) and the far meshes
+    provideExtras(tmp, tilesFrom, frame);
     const g = await resolveGodot({ allowDownload: true });
     const r = spawnSync(g.path, ['--headless', '--path', path.join(tmp, 'game'), '--import'], { encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024 });
     const out = stripAnsi(`${r.stdout || ''}${r.stderr || ''}`);
@@ -186,6 +194,19 @@ async function buildCopy(sha, dest, { staleFrame = false, tilesFrom = ROOT } = {
     fs.rmSync(tar, { force: true });
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+}
+
+/** P2-553: the composite city (only on a usable frame set) and the far meshes of each set, printed; never a stop. */
+export function provideExtras(dest, from, frame) {
+  const comp = frame.ok && frame.status !== 'stale' ? provideComposite(dest, from) : { status: 'none', reason: 'no frame set of the commit\'s bake' };
+  console.log(`composite city: ${comp.status} (${comp.reason})${comp.status === 'mismatch' ? '  <-- the city streams the pilot alone' : ''}`);
+  for (const set of [SETS.pilot, SETS.frame]) {
+    const l = provideLod(dest, from, set);
+    if (l.status !== 'none') console.log(`far meshes (${set.name}): ${l.status} (${l.reason})`);
+  }
+  const b = provideBaked(dest, from);
+  if (b.status !== 'none') console.log(`baked store: ${b.status} (${b.libs} libraries)`);
+  return comp;
 }
 
 /** Opens the pinned Godot on the current copy; resolves with its exit code. */
@@ -243,6 +264,60 @@ function markFrame(sha, frame) {
   fs.renameSync(tmpJson, CURRENT);
 }
 
+/** The composite city's tile count of a copy (its tiles_city/index.json), or null when it has none. */
+export function compositeTiles(copyDir) {
+  try { return JSON.parse(fs.readFileSync(path.join(copyDir, 'game', 'world', 'tiles_city', 'index.json'), 'utf8')).tiles.length; } catch { return null; }
+}
+
+/** The verdict of a city boot (P2-553): booted on the composite with every tile in the index and no error line. Pure. */
+export function cityBootOk(hello, want) {
+  const why = [];
+  if (!hello.booted) why.push('the city did not boot');
+  if (!hello.city) why.push('no composite (state().world.city is null: the pilot streamed alone)');
+  if (want == null) why.push('the copy has no composite city (tiles_city/index.json)');
+  else if (hello.indexTiles !== want) why.push(`${hello.indexTiles} tiles in the index, the composite lists ${want}`);
+  if (hello.errors) why.push(`${hello.errors} tile errors`);
+  if (hello.engineErrors) why.push(`${hello.engineErrors} engine or script error lines`);
+  return { ok: why.length === 0, why };
+}
+
+/** Boots a copy (or a snapshot checkout) in the default city off screen and checks the composite (P2-553; heavy lock). */
+async function checkCity(copy, { shot = null, quitAfter = 6000 } = {}) {
+  const want = compositeTiles(copy.dir);
+  const release = await (await import('./heavylock.mjs')).acquire('playcopy --check-city');
+  const { launchGame } = await import('./godotclient.mjs');
+  const run = await launchGame({ projectDir: copy.project, extra: [], quitAfter, connectTimeoutMs: 120000 });
+  let code = 1;
+  try {
+    const t0 = Date.now();
+    let st = null;
+    while (Date.now() - t0 < 240000) {
+      st = await run.client.call('state');
+      if (st?.world?.booted) break;
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    const w = st?.world || {};
+    const hello = { copy: copy.sha, folder: w.folder, booted: !!w.booted, ready: !!w.ready, tiles: w.tiles, indexTiles: w.indexTiles, composite: want,
+      city: w.city ? { sets: w.city.sets, live: w.city.live, compositeHash: w.city.compositeHash, bridges: w.city.bridges } : null, errors: (w.errors || []).length, loadMs: w.loadMs, player: st?.player?.pos };
+    if (shot) { await new Promise((r) => setTimeout(r, 1500)); const s = await run.client.call('shot', path.resolve(shot)); hello.shot = s?.path || null; }
+    await run.client.call('quit').catch(() => null);
+    await Promise.race([run.exited, new Promise((r) => setTimeout(r, 15000))]);
+    const errs = errorLines(run.log.join('\n'));
+    hello.engineErrors = errs.length;
+    const v = cityBootOk(hello, want);
+    console.log(`CHECK CITY ${v.ok ? 'OK' : 'FAIL'} ${JSON.stringify(hello)}${v.ok ? '' : `\n  ${v.why.join('; ')}`}`);
+    if (errs.length) console.log(errs.slice(0, 12).join('\n'));
+    const tilesLine = run.log.find((l) => l.startsWith('tiles: '));
+    if (tilesLine) console.log(tilesLine);
+    code = v.ok ? 0 : 1;
+  } finally {
+    try { run.client?.close(); } catch { /* closed */ }
+    try { run.proc.kill(); } catch { /* gone */ }
+    release();
+  }
+  return code;
+}
+
 /** Boots the current copy with --grey off screen and reports the start (P2-206 proof; takes the heavy lock). */
 async function checkGrey(copy, { shot = null, quitAfter = 6000 } = {}) {
   const f = frameState(copy.dir);
@@ -290,6 +365,14 @@ async function main() {
     console.log(c.length ? c.map((x, i) => `${i ? 'older  ' : 'CURRENT'} ${x.sha} ${x.builtAt} ${x.subject}${x.zones ? ` (zones: ${x.zones.final} of ${x.zones.total} final)` : ''}`).join('\n') : `No play copy yet: run "node harness/bin/playcopy.mjs --verified", or ${PLAY_COMMAND} builds one.`);
     return;
   }
+  if (flag('--check-city')) {
+    // P2-553: boots a copy (the current play copy, or --dir <checkout>: a snapshot worktree) in the default city
+    const shot = opt('--shot', null);
+    const dir = opt('--dir', null);
+    const c = dir ? { sha: path.basename(path.resolve(dir)), dir: path.resolve(dir), project: path.join(path.resolve(dir), 'game') } : readCopies()[0];
+    if (!c) { console.log('CHECK CITY FAIL: no play copy yet'); process.exit(1); }
+    process.exit(await checkCity(c, { shot }));
+  }
   if (flag('--check-grey')) {
     const shot = opt('--shot', null);
     const c = readCopies()[0];
@@ -326,6 +409,7 @@ async function main() {
   if (!force && copies[0]?.sha === sha) {
     console.log(`PLAYCOPY ${sha} is already current`);
     if (wantGrey) { const r = ensureFrame(copies[0], staleFrame); console.log(`frame tiles of ${sha}: ${r.ok ? r.status : 'NOT USABLE'} (${r.reason})`); }
+    provideExtras(copies[0].dir, tilesFrom, frameState(copies[0].dir));
     return;
   }
 
@@ -351,6 +435,8 @@ async function main() {
       fr = r.ok ? r : frameState(dest);
     }
     const frame = frameRecord(fr, staleFrame);
+    // P2-553: a kept copy gets the composite and the far meshes too (a copy built before them, or after a rimtiles run)
+    if (have) provideExtras(dest, tilesFrom, fr);
     const zones = copyZones(sha);
     const entry = { sha, subject, builtAt: new Date().toISOString(), frame, ...(zones ? { zones } : {}) };
     const list = [entry, ...copies.filter((c) => c.sha !== sha).map(({ sha: s, subject: sub, builtAt, frame: f, zones: z }) => ({ sha: s, subject: sub, builtAt, ...(f ? { frame: f } : {}), ...(z ? { zones: z } : {}) }))];

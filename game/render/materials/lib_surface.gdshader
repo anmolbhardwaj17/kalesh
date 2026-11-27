@@ -112,6 +112,13 @@ uniform float lamplit = 0.0;
 // tops see none, and a soffit's bounce drew a flat olive band under the chhajjas with no shadow to hold it); 0 off,
 // gone at night.
 uniform float bounce = 0.0;
+// (P2-371 round 2) an owner's surface image by asset id (material_library.gd `image`: the Gurdwara Sis Ganj Sahib's
+// white marble, tex_marble_white_gurudwara): its pattern over the tint, as the image over its own mean (its top mip),
+// so the vertex colour keeps the face's colour and the image adds the veins and the pink. Laid in the coursing frame
+// (along, up; tops along the course yaw), img_on.y metres a repeat, each course block its own offset into the image so
+// no repeat lines up; img_on.x the strength (0: off, no texture read). Fades to its mean with distance by its mips.
+uniform sampler2D img_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec4 img_on = vec4(0.0);
 global uniform vec3 kit_room_day;
 
 varying vec3 v_w;
@@ -227,6 +234,17 @@ void fragment() {
 	// paint and on metal it is the primer or the rust, whatever the coat's colour
 	bool same = kd <= 3 || kd == 6 || kd == 8;
 	vec3 base2 = same ? mix(tone2, tone2 * v_c.rgb, use_color) : tone2;
+	if (img_on.x > 0.0) {
+		// the block a point lies in (course height, block length of `courses`; one cell when uncoursed) picks its offset
+		vec2 bs = courses.x > 0.0 ? courses.yx : vec2(img_on.y);
+		vec2 cell = floor(vec2(cf.x / bs.x + lib_hash(vec2(floor(cf.y / bs.y), 3.0)), cf.y / bs.y));
+		vec2 iu = cf / img_on.y + vec2(lib_hash(cell + 41.0), lib_hash(cell + 73.0));
+		vec3 im = textureGrad(img_tex, iu, dFdx(cf / img_on.y), dFdy(cf / img_on.y)).rgb;
+		vec3 mean = max(textureLod(img_tex, vec2(0.5), 12.0).rgb, vec3(0.05));
+		vec3 k = mix(vec3(1.0), im / mean, img_on.x);
+		base *= k;
+		base2 *= k;
+	}
 	float big = lib_fbm(p * 0.06);
 	float mid = lib_fbm(p * 0.45 + 7.0);
 	float fine = lib_vn(p * 2.1);

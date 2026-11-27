@@ -50,7 +50,7 @@ func test_preloaded_spring_and_progressive_bump_stop() -> void:
 ## hop_hz) kept its P2-342 numbers until P2-563 gave ladder_suv both.
 func test_small_cars_keep_bump_travel_and_tyre_rate() -> void:
 	for row: Array in [["hatch_balloono", 0.08, 0.09, 30.0], ["sedan_desire", 0.08, 0.09, 30.0], ["mpv_yatriga", 0.08, 0.09, 30.0],
-			["van_ekko", 0.08, 0.09, 32.0]]:
+			["van_ekko", 0.08, 0.09, 32.0], ["mpv_tribe", 0.08, 0.09, 30.0]]:
 		var b := PlatformCars.build(row[0])
 		t.ok(b.ok, "%s fits (%s)" % [row[0], b.error])
 		if not b.ok:

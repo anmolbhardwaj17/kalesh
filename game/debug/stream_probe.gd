@@ -1,6 +1,7 @@
 ## Debug probes of the streamed city for the harness: the hook stream(cmd, opts) of docs/GAME_HOOKS.md. A child of the
 ## debug server, made on its first call, so a game without --debug (or a run that never asks) does not load it.
-##   info                         the city's state (state().world) plus the path, the systems and the queue's worst steps
+##   info                         the city's state (state().world) plus the path, the systems and the queue's worst steps,
+##                                and `baked` (P2-553): the baked store's hits and builds per library since the start
 ##   path {points, speedKmh, loop}  moves the player along a polyline of world points [x, y, z] at a constant speed on
 ##                                the sim tick (a scripted drive for perf and memory scenarios: the V2 vehicle is frozen
 ##                                and carried along it, vehicle.gd carry()). {stop: true} ends it and stands it there
@@ -92,6 +93,8 @@ var _mesh_frames := 0
 var _mixed := 0
 var _burst := 0
 var _held_max := 0
+## (P2-553) the most tile file bytes held in any recorded frame
+var _held_bytes_max := 0
 var _live_max := 0
 var _totals0 := {}
 
@@ -132,6 +135,8 @@ func hook(a: Array) -> Dictionary:
 			out["overBudget"] = city.core.queue.over
 			out["focus"] = [city.core.focus.x, city.core.focus.y, city.core.focus.z]
 			out["speed"] = city.core.speed
+			# (P2-553) the baked store's reads and builds per library so far (baked_libs.gd info: hit, miss, built...)
+			out["baked"] = load("res://world/baked/baked_libs.gd").info()
 			return {"ok": true, "result": out}
 		"path":
 			return _path(o)
@@ -329,6 +334,7 @@ func _record_start(city: Node, skip_s: float) -> void:
 	_mixed = 0
 	_burst = 0
 	_held_max = 0
+	_held_bytes_max = 0
 	_live_max = 0
 	_rec_skip = skip_s
 	_rec_sim0 = get_node("/root/SimClock").t
@@ -419,6 +425,10 @@ func _after_draw() -> void:
 		_mesh_frames += 1 if meshes > 0 else 0
 		_mixed += 1 if bool(q.mixed) or (chunks > 0 and meshes > 0) else 0
 		_held_max = maxi(_held_max, (city.core.tiles as Dictionary).size())
+		var hb := 0
+		for key: Vector2i in city.core.tiles:
+			hb += int(city.core.tiles[key].bytes)
+		_held_bytes_max = maxi(_held_bytes_max, hb)
 		_live_max = maxi(_live_max, (city.core.live_ids() as Array).size())
 	_step_n = 0
 	_last_usec = now
@@ -486,7 +496,7 @@ func _record_stats(city: Node) -> Dictionary:
 		"frameMs": _pct(late), "frameMsAll": _pct(_frame), "over33": count, "over33List": over, "worstList": worst, "pipelineCompiles": _pipe_total() - _pipes0, "pipelineCompilesAtStart": _pipes0,
 		"coreMs": _pct(_core), "attachMs": _pct(_attach), "processMs": _pct(_proc), "physicsMs": _pct(_phys), "renderCpuMs": _pct(_render),
 		"chunksMax": _chunks_max, "chunkFrames": _chunk_frames, "meshFrames": _mesh_frames, "mixedFrames": _mixed, "burstFrames": _burst,
-		"drawCalls": {"max": Stats.stats(_calls).max, "avg": Stats.mean(_calls)}, "heldMax": _held_max, "liveMax": _live_max,
+		"drawCalls": {"max": Stats.stats(_calls).max, "avg": Stats.mean(_calls)}, "heldMax": _held_max, "heldMBMax": snappedf(_held_bytes_max / MB, 0.1), "liveMax": _live_max,
 		"capTiles": city.core.plan.cap_tiles,
 		"tilesRead": int(totals.read) - int(_totals0.get("read", 0)), "tilesGone": int(totals.gone) - int(_totals0.get("gone", 0)),
 		"readMsMax": totals.readMsMax, "readMsAvg": float(totals.readMsSum) / maxf(1.0, float(totals.read)),

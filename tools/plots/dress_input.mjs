@@ -368,6 +368,38 @@ export function dressInput({ root, grid, cls, extras, runs, toWorld, kmWorld, la
   // golden street's views of GOLDEN_STREET.md section 7): the judge stands there, never inside a stall
   const views = viewEyes(root, data.keep_views ?? []);
   for (const [x, z] of views) scanPolygon(grid, circle(x, z, data.view_clear_m ?? 2.2), (c) => { blocked[c] = 4; });
+  // (P2-371) a memorial a landmark's kit builds in the street (the fountain chowk before Gurdwara Sis Ganj Sahib,
+  // gurudwara_fountain.gd: an enclosure 9 by 4.2 m along the median): its ground and half a metre round it take no
+  // dressing, so no bed, screen, bollard or urn of the median stands inside the enclosure (code 5, not audited)
+  for (const lm of landmarks) {
+    const g = lm.kit?.gurudwara;
+    if (!g || !Array.isArray(g.fountain) || !Array.isArray(lm.pos)) continue;
+    const cx = lm.pos[0] + g.fountain[0];
+    const cz = lm.pos[2] + g.fountain[2];
+    const b = ((g.alongDeg ?? 90) * Math.PI) / 180;
+    const ax = Math.sin(b);
+    const az = -Math.cos(b);
+    const rect = [[-5, -2.6], [5, -2.6], [5, 2.6], [-5, 2.6]].map(([u, v]) => [cx + ax * u - az * v, cz + az * u + ax * v]);
+    scanPolygon(grid, rect, (c) => { blocked[c] = 5; });
+    // the gurudwara's forecourt (quiet ground, blueprint pd02 plot S3: no stall, cart or kiosk on it): 7 m out from its
+    // front side along its whole length; its own furniture (urns, the name stone, barricades) comes by blueprint points
+    const fp = lm.kit.body?.[0] ?? lm.kit.footprint;
+    if (Array.isArray(fp) && fp.length >= 3) {
+      const fb = ((g.frontDeg ?? 0) * Math.PI) / 180;
+      const nx = Math.sin(fb);
+      const nz = -Math.cos(fb);
+      // the points of the ring furthest out along the front normal: the front line
+      const out = fp.map(([x, z]) => x * nx + z * nz);
+      const top = Math.max(...out);
+      const front = fp.filter((_, k) => out[k] >= top - 6);
+      const along = front.map(([x, z]) => x * -nz + z * nx);
+      const lo = Math.min(...along) - 1;
+      const hi = Math.max(...along) + 1;
+      const base = top - 6;
+      const court = [[lo, base], [hi, base], [hi, top + 7], [lo, top + 7]].map(([u, v]) => [lm.pos[0] + -nz * u + nx * v, lm.pos[2] + nx * u + nz * v]);
+      scanPolygon(grid, court, (c) => { blocked[c] = 5; });
+    }
+  }
   // ---------------------------------------------------------------- plans
   const lengths = streetLength(edges);
   const plans = [];

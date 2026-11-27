@@ -78,6 +78,8 @@ static func note_face(m: Object, a: Vector3, b: Vector3) -> void:
 ## with `lamplit`) in the kit's set and every recipe's.
 static func materials(kit: Dictionary, recipe_mats: Dictionary) -> void:
 	var lib: GDScript = load("res://render/materials/material_library.gd")
+	# (P2-371 round 2) the recipes' extra surfaces first (the gurudwara's sandstone), so every set is whole below
+	lib.landmark_extra(kit, recipe_mats)
 	var sets: Array = [kit]
 	sets.append_array(recipe_mats.values())
 	for set: Dictionary in sets:

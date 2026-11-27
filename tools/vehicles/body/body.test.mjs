@@ -150,6 +150,20 @@ describe('body intake', () => {
     expect(Array.from(parts[2].pos)).toEqual([0, 1, 0]);
   });
 
+  it('scales a file\'s tread across to the sheet\'s width (P2-452)', () => {
+    // a tyre 0.16 m wide: two rings 0.16 apart round x -0.75
+    const pos = [];
+    for (const dx of [-0.08, 0.08]) for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; pos.push(-0.75 + dx, 0.3 + 0.3 * Math.cos(a), -1.3 + 0.3 * Math.sin(a)); }
+    const box = new THREE.Box3();
+    for (let i = 0; i < pos.length; i += 3) box.expandByPoint(new THREE.Vector3(pos[i], pos[i + 1], pos[i + 2]));
+    const parts = [{ label: 'FL_TYRE', pos: Float32Array.from(pos), box }];
+    const r = fitWheels(parts, /TYRE/, { width_m: 0.185 });
+    expect(r.k).toBe(1);
+    expect(r.kx).toBeCloseTo(0.185 / 0.16, 3);
+    expect(parts[0].box.max.x - parts[0].box.min.x).toBeCloseTo(0.185, 4);
+    expect((parts[0].box.max.x + parts[0].box.min.x) / 2).toBeCloseTo(-0.75, 4);
+  });
+
   it('refuses a map with named reasons', () => {
     expect(() => validate({ source: { file: 'x.glb' }, rules: [] })).toThrow(/map_source:length_m.*map_rules:none/);
     expect(() => validate({ source: { file: 'x.glb', length_m: 4 }, rules: [{ part: 'Bad Id' }] })).toThrow(/map_rule:0:part/);

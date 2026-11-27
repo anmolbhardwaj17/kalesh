@@ -1,0 +1,67 @@
+{
+  "views": {
+    "pd01_crossing_chowk": {
+      "file": "pd01_crossing_chowk.png",
+      "at": "2026-11-26T23:55:08.637Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "pd01_market_fp_n": {
+      "file": "pd01_market_fp_n.png",
+      "at": "2026-11-26T23:55:24.187Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "pd01_fortside_to_market": {
+      "file": "pd01_fortside_to_market.png",
+      "at": "2026-11-26T23:55:40.093Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "pd01_stand": {
+      "file": "pd01_stand.png",
+      "at": "2026-11-26T23:55:55.830Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "pd01_to_lahori": {
+      "file": "pd01_to_lahori.png",
+      "at": "2026-11-26T23:56:10.949Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "pd01_south_drive": {
+      "file": "pd01_south_drive.png",
+      "at": "2026-11-26T23:56:27.715Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "fn_gate_plaza": {
+      "file": "fn_gate_plaza.png",
+      "at": "2026-11-26T23:56:42.648Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "fn_barrack_40m": {
+      "file": "fn_barrack_40m.png",
+      "at": "2026-11-26T23:56:57.961Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "fn_owner_32": {
+      "file": "fn_owner_32.png",
+      "at": "2026-11-26T23:57:12.379Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    },
+    "pd01_chowk_mouth_w": {
+      "file": "pd01_chowk_mouth_w.png",
+      "at": "2026-11-26T23:57:27.668Z",
+      "query": "debug=1&verify=1&style-off=baked,preload",
+      "error": null
+    }
+  },
+  "commit": "861d14e0",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-26T23:57:27.992Z"
+}

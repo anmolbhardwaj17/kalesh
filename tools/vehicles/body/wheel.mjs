@@ -117,7 +117,7 @@ export function visualWheels(flat, map, wheels, raw = false) {
  * Map `wheels.fit` {track_m, radius_m} (P2-451): a file whose wheels are smaller or further in than the real car's (the
  * Eeco file: tyre radius 0.277 m and track 1.225 m against the sheet's 0.292 and 1.28) gets its wheel nodes scaled about
  * each wheel's ground contact to the sheet's radius and moved across to the sheet's track, before anything measures
- * them, so the needs, the drawn wheels and the arch checks all follow. A node may hold two wheels (the Eeco's rear
+ * them, so the needs, the drawn wheels and the arch checks all follow; `width_m` scales the tread across to the sheet's width. A node may hold two wheels (the Eeco's rear
  * pair): each vertex goes with the wheel of its quadrant (sign of x and z). Answers {k, moved: [m per wheel]}.
  */
 export function fitWheels(parts, re, fit) {
@@ -135,16 +135,32 @@ export function fitWheels(parts, re, fit) {
   const r = (hi[0][1] - lo[0][1]) / 2;
   const k = fit.radius_m ? fit.radius_m / r : 1;
   const moved = c.map((cq) => (fit.track_m ? Math.sign(cq[0]) * fit.track_m / 2 - cq[0] : 0));
+  // `width_m` (P2-452): the tread's width (the x extent of what lies over 0.9 of the radius, as visualWheels measures
+  // it) brought to the sheet's by a scale across the wheel about its centre plane
+  let kx = k;
+  if (fit.width_m) {
+    let x0 = Infinity;
+    let x1 = -Infinity;
+    for (const p of ws) {
+      for (let i = 0; i < p.pos.length; i += 3) {
+        if (quad(p.pos[i], p.pos[i + 2]) !== 0) continue;
+        if (Math.hypot(p.pos[i + 1] - c[0][1], p.pos[i + 2] - c[0][2]) < r * 0.9) continue;
+        x0 = Math.min(x0, p.pos[i]);
+        x1 = Math.max(x1, p.pos[i]);
+      }
+    }
+    if (x1 > x0) kx = fit.width_m / (x1 - x0);
+  }
   for (const p of ws) {
     for (let i = 0; i < p.pos.length; i += 3) {
       const q = quad(p.pos[i], p.pos[i + 2]);
       const ground = c[q][1] - r;
-      p.pos[i] = c[q][0] + moved[q] + (p.pos[i] - c[q][0]) * k;
+      p.pos[i] = c[q][0] + moved[q] + (p.pos[i] - c[q][0]) * kx;
       p.pos[i + 1] = ground + (p.pos[i + 1] - ground) * k;
       p.pos[i + 2] = c[q][2] + (p.pos[i + 2] - c[q][2]) * k;
     }
     p.box.makeEmpty();
     for (let i = 0; i < p.pos.length; i += 3) p.box.expandByPoint({ x: p.pos[i], y: p.pos[i + 1], z: p.pos[i + 2] });
   }
-  return { k: +k.toFixed(4), moved: moved.map((m) => +m.toFixed(4)) };
+  return { k: +k.toFixed(4), kx: +kx.toFixed(4), moved: moved.map((m) => +m.toFixed(4)) };
 }

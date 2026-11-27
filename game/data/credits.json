@@ -284,6 +284,13 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/2024-maruti-suzuki-eeco-6d1931e262534c96a096b2d18bbc54b9",
       "since": "P2-335"
+    },
+    {
+      "id": "body_mpv_tribe",
+      "text": "Vehicle model \"Renault Triber\" by BHP3D (https://sketchfab.com/3d-models/renault-triber-ab5d7009da494dc0bff20fb0f0d3d8e9), changed: split into parts, simplified, repainted, badges and names removed; in game as the body mpv_tribe",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/renault-triber-ab5d7009da494dc0bff20fb0f0d3d8e9",
+      "since": "P2-335"
     }
   ]
 }
