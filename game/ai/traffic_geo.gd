@@ -73,15 +73,16 @@ static func grid(bodies: Array, cell: float) -> Dictionary:
 ## and index -1 when none. A body is in the way when its footprint reaches within SIDE_M of i's path. Where the
 ## paths cross (headings over about 45 degrees apart), the one with farther to go to the crossing gives way and stops
 ## before the other's path; the nearer one goes on. Bodies coming the other way pass by (keep left does the rest).
-static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float) -> Vector2:
+## `shift` scans from that many metres to i's left (P2-546: where a body moving over is headed).
+static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift := 0.0) -> Vector2:
 	var A: Dictionary = bodies[i]
 	if not bool(A.vis):
 		return Vector2(INF, -1.0)
 	var best := INF
 	var lead := -1
-	var ap: Vector3 = A.p
 	var af: Vector3 = A.f
 	var al: Vector3 = A.l
+	var ap: Vector3 = (A.p as Vector3) + al * shift
 	var ahl := float(A.hl)
 	var ahw := float(A.hw)
 	var k := Vector2i(floori(ap.x / cell), floori(ap.z / cell))
