@@ -850,3 +850,41 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:50 mentor message mmwyty9fb handled (triage broken): Added P2-549 at priority 1: measure and tune the small cars' suspension over kerbs and dividers (the front drive chassis still has stand-in ride numbers); it goes in the car lane next, before the exhaust fix.
 - 2026-11-27 15:50 [P2-550] skipped: Duplicate of P2-549 (same owner note, made by the inbox triage)
 - 2026-11-27 15:51 mentor message mmwytzik2 handled (triage answer): Partly: makers do not publish spring and damper rates, but weights, axle split, tyres and travel are public and small cars sit in known ride frequency and damping ranges; P2-549 now computes the numbers from those (with sources) instead of guessing.
+- 2026-11-27 15:55 [P2-551] added: Eeco follow-ups: front lid opens onto an empty bay, blue through the bumper grille, tail lamp roles, row cost in a quiet window (type vehicle)
+- 2026-11-27 15:56 [P2-468] deps now: -
+- 2026-11-27 15:56 [P2-552] added: Rim tiles: the 75 partial pilot tiles joined to the frame, one composite index on disk (type map)
+- 2026-11-27 15:56 [P2-468] deps now: P2-552
+- 2026-11-27 15:56 [P2-468] edited: desc+, accept
+- 2026-11-27 15:56 [P2-553] added: Composite at speed: stream_far_200, the frame's baked store, snapshot and play copy (type system)
+- 2026-11-27 15:56 [P2-554] added: Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge (type map)
+- 2026-11-27 15:57 [P2-469] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-470] edited: title, desc+, accept
+- 2026-11-27 15:57 [P2-471] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-555] added: The Yamuna outside the pilot: a rough water sheet in the channel (type look)
+- 2026-11-27 15:57 [P2-556] added: Edge layer in the stylised look: walls, gates, booms and barricades from the material library (type look)
+- 2026-11-27 15:57 [P2-472] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-473] edited: title, desc+
+- 2026-11-27 15:57 [P2-557] added: Ridge and Sanjay Van forest: road edge crowns and one canopy mass per tile (type look)
+- 2026-11-27 15:57 [P2-476] edited: title, desc+, accept+
+- 2026-11-27 15:57 [P2-476] deps now: P2-468
+- 2026-11-27 15:57 [P2-558] added: Far landmark stand-ins, part 2: Humayun's Tomb, Shiv Murti, Akshardham, Safdarjung's Tomb, the Lodhi tombs, Malcha Mahal, the Lal Kot walls (type landmark)
+- 2026-11-27 15:57 [P2-474] edited: title, desc+, accept
+- 2026-11-27 15:58 [P2-474] deps now: P2-469, P2-470, P2-471, P2-473, P2-554, P2-557, P2-556, P2-476
+- 2026-11-27 15:58 [P2-559] added: New to play: drive Kashmere Gate to Cyber City in the stylised look, and precision at the far corner (type map)
+- 2026-11-27 15:58 [P2-552] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-553] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-554] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-555] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-556] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-557] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-558] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-559] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-468] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-469] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-470] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-471] tagged: lane map, look auto
+- 2026-11-27 15:58 [P2-472] tagged: lane map, look auto
+- 2026-11-27 15:59 [P2-473] tagged: lane map, look auto
+- 2026-11-27 15:59 [P2-474] tagged: lane map, look auto
+- 2026-11-27 15:59 [P2-476] tagged: lane map, look auto
+- 2026-11-27 16:00 [P2-451] done: Eeco imported as van_ekko on van_rwd: pack check ok (40 parts; front doors and tailgate hinged, sliding side doors on a new slide mount with its test), wheels fitted to the sheet (wheels.fit), needs within 2 percent (width 1.4 over by the shell), player level 248k with wheels, traffic 6.2k/2.0k/0.7k/0.1k, cabin 220, 11 draw calls, see-through gaps 155 px; 0 to 100 13.0 s and 100 to 0 44.5 m on named stand-ins; row cost ratio 1.11 (not judged, load 17). Checked (orchestrator, main merged in): platform_van_ekko, van_ekko_accel, van_ekko_brake, van_accel 4/4 with 0 console errors, godot test 501/0, front34 and open shots read. The builder's flagged delete was only its own symlink and a scratch script (raw Eeco file intact). Left over in P2-551
