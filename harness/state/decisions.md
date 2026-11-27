@@ -637,3 +637,6 @@ By: builder P2-530.
 Decision: mono_fwd's fit range ground_clearance_m goes from [0.15, 0.20] to [0.15, 0.30]: the fit checks an imported body's measured sill_clearance_m (the lowest point of the file's body between the axles inboard of the wheels), and the BHP3D files have no floor pan, so it is the sill's inner lip (0.265 m on the Dzire), not the sheet's 0.163 m to the underbody. The Dzire file's lamp covers that lie on their own lamps (the rear reflector bar's red cover, the mirror indicators' covers) are dropped in its parts map.
 Why: the task says fit the chassis to the measured needs; the sheets keep the low end. The covers fight the lamps in depth (P3-042's flicker on model_veh_dzire), found by a scan of coplanar triangles of the raw file.
 By: builder P2-448.
+## 2026-11-27 P2-512 not merged
+- Decision: P2-512 (generated binaries out of git) is built on its branch but not merged; the measured cause of repo growth is look_proof task shots and map renders, now P2-536.
+- Why: repogrowth.mjs showed 112.5 MB a day, of which the generated tile sets are 1.1 MB. Three git hooks and a shared store on every commit for 1 percent is not worth the risk to the three worktrees.
