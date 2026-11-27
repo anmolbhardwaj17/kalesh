@@ -760,3 +760,31 @@ By: orchestrator, owner's words.
 
 ## 2026-11-28 Frame planting recipes (P2-472)
 full: Lutyens sets and arterial roads from motorway to tertiary; light: market sets and minor roads; scrub: ridge_forest, riverside, rail_land; none: the airfield except its traffic islands (light). Why: owner note "flowers have this border and all"; Delhi Lutyens and arterial medians are fully planted.
+## 2026-11-28 One reel rulebook (P2-486)
+Decision: harness/design/REELS.md is the one reel rulebook; CINEMATOGRAPHY.md is a 4-line pointer to it. A new owner note replaces its line there and never sits beside it; the old line and its date come here. The director and editor files point at REELS.md, name the preflight and the reel critic, and say makers never score.
+Why: the reel audit (2026-11-15, R4): "every one of your notes was appended as a patch. The old line was never deleted. An agent reading both picks one at random." Kept by replan RP-109 (decisions.md 2026-11-27 "Reel engine reopened").
+The seven contradictions of audit R4, and the line that survives in REELS.md:
+1. Typed-on title vs "no type-on": "Every text appears whole (a cut or a 4 to 6 frame fade), holds 2 to 3 s, then cuts out." Owner 2026-11-15: "no need to type this location words by word, show directly".
+2. Soft shadow vs "no text shadow": "No shadow, no box behind a title, no dark patch". Owner: "this text looks weird man with this black shadow".
+3. Place name top left vs top right: "The location title sits top right, right aligned". Owner: "those thriller ones, lets show top right".
+4. At least four cut types vs mostly hard cuts: "Most cuts are clean hard cuts on the beat or on motion. Each cut is chosen for a reason". The four-types count is dropped (owner on sample 1: "a lot of transitions").
+5. Shot lengths (0.5 to 1.5 s, no shot over 4 s, 2 to 4 s in the editor file): "There is no cap on shot length; shot lengths vary with the music", one take preferred (audit D7, RP-109).
+6. Whip pans and ffmpeg assembly as the house style: "One path makes a reel: reel.mjs renders plates and scout stills only; motion.mjs makes the cut, the cover and the caption"; whips are seasoning, at most 2 styled transitions in 25 s.
+7. KALESH in Magnuvo vs Geist vs the wordmark: "The KALESH name is never typed in a font: the end card is the owner's wordmark as uploaded ... for about 1.2 s (owner decision 8)". Owner 2026-11-15 answers: "title card about 1.2 s", "the wordmark file stays as uploaded".
+Also resolved: the two safe areas (top 10 and bottom 20 percent vs the owner's pixel numbers): the pixel numbers stay (top 230, bottom 480, right 140 px from y 900).
+Changed owner lines, with the later owner words they follow:
+- "One reel on every day it is possible" and "rendered about 18:00": now three a week from a weekly slate, daily only when five places are reel-ready (owner answers 2026-11-15: "3 a week from a weekly list he ticks"; RP-109 dropped the daily 18:00 rule). The posting times (11:00 or 19:00) stay.
+- "No end card for now": now the wordmark end card of about 1.2 s (owner answer: "title card about 1.2 s").
+- "Twitter needs royalty-free or AI music baked in": now baked only when the track's rights allow it (owner answer: "no baked music on Twitter unless the track's rights allow it").
+- Text sizes 30, 20 and 18 px: lines 2 and 3 now 26 px, judged on a 390 px phone preview (owner answer: "no phone check, we set text sizes ourselves and judge them on a phone-size preview"; audit R17 default).
+- "Length 20 to 30 s": now 12 to 30 s, so a one take of 12 to 15 s fits (audit section C table, kept by RP-109 with the first reel as one take).
+- Location title variants T1 to T4: only the top-right title stays (T1 typed on and T4 centred broke the owner's "show directly" and "top right").
+- Movie Maker at 60 fps: plates now 8 sub-frames blended to 30 fps (RP-109 change c).
+- "Anmol posts; [the agent] prepares the video": the owner posts; the reel lane prepares the video, cover, caption and sync note.
+Removed, merged or moved rule rows (rules.json, scope reel): re_english_text merged into re_creator_voice; ci_why_this_layer merged into ci_relevance; ci_location_titles merged into ci_text_placement; ci_type_rejected moved into re_never (the never table); ci_type_liked dropped (its soft shadow and top-left parts were rejected; its one-line subtitle and top-right title live in ci_titles_cut_in, ci_text_placement and ci_text_sizes); ci_four_cut_types dropped (replaced by ci_cut_on_beat). The complaint ledger rows r_reel_captions and r_reel_graphics now point at re_never. New rows: re_one_rulebook, re_no_ai_agents, re_makers_never_score, re_ten_steps, re_draft_gates, re_ready_time, re_never, ci_plan_line, ci_one_take, ci_live_camera, ci_no_slow_playback, re_reel_ready, re_both_shapes, ci_flow, re_poster_cover_only, re_one_path, re_sameness, re_module_boundary. Every pending row now names a task of the reel lane (P2-487 to P2-507); none names a skipped task P2-167 to P2-182.
+By: planner P2-486.
+
+- 2026-11-28 Owner takes no photos (inbox mmwzfi48j: 'i wont take photos u find online only'). Every reference is found online; no task, sheet or report lists owner photos as wanted; a missing dated photo gets a labelled stand-in and a later online search.
+
+## 2026-11-28 Station cinemas placed (P2-585)
+Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, tile -5_-15), not ST-03 or ST-05 as ZONE_BATCHES.md guessed. Imperial Cinema goes at the west end of ST-03 on Main Bazar near Chuna Mandi (not in OSM; estimate 28.6408, 77.2108); the ST-03 zone sheet (P2-604) confirms the spot. Why: OSM and the real street decide.

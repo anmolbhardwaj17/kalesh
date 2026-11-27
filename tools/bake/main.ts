@@ -117,6 +117,7 @@ import type { AreaStep } from './sources/areastage.ts';
 import { readWarm, warmKey, writeWarm } from './sources/warmstart.ts';
 import type { SourceResult } from './sources/stage.ts';
 import { bakeFrame, isFrameStage } from './sources/framestage.ts';
+import { lotKeepOut } from './landmarks/placeout.ts';
 
 interface Proc {
   argv: string[];
@@ -593,7 +594,7 @@ export async function bake(args: BakeArgs, opts: BakeOptions): Promise<HealthRep
       }
       // the area generator, part one (P2-009): blueprints, odd outlines and the lots of block faces become the parcels
       // the ground is cut round; landmark zones are left out
-      landmarkZones = placed ? placed.result.placements.flatMap((p) => [p.zone?.ring, p.pad?.ring].filter((r): r is P2[] => r !== undefined && r.length >= 3)) : [];
+      landmarkZones = placed ? lotKeepOut(placed.result.placements) : [];
       areaStep = runParcelStep(stepCtx, meshed, repaired, landmarkZones, path.dirname(healthFile), cleared);
       if (areaStep) {
         report.areas = areaStep.rec;

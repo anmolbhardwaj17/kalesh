@@ -90,8 +90,8 @@ describe('pending checks', () => {
   it('a line pending on the task itself is hard; a pending line on a skipped task is flagged to drop', () => {
     const pre = line('reel_pre');
     const ctx = { rules, backlog: { tasks: [] } };
-    expect(renderLine(pre, task('P2-174', 'Reel preflight 1'), ctx)).not.toContain('pending');
-    expect(renderLine(pre, task('P2-168', 'Reel engine cleanup'), ctx)).toContain('(pending: P2-174)');
+    expect(renderLine(pre, task('P2-498', 'Reel preflight 2'), ctx)).not.toContain('pending');
+    expect(renderLine(pre, task('P2-488', 'Reel engine cleanup'), ctx)).toContain('(pending: P2-498)');
     const fake = { ...tpl, lines: { ...tpl.lines, tooling: [...tpl.lines.tooling, { id: 'zz', text: 'zz check', covers: 'zz', task: 'P2-901' }] } };
     const bl = { tasks: [task('P2-901', 'gone', { status: 'skipped' }), task('P2-902', 'task.mjs x', { type: 'tooling', accept: ['a', 'b', 'c'] })] };
     const t = bl.tasks[1];

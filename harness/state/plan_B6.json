@@ -1,0 +1,382 @@
+{
+ "_doc": "Draft plan of batch B6 (IT-01, IT-02, IT-S1) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-598 for the planner to add two batches ahead. Studies: harness/data/blueprints/ito.json places it01, it02, its1 and the batch delta b6_delta. ref is a local id; deps name refs of this plan or real task ids. The blueprint ito.json draws nothing yet, so all three zones stay at blueprint MISSING in studygate until their fronts task adds the restyle and rebakes: B6-IT01-F (it also widens the area ito west to x 1.0), B6-IT02-F (it draws the area press_row_zafar_marg and moves the place it02 there), B6-ITS1-F (it draws high_court_sher_shah_road and moves its1). The three target board entries have no night frame (none on Commons, P2-584): studygate also names night as missing until an owner or dated night photo is added. Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life (IT-01 anchor in two runs: the skywalk and Metro gate, then Vikas Minar; IT-S1 is a mission set: fronts, anchor, then dressing and life in one task), then lights for the batch and one gate. Edge items: the ITO and IP flyovers are pilot structures already in the bake (seen in it01_ring_run); Mandi House (544 m), Supreme Court (329 m, no gate), Indraprastha (798 m, gate front only on the Ring Road), Tilak Bridge halt (220 m) and the Purana Qila Road junction (396 m from IT-S1) are listed in it01.landmarks and its1.landmarks with their OSM points. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json IT-01, IT-02, IT-S1; board views it01_, it02_, its1_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B6",
+ "task": "P2-598",
+ "made": "2026-11-28",
+ "zones": [
+  "IT-01",
+  "IT-02",
+  "IT-S1"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": 2.8,
+   "fronts_with_new_area": [
+    3,
+    3.5
+   ],
+   "anchor": [
+    1,
+    3.25
+   ],
+   "dressing": [
+    1.9,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.8
+   ]
+  },
+  "set_IT_S1": {
+   "fronts": [
+    2,
+    2.8
+   ],
+   "anchor": [
+    1.5,
+    3
+   ],
+   "dressing_and_life": [
+    1.5,
+    2.5
+   ]
+  },
+  "lights": [
+   1.5,
+   2.8
+  ],
+  "gate": [
+   2,
+   3
+  ],
+  "_note": "from the PD-02 pace (ZONE_BATCHES.md); IT-02 and IT-S1 fronts carry a new drawn area each; IT-01 has a second anchor run (Vikas Minar)"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-PROPS",
+   "type": "prop",
+   "title": "B6 delta props round: Khooni Darwaza, Vikas Minar, the High Court front, roof name letters, the ASI board and the direction gantry, one critic batch",
+   "desc": "Batch B6 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/ito.json b6_delta.props by their what lines and photos: lm_khooni_darwaza (code_model, footprint OSM way/464253914), lm_vikas_minar (code_parametric, way/358590976), lm_high_court (code_model, STAND-IN form from the Supreme Court photos, labelled), kit_roof_letters and sign_gantry (code_parametric), asi_board (code_model). Register the new room net card of b6_delta.trades_new (tex_room_ito_photocopy_net and _night) with assets.mjs, procedural placeholder until art arrives. No placement here: the anchor and dressing tasks place them. Board and letter texts invented (no real masthead or party). Wanted photos named in b6_delta: one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (lm_khooni_darwaza it02_khooni_close, lm_vikas_minar it01_vikas_minar, lm_high_court its1_front, kit_roof_letters it02_press_row, asi_board it02_khooni_close, sign_gantry it01_crossing); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "tex_room_ito_photocopy_net and _night are registered requests (assets.mjs list prints them) with procedural placeholders; tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-598"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT01-F",
+   "zone": "IT-01",
+   "type": "area",
+   "title": "IT-01 fronts and ground: the ITO crossing, IP Estate compounds and the Thana, the drawn area widened west",
+   "desc": "Fronts and ground of IT-01 from harness/data/blueprints/ito.json it01 (plots X1, M1, T1, O1, O2, W1, section lanes, signage). First: widen the drawn area ito in harness/data/areas/areas.geojson west to x 1.0 (km) so the Metro gate and Deen Dayal Upadhyay Road are inside it (today x 1.15 to 1.98, y 1.36 to 1.90), and add the restyle of the office compounds to ito.json so the blueprint draws (studygate then counts IT-01 blueprint ok). Compound walls, gates and guard booths on every office plot (fact compounds), no shop rows (fact offices_no_shop_rows), floors 4 to 23 (fact tall_offices), the Thana Indraprastha plot T1 as an office kit block with a police board and a yard. Merge main first; bake once at the end.",
+   "accept": [
+    "studygate status IT-01 prints blueprint ok for ito (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views it01_crossing, it01_vikas_minar, it01_office_lane and it01_zafar_north shot in day and night (zone_views.js zone=IT-01) and read: walls, gates and guard booths on every compound front, no shop shutters on office ground floors",
+    "The Thana plot T1 reads as a police station from it01_metro_gate and it01_office_lane: block, board, gate, yard with police jeeps",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B6-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT01-A",
+   "zone": "IT-01",
+   "type": "landmark",
+   "title": "IT-01 anchor: the ITO skywalk north end and the Metro gate",
+   "desc": "The block sheet anchor of IT-01, part one: the ITO Skywalk (OSM way/854903774) from its north end at y 1.416 over Bahadur Shah Zafar Marg on the foot bridge kit infra_fob_b4 (owner photos harness/design/reference/owner/ito/01 to 07), with its stair and lift towers; the ITO Metro gate canopies (B4 kind metro_gate_kiosk) at the station point node/9584236508 on the west kerb; the police post on the south-west corner of the crossing. Sightline skywalk_south of ito.json it01 kept clear.",
+   "accept": [
+    "Fixed view it01_skywalk shot in day, dusk and night and read: the skywalk span crosses the road with its piers clear of the carriageway and a stair tower at the north end",
+    "Fixed view it01_metro_gate shot in three lights and read: the gate canopy, the ramp with scooters and the tea stall at the station point (distance to node/9584236508 printed, under 25 m)",
+    "The skywalk and the gate checked at 1.5 to 3 m on foot (close views read): no floating parts, no z-fighting, stairs reachable",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT01-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT01-A2",
+   "zone": "IT-01",
+   "type": "landmark",
+   "title": "IT-01 anchor: Vikas Minar at the end of Indraprastha Marg",
+   "desc": "The block sheet anchor of IT-01, part two (split for the 90 minute time-box): the Vikas Minar recipe (b6_delta lm_vikas_minar) placed on its OSM footprint way/358590976 (km x 1.611 to 1.641, y 1.622 to 1.651, Wikidata Q112109001), 110 m east of the box, and the sightline vikas_minar_east kept clear (fact it01_vikas_minar_axis).",
+   "accept": [
+    "Fixed views it01_vikas_minar and it01_ring_run shot in three lights and read: Vikas Minar ends the road with its window grid, nothing taller than 6 m across the axis",
+    "The footprint check prints the placed slab inside the OSM ring (distance of the centre to the ring centre under 5 m)",
+    "it01_top shot by day and read: the slab at its spot east of the crossing; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT01-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT01-D",
+   "zone": "IT-01",
+   "type": "area",
+   "title": "IT-01 dressing: the crossing barricades, gantries, avenue trees and hedges by the counts",
+   "desc": "Dressing of IT-01 by ito.json it01 per100m (rings it01_avenue and it01_zafar of zone_views.json IT-01, once groups crossing, metro_gate and thana): orange police barricades at the mouths, the blue direction gantries (b6_delta sign_gantry), signals, neem and rain trees, hedges, bus stops, autos and scooters at the gate. The crossing ring stays clear of kiosks (fact it01_crossing_police). Edge items: the Tilak Bridge halt board at its OSM point if its road end is in the drawn tiles; the Indraprastha gate canopy only if its Ring Road tile is drawn (else one FOLLOW-UPS line).",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone IT-01 prints every per100m row of it01 inside its range (output pasted)",
+    "Fixed views it01_crossing, it01_zafar_north and it01_metro_gate shot in day and night and read: barricades at the mouths, gantries on the arms, the canopy over the avenue",
+    "The sightlines vikas_minar_east, skywalk_south and crossing_open hold in it01_vikas_minar, it01_skywalk and it01_crossing",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT01-A2"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT01-L",
+   "zone": "IT-01",
+   "type": "area",
+   "title": "IT-01 life: the traffic zone, commuters at the Metro, police at the barricades",
+   "desc": "Life of IT-01 by data: a traffic zone in game/data/traffic/zones.json with life.home for IT-01 (heavy buses, cars, autos, police vehicles), the people rows of zone_views.json IT-01 rows.row10 (office hours, quiet after 21:00), commuters to the Metro gate, police at the barricades, guards at the gates (ito.json it01 per100m.life).",
+   "accept": [
+    "zone_life.js zone=IT-01 runs and prints vehicles per view inside the rows (output pasted)",
+    "zone_people.js zone=IT-01 prints people in view inside row10 for day, dusk and night at it01_crossing, it01_metro_gate and it01_zafar_north",
+    "Fixed views it01_crossing and it01_metro_gate shot at 09:30 and 22:00 and read: the rush and the quiet",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT01-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT02-F",
+   "zone": "IT-02",
+   "type": "area",
+   "title": "IT-02 fronts and ground: press row, the medical college gate and Shaheedi Park, the area press_row_zafar_marg drawn",
+   "desc": "Fronts and ground of IT-02 from ito.json it02 (plots P1, N1, L1, H1, G1, section lanes, signage). First: draw the area press_row_zafar_marg in harness/data/areas/areas.geojson round the IT-02 box (x 1.0 to 1.25, y 2.0 to 2.75 at least: the east press plots reach x 1.214), add its blueprint harness/data/blueprints/press_row_zafar_marg.json with the restyle and move the place it02 into it, move the it02_ facts into press_row_zafar_marg_layout_facts.json (zones IT-02), rename press_row_zafar_marg_layout_study.md to press_row_zafar_marg_layout.md, point zone_views.json IT-02 and the benchmark views it02_* at the new area, and add game/data/names/press_row_zafar_marg.json (60 or more names, 8 or more kinds; names.test.mjs) if the area sheet enters current_photos.json under its own key. Press slabs of 6 to 10 floors behind walls, roof name frames (kit_roof_letters, invented paper names), the hospital wall and gate with its blue board. Merge main first; bake once at the end.",
+   "accept": [
+    "studygate status IT-02 prints study ok, facts and blueprint ok for press_row_zafar_marg (output pasted); the bake runs clean with the new area",
+    "Fixed views it02_press_row, it02_express and it02_mamc_gate shot in day and night and read: walls and gates on press row, name frames on the roofs, the blue arched board lit at the hospital gate",
+    "Fixed view it02_shaheedi_park shot by day and read: the railing and the busts under trees",
+    "Tests (names.test.mjs, the blueprint and facts files) and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT02-A",
+   "zone": "IT-02",
+   "type": "landmark",
+   "title": "IT-02 anchor: Khooni Darwaza on its median island",
+   "desc": "The block sheet anchor of IT-02: Khooni Darwaza (b6_delta lm_khooni_darwaza) on its OSM footprint way/464253914 (Wikidata Q3535259, ASI N-DL-12) in the median of Bahadur Shah Zafar Marg, the grass island, its iron railing and the red ASI board (asi_board). Sightline khooni_median kept clear (fact it02_khooni_island).",
+   "accept": [
+    "Fixed views it02_khooni_gate and it02_khooni_close shot in day, dusk and night and read: the dark rubble gate alone on its island, the railing and the board",
+    "The gate checked at 1.5 to 3 m and 10 m (close views read): stone texture, the grille, no floating parts or z-fighting; footprint centre within 3 m of the OSM ring centre",
+    "it02_top shot by day and read: the island between the carriageways; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT02-D",
+   "zone": "IT-02",
+   "type": "area",
+   "title": "IT-02 dressing: press gates, the newspaper lot and the hospital gate by the counts",
+   "desc": "Dressing of IT-02 by ito.json it02 per100m (ring it02_zafar, once groups khooni_island, mamc_gate, paper_lot, press_roofs): compound walls, gates and booths, neem and peepal, the van bays and the newspaper stand (B4 kind) of the lot, the chai stall of M09 and the chemist at the hospital gate, ambulances.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone IT-02 prints every per100m row of it02 inside its range (output pasted)",
+    "Fixed views it02_paper_lot, it02_mamc_gate and it02_press_row shot in day and night and read",
+    "The sightlines khooni_median and press_roofline hold in it02_khooni_gate and it02_press_row; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT02-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-IT02-L",
+   "zone": "IT-02",
+   "type": "area",
+   "title": "IT-02 life: buses and ambulances, the hospital gate crowd, vans at dawn",
+   "desc": "Life of IT-02 by data: a traffic zone with life.home for IT-02 in game/data/traffic/zones.json (buses and cars at speed, ambulances, newspaper vans at dawn), the people rows of zone_views.json IT-02 rows.row10 (the hospital gate busy, guards only at night).",
+   "accept": [
+    "zone_life.js zone=IT-02 runs and prints vehicles per view inside the rows (output pasted)",
+    "zone_people.js zone=IT-02 prints people in view inside row10 for day, dusk and night at it02_mamc_gate, it02_press_row and it02_khooni_gate",
+    "Fixed view it02_paper_lot shot at 05:30 and read: vans and bundles at dawn; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-ITS1-F",
+   "zone": "IT-S1",
+   "type": "area",
+   "title": "IT-S1 fronts and ground: the court compound, car park, railing and gate, the area high_court_sher_shah_road drawn",
+   "desc": "Outside and approach of the mission set IT-S1 (reach S) from ito.json its1 (plots C1, K1, G1, S1). First: draw the area high_court_sher_shah_road in harness/data/areas/areas.geojson over the OSM compound way/138946116 (km x 0.536 to 0.810, y -0.609 to -0.303), add its blueprint with the restyle and move the place its1 into it, move the its1_ facts into high_court_sher_shah_road_layout_facts.json (zones IT-S1), rename the layout study to _layout.md, point zone_views.json IT-S1 and the benchmark views its1_* at the new area, and add game/data/names/high_court_sher_shah_road.json if its area sheet enters current_photos.json under its own key. The car park, the green railing at about 25 m, the hedge and the bag-check gate. STAND-IN form from the Supreme Court photos, labelled in every file. Merge main first; bake once at the end.",
+   "accept": [
+    "studygate status IT-S1 prints study ok, facts and blueprint ok for high_court_sher_shah_road (output pasted); the bake runs clean with the new area",
+    "Fixed views its1_front, its1_gate and its1_north_walk shot in day and night and read: railing, hedge, car rows, the gate with its booth",
+    "Tests and the zone scenarios green, 0 console errors; the stand-in is named in the task summary"
+   ],
+   "deps": [
+    "B6-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-ITS1-A",
+   "zone": "IT-S1",
+   "type": "landmark",
+   "title": "IT-S1 anchor: the High Court front and its dome",
+   "desc": "The block sheet anchor of IT-S1: the court front and dome (b6_delta lm_high_court) at the Wikidata point Q1184183 (km 0.660, -0.437) inside the OSM compound, checked against OSM building footprints and satellite before building; sightline dome_over_car_park kept clear. STAND-IN form (Supreme Court photos) until an owner photo of the High Court arrives.",
+   "accept": [
+    "Fixed views its1_front and its1_approach shot in day, dusk and night and read: the dome over the car park and hedge, the cream and red block",
+    "its1_top shot by day and read: the block and dome inside the compound; the court checked at 10 m and 1 to 3 m at the porch (close views read)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-ITS1-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-ITS1-D",
+   "zone": "IT-S1",
+   "type": "area",
+   "title": "IT-S1 dressing and life: the stall row, the gate crowd and the car park by the counts",
+   "desc": "Dressing and life of the set (reach S: one task): ito.json its1 per100m (ring its1_front, once groups gate and stalls): tea, photocopy (tex_room_ito_photocopy_net) and law book stalls at the wall, the bag-check booth, police at the gate; a traffic zone with life.home for IT-S1 and the people rows of zone_views.json IT-S1 rows.row10 (lawyers in black and white, dense at 10:00 and 16:00).",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone IT-S1 prints every per100m row of its1 inside its range (output pasted)",
+    "zone_people.js zone=IT-S1 prints people in view inside row10 for day, dusk and night at its1_gate and its1_front",
+    "Fixed views its1_gate and its1_north_walk shot at 10:00 and 22:00 and read; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-ITS1-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-LIGHTS",
+   "type": "area",
+   "title": "B6 lights by the hour: ITO crossing, press row and the court front at dusk and night",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): street poles and the median doubles on the avenues, the crossing signals and gantry lamps, the Metro canopy, lit office windows that go dark after 21:00, the lit hospital board and white flood (it02_dusk_p1), the roof name frames lit, the floodlit dome, guard booth bulbs. No night photo of the three zones exists on Commons: the night is judged against the dusk frames and the CP night frames of the same office class until a dated online photo is found (owner 2026-11-28: no owner photos).",
+   "accept": [
+    "Fixed views it01_crossing, it01_metro_gate, it02_mamc_gate, it02_press_row, its1_front and its1_gate shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, no dark scene",
+    "The top views it01_top, it02_top and its1_top shot at 22:00 and read: the lit roads and dark compounds",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B6-IT01-L",
+    "B6-IT02-L",
+    "B6-ITS1-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B6",
+   "ref": "B6-GATE",
+   "type": "audit",
+   "title": "B6 zone gate: IT-01, IT-02 and IT-S1, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. IT-S1 is judged on its outside and approach only (its rooms come with M46). The stand-ins (the Supreme Court form of the High Court, the dusk frames standing in for night) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (IT-01: it01_top, it01_crossing, it01_metro_gate, it01_vikas_minar, it01_skywalk, it01_office_lane, it01_zafar_north, it01_ring_run; IT-02: it02_top, it02_khooni_gate, it02_khooni_close, it02_press_row, it02_express, it02_mamc_gate, it02_shaheedi_park, it02_paper_lot; IT-S1: its1_top, its1_front, its1_gate, its1_approach, its1_north_walk) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus the zone scripts zone_views.js, zone_life.js and zone_people.js for each zone",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final IT-01, IT-02, IT-S1 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B6-LIGHTS"
+   ]
+  }
+ ]
+}

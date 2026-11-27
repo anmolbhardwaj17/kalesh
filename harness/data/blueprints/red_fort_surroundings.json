@@ -9,5 +9,389 @@
   "clear": "ring 1: the fort side strip of the golden street, from 5 m to 50 m east of the southbound centre line of Netaji Subhash Marg (w44830361.0, x = 0.705 + 0.1267 (y - 4.625) km) and from y 4.620 to 4.772 km (the forecourt edge): the east footpath, the iron fence and the edge of the Lal Qila ground, where no building stands (fact pd01_fort_side_open). Map footprints with their centre or a corner on it leave; the fort, its moat and Lahori Gate stand 150 m and more further east and are not touched."
  },
  "blocks": [],
- "golden": {"zone": "PD-01", "see": "harness/data/blueprints/chandni_chowk_main.json golden (plots F1 to F4, X1, the stand, the section, per100m)"}
+ "golden": {"zone": "PD-01", "see": "harness/data/blueprints/chandni_chowk_main.json golden (plots F1 to F4, X1, the stand, the section, per100m)"},
+ "pds1": {
+  "_doc": "The PD-S1 zone study (P2-600): the Red Fort set (reach S), the finale of M65 and M66. Outside and approach only: the inside of the fort as first seen, the covered bazaar Chhatta Chowk (way/80429800, Q16208863) from its east mouth, the crossing, the Naubat Khana (way/80429900, 16 m) and the flag on the rampart over Lahori Gate (way/80429907, Q16931856). The arcade's inside and the rampart stairs and walk come with M65 and M66. Tiles 4_-19 and 4_-20 (box_km [1, 1.25, 4.5, 5]). The box misses the west: Lahori Gate [0.909, 4.762], most of Chhatta Chowk [0.970, 4.766] and the west rampart stand 30 to 120 m west of x 1.0 in the PD-01 tiles, so the views look west at them and the M65 set must grow west (plan_B3.json B3-PDS1-F). Every piece in the box is a set piece (foot only, closed in free roam). Edge item: Salimgarh Fort (way/80431096, Q2336156, ASI N-DL-10) at [1.305, 5.344], 340 m north of the box beyond the rail bridge: backdrop only. The bake ignores this place (no zone field read). Target frames: target board pds1_red_fort_set. Positions in game km.",
+  "zone": "PD-S1",
+  "task": "P2-600",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/red_fort_surroundings_layout.md (Plan [1] Lahori Gate, [2] Chhatta Chowk, [3] Naubat Khana, [4] Diwan-i-Aam, [7] barracks, [19] Salimgarh; P2-078); red_fort_surroundings.md (C1 to C18); the block sheet row PD-S1; target board pds1_red_fort_set; OSM way/80429800, way/80429900, way/80429907, way/80429794, way/80431096, the museum nodes 7514577467, 10262578319, 10867382705",
+  "corridor": {
+   "x": [
+    1,
+    1.25
+   ],
+   "y": [
+    4.5,
+    5
+   ],
+   "lengthM": 1000,
+   "_note": "walkable (set) length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked; every piece status set, foot only).",
+   "fort_road": "the fort road w803023461.3, .2, .1 from the fort Delhi Gate side [1.049, 4.553] north through the crossing [1.064, 4.759] to [1.08, 5.055] past the barracks",
+   "chhatta_axis": "w80429911.0 from the Chhatta Chowk east mouth [1.014, 4.762] to the crossing [1.064, 4.759]; the Naubat Khana stands 64 m further east on the same axis",
+   "south_paths": "w320362001.0 and .1, w80429861.0 (3.5 m) across the south lawns"
+  },
+  "section": {
+   "_doc": "Every lane of PD-S1 inside its box (set pieces).",
+   "lanes": [
+    {
+     "lane": "fort_road",
+     "pieces": [
+      "w803023461.1",
+      "w803023461.2",
+      "w803023461.3"
+     ],
+     "name": "the fort road past the barracks",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "status": "set",
+     "in_box_m": 446,
+     "tile": [
+      "4_-19",
+      "4_-20"
+     ],
+     "photo": "pds1 day_p2 (2025-02-15, the walls and gates)",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "the two storey barracks (now museums), lawns"
+      },
+      {
+       "part": "east",
+       "photos": "lawns, the Naubat Khana court"
+      }
+     ]
+    },
+    {
+     "lane": "chhatta_axis",
+     "pieces": [
+      "w80429911.0"
+     ],
+     "name": "the Chhatta Chowk axis to the crossing",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "status": "set",
+     "in_box_m": 50,
+     "tile": [
+      "4_-20"
+     ],
+     "photo": "pds1 day_p1 (2025-02-15, Chhatta Chowk), dusk_p1 (2019-08-24)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the arcade east mouth, a paved court, the Naubat Khana ahead"
+      }
+     ]
+    },
+    {
+     "lane": "south_paths",
+     "pieces": [
+      "w320362001.0",
+      "w320362001.1",
+      "w80429861.0"
+     ],
+     "name": "the south lawn paths",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "status": "set",
+     "in_box_m": 481,
+     "tile": [
+      "4_-19"
+     ],
+     "photo": "pds1 day_p2 (2025-02-15)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "lawns, trees, the inner face of the west wall in the distance"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "C1",
+    "side": "west",
+    "x": [
+     1,
+     1.02
+    ],
+    "y": [
+     4.755,
+     4.775
+    ],
+    "what": "the east mouth of Chhatta Chowk (outside only)",
+    "buildings": "lm_fort_chhatta_chowk: the vaulted arcade, its east arch and the octagonal court; the inside comes with M65",
+    "frontage": "souvenir and jewellery shops visible in the first bays",
+    "trades": [
+     "souvenir",
+     "jeweller"
+    ],
+    "evidence": "pds1 day_p1 (2025-02-15), dusk_p1 (2019-08-24); OSM way/80429800"
+   },
+   {
+    "id": "N1",
+    "side": "east",
+    "x": [
+     1.1,
+     1.16
+    ],
+    "y": [
+     4.74,
+     4.775
+    ],
+    "what": "the Naubat Khana",
+    "buildings": "lm_fort_naubat_khana: the three storey drum house gate in red sandstone, 16 m, the War Memorial Museum upstairs",
+    "frontage": "none: the gate and the paved court",
+    "trades": [],
+    "evidence": "OSM way/80429900, node/7511711057"
+   },
+   {
+    "id": "K1",
+    "side": "west",
+    "x": [
+     1.02,
+     1.06
+    ],
+    "y": [
+     4.78,
+     5
+    ],
+    "what": "the barracks row",
+    "buildings": "lm_fort_barrack: two storey British barracks with verandahs, now museums (Freedom-Struggle node/7514577467, ASI node/10262578319)",
+    "frontage": "museum doors, an ASI board, benches",
+    "trades": [],
+    "evidence": "OSM museum nodes; layout study Plan [7]"
+   },
+   {
+    "id": "L1",
+    "side": "both",
+    "x": [
+     1,
+     1.25
+    ],
+    "y": [
+     4.5,
+     4.74
+    ],
+    "what": "the south lawns",
+    "buildings": "none: lawns in a grid, large trees, paths",
+    "frontage": "lawn edges, a few benches",
+    "trades": [],
+    "evidence": "layout study Open space and trees; pds1 day_p2 (2025-02-15)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-S1: the flag on the rampart. It flies over Lahori Gate, 90 m west of the box; the set sees it from inside.",
+   "flag": {
+    "plot": "L1",
+    "at": [
+     0.909,
+     4.762
+    ],
+    "world": [
+     1530.6,
+     -4294.8
+    ],
+    "outside_box": true,
+    "note": "the national flag on the rampart over Lahori Gate (lm_red_fort, built); view pds1_flag_view from the south lawn path; the M66 ending (6:10) is set under it"
+   },
+   "chhatta_mouth": {
+    "plot": "C1",
+    "at": [
+     1.04,
+     4.7605
+    ],
+    "world": [
+     1661.6,
+     -4293.3
+    ],
+    "note": "view pds1_chhatta_mouth: the arcade from outside, the way in for M65"
+   },
+   "naubat_khana": {
+    "plot": "N1",
+    "at": [
+     1.128,
+     4.757
+    ],
+    "world": [
+     1749.6,
+     -4289.8
+    ],
+    "note": "view pds1_naubat_khana"
+   },
+   "salimgarh": {
+    "at": [
+     1.305,
+     5.344
+    ],
+    "world": [
+     1926.6,
+     -4876.8
+    ],
+    "outside_box": true,
+    "note": "edge item: Salimgarh Fort (Q2336156, ASI N-DL-10), backdrop beyond the rail bridge; seen down pds1_barracks_road"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "flag",
+    "what": "the flag over Lahori Gate from pds1_flag_view",
+    "band": "the bearing 300 to 320 degrees from [1.03, 4.66] to the west wall",
+    "rule": "no tree crown over the flag from the path"
+   },
+   {
+    "id": "chhatta_axis",
+    "what": "Lahori Gate and the flag down the Chhatta Chowk axis from pds1_chhatta_mouth",
+    "band": "y 4.755 to 4.77, x 0.9 to 1.04",
+    "rule": "the arcade roof under the gate top; nothing in the court"
+   }
+  ],
+  "wires": {
+   "what": "none inside the fort",
+   "rule": "no cable in view"
+  },
+  "parking": {
+   "what": "none inside the fort (ASI service vans only at the barracks)",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "ASI boards in Hindi and English, brown tourist boards, museum boards",
+   "mix": "official signs only (fact official_signs_only)"
+  },
+  "trades": {
+   "_doc": "The shop trades seen at the Chhatta Chowk east mouth; the arcade inside comes with M65. New trades are named tex_room_red_fort_surroundings_<trade>_net and _night (registered by the B3 props round).",
+   "rows": [
+    {
+     "trade": "souvenir",
+     "card": "tex_room_red_fort_surroundings_souvenir_net",
+     "night": "tex_room_red_fort_surroundings_souvenir_night",
+     "new": true,
+     "what": "a vaulted souvenir shop: brass, marble boxes, miniature paintings, scarves hung in the arch; NEW",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "jeweller",
+     "card": "tex_room_jeweller_net",
+     "what": "costume jewellery and bangles",
+     "plots": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b3_delta",
+   "props": [],
+   "shared": [
+    "asi_board"
+   ],
+   "library": [
+    "lm_red_fort",
+    "lm_fort_chhatta_chowk",
+    "lm_fort_naubat_khana",
+    "lm_fort_barrack",
+    "wall_fort_fence",
+    "veg_tree_neem",
+    "veg_tree_peepal",
+    "animal_pigeon"
+   ],
+   "polish": [
+    "rampart_parapet_walk"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the fort paths (ring pds1_paths), and once at the places.",
+   "props": {
+    "paths": {
+     "_doc": "per 100 m of the fort paths",
+     "veg_tree_neem": [
+      1,
+      4
+     ],
+     "veg_tree_peepal": [
+      0,
+      2
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "plot_bench": [
+      0,
+      2
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "wall_fort_fence": [
+      0,
+      2
+     ],
+     "_wall_fort_fence": "low lawn railings",
+     "animal_pigeon": [
+      2,
+      10
+     ]
+    },
+    "once": {
+     "pds1_chhatta_mouth": {
+      "asi_board": [
+       1,
+       1
+      ],
+      "plot_bench": [
+       0,
+       2
+      ]
+     },
+     "pds1_naubat_khana": {
+      "asi_board": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json PD-S1 rows",
+    "day": "pds1 day_p1 (2025-02-15): tourists in the arcade and the court",
+    "dusk": "pds1 dusk_p1 (2019-08-24): the arcade after dusk, nearly empty",
+    "night": "pds1 night_p1 (2020-09-30): the fort lit, closed",
+    "vehicles": "none"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-S1: 4 eye views at 1.7 m on the set paths (walk_status set) and 1 top view at 320 m (node tools/plots/zone_ground.mjs --zone PD-S1)",
+   "board": "harness/data/benchmark.json views pds1_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone PD-S1",
+   "target": "harness/data/target_board.json pds1_red_fort_set (zone PD-S1)"
+  },
+  "landmarks": {
+   "red_fort": "owner pick (LANDMARKS_BY_DISTRICT.md owner picks; built: walls, Lahori Gate, Delhi Gate, flag): lm_red_fort at its OSM footprint way/264863907, Q45957, placed at its real spot; the PD-01 golden street stands before it and PD-S1 is inside it",
+   "salimgarh_fort": "edge item, outside our streets: Q2336156, way/80431096, [1.305, 5.344], backdrop from PD-S1 (registry tier signature, area rule rail_land)",
+   "naubat_khana": "signature in the set: lm_fort_naubat_khana (library kind) at way/80429900"
+  },
+  "uses": "M65 (Rampart: the climb and fight up the ramparts at dawn, all three lives), M66 (6:10, the ending choice under the flag)"
+ }
 }

@@ -12,12 +12,18 @@ extends RefCounted
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
 
 ## Degrees the view looks down from the body's forward axis.
-const PITCH := {"bonnet": -0.5, "cockpit": -2.5}
+const PITCH := {"bonnet": -2.5, "cockpit": -2.5}
 ## A four wheeler whose body top stands this high over the ground (m) or more is an SUV.
 const SUV_ROOF_M := 1.7
 ## The bonnet camera over the bonnet's top (and the windscreen's foot) and ahead of the windscreen's foot (m).
 const BONNET_UP := 0.08
 const BONNET_AHEAD := 0.3
+## P2-630: the bonnet's front silhouette at least this far under the level line (degrees), so the bonnet fills the
+## bottom fifth of the frame or less and the road the lower two thirds (at 0.3 m ahead of the windscreen the Bichhoo's
+## tall bonnet filled 30 percent); the camera moves forward over the bonnet in 5 cm steps until it is, never nearer
+## than BONNET_MIN_OVER to the bonnet's front.
+const BONNET_EDGE_DEG := 28.0
+const BONNET_MIN_OVER := 0.45
 
 
 ## "scooter" (two wheels), "auto" (three), "suv" (a body top at SUV_ROOF_M or more, or an SUV id) or "car".
@@ -90,10 +96,14 @@ static func _pack_point(kit: Object, view: String) -> Vector3:
 	if view == "cockpit":
 		var m: Dictionary = kit.mount("eye_driver")
 		return (m.pos as Vector3) if m.has("pos") else Vector3(NAN, 0, 0)
+	# the bonnet point is worked out once per body (the bonnet's level 0 is thousands of points)
+	if kit.has_meta("bonnet_view"):
+		return kit.get_meta("bonnet_view")
 	var parts: Dictionary = (kit.pack as Dictionary).get("parts", {})
 	if not parts.has("bonnet"):
 		return Vector3(NAN, 0, 0)
 	var off: Vector3 = kit.offset
+	var verts: PackedVector3Array = (parts.bonnet.levels[0] as Dictionary).verts
 	var bon := BodyPack.part_aabb(parts.bonnet)
 	var top := bon.end.y
 	var z := bon.end.z - BONNET_AHEAD
@@ -101,7 +111,24 @@ static func _pack_point(kit: Object, view: String) -> Vector3:
 		var scr := BodyPack.part_aabb(parts.glass_screen)
 		top = maxf(top, scr.position.y)
 		z = minf(z, scr.position.z - BONNET_AHEAD)
-	return Vector3(0.0, top + BONNET_UP, z) + off
+	var y := top + BONNET_UP
+	while z - 0.05 >= bon.position.z + BONNET_MIN_OVER and edge_deg(verts, y, z) < BONNET_EDGE_DEG:
+		z -= 0.05
+	var p := Vector3(0.0, y, z) + off
+	kit.set_meta("bonnet_view", p)
+	return p
+
+
+## How far under the level line (degrees) the bonnet's front silhouette stands from a camera at height y and z (pack
+## space, the camera looking along -Z): the least depression of the bonnet's points ahead of it.
+static func edge_deg(verts: PackedVector3Array, y: float, z: float) -> float:
+	var least := 90.0
+	for q: Vector3 in verts:
+		var ahead := z - q.z
+		if ahead < 0.05:
+			continue
+		least = minf(least, rad_to_deg(atan2(y - q.y, ahead)))
+	return least
 
 
 ## Stand-in points from the collision box (no pack): the driver's eye a little under the top, on the right in a car

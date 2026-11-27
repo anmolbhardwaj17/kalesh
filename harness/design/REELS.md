@@ -1,52 +1,152 @@
-# Marketing reels (draft, agreed in discussion with Anmol 2026-11-15; not a rule yet)
+# Kalesh reels: the rulebook
 
-Status: being refined. Nothing is built until a test reel is shown and Anmol agrees.
+The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11-15 and replan RP-109). The director, the editor, the reel critic and the preflight read this file. It holds only what is true today. The reasons and the history live in harness/state/decisions.md and decisions_archive.md.
 
-## Agreed so far
-- One reel on every day it is possible; not forced on days with nothing good to show. A running ideas list below; each day pick from it.
-- Length 20 to 30 s. Rendered about 18:00 with that day's merged work, ready by 18:30 for a 19:00 to 20:00 post. If a merge that would make it better is under about 30 minutes away, wait for it.
-- Vertical 9:16 (1080x1920) for Reels and Shorts; 16:9 cut for Twitter when useful.
-- On-screen text and captions in English.
-- Work in progress may be shown (before and after, devlog), not only finished places.
-- Real images for comparisons: Google or Esri satellite views and good-looking photos from online are fine at this stage (Anmol 2026-11-15: no licensing worry for now; he adds credits in the caption). Keep a note of each source for the caption.
-- Pace is picked per reel: slow and moody for world reels, fast and snappy for tech and comparison reels. Cinematic like a fast-cut film: cuts on the beat, match cuts on shape, whip pans, speed ramps, hard cut to black before the title.
-- Music: Instagram reels are cut to a tempo and the sound is added in the app; Twitter needs royalty-free or AI music baked in.
-- No end card for now (Anmol 2026-11-15: keep it simple; the handle is decided later). Remind him before the reels become a daily rule.
-- Anmol posts; Claude prepares the video, a cover frame and a caption.
+## How this file is kept
+- One place: every reel rule lives in this file and as a row of harness/data/rules.json (scope reel). CINEMATOGRAPHY.md is only a pointer here.
+- A new owner note replaces the old line; it never sits beside it. The old line and its date go to decisions.md, with the owner's words.
+- A rule that can be measured gets a check in the preflight (P2-497, P2-498); its row in rules.json names the check.
 
-## Reel formats and voice (agreed with Anmol 2026-11-15)
-- The creator's voice: a creative person who shows his work cinematically. Every reel is shot and cut like film; the personal feel comes from first-person text ("I"), the story of the process and honest before views, not from rough footage. No voiceover: text only.
-- Formats, rotated so no single one repeats every day:
-  1. Before and after: the best shot of now as the hook, the same camera path in an old build, then now again.
-  2. Detail reel: close detail shots (a door, a sign, a lamp, a canopy) then a zoom-out reveal of the place, or a 3D fly-through of the place.
-  3. Process reel: the best shot of today as the hook, then the approach: the sketch, the research (satellite, photos, layout studies, drawings), how it came together, then the payoff.
-  4. Showcase: purely cinematic, one place or one light.
-  5. Behind the scenes now and then: tools, map inspector, a proper look at how it is made.
-  6. Video postcards later (see below).
-- Old builds are kept (harness/reports/play/<sha>) so before shots render the identical camera path in an older version.
+## What a reel is
+- A small movie clip that markets Kalesh: vertical 9:16 at 1080x1920 for Reels and Shorts, and a 16:9 cut at 1920x1080 for Twitter.
+- The voice is a creative person who shows his own work cinematically. Every reel is shot and cut like film; the personal feel comes from the story of the process and honest before views, never from rough footage. Text only, no voiceover. On-screen text and captions are in English.
+- One subject per reel, and only that subject. A place reel shows the place, a feature reel the feature; characters, cash, the poster and the villain belong only in story and trailer reels.
+- Length 12 to 30 s. A one take reel is often 12 to 15 s; a showcase or process reel is usually 20 to 30 s.
+- Work in progress may be shown (before and after, process), framed as such. Real satellite and photos may be used; their sources go in the caption credits.
+- The owner posts. The reel lane prepares the video in 9:16 and 16:9, a cover (subject and line inside the middle 1080x1440), a caption with credits and a sync note (track and the start time to pick in the app).
+- Reels and captions never say the game is built with AI agents, until the owner says otherwise (owner decision 9, 2026-11-15).
 
-## How it is made
-- Godot Movie Maker renders frames at a fixed 60 fps (smooth whatever the machine speed, higher settings than live play), HUD hidden, clean world, fixed seeds. ffmpeg cuts, grades, adds text and music. Rendering takes the shared heavy lock and pauses builders for about 15 to 25 minutes.
-- Shot library: drone flyover, orbit, push-in, crane-up reveal, low tracking beside traffic, parallax through trees, time-lapse golden hour to night, depth of field.
-- Real vs game: satellite view aligned pixel for pixel with the game's top view, a wipe or flash between them; a dive from satellite through the game top view down to street level; real photo to the same game view on a beat.
-- Depth reels: animated technical drawings (lines draw on, camera pans, labels pop): map repair layer and inspector, road widths measured from satellite, flyover lane and ramp models, tunnel sections, area layout studies, the scope map.
+## Roles
+| Role | Who | Owns | Never does |
+|---|---|---|---|
+| Owner | Anmol | The weekly slate tick, the track, the one line, the final yes | Catch basics |
+| Producer | Orchestrator | Picks the slot, writes the brief from the slate, the ledger and what merged | Judge the reel |
+| Director | Agent (director.md, the director agent file) | The line through the reel and the shots, chosen from scout stills and measured framing | Score its own work |
+| Editor | Agent (editor.md, the editor agent file) | The cut to the track's beat map, sound layers, text placement | Add elements outside the brief |
+| Preflight | Script (harness/bin/reelcheck.mjs) | Every rule that can be measured | Give opinions |
+| Critic | Separate agent (reel-critic.md, P2-499); sees only the cut, the brief, the never list and the reference board | Pass or fail with reasons against the owner's words | Pass a reel because the makers tried |
+- Makers never score. The director and the editor check their own work before handing it on, but a maker's check is never a verdict: only the preflight, the critic and the owner pass a reel.
 
-## Video postcards (later; owner 2026-11-15)
-- Living postcards of the big places (Jama Masjid, India Gate, Red Fort, CP, Kartavya Path): a near-still, beautifully framed view at the best light where small things move: pigeons lifting off, people walking, a flag waving, traffic passing, haze drifting, lamps coming on. 6 to 10 s, loopable, minimal cuts.
-- Wait until the city has birds, pedestrians, good cars and the waving flag (P2-055, P2-101, P2-112); until then they would look empty. The director adds a postcard to a place's ideas once its life is in.
+## The ten steps
+1. Slate: once a week, three one-line ideas with format and mood, from the ideas list, the reel-ready places and the ledger. The owner ticks or swaps; the defaults are used if he does not.
+2. Brief: harness/reels/<id>/brief.json: subject, format, mood, length, the one line, track, allowed asset kinds, platforms.
+3. Scout: a still at every camera key in 9:16 and 16:9, with numbers: subject height and margins, what moves in frame, whether the world edge shows.
+4. Plan: the director fixes the plan from the scout stills. Gate G1 is the plan lint.
+5. Plates: rendered with motion blur at the delivery frame rate.
+6. Edit: the editor cuts to the beat map of the track, with sound layers and the text from the brief only.
+7. Preflight (G2): a script; any hard fail goes back to the maker with the number.
+8. Critic (G3): one pass, a written verdict, saved in harness/reels/<id>/critic.json.
+9. Owner (G4): the reel, the cover, the caption with credits, the sync note and a three-line report (what it is, what the checks found, the weakest moment). The owner approves each of the first five reels.
+10. Ledger: every reel is logged in harness/reels/reels_log.json, posted or not; the post numbers are added later.
+- No reel reaches the owner before the preflight and the critic pass. Drafts carry a DRAFT stamp and stay out of the ready folder (harness/reports/reels/<id>/ready/) and off the dashboard live strip.
+
+## Cadence
+- Three reels a week from the weekly slate (owner decision 4). Off until the owner approves one reel. Daily only when at least five places are reel-ready and the city has people and traffic.
+- A reel is ready before 11:00 or 19:00 India time (the owner posts 11:00 to 12:00 or 19:00 to 20:00). If a merge that makes it clearly better is under about 30 minutes away, wait for it.
+
+## Never (the owner's rejections)
+| Never | The owner's reason |
+|---|---|
+| Too zoomed in, crammed landmarks, many transitions, a blurry satellite image | Sample 1, 2026-11-15 |
+| Slogans and taglines such as "Real Delhi. Rebuilt." | Looks AI-written |
+| Colour blocks, two-colour words, rounded pills, big "NOW" words | Cartoony, kiddish, not a modern way to caption |
+| A numbered editorial lower third | "Looks bad" |
+| "A city built by one person" or any line under the title | He says it in the caption if needed |
+| A dark patch behind the title, or any shadow on text | Looks like a problem, looks weird |
+| Text typed on letter by letter | Show it directly |
+| A still image with a slow zoom standing in for game footage | "An image with a slideshow" |
+| A set of angles of one subject at equal length | "One angle, another angle, before, after", a slideshow |
+| Bright retro posters and wordmarks | Too bright for a game with murder and shooting |
+| Poster characters or cutouts over game footage; white outlines or fringes on any cutout | Irrelevant to the subject, sticker look |
+| Every reel before and after, or every reel dark | "I hope our reel engine won't confuse it and make everything same" |
+| Qawwali, shehnai or plain dhol as the default music | He wants modern Indian sound |
+
+## Shot rules
+- One sentence in the plan states the line through the reel (for example "from satellite, down to the road, to the market"). A plan with no line, or one that is a set of angles of one subject, is refused.
+- One continuous take is allowed and preferred over a set of angles. There is no cap on shot length; shot lengths vary with the music, and a cut where all shots are within 15 percent of each other in length fails unless it is one take.
+- The plan names the first frame on purpose: bright, the subject readable, and the brief's hook line on screen by 0.5 s.
+- Place subjects fill 30 to 55 percent of the frame height, no closer than 6 percent to an edge, horizon level (under 1 degree of tilt). Places use wide lenses (18 to 28 mm, vertical fov about 70 to 90 degrees) with sky and ground around them; tight shots only as a short cutaway.
+- Every move has a motive: follow a subject, reveal, match the beat, or carry the eye into the next shot.
+- Depth: something in the foreground (a lamp post, leaves, a railing, traffic) moves against the background.
+- In a reel of several shots, mix shot sizes: never three of one size in a row, and never the same subject at a similar size in more than half the shots.
+- Every game shot is a real camera move in the running game with traffic, people, trees and light alive. A game shot with neither real camera travel nor anything moving is dead: never held over 1.5 s, and never more than one.
+- No playback under 1x and no digital zoom creep on game plates. A slower shot is rendered slower in the game.
+- Stills only for real photos, satellite images and drawings, each with a designed move, never held over about two beats, never shown above its native size. Satellite images are sharp: Esri or Google at zoom 18 to 19, at least 1080 px wide for the shown area, a push of 5 to 10 percent at most, never a crop of a side-by-side sheet.
+- Real vs game: the satellite or photo is aligned with the game view, pixel for pixel for top views.
+- Light is the mood: golden hour, blue hour, night with lit windows, dawn haze, or plain bright day for simple progress reels. Avoid flat midday unless the idea needs it.
+- Orbits only around a strong subject and only partial (45 to 90 degrees), never a full slow circle.
+- Never a camera inside geometry, never the HUD or a debug overlay, never a toy-like prop in frame, never ground beyond the built tiles or a blockout zone (except in map and process stories).
+- Film only reel-ready places, lights and angles (harness/data/reel_ready.json, P2-502). Until a place has people, traffic and life, lean on reels where emptiness is not the subject: satellite to game, drawings to game, the map tools, close details, night streets. Promise in captions only what the build shows.
+- Scout every key in both shapes: a path that works in 9:16 is checked again in 16:9.
+- Plates: Movie Maker renders 8 sub-frames per delivered frame and blends them with a half-open shutter to 30 fps, HUD hidden, fixed seeds; the game's own sound is kept as a stem.
+- Old builds are kept (harness/reports/play/<sha>) so a before shot renders the same camera path in an older version.
+
+## Edit rules
+- Most cuts are clean hard cuts on the beat or on motion. Each cut is chosen for a reason; J cuts, L cuts and match cuts (shape, direction, colour) are the quiet tools and are welcome.
+- Pace is picked per reel (owner 2026-11-15: "pace can vary, slow or fast, my call"): slower for mood and world reels; fast-cut and snappy for real vs game and tech reels.
+- Styled transitions (a whip, a punch-in and punch-out, an impact frame, a flash or wipe on a real vs game beat) are seasoning: at most 2 in 25 s, each with a reason.
+- Motion carries across a cut (direction, speed, shape); a cut never lands on a still frame. A montage of 0.3 to 0.6 s shots is a deliberate run on the beat, never the whole reel.
+- At least 80 percent of cuts land within one frame of a beat of the track's beat map, unless the reel is one take.
+- Hold the big shot, snap through small ones, and end on the strongest picture, never the dimmest.
+- Every element on screen serves the reel's subject. The director and the editor ask of every layer: why is this here, for this subject? If there is no answer, cut it. Never a cutout of a landmark over the same landmark.
+- Cutouts have clean mattes (despill, choke 1 to 2 px, soft edge) and no outline, border or shadow, or they are not used.
+- Poster art appears only as a cover or end card, never over game footage (owner decision 7). Story reels use the in-game characters. No collage reels until the art pieces are 2048 px or taller (owner decision 12).
+- One path makes a reel: reel.mjs renders plates and scout stills only; motion.mjs makes the cut, the cover and the caption.
+
+## Text rules
+- Very little text, written like a person would say it, often none. At most one short line on screen at a time, at most 42 characters, at most three text events per reel, and never text across a cut.
+- The one line is written like a film title or a trailer line, not a status update: 1 to 5 words that name the place or the feeling, never the work. Examples of the register: "Rajpath. After dark." / "Purani Dilli never sleeps." / "This city keeps score." Hindi or Hinglish is fine when it hits harder.
+- Banned in any line: "I built", "I rebuilt", "my game", "devlog", "update", "progress", "check out", "made with", exclamation marks, emoji, questions to the viewer, anything that explains instead of evokes.
+- The editor writes five lines, the text lint drops the banned ones, the critic keeps three, the owner picks one; drafts use the first of the three.
+- Every text appears whole (a cut or a 4 to 6 frame fade), holds 2 to 3 s, then cuts out. No shadow, no box behind a title, no dark patch; when needed, a gentle full-width darkening of the top third of the frame (at most about 35 percent).
+- The location title sits top right, right aligned: line 1 the place in Geist SemiBold 30 px, line 2 the area in Geist Medium, line 3 an optional data line (city, time or coordinates) in Geist Mono, lines 2 and 3 at 26 px, all near white, right edge at x 990, top at y 270 on a 1080x1920 frame.
+- Subtitles: one short line in Geist Medium 34 px, white or yellow, in a plain translucent black box with square corners, centred, its bottom edge above y 1440.
+- Safe area on 1080x1920: nothing important in the top 230 px, the bottom 480 px, or the right 140 px from y 900 down. The same holds for art and faces. The safe rectangles per platform and the text sizes live in game/data/cine/text_styles.json (P2-492); sizes are judged on a phone-size preview (390 px wide), not on a monitor.
+- Fonts: Geist for all text. The KALESH name is never typed in a font: the end card is the owner's wordmark as uploaded (public/assets/keyart/keyart_kalesh_wordmark.webp) on a clean dark field for about 1.2 s (owner decision 8).
+
+## Sound rules
+- Music is modern Indian sound matched to the mood: gritty thriller scores in the Mirzapur style, Delhi rap and desi hip-hop, Punjabi beats, Delhi pop, high-beat Bollywood, slow hip-hop for calm reels, dhol where it fits. Classical (shehnai, qawwali) only now and then, never the default.
+- The owner puts tracks in one folder by mood (harness/assets/music/<mood>/); every reel is cut to the beat map of its own track. Until his track arrives, a licence-free stand-in is used and the reel is marked not for posting.
+- Instagram may use the same track as an in-app sound, set from the sync note. Twitter versions bake music in only when the track's rights allow it, else they post without music (owner decision 13).
+- Every reel has a sound bed under the music: city ambience, wind at height for drone shots, birds at golden hour, crickets at night, and the game's own sound stem.
+- Spot effects on picture: an engine or auto pass-by when a vehicle crosses frame, a whoosh on a whip, a riser into a big reveal, an impact on the end card. They come from the sfx_reel_* files; a shot with no file plays without it.
+- Mix: music on top, ambience low, spot effects punchy, ambience ducked under the impact. Loudness -14 LUFS integrated, true peak under -1 dBTP. A placeholder bed fails.
+
+## Formats and moods
+- Formats: showcase (one place or one light, purely cinematic), detail (close details, then a zoom-out reveal or a fly-through), process (the best shot first, then the sketch, the research, how it came together, the payoff), before and after (the best shot now, the same path in an old build, now again), comparison (real or satellite vs game, snappy), depth (drawings, measured roads, flyover and tunnel models, area studies), behind the scenes (the tools, the map inspector), feature (a new thing in the game), story (characters, missions, night), and video postcards later.
+- The director picks the format from what was built; the engine has no default format, mood or grade.
+- Never the same format two reels in a row. Before and after at most one reel in four (owner 2026-11-15: "not everything will be before and after").
+- Moods: day, golden, night, dark. The dark crime-thriller look is for the poster and the story and trailer reels; most progress reels are simple and bright (owner 2026-11-15: "the dark poster does not mean everything will be dark"). Rough mix: half simple daytime progress, a quarter cinematic showcase, a quarter dark story. Never a third dark reel in a row.
+- A place is not used again within the last four place reels, and a cover is never close to one of the last ten covers.
+- Video postcards (later): a near-still, framed view of a big place at its best light where small things move (pigeons, people, a flag, traffic, haze, lamps coming on), 6 to 10 s, loopable. Only once the place has birds, people, good cars and the waving flag.
+
+## Shot vocabulary
+- Drone: rise, descent, top-down spin, fly-through (gates, arches, between buildings), reveal over a wall or trees.
+- Dolly push-in and pull-out; a dolly zoom on a landmark. Crane up from street level to skyline.
+- Tracking: low beside traffic, bumper cam just above the road, side tracking along shopfronts (follow mode, P2-504).
+- Parallax slide through foreground (trees, pillars, wires); rack focus from a near detail to a landmark.
+- Time-lapse: shadows sweeping, day to night with lamps coming on.
+- Real vs game: a satellite or photo aligned with the game view, cut on the beat; a dive from satellite down to street level.
+- Depth: technical drawings drawn on line by line, labels popping in, then a cut to the game view they made.
+- Lenses (vertical full frame equivalent): 14 to 20 mm for drones, grand wides and flyovers; 24 to 35 mm for streets and tracking; 50 to 85 mm for details and traffic compressed against a monument; 135 mm or more for heat-haze compression down a long avenue.
+- Cuts the editor knows: hard, J, L, match, smash, punch-in and punch-out, whip, invisible (behind something passing the lens), jump, cutaway, impact frame, hold and release, montage.
+
+## The shot file
+- The shot schema is game/cine/shot.gd (P2-487): one schema for reels, cutscenes, mission intros and photo mode. Until it lands, the storyboard format below is what harness/bin/reel_lib.mjs validates.
+- Storyboard (harness/reels/<id>/plan.json): date, idea, the line, hook, bpm, music_mood, caption, credits, and shots, each with id, place, time_of_day, duration_s, keys (t, pos, look, fov, roll, focus_m), ease, motion, dof (on, focus_m, aperture), image (a real photo or satellite path, or null), cut_in, text and why.
+- Per shot "sfx": [ { "id", "at_s", "gain_db" } ] and a reel-level "ambience" id.
+- Per shot "audio_lead_s" (J cut, sound before picture) and "audio_tail_s" (L cut, sound after picture); a reel-level "style".
+
+## Module boundary
+- game/cine: runtime, ships in the game, no debug dependency: the shot schema, the camera path maths, the shot player, the framing probe, follow anchors, grade presets (game/data/cine/grades.json) and text styles (game/data/cine/text_styles.json). Used by the reel rig, cutscenes (P3-003), the camera toolkit (P3-009), mission intros and photo mode.
+- harness/cine: offline production: plates with motion blur and the game sound stem, the scout, the composition in harness/motion, grading by the same presets, audio layers, beat maps. reel.mjs and motion.mjs are thin CLIs over it.
+- The reel layer: the brief, the tracked sources in harness/reels/<id>/, the preflight, the reel critic, the release, the ledger and the slate. Only this layer knows platform rules.
 
 ## Ideas list
-- India Gate first sight down Kartavya Path, drone pull-back.
+- Satellite to street at the Red Fort crossing, in one move (the first reel, P2-495).
+- The Bichhoo in Chandni Chowk traffic (P2-505).
+- How a Delhi road is rebuilt from satellite: the width table and lane model drawing on (P2-506).
+- India Gate first sight down Kartavya Path, once its lawns have life.
 - Real vs game: CP Middle Circle satellite to game.
-- Every road measured from satellite (width table animated).
-- 61 buildings moved off India Gate's lawns (before and after).
 - How a flyover is modelled: lanes, ramps, gores.
 - Golden hour to night on a Chandni Chowk street.
-- Your car models in Delhi traffic.
-- Day N of building Delhi (series title).
-
-## Music palette (owner 2026-11-15)
-- Modern Indian sound first, matched to the reel's mood: gritty thriller background scores in the Mirzapur style (dark bass, distorted sitar or santoor, heavy drums), Delhi rap and desi hip-hop beats, Punjabi beats, Delhi pop, high-energy Bollywood, slow hip-hop for calm reels, dhol where it fits. Classical (shehnai, qawwali) only now and then, never the default.
-- The owner downloads tracks into one folder by mood; reels cut to their beat grid. Instagram may use an in-app sound instead; Twitter uses the file baked in.
-- Variety rule (owner 2026-11-15: "not everything will be before and after ... don't make everything the same"): before and after is one format among many and at most about one reel in four; most reels simply show something new (a feature, a place, a moment) in the showcase, detail or process formats. Never the same format two reels in a row; the director picks the format from what was built, and the engine has no default format.
-- Mood variety (owner 2026-11-15: "the dark poster does not mean everything will be dark"): the dark crime-thriller look is the key art and the story reels (characters, missions, night). Most progress reels are simple and bright: daytime or golden light, the game as it is, clean text, light music, little or no poster art. Rough mix: about half simple daytime progress, a quarter cinematic showcase, a quarter dark story or trailer style. The director picks the mood from the content, never a fixed grade.

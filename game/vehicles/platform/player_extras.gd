@@ -1,5 +1,6 @@
-## The player's platform car's extras (P2-328): the exhaust picture at the tip of the drawn exhaust (exhaust_fx.gd) and
-## the engine note of its engine's loop bank (engine_audio.gd). vehicle.gd attaches them to the player's car only (a
+## The player's platform car's extras (P2-328): the exhaust picture at the tip of the drawn exhaust (exhaust_fx.gd),
+## the engine note of its engine's loop bank (engine_audio.gd) and the contact shadow under the car (contact_shadow.gd,
+## P2-630). vehicle.gd attaches them to the player's car only (a
 ## traffic car or a hand written tune gets none, so nothing is added to their tick: `extras` stays null) and steps them
 ## after its wheels: the note every tick, the picture only while the car is drawn (the rig's pose level, P2-349), and
 ## the body's lamp states (P2-329, assembler.gd drive).
@@ -10,10 +11,12 @@ const ExhaustFx := preload("res://vehicles/platform/exhaust_fx.gd")
 const EngineAudio := preload("res://vehicles/platform/engine_audio.gd")
 const RigExhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
 const Rig := preload("res://vehicles/platform/rig/rig.gd")
+const ContactShadow := preload("res://vehicles/platform/contact_shadow.gd")
 
 var vehicle: Node
 var fx: Node3D = null
 var audio: Node = null
+var shadow: Decal = null
 
 
 ## The extras of a vehicle, or null when it is not a platform car with a drivetrain.
@@ -32,6 +35,8 @@ static func attach(v: Node) -> RefCounted:
 		f.position = R.exit
 		f.build(str(v.rig.L.exhaust.get("fuel", "petrol")), float(tune.drivetrain.idle_rpm), float(R.tip[2]))
 		e.fx = f
+	# P2-630: a soft contact shadow on the road under the car (the tyres read as floating at a 0.6 m eye without it)
+	e.shadow = ContactShadow.attach(v)
 	var au: Node = EngineAudio.new()
 	au.name = "EngineAudio"
 	au.setup(v, str(rep.get("engine", "")))

@@ -1547,6 +1547,30 @@
         "by": "orchestrator",
         "note": "Started the reel lane's first task P2-486 (the reel rulebook, docs only, no game run) in .worktrees/reel, forced over the golden fix deps with the owner's words; the code and render tasks P2-487 on wait for a free builder slot so the machine does not lag."
       }
+    },
+    {
+      "id": "RP-125",
+      "msg": "mmwzfi48j",
+      "text": "i wont take photos u find online only",
+      "at": "2026-11-27T20:23:24.290Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T20:23:24.290Z",
+        "by": "orchestrator",
+        "note": "Standing rule: the owner takes no photos; agents find every reference online and never list owner photos as wanted; a missing dated photo gets a labelled stand-in and an online search, never an owner ask"
+      }
+    },
+    {
+      "id": "RP-126",
+      "msg": "mmwzgpwa8",
+      "text": "But I noticed one more thing. Some bigger roads and all should have those reflector things on the ground, right? Which are on the edge strips. They reflect based on your headlight. You know what I'm talking about? But in some places like high quality areas or rich neighborhoods, those are glowing...",
+      "at": "2026-11-27T20:57:56.031Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T20:57:56.031Z",
+        "by": "orchestrator",
+        "note": "Added P2-640 (road studs by area grade), map lane, priority 2"
+      }
     }
   ]
 }
