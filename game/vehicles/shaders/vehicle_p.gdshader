@@ -79,6 +79,8 @@ global uniform float kit_night;
 uniform ivec4 part_hide = ivec4(0);
 uniform vec4 paint2 : source_color = vec4(0.0);
 uniform vec4 rim_tint : source_color = vec4(0.0);
+// The build sheet's paint finish (P2-343): 0 solid (the gloss as before), 1 metallic (a flake sheen), 2 matt.
+uniform int paint_finish = 0;
 uniform bool lamps_live = false;
 uniform float lamp_low = -1.0;
 uniform float lamp_high = 0.0;
@@ -452,6 +454,14 @@ void fragment() {
 		// paint is duller and a little chalky
 		rough = 0.24 + grain * 0.06 + wr * 0.3;
 		spec = 0.65 - wr * 0.25;
+		if (paint_finish == 1) {
+			metal = 0.45;
+			rough = 0.3 + grain * 0.1 + wr * 0.25;
+		} else if (paint_finish == 2) {
+			// matt: a satin film with no mirror in it, a faint sheen at grazing angles
+			rough = 0.62 + grain * 0.06 + wr * 0.15;
+			spec = 0.32;
+		}
 		alb = mix(alb, vec3(dot(alb, vec3(0.333))), wr * 0.28);
 		// dents: a few shallow pits in the panels, near only (a bump from screen derivatives, no tangents)
 		float near_d = 1.0 - smoothstep(9.0, 16.0, dist);

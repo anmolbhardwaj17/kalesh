@@ -44,6 +44,8 @@ var _playing := PackedByteArray([0, 0])
 var _tick := 0
 var _input: RefCounted = null
 var _pitch := PackedFloat64Array([-1.0, -1.0])
+## The build sheet's louder exhaust (P2-343, engine stage: 0, 2, 3.5, 5 dB over stock), on every voice.
+var louder_db := 0.0
 
 
 ## The bank of an engine id: {data, errors} (the data validated: unit tested).
@@ -87,6 +89,8 @@ static func validate(d: Dictionary) -> Array[String]:
 func setup(v: Node, eng_id: String) -> void:
 	vehicle = v
 	engine_id = eng_id
+	var bs: Variant = (v.get("tune") as Resource).get_meta("build_sheet", {}) if v != null and v.get("tune") is Resource else {}
+	louder_db = float((bs as Dictionary).get("exhaustDb", 0.0)) if bs is Dictionary else 0.0
 	var b := load_bank(eng_id)
 	if not (b.errors as Array).is_empty():
 		error = "; ".join(b.errors)
@@ -161,7 +165,7 @@ func step(dt: float) -> void:
 	_was_shifting = shifting
 	mix.step(rpm, eload, shifting, dt)
 	_tick += 1
-	var level := mix.level_db()
+	var level := mix.level_db() + louder_db
 	for v in 2:
 		var p := players[v]
 		var lp: int = mix.loops[v]
@@ -257,7 +261,7 @@ func info() -> Dictionary:
 		"engine": engine_id, "error": error, "missing": missing, "rpm": snappedf(rpm, 0.1), "soundRpm": snappedf(mix.sound_rpm, 0.1),
 		"gear": int(train.gear) if train != null else 1, "load": snappedf(mix.load, 0.001), "onLoad": mix.on,
 		"shifting": train != null and float(train.shift_timer) > 0.0, "band": ["idle", "low", "mid", "high"][mix.band],
-		"levelDb": snappedf(mix.level_db(), 0.01), "dip": snappedf(mix.dip, 0.01), "voices": voices, "audible": mix.audible(),
+		"levelDb": snappedf(mix.level_db() + louder_db, 0.01), "louderDb": louder_db, "dip": snappedf(mix.dip, 0.01), "voices": voices, "audible": mix.audible(),
 		"playing": players.filter(func(p: AudioStreamPlayer) -> bool: return p.playing).size(), "pitchErrPct": snappedf(worst, 0.01),
 		"busPeakDb": snappedf(peak_db(), 0.1) if _bus >= 0 else null, "masterMuted": AudioServer.is_bus_mute(0),
 		"gapMs": snappedf(gap_ms, 0.1), "meterFrames": meter_frames, "shifts": shifts,

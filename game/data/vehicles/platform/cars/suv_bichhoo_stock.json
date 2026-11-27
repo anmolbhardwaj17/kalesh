@@ -1,0 +1,6 @@
+{
+  "_doc": "Build sheet preset (P2-343): the Bichhoo as it leaves the showroom, every mod hook at stock (game/vehicles/platform/build_sheet.gd defaults). The car bay: vehicle('use', {id: 'suv_bichhoo_stock'}).",
+  "base": "suv_bichhoo",
+  "name": "Mahabali Bichhoo (stock)",
+  "build": {}
+}

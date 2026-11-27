@@ -34,6 +34,8 @@
 ##   parts                       per builder parts and triangles, glass panes, rubber edges, lamp depths and mounts,
 ##                               the head lamps' lights against their mounts, bumper gaps, the plate sheet's words
 ##   sheet {file}                the plate sheet as a PNG (and an x4 copy)
+## The build sheet (P2-343, game/vehicles/platform/build_sheet.gd; game/debug/car_sheet_probe.gd):
+##   sheet {car}, sheet {check}, sheet {state}   a car's build and what it changed; a sheet's refusals; the player's car as built
 ##   figure {on, seat}           the 1.7 m reference figure at a seat: head under the roof, hands to the wheel rim
 ##   open {part: mirror_l}       also folds a mirror about its stalk's foot (its mount is a hinge)
 ## The versions of a body pack (P2-330, game/vehicles/platform/pack_models.gd; game/debug/car_row_probe.gd), in the bay:
@@ -51,6 +53,7 @@ const BodyProbe := preload("res://debug/car_body_probe.gd")
 const RowProbe := preload("res://debug/car_row_probe.gd")
 const PartsProbe := preload("res://debug/car_parts_probe.gd")
 const DamageProbe := preload("res://debug/car_damage_probe.gd")
+const SheetProbe := preload("res://debug/car_sheet_probe.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
 ## Extra exhaust pictures for the cost probe (exhaust {copies}): the cost of one is the A/B over n of them.
@@ -142,6 +145,10 @@ func hook(_method: String, a: Array) -> Dictionary:
 			var lr: Dictionary = await BodyProbe.liner(lv, bay2, get_tree(), str(o.get("show", "")))
 			return {"ok": not lr.has("error"), "result": lr} if not lr.has("error") else {"ok": false, "error": "car(liner): %s" % lr.error}
 		"sheet":
+			# the build sheet (P2-343, car_sheet_probe.gd) with {car}, {check} or {state}; no options: the plate sheet
+			if o.has("car") or o.has("check") or o.has("state"):
+				var br := SheetProbe.run(_vehicle(), o)
+				return {"ok": not br.has("error"), "result": br} if not br.has("error") else {"ok": false, "error": "car(sheet): %s" % br.error}
 			var sr := PartsProbe.sheet(o)
 			return {"ok": not sr.has("error"), "result": sr} if not sr.has("error") else {"ok": false, "error": "car(sheet): %s" % sr.error}
 		"parts", "figure":
