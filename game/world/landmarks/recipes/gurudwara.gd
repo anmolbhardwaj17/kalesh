@@ -57,6 +57,12 @@ const KIOSK_R := 3.3
 const KIOSK_H := 3.0
 const DOME_R := 3.5
 const DOME_H := 4.6
+## (P2-374) The domes lit gold at night from the roof (night_p1 2024-03-12: the domes glow gold over the lit front; the
+## light comes from the terrace, its fittings out of sight behind the parapet): two uplights beside each of the three big
+## kiosks (the west one, the one beside it and the east corner's, the one the Chowk sees from the east), on the terrace, aimed at the dome's middle. Energy at full night, range m, cone degrees.
+const DOME_LAMP_E := 10.0
+const DOME_LAMP_RANGE := 12.0
+const DOME_LAMP_ANGLE := 40.0
 ## The second gold dome beside it (C7: two domes over the corner, the second a size smaller, a step back).
 const KIOSK2_AT := Vector2(13.6, 5.2)
 ## The gateway's passage into the building (level 0): its depth behind the front and the opening's width.
@@ -100,6 +106,9 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 	if kit.get("gurudwara") is Dictionary and (kit.gurudwara as Dictionary).has("fountain"):
 		Fountain.build(m, kit.gurudwara, lod)
 	m.use("gurudwara")
+	# (P2-374) the lights of its own fittings (the domes' uplights, the memorial's): the look lights the part "lamp"
+	if m.has_meta("lamp_list"):
+		out["lamps"] = {"lamp": m.get_meta("lamp_list")}
 	return out
 
 
@@ -320,7 +329,7 @@ static func _passage(m: KitMesh, gx: float, apex: float) -> void:
 	var door := Parts.pointed_arch(dw, ds, dr, 5)
 	m.push(Transform3D(Basis(Vector3.UP, PI), Vector3(gx, PLINTH_H, -PASS_D + 0.02)))
 	m.use("gurudwara", "niche")
-	m.face(door, Color("#c49a62"))
+	m.face(door, Color("#a27a4c"))
 	m.use("gurudwara_domes", "metal")
 	var frame := PackedVector2Array(Parts.pointed_arch(dw + 0.36, ds, dr + 0.22, 5))
 	for k in range(door.size() - 1, -1, -1):
@@ -391,6 +400,13 @@ static func _roof(m: KitMesh, f: Dictionary, lod: int) -> float:
 	# the east corner's kiosk at the front's edge too
 	_kiosk(m, Vector3(-west * (hl - 4.2), ROOF_Y, -3.2), 2.2, 2.4, 2.2, 3.0, lod)
 	if lod == 0:
+		# (P2-374) the domes' own light: uplights on the terrace beside the two big kiosks, a little toward the street
+		for k: Array in [[kc, KIOSK_R, KIOSK_H, DOME_H], [k2, 2.5, 2.6, 3.6], [Vector3(-west * (hl - 4.2), ROOF_Y, -3.2), 2.2, 2.4, 3.0]]:
+			var c: Vector3 = k[0]
+			var mid := c + Vector3(0, 0.35 + float(k[2]) + 0.3 + maxf(0.3, float(k[3]) * 0.12) + float(k[3]) * 0.4, 0)
+			for side: float in [-1.0, 1.0]:
+				Fountain.uplight(m, c + Vector3(side * (float(k[1]) + 0.8), 0.0, 1.2), mid, DOME_LAMP_RANGE, DOME_LAMP_ANGLE, DOME_LAMP_E)
+		m.use("gurudwara")
 		# the small gold-domed kiosks along the parapet's front edge, one about every 12 m (C7: the row of small domes
 		# stepping down the front from the corner), none over the gateway's own two
 		var ns := maxi(2, int((len - 20.0) / 12.0) + 1)

@@ -816,6 +816,8 @@ No two-wheelers on Chowk pieces: the signed access rule chandni_chowk_main_nmv a
 ## 2026-11-28 Raisina and Lutyens sheets grouped (P2-588)
 RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and names file, lutyens_compounds; each zone keeps its own board entry. RL-01 and RL-H1 reuse the india_gate_kartavya_path sheet with zone tags on its photos. Why: the same walled-compound street type, one sheet per street type.
 
+## 2026-11-28 PD-02 night light (P2-374)
+The heritage posts light warm white (LED behind milky glass, dated night photo), not the stall bulbs amber; each lamp kind can set its own light colour. Sis Ganj is lit at night only from fittings drawn on it (terrace uplights at the domes, uplights inside the memorial), warm white, steady, no colour (respect rule).
 ## 2026-11-28 Traffic e-rickshaw is procedural (P2-648)
 The traffic e-rickshaw is a procedural model (proc_veh_erickshaw) like the bus, truck and loader, because no owner model exists; picked, painted and worn by the vehicle set, its stand-in kept for --vehicle-models=off; the asset id model_veh_erickshaw still replaces it when delivered.
 ## 2026-11-28 South spine references (P2-589)
