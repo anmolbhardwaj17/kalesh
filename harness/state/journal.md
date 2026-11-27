@@ -860,3 +860,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:57 [P2-469] edited: desc+, accept+
 - 2026-11-27 15:57 [P2-470] edited: title, desc+, accept
 - 2026-11-27 15:57 [P2-471] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-555] added: The Yamuna outside the pilot: a rough water sheet in the channel (type look)
