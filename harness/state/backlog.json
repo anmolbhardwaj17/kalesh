@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T14:33:21.727Z",
+  "updated": "2026-11-27T14:39:27.603Z",
   "phases": [
     {
       "id": "P0",
@@ -23148,6 +23148,29 @@
       "notes": [],
       "created": "2026-11-27T14:33:12.713Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-577",
+      "phase": "P2",
+      "title": "District plan audit: every one of the 82 blocks in the zone batches, with nothing missed",
+      "desc": "Owner 2026-11-27: 'it should not miss out anything. It should be a proper district planning.' District prep lane, first task. Check harness/design/ZONE_BATCHES.md (RP-97) against harness/design/map/block_sheet.json (82 blocks: reach A 67, S 8, H 7; 12 districts) and write the result into ZONE_BATCHES.md: (1) every block is in exactly one batch or listed solo, or its row says why not (reach S or H handled how); (2) per block: its anchors, interiors, schedule and the missions that use it (milestones.json blocks) are named in its batch row; (3) the owner's landmark picks (harness/data/landmark_watch.json if present, else DEFERRED.md and the inbox picks) each sit in a block and a batch; (4) Metro stations, rail stations, flyovers and the corridors (districts.json corridors) each have a home; (5) each batch names its study task, its build tasks and its gate, with ids where they exist and new tasks added through task.mjs (study tasks first, light slot, lane prep) where they do not; (6) a dated order of batches with an honest estimate per batch from the measured PD-01 and PD-02 times (journal.md start and done lines), the open risks, and what P2-477 (batches from PD-02's pace) must re-check. Do not touch game code or baked data. Pillar: The city opens up.",
+      "accept": [
+        "ZONE_BATCHES.md has a coverage table: 82 of 82 blocks placed (batch, solo or a named reason), printed by a node one-liner over block_sheet.json",
+        "Every mission's blocks (milestones.json) map to a batch, and every landmark pick and station has a block",
+        "Each batch row names its study, build and gate tasks; missing study tasks are added with task.mjs (lane prep)",
+        "An estimate per batch from measured times, with the total and the assumptions written plainly",
+        "Every task added or edited carries a type, a Pillar line in its desc, deps and at least 3 acceptance lines (accept_check.mjs prints 0 offenders)",
+        "The plan is checked against the GAME.md pillars and harness/design/DEFERRED.md, and a task that serves no pillar is cut or folded in"
+      ],
+      "deps": [],
+      "agent": "planner",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T14:39:27.603Z",
+      "type": "planner"
     }
   ]
 }
