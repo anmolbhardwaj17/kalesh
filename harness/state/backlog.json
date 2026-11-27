@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:31:20.998Z",
+  "updated": "2026-11-27T21:32:15.764Z",
   "phases": [
     {
       "id": "P0",
@@ -23633,7 +23633,7 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
@@ -23641,7 +23641,10 @@
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T21:04:17.302Z"
+      "started": "2026-11-27T21:04:17.302Z",
+      "done": "2026-11-27T21:32:15.747Z",
+      "summary": "Kashmere Gate references: sheets and studies for the transit pair (KG-01 ISBT, KG-04 Old Delhi station), KG-02 Purza Bazaar and KG-03 Kashti Ghat (stand-in: the Yamuna ghats by the ISBT, respect rule for the cremation ghat); dated photos KG-01 5, KG-02 10, KG-03 8, KG-04 9; three names files; 4 board entries, 31 frames signed with the owner's standing approval. St James' Church stands inside KG-02 (x 100, z -5848), a candidate for the owner's pick. Found: the KG grey fly places and the Kashmere Gate and Old Delhi station pins sit 700 to 770 m from the real spots (an old +600 m x offset); KG-01 uses the rail_land archetype. Checked (orchestrator): targetboard check ok 33 entries, 338 frames; names.test 101/101. PR #376.",
+      "commit": "6936c28f8"
     },
     {
       "id": "P2-587",
