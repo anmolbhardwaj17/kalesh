@@ -838,3 +838,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:41 [P2-545] added: Exhaust smoke looks fake: tailpipe haze and smoke that read as real exhaust (type vehicle)
 - 2026-11-27 15:41 replan RP-117 from note mmwytmk40: applied: P2-545 added at priority 1, car lane after P2-451
 - 2026-11-27 15:41 mentor message mmwytmk40 handled (triage direction): Added P2-545 at priority 1: rework the exhaust haze and smoke so it reads as real (faint by day, soft puffs on throttle, drifts with speed, lit by the scene); it runs in the car lane right after the Eeco.
+- 2026-11-27 15:42 [P2-546] added: Traffic slides sideways when it changes lane or passes the player: steer, turn the body, then go (type bug)
