@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T18:46:50.106Z",
+  "updated": "2026-11-27T18:46:53.410Z",
   "phases": [
     {
       "id": "P0",
@@ -24751,6 +24751,28 @@
       "notes": [],
       "created": "2026-11-27T18:46:50.105Z",
       "type": "tooling"
+    },
+    {
+      "id": "P2-637",
+      "phase": "P2",
+      "title": "Sign names files for the five new Purani Dilli areas (names.test red on main)",
+      "desc": "names.test.mjs requires game/data/names/<area>.json (60 or more invented shop and board names, 8 or more kinds, Latin always, Devanagari and Urdu where the place uses them) for every area that has both a sheet in harness/design/areas and photos in current_photos.json. P2-582 added five without one: bazaar_dastarkhwan, daryaganj_kitab_bazaar, jama_masjid_steps, meethi_baoli, sitara_itwar_bazaar. Follow the format of game/data/names/chandni_chowk_galis.json and jantar_mantar.json, the trades of each area sheet, and GAME.md's respect rule (invented names, no real business, nothing mocking near places of worship).",
+      "accept": [
+        "names.test.mjs passes",
+        "Each of the five files has 60 or more names over 8 or more kinds, every one with a Latin text, Devanagari where the trade uses it",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [],
+      "agent": "content-writer",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:46:53.409Z",
+      "type": "content"
     }
   ]
 }
