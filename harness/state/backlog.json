@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:25:09.350Z",
+  "updated": "2026-11-27T02:25:16.069Z",
   "phases": [
     {
       "id": "P0",
@@ -20647,13 +20647,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T21:47:54.618Z",
       "type": "tooling",
       "order": 10,
-      "started": "2026-11-27T01:20:02.371Z"
+      "started": "2026-11-27T01:20:02.371Z",
+      "done": "2026-11-27T02:25:16.039Z",
+      "summary": "shoot.mjs --warm (or HARNESS_WARM=1) keeps one parked game per checkout: warm calls 2.1 s (soft reset 0.2 to 0.3 s) against 7.0 s cold; full reset 5.4 s; a game/ edit restarts it; idle game holds no heavy lock slot. Boot cause named: library builds in script (cut by P2-509) and the first ring's buildings and plot_dress (about 1.75 s); 2 to 3 minute shoot calls were mostly heavy lock waits (77 to 85 s). Warm vs cold diff at 1.6x the cold noise floor. Checked (orchestrator): vitest warmgame and godotshim 31/31, bad flag exits 2, hooks_contract and boot_title ok, godot test 458/0 (the exit leak is older, P2-509, new task)",
+      "commit": "1abda632"
     },
     {
       "id": "P2-484",
