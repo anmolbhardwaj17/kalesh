@@ -1,0 +1,356 @@
+{
+ "_doc": "Draft plan of batch B7 (IT-03, IT-04, IT-05) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-599 for the planner to add two batches ahead. Studies: harness/data/blueprints/ito.json places it03, it04, it05 and the batch delta b7_delta (they sit in ito.json because none of the three zones has a drawn area yet, and a blueprint whose area is not drawn throws in the bake). ref is a local id; deps name refs of this plan or real task ids. The blueprint ito.json draws nothing yet, so all three zones stay at blueprint MISSING in studygate until their fronts task draws its area, moves its place into its own blueprint and adds the restyle: B7-IT03-F (feroz_shah_kotla), B7-IT04-F (purana_qila_lake; one of its two tiles is not in the pilot set), B7-IT05-F (raj_ghat). The IT-03 and IT-05 target board entries have no dusk or night frame (none on Commons: both close at dusk, P2-584): studygate names them as missing until an owner or dated photo is added; the board views carry the day frames as labelled stand-ins. The signed network has no walkable piece inside the Kotla wall or along the lake, so the IT-03 and IT-04 views stand on the lanes and Mathura Road outside and look in. Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life (IT-05, a memorial, has dressing and life in one task), then lights for the batch and one gate. Edge items: the Pragati Maidan halt (node/1988513583, 772 m) and the Pragati Maidan tunnel and Ring Road underpass (pilot structures already in the bake, route sc3-tunnel) are listed in it04.landmarks and checked in B7-GATE only. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json IT-03, IT-04, IT-05; board views it03_, it04_, it05_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B7",
+ "task": "P2-599",
+ "made": "2026-11-28",
+ "zones": [
+  "IT-03",
+  "IT-04",
+  "IT-05"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    3,
+    3.5
+   ],
+   "anchor": [
+    1.5,
+    3
+   ],
+   "dressing": [
+    1.5,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.5
+   ]
+  },
+  "set_IT_05": {
+   "dressing_and_life": [
+    1.5,
+    2.5
+   ]
+  },
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2,
+   3
+  ],
+  "_note": "from the PD-02 pace and the B6 plan (ZONE_BATCHES.md); every fronts task carries a new drawn area; IT-04 fronts may first need its tile added to the pilot set"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-PROPS",
+   "type": "prop",
+   "title": "B7 delta props round: the Kotla pyramid, the Purana Qila west gate, the Raj Ghat platform, the rubble bastion wall, the arched niche wall and the pedal boat, one critic batch",
+   "desc": "Batch B7 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/ito.json b7_delta.props by their what lines and photos: lm_kotla_pyramid (code_model, the pillar at OSM node/11684986917), lm_purana_qila_gate (code_model, footprint OSM way/370944284), lm_raj_ghat_platform (code_model, OSM way/1448399385), wall_rubble_bastion and wall_arcade_niches (code_parametric, height and bay parameters), boat_pedal (code_model). Register the three new room net cards of b7_delta.trades_new (tex_room_ito_incense_net, tex_room_ito_boating_net, tex_room_ito_flowers_net and their _night cards) with assets.mjs, procedural placeholders until art arrives. No placement here: the fronts, anchor and dressing tasks place them. Inscription and board texts invented or official wording only (no party, no person beyond the memorial). Wanted photos named in b7_delta (the boats): one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (lm_kotla_pyramid it03_ruin_south, lm_purana_qila_gate it04_lake_gate, lm_raj_ghat_platform it05_platform, wall_rubble_bastion it03_south_wall, wall_arcade_niches it05_platform_south, boat_pedal it04_lake_north); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The six room net cards (incense, boating, flowers, net and night) are registered requests (assets.mjs list prints them) with procedural placeholders; tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-599"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT03-F",
+   "zone": "IT-03",
+   "type": "area",
+   "title": "IT-03 fronts and ground: the Kotla wall and its west gate, the bare court, the lanes under the south wall, the drawn area feroz_shah_kotla",
+   "desc": "Fronts and ground of IT-03 from harness/data/blueprints/ito.json it03 (plots G1, W1, S1, C1, E1, section lanes, signage). First: draw the area feroz_shah_kotla in harness/data/areas/areas.geojson (tools/bake/areas/draw.mjs SPEC, along the roads and the OSM outline, no overlap), move the place it03 from ito.json into its own blueprint harness/data/blueprints/feroz_shah_kotla.json with its facts (it03_*) into feroz_shah_kotla_layout_facts.json (zones IT-03), rename feroz_shah_kotla_layout_study.md to feroz_shah_kotla_layout.md, point zone_views.json IT-03 and its board views at the new area, add game/data/names/feroz_shah_kotla.json if names.test asks for it, and add the restyle so the blueprint draws (studygate then counts IT-03 blueprint ok). Merge main first; bake once at the end. The wall on its OSM line (way/97230893) with wall_rubble_bastion (B7-PROPS), the west gate arch with niches and the gate yard (fact it03_wall_gate), bare earth in the court (fact it03_bare_court), no stall inside the wall (fact it03_no_stalls_inside), the breach in the south wall where the M03 route enters (signed gate [1.42, 2.42]). Only the south half of the enclosure is in the box: the wall north of y 2.5 is built too so the views read a closed ring.",
+   "accept": [
+    "studygate status IT-03 prints blueprint ok for feroz_shah_kotla (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views it03_gate_lane, it03_south_wall, it03_m03_approach and it03_ring_road shot in day and night (zone_views.js zone=IT-03) and read: the rubble wall with bastions on its OSM line, the arched west gate, no stall inside the wall",
+    "The court reads as bare earth with a few trees from it03_top; the lanes keep their signed widths (zone_ground --zone IT-03 7 of 7)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B7-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT03-A",
+   "zone": "IT-03",
+   "type": "landmark",
+   "title": "IT-03 anchor: the stepped ruin with the Delhi-Topra pillar on its top, the Jami Masjid ruin on its plinth",
+   "desc": "The block sheet anchor of IT-03 from ito.json it03 anchors and plots R1, M1: lm_kotla_pyramid at the OSM pillar node/11684986917 (37 m north of the box, inside the wall), wall_arcade_niches for the cell rows of the palace ruin (way/97230898) and the mosque plinth (way/97230896); the stepwell way/97230899 if its view reaches it. Sightline pillar_over_wall: no crown above 10 m in the band. The letter niches of M03 are marked for the mission (djinn_letter_niche is a polish row).",
+   "accept": [
+    "From it03_ruin_south, it03_south_wall and it03_colony_lane the pillar top shows above the wall in day, dusk and night (shots read); sightline pillar_over_wall holds",
+    "The pyramid stands at the OSM point (placement report or a point test pasted), three tiers of arched cells with the stair; the Jami Masjid plinth cells read from it03_ring_road",
+    "Close views at 1.5 and 3 m of the cell wall and 10 m of the pyramid read against it03_day_p1 and it03_day_p3; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT03-D",
+   "zone": "IT-03",
+   "type": "area",
+   "title": "IT-03 dressing: the gate yard, the lanes under the wall, the court trees and the cells",
+   "desc": "Dressing of IT-03 by ito.json it03 per100m (ring it03_lanes, once gate_yard, ruin, court, mosque): the ticket booth, ASI boards (B6 asi_board), the tea stall and the Thursday candle seller in the gate yard, poles and scooters on the lanes, neem and kikar in the court, pigeons on the cells. No cable across the court (wires rule). zone_views.json IT-03 rings it03_lanes counted by zone_report.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone IT-03 prints every per100m row inside its range (output pasted)",
+    "it03_gate_lane and it03_south_wall shot in three lights and read: the gate yard dressed, the arch clear (sightline gate_arch), the lanes lived in",
+    "No stall or kiosk inside the wall (fact it03_no_stalls_inside) checked on it03_top; no cable over the wall",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT03-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT03-L",
+   "zone": "IT-03",
+   "type": "area",
+   "title": "IT-03 life: visitors by day, the Thursday letter writers at dusk, a guard at night",
+   "desc": "Life of IT-03 by ito.json it03 per100m.life and zone_views.json IT-03 rows: the traffic zone in game/data/traffic/zones.json and life.home, visitors and guides by day, the letter writers at dusk, one guard and bats at night, pigeons. People never walk through the wall: they enter by the west gate or the M03 breach.",
+   "accept": [
+    "zone_life.js and zone_people.js zone=IT-03 run green; people in view inside the row 10 ranges (day 2 to 25, dusk 0 to 10, night 0 to 4) on it03_gate_lane, it03_south_wall and it03_ruin_south (numbers pasted)",
+    "The Ring Road traffic runs on the east edge in it03_ring_road; nobody walks through the wall (people paths read on it03_top)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT04-F",
+   "zone": "IT-04",
+   "type": "area",
+   "title": "IT-04 fronts and ground: the lake and its stepped edge, the avenue and the parking, the zoo wall and gate on Mathura Road, the drawn area purana_qila_lake",
+   "desc": "Fronts and ground of IT-04 from ito.json it04 (plots L1, K1, A1, P1, Z1, M1, section lanes, signage). One IT-04 tile is not in the pilot set (ZONE_BATCHES.md): add it to the pilot bake set first, or split it out as a task when that needs a map step. First: draw the area purana_qila_lake in harness/data/areas/areas.geojson (tools/bake/areas/draw.mjs SPEC, along the roads and the OSM outline, no overlap), move the place it04 from ito.json into its own blueprint harness/data/blueprints/purana_qila_lake.json with its facts (it04_*) into purana_qila_lake_layout_facts.json (zones IT-04), rename purana_qila_lake_layout_study.md to purana_qila_lake_layout.md, point zone_views.json IT-04 and its board views at the new area, add game/data/names/purana_qila_lake.json if names.test asks for it, and add the restyle so the blueprint draws (studygate then counts IT-04 blueprint ok). Merge main first; bake once at the end. The lake surface on the OSM outline way/370947967 with its stepped edge and low rail (fact it04_lake_under_wall), the avenue between hedges with post lamps and the ticket window (fact it04_avenue_hedges), the parking lots, the zoo wall and the service gate at [1.055, -0.48] (fact it04_zoo_gate_mathura), the lake gate kiosk at [1.062, -0.39].",
+   "accept": [
+    "studygate status IT-04 prints blueprint ok for purana_qila_lake (output pasted); both IT-04 tiles are in the bake set; the bake runs clean",
+    "Fixed views it04_lake_gate, it04_lake_north, it04_zoo_gate and it04_parking shot in day and night (zone_views.js zone=IT-04) and read: still water on its OSM outline with a stepped edge and rail, the zoo wall and gate, hedges and lamps on the avenue",
+    "Mathura Road keeps its signed widths with black and yellow kerbs (it04_mathura_north, it04_bharti_mouth); zone_ground --zone IT-04 7 of 7",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B7-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT04-A",
+   "zone": "IT-04",
+   "type": "landmark",
+   "title": "IT-04 anchor: Bada Darwaza over the water, the rampart along the lake, its night uplight",
+   "desc": "The block sheet anchor of IT-04 from ito.json it04 anchors and plot G1: lm_purana_qila_gate at its OSM footprint way/370944284 (4 m past the box), the rampart stretch along the lake with wall_rubble_bastion, Talaqi Darwaza (way/370944286) as a backdrop form for it04_lake_north, the warm uplight at night (it04_night_p1). Sightlines gate_over_water and rampart_reflection.",
+   "accept": [
+    "From it04_lake_gate the gate shows over the water in day, dusk and night, lit warm from below at night against it04_night_p1 (shots read); sightline gate_over_water holds",
+    "From it04_lake_north the rampart and its bastions mirror in still water (sightline rampart_reflection); the gate stands at its OSM footprint (point test pasted)",
+    "Close views at 1.5 and 3 m of the gate face and 10 m of the towers read against it04_day_p3; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT04-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT04-D",
+   "zone": "IT-04",
+   "type": "area",
+   "title": "IT-04 dressing: Mathura Road, the lake gate and its boats, the lake edge, the zoo gate and the parking",
+   "desc": "Dressing of IT-04 by ito.json it04 per100m (ring it04_mathura, once lake_gate, lake_edge, zoo_gate, parking): lamps, trees, railing and kerbs on Mathura Road, the boating kiosk, tea stall and ice cream carts at the lake gate, pedal boats (boat_pedal) at the jetty and on the water, benches and lamps on the lake walk, autos at the zoo gate, cars and buses in the parking.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone IT-04 prints every per100m row inside its range (output pasted)",
+    "it04_lake_gate and it04_lake_north shot in three lights and read: boats on the water, the kiosk and carts at the gate, nothing in the gate_over_water line",
+    "it04_zoo_gate and it04_parking read as a working gate and lot (autos, cars, a bus); no cable across Mathura Road",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT04-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT04-L",
+   "zone": "IT-04",
+   "type": "area",
+   "title": "IT-04 life: families at the lake gate, boats on the water, autos at the zoo gate, Mathura Road traffic",
+   "desc": "Life of IT-04 by ito.json it04 per100m.life and zone_views.json IT-04 rows: the traffic zone of Mathura Road in game/data/traffic/zones.json and life.home, families and couples at the lake gate, boats drifting, guards at the gate, autos waiting at the zoo gate (chain 15 pickups).",
+   "accept": [
+    "zone_life.js and zone_people.js zone=IT-04 run green; people in view inside the row 10 ranges (day 2 to 30, dusk 1 to 15, night 0 to 6) on it04_lake_gate, it04_zoo_gate and it04_parking (numbers pasted)",
+    "Mathura Road traffic (buses, cars, autos) runs both ways in it04_mathura_north and it04_bharti_mouth; boats move slowly on the lake in it04_lake_north",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT04-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT05-F",
+   "zone": "IT-05",
+   "type": "area",
+   "title": "IT-05 fronts and ground: the gate wall, the entrance walk, the lawns and paths, the drawn area raj_ghat",
+   "desc": "Fronts and ground of IT-05 from ito.json it05 (plots G1, W1, L1, section paths, signage). First: draw the area raj_ghat in harness/data/areas/areas.geojson (tools/bake/areas/draw.mjs SPEC, along the roads and the OSM outline, no overlap), move the place it05 from ito.json into its own blueprint harness/data/blueprints/raj_ghat.json with its facts (it05_*) into raj_ghat_layout_facts.json (zones IT-05), rename raj_ghat_layout_study.md to raj_ghat_layout.md, point zone_views.json IT-05 and its board views at the new area, add game/data/names/raj_ghat.json if names.test asks for it, and add the restyle so the blueprint draws (studygate then counts IT-05 blueprint ok). Merge main first; bake once at the end. The red sandstone gate wall with cut letters and the white iron gate (wall_sandstone, plot_gate), the walk in red sandstone and grey granite bands (fact it05_entrance_walk), mown lawns with red earth paths and steel rails (fact it05_lawns_rails), nothing commercial (fact it05_quiet_ground).",
+   "accept": [
+    "studygate status IT-05 prints blueprint ok for raj_ghat (output pasted); the bake runs clean and the parcels log names the restyled ground",
+    "Fixed views it05_gate_walk, it05_walk_mid, it05_lawn_path and it05_north_loop shot in day and night (zone_views.js zone=IT-05) and read: the banded walk, lawns with red paths and rails, the gate wall",
+    "The walk band is clear (sightline walk_axis) on it05_top; zone_ground --zone IT-05 7 of 7",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed ground with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B7-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT05-A",
+   "zone": "IT-05",
+   "type": "landmark",
+   "title": "IT-05 anchor: the black platform and its flame, the grey court and the low arcaded wall",
+   "desc": "The block sheet anchor of IT-05 from ito.json it05 anchors and plot C1: lm_raj_ghat_platform at the OSM point way/1448399385, the steady flame on its back edge (lit day and night), the grey paved court and the low cream arcaded wall (wall_arcade_niches). Sightline platform_court. The stand-in box and light of today are removed.",
+   "accept": [
+    "From it05_platform and it05_platform_south the platform reads in day, dusk and night with its wreaths and flame against it05_day_p1 and it05_day_p2 (shots read); sightline platform_court holds",
+    "The platform stands at the OSM point (point test pasted); the flame burns at night with no blown out glow",
+    "Close views at 1.5 and 3 m of the platform and 10 m of the court read; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT05-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-IT05-D",
+   "zone": "IT-05",
+   "type": "area",
+   "title": "IT-05 dressing and life: the gate, the walk, the court and the lawns, visitors and guards, quiet ground",
+   "desc": "Dressing of IT-05 by ito.json it05 per100m (ring it05_walk, once gate, court, lawns) and its life by per100m.life and zone_views.json IT-05 rows: guards and the flower seller at the gate, trees and rails along the walk, marigolds at the court, frangipani on the lawns (polish row: veg_tree_ashoka stands in); the traffic zone and life.home, visitors walking slowly, guards every 40 m, quiet ground on (game/world/systems/quiet_ground.gd). A memorial: one task for dressing and life.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone IT-05 prints every per100m row inside its range (output pasted)",
+    "zone_life.js and zone_people.js zone=IT-05 run green; people in view inside the row 10 ranges (day 2 to 30, dusk 0 to 8, night 0 to 3) on it05_gate_walk, it05_walk_mid and it05_platform (numbers pasted)",
+    "Quiet ground holds inside the zone (no vehicle, vendor or commercial sign; fact it05_quiet_ground) checked on it05_top and it05_lawn_path",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT05-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-LIGHTS",
+   "type": "look",
+   "title": "B7 lights by the hour: the dark Kotla, the lit Purana Qila gate over the lake, the Raj Ghat flame",
+   "desc": "Lights of batch B7 by the hour (ZONE_BATCHES.md recipe): IT-03 dark inside the wall with the gate lamp and the city glow beyond (no dusk or night photo: a game call, flagged to the owner), IT-04 the warm uplight under the gate towers and post lamps on the avenue (it04_night_p1, it04_dusk_p1), IT-05 the flame and low spot lamps, the garden closed (no dusk or night photo). One look pass for the three zones at hours 15, 19 and 22.",
+   "accept": [
+    "Every fixed view of IT-03, IT-04 and IT-05 shot at 15, 19 and 22 (benchmark.mjs shoot --views it03_,it04_,it05_ prefixes) and read; it04_lake_gate at 22 matches it04_night_p1 in light direction and colour",
+    "it03_ruin_south and it05_platform at 22 read dark but legible (the pillar and the flame visible), with no blown out glow; the stand-in day frames for dusk and night are named on the board",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B7-IT03-L",
+    "B7-IT04-L",
+    "B7-IT05-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B7",
+   "ref": "B7-GATE",
+   "type": "audit",
+   "title": "B7 zone gate: IT-03, IT-04 and IT-05, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. The edge items the batch owns are checked here, no new work: the Pragati Maidan tunnel and the Ring Road underpass as a drive-through (route sc3-tunnel), the Pragati Maidan halt listed. The stand-ins (the day frames standing in for dusk and night at IT-03 and IT-05, the zoo gate with no photo) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (IT-03: it03_top, it03_gate_lane, it03_south_wall, it03_ruin_south, it03_colony_lane, it03_m03_approach, it03_ring_road; IT-04: it04_top, it04_lake_gate, it04_lake_north, it04_mathura_north, it04_zoo_gate, it04_parking, it04_bharti_mouth; IT-05: it05_top, it05_gate_walk, it05_walk_mid, it05_platform, it05_platform_south, it05_lawn_path, it05_north_loop) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus the zone scripts zone_views.js, zone_life.js and zone_people.js for each zone; one drive through the Pragati Maidan tunnel on route sc3-tunnel with no stall or fall",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final IT-03, IT-04, IT-05 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B7-LIGHTS"
+   ]
+  }
+ ]
+}

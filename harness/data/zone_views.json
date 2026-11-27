@@ -1612,5 +1612,352 @@
     }
    }
   }
+ },
+ "IT-03": {
+  "_note": "Feroz Shah Kotla ruins (P2-599, block sheet: a dark place, letters for djinns on Thursdays, the M03 foot chase ends in the ruins; anchor the old stone pillar on top of the stepped ruin). box_km: the two IT-03 tiles 5_-10, 6_-10 (x 1.25 to 1.75, y 2.25 to 2.5). The signed network has no walkable piece inside the Kotla wall (OSM way/97230893), so every eye view stands on the gate lane, the lanes along the south wall or the Ring Road footway and looks in over the wall; the pillar (OSM node/11684986917) stands 37 m north of the box and is seen over the wall. No drawn area covers the zone yet: the record and the place sit in area ito until B7-IT03-F draws feroz_shah_kotla. The study: harness/data/blueprints/ito.json place it03. Check: node tools/plots/zone_ground.mjs --zone IT-03.",
+  "area": "ito",
+  "box_km": [
+   1.25,
+   1.75,
+   2.25,
+   2.5
+  ],
+  "views": [
+   [
+    "it03_top",
+    2121.6,
+    -1907.8,
+    -1,
+    320
+   ],
+   [
+    "it03_gate_lane",
+    1911.6,
+    -1964.8,
+    20,
+    1.7
+   ],
+   [
+    "it03_south_wall",
+    1981.6,
+    -1905.8,
+    25,
+    1.7
+   ],
+   [
+    "it03_ruin_south",
+    2076.6,
+    -1876.8,
+    28,
+    1.7
+   ],
+   [
+    "it03_colony_lane",
+    2091.6,
+    -1817.8,
+    345,
+    1.7
+   ],
+   [
+    "it03_m03_approach",
+    1932.6,
+    -1862.8,
+    10,
+    1.7
+   ],
+   [
+    "it03_ring_road",
+    2304.6,
+    -1952.8,
+    290,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no IT-03 rings yet: the IT-03 dressing task draws it03_lanes along the lanes under the south wall and the gate lane (about 700 m); until then zone_report finds nothing to count.",
+   "it03_lanes": {
+    "group": "kotla_lanes",
+    "m": 700
+   }
+  },
+  "places": [
+   "it03_gate_yard",
+   "it03_ruin",
+   "it03_court",
+   "it03_mosque"
+  ],
+  "report": {
+   "blueprint": "it03",
+   "file": "harness/reports/zones/IT-03_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the IT-03 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint it03 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "it03_gate_lane": "footpath",
+     "it03_south_wall": "footpath",
+     "it03_ruin_south": "footpath",
+     "it03_colony_lane": "footpath",
+     "it03_m03_approach": "footpath",
+     "it03_ring_road": "footpath"
+    },
+    "_ranges": "[min, max] people in view: day tourists and school groups at the gate and on the lanes (it03_day_p1 to p3, 2024), dusk a few people at the gate on Thursdays (block sheet, no photo), night one guard and the odd walker on the lanes (game assumption: the ruin closes at dusk)",
+    "ranges": {
+     "day": {
+      "footpath": [
+       2,
+       25,
+       0
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       0,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "footpath": [
+       0,
+       4,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "IT-04": {
+  "_note": "Purana Qila lake and the zoo gate (P2-599, block sheet: family fares, the fort gate over the lake lit at night, the zoo service gate on Mathura Road; anchor the fort gate above the water). box_km: the two IT-04 tiles 4_1, 4_2 (x 1.0 to 1.25, y -0.75 to -0.25). The only walkable pieces in the box are Mathura Road and its mouths, so every eye view stands on the Mathura Road east footway and looks east over the lake, the parking and the zoo wall; the west gate Bada Darwaza (OSM way/370944284) stands 4 m past the east edge of the box. No drawn area covers the zone yet: the record and the place sit in area ito until B7-IT04-F draws purana_qila_lake. The study: harness/data/blueprints/ito.json place it04. Check: node tools/plots/zone_ground.mjs --zone IT-04.",
+  "area": "ito",
+  "box_km": [
+   1,
+   1.25,
+   -0.75,
+   -0.25
+  ],
+  "views": [
+   [
+    "it04_top",
+    1746.6,
+    967.2,
+    -1,
+    320
+   ],
+   [
+    "it04_lake_gate",
+    1666.6,
+    857.2,
+    105,
+    1.7
+   ],
+   [
+    "it04_lake_north",
+    1668.6,
+    767.2,
+    70,
+    1.7
+   ],
+   [
+    "it04_mathura_north",
+    1667.6,
+    737.2,
+    180,
+    1.7
+   ],
+   [
+    "it04_zoo_gate",
+    1671.6,
+    947.2,
+    90,
+    1.7
+   ],
+   [
+    "it04_parking",
+    1677.6,
+    1017.2,
+    75,
+    1.7
+   ],
+   [
+    "it04_bharti_mouth",
+    1667.6,
+    1107.2,
+    0,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no IT-04 rings yet: the IT-04 dressing task draws it04_mathura along both outer edges of Mathura Road in the box (2 x 500 m); until then zone_report finds nothing to count.",
+   "it04_mathura": {
+    "group": "mathura",
+    "m": 1000
+   }
+  },
+  "places": [
+   "it04_lake_gate",
+   "it04_lake_edge",
+   "it04_zoo_gate",
+   "it04_parking"
+  ],
+  "report": {
+   "blueprint": "it04",
+   "file": "harness/reports/zones/IT-04_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the IT-04 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint it04 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "it04_lake_gate": "footpath",
+     "it04_lake_north": "footpath",
+     "it04_mathura_north": "footpath",
+     "it04_zoo_gate": "footpath",
+     "it04_parking": "footpath",
+     "it04_bharti_mouth": "footpath"
+    },
+    "_ranges": "[min, max] people in view: day families and walkers on the Mathura Road footway and at the lake gate (it04_day_p1 to p3, 2019 to 2025), dusk walkers on the avenue (it04_dusk_p1 at 17:49, 2019), night a few at the lit gate and guards (it04_night_p1, 2020)",
+    "ranges": {
+     "day": {
+      "footpath": [
+       2,
+       30,
+       0
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       1,
+       15,
+       0
+      ]
+     },
+     "night": {
+      "footpath": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "IT-05": {
+  "_note": "Raj Ghat (P2-599, block sheet: a memorial, quiet ground, no combat; the M53 barricades stand outside on the Ring Road; anchor the black platform and its flame). box_km: the IT-05 tile 7_-13 (x 1.75 to 2.0, y 3.0 to 3.25). The views stand on the memorial foot paths of the signed network (pedestrian, 4 m). No drawn area covers the zone yet: the record and the place sit in area ito until B7-IT05-F draws raj_ghat. The study: harness/data/blueprints/ito.json place it05. Check: node tools/plots/zone_ground.mjs --zone IT-05.",
+  "area": "ito",
+  "box_km": [
+   1.75,
+   2,
+   3,
+   3.25
+  ],
+  "views": [
+   [
+    "it05_top",
+    2496.6,
+    -2632.8,
+    -1,
+    320
+   ],
+   [
+    "it05_gate_walk",
+    2386.6,
+    -2616.8,
+    95,
+    1.7
+   ],
+   [
+    "it05_walk_mid",
+    2471.6,
+    -2610.3,
+    95,
+    1.7
+   ],
+   [
+    "it05_platform",
+    2542.6,
+    -2604.8,
+    92,
+    1.7
+   ],
+   [
+    "it05_platform_south",
+    2581.6,
+    -2571.8,
+    0,
+    1.7
+   ],
+   [
+    "it05_lawn_path",
+    2481.6,
+    -2734.3,
+    150,
+    1.7
+   ],
+   [
+    "it05_north_loop",
+    2588.6,
+    -2737.8,
+    180,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no IT-05 rings yet: the IT-05 dressing task draws it05_walk along both edges of the entrance walk (2 x 140 m); until then zone_report finds nothing to count.",
+   "it05_walk": {
+    "group": "walk",
+    "m": 280
+   }
+  },
+  "places": [
+   "it05_gate",
+   "it05_court",
+   "it05_lawns"
+  ],
+  "report": {
+   "blueprint": "it05",
+   "file": "harness/reports/zones/IT-05_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the IT-05 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint it05 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "it05_gate_walk": "footpath",
+     "it05_walk_mid": "footpath",
+     "it05_platform": "footpath",
+     "it05_platform_south": "footpath",
+     "it05_lawn_path": "footpath",
+     "it05_north_loop": "footpath"
+    },
+    "_ranges": "[min, max] people in view: day visitors in low numbers walking slowly and guards every 40 m (it05_day_p1 to p3, 2019 to 2023), dusk and night guards only (the garden closes at dusk; no photo)",
+    "ranges": {
+     "day": {
+      "footpath": [
+       2,
+       30,
+       0
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       0,
+       8,
+       0
+      ]
+     },
+     "night": {
+      "footpath": [
+       0,
+       3,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }

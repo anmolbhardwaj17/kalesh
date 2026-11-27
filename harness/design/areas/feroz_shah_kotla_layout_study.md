@@ -41,4 +41,4 @@ Input for the zone sheet of IT-03. Area sheet: `feroz_shah_kotla.md` (photos C1 
 
 ## Checkable facts
 
-Not written yet. This file is named `feroz_shah_kotla_layout_study.md`, not `feroz_shah_kotla_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both (the area `feroz_shah_kotla` is not in `harness/data/areas/areas.geojson` yet).
+Written by P2-599 (2026-11-28) into `ito_layout_facts.json` (facts `it03_*`, zone IT-03) while the zone study sits in `harness/data/blueprints/ito.json` place `it03`; they move to `feroz_shah_kotla_layout_facts.json` with the area. This file is named `feroz_shah_kotla_layout_study.md`, not `feroz_shah_kotla_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both (the area `feroz_shah_kotla` is not in `harness/data/areas/areas.geojson` yet).

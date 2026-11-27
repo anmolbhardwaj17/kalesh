@@ -750,3 +750,124 @@ describe('B6 zone sheets IT-01, IT-02, IT-S1 (P2-598)', () => {
     for (const s of ['F', 'A', 'D']) expect(refs.has(`B6-ITS1-${s}`), `ITS1 ${s}`).toBe(true);
   });
 });
+
+describe('B7 zone sheets IT-03, IT-04, IT-05 (P2-599)', () => {
+  const zvAll = readJ('harness/data/zone_views.json');
+  const bm = readJ('harness/data/benchmark.json').views;
+  const bp = readJ('harness/data/blueprints/ito.json');
+  const d = bp.b7_delta;
+  const known = new Set(Object.keys(lib.kinds ? (Array.isArray(lib.kinds) ? Object.fromEntries(lib.kinds.map((k) => [k.id || k.kind, 1])) : lib.kinds) : {}));
+  const pd01 = lib.sets['PD-01'].kinds;
+  const facts = readJ('harness/design/areas/ito_layout_facts.json');
+  const b6 = bp.b6_delta;
+
+  it('the blueprint still draws nothing; the batch delta names at most 6 new kinds, none in the library, each with a known source; borrowed kinds come from an earlier delta', () => {
+    expect(bp.area).toBe('ito');
+    expect(bp.blocks).toEqual([]);
+    expect(bp.restyle).toBeUndefined();
+    expect(bp.clear).toBeUndefined();
+    expect(d.zone).toBeUndefined();
+    expect(d.zones).toEqual(['IT-03', 'IT-04', 'IT-05']);
+    expect(d.props.length).toBeLessThanOrEqual(6);
+    for (const x of [...d.props, ...d.library, ...d.polish]) {
+      expect(Object.keys(lib.sources), x.kind).toContain(x.source);
+      expect(pd01, x.kind).not.toContain(x.kind);
+    }
+    for (const x of d.props) expect(known.has(x.kind), `${x.kind} is already a library kind`).toBe(false);
+    for (const x of d.library) expect(known.has(x.kind), `${x.kind} is no library kind`).toBe(true);
+    expect(b6.props.map((x) => x.kind)).toContain('asi_board');
+    for (const t of d.trades_new) { expect(t.card).toMatch(new RegExp(`^tex_room_ito_${t.trade}_net$`)); expect(t.night).toBe(t.card.replace(/_net$/, '_night')); }
+  });
+
+  for (const [zone, key] of [['IT-03', 'it03'], ['IT-04', 'it04'], ['IT-05', 'it05']]) {
+    describe(`${zone} (${key})`, () => {
+      const place = bp[key];
+      const zv = zvAll[zone];
+      it('the place names its zone and task; every section piece is in the signed network with its signed width; tiles and a dated or wanted photo', () => {
+        expect(place).toMatchObject({ zone, task: 'P2-599' });
+        expect(zv.report.blueprint).toBe(key);
+        expect(zv.area).toBe('ito');
+        for (const l of place.section.lanes) {
+          for (const id of l.pieces) expect(pieceOf(id), id).toBeTruthy();
+          const ws = l.pieces.map((id) => pieceOf(id).widthM);
+          expect(Array.isArray(l.width_m) ? [Math.min(...ws), Math.max(...ws)] : [ws[0], ws[0]], l.lane).toEqual(Array.isArray(l.width_m) ? l.width_m : [l.width_m, l.width_m]);
+          expect(l.in_box_m, l.lane).toBeGreaterThan(0);
+          expect(l.tile.length, l.lane).toBeGreaterThan(0);
+          expect(l.photo, l.lane).toMatch(/\d{4}-\d{2}-\d{2}|wanted/);
+        }
+      });
+      it('every per100m kind outside PD-01 is on the batch delta, its own delta names only batch kinds, every trade has its card', () => {
+        const listed = new Set([...d.props, ...d.library, ...d.polish, ...d.from_batches].map((x) => x.kind));
+        for (const [g, rows] of Object.entries(place.per100m.props)) {
+          if (g.startsWith('_')) continue;
+          const flat = g === 'once' ? Object.values(rows).flatMap((o) => Object.entries(o)) : Object.entries(rows);
+          for (const [k, r] of flat) {
+            if (k.startsWith('_')) continue;
+            expect(r[0] <= r[1], `${g} ${k}`).toBe(true);
+            if (!pd01.includes(k)) expect(listed.has(k), `${g} ${k} outside PD-01 and not on b7_delta`).toBe(true);
+          }
+        }
+        for (const k of [...place.delta.props, ...place.delta.library, ...place.delta.polish, ...place.delta.from_batches]) expect(listed.has(k), k).toBe(true);
+        const cards = new Set(d.trades_new.map((t) => t.card));
+        for (const t of place.trades.rows) expect(t.card, t.trade).toMatch(/^tex_room_[a-z_]+_net$/);
+        for (const t of place.trades.rows.filter((x) => x.new)) { expect(cards.has(t.card), t.trade).toBe(true); expect(t.night, t.trade).toBe(t.card.replace(/_net$/, '_night')); }
+        for (const p of place.plots) for (const tr of p.trades) expect(place.trades.rows.map((r) => r.trade), `${p.id} ${tr}`).toContain(tr);
+      });
+      it('6 eye views and 1 top view inside box_km; the board carries every view in three lights at 15, 19 and 22 with a dated photo on disk', () => {
+        const eye = zv.views.filter((v) => v[3] >= 0);
+        expect(eye.length).toBe(6);
+        expect(zv.views.filter((v) => v[3] === -1)).toHaveLength(1);
+        const [x0, x1, y0, y1] = zv.box_km;
+        for (const v of zv.views) {
+          const kx = (v[1] - 621.6) / 1000, ky = (467.2 - v[2]) / 1000;
+          expect(kx >= x0 && kx <= x1 && ky >= y0 && ky <= y1, v[0]).toBe(true);
+        }
+        const mine = bm.filter((v) => v.zone === zone);
+        expect(mine.map((v) => v.id).sort()).toEqual(zv.views.flatMap((v) => ['day', 'dusk', 'night'].map((l) => `${v[0]}_${l}`)).sort());
+        for (const v of mine) {
+          expect(v.id.startsWith(`${key}_`)).toBe(true);
+          expect(v.area).toBe('ito');
+          expect({ day: 15, dusk: 19, night: 22 }[v.id.split('_').pop()]).toBe(v.time);
+          expect(v.real.length).toBeGreaterThan(0);
+          for (const r of v.real) expect(fs.existsSync(path.join(ROOT, r.file)), r.file).toBe(true);
+          if (zone !== 'IT-04' && !v.id.endsWith('_day')) for (const r of v.real) expect(r.source).toMatch(/stands in/);
+        }
+      });
+      it('the facts file lists the zone and carries at least 3 of its facts with check null', () => {
+        expect(facts.zones).toContain(zone);
+        const own = facts.facts.filter((x) => x.id.startsWith(`${key}_`));
+        expect(own.length).toBeGreaterThanOrEqual(3);
+        for (const x of own) expect(x).toMatchObject({ check: null });
+      });
+    });
+  }
+
+  it('the anchors and edge items are pinned by OSM and Wikidata ids', () => {
+    expect(bp.it03.anchors.topra_pillar).toMatchObject({ osm: 'node/11684986917', wikidata: 'Q22806981' });
+    expect(bp.it03.anchors.kotla_wall).toMatchObject({ osm: 'way/97230893', wikidata: 'Q1187568' });
+    expect(bp.it04.anchors.bada_darwaza).toMatchObject({ osm: 'way/370944284', wikidata: 'Q1151529', asi: 'N-DL-37' });
+    expect(bp.it05.anchors.platform).toMatchObject({ osm: 'way/1448399385', wikidata: 'Q1210083' });
+    const names = bp.it04.landmarks.map((l) => l.name).join(' | ');
+    for (const n of ['Pragati Maidan halt', 'Pragati Maidan tunnel and the Ring Road underpass']) expect(names, n).toContain(n);
+    for (const [k, a] of [['it03', 'topra_pillar'], ['it04', 'bada_darwaza'], ['it05', 'platform']]) {
+      const { at, world } = bp[k].anchors[a];
+      expect(world).toEqual([+(at[0] * 1000 + 621.6).toFixed(1), +(-(at[1] * 1000) + 467.2).toFixed(1)]);
+    }
+  });
+
+  it('plan_B7.json: build and gate tasks for the three zones, each with 3 to 5 acceptance lines, its fixed views named, deps inside the plan or real ids', () => {
+    const plan = readJ('harness/state/plan_B7.json');
+    expect(plan).toMatchObject({ batch: 'B7', task: 'P2-599' });
+    const refs = new Set(plan.tasks.map((t) => t.ref));
+    for (const r of ['B7-PROPS', 'B7-LIGHTS', 'B7-GATE']) expect(refs.has(r), r).toBe(true);
+    const views = new Set(['IT-03', 'IT-04', 'IT-05'].flatMap((z) => zvAll[z].views.map((v) => v[0])));
+    for (const t of plan.tasks) {
+      expect(t.accept.length, t.ref).toBeGreaterThanOrEqual(3);
+      expect(t.accept.length, t.ref).toBeLessThanOrEqual(5);
+      expect([...views].some((v) => t.accept.join(' ').includes(v)), `${t.ref} names a fixed view`).toBe(true);
+      for (const dep of t.deps) expect(refs.has(dep) || /^P\d+-\d+$/.test(dep), `${t.ref} dep ${dep}`).toBe(true);
+    }
+    for (const z of ['IT03', 'IT04']) for (const s of ['F', 'A', 'D', 'L']) expect(refs.has(`B7-${z}-${s}`), `${z} ${s}`).toBe(true);
+    for (const s of ['F', 'A', 'D']) expect(refs.has(`B7-IT05-${s}`), `IT05 ${s}`).toBe(true);
+  });
+});
