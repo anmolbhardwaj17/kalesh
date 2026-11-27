@@ -110,8 +110,12 @@ static func _marks(pack: Dictionary) -> void:
 			for i in range(1, cu.size(), 4):
 				cu[i] = w
 			l.custom = cu
-		pack.parts[id] = {"idx": idx, "glass": false, "levels": r.levels, "mount": {"kind": "in", "parent": str(mk.on)}, "hull": "",
-			"damage": {"dent_m": float(w) / 255.0 * 0.12, "breaks": "none", "hold_n": 9000.0, "mass_kg": 0.05}, "budget": 200}
+		# a number plate is held by two screws and hangs by one, then falls (the part table, VEHICLE_PLATFORM.md section
+		# 7; P2-337); a badge stays with its part
+		var plate := str(mk.get("kind", "badge")) == "plate"
+		pack.parts[id] = {"idx": idx, "glass": false, "levels": r.levels, "mount": {"kind": "screws" if plate else "in", "parent": str(mk.on)}, "hull": "",
+			"damage": {"dent_m": float(w) / 255.0 * 0.12, "breaks": "hang_fall" if plate else "none", "hold_n": 200.0 if plate else 9000.0,
+				"mass_kg": 0.5 if plate else 0.05}, "budget": 200}
 		order.append(id)
 	pack.atlas = Sheet.texture()
 

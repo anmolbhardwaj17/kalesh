@@ -55,6 +55,11 @@ var _last_angle := PackedFloat32Array()
 var _mat: ShaderMaterial
 ## The pose level (P2-349): force_level >= 0 fixes it (FULL, WHEELS, NONE), else level() picks it from the camera;
 ## last_level is the one the last tick used. _dt is the sim time since the last pose.
+## Wheel damage (P2-338, damage/wheel_damage.gd apply): each hub's lean (rad about +Z: a bent knuckle, its wheel,
+## disc and caliper with it, the arms aimed at its turned ball joints) and each tyre's flat (m; 0 round: vehicle_p
+## tyre_flat, the down way in the spinning wheel's frame set each pose).
+var lean := PackedFloat64Array()
+var flat := PackedFloat64Array()
 var force_level := -1
 var last_level := FULL
 var _dt := 0.0
@@ -239,9 +244,17 @@ static func forget_view() -> void:
 func pose(dt: float, wheels_only := false) -> void:
 	var rl: Array = L.rear
 	var bf := Layout.beam_frame(_pos[rl[0]], _pos[rl[1]]) if rl.size() == 2 else Transform3D.IDENTITY
+	var bent := not lean.is_empty()
 	for i in hubs.size():
-		hubs[i].transform = Transform3D(bf.basis if i in rl else Basis(Vector3.UP, _yaw[i]), _pos[i])
+		var hb := bf.basis if i in rl else Basis(Vector3.UP, _yaw[i])
+		if bent and lean[i] != 0.0:
+			hb = hb * Basis(Vector3.BACK, lean[i])
+		hubs[i].transform = Transform3D(hb, _pos[i])
 		wheels[i].basis = Basis(Vector3.RIGHT, _angle[i])
+		if bent and flat[i] > 0.0:
+			# the way down (the Lean frame's) in the spinning wheel's own frame, and the squashed hub height
+			var dn := (hb * wheels[i].basis).inverse() * Vector3.DOWN
+			wheels[i].set_instance_shader_parameter("tyre_flat", Vector4(dn.x, dn.y, dn.z, _tyre_r - flat[i]))
 		if dt > 0.0:
 			drawn_rate[i] = -wrapf(_angle[i] - _last_angle[i], -PI, PI) / dt
 		_last_angle[i] = _angle[i]
@@ -249,7 +262,7 @@ func pose(dt: float, wheels_only := false) -> void:
 		return
 	for i: int in L.front:
 		var c: Dictionary = L.corners[i]
-		var p := Layout.front_pose(c, _pos[i])
+		var p := Layout.front_pose(c, _pos[i], Basis(Vector3.BACK, lean[i]) if bent else Basis.IDENTITY)
 		var pair: Array = arms[i]
 		(pair[0] as Node3D).transform = Transform3D(Layout.aim_arm(c.lowerPivot, p.lbj, _arm_len[i][0]), c.lowerPivot)
 		(pair[1] as Node3D).transform = Transform3D(Layout.aim_arm(c.upperPivot, p.ubj, _arm_len[i][1]), c.upperPivot)
@@ -260,6 +273,25 @@ func pose(dt: float, wheels_only := false) -> void:
 		(coils[i] as Node3D).transform = Transform3D(Layout.aim_y(p.seat, p.top, _coil_len[i]), p.seat)
 	var go: Vector3 = L.gearboxOut
 	prop.transform = Transform3D(Layout.aim_y(go, bf * Layout.PINION, _prop_len), go)
+
+
+## The wheel damage onto the rig (P2-338): each hub's lean and each tyre's flat (m); a tyre made round again clears its
+## squash.
+func set_damage(lean_rad: PackedFloat64Array, flat_m: PackedFloat64Array) -> void:
+	if _tyre_r <= 0.0:
+		_tyre_r = tyre_radius()
+	var any := false
+	for i in lean_rad.size():
+		if lean_rad[i] != 0.0 or flat_m[i] != 0.0:
+			any = true
+		if flat_m[i] == 0.0 and i < wheels.size():
+			wheels[i].set_instance_shader_parameter("tyre_flat", Vector4.ZERO)
+	lean = lean_rad if any else PackedFloat64Array()
+	flat = flat_m if any else PackedFloat64Array()
+	pose(0.0)
+
+
+var _tyre_r := 0.0
 
 
 ## The drawn coil length of a wheel's spring (metres, from the posed mesh: its two ends in the world).

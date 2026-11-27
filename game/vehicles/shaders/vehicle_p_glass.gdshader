@@ -9,6 +9,10 @@
 // head lens glows only faintly (its projectors and strip behind carry the light), a red lens a little with the tail lamp
 // and fully with the brake; role 7 (a high stop lamp's lens) only with the brake.
 // Night (P2-455): the glass reflects a warm city glow low over the horizon (`night_glow`), so it never reads pure black.
+// Breaking glass (P2-337, damage/breaking_parts.gd): a cracked pane or lens draws crack lines from each crack's point
+// (`crack_at`: the point in the body mesh's frame, the part id plus the reach in w; a part apart adds its pivot,
+// `dent_shift`): radial lines that wander and fork, broken rings between them, a crushed star at the point; the
+// lines catch the light and stop the view through. A dead lamp's lens (`part_dead`, the bit of its id) glows no more.
 // The vehicle_glass notes follow.
 // Vehicle glass (P2-054): dark tinted, see-through to the interior, a reflective rim at grazing angles. A coloured
 // lens (a red tail lamp cover modelled as glass) keeps its colour. Never takes grime (STYLE_BIBLE.md "Vehicles").
@@ -28,10 +32,17 @@ uniform float lamp_fog = 0.0;
 uniform bool lamp_mask = false;
 // the city's night glow the glass reflects at the horizon (P2-455), linear
 uniform vec4 night_glow : source_color = vec4(0.22, 0.17, 0.13, 1.0);
+uniform ivec4 part_dead = ivec4(0);
+uniform int crack_n = 0;
+uniform vec4 crack_at[12];
+instance uniform vec3 dent_shift = vec3(0.0);
 
 varying float v_cls;
 varying float v_role;
 varying vec3 v_pos;
+varying float v_pid;
+varying float v_dead;
+varying vec3 v_n;
 
 float hash3(vec3 p) {
 	p = fract(p * 0.3183099 + 0.1);
@@ -51,7 +62,15 @@ void vertex() {
 	v_cls = mod(UV2.x, 16.0);
 	v_role = round(CUSTOM0.a * 255.0);
 	v_pos = VERTEX;
+	v_n = NORMAL;
 	int pid = int(round(CUSTOM0.r * 255.0));
+	v_pid = float(pid);
+	v_dead = 0.0;
+	if (pid > 0) {
+		int dw = pid / 30;
+		int dm = dw == 0 ? part_dead.x : (dw == 1 ? part_dead.y : (dw == 2 ? part_dead.z : part_dead.w));
+		v_dead = float((dm >> (pid - dw * 30)) & 1);
+	}
 	if (pid > 0) {
 		int w = pid / 30;
 		int m = w == 0 ? part_hide.x : (w == 1 ? part_hide.y : (w == 2 ? part_hide.z : part_hide.w));
@@ -79,6 +98,66 @@ float lens_on(float role) {
 	return lamp_brake;
 }
 
+float chash(float n) {
+	return fract(sin(n * 127.1 + 311.7) * 43758.5453);
+}
+
+// How much of a pixel is crack line (0..1), for a crack at c with reach R on a pane of normal n: SPOKES radial lines
+// at uneven angles, kinked like a broken line (straight runs between kinks), ending at uneven lengths; short branch
+// lines that start part way out; rings of straight chords between neighbouring spokes (a web), each chord by chance,
+// nearer the point more often; a crushed star at c.
+float crack(vec3 p, vec3 c, float R, vec3 n) {
+	vec3 d = p - c;
+	d -= n * dot(d, n);
+	float r = length(d);
+	if (r > R * 1.05) {
+		return 0.0;
+	}
+	vec3 t = normalize(abs(n.y) < 0.9 ? cross(n, vec3(0.0, 1.0, 0.0)) : cross(n, vec3(1.0, 0.0, 0.0)));
+	vec3 b = cross(n, t);
+	float a = atan(dot(d, b), dot(d, t));
+	float seed = dot(floor(c * 100.0), vec3(1.0, 7.0, 13.0));
+	const float SPOKES = 15.0;
+	float s = (a / 6.2831853 + 0.5) * SPOKES;
+	float pw = max(fwidth(r), 1e-5);
+	float line = 0.0;
+	float kink = r * 16.0 / R;
+	for (int k = -1; k <= 1; k++) {
+		float i = mod(floor(s) + float(k), SPOKES);
+		float h = chash(i + seed);
+		float ai = ((i + 0.15 + 0.7 * h) / SPOKES - 0.5) * 6.2831853;
+		// kinks: the angle offset runs straight between points 1/16 of the reach apart
+		float k0 = chash(floor(kink) + i * 7.3 + seed);
+		float k1 = chash(floor(kink) + 1.0 + i * 7.3 + seed);
+		ai += (mix(k0, k1, fract(kink)) - 0.5) * 0.16 * (0.25 + r / R);
+		float da = abs(mod(a - ai + 3.14159265, 6.2831853) - 3.14159265);
+		float dist = r * sin(min(da, 1.5));
+		float len = R * (0.4 + 0.6 * chash(i + seed + 3.7));
+		float w = 0.0006 + 0.0008 * (1.0 - r / R);
+		line = max(line, (1.0 - smoothstep(w, w + pw * 1.5, dist)) * (1.0 - smoothstep(len * 0.85, len, r)));
+		// a branch from part way out, a little off the spoke
+		float b0 = R * (0.25 + 0.35 * chash(i + seed + 5.1));
+		float ab = ai + (chash(i + seed + 8.3) - 0.5) * 0.5 * (r - b0) / R * 6.0 / SPOKES;
+		float db = abs(mod(a - ab + 3.14159265, 6.2831853) - 3.14159265);
+		float on = step(b0, r) * (1.0 - smoothstep(b0 + R * 0.2, b0 + R * 0.3, r)) * step(0.45, chash(i + seed + 2.2));
+		line = max(line, on * (1.0 - smoothstep(w * 0.8, w * 0.8 + pw * 1.5, r * sin(min(db, 1.5)))));
+	}
+	// rings: straight chords between spoke i and i + 1 at uneven radii
+	float i0 = floor(s);
+	float fa = fract(s);
+	for (int j = 0; j < 4; j++) {
+		float rj = R * (0.07 + 0.15 * float(j) + 0.05 * float(j * j));
+		float ra = rj * (0.8 + 0.4 * chash(i0 * 3.7 + float(j) * 11.0 + seed));
+		float rb = rj * (0.8 + 0.4 * chash(mod(i0 + 1.0, SPOKES) * 3.7 + float(j) * 11.0 + seed));
+		float on = step(0.3 + 0.13 * float(j), chash(i0 * 3.1 + float(j) * 17.0 + seed));
+		float dr = abs(r - mix(ra, rb, fa));
+		line = max(line, on * (1.0 - smoothstep(0.0006, 0.0006 + pw * 1.5, dr)) * step(rj, R));
+	}
+	// the crushed star at the point
+	float star = 1.0 - smoothstep(0.004, 0.016 + 0.008 * sin(a * 7.0 + seed), r);
+	return clamp(max(line, star * 0.85), 0.0, 1.0);
+}
+
 void fragment() {
 	int lc = int(round(v_cls));
 	if (lc >= 5 && lc <= 7) {
@@ -100,7 +179,7 @@ void fragment() {
 		// a file's tail lens (lamp_mask) may be a clear outer cover over the red lamp: it glows the lamp's red, never its
 		// own grey (a clear cover lit by its own colour read as a white patch on braking)
 		vec3 tail_glow = lamp_mask && lc == 6 ? vec3(1.0, 0.03, 0.015) * 0.6 : lcol * 0.9;
-		EMISSION = lc == 5 ? vec3(1.0, 0.95, 0.85) * (lamp_mask ? 0.06 : 0.25) * on : tail_glow * on;
+		EMISSION = (lc == 5 ? vec3(1.0, 0.95, 0.85) * (lamp_mask ? 0.06 : 0.25) * on : tail_glow * on) * (1.0 - v_dead);
 	} else {
 		vec3 c = pow(COLOR.rgb, vec3(2.2));
 		float mx = max(c.r, max(c.g, c.b));
@@ -127,6 +206,30 @@ void fragment() {
 			float horizon = 1.0 - smoothstep(0.0, 0.55, abs(rv.y));
 			vec3 glow = mix(vec3(0.010, 0.012, 0.018), night_glow.rgb, horizon);
 			EMISSION += glow * (0.45 + 0.55 * f) * smoothstep(0.3, 0.8, kit_night);
+		}
+	}
+	// cracks (P2-337): the lines scatter the light (pale, rough, nearly opaque); the view through them is lost
+	if (crack_n > 0) {
+		float cr = 0.0;
+		vec3 p = v_pos + dent_shift;
+		vec3 n = normalize(v_n);
+		for (int k = 0; k < 12; k++) {
+			if (k >= crack_n) {
+				break;
+			}
+			vec4 ca = crack_at[k];
+			if (abs(floor(ca.w) - v_pid) < 0.5) {
+				cr = max(cr, crack(p, ca.xyz, fract(ca.w), n));
+			}
+		}
+		if (cr > 0.0) {
+			// a crack is a fine bright line where the light catches its broken faces, not paint: three quarters cover
+			float cv = cr * 0.75;
+			ALBEDO = mix(ALBEDO, vec3(0.66, 0.69, 0.7), cv);
+			ALPHA = mix(ALPHA, 0.85, cv);
+			ROUGHNESS = mix(ROUGHNESS, 0.45, cv);
+			SPECULAR = mix(SPECULAR, 0.7, cv);
+			EMISSION *= 1.0 - cv;
 		}
 	}
 }
