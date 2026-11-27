@@ -119,7 +119,8 @@
     "emit_tunnel": {"class": "emitter", "family": "tunnel_glow", "exempt": "light emitter: tunnel LED strips and lit sign faces"},
     "overlay_haze": {"class": "overlay", "family": "haze_b", "exempt": "screen overlay: the per-area depth haze box"},
     "overlay_shimmer": {"class": "overlay", "family": "shimmer", "exempt": "screen overlay: the afternoon heat shimmer"},
-    "overlay_exhaust_shimmer": {"class": "overlay", "family": "exhaust_shimmer", "exempt": "screen overlay: the heat shimmer behind a vehicle's exhaust tip (P2-328, game/vehicles/platform/exhaust_fx.gd)"}
+    "overlay_exhaust_shimmer": {"class": "overlay", "family": "exhaust_shimmer", "exempt": "screen overlay: the heat shimmer behind a vehicle's exhaust tip (P2-328, game/vehicles/platform/exhaust_fx.gd)"},
+    "overlay_exhaust_smoke": {"class": "overlay", "family": "exhaust_smoke", "exempt": "particle overlay: the exhaust haze, throttle puffs and engine smoke of a vehicle (P2-545, game/vehicles/platform/exhaust_fx.gd, damage/engine_smoke.gd): soft lit quads, no surface"}
   },
   "shaders": {
     "res://render/materials/lib_surface.gdshader": {"meta": "lib_id"},
@@ -145,8 +146,10 @@
     "res://vehicles/shaders/vehicle_p.gdshader": "vehicle_body",
     "res://vehicles/shaders/vehicle_p_glass.gdshader": "vehicle_glass",
     "res://vehicles/platform/exhaust_shimmer.gdshader": "overlay_exhaust_shimmer",
+    "res://vehicles/platform/exhaust_smoke.gdshader": "overlay_exhaust_smoke",
     "res://characters/rig/lead_look.gdshader": "character_lead",
     "res://world/lod/far_lod.gdshader": "far_city",
+    "res://world/lod/far_floor.gdshader": "far_city",
     "res://world/landmarks/landmark_haze.gdshader": "landmark_far",
     "res://world/landmarks/landmark_haze_far.gdshader": "landmark_far",
     "res://world/landmarks/landmark_haze_air.gdshader": "landmark_far",

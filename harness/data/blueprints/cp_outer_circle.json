@@ -1,0 +1,1454 @@
+{
+ "_doc": "Blueprint of the drawn area cp_outer_circle (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks, clear rings or restyle yet (the first CP-02 and CP-03 area tasks of plan_B4.json widen the drawn area, add the restyle and rebake), so the bake changes nothing. It holds the zone study places of the cinema corner (P2-597 cp02) and the Barakhamba mouth (P2-597 cp03), which the bake ignores. The batch delta of B4 is in cp_inner_circle.json b4_delta.",
+ "area": "cp_outer_circle",
+ "evidence": "cp_outer_circle.md and cp_outer_circle_layout.md; the zone places below name their own photos",
+ "blocks": [],
+ "cp02": {
+  "_doc": "The CP-02 zone study (P2-597): the west arc of the Outer Circle and the cinema corner. Tiles -6_-9, -6_-10 (x -1.5 to -1.25, y 2.0 to 2.5). The drawn area cp_outer_circle reaches only 30 m outside the Outer Circle road (radius 350 m), so most of the box (and the cinema corner) is outside every drawn area: the first CP-02 area task of plan_B4.json widens cp_outer_circle to the box (or draws its own area with a names file) before its restyle. The bake ignores this place. Own target: target board entry cp02_cinema_corner (harness/design/target/CP-02/).",
+  "zone": "CP-02",
+  "task": "P2-597",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/cp_outer_circle_layout.md (Plan, Setbacks, Parking, Owner correction), cp_outer_circle.md; cp_west_edge_sites.md; the block sheet row CP-02; the CP-02 target frames (harness/data/target_board.json cp02_cinema_corner)",
+  "corridor": {
+   "x": [
+    -1.5,
+    -1.25
+   ],
+   "y": [
+    2,
+    2.5
+   ],
+   "lengthM": 1100,
+   "_note": "the west arc of the Outer Circle (only its bulge west of x -1.25 is in the box), Baba Kharak Singh Marg from the circle to the box edge, Shaheed Bhagat Singh Marg, Panchkuian Road and the Shivaji Stadium terminal lanes"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "outer_circle": "Outer Circle w564223494.0 to .2, 17 m one way clockwise (heading north on this arc)",
+   "baba_kharak_singh_marg": "Baba Kharak Singh Marg w24583330.1, w24583332.0, w615556515.0 from the circle at [-1.242, 2.054] south-west to the box edge",
+   "bhagat_singh_marg": "Shaheed Bhagat Singh Marg w31056641.0 and w615556519.* west from the circle at [-1.273, 2.224]",
+   "panchkuian_road": "Panchkuian Road one way pair w125453679.0 and w80926759.5 north-west from [-1.213, 2.373]"
+  },
+  "section": {
+   "_doc": "Every street of CP-02 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "outer_circle_west",
+     "pieces": [
+      "w554665389.0",
+      "w564223494.0",
+      "w564223494.1",
+      "w564223494.2"
+     ],
+     "name": "Outer Circle west arc (one way, clockwise)",
+     "width_m": 17,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 224,
+     "photos_m": {
+      "carriageway": [
+       16,
+       18
+      ],
+      "parking_lane": [
+       5,
+       6
+      ],
+      "footway": [
+       3,
+       4
+      ]
+     },
+     "tile": [
+      "-6_-10",
+      "-6_-9"
+     ],
+     "photo": "cp02_day_p3 (2020-03-21), cp02_day_p2 (2022-11-19)",
+     "rows": [
+      {
+       "part": "outer side",
+       "photos": "a paver footway under big trees, the green railing at the kerb, foot subway stair mouths"
+      },
+      {
+       "part": "inner side",
+       "photos": "the outer block colonnade with a parking lane in front, cars nose-in"
+      }
+     ]
+    },
+    {
+     "lane": "baba_kharak_singh_marg",
+     "pieces": [
+      "w24583330.1",
+      "w24583332.0",
+      "w24583332.1",
+      "w615556515.0",
+      "w24583330.0",
+      "w615556515.0"
+     ],
+     "name": "Baba Kharak Singh Marg (the cinema corner and the temple road)",
+     "width_m": [
+      6.6,
+      9.9
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 269,
+     "photos_m": {
+      "carriageway": [
+       10,
+       14
+      ],
+      "footway": [
+       3,
+       4
+      ],
+      "median": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "-6_-9"
+     ],
+     "photo": "cp02_day_p1 (2020-05-23, the cinema corner stand-in)",
+     "rows": [
+      {
+       "part": "south side",
+       "photos": "the cinema front with its marquee and a painted poster board, the lane by the temple with bangle and flower stalls (quiet ground)"
+      }
+     ]
+    },
+    {
+     "lane": "bhagat_singh_marg",
+     "pieces": [
+      "w615556519.3",
+      "w1393463455.1",
+      "w1393463455.2",
+      "w31056641.0",
+      "w615556519.0",
+      "w615556519.1",
+      "w615556519.2"
+     ],
+     "name": "Shaheed Bhagat Singh Marg (west radial, the subway mouth)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 234,
+     "photos_m": {
+      "carriageway": [
+       6,
+       8
+      ],
+      "footway": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "-6_-9"
+     ],
+     "photo": "cp02_night_p1 (2026-04-02, a corner of the circle at 22:06)",
+     "rows": [
+      {
+       "part": "mouth",
+       "photos": "the crossing at the circle with autos at the signal, the subway stair heads both sides"
+      }
+     ]
+    },
+    {
+     "lane": "panchkuian_road",
+     "pieces": [
+      "w125453679.0",
+      "w80926759.5"
+     ],
+     "name": "Panchkuian Road (one way pair, north-west)",
+     "width_m": [
+      6.6,
+      9.9
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 597,
+     "photos_m": {
+      "carriageway": [
+       7,
+       10
+      ],
+      "median": [
+       2,
+       4
+      ],
+      "footway": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "-6_-10"
+     ],
+     "photo": "wanted: a dated photo of Panchkuian Road at the circle (2019 or later)",
+     "rows": [
+      {
+       "part": "both sides",
+       "photos": "furniture and hardware shops further up, trees, the Blue Line viaduct beyond the box"
+      }
+     ]
+    },
+    {
+     "lane": "jain_mandir_marg",
+     "pieces": [
+      "w1493645473.1",
+      "w1493645473.2",
+      "w44263461.0",
+      "w615556516.0",
+      "w686682898.2",
+      "w686682898.3"
+     ],
+     "name": "Jain Mandir Marg and the Shivaji Stadium terminal lanes",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 393,
+     "photos_m": {
+      "carriageway": [
+       6,
+       7
+      ],
+      "footway": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "-6_-9"
+     ],
+     "photo": "wanted: a dated photo of the Shivaji Stadium terminal lane (2019 or later)",
+     "rows": [
+      {
+       "part": "lane",
+       "photos": "the bus terminal of Shivaji Stadium, a school and temple walls, parked cars"
+      }
+     ]
+    },
+    {
+     "lane": "foot_subway",
+     "pieces": [
+      "w611101892.0"
+     ],
+     "name": "the foot subway under the Outer Circle (level -1)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 6,
+     "photos_m": {
+      "passage": [
+       3,
+       4
+      ]
+     },
+     "tile": [
+      "-5_-9",
+      "-6_-9"
+     ],
+     "photo": "wanted: a dated photo of a CP foot subway mouth (2019 or later)",
+     "rows": [
+      {
+       "part": "mouths",
+       "photos": "a stair under a small canopy with railings at both kerbs (infra_sub_s4_theads)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "C1",
+    "side": "south",
+    "x": [
+     -1.3,
+     -1.265
+    ],
+    "y": [
+     1.995,
+     2.03
+    ],
+    "what": "the cinema corner: Rajmahal Cinema (invented name) at the real spot of PVR Rivoli (OSM node/7040469986) on the corner of the Outer Circle and Baba Kharak Singh Marg; the marquee over the lobby doors, a painted poster board, the lobby front (block sheet interiors)",
+    "buildings": "a two storey cinema building with a flat roof and a rooftop name",
+    "frontage": "the marquee and the lobby doors to the corner, a forecourt with autos",
+    "trades": [
+     "eatery"
+    ],
+    "evidence": "OSM node/7040469986; cp02_day_p1 (2020-05-23, a cinema corner of the same circle)"
+   },
+   {
+    "id": "E1",
+    "side": "west",
+    "x": [
+     -1.31,
+     -1.278
+    ],
+    "y": [
+     2.06,
+     2.2
+    ],
+    "what": "the buildings on the outer side of the west arc: banks (PNB, Axis, SBI), South Indian eateries (Madras Coffee House, Saravana Bhavan), clothes (Nalli), a computer shop, the Central News Agency, Keventers (all OSM nodes)",
+    "buildings": "two to four storey blocks with a colonnade or a covered walk",
+    "frontage": "shopfronts to the outer footway under big trees",
+    "trades": [
+     "bank",
+     "eatery",
+     "cloth",
+     "bookshop",
+     "phones"
+    ],
+    "evidence": "OSM nodes 3242109751, 4389312993, 11449298377, 14081650255, 6161690525"
+   },
+   {
+    "id": "W1",
+    "side": "east",
+    "x": [
+     -1.268,
+     -1.25
+    ],
+    "y": [
+     2.08,
+     2.33
+    ],
+    "what": "the Outer Circle face of the west outer blocks: colonnade, a parking lane, handloom and kiosk (TGSCO Handloom, the S.N. Pandey kiosk, CSB Bank)",
+    "buildings": "two storey colonnade blocks (cp_circle.gd)",
+    "frontage": "colonnade to the Outer Circle",
+    "trades": [
+     "handloom",
+     "bank"
+    ],
+    "evidence": "OSM nodes 11637374307, 11637361167, 11637365580"
+   },
+   {
+    "id": "S1",
+    "side": "middle",
+    "x": [
+     -1.37,
+     -1.33
+    ],
+    "y": [
+     2.1,
+     2.24
+    ],
+    "what": "the Shivaji Stadium bus terminal: bus bays and a shelter (OSM nodes 3947529837, 11779489231), taxis",
+    "buildings": "a low terminal shed",
+    "frontage": "bus bays to Jain Mandir Marg",
+    "trades": [],
+    "evidence": "OSM"
+   },
+   {
+    "id": "D1",
+    "side": "south-west",
+    "x": [
+     -1.44,
+     -1.36
+    ],
+    "y": [
+     2,
+     2.04
+    ],
+    "what": "Delhi Emporium and the Delhi Tourism office on Baba Kharak Singh Marg (OSM nodes 2410180163, 3594992926), Coffee Home",
+    "buildings": "two to three storey institutional blocks",
+    "frontage": "a covered walk to Baba Kharak Singh Marg",
+    "trades": [
+     "handloom",
+     "eatery"
+    ],
+    "evidence": "OSM nodes"
+   },
+   {
+    "id": "Q1",
+    "side": "north-west",
+    "x": [
+     -1.3,
+     -1.27
+    ],
+    "y": [
+     2.3,
+     2.33
+    ],
+    "what": "the Dargah Shah Abdul Salam Faridi (OSM node/6566929640) on the outer side of the arc",
+    "buildings": "a small shrine with a green dome",
+    "frontage": "a gate and a low wall",
+    "trades": [],
+    "quiet": true,
+    "evidence": "OSM node/6566929640; quiet ground under the GAME.md respect rule"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of CP-02: the marquee of Rajmahal Cinema. The cinema is invented by name; it stands at the real spot of PVR Rivoli.",
+   "marquee": {
+    "at": [
+     -1.281,
+     2.006
+    ],
+    "world": [
+     -659.4,
+     -1538.8
+    ],
+    "osm": "node/7040469986 (PVR Rivoli Cinema)",
+    "note": "the marquee (cinema_marquee) over the lobby doors facing the corner, a vertical name blade, a painted poster board; 6 m inside the box south edge (y 2.0)"
+   },
+   "subway_west": {
+    "at": [
+     -1.255,
+     2.229
+    ],
+    "world": [
+     -633.4,
+     -1761.8
+    ],
+    "network": "w611101892.0 (level -1, 3.5 m) under the Outer Circle at Shaheed Bhagat Singh Marg, with w1466377050.0 (pedestrian, level 0)",
+    "note": "the stair heads at both kerbs (infra_sub_s4_theads); the block sheet asks for two foot subways: the signed network has this one in the box; the second is not in the map (a map change goes to the owner), so the anchor task builds one and lists the second as wanted"
+   },
+   "temple_lane": {
+    "at": [
+     -1.33,
+     2.02
+    ],
+    "world": [
+     -708.4,
+     -1552.8
+    ],
+    "note": "the lane by the temple: bangle and flower stalls along Baba Kharak Singh Marg toward the Hanuman Mandir (quiet ground); the temple itself is 65 m south of the box"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "marquee_from_circle",
+    "what": "the marquee from the Outer Circle and from Baba Kharak Singh Marg (views cp02_cinema, cp02_outer_arc)",
+    "band": "the corner y 2.0 to 2.06",
+    "rule": "no tree or hoarding in front of the marquee; trees thinned at the corner"
+   },
+   {
+    "id": "temple_spire",
+    "what": "the Hanuman Mandir spire over the trees (view cp02_temple_lane)",
+    "band": "Baba Kharak Singh Marg x -1.30 to -1.38",
+    "rule": "nothing tall on the south verge between the view and the temple"
+   }
+  ],
+  "wires": {
+   "what": "no overhead wires on the circles (cables underground); a few on the back lanes of Shanti Market",
+   "rule": "no cable across the Inner, Middle or Outer Circle"
+  },
+  "parking": {
+   "what": "a parking lane of nose-in cars on the inner side of the arc, cars under the trees on the outer side, taxis at the Shivaji Stadium terminal, autos at the cinema",
+   "evidence": "cp02_day_p3 (2020), cp02_day_p2 (2022)"
+  },
+  "signage": {
+   "scripts": "English and Hindi",
+   "mix": "colonnade fascias on the inner side (channel letters, light boxes), older painted boards and light boxes on the outer side, the cinema name blade and poster board; green street signs"
+  },
+  "trades": {
+   "_doc": "Shop trades of CP-02 with their room net cards.",
+   "kit": {
+    "colonnade": "kit_colonnade",
+    "note": "the inner face on the colonnade kit; the outer side buildings on the shop kit"
+   },
+   "rows": [
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "South Indian eateries, fast food, the cinema snack counter",
+     "plots": [
+      "C1",
+      "E1",
+      "D1"
+     ]
+    },
+    {
+     "trade": "bank",
+     "card": "tex_room_chandni_chowk_main_bank_net",
+     "what": "bank branches",
+     "plots": [
+      "E1",
+      "W1"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "silk sarees and clothes",
+     "plots": [
+      "E1"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "the news agency",
+     "plots": [
+      "E1"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "computers and phones",
+     "plots": [
+      "E1"
+     ]
+    },
+    {
+     "trade": "handloom",
+     "card": "tex_room_cp_outer_circle_handloom_net",
+     "night": "tex_room_cp_outer_circle_handloom_night",
+     "new": true,
+     "what": "handloom and emporium stores",
+     "plots": [
+      "W1",
+      "D1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b4_delta",
+   "props": [
+    "cinema_marquee",
+    "kit_channel_letters",
+    "newspaper_stand"
+   ],
+   "library": [
+    "parked_sedan",
+    "parked_hatch",
+    "parked_taxi",
+    "parked_auto",
+    "veg_tree_rain_tree",
+    "veg_tree_neem",
+    "plot_cart_icecream",
+    "infra_sub_s4_theads"
+   ],
+   "polish": [
+    "bangle_stall",
+    "cinema_poster_cutout"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the west arc outer footway (ring cp02_arc) and of Baba Kharak Singh Marg in the box (ring cp02_bks), and once per place.",
+   "props": {
+    "arc": {
+     "_doc": "per 100 m of the outer footway of the west arc",
+     "veg_tree_rain_tree": [
+      2,
+      4
+     ],
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "parked_sedan": [
+      6,
+      12
+     ],
+     "parked_hatch": [
+      2,
+      6
+     ],
+     "wall_railing": [
+      6,
+      12
+     ],
+     "lamp_street_pole": [
+      3,
+      4
+     ],
+     "dustbin_street": [
+      1,
+      2
+     ],
+     "road_sign": [
+      0,
+      2
+     ]
+    },
+    "bks": {
+     "_doc": "per 100 m of Baba Kharak Singh Marg, both sides",
+     "parked_auto": [
+      2,
+      8
+     ],
+     "veg_tree_neem": [
+      3,
+      6
+     ],
+     "stall_tarp": [
+      2,
+      6
+     ],
+     "_stall_tarp": "the bangle and flower stalls of the temple lane (stand-in for bangle_stall)",
+     "lamp_street_pole": [
+      3,
+      4
+     ],
+     "plot_barricade": [
+      0,
+      2
+     ]
+    },
+    "once": {
+     "cinema": {
+      "parked_auto": [
+       3,
+       8
+      ],
+      "plot_cart_icecream": [
+       0,
+       1
+      ],
+      "police_booth": [
+       0,
+       1
+      ]
+     },
+     "subway": {
+      "infra_sub_s4_theads": [
+       2,
+       2
+      ],
+      "newspaper_stand": [
+       0,
+       1
+      ]
+     },
+     "terminal": {
+      "bus_stop": [
+       1,
+       2
+      ],
+      "parked_taxi": [
+       3,
+       8
+      ]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json CP-02 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "Outer Circle three lanes of cars, autos and buses; autos queued at the cinema; buses at the terminal",
+      "evidence": "cp02_day_p2 (2022-11-19, autos at the signal)"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "cinema corner day 10 to 40, night 10 to 50 at show time; arc footway day 5 to 25; temple lane day 10 to 40 (Tuesdays and Saturdays more)",
+      "evidence": "cp02_day_p2 (14:42, 2022), cp02_night_p1 (22:06, 2026)"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "cinema goers at the marquee, people crossing at the signal and taking the subway, devotees with flowers and sweets in the temple lane, sellers of bangles and flowers",
+      "evidence": "cp02_day_p2; block sheet purpose"
+     },
+     "12": {
+      "what": "animals",
+      "from": "pigeons at the temple lane, a street dog at the terminal",
+      "evidence": "general"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json CP-02: 7 eye views (1.7 m on foot, 1.4 m in an auto where named) and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone CP-02)",
+   "board": "harness/data/benchmark.json views cp02_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone CP-02",
+   "target": "harness/data/target_board.json cp02_cinema_corner"
+  },
+  "landmarks": [
+   {
+    "name": "Rajmahal Cinema (PVR Rivoli)",
+    "pick": "block sheet anchor (invented name)",
+    "where": "CP-02 plot C1 at OSM node/7040469986, km -1.281, 2.006",
+    "status": "built by the CP-02 anchor task; outside the drawn area cp_outer_circle today (the fronts task widens it)"
+   },
+   {
+    "name": "Hanuman Mandir, Baba Kharak Singh Marg",
+    "pick": "candidate (edge item of the batch)",
+    "where": "its real site OSM node/4881467124 (Prachin Hanuman Mandir), Wikidata Q12459599, at km -1.410, 1.935 (world -788.4, -1467.8): 65 m south of the CP-02 box on the south side of Baba Kharak Singh Marg, in the unzoned tile -6_-8 and outside every drawn area",
+    "status": "listed as outside our zone boxes: the CP-02 views see its lane; the temple is built at its real place only if the owner picks it (quiet ground under the respect rule); the CP-02 dressing task dresses the lane by it inside the box"
+   },
+   {
+    "name": "Shivaji Stadium (Airport Express)",
+    "pick": "edge station, no gate",
+    "where": "metro.json at [-1.773, 1.776], about 300 m south-west of the box",
+    "status": "seen only: nothing to build in this batch"
+   }
+  ],
+  "uses": "M02 route (the getaway past the cinema), M55; fares"
+ },
+ "cp03": {
+  "_doc": "The CP-03 zone study (P2-597): the east arc of the Outer Circle, the Barakhamba mouth and Shanti Market. Tiles -3_-9, -3_-10 (x -0.75 to -0.5, y 2.0 to 2.5). The drawn area cp_outer_circle reaches only 30 m past the Outer Circle (radius 350 m): Shanti Market, the tower lanes and the round tower lie outside every drawn area, so the first CP-03 area task of plan_B4.json widens cp_outer_circle to the box and the round tower plot (or draws its own area with a names file) before its restyle. The bake ignores this place. Own target: target board entry cp03_barakhamba_mouth (harness/design/target/CP-03/).",
+  "zone": "CP-03",
+  "task": "P2-597",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/cp_outer_circle_layout.md (Plan [21], Setbacks, towers), cp_west_edge_sites.md (Statesman House row); the block sheet row CP-03; the CP-03 target frames (harness/data/target_board.json cp03_barakhamba_mouth)",
+  "corridor": {
+   "x": [
+    -0.75,
+    -0.5
+   ],
+   "y": [
+    2,
+    2.5
+   ],
+   "lengthM": 1300,
+   "_note": "the east arc of the Outer Circle, the Barakhamba Road mouth (92 m in the box; the road runs on south-east past the round tower), Shanti Market lane (Connaught Lane), the tower lanes and the east Middle Circle"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "outer_circle": "Outer Circle w572511732.1 to .10, w446922591.0, w760480736.0, 17 m one way clockwise (heading south on this arc)",
+   "barakhamba_road": "Barakhamba Road w578543603.0, w80499778.5 from the circle at [-0.673, 2.052] south-east",
+   "shanti_market": "Connaught Lane (game name Shanti Market) w24582917.0 to .2 east from the circle at [-0.64, 2.277]; w24582918.0 and w1374634869.3 at the south end",
+   "tower_lanes": "the unnamed lanes w1386548336.0, w24582920.0, w24582921.* behind the arc"
+  },
+  "section": {
+   "_doc": "Every street of CP-03 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "outer_circle_east",
+     "pieces": [
+      "w446922591.0",
+      "w562340247.0",
+      "w572511732.1",
+      "w572511732.10",
+      "w572511732.2",
+      "w572511732.3",
+      "w572511732.4",
+      "w572511732.5",
+      "w572511732.6",
+      "w572511732.7",
+      "w572511732.8",
+      "w572511732.9",
+      "w760480736.0"
+     ],
+     "name": "Outer Circle east arc (one way, clockwise)",
+     "width_m": 17,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 513,
+     "photos_m": {
+      "carriageway": [
+       16,
+       18
+      ],
+      "parking_lane": [
+       5,
+       6
+      ],
+      "footway": [
+       3,
+       4
+      ]
+     },
+     "tile": [
+      "-3_-10",
+      "-3_-9"
+     ],
+     "photo": "cp03_night_p1 (2026-04-02)",
+     "rows": [
+      {
+       "part": "inner side",
+       "photos": "the outer blocks (banks, hotels, bars on the first floor) behind the colonnade and a parking lane"
+      },
+      {
+       "part": "outer side",
+       "photos": "a tree line, tower plot walls and gates"
+      }
+     ]
+    },
+    {
+     "lane": "barakhamba_road",
+     "pieces": [
+      "w578543603.0",
+      "w578543603.1",
+      "w80499778.5",
+      "w80499778.5"
+     ],
+     "name": "Barakhamba Road (the mouth)",
+     "width_m": 9.9,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 130,
+     "photos_m": {
+      "carriageway": [
+       9,
+       12
+      ],
+      "median": [
+       1.5,
+       3
+      ],
+      "footway": [
+       2.5,
+       4
+      ]
+     },
+     "tile": [
+      "-3_-9"
+     ],
+     "photo": "cp03_dusk_p1, cp03_dusk_p2 (2022-08-30)",
+     "rows": [
+      {
+       "part": "both sides",
+       "photos": "a continuous canopy, black and yellow median kerbs with markers, zebras, tall boundary walls and the towers behind"
+      }
+     ]
+    },
+    {
+     "lane": "shanti_market",
+     "pieces": [
+      "w1374634869.3",
+      "w24582917.0",
+      "w24582917.1",
+      "w24582917.2",
+      "w24582918.0"
+     ],
+     "name": "Shanti Market (Connaught Lane in the data)",
+     "width_m": [
+      3,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 225,
+     "photos_m": {
+      "carriageway": [
+       3,
+       6
+      ],
+      "shop_line": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "-3_-10",
+      "-3_-9"
+     ],
+     "photo": "wanted: a dated photo of Shankar Market and Connaught Lane (2019 or later)",
+     "rows": [
+      {
+       "part": "both sides",
+       "photos": "one and two storey shop rows (tailors, opticians, a dhaba, printers, cloth), awnings and boards, scooters at the kerb"
+      }
+     ],
+     "note": "The game name of the lane is Shanti Market (network name, nameKind invented); its real name is Connaught Lane and the real market on it is Shankar Market (OSM node/6161987875)."
+    },
+    {
+     "lane": "tower_lanes",
+     "pieces": [
+      "w1040444893.1",
+      "w1386548336.0",
+      "w24582920.0",
+      "w24582920.1",
+      "w24582921.10",
+      "w24582921.11",
+      "w24582921.8",
+      "w24582921.9"
+     ],
+     "name": "the tower plot lanes behind the circle",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 337,
+     "photos_m": {
+      "carriageway": [
+       5,
+       6
+      ],
+      "footway": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "-3_-10",
+      "-3_-9"
+     ],
+     "photo": "cp03_day_p1 (2023-02-18)",
+     "rows": [
+      {
+       "part": "both sides",
+       "photos": "tower forecourts with parking and guard booths behind walls, a bar and restaurants at the lane head (38 Barracks, Ministry of Beer: OSM)"
+      }
+     ]
+    },
+    {
+     "lane": "middle_circle_east",
+     "pieces": [
+      "w23133600.2",
+      "w23133600.3",
+      "w23133600.4",
+      "w23133600.5"
+     ],
+     "name": "Middle Circle (east backs)",
+     "width_m": 9.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 249,
+     "photos_m": {
+      "carriageway": [
+       9,
+       10
+      ],
+      "parked_rows": [
+       2.5,
+       5
+      ]
+     },
+     "tile": [
+      "-3_-10",
+      "-3_-9"
+     ],
+     "photo": "wanted: a dated photo of the Middle Circle backs (2019 or later)",
+     "rows": [
+      {
+       "part": "both kerbs",
+       "photos": "parked rows and back walls, as CP-01"
+      }
+     ]
+    },
+    {
+     "lane": "radial_6_7",
+     "pieces": [
+      "w1375201075.0",
+      "w24577483.0"
+     ],
+     "name": "Radial Roads 6 and 7 (east)",
+     "width_m": [
+      10.8,
+      11.1
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 169,
+     "photos_m": {
+      "carriageway": [
+       10,
+       12
+      ],
+      "footway": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "-3_-10",
+      "-3_-9"
+     ],
+     "photo": "cp03_day_p2 (2022-08-31, Kasturba Gandhi Marg nearby)",
+     "rows": [
+      {
+       "part": "mouths",
+       "photos": "block end pavilions, a green road sign in three scripts, zebra crossings"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "E1",
+    "side": "west",
+    "x": [
+     -0.665,
+     -0.64
+    ],
+    "y": [
+     2.06,
+     2.33
+    ],
+    "what": "the Outer Circle face of the east outer blocks: banks (HDFC, Union Bank), Hotel Bright, a travel agent, bars and restaurants on the first floor (OSM nodes 11799184120 to 11799184125, 11982517603 to 11982519987)",
+    "buildings": "two storey colonnade blocks with hotel floors above",
+    "frontage": "colonnade to the Outer Circle, a parking lane",
+    "trades": [
+     "bank",
+     "eatery",
+     "cafe"
+    ],
+    "evidence": "OSM nodes; facts outer_face_colonnade"
+   },
+   {
+    "id": "B1",
+    "side": "south-west",
+    "x": [
+     -0.75,
+     -0.69
+    ],
+    "y": [
+     2,
+     2.09
+    ],
+    "what": "the Barakhamba corner of the circle: Oxford Bookstore, Samsung, Chaayos, Chili's, Subway, Raymond, the Textile Emporium (OSM)",
+    "buildings": "two storey colonnade blocks, the end pavilion at the mouth",
+    "frontage": "colonnade and the corner pavilion",
+    "trades": [
+     "bookshop",
+     "phones",
+     "cafe",
+     "eatery",
+     "cloth"
+    ],
+    "evidence": "OSM nodes 4936989322, 6224339286, 5647754300, 5647754113, 5647754783"
+   },
+   {
+    "id": "T1",
+    "side": "east",
+    "x": [
+     -0.62,
+     -0.52
+    ],
+    "y": [
+     2.1,
+     2.28
+    ],
+    "what": "the office tower plots behind the arc: towers of 8 to 25 floors set back behind walls and forecourts with parking and guard booths; a bar at the lane head (38 Barracks, Ministry of Beer: OSM); the stair and roof of M62 on the tallest",
+    "buildings": "concrete and glass office towers",
+    "frontage": "walls, gates with guard booths, forecourts",
+    "trades": [
+     "eatery"
+    ],
+    "evidence": "facts towers_set_back; cp03_day_p1 (2023)"
+   },
+   {
+    "id": "M1",
+    "side": "north-east",
+    "x": [
+     -0.6,
+     -0.5
+    ],
+    "y": [
+     2.285,
+     2.36
+    ],
+    "what": "Shanti Market: the low shop rows of the real Shankar Market (OSM node/6161987875) along the lane: tailors, opticians, cloth, printers, a dhaba (Keshav Restaurant, OSM)",
+    "buildings": "one and two storey shop rows, some with a floor of workshops above",
+    "frontage": "shutters, awnings and boards to the lane",
+    "trades": [
+     "tailor",
+     "optician",
+     "cloth",
+     "eatery"
+    ],
+    "evidence": "OSM nodes 6161987875, 2709534496; wanted: a dated photo of Shankar Market"
+   },
+   {
+    "id": "R1",
+    "side": "south",
+    "x": [
+     -0.575,
+     -0.53
+    ],
+    "y": [
+     1.925,
+     1.975
+    ],
+    "what": "the round tower on the Barakhamba corner: Statesman House, a curved stepped concrete tower with a deep recess and a name band; 25 to 75 m south of the box edge",
+    "buildings": "a curved stepped office tower (height wanted)",
+    "frontage": "a forecourt to Barakhamba Road with the Statesman House bus stops (OSM node/3744502773, node/5068213689)",
+    "trades": [],
+    "evidence": "cp03_day_p1 (2023-02-18); cp_west_edge_sites.md; OSM bus stops named Statesman House"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of CP-03: the round tower on the Barakhamba corner. Its real building is Statesman House, which stands just south of the box; the anchor is built at its real spot and seen from the box.",
+   "round_tower": {
+    "at": [
+     -0.552,
+     1.947
+    ],
+    "world": [
+     69.6,
+     -1479.8
+    ],
+    "osm": "between the two OSM bus stops named Statesman House (node/3744502773 at km -0.554, 1.958; node/5068213689 at -0.547, 1.918); no named building in our OSM extract; no Wikidata item (search 2026-11-28 finds only Q68485832, the Kolkata building)",
+    "note": "the anchor task reads the footprint off a fresh OSM fetch or the satellite and builds the curved stepped face; M62 uses its stair and roof (the broadcast roof); a building recipe of its own, as P2-087 names it"
+   },
+   "barakhamba_mouth": {
+    "at": [
+     -0.673,
+     2.052
+    ],
+    "world": [
+     -51.4,
+     -1584.8
+    ],
+    "note": "the junction of the Outer Circle and Barakhamba Road: zebras, the median nose with its kerb markers, the green road sign in three scripts"
+   },
+   "shanti_gate": {
+    "at": [
+     -0.635,
+     2.278
+    ],
+    "world": [
+     -13.4,
+     -1810.8
+    ],
+    "note": "the mouth of Shanti Market lane at the Outer Circle: a painted market name arch or board"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "round_tower_from_mouth",
+    "what": "the round tower down Barakhamba Road from the circle (views cp03_barakhamba_mouth, cp03_statesman)",
+    "band": "Barakhamba Road y 1.95 to 2.05",
+    "rule": "no hoarding or kiosk taller than 3 m on the median or the east verge between the mouth and the tower"
+   },
+   {
+    "id": "towers_over_arc",
+    "what": "the office towers over the outer blocks from the circle (view cp03_outer_east)",
+    "band": "the tower plots x -0.62 to -0.52",
+    "rule": "the outer blocks keep their two storey parapet line; towers stand back behind walls"
+   }
+  ],
+  "wires": {
+   "what": "no overhead wires on the circles (cables underground); a few on the back lanes of Shanti Market",
+   "rule": "no cable across the Inner, Middle or Outer Circle"
+  },
+  "parking": {
+   "what": "a parking lane on the inner side of the arc, tower forecourts full of cars, scooters along Shanti Market",
+   "evidence": "facts outer_parking_lane, towers_set_back"
+  },
+  "signage": {
+   "scripts": "English and Hindi, three scripts on green road signs",
+   "mix": "colonnade fascias on the arc; tower name letters; mixed painted, acrylic and flex boards in Shanti Market"
+  },
+  "trades": {
+   "_doc": "Shop trades of CP-03 with their room net cards.",
+   "kit": {
+    "colonnade": "kit_colonnade",
+    "market": "kit_shop",
+    "note": "the arc on the colonnade kit, Shanti Market on the shop kit, the towers on the office kit"
+   },
+   "rows": [
+    {
+     "trade": "bank",
+     "card": "tex_room_chandni_chowk_main_bank_net",
+     "what": "bank branches",
+     "plots": [
+      "E1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "restaurants, the dhaba, fast food",
+     "plots": [
+      "E1",
+      "B1",
+      "T1",
+      "M1"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "the bookstore at the corner",
+     "plots": [
+      "B1"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "electronics and phones",
+     "plots": [
+      "B1"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "fabric and suiting",
+     "plots": [
+      "B1",
+      "M1"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "market tailors",
+     "plots": [
+      "M1"
+     ]
+    },
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "night": "tex_room_cp_inner_circle_cafe_night",
+     "new": true,
+     "what": "tea and coffee cafes",
+     "plots": [
+      "E1",
+      "B1"
+     ]
+    },
+    {
+     "trade": "optician",
+     "card": "tex_room_cp_inner_circle_optician_net",
+     "night": "tex_room_cp_inner_circle_optician_night",
+     "new": true,
+     "what": "opticians of the market",
+     "plots": [
+      "M1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b4_delta",
+   "props": [
+    "rooftop_bar_canopy",
+    "kit_channel_letters",
+    "kit_end_pavilion"
+   ],
+   "library": [
+    "parked_sedan",
+    "parked_suv",
+    "parked_hatch",
+    "parked_auto",
+    "parked_scooter",
+    "veg_tree_neem",
+    "veg_tree_jamun",
+    "plot_guard_hut",
+    "wall_compound"
+   ],
+   "polish": []
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the east arc outer side (ring cp03_arc), of Barakhamba Road in the box (ring cp03_barakhamba) and of Shanti Market lane (ring cp03_market), and once per place.",
+   "props": {
+    "arc": {
+     "_doc": "per 100 m of the east arc",
+     "veg_tree_neem": [
+      3,
+      6
+     ],
+     "parked_sedan": [
+      6,
+      12
+     ],
+     "parked_suv": [
+      2,
+      4
+     ],
+     "wall_compound": [
+      6,
+      12
+     ],
+     "plot_guard_hut": [
+      0,
+      1
+     ],
+     "lamp_street_pole": [
+      3,
+      4
+     ],
+     "road_sign": [
+      0,
+      2
+     ]
+    },
+    "barakhamba": {
+     "_doc": "per 100 m of Barakhamba Road, both sides",
+     "veg_tree_jamun": [
+      3,
+      6
+     ],
+     "_veg_tree_jamun": "the long canopy (cp03_dusk_p1, p2)",
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "wall_compound": [
+      6,
+      14
+     ],
+     "lamp_street_pole": [
+      3,
+      4
+     ],
+     "road_sign": [
+      1,
+      2
+     ],
+     "traffic_signal": [
+      0,
+      2
+     ]
+    },
+    "market": {
+     "_doc": "per 100 m of Shanti Market lane",
+     "parked_scooter": [
+      8,
+      20
+     ],
+     "parked_hatch": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      2,
+      6
+     ],
+     "electric_box": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      1,
+      3
+     ],
+     "stall_tarp": [
+      0,
+      3
+     ]
+    },
+    "once": {
+     "mouth": {
+      "traffic_signal": [
+       2,
+       4
+      ],
+      "police_booth": [
+       0,
+       1
+      ],
+      "parked_auto": [
+       2,
+       6
+      ]
+     },
+     "tower_gate": {
+      "plot_guard_hut": [
+       1,
+       2
+      ],
+      "plot_barricade": [
+       1,
+       2
+      ]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json CP-03 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "Outer Circle and Barakhamba Road: cars, autos, buses and trucks at speed; scooters in the market",
+      "evidence": "cp03_day_p2 (2022-08-31), cp03_dusk_p1 (2022-08-30)"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "arc footway day 5 to 30; Barakhamba Road footway day 3 to 20, dusk 5 to 25; Shanti Market day 10 to 40, night 2 to 15; tower lanes day 3 to 15 (office hours)",
+      "evidence": "cp03_dusk_p1, p2 (thin footways at 18:32); block sheet schedule office"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "office workers at the tower gates and the tea stalls, guards at the gates, shoppers and tailors in the market, people crossing at the zebras",
+      "evidence": "cp03_day_p1; block sheet purpose"
+     },
+     "12": {
+      "what": "animals",
+      "from": "crows in the canopy, a street dog in the market",
+      "evidence": "general"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json CP-03: 8 eye views (1.7 m on foot, 1.4 m in an auto where named) and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone CP-03)",
+   "board": "harness/data/benchmark.json views cp03_<view>_<day|dusk|night> (27) at hours 15, 19 and 22, each with zone CP-03",
+   "target": "harness/data/target_board.json cp03_barakhamba_mouth"
+  },
+  "landmarks": [
+   {
+    "name": "Statesman House",
+    "pick": "owner watch list (P2-087)",
+    "where": "CP-03 plot R1 at its real spot on Barakhamba Road at km -0.552, 1.947 (world 69.6, -1479.8): 25 to 75 m south of the box in the unzoned tile -3_-8, outside every drawn area",
+    "status": "placed at its real spot by the CP-03 anchor task (two runs, a building recipe); seen from views cp03_barakhamba_mouth, cp03_statesman, cp03_lane_south"
+   },
+   {
+    "name": "Barakhamba towers",
+    "pick": "edge structure (seen from CP-03)",
+    "where": "the towers on Barakhamba Road south of the box toward CP-07 (280 m)",
+    "status": "seen only: blocks of the office kit by the bake; nothing more in this batch"
+   },
+   {
+    "name": "Ranjit Singh flyover",
+    "pick": "edge structure",
+    "where": "the raised deck in the data is Maharaja Ranjeet Singh Marg level 1 (w665921717.0 from km 0.154, 2.520), about 650 m east of the box; the nearer raised deck is the Shivaji Flyover (w74851427.0 from km -0.257, 1.832), about 290 m south-east",
+    "status": "neither is seen from a CP-03 eye view through the canopy: nothing to build in this batch; their deck edges stay with the drive-through finish (DEFERRED.md row of 2026-11-27)"
+   },
+   {
+    "name": "Shivaji Bridge halt",
+    "pick": "edge station (rail halt)",
+    "where": "Wikidata Q12454277 at km -0.277, 2.351, about 223 m east of the box",
+    "status": "seen only: its platform and board belong to the rail layer (P3-006); nothing to build in this batch"
+   },
+   {
+    "name": "Barakhamba Road (Blue Line)",
+    "pick": "edge station, no gate",
+    "where": "metro.json at [-0.435, 1.869], 146 m south-east of the box corner",
+    "status": "seen only: no gate, nothing to build in this batch"
+   }
+  ],
+  "uses": "M02 (the bag), M62 (results: the broadcast roof of the round tower); fares"
+ }
+}

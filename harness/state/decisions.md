@@ -753,3 +753,7 @@ By: builder P2-576.
 Decision: the "slow" swing-out (moving over at speed past a slow body) is off for any agent with a car nobody drives in its path within LOOK_M (24 m), whatever stands between (traffic_geo.gd still_ahead); such an agent stops in the queue and pulls out from standing once blocked. A pull-out behind a still body is judged from the real bumper gap (the scan's room plus STILL_GAP_M).
 Why: golden_pd01_empty_car failed about 1 run in 3: an e-rickshaw behind a scooter slowing into the queue swung out 11 m behind the car and passed it at 3.5 m/s (the owner's order is see it, slow, stop, then pass). The pull-out judged from the scan's room (2 m short) left a scooter on the far side of the lane standing behind the car for the whole watch, and the queue behind it with it. Swinging out past a slow body elsewhere is unchanged.
 By: builder P2-635.
+## 2026-11-28 Target boards approved by the owner's standing words (owner)
+Decision: target board entries built from dated, licensed photos of the real place and game frames from the local games folder count as approved by the owner. No Board page signature and no notice are asked for them. The orchestrator relays his words from inbox mmwzcw9lj with `targetboard.mjs sign` for every new entry when its task merges. The prep lane's tasks no longer add a sign notice.
+Why: the owner, 2026-11-28: "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved". All 246 unsigned frames of 23 entries were signed that day.
+By: orchestrator, owner's words.

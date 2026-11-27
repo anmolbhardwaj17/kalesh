@@ -1,0 +1,77 @@
+{
+ "_doc": "P2-470: eye-level views of stop lines and zebras of the final road map at two rough views (tools/bake/frame/stopcensus.mjs, harness/reports/map/stop_census.json): per arm the middle of its stop line in world metres (y: the marking face height), the unit vector toward its junction (dir). harness/verify/scripts/stop_line_views.js stands the player 25 m back on the arriving lanes and looks along them from 12 m back at eye level (1.6 m). Made on frame bake 130115d1226b21.",
+ "views": [
+  {
+   "id": "ix_dhaula_kuan_jf9809_0",
+   "place": "ix_dhaula_kuan",
+   "junction": "jf9809",
+   "arm": 0,
+   "cls": "primary",
+   "lanes": 3,
+   "zebra": "present",
+   "line": [
+    -3695.2,
+    246.94,
+    1774.1
+   ],
+   "dir": [
+    -0.526,
+    -0.851
+   ]
+  },
+  {
+   "id": "ix_dhaula_kuan_jf9806_1",
+   "place": "ix_dhaula_kuan",
+   "junction": "jf9806",
+   "arm": 1,
+   "cls": "secondary",
+   "lanes": 2,
+   "zebra": "present",
+   "line": [
+    -3531.7,
+    250.62,
+    1780.4
+   ],
+   "dir": [
+    -0.857,
+    0.515
+   ]
+  },
+  {
+   "id": "lm_kashmere_gate_jf4903_0",
+   "place": "lm_kashmere_gate",
+   "junction": "jf4903",
+   "arm": 0,
+   "cls": "tertiary",
+   "lanes": 1,
+   "zebra": "present",
+   "line": [
+    577.6,
+    214.75,
+    -5431.9
+   ],
+   "dir": [
+    0.978,
+    -0.21
+   ]
+  },
+  {
+   "id": "lm_kashmere_gate_jf4870_1",
+   "place": "lm_kashmere_gate",
+   "junction": "jf4870",
+   "arm": 1,
+   "cls": "secondary",
+   "lanes": 2,
+   "zebra": "present",
+   "line": [
+    639.5,
+    214.71,
+    -5430.7
+   ],
+   "dir": [
+    -0.414,
+    -0.91
+   ]
+  }
+ ]
+}

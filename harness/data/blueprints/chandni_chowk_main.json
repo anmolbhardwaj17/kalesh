@@ -721,5 +721,385 @@
    "target": "harness/data/target_board.json pd02_chowk_east (its own frames: harness/design/target/PD-02/ and the owner photos 01, 02, 04)"
   },
   "uses": "M04 (the fixer walks the bazaar crowd and the scooter getaway runs along the Chowk), M06 (the package carried across the Chowk), M57 (a Chowk rooftop), M67 (the dawn drive down the empty Chowk)"
+ },
+ "pd03": {
+  "_doc": "The PD-03 zone study (P2-596): Chandni Chowk, west half, from the PD-02 line at x 0 west to the box edge at x -0.5, 100 m short of the Fatehpuri Masjid gate [-0.6, 4.855] that closes the street (the gate stands in Z-WEST; the views look at it). Both carriageways, the median, both shop-front walks, Katra Resham (real Katra Neel), the Town Hall forecourt, Rai Kedarnath Marg and Shanti Desai Marg to the box edge, and the galis behind the north fronts; tiles -2_-20 and -1_-20 (box_km [-0.5, 0, 4.75, 5]). Same keys as pd02; the bake ignores this place (the area chandni_chowk_main already draws for PD-01 and PD-02, and this study adds nothing it reads). Target frames: target board pd03_chowk_west. Positions in game km; world x = km x * 1000 + 621.6, world z = 467.2 - km y * 1000.",
+  "zone": "PD-03",
+  "task": "P2-596",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/chandni_chowk_main_layout.md (the Chowk plan, both halves); chandni_chowk_main.md; the block sheet row PD-03; target board pd03_chowk_west (day_p1 SBI Chandni Chowk branch 2022-09-10, day_p2 shopfront garlands 2019-08-12, dusk_p1 Fatehpuri forecourt 2019-08-18, dusk_p2 lane wires 2025-04-03, night_p1 2023-08-15); PD.json streets, gates and places; OSM way/265824673 (Delhi Town Hall, projected [-0.186, 4.908])",
+  "corridor": {"x": [-0.5, 0], "y": [4.75, 5], "lengthM": 1800, "_note": "walkable length inside the box, by lane: see section (in_box_m)"},
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "chowk_south": "Chandni Chowk south carriageway w44141357.8 to .12 (6.6 m): [0.022, 4.81] west through [-0.146, 4.82], [-0.196, 4.822], [-0.244, 4.825], [-0.378, 4.832] to [-0.51, 4.84]; .9 and .10 (the Town Hall crossing, x -0.146 to -0.244) carry cars, the rest scooters and walkers",
+   "chowk_north": "Chandni Chowk north carriageway w80940694.2 to .6 (6.6 m): [-0.011, 4.823] west through [-0.146, 4.831], [-0.196, 4.834], [-0.243, 4.836], [-0.377, 4.844] to [-0.442, 4.847]; .1 (PD-04) runs on to the gate",
+   "kedarnath": "Rai Kedarnath Marg w127661012.4 to .8 (6.6 m, all vehicles), the Town Hall east flank: from the Chowk [-0.146, 4.82] north through [-0.145, 4.872], [-0.139, 4.962] to [-0.131, 4.977]",
+   "shanti_desai": "Shanti Desai Marg w1181124061.0 and .1 (6.6 m, all vehicles), the Town Hall west flank: [-0.243, 4.836] north to [-0.241, 4.966]; w80940710.0 joins it to the south carriageway",
+   "forecourt": "The Town Hall forecourt drive w320348686.0 (3.5 m, cars allowed): [-0.24, 4.877] east to [-0.145, 4.872], in front of the Town Hall face",
+   "katra_resham": "Katra Resham (real Katra Neel) w320348717.2 to .9 (1.8 to 6 m, on foot): from the Chowk mouth [-0.377, 4.844] north through [-0.369, 4.895], [-0.361, 4.929], [-0.354, 4.975] to [-0.35, 5.012]",
+   "nai_sarak": "Kitab Sadak (real Nai Sarak) w44141299.0 and .1 (8 m bazaar street, PD-07 block): from the Chowk [-0.196, 4.834] south to [-0.199, 4.763]"
+  },
+  "section": {
+   "_doc": "Every lane of PD-03 inside its box (Kitab Sadak is PD-07 by block but its mouth is in this box; its fronts belong to PD-07).",
+   "lanes": [
+    {
+     "lane": "chowk_south",
+     "pieces": ["w44141357.8", "w44141357.9", "w44141357.10", "w44141357.11", "w44141357.12"],
+     "name": "Chandni Chowk, south carriageway",
+     "width_m": 6.6,
+     "access": {"car": "only .9 and .10", "auto": "only .9 and .10", "scooter": true, "foot": true},
+     "in_box_m": 497,
+     "photos_m": {"walk_each_side": [3, 5], "median": [4, 6], "wall_to_wall": [30, 36]},
+     "tile": ["-2_-20", "-1_-20"],
+     "photo": "pd03_chowk_west day_p2 (2019-08-12) shopfronts; dusk_p2 (2025-04-03) wires; the redeveloped Chowk sections of PD-02 (C7, 2024) for the sandstone walk",
+     "rows": [
+      {"part": "fronts", "photos": "two to four storey shop-houses, arcaded colonial banks, cloth houses with boards stacked to the second floor"},
+      {"part": "walk", "photos": "red sandstone walk 3 to 5 m, no kerb step, octagonal bollards on the bed edge"},
+      {"part": "median", "photos": "the planted median with jaali and planters runs on from PD-02 to the Fatehpuri end"}
+     ]
+    },
+    {
+     "lane": "chowk_north",
+     "pieces": ["w80940694.2", "w80940694.3", "w80940694.4", "w80940694.5", "w80940694.6"],
+     "name": "Chandni Chowk, north carriageway",
+     "width_m": 6.6,
+     "access": {"car": false, "auto": false, "scooter": true, "foot": true},
+     "in_box_m": 431,
+     "photos_m": {"walk_each_side": [3, 5]},
+     "tile": ["-2_-20", "-1_-20"],
+     "photo": "pd03_chowk_west day_p1 (2022-09-10, the SBI front on the north side), dusk_p1 (2019-08-18)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "the Town Hall set back behind its forecourt between x -0.243 and -0.146; banks and cloth houses east of it; Katra Resham mouth and dry fruit houses west of it"
+      }
+     ]
+    },
+    {
+     "lane": "kedarnath",
+     "pieces": ["w127661012.4", "w127661012.5", "w127661012.6", "w127661012.7", "w127661012.8"],
+     "name": "Rai Kedarnath Marg",
+     "width_m": 6.6,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 177,
+     "tile": ["-1_-20"],
+     "photo": "wanted: a dated photo of Rai Kedarnath Marg beside the Town Hall",
+     "rows": [{"part": "west", "photos": "the Town Hall flank and its railing"}, {"part": "east", "photos": "shop-houses with parked scooters"}]
+    },
+    {
+     "lane": "shanti_desai",
+     "pieces": ["w1181124061.0", "w1181124061.1", "w80940710.0"],
+     "name": "Shanti Desai Marg",
+     "width_m": 6.6,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 141,
+     "tile": ["-1_-20"],
+     "photo": "wanted: a dated photo of the Town Hall west side",
+     "rows": [{"part": "east", "photos": "the Town Hall flank"}]
+    },
+    {
+     "lane": "forecourt",
+     "pieces": ["w320348686.0"],
+     "name": "Town Hall forecourt drive",
+     "width_m": 3.5,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 95,
+     "tile": ["-1_-20"],
+     "photo": "wanted: a dated photo of the Delhi Town Hall front from the Chowk (Commons Category:Town Hall, Delhi)",
+     "rows": [{"part": "north", "photos": "the Town Hall face: two storeys of arcades, the central clock and pediment, cream and red"}]
+    },
+    {
+     "lane": "katra_resham",
+     "pieces": ["w320348717.2", "w320348717.3", "w320348717.4", "w320348717.5", "w320348717.6", "w320348717.7", "w320348717.8", "w320348717.9"],
+     "name": "Katra Resham (Katra Neel)",
+     "width_m": [1.8, 6],
+     "access": {"car": false, "auto": false, "scooter": false, "foot": true},
+     "in_box_m": 170,
+     "tile": ["-2_-20", "-1_-20"],
+     "photo": "chandni_chowk_galis.md sources 6, 7 (2019-12-05, haveli lanes of the kind); wanted: a dated photo of Katra Neel and the Chunnamal Haveli",
+     "rows": [
+      {"part": "gate", "photos": "a katra gate at the Chowk mouth (haveli_gate_arch, B1 delta)"},
+      {"part": "fronts", "photos": "cloth and suit wholesalers on platforms, bolts stacked to the ceiling, havelis above"}
+     ]
+    },
+    {
+     "lane": "galis_north",
+     "pieces": ["w755795857.0", "w755795854.0", "w755795856.0", "w1376109493.0", "w1376109495.0", "w1377215634.0"],
+     "name": "the galis behind the north fronts (Gali Talliya, Krishna Gali, Gali Shiv Mandir)",
+     "width_m": [1.8, 4.7],
+     "access": {"car": false, "auto": false, "scooter": "some", "foot": true},
+     "in_box_m": 290,
+     "tile": ["-2_-20"],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, lanes of the kind)",
+     "rows": [{"part": "both", "photos": "house doors, a temple door, store rooms of the Chowk shops"}]
+    },
+    {
+     "lane": "galis_east",
+     "pieces": ["w320348723.0", "w80940696.0", "w1360335943.0", "w1360335935.0", "w1360335935.1", "w1360335930.0", "w253134120.1", "w253134120.1/1", "w1182164534.0"],
+     "name": "the galis north of the Town Hall to the PD-02 line",
+     "width_m": [1.8, 6],
+     "access": {"car": false, "auto": "w1182164534 only", "scooter": true, "foot": true},
+     "in_box_m": 434,
+     "tile": ["-1_-20"],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, lanes of the kind)",
+     "rows": [{"part": "both", "photos": "godowns and store rooms, back doors of the banks"}]
+    },
+    {
+     "lane": "gali_south",
+     "pieces": ["w798855527.0"],
+     "name": "the gali south of the Chowk off Kitab Sadak",
+     "width_m": 1.8,
+     "access": {"car": false, "auto": false, "scooter": true, "foot": true},
+     "in_box_m": 58,
+     "tile": ["-1_-20"],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07)",
+     "rows": [{"part": "both", "photos": "back doors and store rooms"}]
+    },
+    {
+     "lane": "nai_sarak_mouth",
+     "pieces": ["w44141299.0", "w44141299.1"],
+     "name": "Kitab Sadak (Nai Sarak) mouth",
+     "width_m": 8,
+     "access": {"car": false, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 71,
+     "tile": ["-1_-20"],
+     "photo": "target board pd07 frames (2019-04-20 and on, the book and paper street); its fronts are PD-07",
+     "rows": [{"part": "both", "photos": "book and stationery houses (PD-07 fronts)"}]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "W1",
+    "side": "north",
+    "x": [-0.5, -0.377],
+    "y": [4.847, 4.88],
+    "what": "the Fatehpuri end, north: dry fruit and spice houses toward Khari Baoli",
+    "buildings": "three and four storey shop-houses, some with arcades, painted cream and green",
+    "frontage": "open fronts on platforms, bins and trays of dry fruit and sacks",
+    "trades": ["dryfruit", "sweet"],
+    "evidence": "pd03 dusk_p1 (2019-08-18, the Fatehpuri forecourt); meethi_baoli.md C4 (2022-10-21, dry fruit bins)"
+   },
+   {
+    "id": "W2",
+    "side": "north",
+    "x": [-0.377, -0.243],
+    "y": [4.844, 4.875],
+    "what": "Katra Resham mouth and the witness's shop (M05)",
+    "buildings": "shop-houses with haveli faces and jharokhas, the katra gate at x -0.377",
+    "frontage": "cloth and saree houses, a tailor upstairs; the witness's shop is the third front east of the katra gate",
+    "trades": ["cloth", "tailor", "shoes"],
+    "evidence": "pd03 day_p2 (2019-08-12); block sheet PD-03 interiors"
+   },
+   {
+    "id": "W3",
+    "side": "north",
+    "x": [-0.243, -0.146],
+    "y": [4.836, 4.93],
+    "what": "the Town Hall and its forecourt (civic, quiet ground)",
+    "buildings": "the Town Hall (1866), two storeys of arcades with the clock and pediment in the middle, set back behind a railing, a lawn and the forecourt drive",
+    "frontage": "no shops: railing, gate piers, a statue plinth, trees",
+    "trades": [],
+    "evidence": "OSM way/265824673; block sheet anchor; wanted: a dated photo of the front"
+   },
+   {
+    "id": "W4",
+    "side": "north",
+    "x": [-0.146, 0],
+    "y": [4.823, 4.87],
+    "what": "banks and cloth houses to the PD-02 line",
+    "buildings": "colonial bank fronts with columns and arched windows (the SBI Chandni Chowk branch kind), shop-houses between",
+    "frontage": "bank doors under arcades, ATMs, cloth houses, a chemist",
+    "trades": ["bank", "cloth", "chemist"],
+    "evidence": "pd03 day_p1 (2022-09-10, SBI Chandni Chowk branch)"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [-0.5, -0.378],
+    "y": [4.79, 4.837],
+    "what": "Fatehpuri end, south, to the Kucha Shayar (Ballimaran) mouth",
+    "buildings": "shop-houses, an old sarai front",
+    "frontage": "dry fruit, shoes, utensils at the Ballimaran corner",
+    "trades": ["dryfruit", "shoes"],
+    "evidence": "pd03 dusk_p1 (2019-08-18); chandni_chowk_galis.md PD-06 corner"
+   },
+   {
+    "id": "S2",
+    "side": "south",
+    "x": [-0.378, -0.244],
+    "y": [4.79, 4.832],
+    "what": "between the Ballimaran and Kucha Gulab Rai mouths",
+    "buildings": "four storey shop-houses with balconies",
+    "frontage": "cloth, a sweet shop with a frying front, a snack eatery",
+    "trades": ["cloth", "sweet", "eatery"],
+    "evidence": "pd03 day_p2 (2019-08-12)"
+   },
+   {
+    "id": "S3",
+    "side": "south",
+    "x": [-0.244, -0.196],
+    "y": [4.79, 4.825],
+    "what": "to the Kitab Sadak (Nai Sarak) mouth",
+    "buildings": "shop-houses",
+    "frontage": "books and stationery spilling round from Nai Sarak, a sweet shop on the corner",
+    "trades": ["bookshop", "sweet"],
+    "evidence": "target board pd07 frames (the book street)"
+   },
+   {
+    "id": "S4",
+    "side": "south",
+    "x": [-0.196, 0],
+    "y": [4.79, 4.822],
+    "what": "Nai Sarak to the PD-02 line",
+    "buildings": "shop-houses and one more bank front",
+    "frontage": "cloth, phones, a bank, sweets",
+    "trades": ["cloth", "phones", "bank", "sweet"],
+    "evidence": "pd03 day_p2 (2019-08-12), dusk_p2 (2025-04-03)"
+   },
+   {
+    "id": "K1",
+    "side": "both",
+    "x": [-0.39, -0.34],
+    "y": [4.844, 5],
+    "what": "Katra Resham (Katra Neel) inside the gate",
+    "buildings": "havelis on a narrow court lane, the Chunnamal Haveli kind (niche landmark, LANDMARKS_BY_DISTRICT.md)",
+    "frontage": "cloth and suit wholesalers on raised platforms",
+    "trades": ["cloth"],
+    "evidence": "chandni_chowk_galis.md sources 6, 7 (2019-12-05)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-03: the Town Hall and the mosque gate closing the street. The witness's shop is the M05 place.",
+   "town_hall": {
+    "plot": "W3",
+    "at": [-0.186, 4.908],
+    "world": [435.6, -4440.8],
+    "note": "the Town Hall at its OSM footprint centre (way/265824673), its face to the Chowk at about y 4.885 behind the forecourt drive; built by the PD-03 anchor task as a landmark recipe (lm_town_hall, new), clock lit at night (view pd03_town_hall, pd03_nai_sarak_mouth)"
+   },
+   "mosque_gate": {
+    "at": [-0.6, 4.855],
+    "world": [21.6, -4387.8],
+    "note": "the Fatehpuri Masjid gate (PD.json gates), 100 m past the box edge in Z-WEST; today a stand-in (LANDMARKS_STATUS.md); seen down the street from pd03_fatehpuri_west and pd03_east_end. Its build is PD-04 edge work (B1); PD-03 only keeps the sightline"
+   },
+   "witness_shop": {
+    "plot": "W2",
+    "at": [-0.352, 4.85],
+    "world": [269.6, -4382.8],
+    "note": "M05: a cloth shop on the north walk, the third front east of the Katra Resham gate; its interior is a shop front room (one counter, bolts, a mattress floor), built by the PD-03 fronts task"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "fatehpuri_gate",
+    "what": "the Fatehpuri Masjid gate closing the street, seen from the whole west half (views pd03_fatehpuri_west, pd03_east_end)",
+    "band": "both carriageways x -0.5 to 0",
+    "rule": "no gantry, banner or hoarding across the Chowk above 4 m; median trees trimmed under 6 m in the last 120 m"
+   },
+   {
+    "id": "town_hall_clock",
+    "what": "the Town Hall clock from the Kitab Sadak mouth and the walk (views pd03_nai_sarak_mouth, pd03_town_hall)",
+    "band": "x -0.21 to -0.16",
+    "rule": "no tree or kiosk in front of the clock bay on the forecourt; the forecourt railing under 1.5 m"
+   }
+  ],
+  "wires": {
+   "what": "cables on the north and south fronts bundled at first floor; few spans across the redeveloped Chowk (as PD-02)",
+   "rule": "no span over the carriageways under 6 m; the Katra Resham mouth keeps its tangle at the gate"
+  },
+  "parking": {
+   "what": "no parking on the Chowk; cycle rickshaws wait at the Town Hall crossing and the Nai Sarak mouth; cars and scooters park along Rai Kedarnath Marg and Shanti Desai Marg",
+   "evidence": "final_network.json access; PD.json access (car free 9 to 21)"
+  },
+  "signage": {
+   "scripts": "Hindi and English, Urdu on older boards; banks in their house colours (SBI blue)",
+   "mix": "the Chowk mix: 45 percent painted and stacked boards, 25 percent glow boxes, 15 percent flex, 15 percent bank and civic signs"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-03, each with its room net card. This area keeps the golden cards; a new trade is named tex_room_chandni_chowk_main_<trade>_net and _night (not registered yet; registered by the B2 props round). eatery is the PD-02 card (planned there).",
+   "rows": [
+    {"trade": "cloth", "card": "tex_room_cloth_net", "what": "saree, suiting and wholesale cloth houses", "plots": ["W2", "W4", "S2", "S4", "K1"]},
+    {"trade": "dryfruit", "card": "tex_room_dryfruit_net", "what": "dry fruit and spice houses toward Khari Baoli", "plots": ["W1", "S1"]},
+    {"trade": "sweet", "card": "tex_room_sweet_net", "what": "halwais with a frying front", "plots": ["W1", "S2", "S3", "S4"]},
+    {"trade": "shoes", "card": "tex_room_shoes_net", "what": "shoe shops", "plots": ["W2", "S1"]},
+    {"trade": "tailor", "card": "tex_room_tailor_net", "what": "a tailor above a cloth house", "plots": ["W2"]},
+    {"trade": "chemist", "card": "tex_room_chemist_net", "what": "a chemist", "plots": ["W4"]},
+    {"trade": "bookshop", "card": "tex_room_bookshop_net", "what": "books and stationery at the Nai Sarak corner", "plots": ["S3"]},
+    {"trade": "phones", "card": "tex_room_phones_net", "what": "phone accessories", "plots": ["S4"]},
+    {"trade": "eatery", "card": "tex_room_eatery_net", "what": "a snack eatery with a counter at the front (the PD-02 card)", "plots": ["S2"]},
+    {
+     "trade": "bank",
+     "card": "tex_room_chandni_chowk_main_bank_net",
+     "night": "tex_room_chandni_chowk_main_bank_night",
+     "new": true,
+     "what": "an old bank hall behind glazed arches: counters with grilles, ceiling fans, a wooden partition, a strong room door; NEW",
+     "plots": ["W4", "S4"]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b2_delta",
+   "props": [],
+   "shared": ["bunting_festoon", "spice_sack_row", "haveli_gate_arch"],
+   "library": ["parked_cycle_rick", "parked_scooter", "kit_goods_sacks", "animal_pigeon"],
+   "polish": ["shop_platform"]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the Chowk inside PD-03 (both carriageways, the median and both walks, ring pd03_chowk) and of Katra Resham (ring pd03_katra), and once at the two places. Golden Chowk numbers are kept only where the PD-03 photos agree (the quieter end: fewer stalls); the rest from the photos named.",
+   "props": {
+    "chowk": {
+     "_doc": "per 100 m of the Chowk in PD-03",
+     "cc_bollard_octagonal": [140, 170],
+     "_cc_bollard_octagonal": "golden; the redevelopment runs to the Fatehpuri end (pd03 dusk_p1)",
+     "cc_planter_terracotta": [10, 18],
+     "cc_lamp_heritage": [8, 10],
+     "cc_median_fence": [60, 80],
+     "veg_median_shrub": [4, 5],
+     "cc_kiosk_sandstone": [1, 4],
+     "_cc_kiosk_sandstone": "fewer than PD-02: the quieter end",
+     "dustbin_street": [1, 2],
+     "kit_cables": [2, 5],
+     "handcart": [1, 4],
+     "stall_tarp": [0, 2],
+     "_stall_tarp": "few hawkers on the west half (pd03 day_p2)",
+     "parked_cycle_rick": [2, 6],
+     "_parked_cycle_rick": "waiting at the crossings",
+     "bunting_festoon": [1, 4],
+     "_bunting_festoon": "shared kind of pd02.delta; along the cloth fronts",
+     "spice_sack_row": [2, 6],
+     "_spice_sack_row": "shared kind of b1_delta; dry fruit and spice fronts of W1 and S1 only"
+    },
+    "katra": {
+     "_doc": "per 100 m of Katra Resham",
+     "kit_goods_sacks": [2, 6],
+     "_kit_goods_sacks": "cloth bales in sacking",
+     "kit_cables": [6, 12],
+     "electric_box": [1, 3],
+     "parked_scooter": [0, 2],
+     "animal_pigeon": [2, 8]
+    },
+    "once": {
+     "pd03_town_hall_forecourt": {"wall_railing": [1, 1], "police_booth": [0, 1], "plot_bench": [2, 4], "_note": "the forecourt railing, a booth and benches"},
+     "pd03_witness_shop": {"haveli_gate_arch": [1, 1], "_note": "the Katra Resham gate beside the witness's shop (shared kind of b1_delta)"}
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json PD-03 rows",
+    "walk": "fewer walkers than PD-02 (block sheet: the quieter end); pd03 day_p2 (2019-08-12) about 20 to 40 in a front view",
+    "rickshaws": "cycle rickshaws on the walk by day (car free 9 to 21)",
+    "night": "shutters down by 21:00 on the west half; the Fatehpuri forecourt busy at prayer times"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-03: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone PD-03)",
+   "board": "harness/data/benchmark.json views pd03_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-03",
+   "target": "harness/data/target_board.json pd03_chowk_west (zone PD-03)"
+  },
+  "landmarks": {
+   "town_hall": "famous (LANDMARKS_BY_DISTRICT.md): placed at its OSM footprint, missing today (LANDMARKS_STATUS.md); built by the PD-03 anchor task",
+   "fatehpuri_masjid": "famous, stand-in today, outside the box (PD-04 edge, B1)",
+   "katra_neel": "niche (Chunnamal Haveli, Katra Neel): the Katra Resham haveli fronts"
+  },
+  "uses": "M05 (the witness's shop), M06 (the package across the Chowk), M63 (the roof chase passes overhead), M67 (the dawn drive to the mosque); chain 2"
  }
 }

@@ -1,6 +1,7 @@
 ## The edge layer of the frame set in the composite city (P2-468): the grey world's exits, closed arms, side closures,
 ## gates, backdrop strips and map edge (grey_edges.gd, the frame folder's edges.json) in normal play, for the frame,
 ## framerim and rim tiles only: no box, strip or label stands on a pilot tile (the pilot draws its own street there),
+## and no label is drawn at all (P2-632: the place names float in the air; they are the grey test's, counted only),
 ## and on a rim or framerim tile only those off the pilot ground (tiles_city/edges_keep.json, tools/bake/sources/rimtiles.ts).
 ## Off the boot path: edges.json (2.7 MB) is read and sorted into 1 km cells on a worker from setup, and the cells are
 ## built after the city is ready, nearest the player first, one cell a frame (the mission sets last, in one node).
@@ -11,6 +12,9 @@ const WorldFrame := preload("res://geo/world_frame.gd")
 var city: Node3D = null
 ## Boxes, strips and labels left out because they stand on a pilot tile.
 var on_pilot := 0
+## Place labels of the edge layer not drawn (P2-632): the floating names and closure reasons are the grey test's
+## review text (--grey), never drawn in normal play.
+var labels_left_out := 0
 ## Cells built so far and in all.
 var cells_built := 0
 var cells_total := 0
@@ -143,13 +147,14 @@ func _process(_delta: float) -> void:
 	var cell: Dictionary = _out.cells[key]
 	_build_boxes(_out.mats, cell.boxes)
 	_build_strips(_out.stripMats, cell.strips)
-	_build_labels(cell.labels)
+	labels_left_out += (cell.labels as Array).size()
 	cells_built += 1
 
 
 func info() -> Dictionary:
 	var out := super.info()
 	out["onPilotLeftOut"] = on_pilot
+	out["labelsLeftOut"] = labels_left_out
 	out["cells"] = cells_built
 	out["cellsTotal"] = cells_total
 	out["pending"] = _task >= 0 or not _todo.is_empty() or not _sets_done

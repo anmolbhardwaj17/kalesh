@@ -143,7 +143,10 @@ func hook(a: Array) -> Dictionary:
 			# the grey world's edge layer (P2-193, game/world/systems/grey_edges.gd)
 			var ge: Node = city.get("grey_edges")
 			if ge == null:
-				return {"ok": false, "error": "city(edges): no edge layer (the grey world only, --grey)"}
+				# the composite city's frame edge layer (P2-468, city_edges.gd)
+				ge = city.get_meta("city_edges", null)
+			if ge == null:
+				return {"ok": false, "error": "city(edges): no edge layer (the grey world, --grey, or the composite city)"}
 			if o.has("sets"):
 				ge.open_sets(bool(o.sets))
 			return {"ok": true, "result": {"info": ge.info(), "sites": ge.find(str(o.get("kind", "")), o.get("near", null), int(o.get("limit", 0)))}}
