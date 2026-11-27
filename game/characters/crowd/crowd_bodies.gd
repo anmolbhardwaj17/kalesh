@@ -54,6 +54,38 @@ var _cone_dir := Vector3.FORWARD
 var _cone_cos := -2.0
 
 
+## (P2-517) Starts loading every built body on the engine's loader threads (at the world's start), so the first zone
+## that wakes takes them ready: loading them on the wake's tick took about 60 ms in one frame as a car came into PD-01.
+static func prefetch() -> void:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
+	if not (data is Dictionary):
+		return
+	for b: Dictionary in data.get("bodies", []):
+		var path := str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res"
+		if ResourceLoader.exists(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_request(path)
+
+
+## Takes the prefetched bodies nobody used (no zone woke): a threaded load left open at exit leaks its resource.
+static func drop_prefetch() -> void:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
+	if not (data is Dictionary):
+		return
+	for b: Dictionary in data.get("bodies", []):
+		var path := str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res"
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_get(path)
+
+
+## A built body: from the prefetch when it was asked for (waits for it if it is still loading), else loaded now.
+static func _built(path: String) -> Resource:
+	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		var r := ResourceLoader.load_threaded_get(path)
+		if r != null:
+			return r
+	return load(path)
+
+
 ## Loads every built body. False (and `error`) when the data or a built file is missing: the caller draws nobody.
 func setup(max_people: int, bounds: AABB) -> bool:
 	capacity = max_people
@@ -68,7 +100,7 @@ func setup(max_people: int, bounds: AABB) -> bool:
 		if not ResourceLoader.exists(path):
 			error = "body %s is not built (%s): run node tools/characters/crowd_build.mjs" % [b.id, path]
 			return false
-		var built: Dictionary = (load(path) as Resource).get_meta("crowd", {})
+		var built: Dictionary = _built(path).get_meta("crowd", {})
 		if built.is_empty():
 			error = "%s has no crowd data" % path
 			return false

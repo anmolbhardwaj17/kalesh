@@ -16,6 +16,7 @@ const Spots := preload("res://ai/people_spots.gd")
 const Checks := preload("res://ai/people_checks.gd")
 const Animals := preload("res://ai/street_animals.gd")
 const Layout := preload("res://ai/people_layout.gd")
+const Wake := preload("res://ai/people_wake.gd")
 const DATA := "res://data/people/zones.json"
 ## The body pool. The PD-01 zone asks for 222 by day and 262 at dusk plus its spots (P2-444, the denser Chowk); 260
 ## clamped the dusk peak (alive 260 of 263 wanted, P2-461), so the pool has room for the peak and the come-and-go.
@@ -24,6 +25,9 @@ const CAPACITY := 300
 ## and with it already there.
 const WAKE_FAR_US := 900
 const WAKE_NEAR_US := 5000
+## (P2-517) Microseconds a tick for the end of a wake (the stands laid out, the people put down): all at once it took
+## 50 to 58 ms in one tick as a car came into PD-01 at speed.
+const FINISH_US := 3000
 ## A walk grid cell is free when a body with this much room round it fits at its middle (m): a walker anywhere in
 ## the cell (a quarter metre along, 15 cm across from the middle) is then clear by the checks' own body.
 const GRID_ROOM := 0.3
@@ -80,6 +84,14 @@ var _hints := {}
 var _bounds := Rect2()
 var _corridor := PackedVector2Array()
 var _poll := 0
+## (P2-517) The end of a wake in slices once the walk grids are done: 0 grids, 1 links, 2 stands (_layout), 3 people
+## (_fill_si, _fill_pi: the next stand and path to fill), 4 the animals, then awake.
+var _finish := 0
+## (P2-517) The start of a wake in parts (people_wake.gd prep_step): 0 to 4, then the walk grids.
+var _prep := 0
+var _layout := {}
+var _fill_si := 0
+var _fill_pi := 0
 
 
 ## People are there when the game is played; a harness run (--verify) and the grey world get them only when asked
@@ -105,6 +117,7 @@ func setup(world: Node3D) -> void:
 		print("people: %s" % error)
 		return
 	data = d
+	CrowdBodies.prefetch()
 	var off: Array = city.index.raw.get("offset", [0.0, 0.0])
 	_offset = Vector2(float(off[0]), float(off[1]))
 
@@ -116,6 +129,8 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if SimClock.sim_tick.is_connected(_tick):
 		SimClock.sim_tick.disconnect(_tick)
+	if bodies == null and not data.is_empty():
+		CrowdBodies.drop_prefetch()
 
 
 ## Game km (final_network.json: x east, y north) to world metres (x, z).
@@ -137,13 +152,14 @@ func _tick(dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	ticks += 1
 	var focus := _focus()
+	var was_awake := state == "awake"
 	match state:
 		"asleep":
 			_poll += 1
 			if _poll % 10 == 0:
 				_try_wake(focus)
 		"waking":
-			_wake_step()
+			Wake.step(self)
 		"awake":
 			var c := km(zone.centre_km)
 			if Vector2(focus.x - c.x, focus.z - c.y).length() > float(zone.get("sleep_m", 520.0)):
@@ -152,6 +168,10 @@ func _tick(dt: float) -> void:
 				_step(dt, focus)
 	if bodies != null:
 		bodies.tick(dt, focus, get_viewport().get_camera_3d())
+	# the awake tick's cost only: a wake's slices have their own numbers (`wake`), and its 20 or so 3 to 5 ms ticks
+	# (P2-517) would stand for the street's tick in a sample taken soon after it woke
+	if not was_awake or state != "awake":
+		return
 	if tick_us.size() >= 240:
 		tick_us.remove_at(0)
 	tick_us.append(Time.get_ticks_usec() - t0)
@@ -192,76 +212,15 @@ func _wake(zid: String, z: Dictionary) -> void:
 	_corridor = PackedVector2Array()
 	for p: Variant in z.get("corridor_km", []):
 		_corridor.append(km(p))
-	scan.load_things(city.index, city.index.folder, _bounds)
-	scan.props = city.get("dressing")
-	scan.load_lanes(city.lanes, _bounds)
-	if bodies == null:
-		bodies = CrowdBodies.new()
-		bodies.name = "Bodies"
-		add_child(bodies)
-		var y0: float = city.ground_at(_bounds.get_center().x, _bounds.get_center().y, NAN, false, true).y
-		if not bodies.setup(CAPACITY, AABB(Vector3(_bounds.position.x - 30.0, y0 - 40.0, _bounds.position.y - 30.0), Vector3(_bounds.size.x + 60.0, 90.0, _bounds.size.y + 60.0))):
-			error = bodies.error
-			print("people: %s" % error)
-			state = "asleep"
-			data = {}
-			return
-		animals = Animals.new()
-		animals.name = "Animals"
-		add_child(animals)
-		animals.setup(self, bodies.get_child(0).custom_aabb)
 	walk = Walk.new()
 	walk_us = 0
+	_prep = 0
+	_finish = 0
 	_wake_t0 = Time.get_ticks_msec()
 	_wake_ticks = 0
 	_wake_worst = 0
 	path_defs.clear()
 	_queue.clear()
-	for p: Dictionary in z.get("paths", []):
-		var pts := PackedVector3Array()
-		for q: Variant in p.pts_km:
-			var w := km(q)
-			# the ground, never a street prop on it (a stall roof read as ground lifted a whole stretch of a path 2.5 m: P2-299)
-			pts.append(Vector3(w.x, float(city.ground_at(w.x, w.y, NAN, false, true).y), w.y))
-		var pi := walk.add_path(str(p.id), pts, float(p.half))
-		path_defs.append({"def": p, "walkers": 0})
-		for i in int(walk.paths[pi].ns):
-			_queue.append([pi, i])
-
-
-## A slice of the walk grids: each cell asks the world whether a body fits there and how high the ground is.
-func _wake_step() -> void:
-	var space := get_world_3d().direct_space_state
-	# by the clock: a little a tick while the camera is still on its way (no hitch in play), a lot when it stands in
-	# the zone already (a start or a jump there: the world is loading anyway and the street should not stay empty)
-	var c := km(zone.centre_km)
-	var focus := _focus()
-	var near := Vector2(focus.x - c.x, focus.z - c.y).length() < float(zone.get("near_m", 170.0))
-	var t_start := Time.get_ticks_usec()
-	var until := t_start + (WAKE_NEAR_US if near else WAKE_FAR_US)
-	while not _queue.is_empty() and Time.get_ticks_usec() < until:
-		var job: Array = _queue.pop_back()
-		var pi := int(job[0])
-		var i := int(job[1])
-		Layout.grid_row(self, space, pi, i)
-	_wake_ticks += 1
-	_wake_worst = maxi(_wake_worst, int(Time.get_ticks_usec() - t_start))
-	if _queue.is_empty():
-		for e: Array in _edges:
-			var ep: Dictionary = walk.paths[int(e[0])]
-			walk.set_cell(int(e[0]), int(e[1]), int(e[2]), false, (ep.ys as PackedFloat32Array)[int(e[1]) * int(ep.nl) + int(e[2])])
-		skipped["edges"] = _edges.size() / 2
-		_edges.clear()
-		walk.link(float(zone.get("join_m", 1.5)))
-		Layout.stands(self)
-		state = "awake"
-		_reconcile(true)
-		bodies.set_night(float(Spots.light_weights(DayClock.hour).night))
-		animals.wake(zone)
-		animals.tick(0.0, DayClock.hour, _focus(), true)
-		awake = true
-		wake = {"ms": Time.get_ticks_msec() - _wake_t0, "ticks": _wake_ticks, "worstTickUs": _wake_worst}
-		print("people: zone %s awake, %d people (%d walking), %d paths, %d stands" % [zone_id, people.size(), walk.count, walk.paths.size(), stands.size()])
 
 
 static func _flat(p: Vector3) -> Vector2:

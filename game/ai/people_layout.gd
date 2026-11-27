@@ -35,52 +35,83 @@ static func stand_ok(pp: Node, p: Vector2, allow_lane: bool) -> Dictionary:
 
 
 static func stands(pp: Node) -> void:
+	var job := stands_begin(pp)
+	while not stands_step(pp, job, 0):
+		pass
+
+
+## (P2-517) The stands and spots laid out a few at a time: stands_begin, then stands_step until it answers true. Laying
+## out the PD-01 zone at once took 22 ms in one tick as a car came in at speed (every slot is asked of the world).
+static func stands_begin(pp: Node) -> Dictionary:
 	pp.stands.clear()
-	var night := float(pp.zone.get("night_share", 0.1))
 	var taken: Array[Vector2] = []
-	for s: Dictionary in pp.zone.get("stands", []):
-		var def := s.duplicate()
-		if s.get("face_km") is Array:
-			def["face"] = pp.km(s.face_km)
-		var ring := PackedVector2Array()
-		for q: Variant in s.get("ring_km", []):
-			ring.append(pp.km(q))
-		var line := PackedVector2Array()
-		for q: Variant in s.get("line_km", []):
-			line.append(pp.km(q))
-		var rng := RandomNumberGenerator.new()
-		rng.seed = hash(str(s.id)) + int(pp.zone.get("seed", 1))
-		var heights := {}
-		var slots := Spots.layout(def, ring, line, Spots.most(s, night), rng, func(p: Vector2) -> bool:
-			# clear of the world and of every stand laid out before this one (pp.stands may overlap)
-			for t: Vector2 in taken:
-				if t.distance_to(p) < Spots.BODY_GAP:
-					return false
-			var pr := stand_ok(pp, p, false)
-			heights[p] = float(pr.y)
-			return bool(pr.ok))
-		for sl: Dictionary in slots:
-			taken.append(sl.pos)
-		for sl: Dictionary in slots:
-			var p: Vector2 = sl.pos
-			sl["pos"] = Vector3(p.x, float(heights[p]), p.y)
-			sl["person"] = -1
-		pp.stands.append({"def": s, "slots": slots, "night": night})
-	for s: Dictionary in pp.zone.get("spots", []):
-		var at: Vector2 = pp.km(s.at_km)
-		var heading := deg_to_rad(float(s.get("heading", 0.0)))
-		if s.get("face_km") is Array:
-			var d: Vector2 = pp.km(s.face_km) - at
-			heading = atan2(d.x, -d.y)
-		var slot := spot_slot(pp, s, at, heading)
-		if slot.is_empty():
-			pp.skipped.slots += 1
-			continue
-		# a spot is a stand of one: n 1 in the lights of `when`
-		var when: Array = s.get("when", Spots.LIGHTS)
-		var def := {"id": s.id, "n": 1 if when.has("day") else 0, "dusk": 1 if when.has("dusk") else 0, "night": 1 if when.has("night") else 0,
-			"tags": s.get("tags", []), "sex": s.get("sex", ""), "spot": true}
-		pp.stands.append({"def": def, "slots": [slot], "night": 0.0})
+	return {"i": 0, "j": 0, "night": float(pp.zone.get("night_share", 0.1)), "taken": taken}
+
+
+## Lays out stands, then spots, at least one a call, until `budget_usec` is spent (0: all). True when all are laid out.
+static func stands_step(pp: Node, job: Dictionary, budget_usec: int) -> bool:
+	var t0 := Time.get_ticks_usec()
+	var list: Array = pp.zone.get("stands", [])
+	var spots: Array = pp.zone.get("spots", [])
+	var first := true
+	while int(job.i) < list.size() or int(job.j) < spots.size():
+		if not first and budget_usec > 0 and Time.get_ticks_usec() - t0 >= budget_usec:
+			return false
+		first = false
+		if int(job.i) < list.size():
+			_stand(pp, list[job.i], float(job.night), job.taken)
+			job.i = int(job.i) + 1
+		else:
+			_spot(pp, spots[job.j])
+			job.j = int(job.j) + 1
+	return true
+
+
+static func _stand(pp: Node, s: Dictionary, night: float, taken: Array[Vector2]) -> void:
+	var def := s.duplicate()
+	if s.get("face_km") is Array:
+		def["face"] = pp.km(s.face_km)
+	var ring := PackedVector2Array()
+	for q: Variant in s.get("ring_km", []):
+		ring.append(pp.km(q))
+	var line := PackedVector2Array()
+	for q: Variant in s.get("line_km", []):
+		line.append(pp.km(q))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(str(s.id)) + int(pp.zone.get("seed", 1))
+	var heights := {}
+	var slots := Spots.layout(def, ring, line, Spots.most(s, night), rng, func(p: Vector2) -> bool:
+		# clear of the world and of every stand laid out before this one (pp.stands may overlap)
+		for t: Vector2 in taken:
+			if t.distance_to(p) < Spots.BODY_GAP:
+				return false
+		var pr := stand_ok(pp, p, false)
+		heights[p] = float(pr.y)
+		return bool(pr.ok))
+	for sl: Dictionary in slots:
+		taken.append(sl.pos)
+	for sl: Dictionary in slots:
+		var p: Vector2 = sl.pos
+		sl["pos"] = Vector3(p.x, float(heights[p]), p.y)
+		sl["person"] = -1
+	pp.stands.append({"def": s, "slots": slots, "night": night})
+
+
+static func _spot(pp: Node, s: Dictionary) -> void:
+	var at: Vector2 = pp.km(s.at_km)
+	var heading := deg_to_rad(float(s.get("heading", 0.0)))
+	if s.get("face_km") is Array:
+		var d: Vector2 = pp.km(s.face_km) - at
+		heading = atan2(d.x, -d.y)
+	var slot := spot_slot(pp, s, at, heading)
+	if slot.is_empty():
+		pp.skipped.slots += 1
+		return
+	# a spot is a stand of one: n 1 in the lights of `when`
+	var when: Array = s.get("when", Spots.LIGHTS)
+	var def := {"id": s.id, "n": 1 if when.has("day") else 0, "dusk": 1 if when.has("dusk") else 0, "night": 1 if when.has("night") else 0,
+		"tags": s.get("tags", []), "sex": s.get("sex", ""), "spot": true}
+	pp.stands.append({"def": def, "slots": [slot], "night": 0.0})
 
 
 ## The slot of an anchored spot. A sitting spot measures its seat: the top of what is there against the ground in

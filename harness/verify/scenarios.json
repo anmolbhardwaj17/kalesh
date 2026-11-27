@@ -273,7 +273,8 @@
           "data": "harness/data/fixtures/stream_routes_pd01.json",
           "params": {
             "route": "pd01_200",
-            "measureOnly": true
+            "measureOnly": true,
+            "split": true
           }
         }
       ],
@@ -293,7 +294,8 @@
           "data": "harness/data/fixtures/stream_routes_pd01.json",
           "params": {
             "route": "pd01_140",
-            "measureOnly": true
+            "measureOnly": true,
+            "split": true
           }
         }
       ],

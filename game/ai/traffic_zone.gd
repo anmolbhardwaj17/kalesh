@@ -16,6 +16,8 @@ const DECK := 20
 const CLEAR_M := 30.0
 ## The fill puts this many vehicles down a tick (a body costs a millisecond or more to make).
 const FILL_PER_TICK := 2
+## (P2-517) Microseconds of filling after which a tick puts down no second vehicle.
+const FILL_US := 1500
 
 static var _zones := {}
 
@@ -171,7 +173,12 @@ func _piece_of(spec: Dictionary) -> String:
 ## One sim tick: each source puts its next vehicle down when its time has come and the start of its piece is free.
 func step(_dt: float, now: float) -> void:
 	_lines()
+	# (P2-517) a new body costs 3 to 20 ms (its paint and lamp pool made): a second one only when the first was cheap
+	# (a body off the shelf), or a car coming in at speed drops frames of 30 to 47 ms as the zone fills
+	var t0 := Time.get_ticks_usec()
 	for n in FILL_PER_TICK:
+		if n > 0 and Time.get_ticks_usec() - t0 > FILL_US:
+			break
 		if not plan.is_empty():
 			var f: Array = plan.pop_back()
 			traffic.spawn(str(f[0]), str(f[1]), float(f[2]), 0.85, "fill")
