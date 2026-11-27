@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:02:48.368Z",
+  "updated": "2026-11-27T15:02:53.315Z",
   "phases": [
     {
       "id": "P0",
@@ -17291,7 +17291,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-25: own target frames from dated photos of this place; do not reuse the golden street's (pd01) look as the target. Only common library props and general references carry over.",
-        "RP-97: PD-07 leads batch B1 (PD-04 to PD-07, harness/design/ZONE_BATCHES.md). P2-477 may widen this study to the whole batch or keep PD-07 solo if B1 would delay the M01 route drive by more than 3 builder days."
+        "RP-97: PD-07 leads batch B1 (PD-04 to PD-07, harness/design/ZONE_BATCHES.md). P2-477 may widen this study to the whole batch or keep PD-07 solo if B1 would delay the M01 route drive by more than 3 builder days.",
+        "P2-577: B1 part 2 is P2-594 (PD-04, PD-05, PD-06 in the same chandni_chowk_galis blueprint); the PD reference is P2-582."
       ],
       "created": "2026-11-25T10:04:25.563Z",
       "model": "opus",
