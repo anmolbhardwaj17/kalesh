@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-452",
+  "commit": "b1b23b83",
+  "sha": "b1b23b832cb121e525dd93656d97404e2743f917",
+  "date": "2026-11-27",
+  "hash": "eb410018f7e5e732",
+  "from": "harness/reports/critic/P2-452.md",
+  "imported": "2026-11-27T15:16:08.266Z",
+  "recorded": [
+    "veh_mpv_tribe"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_mpv_tribe",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 6,
+        "detail": 7.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "right Triber proportions, split lamps, roof rails, black cladding, tail lamps, rear spoiler (bichhoo_bay_front34, rear34, side",
+        "size": "3.99 m long, wheels fill the arches",
+        "material": "blue paint has a soft mottle and clear coat, the cladding is matte black",
+        "wear": "paint is uniformly clean, no road dust or sill grime",
+        "detail": "plate, door handles, mirrors, wheel spokes, rear wash wiper, tow eye; the grille shows a diamond shape that is close to the real maker's mark, board says none",
+        "mounting": "four wheels in the arches, shadow under the car; the bay floor is a pit with the car on its edge in front34",
+        "light": "day and night lamps read (bichhoo_bay_front34_night_tribe), the body sheen is flat in the night shot",
+        "game": "reads as an Indian family MPV at once, chase view shows lamps and plate"
+      },
+      "note": ""
+    }
+  ]
+}
