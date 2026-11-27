@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:58:59.526Z",
+  "updated": "2026-11-27T23:59:03.130Z",
   "phases": [
     {
       "id": "P0",
@@ -25530,6 +25530,28 @@
       "notes": [],
       "created": "2026-11-27T23:51:18.297Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-657",
+      "phase": "P2",
+      "title": "Old city generator buildings stand 20 floors (65 m) in Daryaganj and the walled city",
+      "desc": "From P2-442: many area-generator buildings stop at 20 floors, 65.0 to 65.8 m, in Daryaganj and the old city, where real buildings are 3 to 6 floors (dated photos and OSM levels). Cap generated heights by area profile (old city 2 to 6 floors, mixed midrise 4 to 10, towers only where OSM or the zone map says so) and rerun the affected tiles once. Pillar: The city opens up.",
+      "accept": [
+        "A height histogram per area profile printed before and after: the old city and Daryaganj have 0 buildings over 25 m except landmarks and OSM-tagged towers",
+        "A wide night and a day shot over the walled city read as low-rise roofs (shots read)",
+        "The bake gates and layers pass stay green after the rebake",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "fix",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T23:59:03.129Z",
+      "type": "map"
     }
   ]
 }
