@@ -17,6 +17,7 @@ const Lanes := preload("res://world/systems/lanes.gd")
 const Infra := preload("res://world/systems/infra.gd")
 const PlotDress := preload("res://world/systems/plot_dress.gd")
 const KitBuild := preload("res://world/landmarks/kit_build.gd")
+const Baked := preload("res://world/baked/baked_libs.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
 const LandmarkCases := preload("res://tests/test_landmark_kit.gd")
 const TEST_TILES := "res://world/test_tiles/"
@@ -148,14 +149,19 @@ func test_landmark_kits_build_on_a_worker() -> void:
 
 
 ## (P2-509) The baked store on a worker: a landmark entry written, then read back (ResourceLoader.load of the stored
-## resource) while the main thread does not flush.
+## resource) while the main thread does not flush. (P2-523) Read back twice: a second load of the same file from the
+## pool came back null (counted stale, built again in script) and leaked the resource and its load tokens at exit.
 func test_baked_store_reads_and_writes_on_a_worker() -> void:
 	var lm: Dictionary = LandmarkCases.cases()[0]
 	var out := {}
+	Baked.reset_stats()
 	var done: bool = await _off_main(func() -> void:
 		out["built"] = KitBuild.cached(lm)
-		out["read"] = KitBuild.cached(lm))
-	t.ok(done and (out.get("read", {}) as Dictionary).get("levels", []).size() == KitBuild.LEVELS, "a landmark is written to and read from the baked store on a worker without the main thread")
+		out["read"] = KitBuild.cached(lm)
+		out["again"] = KitBuild.cached(lm))
+	t.ok(done and (out.get("again", {}) as Dictionary).get("levels", []).size() == KitBuild.LEVELS, "a landmark is written to and read from the baked store on a worker without the main thread")
+	var s: Dictionary = Baked.info().get("landmarks", {})
+	t.ok(int(s.get("stale", 0)) == 0 and int(s.get("hit", 0)) >= 2, "a stored landmark read twice on a worker is a hit both times, never stale (%s)" % s)
 
 
 func test_parked_picks_read_the_warm_cache_on_a_worker() -> void:
