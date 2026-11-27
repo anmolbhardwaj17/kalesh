@@ -17,6 +17,7 @@
 extends RefCounted
 
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
+const SlideMount := preload("res://vehicles/platform/body/slide_mount.gd")
 const CarPaint := preload("res://vehicles/platform/car_paint.gd")
 const BullBar := preload("res://vehicles/platform/body/parts/bull_bar.gd")
 ## The build sheet's finishes (P2-343, build_sheet.gd) as the shader's paint_finish.
@@ -405,15 +406,14 @@ func hidden_ids() -> Array:
 	return _hidden.keys()
 
 
-## Opens a hinged part to amount 0..1 of its limits (0 shuts it: back into the merged meshes). Answers {part, amount,
-## angleDeg, hingeEdgeMm (the largest move of its vertices on the hinge line), hingeEdgeVerts, hingeEndsMm, nodes} or
-## {error}.
+## Opens a hinged part to amount 0..1 of its limits (0 shuts it: back into the merged meshes; a sliding door: slide_mount.gd).
+## Answers {part, amount, angleDeg, hingeEdgeMm (the largest move of its vertices on the hinge line), hingeEdgeVerts, hingeEndsMm, nodes} or {error}.
 func open(id: String, amount: float) -> Dictionary:
 	if not (pack.parts as Dictionary).has(id):
 		return {"error": "no part %s" % id}
 	var m: Dictionary = pack.parts[id].mount
-	if str(m.kind) != "hinge":
-		return {"error": "part %s is not hinged (%s)" % [id, m.kind]}
+	if str(m.kind) == "slide": return SlideMount.open(self, id, clampf(amount, 0.0, 1.0))
+	if str(m.kind) != "hinge": return {"error": "part %s is not hinged (%s)" % [id, m.kind]}
 	var a := clampf(amount, 0.0, 1.0)
 	var lim: Array = m.limits_deg
 	var deg := lerpf(float(lim[0]), float(lim[1]), a)

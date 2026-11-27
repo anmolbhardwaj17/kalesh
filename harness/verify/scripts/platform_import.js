@@ -11,7 +11,8 @@
 //  2. close views 1 to 3 m off: the pack's camera hints bay_wheel_fl (the front wheel, about 1.5 m) and bay_gap_door;
 //     the front, the side and the rear close (bay_close_{front,side,rear}_<tag>, 1.6 to 2.6 m) for brand marks.
 //  3. each door, the bonnet and the tailgate at 1.0: the hinge edge stays put (under 5 mm), the part leaves the merged
-//     mesh. Shots bay_front34_<tag>_open, bay_rear34_<tag>_open, bay_boot_<tag>_open (the load space from behind,
+//     mesh; a sliding door (P2-451, mount kind slide) runs its whole track (params slideM) and stands 2 to 12 cm out
+//     from the body instead. Shots bay_front34_<tag>_open, bay_rear34_<tag>_open, bay_boot_<tag>_open (the load space from behind,
 //     P2-535); shut again, nothing apart.
 //  4. the rolling shot: up the strip to about 15 km/h (real throttle), the drawn wheels turn with the road (within 3
 //     percent), shot bay_roll_<tag> from beside the front wheel.
@@ -82,7 +83,7 @@ for (const [k, [eye, at]] of Object.entries(CLOSE)) {
   await S.shot(`bay_close_${k}_${TAG}`);
 }
 
-// 3. the hinged parts at their limits
+// 3. the hinged parts at their limits (a sliding door along its whole track)
 sum.open = {};
 // params.rear: the part that closes the back ('tailgate' by default; a saloon's 'boot', P2-448)
 const groups = [['bay_front34', ['door_fl', 'door_rl', 'bonnet']], ['bay_rear34', ['door_fr', 'door_rr', P.rear || 'tailgate']]];
@@ -90,6 +91,14 @@ for (const [vname, partsIn] of groups) {
   await view(vname);
   for (const part of partsIn) {
     const r = await D.car('open', { part, amount: 1.0 });
+    if (r.kind === 'slide') {
+      // P2-451: a sliding door runs its track (params.slideM, the map's travel) and stands out from the body
+      sum.open[part] = { slideM: r.slideM, outM: r.outM, apart: r.apart };
+      if (!r.apart) problems.push(`${part} is not its own node when open`);
+      if (!(Math.abs(r.slideM - (P.slideM || r.slideM)) < 0.002 && r.slideM > 0.3)) problems.push(`${part}: it slid ${r.slideM} m (${P.slideM} wanted)`);
+      if (!(r.outM > 0.02 && r.outM < 0.12)) problems.push(`${part}: it stands ${r.outM} m out (0.02 to 0.12)`);
+      continue;
+    }
     sum.open[part] = { deg: r.angleDeg, hingeEdgeMm: r.hingeEdgeMm, apart: r.apart };
     if (!r.apart) problems.push(`${part} is not its own node when open`);
     if (!(r.hingeEdgeMm < 5)) problems.push(`${part}: its hinge edge moves ${r.hingeEdgeMm} mm (under 5)`);
