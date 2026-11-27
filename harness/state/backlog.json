@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:04:08.330Z",
+  "updated": "2026-11-27T21:04:17.302Z",
   "phases": [
     {
       "id": "P0",
@@ -23592,14 +23592,15 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
       ],
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-27T21:04:17.302Z"
     },
     {
       "id": "P2-587",
