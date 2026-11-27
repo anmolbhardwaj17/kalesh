@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T16:00:13.853Z",
+  "updated": "2026-11-27T16:00:20.614Z",
   "phases": [
     {
       "id": "P0",
@@ -23118,7 +23118,8 @@
         "city_far_drive passes with real inputs only: 0 undrawn contacts or every one explained and the probe fixed (scenario output pasted)",
         "The dark horizon band past the live ring at 120 m is explained, and fixed or a task added",
         "Unit tests for the probe change pass",
-        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "city_join_drive 44 of 44 drives done and clean, the worst step per drive printed"
       ],
       "deps": [
         "P2-553"
