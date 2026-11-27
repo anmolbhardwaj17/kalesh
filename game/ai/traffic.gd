@@ -548,7 +548,7 @@ func place(a: Dictionary, p: Dictionary) -> void:
 	a.f = flat
 	a.l = left
 	a.vis = true
-	(a.node as Node3D).global_transform = Transform3D(Basis.looking_at(Habits.facing(a, dir, pos), Vector3.UP), pos)
+	(a.node as Node3D).global_transform = Habits.pose(a, dir, pos)
 	Solid.put(a.node, bool(a.far))
 
 

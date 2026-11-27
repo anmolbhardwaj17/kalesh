@@ -25,6 +25,8 @@ const CURVE_MAX_SLOPE := 0.75
 ## (P2-546) Under this speed (m/s) a body on a long curve takes the rest on a tight one (a pull-out at walking pace),
 ## and the corner of a turned body passes another's side by at least CLEAR_M metres.
 const CRAWL_V := 2.0
+## (P2-546) A turned body turns about its rear axle, this share of its half length behind its middle.
+const PIVOT_K := 0.6
 const CLEAR_M := 0.15
 ## (P2-546) The most a traffic body's front wheels turn, radians (about 34 degrees).
 const STEER_MAX := 0.6
@@ -88,7 +90,7 @@ static func slide(t: Node, a: Dictionary, i: int, dt: float) -> void:
 	if step <= 0.0:
 		a.yaw = 0.0 if float(a.cu) <= 0.0 and float(a.get("cm", 0.0)) == 0.0 else float(a.get("yaw", 0.0))
 		return
-	if moving and not TG.side_free(i, t.bodies, t.grid, t.CELL_M, -off, 1.0, 1.5):
+	if moving and not TG.side_free(i, t.bodies, t.grid, t.CELL_M, -off, 1.0, 1.5, float(a.cu) > 0.0):
 		if float(a.cu) <= 0.0:
 			# not begun: it goes on straight beside the body and looks again
 			a.yaw = 0.0
@@ -176,8 +178,9 @@ static func _clears(a: Dictionary, b: Dictionary, room: float, dir: float) -> bo
 		var u := minf(1.0, u0 + x / length)
 		var c := curve_at(a, u)
 		var y := atan(absf(c.y))
-		var fwd := x + hl * cos(y) - hw * sin(y) - hl
-		var side := (c.x - lat0) * dir + hl * sin(y) - hw * cos(y)
+		var d := hl * PIVOT_K
+		var fwd := x + (d + hl) * cos(y) - d - hw * sin(y) - hl
+		var side := (c.x - lat0) * dir + (d + hl) * sin(y) - hw * cos(y)
 		if fwd >= room - 0.1:
 			return side >= edge
 	return false
@@ -195,6 +198,20 @@ static func facing(a: Dictionary, dir: Vector3, pos: Vector3) -> Vector3:
 	a.at = pos
 	Bodies.turn_wheels(a, moved if moved < 5.0 else 0.0)
 	return look
+
+
+## (P2-546) Where the body at path point `pos` is drawn: turned about its rear axle (PIVOT_K of its half length
+## behind its middle), as a car steers, so its tail stays in its lane and only its nose goes toward the new one. The
+## rear axle runs on the curve, so the body faces the way that point goes. Keeps the drawn middle in a.dp (the
+## overlap test reads it with a.hd).
+static func pose(a: Dictionary, dir: Vector3, pos: Vector3) -> Transform3D:
+	var look := facing(a, dir, pos)
+	var at := pos
+	if absf(float(a.get("yaw", 0.0))) > 1e-5:
+		var d := float(a.hl) * PIVOT_K
+		at = pos + (Vector3(look.x, 0.0, look.z).normalized() - Vector3(dir.x, 0.0, dir.z).normalized()) * d
+	a.dp = at
+	return Transform3D(Basis.looking_at(look, Vector3.UP), at)
 
 
 ## (P2-546) The front wheels' angle (a.steer, radians, left) the body's turn asks for: its heading's change over the
