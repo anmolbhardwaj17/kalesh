@@ -9,6 +9,10 @@ extends RefCounted
 const SIDE_M := 0.3
 ## The bumper to bumper gap kept to a body ahead when stopped, metres.
 const GAP_M := 1.6
+## (P2-576) Extra room kept behind a vehicle nobody drives, metres: from there a stopped agent's steered pull-out
+## (traffic_habits.gd _clears) gets its turned corner past the car's side; at GAP_M alone a body that stood off its
+## lane's middle could not, and stood nosed out for ever.
+const STILL_GAP_M := 2.0
 ## A body farther ahead than this is not looked at, metres.
 const LOOK_M := 24.0
 ## Lanes narrower than this are shared by both directions: a body keeps left in them.
@@ -108,7 +112,9 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 					continue
 				var bf: Vector3 = B.get("hd", B.f)
 				var c := af.dot(bf)
-				if c < -0.7:
+				# (P2-576) a vehicle nobody drives is in the way by its footprint alone, whichever way it faces
+				var still := B.has("still")
+				if c < -0.7 and not still:
 					continue
 				var ca := absf(c)
 				var sa := sqrt(maxf(0.0, 1.0 - ca * ca))
@@ -118,7 +124,7 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 				var ext_fwd := bhl * ca + bhw * sa
 				var side := r.dot(al)
 				var room := INF
-				if ca < 0.7:
+				if ca < 0.7 and not still:
 					# crossing paths: distances along each heading to where the centre lines meet
 					var den := af.x * bf.z - af.z * bf.x
 					if absf(den) < 1e-4:
@@ -138,7 +144,7 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift 
 						if b_first or (not a_first and (rb < ra or (is_equal_approx(rb, ra) and j < i))):
 							room = ra + GAP_M
 				elif absf(side) < ahw + ext_side + SIDE_M:
-					room = fwd - ahl - ext_fwd
+					room = fwd - ahl - ext_fwd - (STILL_GAP_M if still else 0.0)
 				if room < best:
 					best = room
 					lead = j
@@ -176,10 +182,19 @@ static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: 
 				# anywhere in the band i sweeps counts (a body already moving over is in the way too), but not a body
 				# in line with i in its own lane: its leader and its follower stay where they are
 				var side := r.dot(al)
-				var clear := float(A.hw) + float(B.hw) + float(B.hl) * absf(sin(float(B.get("yaw", 0.0)))) + SIDE_M
+				var clear := float(A.hw) + side_reach(A, B) + SIDE_M
 				if side > minf(0.0, shift) - clear and side < maxf(0.0, shift) + clear and absf(side) > clear - SIDE_M * 0.5:
 					return false
 	return true
+
+
+## How far body B's footprint reaches to either side of its middle across A's heading: a turned agent by its turn off
+## its lane (P2-546), a vehicle nobody drives (`still`, P2-576) by its own heading against A's, whichever way it faces.
+static func side_reach(A: Dictionary, B: Dictionary) -> float:
+	if B.has("still"):
+		var ca := absf((A.f as Vector3).dot(B.f))
+		return float(B.hw) * ca + float(B.hl) * sqrt(maxf(0.0, 1.0 - ca * ca))
+	return float(B.hw) + float(B.hl) * absf(sin(float(B.get("yaw", 0.0))))
 
 
 ## Overlap depth of two footprints (separating axis test on the four box axes), each shrunk by `inset` a side; 0 when
