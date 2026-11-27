@@ -735,3 +735,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 06:36 [P2-518] added: Boot under 3 s, part 2: bake plot dressing and building prepare per tile, parked cars off the boot path (type system)
 - 2026-11-27 06:36 order set: P2-483, P2-518, P2-012, P2-510, P2-511, P2-512
 - 2026-11-27 06:36 [P2-509] partial: Boot 4.6 s and first frame 3.0 to 3.2 s against the 3 s target; the rest is plot dressing and building prepare, parked cars and script load (P2-518) (follow-up P2-518, lane main)
+- 2026-11-27 06:49 [P2-519] added: Bichhoo fog lamps and indicators fall with the bumper; dropped parts block other cars (type vehicle)
