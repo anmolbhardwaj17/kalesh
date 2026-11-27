@@ -1145,3 +1145,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 02:21 [P2-638] added: Cockpit leftovers: Balloono gauge ring, hub reliefs, Tribe eye and diamond, A-pillar streaks (type look)
 - 2026-11-28 02:21 [P2-638] tagged: lane cars, look auto
 - 2026-11-28 02:21 [P2-639] added: Car contact shadow: platform cars sit on the road with a soft contact shadow (type look)
+- 2026-11-28 02:21 [P2-639] tagged: lane cars, look auto
