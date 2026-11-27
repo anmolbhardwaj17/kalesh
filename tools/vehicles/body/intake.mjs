@@ -597,6 +597,8 @@ export function marksOf(map, order, levels, toPack) {
  * a steering hub's cover over the relief an erased maker mark left in the hub plate. Its face looks along the area
  * weighted normal of the cabin's player level faces within the mark's reach that face the driver's eye (gentle.cabin.eye),
  * and it stands 3 mm proud of the most outward of them under its footprint (rays along that normal at nine points).
+ * `l0_only` (P2-654): seen only from the cockpit, so the pack keeps it on the player level and the traffic levels
+ * leave it out (its slab cost 12 triangles at level 2, 902 against the 900 budget).
  */
 export function driverMark(mk, map, order, levels, toPack) {
   const eye = map.gentle?.cabin?.eye;
@@ -667,7 +669,7 @@ export function driverMark(mk, map, order, levels, toPack) {
   if (!Number.isFinite(top)) throw new Error(`mark_no_face:${mk.id}`);
   const thick = mk.thick ?? 0.002;
   const centre = [0, 1, 2].map((k) => c[k] + dir[k] * (top + 0.003 + thick));
-  return { id: mk.id, cell: mk.cell, on: mk.on, centre: centre.map((x) => +x.toFixed(4)), dir: dir.map((x) => +x.toFixed(4)), size: [w, h], thick };
+  return { id: mk.id, cell: mk.cell, on: mk.on, centre: centre.map((x) => +x.toFixed(4)), dir: dir.map((x) => +x.toFixed(4)), size: [w, h], thick, l0_only: true };
 }
 
 /**
@@ -747,7 +749,8 @@ export function gentleCut(m, order, g) {
   order.forEach((pid, pi) => {
     const cabin = pid.startsWith('interior');
     const err = g.part_err?.[pid] ?? g.err ?? 0.001;
-    const cut = (ix, e, n = 0) => MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, ll.lock, n * 3, e, ['LockBorder'])[0];
+    // a count over the part's own (the Sultan's cabin ahead of the split, 9,278 against max_ahead 40,000, P2-568) is the part's
+    const cut = (ix, e, n = 0) => MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, ll.lock, Math.min(n * 3, ix.length), e, ['LockBorder'])[0];
     if (cabin && g.cabin) {
       // P2-630 (gentle.cabin): the cockpit view sees the cabin at 0.3 to 1 m, where the old free-border cut to 10,000
       // left the dashboard, the wheel, the gauges and the headliner jagged. The cabin is cut as the panels are, open

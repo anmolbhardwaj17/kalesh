@@ -37,7 +37,7 @@ const FADE := 0.1
 const WEAR := {"red_fort": 0.35, "red_fort_interior": 0.3, "jama_masjid": 0.3, "cp_circle": 0.15, "india_gate": 0.03, "canopy": 0.05, "princely_house": 0.08, "jain_temple": 0.4, "gurudwara": 0.12, "sunehri_masjid": 0.35}
 ## Parts whose level 0 gets the night uplight of the look (its decorate() lights meshes named Landmark_*). "roof_lamp"
 ## (P2-433 round 2): the Lal Mandir's stair-head and tank-stand lamps, lit from the lamps its recipe draws.
-const LIT := ["gate", "gate0", "gate1", "masjid", "canopy", "roof_lamp"]
+const LIT := ["gate", "gate0", "gate1", "masjid", "canopy", "roof_lamp", "lamp"]
 ## (P2-164) The haze material's floodlit wash on a floodlit part's far levels, per unit of the wash strength.
 const FLOOD_FAR := 2.6
 ## The surfaces of a floodlit part the wash lands on (P2-364: the barracks' lime and the palaces' marble too).

@@ -189,6 +189,8 @@
     "res://vehicles/shaders/headlight_pool.gdshader": "light, not a surface: the added glow a moving vehicle's headlamps throw on the road at night (P2-292, game/vehicles/headlight_pool.gd)",
     "res://characters/crowd/crowd_body.gdshader": "the street's people (P2-162): bodies skinned from a bone texture, clothes from the look texture",
     "res://ai/animal.gdshader": "the street's pigeons and dogs (P2-162), stand-in meshes",
+    "res://render/shaders/road_stud.gdshader": "small instanced road marker body with its retro and solar lens (P2-640, game/render/road_stud_draw.gd), not a library surface",
+    "res://ai/indicator_glow.gdshader": "light, not a surface: the lit amber cards of the city's traffic indicators, one MultiMesh (P2-634, game/ai/traffic_indicators.gd)",
     "res://vehicles/platform/body/stripe.gdshader": "the stripe test of the body loft (P2-331): a debug material of the car bay's bay_zebra_* views, never on a car in the street"
   }
 }

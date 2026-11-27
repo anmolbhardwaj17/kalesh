@@ -228,7 +228,13 @@ static func rider_mesh(model: String, variant: int, hl: float, hh: float) -> Mes
 	var top: Color = [Color("#b9b4a6"), Color("#6f7f8c"), Color("#8c7a5e")][variant % 3]
 	var o := {"top": top, "bottom": [Color("#3b3a36"), Color("#2c3340"), Color("#4a4640")][variant % 3], "skin": Color("#8d5a3b"), "head": Color("#1b1714")}
 	var seat := clampf(hh * 0.7, 0.72, 0.86)
-	if model.contains("scooter"):
+	if model.contains("erick"):
+		# (P2-648) the e-rickshaw driver (vehicle_proc_erick.gd): on the front seat (cushion top 0.875 m, its middle
+		# 0.55 m ahead of the body's), upright, hands on the grips, knees under the dash and feet on the floor
+		o.merge({"hips": Vector3(0, 0.95, -0.52), "lean": 0.06, "hands": Vector3(0.27, 1.22, -0.97),
+			"knee": Vector3(0.16, 0.95, -0.88), "foot": Vector3(0.15, 0.47, -0.88)})
+		o.top = [Color("#c9c2ae"), Color("#5e6f7d"), Color("#7d5a48")][variant % 3]
+	elif model.contains("scooter"):
 		o.merge({"hips": Vector3(0, seat, hl * 0.18), "lean": 0.05, "hands": Vector3(0.3, seat + 0.24, -hl * 0.62),
 			"knee": Vector3(0.17, seat + 0.02, -hl * 0.3), "foot": Vector3(0.14, 0.3, -hl * 0.28)})
 	else:

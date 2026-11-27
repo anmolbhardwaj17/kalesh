@@ -482,5 +482,6 @@ describe('recolour and the hub node (P2-450)', () => {
     expect(mk.dir[2]).toBeGreaterThan(0.999);
     expect(mk.centre[2]).toBeCloseTo(0.005 + 0.003 + 0.002, 4);
     expect(mk.size).toEqual([0.08, 0.07]);
+    expect(mk.l0_only).toBe(true);
   });
 });

@@ -13,6 +13,11 @@ const TileIndex := preload("res://world/streaming/tile_index.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const GameArgsScript := preload("res://core/game_args.gd")
 
+## The owner's main car (owner 2026-11-28: "can u make mercedes 560 sel as a main car in play latest build"): the
+## Maroota Sultan (the imported 560 SEL, P2-568) replaces the pin's car in normal play. Harness runs pass --verify and
+## keep the pin's vehicle, so every scenario's start is unchanged; an auto or scooter pin keeps its vehicle.
+const MAIN_CAR := "sedan_sultan"
+
 ## True in the city scene: the start vehicle comes from the spawn pin.
 @export var city := false
 
@@ -42,6 +47,18 @@ static func start_tune(args: Dictionary) -> String:
 	var forced := SpawnPins.vehicle_tune(str(args.get("vehicle", "")))
 	if forced != "":
 		return forced
+	var pinned := _pin_tune(args)
+	# normal play only: a parsed command line without --verify (a dictionary with no verify key is a test's or the
+	# harness's and keeps the pin's vehicle)
+	if args.get("verify", true) == false and (pinned == "" or pinned == SpawnPins.VEHICLES.car):
+		var main := SpawnPins.vehicle_tune(MAIN_CAR)
+		if main != "":
+			return main
+	return pinned
+
+
+## The tune of the spawn pin the city starts at, or "" (see start_tune).
+static func _pin_tune(args: Dictionary) -> String:
 	var pin := SpawnPins.pick(str(args.get("spawn", "")))
 	if pin.is_empty() or pin.tune == "":
 		return ""

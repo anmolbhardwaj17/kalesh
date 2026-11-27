@@ -20,14 +20,13 @@ const BodyPack := preload("res://vehicles/platform/body_pack.gd")
 const SlideMount := preload("res://vehicles/platform/body/slide_mount.gd")
 const CarPaint := preload("res://vehicles/platform/car_paint.gd")
 const BullBar := preload("res://vehicles/platform/body/parts/bull_bar.gd")
+const Report := preload("res://vehicles/platform/assembler_report.gd")
 ## The build sheet's finishes (P2-343, build_sheet.gd) as the shader's paint_finish.
 const FINISH := {"solid": 0, "metallic": 1, "matt": 2}
 const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
 const GLASS_SHADER := preload("res://vehicles/shaders/vehicle_p_glass.gdshader")
 ## A hull's convex radius (Jolt's margin): small, so the hull's corners stay on the body's.
 const HULL_MARGIN := 0.005
-## A vertex this close to its hinge line counts as the hinge edge (the open report).
-const HINGE_EDGE_M := 0.001
 
 var vehicle: Node3D
 var lean: Node3D
@@ -426,36 +425,7 @@ func open(id: String, amount: float) -> Dictionary:
 		return {"part": id, "amount": 0.0, "angleDeg": 0.0, "hingeEdgeMm": 0.0, "hingeEdgeVerts": 0, "hingeEndsMm": 0.0, "apart": false}
 	var n := part_node(id)
 	n.basis = Basis(m.axis as Vector3, deg_to_rad(deg))
-	return _hinge_report(id, a, deg)
-
-
-func _hinge_report(id: String, a: float, deg: float) -> Dictionary:
-	var n: Node3D = nodes[id]
-	var m: Dictionary = pack.parts[id].mount
-	var piv := pivot_of(id)
-	var ax: Vector3 = m.axis
-	# the drawn node in the Lean frame (its real transform, not the one asked for)
-	var xf := lean.global_transform.affine_inverse() * n.global_transform
-	var worst := 0.0
-	var count := 0
-	var lo := INF
-	var hi := -INF
-	for p: Vector3 in (pack.parts[id].levels[0] as Dictionary).verts:
-		var q := p + offset
-		var d := q - piv
-		var t := d.dot(ax)
-		lo = minf(lo, t)
-		hi = maxf(hi, t)
-		if (d - ax * t).length() <= HINGE_EDGE_M:
-			count += 1
-			worst = maxf(worst, (xf * (q - piv)).distance_to(q))
-	var ends := 0.0
-	for t: float in [lo, hi]:
-		var e := piv + ax * t
-		ends = maxf(ends, (xf * (e - piv)).distance_to(e))
-	return {"part": id, "amount": a, "angleDeg": snappedf(deg, 0.01), "hingeEdgeMm": snappedf(worst * 1000.0, 0.001),
-		"hingeEdgeVerts": count, "hingeEndsMm": snappedf(ends * 1000.0, 0.001), "hingeLenM": snappedf(hi - lo, 0.001), "apart": true,
-		"withParts": BodyPack.children(pack, id)}
+	return Report.hinge_report(self, id, a, deg)
 
 
 ## The head lamps' spots at their mounts (the lamp builder's light centre, parts/lamp.gd), facing the mount's dir.
@@ -596,26 +566,6 @@ func set_zebra(on: bool) -> void:
 		m.set_shader_parameter("zebra", on)
 
 
-## Triangles and draw calls of the drawn body: the merged meshes and every part apart.
+## Triangles and draw calls of the drawn body: the merged meshes and every part apart (assembler_report.gd).
 func stats() -> Dictionary:
-	var calls := 0
-	var tris := 0
-	var meshes := 0
-	for mi: MeshInstance3D in [body, glass] + _part_meshes():
-		if mi.mesh == null:
-			continue
-		tris += BodyPack.tris({"idx": mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]}) if mi.mesh.get_surface_count() > 0 else 0
-		meshes += 1
-		if mi.is_visible_in_tree():
-			calls += mi.mesh.get_surface_count()
-	return {"bodyTris": tris, "bodyDrawCalls": calls, "bodyMeshes": meshes, "apart": nodes.keys(), "hidden": hidden_ids(), "mask": mask(),
-		"glass": {"visible": glass.is_visible_in_tree(), "aabb": str(glass.get_aabb()), "verts": glass.mesh.surface_get_array_len(0) if glass.mesh != null else 0,
-			"format": glass.mesh.surface_get_format(0) if glass.mesh != null else 0, "shader": str((_mats[1] as ShaderMaterial).shader.resource_path),
-			"transparency": glass.transparency, "layers": glass.layers}}
-
-
-func _part_meshes() -> Array[MeshInstance3D]:
-	var out: Array[MeshInstance3D] = []
-	for n in parts_root.find_children("*", "MeshInstance3D", true, false):
-		out.append(n as MeshInstance3D)
-	return out
+	return Report.stats(self)

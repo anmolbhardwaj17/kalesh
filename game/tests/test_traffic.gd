@@ -378,3 +378,31 @@ func test_the_signal_head_is_where_the_countdown_shader_looks() -> void:
 	t.ok(found, "the head has a surface drawn by the countdown shader")
 	t.near(SignalKind.TIMER_C.y, 2.8, 1e-6, "the shader's timer_y is the kind's")
 	t.near(lens_y, 3.55, 1e-6, "the shader's lens_y is the kind's")
+
+
+## (P2-648) The traffic e-rickshaw draws the procedural model (vehicle_proc_erick.gd), not the old grey stand-in: inside
+## the traffic budget (6,000 triangles, a fifth of a car's), its box the kind's footprint, every part inside that box,
+## and a seated driver on the front seat under the canopy with his hands at the handlebar.
+func test_the_erickshaw_draws_its_model_and_a_seated_driver() -> void:
+	const VehicleModels := preload("res://vehicles/vehicle_models.gd")
+	var a := {"id": 4, "k": Bodies.kind("erick")}
+	var mesh: Mesh = Bodies.mesh_for(a, 7, "default", false, {})
+	t.ok(str(a.get("model", "")) == "proc_veh_erickshaw", "an e-rickshaw draws proc_veh_erickshaw (%s)" % a.get("model", ""))
+	if not mesh is ArrayMesh:
+		return
+	var tris := VehicleModels.triangles(mesh)
+	print("  e-rickshaw: %d triangles" % tris)
+	t.ok(tris > 1000 and tris <= 6000, "e-rickshaw %d triangles (traffic budget 6,000)" % tris)
+	var half: Array = a.k.half
+	t.near(float(a.hl), float(half[0]), 0.05, "its length is the kind's footprint")
+	t.near(float(a.hw), float(half[1]), 0.05, "its width is the kind's footprint")
+	var box := mesh.get_aabb()
+	t.ok(box.position.x >= -float(a.hw) - 0.01 and box.end.x <= float(a.hw) + 0.01 and box.position.z >= -float(a.hl) - 0.01
+		and box.end.z <= float(a.hl) + 0.01 and box.position.y >= -0.01 and box.end.y <= float(a.hh) + 0.01, "every part inside its box (%s)" % box)
+	t.ok(a.get("rider") is Mesh, "a driver sits on it")
+	if not a.get("rider") is Mesh:
+		return
+	var r: AABB = (a.rider as Mesh).get_aabb()
+	t.ok(r.end.y < 1.86 and r.end.y > 1.6, "the driver's head is under the canopy (top %.2f m)" % r.end.y)
+	t.ok(r.position.z > -1.2 and r.end.z < -0.25, "the driver sits at the front, behind the cowl (z %.2f to %.2f)" % [r.position.z, r.end.z])
+	t.ok(absf(r.get_center().x) < 0.02 and r.size.x < 0.8, "the driver sits in the middle (%.2f m wide)" % r.size.x)
