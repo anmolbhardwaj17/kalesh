@@ -996,3 +996,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:55 [P2-623] done: Critic records from the checkpoint (lm_gurudwara 6.81 fail, veh_mpv_tribe 7.19) and stream_routes_pd01.json, district_routes.json regenerated for bake 05ec4734077f47. Checked: worstcase.test.mjs 17/17.
 - 2026-11-27 20:55 [P2-624] added: A plain building stands inside the gurudwara's landmark zone (pilot_place test red) and a flat khaki block spoils the first sight of Sis Ganj Sahib (type bug)
 - 2026-11-27 20:56 [P2-625] added: material_audit: 4 console errors 'Parameter material is null' in verify --quick (type bug)
+- 2026-11-27 21:09 [P2-582] tagged: lane prep, look auto
