@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:57:45.815Z",
+  "updated": "2026-11-27T20:05:34.802Z",
   "phases": [
     {
       "id": "P0",
@@ -20891,12 +20891,13 @@
       "agent": "planner",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Id mapping for the rule rows and template lines (RP-109): P2-167 -> P2-486; P2-168 -> P2-488; P2-169 -> P2-494; P2-170 -> P2-491 (sources, brief, cover, caption) and P2-492 (text, end card); P2-171 -> P2-489; P2-172 -> P2-490; P2-173 -> P2-493; P2-174 -> P2-497; P2-175 -> P2-502; P2-176 -> P2-498; P2-177 -> P2-496; P2-178 -> P2-499; P2-179 -> P2-500 (the DRAFT stamp is in P2-491); P2-180 -> P2-495 (draft) and P2-501 (release); P2-181 -> P2-507; P2-182 -> P2-504.",
         "start forced over open deps P2-434:todo, P2-442:todo, P2-443:todo, P2-428:todo: Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now while his usage lasts, if it does not lag the machine. P2-486 is docs only (no game run), so it does not wait for the golden fixes; the code tasks P2-487 on still wait for a free builder slot.",
-        "Rulebook written (branch task/P2-486-reel-rulebook): REELS.md is the one reel rulebook, CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 audit R4 contradictions resolved; reel rows of rules.json 53 to 65 (6 merged or dropped, 18 new), 0 on skipped P2-167 to P2-182 (was 35); reel_owner template line on P2-500; digest lines rl_* rewritten; director.md and editor.md say makers never score. Reason and the list of moved rules: decisions.md 2026-11-28 'One reel rulebook (P2-486)'."
+        "Rulebook written (branch task/P2-486-reel-rulebook): REELS.md is the one reel rulebook, CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 audit R4 contradictions resolved; reel rows of rules.json 53 to 65 (6 merged or dropped, 18 new), 0 on skipped P2-167 to P2-182 (was 35); reel_owner template line on P2-500; digest lines rl_* rewritten; director.md and editor.md say makers never score. Reason and the list of moved rules: decisions.md 2026-11-28 'One reel rulebook (P2-486)'.",
+        "done forced over open deps P2-434:todo, P2-442:todo, P2-443:todo, P2-428:todo: Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now; P2-486 is docs only and does not need the golden fixes"
       ],
       "created": "2026-11-26T22:07:31.283Z",
       "type": "planner",
@@ -20912,9 +20913,23 @@
             "P2-443:todo",
             "P2-428:todo"
           ]
+        },
+        {
+          "at": "2026-11-27T20:05:34.637Z",
+          "cmd": "done",
+          "reason": "Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now; P2-486 is docs only and does not need the golden fixes",
+          "deps": [
+            "P2-434:todo",
+            "P2-442:todo",
+            "P2-443:todo",
+            "P2-428:todo"
+          ]
         }
       ],
-      "started": "2026-11-27T19:46:15.904Z"
+      "started": "2026-11-27T19:46:15.904Z",
+      "done": "2026-11-27T20:05:34.637Z",
+      "summary": "REELS.md is the one reel rulebook; CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 contradictions resolved in favour of the owner's later words; director.md and editor.md name REELS.md, the preflight and the reel critic, makers never score; 35 rule rows and 1 template line re-pointed off skipped P2-167..182 (now 0). Checked (orchestrator): rules.mjs validate ok (314 rules); 6 test files 98/98. Stale wording in reel code left for P2-488. PR #367.",
+      "commit": "e1defbf5e"
     },
     {
       "id": "P2-487",
