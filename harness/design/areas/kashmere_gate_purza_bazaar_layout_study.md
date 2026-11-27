@@ -40,7 +40,7 @@ Input for the zone sheet of KG-02 (P2-606, batch B11). Area sheet: `kashmere_gat
 | 1 | The gate (the anchor) is missing; KG-02 is not baked | LANDMARKS_STATUS.md row 6 "KG-02: the double-arched Kashmere Gate, Missing; not baked" | the KG-02 zone build, B11 (P2-606) |
 | 2 | The real gate (x -3, z -5974) sits on the overlap of the KG-01 and KG-02 rings | zone_map.json rings; projection | the KG-01 and KG-02 zone sheets |
 | 3 | Lothian Road south of the ring (C6 geotag x 205, z -5690) falls in no zone: KG-02 stops at z -5750 and Z-LOTH starts only east of x 250 there | zone_map.json KG/KG-02 and KG/Z-LOTH rings | the KG-02 zone sheet, B11 |
-| 4 | The grey fly places are far off: "KG-02 Kashmere Gate and Purza Bazaar" at x 622, z -5408 and the landmark "Kashmere Gate" at x 572, z -5463, about 770 m south-east of the real gate | game/data/grey_fly_places.json | the KG-02 zone sheet, B11 |
+| 4 | Corrected by P2-587: not a mismatch. The grey fly places are in the world frame (bake frame plus India Gate's offset x 621.6, z 467.2, harness/data/districts.json). "KG-02 Kashmere Gate and Purza Bazaar" (x 622, z -5408) is (0, -5875) in the bake frame, the ring centre; the landmark "Kashmere Gate" (x 572, z -5463) is (-50, -5930), about 65 m from the real gate (x -3, z -5974) | game/data/grey_fly_places.json; districts.json offset | none (the KG-02 zone sheet may nudge the landmark pin 65 m) |
 | 5 | St James' Church is inside the ring, not at its edge as ZONE_BATCHES.md says | projection of the C9 geotag: x 100, z -5848 | the KG-02 zone sheet lists it for the owner's pick |
 | 6 | No parts market kit: tyres, axles, leaf springs and stacked metal-trade boards do not exist as props | photos C6, C7 | the KG-02 zone build, B11 |
 
