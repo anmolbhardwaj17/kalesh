@@ -990,3 +990,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:39 [P2-367] start (attempt 1): PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views, gali target frames, delta kinds, light slot
 - 2026-11-27 20:43 [P2-622] added: npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs) (type bug)
 - 2026-11-27 20:43 [P2-622] start (attempt 1): npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs)
+- 2026-11-27 20:46 [P2-622] done: asset_library.mjs sync added lm_gurudwara (P2-371 had regenerated the reality catalog without a sync). asset_plan.test.mjs 13 of 13 (was 2 failed), sync covers 262 of 262 catalog kinds. The entry keeps the default sandstone slots: the material library has no marble material (the front is kit_stone with the owner's marble image); P2-572 can add one.

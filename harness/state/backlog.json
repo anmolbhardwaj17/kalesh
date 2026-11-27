@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:13:43.330Z",
+  "updated": "2026-11-27T15:16:34.909Z",
   "phases": [
     {
       "id": "P0",
@@ -24222,12 +24222,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T15:13:33.308Z",
       "type": "bug",
-      "started": "2026-11-27T15:13:43.330Z"
+      "started": "2026-11-27T15:13:43.330Z",
+      "done": "2026-11-27T15:16:34.878Z",
+      "summary": "asset_library.mjs sync added lm_gurudwara (P2-371 had regenerated the reality catalog without a sync). asset_plan.test.mjs 13 of 13 (was 2 failed), sync covers 262 of 262 catalog kinds. The entry keeps the default sandstone slots: the material library has no marble material (the front is kit_stone with the owner's marble image); P2-572 can add one.",
+      "commit": "6d6f03dc"
     }
   ]
 }
