@@ -1194,3 +1194,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 03:29 [P2-643] edited: title
 - 2026-11-28 03:29 [P2-588] start (attempt 1): District reference, Raisina and Lutyens: area sheets, layout studies and dated photos for RL-01, RL-02, RL-03, RL-04, RL-S1, RL-S2, RL-S3, RL-H1
 - 2026-11-28 03:37 [P2-645] added: Play copy and snapshot carry the frame planting (tiles_frame/veg) (type tooling)
+- 2026-11-28 03:39 [P2-646] added: Main red: districts.json KG target frame slot KG.evening.01 not on the board after P2-586 (type bug)
