@@ -961,3 +961,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:03 [P2-576] added from note mmwz2ziyn (triage broken): Traffic shoves the player's empty car out of its way instead of stopping and going round it
 - 2026-11-27 20:03 mentor message mmwz2ziyn handled (triage broken): Got it. Filed as a priority 1 bug: traffic will treat your empty car as an obstacle, stop behind it and steer round it (or queue on a narrow road), and never push it. It follows the lane change fix that is running now.
 - 2026-11-27 20:03 [P2-576] deps now: P2-546
+- 2026-11-27 20:06 mentor message mmwz33hkx handled (triage answer): Two full district builds at once would collide on the shared pilot bake and the machine is at load 11 to 12 of 12 cores. Proposed instead: a fifth lane for the next districts' zone studies (PD-07, ST-01, CP-05), light work, so their builds start the moment PD-02 is done. Waiting for a yes.
