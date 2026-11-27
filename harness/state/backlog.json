@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:57:28.001Z",
+  "updated": "2026-11-27T21:58:53.788Z",
   "phases": [
     {
       "id": "P0",
@@ -23673,7 +23673,7 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
@@ -23681,7 +23681,10 @@
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T21:32:40.870Z"
+      "started": "2026-11-27T21:32:40.870Z",
+      "done": "2026-11-27T21:58:53.756Z",
+      "summary": "Jamna paar references: sheets and studies for laxmi_nagar_vikas_marg (JP-01), laxmi_nagar_back_lanes (JP-02 and JP-04) and topper_gali (JP-03); dated photos JP-01 8, JP-02 5, JP-03 4, JP-04 5 (Laxmi Nagar set 2024-10, CC BY 4.0; JP-04 scrap yard photos are stand-ins); three names files; 4 board entries, 36 frames signed with the owner's standing approval. Found: geotags need warp.ts realToGame (the east bank sits about 950 m west); the KG fly places were not off (world frame offset), the KG pins are 65 to 75 m off. Checked (orchestrator): targetboard check ok 37 entries, 374 frames; names.test 116/116. PR #382.",
+      "commit": "2f5bf87f3"
     },
     {
       "id": "P2-588",
