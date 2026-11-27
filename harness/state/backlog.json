@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T20:57:52.189Z",
+  "updated": "2026-11-27T21:04:08.330Z",
   "phases": [
     {
       "id": "P0",
@@ -23564,7 +23564,7 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
@@ -23572,7 +23572,10 @@
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T20:38:56.330Z"
+      "started": "2026-11-27T20:38:56.330Z",
+      "done": "2026-11-27T21:04:08.284Z",
+      "summary": "Station references: dated photos ST-02 6, ST-03 6, ST-04 5, ST-05 7, ST-06 6 (most pre-2019, Commons has little newer); Patri Wali Basti sheet and study (old_city_dense archetype mismatch noted); names file 69 names in 15 kinds; 5 board entries, 40 frames signed with the owner's standing approval (inbox mmwzcw9lj); Sheila Cinema in ST-04 (OSM), Imperial Cinema at ST-03's west end (estimate). GB Road shown only as its hardware fronts from the street. Checked (orchestrator): targetboard check ok 29 entries, 307 frames; names.test 86/86. PR #372.",
+      "commit": "d1e5f1daa"
     },
     {
       "id": "P2-586",
