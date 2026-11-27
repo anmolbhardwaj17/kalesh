@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:27:02.845Z",
+  "updated": "2026-11-27T10:27:07.048Z",
   "phases": [
     {
       "id": "P0",
@@ -20322,15 +20322,12 @@
     {
       "id": "P2-470",
       "phase": "P2",
-      "title": "Road paint on the frame roads: lane, edge and centre lines, stop lines and zebras by road class",
-      "desc": "Replan RP-96 step 3 of 7. Owner 2026-11-26: road paint is part of \"the road color and all proper\". Only 203 of the 721 frame-only tiles with road carry the marking surface. Make the frame bake (npm run bake -- frame, tools/bake/sources/framestage.ts and the mesh step) paint every final_network.json piece the way the pilot paints it: lane lines, edge lines, centre lines and medians' edge paint by road class and lane count from harness/data/road_style.json and turn_lanes.json, stop lines and zebras at signalled junctions, no paint on galis and lanes the road style leaves bare. Reused: the pilot's marking rules (P2-035) and the frame bake. New: the marking pass for frame pieces. A bake task: merge main first and bake once at the end (about 16 min a bake, heavy lock). The pilot set is not rebaked. Pillar 3.",
+      "title": "Stop lines and zebras on the frame: a census against the lane model, a bake only if any are missing",
+      "desc": "Replan RP-96 step 3 of 7. Owner 2026-11-26: road paint is part of \"the road color and all proper\". Only 203 of the 721 frame-only tiles with road carry the marking surface. Make the frame bake (npm run bake -- frame, tools/bake/sources/framestage.ts and the mesh step) paint every final_network.json piece the way the pilot paints it: lane lines, edge lines, centre lines and medians' edge paint by road class and lane count from harness/data/road_style.json and turn_lanes.json, stop lines and zebras at signalled junctions, no paint on galis and lanes the road style leaves bare. Reused: the pilot's marking rules (P2-035) and the frame bake. New: the marking pass for frame pieces. A bake task: merge main first and bake once at the end (about 16 min a bake, heavy lock). The pilot set is not rebaked. Pillar 3. REVIEW 2026-11-27 (Fable): lane lines are drawn by road_b.gdshader from uv2, not baked; the marking surface is stop lines and zebras only; final_network.json has no signal data, the lane model's stop rule decides. Census first; bake only if arms are missing.",
       "accept": [
-        "Census: every frame tile whose road pieces include a class the road style marks carries a marking surface (count and share printed, 100 percent); 0 paint triangles over a non-road triangle",
-        "Frame bake run twice writes the same hash; bake time printed; game/world/tiles.hash unchanged",
-        "Eye-level shots at ix_dhaula_kuan, lm_kashmere_gate, ix_nizamuddin and t3_fork: lines follow the lanes, stop lines and zebras at the signals, nothing painted across a median (shots read, pass or fail per view)",
-        "node harness/bin/greytest.mjs --checks reports no new problem against the last report (both summaries pasted)",
-        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
-        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+        "Census printed: arms that stop, arms with a stop line, missing 0 (or the rule fixed and the list empty after one bake)",
+        "No bake: tiles_frame.hash unchanged. Bake: twice the same hash, and edges.json, far meshes, planting, store and route fixtures rebuilt on it (hashes printed)",
+        "Eye-level shots at ix_dhaula_kuan and lm_kashmere_gate show stop lines and zebras where arms stop (read)"
       ],
       "deps": [
         "P2-468"

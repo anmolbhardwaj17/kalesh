@@ -858,3 +858,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:56 [P2-553] added: Composite at speed: stream_far_200, the frame's baked store, snapshot and play copy (type system)
 - 2026-11-27 15:56 [P2-554] added: Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge (type map)
 - 2026-11-27 15:57 [P2-469] edited: desc+, accept+
+- 2026-11-27 15:57 [P2-470] edited: title, desc+, accept
