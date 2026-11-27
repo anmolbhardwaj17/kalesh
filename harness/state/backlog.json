@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:01:16.007Z",
+  "updated": "2026-11-27T02:01:19.315Z",
   "phases": [
     {
       "id": "P0",
@@ -20618,7 +20618,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Checkpoint 2026-11-27 critic on PD-02 fronts: kit_shop 6.63, kit_balcony 6.44, kit_board 6.44, lowest line wear 5.0 to 5.5 in each (no awning fade, rust, washing, board peel or dirt): use them as the wear pass's first test."
+      ],
       "created": "2026-11-26T21:47:51.180Z",
       "type": "system"
     },
