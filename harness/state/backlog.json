@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:07:12.116Z",
+  "updated": "2026-11-27T23:07:24.639Z",
   "phases": [
     {
       "id": "P0",
@@ -25384,15 +25384,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "fix",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Owner 2026-11-28 (mmwzl8pob): studs show in the middle of the road on ordinary roads. Decision: white lane-line studs only on motorway, trunk and NH and on flyover and elevated decks; primary and secondary city roads get studs on the edge and median lines only (red left edge, yellow median edge). Re-shoot Janpath and NSM at night to show no lane-line studs there, and Ring Road or a flyover with them.",
         "Owner 2026-11-28 (mmwzlcp66): the studs reflect white rather than yellow or red; most places they are yellow or red. Fix: the glint keeps the lens colour saturated (an additive glint washing to white near its core reads white; cap the core so amber stays amber and red stays red, no white core), and with lane-line studs only on fast roads most visible studs are red (left edge) and amber or yellow (median). Acceptance: a night crop of Janpath and NSM where every visible glint reads red or amber (colour sampled at the glint centres and printed: hue within the amber or red band, saturation 0.6 or more), white only on fast-road lane lines."
       ],
       "created": "2026-11-27T22:50:25.111Z",
       "type": "look",
-      "lane": "map"
+      "lane": "map",
+      "started": "2026-11-27T23:07:24.639Z"
     },
     {
       "id": "P2-653",

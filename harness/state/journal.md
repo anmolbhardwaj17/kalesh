@@ -1224,3 +1224,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 04:35 [P2-653] added: Parked e-rickshaws use the new e-rickshaw model, not the old stand-in (type vehicle)
 - 2026-11-28 04:35 [P2-653] tagged: lane cars, look auto
 - 2026-11-28 04:37 mentor message mmwzlcp66 handled (triage known): Agreed: most Delhi studs show amber or red. Once the lane-line studs leave ordinary roads, nearly all you see will be red (left edge) and amber (median). The glint colour also gets fixed so it never washes out to white (P2-652).
+- 2026-11-28 04:37 [P2-652] start (attempt 1): Road studs checks left: shimmer scan, lookproof, random walk, the reality score, no studs in the first 20 m ahead
