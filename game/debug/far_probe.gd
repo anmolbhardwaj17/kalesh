@@ -26,7 +26,7 @@ const VEG_INDEX := "res://data/vegetation/index.json"
 
 ## {per: {module, veg, dress, plots}, counts: {veg, dress, plots: {tile id: items}}, folder}
 static var _cal := {}
-## the running watch: {samples, every, next, radius, cb}
+## the running watch: {w: {samples, every, next, radius}, cb}
 static var _watch := {}
 
 
@@ -160,15 +160,16 @@ static func _set_watch(city: Node, o: Dictionary) -> Dictionary:
 	var tree := city.get_tree()
 	if _watch.has("cb") and tree.process_frame.is_connected(_watch.cb):
 		tree.process_frame.disconnect(_watch.cb)
-	var samples: Array = _watch.get("samples", [])
+	var samples: Array = (_watch.w as Dictionary).samples if _watch.has("w") else []
 	_watch = {}
 	if not bool(o.watch):
 		return {"ok": true, "result": {"samples": samples}}
 	var every := maxf(0.1, float(o.get("everyS", 1.0)))
 	var w := {"samples": [], "every": every, "next": SimClock.t + every, "radius": float(o.get("radius", 900.0))}
+	# (P2-531) the callable is kept beside its state, never inside it: a dictionary that holds the lambda that holds
+	# the dictionary is a cycle that outlives the watch ("1 resources still in use at exit", a console error)
 	var cb := func() -> void: _watch_tick(city, w)
-	w["cb"] = cb
-	_watch = w
+	_watch = {"w": w, "cb": cb}
 	tree.process_frame.connect(cb)
 	return {"ok": true, "result": {"watching": true, "everyS": every}}
 
