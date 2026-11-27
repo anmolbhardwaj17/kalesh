@@ -106,6 +106,96 @@ export function provideTiles(dest, source = ROOT, set = SETS.pilot, { allowStale
   return { ...base, ok: true, status: 'copied', bakeHash: got, reason: c.reason };
 }
 
+// P2-553: the composite city (game/world/tiles_city/, `npm run rimtiles`, P2-468): rim tiles and the composite index made
+// from the pilot and frame sets. No hash file of its own: it is good for a checkout when the two bakes it was made from
+// are the ones the checkout's tiles.hash and tiles_frame.hash name, and every rim tile it lists is there at its size.
+export const COMPOSITE_DIR = path.join('game', 'world', 'tiles_city');
+export const COMPOSITE_REBAKE = 'rebuild: npm run rimtiles';
+/** The far meshes of a set (<set dir>/lod/, tools/bake/lod/build.ts): its index.json says which bake they are of. */
+export const LOD_DIR = 'lod';
+
+/**
+ * Is the composite in `from` made from the pilot bake `wantPilot` and the frame bake `wantFrame`, with every tile file of
+ * its own folder there at the size its index gives? {ok, reason, compositeHash}. Reads files only.
+ */
+export function checkComposite(from, wantPilot, wantFrame) {
+  const idx = readJson(path.join(from, COMPOSITE_DIR, 'index.json'));
+  if (!idx || !Array.isArray(idx.tiles)) return { ok: false, reason: `no composite city in ${path.join(from, COMPOSITE_DIR)}; ${COMPOSITE_REBAKE}` };
+  const p = idx.pilot?.bakeHash, f = idx.frame?.bakeHash;
+  if (p !== wantPilot || f !== wantFrame) {
+    return { ok: false, compositeHash: idx.compositeHash ?? null, reason: `the composite in ${path.join(from, COMPOSITE_DIR)} was made from pilot bake ${p} and frame bake ${f}, the commit names ${wantPilot} and ${wantFrame}; ${COMPOSITE_REBAKE}` };
+  }
+  const world = path.join(from, 'game', 'world');
+  const own = path.basename(COMPOSITE_DIR) + '/';
+  for (const t of idx.tiles) {
+    if (typeof t.file !== 'string' || !t.file.startsWith(own)) continue;
+    let size = -1;
+    try { size = fs.statSync(path.join(world, t.file)).size; } catch { /* missing */ }
+    if (typeof t.bytes === 'number' && size !== t.bytes) return { ok: false, compositeHash: idx.compositeHash ?? null, reason: `composite tile ${t.file} is ${size < 0 ? 'missing' : `${size} bytes (index: ${t.bytes})`}; ${COMPOSITE_REBAKE}` };
+  }
+  return { ok: true, compositeHash: idx.compositeHash ?? null, reason: `${idx.tiles.length} tiles, composite ${idx.compositeHash}` };
+}
+
+/**
+ * Gives `dest` the composite city of `source` (P2-553) when dest expects both the pilot and the frame set and the
+ * composite in source was made from those two bakes. Never a stop: without it the city streams the pilot alone
+ * (city_index.gd fallback). {ok, status: 'none' | 'kept' | 'copied' | 'mismatch', reason, compositeHash}.
+ */
+export function provideComposite(dest, source = ROOT) {
+  const p = expectedTiles(dest, SETS.pilot);
+  const f = expectedTiles(dest, SETS.frame);
+  if (!p || !f) return { ok: true, status: 'none', reason: 'the commit names no pilot and frame bake: no composite expected' };
+  const here = checkComposite(dest, p.bakeHash, f.bakeHash);
+  if (here.ok) return { ok: true, status: 'kept', compositeHash: here.compositeHash, reason: `already there (${here.reason})` };
+  if (path.resolve(source) === path.resolve(dest)) return { ok: false, status: 'mismatch', compositeHash: here.compositeHash ?? null, reason: here.reason };
+  const c = checkComposite(source, p.bakeHash, f.bakeHash);
+  if (!c.ok) return { ok: false, status: 'mismatch', compositeHash: c.compositeHash ?? null, reason: c.reason };
+  const target = path.join(dest, COMPOSITE_DIR);
+  fs.rmSync(target, { recursive: true, force: true });
+  cloneDir(path.join(source, COMPOSITE_DIR), target);
+  const after = checkComposite(dest, p.bakeHash, f.bakeHash);
+  if (!after.ok) return { ok: false, status: 'mismatch', compositeHash: c.compositeHash, reason: `after the copy: ${after.reason}` };
+  return { ok: true, status: 'copied', compositeHash: c.compositeHash, reason: c.reason };
+}
+
+/**
+ * Gives a set of `dest` the far meshes of `source` (<set dir>/lod/, P2-553): cloned when source has them and dest has
+ * none or others (their index.json differs), and only onto the same bake (the far meshes carry the bake hash; far_ring.gd
+ * draws none of another bake). {status: 'none' | 'kept' | 'copied' | 'skipped', reason}.
+ */
+export function provideLod(dest, source = ROOT, set = SETS.pilot) {
+  const src = path.join(source, set.dir, LOD_DIR);
+  const dst = path.join(dest, set.dir, LOD_DIR);
+  const srcIdx = (() => { try { return fs.readFileSync(path.join(src, 'index.json'), 'utf8'); } catch { return null; } })();
+  if (srcIdx === null) return { status: 'none', reason: `no far meshes in ${src}` };
+  if (path.resolve(src) === path.resolve(dst)) return { status: 'kept', reason: 'same folder' };
+  const have = haveTiles(dest, set);
+  const theirs = haveTiles(source, set);
+  if (!have || !theirs || have.bakeHash !== theirs.bakeHash) return { status: 'skipped', reason: `the ${set.name} tiles here are of bake ${have?.bakeHash ?? 'none'}, the far meshes of bake ${theirs?.bakeHash ?? 'none'}` };
+  const dstIdx = (() => { try { return fs.readFileSync(path.join(dst, 'index.json'), 'utf8'); } catch { return null; } })();
+  if (dstIdx === srcIdx) return { status: 'kept', reason: 'the same far meshes are there' };
+  fs.rmSync(dst, { recursive: true, force: true });
+  cloneDir(src, dst);
+  return { status: 'copied', reason: `far meshes of bake ${theirs.bakeHash}` };
+}
+
+/** The baked libraries' store (P2-509, gitignored): entries are read only under their sources' key, so a copy may share it. */
+export const BAKED_DIR = path.join('game', 'world', 'baked', 'lib');
+
+/**
+ * Gives `dest` the baked store of `source` (P2-553, play copies: without it the copy builds every kit, landmark, plot
+ * and the frame's infra in script on its first run). A clone that replaces dest's; a stale entry is rebuilt in game as
+ * ever. {status: 'none' | 'copied', libs}.
+ */
+export function provideBaked(dest, source = ROOT) {
+  const src = path.join(source, BAKED_DIR);
+  if (!fs.existsSync(src) || path.resolve(src) === path.resolve(path.join(dest, BAKED_DIR))) return { status: 'none', libs: 0 };
+  const dst = path.join(dest, BAKED_DIR);
+  fs.rmSync(dst, { recursive: true, force: true });
+  cloneDir(src, dst);
+  return { status: 'copied', libs: fs.readdirSync(dst).filter((f) => fs.statSync(path.join(dst, f)).isDirectory()).length };
+}
+
 /** Route fixtures read from the baked tiles, each with its generator: a bake that changes tiles.hash makes them stale. */
 export const TILE_FIXTURES = [
   { file: 'harness/data/fixtures/stream_routes.json', gen: 'node tools/fixtures/gen_stream_routes.mjs' },

@@ -3,7 +3,8 @@
 // works in the main checkout. Puts the worktree .worktrees/verify at the given commit (default HEAD), shares the main
 // node_modules, and prints its path. The verifier runs verify.mjs and shoot.mjs from that folder, so its reports and
 // screenshots stay in .worktrees/verify/harness/reports and never touch the main checkout.
-// The full tile set (game/world/tiles/) is copied from the main checkout when it carries the commit's game/world/tiles.hash.
+// The full tile set (game/world/tiles/) is copied from the main checkout when it carries the commit's game/world/tiles.hash;
+// P2-553: the frame set (tiles_frame.hash), the composite city (tiles_city/) and the far meshes (lod/) the same way.
 // P2-315: the street dressing the builder regenerated there (dress.json, dress/) is cloned in too, after a consistency and bake hash check.
 // P2-306: the gitignored test inputs (data/pilot*, data/ual, the other data/ folders, harness/reports/map without its
 // pictures) are cloned from the main checkout too (snapinputs.mjs), so npm test in the snapshot runs the same tests as
@@ -14,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, spawnSync } from 'node:child_process';
 import { ROOT, R } from './lib.mjs';
-import { provideTiles } from './tileset.mjs';
+import { provideTiles, provideComposite, provideLod, SETS } from './tileset.mjs';
 import { provideInputs } from './snapinputs.mjs';
 import { provideDress } from './snapdress.mjs';
 
@@ -45,6 +46,17 @@ if (!fs.existsSync(nm)) fs.symlinkSync(R('node_modules'), nm, 'dir');
 const tiles = provideTiles(WT, ROOT);
 if (!tiles.ok) { console.log(`SNAPSHOT ${sha} at ${WT} STOPPED: ${tiles.reason}`); process.exit(1); }
 if (tiles.status !== 'none') console.log(`tiles: ${tiles.status} (${tiles.reason})`);
+// P2-553: the city streams the composite (pilot, rim and frame tiles, city_index.gd): the frame set (tiles_frame.hash), the
+// composite made from the two bakes (tiles_city/) and the far meshes (<set>/lod/) come along. Without the composite the
+// city streams the pilot alone, so a missing one is printed, never a stop.
+const frameSet = provideTiles(WT, ROOT, SETS.frame);
+if (frameSet.status !== 'none') console.log(`frame tiles: ${frameSet.status} (${frameSet.reason})${frameSet.ok ? '' : '  <-- the city streams the pilot alone'}`);
+const comp = frameSet.ok ? provideComposite(WT, ROOT) : { status: 'none', reason: 'no frame set' };
+console.log(`composite city: ${comp.status} (${comp.reason})`);
+for (const set of [SETS.pilot, SETS.frame]) {
+  const l = provideLod(WT, ROOT, set);
+  if (l.status !== 'none') console.log(`far meshes (${set.name}): ${l.status} (${l.reason})`);
+}
 // The street dressing (game/world/tiles/dress.json and dress/) is regenerated without a rebake, so the tile check above keeps
 // an older copy: clone the main checkout's dress when it is consistent and made for these tiles (P2-315, snapdress.mjs).
 const dress = provideDress(WT, ROOT);

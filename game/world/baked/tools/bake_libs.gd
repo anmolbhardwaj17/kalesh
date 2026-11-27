@@ -1,11 +1,13 @@
 ## Offline step of the baked libraries (P2-509), run by tools/libs/bake.mjs (and so by `npm run build`), never by the game:
-##   godot --headless --path game -s res://world/baked/tools/bake_libs.gd [-- --tiles=res://world/tiles/ --only=<lib>[/<id>] --check]
+##   godot --headless --path game -s res://world/baked/tools/bake_libs.gd [-- --tiles=res://world/tiles/ --city=res://world/tiles_city/ --only=<lib>[/<id>] --check]
 ## Brings every entry of the store (baked_libs.gd) up to date for the tile folder: the area kits' module surfaces, the
 ## landmark recipes of the folder's landmarks, the infrastructure kits of its tiles and their plot dressing (P2-518). An entry whose key matches is
 ## left alone, so after a source change only what that source builds is made again. `--only=kits/bazaar` (or
 ## `landmarks/red_fort`, `infra/-2_-14`, or a whole library) drops those entries first and builds them again: the dev
 ## path for one kit. `--check` builds nothing and lists the stale entries. Prints one `bake_libs:` line per library and
-## exits 1 on an error.
+## exits 1 on an error. `--city=<composite folder>` (P2-553, tools/libs/bake.mjs passes it when the composite is there)
+## also brings the composite city's own infra entries up to date: its rim and framerim tiles (store infra_tiles_city) and
+## the frame tiles (infra_tiles_frame), keyed as the game keys them (world_stream.gd), so the frame streams with 0 builds.
 extends SceneTree
 
 const Baked := preload("res://world/baked/baked_libs.gd")
@@ -15,6 +17,7 @@ const TileIndex := preload("res://world/streaming/tile_index.gd")
 const Infra := preload("res://world/systems/infra.gd")
 const PlotStatic := preload("res://world/plots/plot_dress_static.gd")
 const PlotKit := preload("res://world/plots/plot_kit.gd")
+const CityIndex := preload("res://world/streaming/city_index.gd")
 
 var _ran := false
 
@@ -35,10 +38,12 @@ func _process(_d: float) -> bool:
 
 ## {tiles, only: [[lib, id]], check} from the user args. Pure.
 static func parse(args: PackedStringArray) -> Dictionary:
-	var out := {"tiles": "res://world/tiles/", "only": [], "check": false}
+	var out := {"tiles": "res://world/tiles/", "city": "", "only": [], "check": false}
 	for a: String in args:
 		if a.begins_with("--tiles="):
 			out.tiles = a.get_slice("=", 1)
+		elif a.begins_with("--city="):
+			out.city = a.get_slice("=", 1)
 		elif a.begins_with("--only="):
 			for one: String in a.get_slice("=", 1).split(",", false):
 				var lib := one.get_slice("/", 0)
@@ -123,10 +128,55 @@ func run(o: Dictionary) -> String:
 			PlotKit.warm()
 			_pool(todo.size(), func(i: int) -> void: PlotStatic.of(o.tiles, todo[i]))
 		_line(lib, t3, todo.size())
+	if o.city != "" and (wanted(o.only, "infra") or wanted(o.only, Infra.store_of(CityIndex.CITY_DIR)) or wanted(o.only, Infra.store_of(CityIndex.FRAME_DIR))):
+		_composite(o, stale)
 	if o.check:
 		print("bake_libs: %d stale%s" % [stale.size(), (": " + ", ".join(PackedStringArray(stale))) if not stale.is_empty() else ""])
 	print("bake_libs: done in %d ms" % (Time.get_ticks_msec() - t0))
 	return ""
+
+
+## (P2-553) The composite city's infra entries that are not the pilot's: every rim, framerim and frame tile with records,
+## through an Infra made as world_stream.gd makes it for the city (the pilot's records give the tunnel mouths, the frame's
+## records read lazily), so each key is the one the game asks for. Pilot tiles share the pilot folder's entries (above).
+func _composite(o: Dictionary, stale: Array) -> void:
+	var index: RefCounted = TileIndex.open(o.city)
+	if index.error != "" or index.sets.is_empty():
+		print("bake_libs: no composite city at %s (%s): its infra left as it is" % [o.city, index.error if index.error != "" else index.fallback])
+		return
+	var t0 := Time.get_ticks_msec()
+	var host := Node3D.new()
+	var infra: Infra = Infra.new(host, index.infra, index.layers, index.infra_store, index.infra_pilot, index.infra_lazy)
+	var todo := []
+	var per := {}
+	for key: Vector2i in index.sets:
+		if str(index.sets[key]) == "pilot" or not index.tiles.has(key):
+			continue
+		var tid := "%d_%d" % [key.x, key.y]
+		if not infra.stores.has(tid):
+			continue
+		var lib: String = Infra.store_of(infra.stores[tid])
+		if not (wanted(o.only, "infra", tid) or wanted(o.only, lib, tid)):
+			continue
+		var recs: Dictionary = index.infra.get(tid, {})
+		if recs.is_empty() and str(infra.stores[tid]) == str(infra.lazy.get("folder", "")):
+			recs = infra.lazy_records().get(tid, {})
+		if recs.is_empty():
+			continue
+		var origin: Vector3 = index.tiles[key].origin
+		per[lib] = int(per.get(lib, 0))
+		if not Baked.has(lib, tid, infra.cache_key(recs, origin)):
+			todo.append([tid, recs, origin])
+			per[lib] = int(per[lib]) + 1
+			stale.append(lib + "/" + tid)
+	if not o.check:
+		_pool(todo.size(), func(i: int) -> void: infra.baked(todo[i][0], todo[i][1], todo[i][2]))
+	var libs := per.keys()
+	libs.sort()
+	for lib: String in libs:
+		_line(lib, t0, int(per[lib]))
+	infra = null
+	host.free()
 
 
 ## Runs `n` builds on the worker pool (they make arrays only, no meshes: safe headless) and waits for them.
