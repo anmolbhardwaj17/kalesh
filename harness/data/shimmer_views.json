@@ -30,6 +30,8 @@
     {"id": "cov_signs_gbroad_far", "time": "day", "what": "the GB Road boards from 25 m", "pose": {"facade": [-26.5, 223.2, -3449, 0.1, -0.99, 25, 18, 4]}},
     {"id": "cov_signs_bazaar_close", "time": "night", "what": "a Chandni Chowk board row at night from 2 m", "pose": {"facade": [979.5, 223.3, -4317.7, 0.11, -0.99, 2, 2, 3, 1.7, 3.2]}},
     {"id": "cov_janpath_markings", "time": "day", "what": "Janpath into the CP outer circle: lane paint and junction marks at 1.2 m eye", "pose": {"eye": [-356.8, -1370.7], "h": 1.2, "target": [-355.6, -1392.7, -1.2]}},
-    {"id": "cov_janpath_markings_night", "time": "night", "what": "the Janpath junction paint at night", "pose": {"eye": [-356.8, -1370.7], "h": 2.6, "target": [-355.2, -1400.7, -2.6]}}
+    {"id": "cov_janpath_markings_night", "time": "night", "what": "the Janpath junction paint at night", "pose": {"eye": [-356.8, -1370.7], "h": 2.6, "target": [-355.2, -1400.7, -2.6]}},
+    {"id": "cov_studs_ring_ito_night", "time": "night", "what": "P2-652 road studs on the ITO flyover deck: white lane line rows, red and amber edge rows, chase height", "pose": {"eye": [2326.0, -964.0], "h": 3.0, "target": [2326.0, -1004.0, -2.8]}},
+    {"id": "cov_studs_janpath_close", "time": "night", "what": "P2-652 a Janpath median edge stud and its line from 1.5 m", "pose": {"eye": [-352.4, -1333.6], "h": 1.5, "target": [-353.1, -1336.1, -1.5]}}
   ]
 }

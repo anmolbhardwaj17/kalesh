@@ -120,6 +120,9 @@ func hook(a: Array) -> Dictionary:
 				res["cam"] = [str(cam.global_position), cam.name, cam.cull_mask] if cam != null else null
 			if o.get("at") is Array:
 				res["near"] = sd.call("near", float(o.at[0]), float(o.at[1]), float(o.get("r", 60.0)))
+			if o.get("glints", false):
+				# the glints drawn now on the screen (P2-652): [px x, px y, metres, r, g, b] for the colour sampling
+				res["glintList"] = (sd.get("glint") as Object).call("listed", get_viewport().get_camera_3d())
 			return {"ok": true, "result": res}
 		"landmarks":
 			# the landmark file of the tile folder and the LOD plan from a point (the camera when none is given)

@@ -63,23 +63,18 @@ static func _all(res: Dictionary) -> Array:
 	return out
 
 
-func test_a_rich_arterial_has_full_rows_coloured_by_irc() -> void:
-	var res := Place.place([_road(3, 600.0)], _lanes(3, 600.0, "primary"), PackedVector3Array(), _grid(0.28, 0.9))
+func test_a_rich_fast_road_has_full_rows_coloured_by_irc() -> void:
+	var res := Place.place([_road(3, 600.0)], _lanes(3, 600.0, "trunk"), PackedVector3Array(), _grid(0.28, 0.9))
 	var all := _all(res)
-	var lines := {}
-	for s: Dictionary in all:
-		var x := snappedf((s.p as Vector3).x, 0.01)
-		if not lines.has(x):
-			lines[x] = {"n": 0, "colour": s.colour}
-		lines[x].n += 1
+	var lines := _rows(all)
 	# 4 lines: the shoulder edge (x 0.28), two lane lines (3.5, 7.0), the median edge (10.5 - 0.28)
 	t.ok(lines.size() == 4, "four rows of studs (%s)" % str(lines.keys()))
 	t.ok(lines.has(10.22) and int(lines[10.22].colour) == 1, "the median side edge (right of the travel) is yellow (%s)" % str(lines.get(10.22)))
 	t.ok(lines.has(0.28) and int(lines[0.28].colour) == 2, "the shoulder side edge (left of the travel) is red (%s)" % str(lines.get(0.28)))
 	t.ok(lines.has(3.5) and int(lines[3.5].colour) == 0 and lines.has(7.0) and int(lines[7.0].colour) == 0, "the lane lines are white")
-	# 600 m at 15 m: 40 a row, a rich area loses at most a few
+	# 600 m at 7.5 m: 80 a row, a rich area loses at most a few
 	var rich: Dictionary = res.counts.rich
-	t.ok(int(rich.placed) >= 150 and int(rich.missing) <= 8, "a rich arterial keeps full rows: %s" % str(rich))
+	t.ok(int(rich.placed) >= 300 and int(rich.missing) <= 16, "a rich fast road keeps full rows: %s" % str(rich))
 	# the lane line studs sit in the middle of the gap between dashes (s mod 7.5 = 5.25), never on a dash
 	var on_dash := 0
 	for s: Dictionary in all:
@@ -87,6 +82,41 @@ func test_a_rich_arterial_has_full_rows_coloured_by_irc() -> void:
 		if fposmod(sv, Place.DASH_PERIOD) < 3.0:
 			on_dash += 1
 	t.ok(on_dash == 0, "no stud on a dash (%d)" % on_dash)
+
+
+## Owner 2026-11-28 (P2-652): an ordinary city arterial has no studs in the middle of the road, only its red left edge
+## and yellow median edge rows; a flyover deck of the same class keeps its white lane line rows.
+func test_a_city_arterial_has_only_edge_rows_and_a_deck_keeps_its_lane_lines() -> void:
+	for cls: String in ["primary", "secondary", "primary_link"]:
+		var res := Place.place([_road(3, 600.0)], _lanes(3, 600.0, cls), PackedVector3Array(), _grid(0.28, 0.9))
+		var lines := _rows(_all(res))
+		var white := _all(res).filter(func(s: Dictionary) -> bool: return int(s.colour) == 0).size()
+		t.ok(lines.size() == 2 and lines.has(0.28) and lines.has(10.22) and white == 0 and int(res.skipped.slow_line) > 0,
+			"%s: only the two edge rows, no white stud (%s, %d white)" % [cls, str(lines.keys()), white])
+	var deck := Place.place([_road(3, 600.0)], _lanes(3, 600.0, "primary", 1), PackedVector3Array(), _grid(0.28, 0.9))
+	var dl := _rows(_all(deck))
+	t.ok(dl.size() == 4 and int(dl[3.5].colour) == 0, "a primary flyover deck keeps its white lane lines (%s)" % str(dl.keys()))
+
+
+static func _rows(all: Array) -> Dictionary:
+	var lines := {}
+	for s: Dictionary in all:
+		var x := snappedf((s.p as Vector3).x, 0.01)
+		if not lines.has(x):
+			lines[x] = {"n": 0, "colour": s.colour}
+		lines[x].n += 1
+	return lines
+
+
+func test_a_bright_glint_keeps_its_amber_or_red_hue() -> void:
+	for k in [1, 2]:
+		for s: float in [0.3, 1.0, 3.0, 6.6]:
+			var c := Glint.tint(Glint._refl(k), s)
+			var hi := maxf(c.r, maxf(c.g, c.b))
+			var lo := minf(c.r, minf(c.g, c.b))
+			var sat := (hi - lo) / maxf(hi, 1e-4)
+			t.ok(hi <= Glint.GLINT_CAP + 1e-4 and sat >= 0.9 and c.h * 360.0 < 35.0 and c.a <= 1.0 and c.a > 0.0,
+				"%s at %.1f: brightest channel %.2f, saturation %.2f, hue %.0f, alpha %.2f" % [["", "amber", "red"][k], s, hi, sat, c.h * 360.0, c.a])
 
 
 func test_poorer_areas_have_gaps_and_broken_studs_and_galis_none() -> void:

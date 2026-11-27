@@ -7,7 +7,9 @@
 ##     tertiary roads, lanes and galis, none where the area has no paint;
 ##   - where on the road: lane lines (code 1) in the middle of the gap between two dashes (IRC 5.3.1; the shader's
 ##     dashes are 3 m on, 4.5 m off from s = 0), the centre line (code 2) on it, the edge lines (code 3) on the painted
-##     edge line 0.28 m inside the lane border (IRC 5.3.5);
+##     edge line 0.28 m inside the lane border (IRC 5.3.5); lane and centre line studs only on the fast roads
+##     (motorway, trunk and NH, flyover and elevated decks: owner 2026-11-28, P2-652), so an ordinary city arterial
+##     carries only its edge rows (red on the left edge, yellow on the median edge), none in the middle of the road;
 ##   - colour (IRC 5.4): white on lane and centre lines, red on the left (shoulder side) edge, yellow on the right
 ##     (median side) edge of a carriageway; left and right of the lane's travel direction (traffic keeps left);
 ##   - spacing: 7.5 m on expressways, highways and decks, 15 m on other arterials (whole dash periods near IRC's 9 m and
@@ -52,7 +54,7 @@ const FLOATS := 16
 ## `roads`: [{pos (world), uv, uv2, idx}] the tile's road surfaces; `lanes`: [{cls, layer, gali, pts (world)}];
 ## `marks`: world points of the tile's painted marks (stop lines, zebras); `grid`: road_look.gd load_grid() or {}.
 static func place(roads: Array, lanes: Array, marks: PackedVector3Array, grid: Dictionary) -> Dictionary:
-	var out := {"chunks": {}, "count": 0, "counts": {}, "by_class": {}, "skipped": {"class": 0, "paint": 0, "gali": 0, "marking": 0, "dup": 0}}
+	var out := {"chunks": {}, "count": 0, "counts": {}, "by_class": {}, "skipped": {"class": 0, "paint": 0, "gali": 0, "marking": 0, "dup": 0, "slow_line": 0}}
 	for g: String in CONDITION:
 		out.counts[g] = {"placed": 0, "missing": 0, "cracked": 0, "sunk": 0, "active": 0, "dead": 0}
 	var lane_grid := _lane_grid(lanes)
@@ -116,6 +118,10 @@ static func _segment(out: Dictionary, seen: Dictionary, a: Vector3, b: Vector3, 
 		out.skipped.paint += 1
 		return
 	var fast := cls in FAST or int(lane.layer) > 0
+	# white lane and centre line studs only on the fast roads; a city arterial keeps its edge rows (P2-652)
+	if code != 3 and not fast:
+		out.skipped.slow_line += 1
+		return
 	var step := STEP_FAST if fast else STEP_ARTERIAL
 	var high := fast or wear <= HIGH_WEAR
 	# the lane frame here: along the border, across (into the lane), up
