@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:27:51.485Z",
+  "updated": "2026-11-27T02:28:08.766Z",
   "phases": [
     {
       "id": "P0",
@@ -2587,15 +2587,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Watch Dogs 2 bar (FIDELITY_BAR.md row 10): a skyline with no hole and no visible LOD pop at 60 to 140 km/h is part of the bar; the far ring must keep the area colours and the warm haze so distance layers like a WD2 frame. Trees need impostors past about 150 m (coordinate with P2-037).",
         "REPLAN 2026-11-16: the backdrop ring (P2-039, ROAD_RULES.md section 19) builds on these LOD rings: block shells and the skyline must work beyond the map edge as well as inside it."
       ],
       "created": "2026-11-11T12:31:54.059Z",
       "type": "system",
-      "order": 30
+      "order": 30,
+      "started": "2026-11-27T02:28:08.766Z"
     },
     {
       "id": "P2-013",
