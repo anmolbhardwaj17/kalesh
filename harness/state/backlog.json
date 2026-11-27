@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T17:50:59.401Z",
+  "updated": "2026-11-27T17:51:03.227Z",
   "phases": [
     {
       "id": "P0",
@@ -24492,12 +24492,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T16:20:46.063Z",
       "type": "bug",
-      "started": "2026-11-27T16:21:13.863Z"
+      "started": "2026-11-27T16:21:13.863Z",
+      "done": "2026-11-27T17:51:03.194Z",
+      "summary": "fly_world.gd takes the fly place list, corner name and drop lane out of world_stream.gd (609 to 581 lines); fly mode calls are unchanged. test_module_size failed before and passes after; module_size, fly, grey and streaming suites 32/32; fly_mode ok, 0 console errors. stream_far_200 not run (that checkout has no tiles_city). Checked (orchestrator, 7c87def6): test_module_size 2/2.",
+      "commit": "8e68a33e"
     },
     {
       "id": "P2-628",
