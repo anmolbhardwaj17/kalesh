@@ -26,6 +26,7 @@ const SUITES := [
 	"res://tests/test_exhaust.gd",
 	"res://tests/test_shimmer_pass.gd",
 	"res://tests/test_body_pack.gd",
+	"res://tests/test_indicators.gd",
 	"res://tests/test_loft.gd",
 	"res://tests/test_panels.gd",
 	"res://tests/test_parts.gd",

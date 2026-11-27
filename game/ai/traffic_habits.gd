@@ -12,6 +12,7 @@ extends RefCounted
 const LaneRouter := preload("res://ai/lane_router.gd")
 const TG := preload("res://ai/traffic_geo.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
+const Indicators := preload("res://ai/traffic_indicators.gd")
 
 ## Seconds an agent stands behind a body before it looks at the lane beside it, and between two tries.
 const BLOCKED_S := 2.5
@@ -60,7 +61,8 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 		var slow := near and float(a.speed) < cruise * 0.8 and lead_v < cruise * 0.7 and not lead_b.has("still") \
 			and not TG.still_ahead(i, t.bodies, TG.LOOK_M)
 		if (blocked or slow) and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
-			_move_over(t, a, i)
+			if Indicators.ready_over(t, a, i):
+				_move_over(t, a, i)
 	# a jam that never clears, out of the player's sight
 	if float(a.wait) > float(t.ZONE_STUCK_S) and not bool(a.held):
 		var focus: Vector3 = t._focus()

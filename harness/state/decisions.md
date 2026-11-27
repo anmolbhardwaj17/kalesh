@@ -788,3 +788,6 @@ By: planner P2-486.
 
 ## 2026-11-28 Station cinemas placed (P2-585)
 Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, tile -5_-15), not ST-03 or ST-05 as ZONE_BATCHES.md guessed. Imperial Cinema goes at the west end of ST-03 on Main Bazar near Chuna Mandi (not in OSM; estimate 28.6408, 77.2108); the ST-03 zone sheet (P2-604) confirms the spot. Why: OSM and the real street decide.
+
+## 2026-11-28 Indicators (P2-634)
+Traffic lamps are additive amber cards in one MultiMesh (game/ai/indicator_glow.gd), not an edit to vehicle_b.gdshader or vehicle_models.gd (golden street files until P2-165). A traffic car signals 1.3 s before it moves over and again on a retry. It signals a junction turn only when its next piece is already picked (a signal approach) or while on the junction path: picking it early moved the seeded random draws and caused heading misses in golden_pd01_pass. Keys Q left, E right, X hazards; pad d-pad left, right, up.

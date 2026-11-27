@@ -11,7 +11,8 @@
 // near the player faces within 5 degrees of its path. Up to 4 staging tries. Shots: golden_pd01_pass_chase_<n> (the
 // chase camera, the owner's view of 2026-11-27, a sequence through the pass), golden_pd01_pass_close (a debug camera
 // 3 m off the passer's front corner at its largest turn) and golden_pd01_pass_top (from above: the body's angle
-// against the lane lines). params: {seed}.
+// against the lane lines). P2-634: each passer's signal (its side and how long before it turned off its lane it came on)
+// is printed per pass; one seen for over 2 s before the pull-out must have signalled 0.9 to 2.2 s before. params: {seed}.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -72,7 +73,7 @@ for (let attempt = 0; attempt < 4 && !best; attempt++) {
       const near = Math.hypot(a.pos[0] - me[0], a.pos[2] - me[2]) < 35;
       const tr = track.get(a.id);
       if (!near) { if (tr) tr.prev = null; continue; }
-      const row = tr || { id: a.id, kind: a.kind, model: a.model, worst: 0, worstAt: null, maxYaw: 0, maxSteer: 0, samples: 0, prev: null, passedFrom: null, ahead: 0, pieces: new Set() };
+      const row = tr || { id: a.id, kind: a.kind, model: a.model, seenT: D.clock().t - t0, indT: null, indSide: 0, yawT: null, worst: 0, worstAt: null, maxYaw: 0, maxSteer: 0, samples: 0, prev: null, passedFrom: null, ahead: 0, pieces: new Set() };
       row.pieces.add(a.piece);
       if (row.prev) {
         const dx = a.pos[0] - row.prev.pos[0];
@@ -91,6 +92,13 @@ for (let attempt = 0; attempt < 4 && !best; attempt++) {
           if (off > row.worst) { row.worst = off; row.worstAt = { t: +(D.clock().t - t0).toFixed(2), moved: +moved.toFixed(3), yaw: +deg(a.yaw).toFixed(2), piece: a.piece, was: row.prev.piece, at: a.pos.map((v) => +v.toFixed(1)) }; }
         }
       }
+      // P2-634: when its indicator came on and when it first turned off its lane (the signal leads the pull-out)
+      // (the last unbroken signal: a driver whose first try found the lane beside taken stops signalling and asks again)
+      if (row.yawT === null) {
+        if (a.ind && row.indT === null) { row.indT = D.clock().t - t0; row.indSide = a.ind; row.tries = (row.tries || 0) + 1; }
+        else if (!a.ind && row.indT !== null) row.indT = null;
+      }
+      if (Math.abs(deg(a.yaw)) > 1 && row.yawT === null) row.yawT = D.clock().t - t0;
       row.maxYaw = Math.max(row.maxYaw, Math.abs(deg(a.yaw)));
       row.maxSteer = Math.max(row.maxSteer, Math.abs(deg(a.steer)));
       const along = (a.pos[0] - me[0]) * pf[0] + (a.pos[2] - me[2]) * pf[1];
@@ -126,21 +134,25 @@ for (let attempt = 0; attempt < 4 && !best; attempt++) {
     }
     await S.frames(1);
   }
-  const rows = [...track.values()].map((r) => ({ id: r.id, kind: r.kind, model: r.model, samples: r.samples, worstDeg: +r.worst.toFixed(2), worstAt: r.worstAt, maxYawDeg: +r.maxYaw.toFixed(1), maxSteerDeg: +r.maxSteer.toFixed(1), from: +r.passedFrom.toFixed(1), to: +r.ahead.toFixed(1), heldEnd: r.held, speedEnd: +(r.speedEnd || 0).toFixed(2), pieces: [...r.pieces] }));
+  const rows = [...track.values()].map((r) => ({ id: r.id, kind: r.kind, model: r.model, samples: r.samples, worstDeg: +r.worst.toFixed(2), worstAt: r.worstAt, maxYawDeg: +r.maxYaw.toFixed(1), maxSteerDeg: +r.maxSteer.toFixed(1), from: +r.passedFrom.toFixed(1), to: +r.ahead.toFixed(1), heldEnd: r.held, signal: r.yawT === null ? null : { side: r.indSide === -1 ? 'left' : r.indSide === 1 ? 'right' : 'none', leadS: r.indT === null ? null : +(r.yawT - r.indT).toFixed(2), seenFromS: +(r.yawT - r.seenT).toFixed(2), tries: r.tries || 0 }, speedEnd: +(r.speedEnd || 0).toFixed(2), pieces: [...r.pieces] }));
   const passers = rows.filter((r) => r.maxYawDeg > 1 && r.to > 0 && r.from < r.to);
   const turned = rows.filter((r) => r.maxYawDeg > 1);
   const worstAll = rows.reduce((m, r) => Math.max(m, r.worstDeg), 0);
   const odd = rows.filter((r) => (r.maxYawDeg > 1 || r.worstDeg > 5) && !passers.includes(r));
+  for (const p of passers) S.log('pass signal', { id: p.id, kind: p.kind, ...p.signal });
   tries.push({ attempt, pick: pick.id, near: rows.length, passers, odd, turnedWorstDeg: turned.reduce((m, r) => Math.max(m, r.worstDeg), 0), worstAllDeg: worstAll, standSlideM: +standSlide.toFixed(3), playerDepthM: +deepest.toFixed(3), playerMovedM: +pushed.toFixed(3), shots });
   S.log('try', tries[tries.length - 1]);
   if (!passers.length) best = null;
 }
 const last = tries[tries.length - 1] || {};
 const passers = last.passers || [];
-const out = { tries, best };
+const out = { tries, best, indOff: !!((await D.traffic('info')).indicators || {}).off };
 need(passers.length > 0, `no traffic body turned off its lane to pass the stopped player in ${tries.length} tries`);
 for (const p of passers) {
   need(p.worstDeg < 5, `${p.kind} ${p.id} faced ${p.worstDeg} degrees off its path (5 at most) at ${JSON.stringify(p.worstAt)}`);
+  // P2-634: a passer seen for over 2 s before it pulled out signalled 1 to 2 s before it (the signal itself starts 1.3 s
+  // before; a passer that came into view already signalling is printed, not judged)
+  if (p.signal && p.signal.seenFromS > 2 && !out.indOff) need(p.signal.leadS !== null && p.signal.leadS >= 0.9 && p.signal.leadS <= 2.2, `${p.kind} ${p.id} signalled ${p.signal.leadS} s before its pass (1 to 2 s)`);
   need(p.maxSteerDeg > 2 || p.kind === 'two_wheeler', `${p.kind} ${p.id} turned ${p.maxYawDeg} degrees with its front wheels at ${p.maxSteerDeg} degrees at most`);
 }
 need((last.turnedWorstDeg ?? 0) < 5, `a body that turned off its lane near the player faced ${last.turnedWorstDeg} degrees off its path (5 at most)`);

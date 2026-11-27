@@ -30,6 +30,7 @@ const Ring := preload("res://ai/traffic_ring.gd")
 const Audit := preload("res://ai/traffic_audit.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
 const PlayerBodies := preload("res://ai/traffic_player.gd")
+const Indicators := preload("res://ai/traffic_indicators.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 ## The bumper to bumper gap kept to a body ahead when stopped, metres, and the time gap added at speed, seconds.
@@ -242,10 +243,10 @@ func info(with_agents := true) -> Dictionary:
 			var p: Dictionary = lanes.piece(a.piece)
 			var pos: Vector3 = a.p if bool(a.vis) else Vector3.ZERO
 			list.append({"id": a.id, "mode": a.mode, "kind": a.kind, "piece": a.piece, "modes": p.get("modes", []), "cls": p.get("cls", ""),
-				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat, "yaw": a.get("yaw", 0.0), "steer": a.get("steer", 0.0), "head": [(a.get("hd", a.f) as Vector3).x, (a.get("hd", a.f) as Vector3).z],
+				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat, "yaw": a.get("yaw", 0.0), "steer": a.get("steer", 0.0), "ind": a.get("ind", 0), "hz": a.get("hz", false), "indLit": Indicators.lit(a, now), "head": [(a.get("hd", a.f) as Vector3).x, (a.get("hd", a.f) as Vector3).z],
 				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", "")})
 	return {"on": running, "auto": auto, "count": agents.size(), "agents": list, "audit": audit, "models": models_used, "overlaps": overlaps(),
-		"zone": zone.info(now) if zone != null else null, "signals": signals.info(),
+		"zone": zone.info(now) if zone != null else null, "signals": signals.info(), "indicators": Indicators.info(self),
 		"cost": {"tickMs": snappedf(float(_cost.us) / maxf(1.0, float(_cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(_cost.max) / 1000.0, 0.001), "ticks": _cost.n}}
 
 
@@ -379,6 +380,7 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 	a["far"] = Vector2((a.p as Vector3).x - focus.x, (a.p as Vector3).z - focus.z).length() > FAR_M
 	Audit.agent(self, a, p)
 	Habits.step(self, a, i, p, dt, int(fr.y), cruise, float(a.free) - GAP_M < maxf(2.0, cruise * HEADWAY_S + 2.0))
+	Indicators.think(self, a, p)
 	return not a.has("dead")
 
 
