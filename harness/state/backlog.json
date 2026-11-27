@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:03:14.141Z",
+  "updated": "2026-11-27T15:06:29.524Z",
   "phases": [
     {
       "id": "P0",
@@ -23191,12 +23191,15 @@
       "agent": "planner",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:39:27.603Z",
       "type": "planner",
-      "started": "2026-11-27T14:39:36.308Z"
+      "started": "2026-11-27T14:39:36.308Z",
+      "done": "2026-11-27T15:06:29.439Z",
+      "summary": "ZONE_BATCHES.md rewritten: coverage table 82 of 82 blocks (79 in 25 batches, 3 solo; reach A 67, S 8, H 7), all 67 missions map to batches, 31 owner picks, 41 landmarks, 31 Metro and 10 rail stations, 22 interchanges and 5 corridors each have a block; every batch names study, build and gate tasks; 43 tasks added (P2-578 prep lane tag, P2-579 to P2-581 real buildings beyond the pilot, P2-582 to P2-593 district references, P2-594 to P2-620 batch zone sheets); estimate 721 to 1,179 street hours, 24 to 39 days on both street lanes; 3 DEFERRED rows. Checked (orchestrator): the coverage one-liner prints 82 of 82, missing none, 67 of 67 missions.",
+      "commit": "6d6f03dc"
     },
     {
       "id": "P2-578",
