@@ -1152,6 +1152,44 @@
       "_note": "P2-328 perf. The GPU cost of the exhaust picture at its worst (haze full, a puff each second, the shimmer at full heat: car('exhaust', {fx: 'all'})) against none (fx 'off') in bay_rear34 with the body: the perf window method (ballast, quiet machine, same-run reference, 8 alternating pairs, the largest dropped); budget 0.05 ms. GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged. Shot bay_rear34_exhaust_all."
     },
     {
+      "name": "platform_exhaust_chase_bichhoo",
+      "query": "light=afternoon",
+      "viewport": [
+        1600,
+        900
+      ],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_exhaust_chase.js",
+          "timeout": 420000,
+          "params": {
+            "car": "suv_bichhoo",
+            "tag": "bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-545. The exhaust of the Bichhoo (diesel) at the owner's play view (the chase camera) in the car bay by day (15:30) and at night (21:00): the cold start close behind (exh_bichhoo_cold_*), a warm idle (exh_bichhoo_idle_*, exh_bichhoo_idle_close_*) and 0.5 s into a pull away at 70 percent throttle (exh_bichhoo_pull_*, exh_bichhoo_pull_close_*). Checks: 24 particles or fewer, no shadow, each effect under 5 percent of the chase frame, the haze emits at idle, a puff on the pull away."
+    },
+    {
+      "name": "platform_exhaust_chase_balloono",
+      "query": "light=afternoon",
+      "viewport": [
+        1600,
+        900
+      ],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_exhaust_chase.js",
+          "timeout": 420000,
+          "params": {
+            "car": "hatch_balloono",
+            "tag": "balloono"
+          }
+        }
+      ],
+      "_note": "P2-545. The exhaust of the Balloono (petrol) at the owner's play view (the chase camera) in the car bay by day (15:30) and at night (21:00): the cold start close behind (exh_balloono_cold_*), a warm idle (exh_balloono_idle_*, exh_balloono_idle_close_*) and 0.5 s into a pull away at 70 percent throttle (exh_balloono_pull_*, exh_balloono_pull_close_*). Checks: 24 particles or fewer, no shadow, each effect under 5 percent of the chase frame, the haze emits at idle, a puff on the pull away."
+    },
+    {
       "name": "platform_fit_city",
       "query": "spawn=chandni_bollards_nsm&vehicle=suv_mule",
       "lockstep": true,
