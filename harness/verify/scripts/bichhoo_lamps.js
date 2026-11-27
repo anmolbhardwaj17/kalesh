@@ -55,8 +55,8 @@ sum.check = { ok: b.check.ok, errors: b.check.errors.slice(0, 6), tris: b.check.
 sum.drawCalls = b.car.drawCalls;
 if (!b.check.ok) problems.push(`body_pack_check fails: ${b.check.errors.slice(0, 6).join(', ')}`);
 if (!(b.check.stats.tris <= 300000)) problems.push(`the player level has ${b.check.stats.tris} triangles (300,000 or less)`);
-// params.drawMax (default 24): a mono_fwd car's running gear alone draws 25 surfaces since P2-530 (struts, linkage, rear
-// calipers); its import scenarios pass 30 until the rig is merged down (P2-448 follow-up)
+// params.drawMax (default 24): since P2-535 the running gear's hidden parts draw as one skinned mesh (rig_merge.gd), so a
+// mono_fwd car's rig is five surfaces (four wheels and the gear) and no scenario needs more than the default
 if (!(b.car.drawCalls <= (P.drawMax ?? 24))) problems.push(`the car draws ${b.car.drawCalls} surfaces (${P.drawMax ?? 24} or fewer): ${JSON.stringify(b.car.byNode)}`);
 S.log('body', sum);
 

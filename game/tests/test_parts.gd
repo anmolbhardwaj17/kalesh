@@ -29,7 +29,7 @@ var tree: SceneTree
 
 func test_plate_sheet() -> void:
 	var img := Sheet.image()
-	t.ok(img.get_width() == 256 and img.get_height() == 64, "the sheet is 256 x 64 (%dx%d)" % [img.get_width(), img.get_height()])
+	t.ok(img.get_width() == 256 and img.get_height() == 128, "the sheet is 256 x 128 (%dx%d)" % [img.get_width(), img.get_height()])
 	var ink := 0
 	for y in range(Sheet.PLATE.position.y + 8, Sheet.PLATE.end.y - 8):
 		for x in range(Sheet.PLATE.position.x + 24, Sheet.PLATE.end.x - 4):
@@ -44,6 +44,25 @@ func test_plate_sheet() -> void:
 			if img.get_pixel(x, y).a > 0.5:
 				badge += 1
 	t.ok(badge > 80, "the word mark is drawn (%d opaque pixels)" % badge)
+	# the Maroota mark (P2-535): opaque over its whole oval (it hides the hollow an erased maker mark left), a chrome
+	# ring and gusts on dark enamel, clear in the cell's corners
+	var m := Sheet.MAROOTA
+	var c := Vector2(m.position) + Vector2(m.size) * 0.5
+	var hole := 0
+	var bright := 0
+	var dark := 0
+	for y in range(m.position.y, m.end.y):
+		for x in range(m.position.x, m.end.x):
+			var q := (Vector2(x + 0.5, y + 0.5) - c) / (Vector2(m.size) * 0.5 - Vector2(3.0, 3.0))
+			var px := img.get_pixel(x, y)
+			if q.length() < 1.0:
+				hole += 1 if px.a < 0.99 else 0
+				bright += 1 if px.get_luminance() > 0.6 else 0
+				dark += 1 if px.get_luminance() < 0.15 else 0
+	t.ok(hole == 0, "the Maroota oval is opaque everywhere inside (%d see-through pixels)" % hole)
+	t.ok(bright > 250 and dark > 900, "the Maroota mark: chrome ring and gusts (%d bright px) on enamel (%d dark px)" % [bright, dark])
+	t.ok(img.get_pixel(m.position.x, m.position.y).a < 0.01 and img.get_pixel(m.end.x - 1, m.end.y - 1).a < 0.01, "the Maroota cell's corners are clear (the badge cuts to the oval)")
+	t.ok(img.get_pixel(250, 62).a < 0.01, "the clear texel stays clear on the taller sheet")
 	for w: String in Sheet.words():
 		t.ok(not (w in Sheet.WORDS_BANNED), "no real car maker on the sheet: %s" % w)
 	t.ok(absf(Sheet.text_units("AB") - 9.4) < 1e-4, "two glyphs are 9.4 grid units wide")

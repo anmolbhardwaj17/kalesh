@@ -872,6 +872,25 @@
   "fill": [],
   "marks": [
     {
+      "id": "badge_grille",
+      "cell": "maroota",
+      "on": "grille",
+      "at": [0, 0.59],
+      "end": "nose",
+      "upright": true,
+      "size": [0.16, 0.14],
+      "_why": "P2-535: the Maroota mark over the grille's erased maker mark and its black plate (the S shaped hollow they left in the slats); the oval's solid enamel covers it"
+    },
+    {
+      "id": "badge_tail",
+      "cell": "maroota",
+      "on": "boot",
+      "at": [0, 1.058],
+      "end": "tail",
+      "size": [0.11, 0.096],
+      "_why": "P2-535: the Maroota mark where the boot lid's maker mark was, on its chrome strip"
+    },
+    {
       "id": "plate_f",
       "cell": "plate",
       "on": "bumper_f",

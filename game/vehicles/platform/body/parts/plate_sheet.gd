@@ -1,6 +1,6 @@
 ## The plate sheet (P2-333, harness/design/VEHICLE_PLATFORM.md section 8 "Format"): one small shared texture made in
-## code, 256 x 64 px, the atlas the platform paint (vehicle_p.gdshader, UV, near the camera only) reads for the number
-## plates and the parody badge. Two cells:
+## code, 256 x 128 px (64 rows until P2-535), the atlas the platform paint (vehicle_p.gdshader, UV, near the camera only) reads for the number
+## plates and the parody badges. The cells:
 ##   plate  (0, 0) to (208, 50): an invented Delhi style plate (500 x 120 mm, the white private plate of the high
 ##          security format: a black rim, the blue disc and IND down the left, the number in black). The number is
 ##          made up; any real car with it is chance.
@@ -10,6 +10,12 @@
 ##   mark   (212, 2) to (254, 44): the parody maker Mahabali's mark: a round shield ring with a scorpion tail curled up
 ##          over it, the sting forward (to the left of the cell), chrome on a clear ground; no letters, nothing like any
 ##          real maker's mark (P2-339 badge block of the Bichhoo's body file).
+##   maroota (0, 66) to (64, 122): the parody maker Maroota's mark (P2-535), the badge of the imported Indian family
+##          cars (Desire, Yatriga and the four after them) over the spot where the file's maker mark was erased: a
+##          chrome oval ring round a solid dark enamel field (opaque over the whole oval, so the hollow the erased mark
+##          left in a grille or a tailgate never shows through) with three chrome gusts of wind inside, each curling
+##          up at its back end (Maroota: the wind, as the name of the real maker's god of the wind is mocked here). No
+##          letters, nothing like any real maker's mark.
 ## The letters are a stroke font drawn here (polylines on a 4 x 6 grid, round strokes, anti-aliased by the distance to
 ## the stroke), so no font file and no real brand mark can come in. `WORDS_BANNED` lists real car maker names a sheet
 ## must never carry (the unit test reads it). `texture()` is cached; `image()` builds it again (the test and the
@@ -17,12 +23,15 @@
 extends RefCounted
 
 const W := 256
-const H := 64
+const H := 128
 ## Cells in pixels: x, y, width, height (y down, as the image).
 const PLATE := Rect2i(0, 0, 208, 50)
 const BADGE := Rect2i(0, 52, 128, 12)
 const WORD := Rect2i(128, 52, 112, 12)
 const MARK := Rect2i(212, 2, 42, 42)
+const MAROOTA := Rect2i(0, 66, 64, 56)
+## The Maroota mark's enamel field.
+const ENAMEL := Color(0.06, 0.07, 0.09)
 const BICHHOO := "BICHHOO"
 const NUMBER := "DL 9C KL 2611"
 const MAKER := "KHATARA"
@@ -93,6 +102,7 @@ static func image() -> Image:
 	_badge(img)
 	_text(img, BICHHOO, Rect2(WORD.position.x + 2.0, WORD.position.y + 1.0, WORD.size.x - 4.0, WORD.size.y - 2.0), CHROME, 1.6)
 	_mark(img)
+	_maroota(img)
 	img.generate_mipmaps()
 	return img
 
@@ -212,6 +222,47 @@ static func _mark(img: Image) -> void:
 	# the sting: a short hook down and back
 	var tip: Vector2 = pts[pts.size() - 1]
 	_stroke(img, [[tip, tip + Vector2(-r * 0.05, r * 0.3)], [tip + Vector2(-r * 0.05, r * 0.3), tip + Vector2(r * 0.12, r * 0.42)]], 2.0, CHROME)
+
+
+## The Maroota mark in its cell: the enamel oval (anti-aliased edge, alpha 1 inside), its chrome ring, and three
+## gusts (a straight run, then a curl up and back at the left end; the middle one the longest).
+static func _maroota(img: Image) -> void:
+	var c := Vector2(MAROOTA.position.x + MAROOTA.size.x * 0.5, MAROOTA.position.y + MAROOTA.size.y * 0.5)
+	var rx := MAROOTA.size.x * 0.5 - 1.5
+	var ry := MAROOTA.size.y * 0.5 - 1.5
+	for y in MAROOTA.size.y:
+		for x in MAROOTA.size.x:
+			var p := Vector2(MAROOTA.position.x + x + 0.5, MAROOTA.position.y + y + 0.5) - c
+			# the distance to the oval's edge in pixels, near enough for the edge's one pixel of anti-aliasing
+			var d := (Vector2(p.x / rx, p.y / ry).length() - 1.0) * minf(rx, ry)
+			var a := clampf(0.5 - d, 0.0, 1.0)
+			if a > 0.0:
+				img.set_pixel(MAROOTA.position.x + x, MAROOTA.position.y + y, Color(ENAMEL, a))
+	var ring := []
+	var n := 40
+	for i in n:
+		var a0 := TAU * i / n
+		var a1 := TAU * (i + 1) / n
+		ring.append([c + Vector2(cos(a0) * (rx - 2.0), sin(a0) * (ry - 2.0)), c + Vector2(cos(a1) * (rx - 2.0), sin(a1) * (ry - 2.0))])
+	_stroke(img, ring, 3.2, CHROME)
+	# the gusts: [y offset, right end x, left end x, curl radius] in px from the centre (y down)
+	var segs := []
+	for g: Array in [[-10.0, 15.0, -5.0, 4.5], [0.0, 19.0, -12.0, 5.0], [10.0, 13.0, -2.0, 3.6]]:
+		var y := float(g[0])
+		var x0 := float(g[1])
+		var x1 := float(g[2])
+		var r := float(g[3])
+		segs.append([c + Vector2(x0, y), c + Vector2(x1, y)])
+		# the curl: from the run's left end round over the top, back to the right, ending inside
+		var cc := c + Vector2(x1, y - r)
+		var prev := c + Vector2(x1, y)
+		for k in range(1, 10):
+			var ang := PI * 0.5 + TAU * 0.75 * k / 9.0
+			var rr := r * (1.0 - 0.35 * k / 9.0)
+			var q := cc + Vector2(cos(ang), sin(ang)) * rr
+			segs.append([prev, q])
+			prev = q
+	_stroke(img, segs, 2.6, CHROME)
 
 
 static func _disc_ring(img: Image, c: Vector2, r: float, w: float, ink: Color) -> void:
