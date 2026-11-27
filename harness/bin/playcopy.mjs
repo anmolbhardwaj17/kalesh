@@ -39,7 +39,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, R, PATHS, readJSON } from './lib.mjs';
 import { resolveGodot, errorLines, stripAnsi, windowArgs, windowEnv, startWindowHider, startFocusGuard } from './godot.mjs';
-import { provideTiles, provideComposite, provideLod, provideBaked, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
+import { provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, checkSet, expectedTiles, haveTiles, SETS } from './tileset.mjs';
 import { zoneCounts } from './zones.mjs';
 
 export const COPY_ROOT = R('harness', 'reports', 'play');
@@ -204,6 +204,9 @@ export function provideExtras(dest, from, frame) {
     const l = provideLod(dest, from, set);
     if (l.status !== 'none') console.log(`far meshes (${set.name}): ${l.status} (${l.reason})`);
   }
+  // P2-645: the frame planting (tiles_frame/veg/) when it is of the frame bake the copy carries, else a warning naming npm run vegetation:frame
+  const vl = vegLine(provideVeg(dest, from));
+  if (vl) console.log(vl);
   const b = provideBaked(dest, from);
   if (b.status !== 'none') console.log(`baked store: ${b.status} (${b.libs} libraries)`);
   return comp;
@@ -356,8 +359,17 @@ async function checkGrey(copy, { shot = null, quitAfter = 6000 } = {}) {
   return code;
 }
 
+// P2-645: printed by --help and by a flag nobody knows (exit 2); the full list is the header of this file.
+export const USAGE = [
+  'Usage: node harness/bin/playcopy.mjs [<commit> | --verified] [--force] [--keep N] [--stale-frame] [--tiles-from <checkout>] [--grey]',
+  '       node harness/bin/playcopy.mjs --play [engine args] | --status | --check-grey [--shot <png>] | --check-city [--dir <checkout>] [--shot <png>] | --help',
+  '  builds a play copy of a commit (default HEAD; --verified: the newest verified one) with its tile sets, the frame planting',
+  '  (tiles_frame/veg/, printed as "frame planting: copied (<n> tiles)", or a warning naming npm run vegetation:frame), the composite city and the baked store.',
+].join('\n');
+
 async function main() {
   const argv = process.argv.slice(2);
+  if (argv.includes('--help') || argv.includes('-h')) { console.log(USAGE); return; }
   const flag = (f) => { const i = argv.indexOf(f); if (i >= 0) { argv.splice(i, 1); return true; } return false; };
   const opt = (f, d) => { const i = argv.indexOf(f); if (i >= 0) { const v = argv[i + 1]; argv.splice(i, 2); return v; } return d; };
   if (flag('--status')) {
@@ -389,6 +401,9 @@ async function main() {
   const keep = Math.max(2, Number(opt('--keep', 3)) || 3);
   const extra = wantPlay ? argv.splice(0) : [];
   const wantGrey = wantPlay ? playArgs(extra).grey : flag('--grey');
+  const rest = argv.filter((a) => a !== '--verified');
+  const badArg = rest.find((a) => a.startsWith('-')) || (rest.length > 1 ? rest[1] : null);
+  if (badArg) { console.error(`playcopy: unknown flag or extra argument ${badArg}\n${USAGE}`); process.exit(2); }
   if (wantPlay && readCopies()[0]) {
     const c = readCopies()[0];
     if (wantGrey) ensureFrame(c, staleFrame);

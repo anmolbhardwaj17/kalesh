@@ -1,0 +1,499 @@
+{
+ "area": "topper_gali",
+ "note": "Invented sign names for Topper Gali (JP-03), an invented coaching street of Laxmi Nagar. Coaching institutes with rank claims, photocopy and printing shops, exam book stalls, PG and hostel boards, cheap food for students, library rooms and stationers (P2-587).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Shikhar IAS Academy",
+    "deva": "शिखर आईएएस अकादमी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Vijeta Commerce Classes",
+    "deva": "विजेता कॉमर्स क्लासेज़"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Lakshya SSC Banking",
+    "deva": "लक्ष्य एसएससी बैंकिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Pragati CA Point",
+    "deva": "प्रगति सीए पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Saraswati Maths Hub",
+    "deva": "सरस्वती मैथ्स हब"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Udaan Defence Academy",
+    "deva": "उड़ान डिफेंस अकादमी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Abhyas Test Series",
+    "deva": "अभ्यास टेस्ट सीरीज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Eklavya Law Classes",
+    "deva": "एकलव्य लॉ क्लासेज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Medha Pre Medical",
+    "deva": "मेधा प्री मेडिकल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Crash Course 45 Days",
+    "deva": "क्रैश कोर्स 45 दिन"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "topper",
+   "text": {
+    "latn": "Our Toppers 2026",
+    "deva": "हमारे टॉपर्स 2026"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "topper",
+   "text": {
+    "latn": "AIR 14 From Our Classroom",
+    "deva": "हमारी कक्षा से एआईआर 14"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "topper",
+   "text": {
+    "latn": "100 Selections In Banking",
+    "deva": "बैंकिंग में 100 चयन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "topper",
+   "text": {
+    "latn": "Congratulations Neetu Rank 3",
+    "deva": "बधाई नीतू रैंक 3"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "topper",
+   "text": {
+    "latn": "Results Speak",
+    "deva": "परिणाम बोलते हैं"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "topper",
+   "text": {
+    "latn": "Hall Of Fame",
+    "deva": "हॉल ऑफ फेम"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Shyam Photostat",
+    "deva": "श्याम फोटोस्टेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Print Scan Lamination",
+    "deva": "प्रिंट स्कैन लेमिनेशन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Notes Available Here",
+    "deva": "नोट्स यहाँ उपलब्ध"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Colour Print Rs 10",
+    "deva": "कलर प्रिंट 10 रुपये"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Spiral Binding",
+    "deva": "स्पाइरल बाइंडिंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Online Form Filling",
+    "deva": "ऑनलाइन फॉर्म भरें"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Vidya Book Depot",
+    "deva": "विद्या बुक डिपो"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Old Books Buy Sell",
+    "deva": "पुरानी किताबें खरीदें बेचें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Competition Guide Centre",
+    "deva": "कॉम्पिटिशन गाइड सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Current Affairs Monthly",
+    "deva": "करंट अफेयर्स मासिक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Kumar Stationers",
+    "deva": "कुमार स्टेशनर्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Shanti Girls PG",
+    "deva": "शांति गर्ल्स पीजी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Boys Hostel AC Non AC",
+    "deva": "बॉयज़ हॉस्टल एसी नॉन एसी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Single Room Rs 6500",
+    "deva": "सिंगल रूम 6500 रुपये"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Meals Included WiFi",
+    "deva": "खाना शामिल वाईफाई"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Room Partner Wanted",
+    "deva": "रूम पार्टनर चाहिए"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "library",
+   "text": {
+    "latn": "Gyan Self Study Library",
+    "deva": "ज्ञान सेल्फ स्टडी लाइब्रेरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "library",
+   "text": {
+    "latn": "Silent Study Room 24x7",
+    "deva": "साइलेंट स्टडी रूम 24x7"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "library",
+   "text": {
+    "latn": "AC Library Reserved Seat",
+    "deva": "एसी लाइब्रेरी रिज़र्व सीट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "library",
+   "text": {
+    "latn": "Monthly Seat Rs 1200",
+    "deva": "मासिक सीट 1200 रुपये"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Student Thali Rs 80",
+    "deva": "स्टूडेंट थाली 80 रुपये"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Maa Ki Rasoi Tiffin",
+    "deva": "माँ की रसोई टिफिन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Noodles Point",
+    "deva": "नूडल्स पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Bun Maska Chai",
+    "deva": "बन मस्का चाय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Rajma Chawal Corner",
+    "deva": "राजमा चावल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Cold Coffee Shake",
+    "deva": "कोल्ड कॉफ़ी शेक"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Laptop Repair Student Discount",
+    "deva": "लैपटॉप रिपेयर छात्र छूट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Recharge Point",
+    "deva": "रिचार्ज पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Earphone Charger Shop",
+    "deva": "ईयरफोन चार्जर शॉप"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Silence Please Exam Going On",
+    "deva": "शांत रहें परीक्षा चल रही है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Admission Open New Batch",
+    "deva": "प्रवेश जारी नया बैच"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Demo Class Free",
+    "deva": "डेमो क्लास मुफ्त"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Fees Refundable",
+    "deva": "फीस वापसी योग्य"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Smoking Zone",
+    "deva": "धूम्रपान निषेध क्षेत्र"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Second Floor Classes",
+    "deva": "दूसरी मंज़िल पर क्लासेज़"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Join Today Get Selected",
+    "deva": "आज जुड़ें चयनित हों"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Typing Shorthand Course",
+    "deva": "टाइपिंग शॉर्टहैंड कोर्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Interview Guidance",
+    "deva": "इंटरव्यू मार्गदर्शन"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Handwriting Improvement",
+    "deva": "लिखावट सुधार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Xerox 1 Rupee Page",
+    "deva": "ज़ेरॉक्स 1 रुपया पेज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Previous Year Papers",
+    "deva": "पिछले साल के पेपर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Warden Contact Ground Floor",
+    "deva": "वार्डन संपर्क भूतल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Nishchay Civil Services",
+    "deva": "निश्चय सिविल सर्विसेज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Paratha Point Topper Gali",
+    "deva": "पराठा पॉइंट टॉपर गली"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "library",
+   "text": {
+    "latn": "Lockers Available",
+    "deva": "लॉकर उपलब्ध"
+   },
+   "weight": 1
+  }
+ ]
+}

@@ -73,6 +73,12 @@ Count: 20 current photos, 9 at street level or from the player's height (view = 
 - none: the current set shows the surface, signs, colours and the player-height view.
 <!-- P2-049:end -->
 
+<!-- P2-588:start -->
+## Zone photo map and night photos (P2-588, 2026-11-28)
+
+The 2022 and later photos above are now tagged by zone in `current_photos.json` (key `zone`): C1 to C9 (Kartavya Path in the evening, Central Secretariat) are RL-H1, the drive-through lawns strip; C10 to C20 (the gate and the plaza) are RL-01, the hexagon. Four night photos were added, all CC BY-SA 4.0 and eye height: RL-01, India Gate lit red from the lawn and from the water channel (Mohtashimejazzaf, 2025-10-26, 20:17 and 20:21); RL-H1, Kartavya Path on a wet night (Sourabh.biswas00, 2023-11-27, 19:57; its geotag lands in the west end of the RL-01 ring) and the gate lit in tricolour from the lawn (Dhimant chovatia, 2023-01-31, 20:03). The day photo C11 carries a 2022-09-21 stamp in the frame while Commons says 2024-06-06. Counts: RL-01: 14 photos; RL-H1: 11 photos. No free dusk photo of the hexagon alone: the RL-01 dusk light is open on the target board and borrows the RL-H1 dusk frames. Target board entries: `rl01_india_gate_hexagon`, `rlh1_kartavya_path_lawns`.
+<!-- P2-588:end -->
+
 ## Sources
 
 Board tile number, file, page URL, licence, author and date. All are Wikimedia Commons pages; the licence is as shown by Commons on 2026-11-11 and must be rechecked before any image is reused outside this internal board.

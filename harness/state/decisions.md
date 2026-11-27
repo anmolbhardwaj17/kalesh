@@ -802,8 +802,14 @@ Avenue spacing by zone set and road class: Lutyens 11 m, parks and ruins 13 m, p
 ## 2026-11-28 St James Church placed in KG-02 (P2-586)
 Its geotag projects to x 100, z -5848, inside the KG-02 ring about 160 m south-east of the gate, not at the B11 edge as ZONE_BATCHES.md guessed. It stays a candidate for the owner pick (DEFERRED.md); the KG-02 zone sheet (P2-606) builds it only if picked, in its 2024 red and white paint. Why: OSM, the geotag and the real street decide.
 
+## 2026-11-28 Parody badges on steering hubs (P2-638)
+Steering hubs of the imported packs carry the game parody mark facing the driver: Maroota on the Maroota family and the Tribe, the Mahabali mark on an enamel disc (sheet cell mark_cap) on the Bichhoo. Why: the erased maker marks left reliefs in the hub plates, and a real hub always carries a badge, so a cover badge reads truer than a smoothed blank hub.
+## 2026-11-28 Jamna paar sheets grouped (P2-587)
+JP-02 Kiran Mohalla and JP-04 Gali Kabadi Wali share one area sheet and names file (laxmi_nagar_back_lanes), the same house-lane street type; each zone keeps its own board entry. The P2-586 rows that called the KG fly places 700 to 770 m off were corrected: fly places are in the world frame (India Gate offset 621.6, 467.2) and match their zone centres; the KG landmark pins are about 65 to 75 m off. Why: one frame for every comparison.
 ## 2026-11-28 Plates as filmed (P2-488)
 Plates render for their own duration (no beat snapping or transition overlap): the beat grid and the cuts belong to motion.mjs, so a plate is the shot as filmed. A plate layer longer than its plate is an error, since slow playback is gone and a longer shot must be rendered longer in the game.
 
 ## 2026-11-28 PD-02 life (P2-373)
 No two-wheelers on Chowk pieces: the signed access rule chandni_chowk_main_nmv allows cycle, foot and emergency only. Night people 3 to 12 at 22 h (the Chowk is shut), replacing the 20 to 60 of P2-366. The across views pd02_gurudwara_front and pd02_dariba_mouth get their own class (4 to 40 day, 4 to 48 dusk, 0 to 10 night): they hold only 25 to 30 m of street. No worship sound until a licensed recording (sfx_amb_kirtan_sis_ganj requested).
+## 2026-11-28 Raisina and Lutyens sheets grouped (P2-588)
+RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and names file, lutyens_compounds; each zone keeps its own board entry. RL-01 and RL-H1 reuse the india_gate_kartavya_path sheet with zone tags on its photos. Why: the same walled-compound street type, one sheet per street type.

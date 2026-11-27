@@ -1,0 +1,448 @@
+{
+ "area": "lutyens_compounds",
+ "note": "Invented sign names for the Rajdhani Gymkhana (RL-S1) and the bungalow on Amaltas Lane (RL-S3): club rooms and member notices, court and lawn boards, car and staff boards, bungalow name plates, guard hut and delivery notices, lane and residents boards. Inspired by Delhi Gymkhana and the Lutyens bungalow lanes; no real club, owner or resident is named (P2-588).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Rajdhani Gymkhana: Members Only",
+    "deva": "राजधानी जिमखाना"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Reception and Cloak Room"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Card Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Billiards Hall"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "The Long Bar and Lounge"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Ballroom: Gala Evening Tonight"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Library and Reading Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Squash Courts"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Tennis Lawns: Book at the Pavilion"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Swimming Pool: Members and Guests"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Dining Room: Jacket Required"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Honours Board"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Secretary's Office"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Members Notice Board"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Members Cars: Reserved Bays"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Drivers' Rest Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Guests Please Register at the Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Cars Wait Here for Collection"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Valet Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Staff Two Wheelers"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Silence Please: Reading Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Photography Inside the Club"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Mobile Phones on Silent"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Children Not Allowed in the Bar"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Wet Floor"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Lawn Closed for Gala Setup"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "No. 14 Amaltas Lane"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Bungalow 21, Amaltas Lane"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Sunehri Villa"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Kothi Number 9"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Neelkanth House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Residence of a Senior Officer"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Shanti Niwas",
+    "deva": "शांति निवास"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Gulmohar Lodge"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Chinar Bhavan"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Palash House"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Beware of Dog",
+    "deva": "कुत्ते से सावधान"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Private Property: No Entry"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Parking in Front of the Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Visitors Please Ring the Bell"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Trespassers Will Be Prosecuted"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "CCTV in Operation"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Guard Hut: Sentry on Duty"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Security Guard: Please Wait Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Visitors Register at the Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Staff Quarters"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Servants Entrance"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Gardener's Shed"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Parcels and Post Box"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Milk and Newspaper Box"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Delivery Staff Use Side Gate"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "delivery",
+   "text": {
+    "latn": "Gas Cylinder Delivery"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "lane",
+   "text": {
+    "latn": "Amaltas Lane"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lane",
+   "text": {
+    "latn": "Residents Welfare Notice: Cars Slow"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lane",
+   "text": {
+    "latn": "Dead End: Private Lane"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lane",
+   "text": {
+    "latn": "Tree Cutting Not Allowed"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "lane",
+   "text": {
+    "latn": "Garbage Collection 7 am"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Cricket Nets: Book Ahead"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Badminton Hall"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "club",
+   "text": {
+    "latn": "Cards Night: Friday"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "nameplate",
+   "text": {
+    "latn": "Kothi Number 17"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "lane",
+   "text": {
+    "latn": "Cycle Track: Keep Left"
+   },
+   "weight": 1
+  }
+ ]
+}
