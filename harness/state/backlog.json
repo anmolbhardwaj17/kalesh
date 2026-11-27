@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T08:09:05.134Z",
+  "updated": "2026-11-27T08:12:20.112Z",
   "phases": [
     {
       "id": "P0",
@@ -19690,7 +19690,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T22:10:48.925Z",
@@ -19699,7 +19699,10 @@
       "lane": "cars",
       "look": true,
       "order": 110,
-      "started": "2026-11-27T07:44:37.938Z"
+      "started": "2026-11-27T07:44:37.938Z",
+      "done": "2026-11-27T08:12:20.095Z",
+      "summary": "Ertiga imported as mpv_yatriga on mono_fwd: pack check ok (37 parts, doors, bonnet and tailgate on hinges), needs within 1.3 percent, file wheels 0.35 mm off; player level 238k with wheels, traffic 6.2k/2.3k/0.8k/0.2k, cabin 218; 0 to 100 11.02 s against the 2019 petrol road test 12.1 s (sheet figure replaced, decisions.md), 100 to 0 42.79 m (44.49); row cost ratio 1.20 to the mule (0.4 ms street line not met, as the mule); credits written. Checked (orchestrator, main merged in): platform_mpv_yatriga, mpv_yatriga_accel, mpv_yatriga_brake, car_accel 4/4 with 0 console errors, rear and front34 shots read. Critic due at the checkpoint. Left over in P2-535: tailgate badge void (reads as the maker's S at 1600 px), level 1 gap audit, draw calls 30",
+      "commit": "fc12ddbe"
     },
     {
       "id": "P2-450",
