@@ -1177,3 +1177,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 03:02 [P2-643] added: Kashmere Gate pins: fly places and landmark pins 700 to 770 m off the real spots; KG-01 archetype; Lothian Road in no zone (type map)
 - 2026-11-28 03:02 [P2-643] tagged: lane map, look auto
 - 2026-11-28 03:02 [P2-641] start (attempt 1): Main red: bake purity test fails on groundclass.test.ts and roadstyle.test.ts reading files
+- 2026-11-28 03:02 [P2-587] start (attempt 1): District reference, Jamna paar: area sheets, layout studies and dated photos for JP-01, JP-02, JP-03, JP-04
