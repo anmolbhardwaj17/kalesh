@@ -352,6 +352,9 @@ static func fit(chassis: Dictionary, needs_in: Dictionary, sheet: Dictionary = {
 		# (inches) from the chassis wheels, the drawn brake disc
 		"rig": {"rim": str(sheet.get("rim", "alloy_6")), "rimIn": _rim_size(str(wh.get("rim", "17 x 7"))).x,
 			"rimWidthIn": _rim_size(str(wh.get("rim", "17 x 7"))).y, "discM": float(br.get("disc_m", 0.30)),
+			# the parts the rig draws (P2-527, rig_mono.gd kinds): the chassis's frame, suspension kinds and drive layout
+			"frame": str(chassis.get("frame", "ladder")), "front": str((chassis.get("front", {}) as Dictionary).get("kind", "")),
+			"rear": str((chassis.get("rear", {}) as Dictionary).get("kind", "")), "drive": str(layout),
 			"exhaust": exhaust_block(chassis.get("exhaust", {}), eng, n, BodyNeeds.box(n), float(fx.tip_x), ride_m)},
 	}
 	# the build sheet (P2-343): the sheet as read and what it applied; platform_cars.gd adds what it changed against

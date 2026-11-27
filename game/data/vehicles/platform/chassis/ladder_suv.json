@@ -2,6 +2,7 @@
   "_doc": "Chassis spec ladder_suv (harness/design/VEHICLE_PLATFORM.md section 2, P2-324): a frame under the body, engine in front, drive to the rear. Units: metres, kilograms, newtons, seconds, rpm, radians unless a field says deg. Front is -Z, right is +X, up is +Y, never mirrored. Read by game/vehicles/platform/chassis_spec.gd; game/vehicles/platform/chassis_fit.gd turns it plus a body's needs and a build sheet into the tune the vehicle steps with. Ranges are [low, high].",
   "id": "ladder_suv",
   "name": "Ladder frame SUV, front engine, rear drive",
+  "frame": "ladder",
   "fit": {
     "wheelbase_m": [2.55, 2.95],
     "track_front_m": [1.40, 1.62],
