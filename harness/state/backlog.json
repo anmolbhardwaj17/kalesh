@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T06:22:27.353Z",
+  "updated": "2026-11-27T06:22:39.540Z",
   "phases": [
     {
       "id": "P0",
@@ -21854,12 +21854,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T04:48:22.694Z",
       "type": "bug",
-      "started": "2026-11-27T04:48:31.338Z"
+      "started": "2026-11-27T04:48:31.338Z",
+      "done": "2026-11-27T06:22:39.523Z",
+      "summary": "Red checkpoint fixed: purity.test.ts names tools/bake/lod/build.ts as a driver entry (failed before, 3/3 after); stream_routes_pd01.json re-cut to bake 0bc6df466336bd (worstcase.test 17/17); far_lod.gdshader maps to a far_city library entry with an exempt reason, material_audit ok (18 problems before). suv_street_drive p95 10.64 ms clean window, far ring 44 of 1329 draws and +0.77 ms at the stop (follow-up P2-531). Checked (orchestrator, main merged in): npm test vitest 2429/2429 and godot ok after the 600 line split, material_audit and hooks_contract ok",
+      "commit": "9c270d18"
     },
     {
       "id": "P2-529",
