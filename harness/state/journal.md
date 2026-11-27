@@ -965,3 +965,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:09 replan RP-120 from note mmwz37hcq: applied: DISTRICT PREP LANE on (project rules Modes, decisions.md): a fifth agent audits ZONE_BATCHES.md against all 82 blocks, then runs the zone studies in batch order, P2-367, P2-368, P2-390 first.
 - 2026-11-27 20:09 mentor message mmwz37hcq handled (triage direction): Started: a district prep lane. First a full audit of the district plan against all 82 blocks so nothing is missed, then the zone studies in batch order.
 - 2026-11-27 20:09 [P2-577] added: District plan audit: every one of the 82 blocks in the zone batches, with nothing missed (type planner)
+- 2026-11-27 20:09 [P2-577] start (attempt 1): District plan audit: every one of the 82 blocks in the zone batches, with nothing missed
