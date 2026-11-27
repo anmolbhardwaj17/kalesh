@@ -1242,3 +1242,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:09 [P2-442] tagged: lane map, look auto
 - 2026-11-28 05:10 [P2-442] start (attempt 1): Aviation beacon: a blinking red light on the temple spire tips at night (owner walk 2026-11-26)
 - 2026-11-28 05:12 [P2-655] added: Landmarks at night: fake flat glow on the Lal Mandir spires and the Red Fort pavilions, and no haze on far landmarks (type look)
+- 2026-11-28 05:12 mentor message mmwzmluvo handled (triage known): Agreed, all three are real faults: the spires and pavilions are lit as one flat even glow instead of lamps with falloff, and the landmark lights skip the haze so they stay sharp from far. Added as a priority 1 fix with your three views to re-shoot.
