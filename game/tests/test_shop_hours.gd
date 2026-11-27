@@ -1,7 +1,7 @@
 ## Shop fronts by the hour (P2-435): no sign throws a glow quad on its wall (the white ovals round the blades of the
 ## look-judge PD-01, v04 and v17), an open shop puts its light on the pavement, the GDScript copy of the shop hours
 ## (game/world/kits/shop_hours.gd) carries the shader's tables, and the hours themselves: the fronts open by day, three
-## in four or more still open at 20:00, about one in three at 22:00, and the morning opening.
+## in four or more still open at 20:00, at 22:00 about half in the Chowk and a few on the market fronts, and the morning.
 extends RefCounted
 
 const Library := preload("res://world/kits/module_library.gd")
@@ -96,7 +96,7 @@ func test_the_gdscript_hours_carry_the_shader_tables() -> void:
 
 ## The open share of a grid of shops of the corridor's trades at an hour (a stand-in for the live census: the same rule
 ## over 2,000 bays at 0.75 m pitch along a street).
-static func _open_share(hour: float) -> float:
+static func _open_share(hour: float, kit := "") -> float:
 	var ks := ShopHours.kit_shut(DayCycle.at(hour))
 	var mix := ["cloth", "cloth", "jeweller", "utensils", "hardware", "phones", "dryfruit", "bookshop", "sweet", "tailor",
 		"tea_stall", "chemist", "cloth", "jeweller", "utensils", "phones"]
@@ -106,21 +106,27 @@ static func _open_share(hour: float) -> float:
 		var room := Rooms.index_of(mix[i % mix.size()])
 		var ca := Rooms.encode(0.5, room)
 		var o := Vector3(1300.0 + 0.75 * float(i % 400), 216.0, -4300.0 + 7.0 * float(i / 400))
-		if ShopHours.shut(o, ca, ks) < 0.5:
+		if ShopHours.shut(o, ca, ks, ShopHours.late_of(kit)) < 0.5:
 			open += 1
 	return float(open) / float(n)
 
 
-func test_the_fronts_open_by_day_and_one_in_three_at_night() -> void:
+func test_the_fronts_open_by_day_and_few_at_night_on_the_market() -> void:
 	var line := ""
 	for h: float in [10.0, 12.0, 15.0, 18.0, 19.0, 20.0]:
-		var s := _open_share(h)
-		line += " %02d:00 %.2f" % [int(h), s]
-		t.ok(s >= 0.75, "%02d:00: three in four fronts or more open (%.2f)" % [int(h), s])
-	var night := _open_share(22.0)
-	line += " 22:00 %.2f" % night
-	t.ok(night >= 0.25 and night <= 0.42, "22:00: about one front in three open (%.2f)" % night)
-	var dawn := _open_share(6.5)
+		for kit: String in ["bazaar", "market"]:
+			var s := _open_share(h, kit)
+			t.ok(s >= 0.75, "%02d:00 %s: three in four fronts or more open (%.2f)" % [int(h), kit, s])
+		line += " %02d:00 %.2f" % [int(h), _open_share(h, "market")]
+	# (the Chowk keeps about half lit, owner photo 02 and P2-313; the market fronts a few, GOLDEN_STREET.md)
+	var chowk := _open_share(22.0, "bazaar")
+	var market := _open_share(22.0, "market")
+	line += " 22:00 market %.2f, bazaar %.2f" % [market, chowk]
+	t.ok(chowk >= 0.4 and chowk <= 0.6, "22:00: about half the Chowk's fronts open (%.2f)" % chowk)
+	t.ok(market >= 0.15 and market <= 0.35, "22:00: a few of the market's fronts open (%.2f)" % market)
+	var dawn := _open_share(6.5, "bazaar")
 	line += " 06:30 %.2f" % dawn
-	t.ok(dawn < night, "first light: fewer open than late at night, the bazaar opens through the morning (%.2f)" % dawn)
+	t.ok(dawn < chowk, "first light: fewer open than late at night, the bazaar opens through the morning (%.2f)" % dawn)
+	t.ok(FileAccess.get_file_as_string("res://render/shaders/shop_hours.gdshaderinc").contains("* shop_late"),
+		"the shader scales the late share by the kit's shop_late")
 	print("    open share by hour:" + line)

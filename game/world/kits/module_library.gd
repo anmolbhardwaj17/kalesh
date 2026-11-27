@@ -23,6 +23,7 @@ const RoomNets := preload("res://world/kits/room_nets.gd")
 const BoardTrades := preload("res://world/kits/board_trades.gd")
 const Baked := preload("res://world/baked/baked_libs.gd")
 const Residency := preload("res://world/kits/kit_residency.gd")
+const ShopHours := preload("res://world/kits/shop_hours.gd")
 ## (P2-350) the folded shop rooms (folded_rooms.gd)
 const ROOM_SHADER := preload("res://render/shaders/room_b.gdshader")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
@@ -39,7 +40,7 @@ const POOLS := {
 ## (P2-435) An open shop's light on the pavement in front of it at night (its tube lights and lit room; the tube light
 ## material's ground pool, gone with the shutter): [half width, z0, z1, ground y] in the module frame, the lit box the
 ## shader projects onto whatever lies under it (sign_pool.gdshader `project`, `pool_box`).
-const SHOP_MOUTH_POOL := [1.35, 0.45, 2.4, 0.03]
+const SHOP_MOUTH_POOL := [1.6, 0.45, 2.8, 0.03]
 ## the light of a door's bulkhead lamp (a warm white bulb behind frosted glass)
 const DOOR_LIGHT := Color(1.0, 0.8, 0.58)
 const KITS_PATH := "res://world/kits/kits.json"
@@ -292,6 +293,8 @@ func material(kit: String, shell := false, surf := false) -> ShaderMaterial:
 			s.set_shader_parameter("room_force", Rooms.index_of(a.get_slice("=", 1)))
 	s.set_shader_parameter("kit_wall_close", int(Surf.WALLS.get(kit, -1)))
 	s.set_shader_parameter("kit_brick_tile", brick_tile(k))
+	# (P2-435) the share of its shops a kit keeps open at night (shop_hours.gd KIT_LATE: the market fronts fewer)
+	s.set_shader_parameter("shop_late", ShopHours.late_of(kit))
 	return s
 
 
@@ -307,25 +310,27 @@ static func brick_tile(k: Dictionary) -> float:
 const COURSE_M := 0.085
 
 
-## The additive glow round a shop's tube lights (P2-103): one shared material, the cool white of a tube.
-var _tube_light: ShaderMaterial = null
+## The additive glow round a shop's tube lights (P2-103): one material a kit (P2-435: its shop_late), a tube's cool white.
+var _tube_lights := {}
 
 
-func tube_light_material() -> ShaderMaterial:
-	if _tube_light == null:
-		_tube_light = ShaderMaterial.new()
+func tube_light_material(kit := "") -> ShaderMaterial:
+	if not _tube_lights.has(kit):
+		var _tube_light := ShaderMaterial.new()
+		_tube_lights[kit] = _tube_light
 		_tube_light.shader = POOL_SHADER
 		_tube_light.resource_name = "kit_tube_light"
+		_tube_light.set_shader_parameter("shop_late", ShopHours.late_of(kit))
 		_tube_light.set_shader_parameter("tint", Vector3(0.78, 0.9, 1.0))
 		# (P2-435) the ground pool of an open shop's mouth (SHOP_MOUTH_POOL): what its tubes and lit room put on the
 		# pavement, a little under a lit sign's pool
-		_tube_light.set_shader_parameter("gain", 0.42)
-		_tube_light.set_shader_parameter("drop", 0.6)
+		_tube_light.set_shader_parameter("gain", 0.3)
+		_tube_light.set_shader_parameter("drop", 1.4)
 		_tube_light.set_shader_parameter("project", 1)
 		var b: Array = SHOP_MOUTH_POOL
 		_tube_light.set_shader_parameter("pool_box", Vector4(b[0], b[1], b[2], b[3]))
 		_tube_light.set_shader_parameter("wall_gain", 0.0)
-	return _tube_light
+	return _tube_lights[kit]
 
 
 ## The additive light of a door's bulkhead lamp (P2-095): one shared material, much dimmer than a lit sign's (a bare
@@ -345,15 +350,16 @@ func door_light_material() -> ShaderMaterial:
 	return _door_light
 
 
-## The additive pavement light under a lit sign (one per colour).
-func pool_material(c: Color, vertical := false) -> ShaderMaterial:
-	var k := c.to_html(false) + ("v" if vertical else "")
+## The additive pavement light under a lit sign (one per colour and kit: its shop_late, P2-435).
+func pool_material(c: Color, vertical := false, kit := "") -> ShaderMaterial:
+	var k := c.to_html(false) + ("v" if vertical else "") + kit
 	if not pool_materials.has(k):
 		var s := ShaderMaterial.new()
 		s.shader = POOL_SHADER
 		s.resource_name = "sign_pool"
 		s.set_shader_parameter("tint", Vector3(c.r, c.g, c.b))
 		s.set_shader_parameter("vertical_cells", 1 if vertical else 0)
+		s.set_shader_parameter("shop_late", ShopHours.late_of(kit))
 		pool_materials[k] = s
 	return pool_materials[k]
 
@@ -543,7 +549,7 @@ func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: 
 			if sname == "light":
 				light_meshes[mesh] = true
 				if not materials.is_empty():
-					mesh.surface_set_material(si, _light_material(design))
+					mesh.surface_set_material(si, _light_material(design, kit))
 			elif materials.has(kit):
 				mesh.surface_set_material(si, surf_materials[kit] if sname == "surf" else materials[kit])
 		by_design[key] = mesh
@@ -553,10 +559,10 @@ func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: 
 
 
 ## The material of a module's light surface (_surfaces): a lit sign's pool, a shop's tube glow or a door lamp's light.
-func _light_material(design: String) -> ShaderMaterial:
+func _light_material(design: String, kit := "") -> ShaderMaterial:
 	if POOLS.has(design):
-		return pool_material(POOLS[design][2], bool(POOLS[design][3]))
-	return tube_light_material() if design == "shop" else door_light_material()
+		return pool_material(POOLS[design][2], bool(POOLS[design][3]), kit)
+	return tube_light_material(kit) if design == "shop" else door_light_material()
 
 
 ## The mesh of a module id, or null for an id no kit knows.

@@ -107,9 +107,11 @@ void fragment() {
 		float u = l.x / pool_box.x;
 		float v = (l.z - pool_box.y) / (pool_box.z - pool_box.y);
 		float hy = l.y - pool_box.w;
-		float across = clamp(1.0 - u * u, 0.0, 1.0);
-		float out_ = smoothstep(-0.15, 0.1, v) * pow(1.0 - clamp(v, 0.0, 1.0), 1.6) * step(v, 1.0);
-		float on = smoothstep(-drop, -drop + 0.05, hy) * (1.0 - smoothstep(0.16, 0.26, hy));
+		// (soft all round: the light spreads from the opening and dies out on the walk, no edge where the box ends)
+		float across = 1.0 - smoothstep(0.25, 1.0, abs(u));
+		float vc = clamp(v, 0.0, 1.0);
+		float out_ = smoothstep(-0.2, 0.15, v) * (1.0 - vc) * (1.0 - vc) * exp(-1.2 * vc);
+		float on = smoothstep(-drop, -drop + 0.2, hy) * (1.0 - smoothstep(0.16, 0.26, hy));
 		a = across * out_ * gain * on * flat_k;
 	} else if (abs(n.y) > 0.5) {
 		// the pool on the ground: the surface must be at the quad's height (not the road below the kerb, not a body)

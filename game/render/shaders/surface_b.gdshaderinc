@@ -1196,7 +1196,8 @@ void fragment() {
 				vec2 gx = (room_uv(hx, rb) - iu) * blur;
 				vec2 gy = (room_uv(hy, rb) - iu) * blur;
 				vec3 day = nt < 0.999 ? room_tone(room_tex_grad(room, iu, gx, gy), h.z) : vec3(0.0);
-				// (P2-435) a lit shop room falls off toward its back from the tubes at its front (back to front 0.62, was 0.75)
+				// (P2-435) a lit shop room falls off toward its back from the tubes at its front (back to front 0.62, was 0.75),
+				// and an open shop at night is the brightest thing on its front (0.65, was 0.55: the market read dark at night)
 				vec3 ngt = nt > 0.001 ? room_tone(room_tex_grad(room + ROOM_N, iu, gx, gy), h.z * (win ? 0.6 : 0.9)) : vec3(0.0);
 				// (the night images share one orange grade; Delhi shops burn white tubes: pulled part way to neutral)
 				ngt = mix(ngt, vec3(luma(ngt)), 0.3) * vec3(0.93, 1.0, 1.12);
@@ -1206,7 +1207,7 @@ void fragment() {
 				vec3 day_in = day * (kit_room_day * (win ? 0.8 : 1.3) + vec3(0.012, 0.013, 0.014));
 				// (P2-103: an unlit room keeps what the street's lamps and the neighbours' windows put into it, so a dark
 				// window reads as a room with its light off, not a black square)
-				vec3 night_in = ngt * (lit ? (win ? 0.4 : 0.55) : 0.075);
+				vec3 night_in = ngt * (lit ? (win ? 0.4 : 0.65) : 0.075);
 				if (win && lit) {
 					// (P2-100) a home's own light: its source's colour and level (bulb, CFL, tube, a television) and the
 					// light falling off across the pane from the lamp high in the room; the one graded night image alone
