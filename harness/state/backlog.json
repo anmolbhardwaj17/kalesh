@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:25:59.531Z",
+  "updated": "2026-11-27T02:27:51.485Z",
   "phases": [
     {
       "id": "P0",
@@ -21648,12 +21648,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T02:01:12.622Z",
       "type": "bug",
-      "started": "2026-11-27T02:01:45.007Z"
+      "started": "2026-11-27T02:01:45.007Z",
+      "done": "2026-11-27T02:27:51.467Z",
+      "summary": "Red checkpoint fixed. Foliage: the audit's code view drew foliage without its own shader (no tree-level fold, no alpha cut), reading sky as flat leaves; code_shader.gd draws code colours with foliage's shader. Room props chamfered (PROP_CHAMFER 0.03). The audit measures one frame with AA off (MetalFX cut measured detail 25 to 40 percent). material_audit 10 problems before, 0 after; test_folded_rooms right-angle test fails before, passes after; verify --quick 21/21, 0 console errors (builder); orchestrator rerun material_audit and material_views ok",
+      "commit": "30043441"
     },
     {
       "id": "P2-522",
