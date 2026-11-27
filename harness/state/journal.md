@@ -758,3 +758,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 08:06 [P2-464] start (attempt 1): Row cost scenarios judge a platform body against the mule row (1.35 times, same window), not the absolute 0.4 ms
 - 2026-11-27 09:34 mentor message mmwy6fwch handled (triage answer): We can: the scaling review fixes (lock slots, faster boot, warm game, load by district, incremental bake) cut the waiting. They are queued at priority 1 and being built.
 - 2026-11-27 09:34 mentor message mmwy6qdzv handled (triage answer): The 30 hours is mostly builders waiting on the machine and lock queues, not writing code. Both street lanes now work on the scaling fixes to cut that wait.
+- 2026-11-27 09:35 [P2-524] added: Far city rings part 2: lift the triangle cut over 0.85 and prove the rest of P2-012 (type system)
