@@ -1053,3 +1053,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 21:26 [P2-570] tagged: lane cars, look auto
 - 2026-11-27 21:26 [P2-571] tagged: lane cars, look auto
 - 2026-11-27 21:26 [P2-574] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-545] start (attempt 1): Exhaust smoke looks fake: tailpipe haze and smoke that read as real exhaust
