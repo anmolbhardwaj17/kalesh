@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:20:55.104Z",
+  "updated": "2026-11-27T19:46:15.904Z",
   "phases": [
     {
       "id": "P0",
@@ -20884,14 +20884,29 @@
       "agent": "planner",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
-        "Id mapping for the rule rows and template lines (RP-109): P2-167 -> P2-486; P2-168 -> P2-488; P2-169 -> P2-494; P2-170 -> P2-491 (sources, brief, cover, caption) and P2-492 (text, end card); P2-171 -> P2-489; P2-172 -> P2-490; P2-173 -> P2-493; P2-174 -> P2-497; P2-175 -> P2-502; P2-176 -> P2-498; P2-177 -> P2-496; P2-178 -> P2-499; P2-179 -> P2-500 (the DRAFT stamp is in P2-491); P2-180 -> P2-495 (draft) and P2-501 (release); P2-181 -> P2-507; P2-182 -> P2-504."
+        "Id mapping for the rule rows and template lines (RP-109): P2-167 -> P2-486; P2-168 -> P2-488; P2-169 -> P2-494; P2-170 -> P2-491 (sources, brief, cover, caption) and P2-492 (text, end card); P2-171 -> P2-489; P2-172 -> P2-490; P2-173 -> P2-493; P2-174 -> P2-497; P2-175 -> P2-502; P2-176 -> P2-498; P2-177 -> P2-496; P2-178 -> P2-499; P2-179 -> P2-500 (the DRAFT stamp is in P2-491); P2-180 -> P2-495 (draft) and P2-501 (release); P2-181 -> P2-507; P2-182 -> P2-504.",
+        "start forced over open deps P2-434:todo, P2-442:todo, P2-443:todo, P2-428:todo: Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now while his usage lasts, if it does not lag the machine. P2-486 is docs only (no game run), so it does not wait for the golden fixes; the code tasks P2-487 on still wait for a free builder slot."
       ],
       "created": "2026-11-26T22:07:31.283Z",
       "type": "planner",
-      "lane": "reel"
+      "lane": "reel",
+      "forcedDeps": [
+        {
+          "at": "2026-11-27T19:46:15.571Z",
+          "cmd": "start",
+          "reason": "Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now while his usage lasts, if it does not lag the machine. P2-486 is docs only (no game run), so it does not wait for the golden fixes; the code tasks P2-487 on still wait for a free builder slot.",
+          "deps": [
+            "P2-434:todo",
+            "P2-442:todo",
+            "P2-443:todo",
+            "P2-428:todo"
+          ]
+        }
+      ],
+      "started": "2026-11-27T19:46:15.904Z"
     },
     {
       "id": "P2-487",
