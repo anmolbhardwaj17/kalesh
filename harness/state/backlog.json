@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T17:13:53.852Z",
+  "updated": "2026-11-27T17:13:58.718Z",
   "phases": [
     {
       "id": "P0",
@@ -22432,13 +22432,16 @@
       "agent": "builder",
       "priority": 1,
       "kind": "task",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T10:11:07.229Z",
       "type": "vehicle",
       "lane": "cars",
-      "started": "2026-11-27T15:56:32.798Z"
+      "started": "2026-11-27T15:56:32.798Z",
+      "done": "2026-11-27T17:13:58.684Z",
+      "summary": "Exhaust haze, throttle puff and engine smoke share one lit, soft, noise-broken smoke shader (exhaust_smoke.gdshader) with a fade by height over the ground and into depth: faint warm haze at idle, hard to see by day; a soft grey puff on throttle and start (diesel grey, petrol faint); a whiter cough and 45 s of thicker haze after a cold start; drift with the trees' wind; dark at night. Owner's chase view before and after (p2545_before, p2545_final): the milky white haze under the bumper is gone, no card edges or repeats. platform_exhaust_chase_bichhoo and _balloono, platform_exhaust, platform_smoke_cost ok, 0 console errors; replay fixture ok; gear 4386 triangles, 6 draw calls. Checked (orchestrator, bdbb35fb): test_exhaust 9/9, final crops read. Leftovers on P2-574: cost 0.054 ms against 0.05 measured under load, diesel puff strength by day, engine smoke look, a street shot.",
+      "commit": "d45f7a19"
     },
     {
       "id": "P2-546",
