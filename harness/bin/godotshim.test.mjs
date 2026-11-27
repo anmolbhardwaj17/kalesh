@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeGame, makeWindow, evaluateIn, SHIM_HOOKS } from './godotshim.mjs';
-import { classifyLine, queryArgs, specArgs } from './godotdriver.mjs';
+import { classifyLine, logLine, queryArgs, specArgs } from './godotdriver.mjs';
 import { targetName } from './driver.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -135,6 +135,14 @@ describe('godot driver helpers', () => {
     expect(classifyLine('WARNING: ObjectDB instances leaked at exit')).toBe('warning');
     expect(classifyLine('game: boot debug=true')).toBe(null);
     expect(classifyLine('   at: load (gdscript.cpp:46)')).toBe(null);
+  });
+
+  it('names the engine function of an ERROR from the at: line under it, never a warning\'s (P2-625)', () => {
+    const log = { errors: [], warnings: [] };
+    for (const l of ['ERROR: Parameter "material" is null.', '   at: material_casts_shadows (servers/rendering/material_storage.cpp:2201)',
+      'WARNING: ObjectDB instances leaked at exit', '   at: cleanup (core/object/object.cpp:2400)', 'game: boot', 'ERROR: boom', 'game: next']) logLine(log, l);
+    expect(log.errors).toEqual([{ text: 'ERROR: Parameter "material" is null.', at: 'material_casts_shadows (servers/rendering/material_storage.cpp:2201)' }, { text: 'ERROR: boom' }]);
+    expect(log.warnings).toEqual(['WARNING: ObjectDB instances leaked at exit']);
   });
 
   it('turns page params into game args', () => {
