@@ -532,6 +532,10 @@ Also: the fountain enclosure of the photo is about 10 to 12 m across, the median
 Why: a target made from the golden street's frames would judge PD-02 by another place's content; the owner asked for this place's own photos.
 By: builder P2-366.
 
+## 2026-11-27 PD-02 fronts follow the Chowk profile; the Central Baptist Church stands behind its forecourt (builder P2-370)
+Decision: (1) The PD-02 fronts take six restyle rings of the chandni_chowk_main blueprint, bands 4.5 to 26 or 28 m off each walking piece along the plots N1 to N4, S1 and S5 (the gurudwara, the Sunehri Masjid and the Kotwali stay out), with the plaster colours of the dated PD-02 photos (white, faded pink, cream, pale yellow; no teal or green), three to five storeys, and a new restyle field `profile` (tag gen:profile): the ring's buildings follow area:chandni_chowk_main, so the fronts the blend gave to the old city bazaar rule get a shop in every street bay too (P2-313). The golden rings carry no `profile` and stay byte for byte. (2) The church's OSM way/320348674 is its whole plot and stood a 13 m blank box on 52 m of the Chowk's north front; landmarks.overrides.json lm_0045 takes its footprint to the 21 by 21 m block the 2025 satellite view shows set back behind trees, a blueprint clear ring keeps the forecourt open and the plot's other frontage takes N1 shop-houses (plot N1: behind the fronts, its gate front only). The church stays a marker massing until a landmark task builds it.
+Why: the PD-02 study and photos name the fronts, colours and the church's place; the restyle is the golden kit's tool for exactly this, and a profile key is the smallest change that carries the Chowk's front rules without touching the facade files under P2-434.
+By: builder P2-370.
 ## 2026-11-27 Batched verifiers for small look tasks (owner)
 Decision: 2 or 3 small independent look tasks in one area share one verifier (one rules read, each branch checked in its own snapshot, own verdict and PR). One verifier each stays for shared-system changes, tasks others wait on, and last rounds.
 Why: Anmol asked whether one verifier per 3 or 4 builds would be more efficient; the orchestrator recommended this mix (a verifier's fixed start is about a third of its run; late failures and blocked dependants cost more), and he answered "Okay, sure, if you say so."
@@ -558,3 +562,7 @@ By: planner, replan RP-109.
 Decision: kit, landmark and infra builds go to a gitignored store (game/world/baked/lib/) keyed by the md5 of their sources plus their inputs; npm run build brings it up to date, and the game builds and writes back any entry it finds stale.
 Why: boot 8.4 to 4.6 s, city load 6.3 to 2.6 s and the Pragati Maidan teleport 5.1 to 0.7 to 0.9 s, while other builders keep editing kit code (keys follow the sources, so a stale entry is never drawn). The 155 MB of generated binaries stay out of git (scaling review R9).
 By: builder P2-509.
+## 2026-11-27 Worst-case frame with stand-ins; the frame is GPU bound (P2-508)
+Decision: the worst-case scenario uses cost stand-ins (far ring as plain boxes on a plain material, the 60-vehicle traffic ring, the people zone scaled 1.35x, TAA); its scenarios measure only and fail only when a stand-in did not load. Measured: market view p95 10.71 ms quiet (base 9.33), 1,620 draws, 3.40 M triangles, 889 MB video memory; game CPU 3.2 to 5.2 ms once the parked window's forced draw is split out, so the frame is GPU bound and anti-aliasing with upscaling (P2-478) matters more than script work.
+Why: the scaling review (2026-11-27) projected 12 to 15 ms and CPU bound from numbers that counted the forced draw as CPU.
+By: builder P2-508.

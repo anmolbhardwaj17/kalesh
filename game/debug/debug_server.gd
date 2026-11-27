@@ -263,7 +263,7 @@ func _call(method: String, a: Array) -> Dictionary:
 		"bench":
 			# bench('ballast', {n}) and bench('blank', {on}) work in any scene (honest GPU readings under this Mac's 120 fps
 			# cap, harness/bin/ballast.mjs). Every other command goes to the bench scene's bench_call(cmd, opts) (--arch=<name>).
-			if a.size() > 0 and (a[0] == "ballast" or a[0] == "blank"):
+			if a.size() > 0 and a[0] in ["ballast", "blank", "worst", "split"]:
 				return _perf.bench(a[0], a[1] if a.size() > 1 and a[1] is Dictionary else {})
 			var scene := get_tree().current_scene
 			if scene == null or not scene.has_method("bench_call"):

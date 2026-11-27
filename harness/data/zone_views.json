@@ -118,6 +118,12 @@
    }
   },
   "places": ["pd02_fountain", "pd02_gurudwara_front"],
+  "ground": {
+   "_doc": "P2-370: the Chowk's ground check. zone_views.js casts a grid of rays through each eye view's frame onto the ground (to 80 m) and reads the drawn tile surface there (city('surface')); a sample within half_m of `line` (the median centre line between the two Chandni Chowk walking pieces of final_network.json, world metres) whose material is in `asphalt` is an asphalt texel on the Chowk. The Chowk is red sandstone from front to front (OWNER_EYE, P2-159): the count must be 0. half_m 13: the pieces' outer edges at about 8.8 m plus the 3 m shop-front walks.",
+   "line": [[611.6, -4350.2], [641.6, -4348.4], [671.6, -4347.2], [701.6, -4345.4], [731.6, -4343.5], [761.6, -4341.9], [791.6, -4340.3], [821.6, -4338.6], [851.6, -4337.3], [881.6, -4335.5], [911.6, -4333.9], [941.6, -4332.1], [971.6, -4330.3], [1001.6, -4328.6], [1031.6, -4326.8], [1061.6, -4325.2], [1091.6, -4323.5], [1121.6, -4322]],
+   "half_m": 13,
+   "asphalt": ["road", "marking", "joint"]
+  },
   "report": {
    "blueprint": "pd02",
    "file": "harness/reports/zones/PD-02_placement.json",

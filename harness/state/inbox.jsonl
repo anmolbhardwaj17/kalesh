@@ -990,3 +990,15 @@
 {"id":"mmwy3e6di","ts":"2026-11-26T21:56:35.142Z","text":"reel engine?","source":"terminal"}
 {"id":"mmwy3g0ps","ts":"2026-11-26T21:58:01.120Z","text":"Bro, no. Bro, no, I don't think that was the case. We decided to have a proper setup for this real engine. I don't think we should think in a way that only 4 tasks should be there to build it. It should be built properly so that it can be reused in other places also. I remember running a Fable agent for it and decided everything.","source":"terminal"}
 {"id":"mmwy48i07","ts":"2026-11-26T22:20:09.896Z","text":"And are we planning for anti-aliasing or no? Also, yes, cue the 5 changes from the scaling review. Implement them immediately.","source":"terminal"}
+{"id":"mmwy5zx4q","ts":"2026-11-26T23:09:28.826Z","text":"Oh, are you okay? 20 background tasks are running. Something is so wrong.","source":"terminal"}
+{"id":"mmwy64fyk","ts":"2026-11-26T23:12:59.853Z","text":"how much will be done by 4am","source":"terminal"}
+{"id":"mmwy64ts9","ts":"2026-11-26T23:13:17.769Z","text":"sorry 10:30am","source":"terminal"}
+{"id":"mmwy65j8h","ts":"2026-11-26T23:13:50.753Z","text":"so that means our work is still slow","source":"terminal"}
+{"id":"mmwy6d8in","ts":"2026-11-26T23:19:50.112Z","text":"Then why do our builders take so long?","source":"terminal"}
+{"id":"mmwy6fwch","ts":"2026-11-26T23:21:54.305Z","text":"so we can't do anything about it.","source":"terminal"}
+{"id":"mmwy6k6fl","ts":"2026-11-26T23:25:14.001Z","text":"remove this bs from below play the latest build [Image: dashboard Play panel listing Build 0a767001 made 1 d ago, five play commands (Scorpio N, suv_mule, test course, Bittu, Danny) and the F8 fly mode help]","source":"terminal"}
+{"id":"mmwy6k8zg","ts":"2026-11-26T23:25:17.308Z","text":"Also, I remember I asked unfable agent to run and figure out, are we doing something wrong that when the game becomes bigger it will fail? What was their response? I didn't see it.","source":"terminal"}
+{"id":"mmwy6obxx","ts":"2026-11-26T23:28:27.766Z","text":"If these are the issues, then what can we do?","source":"terminal"}
+{"id":"mmwy6po1i","ts":"2026-11-26T23:29:30.102Z","text":"By what time all these lane 2 fixes will be done that you have mentioned, like these 7,","source":"terminal"}
+{"id":"mmwy6qdzv","ts":"2026-11-26T23:30:03.739Z","text":"But you said builders takes less time. Then what is taking what will take like 30 hours of time?","source":"terminal"}
+{"id":"mmwy6rp2o","ts":"2026-11-26T23:31:04.752Z","text":"Yeah, sure, let's do that.","source":"terminal"}

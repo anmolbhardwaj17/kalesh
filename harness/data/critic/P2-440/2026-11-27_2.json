@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-440",
+  "commit": "861d14e0",
+  "sha": "861d14e0409c0fda1d2ba98c0c6639a6e97d02ae",
+  "date": "2026-11-27",
+  "hash": "39589bec5d10530f",
+  "from": "harness/reports/critic/checkpoint_2026-11-27.md",
+  "imported": "2026-11-26T23:46:54.485Z",
+  "recorded": [
+    "lm_red_fort"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_red_fort",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 6.5,
+        "light": 6.5,
+        "game": 7
+      },
+      "why": {
+        "shape": "wide shallow grass trough with sloped banks, red coping and a sloped wall-side revetment now reads as the real dry moat, not a slot (rf_moat_14m_day, rf_moat_bridge_day",
+        "size": "about 22 m wide and 2.5 m deep against a 10 m wall, no longer a thin deep slit (rf_moat_14m_day",
+        "material": "revetment is still bright orange regular cobbles, lighter and neater than washed dark red rubble; grass is flat saturated green with soft blotches (rf_moat_apron_2m_day, rf_moat_bridge_day",
+        "wear": "some weed patches and stains on the wall at 2 m, but the bank has no soot, dry patches or damp and the revetment no wear (rf_moat_apron_2m_day",
+        "detail": "coping, drain channel and revetment joints present, bank has no tufts or stones near (rf_moat_bridge_day",
+        "mounting": "the wall foot now meets the revetment with no gap at 2 m, but at night a black slit runs along the wall about a third up (rf_moat_bridge_night",
+        "light": "the night flood no longer blows the bank out and the bank reads dark green, but the wall face is a flat even orange wash with the slit above (rf_moat_bridge_night",
+        "game": "a walkable edge a player reads as a real ditch (rf_moat_14m_day"
+      },
+      "note": "Average 6.63. Round 2 lifted light and mounting; wear and material hold it under 7. Next: darker irregular revetment stone, dry grass and soot, fix the night wall slit"
+    }
+  ]
+}

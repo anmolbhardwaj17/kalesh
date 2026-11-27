@@ -5684,47 +5684,46 @@
     {
       "id": "lm_red_fort",
       "task": "P2-440",
-      "date": "2026-11-26",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "58386989",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-440 861d14e",
+      "commit": "861d14e",
+      "source": {
+        "report": "harness/data/critic/P2-440/2026-11-27_2.json",
+        "role": "verifier",
+        "task": "P2-440",
+        "commit": "861d14e"
+      },
       "sheet": "harness/reports/reality/lm_red_fort.jpg",
       "refs": [],
       "scores": {
         "shape": 7,
         "size": 7,
         "material": 6.5,
-        "wear": 6.5,
+        "wear": 6,
         "detail": 6.5,
-        "mounting": 7,
+        "mounting": 6.5,
         "light": 6.5,
         "game": 7
       },
-      "average": 6.75,
+      "why": {
+        "shape": "wide shallow grass trough with sloped banks, red coping and a sloped wall-side revetment now reads as the real dry moat, not a slot (rf_moat_14m_day, rf_moat_bridge_day",
+        "size": "about 22 m wide and 2.5 m deep against a 10 m wall, no longer a thin deep slit (rf_moat_14m_day",
+        "material": "revetment is still bright orange regular cobbles, lighter and neater than washed dark red rubble; grass is flat saturated green with soft blotches (rf_moat_apron_2m_day, rf_moat_bridge_day",
+        "wear": "some weed patches and stains on the wall at 2 m, but the bank has no soot, dry patches or damp and the revetment no wear (rf_moat_apron_2m_day",
+        "detail": "coping, drain channel and revetment joints present, bank has no tufts or stones near (rf_moat_bridge_day",
+        "mounting": "the wall foot now meets the revetment with no gap at 2 m, but at night a black slit runs along the wall about a third up (rf_moat_bridge_night",
+        "light": "the night flood no longer blows the bank out and the bank reads dark green, but the wall face is a flat even orange wash with the slit above (rf_moat_bridge_night",
+        "game": "a walkable edge a player reads as a real ditch (rf_moat_14m_day"
+      },
+      "average": 6.63,
       "meets": false,
       "pass": false,
-      "notes": "P2-440 round 2: revetment pitched washed rubble (wandering joints, damp toe, weed clumps, soot), darker wash #5e3933; moulding buried 0.45 m (no seam); moat floods spill 0.4 share over reach up to 0.55 and none near the bank (bridge_night bank dark); moat ground rough grass (no stripes, dry patches, clumps, near turf). Still reads a little like setts at 2 m.",
+      "notes": "Average 6.63. Round 2 lifted light and mounting; wear and material hold it under 7. Next: darker irregular revetment stone, dry grass and soot, fix the night wall slit",
       "status": "redo",
-      "round": 12,
+      "round": 13,
       "history": [
-        {
-          "date": "2026-11-24",
-          "scorer": "critic",
-          "by": "verifier P2-316 56badf6",
-          "average": 6.88,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 7.5,
-            "material": 6.5,
-            "wear": 6.5,
-            "detail": 6.5,
-            "mounting": 7,
-            "light": 7,
-            "game": 7
-          }
-        },
         {
           "date": "2026-11-24",
           "scorer": "builder",
@@ -5807,6 +5806,23 @@
             "detail": 6,
             "mounting": 6.5,
             "light": 5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.75,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
             "game": 7
           }
         }
