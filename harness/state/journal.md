@@ -1144,3 +1144,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 02:20 [P2-630] done: Cockpit interiors: the eye-keep stays on cabin triangles, gentle.shell keeps level 1 shells (body.test 24/24, limit unchanged); hub marks erased on Desire, Eeco, Aalu (chrome gone on Bichhoo, Balloono, Yatriga, reliefs remain); seven packs rebuilt, all under the 277,000 cap, traffic levels within 30 triangles. Checked (orchestrator, merged tree): body.test 24/24, Bichhoo cockpit shot read (clean dash, wheel, headliner; faint hub relief, light streaks on the right A-pillar). Leftovers in P2-639. PR #371.
 - 2026-11-28 02:21 [P2-638] added: Cockpit leftovers: Balloono gauge ring, hub reliefs, Tribe eye and diamond, A-pillar streaks (type look)
 - 2026-11-28 02:21 [P2-638] tagged: lane cars, look auto
+- 2026-11-28 02:21 [P2-639] added: Car contact shadow: platform cars sit on the road with a soft contact shadow (type look)
