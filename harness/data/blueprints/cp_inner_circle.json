@@ -1,0 +1,1351 @@
+{
+ "_doc": "Blueprint of the drawn area cp_inner_circle (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks, clear rings or restyle yet (the first CP-01 area task of plan_B4.json adds the restyle and rebakes), so the bake changes nothing. The ring blocks are drawn by the landmark recipe cp_circle.gd today. It holds the zone study place of the Inner Circle and Central Park (P2-597 cp01), which the bake ignores, and the batch delta of B4 (b4_delta).",
+ "area": "cp_inner_circle",
+ "evidence": "cp_inner_circle.md (C1 to C17) and cp_inner_circle_layout.md; the zone place below names its own photos",
+ "blocks": [],
+ "cp01": {
+  "_doc": "The CP-01 zone study (P2-597): the Inner Circle and Central Park. Tiles -5_-9, -5_-10, -4_-9, -4_-10 (x -1.25 to -0.75, y 2.0 to 2.5). Same keys as cp06 (format note `_places` in _format.json); the bake ignores this place and reads only blocks, clear and restyle (this blueprint has none yet: the first CP-01 area task of plan_B4.json adds the restyle and rebakes). The ring blocks themselves are drawn today by the landmark recipe cp_circle.gd (lm_cp_circle), not by this blueprint. Its own target: target board entry cp01_inner_circle_park (harness/design/target/CP-01/), never the golden street look. The place is real (block sheet nameKind real).",
+  "zone": "CP-01",
+  "task": "P2-597",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/cp_inner_circle_layout.md (sections 1 to 11, pins [1] to [27]), cp_inner_circle.md (C1 to C17); the block sheet row CP-01; the CP-01 target frames (harness/data/target_board.json cp01_inner_circle_park)",
+  "corridor": {
+   "x": [
+    -1.25,
+    -0.75
+   ],
+   "y": [
+    2,
+    2.5
+   ],
+   "centre_km": [
+    -0.953,
+    2.205
+   ],
+   "radii_m": {
+    "inner_circle": 125,
+    "middle_circle": 235,
+    "outer_circle": 320
+   },
+   "_note": "Circle centre and radii fitted to the signed centre lines of final_network.json (Inner, Middle and Outer Circle); the park edge at about 113 m, the inner blocks about 146 to 215 m, the outer blocks about 246 to 311 m"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "inner_circle": "Inner Circle w23133486.0 to .15, 13 m one way clockwise, r 125 m",
+   "middle_circle": "Middle Circle w23133600.1, .5 to .12, 9.6 m two way, r 235 m",
+   "outer_circle": "Outer Circle north arc, 17 m one way, r 320 m",
+   "radials": "Radial Roads 1 to 7 (9.9 to 13 m one way) through the block gaps"
+  },
+  "section": {
+   "_doc": "Every street of CP-01 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "inner_circle",
+     "pieces": [
+      "w23133486.0",
+      "w23133486.1",
+      "w23133486.10",
+      "w23133486.11",
+      "w23133486.12",
+      "w23133486.13",
+      "w23133486.14",
+      "w23133486.15",
+      "w23133486.2",
+      "w23133486.3",
+      "w23133486.4",
+      "w23133486.5",
+      "w23133486.6",
+      "w23133486.7",
+      "w23133486.8",
+      "w23133486.9"
+     ],
+     "name": "Inner Circle (one way, clockwise)",
+     "width_m": 13,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 790,
+     "photos_m": {
+      "carriageway": [
+       11,
+       12
+      ],
+      "parking_band": [
+       20,
+       30
+      ],
+      "colonnade": [
+       4,
+       5
+      ],
+      "park_footway": [
+       3,
+       3.5
+      ]
+     },
+     "tile": [
+      "-4_-10",
+      "-4_-9",
+      "-5_-10",
+      "-5_-9"
+     ],
+     "photo": "cp01_day_p1 (2019-03-14), cp01_day_p2 (2020-03-21)",
+     "rows": [
+      {
+       "part": "park side",
+       "photos": "kerb with black and yellow paint, a flower bed with clipped hedge and shrubs, a 3 m footway with a tactile line, the green railing on a low plinth, the lawn"
+      },
+      {
+       "part": "block side",
+       "photos": "the parking band of nose-in rows with tree islands and attendant booths, a 2 to 3 m paved strip with bollards, the colonnade of white Tuscan columns, glass shopfronts behind"
+      }
+     ],
+     "note": "The signed road is 13 m one way; the 20 to 30 m parking band between it and the colonnade is ground, not road (the fronts task paves it)."
+    },
+    {
+     "lane": "middle_circle",
+     "pieces": [
+      "w23133600.1",
+      "w23133600.10",
+      "w23133600.11",
+      "w23133600.12",
+      "w23133600.2",
+      "w23133600.5",
+      "w23133600.6",
+      "w23133600.7",
+      "w23133600.8",
+      "w23133600.9"
+     ],
+     "name": "Middle Circle (backs of both block rings)",
+     "width_m": 9.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 864,
+     "photos_m": {
+      "carriageway": [
+       9,
+       10
+      ],
+      "parked_rows": [
+       2.5,
+       5
+      ],
+      "back_walk": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "-4_-10",
+      "-4_-9",
+      "-5_-10",
+      "-5_-9"
+     ],
+     "photo": "wanted: a dated photo of the Middle Circle backs with parked rows (2019 or later)",
+     "rows": [
+      {
+       "part": "both kerbs",
+       "photos": "cars nose-in or parallel both sides, scooter rows at the wall, delivery vans; plain rear walls with service doors, back stairs, AC units, pipes and small back eateries (owner 2026-11-14)"
+      }
+     ]
+    },
+    {
+     "lane": "outer_circle_north",
+     "pieces": [
+      "w446922590.4",
+      "w554665389.0",
+      "w564223496.0",
+      "w572511732.0",
+      "w572511732.1",
+      "w578543604.0",
+      "w578543605.0",
+      "w578543606.0",
+      "w596349216.0",
+      "w730111073.0",
+      "w730111073.1"
+     ],
+     "name": "Outer Circle (north arc inside the box)",
+     "width_m": 17,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 467,
+     "photos_m": {
+      "carriageway": [
+       16,
+       18
+      ],
+      "parking_lane": [
+       5,
+       6
+      ],
+      "colonnade": [
+       4,
+       5
+      ]
+     },
+     "tile": [
+      "-4_-10",
+      "-5_-10",
+      "-5_-9"
+     ],
+     "photo": "cp02_day_p3 (2020-03-21, the same circle)",
+     "rows": [
+      {
+       "part": "inner side",
+       "photos": "the outer blocks with the colonnade on the Outer Circle face, a parking lane of cars nose-in"
+      }
+     ]
+    },
+    {
+     "lane": "radials",
+     "pieces": [
+      "w174274680.0",
+      "w174274680.0/1",
+      "w174274680.1",
+      "w24577480.1",
+      "w24577482.0",
+      "w24577482.0/1/1",
+      "w24577483.1",
+      "w24577483.1/1",
+      "w24577486.0",
+      "w24577486.1",
+      "w24577486.2",
+      "w24577486.3",
+      "w24577487.0",
+      "w24577487.0/1",
+      "w24577487.1",
+      "w24577488.0",
+      "w24577488.1",
+      "w24577488.2",
+      "w24577488.3"
+     ],
+     "name": "Radial Roads 1 to 7 (block gaps)",
+     "width_m": [
+      9.9,
+      13
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1034,
+     "photos_m": {
+      "carriageway": [
+       9,
+       13
+      ],
+      "footway": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "-4_-10",
+      "-4_-9",
+      "-5_-10",
+      "-5_-9"
+     ],
+     "photo": "cp01_night_p1 (2019-09-01, the lit corner block at a radial)",
+     "rows": [
+      {
+       "part": "block ends",
+       "photos": "taller end pavilions with pediments, round arches and the block letter, a corner brand; zebra at the Inner Circle mouth"
+      },
+      {
+       "part": "gaps",
+       "photos": "small petrol pumps and lots in some gaps (layout study [21] to [23])"
+      }
+     ]
+    },
+    {
+     "lane": "colonnade_walks",
+     "pieces": [
+      "w1148508503.0",
+      "w1148508503.1",
+      "w1148508504.0",
+      "w1154173901.0",
+      "w1154173901.1",
+      "w1154173901.2",
+      "w1154173902.0",
+      "w1154173903.0",
+      "w1173710930.0",
+      "w1175380915.0",
+      "w1175380916.0",
+      "w1175380916.1",
+      "w1175380916.2",
+      "w125439714.0",
+      "w125442273.0",
+      "w1510743784.0",
+      "w1510743785.0",
+      "w1533055894.0",
+      "w1556711397.0",
+      "w164683611.0",
+      "w169079564.0",
+      "w706279260.0",
+      "w720546572.0",
+      "w720735033.0",
+      "w760113369.0"
+     ],
+     "name": "the colonnade walks and block passages (service ways in the data)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1130,
+     "photos_m": {
+      "walk": [
+       4,
+       5
+      ],
+      "column_pitch": [
+       4,
+       5
+      ]
+     },
+     "tile": [
+      "-4_-10",
+      "-4_-9",
+      "-5_-10",
+      "-5_-11",
+      "-5_-9"
+     ],
+     "photo": "cp01_day_p1 (2019-03-14), cp01_night_p2 (2026-09-09)",
+     "rows": [
+      {
+       "part": "arcade",
+       "photos": "grey stone flags with pale joint bands, white columns about 0.7 m, one shop per bay, a fascia board inside the arch top, warm downlights at night"
+      }
+     ]
+    },
+    {
+     "lane": "metro_subways",
+     "pieces": [
+      "w437256649.0",
+      "w485053608.0"
+     ],
+     "name": "the Metro concourse ways under the park (level -1)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 202,
+     "photos_m": {
+      "passage": [
+       3,
+       5
+      ]
+     },
+     "tile": [
+      "-5_-10",
+      "-5_-9"
+     ],
+     "photo": "wanted: a dated photo of a Rajiv Chowk stair head in the parking band (2019 or later)",
+     "rows": [
+      {
+       "part": "stair heads",
+       "photos": "stair and lift kiosks of Rajiv Chowk gates 1 to 8 on the park footway and the parking band edge (OSM nodes)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "P1",
+    "side": "centre",
+    "x": [
+     -1.066,
+     -0.84
+    ],
+    "y": [
+     2.092,
+     2.318
+    ],
+    "what": "Central Park: lawns in quarters, red-pink path rings and radials, the central plaza, the amphitheatre steps and stage, big trees round the edge, Metro vents, the national flag on its 63 m mast in the south quarter",
+    "buildings": "none above ground: Rajiv Chowk station below (P13-001)",
+    "frontage": "a flower bed with clipped hedge at the kerb, a 3 m footway with a tactile strip, the green railing on a low plinth, park gates",
+    "trades": [],
+    "quiet": true,
+    "evidence": "cp01_dusk_p1 (2021-03-06); layout study [1] to [3]; OSM flagpole node/3686760511"
+   },
+   {
+    "id": "A",
+    "side": "west",
+    "x": [
+     -1.168,
+     -1.099
+    ],
+    "y": [
+     2.13,
+     2.28
+    ],
+    "what": "inner block A: shops, restaurants and fast food chains at the corners behind the colonnade, banks and the post office; offices and bars above",
+    "buildings": "two storey colonnade block, 11.5 m, rooftop terraces",
+    "frontage": "colonnade on the Inner Circle face, plain backs on the Middle Circle",
+    "trades": [
+     "cloth",
+     "eatery",
+     "bank",
+     "cafe"
+    ],
+    "evidence": "layout study section 2 (OSM names); cp01_day_p1 (2019)"
+   },
+   {
+    "id": "B",
+    "side": "north-west",
+    "x": [
+     -1.12,
+     -1
+    ],
+    "y": [
+     2.3,
+     2.42
+    ],
+    "what": "inner block B: shops and showrooms, banks; Metro gates 1 and 2 in front",
+    "buildings": "two storey colonnade block, a courtyard with parked cars",
+    "frontage": "colonnade, the parking band with gates 1 and 2",
+    "trades": [
+     "shoes",
+     "cloth",
+     "bank"
+    ],
+    "evidence": "layout study section 2; OSM gate nodes 928610585, 928592947"
+   },
+   {
+    "id": "C",
+    "side": "north",
+    "x": [
+     -1,
+     -0.9
+    ],
+    "y": [
+     2.35,
+     2.42
+    ],
+    "what": "inner block C: shops, cafes and bars, arched passages to the Middle Circle",
+    "buildings": "two storey colonnade block",
+    "frontage": "colonnade",
+    "trades": [
+     "cafe",
+     "optician",
+     "bookshop"
+    ],
+    "evidence": "layout study section 2"
+   },
+   {
+    "id": "D",
+    "side": "north-east",
+    "x": [
+     -0.9,
+     -0.79
+    ],
+    "y": [
+     2.28,
+     2.4
+    ],
+    "what": "inner block D: shops and restaurants, a hotel on the first floor; Metro gate 3 in front",
+    "buildings": "two storey colonnade block, rooftop restaurants",
+    "frontage": "colonnade",
+    "trades": [
+     "eatery",
+     "jeweller",
+     "sweet"
+    ],
+    "evidence": "layout study section 2; OSM gate node 928597607"
+   },
+   {
+    "id": "E",
+    "side": "east",
+    "x": [
+     -0.807,
+     -0.75
+    ],
+    "y": [
+     2.13,
+     2.28
+    ],
+    "what": "inner block E: shops, banks and cafes; it fronts the largest parking band; roof terrace route block one (M02)",
+    "buildings": "two storey colonnade block, roof terraces (rooftop_bar_canopy)",
+    "frontage": "colonnade behind the widest parking band",
+    "trades": [
+     "bank",
+     "cafe",
+     "phones",
+     "chemist"
+    ],
+    "evidence": "layout study section 2 and 4"
+   },
+   {
+    "id": "F",
+    "side": "south-east",
+    "x": [
+     -0.9,
+     -0.8
+    ],
+    "y": [
+     2.03,
+     2.13
+    ],
+    "what": "inner block F: bars and restaurants, banks; the hub bar on the first floor; faces Metro gates 5 and 6; roof terrace route block two",
+    "buildings": "two storey colonnade block, rooftop bars",
+    "frontage": "colonnade facing gates 5 and 6 and the Patal Bazaar side",
+    "trades": [
+     "eatery",
+     "cloth",
+     "optician"
+    ],
+    "evidence": "layout study section 2 (OSM: bars and restaurants, Holiday Inn rooms); OSM gate nodes 928597613, 928597615"
+   },
+   {
+    "id": "M1",
+    "side": "ring",
+    "x": [
+     -1.19,
+     -0.72
+    ],
+    "y": [
+     2,
+     2.44
+    ],
+    "what": "the Middle Circle backs of both block rings: rear walls, service doors, back stairs, small back eateries, parked rows both sides",
+    "buildings": "the back faces of the inner and outer blocks (no colonnade)",
+    "frontage": "plain backs (owner 2026-11-14)",
+    "trades": [
+     "eatery",
+     "tailor"
+    ],
+    "evidence": "facts middle_circle_no_colonnade, middle_circle_not_thin"
+   },
+   {
+    "id": "O1",
+    "side": "north arc",
+    "x": [
+     -1.08,
+     -0.82
+    ],
+    "y": [
+     2.44,
+     2.5
+    ],
+    "what": "the outer blocks of the north arc inside the box (PVR Plaza in H block at its real OSM point node/928558280, Odeon at node/10579682141 on the north-east arc): their inner backs and the radial ends",
+    "buildings": "two storey colonnade blocks",
+    "frontage": "backs to the Middle Circle; the Outer Circle faces lie just north of the box",
+    "trades": [
+     "cloth"
+    ],
+    "evidence": "OSM cinema nodes; layout study cp_outer_circle"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of CP-01: the big flag in Central Park. Today the recipe cp_circle.gd draws the flag at the circle centre; the real mast stands 83 m south-south-west of it at the OSM node.",
+   "flag": {
+    "at": [
+     -0.982,
+     2.127
+    ],
+    "world": [
+     -360.4,
+     -1659.8
+    ],
+    "osm": "node/3686760511",
+    "wikidata": "Q17156018",
+    "note": "the national flag on its 63 m mast (OSM height 63), a 90 by 60 ft flag; the CP-01 anchor task moves the recipe flag from the circle centre to this point and gives the mast its base plinth, railing and lights"
+   },
+   "metro_gates": {
+    "osm": [
+     "node/928610585 gate 1",
+     "node/928592947 gate 2",
+     "node/928597607 gate 3",
+     "node/928597613 gate 5",
+     "node/928597615 gate 6",
+     "node/928610588 gate 7",
+     "node/928610590 gate 8"
+    ],
+    "wikidata": "Q7286183 (Rajiv Chowk)",
+    "at": {
+     "g1": [
+      -1.045,
+      2.31
+     ],
+     "g2": [
+      -0.988,
+      2.341
+     ],
+     "g3": [
+      -0.85,
+      2.3
+     ],
+     "g5": [
+      -0.902,
+      2.076
+     ],
+     "g6": [
+      -0.998,
+      2.073
+     ],
+     "g7": [
+      -1.084,
+      2.155
+     ],
+     "g8": [
+      -1.095,
+      2.222
+     ]
+    },
+    "note": "the stair heads (metro_gate_kiosk) at the OSM points; gate 4 is not in our extract (wanted); the game names the station Connaught Place (metro.json, invented name, real Rajiv Chowk)"
+   },
+   "park_gate": {
+    "at": [
+     -0.955,
+     2.325
+    ],
+    "world": [
+     -333.4,
+     -1857.8
+    ],
+    "note": "the Central Park gate of the network (gates list): the north entry"
+   },
+   "hub_bar": {
+    "at": [
+     -0.86,
+     2.09
+    ],
+    "world": [
+     -238.4,
+     -1622.8
+    ],
+    "note": "the one bar of the block sheet: a first floor bar in block F over the colonnade, its lit board on the parapet (layout study section 9 first floor boards); its interior is the hub interior task, not this batch"
+   },
+   "roof_route": {
+    "blocks": [
+     "E",
+     "F"
+    ],
+    "from": [
+     -0.8,
+     2.2
+    ],
+    "to": [
+     -0.86,
+     2.09
+    ],
+    "note": "the roof terrace route on two blocks (M02): stairs in a block passage of E, the terraces of E and F, a jump over the Radial Road 7 gap"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "flag_over_park",
+    "what": "the flag from every park gate and from the Inner Circle (views cp01_flag, cp01_park_gate, cp01_top)",
+    "band": "Central Park",
+    "rule": "no kiosk, tree or vent taller than 4 m within 15 m of the mast; the lawn quarters stay open"
+   },
+   {
+    "id": "colonnade_depth",
+    "what": "the long curve of columns (view cp01_colonnade)",
+    "band": "the colonnade walks",
+    "rule": "nothing stands in the arcade but cafe tables and one seller per 30 m; boards stay inside the arch tops"
+   },
+   {
+    "id": "radial_end_pavilions",
+    "what": "the block ends framing each radial (view cp01_radial_mouth)",
+    "band": "the radial mouths at the Inner Circle",
+    "rule": "no hoarding or tree in front of an end pavilion pediment"
+   }
+  ],
+  "wires": {
+   "what": "no overhead wires on the circles (cables underground); a few on the back lanes of Shanti Market",
+   "rule": "no cable across the Inner, Middle or Outer Circle"
+  },
+  "parking": {
+   "what": "the parking band of nose-in rows with tree islands and attendant booths in front of every inner block; both kerbs of the Middle Circle; scooter rows at the colonnade edge and the Metro gates; autos queued at the gates",
+   "evidence": "layout study section 4 (satellite, OSM parking polygons); cp01_day_p1 (2019)"
+  },
+  "signage": {
+   "scripts": "English first, Hindi on official boards",
+   "mix": "about 45 percent brand fascias with channel letters, 20 percent light boxes, 10 percent old painted boards, 15 percent first floor bar boards, 10 percent vinyl (layout study section 9); one board per bay, centred; no flex on the inner face"
+  },
+  "trades": {
+   "_doc": "Shop trades of CP-01 with their room net cards (the ground floor bays behind the colonnade).",
+   "kit": {
+    "colonnade": "kit_colonnade",
+    "note": "all inner faces on the colonnade kit of cp_circle.gd; the backs on the plain kit"
+   },
+   "rows": [
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "brand fashion stores",
+     "plots": [
+      "A",
+      "B",
+      "F",
+      "O1"
+     ]
+    },
+    {
+     "trade": "shoes",
+     "card": "tex_room_shoes_net",
+     "what": "shoe stores",
+     "plots": [
+      "B"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "fast food chains and restaurants",
+     "plots": [
+      "A",
+      "D",
+      "F",
+      "M1"
+     ]
+    },
+    {
+     "trade": "bank",
+     "card": "tex_room_chandni_chowk_main_bank_net",
+     "what": "bank branches and ATMs",
+     "plots": [
+      "A",
+      "B",
+      "E"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "the old booksellers",
+     "plots": [
+      "C"
+     ]
+    },
+    {
+     "trade": "jeweller",
+     "card": "tex_room_jeweller_net",
+     "what": "jewellers",
+     "plots": [
+      "D"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "old sweet shops",
+     "plots": [
+      "D"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "phone stores",
+     "plots": [
+      "E"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "E"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "back tailors on the Middle Circle",
+     "plots": [
+      "M1"
+     ]
+    },
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "night": "tex_room_cp_inner_circle_cafe_night",
+     "new": true,
+     "what": "cafes with tables in the arcade",
+     "plots": [
+      "A",
+      "C",
+      "E"
+     ]
+    },
+    {
+     "trade": "optician",
+     "card": "tex_room_cp_inner_circle_optician_net",
+     "night": "tex_room_cp_inner_circle_optician_night",
+     "new": true,
+     "what": "opticians",
+     "plots": [
+      "C",
+      "F"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b4_delta",
+   "props": [
+    "metro_gate_kiosk",
+    "rooftop_bar_canopy",
+    "kit_channel_letters",
+    "kit_end_pavilion",
+    "newspaper_stand"
+   ],
+   "library": [
+    "parked_sedan",
+    "parked_suv",
+    "parked_hatch",
+    "parked_auto",
+    "parked_scooter",
+    "veg_tree_rain_tree",
+    "veg_tree_neem",
+    "veg_bush_hedge",
+    "veg_bush_bougainvillea",
+    "plot_booth",
+    "plot_balloon_seller",
+    "plot_cart_icecream",
+    "plot_fuel_canopy",
+    "animal_pigeon"
+   ],
+   "polish": [
+    "park_amphitheatre_steps"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the Inner Circle parking band (ring cp01_band, the block side), of the park edge (ring cp01_park_edge) and of the Middle Circle (ring cp01_middle, both kerbs), and once per place.",
+   "props": {
+    "band": {
+     "_doc": "per 100 m of the parking band in front of the inner blocks",
+     "parked_sedan": [
+      8,
+      16
+     ],
+     "_parked_sedan": "two nose-in rows (layout study section 4)",
+     "parked_suv": [
+      2,
+      6
+     ],
+     "parked_hatch": [
+      2,
+      6
+     ],
+     "veg_tree_rain_tree": [
+      2,
+      4
+     ],
+     "_veg_tree_rain_tree": "trees in the band islands (satellite canopy ring)",
+     "plot_booth": [
+      0,
+      1
+     ],
+     "parked_scooter": [
+      4,
+      12
+     ],
+     "lamp_street_pole": [
+      3,
+      4
+     ],
+     "road_bollard": [
+      6,
+      14
+     ],
+     "plot_balloon_seller": [
+      0,
+      1
+     ]
+    },
+    "park_edge": {
+     "_doc": "per 100 m of the park edge footway",
+     "wall_railing": [
+      10,
+      14
+     ],
+     "_wall_railing": "the green railing on a low plinth (cp01_day_p1, p2)",
+     "veg_bush_hedge": [
+      10,
+      20
+     ],
+     "veg_bush_bougainvillea": [
+      2,
+      6
+     ],
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "plot_bench": [
+      0,
+      2
+     ],
+     "dustbin_street": [
+      1,
+      2
+     ],
+     "plot_cart_icecream": [
+      0,
+      1
+     ],
+     "lamp_street_pole": [
+      3,
+      4
+     ]
+    },
+    "middle": {
+     "_doc": "per 100 m of the Middle Circle, both kerbs",
+     "parked_hatch": [
+      8,
+      16
+     ],
+     "parked_sedan": [
+      6,
+      12
+     ],
+     "parked_scooter": [
+      6,
+      16
+     ],
+     "electric_box": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ]
+    },
+    "once": {
+     "flag_plaza": {
+      "plot_bench": [
+       4,
+       8
+      ],
+      "dustbin_street": [
+       2,
+       4
+      ],
+      "police_booth": [
+       0,
+       1
+      ],
+      "animal_pigeon": [
+       6,
+       20
+      ]
+     },
+     "gate_7": {
+      "newspaper_stand": [
+       1,
+       1
+      ],
+      "_newspaper_stand": "Akhbaar Chacha of chain 1 by Metro gate 7",
+      "parked_auto": [
+       3,
+       8
+      ],
+      "bus_stop": [
+       1,
+       1
+      ]
+     },
+     "radial_gap": {
+      "plot_fuel_canopy": [
+       0,
+       1
+      ],
+      "_plot_fuel_canopy": "the small petrol pumps in some gaps (layout study [21] to [23])"
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json CP-01 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "Inner Circle: cars, autos, app cabs and DTC buses at the west stops; cars parking and leaving the band; the Middle Circle slow with deliveries",
+      "evidence": "layout study section 8; cp01_day_p1 (2019)"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "colonnade day 15 to 60, dusk 25 to 90, night 15 to 70; park day 10 to 60, night 5 to 30; Middle Circle day 3 to 15",
+      "evidence": "cp01_day_p1 (08:31, 2019), cp01_night_p2 (2026); layout study section 8"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "shoppers walking the arcade, office workers at the Metro gates, families on the lawns, sellers of balloons, maps and phone covers, attendants waving cars in",
+      "evidence": "cp_inner_circle.md C2 (night), layout study section 7"
+     },
+     "12": {
+      "what": "animals",
+      "from": "pigeons in the colonnade and round the flag, crows in the trees",
+      "evidence": "cp_inner_circle.md"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json CP-01: 7 eye views (1.7 m on foot, 1.4 m in an auto where named) and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone CP-01)",
+   "board": "harness/data/benchmark.json views cp01_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone CP-01",
+   "target": "harness/data/target_board.json cp01_inner_circle_park"
+  },
+  "landmarks": [
+   {
+    "name": "Connaught Place circle",
+    "pick": "owner list",
+    "where": "CP-01: the ring blocks of cp_circle.gd (lm_cp_circle) round the circle centre km -0.953, 2.205",
+    "status": "built (ring blocks, flag); this batch adds fronts, the end pavilions, the parking band and the flag at its OSM point"
+   },
+   {
+    "name": "Central Park flag",
+    "pick": "block sheet anchor",
+    "where": "CP-01 plot P1 at OSM node/3686760511 (Wikidata Q17156018), km -0.982, 2.127",
+    "status": "stand-in at the circle centre today; the CP-01 anchor task moves it"
+   },
+   {
+    "name": "Connaught Place Metro (Rajiv Chowk, Q7286183)",
+    "pick": "station, fully built",
+    "where": "under the park, metro.json [-1.0, 2.199]",
+    "status": "P13-001 builds the station; this batch places the eight gate kiosks"
+   }
+  ],
+  "uses": "M02 (who wants the bag: the roof route), M55 (Ira), M62 (results relay); chain 1 Akhbaar Chacha (the stand by gate 7); CP laps; a stamp"
+ },
+ "b4_delta": {
+  "_doc": "The one delta list of batch B4 for CP-01, CP-02 and CP-03 (P2-597). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B4 props round with one critic batch (plan_B4.json B4-PROPS). library: kinds the library has but asset set PD-01 does not (nothing to make). from_batches: kinds an earlier batch delta makes (used here, made there). polish: the rest, rows for the golden polish batch P2-308. trades_new: the new room net cards of the batch. The bake ignores this object (no zone field).",
+  "batch": "B4",
+  "task": "P2-597",
+  "zones": [
+   "CP-01",
+   "CP-02",
+   "CP-03"
+  ],
+  "props": [
+   {
+    "kind": "metro_gate_kiosk",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "CP-01"
+    ],
+    "what": "a Rajiv Chowk stair head: a low glazed and steel kiosk about 6 by 4 m and 3.5 m high over a stair going down, the red Metro roundel and the gate number board, a lift box beside some (gates 1 to 8)",
+    "photos": "wanted: a dated photo of a Rajiv Chowk gate kiosk (2019 or later); cp01_day_p2 (2020-03-21) shows the park footway it stands on",
+    "for": "B4-CP01-A (the gates) and P13-001 (the station under the park)"
+   },
+   {
+    "kind": "cinema_marquee",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "CP-02"
+    ],
+    "what": "the cinema marquee: a flat canopy about 12 by 3 m over the lobby doors with lit changeable letters on its fascia, a tall painted poster board (hand painted film art, invented titles) and a vertical name blade RAJMAHAL",
+    "photos": "cp02_day_p1 (2020-05-23, a closed cinema with its rooftop name); wanted: a dated photo of the Rivoli front (2019 or later)",
+    "for": "B4-CP02-A (the anchor)"
+   },
+   {
+    "kind": "rooftop_bar_canopy",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "CP-01",
+     "CP-03"
+    ],
+    "what": "the roof terrace of a bar on a two storey block: a light steel frame with a canvas or polycarbonate roof, square umbrellas, a parapet with planters, string lights, a bar counter (the M02 roof route)",
+    "photos": "layout study cp_inner_circle section 2 (satellite: tents and umbrellas on the roofs); wanted: a dated rooftop photo (2019 or later)",
+    "for": "B4-CP01-A2 (the roof route on blocks E and F)"
+   },
+   {
+    "kind": "kit_channel_letters",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "CP-01",
+     "CP-02",
+     "CP-03"
+    ],
+    "what": "a facade kit piece: a slim dark or white fascia panel in the colonnade arch top carrying individual lit letters (face or halo lit) in a brand colour, one per bay at one height along the block (about 45 percent of CP boards)",
+    "photos": "cp01_night_p2 (2026-09-09), cp01_day_p1 (2019-03-14); signboards.md #15 to #17",
+    "for": "B4-CP01-F and B4-CP02-F (the colonnade fronts)"
+   },
+   {
+    "kind": "kit_end_pavilion",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "CP-01",
+     "CP-03"
+    ],
+    "what": "a facade kit piece: the taller block end at a radial gap, a pediment over a round arch, pilasters, the block letter in a roundel, a corner brand board",
+    "photos": "cp01_night_p1 (2019-09-01, the lit corner block with its pediment)",
+    "for": "B4-CP01-F (the block ends at the radials)"
+   },
+   {
+    "kind": "newspaper_stand",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "CP-01",
+     "CP-02"
+    ],
+    "what": "a newspaper and magazine stand: a folding wooden rack about 2 m wide with papers in Hindi and English pegged on strings, a stool, a tarp over it (Akhbaar Chacha of chain 1; the kiosk at the west arc, OSM node/11637361167)",
+    "photos": "wanted: a dated photo of a CP newspaper stand (2019 or later)",
+    "for": "B4-CP01-D (Akhbaar Chacha at Metro gate 7) and B4-CP02-D"
+   }
+  ],
+  "library": [
+   {
+    "kind": "parked_sedan",
+    "source": "owner_upload",
+    "zones": [
+     "CP-01",
+     "CP-02",
+     "CP-03"
+    ],
+    "what": "the parking band rows and the circle parking lanes"
+   },
+   {
+    "kind": "parked_suv",
+    "source": "owner_upload",
+    "zones": [
+     "CP-01",
+     "CP-03"
+    ],
+    "what": "the parking band rows, tower forecourts"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "owner_upload",
+    "zones": [
+     "CP-01",
+     "CP-02",
+     "CP-03"
+    ],
+    "what": "the Middle Circle kerbs, Shanti Market"
+   },
+   {
+    "kind": "parked_taxi",
+    "source": "owner_upload",
+    "zones": [
+     "CP-02"
+    ],
+    "what": "taxis at the Shivaji Stadium terminal"
+   },
+   {
+    "kind": "parked_auto",
+    "source": "owner_upload",
+    "zones": [
+     "CP-01",
+     "CP-02",
+     "CP-03"
+    ],
+    "what": "auto queues at the Metro gates and the cinema"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "owner_upload",
+    "zones": [
+     "CP-01",
+     "CP-03"
+    ],
+    "what": "scooter rows at the colonnade edge and the Middle Circle wall"
+   },
+   {
+    "kind": "veg_tree_rain_tree",
+    "source": "code_model",
+    "zones": [
+     "CP-01",
+     "CP-02"
+    ],
+    "what": "the big rain trees of the parking band and the park edge"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "CP-01",
+     "CP-02",
+     "CP-03"
+    ],
+    "what": "the ring and radial tree lines, the Barakhamba canopy"
+   },
+   {
+    "kind": "veg_tree_jamun",
+    "source": "code_model",
+    "zones": [
+     "CP-03"
+    ],
+    "what": "the Barakhamba Road canopy"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": [
+     "CP-01"
+    ],
+    "what": "the clipped hedge of the park edge bed"
+   },
+   {
+    "kind": "veg_bush_bougainvillea",
+    "source": "code_model",
+    "zones": [
+     "CP-01"
+    ],
+    "what": "flowering shrubs in the kerb beds"
+   },
+   {
+    "kind": "plot_booth",
+    "source": "code_model",
+    "zones": [
+     "CP-01"
+    ],
+    "what": "the parking attendant booths"
+   },
+   {
+    "kind": "plot_balloon_seller",
+    "source": "code_model",
+    "zones": [
+     "CP-01"
+    ],
+    "what": "balloon sellers in the colonnade"
+   },
+   {
+    "kind": "plot_cart_icecream",
+    "source": "code_model",
+    "zones": [
+     "CP-01",
+     "CP-02"
+    ],
+    "what": "ice cream carts at the park gates"
+   },
+   {
+    "kind": "plot_fuel_canopy",
+    "source": "code_model",
+    "zones": [
+     "CP-01"
+    ],
+    "what": "the small petrol pump in a radial gap"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "CP-03"
+    ],
+    "what": "the guard booths at the tower gates"
+   },
+   {
+    "kind": "wall_compound",
+    "source": "code_parametric",
+    "zones": [
+     "CP-03"
+    ],
+    "what": "tower plot walls"
+   },
+   {
+    "kind": "infra_sub_s4_theads",
+    "source": "code_parametric",
+    "zones": [
+     "CP-02"
+    ],
+    "what": "the foot subway stair heads at Shaheed Bhagat Singh Marg"
+   },
+   {
+    "kind": "animal_pigeon",
+    "source": "code_model",
+    "zones": [
+     "CP-01"
+    ],
+    "what": "pigeons in the colonnade and the park"
+   }
+  ],
+  "from_batches": [
+   {
+    "kind": "kerb_paint_yb",
+    "batch": "B5 polish row",
+    "what": "black and yellow kerbs all round the circles"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "park_amphitheatre_steps",
+    "source": "code_model",
+    "zones": [
+     "CP-01"
+    ],
+    "what": "the open air amphitheatre of Central Park: stone steps in an arc and a low stage (OSM bleachers); plain ground steps stand in",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "bangle_stall",
+    "source": "code_model",
+    "zones": [
+     "CP-02"
+    ],
+    "what": "a bangle and flower stall of the temple lane: a low table under a tarp with rods of glass bangles and marigold strings; stall_tarp stands in until then",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "cinema_poster_cutout",
+    "source": "code_model",
+    "zones": [
+     "CP-02"
+    ],
+    "what": "a standing cut-out poster on the cinema forecourt (invented film); the marquee poster board carries the look until then",
+    "for": "P2-308 polish batch"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "cafe",
+    "card": "tex_room_cp_inner_circle_cafe_net",
+    "night": "tex_room_cp_inner_circle_cafe_night",
+    "zones": [
+     "CP-01",
+     "CP-03"
+    ]
+   },
+   {
+    "trade": "optician",
+    "card": "tex_room_cp_inner_circle_optician_net",
+    "night": "tex_room_cp_inner_circle_optician_night",
+    "zones": [
+     "CP-01",
+     "CP-03"
+    ]
+   },
+   {
+    "trade": "handloom",
+    "card": "tex_room_cp_outer_circle_handloom_net",
+    "night": "tex_room_cp_outer_circle_handloom_night",
+    "zones": [
+     "CP-02"
+    ]
+   }
+  ]
+ }
+}
