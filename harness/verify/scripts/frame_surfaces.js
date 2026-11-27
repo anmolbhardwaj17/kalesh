@@ -39,7 +39,8 @@ async function measure(id) {
   };
   const pf = await D.perf(perfMs);
   const p = (pf && pf.result) || pf || {};
-  perf[id] = { p95: p.frameMs ? p.frameMs.p95 : p.p95FrameMs, p50: p.frameMs ? p.frameMs.p50 : null, drawCalls: p.drawCalls, forcedDraws: p.forcedDraws };
+  const veg = D.state().world.vegetation || {};
+  perf[id] = { p95: p.frameMs ? p.frameMs.p95 : p.p95FrameMs, p50: p.frameMs ? p.frameMs.p50 : null, drawCalls: p.drawCalls, forcedDraws: p.forcedDraws, triangles: p.triangles, trees: veg.trees, plants: veg.plants };
 }
 
 async function stage(id, at, heading, eyeOnly) {
