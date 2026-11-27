@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T04:36:09.492Z",
+  "updated": "2026-11-27T04:48:22.695Z",
   "phases": [
     {
       "id": "P0",
@@ -21821,6 +21821,28 @@
       "created": "2026-11-27T04:23:24.991Z",
       "type": "vehicle",
       "started": "2026-11-27T04:36:09.492Z"
+    },
+    {
+      "id": "P2-528",
+      "phase": "P2",
+      "title": "Red checkpoint fb6926cc: far ring breaks purity test, worstcase fixture and material_audit",
+      "desc": "Checkpoint on main after P2-012. (1) tools/bake/purity.test.ts: tools/bake/lod/build.ts imports node:fs; move its file I/O to a driver the purity test allows. (2) harness/bin/worstcase.test.mjs: stream_routes_pd01.json is on bake 16300eb6f09db4, stream_routes.json on 0bc6df466336bd; re-cut the pd01 fixture. (3) material_audit: 18 problems, far_lod.gdshader unregistered and hard_edge on far shells; material_probe.gd judge() must exempt the far ring with a named reason. Also measured: suv_street_drive p95 10.81 ms in a quiet window (budget warn 10, fail 12); name the far ring's share. Merges since the last green checkpoint: P2-520, P2-342, P2-483, P2-521, P2-343, P2-464, P2-523, P2-012.",
+      "accept": [
+        "purity.test.ts and worstcase.test.mjs pass; npm test green",
+        "material_audit ok with 0 console errors",
+        "suv_street_drive rerun in a quiet window with the far ring's draws and ms printed",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T04:48:22.694Z",
+      "type": "bug"
     }
   ]
 }
