@@ -1,0 +1,1124 @@
+{
+ "area": "rangrez_gali",
+ "note": "Invented sign names for the mural street of SS-07 (inspired by the Lodhi Colony flats): corner kirana, tea stall, barber, tailor, press wala, dairy, tuition board, resident association notices and the art studio. All invented (P2-589).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Kirana Store",
+    "deva": "किराना स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Kirana Corner",
+    "deva": "किराना कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Kirana Bhandar",
+    "deva": "किराना भंडार"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Kirana Shop",
+    "deva": "किराना शॉप"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "General Store",
+    "deva": "जनरल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "General Corner",
+    "deva": "जनरल कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "General Bhandar",
+    "deva": "जनरल भंडार"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "General Shop",
+    "deva": "जनरल शॉप"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Provision Store",
+    "deva": "प्रोविज़न स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Provision Corner",
+    "deva": "प्रोविज़न कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Provision Bhandar",
+    "deva": "प्रोविज़न भंडार"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Provision Shop",
+    "deva": "प्रोविज़न शॉप"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Jan Seva Store",
+    "deva": "जन सेवा स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Jan Seva Corner",
+    "deva": "जन सेवा कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Jan Seva Bhandar",
+    "deva": "जन सेवा भंडार"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Jan Seva Shop",
+    "deva": "जन सेवा शॉप"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Sagar Store",
+    "deva": "सागर स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Sagar Corner",
+    "deva": "सागर कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Sagar Bhandar",
+    "deva": "सागर भंडार"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Sagar Shop",
+    "deva": "सागर शॉप"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Tapri",
+    "deva": "चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Tapri",
+    "deva": "चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Shanti Tapri",
+    "deva": "शांति टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Shanti Corner",
+    "deva": "शांति कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Shanti Point",
+    "deva": "शांति पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Shanti Stall",
+    "deva": "शांति स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Mitra Tapri",
+    "deva": "मित्र टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Mitra Corner",
+    "deva": "मित्र कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Mitra Point",
+    "deva": "मित्र पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Mitra Stall",
+    "deva": "मित्र स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Hair Salon",
+    "deva": "हेयर सैलून"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Hair Corner",
+    "deva": "हेयर कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Hair Point",
+    "deva": "हेयर पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Hair Shop",
+    "deva": "हेयर शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Barber Salon",
+    "deva": "नाई सैलून"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Barber Corner",
+    "deva": "नाई कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Barber Point",
+    "deva": "नाई पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Barber Shop",
+    "deva": "नाई शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Style Salon",
+    "deva": "स्टाइल सैलून"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Style Corner",
+    "deva": "स्टाइल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Style Point",
+    "deva": "स्टाइल पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Style Shop",
+    "deva": "स्टाइल शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Deep Salon",
+    "deva": "दीप सैलून"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Deep Corner",
+    "deva": "दीप कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Deep Point",
+    "deva": "दीप पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Deep Shop",
+    "deva": "दीप शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor Corner",
+    "deva": "टेलर कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor Point",
+    "deva": "टेलर पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor Shop",
+    "deva": "टेलर शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor House",
+    "deva": "टेलर हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi Corner",
+    "deva": "दर्ज़ी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi Point",
+    "deva": "दर्ज़ी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi Shop",
+    "deva": "दर्ज़ी शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi House",
+    "deva": "दर्ज़ी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration Corner",
+    "deva": "अल्टरेशन कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration Point",
+    "deva": "अल्टरेशन पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration Shop",
+    "deva": "अल्टरेशन शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration House",
+    "deva": "अल्टरेशन हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Kiran Corner",
+    "deva": "किरण कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Kiran Point",
+    "deva": "किरण पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Kiran Shop",
+    "deva": "किरण शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Kiran House",
+    "deva": "किरण हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Press Wala"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Press Corner",
+    "deva": "प्रेस कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Press Point",
+    "deva": "प्रेस पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Press Shop",
+    "deva": "प्रेस शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Laundry Wala"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Laundry Corner",
+    "deva": "लॉन्ड्री कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Laundry Point",
+    "deva": "लॉन्ड्री पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Laundry Shop",
+    "deva": "लॉन्ड्री शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Dhobi Wala"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Dhobi Corner"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Dhobi Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Dhobi Shop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Asha Wala"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Asha Corner",
+    "deva": "आशा कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Asha Point",
+    "deva": "आशा पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "press",
+   "text": {
+    "latn": "Asha Shop",
+    "deva": "आशा शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Dairy Corner",
+    "deva": "डेयरी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Dairy Point",
+    "deva": "डेयरी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Dairy Shop",
+    "deva": "डेयरी शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Dairy Bhandar",
+    "deva": "डेयरी भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Doodh Corner",
+    "deva": "दूध कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Doodh Point",
+    "deva": "दूध पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Doodh Shop",
+    "deva": "दूध शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Doodh Bhandar",
+    "deva": "दूध भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Amrit Corner",
+    "deva": "अमृत कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Amrit Point",
+    "deva": "अमृत पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Amrit Shop",
+    "deva": "अमृत शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Amrit Bhandar",
+    "deva": "अमृत भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Kiran Bhandar",
+    "deva": "किरण भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rangrez Studio",
+    "deva": "रंगरेज़ स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rangrez Corner",
+    "deva": "रंगरेज़ कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rangrez Kala Ghar",
+    "deva": "रंगरेज़ कला घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rangrez House",
+    "deva": "रंगरेज़ हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rang Studio",
+    "deva": "रंग स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rang Corner",
+    "deva": "रंग कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rang Kala Ghar",
+    "deva": "रंग कला घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Rang House",
+    "deva": "रंग हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Colour Studio",
+    "deva": "रंग स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Colour Corner",
+    "deva": "रंग कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Colour Kala Ghar",
+    "deva": "रंग कला घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Colour House",
+    "deva": "रंग हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Art Studio",
+    "deva": "आर्ट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Art Corner",
+    "deva": "आर्ट कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Art Kala Ghar",
+    "deva": "आर्ट कला घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "studio",
+   "text": {
+    "latn": "Art House",
+    "deva": "आर्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Tuition Centre",
+    "deva": "ट्यूशन सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Tuition Classes"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Tuition Point",
+    "deva": "ट्यूशन पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Tuition House",
+    "deva": "ट्यूशन हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "School Centre",
+    "deva": "स्कूल सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "School Classes"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "School Point",
+    "deva": "स्कूल पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "School House",
+    "deva": "स्कूल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Deep Centre",
+    "deva": "दीप सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Deep Classes"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Deep House",
+    "deva": "दीप हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Asha Centre",
+    "deva": "आशा सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Asha Classes"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Asha House",
+    "deva": "आशा हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Cycle Repair",
+    "deva": "साइकिल मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Cycle Corner",
+    "deva": "साइकिल कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Cycle Point",
+    "deva": "साइकिल पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Cycle Shop",
+    "deva": "साइकिल शॉप"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Repair Repair",
+    "deva": "मरम्मत मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Repair Corner",
+    "deva": "मरम्मत कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Repair Point",
+    "deva": "मरम्मत पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Repair Shop",
+    "deva": "मरम्मत शॉप"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Mitra Repair",
+    "deva": "मित्र मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cycle",
+   "text": {
+    "latn": "Mitra Shop",
+    "deva": "मित्र शॉप"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Resident Welfare Association"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Block C Flats"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Please Do Not Park Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Mural Walk This Way"
+   },
+   "weight": 2
+  }
+ ]
+}

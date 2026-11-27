@@ -815,3 +815,6 @@ Plates render for their own duration (no beat snapping or transition overlap): t
 No two-wheelers on Chowk pieces: the signed access rule chandni_chowk_main_nmv allows cycle, foot and emergency only. Night people 3 to 12 at 22 h (the Chowk is shut), replacing the 20 to 60 of P2-366. The across views pd02_gurudwara_front and pd02_dariba_mouth get their own class (4 to 40 day, 4 to 48 dusk, 0 to 10 night): they hold only 25 to 30 m of street. No worship sound until a licensed recording (sfx_amb_kirtan_sis_ganj requested).
 ## 2026-11-28 Raisina and Lutyens sheets grouped (P2-588)
 RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and names file, lutyens_compounds; each zone keeps its own board entry. RL-01 and RL-H1 reuse the india_gate_kartavya_path sheet with zone tags on its photos. Why: the same walled-compound street type, one sheet per street type.
+
+## 2026-11-28 South spine references (P2-589)
+Seven area sheets, one per zone, because the seven zones have different street types. Photos with people as the subject (a medical camp, shrine worshippers, a qawwali performance) were left out under the GAME.md respect rule. Lights with no free dated photo stay open with a labelled stand-in line, never an owner photo request.

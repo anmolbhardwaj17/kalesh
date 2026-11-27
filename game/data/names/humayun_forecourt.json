@@ -1,0 +1,841 @@
+{
+ "area": "humayun_forecourt",
+ "note": "Invented signs for the forecourt of the garden tomb (SS-05): ticket counter, visitor gates, guide desk, shoe and cloak rooms, water points, parking, kiosks and cafe. All invented notice wording (P2-589).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ticket Counter",
+    "deva": "टिकट काउंटर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ticket Gate",
+    "deva": "टिकट गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ticket Room",
+    "deva": "टिकट रूम"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ticket Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ticket Stand",
+    "deva": "टिकट स्टैंड"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Counter",
+    "deva": "विज़िटर काउंटर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Gate",
+    "deva": "विज़िटर गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Room",
+    "deva": "विज़िटर रूम"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Stand",
+    "deva": "विज़िटर स्टैंड"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Guide Counter",
+    "deva": "गाइड काउंटर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Guide Gate",
+    "deva": "गाइड गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Guide Room",
+    "deva": "गाइड रूम"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Guide Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Guide Stand",
+    "deva": "गाइड स्टैंड"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Cloak Counter",
+    "deva": "क्लॉक काउंटर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Cloak Gate",
+    "deva": "क्लॉक गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Cloak Room",
+    "deva": "क्लॉक रूम"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Cloak Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Cloak Stand",
+    "deva": "क्लॉक स्टैंड"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Shoe Counter",
+    "deva": "जूता काउंटर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Shoe Gate",
+    "deva": "जूता गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Shoe Room",
+    "deva": "जूता रूम"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Shoe Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Shoe Stand",
+    "deva": "जूता स्टैंड"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Water Point",
+    "deva": "पानी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Water Stand",
+    "deva": "पानी स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Water Corner",
+    "deva": "पानी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Water Kiosk",
+    "deva": "पानी कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Point",
+    "deva": "प्याऊ पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Stand",
+    "deva": "प्याऊ स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Corner",
+    "deva": "प्याऊ कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Kiosk",
+    "deva": "प्याऊ कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Parking Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Parking Stand",
+    "deva": "पार्किंग स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Parking Gate",
+    "deva": "पार्किंग गेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Parking Lot"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Lot"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Stand",
+    "deva": "बस स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Gate",
+    "deva": "बस गेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Lot"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Taxi Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Taxi Stand",
+    "deva": "टैक्सी स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Taxi Gate",
+    "deva": "टैक्सी गेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Taxi Lot"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Auto Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Auto Stand",
+    "deva": "ऑटो स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Auto Gate",
+    "deva": "ऑटो गेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Auto Lot"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Souvenir Kiosk",
+    "deva": "स्मृति चिन्ह कियोस्क"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Souvenir Stall",
+    "deva": "स्मृति चिन्ह स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Souvenir Corner",
+    "deva": "स्मृति चिन्ह कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Souvenir House",
+    "deva": "स्मृति चिन्ह हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Book Kiosk",
+    "deva": "बुक कियोस्क"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Book Stall",
+    "deva": "बुक स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Book Corner",
+    "deva": "बुक कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Book House",
+    "deva": "बुक हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Gift Kiosk",
+    "deva": "गिफ्ट कियोस्क"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Gift Stall",
+    "deva": "गिफ्ट स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Gift Corner",
+    "deva": "गिफ्ट कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Gift House",
+    "deva": "गिफ्ट हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Chai Kiosk",
+    "deva": "चाय कियोस्क"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Chai Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Chai Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Chai House",
+    "deva": "चाय हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Cafe Kiosk",
+    "deva": "कैफे कियोस्क"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Cafe Stall",
+    "deva": "कैफे स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Cafe Corner",
+    "deva": "कैफे कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Cafe House",
+    "deva": "कैफे हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Garden Cafe",
+    "deva": "बाग कैफे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Garden Tea Stall",
+    "deva": "बाग चाय स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Garden Canteen"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Garden Kiosk",
+    "deva": "बाग कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Bagh Cafe",
+    "deva": "बाग कैफे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Bagh Tea Stall",
+    "deva": "बाग चाय स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Bagh Canteen"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Bagh Kiosk",
+    "deva": "बाग कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Visitor Cafe",
+    "deva": "विज़िटर कैफे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Visitor Tea Stall",
+    "deva": "विज़िटर चाय स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Visitor Canteen"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Visitor Kiosk",
+    "deva": "विज़िटर कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Guide Booking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Guide Help Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Guide Point",
+    "deva": "गाइड पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Visitor Booking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Visitor Help Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Visitor Point",
+    "deva": "विज़िटर पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Entry Gate One"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Entry Gate Two"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Entry Gate Three"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Entry Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Exit Gate One"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Exit Gate Two"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Exit Gate Three"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Exit Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Visitor Gate One"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Visitor Gate Two"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Visitor Gate Three"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Visitor Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Garden Gate One"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Garden Gate Two"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Garden Gate Three"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "exit",
+   "text": {
+    "latn": "Garden Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep To The Path"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep Off The Grass"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Pets Inside"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Tickets Checked Here"
+   },
+   "weight": 2
+  }
+ ]
+}

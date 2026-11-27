@@ -1,0 +1,1241 @@
+{
+ "area": "fauji_haat",
+ "note": "Invented sign names for the covered market and craft haat of SS-02 (inspired by INA market and Dilli Haat): spice and grocery stalls, state food court counters, handloom, brass, cane, pottery, jewellery and toys. All invented (P2-589).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Rang Craft",
+    "deva": "रंग क्राफ्ट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Rang Haat",
+    "deva": "रंग हाट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Rang Bhandar",
+    "deva": "रंग भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Rang Shop",
+    "deva": "रंग शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kala Craft",
+    "deva": "कला क्राफ्ट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kala Haat",
+    "deva": "कला हाट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kala Bhandar",
+    "deva": "कला भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kala Shop",
+    "deva": "कला शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Shilp Craft",
+    "deva": "शिल्प क्राफ्ट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Shilp Haat",
+    "deva": "शिल्प हाट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Shilp Bhandar",
+    "deva": "शिल्प भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Shilp Shop",
+    "deva": "शिल्प शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Hastkala Craft",
+    "deva": "हस्तकला क्राफ्ट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Hastkala Haat",
+    "deva": "हस्तकला हाट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Hastkala Bhandar",
+    "deva": "हस्तकला भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Hastkala Shop",
+    "deva": "हस्तकला शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Mela Craft",
+    "deva": "मेला क्राफ्ट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Mela Haat",
+    "deva": "मेला हाट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Mela Bhandar",
+    "deva": "मेला भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Mela Shop",
+    "deva": "मेला शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kriti Craft",
+    "deva": "कृति क्राफ्ट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kriti Haat",
+    "deva": "कृति हाट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kriti Bhandar",
+    "deva": "कृति भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "craft",
+   "text": {
+    "latn": "Kriti Shop",
+    "deva": "कृति शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Silk House",
+    "deva": "रेशम हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Silk Corner",
+    "deva": "रेशम कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Silk Bhandar",
+    "deva": "रेशम भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Silk Stall",
+    "deva": "रेशम स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Shawl House",
+    "deva": "शॉल हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Shawl Corner",
+    "deva": "शॉल कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Shawl Bhandar",
+    "deva": "शॉल भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Shawl Stall",
+    "deva": "शॉल स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Dupatta House",
+    "deva": "दुपट्टा हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Dupatta Corner",
+    "deva": "दुपट्टा कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Dupatta Bhandar",
+    "deva": "दुपट्टा भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Dupatta Stall",
+    "deva": "दुपट्टा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Block Print House",
+    "deva": "ब्लॉक प्रिंट हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Block Print Corner",
+    "deva": "ब्लॉक प्रिंट कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Block Print Bhandar",
+    "deva": "ब्लॉक प्रिंट भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Block Print Stall",
+    "deva": "ब्लॉक प्रिंट स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Jute House",
+    "deva": "जूट हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Jute Corner",
+    "deva": "जूट कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Jute Bhandar",
+    "deva": "जूट भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Jute Stall",
+    "deva": "जूट स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Weave House",
+    "deva": "बुनाई हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Weave Corner",
+    "deva": "बुनाई कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Weave Bhandar",
+    "deva": "बुनाई भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "textile",
+   "text": {
+    "latn": "Weave Stall",
+    "deva": "बुनाई स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Brass Craft",
+    "deva": "पीतल क्राफ्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Brass Corner",
+    "deva": "पीतल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Brass Stall",
+    "deva": "पीतल स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Brass House",
+    "deva": "पीतल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pital Craft",
+    "deva": "पीतल क्राफ्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pital Corner",
+    "deva": "पीतल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pital Stall",
+    "deva": "पीतल स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pital House",
+    "deva": "पीतल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Cane Craft",
+    "deva": "बेंत क्राफ्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Cane Corner",
+    "deva": "बेंत कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Cane Stall",
+    "deva": "बेंत स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Cane House",
+    "deva": "बेंत हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Bamboo Craft",
+    "deva": "बांस क्राफ्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Bamboo Corner",
+    "deva": "बांस कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Bamboo Stall",
+    "deva": "बांस स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Bamboo House",
+    "deva": "बांस हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pottery Craft",
+    "deva": "मिट्टी क्राफ्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pottery Corner",
+    "deva": "मिट्टी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pottery Stall",
+    "deva": "मिट्टी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Pottery House",
+    "deva": "मिट्टी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Mitti Craft",
+    "deva": "मिट्टी क्राफ्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Mitti Corner",
+    "deva": "मिट्टी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Mitti Stall",
+    "deva": "मिट्टी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "brass",
+   "text": {
+    "latn": "Mitti House",
+    "deva": "मिट्टी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Annapurna Kitchen",
+    "deva": "अन्नपूर्णा किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Annapurna Corner",
+    "deva": "अन्नपूर्णा कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Annapurna Point",
+    "deva": "अन्नपूर्णा पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Annapurna Palace",
+    "deva": "अन्नपूर्णा पैलेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Litti Kitchen",
+    "deva": "लिट्टी किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Litti Corner",
+    "deva": "लिट्टी कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Litti Point",
+    "deva": "लिट्टी पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Litti Palace",
+    "deva": "लिट्टी पैलेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Momo Kitchen",
+    "deva": "मोमो किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Momo Corner",
+    "deva": "मोमो कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Momo Point",
+    "deva": "मोमो पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Momo Palace",
+    "deva": "मोमो पैलेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Dosa Kitchen",
+    "deva": "डोसा किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Dosa Corner",
+    "deva": "डोसा कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Dosa Point",
+    "deva": "डोसा पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Dosa Palace",
+    "deva": "डोसा पैलेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Idli Kitchen",
+    "deva": "इडली किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Idli Corner",
+    "deva": "इडली कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Idli Point",
+    "deva": "इडली पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Idli Palace",
+    "deva": "इडली पैलेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Thali Kitchen",
+    "deva": "थाली किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Thali Corner",
+    "deva": "थाली कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Thali Point",
+    "deva": "थाली पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Thali Palace",
+    "deva": "थाली पैलेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Rasoi Kitchen",
+    "deva": "रसोई किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Rasoi Corner",
+    "deva": "रसोई कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Rasoi Point",
+    "deva": "रसोई पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Rasoi Palace",
+    "deva": "रसोई पैलेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Spice House",
+    "deva": "मसाला हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Spice Bhandar",
+    "deva": "मसाला भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Spice Corner",
+    "deva": "मसाला कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Spice Stall",
+    "deva": "मसाला स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Masala House",
+    "deva": "मसाला हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Masala Bhandar",
+    "deva": "मसाला भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Masala Corner",
+    "deva": "मसाला कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Masala Stall",
+    "deva": "मसाला स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Pickle House",
+    "deva": "अचार हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Pickle Bhandar",
+    "deva": "अचार भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Pickle Corner",
+    "deva": "अचार कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Pickle Stall",
+    "deva": "अचार स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Achaar House",
+    "deva": "अचार हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Achaar Bhandar",
+    "deva": "अचार भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Achaar Corner",
+    "deva": "अचार कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Achaar Stall",
+    "deva": "अचार स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Silver House",
+    "deva": "चांदी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Silver Corner",
+    "deva": "चांदी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Silver Stall",
+    "deva": "चांदी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Chandi House",
+    "deva": "चांदी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Chandi Corner",
+    "deva": "चांदी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Chandi Stall",
+    "deva": "चांदी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Beads House",
+    "deva": "मनके हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Beads Corner",
+    "deva": "मनके कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Beads Stall",
+    "deva": "मनके स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Gehne House",
+    "deva": "गहने हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Gehne Corner",
+    "deva": "गहने कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Gehne Stall",
+    "deva": "गहने स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Jewels House",
+    "deva": "गहने हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Jewels Corner",
+    "deva": "गहने कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Jewels Stall",
+    "deva": "गहने स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Toys Corner",
+    "deva": "खिलौने कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Toys House",
+    "deva": "खिलौने हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Toys Stall",
+    "deva": "खिलौने स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Khilone Corner",
+    "deva": "खिलौने कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Khilone House",
+    "deva": "खिलौने हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Khilone Stall",
+    "deva": "खिलौने स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Dolls Corner",
+    "deva": "गुड़िया कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Dolls House",
+    "deva": "गुड़िया हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Dolls Stall",
+    "deva": "गुड़िया स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Gudiya Corner",
+    "deva": "गुड़िया कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Gudiya House",
+    "deva": "गुड़िया हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Gudiya Stall",
+    "deva": "गुड़िया स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai House",
+    "deva": "चाय हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea House",
+    "deva": "चाय हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Covered Market Entry",
+    "deva": "प्रवेश"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Haat Gate Tickets Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Food Court Seats"
+   },
+   "weight": 1
+  }
+ ]
+}
