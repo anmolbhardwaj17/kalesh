@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:26:24.398Z",
+  "updated": "2026-11-27T10:26:28.032Z",
   "phases": [
     {
       "id": "P0",
@@ -22470,6 +22470,29 @@
       "notes": [],
       "created": "2026-11-27T10:25:08.930Z",
       "type": "vehicle"
+    },
+    {
+      "id": "P2-552",
+      "phase": "P2",
+      "title": "Rim tiles: the 75 partial pilot tiles joined to the frame, one composite index on disk",
+      "desc": "RP-96 review. Node tool tools/bake/frame/rimtiles.ts: for each pilot tile whose ground does not fill its square write game/world/tiles_city/<id>.ktl (the pilot tile as it is plus the frame tile's meshes, colliders and lanes clipped to outside the pilot ground), an index.json naming every tile's set (pilot, rim, frame), file and both bake hashes with one composite hash, and a lane bridge list of pilot and frame piece ids whose ends meet. No pilot or frame tile is rewritten. Seed scripts: /private/tmp/claude-501/-Users-apple-Desktop-code-kalesh/4d54dae1-89c3-4706-87e6-f7d907a8af2a/scratchpad/join.mjs and join2.mjs. Pillar 3.",
+      "accept": [
+        "Census printed: 75 rim tiles, frame faces inside the pilot ground 0.0 m2, the FRAME-19 0.5 m sample on the rim tiles 0 misses",
+        "Lane bridge: 56 or more links across the outline resolved, every pair within 0.05 m in plan and height (worst printed); the pilot lane ends with no frame lane within 1 m (62 today) each listed with its edge site or a reason",
+        "Run twice gives the same composite hash in under 120 s; tiles.hash and tiles_frame.hash unchanged",
+        "Its vitest file for the clip and the bridge is green",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T10:26:28.031Z",
+      "type": "map"
     }
   ]
 }
