@@ -1,0 +1,43 @@
+{
+  "views": {
+    "cp_street_eye": {
+      "file": "cp_street_eye.png",
+      "at": "2026-11-27T09:18:51.978Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "ito_junction": {
+      "file": "ito_junction.png",
+      "at": "2026-11-27T09:19:03.510Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "city_flyover_ramp": {
+      "file": "city_flyover_ramp.png",
+      "at": "2026-11-27T09:19:14.666Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "gali_foot": {
+      "file": "gali_foot.png",
+      "at": "2026-11-27T09:19:55.655Z",
+      "query": "debug=1&verify=1",
+      "error": "script harness/verify/scripts/city_look_gali.js: into the gali: stuck at 92.1 of 255 m (1195.12, 219.54, -4162.06)"
+    },
+    "india_gate_lawns": {
+      "file": "india_gate_lawns.png",
+      "at": "2026-11-27T09:20:04.555Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "city_busiest_40m": {
+      "file": "city_busiest_40m.png",
+      "at": "2026-11-27T09:20:13.961Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    }
+  },
+  "commit": "8e86ce39",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-27T09:20:14.259Z"
+}

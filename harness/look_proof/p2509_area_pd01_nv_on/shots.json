@@ -1,0 +1,67 @@
+{
+  "views": {
+    "pd01_crossing_chowk": {
+      "file": "pd01_crossing_chowk.png",
+      "at": "2026-11-27T00:17:39.496Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "pd01_market_fp_n": {
+      "file": "pd01_market_fp_n.png",
+      "at": "2026-11-27T00:17:50.712Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "pd01_fortside_to_market": {
+      "file": "pd01_fortside_to_market.png",
+      "at": "2026-11-27T00:18:01.636Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "pd01_stand": {
+      "file": "pd01_stand.png",
+      "at": "2026-11-27T00:18:12.989Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "pd01_to_lahori": {
+      "file": "pd01_to_lahori.png",
+      "at": "2026-11-27T00:18:23.946Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "pd01_south_drive": {
+      "file": "pd01_south_drive.png",
+      "at": "2026-11-27T00:18:34.762Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "fn_gate_plaza": {
+      "file": "fn_gate_plaza.png",
+      "at": "2026-11-27T00:18:45.671Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "fn_barrack_40m": {
+      "file": "fn_barrack_40m.png",
+      "at": "2026-11-27T00:18:55.778Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "fn_owner_32": {
+      "file": "fn_owner_32.png",
+      "at": "2026-11-27T00:19:05.939Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "pd01_chowk_mouth_w": {
+      "file": "pd01_chowk_mouth_w.png",
+      "at": "2026-11-27T00:19:17.015Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    }
+  },
+  "commit": "861d14e0",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-27T00:19:17.353Z"
+}
