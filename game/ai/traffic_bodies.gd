@@ -75,6 +75,9 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 			mats.append(VehicleModels.glass() if src.surface_get_name(s) == "veh_glass" else VehicleModels.material(pk.model, pk.paint, float(pk.wear), true))
 		a.mats = mats
 		a.pool = Pool.quad(float(a.hl), float(a.hw) < 0.5)
+		# (P2-629) a delivered two-wheeler model has no rider of its own: one sits on it, a child of the body
+		if bool(body.get("rider", false)):
+			a.rider = rider_mesh(str(pk.id), id % 3, float(a.hl), float(a.get("hh", 1.1)))
 		# (P2-546) near the camera the body without wheels and the model's own wheels, so the front ones steer
 		var m: Dictionary = pk.model
 		if (m.get("wheels", []) as Array).size() >= 2 and m.get("body") is ArrayMesh and m.body != src:
@@ -120,6 +123,15 @@ static func dress(m: MeshInstance3D, a: Dictionary) -> void:
 		m.add_child(p)
 	if a.get("near") is Dictionary:
 		_near(m, a.near)
+	# (P2-629) who rides it: the rider of a delivered model as a child, a stand-in's in its own mesh
+	if a.get("rider") is Mesh:
+		var r := MeshInstance3D.new()
+		r.name = "rider"
+		r.mesh = a.rider
+		r.visibility_range_end = m.visibility_range_end
+		m.add_child(r)
+	m.set_meta("rider", a.get("rider") is Mesh or bool(((a.k as Dictionary).get("body", {}) as Dictionary).get("rider", false)))
+	a.erase("rider")
 	a.erase("mats")
 	a.erase("pool")
 	a.erase("near")
@@ -203,6 +215,28 @@ static func early(traffic: Node) -> void:
 	for id: String in kinds():
 		if warm(traffic, id):
 			return
+
+
+## (P2-629) The rider of a delivered two-wheeler model (`model` its id, half length hl and height hh from the model's
+## own size), shared per model and variant: upright on a scooter's seat with the feet on its floorboard, leaning a
+## little on a motorcycle with the feet on its pegs. The model faces -Z with its middle at the origin on the ground.
+static func rider_mesh(model: String, variant: int, hl: float, hh: float) -> Mesh:
+	var key := "rider|%s|%d" % [model, variant]
+	if _meshes.has(key):
+		return _meshes[key]
+	var s := KitGeo.Sink.new()
+	var top: Color = [Color("#b9b4a6"), Color("#6f7f8c"), Color("#8c7a5e")][variant % 3]
+	var o := {"top": top, "bottom": [Color("#3b3a36"), Color("#2c3340"), Color("#4a4640")][variant % 3], "skin": Color("#8d5a3b"), "head": Color("#1b1714")}
+	var seat := clampf(hh * 0.7, 0.72, 0.86)
+	if model.contains("scooter"):
+		o.merge({"hips": Vector3(0, seat, hl * 0.18), "lean": 0.05, "hands": Vector3(0.3, seat + 0.24, -hl * 0.62),
+			"knee": Vector3(0.17, seat + 0.02, -hl * 0.3), "foot": Vector3(0.14, 0.3, -hl * 0.28)})
+	else:
+		o.merge({"hips": Vector3(0, seat, hl * 0.12), "lean": 0.22, "hands": Vector3(0.34, seat + 0.2, -hl * 0.5),
+			"knee": Vector3(0.18, seat - 0.08, -hl * 0.3), "foot": Vector3(0.16, 0.34, -hl * 0.05)})
+	Kit.seated_rider(s, o)
+	_meshes[key] = s.to_mesh(Kit.materials())
+	return _meshes[key]
 
 
 ## The rider of a stand-in body: the puller on a cycle rickshaw's saddle, or the driver on an e-rickshaw's front seat.

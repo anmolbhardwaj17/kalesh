@@ -244,7 +244,8 @@ func info(with_agents := true) -> Dictionary:
 			var pos: Vector3 = a.p if bool(a.vis) else Vector3.ZERO
 			list.append({"id": a.id, "mode": a.mode, "kind": a.kind, "piece": a.piece, "modes": p.get("modes", []), "cls": p.get("cls", ""),
 				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat, "yaw": a.get("yaw", 0.0), "steer": a.get("steer", 0.0), "ind": a.get("ind", 0), "hz": a.get("hz", false), "indLit": Indicators.lit(a, now), "head": [(a.get("hd", a.f) as Vector3).x, (a.get("hd", a.f) as Vector3).z],
-				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", "")})
+				"s": a.get("s", 0.0), "len": p.get("length", 0.0), "wait": a.get("wait", 0.0), "from": a.get("from", ""),
+				"rider": is_instance_valid(a.node) and bool((a.node as Node).get_meta("rider", false))})
 	return {"on": running, "auto": auto, "count": agents.size(), "agents": list, "audit": audit, "models": models_used, "overlaps": overlaps(),
 		"zone": zone.info(now) if zone != null else null, "signals": signals.info(), "indicators": Indicators.info(self),
 		"cost": {"tickMs": snappedf(float(_cost.us) / maxf(1.0, float(_cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(_cost.max) / 1000.0, 0.001), "ticks": _cost.n}}

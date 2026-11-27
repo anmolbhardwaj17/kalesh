@@ -5813,6 +5813,626 @@
      "open": "No free night photo of a Delhi rail-side basti found (2026-11-28). Requested through the Board page notice of P2-585."
     }
    }
+  },
+  {
+   "id": "kg01_isbt",
+   "district": "KG",
+   "name": "ISBT Kashmere Gate",
+   "street": "A bus terminal: a long hall under a deep flat roof, bus bays under steel canopies, a paved drop-off apron, the Ring Road flyovers overhead and beside",
+   "zones": [
+    "KG-01"
+   ],
+   "areas": [
+    "kashmere_gate_transit"
+   ],
+   "note": "Own target of KG-01 (P2-586). Photos are of the real Maharana Pratap ISBT and the local bus bays beside it (2012 to 2021). No free dusk or night photo of the ISBT was found on Commons.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "kg01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/18_under-freeway_gta.jpg",
+       "game": "GTA V",
+       "shot": "18",
+       "why": "Concrete and traffic under a raised road: the bar for the bays under the flyover stack.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bf7fe37c27839270cd8d091b8a080bc8ac21a530ea75f6e48ceb84d0e81fee21",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/37_bus-stop_gta.jpg",
+       "game": "GTA V",
+       "shot": "37",
+       "why": "A bus stop at street level: the bar for shelters, kerbs and waiting people.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f0ffc4a8ad922f4b3133897f239ee0ce312ea7e0323008ab96a86dfdf42f17de",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/KG-01/day_p1_bus-bay-canopies.jpg",
+       "title": "Kashmere Gate - More Gate Bus Terminal.JPG",
+       "date": "2012-12-08",
+       "author": "Vssun",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kashmere_Gate_-_More_Gate_Bus_Terminal.JPG",
+       "why": "Green steel bay canopies, a kerbed apron and parked buses (2012).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5ac3a54006a85aecc7e17f1d151184227336e72e5d5f5502291bede75697b41a",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/KG-01/day_p2_terminal-entrance.jpg",
+       "title": "Maharana Pratap ISBT Entrance.jpg",
+       "date": "2016-06-22",
+       "author": "ArmouredCyborg",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Maharana_Pratap_ISBT_Entrance.jpg",
+       "why": "The terminal entrance: steps, steel columns and the green bus signs (2016).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a63e46b9c8f01e81e1cee4cc35e71f3b2a86940cd4fb75e112244cc87c014e60",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg01_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/KG-01/day_p3_drop-off-apron.jpg",
+       "title": "Kashmere Gate ISBT, Delhi 2.jpg",
+       "date": "2021-12-13",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kashmere_Gate_ISBT,_Delhi_2.jpg",
+       "why": "The paved drop-off apron and the deep flat roof of the hall (2021).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "10a6b78f8b6f4624df6141e12e58750c62c2563c2f4d80dd02c6f51f701b19fe",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of the ISBT found on Commons (searched 2026-11-28: Kashmere Gate ISBT, ISBT Delhi bus, Inter State Bus Terminus Kashmere Gate). Requested through the Board page notice of P2-586."
+    },
+    "night": {
+     "open": "No free night photo of the ISBT found on Commons (same searches; the 2017 night photos of the Kashmere Gate Metro are platforms underground). Requested through the Board page notice of P2-586."
+    }
+   }
+  },
+  {
+   "id": "kg02_purza_bazaar",
+   "district": "KG",
+   "name": "Kashmere Gate and Purza Bazaar",
+   "street": "An old city gate of red brick in a lawn, and a motor parts market behind it: three and four storey shop blocks with stacked trade boards, cars and scooters nose in, the old city wall along a narrow road",
+   "zones": [
+    "KG-02"
+   ],
+   "areas": [
+    "kashmere_gate_purza_bazaar"
+   ],
+   "note": "Own target of KG-02 (P2-586). The gate photos are 2018 to 2024; the only free street photos of Lothian Road and Nicholson Road are from 2012. St James' Church stands at the zone's edge (area sheet). No free dusk or night street photo of the market found.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "kg02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/20_little-bighorn-fronts_gta.jpg",
+       "game": "GTA V",
+       "shot": "20",
+       "why": "Old worn fronts in a row: the bar for the parts market blocks and their boards.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ff20005e39e1c2a9ea7ae5abd9c72a2877f52d45e0f10478dcad3a19496af02b",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "An old wall beside a path: the bar for the gate brick and the city wall.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/KG-02/day_p1_double-arched-gate.jpg",
+       "title": "Kashmiri Gate.jpg",
+       "date": "2024-10-06",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kashmiri_Gate.jpg",
+       "why": "The double-arched gate in its lawn, the zone anchor (2024).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "59433e46765b8851a94398b70a2c27e10c8f79d35a3333bc085434ff13701850",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/KG-02/day_p2_lothian-road-parts-market.jpg",
+       "title": "Lothian Road - Kashmere Gate Delhi 03.JPG",
+       "date": "2012-12-08",
+       "author": "Vssun",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Lothian_Road_-_Kashmere_Gate_Delhi_03.JPG",
+       "why": "Lothian Road: shop blocks with stacked boards and parked cars (2012).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "1ef171868f3f33b8e385d5df0e295e5eb3e1f1a7ecd20877e760d48fe3efbb3c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg02_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/KG-02/day_p3_nicholson-road-wall.jpg",
+       "title": "Kashmere Gate - Nicholson Road.jpg",
+       "date": "2012-12-08",
+       "author": "Vssun",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kashmere_Gate_-_Nicholson_Road.jpg",
+       "why": "Nicholson Road between the city wall and worn shop houses (2012).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "853325ff5bb01599bfdf7967c56d52a7b05f688e3a44b422d17006870f8e143d",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of Kashmere Gate or Lothian Road found on Commons (searched 2026-11-28: Kashmere Gate Delhi, Lothian Road Delhi, Nicholson Road Delhi, Kashmiri Gate market, Kashmere Gate night). Requested through the Board page notice of P2-586."
+    },
+    "night": {
+     "open": "No free night street photo of the parts market or the gate found (same searches). Requested through the Board page notice of P2-586."
+    }
+   }
+  },
+  {
+   "id": "kg03_kashti_ghat",
+   "district": "KG",
+   "name": "Kashti Ghat (stand-in: the Yamuna ghats by the ISBT)",
+   "street": "A river ghat: concrete steps and a sand bank on the Yamuna, a row of painted wooden boats, winter gulls over flat water, river grass and haze on the far bank",
+   "zones": [
+    "KG-03"
+   ],
+   "areas": [
+    "kashti_ghat"
+   ],
+   "note": "Own target of KG-03 (P2-586). Kashti Ghat is invented; its photos are of the Yamuna ghats in Delhi by the ISBT and Yamuna Bazaar, its real stand-in. The cremation ghat beside it (Nigambodh) is quiet ground: no frame of it.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "kg03_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/15_golden-gate-park-lake_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "15",
+       "why": "Still water with banks and planting: the bar for the river surface and its edge.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "993811b559193fcdad796b4bb81544af8d30508ad6605ea99c2864f19ece575e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg03_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_embarcadero-walkway_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "04",
+       "why": "A waterfront walk: the bar for the edge where the ground meets the water.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "74271cc4c5e5e9cc48c7dfb2ec7deab9bbcbdc7a36ea66ada3575e8f623b0ddc",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg03_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/KG-03/day_p1_painted-boats-row.jpg",
+       "title": "Yamuna river boats parking.jpg",
+       "date": "2014-06-28",
+       "author": "Kasisripada17",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Yamuna_river_boats_parking.jpg",
+       "why": "A row of painted boats on a sand bank, the zone anchor (2014; place on the river not stated).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "dc970a1705f2e41269708ad6a5da232d3f0dc2f5b7836195b5578f061b210f58",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg03_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/KG-03/day_p2_gulls-moored-boat.jpg",
+       "title": "Peace Yamuna Ghat (259710365).jpeg",
+       "date": "2018-01-27",
+       "author": "Mirza",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Peace_Yamuna_Ghat_(259710365).jpeg",
+       "why": "Winter gulls over the water, river grass, a boat at a concrete step (2018).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "aee2ceec788928f43da8c561de48ac03ab3b2082a5694245040f0ff0afd7b409",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg03_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/KG-03/day_p3_river-by-isbt.jpg",
+       "title": "Yamuna, ISBT.jpg",
+       "date": "2020-03-08",
+       "author": "ArmouredCyborg",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Yamuna,_ISBT.jpg",
+       "why": "The river itself beside the ISBT, low banks and haze (2020).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "22cb61147bea07735ff63cb2a539a9d05a88c296b43712ba6c63eb82f9ec8985",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "kg03_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "The dusk sky and warm low light: the bar for the grade at sundown.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg03_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "Dusk with the first lights: the bar for the change from day to evening.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg03_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/KG-03/dusk_p1_yamuna-sunset-grass.jpg",
+       "title": "Sunset at Yamuna in Delhi.jpg",
+       "date": "2006-10-06",
+       "author": "Dr. Sanjay Dhawan",
+       "lic": "CC BY-SA 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Yamuna_in_Delhi.jpg",
+       "why": "The sun low over the Yamuna behind river grass (2006, the only free dusk photo).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a58d3d759e785fd5b807acb3cbdafdcec22ebf8709a2f8ea206750f037bd12d9",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A second dusk photo of the Yamuna at the ghats by the ISBT; none free on Commons (searched 2026-11-28: Yamuna Delhi sunset, Yamuna ghat Delhi). The dawn photos (2018) carry the boats and gulls."
+    },
+    "night": {
+     "open": "No free night photo of the Yamuna ghats in Delhi found; boats do not run after sunset. Requested through the Board page notice of P2-586."
+    }
+   }
+  },
+  {
+   "id": "kg04_old_delhi_station",
+   "district": "KG",
+   "name": "Old Delhi station",
+   "street": "An old railway terminus: a long red and white front with crenellated towers and pointed arches, a forecourt of autos and e-rickshaws, platforms under long low roofs",
+   "zones": [
+    "KG-04"
+   ],
+   "areas": [
+    "kashmere_gate_transit"
+   ],
+   "note": "Own target of KG-04 (P2-586). Photos are of the real Old Delhi (Delhi Junction) station, 2012 to 2022. The night photo of 2017 is a Diwali light, not the everyday look; the 2019 one is.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "kg04_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/12_city-hall-overview_gta.jpg",
+       "game": "GTA V",
+       "shot": "12",
+       "why": "A big civic front in its forecourt: the bar for a landmark facade at street scale.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7c04c20143e2a5dcf7aecc8894c590769002e9d4778dc228ce9f2ae4dbe9541a",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_city-hall-covered-entry_gta.jpg",
+       "game": "GTA V",
+       "shot": "04",
+       "why": "A covered entrance with columns: the bar for the arcade and the entry.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9af3a3a57782552f66ac4e5c759220d4c1ffa1070e9901af1d7127e732543f14",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/KG-04/day_p1_red-towers-front.jpg",
+       "title": "Old Delhi Railway Station (DLI).jpg",
+       "date": "2020-03-02",
+       "author": "Lovedeepsingh",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_Railway_Station_(DLI).jpg",
+       "why": "The red towers and white arches of the front, the zone anchor (2020).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cbfb1341b3b0e72ca523e3aa66cc5c61227397aca261a1061cd7a08d9eb603cd",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/KG-04/day_p2_front-behind-railing.jpg",
+       "title": "Old delhi-railway station.jpg",
+       "date": "2021-12-18",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_delhi-railway_station.jpg",
+       "why": "The front behind its red railing and palms (2021).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f5a904ab858e0a9879e38adeaf6694ab9a1676fbd18cbce007fbe84c2473470e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/KG-04/day_p3_kashmere-gate-side-entry.jpg",
+       "title": "Delhi-Junction-entry.jpg",
+       "date": "2022-06-18",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi-Junction-entry.jpg",
+       "why": "The Kashmere Gate side entry with e-rickshaws and autos (2022).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ad7fdce5921da03c3bf7bfd379225ef6876f69c7cb1d27a599b415f71f4d37e7",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "kg04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "The dusk sky and warm low light: the bar for the grade at sundown.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "Dusk with the first lights: the bar for the change from day to evening.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/KG-04/dusk_p1_towers-at-sunset.jpg",
+       "title": "OLD DELHI RAILWAY STATION.jpg",
+       "date": "2012-02-08",
+       "author": "AASHNA",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:OLD_DELHI_RAILWAY_STATION.jpg",
+       "why": "The towers lit warm against a yellow sky, the overhead wires (2012).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9d78a8635f92385e460c3a9c9191372b95ba159a53ea0d91b7b3cf6d0d2df591",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/KG-04/dusk_p2_towers-pink-haze.jpg",
+       "title": "Delhi Junction railway station building.jpg",
+       "date": "2022-05-07",
+       "author": "Ravi Dwivedi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Junction_railway_station_building.jpg",
+       "why": "The towers in silhouette with the sun low in pink haze (2022).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "67ef80b1f3736ac7ac86f69e2af02e05029129e2d1f91368f15b29b204c4a3ad",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "kg04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A street at night under lamps: the bar for night light on hard ground.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "The city lit at night: the bar for lit landmarks against a dark sky.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "acc54efaee272c6bb51d1871bf1132cb43d3f75981ea66aff80c7596df9f0db7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/KG-04/night_p1_forecourt-pink-light.jpg",
+       "title": "Railway station.jpg.jpg",
+       "date": "2019-10-24",
+       "author": "Utkarsh 0496",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Railway_station.jpg.jpg",
+       "why": "The forecourt at night, the towers in pink light, people on the kerb (2019).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f06a90d9fdba7464a4bca73900fc77804730f1a8d6b6db44997ea93047f01aaa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg04_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/KG-04/night_p2_diwali-lights-front.jpg",
+       "title": "Old Delhi Railway Station 2017.jpg",
+       "date": "2017-10-19",
+       "author": "Tahil.ashwin",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_Railway_Station_2017.jpg",
+       "why": "The front outlined in bulbs for Diwali (2017, a festival night).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "1058e668b08e7225dcc60a7b05303f1ea93d7379dd325fb5b31b0d89009dae6f",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    }
+   }
   }
  ]
 }
