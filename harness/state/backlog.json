@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:03:06.551Z",
+  "updated": "2026-11-27T15:03:10.562Z",
   "phases": [
     {
       "id": "P0",
@@ -17932,7 +17932,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "P2-577: M01 plays in five blocks (PD-01, PD-07, PD-10, ST-01, CP-05). PD-10 is in batch B2 and CP-05 in B5, so the route is whole at the bar only after B1, B5 and B2 (P2-477 decides)."
+      ],
       "created": "2026-11-25T10:04:25.567Z",
       "model": "opus",
       "type": "system",
