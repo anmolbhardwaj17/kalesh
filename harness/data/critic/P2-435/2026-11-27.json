@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-435",
+  "commit": "ee7ccae4",
+  "sha": "ee7ccae446bf75abad984ff7fcbac3e8f4b1c813",
+  "date": "2026-11-27",
+  "hash": "9b029e1a6bfada99",
+  "from": "harness/reports/critic/P2-435.md",
+  "imported": "2026-11-27T12:57:22.765Z",
+  "recorded": [
+    "kit_shop"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "kit_shop",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 6,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
+      },
+      "why": {
+        "shape": "shop bays with a first-floor sign band, side-hung vertical signs, roll shutters and AC boxes read as a Delhi market block (p2435_v04_night) but the bays are shallow flat fronts",
+        "size": "signboards and shutter height read at human scale (p2435_v04_night",
+        "material": "plaster walls plain at night with no stains and the shutters are a flat dark panel (p2435_v04_night",
+        "wear": "clean fronts, no soot, tape or torn flex; the ground floor shutters show no wear (p2435_v04_night",
+        "detail": "curtains in lit windows, coloured signboards, vertical tube signs, hanging cables across the fronts (p2435_v04_night, pd01_market_fp_n_night",
+        "mounting": "signs sit on the wall band and the vertical tubes on the pillar edge, no floating (p2435_v04_night",
+        "light": "warm lit windows and the sign emissives have a real source at night, but the road in front is near black so the street is unreadable (p2435_v04_night",
+        "game": "the market reads as open for night trade; no dated shop photo was laid beside these two shots, so the score is on the shots alone"
+      },
+      "note": "Average 6.8. Next: night street light on the road, shutter and wall wear"
+    }
+  ]
+}

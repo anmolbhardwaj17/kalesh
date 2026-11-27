@@ -1421,17 +1421,17 @@
     },
     {
       "id": "kit_shop",
-      "task": "P2-370",
+      "task": "P2-435",
       "date": "2026-11-27",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-370 2d3d609",
-      "commit": "2d3d609",
+      "by": "verifier P2-435 ee7ccae",
+      "commit": "ee7ccae",
       "source": {
-        "report": "harness/data/critic/P2-370/2026-11-27.json",
+        "report": "harness/data/critic/P2-435/2026-11-27.json",
         "role": "verifier",
-        "task": "P2-370",
-        "commit": "2d3d609"
+        "task": "P2-435",
+        "commit": "ee7ccae"
       },
       "sheet": "harness/reports/judge/PD-01/2026-11-25_1/boundaries/b01_out_day.jpg",
       "refs": [
@@ -1443,46 +1443,29 @@
         "shape": 7,
         "size": 7,
         "material": 6.5,
-        "wear": 5.5,
-        "detail": 6.5,
+        "wear": 6,
+        "detail": 7,
         "mounting": 7,
-        "light": 6.5,
+        "light": 7,
         "game": 7
       },
       "why": {
-        "shape": "open shop bay with striped awning, framed shelf of cloth and a poster reads as a Chowk sari shop (pd02_west_fronts_day, right",
-        "size": "bay width and counter height fit a doorway beside the kiosk, shopkeeper scale ok",
-        "material": "shelves and fabric read, awning stripes are clean and flat (pd02_west_fronts_day",
-        "wear": "no stains, no dust on the shelves, awning has no fade (pd02_west_fronts_day",
-        "detail": "goods, poster and AC box present, one shop repeats the same shelf along the row (pd02_west_fronts_day",
-        "mounting": "bays sit flush under the balconies with no gap (pd02_west_fronts_day",
-        "light": "shop interior is lit even in shade, no depth (pd02_west_fronts_day",
-        "game": "a shop front a player reads as a shop"
+        "shape": "shop bays with a first-floor sign band, side-hung vertical signs, roll shutters and AC boxes read as a Delhi market block (p2435_v04_night) but the bays are shallow flat fronts",
+        "size": "signboards and shutter height read at human scale (p2435_v04_night",
+        "material": "plaster walls plain at night with no stains and the shutters are a flat dark panel (p2435_v04_night",
+        "wear": "clean fronts, no soot, tape or torn flex; the ground floor shutters show no wear (p2435_v04_night",
+        "detail": "curtains in lit windows, coloured signboards, vertical tube signs, hanging cables across the fronts (p2435_v04_night, pd01_market_fp_n_night",
+        "mounting": "signs sit on the wall band and the vertical tubes on the pillar edge, no floating (p2435_v04_night",
+        "light": "warm lit windows and the sign emissives have a real source at night, but the road in front is near black so the street is unreadable (p2435_v04_night",
+        "game": "the market reads as open for night trade; no dated shop photo was laid beside these two shots, so the score is on the shots alone"
       },
-      "average": 6.63,
+      "average": 6.81,
       "meets": false,
       "pass": false,
-      "notes": "Average 6.69. Next: wear on awnings, varied shelf goods",
+      "notes": "Average 6.8. Next: night street light on the road, shutter and wall wear",
       "status": "redo",
-      "round": 7,
+      "round": 8,
       "history": [
-        {
-          "date": "2026-11-15",
-          "scorer": "builder",
-          "by": "builder (P2-069 first sweep, self score)",
-          "average": 7.25,
-          "pass": false,
-          "scores": {
-            "shape": 7,
-            "size": 7,
-            "material": 7,
-            "wear": 7,
-            "detail": 7,
-            "mounting": 8,
-            "light": 8,
-            "game": 7
-          }
-        },
         {
           "date": "2026-11-25",
           "scorer": "builder",
@@ -1566,6 +1549,23 @@
             "mounting": 5,
             "light": 4.5,
             "game": 5.5
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-370 2d3d609",
+          "average": 6.63,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 5.5,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 6.5,
+            "game": 7
           }
         }
       ]
