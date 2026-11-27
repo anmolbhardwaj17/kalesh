@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:17:33.195Z",
+  "updated": "2026-11-27T02:25:09.350Z",
   "phases": [
     {
       "id": "P0",
@@ -21674,6 +21674,28 @@
       "notes": [],
       "created": "2026-11-27T02:17:07.969Z",
       "type": "vehicle"
+    },
+    {
+      "id": "P2-523",
+      "phase": "P2",
+      "title": "Godot tests fail at exit: test_worker_safety leaks the baked store entry read on a worker (P2-509)",
+      "desc": "Found by P2-483 (2026-11-27): on a checkout whose baked store already holds the test landmark entry, test_worker_safety (test_baked_store_reads_and_writes_on_a_worker) passes 8/8 and then the run fails at exit: 4 ObjectDB instances leaked (1 Resource, 3 RefCounted; orphans metadata/key, metadata/data and shop and road shader params SHOP_EARLY, SIGN_RECT, MK_RECT, WET_RECT) and 'ERROR: Pages in use exist at exit in PagedAllocator'. A fresh checkout passes once, so it looks intermittent. Free or drop what baked_libs.gd loads on a worker, or have the test release it.",
+      "accept": [
+        "GODOT_TEST_ONLY=test_worker_safety node harness/bin/godot.mjs test passes twice in a row with 0 leaked instances",
+        "The full godot test run ends 'godot test: ok' on a warm store",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T02:25:09.349Z",
+      "type": "bug"
     }
   ]
 }
