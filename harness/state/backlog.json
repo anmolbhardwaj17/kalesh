@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T20:20:38.101Z",
+  "updated": "2026-11-27T20:35:58.791Z",
   "phases": [
     {
       "id": "P0",
@@ -24542,12 +24542,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T15:25:56.612Z",
       "type": "bug",
-      "started": "2026-11-27T16:20:55.421Z"
+      "started": "2026-11-27T16:20:55.421Z",
+      "done": "2026-11-27T20:35:58.775Z",
+      "summary": "Generator lots keep off whole landmark footprints (the Gurudwara lot no longer crowds the Chowk); the Sunehri Masjid gets its own front recipe; one bake (tiles 05208bcffb9a98), layers pass 0 of 389 stale after merging main, route fixtures regenerated. Checked (orchestrator, merged tree): pilot_place 7/7, place.test 25/25, tileset check 0 FIXTURE STALE, typecheck clean. PR #369.",
+      "commit": "4961fadf5"
     },
     {
       "id": "P2-625",
