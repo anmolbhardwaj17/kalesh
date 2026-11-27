@@ -62,6 +62,19 @@ func test_plate_sheet() -> void:
 	t.ok(hole == 0, "the Maroota oval is opaque everywhere inside (%d see-through pixels)" % hole)
 	t.ok(bright > 250 and dark > 900, "the Maroota mark: chrome ring and gusts (%d bright px) on enamel (%d dark px)" % [bright, dark])
 	t.ok(img.get_pixel(m.position.x, m.position.y).a < 0.01 and img.get_pixel(m.end.x - 1, m.end.y - 1).a < 0.01, "the Maroota cell's corners are clear (the badge cuts to the oval)")
+	# the hub cover (P2-638): the Mahabali mark on an enamel disc, opaque inside the disc, clear in the cell's corners
+	var mc := Sheet.MARK_CAP
+	var cc := Vector2(mc.position) + Vector2(mc.size) * 0.5
+	var cap_hole := 0
+	var cap_bright := 0
+	for y in range(mc.position.y, mc.end.y):
+		for x in range(mc.position.x, mc.end.x):
+			var px := img.get_pixel(x, y)
+			if (Vector2(x + 0.5, y + 0.5) - cc).length() < mc.size.x * 0.5 - 3.0:
+				cap_hole += 1 if px.a < 0.99 else 0
+				cap_bright += 1 if px.get_luminance() > 0.6 else 0
+	t.ok(cap_hole == 0 and cap_bright > 60, "the hub cover disc is opaque (%d see-through px) with the chrome mark on it (%d bright px)" % [cap_hole, cap_bright])
+	t.ok(img.get_pixel(mc.position.x, mc.position.y).a < 0.01, "the hub cover cell's corner is clear (the badge cuts to the disc)")
 	t.ok(img.get_pixel(250, 62).a < 0.01, "the clear texel stays clear on the taller sheet")
 	for w: String in Sheet.words():
 		t.ok(not (w in Sheet.WORDS_BANNED), "no real car maker on the sheet: %s" % w)

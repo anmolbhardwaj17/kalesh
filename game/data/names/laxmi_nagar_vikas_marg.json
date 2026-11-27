@@ -1,0 +1,507 @@
+{
+ "area": "laxmi_nagar_vikas_marg",
+ "note": "Invented sign names for Laxmi Nagar market on Vikas Marg (JP-01): the shop blocks under the Blue Line. Clothes, mobiles, sweets and snacks, opticians, chemists, banks of no real name, coaching hoardings up the floors, gyms, property dealers and tailors (P2-587).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Shree Shyam Garments",
+    "deva": "श्री श्याम गारमेंट्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "New Fashion Point",
+    "deva": "न्यू फैशन पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Rangoli Saree Centre",
+    "deva": "रंगोली साड़ी सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Kids Kingdom Readymade",
+    "deva": "किड्स किंगडम रेडीमेड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Jeans Junction",
+    "deva": "जींस जंक्शन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Laxmi Cloth House",
+    "deva": "लक्ष्मी क्लॉथ हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Sharma Hosiery",
+    "deva": "शर्मा होज़री"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Mobile Zone Repair Centre",
+    "deva": "मोबाइल ज़ोन रिपेयर सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Shiv Telecom",
+    "deva": "शिव टेलीकॉम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Cover Wala All Models",
+    "deva": "कवर वाला सभी मॉडल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Screen Guard Rs 99",
+    "deva": "स्क्रीन गार्ड 99 रुपये"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Balaji Communication",
+    "deva": "बालाजी कम्युनिकेशन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Second Hand Phone Buy Sell",
+    "deva": "पुराना फोन खरीदें बेचें"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Agarwal Sweets and Namkeen",
+    "deva": "अग्रवाल स्वीट्स एंड नमकीन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gupta Chaat Bhandar",
+    "deva": "गुप्ता चाट भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Namkeen Bhujia Corner",
+    "deva": "नमकीन भुजिया कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Chhole Kulche Wala",
+    "deva": "छोले कुलचे वाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Momos Point",
+    "deva": "मोमोज़ पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shiv Shakti Juice Corner",
+    "deva": "शिव शक्ति जूस कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Pandit Ji Ki Kachori",
+    "deva": "पंडित जी की कचौरी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Pinnacle Commerce Classes",
+    "deva": "पिनैकल कॉमर्स क्लासेज़"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Target SSC Academy",
+    "deva": "टारगेट एसएससी अकादमी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "CA Foundation Batch Starts Monday",
+    "deva": "सीए फाउंडेशन बैच सोमवार से"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Rank Makers Institute",
+    "deva": "रैंक मेकर्स इंस्टीट्यूट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Spoken English In 90 Days",
+    "deva": "90 दिन में अंग्रेज़ी बोलें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Computer Course Tally GST",
+    "deva": "कंप्यूटर कोर्स टैली जीएसटी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Banking Batch Fees Rs 999",
+    "deva": "बैंकिंग बैच फीस 999"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Jain Medical Store",
+    "deva": "जैन मेडिकल स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Life Care Chemist",
+    "deva": "लाइफ केयर केमिस्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Sai Path Lab",
+    "deva": "साईं पैथ लैब"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Dr Mehra Dental Clinic",
+    "deva": "डॉ मेहरा डेंटल क्लिनिक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Eye Care Opticals",
+    "deva": "आई केयर ऑप्टिकल्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "property",
+   "text": {
+    "latn": "Vikas Properties",
+    "deva": "विकास प्रॉपर्टीज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "property",
+   "text": {
+    "latn": "Rent Sale Purchase",
+    "deva": "किराया बिक्री खरीद"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "property",
+   "text": {
+    "latn": "Om Estate Consultant",
+    "deva": "ओम एस्टेट कंसल्टेंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "property",
+   "text": {
+    "latn": "PG For Boys and Girls",
+    "deva": "लड़के लड़कियों के लिए पीजी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "property",
+   "text": {
+    "latn": "Room Available Fully Furnished",
+    "deva": "कमरा खाली पूरी तरह सुसज्जित"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gym",
+   "text": {
+    "latn": "Muscle Factory Gym",
+    "deva": "मसल फैक्ट्री जिम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gym",
+   "text": {
+    "latn": "Fit Zone Unisex Gym",
+    "deva": "फिट ज़ोन यूनिसेक्स जिम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gym",
+   "text": {
+    "latn": "Yoga and Zumba Classes",
+    "deva": "योग और ज़ुम्बा क्लासेज़"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Raju Tailors",
+    "deva": "राजू टेलर्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Fall Pico Silai Centre",
+    "deva": "फॉल पीको सिलाई सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Gents Fitting Expert",
+    "deva": "जेंट्स फिटिंग एक्सपर्ट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "salon",
+   "text": {
+    "latn": "Glamour Beauty Parlour",
+    "deva": "ग्लैमर ब्यूटी पार्लर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "salon",
+   "text": {
+    "latn": "Style Cut Salon",
+    "deva": "स्टाइल कट सैलून"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "salon",
+   "text": {
+    "latn": "Mehndi Artist Available",
+    "deva": "मेहंदी आर्टिस्ट उपलब्ध"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoes",
+   "text": {
+    "latn": "Footwear Palace",
+    "deva": "फुटवियर पैलेस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shoes",
+   "text": {
+    "latn": "Chappal Ghar",
+    "deva": "चप्पल घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shoes",
+   "text": {
+    "latn": "Bag House Laxmi Nagar",
+    "deva": "बैग हाउस लक्ष्मी नगर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Mahalaxmi Jewellers",
+    "deva": "महालक्ष्मी ज्वैलर्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Artificial Jewellery Fancy Store",
+    "deva": "आर्टिफिशियल ज्वैलरी फैंसी स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Goel Electronics",
+    "deva": "गोयल इलेक्ट्रॉनिक्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "LED TV Repair",
+    "deva": "एलईडी टीवी रिपेयर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "electronics",
+   "text": {
+    "latn": "Inverter Battery Sales",
+    "deva": "इन्वर्टर बैटरी सेल्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Parking Under The Metro",
+    "deva": "मेट्रो के नीचे पार्किंग मना है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Auto Stand",
+    "deva": "ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "E-Rickshaw Stand Shakarpur",
+    "deva": "ई-रिक्शा स्टैंड शकरपुर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep Delhi Clean",
+    "deva": "दिल्ली को साफ रखें"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Pillar Number 54",
+    "deva": "पिलर नंबर 54"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "banking",
+   "text": {
+    "latn": "ATM 24 Hours",
+    "deva": "एटीएम 24 घंटे"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "banking",
+   "text": {
+    "latn": "Money Transfer Recharge Here",
+    "deva": "मनी ट्रांसफर रिचार्ज यहाँ"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "banking",
+   "text": {
+    "latn": "Gold Loan In 30 Minutes",
+    "deva": "30 मिनट में गोल्ड लोन"
+   },
+   "weight": 1
+  }
+ ]
+}

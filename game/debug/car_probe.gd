@@ -22,7 +22,9 @@
 ## The body pack (P2-329, game/vehicles/platform/assembler.gd; game/debug/car_body_probe.gd):
 ##   body                        the pack, body_pack_check, draw calls, arches against the wheels, collider, hull fit
 ##   open {part, amount}         a door, the bonnet or the tailgate to amount 0..1 (0 shuts it), the hinge report
-##   lamps {low, high, hazard, fog}  the light switches (as a player works them), the lamp states
+##   lamps {low, high, hazard, fog, indicator}  the light switches (as a player works them; indicator left | right |
+##                               off, P2-634), the lamp states with lamp_ind_l, lamp_ind_r and indicators {side, hazard,
+##                               litL, litR, armed, flashes}
 ##   paint {colour | seed}       a respray of the body (P2-341): a colour, or the sheet's paint list by a seed
 ## The panel cutter (P2-332, game/vehicles/platform/body/panels.gd), a panelled body (test_saloon) in the car bay:
 ##   open also answers edgeMm (the part's border depth) and swing (panel_check.gd: its sweep from shut to the angle)

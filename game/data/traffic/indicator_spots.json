@@ -1,0 +1,797 @@
+{
+ "_doc": "P2-634: where each traffic vehicle model signals (written by node tools/vehicles/indicator_spots.mjs from each .glb lod0): per spot side (left x < 0, right), end (front, rear), from (amber: the model's own class 7 lamp; lamp_unit: the outer quarter of its head or tail lamp unit, where Indian cars carry the indicator, since no delivered model has an amber class), pos (model frame: metres, front -Z, the lamp face), size and the vertex count. game/ai/traffic_indicators.gd lights a glow on each while a traffic body signals; body_end: no lamp unit at that end, so the corner of the end of the body at lamp height. An unknown model takes corners from its body size.",
+ "models": {
+  "model_veh_auto_rickshaw": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "body_end",
+    "n": 84,
+    "pos": [
+     -0.304,
+     0.73,
+     -1.163
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "body_end",
+    "n": 107,
+    "pos": [
+     0.295,
+     0.73,
+     -1.165
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "body_end",
+    "n": 117,
+    "pos": [
+     -0.473,
+     0.869,
+     1.26
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "body_end",
+    "n": 100,
+    "pos": [
+     0.47,
+     0.869,
+     1.264
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "model_veh_alto800": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "body_end",
+    "n": 548,
+    "pos": [
+     -0.601,
+     0.611,
+     -1.715
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "body_end",
+    "n": 506,
+    "pos": [
+     0.598,
+     0.611,
+     -1.714
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 158,
+    "pos": [
+     -0.578,
+     0.881,
+     1.647
+    ],
+    "size": [
+     0.157,
+     0.267,
+     0.121
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 184,
+    "pos": [
+     0.572,
+     0.877,
+     1.652
+    ],
+    "size": [
+     0.153,
+     0.265,
+     0.126
+    ]
+   }
+  ],
+  "model_veh_dzire": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 80,
+    "pos": [
+     -0.731,
+     0.786,
+     -1.737
+    ],
+    "size": [
+     0.071,
+     0.205,
+     0.289
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 84,
+    "pos": [
+     0.727,
+     0.786,
+     -1.739
+    ],
+    "size": [
+     0.076,
+     0.245,
+     0.282
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 208,
+    "pos": [
+     -0.739,
+     0.889,
+     1.888
+    ],
+    "size": [
+     0.086,
+     0.235,
+     0.219
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 224,
+    "pos": [
+     0.74,
+     0.868,
+     1.88
+    ],
+    "size": [
+     0.084,
+     0.231,
+     0.232
+    ]
+   }
+  ],
+  "model_veh_baleno": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 516,
+    "pos": [
+     -0.729,
+     0.594,
+     -1.819
+    ],
+    "size": [
+     0.205,
+     1.074,
+     1.811
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 564,
+    "pos": [
+     0.733,
+     0.6,
+     -1.83
+    ],
+    "size": [
+     0.2,
+     1.058,
+     1.817
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 580,
+    "pos": [
+     -0.743,
+     0.861,
+     1.885
+    ],
+    "size": [
+     0.207,
+     1.062,
+     1.559
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 504,
+    "pos": [
+     0.753,
+     0.821,
+     1.884
+    ],
+    "size": [
+     0.212,
+     1.103,
+     1.563
+    ]
+   }
+  ],
+  "model_veh_ola_scooter": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "body_end",
+    "n": 96,
+    "pos": [
+     -0.027,
+     0.535,
+     -0.85
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "body_end",
+    "n": 119,
+    "pos": [
+     0.016,
+     0.535,
+     -0.856
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "body_end",
+    "n": 238,
+    "pos": [
+     -0.133,
+     0.637,
+     0.859
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "body_end",
+    "n": 231,
+    "pos": [
+     0.133,
+     0.637,
+     0.852
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "model_veh_royal_enfield_b": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "body_end",
+    "n": 189,
+    "pos": [
+     -0.018,
+     0.484,
+     -1.072
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "body_end",
+    "n": 176,
+    "pos": [
+     0,
+     0.484,
+     -1.07
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "body_end",
+    "n": 245,
+    "pos": [
+     -0.073,
+     0.577,
+     1.063
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "body_end",
+    "n": 235,
+    "pos": [
+     0.051,
+     0.577,
+     1.069
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "model_veh_innova": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 112,
+    "pos": [
+     -0.914,
+     1.115,
+     -1.927
+    ],
+    "size": [
+     0.11,
+     0.5,
+     1.159
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 126,
+    "pos": [
+     0.914,
+     1.112,
+     -1.927
+    ],
+    "size": [
+     0.11,
+     0.5,
+     1.159
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 850,
+    "pos": [
+     -0.762,
+     0.996,
+     2.215
+    ],
+    "size": [
+     0.172,
+     0.85,
+     0.157
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 872,
+    "pos": [
+     0.762,
+     0.997,
+     2.225
+    ],
+    "size": [
+     0.173,
+     0.856,
+     0.167
+    ]
+   }
+  ],
+  "model_veh_ertiga": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 20,
+    "pos": [
+     -0.694,
+     0.598,
+     -1.995
+    ],
+    "size": [
+     0.04,
+     0.404,
+     0.158
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 18,
+    "pos": [
+     0.701,
+     0.649,
+     -1.996
+    ],
+    "size": [
+     0.037,
+     0.404,
+     0.159
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 478,
+    "pos": [
+     -0.715,
+     1.061,
+     2.093
+    ],
+    "size": [
+     0.19,
+     0.712,
+     0.401
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 450,
+    "pos": [
+     0.716,
+     1.073,
+     2.078
+    ],
+    "size": [
+     0.188,
+     0.718,
+     0.384
+    ]
+   }
+  ],
+  "model_veh_eeco": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 76,
+    "pos": [
+     -0.688,
+     0.818,
+     -1.668
+    ],
+    "size": [
+     0.095,
+     0.181,
+     0.543
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 78,
+    "pos": [
+     0.684,
+     0.816,
+     -1.677
+    ],
+    "size": [
+     0.095,
+     0.177,
+     0.555
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "body_end",
+    "n": 410,
+    "pos": [
+     -0.688,
+     0.895,
+     1.807
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 14,
+    "pos": [
+     0.699,
+     0.887,
+     1.723
+    ],
+    "size": [
+     0.016,
+     0.018,
+     0.021
+    ]
+   }
+  ],
+  "model_veh_ambassador": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "body_end",
+    "n": 691,
+    "pos": [
+     -0.871,
+     0.705,
+     -2.12
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "body_end",
+    "n": 710,
+    "pos": [
+     0.82,
+     0.705,
+     -2.123
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "body_end",
+    "n": 163,
+    "pos": [
+     -0.751,
+     0.84,
+     2.053
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "body_end",
+    "n": 168,
+    "pos": [
+     0.751,
+     0.84,
+     2.056
+    ],
+    "size": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "model_veh_scorpio_n": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 50,
+    "pos": [
+     -0.942,
+     1.033,
+     -2.033
+    ],
+    "size": [
+     0.267,
+     0.41,
+     1.524
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 40,
+    "pos": [
+     0.944,
+     1.129,
+     -2.004
+    ],
+    "size": [
+     0.267,
+     0.415,
+     1.455
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 268,
+    "pos": [
+     -0.716,
+     1.089,
+     2.227
+    ],
+    "size": [
+     0.201,
+     1.167,
+     2.058
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 266,
+    "pos": [
+     0.7,
+     1.065,
+     2.227
+    ],
+    "size": [
+     0.198,
+     1.152,
+     1.95
+    ]
+   }
+  ],
+  "model_veh_ambulance": [
+   {
+    "side": "left",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 16,
+    "pos": [
+     -0.523,
+     2.21,
+     -0.515
+    ],
+    "size": [
+     0.014,
+     0.084,
+     0.138
+    ]
+   },
+   {
+    "side": "right",
+    "end": "front",
+    "from": "lamp_unit",
+    "n": 16,
+    "pos": [
+     0.523,
+     2.21,
+     -0.515
+    ],
+    "size": [
+     0.014,
+     0.084,
+     0.138
+    ]
+   },
+   {
+    "side": "left",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 38,
+    "pos": [
+     -0.808,
+     0.799,
+     2.515
+    ],
+    "size": [
+     0.021,
+     0.358,
+     0.03
+    ]
+   },
+   {
+    "side": "right",
+    "end": "rear",
+    "from": "lamp_unit",
+    "n": 38,
+    "pos": [
+     0.808,
+     0.799,
+     2.515
+    ],
+    "size": [
+     0.021,
+     0.358,
+     0.03
+    ]
+   }
+  ]
+ }
+}

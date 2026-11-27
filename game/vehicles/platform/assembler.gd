@@ -58,7 +58,9 @@ var wear := 0.0
 ## The build sheet the car was built from (P2-343, the fit report's `build` block; {} for a car with none).
 var sheet := {}
 var paint_used := Color(0.0, 0.0, 0.0, 0.0)
-var _lamps := {"lamp_low": -1.0, "lamp_high": 0.0, "lamp_brake": 0.0, "lamp_reverse": 0.0, "lamp_hazard": 0.0, "lamp_fog": 0.0}
+var _lamps := {"lamp_low": -1.0, "lamp_high": 0.0, "lamp_brake": 0.0, "lamp_reverse": 0.0, "lamp_hazard": 0.0, "lamp_fog": 0.0, "lamp_ind_l": 0.0, "lamp_ind_r": 0.0}
+## The turn indicators and hazards (P2-634, indicators.gd): stepped with the pedals (drive), blinked on the sim clock.
+var ind: RefCounted = (load("res://vehicles/platform/indicators.gd") as GDScript).new()
 var _switch := {"low": -1.0, "high": 0.0, "hazard": 0.0, "fog": 0.0}
 ## The head lamps' real lights (P2-333, STYLE_BIBLE "Vehicles": real lights on the player's car at night), one spot at
 ## each head lamp's mount (its projector), lit with the low and high beam; the night is read from the kit_night global
@@ -530,6 +532,17 @@ func drive(input: RefCounted, kmh: float) -> void:
 	var brake: bool = (float(input.brake_in) > 0.05 and not rev) or (float(input.throttle_in) > 0.05 and kmh < -1.0)
 	_lamp("lamp_brake", 1.0 if brake else 0.0)
 	_lamp("lamp_reverse", 1.0 if rev else 0.0)
+	step_indicators(1.0 / 60.0, float(input.steer))
+
+
+## (P2-634) One tick of the indicators: the self cancel from the front wheels' angle (radians, right positive) and the
+## blink onto the role 5 lamps. True when the lit lamps changed (the relay's tick).
+func step_indicators(dt: float, steer := NAN) -> bool:
+	if not ind.step(dt, steer):
+		return false
+	_lamp("lamp_ind_l", 1.0 if bool(ind.lit_l) else 0.0)
+	_lamp("lamp_ind_r", 1.0 if bool(ind.lit_r) else 0.0)
+	return true
 
 
 ## The light switches: low (-1 follows the night, 0 off, 1 on), high, hazard and fog (0 or 1). Answers the states.
@@ -537,6 +550,13 @@ func set_lamps(o: Dictionary) -> Dictionary:
 	for k: String in _switch:
 		if o.has(k):
 			_switch[k] = float(o[k])
+	# (P2-634) the hazards blink through the indicators (left and right together); `indicator` is the stalk
+	if o.has("hazard"):
+		ind.set_hazard(float(o.hazard) > 0.5)
+	if o.has("indicator"):
+		if str(o.indicator) != str(ind.state().side):
+			ind.signal_side(str(o.indicator))
+	step_indicators(0.0)
 	_lamp("lamp_low", float(_switch.low))
 	_lamp("lamp_high", float(_switch.high))
 	_lamp("lamp_hazard", float(_switch.hazard))
@@ -550,6 +570,7 @@ func set_lamps(o: Dictionary) -> Dictionary:
 func lamps() -> Dictionary:
 	var out := _lamps.duplicate()
 	out["lowAuto"] = float(_lamps.lamp_low) < 0.0
+	out["indicators"] = ind.state()
 	out["pool"] = pool.map(func(sp: SpotLight3D) -> Dictionary: return {"name": str(sp.name), "energy": snappedf(sp.light_energy, 0.001), "visible": sp.visible})
 	return out
 

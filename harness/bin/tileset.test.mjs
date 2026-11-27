@@ -2,8 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { checkSet, expectedTiles, provideTiles, provideComposite, provideLod, provideBaked, BAKED_DIR, checkComposite, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS, COMPOSITE_DIR } from './tileset.mjs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { checkSet, expectedTiles, provideTiles, provideComposite, provideLod, provideBaked, provideVeg, vegLine, BAKED_DIR, checkComposite, staleFixtures, writeExpected, TILES_DIR, HASH_FILE, SETS, COMPOSITE_DIR } from './tileset.mjs';
 import { playArgs, frameState, frameRecord, choiceArgs, PLAY_CHOICES, cityBootOk, compositeTiles } from './playcopy.mjs';
 import { treeHash } from './lib.mjs';
 
@@ -202,6 +202,36 @@ describe('the composite city and the far meshes of a copy (P2-553)', () => {
     expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'kept' });
   });
 
+  it('P2-636: replaces a copy of the same two bakes that is another composite than the source\'s, and says both hashes', () => {
+    sets(dest, 'p1', 'f1');
+    comp(main, 'p1', 'f1', ['3_4']);
+    expect(provideComposite(dest, main)).toMatchObject({ status: 'copied' });
+    // rimtiles run again in main: same bakes, new composite hash and another rim tile
+    comp(main, 'p1', 'f1', ['3_4', '5_6']);
+    const idx = JSON.parse(fs.readFileSync(path.join(main, COMPOSITE_DIR, 'index.json'), 'utf8'));
+    idx.compositeHash = 'c-new';
+    fs.writeFileSync(path.join(main, COMPOSITE_DIR, 'index.json'), JSON.stringify(idx));
+    const r = provideComposite(dest, main);
+    expect(r).toMatchObject({ ok: true, status: 'replaced', compositeHash: 'c-new' });
+    expect(r.reason).toMatch(/was composite c-p1-f1, replaced by the source's current c-new/);
+    expect(JSON.parse(fs.readFileSync(path.join(dest, COMPOSITE_DIR, 'index.json'), 'utf8')).compositeHash).toBe('c-new');
+    expect(fs.existsSync(path.join(dest, COMPOSITE_DIR, '5_6.ktl'))).toBe(true);
+    // again: the same composite is kept, nothing copied
+    expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'kept', compositeHash: 'c-new' });
+  });
+
+  it('P2-636: keeps dest\'s good composite when the source\'s is cut short or of other bakes, and never touches the source itself', () => {
+    sets(dest, 'p1', 'f1');
+    comp(main, 'p1', 'f1');
+    provideComposite(dest, main);
+    comp(main, 'p1', 'f1', ['3_4', '5_6']);
+    fs.writeFileSync(path.join(main, COMPOSITE_DIR, '5_6.ktl'), 'x');
+    expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'kept', compositeHash: 'c-p1-f1' });
+    expect(fs.existsSync(path.join(dest, COMPOSITE_DIR, '5_6.ktl'))).toBe(false);
+    sets(main, 'p1', 'f1');
+    expect(provideComposite(main, main)).toMatchObject({ ok: false, status: 'mismatch' });
+  });
+
   it('refuses a composite of another bake or with a rim tile cut short, with the rebuild command', () => {
     sets(dest, 'p1', 'f1');
     comp(main, 'p1', 'f0');
@@ -250,5 +280,75 @@ describe('the composite city and the far meshes of a copy (P2-553)', () => {
     expect(cityBootOk({ ...hello, indexTiles: 314 }, 2000).why.join()).toMatch(/314 tiles in the index, the composite lists 2000/);
     expect(cityBootOk({ ...hello, engineErrors: 2 }, 2000).ok).toBe(false);
     expect(cityBootOk(hello, null).ok).toBe(false);
+  });
+});
+
+describe('the frame planting of a copy or snapshot (P2-645)', () => {
+  const FRAME = path.join('game', 'world', 'tiles_frame');
+  const frameBake = (root, hash) => put(root, `${FRAME}/index.json`, JSON.stringify({ stage: 'frame', bakeHash: hash, bytes: { total: 0 }, tiles: [] }));
+  /** A fake planting: index.json with the bake hash it was planted for and one json per listed tile. */
+  const plant = (root, hash, ids = ['0_0', '1_0', '2_0']) => {
+    fs.rmSync(path.join(root, FRAME, 'veg'), { recursive: true, force: true });
+    for (const id of ids) put(root, `${FRAME}/veg/${id}.json`, '{}');
+    put(root, `${FRAME}/veg/index.json`, JSON.stringify({ version: 1, bakeHash: hash, tiles: Object.fromEntries(ids.map((i) => [i, 1])) }));
+  };
+
+  it('copies the planting that matches the frame bake and says how many tiles', () => {
+    frameBake(main, 'f1'); frameBake(dest, 'f1'); plant(main, 'f1');
+    const r = provideVeg(dest, main);
+    expect(r).toMatchObject({ ok: true, status: 'copied', tiles: 3 });
+    expect(vegLine(r)).toBe('frame planting: copied (3 tiles)');
+    expect(fs.readdirSync(path.join(dest, FRAME, 'veg')).sort()).toEqual(['0_0.json', '1_0.json', '2_0.json', 'index.json']);
+    // a clone, then kept until the source's planting changes
+    expect(vegLine(provideVeg(dest, main))).toBe('frame planting: kept (3 tiles)');
+    plant(main, 'f1', ['0_0', '1_0']);
+    expect(provideVeg(dest, main)).toMatchObject({ status: 'copied', tiles: 2 });
+    expect(fs.existsSync(path.join(dest, FRAME, 'veg', '2_0.json'))).toBe(false);
+  });
+
+  it('warns when the source has no planting, naming npm run vegetation:frame', () => {
+    frameBake(main, 'f1'); frameBake(dest, 'f1');
+    const r = provideVeg(dest, main);
+    expect(r).toMatchObject({ ok: false, status: 'missing' });
+    expect(vegLine(r)).toMatch(/^frame planting: WARNING missing: .*npm run vegetation:frame/);
+    expect(fs.existsSync(path.join(dest, FRAME, 'veg'))).toBe(false);
+  });
+
+  it('warns when the planting is of another frame bake, or cut short, and copies nothing', () => {
+    frameBake(main, 'f2'); frameBake(dest, 'f2'); plant(main, 'f1');
+    const r = provideVeg(dest, main);
+    expect(r).toMatchObject({ ok: false, status: 'stale' });
+    expect(r.reason).toMatch(/frame bake f1, the frame set is f2; npm run vegetation:frame/);
+    expect(vegLine(r)).toMatch(/WARNING stale/);
+    expect(fs.existsSync(path.join(dest, FRAME, 'veg'))).toBe(false);
+    plant(main, 'f2'); fs.rmSync(path.join(main, FRAME, 'veg', '1_0.json'));
+    expect(provideVeg(dest, main)).toMatchObject({ status: 'stale' });
+  });
+
+  it('keeps a good planting in dest when the source has none, and reports a stale one that came along with the set clone', () => {
+    frameBake(main, 'f1'); frameBake(dest, 'f1'); plant(dest, 'f1');
+    expect(provideVeg(dest, main)).toMatchObject({ ok: true, status: 'kept', tiles: 3 });
+    plant(dest, 'f0');
+    expect(provideVeg(dest, main)).toMatchObject({ ok: false, status: 'stale' });
+  });
+
+  it('expects nothing without a frame set, and never touches the source when it is the dest', () => {
+    plant(main, 'f1');
+    expect(provideVeg(dest, main)).toMatchObject({ status: 'none' });
+    expect(vegLine(provideVeg(dest, main))).toBeNull();
+    frameBake(main, 'f1');
+    expect(provideVeg(main, main)).toMatchObject({ status: 'kept', tiles: 3 });
+  });
+});
+
+describe('playcopy.mjs usage (P2-645)', () => {
+  const run = (...a) => spawnSync(process.execPath, [path.join(import.meta.dirname, 'playcopy.mjs'), ...a], { encoding: 'utf8' });
+  it('prints the usage on --help (exit 0) and on a wrong flag (exit 2)', () => {
+    const h = run('--help');
+    expect(h.status).toBe(0);
+    expect(h.stdout).toMatch(/^Usage: node harness\/bin\/playcopy.mjs/);
+    const b = run('--no-such-flag');
+    expect(b.status).toBe(2);
+    expect(b.stderr).toMatch(/unknown flag or extra argument --no-such-flag\nUsage:/);
   });
 });

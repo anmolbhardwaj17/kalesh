@@ -493,6 +493,32 @@
       ],
       "priority": 2,
       "created": "2026-11-25T00:54:21.594Z"
+    },
+    {
+      "id": "sfx_indicator_tick",
+      "desc": "The flasher relay of a small Indian car heard from the driver's seat: one dry plastic tick as the indicator lamps come on (the game plays it a little lower and softer for the off click). No echo, no music.",
+      "prompt": "Close recording of a car turn signal relay click, one single short dry tick, plastic dashboard, Maruti hatchback cabin, no reverb, no background noise, 0.1 seconds",
+      "duration_s": 0.1,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "P2-634"
+      ],
+      "priority": 3,
+      "created": "2026-11-27T21:14:04.564Z"
+    },
+    {
+      "id": "sfx_amb_kirtan_sis_ganj",
+      "desc": "Shabad kirtan heard from the door of a busy Delhi gurudwara on a crowded street: harmonium, tabla and voices from inside through loudspeakers, soft and reverent, under a quiet street crowd, no clear speech, seamless loop. Only a licensed recording or the owner's own; for Gurudwara Sis Ganj Sahib on Chandni Chowk (zone PD-02), played quietly at its gate",
+      "prompt": null,
+      "duration_s": 30,
+      "loop": true,
+      "mood": null,
+      "used_by": [
+        "chandni_chowk_main"
+      ],
+      "priority": 2,
+      "created": "2026-11-27T22:12:25.630Z"
     }
   ]
 }

@@ -795,6 +795,8 @@ The cine core lives in game/cine and never names game/debug: cam_path (maths), s
 ## 2026-11-28 Station cinemas placed (P2-585)
 Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, tile -5_-15), not ST-03 or ST-05 as ZONE_BATCHES.md guessed. Imperial Cinema goes at the west end of ST-03 on Main Bazar near Chuna Mandi (not in OSM; estimate 28.6408, 77.2108); the ST-03 zone sheet (P2-604) confirms the spot. Why: OSM and the real street decide.
 
+## 2026-11-28 Indicators (P2-634)
+Traffic lamps are additive amber cards in one MultiMesh (game/ai/indicator_glow.gd), not an edit to vehicle_b.gdshader or vehicle_models.gd (golden street files until P2-165). A traffic car signals 1.3 s before it moves over and again on a retry. It signals a junction turn only when its next piece is already picked (a signal approach) or while on the junction path: picking it early moved the seeded random draws and caused heading misses in golden_pd01_pass. Keys Q left, E right, X hazards; pad d-pad left, right, up.
 ## 2026-11-28 Frame trees (P2-473)
 Avenue spacing by zone set and road class: Lutyens 11 m, parks and ruins 13 m, primary and trunk 13 m, secondary 15 m, tertiary 19 m, minor 27 m, market 30 to 46 m, river and rail 22 to 34 m; uneven (0.8 to 1.3 times) with about 1 in 8 spots open. Median rows only in planters 3.2 m wide or more on arterials and the Lutyens sets. Fill only in parks, ruins, bungalow compounds, government and campus land and open ground, never in plots of other sets (P2-475 builds those). ridge_forest is left to P2-557; the airfield gets none. Why: owner bar "trees in every area" and real Delhi avenues, without planting where the frame buildings will stand.
 ## 2026-11-28 St James Church placed in KG-02 (P2-586)
@@ -802,3 +804,14 @@ Its geotag projects to x 100, z -5848, inside the KG-02 ring about 160 m south-e
 
 ## 2026-11-28 Road studs (P2-640)
 Colours and spacing follow IRC:35-2015 section 5: white on lane and centre lines, red on the shoulder edge, yellow on the median edge, in the middle of a dash gap, 7.5 m apart on motorway, trunk and decks, 15 m on primary and secondary. Solar studs on the edges of motorway, trunk and decks and where the area is high grade (style-grid wear 0.25 or less), after NDMC and PWD solar markers. Area grade from the style grid wear (0.3 or less rich, over 0.6 poor). Placement at runtime from the lane UV, no bake. The night glints are a CPU-driven MultiMesh of camera-facing quads on a stock unshaded additive material lit by every nearby headlight (player and up to 16 moving traffic, owner note), not a custom shader card, which failed for two rounds.
+## 2026-11-28 Parody badges on steering hubs (P2-638)
+Steering hubs of the imported packs carry the game parody mark facing the driver: Maroota on the Maroota family and the Tribe, the Mahabali mark on an enamel disc (sheet cell mark_cap) on the Bichhoo. Why: the erased maker marks left reliefs in the hub plates, and a real hub always carries a badge, so a cover badge reads truer than a smoothed blank hub.
+## 2026-11-28 Jamna paar sheets grouped (P2-587)
+JP-02 Kiran Mohalla and JP-04 Gali Kabadi Wali share one area sheet and names file (laxmi_nagar_back_lanes), the same house-lane street type; each zone keeps its own board entry. The P2-586 rows that called the KG fly places 700 to 770 m off were corrected: fly places are in the world frame (India Gate offset 621.6, 467.2) and match their zone centres; the KG landmark pins are about 65 to 75 m off. Why: one frame for every comparison.
+## 2026-11-28 Plates as filmed (P2-488)
+Plates render for their own duration (no beat snapping or transition overlap): the beat grid and the cuts belong to motion.mjs, so a plate is the shot as filmed. A plate layer longer than its plate is an error, since slow playback is gone and a longer shot must be rendered longer in the game.
+
+## 2026-11-28 PD-02 life (P2-373)
+No two-wheelers on Chowk pieces: the signed access rule chandni_chowk_main_nmv allows cycle, foot and emergency only. Night people 3 to 12 at 22 h (the Chowk is shut), replacing the 20 to 60 of P2-366. The across views pd02_gurudwara_front and pd02_dariba_mouth get their own class (4 to 40 day, 4 to 48 dusk, 0 to 10 night): they hold only 25 to 30 m of street. No worship sound until a licensed recording (sfx_amb_kirtan_sis_ganj requested).
+## 2026-11-28 Raisina and Lutyens sheets grouped (P2-588)
+RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and names file, lutyens_compounds; each zone keeps its own board entry. RL-01 and RL-H1 reuse the india_gate_kartavya_path sheet with zone tags on its photos. Why: the same walled-compound street type, one sheet per street type.

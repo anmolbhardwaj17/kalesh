@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-624",
+  "commit": "72e9aac",
+  "sha": "72e9aac3d1ce9b5cb85ff1f84848f36cc18887b0",
+  "date": "2026-11-28",
+  "hash": "20a5eb8b2276599b",
+  "from": "harness/reports/critic/checkpoint_2026-11-28_p2624.md",
+  "imported": "2026-11-27T22:10:36.007Z",
+  "recorded": [
+    "lm_gurudwara"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_gurudwara",
+      "scores": {
+        "shape": 7.5,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "gold onion domes with finials, chhatri corners, crenellated parapet and the saffron flag read as a Sikh gurdwara (p2371_domes_c7_day",
+        "size": "the long white hall wall and domes fit the Chowk street scale",
+        "material": "white plaster is flat and clean, the gold domes and red arches read well",
+        "wear": "no stain, damp or soot on the white wall, the wall base is clean",
+        "detail": "window rows, parapet and domes are modelled, the long wall has no signage or mouldings",
+        "mounting": "the wall sits on the street edge, the base steps meet the ground",
+        "light": "sun on the domes and a shaded wall give form",
+        "game": "a landmark the player can read down the street"
+      },
+      "note": "Average 6.8. Next: wall stain and soot, mouldings on the long wall, fewer blank panels"
+    }
+  ]
+}

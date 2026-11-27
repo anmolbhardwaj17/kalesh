@@ -1100,7 +1100,8 @@
    "view": "street",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": "The Central Secretariat in New Delhi is the administrative center of the Indian government. It houses key ministries and"
+   "desc": "The Central Secretariat in New Delhi is the administrative center of the Indian government. It houses key ministries and",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 01.jpg",
@@ -1113,7 +1114,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 02.jpg",
@@ -1126,7 +1128,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 04.jpg",
@@ -1139,7 +1142,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 05.jpg",
@@ -1152,7 +1156,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 06.jpg",
@@ -1165,7 +1170,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 07.jpg",
@@ -1178,7 +1184,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 08.jpg",
@@ -1191,7 +1198,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Kartavya Path in the evening in New Delhi 09.jpg",
@@ -1204,7 +1212,8 @@
    "view": "street",
    "old": false,
    "note": "Kartavya Path (Pinakpani, after Sept 2022 renaming)",
-   "desc": "Kartavya Path in the evening in New Delhi"
+   "desc": "Kartavya Path in the evening in New Delhi",
+   "zone": "RL-H1"
   },
   {
    "title": "Central Vista eremodeled.jpg",
@@ -1217,7 +1226,8 @@
    "view": "landmark",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": "Remodeled Central Vista renamed as Kartavaya Pathwas recently opened to public"
+   "desc": "Remodeled Central Vista renamed as Kartavaya Pathwas recently opened to public",
+   "zone": "RL-01"
   },
   {
    "title": "Delhi, India Gate.jpg",
@@ -1230,7 +1240,8 @@
    "view": "landmark",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": "Try to different angle"
+   "desc": "Try to different angle",
+   "zone": "RL-01"
   },
   {
    "title": "Early Morning view of India Gate Delhi.jpg",
@@ -1243,7 +1254,8 @@
    "view": "landmark",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": ".mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var(--border-color-progr"
+   "desc": ".mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var(--border-color-progr",
+   "zone": "RL-01"
   },
   {
    "title": "IND gate.jpg",
@@ -1256,7 +1268,8 @@
    "view": "landmark",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": "A college trip"
+   "desc": "A college trip",
+   "zone": "RL-01"
   },
   {
    "title": "INDIA GATE 2024.jpg",
@@ -1269,7 +1282,8 @@
    "view": "landmark",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": "INDIA GATE NEW DELHI"
+   "desc": "INDIA GATE NEW DELHI",
+   "zone": "RL-01"
   },
   {
    "title": "INDIA GATE DELHI.jpg",
@@ -1282,7 +1296,8 @@
    "view": "landmark",
    "old": false,
    "note": "Kartavya Path / India Gate plaza, post 2022",
-   "desc": "India Gate in New Delhi is a war memorial built in honor of Indian soldiers who died in World War I. It is a symbol of p"
+   "desc": "India Gate in New Delhi is a war memorial built in honor of Indian soldiers who died in World War I. It is a symbol of p",
+   "zone": "RL-01"
   },
   {
    "title": "India Gate 2024.jpg",
@@ -1295,7 +1310,8 @@
    "view": "landmark",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": "India Gate Delhi Night view"
+   "desc": "India Gate Delhi Night view",
+   "zone": "RL-01"
   },
   {
    "title": "India Gate Delhi code.jpg",
@@ -1308,7 +1324,8 @@
    "view": "landmark",
    "old": false,
    "note": "Kartavya Path / India Gate plaza, post 2022",
-   "desc": "A must visit heritage site"
+   "desc": "A must visit heritage site",
+   "zone": "RL-01"
   },
   {
    "title": "India Gate Delhi pro.jpg",
@@ -1321,7 +1338,8 @@
    "view": "landmark",
    "old": false,
    "note": "Kartavya Path / India Gate plaza, post 2022",
-   "desc": "A must visit heritage place"
+   "desc": "A must visit heritage place",
+   "zone": "RL-01"
   },
   {
    "title": "India Gate Front Area Delhi.jpg",
@@ -1334,7 +1352,8 @@
    "view": "landmark",
    "old": false,
    "note": "Kartavya Path / India Gate plaza, post 2022",
-   "desc": ".mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var(--border-color-progr"
+   "desc": ".mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var(--border-color-progr",
+   "zone": "RL-01"
   },
   {
    "title": "India Gate and Statue of Subhas Chandra Bose.jpg",
@@ -1347,7 +1366,8 @@
    "view": "landmark",
    "old": false,
    "note": "India Gate plaza and Kartavya Path, post 2022",
-   "desc": "India Gate and Statue of Subhas Chandra Bose"
+   "desc": "India Gate and Statue of Subhas Chandra Bose",
+   "zone": "RL-01"
   },
   {
    "title": "India gate in delhi.jpg",
@@ -1360,7 +1380,8 @@
    "view": "landmark",
    "old": false,
    "note": "Kartavya Path / India Gate plaza, post 2022",
-   "desc": ""
+   "desc": "",
+   "zone": "RL-01"
   },
   {
    "title": "Rajpath near Raisina Hill, New Delhi 01.jpg",
@@ -1413,6 +1434,62 @@
    "old": true,
    "note": "OLD Rajpath 2019 before the redevelopment",
    "desc": "Rajpath near Parliament and Govt offices, Raisina Hill, New Delhi"
+  },
+  {
+   "title": "India gate view at night.jpg",
+   "year": 2025,
+   "date": "2025-10-26 20:17",
+   "basis": "EXIF",
+   "author": "Mohtashimejazzafar",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:India_gate_view_at_night.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-01",
+   "note": "India Gate lit red from across the lawn (2025-10-26, 20:17): dark lawn, people sitting in groups, lamp posts, a lit crowd at the foot. Night.",
+   "desc": "India gate view at night"
+  },
+  {
+   "title": "India Gate side view at night.jpg",
+   "year": 2025,
+   "date": "2025-10-26 20:21",
+   "basis": "EXIF",
+   "author": "Mohtashimejazzafar",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:India_Gate_side_view_at_night.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-01",
+   "note": "India Gate from the water channel at night (2025-10-26, 20:21): the red lit arch, a long channel with stone edges, crowds on the paths, lamp posts. Night.",
+   "desc": "India gate"
+  },
+  {
+   "title": "PXL 20231127 142319433 India Gate at Night Kartavya Path, New Delhi, Delhi 110001 07.jpg",
+   "year": 2023,
+   "date": "2023-11-27 19:57",
+   "basis": "EXIF",
+   "author": "Sourabh.biswas003",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:PXL_20231127_142319433_India_Gate_at_Night_Kartavya_Path,_New_Delhi,_Delhi_110001_07.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-H1",
+   "note": "Kartavya Path on a wet night (2023-11-27, 19:57): the black wet road with a yellow edge line, chain bollards along the walk, lamp posts, the lit gate far down the axis, a police constable at the road. Night. Geotag lands in the west end of the RL-01 ring.",
+   "desc": "India Gate at Night Kartavya Path, New Delhi, Delhi 110001"
+  },
+  {
+   "title": "India Gate - Night.jpg",
+   "year": 2023,
+   "date": "2023-01-31 20:03",
+   "basis": "EXIF",
+   "author": "Dhimant chovatia",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:India_Gate_-_Night.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-H1",
+   "note": "India Gate lit in tricolour from the lawn (2023-01-31, 20:03): black lamp posts, the crowd at the foot, dark lawn. Night.",
+   "desc": "India Gate lit up in tri-colour at night."
   }
  ],
  "ito": [
@@ -5471,6 +5548,848 @@
    "zone": "KG-03",
    "note": "Sunset over the Yamuna in Delhi (2006-10-06, 17:34): the sun low in an orange sky, tall river grass in silhouette, the light on the water. Dusk. Old, the only free dusk photo found.",
    "desc": "When they talk of Delhi, no one mentions Yamuna ! She's like the pretty maid who's been serving for years but is never c"
+  }
+ ],
+ "laxmi_nagar_vikas_marg": [
+  {
+   "title": "Laxmi Nagar view.jpg",
+   "year": 2024,
+   "date": "2024-10-13 13:24",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Laxmi_Nagar_view.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "Vikas Marg from the Metro footbridge at Laxmi Nagar (2024-10-13, 13:24, geotag 28.6300 N 77.2768 E, lands in JP-01): a six lane road with a median railing, four and five storey shop blocks on both sides with boards on every floor, autos, e-rickshaws and cars, street trees, grey haze. Day, raised view about 6 m.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Delhi-89.jpg",
+   "year": 2024,
+   "date": "2024-10-13 13:24",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi-89.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "The Blue Line viaduct and Laxmi Nagar station from the footbridge (2024-10-13, 13:24, geotag lands in JP-01): blue painted station box on orange and yellow pier caps, a blue steel footbridge with railings, the road below with parked cars and autos, the station's shop blocks behind. Day.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Laxmi Nagar Metro station.jpg",
+   "year": 2017,
+   "date": "2017-02-20 14:00",
+   "basis": "EXIF",
+   "author": "Ashish itct",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Laxmi_Nagar_Metro_station.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "Under the viaduct at Laxmi Nagar Metro (2017-02-20, 14:00): grey round piers with wide caps, the station's entry stair, the dark road in the viaduct's shade, autos parked in a row, a bank hoarding and plastered shop blocks beside. Day, eye height.",
+   "desc": "Laxmi Nagar Metro station"
+  },
+  {
+   "title": "Delhi-74.jpg",
+   "year": 2024,
+   "date": "2024-10-12 20:17",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi-74.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "A market road at night, probably Laxmi Nagar (2024-10-12, 20:17, no geotag; the same photographer's set of that night is geotagged in Laxmi Nagar): coaching, gym and clothes boards stacked up every floor, lit glow boxes, a dense crowd, e-rickshaws and scooters, stalls with bulbs. Night, raised view from the station.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Laxmi Nagar Metro Station - panoramio.jpg",
+   "year": 2015,
+   "date": "2015-03-08 10:27",
+   "basis": "EXIF",
+   "author": "Alexey Komarov",
+   "lic": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Laxmi_Nagar_Metro_Station_-_panoramio.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "The Laxmi Nagar platform (2015-03-08, 10:27): the curved steel roof of the Blue Line's elevated stations on blue ribs, two tracks, the open sides with railings, low roofs of east Delhi beyond. Day. Interior of the built station.",
+   "desc": "Laxmi Nagar Metro Station"
+  },
+  {
+   "title": "Laxmi Nagar metro station platform.jpg",
+   "year": 2017,
+   "date": "2017-01-31 11:40",
+   "basis": "EXIF",
+   "author": "Ashish itct",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Laxmi_Nagar_metro_station_platform.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "The Laxmi Nagar platform along its length (2017-01-31, 11:40): the arched roof, yellow edge line, benches, signs. Day. Interior of the built station.",
+   "desc": "Laxmi Nagar metro station platform"
+  },
+  {
+   "title": "Box Girders - Blue Line (Line 4) of Delhi Metro.jpg",
+   "year": 2022,
+   "date": "2022-02-15",
+   "basis": "stated",
+   "author": "Kool Nerd 123",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Box_Girders_-_Blue_Line_(Line_4)_of_Delhi_Metro.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "Blue Line box girders on single piers (2022-02-15, place not stated, stand-in): the grey box girder deck on round piers with flared caps, cables on poles beside, low sun. Late afternoon, used as the dusk frame of the viaduct. Stand-in for the viaduct over Vikas Marg.",
+   "desc": "This is a picture of the box girders and piers of the Blue Line (Line 4) of Delhi Metro near Karkardooma metro station"
+  },
+  {
+   "title": "Manohar Bikaneri Krishna Nagar Delhi IMG 20200102 192235 01.jpg",
+   "year": 2020,
+   "date": "2020-01-02 19:22",
+   "basis": "EXIF",
+   "author": "Sumita Roy Dutta",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Manohar_Bikaneri_Krishna_Nagar_Delhi_IMG_20200102_192235_01.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-01",
+   "note": "A sweet shop front in Krishna Nagar, east Delhi, at night (2020-01-02, 19:22, geotag lands about 3.5 km north of JP-01, stand-in): a lit double height glass front, a red oval board, a bright counter, cars parked in front. Night. Stand-in for the lit food fronts of Vikas Marg; the real shop name is never copied.",
+   "desc": "Manohar Bikaneri Krishna Nagar Delhi"
+  }
+ ],
+ "laxmi_nagar_back_lanes": [
+  {
+   "title": "Delhi-80.jpg",
+   "year": 2024,
+   "date": "2024-10-12 22:28",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi-80.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-02",
+   "note": "A residential lane in Laxmi Nagar at night (2024-10-12, 22:28, geotag 28.6289 N 77.2741 E, lands inside JP-02): a festival gate of cloth and boards across the lane, bulbs and floodlights, scooters parked nose in, families walking, plastered house fronts. Night, eye height. Photographed from the public lane; the shrine inside is not shown in the game.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Door to door vegetable seller, Shahdara, Delhi.jpg",
+   "year": 2023,
+   "date": "2023-04-15 18:04",
+   "basis": "EXIF",
+   "author": "Whispyhistory",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Door_to_door_vegetable_seller,_Shahdara,_Delhi.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-02",
+   "note": "A vegetable cart in a Shahdara house lane (2023-04-15, 18:04, east Delhi, stand-in): a wooden cart with big spoked wheels, the seller, a lane about 4 m wide between three and four storey houses with steel gates and grilles, a parked car. Dusk light. Stand-in for Kiran Mohalla.",
+   "desc": "Door to door vegetable seller, Shahdara, Delhi"
+  },
+  {
+   "title": "3rd Pusta Main Market.jpg",
+   "year": 2024,
+   "date": "2024-10-07",
+   "basis": "stated",
+   "author": "Iamdeepaksingh",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:3rd_Pusta_Main_Market.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-02",
+   "note": "3rd Pusta main market (2024-10-07, north-east Delhi on the bund, stand-in): a lane market about 8 m wide, three and four storey houses with shops below, fruit carts, cloth awnings, wire bundles across the street, a neem tree, flex boards. Day, eye height. Stand-in for the lane mouth of Kiran Mohalla.",
+   "desc": "3rd Pusta Main Market"
+  },
+  {
+   "title": "Holika Dahan 2020.jpg",
+   "year": 2020,
+   "date": "2020-03-09 21:58",
+   "basis": "EXIF",
+   "author": "Banswalhemant",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Holika_Dahan_2020.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-02",
+   "note": "The Holi bonfire at Shri Ram Chowk, I.P. Extension (2020-03-09, 21:58, geotag lands about 2.8 km east of JP-02, stand-in): a big fire in an open chowk, house blocks with lit windows behind, a glow board. Night. Stand-in for a festival night in the lanes.",
+   "desc": "Holi Bonfire at Shri Ram Chowk, I.P Extension, Delhi."
+  },
+  {
+   "title": "Karawal Nagar, Delhi 20160413 (26104106083).jpg",
+   "year": 2016,
+   "date": "2016-04-13 10:52",
+   "basis": "EXIF",
+   "author": "urbzoo",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Karawal_Nagar,_Delhi_20160413_(26104106083).jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-02",
+   "note": "A road edge in Karawal Nagar, north-east Delhi (2016-04-13, 10:52, outside the warped frame, stand-in): unplastered brick houses of two and three storeys, a fruit cart under a yellow umbrella, broken kerb stones, pylons behind. Day. Stand-in for the raw brick of the back lanes.",
+   "desc": "Karawal Nagar, Delhi"
+  },
+  {
+   "title": "Scrap shop in INDIA.jpg",
+   "year": 2017,
+   "date": "2017-11-24",
+   "basis": "stated",
+   "author": "Mangalapuram123",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Scrap_shop_in_INDIA.jpg",
+   "view": "goods",
+   "old": false,
+   "zone": "JP-04",
+   "note": "Inside a scrap metal shop (2017-11-24, place not stated, stand-in): racks to the roof of rusted pulleys, gear wheels, valve wheels and pipe ends, piles on the floor. Day, interior. Stand-in for the kabadi godowns of Gali Kabadi Wali.",
+   "desc": "It reflects the the condition of scrap business in India."
+  },
+  {
+   "title": "Scrap Exchanger - Barrackpore Trunk Road - Panihati - North 24 Parganas 2012-04-11 9479.JPG",
+   "year": 2012,
+   "date": "2012-04-11 15:35",
+   "basis": "EXIF",
+   "author": "Biswarup Ganguly",
+   "lic": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Scrap_Exchanger_-_Barrackpore_Trunk_Road_-_Panihati_-_North_24_Parganas_2012-04-11_9479.JPG",
+   "view": "street",
+   "old": false,
+   "zone": "JP-04",
+   "note": "A scrap collector on a bicycle loaded with sacks, plastic tubs and paper (2012-04-11, greater Kolkata, stand-in): the cycle kabadi wala of every Delhi lane, low tin roofed shops behind. Day. Stand-in, not Delhi.",
+   "desc": "Photographed in greater Kolkata."
+  },
+  {
+   "title": "Unidentified location in New Delhi 13 October 2024.jpg",
+   "year": 2024,
+   "date": "2024-10-13 13:49",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Unidentified_location_in_New_Delhi_13_October_2024.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-04",
+   "note": "A dusty service road in Shakarpur by Laxmi Nagar (2024-10-13, 13:49, geotag lands about 1 km south of JP-04 in game space): a municipal garbage tipper, broken earth verges, a tempo, motorbikes, trees and low sheds. Day, eye height.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Cow in Delhi-1.jpg",
+   "year": 2024,
+   "date": "2024-10-13 16:32",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cow_in_Delhi-1.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-04",
+   "note": "A cow on a refuse heap under a concrete building in Shakarpur (2024-10-13, 16:32, geotag lands about 1 km south of JP-04 in game space): plastic, cloth and paper waste, a grey concrete frame with a steel ladder. Day. Material reference for the scrap and waste ground.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Delhi Garbage.jpg",
+   "year": 2024,
+   "date": "2024-10-13 16:33",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi_Garbage.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-04",
+   "note": "An open drain choked with refuse in Shakarpur (2024-10-13, 16:33, geotag near the last): a concrete drain wall, grey water, plastic and rubble. Day. Material reference for the back edge of the scrap lanes.",
+   "desc": "Delhi"
+  }
+ ],
+ "topper_gali": [
+  {
+   "title": "Delhi street vendor.jpg",
+   "year": 2024,
+   "date": "2024-10-13 13:29",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi_street_vendor.jpg",
+   "view": "goods",
+   "old": false,
+   "zone": "JP-03",
+   "note": "An exam book stall at Laxmi Nagar Metro (2024-10-13, 13:29, geotag lands in JP-01 by the station, 120 m from JP-03): competitive exam guides, magazines and notebooks laid on a table, a coaching poster with a topper's photograph and a big rank number behind. Day. The coaching trade of the zone.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Communist Party of India Marxist Leninist sign in Laxmi Nagar.jpg",
+   "year": 2024,
+   "date": "2024-10-14 21:14",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Communist_Party_of_India_Marxist_Leninist_sign_in_Laxmi_Nagar.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-03",
+   "note": "A Laxmi Nagar lane at night from a balcony (2024-10-14, 21:14, geotag lands in JP-01 by the station): small blue and white boards for PG rooms and CA coaching on every floor, a red office board, cable bundles, a parked motorbike, tube light glow. Night, raised view. The political board is not copied into the game.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Delhi-81.jpg",
+   "year": 2024,
+   "date": "2024-10-12 22:28",
+   "basis": "EXIF",
+   "author": "Immanuelle",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi-81.jpg",
+   "view": "sign",
+   "old": false,
+   "zone": "JP-03",
+   "note": "A coaching class banner on a festival gate in Laxmi Nagar (2024-10-12, 22:28, geotag lands in JP-02): a red flex board with two teachers' photos, a phone number and 'India's best' claims for CA classes, floodlights. Night. The banner style of Topper Gali.",
+   "desc": "Delhi"
+  },
+  {
+   "title": "Old Rajinder Nagar Delhi.jpg",
+   "year": 2015,
+   "date": "2015-11-15",
+   "basis": "stated",
+   "author": "Msec109",
+   "lic": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Old_Rajinder_Nagar_Delhi.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "JP-03",
+   "note": "Old Rajinder Nagar, the coaching hub of west Delhi (2015-11-15, stand-in): a four storey corner block covered in civil services coaching hoardings, a cycle rickshaw, scooters, cars, a tree. Day, eye height. Stand-in for Topper Gali's hoardings.",
+   "desc": "Hoarding showing ads for UPSC civil services coaching institutes."
+  }
+ ],
+ "vijay_chowk_raisina": [
+  {
+   "title": "North Block of Central Secretariat, New Delhi.jpg",
+   "year": 2024,
+   "date": "2024-09-17",
+   "basis": "stated",
+   "author": "BhuyanBhaskar",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:North_Block_of_Central_Secretariat,_New_Delhi.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-02",
+   "note": "North Block of the Central Secretariat from the public lawns (2024-09-17): red sandstone base, cream upper floors, a central dome, chhatris on the corners, clipped hedges and lamp posts in front. Day, eye height.",
+   "desc": "North Block of Central Secretariat, New Delhi"
+  },
+  {
+   "title": "Rashtrapati Bhavan, 2024.jpg",
+   "year": 2024,
+   "date": "2024-09-07",
+   "basis": "stated",
+   "author": "Tamjeed Ahmed",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rashtrapati_Bhavan,_2024.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-02",
+   "note": "Rashtrapati Bhavan from the public garden side (2024-09-07): pale sandstone wall with a blue-green copper dome, clipped trees and a flower bed. Day. Taken inside the garden that opens to visitors, not on the Vijay Chowk slope.",
+   "desc": "Image of the backside view of Rashtrapati Bhavan gardens, the official residence of the honourable p"
+  },
+  {
+   "title": "Rashtrapati Bhavan - Official Residence of the President of India.jpg",
+   "year": 2023,
+   "date": "2023-02-14 12:06",
+   "basis": "EXIF",
+   "author": "Snehrashmi",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rashtrapati_Bhavan_-_Official_Residence_of_the_President_of_India.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-02",
+   "note": "Rashtrapati Bhavan across the public garden walk (2023-02-14, 12:06): pink and cream stone paving in a star pattern, flower beds with name boards, round trimmed trees, the dome behind. Geotag lands about 980 m west of the RL-02 ring: the built backdrop the owner asked for. Day.",
+   "desc": "The Rashtrapati Bhavan is the official residence of the President of India at the western end of Raj"
+  },
+  {
+   "title": "Raisina Hills, Which Houses India's President.jpg",
+   "year": 2019,
+   "date": "2019-04-14",
+   "basis": "stated",
+   "author": "Apurv013",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Raisina_Hills,_Which_Houses_India's_President.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-02",
+   "note": "North and South Block at night from the road below (2019-04-14): the blocks lit in violet and warm white from below, the clock tower, a black road edge in front. Night, eye height. Older than 2022 but the blocks are unchanged.",
+   "desc": "Raisina Hills at night, New Delhi, India. This pic taken on May 2019. A very important place which h"
+  },
+  {
+   "title": "Secretariat Building, New Delhi by Shagil Kannur.jpg",
+   "year": 2021,
+   "date": "2021-03-03",
+   "basis": "EXIF",
+   "author": "Shagil Kannur",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Secretariat_Building,_New_Delhi_by_Shagil_Kannur.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-02",
+   "note": "The Secretariat building at night across the long water channel (2021-03-03): violet and warm light on the colonnades, a tricolour fountain, full reflection in the water. Night.",
+   "desc": "Situated at Raisina Hills, Delhi."
+  },
+  {
+   "title": "North Block, Indian Parliament, New Delhi.jpg",
+   "year": 2020,
+   "date": "2020-01-25",
+   "basis": "stated",
+   "author": "Apsie1983",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:North_Block,_Indian_Parliament,_New_Delhi.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-02",
+   "note": "A Secretariat block and its dome lit orange and violet for Republic Day (2020-01-25): the sandstone podium, tall arched windows, small corner domes. Night. Festival lighting, not an ordinary night.",
+   "desc": "Republic Day is celebrated in India on January 26 every year as a National Festival as it was on thi"
+  },
+  {
+   "title": "A view of the illuminated Rashtrapati Bhavan, South and North Block, Beating Retreat ceremony 2022.jpg",
+   "year": 2022,
+   "date": "2022-01-29",
+   "basis": "stated",
+   "author": "Ministry of Defence",
+   "lic": "GODL-India",
+   "url": "https://commons.wikimedia.org/wiki/File:A_view_of_the_illuminated_Rashtrapati_Bhavan,_South_and_North_Block,_Beating_Retreat_ceremony_2022.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-02",
+   "note": "South and North Block lit in tricolour for the Beating Retreat ceremony at Vijay Chowk (2022-01-29, Ministry of Defence, GODL-India): the lit clock tower, a projection screen, lamp posts, a crowd on the public ground. Night, festival lighting.",
+   "desc": "A view of the illuminated Rashtrapati Bhavan, South and North Block, during the‘Beating Retreat’ cer"
+  },
+  {
+   "title": "Night view of Central Vista, New Delhi , India.jpg",
+   "year": 2025,
+   "date": "2025-08-06",
+   "basis": "stated",
+   "author": "Narendra Modi YouTube Channel, Governmen",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Night_view_of_Central_Vista,_New_Delhi_,_India.jpg",
+   "view": "top",
+   "old": false,
+   "zone": "RL-02",
+   "note": "Aerial night view of the Central Vista (2025-08-06): the axis lit from India Gate to the blocks, lawns dark, avenues in lines of lamps. Top view, not eye height. Use for the plan of the lit axis only.",
+   "desc": "Illuminated night view of Central Vista in New Delhi, featuring Kartavya Path, India Gate, Rashtrapa"
+  }
+ ],
+ "nawab_market": [
+  {
+   "title": "Faqir Chand Book Store.jpg",
+   "year": 2024,
+   "date": "2024-10-08",
+   "basis": "EXIF",
+   "author": "Kishy-edits",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Faqir_Chand_Book_Store.jpg",
+   "view": "goods",
+   "old": false,
+   "zone": "RL-03",
+   "note": "Faqir Chand Book Store, Khan Market (2024-10-08): a painted board over a narrow door, creepers over an air conditioner, books stacked to the frame, shoppers inside. Day. The Khan Market shop is the model; the game uses an invented name.",
+   "desc": ".mw-parser-output .messagebox{margin:4px 0;width:auto;border-collapse:collapse;border:2px solid var("
+  },
+  {
+   "title": "Mercury Gramophone Hub.jpg",
+   "year": 2024,
+   "date": "2024-01-28",
+   "basis": "stated",
+   "author": "TheMarkMan",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mercury_Gramophone_Hub.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-03",
+   "note": "Mercury Gramophone Hub in Khan Market (2024-01-28): a two storey shop front with a flex board, a green awning, a dry cleaner next door, a cycle at the kerb. Day.",
+   "desc": "Mercury Gramophone Hub"
+  },
+  {
+   "title": "Khan Market Metro Station, Delhi, India.jpg",
+   "year": 2022,
+   "date": "2022-04-13",
+   "basis": "stated",
+   "author": "Ravi Dwivedi",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Khan_Market_Metro_Station,_Delhi,_India.jpg",
+   "view": "sign",
+   "old": false,
+   "zone": "RL-03",
+   "note": "The Khan Market Metro gate board (2022-04-13): a cream lit board in Hindi and English, the Metro round sign, a mascot figure. Day. The Violet Line gate at the market (block sheet metro gate).",
+   "desc": "Khan Market Metro Station, Delhi, India."
+  },
+  {
+   "title": "The Streets (162579349).jpeg",
+   "year": 2016,
+   "date": "2016-07-10",
+   "basis": "stated",
+   "author": "Hans Vivek",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Streets_(162579349).jpeg",
+   "view": "street",
+   "old": true,
+   "zone": "RL-03",
+   "note": "A Khan Market back lane (2016-07-10, Hans Vivek, edited to muted colour): roller shutters, window air conditioners, flex boards, a blue utility box, a scooter. Old (before 2019): used for the back-lane clutter only, not colours.",
+   "desc": "500px provided description: Second picture in the Red Pipe series from my favorite Khan Market here "
+  },
+  {
+   "title": "Khan Market.jpg",
+   "year": 2026,
+   "date": "2026-02-05",
+   "basis": "EXIF",
+   "author": "Kishy-edits",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Khan_Market.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-03",
+   "note": "The Khan Market lane at blue hour (2026-02-05): paved lane, lit boutique fronts with hanging clothes, boards stacked up the facades, air conditioners, a few shoppers. Dusk. Light read from the sky and the lit shop signs.",
+   "desc": "Khan Market (neighbourhood in Delhi, India)"
+  },
+  {
+   "title": "Khan Market (91216).jpg",
+   "year": 2026,
+   "date": "2026-02-05",
+   "basis": "EXIF",
+   "author": "Kishy-edits",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Khan_Market_(91216).jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-03",
+   "note": "The Khan Market lane end at dusk (2026-02-05): shop signs lit, parked cars at the lane mouth, a big shade tree, a pink sky. Dusk.",
+   "desc": "Khan Market (neighbourhood in Delhi, India)"
+  },
+  {
+   "title": "Marché Khan (157556289).jpeg",
+   "year": 2016,
+   "date": "2016-06-04 18:22",
+   "basis": "EXIF",
+   "author": "Hans Vivek",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Marché_Khan_(157556289).jpeg",
+   "view": "street",
+   "old": true,
+   "zone": "RL-03",
+   "note": "The market court at 18:22 (2016-06-04, Hans Vivek, colour-splash edit): boards of cafes and gift shops stacked over the awnings, cars and a crowd in the court. Old: used for the crowd and the car clutter only.",
+   "desc": "500px provided description: Established in 1951, the U-shaped, double-storey Khan Market complex ori"
+  }
+ ],
+ "lodhi_garden_corner": [
+  {
+   "title": "Bara Gumbad, Lodhi Gardens, Delhi.jpg",
+   "year": 2019,
+   "date": "2019-11-17 14:57",
+   "basis": "EXIF",
+   "author": "Slyronit",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bara_Gumbad,_Lodhi_Gardens,_Delhi.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-04",
+   "note": "The big dome and its mosque across the lawn (2019-11-17, 14:57): visitors sitting on mats, clipped shrubs, big shade trees, the tomb on a stone plinth. Day, eye height.",
+   "desc": "Bara Gumbad, Lodhi GardenS, Delhi"
+  },
+  {
+   "title": "Facade of Bara Gumbad – Lodhi Gardens.jpg",
+   "year": 2022,
+   "date": "2022-04-28 08:58",
+   "basis": "EXIF",
+   "author": "Mbigul",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Facade_of_Bara_Gumbad_–_Lodhi_Gardens.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-04",
+   "note": "The facade of the big dome (2022-04-28, 08:58): grey and buff stone in courses, red sandstone trim, arched niches, a central door. Day, close.",
+   "desc": "A frontal architectural shot of Bara Gumbad, one of the prominent tombs in Lodhi Gardens, New Delhi."
+  },
+  {
+   "title": "Sheesh Gumbad in Lodhi Gardens.jpg",
+   "year": 2022,
+   "date": "2022-04-28 07:17",
+   "basis": "EXIF",
+   "author": "Mbigul",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sheesh_Gumbad_in_Lodhi_Gardens.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-04",
+   "note": "The glazed dome tomb on its stairs (2022-04-28, 07:17): a paved path, clipped bushes, a dome with small corner domes, open arches. Morning, day.",
+   "desc": "A straight view of Sheesh Gumbad in Lodhi Gardens, New Delhi. The structure, dating back to the Lodi"
+  },
+  {
+   "title": "Lodhi Garden - New Delhi - Delhi - IMG 2136.jpg",
+   "year": 2019,
+   "date": "2019-02-12 13:55",
+   "basis": "EXIF",
+   "author": "Priyaparul6",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lodhi_Garden_-_New_Delhi_-_Delhi_-_IMG_2136.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-04",
+   "note": "A garden corner (2019-02-12, 13:55): tall palm trunks, clipped yellow-green hedge, a red sandstone wall with battlements behind. Day.",
+   "desc": "A Lodhi Garden monument through the greenery"
+  },
+  {
+   "title": "Shiish Gumbad.jpg",
+   "year": 2023,
+   "date": "2023-11-23 17:37",
+   "basis": "EXIF",
+   "author": "Akashsingh2735",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Shiish_Gumbad.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-04",
+   "note": "The glazed dome tomb at 17:37 (2023-11-23): the facade in cool dusk light, a tree on the left, a dusty path in front. Dusk.",
+   "desc": "Shish Gumbad at Lodhi Gardens"
+  },
+  {
+   "title": "Bara Gumbad mosque lodhi garden.jpg",
+   "year": 2025,
+   "date": "2025-10-11 17:53",
+   "basis": "EXIF",
+   "author": "Sabaaya",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bara_Gumbad_mosque_lodhi_garden.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-04",
+   "note": "The mosque arches of the big dome at 17:53 (2025-10-11): carved arches, red and buff stone, three domes, a pale sky. Dusk. Seen from public ground; no prayer is shown.",
+   "desc": "Bara Gumbad mosque lodhi garden"
+  },
+  {
+   "title": "Sikandar Lodhi’s Tomb.jpg",
+   "year": 2023,
+   "date": "2023-11-23 17:56",
+   "basis": "EXIF",
+   "author": "Akashsingh2735",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sikandar_Lodhi’s_Tomb.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-04",
+   "note": "The long garden wall at 17:56 (2023-11-23): red sandstone arches in a battlemented wall, a green lawn, a bench, dark sky and trees. Night (dark by 17:56 in November), unlit except by the phone camera.",
+   "desc": "Sikandar Lodhi’s Tomb at Lodhi Gardens"
+  }
+ ],
+ "lutyens_compounds": [
+  {
+   "title": "Gymkhana Club Delhi.jpg",
+   "year": 2017,
+   "date": "2017-12-02 14:39",
+   "basis": "EXIF",
+   "author": "Ramesh Lalwani",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Gymkhana_Club_Delhi.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-S1",
+   "note": "The main building of Delhi Gymkhana Club (2017-12-02, Ramesh Lalwani, CC BY 2.0): a low white building with a white portico on four columns, a flagpole, potted plants, a wide asphalt forecourt. Geotag lands inside the RL-S1 ring. Dated 2017: the building has not changed, so it counts for form only.",
+   "desc": "Mainbuilding of the club"
+  },
+  {
+   "title": "The Chelmsford Club in New Delhi 02.jpg",
+   "year": 2022,
+   "date": "2022-08-22 17:37",
+   "basis": "EXIF",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Chelmsford_Club_in_New_Delhi_02.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-S1",
+   "note": "The gate of the Chelmsford Club, a Lutyens zone club (2022-08-22, 17:37): red gate pillars, a black iron fence, black and yellow kerb stones, a rough car park behind. Bright daylight; stand-in for the Gymkhana gate.",
+   "desc": "The Chelmsford Club, a social recreation organisation in New Delhi"
+  },
+  {
+   "title": "The Chelmsford Club in New Delhi 05.jpg",
+   "year": 2022,
+   "date": "2022-08-22 17:40",
+   "basis": "EXIF",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Chelmsford_Club_in_New_Delhi_05.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-S1",
+   "note": "The Chelmsford Club side gate and hall (2022-08-22, 17:40): a red pillar with a plaque, a lattice-wall hall with arches, cars in rows, a guard. Stand-in.",
+   "desc": "The Chelmsford Club, a social recreation organisation in New Delhi"
+  },
+  {
+   "title": "Hyderabad House.jpg",
+   "year": 2022,
+   "date": "2022-06-03 18:30",
+   "basis": "EXIF",
+   "author": "Aloofmanish",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_House.jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-S1",
+   "note": "The courtyard of Hyderabad House (2022-06-03, 18:30, CC0): a frangipani tree in a star of pink paths and lawn panels, a cream colonnade round it. Bright daylight. Stand-in for the lawn and veranda court of the club.",
+   "desc": "Office Block, Hyderabad House, New Delhi"
+  },
+  {
+   "title": "Indira Gandhi Memorial Museum New Delhi vrtmrgmpksk (1).jpg",
+   "year": 2022,
+   "date": "2022-09-10",
+   "basis": "stated",
+   "author": "Vinayaraj",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Indira_Gandhi_Memorial_Museum_New_Delhi_vrtmrgmpksk_(1).jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-S3",
+   "note": "The white wall and forecourt of a Lutyens bungalow, now a museum, on Safdarjung Road (2022-09-10, 16:31): white plastered wall with creepers, a trimmed hedge word, a lattice screen, an arrow board. Day. Geotag lands in Z-BUNG about 1.3 km from the RL-S3 ring: the same zone type.",
+   "desc": "North India photos from September 4 to 11, 2022"
+  },
+  {
+   "title": "Indira Gandhi Memorial Museum New Delhi vrtmrgmpksk (5).jpg",
+   "year": 2022,
+   "date": "2022-09-10",
+   "basis": "stated",
+   "author": "Vinayaraj",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Indira_Gandhi_Memorial_Museum_New_Delhi_vrtmrgmpksk_(5).jpg",
+   "view": "interior",
+   "old": false,
+   "zone": "RL-S3",
+   "note": "A room of the same bungalow (2022-09-10, 16:35): teak cupboards, white walls, a high ceiling with a fan, a rug and a cane chair. Day. The model for the three rooms of the M60 set.",
+   "desc": "North India photos from September 4 to 11, 2022"
+  },
+  {
+   "title": "Janpath, a road in New Delhi 03.jpg",
+   "year": 2022,
+   "date": "2022-08-16 17:41",
+   "basis": "EXIF",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_03.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-S3",
+   "note": "Janpath on a wet evening (2022-08-16, 17:41): a wide black road, black and yellow kerbs, big trees, a bus shelter, a police constable at the kerb. Daylight. Amaltas Lane mouths on this road.",
+   "desc": "Janpath, a road in New Delhi, India"
+  },
+  {
+   "title": "Janpath, a road in New Delhi 08.jpg",
+   "year": 2022,
+   "date": "2022-08-16 17:44",
+   "basis": "EXIF",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_08.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-S3",
+   "note": "The Janpath footpath (2022-08-16, 17:44): paver stones, a black railing on a red base, a green name board in three scripts, a bollard, scooters in the road.",
+   "desc": "Janpath, a road in New Delhi, India"
+  },
+  {
+   "title": "Ashoka Road in New Delhi 05.jpg",
+   "year": 2022,
+   "date": "2022-08-31 17:23",
+   "basis": "EXIF",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ashoka_Road_in_New_Delhi_05.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-S3",
+   "note": "Ashoka Road in the bungalow belt (2022-08-31, 17:23): a long dark hedge and wall behind big trees, a green road board, black and yellow kerb. Empty road, no bungalow visible: the hedge is the street.",
+   "desc": "Ashoka Road in New Delhi"
+  },
+  {
+   "title": "Ashoka Road in New Delhi 10.jpg",
+   "year": 2022,
+   "date": "2022-08-31 17:24",
+   "basis": "EXIF",
+   "author": "Pinakpani",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ashoka_Road_in_New_Delhi_10.jpg",
+   "view": "street",
+   "old": false,
+   "zone": "RL-S3",
+   "note": "Ashoka Road at a bend (2022-08-31, 17:24): trees leaning over the road, a grass verge, a scooter, compound walls behind the trees.",
+   "desc": "Ashoka Road in New Delhi"
+  }
+ ],
+ "rajdhani_golf_club": [
+  {
+   "title": "Yuvraj Singh Sandhu plays his 3rd shot on the 8th hole, par 5 at the Delhi Golf Club (DGC).jpg",
+   "year": 2022,
+   "date": "2022-03-25 11:21",
+   "basis": "EXIF",
+   "author": "Balwinder Singh Sandhu",
+   "lic": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Yuvraj_Singh_Sandhu_plays_his_3rd_shot_on_the_8th_hole,_par_5_at_the_Delhi_Golf_Club_(DGC).jpg",
+   "view": "landmark",
+   "old": false,
+   "zone": "RL-S2",
+   "note": "A golfer chips on the 8th hole of the Delhi Golf Club (2022-03-25, 11:21): a close mown green, a rope fence, a big old tree behind. Day. Shows turf and trees; the player in the picture is not used.",
+   "desc": "Professional Golfer Yuvraj Singh Sandhu chips the ball at the par 5, 8th hole at the Delhi Golf Club"
+  },
+  {
+   "title": "Golf Club, New Delhi - panoramio.jpg",
+   "year": 2010,
+   "date": "2010-01-13",
+   "basis": "stated",
+   "author": "Arastu Gupta",
+   "lic": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Golf_Club,_New_Delhi_-_panoramio.jpg",
+   "view": "landmark",
+   "old": true,
+   "zone": "RL-S2",
+   "note": "The course in winter fog (2010-01-13, panoramio): wide mown grass, bare trees, a yellow flag. Old: used for the winter morning mood only.",
+   "desc": "Golf Club, New Delhi"
+  },
+  {
+   "title": "Golf Club, New Delhi - panoramio - Arastu Gupta (1).jpg",
+   "year": 2009,
+   "date": "2009-09-15",
+   "basis": "stated",
+   "author": "Arastu Gupta",
+   "lic": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Golf_Club,_New_Delhi_-_panoramio_-_Arastu_Gupta_(1).jpg",
+   "view": "landmark",
+   "old": true,
+   "zone": "RL-S2",
+   "note": "The club house across its lawn (2009-09-15, panoramio): a low stone building with a red tiled gabled roof, a green striped awning, clipped hedges. Old: used for the form of the veranda only.",
+   "desc": "Golf Club, New Delhi"
+  },
+  {
+   "title": "Delhi Golf Club 2133934588 2459ee4064 o.jpg",
+   "year": 2007,
+   "date": "2007-12-24",
+   "basis": "stated",
+   "author": "https://www.flickr.com/photos/vm2827/",
+   "lic": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi_Golf_Club_2133934588_2459ee4064_o.jpg",
+   "view": "top",
+   "old": true,
+   "zone": "RL-S2",
+   "note": "The course from a high roof (2007-12-24, Flickr, CC BY-SA 2.0): fairways between thick tree belts, a pond with a fountain, a car park. Old, top view: the layout of trees and water only.",
+   "desc": "Delhi Golf Club course, as seen from the rooftop of The Oberoi, New Delhi."
+  },
+  {
+   "title": "Delhi Golf Club picture of pool and monument.JPG",
+   "year": 2012,
+   "date": "2012-09-30 19:25",
+   "basis": "EXIF",
+   "author": "Vedant Puri",
+   "lic": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Delhi_Golf_Club_picture_of_pool_and_monument.JPG",
+   "view": "landmark",
+   "old": true,
+   "zone": "RL-S2",
+   "note": "A protected monument beside the club pool at night (2012-09-30, 19:25): a red sandstone chhatri with a ribbed dome, a lit pool, plants in pots, a dark sky. Old (2012): the nearest free night picture; used for the tomb on the course.",
+   "desc": "This is a photo of ASI monument number"
   }
  ]
 }

@@ -1,0 +1,459 @@
+{
+ "area": "lodhi_garden_corner",
+ "note": "Invented sign names for the Lodhi Garden corner (RL-04): garden gate and direction boards, rules, plant labels, monument boards for the invented tomb names, jogging track and bench plaques, the garden cafe and nursery. The real tomb names are not copied onto boards; the game names its tombs by the zone sheet (P2-588).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Gate 1: Open 5 am to 8 pm",
+    "deva": "प्रवेश द्वार 1"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Gate 2: Pedestrians Only"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Corner Gate: Morning Walkers"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Exit Towards the Road"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Entry Free: Please Keep Tickets"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gate",
+   "text": {
+    "latn": "Tricycle Gate: Wheelchair Ramp"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "To the Big Dome",
+    "deva": "बड़े गुंबद की ओर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "To the Glass House"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "To the Lake Pond"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "To the Rose Walk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Bonsai Corner This Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Toilets and Drinking Water"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Jogging Track: Keep Left"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Cafe and Nursery Ahead"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Keep Off the Grass",
+    "deva": "घास पर न चलें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "No Cycling in the Garden"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "No Cricket or Football"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Do Not Pluck Flowers",
+    "deva": "फूल न तोड़ें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Do Not Climb on the Tombs"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Dustbins for Wet and Dry Waste"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Pets Not Allowed Inside"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Yoga Hour: Silence Please"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Amaltas, Indian Laburnum",
+    "deva": "अमलतास"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Jamun",
+    "deva": "जामुन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Neem",
+    "deva": "नीम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Arjun Tree"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Peepal",
+    "deva": "पीपल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Gulmohar",
+    "deva": "गुलमोहर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Kachnar Orchid Tree"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Rain Tree"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Mango Grove"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Bougainvillea Hedge"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Rose Garden Beds"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Champa Frangipani"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "The Octagonal Tomb of a Sayyid Ruler"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "The Great Dome and Its Mosque"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "The Glazed Tile Tomb"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "The Garden Tomb on the Raised Terrace"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "Fifteenth Century Mosque"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "Protected Monument: Heritage Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "Wall Mosque and Prayer Niche"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "The Bridge Over the Old Stream"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "monument",
+   "text": {
+    "latn": "Lime Plaster and Blue Tile Detail"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bench",
+   "text": {
+    "latn": "In Loving Memory of a Morning Walker"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bench",
+   "text": {
+    "latn": "Donated by the Garden Friends"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bench",
+   "text": {
+    "latn": "Rest Here: Shade and Silence"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bench",
+   "text": {
+    "latn": "Gift of a Resident Welfare Group"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Garden Cafe: Tea and Toast"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Nursery and Plant Shop",
+    "deva": "नर्सरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Fresh Coconut Water Stall",
+    "deva": "नारियल पानी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Ice Cream and Cold Drinks"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "track",
+   "text": {
+    "latn": "Walking Track: 1.5 Kilometre Loop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "track",
+   "text": {
+    "latn": "Laughing Club Meets Here",
+    "deva": "हास्य क्लब"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "track",
+   "text": {
+    "latn": "Group Yoga: 6 to 7 am"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "track",
+   "text": {
+    "latn": "Birdwatchers Corner"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Banyan Tree",
+    "deva": "बरगद"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Ashoka Tree"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Tamarind"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "plant",
+   "text": {
+    "latn": "Kadamba"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "track",
+   "text": {
+    "latn": "Morning Walkers Club Notice Board"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Please Do Not Feed the Squirrels"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Chaat and Lemonade Cart",
+    "deva": "चाट और नींबू पानी"
+   },
+   "weight": 1
+  }
+ ]
+}

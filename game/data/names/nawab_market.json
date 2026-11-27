@@ -1,0 +1,472 @@
+{
+ "area": "nawab_market",
+ "note": "Invented sign names for Nawab Market (RL-03), the U-shaped low market court of Lutyens Delhi, inspired by Khan Market. Cafes, bookshops, boutiques, chemists, jewellers, bakeries, gift and homeware shops, salons, grocers, tailors and the car park notices. All names invented; real Khan Market shops and chains are not used (P2-588).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Chai Kothi",
+    "deva": "चाय कोठी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "The Blue Verandah Cafe"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Mocha Lane"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Brew and Biscuit"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Cardamom Corner",
+    "deva": "इलायची कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Little Peacock Cafe"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Nukkad Espresso"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Tea Room at the Courtyard"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bookshop",
+   "text": {
+    "latn": "Pages and Pause Books"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bookshop",
+   "text": {
+    "latn": "Kitab Ghar",
+    "deva": "किताब घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bookshop",
+   "text": {
+    "latn": "The Reader's Nook"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bookshop",
+   "text": {
+    "latn": "Old Cover Booksellers"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bookshop",
+   "text": {
+    "latn": "Ink and Index"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bookshop",
+   "text": {
+    "latn": "Lal Chinar Books"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Rang Mahal Boutique",
+    "deva": "रंग महल बुटीक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Silk and Thread"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Zari House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Block Print Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Anarkali Ensembles"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "The Kurta Shop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Bandhani Bazaar"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Sanjeevani Chemists",
+    "deva": "संजीवनी केमिस्ट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Care Plus Pharmacy"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Arogya Medical Store",
+    "deva": "आरोग्य मेडिकल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jeweller",
+   "text": {
+    "latn": "Heera Mahal Jewellers",
+    "deva": "हीरा महल ज्वैलर्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jeweller",
+   "text": {
+    "latn": "Kundan and Meena House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "jeweller",
+   "text": {
+    "latn": "Silver Peacock"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Sweet Oven Bakers"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "The Cake Walk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Fresh Loaf Bakery"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Mithai Mandir",
+    "deva": "मिठाई मंदिर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "florist",
+   "text": {
+    "latn": "Gulmohar Florists",
+    "deva": "गुलमोहर फ्लोरिस्ट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "florist",
+   "text": {
+    "latn": "Petal and Stem"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "florist",
+   "text": {
+    "latn": "Marigold Bouquets"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Gift Garden"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Odds and Ends Emporium"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Souvenir Sarai"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Paper Kite Stationers"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "homeware",
+   "text": {
+    "latn": "Ghar Sajawat",
+    "deva": "घर सजावट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "homeware",
+   "text": {
+    "latn": "Brass and Cane Home"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "homeware",
+   "text": {
+    "latn": "Cushion Lane"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "salon",
+   "text": {
+    "latn": "Looks Salon and Spa"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "salon",
+   "text": {
+    "latn": "Shringar Beauty Parlour",
+    "deva": "श्रृंगार ब्यूटी पार्लर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "salon",
+   "text": {
+    "latn": "The Barber Chair"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "grocer",
+   "text": {
+    "latn": "Foodhall Gourmet Grocers"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "grocer",
+   "text": {
+    "latn": "Fresh and Fine Provisions"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "grocer",
+   "text": {
+    "latn": "Imported Cheese and Cold Cuts"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "grocer",
+   "text": {
+    "latn": "Dry Fruit Depot",
+    "deva": "ड्राई फ्रूट डिपो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Master Tailors Since Fifty Two"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi Ram Prasad",
+    "deva": "दर्जी राम प्रसाद"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "optician",
+   "text": {
+    "latn": "Clear Sight Opticians"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "optician",
+   "text": {
+    "latn": "Vision Point Eye Care"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Studio Gallery Two"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Kala Dhwani Art Space"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Car Park Full"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Valet Parking Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Entry Fee: Parking Per Hour"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Pay at the Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Metro Station This Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Please Do Not Feed the Birds"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Mind the Step"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Home Delivery Available"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Shop Closed on Monday"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Toilets Behind the Court"
+   },
+   "weight": 1
+  }
+ ]
+}

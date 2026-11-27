@@ -139,7 +139,8 @@ export function checkComposite(from, wantPilot, wantFrame) {
 /**
  * Gives `dest` the composite city of `source` (P2-553) when dest expects both the pilot and the frame set and the
  * composite in source was made from those two bakes. Never a stop: without it the city streams the pilot alone
- * (city_index.gd fallback). {ok, status: 'none' | 'kept' | 'copied' | 'mismatch', reason, compositeHash}.
+ * (city_index.gd fallback). {ok, status: 'none' | 'kept' | 'copied' | 'replaced' | 'mismatch', reason, compositeHash}. A copy in dest that is good
+ * for the same bakes but is another composite than source's (rimtiles rerun, P2-636) is replaced, and the line says both hashes.
  */
 export function provideComposite(dest, source = ROOT) {
   const p = expectedTiles(dest, SETS.pilot);
@@ -147,8 +148,27 @@ export function provideComposite(dest, source = ROOT) {
   if (!p || !f) return { ok: true, status: 'none', reason: 'the commit names no pilot and frame bake: no composite expected' };
   const here = checkComposite(dest, p.bakeHash, f.bakeHash);
   if (here.ok) {
+    const same = path.resolve(source) === path.resolve(dest);
+    // (P2-636) A composite of the right two bakes is not always the source's current one: `npm run rimtiles` makes a new
+    // composite (new compositeHash, other rim tiles) from the same pilot and frame bakes, so a snapshot kept a stale copy and
+    // city scenarios failed falsely. When the source's composite is good for these bakes and its index differs, replace dest's.
+    let replaced = null;
+    if (!same) {
+      const c = checkComposite(source, p.bakeHash, f.bakeHash);
+      const idx = (d) => { try { return fs.readFileSync(path.join(d, COMPOSITE_DIR, 'index.json'), 'utf8'); } catch { return null; } };
+      if (c.ok && idx(source) !== idx(dest)) {
+        const target = path.join(dest, COMPOSITE_DIR);
+        fs.rmSync(target, { recursive: true, force: true });
+        cloneDir(path.join(source, COMPOSITE_DIR), target);
+        const after = checkComposite(dest, p.bakeHash, f.bakeHash);
+        if (!after.ok) return { ok: false, status: 'mismatch', compositeHash: c.compositeHash, reason: `after the copy: ${after.reason}` };
+        replaced = { from: here.compositeHash, to: c.compositeHash };
+      }
+    }
     // (P2-554) the composite's far meshes (lod/, npm run farlod:city) come with it when they are of the same composite
-    const lod = provideCompositeLod(dest, source, here.compositeHash);
+    const now = replaced ? checkComposite(dest, p.bakeHash, f.bakeHash) : here;
+    const lod = provideCompositeLod(dest, source, now.compositeHash);
+    if (replaced) return { ok: true, status: 'replaced', compositeHash: replaced.to, reason: `the copy here was composite ${replaced.from}, replaced by the source's current ${replaced.to} (${now.reason}); far meshes ${lod}` };
     return { ok: true, status: 'kept', compositeHash: here.compositeHash, reason: `already there (${here.reason}); far meshes ${lod}` };
   }
   if (path.resolve(source) === path.resolve(dest)) return { ok: false, status: 'mismatch', compositeHash: here.compositeHash ?? null, reason: here.reason };
@@ -197,6 +217,59 @@ function provideCompositeLod(dest, source, compositeHash) {
   fs.rmSync(dst, { recursive: true, force: true });
   cloneDir(src, dst);
   return 'copied';
+}
+
+// P2-645: the frame planting (game/world/tiles_frame/veg/, P2-472 and P2-473: verges, medians, roundabout beds and trees of the
+// frame tiles, `npm run vegetation:frame`, gitignored). Its index.json carries the bakeHash of the frame set it was planted for;
+// vegetation.gd (set_frame) switches the planting off with a warning when that is not the frame set's bake. A copy takes it only
+// when it matches the frame tiles the copy carries (a clone of the set folder brings an older veg/ along, a kept set none).
+export const VEG_DIR = 'veg';
+export const VEG_REBAKE = 'npm run vegetation:frame';
+
+/** Does `from`'s frame planting match the frame bake `frameBake`, with every tile file its index lists there? {ok, status: 'ok' | 'missing' | 'stale', tiles, reason}. */
+export function checkVeg(from, frameBake) {
+  const dir = path.join(from, SETS.frame.dir, VEG_DIR);
+  const idx = readJson(path.join(dir, 'index.json'));
+  if (!idx || typeof idx.tiles !== 'object' || idx.tiles === null) return { ok: false, status: 'missing', tiles: 0, reason: `no frame planting in ${dir}; ${VEG_REBAKE}` };
+  const ids = Object.keys(idx.tiles);
+  if (idx.bakeHash !== frameBake) return { ok: false, status: 'stale', tiles: ids.length, reason: `the frame planting in ${dir} is of frame bake ${idx.bakeHash}, the frame set is ${frameBake}; ${VEG_REBAKE}` };
+  const gone = ids.find((id) => !fs.existsSync(path.join(dir, `${id}.json`)));
+  if (gone !== undefined) return { ok: false, status: 'stale', tiles: ids.length, reason: `the frame planting in ${dir} lacks tile ${gone}.json; ${VEG_REBAKE}` };
+  return { ok: true, status: 'ok', tiles: ids.length, reason: `${ids.length} tiles, frame bake ${frameBake}` };
+}
+
+/**
+ * Gives `dest` the frame planting of `source` when it is of the frame bake dest carries (provideTiles of the frame set
+ * comes first). Never a stop: without it the frame tiles are bare. {ok, status: 'none' | 'kept' | 'copied' | 'missing' |
+ * 'stale', tiles, reason}; 'missing' and 'stale' name `npm run vegetation:frame` and are printed as a warning (vegLine).
+ */
+export function provideVeg(dest, source = ROOT) {
+  const bake = haveTiles(dest, SETS.frame)?.bakeHash;
+  if (!bake) return { ok: true, status: 'none', tiles: 0, reason: 'no frame set here: no frame planting expected' };
+  const here = checkVeg(dest, bake);
+  const same = path.resolve(source) === path.resolve(dest);
+  if (same) return { ...here, status: here.ok ? 'kept' : here.status };
+  const src = checkVeg(source, bake);
+  if (!src.ok) {
+    // a good copy already in dest survives a source that has none or another bake
+    if (here.ok) return { ...here, status: 'kept', reason: `${here.reason} (the source's planting: ${src.reason})` };
+    return here.status === 'stale' ? here : src;
+  }
+  const idx = (d) => { try { return fs.readFileSync(path.join(d, SETS.frame.dir, VEG_DIR, 'index.json'), 'utf8'); } catch { return null; } };
+  if (here.ok && idx(source) === idx(dest)) return { ...here, status: 'kept' };
+  const target = path.join(dest, SETS.frame.dir, VEG_DIR);
+  fs.rmSync(target, { recursive: true, force: true });
+  cloneDir(path.join(source, SETS.frame.dir, VEG_DIR), target);
+  const after = checkVeg(dest, bake);
+  if (!after.ok) return { ...after, reason: `after the copy: ${after.reason}` };
+  return { ...src, status: 'copied' };
+}
+
+/** The line a copy or snapshot prints for a provideVeg result: 'frame planting: copied (<n> tiles)', or a warning naming the rebuild. */
+export function vegLine(r) {
+  if (r.status === 'none') return null;
+  if (r.status === 'copied' || r.status === 'kept') return `frame planting: ${r.status} (${r.tiles} tiles)`;
+  return `frame planting: WARNING ${r.status}: ${r.reason}  <-- the frame tiles have no verges or trees`;
 }
 
 /** The baked libraries' store (P2-509, gitignored): entries are read only under their sources' key, so a copy may share it. */

@@ -10,7 +10,6 @@
   "name": "Maroota Balloono (imported body)",
   "drop": [],
   "erase": [
-    {"pieces": true, "at": [0.417, 0.975, -0.633], "size": [0.02, 0.05, 0.03], "max_m": 0.12, "parts": "^suzuki_reflector\\.[35]_", "_why": "P2-630: the maker S on the steering hub and its chrome oval (reflector.3 and reflector.5 pieces, 0.1 to 0.113 m, on the wheel axis)"},
     {
       "pieces": true,
       "at": [
@@ -988,6 +987,7 @@
   },
   "fill": [],
   "marks": [
+    {"id": "badge_hub", "cell": "maroota", "on": "interior", "end": "driver", "at3": [0.33, 0.966, -0.315], "size": [0.1, 0.088], "_why": "P2-638: the Maroota mark on the steering hub over the relief of the erased maker S and its oval (suzuki_grain.2 and grill.2 pieces, 0.086 to 0.096 m, at the hub centre); round 2 of P2-630 erased the right gauge's chrome ring here by mistake (its box sat on the gauge, x 0.417, not the hub, x 0.33)"},
     {
       "id": "badge_grille",
       "cell": "maroota",

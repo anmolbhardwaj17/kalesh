@@ -154,7 +154,11 @@
     "kinds": ["cc_median_fence", "veg_median_shrub"]
    }
   },
-  "_life": "no life record yet: the Chowk has no traffic zone in game/data/traffic/zones.json (the PD-02 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "life": {"traffic_zone": "pd02", "home": [953.0, 0, -4298.0], "_home": "P2-373: the gali junction south of the gurudwara's east lane (game km 0.331, 4.765): outside the zone's bounds, so no zone agent drives it, and no view sees it"},
+  "people": {
+   "_close": "P2-373 close range (1.5 to 3 m on foot): [name, the first listed person with this kind, pose and open box (x and z bounds, null open), camera offset east and south of the person m]",
+   "close": [["fronts_n", {"kind": "stand", "x": [880, 1000], "z": [null, -4344]}, [1.7, 1.7]], ["line_s", {"kind": "stand", "x": [690, 870], "z": [-4334, null]}, [1.7, -1.7]]]
+  },
   "rows": {
    "_doc": "GOLDEN_STREET.md section 6 rows that hold on a car-free walking street; numbers from the golden Chowk where the PD-02 photos agree, else from the photos (blueprint pd02 per100m.life names the evidence of each row)",
    "row7": {
@@ -179,24 +183,39 @@
     "views": {
      "pd02_dome_from_east": "chowk",
      "pd02_fountain_e": "chowk",
-     "pd02_gurudwara_front": "chowk",
+     "pd02_gurudwara_front": "across",
      "pd02_hcsen_mouth": "chowk",
      "pd02_walk_n_east": "chowk",
      "pd02_west_fronts": "chowk",
-     "pd02_dariba_mouth": "chowk"
+     "pd02_dariba_mouth": "across"
     },
-    "_ranges": "[min, max] people in view, and the least walking: day and dusk the golden Chowk ranges (owner photo 01, C11, C12 agree); night from owner photo 02 (crowds on the wet paving after rain), not golden",
+    "_ranges": "[min, max] people in view, and the least walking. P2-373 (task acceptance): day 30 to 70, dusk 1.2 times the day within 20 percent (29 to 84: 1.2 x 30 less 20 percent is 28.8), night 3 to 12 (22 h, after the Chowk shuts at 21 h; owner photo 02 shows a crowd after rain earlier in the evening, decisions.md 2026-11-28). Was the golden Chowk's 40 to 90 by day (P2-366). across: pd02_gurudwara_front and pd02_dariba_mouth look over the median to the far fronts, 25 to 30 m of street in the frame, so their range is their own (4 to 40 by day, 4 to 48 at dusk, 0 to 10 at night: 4 to 25 measured; decisions.md 2026-11-28)",
     "ranges": {
      "day": {
-      "chowk": [40, 90, 0]
+      "chowk": [30, 70, 8],
+      "across": [4, 40, 2]
      },
      "dusk": {
-      "chowk": [48, 108, 0]
+      "chowk": [29, 84, 9],
+      "across": [4, 48, 2]
      },
      "night": {
-      "chowk": [20, 60, 0]
+      "chowk": [3, 12, 0],
+      "across": [0, 10, 0]
      }
     }
+   },
+   "_row9": "P2-373: cycle rickshaws in view (frustum, 120 m, clear ray) over 30 s in each view, by light; owner photo 01 and C12 show two to five in a frame by day. No signal, flow, mix or bus rows: the Chowk has none",
+   "row9": {
+    "views": ["pd02_west_fronts", "pd02_fountain_e", "pd02_dome_from_east", "pd02_hcsen_mouth"],
+    "in_view": {"day": [2, 12], "dusk": [2, 14], "night": [0, 5]}
+   },
+   "_row13": "P2-373: the old city avenue bed with cycle bells and vendor calls; no horn on the walking street, only far ones from the gali mouths (0 to 6 a minute); no silence over 5 s by day and dusk",
+   "row13": {
+    "min_s": 40,
+    "day": {"horn": [0, 6], "vendor": [1, 4], "silence_s": 5},
+    "dusk": {"horn": [0, 6], "vendor": [1, 4], "silence_s": 5},
+    "night": {"horn": [0, 3]}
    }
   }
  },
