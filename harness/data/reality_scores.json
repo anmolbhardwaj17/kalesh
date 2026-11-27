@@ -7453,46 +7453,46 @@
     },
     {
       "id": "veh_sedan_desire",
-      "task": "P2-448",
-      "date": "2026-11-27",
+      "task": "P2-630",
+      "date": "2026-11-28",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-448 813c660",
-      "commit": "813c660",
+      "by": "verifier P2-630 72e9aac",
+      "commit": "72e9aac",
       "source": {
-        "report": "harness/data/critic/P2-448/2026-11-27.json",
+        "report": "harness/data/critic/P2-630/2026-11-28.json",
         "role": "verifier",
-        "task": "P2-448",
-        "commit": "813c660"
+        "task": "P2-630",
+        "commit": "72e9aac"
       },
       "sheet": "harness/reports/reality/veh_sedan_desire.jpg",
       "refs": [],
       "scores": {
-        "shape": 7.5,
-        "size": 8,
+        "shape": 7,
+        "size": 7,
         "material": 6.5,
-        "wear": 6,
+        "wear": 5.5,
         "detail": 7,
-        "mounting": 7.5,
-        "light": 6.5,
+        "mounting": 7,
+        "light": 7,
         "game": 7.5
       },
       "why": {
-        "shape": "facelift grille, swept headlamps, tall boot and tail lamps match photos 1 and 3 (bichhoo_bay_front34_desire, bay_rear_desire); the shoulder line is a little soft beside photo 1",
-        "size": "length, height and wheel size read right beside the photos (bichhoo_bay_side_desire",
-        "material": "paint is a flat satin blue with faint mottling and no clear coat sheen or sky reflection, the photo's paint is glossy (bichhoo_bay_front34_desire",
-        "wear": "a few dark flecks only; no road film on the sills, no brake dust, no scuff on the bumper corners, the Delhi photos show all three (bay_front_desire",
-        "detail": "mesh grille, fog lamps, plate, door handles, mirrors, red calipers and open-spoke alloys are there; the chrome strip over the plate and the boot badge area are bare (bay_rear_desire",
-        "mounting": "all four wheels sit in the arches with even gaps and the body rests on the bay floor (bichhoo_bay_side_desire",
-        "light": "headlamps and the night read work (bichhoo_bay_front34_night_desire) but the body shows no highlight along the shoulder at night",
-        "game": "right car for Delhi traffic and the taxi body, no brand mark at 1600 px in bay_front or bay_rear"
+        "shape": "dash, pillars, screen, vents and wheel read as a Dzire cabin, right-hand drive (cam_desire_cockpit",
+        "size": "wheel, mirror and dash sit at believable cabin scale",
+        "material": "beige dash and headliner are flat clean plastic with little grain, the wheel is the one part with sheen",
+        "wear": "spotless cabin, no scuffs, dust or sun fade on the dash",
+        "detail": "vent slats, stalks, switchgear, mirror, door handle and screen are all modelled, gauges are a dark blank",
+        "mounting": "borders locked, no jagged dashboard or headliner edge",
+        "light": "sun on the dash and the cool door side read, the mirror glass is a black slab",
+        "game": "the player sees the road, the bollards and the Red Fort through the screen, nothing blocks the view"
       },
-      "average": 7.06,
+      "average": 6.81,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.06. Next: clear coat and sky reflection on the paint, sill grime, plate chrome strip",
+      "notes": "Average 6.75. Next: a dash grain, scuffs on the door card, lit gauges, a reflection in the mirror",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-27",
@@ -7509,6 +7509,23 @@
             "mounting": 7,
             "light": 6,
             "game": 6
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-448 813c660",
+          "average": 7.06,
+          "pass": false,
+          "scores": {
+            "shape": 7.5,
+            "size": 8,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7.5,
+            "light": 6.5,
+            "game": 7.5
           }
         }
       ]
@@ -7577,46 +7594,46 @@
     },
     {
       "id": "lm_gurudwara",
-      "task": "P2-371",
-      "date": "2026-11-27",
+      "task": "P2-624",
+      "date": "2026-11-28",
       "scorer": "critic",
       "verified": true,
-      "by": "verifier P2-371 b1b23b8",
-      "commit": "b1b23b8",
+      "by": "verifier P2-624 72e9aac",
+      "commit": "72e9aac",
       "source": {
-        "report": "harness/data/critic/P2-371/2026-11-27.json",
+        "report": "harness/data/critic/P2-624/2026-11-28.json",
         "role": "verifier",
-        "task": "P2-371",
-        "commit": "b1b23b8"
+        "task": "P2-624",
+        "commit": "72e9aac"
       },
       "sheet": "harness/reports/reality/lm_gurudwara.jpg",
       "refs": [],
       "scores": {
-        "shape": 7,
-        "size": 8,
+        "shape": 7.5,
+        "size": 7,
         "material": 6.5,
-        "wear": 6,
+        "wear": 5.5,
         "detail": 6.5,
         "mounting": 7,
         "light": 7,
-        "game": 6.5
+        "game": 7.5
       },
       "why": {
-        "shape": "white marble front, big gold dome with finial, small domes and the Nishan Sahib flag read as Sis Ganj Sahib from the Chowk (p2371_domes_c7_day); photo C7 has a cluster of three domes on a pink block, here one big dome on a plain white slab",
-        "size": "gate arch about 6 m, dome about 29 m, steps and counters at human size (p2371_gate_3m_day",
-        "material": "marble has veining and block joints, but the gold on the dome is flat yellow and the red arch bands are a flat paint",
-        "wear": "marble is new-clean with no soot, rain stain or hand wear; a 400-year Chandni Chowk front is never this clean",
-        "detail": "arch, steps, lantern, door leaves, kiosk counters with blue boards, grilled windows; the boards carry blank stripes, not script, the counter windows are dark grids with no shoes or head covers (p2371_counter_2m_day), the window rows repeat",
-        "mounting": "steps, counters and arch sit on the plot with contact shadow",
-        "light": "reads in sun and shade; the forecourt in the shade is dark",
-        "game": "a player knows it for a gurudwara from the dome and flag; the khaki neighbour block beside it (p2371_domes_c7_day) is a flat brick wall and spoils the view"
+        "shape": "gold onion domes with finials, chhatri corners, crenellated parapet and the saffron flag read as a Sikh gurdwara (p2371_domes_c7_day",
+        "size": "the long white hall wall and domes fit the Chowk street scale",
+        "material": "white plaster is flat and clean, the gold domes and red arches read well",
+        "wear": "no stain, damp or soot on the white wall, the wall base is clean",
+        "detail": "window rows, parapet and domes are modelled, the long wall has no signage or mouldings",
+        "mounting": "the wall sits on the street edge, the base steps meet the ground",
+        "light": "sun on the domes and a shaded wall give form",
+        "game": "a landmark the player can read down the street"
       },
       "average": 6.81,
       "meets": false,
       "pass": false,
-      "notes": "shape: white marble front, big gold dome with finial, small domes and the Nishan Sahib flag read as Sis Ganj Sahib from the Chowk (p2371_domes_c7_day); photo C7 has a cluster of three domes on a pink block, here one big dome on a plain white slab; material: marble has veining and block joints, but the gold on the dome is flat yellow and the red arch bands are a flat paint; wear: marble is new-clean with no soot, rain stain or hand wear; a 400-year Chandni Chowk front is never this clean; detail: arch, steps, lantern, door leaves, kiosk counters with blue boards, grilled windows; the boards carry blank stripes, not script, the counter windows are dark grids with no shoes or head covers (p2371_counter_2m_day), the window rows repeat; mounting: steps, counters and arch sit on the plot with contact shadow; light: reads in sun and shade; the forecourt in the shade is dark; game: a player knows it for a gurudwara from the dome and flag; the khaki neighbour block beside it (p2371_domes_c7_day) is a flat brick wall and spoils the view",
+      "notes": "Average 6.8. Next: wall stain and soot, mouldings on the long wall, fewer blank panels",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-27",
@@ -7633,6 +7650,23 @@
             "mounting": 7,
             "light": 6,
             "game": 7
+          }
+        },
+        {
+          "date": "2026-11-27",
+          "scorer": "critic",
+          "by": "verifier P2-371 b1b23b8",
+          "average": 6.81,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 8,
+            "material": 6.5,
+            "wear": 6,
+            "detail": 6.5,
+            "mounting": 7,
+            "light": 7,
+            "game": 6.5
           }
         }
       ]

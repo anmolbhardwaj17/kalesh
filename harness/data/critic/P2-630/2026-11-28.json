@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-630",
+  "commit": "72e9aac",
+  "sha": "72e9aac3d1ce9b5cb85ff1f84848f36cc18887b0",
+  "date": "2026-11-28",
+  "hash": "9182bf2279524d8d",
+  "from": "harness/reports/critic/checkpoint_2026-11-28.md",
+  "imported": "2026-11-27T22:10:35.820Z",
+  "recorded": [
+    "veh_sedan_desire"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_sedan_desire",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6.5,
+        "wear": 5.5,
+        "detail": 7,
+        "mounting": 7,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "dash, pillars, screen, vents and wheel read as a Dzire cabin, right-hand drive (cam_desire_cockpit",
+        "size": "wheel, mirror and dash sit at believable cabin scale",
+        "material": "beige dash and headliner are flat clean plastic with little grain, the wheel is the one part with sheen",
+        "wear": "spotless cabin, no scuffs, dust or sun fade on the dash",
+        "detail": "vent slats, stalks, switchgear, mirror, door handle and screen are all modelled, gauges are a dark blank",
+        "mounting": "borders locked, no jagged dashboard or headliner edge",
+        "light": "sun on the dash and the cool door side read, the mirror glass is a black slab",
+        "game": "the player sees the road, the bollards and the Red Fort through the screen, nothing blocks the view"
+      },
+      "note": "Average 6.75. Next: a dash grain, scuffs on the door card, lit gauges, a reflection in the mirror"
+    }
+  ]
+}
