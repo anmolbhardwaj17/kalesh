@@ -5,7 +5,7 @@
 ## its sides on a clear texel so only the letters show near; class 3 (bright metal).
 ## spec: {idx, centre (pack space, the face's centre), dir (the face's outward normal, +-Z), size: [w, h] (m),
 ##        thick (m), kind: plate | badge, cell: the sheet cell of a badge (badge: KHATARA, word: BICHHOO, mark: the
-##        Mahabali mark; P2-344 round 2), bend (P2-467: level 0 a 5 cm grid that the dents bend; the imported packs'
+##        Mahabali mark; maroota: the Maroota mark of the imported family cars, P2-535; P2-344 round 2), bend (P2-467: level 0 a 5 cm grid that the dents bend; the imported packs'
 ##        marks, pack_import.gd: the code-built fixtures keep the slab inside their budgets)}. Answers {levels: [4 level arrays], tris}. Levels 1 and 2 an untextured
 ## slab, level 3 the same (the far proxy keeps the plate's white). No class_name: loaded by path.
 extends RefCounted
@@ -18,10 +18,10 @@ const CLS_METAL := 3
 const TEXTURED := 16
 const CUT := 32
 ## A clear texel of the sheet (alpha 0): the badge's sides.
-const CLEAR_UV := Vector2(250.5 / 256.0, 62.5 / 64.0)
+const CLEAR_UV := Vector2(250.5 / Sheet.W, 62.5 / Sheet.H)
 const COL_PLATE := Color(0.88, 0.88, 0.85)
 ## A white texel of the plate cell (under the number, inside the rim).
-const PLATE_WHITE_UV := Vector2(104.5 / 256.0, 44.5 / 64.0)
+const PLATE_WHITE_UV := Vector2(104.5 / Sheet.W, 44.5 / Sheet.H)
 const COL_RIM := Color(0.12, 0.12, 0.13)
 const COL_BADGE := Color(0.8, 0.81, 0.82)
 ## The face grid's cell at level 0 (m, P2-467: the plate bends with the dents).
@@ -56,7 +56,7 @@ static func build(spec: Dictionary) -> Dictionary:
 ## move each vertex by the field at its point, so a plate on a crushed bumper bends with it instead of staying a flat
 ## card over the folds (the sides share the face's edge points, so the slab stays closed when it bends).
 static func _slab(g: Geo, hw: float, hh: float, t: float, badge: bool, tex: bool, cell_name := "badge", bend := false) -> void:
-	var cells := {"badge": Sheet.BADGE, "word": Sheet.WORD, "mark": Sheet.MARK}
+	var cells := {"badge": Sheet.BADGE, "word": Sheet.WORD, "mark": Sheet.MARK, "maroota": Sheet.MAROOTA}
 	var cell := Sheet.uv_rect(cells.get(cell_name, Sheet.BADGE) if badge else Sheet.PLATE)
 	var cls := CLS_METAL if badge else CLS_PLATE
 	var flag := (TEXTURED + (CUT if badge else 0)) if tex else 0

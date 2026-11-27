@@ -49,7 +49,9 @@ func test_the_chassis_picks_the_rig() -> void:
 		if id != "suv_mule":
 			# the steering linkage (P2-530: rack, boots, tie rods, steering arms) adds about 600 triangles and 3 draw calls
 			t.ok(int(s.gearTris) <= 5100 and int(s.wheelTris) <= 1800, "%s: gear %d triangles (5,100), wheel %d (1,800) %s" % [id, s.gearTris, s.wheelTris, s.parts])
-			t.ok(int(s.drawCalls) <= 23, "%s: %d draw calls (23 or less)" % [id, s.drawCalls])
+			# P2-535: the parts that hide past HIDE_M draw as one skinned mesh (rig_merge.gd): four wheels and the gear
+			t.ok(int(s.drawCalls) <= 6, "%s: %d draw calls (6 or less: four wheels, the merged gear, a live axle's beam)" % [id, s.drawCalls])
+			_merged_follows(t, id, rig)
 			for mi: Node in (b[1] as Node).find_children("*", "MeshInstance3D", true, false):
 				t.ok((mi as Node3D).global_transform.basis.determinant() > 0.0, "%s %s is not mirrored" % [id, mi.name])
 		(b[1] as Node).free()
@@ -151,3 +153,28 @@ static func _in_wheel(L: Dictionary, q: Vector3) -> float:
 	# the barrel: the rim's width, a 12 mm ring under its seat
 	var db := minf(float(L.rimW) * 0.5 - ax, minf(rim_r + 0.005 - rr, rr - (rim_r - 0.012)))
 	return maxf(d, db)
+
+
+## The merged gear (P2-535): one bone per hidden part, each bone at its part's pose in the rig root's frame after a
+## new pose, and the parts themselves hidden.
+func _merged_follows(tt, id: String, rig: RefCounted) -> void:
+	var m: Dictionary = rig.merged
+	tt.ok(not m.is_empty(), "%s: the gear is merged" % id)
+	if m.is_empty():
+		return
+	var sk: Skeleton3D = m.skeleton
+	var parts: Array = m.parts
+	tt.ok(sk.get_bone_count() == parts.size() and parts.size() >= 15, "%s: %d bones for %d parts" % [id, sk.get_bone_count(), parts.size()])
+	# a bump on the front right wheel: the strut, the arm and the knuckle move; each bone with its part
+	var p0: Vector3 = rig._pos[0]
+	rig.set_wheel(0, p0 + Vector3(0, 0.06, 0), 0.3, 0.5, 0.016)
+	rig.pose(0.016)
+	var worst := 0.0
+	for k in parts.size():
+		var mi: MeshInstance3D = parts[k]
+		var want: Transform3D = (rig.root as Node3D).global_transform.affine_inverse() * mi.global_transform
+		var got := sk.get_bone_global_pose(k)
+		for v: Vector3 in [Vector3.ZERO, Vector3(0.3, 0.3, 0.3)]:
+			worst = maxf(worst, (want * v).distance_to(got * v))
+		tt.ok(not mi.visible, "%s: %s is a hidden proxy" % [id, mi.name])
+	tt.ok(worst < 1e-4, "%s: every bone sits on its part (worst %.6f m)" % [id, worst])

@@ -11,7 +11,8 @@
 //  2. close views 1 to 3 m off: the pack's camera hints bay_wheel_fl (the front wheel, about 1.5 m) and bay_gap_door;
 //     the front, the side and the rear close (bay_close_{front,side,rear}_<tag>, 1.6 to 2.6 m) for brand marks.
 //  3. each door, the bonnet and the tailgate at 1.0: the hinge edge stays put (under 5 mm), the part leaves the merged
-//     mesh. Shots bay_front34_<tag>_open, bay_rear34_<tag>_open; shut again, nothing apart.
+//     mesh. Shots bay_front34_<tag>_open, bay_rear34_<tag>_open, bay_boot_<tag>_open (the load space from behind,
+//     P2-535); shut again, nothing apart.
 //  4. the rolling shot: up the strip to about 15 km/h (real throttle), the drawn wheels turn with the road (within 3
 //     percent), shot bay_roll_<tag> from beside the front wheel.
 //  5. fused: the fused fixture on the same chassis, body_pack_check, its shut line from the pack's hint (bay_gap_door_fused).
@@ -43,8 +44,8 @@ sum.arches = b.arches.rows.map((r) => ({ arch: r.arch, errMm: r.errMm, alongMm: 
 S.log('body', sum.check, sum.arches);
 if (!b.check.ok) problems.push(`body_pack_check fails: ${b.check.errors.slice(0, 6).join(', ')}`);
 if (!(b.arches.worstMm < 10)) problems.push(`a wheel centre ${b.arches.worstMm} mm off its arch (under 10)`);
-// params.drawMax (default 24): a mono_fwd car's running gear alone draws 25 surfaces since P2-530 (struts, linkage, rear
-// calipers); its import scenarios pass 30 until the rig is merged down (P2-448 follow-up)
+// params.drawMax (default 24): since P2-535 the running gear's hidden parts draw as one skinned mesh (rig_merge.gd), so a
+// mono_fwd car's rig is five surfaces (four wheels and the gear) and no scenario needs more than the default
 if (!(b.car.drawCalls <= (P.drawMax ?? 24))) problems.push(`the car draws ${b.car.drawCalls} surfaces (${P.drawMax ?? 24} or fewer): ${JSON.stringify(b.car.byNode)}`);
 const st = await D.car('stats');
 sum.wheel = { wheelTris: st.wheelTris, gearTris: st.gearTris, drawCalls: st.drawCalls, wheelMesh: Object.keys(st.parts).filter((k) => /wheel|caliper/.test(k)) };
@@ -95,6 +96,12 @@ for (const [vname, partsIn] of groups) {
   }
   await D.frames(3);
   await S.shot(`${vname}_${TAG}_open`);
+  // P2-535: the open boot or tailgate seen from behind at about 2 m, looking down into the load space (a black square
+  // inside the Desire's boot hid there)
+  if (vname === 'bay_rear34') {
+    await view('bay_rear', { eye: [-0.25, 1.75, 3.7], target: [0.0, 0.75, 1.4], fov: 45 });
+    await S.shot(`bay_boot_${TAG}_open`);
+  }
   for (const part of partsIn) await D.car('open', { part, amount: 0 });
 }
 const shut = await D.car('body');

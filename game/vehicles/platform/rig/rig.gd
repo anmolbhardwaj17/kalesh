@@ -28,6 +28,7 @@ const Exhaust := preload("res://vehicles/platform/rig/rig_exhaust.gd")
 const Mono := preload("res://vehicles/platform/rig/rig_mono.gd")
 const MonoParts := preload("res://vehicles/platform/rig/rig_mono_parts.gd")
 const Steer := preload("res://vehicles/platform/rig/rig_steer.gd")
+const Merge := preload("res://vehicles/platform/rig/rig_merge.gd")
 const PackImport := preload("res://vehicles/platform/pack_import.gd")
 ## The platform shader (P2-329): rims in class 11, the gear's grime from the wear.
 const SHADER := preload("res://vehicles/shaders/vehicle_p.gdshader")
@@ -85,6 +86,9 @@ var flat := PackedFloat64Array()
 var force_level := -1
 var last_level := FULL
 var _dt := 0.0
+## The parts that hide past HIDE_M, drawn as one skinned mesh (P2-535, rig_merge.gd): {skeleton, mesh_instance, parts}.
+var _far_parts: Array[MeshInstance3D] = []
+var merged := {}
 ## The camera of this physics frame, shared by every rig (fetched once a frame).
 static var _view_frame := -1
 static var _view_ok := false
@@ -230,6 +234,8 @@ func build(lean: Node3D, t: Resource) -> Array[Node3D]:
 		root.add_child(rack)
 	frame = _mi("Frame", fg.mesh(_mat, "rig_frame"), false, true)
 	root.add_child(frame)
+	# one draw call for every part that hides past HIDE_M (P2-535): the parts stay as hidden pose proxies
+	merged = Merge.build(root, _far_parts, _mat, HIDE_M)
 	pose(0.0)
 	return hubs
 
@@ -366,6 +372,7 @@ func pose(dt: float, wheels_only := false) -> void:
 	if prop != null:
 		var go: Vector3 = L.gearboxOut
 		prop.transform = Transform3D(Layout.aim_y(go, bf * Layout.PINION, _prop_len), go)
+	Merge.sync(merged, root)
 
 
 ## The wheel damage onto the rig (P2-338): each hub's lean and each tyre's flat (m); a tyre made round again clears its
@@ -421,6 +428,11 @@ func stats() -> Dictionary:
 	var gear := 0
 	var calls := 0
 	for mi: MeshInstance3D in _meshes():
+		# the merged mesh (P2-535) draws the hidden parts: its call counts, its triangles are the parts' own
+		if not merged.is_empty() and mi == merged.mesh_instance:
+			if mi.is_visible_in_tree():
+				calls += mi.mesh.get_surface_count()
+			continue
 		var tri := _tris(mi.mesh)
 		var key := str(mi.mesh.resource_name)
 		parts[key] = int(parts.get(key, 0)) + tri
@@ -455,6 +467,7 @@ func _mi(nm: String, mesh: Mesh, shadow: bool, hide_far: bool) -> MeshInstance3D
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if hide_far:
 		mi.visibility_range_end = HIDE_M
+		_far_parts.append(mi)
 	return mi
 
 

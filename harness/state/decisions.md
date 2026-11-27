@@ -649,3 +649,8 @@ By: builder P2-448.
 Decision: the mpv_yatriga sheet's zero_100_s is 12.1 s (Autocar India 2019 road test, the petrol manual column; Zigwheels 2019 gives 12 s), not the 13.9 s of the 2022 CNG review, and mpv_yatriga_accel holds the car to it within 15 percent (11.02 s measured, 9 percent quick, like the Dzire's 7 percent).
 Why: the 13.9 s is the heavier CNG car in its petrol mode; the build sheet drives the petrol manual at the base kerb mass, so the CNG figure held it to the wrong car (11.02 s failed its 11.81 s floor).
 By: builder P2-449.
+
+## 2026-11-27: The running gear draws as one skinned mesh; the imported family cars wear a Maroota badge (P2-535)
+Decision: rig_merge.gd draws every rig part that hides past HIDE_M as one skinned surface with a bone per part, the part nodes kept as hidden pose proxies (a mono_fwd rig 25 surfaces down to 5). The plate sheet grows to 256 x 128 for a parody maker mark, Maroota (a chrome ring and wind gusts on opaque dark enamel), placed over the Dzire's and Ertiga's erased grille and tail marks and used by the next four imports.
+Why: merging by hand per part pair would save a few calls and break again with each new part; a skeleton keeps every part's own pose (lengths stretch through bone scale) at one draw call. The erased marks left hollows that read as the real badge; a cut-out cell shows them through, an opaque oval covers them.
+By: builder P2-535.
