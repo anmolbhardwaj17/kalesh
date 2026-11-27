@@ -43,7 +43,10 @@ for (const [name, x, z, heading, h, cls] of VIEWS) {
   const fz = -Math.cos(rad);
   await D.teleport([x - fx * 14, 0, z - fz * 14]);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
-  const y = D.state().player.pos[1];
+  // the eye stands on the ground at the camera's own spot (P2-373: the player 14 m behind pd02_dome_from_east lands
+  // lower than the Chowk and put the camera under the paving), the player's height only when the probe misses
+  const g = await D.stream('probe', { x, z });
+  const y = g && g.hit ? g.colliderY : D.state().player.pos[1];
   await D.setCamera({ pos: [x, y + h, z], target: [x + fx * 40, y + h + 0.5, z + fz * 40] });
   if (first) {
     let info = null;
