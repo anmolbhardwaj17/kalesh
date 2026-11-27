@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T08:54:17.039Z",
+  "updated": "2026-11-27T09:03:14.325Z",
   "phases": [
     {
       "id": "P0",
@@ -22195,7 +22195,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "People GPU cost at pd01_crossing_chowk sits on the 0.6 ms line: main 0.577 ms (pairs 0.557 to 0.612), P2-517 branch 0.605 and 0.612 (pairs 0.539 to 0.628), load 3.1 to 3.2. Find a margin (fewer far people drawn, cheaper body shader) so golden_pd01_people_cost passes with room."
+      ],
       "created": "2026-11-27T08:54:17.038Z",
       "type": "system"
     }
