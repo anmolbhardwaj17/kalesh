@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T08:14:14.339Z",
+  "updated": "2026-11-27T08:39:15.439Z",
   "phases": [
     {
       "id": "P0",
@@ -22113,12 +22113,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T08:13:18.449Z",
       "type": "bug",
-      "started": "2026-11-27T08:14:14.339Z"
+      "started": "2026-11-27T08:14:14.339Z",
+      "done": "2026-11-27T08:39:15.423Z",
+      "summary": "Every Godot test that writes files uses Check.tmp_dir: user://test_runs/<pid>/<name>/, dead runs pruned at start (ps -p), own folder removed at the end; test_test_dirs fails on any shared user:// path in a test (9 found before). fps_counter's settings path is settable so its test no longer writes the player's settings.cfg; the leaf atlas cache is written to a .part file and renamed. Two full suites at once from lane2 and verify: 491 and 491 passed (before the fix the verify run hit the checkpoint fault at test_streaming.gd:458). Checked (orchestrator, main merged in): godot test 491/0",
+      "commit": "f1ccb1c6"
     },
     {
       "id": "P2-538",
