@@ -783,3 +783,6 @@ Removed, merged or moved rule rows (rules.json, scope reel): re_english_text mer
 By: planner P2-486.
 
 - 2026-11-28 Owner takes no photos (inbox mmwzfi48j: 'i wont take photos u find online only'). Every reference is found online; no task, sheet or report lists owner photos as wanted; a missing dated photo gets a labelled stand-in and a later online search.
+
+## 2026-11-28 Station cinemas placed (P2-585)
+Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, tile -5_-15), not ST-03 or ST-05 as ZONE_BATCHES.md guessed. Imperial Cinema goes at the west end of ST-03 on Main Bazar near Chuna Mandi (not in OSM; estimate 28.6408, 77.2108); the ST-03 zone sheet (P2-604) confirms the spot. Why: OSM and the real street decide.

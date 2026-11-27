@@ -1,0 +1,563 @@
+{
+ "area": "patri_wali_basti",
+ "note": "Invented sign names for Patri Wali Basti (ST-06), a rail-side basti by the New Delhi yards. Small trades, wall writing and notices only; respect rule: no mockery, no caste or religious slurs, people shown with dignity (P2-585).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Shyam General Store",
+    "deva": "श्याम जनरल स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Pinki Kiryana Store",
+    "deva": "पिंकी किरयाना स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Ma Durga Provision",
+    "deva": "माँ दुर्गा प्रोविज़न"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Ansari Rashan Wale",
+    "deva": "अंसारी राशन वाले"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Bholenath Kirana",
+    "deva": "भोलेनाथ किराना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Sasta Saman Bhandar",
+    "deva": "सस्ता सामान भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Raju Daily Needs",
+    "deva": "राजू डेली नीड्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Patri Kinare Store",
+    "deva": "पटरी किनारे स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Pappu Chai Corner",
+    "deva": "पप्पू चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Kulhad Chai Point",
+    "deva": "कुल्हड़ चाय पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Engine Wali Chai",
+    "deva": "इंजन वाली चाय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Signal Tea Stall",
+    "deva": "सिग्नल टी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Ramu Chai Bun Makhan",
+    "deva": "रामू चाय बन मक्खन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Kuli Bhai Chai",
+    "deva": "कुली भाई चाय"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Laxmi Mobile Recharge",
+    "deva": "लक्ष्मी मोबाइल रिचार्ज"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Aman Mobile Repairing",
+    "deva": "अमन मोबाइल रिपेयरिंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Sim Card Yahan Milta Hai",
+    "deva": "सिम कार्ड यहाँ मिलता है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Rehan Phone Point",
+    "deva": "रेहान फ़ोन पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Chhota Recharge Kendra",
+    "deva": "छोटा रिचार्ज केंद्र"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Puncture Wala Mohan",
+    "deva": "पंक्चर वाला मोहन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Cycle Repair Shamim",
+    "deva": "साइकिल रिपेयर शमीम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Sardar Rickshaw Works",
+    "deva": "सरदार रिक्शा वर्क्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Bijli Mistri Kallu",
+    "deva": "बिजली मिस्त्री कल्लू"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Pressure Cooker Repair",
+    "deva": "प्रेशर कुकर रिपेयर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Hand Pump Mistri Babloo",
+    "deva": "हैंड पंप मिस्त्री बबलू"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Seema Silai Centre",
+    "deva": "सीमा सिलाई सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Naya Fashion Tailors",
+    "deva": "नया फ़ैशन टेलर्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Rafoo Aur Silai",
+    "deva": "रफ़ू और सिलाई"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Munni Boutique",
+    "deva": "मुन्नी बुटीक"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Salim Hair Cutting",
+    "deva": "सलीम हेयर कटिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Diamond Gents Parlour",
+    "deva": "डायमंड जेंट्स पार्लर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Chhaya Ladies Parlour",
+    "deva": "छाया लेडीज़ पार्लर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "barber",
+   "text": {
+    "latn": "Footpath Naai Ramesh",
+    "deva": "फ़ुटपाथ नाई रमेश"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "clinic",
+   "text": {
+    "latn": "Dr S K Verma Clinic",
+    "deva": "डॉ. एस. के. वर्मा क्लिनिक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clinic",
+   "text": {
+    "latn": "Sewa Dawakhana",
+    "deva": "सेवा दवाखाना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clinic",
+   "text": {
+    "latn": "Mohalla Health Camp Today",
+    "deva": "मोहल्ला हेल्थ कैंप आज"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "clinic",
+   "text": {
+    "latn": "Daant Ka Doctor",
+    "deva": "दाँत का डॉक्टर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Ujala Tuition Centre",
+    "deva": "उजाला ट्यूशन सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Patri Pathshala",
+    "deva": "पटरी पाठशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Nanhe Kadam Shiksha Kendra",
+    "deva": "नन्हे कदम शिक्षा केंद्र"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "school",
+   "text": {
+    "latn": "Computer Seekho Rs 300",
+    "deva": "कंप्यूटर सीखो 300 रुपये"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Kabadi Wala Iqbal",
+    "deva": "कबाड़ी वाला इक़बाल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Raddi Plastic Loha Kharid",
+    "deva": "रद्दी प्लास्टिक लोहा खरीद"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Bottle Gatta Godown",
+    "deva": "बोतल गत्ता गोदाम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Sona Scrap Traders",
+    "deva": "सोना स्क्रैप ट्रेडर्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Maa Ki Rasoi Dhaba",
+    "deva": "माँ की रसोई ढाबा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Chhole Kulche Pappu",
+    "deva": "छोले कुलचे पप्पू"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Anda Bhurji Corner",
+    "deva": "अंडा भुर्जी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Rs 30 Thali",
+    "deva": "30 रुपये थाली"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Garam Samosa Jalebi",
+    "deva": "गरम समोसा जलेबी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "mill",
+   "text": {
+    "latn": "Shukla Atta Chakki",
+    "deva": "शुक्ला आटा चक्की"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mill",
+   "text": {
+    "latn": "Masala Pisai Yahan",
+    "deva": "मसाला पिसाई यहाँ"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Licence Kuli Sangh Office",
+    "deva": "लाइसेंस कुली संघ ऑफिस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Kuli Vishram Ghar",
+    "deva": "कुली विश्राम घर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Paani Bachao Kal Bachao",
+    "deva": "पानी बचाओ कल बचाओ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Patri Par Na Chalein",
+    "deva": "पटरी पर न चलें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Yahan Kooda Na Daalein",
+    "deva": "यहाँ कूड़ा न डालें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Beti Padhao Sapne Sajao",
+    "deva": "बेटी पढ़ाओ सपने सजाओ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Hamari Basti Hamara Ghar",
+    "deva": "हमारी बस्ती हमारा घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Bachchon Ki Deewar",
+    "deva": "बच्चों की दीवार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Line Paar Karna Mana Hai",
+    "deva": "लाइन पार करना मना है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Paani Ka Tanker Subah 7 Baje",
+    "deva": "पानी का टैंकर सुबह 7 बजे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Bijli Bill Yahan Jama Karein",
+    "deva": "बिजली बिल यहाँ जमा करें"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Kamra Kiraye Ke Liye Khali",
+    "deva": "कमरा किराये के लिए खाली"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Shaadi Ke Liye Tent Milega",
+    "deva": "शादी के लिए टेंट मिलेगा"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Gumshuda Bakri Inaam 500",
+    "deva": "गुमशुदा बकरी इनाम 500"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Sabzi Thela Ramdin",
+    "deva": "सब्ज़ी ठेला रामदीन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Kulfi Wala Bhaiya",
+    "deva": "कुल्फ़ी वाला भैया"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Phal Ki Rehri",
+    "deva": "फल की रेहड़ी"
+   },
+   "weight": 1
+  }
+ ]
+}
