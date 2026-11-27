@@ -177,7 +177,7 @@ func test_stylised_b_sun_shadow_has_no_dithered_penumbra() -> void:
 	root.add_child(sun)
 	var st := _style("stylised_b", "afternoon")
 	st.setup_sun(sun)
-	t.ok(SB._shadow_q == RenderingServer.SHADOW_QUALITY_HARD, "the sun's shadow filter is hard (no rotated soft taps)")
+	t.ok(SB._shadow_q == RenderingServer.SHADOW_QUALITY_SOFT_LOW, "soft Low under the look's temporal AA (P2-478, test_anti_alias.gd)")
 	t.ok(SB._shadow_atlas == SB.SHADOW_ATLAS, "the directional shadow atlas is %d" % SB.SHADOW_ATLAS)
 	t.near(sun.light_angular_distance, 0.0, 1e-6, "no PCSS (its blocker search is hashed too)")
 	# (P2-436) the split layout of the smallest shadow texel on screen over the on-foot views: 0.03, 0.09, 0.28

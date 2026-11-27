@@ -32,6 +32,7 @@ const NIGHT_FLAT_GAIN := 0.76
 const NIGHT_FLAT_COOL := 0.5
 const RoadLook := preload("res://render/road_look.gd")
 const Lib := preload("res://render/materials/material_library.gd")
+const AA := preload("res://render/anti_alias.gd")
 ## A sky uniform change smaller than this (a colour channel or a number) is not worth a radiance rebuild.
 const SKY_EPS := 0.004
 const Geo := preload("res://scenes/standin/geo.gd")
@@ -339,6 +340,9 @@ static func set_shadow_quality(q: int) -> void:
 ## 4.2 to 4.6 px to 2.1 to 2.3 px on v07 and pd01_market_fp_n, still over 2 px at the bottom rows; with the golden views'
 ## frame p95 at 12 to 14.8 ms in the quiet session of 2026-11-26 it stays at 4096 (decisions.md 2026-11-26).
 const SHADOW_ATLAS := 4096
+## The sun's shadow blur under a temporal AA (P2-478): the Low filter's radius, a little wider than the 1.0 kept for
+## no AA (P2-105), so a one texel tread of the 4096 atlas sits inside the soft ramp (shadow_steps.mjs --rise).
+const TEMPORAL_BLUR := 1.4
 ## The sun's split ends as shares of its shadow distance (P2-265, setup_sun): the first split near, so its texels are fine.
 ## (P2-436) 0.03, 0.09, 0.28 (7.2, 21.6 and 67 m of the 240; were 0.04, 0.12, 0.35): the split layout that keeps the
 ## largest shadow texel on screen smallest over the on-foot views (tools/look/shadow_steps.mjs --texel, the hard filter's
@@ -363,7 +367,9 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		# 1.8 ms and blending the shadow splits about 1 ms more. A plain filtered shadow with a wider blur keeps the
 		# soft stylised edge; the shadow map itself (triangles, distance, splits) was not the cost.
 		sun.light_angular_distance = 0.0
-		sun.shadow_blur = 1.6 if off.has("blurwide") else 1.0
+		# P2-478: under a temporal AA the soft filter's taps are averaged by the history, so a wider blur reads as a
+		# smooth penumbra (the dappled shade under the trees), not as dots
+		sun.shadow_blur = 1.6 if off.has("blurwide") else (TEMPORAL_BLUR if AA.temporal(aa_mode()) else 1.0)
 		sun.directional_shadow_blend_splits = false
 		# P2-105 (owner: "what is this dotted effect on edges"): the soft filter spreads a few rotated taps over the blur
 		# radius, so a wide penumbra (blur 1.6) drew a band of halftone dots (no TAA to resolve it); the narrower blur (1.0)
@@ -374,7 +380,12 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		# shadows (a crisp edge with steps of one shadow texel) on the default atlas (SHADOW_ATLAS, set once).
 		# --style-off=shadowlow puts the old Low filter back, shadowmed and shadowhigh try Medium and High, atlas8k an 8192
 		# atlas (finer steps, 2.2 to 2.9 ms), farsplit Godot's split distances, blurwide the old blur.
+		# P2-478: under a temporal AA (anti_alias.gd temporal: TAA, MetalFX, FSR 2) the Low filter's taps turn every
+		# frame and the history averages them, so its penumbra reads smooth: no dots and no texel steps (shadowhard
+		# keeps the hard filter there).
 		var q := RenderingServer.SHADOW_QUALITY_HARD
+		if AA.temporal(aa_mode()) and not off.has("shadowhard"):
+			q = RenderingServer.SHADOW_QUALITY_SOFT_LOW
 		if off.has("shadowlow"):
 			q = RenderingServer.SHADOW_QUALITY_SOFT_LOW
 		elif off.has("shadowmed"):
@@ -405,6 +416,14 @@ func setup_sun(sun: DirectionalLight3D) -> void:
 		sun.shadow_enabled = false
 
 
+## The anti-aliasing mode of the look (P2-478): a --style-off=aa-<mode> token, else anti_alias.gd DEFAULT.
+func aa_mode() -> String:
+	for k in off:
+		if String(k).begins_with("aa-"):
+			return String(k).substr(3)
+	return AA.DEFAULT
+
+
 ## Every wall decal: cost measuring with --style-off=decals.
 func _decal(holder: Node3D, p: Vector3, y: float, n: Vector3, size: Vector2, tex: Texture2D, strength: float) -> void:
 	if off.has("decals"):
@@ -418,6 +437,9 @@ func _decal(holder: Node3D, p: Vector3, y: float, n: Vector3, size: Vector2, tex
 ## WorldEnvironment with the metadata no_heat_shimmer gets none.
 func decorate_environment(we: WorldEnvironment) -> void:
 	_add_street_lamps(we)
+	# P2-478: the look-wide anti-aliasing (game/render/anti_alias.gd; --style-off=aa-<mode> for a style test)
+	if we.is_inside_tree():
+		AA.apply(we.get_viewport(), aa_mode())
 	if off.has("shimmer") or we.get_parent() == null or (light.heat < 0.3 and not can_relight()):
 		return
 	# a scene can opt out (the flat scaffold test ground: on its long plain edges the wobble read as broken geometry)
