@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T18:32:30.222Z",
+  "updated": "2026-11-27T18:32:34.653Z",
   "phases": [
     {
       "id": "P0",
@@ -20399,7 +20399,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Lane map allows one counted partial: close RP-96 tasks as done with leftovers moved to the next task's text, not as partials, or the next look task is held."
@@ -20409,7 +20409,10 @@
       "type": "look",
       "lane": "map",
       "order": 20,
-      "started": "2026-11-27T16:02:02.407Z"
+      "started": "2026-11-27T16:02:02.407Z",
+      "done": "2026-11-27T18:32:34.614Z",
+      "summary": "Road style grid for the whole map (road_style.json header plus road_style.bin, 611 x 591 cells of 25 m: RGBA then a footway byte; the pilot grid unchanged); road_look.gd reads it with the composite offset; outside the plots cover image the footway draws one plain paver per zone archetype (grey, red on the Lutyens and Central Vista avenues, worn in the old city, tiles in the quarters) and no clamped streaks. frame_surfaces at the 9 views and the CP-05 reference: 0 stand-ins, 0 unregistered materials; kerb, footway and road tone pass at all 9 by day and night; lanepaint: painted lanes equal the lane model at Dhaula Kuan 9/9, Kashmere Gate 2/2, Nizamuddin 6/6, t3_fork 3/3, 0 over a median; edge strips show no stripes. p95 provisional (load 20 to 60). Checked (orchestrator, ceb5c790): roadstyle and walk tests 27/27, test_tiles 9/9, fs_day_ix_dhaula_kuan_eye and fs_day_lm_kashmere_gate_eye read. Left: the critic score (checkpoint), lookproof approval, ground (P2-471), dust band and lamps (P2-470), test_materials and T3 text (P2-632).",
+      "commit": "d22e7f69"
     },
     {
       "id": "P2-470",
