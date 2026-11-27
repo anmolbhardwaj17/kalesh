@@ -242,6 +242,86 @@ func test_the_room_ahead_and_the_lane_beside() -> void:
 	t.ok(found.size() == 1 and float(found[0][2]) > 0.5, "two bodies inside each other are found through the grid (%s)" % [found])
 
 
+## The traffic node as Habits.slide reads it: the bodies and their grid.
+class SlideHost extends Node:
+	const CELL_M := 24.0
+	var bodies: Array = []
+	var grid: Dictionary = {}
+
+
+## (P2-546) One lane change at a steady speed: the most the body's heading (a.yaw, left of the lane) is off the
+## path it drives (the chord of each tick), in degrees, the largest yaw, and the metres driven to the new lane.
+func _lane_change(speed: float, shift: float) -> Dictionary:
+	var host := SlideHost.new()
+	var a := _body(0, 0)
+	a.merge({"lat": shift, "bias": 0.0, "from": "s1.1:0", "speed": speed, "k": {}})
+	host.bodies = [a]
+	host.grid = TG.grid(host.bodies, 24.0)
+	var dt := 1.0 / 60.0
+	var worst := 0.0
+	var top := 0.0
+	var driven := 0.0
+	for n in 3600:
+		var lat0 := float(a.lat)
+		var yaw0 := float(a.get("yaw", 0.0))
+		Habits.slide(host, a, 0, dt)
+		var yaw1 := float(a.get("yaw", 0.0))
+		driven += speed * dt
+		var path := atan2(float(a.lat) - lat0, speed * dt)
+		worst = maxf(worst, absf(path - (yaw0 + yaw1) * 0.5))
+		top = maxf(top, absf(yaw1))
+		if str(a.from) == "":
+			break
+	host.free()
+	return {"worst": rad_to_deg(worst), "top": rad_to_deg(top), "driven": driven, "lat": float(a.lat), "done": str(a.from) == ""}
+
+
+func test_a_lane_change_steers_and_never_slides_sideways() -> void:
+	# standing still: no sideways move at all (the owner's 2026-11-27 note: traffic slid left round the player)
+	var host := SlideHost.new()
+	var a := _body(0, 0)
+	a.merge({"lat": 3.3, "bias": 0.0, "from": "s1.1:0", "speed": 0.0, "k": {}})
+	host.bodies = [a]
+	host.grid = TG.grid(host.bodies, 24.0)
+	for n in 120:
+		Habits.slide(host, a, 0, 1.0 / 60.0)
+	t.near(float(a.lat), 3.3, 1e-6, "a body that stands does not move sideways (lat %.3f after 2 s)" % float(a.lat))
+	host.free()
+	var runs := {}
+	for v: float in [1.0, 4.0, 8.0, 14.0]:
+		var r := _lane_change(v, 3.3)
+		runs[v] = r
+		print("P2-546 lane change at %.0f m/s: heading off its path %.2f deg at most, turn %.1f deg at most, %.1f m to the new lane" % [v, float(r.worst), float(r.top), float(r.driven)])
+		t.ok(bool(r.done) and absf(float(r.lat)) < 0.03, "at %.0f m/s the body reaches the new lane (lat %.2f)" % [v, float(r.lat)])
+		t.less(float(r.worst), 5.0, "at %.0f m/s the heading follows the path within 5 degrees (%.2f)" % [v, float(r.worst)])
+		t.ok(float(r.top) > 4.0, "at %.0f m/s the body turns toward the new lane (%.1f degrees at most)" % [v, float(r.top)])
+		t.less(float(r.top), 45.0, "at %.0f m/s it never turns more than 45 degrees (%.1f)" % [v, float(r.top)])
+	t.ok(float(runs[14.0].driven) > float(runs[4.0].driven) * 1.5, "the curve grows with speed (%.1f m at 4 m/s, %.1f m at 14 m/s)" % [float(runs[4.0].driven), float(runs[14.0].driven)])
+	t.less(float(runs[14.0].top), 15.0, "at 50 km/h the turn is gentle (%.1f degrees)" % float(runs[14.0].top))
+	# a car standing 1.6 m behind a body that stands pulls out round it: its turned body's inner front corner passes
+	# the body's side; on a long curve (begun at 8 m/s) it would not, so it brakes for it instead
+	var me := _body(0, 0)
+	me.merge({"lat": -3.3, "bias": 0.0, "from": "s1.1:0", "speed": 0.0, "k": {}})
+	Habits._curve(me, 0.0)
+	var stopped := _body(0, -5.6)
+	t.ok(Habits._clears(me, stopped, 1.6, 1.0), "from a stand the pull-out clears the body 1.6 m ahead (curve %.1f m)" % float(me.cl))
+	me.speed = 8.0
+	Habits._curve(me, 0.0)
+	t.ok(not Habits._clears(me, stopped, 1.6, 1.0), "a long curve (%.1f m) does not clear a body 1.6 m ahead" % float(me.cl))
+	me.speed = 1.0
+	me.cu = 0.1
+	me.lat = Habits.curve_at(me, 0.1).x
+	var host2 := SlideHost.new()
+	host2.bodies = [me]
+	host2.grid = TG.grid(host2.bodies, 24.0)
+	var yaw_before := atan(Habits.curve_at(me, 0.1).y)
+	me.yaw = yaw_before
+	Habits.slide(host2, me, 0, 1.0 / 60.0)
+	t.less(float(me.cl), 10.0, "slowed to a crawl, it takes the rest on a tighter curve (%.1f m)" % float(me.cl))
+	t.less(absf(float(me.yaw) - yaw_before), deg_to_rad(1.0), "and keeps its turn across the change (%.2f to %.2f degrees)" % [rad_to_deg(yaw_before), rad_to_deg(float(me.yaw))])
+	host2.free()
+
+
 func test_the_lanes_beside_a_piece() -> void:
 	t.ok(Array(Habits.siblings("s3815.2:1")) == ["s3815.3:1", "s3815.1:1"], "the lanes beside s3815.2:1 are lanes 3 and 1 of the same strip and part")
 	t.ok(Habits.siblings("oddname").is_empty(), "an id with no lane number has none")

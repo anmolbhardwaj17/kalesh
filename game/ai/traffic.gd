@@ -240,7 +240,7 @@ func info(with_agents := true) -> Dictionary:
 			var p: Dictionary = lanes.piece(a.piece)
 			var pos: Vector3 = a.p if bool(a.vis) else Vector3.ZERO
 			list.append({"id": a.id, "mode": a.mode, "kind": a.kind, "piece": a.piece, "modes": p.get("modes", []), "cls": p.get("cls", ""),
-				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat})
+				"pos": [pos.x, pos.y, pos.z], "speed": a.speed, "dist": a.dist, "model": a.get("model", ""), "held": a.held, "lat": a.lat, "yaw": a.get("yaw", 0.0), "steer": a.get("steer", 0.0), "head": [(a.get("hd", a.f) as Vector3).x, (a.get("hd", a.f) as Vector3).z]})
 	return {"on": running, "auto": auto, "count": agents.size(), "agents": list, "audit": audit, "models": models_used, "overlaps": overlaps(),
 		"zone": zone.info(now) if zone != null else null, "signals": signals.info(),
 		"cost": {"tickMs": snappedf(float(_cost.us) / maxf(1.0, float(_cost.n)) / 1000.0, 0.001), "tickMsMax": snappedf(float(_cost.max) / 1000.0, 0.001), "ticks": _cost.n}}
@@ -360,7 +360,7 @@ func _think(a: Dictionary, i: int, dt: float, focus: Vector3) -> bool:
 		return false
 	var k: Dictionary = a.k
 	var cruise: float = float(k.speed) * float(a.v0) * (0.5 if float(p.width) < TG.NARROW_M - 0.8 else 1.0) * (0.8 if float(a.hl) > 3.0 else 1.0)
-	var fr := TG.free_ahead(i, bodies, grid, CELL_M)
+	var fr := Habits.room_ahead(self, a, i)
 	var free := minf(fr.x, _gap_ahead(a, i, p))
 	# a red signal ahead: how far the front may still go
 	var hold := INF
@@ -533,8 +533,8 @@ func count_entry(a: Dictionary, p: Dictionary) -> void:
 		audit.turns[key] = int(audit.turns.get(key, 0)) + 1
 
 
-## Stands the body on the piece at distance s, facing along it, `lat` metres left of the lane's middle (kept left in
-## a narrow shared lane), and keeps its footprint (p, f, l) for the scan.
+## Stands the body on the piece at distance s, facing along it turned by its curve across the lane (P2-546), `lat`
+## metres left of the lane's middle (kept left in a narrow shared lane), and keeps its footprint (p, f, l) for the scan.
 func place(a: Dictionary, p: Dictionary) -> void:
 	var fr := TG.frame(p, float(a.s), float(a.hw), zone == null)
 	var dir: Vector3 = fr[1]
@@ -548,7 +548,7 @@ func place(a: Dictionary, p: Dictionary) -> void:
 	a.f = flat
 	a.l = left
 	a.vis = true
-	(a.node as Node3D).global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP), pos)
+	(a.node as Node3D).global_transform = Habits.pose(a, dir, pos)
 	Solid.put(a.node, bool(a.far))
 
 

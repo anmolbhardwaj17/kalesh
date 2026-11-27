@@ -73,15 +73,16 @@ static func grid(bodies: Array, cell: float) -> Dictionary:
 ## and index -1 when none. A body is in the way when its footprint reaches within SIDE_M of i's path. Where the
 ## paths cross (headings over about 45 degrees apart), the one with farther to go to the crossing gives way and stops
 ## before the other's path; the nearer one goes on. Bodies coming the other way pass by (keep left does the rest).
-static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float) -> Vector2:
+## `shift` scans from that many metres to i's left (P2-546: where a body moving over is headed).
+static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float, shift := 0.0) -> Vector2:
 	var A: Dictionary = bodies[i]
 	if not bool(A.vis):
 		return Vector2(INF, -1.0)
 	var best := INF
 	var lead := -1
-	var ap: Vector3 = A.p
 	var af: Vector3 = A.f
 	var al: Vector3 = A.l
+	var ap: Vector3 = (A.p as Vector3) + al * shift
 	var ahl := float(A.hl)
 	var ahw := float(A.hw)
 	var k := Vector2i(floori(ap.x / cell), floori(ap.z / cell))
@@ -97,14 +98,15 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float) -> Vec
 				if j == i:
 					continue
 				var B: Dictionary = bodies[j]
-				var r: Vector3 = (B.p as Vector3) - ap
+				# (P2-546) another body as drawn: turned on its curve across the lane, its middle at dp facing hd
+				var r: Vector3 = (B.get("dp", B.p) as Vector3) - ap
 				if absf(r.y) > 3.0:
 					continue
 				r.y = 0.0
 				var fwd := r.dot(af)
 				if fwd <= 0.0 or fwd > LOOK_M:
 					continue
-				var bf: Vector3 = B.f
+				var bf: Vector3 = B.get("hd", B.f)
 				var c := af.dot(bf)
 				if c < -0.7:
 					continue
@@ -144,8 +146,10 @@ static func free_ahead(i: int, bodies: Array, g: Dictionary, cell: float) -> Vec
 
 
 ## True when the lane beside body i, `shift` metres to its left (negative: right), is free for it to move over: no
-## body whose middle lies in that lane within `back` metres behind or `front` metres ahead of i's middle.
-static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: float, back: float, front: float) -> bool:
+## body whose middle lies in that lane within `back` metres behind or `front` metres ahead of i's middle (a turned
+## body by its drawn middle and corner). `yielding` (P2-546: i is already nosed out) lets a body behind i's middle
+## that stands or crawls (under 1 m/s) wait for i.
+static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: float, back: float, front: float, yielding := false) -> bool:
 	var A: Dictionary = bodies[i]
 	var ap: Vector3 = A.p
 	var af: Vector3 = A.f
@@ -160,31 +164,39 @@ static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: 
 				if j == i:
 					continue
 				var B: Dictionary = bodies[j]
-				var r: Vector3 = (B.p as Vector3) - ap
+				var r: Vector3 = (B.get("dp", B.p) as Vector3) - ap
 				if absf(r.y) > 3.0:
 					continue
 				var fwd := r.dot(af)
 				var reach := float(A.hl) + float(B.hl)
 				if fwd < -back - reach or fwd > front + reach:
 					continue
+				if yielding and fwd < 0.0 and float(B.get("speed", 0.0)) < 1.0:
+					continue
 				# anywhere in the band i sweeps counts (a body already moving over is in the way too), but not a body
 				# in line with i in its own lane: its leader and its follower stay where they are
 				var side := r.dot(al)
-				var clear := float(A.hw) + float(B.hw) + SIDE_M
+				var clear := float(A.hw) + float(B.hw) + float(B.hl) * absf(sin(float(B.get("yaw", 0.0)))) + SIDE_M
 				if side > minf(0.0, shift) - clear and side < maxf(0.0, shift) + clear and absf(side) > clear - SIDE_M * 0.5:
 					return false
 	return true
 
 
 ## Overlap depth of two footprints (separating axis test on the four box axes), each shrunk by `inset` a side; 0 when
-## they do not overlap.
+## they do not overlap. Agents are tested as drawn (P2-546: dp and hd, turned on a curve across the lane).
 static func box_overlap(A: Dictionary, B: Dictionary, inset: float) -> float:
-	var d: Vector3 = (B.p as Vector3) - (A.p as Vector3)
+	# (P2-546) the boxes as drawn: an agent turned on its curve across the lane stands at its drawn middle (dp) facing
+	# its drawn heading (hd)
+	var d: Vector3 = (B.get("dp", B.p) as Vector3) - (A.get("dp", A.p) as Vector3)
 	d.y = 0.0
 	var depth := INF
-	for ax: Vector3 in [A.f, A.l, B.f, B.l]:
-		var ra := half_on(A, ax) - inset
-		var rb := half_on(B, ax) - inset
+	var af: Vector3 = A.get("hd", A.f)
+	var bf: Vector3 = B.get("hd", B.f)
+	var al := Vector3(af.z, 0.0, -af.x)
+	var bl := Vector3(bf.z, 0.0, -bf.x)
+	for ax: Vector3 in [af, al, bf, bl]:
+		var ra := float(A.hl) * absf(af.dot(ax)) + float(A.hw) * absf(al.dot(ax)) - inset
+		var rb := float(B.hl) * absf(bf.dot(ax)) + float(B.hw) * absf(bl.dot(ax)) - inset
 		var o := ra + rb - absf(d.dot(ax))
 		if o <= 0.0:
 			return 0.0
