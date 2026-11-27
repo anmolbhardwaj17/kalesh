@@ -820,3 +820,6 @@ RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and name
 The traffic e-rickshaw is a procedural model (proc_veh_erickshaw) like the bus, truck and loader, because no owner model exists; picked, painted and worn by the vehicle set, its stand-in kept for --vehicle-models=off; the asset id model_veh_erickshaw still replaces it when delivered.
 ## 2026-11-28 South spine references (P2-589)
 Seven area sheets, one per zone, because the seven zones have different street types. Photos with people as the subject (a medical camp, shrine worshippers, a qawwali performance) were left out under the GAME.md respect rule. Lights with no free dated photo stay open with a labelled stand-in line, never an owner photo request.
+
+## 2026-11-28 Studs: white lane studs only on fast roads, glints keep their colour (P2-652)
+White lane and centre line studs only on motorway, trunk (NH) and decks; primary and secondary roads keep only the red left edge and amber median edge rows; undivided city centre lines get none. Glints are drawn mixed at the lens colour with the brightest channel capped, so red stays red and amber stays amber. Why: owner notes mmwzl8pob and mmwzlcp66.

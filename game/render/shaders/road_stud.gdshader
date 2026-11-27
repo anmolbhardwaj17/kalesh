@@ -38,14 +38,22 @@ varying float v_refl;
 vec3 refl_colour(float k) {
 	// prism plastic over a mirror backing: white, amber yellow, red (IRC:35 5.4)
 	if (k < 0.5) return vec3(0.86, 0.87, 0.84);
-	if (k < 1.5) return vec3(1.0, 0.58, 0.06);
-	return vec3(0.9, 0.06, 0.04);
+	if (k < 1.5) return vec3(1.0, 0.27, 0.0);
+	return vec3(0.95, 0.03, 0.02);
 }
 
 vec3 led_colour(float k) {
 	if (k < 0.5) return vec3(0.9, 0.95, 1.0);
-	if (k < 1.5) return vec3(1.0, 0.55, 0.05);
-	return vec3(1.0, 0.05, 0.02);
+	if (k < 1.5) return vec3(1.0, 0.27, 0.0);
+	return vec3(1.0, 0.03, 0.02);
+}
+
+// the brightest channel of the face's light held under the glow threshold (P2-652): a lens driven past 1 clips and
+// its weak channels catch up, so amber and red would wash toward white
+uniform float emit_cap = 0.92;
+vec3 cap_hue(vec3 e) {
+	float m = max(e.r, max(e.g, e.b));
+	return m > emit_cap ? e * (emit_cap / m) : e;
 }
 
 // the retro return at a point `p` with reflector faces along `ax` (both ways), seen from `eye`
@@ -128,6 +136,6 @@ void fragment() {
 		ROUGHNESS = rough;
 		METALLIC = metal;
 		SPECULAR = 0.5;
-		EMISSION = emit;
+		EMISSION = cap_hue(emit);
 	}
 }
