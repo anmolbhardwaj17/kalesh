@@ -803,3 +803,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 13:43 [P2-537] added: test_streaming flake: concurrent Godot test runs share user://stream_test/ (type bug)
 - 2026-11-27 13:43 [P2-538] added: Checkpoint 813c6604 small findings: paint sheet folder, first six paints, far rectangle, lamp close view (type vehicle)
 - 2026-11-27 13:44 [P2-537] start (attempt 1): test_streaming flake: concurrent Godot test runs share user://stream_test/
+- 2026-11-27 14:03 mentor message mmwyq4y5v handled (triage answer): Three builds: P2-517 driving stutters, P2-535 car badges and draw calls, P2-537 test folders (merging). Golden fixes, whole map and PD-02 wait for the scaling fixes.
