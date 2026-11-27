@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:02:58.227Z",
+  "updated": "2026-11-27T15:03:02.526Z",
   "phases": [
     {
       "id": "P0",
@@ -7095,7 +7095,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "P2-577: this is also the zone batch reference for B13 (JP-05, JP-H1, JP-H2) and for KG-S1 in B10; P2-617 and P2-605 depend on it. It can run early in the district prep lane (no game run)."
+      ],
       "created": "2026-11-15T03:12:00.067Z",
       "type": "art"
     },
