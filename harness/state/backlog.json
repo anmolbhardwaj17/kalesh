@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:30:58.943Z",
+  "updated": "2026-11-27T23:31:03.256Z",
   "phases": [
     {
       "id": "P0",
@@ -15304,7 +15304,8 @@
         "Polish (checkpoint 813c6604): imported car paint has no clear coat or sky reflection and no grime on sills and bumpers (Dzire critic material 6.5, wear 6). A gloss variant and a wear pass for the platform paint class.",
         "Checkpoint ee7ccae4: all four imported cars score 6.5 on paint (flat satin, no clear coat or sky reflection) and 6 on wear; the platform paint class needs a clear coat and a wear pass.",
         "Checkpoint 2026-11-28 polish: wear on the Dzire cabin (veh_sedan_desire 6.81, wear 5.5) and the Gurudwara white wall (lm_gurudwara 6.81, wear 5.5); the saturated flat orange median stripe at Nizamuddin; the Dhaula Kuan planting spot camera stands against a pier (P2-474 holds the spot fix). Flake: tools/inspector/page.test.mjs afterAll hook times out at 10 s under load 50 to 70 (passes alone).",
-        "From P2-638: the Bichhoo A-pillar dark notch and headliner grab-handle sliver (a second cabin fine box costs about 1,000 triangles, 3,000 margin); the Balloono cockpit eye sits 10 cm right of the wheel axis; cover badge chrome reads bright at 0.6 m on the Balloono and Yatriga."
+        "From P2-638: the Bichhoo A-pillar dark notch and headliner grab-handle sliver (a second cabin fine box costs about 1,000 triangles, 3,000 margin); the Balloono cockpit eye sits 10 cm right of the wheel axis; cover badge chrome reads bright at 0.6 m on the Balloono and Yatriga.",
+        "From P2-652: an independent critic score for the road stud once a dated Delhi stud photo is found; a 0.41% flicker at walk CP-05 w01_d15_day; the gali_foot lookproof walk stalls at 92 of 255 m; check whether Ring Road is tagged trunk (white lane studs) or primary."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
