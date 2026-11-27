@@ -658,3 +658,9 @@ By: builder P2-449.
 Decision: rig_merge.gd draws every rig part that hides past HIDE_M as one skinned surface with a bone per part, the part nodes kept as hidden pose proxies (a mono_fwd rig 25 surfaces down to 5). The plate sheet grows to 256 x 128 for a parody maker mark, Maroota (a chrome ring and wind gusts on opaque dark enamel), placed over the Dzire's and Ertiga's erased grille and tail marks and used by the next four imports.
 Why: merging by hand per part pair would save a few calls and break again with each new part; a skeleton keeps every part's own pose (lengths stretch through bone scale) at one draw call. The erased marks left hollows that read as the real badge; a cut-out cell shows them through, an opaque oval covers them.
 By: builder P2-535.
+
+## 2026-11-27 First-use costs of street life paid at game start (P2-540)
+- Decision: the traffic's costly kinds (stand-in shapes, the procedural bus) put one body on the shelf a second while no zone runs, and the people make the crowd's bodies and the animals' nodes one part a tick while every zone sleeps; a zone that starts before that still warms each costly kind alone in a tick before its fill. A traffic body of a delivered model shares the model's mesh, its paint as surface overrides and its headlamp pool as a child node.
+- Why: at 200 km/h into PD-01 the first stand-in body cost 22 to 33 ms (pipelines made as its node entered the tree), the crowd's and animals' first nodes 12 to 25 ms a tick, and every painted copy of a model mesh 4 to 10 ms (read back from the GPU). Made at the start they cost frames nobody drives through; stream_200_pd01 went from 1 to 3 frames over 33 ms to 0.
+By: builder P2-540.
+

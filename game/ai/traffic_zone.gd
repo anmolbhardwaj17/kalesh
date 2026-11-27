@@ -38,6 +38,10 @@ var started := 0.0
 ## The fill still to put down: [[kind, piece id, distance]], and the spare bodies still to make: [kind].
 var plan: Array = []
 var spare: Array = []
+## (P2-540) The kinds the fill and the sources put down: the first body of a costly one (traffic_bodies.gd warm) is
+## made on the shelf alone in a tick before the fill (a stand-in shape's first node cost 22 ms in one frame, on top of
+## the tick that put the fill down). Most were made as the game started (traffic_bodies.gd early).
+var warm: Array = []
 var _rng := RandomNumberGenerator.new()
 var _off := Vector2.ZERO
 var _box := Rect2()
@@ -173,9 +177,13 @@ func _piece_of(spec: Dictionary) -> String:
 ## One sim tick: each source puts its next vehicle down when its time has come and the start of its piece is free.
 func step(_dt: float, now: float) -> void:
 	_lines()
-	# (P2-517) a new body costs 3 to 20 ms (its paint and lamp pool made): a second one only when the first was cheap
-	# (a body off the shelf), or a car coming in at speed drops frames of 30 to 47 ms as the zone fills
+	# (P2-517) a new body cost 3 to 20 ms (its paint and lamp pool made; about 1 ms since P2-540 shares the model's
+	# mesh): a second one only when the first was cheap, or a car coming in at speed drops frames as the zone fills
 	var t0 := Time.get_ticks_usec()
+	# (P2-540) a costly kind's first body alone in its tick, before any body of the fill or the sources
+	while not warm.is_empty():
+		if Bodies.warm(traffic, str(warm.pop_back())):
+			return
 	for n in FILL_PER_TICK:
 		if n > 0 and Time.get_ticks_usec() - t0 > FILL_US:
 			break
@@ -212,6 +220,12 @@ func step(_dt: float, now: float) -> void:
 ## street in use). step() puts the planned vehicles down a few a tick. Answers how many it planned.
 func fill(focus: Vector3) -> int:
 	var put := 0
+	warm.clear()
+	for s: Dictionary in sources:
+		var sp: Dictionary = s.spec
+		for k: String in ([sp.kind] if sp.has("kind") else (d.get("mixes", {}) as Dictionary).get(str(sp.get("mix", "")), {}).keys()):
+			if not k in warm:
+				warm.append(k)
 	for kind: String in d.get("spares", {}):
 		for n in int(d.spares[kind]):
 			spare.append(kind)
@@ -253,6 +267,8 @@ func fill(focus: Vector3) -> int:
 			if Vector2(at.x - focus.x, at.z - focus.z).length() < CLEAR_M:
 				continue
 			plan.append([kind, pid, s_on])
+			if not kind in warm:
+				warm.append(kind)
 			put += 1
 			s.spawned = int(s.spawned) + 1
 			s.kinds[kind] = int(s.kinds.get(kind, 0)) + 1
