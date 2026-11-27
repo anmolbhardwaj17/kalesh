@@ -133,6 +133,15 @@ describe('studygate.mjs pure logic', () => {
     expect(zoneStatus('PD-01', c).frames.entries).not.toContain('pd02_chowk_east');
   });
 
+  it('the real repo: PD-07 has its place pd07 in chandni_chowk_galis and its own board entry in three lights, shared with PD-05 and PD-06 (P2-367)', () => {
+    const c = loadStudyContext(REPO);
+    const s = zoneStatus('PD-07', c);
+    expect(s.parts.find((p) => p.area === 'chandni_chowk_galis').places).toEqual([{ zone: 'PD-07', place: 'pd07' }]);
+    expect(s.frames.entries).toEqual(['pd07_old_city_lane']);
+    for (const z of ['PD-05', 'PD-06']) expect(zoneStatus(z, c).frames.entries).toContain('pd07_old_city_lane');
+    expect(zoneStatus('PD-01', c).frames.entries).not.toContain('pd07_old_city_lane');
+  });
+
   it('a broken facts file or blueprint counts as missing; an open-ground blueprint with only clear rings counts', () => {
     fs.writeFileSync(path.join(root, 'harness/design/areas/alpha_layout_facts.json'), JSON.stringify(factsFile('alpha', ['XA-01'], [])));
     fs.writeFileSync(path.join(root, 'harness/data/blueprints/gamma.json'), '{ not json');

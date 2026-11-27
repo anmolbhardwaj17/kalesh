@@ -62,4 +62,21 @@ describe('zone_ground.mjs', () => {
     const rows = zoneGround(z.zone, net.pieces, { offset: tileOffset(ROOT) });
     expect(rows.filter((r) => !r.ok)).toEqual([]);
   });
+  it('the real PD-07 record (P2-367): 6 eye views at 1.7 m, one at 1.4 m in an auto, 1 top view, all inside box_km and the four PD-07 tiles, every eye view on walkable ground', () => {
+    const z = loadZone('PD-07', ROOT);
+    expect(z.ok, z.reason).toBe(true);
+    expect(z.zone.views.filter((v) => v[3] === -1)).toHaveLength(1);
+    const eye = z.zone.views.filter((v) => v[3] !== -1);
+    expect(eye.filter((v) => v[4] === 1.7)).toHaveLength(6);
+    expect(eye.filter((v) => v[4] === 1.4).map((v) => v[0])).toEqual(['pd07_auto_shortcut']);
+    const tiles = new Set(['-2_-17', '-1_-17', '0_-17', '-1_-18']);
+    const [ox, oz] = tileOffset(ROOT);
+    for (const v of z.zone.views) {
+      const kx = (v[1] - ox) / 1000, ky = -(v[2] - oz) / 1000;
+      expect(tiles.has(`${Math.floor(kx / 0.25)}_${-Math.ceil(ky / 0.25)}`), v[0]).toBe(true);
+    }
+    const net = JSON.parse(fs.readFileSync(path.join(ROOT, NETWORK_FILE), 'utf8'));
+    const rows = zoneGround(z.zone, net.pieces, { offset: tileOffset(ROOT) });
+    expect(rows.filter((r) => !r.ok)).toEqual([]);
+  });
 });

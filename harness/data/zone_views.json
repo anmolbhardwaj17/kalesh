@@ -192,5 +192,53 @@
     }
    }
   }
+ },
+ "PD-07": {
+  "_note": "Kagazi Bazaar and Kitab Sadak (P2-367, block sheet: brass, paper, wedding cards, schoolbooks; the deepest Metro station; anchor the crossroads with the Metro stair and the brass pots stacked to the first floor; the M01 gali shortcut runs through it). box_km: the hull of the four PD-07 tiles -2_-17, -1_-17, 0_-17, -1_-18 (x -0.5 to 0.25, y 4.0 to 4.5); every view stands inside one of the four. The study and its numbers: harness/data/blueprints/chandni_chowk_galis.json place pd07. Every eye view stands on walkable ground of final_network.json: node tools/plots/zone_ground.mjs --zone PD-07.",
+  "area": "chandni_chowk_galis",
+  "box_km": [-0.5, 0.25, 4, 4.5],
+  "views": [
+   ["pd07_top", 591.6, -3657.8, -1, 320],
+   ["pd07_crossroads", 741.6, -3703.8, 267, 1.7],
+   ["pd07_kitab_south", 587.6, -3919.3, 151, 1.7],
+   ["pd07_auto_shortcut", 591.6, -3651.8, 249, 1.4],
+   ["pd07_kagazi_east", 461.6, -3601.8, 67, 1.7],
+   ["pd07_hauz_qazi", 366.6, -3561.8, 247, 1.7],
+   ["pd07_lal_kuan_mouth", 312.6, -3548.8, 225, 1.7],
+   ["pd07_gali_than_singh", 520.6, -3603.8, 333, 1.7]
+  ],
+  "rings": {
+   "_note": "The plot pass has no PD-07 rings yet: the PD-07 dressing task draws pd07_kagazi along Kagazi Bazaar and pd07_kitab along Kitab Sadak; until then zone_report finds nothing to count.",
+   "pd07_kagazi": {"group": "kagazi", "m": 549},
+   "pd07_kitab": {"group": "kitab", "m": 379}
+  },
+  "places": ["pd07_crossroads"],
+  "report": {"blueprint": "pd07", "file": "harness/reports/zones/PD-07_placement.json"},
+  "_life": "no life record yet: the lanes have no traffic zone in game/data/traffic/zones.json (the PD-07 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for a wholesale bazaar lane; every number from the PD-07 photos (blueprint pd07 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {"ring": "pd07_kagazi", "allow": ["auto", "scooter", "moto", "cycle_rick", "erick", "cycle"]},
+    "no_car": {"ring": "pd07_kagazi", "deny": ["car"]}
+   },
+   "row8": {"kinds": ["handcart"], "areas": ["pd07_kagazi"], "ring": "pd07_kagazi", "per100": [3,8]},
+   "row10": {
+    "views": {
+     "pd07_crossroads": "lane",
+     "pd07_kitab_south": "lane",
+     "pd07_auto_shortcut": "lane",
+     "pd07_kagazi_east": "lane",
+     "pd07_hauz_qazi": "lane",
+     "pd07_lal_kuan_mouth": "lane",
+     "pd07_gali_than_singh": "lane"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day the jam of pd07_day_p1, dusk pd07_dusk_p1, night a wholesale lane after the shutters come down (pd07_night_p1 is the busy end)",
+    "ranges": {
+     "day": {"lane": [30,80,0]},
+     "dusk": {"lane": [25,70,0]},
+     "night": {"lane": [8,30,0]}
+    }
+   }
+  }
  }
 }
