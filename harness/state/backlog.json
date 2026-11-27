@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T20:38:56.330Z",
+  "updated": "2026-11-27T20:50:50.131Z",
   "phases": [
     {
       "id": "P0",
@@ -24722,12 +24722,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T17:58:29.835Z",
       "type": "vehicle",
-      "started": "2026-11-27T17:58:59.037Z"
+      "started": "2026-11-27T17:58:59.037Z",
+      "done": "2026-11-27T20:50:50.068Z",
+      "summary": "Cockpit interiors: the eye-keep stays on cabin triangles, gentle.shell keeps level 1 shells (body.test 24/24, limit unchanged); hub marks erased on Desire, Eeco, Aalu (chrome gone on Bichhoo, Balloono, Yatriga, reliefs remain); seven packs rebuilt, all under the 277,000 cap, traffic levels within 30 triangles. Checked (orchestrator, merged tree): body.test 24/24, Bichhoo cockpit shot read (clean dash, wheel, headliner; faint hub relief, light streaks on the right A-pillar). Leftovers in P2-639. PR #371.",
+      "commit": "9aa02348e"
     },
     {
       "id": "P2-631",
