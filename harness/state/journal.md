@@ -808,3 +808,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 14:16 [P2-539] added: Imported cars: black square in the Dzire's open boot, level 1 gap audit (type vehicle)
 - 2026-11-27 14:16 [P2-535] partial: Black square in the Dzire's open boot not fixed; level 1 gap audit not touched (follow-up P2-539, lane cars)
 - 2026-11-27 14:24 [P2-540] added: stream_200_pd01: last 3 frames over 33 ms (first traffic body, two people ticks) (type system)
+- 2026-11-27 14:33 [P2-517] partial: stream_200_pd01 still 3 frames over 33 ms; people GPU cost at the crossing chowk 0.605 to 0.612 ms on the 0.6 ms line (main 0.577) (follow-up P2-540, lane main)
