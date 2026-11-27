@@ -2,6 +2,947 @@
  "_doc": "People zones (P2-162, game/ai/people.gd; the seed of the P3 crowds, which will lay people over the city from the life schedule and the nav export). A zone is a piece of the map with people in it: it wakes when the camera is within activate_m of centre_km and its ground is attached, and sleeps beyond sleep_m. Points are game km of final_network.json (x east, y north; world metres = km x 1000 plus the tile index offset). paths: strips of footpath people walk (pts_km the centre line, half the walkable half width in metres, n the walkers by day; dusk and night when they differ from n times 1.2 and n times night_share; tags the roles its walkers draw looks for; door true: walkers may leave at its open ends in view). A path end within join_m of another path's end, or of its line, joins it; an end that joins nothing is a portal where walkers leave and arrive, out of sight. stands: groups of standing people inside ring_km or along line_km (n by day, dusk, night; groups the sizes drawn; poses the weights for people alone: idle, phone, wait, hail, lean; face_km where people alone look; tags, sex and female_share who they are; gap metres between people on a line). spots: one anchored person (at_km, face_km or heading in degrees, pose, tags, sex, when the lights it is there in); a sit spot needs a real seat 0.3 to 0.62 m high there or it is left out. Nothing here places a person blindly: every path cell, stand slot and spot is asked of the world when the zone wakes (colliders, placed things and trees, live lanes: game/ai/people_scan.gd) and a place that is taken is skipped, so new street dressing never ends up inside a person. The paths were drawn from the stand-on plan (tools/people/survey_map.mjs). animals (game/ai/street_animals.gd): pigeons in flocks inside ring_km and dogs asleep at points_km, n by light (row 12). Counts: GOLDEN_STREET.md section 6 rows 10 and 11. Respect rule: nobody stands at the temple fronts as decoration, nobody sleeps on the street as a prop.",
  "version": 1,
  "zones": {
+  "pd02": {
+   "name": "Chandni Chowk east half: the fountain chowk and Gurudwara Sis Ganj Sahib (PD-02)",
+   "_doc": "P2-373 (blueprint pd02 rows 10 and 11, owner photos 01 and C11 to C12: the busiest street of the game). Lines from harness/data/blueprints/chandni_chowk_main.json pd02.lines: each walking piece is 6.6 m, its cycle rickshaws keep mostly to the inner lane (game/data/traffic/zones.json pd02), so the walks run on the outer lane and the paving beyond it, the shop-front walk 5.5 to 8 m out. Most people stand and walk between x 0.06 and 0.46, where the fixed views look. Respect rule: nobody stands at the gurudwara front as decoration; people only walk in and out of its gate, at every light (it never shuts).",
+   "centre_km": [
+    0.26,
+    4.8
+   ],
+   "activate_m": 300,
+   "sleep_m": 520,
+   "seed": 373,
+   "join_m": 1.5,
+   "night_share": 0.08,
+   "female_share": 0.4,
+   "bounds_km": [
+    [
+     0,
+     4.77
+    ],
+    [
+     0.53,
+     4.84
+    ]
+   ],
+   "corridor_km": [
+    [
+     0.02,
+     4.7976
+    ],
+    [
+     0.513,
+     4.7712
+    ],
+    [
+     0.513,
+     4.8044
+    ],
+    [
+     0.02,
+     4.832
+    ]
+   ],
+   "views": {
+    "chowk": [
+     "pd02_dome_from_east",
+     "pd02_fountain_e",
+     "pd02_hcsen_mouth",
+     "pd02_walk_n_east",
+     "pd02_west_fronts"
+    ],
+    "across": [
+     "pd02_gurudwara_front",
+     "pd02_dariba_mouth"
+    ]
+   },
+   "paths": [
+    {
+     "id": "walk_s_w",
+     "what": "the south walking piece west of the fixed views: its outer lane and the paving to the side line",
+     "pts_km": [
+      [
+       0.03,
+       4.8077
+      ],
+      [
+       0.06,
+       4.806
+      ],
+      [
+       0.09,
+       4.8044
+      ]
+     ],
+     "half": 1.1,
+     "n": 3,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "porter",
+      "student"
+     ]
+    },
+    {
+     "id": "walk_s",
+     "what": "the south walking piece from Katara Nawab to past the gurudwara, the busiest stretch: its outer lane and the paving to the side line",
+     "pts_km": [
+      [
+       0.09,
+       4.8044
+      ],
+      [
+       0.1275,
+       4.8023
+      ],
+      [
+       0.165,
+       4.8002
+      ],
+      [
+       0.2025,
+       4.7982
+      ],
+      [
+       0.24,
+       4.7961
+      ],
+      [
+       0.2775,
+       4.7941
+      ],
+      [
+       0.315,
+       4.792
+      ],
+      [
+       0.3525,
+       4.7899
+      ],
+      [
+       0.39,
+       4.7879
+      ]
+     ],
+     "half": 1.1,
+     "n": 52,
+     "night": 6,
+     "tags": [
+      "shopper",
+      "porter",
+      "student",
+      "tourist"
+     ]
+    },
+    {
+     "id": "walk_s_e",
+     "what": "the south walking piece east of the gurudwara to the golden Chowk",
+     "pts_km": [
+      [
+       0.39,
+       4.7879
+      ],
+      [
+       0.4283,
+       4.7858
+      ],
+      [
+       0.4667,
+       4.7836
+      ],
+      [
+       0.505,
+       4.7815
+      ]
+     ],
+     "half": 1.1,
+     "n": 6,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "porter",
+      "student"
+     ]
+    },
+    {
+     "id": "walk_n_w",
+     "what": "the north walking piece west of the fixed views",
+     "pts_km": [
+      [
+       0.03,
+       4.8226
+      ],
+      [
+       0.06,
+       4.821
+      ],
+      [
+       0.09,
+       4.8193
+      ]
+     ],
+     "half": 1.1,
+     "n": 3,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "porter",
+      "student"
+     ]
+    },
+    {
+     "id": "walk_n",
+     "what": "the north walking piece from the west fronts past the fountain chowk to the fronts opposite the gurudwara, the busiest stretch",
+     "pts_km": [
+      [
+       0.09,
+       4.8193
+      ],
+      [
+       0.1275,
+       4.8172
+      ],
+      [
+       0.165,
+       4.8151
+      ],
+      [
+       0.2025,
+       4.8131
+      ],
+      [
+       0.24,
+       4.811
+      ],
+      [
+       0.2775,
+       4.8089
+      ],
+      [
+       0.315,
+       4.8068
+      ],
+      [
+       0.3525,
+       4.8048
+      ],
+      [
+       0.39,
+       4.8027
+      ]
+     ],
+     "half": 1.1,
+     "n": 52,
+     "night": 6,
+     "tags": [
+      "shopper",
+      "porter",
+      "student",
+      "tourist"
+     ]
+    },
+    {
+     "id": "walk_n_e",
+     "what": "the north walking piece east of the gurudwara to the golden Chowk",
+     "pts_km": [
+      [
+       0.39,
+       4.8027
+      ],
+      [
+       0.4283,
+       4.8006
+      ],
+      [
+       0.4667,
+       4.7985
+      ],
+      [
+       0.505,
+       4.7963
+      ]
+     ],
+     "half": 1.1,
+     "n": 6,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "porter",
+      "student"
+     ]
+    },
+    {
+     "id": "fronts_n",
+     "what": "the north shop-front walk, past the open shops (plots N2 to N4); it ends at x 0.322 short of the tree on the walk at x 0.33 (a walker stood in its trunk, P2-373)",
+     "pts_km": [
+      [
+       0.09,
+       4.8242
+      ],
+      [
+       0.1287,
+       4.8221
+      ],
+      [
+       0.1673,
+       4.8199
+      ],
+      [
+       0.206,
+       4.8178
+      ],
+      [
+       0.2447,
+       4.8156
+      ],
+      [
+       0.2833,
+       4.8135
+      ],
+      [
+       0.322,
+       4.8114
+      ]
+     ],
+     "half": 0.9,
+     "n": 12,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ]
+    },
+    {
+     "id": "fronts_sw",
+     "what": "the south shop-front walk west of the masjid and the Kotwali (plot S5)",
+     "pts_km": [
+      [
+       0.09,
+       4.7995
+      ],
+      [
+       0.134,
+       4.797
+      ],
+      [
+       0.178,
+       4.7946
+      ],
+      [
+       0.222,
+       4.7922
+      ]
+     ],
+     "half": 0.9,
+     "n": 8,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ]
+    },
+    {
+     "id": "fronts_se",
+     "what": "the south shop-front walk east of the gurudwara (plot S1)",
+     "pts_km": [
+      [
+       0.342,
+       4.7856
+      ],
+      [
+       0.381,
+       4.7835
+      ],
+      [
+       0.42,
+       4.7813
+      ]
+     ],
+     "half": 0.9,
+     "n": 4,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ]
+    },
+    {
+     "id": "cross_w",
+     "what": "across the Chowk west of the fountain chowk",
+     "pts_km": [
+      [
+       0.15,
+       4.8011
+      ],
+      [
+       0.15,
+       4.816
+      ]
+     ],
+     "half": 0.9,
+     "n": 3,
+     "night": 0,
+     "tags": [
+      "shopper",
+      "student"
+     ]
+    },
+    {
+     "id": "cross_k2",
+     "what": "across the Chowk at the fountain chowk, from the H.C. Sen Marg mouth to the south walk",
+     "pts_km": [
+      [
+       0.266,
+       4.7947
+      ],
+      [
+       0.266,
+       4.8096
+      ]
+     ],
+     "half": 1,
+     "n": 5,
+     "night": 1,
+     "tags": [
+      "shopper",
+      "tourist",
+      "student"
+     ]
+    },
+    {
+     "id": "cross_e",
+     "what": "across the Chowk at the gurudwara gate, to the north fronts opposite",
+     "pts_km": [
+      [
+       0.31,
+       4.7923
+      ],
+      [
+       0.31,
+       4.8071
+      ]
+     ],
+     "half": 0.9,
+     "n": 4,
+     "night": 2,
+     "tags": [
+      "shopper",
+      "office",
+      "tourist"
+     ]
+    },
+    {
+     "id": "gurudwara_gate",
+     "what": "in and out of the gateway of Gurudwara Sis Ganj Sahib (plot S3; a door: people pass in out of sight, never stand there)",
+     "pts_km": [
+      [
+       0.292,
+       4.7933
+      ],
+      [
+       0.292,
+       4.79
+      ]
+     ],
+     "half": 1.2,
+     "n": 8,
+     "night": 4,
+     "tags": [
+      "shopper",
+      "tourist",
+      "office",
+      "student"
+     ],
+     "door": true
+    }
+   ],
+   "stands": [
+    {
+     "id": "shops_n_e",
+     "what": "shoppers and shopkeepers at the north fronts opposite the gurudwara (plot N2)",
+     "ring_km": [
+      [
+       0.29,
+       4.8119
+      ],
+      [
+       0.38,
+       4.807
+      ],
+      [
+       0.38,
+       4.8093
+      ],
+      [
+       0.29,
+       4.8142
+      ]
+     ],
+     "n": 12,
+     "night": 0,
+     "groups": [
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 4,
+      "phone": 2,
+      "wait": 2
+     },
+     "face_km": [
+      0.33,
+      4.8
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "shops_n_w",
+     "what": "shoppers at the north fronts west of H.C. Sen Marg (plot N4)",
+     "ring_km": [
+      [
+       0.1,
+       4.8224
+      ],
+      [
+       0.24,
+       4.8147
+      ],
+      [
+       0.24,
+       4.817
+      ],
+      [
+       0.1,
+       4.8247
+      ]
+     ],
+     "n": 12,
+     "night": 0,
+     "groups": [
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 4,
+      "phone": 2,
+      "wait": 2
+     },
+     "face_km": [
+      0.17,
+      4.81
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "shops_s_w",
+     "what": "shoppers at the south fronts west of the masjid (plot S5)",
+     "ring_km": [
+      [
+       0.1,
+       4.8001
+      ],
+      [
+       0.22,
+       4.7935
+      ],
+      [
+       0.22,
+       4.7912
+      ],
+      [
+       0.1,
+       4.7978
+      ]
+     ],
+     "n": 10,
+     "night": 0,
+     "groups": [
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 4,
+      "phone": 2,
+      "wait": 2
+     },
+     "face_km": [
+      0.16,
+      4.815
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "shops_s_e",
+     "what": "shoppers at the south fronts east of the gurudwara (plot S1)",
+     "ring_km": [
+      [
+       0.345,
+       4.7866
+      ],
+      [
+       0.4,
+       4.7836
+      ],
+      [
+       0.4,
+       4.7813
+      ],
+      [
+       0.345,
+       4.7843
+      ]
+     ],
+     "n": 6,
+     "night": 0,
+     "groups": [
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 4,
+      "phone": 2,
+      "wait": 2
+     },
+     "face_km": [
+      0.37,
+      4.79
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "line_n",
+     "what": "people by the kiosks and lamps of the north side line",
+     "ring_km": [
+      [
+       0.1,
+       4.8202
+      ],
+      [
+       0.38,
+       4.8048
+      ],
+      [
+       0.38,
+       4.8064
+      ],
+      [
+       0.1,
+       4.8218
+      ]
+     ],
+     "n": 16,
+     "night": 1,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.24,
+      4.8
+     ],
+     "tags": [
+      "shopper",
+      "tourist",
+      "student"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "line_s",
+     "what": "people by the kiosks and lamps of the south side line west of the masjid",
+     "ring_km": [
+      [
+       0.1,
+       4.8023
+      ],
+      [
+       0.222,
+       4.7956
+      ],
+      [
+       0.222,
+       4.794
+      ],
+      [
+       0.1,
+       4.8007
+      ]
+     ],
+     "n": 9,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.16,
+      4.81
+     ],
+     "tags": [
+      "shopper",
+      "tourist",
+      "student"
+     ],
+     "female_share": 0.42
+    },
+    {
+     "id": "line_se",
+     "what": "people by the kiosks of the south side line east of the gurudwara",
+     "ring_km": [
+      [
+       0.345,
+       4.7888
+      ],
+      [
+       0.39,
+       4.7864
+      ],
+      [
+       0.39,
+       4.7848
+      ],
+      [
+       0.345,
+       4.7872
+      ]
+     ],
+     "n": 4,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      2
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.37,
+      4.79
+     ],
+     "tags": [
+      "shopper",
+      "tourist",
+      "student"
+     ]
+    },
+    {
+     "id": "hcsen_mouth",
+     "what": "people at the H.C. Sen Marg mouth onto the fountain chowk (plot N3)",
+     "ring_km": [
+      [
+       0.25,
+       4.8119
+      ],
+      [
+       0.282,
+       4.8102
+      ],
+      [
+       0.282,
+       4.8143
+      ],
+      [
+       0.25,
+       4.816
+      ]
+     ],
+     "n": 9,
+     "night": 1,
+     "groups": [
+      1,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 2,
+      "phone": 1,
+      "wait": 2
+     },
+     "face_km": [
+      0.254,
+      4.803
+     ],
+     "tags": [
+      "shopper",
+      "tourist",
+      "student",
+      "porter"
+     ]
+    },
+    {
+     "id": "night_tea_w",
+     "what": "a few people round a tea seller at the north side line west of the fountain chowk, after the shutters come down",
+     "ring_km": [
+      [
+       0.115,
+       4.8196
+      ],
+      [
+       0.13,
+       4.8188
+      ],
+      [
+       0.13,
+       4.8202
+      ],
+      [
+       0.115,
+       4.821
+      ]
+     ],
+     "n": 0,
+     "dusk": 0,
+     "night": 3,
+     "groups": [
+      3
+     ],
+     "poses": {
+      "idle": 1
+     },
+     "tags": [
+      "vendor",
+      "porter",
+      "driver"
+     ],
+     "sex": "m"
+    },
+    {
+     "id": "night_tea",
+     "what": "a few people round a tea seller at the H.C. Sen Marg mouth after the shutters come down",
+     "ring_km": [
+      [
+       0.268,
+       4.8115
+      ],
+      [
+       0.28,
+       4.8109
+      ],
+      [
+       0.28,
+       4.8134
+      ],
+      [
+       0.268,
+       4.814
+      ]
+     ],
+     "n": 0,
+     "dusk": 0,
+     "night": 3,
+     "groups": [
+      3
+     ],
+     "poses": {
+      "idle": 1
+     },
+     "tags": [
+      "vendor",
+      "porter",
+      "driver"
+     ],
+     "sex": "m"
+    }
+   ],
+   "spots": [
+    {
+     "id": "kotwali_guard",
+     "what": "a constable outside the Kotwali beside Sunehri Masjid (plot S4)",
+     "at_km": [
+      0.232,
+      4.7941
+     ],
+     "face_km": [
+      0.232,
+      4.8
+     ],
+     "pose": "idle",
+     "tags": [
+      "guard"
+     ],
+     "sex": "m",
+     "when": [
+      "day",
+      "dusk",
+      "night"
+     ]
+    }
+   ],
+   "animals": [
+    {
+     "id": "chowk_dogs",
+     "kind": "dog",
+     "what": "street dogs asleep by the shut fronts at night (photo C3, the fountain chowk at 02:35)",
+     "points_km": [
+      [
+       0.2,
+       4.8178
+      ],
+      [
+       0.4,
+       4.7827
+      ]
+     ],
+     "n": {
+      "day": 0,
+      "dusk": 0,
+      "night": 1
+     }
+    }
+   ]
+  },
   "pd01": {
    "name": "Netaji Subhash Marg at the Red Fort crossing, the mouth of Chandni Chowk and the Lahori Gate forecourt (PD-01, the golden street)",
    "centre_km": [

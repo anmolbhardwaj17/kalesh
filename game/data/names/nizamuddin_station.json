@@ -1,0 +1,970 @@
+{
+ "area": "nizamuddin_station",
+ "note": "Invented sign names for the station concourse, platforms and bus stand of SS-06: counters, halls, stalls, porters, bus and auto stands and the forecourt shops. Wording is generic railway wording, no brand (P2-589).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform One Exit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform One Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform One Stairs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform One Bridge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Two Exit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Two Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Two Stairs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Two Bridge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Three Exit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Three Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Three Stairs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Three Bridge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Four Exit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Four Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Four Stairs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Four Bridge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Five Exit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Five Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Five Stairs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Five Bridge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Six Exit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Six Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Six Stairs"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "platform",
+   "text": {
+    "latn": "Platform Six Bridge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Reservation Counter",
+    "deva": "आरक्षण काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Reservation Office",
+    "deva": "आरक्षण कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Reservation Window"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Reservation Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Enquiry Counter",
+    "deva": "पूछताछ काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Enquiry Office",
+    "deva": "पूछताछ कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Enquiry Window"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Enquiry Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Parcel Counter",
+    "deva": "पार्सल काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Parcel Office",
+    "deva": "पार्सल कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Parcel Window"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Parcel Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Ticket Counter",
+    "deva": "टिकट काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Ticket Office",
+    "deva": "टिकट कार्यालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Ticket Window"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Ticket Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Waiting Hall",
+    "deva": "प्रतीक्षालय हॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Waiting Room",
+    "deva": "प्रतीक्षालय रूम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Waiting Lounge"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Waiting Area"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Retiring Hall",
+    "deva": "विश्राम हॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Retiring Room",
+    "deva": "विश्राम रूम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Retiring Lounge"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Retiring Area"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Rest Hall",
+    "deva": "रेस्ट हॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Rest Room",
+    "deva": "रेस्ट रूम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Rest Lounge"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hall",
+   "text": {
+    "latn": "Rest Area"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Chai Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Chai Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Chai Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Chai House",
+    "deva": "चाय हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Tea Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Tea Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Tea Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Tea House",
+    "deva": "चाय हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Book Stall",
+    "deva": "बुक स्टॉल"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Book Corner",
+    "deva": "बुक कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Book Point",
+    "deva": "बुक पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Book House",
+    "deva": "बुक हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Newspaper Stall",
+    "deva": "अख़बार स्टॉल"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Newspaper Corner",
+    "deva": "अख़बार कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Newspaper Point",
+    "deva": "अख़बार पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Newspaper House",
+    "deva": "अख़बार हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Snack Stall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Snack Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Snack Point"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Snack House"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Bus Stand",
+    "deva": "बस स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Bus Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Bus Point",
+    "deva": "बस पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Bus Queue"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Auto Stand",
+    "deva": "ऑटो स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Auto Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Auto Point",
+    "deva": "ऑटो पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Auto Queue"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Taxi Stand",
+    "deva": "टैक्सी स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Taxi Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Taxi Point",
+    "deva": "टैक्सी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Taxi Queue"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Cycle Stand",
+    "deva": "साइकिल स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Cycle Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Cycle Point",
+    "deva": "साइकिल पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bus",
+   "text": {
+    "latn": "Cycle Queue"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Station Lodge"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Station Guest House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Station Rest House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Station Dharamshala"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Lodge",
+    "deva": "शांति लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Guest House",
+    "deva": "शांति गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Rest House",
+    "deva": "शांति रेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Dharamshala",
+    "deva": "शांति धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Mitra Lodge",
+    "deva": "मित्र लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Mitra Guest House",
+    "deva": "मित्र गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Mitra Rest House",
+    "deva": "मित्र रेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Mitra Dharamshala",
+    "deva": "मित्र धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Sagar Lodge",
+    "deva": "सागर लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Sagar Guest House",
+    "deva": "सागर गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Sagar Rest House",
+    "deva": "सागर रेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Sagar Dharamshala",
+    "deva": "सागर धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Porter Point",
+    "deva": "कुली पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Porter Stand",
+    "deva": "कुली स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Porter Office",
+    "deva": "कुली कार्यालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Porter Corner",
+    "deva": "कुली कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Coolie Point",
+    "deva": "कुली पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Coolie Stand",
+    "deva": "कुली स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Coolie Office",
+    "deva": "कुली कार्यालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "porter",
+   "text": {
+    "latn": "Coolie Corner",
+    "deva": "कुली कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Mobile Kiosk",
+    "deva": "मोबाइल कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Mobile Corner",
+    "deva": "मोबाइल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Mobile Point",
+    "deva": "मोबाइल पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Mobile Stall",
+    "deva": "मोबाइल स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Water Kiosk",
+    "deva": "पानी कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Water Corner",
+    "deva": "पानी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Water Point",
+    "deva": "पानी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Water Stall",
+    "deva": "पानी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Juice Kiosk",
+    "deva": "जूस कियोस्क"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Juice Corner",
+    "deva": "जूस कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Juice Point",
+    "deva": "जूस पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Juice Stall",
+    "deva": "जूस स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Foot Overbridge This Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Mind The Gap"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Cross The Tracks"
+   },
+   "weight": 2
+  }
+ ]
+}
