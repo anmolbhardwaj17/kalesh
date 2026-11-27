@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T20:57:38.781Z",
+  "updated": "2026-11-27T20:57:48.449Z",
   "phases": [
     {
       "id": "P0",
@@ -24982,7 +24982,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner reference image 2026-11-28: a grey cast-aluminium road stud (rounded trapezoid body, about 10 x 10 cm, 2 cm high) with an amber prismatic retro-reflector face (diamond facets) on a yellow edge line. Match this shape and material for the passive kind; find dated Delhi photos of the same stud online (owner takes no photos)."
+      ],
       "created": "2026-11-27T20:57:38.780Z",
       "type": "look"
     }
