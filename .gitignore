@@ -41,6 +41,9 @@ game/bench/tiles/gen/
 game/bench/roads/gen/
 # production tiles of the bake (tools/bake/main.ts, the tile step): hundreds of MB, rebuilt by `npm run bake -- pilot`
 game/world/tiles/
+# the baked libraries (P2-509, tools/libs/bake.mjs, run by npm run build): kit, landmark and infra surfaces keyed by
+# their sources' hash, about 155 MB for the pilot; the game builds and writes back an entry it finds stale
+game/world/baked/lib/
 # the frame tile set of the grey test (P2-191, `npm run bake -- frame`): the pilot tiles plus the whole map frame
 game/world/tiles_frame/
 # the Universal Animation Library .glb files while tools/characters/ual_build.mjs imports them (removed after the build)

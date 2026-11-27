@@ -15,6 +15,9 @@ import { cloneDir } from './tileset.mjs';
 export const SNAPSHOT_INPUTS = [
   { dir: 'data', kind: 'ignored' },
   { dir: path.join('harness', 'reports', 'map'), kind: 'noPictures' },
+  // P2-509: the baked libraries (tools/libs/bake.mjs). Safe to share: an entry is read only under its sources' key, so
+  // a snapshot whose code differs builds what changed and writes it on its own side of the clone.
+  { dir: path.join('game', 'world', 'baked', 'lib'), kind: 'noPictures' },
 ];
 const PICTURE = /\.(png|jpe?g|webp|svg|gif|mp4|webm)$/i;
 

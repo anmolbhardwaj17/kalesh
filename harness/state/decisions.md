@@ -558,6 +558,10 @@ New beyond the audit: the shared module above, grade presets and text styles as 
 First reel: 16 lane tasks after the lane starts (P2-486 to P2-501; the reference board P2-496 needs no game run and can run ahead), about 4 to 6 builder days; posting waits only for the owner's track and line (stand-ins are marked not for posting).
 By: planner, replan RP-109.
 
+## 2026-11-27 Kit, landmark and infra builds go to a store keyed by their sources (P2-509)
+Decision: kit, landmark and infra builds go to a gitignored store (game/world/baked/lib/) keyed by the md5 of their sources plus their inputs; npm run build brings it up to date, and the game builds and writes back any entry it finds stale.
+Why: boot 8.4 to 4.6 s, city load 6.3 to 2.6 s and the Pragati Maidan teleport 5.1 to 0.7 to 0.9 s, while other builders keep editing kit code (keys follow the sources, so a stale entry is never drawn). The 155 MB of generated binaries stay out of git (scaling review R9).
+By: builder P2-509.
 ## 2026-11-27 Worst-case frame with stand-ins; the frame is GPU bound (P2-508)
 Decision: the worst-case scenario uses cost stand-ins (far ring as plain boxes on a plain material, the 60-vehicle traffic ring, the people zone scaled 1.35x, TAA); its scenarios measure only and fail only when a stand-in did not load. Measured: market view p95 10.71 ms quiet (base 9.33), 1,620 draws, 3.40 M triangles, 889 MB video memory; game CPU 3.2 to 5.2 ms once the parked window's forced draw is split out, so the frame is GPU bound and anti-aliasing with upscaling (P2-478) matters more than script work.
 Why: the scaling review (2026-11-27) projected 12 to 15 ms and CPU bound from numbers that counted the forced draw as CPU.
