@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T04:19:06.086Z",
+  "updated": "2026-11-27T04:20:03.752Z",
   "phases": [
     {
       "id": "P0",
@@ -21747,7 +21747,9 @@
       "kind": "task",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Orchestrator: snapshot.mjs and playcopy do not make the far meshes (<tiles>/lod); the checkpoint snapshot needed node tools/bake/lod/build.ts by hand. Make snapshot and playcopy run it (or copy lod/) when the bake hash matches."
+      ],
       "created": "2026-11-27T04:05:33.825Z",
       "type": "system",
       "started": "2026-11-27T04:19:06.086Z"
