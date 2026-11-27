@@ -126,7 +126,7 @@ try {
       const acc = ((D.state().world.access || {}).violations || 0) - a0;
       Object.assign(rec, {
         ok: true, simS: r1(res.simS), min: r2(res.simS / 60), drivenM: Math.round(res.s), lengthM: Math.round(res.length), maxOffM: r1(res.maxOffM),
-        samples: w.samples, offRoad, offRoadPct: w.samples ? r2((100 * offRoad) / w.samples) : null, offCells: (w.offCells || []).slice(0, 3), fallTicks: w.fallTicks, undrawn: w.undrawn,
+        samples: w.samples, offRoad, offRoadPct: w.samples ? r2((100 * offRoad) / w.samples) : null, offCells: (w.offCells || []).slice(0, 3), fallTicks: w.fallTicks, undrawn: w.undrawn, undrawnAt: w.undrawnAt && w.undrawnAt.x !== undefined ? [r1(w.undrawnAt.x), r1(w.undrawnAt.y), r1(w.undrawnAt.z)] : null,
         over: w.over, airFramesMax: airMax, wrongFrames: wrong, wrongAt, accessViolations: acc, offLanes: [...offLanes.values()],
       });
       if (R.stepLimitM) Object.assign(rec, { stepMaxM: Math.round(stepMax * 1000) / 1000, stepAt, stoppedFrames: stopped });

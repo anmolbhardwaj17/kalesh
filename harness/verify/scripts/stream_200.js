@@ -12,23 +12,35 @@ const R = window.__scriptData;
 // (the drive is a measurement of the rich street, judged only in a quiet window); the load is printed either way.
 // P2-517 {split: true}: the CPU split by system of the recording (bench('split'): its six longest frames by logic, by
 // bucket and sim file), logged and kept as summary.split.
+// P2-553 {seconds: n | 'route'} the sim seconds of the drive ('route': the whole route at the speed, less 250 m);
+// {coreP99} the streaming step's p99 line (default 1 ms); {composite: true} the composite city (stream_far_200 on
+// stream_routes_far.json): the data's compositeHash must be the city's, the tile bytes held stay under the cap, and
+// {noInfraBuilds: true} no infra entry is built in script during the drive (the baked store's hits and builds printed).
 const P = window.__scriptParams || {};
 const PW = window.__perfWindow;
 const load0 = PW ? PW.load() : null;
 const SPEED = 200;
-const SECONDS = 60;
 await S.frames(3);
 const w0 = D.state().world;
 if (!w0) return S.failed('no streamed city: this scenario needs the full pilot tiles (--tiles=full; bake them with `npm run bake -- pilot`)');
 const problems = [];
-if (w0.bakeHash !== R.bakeHash) problems.push(`the routes were made for bake ${R.bakeHash}, the tiles are ${w0.bakeHash}: run node tools/fixtures/gen_stream_routes.mjs`);
+if (!P.composite && w0.bakeHash !== R.bakeHash) problems.push(`the routes were made for bake ${R.bakeHash}, the tiles are ${w0.bakeHash}: run node tools/fixtures/gen_stream_routes.mjs`);
 const route = R.routes[P.route || 'across'];
 if (!route) return S.failed(`no route ${P.route} in the data file`);
+const SECONDS = P.seconds === 'route' ? Math.floor((route.lengthM - 250) / (SPEED / 3.6)) : Number(P.seconds) || 60;
+const CORE_P99 = Number(P.coreP99) || 1.0;
+if (P.composite) {
+  const c = w0.city;
+  if (!c) return S.failed('the city did not stream the composite (state().world.city is null): npm run rimtiles');
+  if (c.compositeHash !== R.compositeHash) problems.push(`the route was made for composite ${R.compositeHash}, the city is ${c.compositeHash}: run node tools/fixtures/gen_far_routes.mjs`);
+}
 if (route.lengthM < (SPEED / 3.6) * SECONDS + 200) return S.failed(`the route is ${route.lengthM} m, too short for ${SECONDS} s at ${SPEED} km/h`);
 await D.teleport(route.points[0]);
 const start = await D.stream('info');
 S.log('start', { tiles: start.tiles, queue: start.queue, loadMs: start.loadMs });
 await D.stream('path', { points: route.points, speedKmh: SPEED });
+const infraLibs = (b) => Object.fromEntries(Object.entries(b || {}).filter(([k]) => k.startsWith('infra')));
+const baked0 = infraLibs(start.baked);
 await D.stream('record', { on: true, skipS: 2 });
 if (P.split) await D.bench('split', { on: true });
 await S.waitSim(SECONDS);
@@ -40,14 +52,25 @@ if (P.split) {
   S.log('split', { ...split, processNodes: sp.processNodes });
 }
 S.log('record', r);
-await S.shot('stream_200');
+await S.shot(P.shot || 'stream_200');
 const end = await D.stream('info');
 const moved = r.path.s;
+// the infra entries of the drive: read from the baked store (hit) or built in script (built), per library
+const bakedDrive = {};
+for (const [lib, v] of Object.entries(infraLibs(end.baked))) {
+  const was = baked0[lib] || {};
+  bakedDrive[lib] = { hit: (v.hit || 0) - (was.hit || 0), built: (v.built || 0) - (was.built || 0), miss: (v.miss || 0) - (was.miss || 0), stale: (v.stale || 0) - (was.stale || 0) };
+}
+const builtInScript = Object.values(bakedDrive).reduce((a, v) => a + v.built, 0);
+S.log('baked infra over the drive', bakedDrive);
 if (!(r.simS >= SECONDS - 0.5)) problems.push(`recorded only ${r.simS.toFixed(1)} s of sim`);
 if (!(moved >= (SPEED / 3.6) * (SECONDS - 1))) problems.push(`the drive covered ${moved.toFixed(0)} m in ${SECONDS} s, not 200 km/h`);
 if (r.over33 > 0) problems.push(`${r.over33} frame(s) over 33 ms after the first 2 s: ${JSON.stringify(r.over33List.slice(0, 6))}`);
 if (!(r.attachMs.p99 <= 1.0)) problems.push(`attach work p99 ${r.attachMs.p99.toFixed(2)} ms a frame, over 1 ms`);
-if (!(r.coreMs.p99 <= 1.0)) problems.push(`the whole streaming step p99 ${r.coreMs.p99.toFixed(2)} ms a frame, over 1 ms`);
+if (!(r.coreMs.p99 <= CORE_P99)) problems.push(`the whole streaming step p99 ${r.coreMs.p99.toFixed(2)} ms a frame, over ${CORE_P99} ms`);
+if (P.composite && r.heldMBMax !== undefined && !(r.heldMBMax * 1048576 <= start.cap.bytes)) problems.push(`${r.heldMBMax} MB of tile files held, over the cap ${Math.round(start.cap.bytes / 1048576)} MB`);
+if (P.noInfraBuilds && builtInScript > 0) problems.push(`${builtInScript} infra entries built in script during the drive (${JSON.stringify(bakedDrive)}): run npm run build (tools/libs/bake.mjs)`);
+if (P.noInfraBuilds && !Object.values(bakedDrive).some((v) => v.hit > 0)) problems.push('no infra entry was read from the baked store: the drive met no infra');
 if (r.chunksMax > 3) problems.push(`${r.chunksMax} collider chunks attached in one frame (cap 3)`);
 if (r.mixedFrames > 0) problems.push(`${r.mixedFrames} frame(s) attached a mesh and a collider chunk`);
 if (r.burstFrames > 0) problems.push(`${r.burstFrames} burst frame(s) while driving`);
@@ -58,6 +81,7 @@ if (end.errors.length) problems.push(`tile errors: ${end.errors.join('; ')}`);
 const summary = {
   frames: r.frames, frameMs: r.frameMs, over33: r.over33, attachMs: r.attachMs, coreMs: r.coreMs, chunksMax: r.chunksMax, chunkFrames: r.chunkFrames,
   meshFrames: r.meshFrames, tilesRead: r.tilesRead, tilesGone: r.tilesGone, readMsMax: r.readMsMax, readMsAvg: r.readMsAvg, heldMax: r.heldMax,
+  heldMBMax: r.heldMBMax, capMB: start.cap ? Math.round(start.cap.bytes / 1048576) : null, seconds: SECONDS, bakedInfra: bakedDrive, infraBuiltInScript: builtInScript,
   liveMax: r.liveMax, drawCalls: r.drawCalls, worstStepMs: r.worstStepMs, overBudget: r.overBudget, movedM: Math.round(moved),
 };
 summary.over33 = r.over33;
