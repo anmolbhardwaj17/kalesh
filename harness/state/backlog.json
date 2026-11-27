@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T06:02:26.948Z",
+  "updated": "2026-11-27T06:06:59.127Z",
   "phases": [
     {
       "id": "P0",
@@ -21875,12 +21875,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T05:49:12.214Z",
       "type": "bug",
-      "started": "2026-11-27T05:57:46.471Z"
+      "started": "2026-11-27T05:57:46.471Z",
+      "done": "2026-11-27T06:06:59.108Z",
+      "summary": "exclusive() gives up its own slot (or its CLI parent's) and takes slots 0, 1 in index order, then hands the old slot back; a lock dir with no owner file counts as taken for 10 s (race found by the test). heavylock.test.mjs: two real processes each holding one slot both finish in about 5 s, one after the other (failed before: 30 s timeout, the P2-511 deadlock); verify perf_baseline printed 'holds every slot (2) and measures alone', p95 8.1 ms. Checked (orchestrator): heavylock vitest 3/3",
+      "commit": "7156e324"
     },
     {
       "id": "P2-530",
