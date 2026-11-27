@@ -163,7 +163,7 @@ export async function warmPage(drv, browser, spec, { root = ROOT, print = consol
     fs.mkdirSync(p.dir, { recursive: true });
     fs.writeFileSync(p.spec, JSON.stringify({ ...spec, key, fingerprint: fp, root }, null, 2));
     const env = { ...process.env };
-    delete env.KALESH_HEAVY_LOCK; delete env.KALESH_HEAVY_SLOTS_HELD;
+    delete env.KALESH_HEAVY_LOCK; delete env.KALESH_HEAVY_SLOTS_HELD; delete env.KALESH_HEAVY_HOLDER;
     const child = spawn(process.execPath, [SELF, 'serve', '--spec', p.spec], { detached: true, stdio: 'ignore', env, cwd: root });
     child.unref();
     v = { action: 'wait' };
