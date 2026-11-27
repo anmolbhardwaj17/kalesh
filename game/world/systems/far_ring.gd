@@ -20,6 +20,11 @@ const EDGE_PAST_FULL_M := 475.0
 ## A shell fades out over this many seconds once its tile's full detail is live.
 const FADE_S := 0.5
 const ATTACH_PER_FRAME := 2
+## far_lod.gdshader's band_m: a skyline cell wholly nearer than EDGE less this, or a shell wholly past the edge, has
+## every fragment discarded, so it is hidden instead (P2-531: no vertex, raster or discard cost for it). MARGIN_M keeps
+## the test safe against the camera moving after it.
+const BAND_M := 80.0
+const MARGIN_M := 20.0
 
 var dir := ""
 var core: Node = null
@@ -29,6 +34,8 @@ var sky_mat: ShaderMaterial = null
 var shells := {}
 ## cell key -> MeshInstance3D
 var sky := {}
+## node -> its ground square (Rect2 in world x, z) for the edge test
+var _rect := {}
 var meta := {}
 var edge_m := EDGE_M
 var _jobs := {}
@@ -96,6 +103,7 @@ func ring_exit(ring: int, cell: Vector2i) -> void:
 		if e.node != null:
 			_tris.shells -= int(e.tris)
 			_bytes.shells -= int(e.bytes)
+			_rect.erase(e.node)
 			(e.node as Node).queue_free()
 		shells.erase(cell)
 
@@ -164,9 +172,12 @@ func _process(delta: float) -> void:
 		core.plan.radius[RingPlan.RING_SHELLS] = e + 50.0
 	# a shell shows while its tile's full detail is not live, and fades out under it
 	var step := delta / FADE_S
+	var cam := get_viewport().get_camera_3d()
+	var eye := Vector2(cam.global_position.x, cam.global_position.z) if cam != null else Vector2(INF, INF)
 	for cell: Vector2i in shells:
 		var s: Dictionary = shells[cell]
 		var want := 0.0 if core.is_live(cell) else 1.0
+		var changed: bool = want != float(s.vis)
 		if want > s.vis:
 			s.vis = 1.0  # the full tile is going: the shell is back at once
 			_count.showed += 1
@@ -174,12 +185,33 @@ func _process(delta: float) -> void:
 			if s.vis >= 1.0:
 				_count.hid += 1
 			s.vis = maxf(0.0, s.vis - step)
-		else:
-			continue
 		if s.node != null:
 			var mi: MeshInstance3D = s.node
-			mi.set_instance_shader_parameter("vis", s.vis)
-			mi.visible = s.vis > 0.0
+			if changed:
+				mi.set_instance_shader_parameter("vis", s.vis)
+			mi.visible = s.vis > 0.0 and not _past_edge(mi, eye)
+	for cell: Vector2i in sky:
+		var mi: MeshInstance3D = sky[cell]
+		if mi != null:
+			mi.visible = not _inside_edge(mi, eye)
+
+
+## True when the whole ground square of a shell is past the edge (all its fragments discarded).
+func _past_edge(mi: MeshInstance3D, eye: Vector2) -> bool:
+	var r: Rect2 = _rect.get(mi, Rect2())
+	if r.size == Vector2.ZERO or not is_finite(eye.x):
+		return false
+	var q := Vector2(clampf(eye.x, r.position.x, r.end.x), clampf(eye.y, r.position.y, r.end.y))
+	return eye.distance_to(q) > edge_m + MARGIN_M
+
+
+## True when the whole ground square of a skyline cell is nearer than the edge's band (all its fragments discarded).
+func _inside_edge(mi: MeshInstance3D, eye: Vector2) -> bool:
+	var r: Rect2 = _rect.get(mi, Rect2())
+	if r.size == Vector2.ZERO or not is_finite(eye.x):
+		return false
+	var far := Vector2(maxf(absf(eye.x - r.position.x), absf(eye.x - r.end.x)), maxf(absf(eye.y - r.position.y), absf(eye.y - r.end.y)))
+	return far.length() < edge_m - BAND_M - MARGIN_M
 
 
 func _collect() -> void:
@@ -206,6 +238,8 @@ func _collect() -> void:
 		mi.position = r.origin
 		mi.name = "far_%s_%d_%d" % ["sky" if is_sky else "shell", r.cell.x, r.cell.y]
 		add_child(mi)
+		var box: AABB = (r.mesh as ArrayMesh).get_aabb()
+		_rect[mi] = Rect2(r.origin.x + box.position.x, r.origin.z + box.position.z, box.size.x, box.size.z)
 		if is_sky:
 			sky[r.cell] = mi
 			_tris.sky += int(r.tris)

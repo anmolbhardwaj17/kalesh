@@ -605,6 +605,11 @@
         "ms": 0.8,
         "measured": "night lamps or heat shimmer, never both; 40 lamps in a lane about 2 ms, shimmer 1 to 2 ms, so about 16 real lamps in view (estimate)"
       },
+      "farRing": {
+        "ms": 0.8,
+        "_why": "P2-531: the far rings (P2-012 shells to 850 m, skyline past it) at street level; the scaling review estimated 1 to 2 ms",
+        "measured": "far_ring_cost (P2-531, 2026-11-27, far rings shown against hidden at the same view, life on): pd01_market_fp_n +73k triangles, -4 to 0 draw calls, p95 -0.03 to +0.06 ms; pd01_crossing_chowk +291k to +306k triangles, +20 to +21 calls, p95 -0.32 to +1.44 ms; pd01_nsm_open_s +349k to +409k triangles, +15 to +32 calls, p95 -3.05 to +1.26 ms. Two runs (load 3.4 to 6.0; the second beside another builder's game, so GPU shared): the p95 difference is inside the run to run noise of the ballast method at these views; the share at suv_street_drive's stop (P2-524, clean window): 0.77 ms and 44 of 1,329 draw calls. Skyline cells wholly inside the edge band and shells wholly past the edge are hidden, not drawn and discarded (P2-531)"
+      },
       "hud": {
         "ms": 0.1,
         "measured": "estimate: HUD and subtitles"
