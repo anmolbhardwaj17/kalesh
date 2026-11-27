@@ -1,0 +1,84 @@
+{
+ "_doc": "The M04 getaway line of scenario route_m04_main_road (P2-372, tools/fixtures/gen_m04_route.mjs): from the Dariba Kalan lane mouth at Gurdwara Sis Ganj Sahib east along the south walking piece of Chandni Chowk to the Red Fort end. World metres [x, y, z] on the lane pieces listed (a minus: ridden backwards). start: the first point and its compass heading, the spawn pin pd02_dariba_scooter stands there.",
+ "bakeHash": "05ec4734077f47",
+ "pieces": [
+  "s1066.1:0",
+  "-s3640.3:1",
+  "-s3640.3:0",
+  "-s3639.3:0",
+  "-s3634.3:0",
+  "-s3633.3:1",
+  "-s3633.3:0"
+ ],
+ "lengthM": 378,
+ "start": {
+  "at": [
+   953.21,
+   223.542,
+   -4297.76
+  ],
+  "headingDeg": 3
+ },
+ "points": [
+  [
+   953.21,
+   223.542,
+   -4297.76
+  ],
+  [
+   954.19,
+   223.211,
+   -4316.96
+  ],
+  [
+   961.55,
+   223.078,
+   -4326.84
+  ],
+  [
+   1014.54,
+   222.983,
+   -4323.89
+  ],
+  [
+   1073.89,
+   222.435,
+   -4320.57
+  ],
+  [
+   1128.33,
+   221.532,
+   -4317.53
+  ],
+  [
+   1185.12,
+   220.271,
+   -4314.36
+  ],
+  [
+   1204.8,
+   219.831,
+   -4313.26
+  ],
+  [
+   1213.28,
+   219.465,
+   -4312.79
+  ],
+  [
+   1273.09,
+   217.902,
+   -4309.49
+  ],
+  [
+   1305.04,
+   217.046,
+   -4307.66
+  ],
+  [
+   1307.009,
+   216.994,
+   -4307.463
+  ]
+ ]
+}

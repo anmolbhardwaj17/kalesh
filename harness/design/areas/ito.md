@@ -202,3 +202,7 @@ Read from the photos; each item is a check against OSM and satellite, not a fina
 - Bus bays are recessed about 3 m with a painted kerb and tactile strip (44).
 - Footpath width: 2.5 to 3 m on Bhairon Marg, 2 to 2.5 m on Safdar Hashmi Marg, about 1 m on Todarmal Lane.
 - Dividers: kerbed medians, no railing in the photos; a low railing at the crossing refuges only.
+
+## IT-01 reference top-up (P2-584, 2026-11-27)
+
+Seven more dated Commons photos for zone IT-01 are in `current_photos.json` key `it01_ito_crossing` (2019 to 2026): the ITO Metro entrance, Vikas Minar, Delhi Police Headquarters, Shakti Sadan, Safdar Hashmi Marg, Todarmal Lane and a high view from Vikas Minar. They add to C1 to C11 above and confirm the earlier read: slab offices behind hedges and compound walls, orange barricades and police on wide tree-lined roads, green two-way direction boards, a yellow silence-zone sign. Still missing: a street-level photo of the crossing itself and any night photo (owner photo requested on the Board page). The zone's target board entry is `it01_ito_crossing`.

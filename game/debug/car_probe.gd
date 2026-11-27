@@ -283,6 +283,9 @@ func _exhaust(v: Node, ex: RefCounted, o: Dictionary) -> Dictionary:
 		return {"error": "no exhaust route on this car"}
 	if o.has("copies"):
 		_copies(v, fx, int(o.copies))
+	if o.has("cold"):
+		# the engine's cold seconds left (P2-545: 0 a warm engine, the thin idle haze)
+		fx.cold = float(o.cold)
 	if o.has("fx"):
 		fx.force = str(o.fx)
 		for c: Node3D in _fx_copies:

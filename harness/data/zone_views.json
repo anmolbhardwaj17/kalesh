@@ -138,7 +138,14 @@
      "plot_barricade": ["pd02_gurudwara_front"]
     }
    },
-   "elsewhere": {},
+   "elsewhere": {
+    "bunting_festoon": "polish row (P2-308 batch): the blueprint pd02 delta kind, no asset library entry yet; it waits for its library entry and intake",
+    "kit_cables": "polish row (P2-308 batch): the wires pass lays cable bays only between electric poles (dressing.json wires); the redeveloped Chowk has no poles and its spans run front to front at the lane mouths, which the pass cannot hang yet",
+    "cc_fountain_chowk": "the gurudwara landmark kit (game/world/landmarks/recipes/gurudwara_fountain.gd, P2-371)",
+    "lamp_high_mast": "polish row (P2-308 batch): the blueprint pd02 delta kind, no asset library entry yet",
+    "cc_name_stone": "polish row (P2-308 batch): the blueprint pd02 delta kind, no asset library entry yet",
+    "stall_glass_counter": "polish row (P2-308 batch): the blueprint pd02 delta kind, no asset library entry yet (the gateway's shoe and head-cover counters are the landmark kit's, gurudwara.gd _counter)"
+   },
    "more": [],
    "beds": {
     "ring": "pd02_chowk",
