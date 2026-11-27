@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:29:09.177Z",
+  "updated": "2026-11-27T10:30:43.911Z",
   "phases": [
     {
       "id": "P0",
@@ -19763,7 +19763,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T22:10:48.926Z",
@@ -19772,7 +19772,10 @@
       "lane": "cars",
       "look": true,
       "order": 130,
-      "started": "2026-11-27T09:57:52.616Z"
+      "started": "2026-11-27T09:57:52.616Z",
+      "done": "2026-11-27T10:30:43.893Z",
+      "summary": "Eeco imported as van_ekko on van_rwd: pack check ok (40 parts; front doors and tailgate hinged, sliding side doors on a new slide mount with its test), wheels fitted to the sheet (wheels.fit), needs within 2 percent (width 1.4 over by the shell), player level 248k with wheels, traffic 6.2k/2.0k/0.7k/0.1k, cabin 220, 11 draw calls, see-through gaps 155 px; 0 to 100 13.0 s and 100 to 0 44.5 m on named stand-ins; row cost ratio 1.11 (not judged, load 17). Checked (orchestrator, main merged in): platform_van_ekko, van_ekko_accel, van_ekko_brake, van_accel 4/4 with 0 console errors, godot test 501/0, front34 and open shots read. The builder's flagged delete was only its own symlink and a scratch script (raw Eeco file intact). Left over in P2-551",
+      "commit": "88db0256"
     },
     {
       "id": "P2-452",
