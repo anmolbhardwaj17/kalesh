@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T18:36:33.251Z",
+  "updated": "2026-11-27T18:38:33.413Z",
   "phases": [
     {
       "id": "P0",
@@ -24652,6 +24652,28 @@
       "type": "bug",
       "lane": "map",
       "started": "2026-11-27T18:33:46.272Z"
+    },
+    {
+      "id": "P2-633",
+      "phase": "P2",
+      "title": "Hailey Road near Agrasen ki Baoli as the divided road it is today (owner yes), if the latest evidence confirms it",
+      "desc": "Owner 2026-11-28, answering notice N51: 'yes divider road if thats latest otherwise leave'. The signed map has Hailey Road (CP-07) as a 6 m piece; 2022 Commons photos show a divided road, 3 lanes each way. First confirm it is the current layout from the newest evidence (satellite imagery and dated photos from 2022 on; OSM lanes and divider tags). If confirmed, widen the final_network.json pieces to the divided section (median, lanes each way, footways), list the change in BENT_MAP.md as a correction to reality (not a bend), rebake the frame and pilot as needed, and update the CP-07 study (janpath.json cp07 section, plan_B5.json B5-CP07-F). If the newest evidence shows a narrow road, leave it and record why.",
+      "accept": [
+        "The evidence is printed with dates (satellite, photos, OSM tags) and the call: widen or leave",
+        "If widened: Hailey Road pieces carry the divided section, maphealth and the bake gates report no new problem, an eye-level shot at the baoli mouth shows the median (read)",
+        "The CP-07 study and plan_B5.json follow the new section",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:38:33.410Z",
+      "type": "map"
     }
   ]
 }
