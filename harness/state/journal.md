@@ -923,3 +923,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 18:33 mentor message mmwyzst51 handled (triage answer): GLB (glTF binary, one file with textures inside) into assets_inbox/vehicles_raw/. Best: doors, bonnet, boot and wheels as separate parts, real metre scale, under about 1 to 2 million triangles, and note the licence and source link.
 - 2026-11-27 18:34 mentor message mmwyztlxc handled (triage answer): Take r8.fbx plus r8.textures.rar (FBX keeps the parts and materials). Blender is on this machine, so the intake turns FBX into GLB before import. OBJ plus MTL is the fallback; skip skp, 3ds, stl, dwg and bip.
 - 2026-11-27 18:34 [P2-566] added: Car intake takes FBX and OBJ: convert to GLB with Blender before import (type tooling)
+- 2026-11-27 18:36 [P2-567] added: Whole map join: carve frame roads through the pilot ground at bridged ends, the M1147 mouth posts, boot cost of the city index (type map)
