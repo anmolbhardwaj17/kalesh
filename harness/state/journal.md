@@ -1211,3 +1211,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 04:18 [P2-649] added: PD-02 crowd density near the camera: a wall of people like the photos, not a sprinkle (type area)
 - 2026-11-28 04:18 [P2-650] added: Crowd bodies are faceless and blocky at 1.5 to 3 m (type look)
 - 2026-11-28 04:18 [P2-651] added: Main red: test:godot fails on assembler.gd over the line cap and indicator_glow.gdshader not registered (P2-634) (type bug)
+- 2026-11-28 04:18 [P2-651] start (attempt 1): Main red: test:godot fails on assembler.gd over the line cap and indicator_glow.gdshader not registered (P2-634)
