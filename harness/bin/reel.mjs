@@ -114,10 +114,17 @@ function prepareBuild(sha, dir) {
     }
   }
   const dbg = path.join(dst, 'debug', 'debug_server.gd');
-  // every reel_* script and shader of the rig (reel_rig, reel_path, reel_still, reel_draw.gdshader) the build lacks
+  // every reel_* script and shader of the rig (reel_rig, reel_still, reel_matte, reel_drawer, reel_draw.gdshader) the build lacks
   const missing = fs.readdirSync(path.join(ROOT, 'game', 'debug')).filter((f) => f.startsWith('reel_') && !f.endsWith('.uid'))
     .filter((f) => !fs.existsSync(path.join(dst, 'debug', f)));
   for (const f of missing) fs.copyFileSync(path.join(ROOT, 'game', 'debug', f), path.join(dst, 'debug', f));
+  // the rig runs on the cine core (game/cine, P2-487): a build that predates it gets the current core with the rig
+  const cineDir = path.join(dst, 'cine');
+  if (missing.includes('reel_rig.gd') && !fs.existsSync(cineDir)) {
+    fs.mkdirSync(cineDir, { recursive: true });
+    for (const f of fs.readdirSync(path.join(ROOT, 'game', 'cine')).filter((n) => !n.endsWith('.uid'))) fs.copyFileSync(path.join(ROOT, 'game', 'cine', f), path.join(cineDir, f));
+    missing.push('cine/');
+  }
   if (missing.length) log(`build ${sha}: added the reel rig files it predates (${missing.join(', ')})`);
   const patched = injectReelHook(fs.readFileSync(dbg, 'utf8'));
   if (patched === null) throw new Error(`build ${sha}: its debug_server.gd has no setCamera case to add the reel hook to`);
@@ -158,7 +165,10 @@ async function renderShot(shot, frames, { work, w, h, quality, projectDir }) {
     const tail = run.log.filter((l) => l.trim()).slice(-12).join('\n    ');
     throw new Error(`shot ${shot.id}: ${e.message}${tail ? `\n  game log (last lines):\n    ${tail}` : ''}`);
   }
-  await run.exited;
+  // the movie is written by the time quit answers; a game that then hangs in its shutdown (seen 2026-11-28 under load:
+  // NSApplication terminate waiting on a condition variable, no CPU) is killed after a grace period
+  const gone = await Promise.race([run.exited.then(() => true), new Promise((r) => setTimeout(() => r(false), 20000))]);
+  if (!gone) { log(`  ${shot.id}: the game did not exit 20 s after quit, killed`); try { run.proc.kill('SIGKILL'); } catch { /* gone */ } await run.exited; }
   const errs = run.log.filter((l) => /^\s*(ERROR|SCRIPT ERROR)/.test(l));
   if (errs.length) log(`  ${shot.id}: engine errors: ${errs.slice(0, 3).join(' | ')}`);
   if (res.insideCount > 0) {
