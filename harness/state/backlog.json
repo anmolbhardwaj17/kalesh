@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:56:56.630Z",
+  "updated": "2026-11-27T19:57:00.429Z",
   "phases": [
     {
       "id": "P0",
@@ -21264,7 +21264,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "The critic's packet gets the never list and the roles table of REELS.md (rows re_never, re_makers_never_score); rule rows ci_motive, ci_depth, ci_flow, ci_pace, ci_line_film_title, re_creator_voice are pending on this task (P2-486)."
+      ],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "tooling",
       "lane": "reel"
