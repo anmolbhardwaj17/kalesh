@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T14:09:03.067Z",
+  "updated": "2026-11-27T14:12:55.222Z",
   "phases": [
     {
       "id": "P0",
@@ -17408,7 +17408,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Checkpoint 2026-11-27: the view pd02_dome_from_east has no dome in frame: re-aim it at the Sis Ganj Sahib dome or rename it.",
@@ -17419,7 +17419,10 @@
       "type": "landmark",
       "lane": "main",
       "order": 60,
-      "started": "2026-11-27T10:57:18.676Z"
+      "started": "2026-11-27T10:57:18.676Z",
+      "done": "2026-11-27T14:12:55.201Z",
+      "summary": "Round 2: Sis Ganj Sahib front in the owner's white marble (new Lib.surface image option), large gold domes at the front corners seen from the Chowk as in photo C7, gateway passage with door leaves, lantern and gilded hall door, forecourt and steps, sandstone fountain plinth, pd02_dome_from_east re-aimed; main merged in, one layers pass. Checked: test:godot ok (builder 510 passed; orchestrator rerun on 4533b26b exit 0), LANDMARK levels 9713/1355/763/721 signature tier, worship true, combatArena false, zone views 0 console errors; orchestrator read pd02_gurudwara_front_day and p2371_side_by_side_day. Left (P2-572): forecourt reads as asphalt in shade, flat repeated window rows, khaki neighbour block, night re-shots; critic score for lm_gurudwara at the next checkpoint.",
+      "commit": "8f4a05c6"
     },
     {
       "id": "P2-372",
