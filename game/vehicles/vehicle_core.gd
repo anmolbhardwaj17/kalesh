@@ -111,6 +111,23 @@ var _wsteer := PackedFloat64Array()
 var _sj := Vector3.ZERO
 var _st := Vector3.ZERO
 var _braked := 0
+## Wheel and engine damage (P2-338, platform/damage/wheel_damage.gd apply()): off for every car until it is damaged,
+## so the undamaged step is the replay fixtures' exactly. Per wheel: the tyre step's extra angle (rad, steer sign), the
+## drawn toe, the grip share, the flat's drop (m) and its extra rolling drag share; the share of its bias a bent wheel
+## gives back hands off (its aligning moment against the free steering), the stock spring preloads, the engine's power
+## share.
+var _dmg_on := false
+var _toe := PackedFloat64Array()
+var _toe_vis := PackedFloat64Array()
+var _gripk := PackedFloat64Array()
+var _flatm := PackedFloat64Array()
+var _flatd := PackedFloat64Array()
+var _self_align := 0.0
+var _flat_v0 := 20.0
+var _align := 1.0
+var _pre0 := PackedFloat64Array()
+var _power := 1.0
+var engine_dead := false
 
 
 func _init() -> void:
@@ -197,6 +214,7 @@ func _setup_axles(t: Tune) -> void:
 	_iw = tb.inertia
 	_k = tb.rate
 	_pre = tb.preload
+	_pre0 = (tb.preload as PackedFloat64Array).duplicate()
 	_cb = tb.bump
 	_cr = tb.rebound
 	_up = tb.up
@@ -220,6 +238,9 @@ func place(x: float, z: float, h: float = NAN, y: float = NAN) -> void:
 	_carry_speed = 0.0
 	_settling = true
 	lean = 0.0
+	# staging moves the springs at once: no kerb strike read from it (P2-338)
+	if damage != null:
+		damage.hush()
 	reset_physics_interpolation()
 
 

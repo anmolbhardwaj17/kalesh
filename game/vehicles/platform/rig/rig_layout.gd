@@ -145,9 +145,10 @@ static func rail_at(L: Dictionary, z: float) -> Vector2:
 
 
 ## A front corner posed for a hub position (Lean): ball joints, the coil seat on the lower arm and the coil length.
-static func front_pose(c: Dictionary, hub: Vector3) -> Dictionary:
-	var lbj := hub + Vector3(0, -BJ, 0)
-	var ubj := hub + Vector3(0, BJ, 0)
+## `knuckle`: the knuckle's basis (a bent one leans, P2-338): its ball joints turn with it about the hub.
+static func front_pose(c: Dictionary, hub: Vector3, knuckle := Basis.IDENTITY) -> Dictionary:
+	var lbj := hub + knuckle * Vector3(0, -BJ, 0)
+	var ubj := hub + knuckle * Vector3(0, BJ, 0)
 	var lp: Vector3 = c.lowerPivot
 	var d := lbj - lp
 	# the seat: a share of the way along the lower arm, PERCH above its axis (the arm's own up in the x, y plane)

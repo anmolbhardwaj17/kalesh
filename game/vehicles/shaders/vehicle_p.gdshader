@@ -91,6 +91,12 @@ uniform bool lamp_mask = false;
 // the cabin's daylight share (P2-455): an interior vertex (class 4) adds its colour times this, by how much it looks up
 uniform float cabin_fill = 0.5;
 // the dents (P2-336): see the header
+// a dead lamp (P2-337, damage/breaking_parts.gd): bit (id % 30) of word (id / 30), as part_hide: no glow
+uniform ivec4 part_dead = ivec4(0);
+// a flat tyre (P2-338, damage/wheel_damage.gd): on a wheel's mesh, xyz the way down in the mesh's own (spinning)
+// frame, w the hub to ground distance it is squashed to (0: round); the tread under it is pressed flat and bulges out
+instance uniform vec4 tyre_flat = vec4(0.0);
+varying float v_dead;
 uniform int dent_n = 0;
 // the dent field, one entry a dent (dent_field.gd uniforms): a (centre, 1 / radius squared), b (push direction, depth),
 // c (scrape direction, amount), d (the folds' wave vector, phase)
@@ -317,6 +323,23 @@ void vertex() {
 	v_edge = CUSTOM0.b;
 	v_dp = VERTEX + dent_shift;
 	int pid = int(round(CUSTOM0.r * 255.0));
+	v_dead = 0.0;
+	if (pid > 0 && (part_dead.x | part_dead.y | part_dead.z | part_dead.w) != 0) {
+		int kw = pid / 30;
+		int km = kw == 0 ? part_dead.x : (kw == 1 ? part_dead.y : (kw == 2 ? part_dead.z : part_dead.w));
+		v_dead = float((km >> (pid - kw * 30)) & 1);
+	}
+	if (tyre_flat.w > 0.0) {
+		// the flat: what reaches past the squashed radius below the hub is pressed up to it, and the tyre's walls there
+		// bulge out along the axle (the mesh's x)
+		float dn = dot(VERTEX, tyre_flat.xyz);
+		float over = dn - tyre_flat.w;
+		if (over > -0.05) {
+			float k = smoothstep(-0.05, 0.02, over);
+			VERTEX -= tyre_flat.xyz * max(over, 0.0);
+			VERTEX.x *= 1.0 + 0.12 * k;
+		}
+	}
 	// the dents (P2-465): only a part a dent reaches (dent_parts, the bit of its id as part_hide) fetches its move and
 	// shades its dents; every other vertex and pixel of a dented car does nothing more (a crash dents a few parts)
 	bool dpart = false;
@@ -469,10 +492,10 @@ void fragment() {
 		spec = 0.8;
 		// a traffic car's head lamps by the night (an imported file's on its light pieces only, and never a brake or
 		// indicator piece)
-		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(v_role, 1.5) * step(0.5, v_role) : 1.0);
+		emit = vec3(1.0, 0.93, 0.78) * 2.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(v_role, 1.5) * step(0.5, v_role) : 1.0) * (1.0 - v_dead);
 	} else if (c == 6) {
 		rough = 0.15;
-		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 1.0);
+		emit = vec3(1.0, 0.08, 0.04) * 1.2 * kit_night * (lamp_mask ? lamp_lit(v_lin) * step(abs(v_role - 3.0), 0.5) : 1.0) * (1.0 - v_dead);
 	} else if (c == 7) {
 		rough = 0.15;
 	} else if (c == 8) {
@@ -507,6 +530,7 @@ void fragment() {
 			float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 			emit *= 0.5 * mix(0.45, 1.0, ndv * ndv);
 		}
+		emit *= 1.0 - v_dead;
 	}
 	if (c != 5 && c != 6) {
 		alb *= 0.955 + 0.09 * grain;

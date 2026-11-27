@@ -195,6 +195,14 @@ func step(dt: float) -> void:
 	steps += 1
 
 
+## A stopped engine (P2-338): every voice off; the next step() starts them again.
+func silence() -> void:
+	for v in players.size():
+		if _playing[v] == 1:
+			players[v].stop()
+			_playing[v] = 0
+
+
 func _process(_d: float) -> void:
 	if _bus < 0:
 		return

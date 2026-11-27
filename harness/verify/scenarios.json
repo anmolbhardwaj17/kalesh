@@ -783,11 +783,77 @@
       "steps": [
         {
           "script": "harness/verify/scripts/platform_crash_parts.js",
-          "timeout": 360000,
+          "timeout": 480000,
           "params": {"car": "suv_bichhoo"}
         }
       ],
-      "_note": "P2-344 round 2 (before P2-337 adds hanging, cracked and fallen parts to it). Three head-on hits at 50 km/h into the course wall with the Bichhoo, real inputs only: each hit found, then 4 wheels down, upright, body_pack_check passes, no part apart, the front doors, bonnet and tailgate open about their hinges (edge under 5 mm), the car backs off over 1 m in 2 s. Shots platform_crash_parts_{1,2,3} and platform_crash_parts_night. Lockstep."
+      "_note": "P2-337 (the run from P2-344 round 2). Three head-on hits at 50 km/h into the course wall with the Bichhoo, real inputs only: after the first the front bumper hangs (hold under 0.5, turned 5 to 20 degrees) and a head lamp is cracked; after the second that lamp is dead (no glow, its spot off: the night shot); after the third the bumper lies on the ground as a rigid piece within 6 m. Each hit found, then 4 wheels down, upright, body_pack_check passes, the car backs off over 1 m in 2 s while its engine runs (P2-338: a dead engine moves it under 0.3 m). Prints the hanging step cost. Shots platform_crash_parts_{1,2,3}, _{1,2,3}_close, _night, _piece. Lockstep."
+    },
+    {
+      "name": "platform_break_bay",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_break_bay.js",
+          "timeout": 420000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-337 and P2-338 unit shots in the car bay with the Bichhoo (car('hit'), the path a contact takes): a door pane cracks at the hit point, then is gone with one burst of 24 shards or fewer, the windscreen cracks twice and stays (bay_cabin, bay_front); 13 loose pieces keep 12 and each is gone after 30 s; repair() leaves no part apart and the merged draw calls; a car with a hanging bumper and a dead lamp saved and loaded differs in under 0.5 percent of bay_front34 (the smoke held off in both frames); the hanging maths under 10 us a tick; a 70 km/h hit at the front left wheel bends its camber 6 degrees, the drawn wheel leans 5 to 7, no rig part crosses the tyre, the flat corner 30 to 40 mm lower. Shots p2337_*, p2338_wheel_*."
+    },
+    {
+      "name": "platform_loose_parts",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_loose_parts.js",
+          "timeout": 480000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-337 #2 on the course with the Bichhoo, real inputs for the motion (the latch and the door broken by car('hit')): a bonnet off its latch stays under 2 degrees at 30 km/h, lifts 10 to 35 at 70, flies off past 90 and lies as a loose piece; the right front door, loose, swings open 10 to 50 degrees in a hard left turn at 50 km/h, swings forward on a hard brake (printed) and shuts under 3 degrees on a hard throttle. Shots platform_loose_bonnet_{70,off}, platform_loose_door_{turn,brake,shut}. Lockstep."
+    },
+    {
+      "name": "platform_pull",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_pull.js",
+          "timeout": 900000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-338 #1, #2 on the course with the Bichhoo, real inputs only: hands off at 60 km/h over 100 m the stock car drifts under 0.2 m; a 50 km/h strike on the square kerb slab bends the front left toe 1 to 2 degrees (printed), hands off it drifts 1 to 4 m to the left, and the steer a heading hold finds (3 to 10 percent), held, keeps it within 0.5 m; a 72 km/h strike punctures the front left and the rear left: the side 30 to 46 mm lower (one flat corner's 30 to 40 is judged in platform_break_bay), a pull to the flat side, the top speed over 1,500 m at least 20 percent under the stock car's. Shots platform_pull_{toe,flat,flat_low}. Lockstep."
+    },
+    {
+      "name": "platform_engine_damage",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_engine_damage.js",
+          "timeout": 900000,
+          "params": {"car": "suv_bichhoo"}
+        }
+      ],
+      "_note": "P2-338 #3 on the course with the Bichhoo, real inputs only: nose hits on the wall (each speed picked from the engine health) take the engine into grey smoke (150 to 300), black smoke (under 150, 0.6 of the power: 0 to 100 km/h at least 1.4 times as long as stock) and stopped (0: no drive, no reverse, no note, the car at rest); the smoke 24 particles or fewer, no shadow. Shots p2338_engine_{grey,black,dead}_{day,night}. Lockstep."
+    },
+    {
+      "name": "platform_smoke_cost",
+      "query": "light=afternoon",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_smoke_cost.js",
+          "timeout": 900000
+        }
+      ],
+      "_note": "P2-338 perf. The GPU cost of one car's black engine smoke (car('smoke', {fx: 2}), 24 particles) against none in bay_front34: the perf window method of platform_exhaust_cost with 9 more emitters as the amplifier; budget 0.05 ms. GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged. Shot bay_front34_smoke_black."
     },
     {
       "name": "drive_bichhoo",

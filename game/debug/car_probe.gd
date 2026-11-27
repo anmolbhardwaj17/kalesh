@@ -40,6 +40,7 @@
 ##   row {car, parked, traffic, calls}, rowshow {on}, lod {d}   the test row, its show A/B, the LOD outline check
 ## The damage (P2-336, game/vehicles/platform/damage/; game/debug/car_damage_probe.gd):
 ##   damage {measure}, hit {at, dir, kmh, slideKmh, slideDir}, repair, dstate, dapply {state}, dents {on, copies, fill}, frame {keep, diff}
+## Breaking parts, wheels and engine (P2-337, P2-338): breaks, wheels, debris {spawn, clear}, smoke {fx, copies}
 extends Node
 
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
@@ -165,7 +166,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 				return {"ok": not pr.has("error"), "result": pr} if not pr.has("error") else {"ok": false, "error": "car(paint): %s" % pr.error}
 			var r: Dictionary = await BodyProbe.open(v, o, get_tree())
 			return {"ok": not r.has("error"), "result": r} if not r.has("error") else {"ok": false, "error": "car(open): %s" % r.error}
-		"damage", "hit", "repair", "dstate", "dapply", "dents", "frame":
+		"damage", "hit", "repair", "dstate", "dapply", "dents", "frame", "breaks", "wheels", "debris", "smoke":
 			var dr := DamageProbe.run(_vehicle(), cmd, o)
 			await _frames(2)
 			return {"ok": not dr.has("error"), "result": dr} if not dr.has("error") else {"ok": false, "error": "car(%s): %s" % [cmd, dr.error]}
@@ -177,7 +178,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 			if cmd == "audio":
 				return {"ok": true, "result": await _audio(ex.audio, o)}
 			return {"ok": true, "result": _exhaust(v, ex, o)}
-	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, lights, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, paint, liner, parts, sheet, figure, damage, hit, repair, dstate, dapply, dents, frame)" % cmd}
+	return {"ok": false, "error": "car(cmd): unknown cmd %s (fit, cars, lights, view, rig, stats, block, loft, row, rowshow, lod, audio, exhaust, body, open, lamps, paint, liner, parts, sheet, figure, damage, hit, repair, dstate, dapply, dents, frame, breaks, wheels, debris, smoke)" % cmd}
 
 
 func _audio(au: Node, o: Dictionary) -> Dictionary:

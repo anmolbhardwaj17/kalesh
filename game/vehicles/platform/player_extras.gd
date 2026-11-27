@@ -41,10 +41,18 @@ static func attach(v: Node) -> RefCounted:
 
 
 func step(dt: float) -> void:
-	audio.step(dt)
+	# a stopped engine (P2-338, damage/wheel_damage.gd) makes no note and no exhaust
+	var dead := bool(vehicle.get("engine_dead"))
+	if dead:
+		audio.silence()
+	else:
+		audio.step(dt)
 	# the lamp states of the assembled body (P2-329): only the player's car steps them
 	if vehicle.body_kit != null:
 		vehicle.body_kit.drive(vehicle.input, vehicle.kmh())
-	if fx != null and int(vehicle.rig.last_level) != Rig.NONE:
+	if fx != null and dead:
+		fx.step(0.0, 0.0, dt)
+		fx.haze.emitting = false
+	elif fx != null and int(vehicle.rig.last_level) != Rig.NONE:
 		var train: RefCounted = vehicle.input.train
 		fx.step(float(train.rpm) if train != null else float(vehicle.tune.drivetrain.idle_rpm), float(train.engine_load) if train != null else 0.0, dt)

@@ -39,6 +39,10 @@ var check: Dictionary = {}
 var nodes := {}
 var amounts := {}
 var _hidden := {}
+## Parts gone from the car (P2-337): hidden in the merged and the free meshes.
+var gone := {}
+## Head lamp spots of dead lamps (P2-337), by node name.
+var pool_dead := {}
 var _mats: Array[ShaderMaterial] = []
 var _free_mats: Array[ShaderMaterial] = []
 ## The player's dent bake (damage/dent_bake.gd, set by car_damage.gd): a part apart's mesh takes the slots of its
@@ -201,24 +205,50 @@ func pivot_of(id: String) -> Vector3:
 
 
 ## One part (and the parts mounted on it) as its own node about its hinge, hidden in the merged meshes. null for an
-## unknown part.
-func part_node(id: String) -> Node3D:
+## unknown part. `exclude`: parts mounted on it left out of its meshes, with what is mounted on them (P2-337: a hanging
+## part on a hanging parent has its own node).
+func part_node(id: String, exclude: Array[String] = []) -> Node3D:
 	if nodes.has(id):
 		return nodes[id]
 	if not (pack.parts as Dictionary).has(id):
 		return null
 	var ids: Array[String] = [id]
-	ids.append_array(BodyPack.children(pack, id))
-	var bodies: Array[String] = []
-	var glasses: Array[String] = []
+	ids.append_array(_mounted(id, exclude))
 	for c in ids:
-		(glasses if bool(pack.parts[c].get("glass", false)) else bodies).append(c)
 		_hidden[c] = true
 	var piv := pivot_of(id)
 	var n := Node3D.new()
 	n.name = "Part_" + id
 	n.position = piv
-	for pair: Array in [[bodies, _free_mats[0], "Body"], [glasses, _free_mats[1], "Glass"]]:
+	for mi: MeshInstance3D in part_meshes(id, ids, _free_mats[0], _free_mats[1]):
+		n.add_child(mi)
+	parts_root.add_child(n)
+	nodes[id] = n
+	_apply_mask()
+	return n
+
+
+## The parts mounted on id, less `exclude` and what is mounted on those.
+func _mounted(id: String, exclude: Array[String]) -> Array[String]:
+	var out: Array[String] = []
+	for c: String in pack.order:
+		if str((pack.parts[c].mount as Dictionary).get("parent", "")) == id and not exclude.has(c):
+			out.append(c)
+			out.append_array(_mounted(c, exclude))
+	return out
+
+
+## The meshes of the parts `ids` about id's pivot (a body and a glass surface, on these materials): what part_node
+## hangs and a fallen piece carries (P2-337 debris.gd). Both read the dents and cracks where the shut part is
+## (`dent_shift`).
+func part_meshes(id: String, ids: Array[String], body_mat: Material, glass_mat: Material) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	var bodies: Array[String] = []
+	var glasses: Array[String] = []
+	for c in ids:
+		(glasses if bool(pack.parts[c].get("glass", false)) else bodies).append(c)
+	var piv := pivot_of(id)
+	for pair: Array in [[bodies, body_mat, "Body"], [glasses, glass_mat, "Glass"]]:
 		var m := BodyPack.mesh(pack, pair[0], 0, pair[1], offset - piv, "pack_part_" + id)
 		if m == null:
 			continue
@@ -229,27 +259,29 @@ func part_node(id: String) -> Node3D:
 		mi.mesh = m
 		if pair[2] == "Glass":
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		else:
-			# its vertices are about the pivot: the dents (P2-336, Lean frame) read them back where the shut part is
-			mi.set_instance_shader_parameter("dent_shift", piv)
-		n.add_child(mi)
-	parts_root.add_child(n)
-	nodes[id] = n
-	_apply_mask()
-	return n
+		# its vertices are about the pivot: the dents (P2-336) and the cracks (P2-337), Lean frame, read them back where
+		# the shut part is
+		mi.set_instance_shader_parameter("dent_shift", piv)
+		out.append(mi)
+	return out
 
 
-## Puts a part back into the merged meshes (frees its node).
+## Puts a part back into the merged meshes (frees its node; a part node hanging under it goes back to the root).
 func rejoin(id: String) -> void:
 	if not nodes.has(id):
 		return
 	var n: Node3D = nodes[id]
 	nodes.erase(id)
-	parts_root.remove_child(n)
+	for c: Node in n.get_children():
+		if nodes.values().has(c):
+			n.remove_child(c)
+			parts_root.add_child(c)
+	n.get_parent().remove_child(n)
 	n.free()
 	_hidden.erase(id)
 	for c in BodyPack.children(pack, id):
-		_hidden.erase(c)
+		if not nodes.has(c):
+			_hidden.erase(c)
 	_apply_mask()
 
 
@@ -286,13 +318,48 @@ func _shadow_body(pk: Dictionary, ids: Array, mat: Material) -> void:
 
 
 func _apply_mask() -> void:
-	var w := [0, 0, 0, 0]
-	for id: String in _hidden:
-		var ix := int(pack.parts[id].idx)
-		w[ix / 30] = int(w[ix / 30]) | (1 << (ix % 30))
-	var v := Vector4i(w[0], w[1], w[2], w[3])
+	var v := _words(_hidden.keys() + gone.keys())
 	for m in _mats:
 		m.set_shader_parameter("part_hide", v)
+	# the parts apart keep the gone ones hidden (a shattered pane in a swinging door, P2-337)
+	var g := _words(gone.keys())
+	for m in _free_mats:
+		m.set_shader_parameter("part_hide", g)
+
+
+func _words(ids: Array) -> Vector4i:
+	var w := [0, 0, 0, 0]
+	for id: String in ids:
+		var ix := int(pack.parts[id].idx)
+		w[ix / 30] = int(w[ix / 30]) | (1 << (ix % 30))
+	return Vector4i(w[0], w[1], w[2], w[3])
+
+
+## The parts gone from the car (P2-337: fallen or shattered, damage/breaking_parts.gd): hidden in every body mesh.
+func set_gone(ids: Array[String]) -> void:
+	gone.clear()
+	for id in ids:
+		gone[id] = true
+	_apply_mask()
+
+
+## Every body and glass material (merged and apart), the glass ones, the ones parts apart use.
+func all_materials() -> Array[ShaderMaterial]:
+	return _mats + _free_mats
+
+
+func glass_materials() -> Array[ShaderMaterial]:
+	return [_mats[1], _free_mats[1]]
+
+
+func free_materials() -> Array[ShaderMaterial]:
+	return _free_mats
+
+
+## The head lamp spots of dead lamps (P2-337): {PoolLight_l: true} stays dark whatever the beams.
+func set_pool_dead(d: Dictionary) -> void:
+	pool_dead = d
+	_light_pool()
 
 
 ## The part mask words as set on the merged materials.
@@ -387,8 +454,9 @@ func _light_pool() -> void:
 		low = smoothstep(0.4, 0.6, _night)
 	var e := POOL_LOW * low + POOL_HIGH * float(_lamps.lamp_high)
 	for sp in pool:
-		sp.light_energy = e
-		sp.visible = e > 0.01
+		var ee := 0.0 if pool_dead.has(str(sp.name)) else e
+		sp.light_energy = ee
+		sp.visible = ee > 0.01
 
 
 ## The night as the lamps read it (the kit_night global), polled.
