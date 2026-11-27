@@ -770,5 +770,468 @@
     }
    }
   }
+ },
+ "CP-01": {
+  "_note": "The Inner Circle and Central Park (P2-597, block sheet: the hub of the game, white colonnades, the park, the flag, the Metro below; anchor the big flag). box_km: the four CP-01 tiles -5_-9, -5_-10, -4_-9, -4_-10 (x -1.25 to -0.75, y 2.0 to 2.5) round the circle centre km -0.953, 2.205. The park interior has no walkable piece in the network, so the park views stand on the park edge footway. The study: harness/data/blueprints/cp_inner_circle.json place cp01. Check: node tools/plots/zone_ground.mjs --zone CP-01.",
+  "area": "cp_inner_circle",
+  "box_km": [
+   -1.25,
+   -0.75,
+   2,
+   2.5
+  ],
+  "views": [
+   [
+    "cp01_top",
+    -378.4,
+    -1782.8,
+    -1,
+    320
+   ],
+   [
+    "cp01_colonnade",
+    -470.4,
+    -1788.8,
+    192,
+    1.7
+   ],
+   [
+    "cp01_parking_band",
+    -195.4,
+    -1737.8,
+    80,
+    1.7
+   ],
+   [
+    "cp01_flag",
+    -311.4,
+    -1623.8,
+    306,
+    1.7
+   ],
+   [
+    "cp01_park_gate",
+    -333.4,
+    -1852.8,
+    188,
+    1.7
+   ],
+   [
+    "cp01_middle_circle",
+    -165.4,
+    -1903.8,
+    135,
+    1.7
+   ],
+   [
+    "cp01_radial_mouth",
+    -256.4,
+    -1848.8,
+    33,
+    1.7
+   ],
+   [
+    "cp01_inner_drive",
+    -449.4,
+    -1694.8,
+    340,
+    1.4
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no CP-01 rings yet: the CP-01 dressing task draws cp01_band along the parking band in front of the inner blocks in the box (about 700 m), cp01_park_edge along the park edge footway (about 700 m) and cp01_middle along the Middle Circle in the box (2 x 800 m); until then zone_report finds nothing to count.",
+   "cp01_band": {
+    "group": "band",
+    "m": 700
+   },
+   "cp01_park_edge": {
+    "group": "park_edge",
+    "m": 700
+   },
+   "cp01_middle": {
+    "group": "middle",
+    "m": 1600
+   }
+  },
+  "places": [
+   "cp01_flag_plaza",
+   "cp01_gate_7",
+   "cp01_radial_gap"
+  ],
+  "report": {
+   "blueprint": "cp01",
+   "file": "harness/reports/zones/CP-01_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-01 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp01 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp01_colonnade": "footpath",
+     "cp01_parking_band": "footpath",
+     "cp01_flag": "park",
+     "cp01_park_gate": "park",
+     "cp01_middle_circle": "road",
+     "cp01_radial_mouth": "road",
+     "cp01_inner_drive": "road"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day the colonnade of cp01_day_p1 (08:31, 2019) and the park edge of cp01_day_p2 (2020, an empty day: the low end), dusk the lawn of cp01_dusk_p1 (2021), night the corridor of cp01_night_p2 (2026); CP stays busy to about 23:00",
+    "ranges": {
+     "day": {
+      "footpath": [
+       15,
+       60,
+       5
+      ],
+      "park": [
+       10,
+       60,
+       3
+      ],
+      "road": [
+       3,
+       20,
+       0
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       25,
+       90,
+       8
+      ],
+      "park": [
+       10,
+       50,
+       3
+      ],
+      "road": [
+       3,
+       20,
+       0
+      ]
+     },
+     "night": {
+      "footpath": [
+       15,
+       70,
+       5
+      ],
+      "park": [
+       5,
+       30,
+       1
+      ],
+      "road": [
+       2,
+       15,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "CP-02": {
+  "_note": "The Outer Circle west and the cinema corner (P2-597, block sheet: a cinema front, bangle sellers in the lane by the temple, foot subways; anchor the marquee of Rajmahal Cinema at the real spot of PVR Rivoli). box_km: the two CP-02 tiles -6_-9 and -6_-10 (x -1.5 to -1.25, y 2.0 to 2.5); the cinema stands 6 m inside the south edge and the Hanuman Mandir 65 m south of it. Area cp_outer_circle (drawn only to 30 m outside the ring today). The study: harness/data/blueprints/cp_outer_circle.json place cp02. Check: node tools/plots/zone_ground.mjs --zone CP-02.",
+  "area": "cp_outer_circle",
+  "box_km": [
+   -1.5,
+   -1.25,
+   2,
+   2.5
+  ],
+  "views": [
+   [
+    "cp02_top",
+    -753.4,
+    -1782.8,
+    -1,
+    320
+   ],
+   [
+    "cp02_cinema",
+    -668.4,
+    -1577.8,
+    190,
+    1.7
+   ],
+   [
+    "cp02_temple_lane",
+    -708.4,
+    -1552.8,
+    223,
+    1.7
+   ],
+   [
+    "cp02_subway",
+    -668.4,
+    -1766.8,
+    90,
+    1.7
+   ],
+   [
+    "cp02_outer_arc",
+    -659.4,
+    -1682.8,
+    170,
+    1.7
+   ],
+   [
+    "cp02_auto_arc",
+    -645.4,
+    -1692.8,
+    355,
+    1.4
+   ],
+   [
+    "cp02_panchkuian",
+    -678.4,
+    -1956.8,
+    305,
+    1.7
+   ],
+   [
+    "cp02_stadium_terminal",
+    -723.4,
+    -1642.8,
+    70,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no CP-02 rings yet: the CP-02 dressing task draws cp02_arc along the outer footway of the west arc in the box (about 260 m) and cp02_bks along Baba Kharak Singh Marg in the box (2 x 180 m); until then zone_report finds nothing to count.",
+   "cp02_arc": {
+    "group": "arc",
+    "m": 260
+   },
+   "cp02_bks": {
+    "group": "bks",
+    "m": 360
+   }
+  },
+  "places": [
+   "cp02_cinema",
+   "cp02_subway",
+   "cp02_terminal"
+  ],
+  "report": {
+   "blueprint": "cp02",
+   "file": "harness/reports/zones/CP-02_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-02 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp02 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp02_cinema": "footpath",
+     "cp02_temple_lane": "footpath",
+     "cp02_subway": "road",
+     "cp02_outer_arc": "road",
+     "cp02_auto_arc": "road",
+     "cp02_panchkuian": "road",
+     "cp02_stadium_terminal": "road"
+    },
+    "_ranges": "[min, max] people in view: day the crossing of cp02_day_p2 (14:42, 2022), night the corner of cp02_night_p1 (22:06, 2026); the cinema peaks at show times",
+    "ranges": {
+     "day": {
+      "footpath": [
+       8,
+       40,
+       3
+      ],
+      "road": [
+       3,
+       25,
+       0
+      ],
+      "park": [
+       5,
+       25,
+       1
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       8,
+       45,
+       3
+      ],
+      "road": [
+       3,
+       25,
+       0
+      ],
+      "park": [
+       5,
+       25,
+       1
+      ]
+     },
+     "night": {
+      "footpath": [
+       5,
+       50,
+       2
+      ],
+      "road": [
+       2,
+       15,
+       0
+      ],
+      "park": [
+       2,
+       15,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "CP-03": {
+  "_note": "The Outer Circle east, the Barakhamba mouth and Shanti Market (P2-597, block sheet: where the white circle meets the towers, the broadcast roof of M62; anchor the round tower on the Barakhamba corner, Statesman House). box_km: the two CP-03 tiles -3_-9 and -3_-10 (x -0.75 to -0.5, y 2.0 to 2.5); the round tower stands 25 to 75 m south of the box, so its views look in from the mouth and the lane. Area cp_outer_circle (drawn only to 30 m outside the ring today). The study: harness/data/blueprints/cp_outer_circle.json place cp03. Check: node tools/plots/zone_ground.mjs --zone CP-03.",
+  "area": "cp_outer_circle",
+  "box_km": [
+   -0.75,
+   -0.5,
+   2,
+   2.5
+  ],
+  "views": [
+   [
+    "cp03_top",
+    -3.4,
+    -1782.8,
+    -1,
+    320
+   ],
+   [
+    "cp03_barakhamba_mouth",
+    -43.4,
+    -1572.8,
+    128,
+    1.7
+   ],
+   [
+    "cp03_statesman",
+    -18.4,
+    -1547.8,
+    126,
+    1.7
+   ],
+   [
+    "cp03_lane_south",
+    81.6,
+    -1592.8,
+    200,
+    1.7
+   ],
+   [
+    "cp03_outer_east",
+    -12.4,
+    -1692.8,
+    180,
+    1.4
+   ],
+   [
+    "cp03_shanti_mouth",
+    -8.4,
+    -1811.8,
+    78,
+    1.7
+   ],
+   [
+    "cp03_shanti_inside",
+    71.6,
+    -1829.8,
+    350,
+    1.7
+   ],
+   [
+    "cp03_tower_lane",
+    11.6,
+    -1759.8,
+    85,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no CP-03 rings yet: the CP-03 dressing task draws cp03_arc along the outer side of the east arc (about 480 m), cp03_barakhamba along Barakhamba Road in the box (2 x 90 m) and cp03_market along Shanti Market lane (about 220 m); until then zone_report finds nothing to count.",
+   "cp03_arc": {
+    "group": "arc",
+    "m": 480
+   },
+   "cp03_barakhamba": {
+    "group": "barakhamba",
+    "m": 180
+   },
+   "cp03_market": {
+    "group": "market",
+    "m": 220
+   }
+  },
+  "places": [
+   "cp03_mouth",
+   "cp03_tower_gate"
+  ],
+  "report": {
+   "blueprint": "cp03",
+   "file": "harness/reports/zones/CP-03_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-03 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp03 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp03_barakhamba_mouth": "road",
+     "cp03_statesman": "footpath",
+     "cp03_lane_south": "footpath",
+     "cp03_outer_east": "road",
+     "cp03_shanti_mouth": "footpath",
+     "cp03_shanti_inside": "footpath",
+     "cp03_tower_lane": "footpath"
+    },
+    "_ranges": "[min, max] people in view: day Kasturba Gandhi Marg at 17:35 (cp03_day_p2, 2022), dusk Barakhamba Road at 18:32 (cp03_dusk_p1, thin footways), night the corner of cp03_night_p1 (2026); an office zone, quiet after 21:00",
+    "ranges": {
+     "day": {
+      "footpath": [
+       5,
+       35,
+       2
+      ],
+      "road": [
+       3,
+       20,
+       0
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       5,
+       30,
+       2
+      ],
+      "road": [
+       3,
+       20,
+       0
+      ]
+     },
+     "night": {
+      "footpath": [
+       1,
+       15,
+       0
+      ],
+      "road": [
+       1,
+       10,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }
