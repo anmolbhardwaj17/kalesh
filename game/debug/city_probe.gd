@@ -101,6 +101,26 @@ func hook(a: Array) -> Dictionary:
 	match cmd:
 		"pins":
 			return {"ok": true, "result": city.live_pins()}
+		"studs":
+			# the road studs (P2-640): counts by grade, the blink override (blink -1 clock, 0 off, 1 on), the glint proof
+			# (glint 1 all lit, 2 one glint ahead of the camera, 3 all lit and big, -1 the beams) and the studs
+			# within r metres of `at` [x, z] as [x, y, z, colour, state, active]
+			var sd: Node = city.get("studs")
+			if sd == null:
+				return {"ok": false, "error": "city: the road studs are off (--style-off=studs)"}
+			if o.has("blink"):
+				sd.set("blink_force", int(o.blink))
+			if o.has("glint"):
+				# the glint draw proof: 1 every stud within reach lit, -1 back to the beams
+				(sd.get("glint") as Object).set("force", int(o.glint))
+			var res: Dictionary = sd.call("info")
+			if o.get("debug", false):
+				res["glintDebug"] = (sd.get("glint") as Object).call("debug")
+				var cam := get_viewport().get_camera_3d()
+				res["cam"] = [str(cam.global_position), cam.name, cam.cull_mask] if cam != null else null
+			if o.get("at") is Array:
+				res["near"] = sd.call("near", float(o.at[0]), float(o.at[1]), float(o.get("r", 60.0)))
+			return {"ok": true, "result": res}
 		"landmarks":
 			# the landmark file of the tile folder and the LOD plan from a point (the camera when none is given)
 			var eye := Vector3.ZERO

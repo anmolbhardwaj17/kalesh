@@ -802,6 +802,8 @@ Avenue spacing by zone set and road class: Lutyens 11 m, parks and ruins 13 m, p
 ## 2026-11-28 St James Church placed in KG-02 (P2-586)
 Its geotag projects to x 100, z -5848, inside the KG-02 ring about 160 m south-east of the gate, not at the B11 edge as ZONE_BATCHES.md guessed. It stays a candidate for the owner pick (DEFERRED.md); the KG-02 zone sheet (P2-606) builds it only if picked, in its 2024 red and white paint. Why: OSM, the geotag and the real street decide.
 
+## 2026-11-28 Road studs (P2-640)
+Colours and spacing follow IRC:35-2015 section 5: white on lane and centre lines, red on the shoulder edge, yellow on the median edge, in the middle of a dash gap, 7.5 m apart on motorway, trunk and decks, 15 m on primary and secondary. Solar studs on the edges of motorway, trunk and decks and where the area is high grade (style-grid wear 0.25 or less), after NDMC and PWD solar markers. Area grade from the style grid wear (0.3 or less rich, over 0.6 poor). Placement at runtime from the lane UV, no bake. The night glints are a CPU-driven MultiMesh of camera-facing quads on a stock unshaded additive material lit by every nearby headlight (player and up to 16 moving traffic, owner note), not a custom shader card, which failed for two rounds.
 ## 2026-11-28 Parody badges on steering hubs (P2-638)
 Steering hubs of the imported packs carry the game parody mark facing the driver: Maroota on the Maroota family and the Tribe, the Mahabali mark on an enamel disc (sheet cell mark_cap) on the Bichhoo. Why: the erased maker marks left reliefs in the hub plates, and a real hub always carries a badge, so a cover badge reads truer than a smoothed blank hub.
 ## 2026-11-28 Jamna paar sheets grouped (P2-587)

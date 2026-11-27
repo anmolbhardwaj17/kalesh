@@ -41,6 +41,8 @@ const FlyWorld := preload("res://world/fly_world.gd")
 const LifeSystems := preload("res://world/life_systems.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const FarRing := preload("res://world/systems/far_ring.gd")
+const RoadStuds := preload("res://world/systems/road_studs.gd")
+const StudDraw := preload("res://render/road_stud_draw.gd")
 ## The kit landmarks within this distance of the start are built before the game says ready (no hero pops in).
 const LANDMARK_READY_M := 1800.0
 const TileReader := preload("res://world/streaming/tile_reader.gd")
@@ -68,6 +70,8 @@ var plots: RefCounted = null
 var vegetation: RefCounted = null
 ## The street dressing by recipe and its life points (game/world/systems/dressing.gd, P2-013); null without dress.json.
 var dressing: RefCounted = null
+## The road studs (P2-640, game/render/road_stud_draw.gd); null with --style-off=studs.
+var studs: Node3D = null
 var buildings: RefCounted = null
 ## The parts kit landmarks and the far silhouettes (game/world/systems/landmarks.gd, P2-007).
 var landmarks: Node3D = null
@@ -163,11 +167,16 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	if not dress_index.is_empty() and not "recipes" in off.split(","):
 		dressing = Dressing.new(self, dir, dress_index)
 		systems.append(dressing)
+	if not "studs" in off.split(","):  # the road studs (P2-640); `--style-off=studs` is the cost A/B
+		studs = StudDraw.new()
+		systems.append(RoadStuds.new(studs))
 	for sys: Object in systems:
 		core.register(sys)
 	# The core is this node's first child, before any tile node: children leave the tree last child first, so when
 	# the scene goes the tile nodes have left before the core unloads (tile_mesh.gd dispose relies on it).
 	add_child(core)
+	if studs != null:
+		add_child(studs)
 	landmarks = Landmarks.new()
 	landmarks.setup(index, build_landmarks)
 	add_child(landmarks)
@@ -484,6 +493,7 @@ func info() -> Dictionary:
 	out["plots"] = plots.info() if plots != null else {"tiles": 0, "triangles": 0, "vehicles": 0, "walls": 0, "nodes": 0}
 	out["vegetation"] = vegetation.info() if vegetation != null else {"tiles": 0, "trees": 0, "plants": 0, "nodes": 0, "bakeHash": ""}
 	out["dressing"] = dressing.info() if dressing != null else {"tiles": 0, "props": 0, "life": 0, "nodes": 0}
+	out["studs"] = studs.info() if studs != null else null
 	out["colliderTriangles"] = int(colliders.triangles)
 	out["colliderChunks"] = int(colliders.chunks)
 	out["lanes"] = lanes.pieces.size()
