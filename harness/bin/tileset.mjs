@@ -146,7 +146,11 @@ export function provideComposite(dest, source = ROOT) {
   const f = expectedTiles(dest, SETS.frame);
   if (!p || !f) return { ok: true, status: 'none', reason: 'the commit names no pilot and frame bake: no composite expected' };
   const here = checkComposite(dest, p.bakeHash, f.bakeHash);
-  if (here.ok) return { ok: true, status: 'kept', compositeHash: here.compositeHash, reason: `already there (${here.reason})` };
+  if (here.ok) {
+    // (P2-554) the composite's far meshes (lod/, npm run farlod:city) come with it when they are of the same composite
+    const lod = provideCompositeLod(dest, source, here.compositeHash);
+    return { ok: true, status: 'kept', compositeHash: here.compositeHash, reason: `already there (${here.reason}); far meshes ${lod}` };
+  }
   if (path.resolve(source) === path.resolve(dest)) return { ok: false, status: 'mismatch', compositeHash: here.compositeHash ?? null, reason: here.reason };
   const c = checkComposite(source, p.bakeHash, f.bakeHash);
   if (!c.ok) return { ok: false, status: 'mismatch', compositeHash: c.compositeHash ?? null, reason: c.reason };
@@ -177,6 +181,22 @@ export function provideLod(dest, source = ROOT, set = SETS.pilot) {
   fs.rmSync(dst, { recursive: true, force: true });
   cloneDir(src, dst);
   return { status: 'copied', reason: `far meshes of bake ${theirs.bakeHash}` };
+}
+
+/** (P2-554) Copies source's composite far meshes into dest's composite when they are of `compositeHash` and differ. */
+function provideCompositeLod(dest, source, compositeHash) {
+  const src = path.join(source, COMPOSITE_DIR, LOD_DIR), dst = path.join(dest, COMPOSITE_DIR, LOD_DIR);
+  if (path.resolve(src) === path.resolve(dst)) return 'here';
+  const read = (d) => { try { return fs.readFileSync(path.join(d, 'index.json'), 'utf8'); } catch { return null; } };
+  const s = read(src);
+  if (s === null) return 'none in the source (npm run farlod:city)';
+  let hash = null;
+  try { hash = JSON.parse(s).bakeHash; } catch { /* a broken index is not copied */ }
+  if (hash !== compositeHash) return `the source's are of composite ${hash}, not ${compositeHash}`;
+  if (read(dst) === s) return 'kept';
+  fs.rmSync(dst, { recursive: true, force: true });
+  cloneDir(src, dst);
+  return 'copied';
 }
 
 /** The baked libraries' store (P2-509, gitignored): entries are read only under their sources' key, so a copy may share it. */
