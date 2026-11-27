@@ -981,3 +981,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:26 [P2-590] edited: accept
 - 2026-11-27 20:26 [P2-591] edited: accept
 - 2026-11-27 20:26 [P2-592] edited: accept
+- 2026-11-27 20:26 [P2-621] added: Quiet window perf for the whole map: stream_far_200, far_ring_cost_dk, boot cost and the perf scenario (type system)
