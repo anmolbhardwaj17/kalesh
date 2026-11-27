@@ -64,12 +64,21 @@ var _mouths := PackedVector2Array()
 var _code := ""
 ## (P2-509) the baked store's library of this tile folder's infra (store_of): two folders never share a tile's entry
 var store := "infra"
+## (P2-468) the composite city: tile id -> the folder whose store its kits use (frame and rim tiles), else `store`
+var stores := {}
+## (P2-468) records of another set read on a worker the first time a tile of it is prepared: {file, folder} (the
+## tiles whose `stores` entry is that folder), {} for none; the 4.7 MB frame file stays off the boot path
+var lazy := {}
+var _lazy_recs: Variant = null
+var _lazy_mutex := Mutex.new()
 
 
-func _init(parent: Node3D, tile_records: Dictionary, folder := "") -> void:
+func _init(parent: Node3D, tile_records: Dictionary, folder := "", tile_stores := {}, mouth_records := {}, lazy_set := {}) -> void:
 	root = parent
 	records = tile_records
 	store = store_of(folder)
+	stores = tile_stores
+	lazy = lazy_set
 	materials = Kit.materials()
 	# every piece draws as a library surface tinted by its vertex colour (P2-083): railings, fittings and painted
 	# parts, and since step 2 the concrete, brick and plaster of the structures and the rail ballast, a copy per
@@ -111,8 +120,10 @@ func _init(parent: Node3D, tile_records: Dictionary, folder := "") -> void:
 			_tunnel.append(materials[k])
 	_code = Baked.code_key(["res://world/infra/infra_kit.gd"], ["res://world/systems/infra.gd"])
 	# the main Pragati Maidan tunnel's mouths (every tile's TUN-T1 headwalls), for its garlands near them
-	for tid: String in records:
-		for h: Dictionary in (records[tid] as Dictionary).get("theads", []):
+	# (P2-468) the composite city passes the pilot's records: a frame tile's heads would change every pilot tile's key
+	var heads: Dictionary = mouth_records if not mouth_records.is_empty() else records
+	for tid: String in heads:
+		for h: Dictionary in (heads[tid] as Dictionary).get("theads", []):
 			if str(h.get("v", "")) == "TUN-T1":
 				_mouths.append(Vector2((float(h.a[0]) + float(h.b[0])) * 0.5, (float(h.a[1]) + float(h.b[1])) * 0.5))
 	var want := {}
@@ -176,6 +187,8 @@ func tick() -> void:
 func prepare(tile: Dictionary) -> Variant:
 	var tid := "%d_%d" % [tile.key.x, tile.key.y]
 	var recs: Dictionary = records.get(tid, {})
+	if recs.is_empty() and not lazy.is_empty() and str(stores.get(tid, "")) == str(lazy.folder):
+		recs = lazy_records().get(tid, {})
 	if recs.is_empty():
 		return {"meshes": [], "triangles": 0, "nodes": [], "labels": []}
 	var built := baked(tid, recs, tile.origin)
@@ -192,10 +205,22 @@ func prepare(tile: Dictionary) -> Variant:
 	return {"meshes": meshes, "triangles": int(built.triangles), "nodes": [], "labels": built.labels}
 
 
+## (P2-468) The lazy set's records by tile id, read once (any thread; the first caller reads, the others wait).
+func lazy_records() -> Dictionary:
+	_lazy_mutex.lock()
+	if _lazy_recs == null:
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(str(lazy.file))) if FileAccess.file_exists(str(lazy.file)) else null
+		_lazy_recs = parsed.tiles if parsed is Dictionary and (parsed as Dictionary).get("tiles") is Dictionary else {}
+	var out: Dictionary = _lazy_recs
+	_lazy_mutex.unlock()
+	return out
+
+
 ## (P2-509) The kits' surfaces of a tile from the baked store while the kit code, the records, the tunnel mouths and
 ## the origin are unchanged (baked_libs.gd); built here and written back otherwise. Any thread (the offline step too).
 func baked(tid: String, recs: Dictionary, origin: Vector3) -> Dictionary:
-	return Baked.cached(store, tid, cache_key(recs, origin), func() -> Dictionary: return surfaces(recs, origin))
+	var lib: String = store_of(stores[tid]) if stores.has(tid) else store
+	return Baked.cached(lib, tid, cache_key(recs, origin), func() -> Dictionary: return surfaces(recs, origin))
 
 
 ## The baked store's library for a tile folder: "infra_<folder name>" ("infra_tiles" for the pilot), "infra" for none.

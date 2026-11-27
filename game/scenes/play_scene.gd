@@ -47,9 +47,10 @@ static func start_tune(args: Dictionary) -> String:
 		return ""
 	var name := str(args.get("tiles", ""))
 	if name == "":
-		name = GameArgsScript.CITY_TILES
-		if not FileAccess.file_exists(TileIndex.folder_of(name) + "index.json"):
-			name = GameArgsScript.CITY_TILES_FALLBACK
+		name = GameArgsScript.city_tiles()
+	if name == GameArgsScript.CITY_TILES:
+		# the composite holds every pilot square: the pilot index answers for a pin without the frame's records
+		name = GameArgsScript.CITY_TILES_PILOT
 	var dir := TileIndex.folder_of(name)
 	if dir == "":
 		return ""

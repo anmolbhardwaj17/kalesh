@@ -39,7 +39,7 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		far.visible = bool(o.far)
 	if o.has("watch"):
 		return _set_watch(city, o)
-	var folder: String = city.index.folder
+	var folder: String = city.index.layers
 	if _cal.get("folder", "") != folder:
 		_cal = {"folder": folder, "counts": _counts(folder)}
 	if bool(o.get("calibrate", false)) or not _cal.has("per"):

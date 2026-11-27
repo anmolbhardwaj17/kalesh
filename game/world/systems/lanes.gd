@@ -25,6 +25,12 @@ var pieces := {}
 ## A coarse grid over the loaded pieces (P2-045): cell key -> the ids of the pieces that pass through it, so a lookup
 ## near a point (the access watch, the route line, traffic spawns) reads a few cells, not every piece.
 var _grid := {}
+## The composite city (P2-468, game/world/streaming/city_index.gd): tile key -> the prefix of its lane ids and links
+## ("f:" on a frame tile, whose ids collide with the pilot's), and the lane links across the pilot outline: piece id ->
+## more `next` ids, piece id -> more `back` ids. Set before the first tile is read; read only on the workers.
+var prefix := {}
+var bridge_next := {}
+var bridge_back := {}
 
 
 ## Worker thread: the tile's pieces with their points moved to world metres (a few hundred points a tile).
@@ -35,6 +41,7 @@ func prepare(tile: Dictionary) -> Variant:
 		return {"pieces": out, "on": false}
 	var points := TileReader.lane_points(tile)
 	var origin: Vector3 = tile.origin
+	var pre: String = prefix.get(tile.key, "")
 	for l: Dictionary in head.list:
 		var pts := points.slice(int(l.start), int(l.start) + int(l.count))
 		var length := 0.0
@@ -42,13 +49,40 @@ func prepare(tile: Dictionary) -> Variant:
 			pts[i] += origin
 			if i > 0:
 				length += pts[i - 1].distance_to(pts[i])
+		var pid: String = pre + str(l.id)
+		var nx: Array = l.get("next", [])
+		var bk: Array = l.get("back", [])
+		if pre != "":
+			nx = nx.map(func(r: Variant) -> String: return pre + str(r))
+			bk = bk.map(func(r: Variant) -> String: return pre + str(r))
+		if bridge_next.has(pid):
+			nx = nx + (bridge_next[pid] as Array)
+		if bridge_back.has(pid):
+			bk = bk + (bridge_back[pid] as Array)
 		out.append({
-			"id": str(l.id), "of": str(l.get("of", "")), "kind": str(l.get("kind", "lane")), "cls": str(l.get("cls", "")),
-			"layer": int(l.get("layer", 0)), "width": float(l.get("widthM", 0.0)), "next": l.get("next", []), "back": l.get("back", []),
+			"id": pid, "of": str(l.get("of", "")), "kind": str(l.get("kind", "lane")), "cls": str(l.get("cls", "")),
+			"layer": int(l.get("layer", 0)), "width": float(l.get("widthM", 0.0)), "next": nx, "back": bk,
 			"modes": l.get("modes", ALL_MODES), "private": bool(l.get("private", false)),
 			"tile": tile.key, "pts": pts, "length": length, "cells": _cells_of(pts),
 		})
 	return {"pieces": out, "on": false}
+
+
+## The composite city's lane joins (P2-468): each bridge {from, to} makes `to` go on from `from`.
+func add_bridges(list: Array) -> void:
+	for b: Dictionary in list:
+		var a := str(b.get("from", ""))
+		var z := str(b.get("to", ""))
+		if a == "" or z == "":
+			continue
+		if not bridge_next.has(a):
+			bridge_next[a] = []
+		if not (bridge_next[a] as Array).has(z):
+			(bridge_next[a] as Array).append(z)
+		if not bridge_back.has(z):
+			bridge_back[z] = []
+		if not (bridge_back[z] as Array).has(a):
+			(bridge_back[z] as Array).append(a)
 
 
 func attach(_tile: Dictionary, part: Variant) -> bool:

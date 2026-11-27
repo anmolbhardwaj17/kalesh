@@ -59,7 +59,8 @@ static func put_down(t: Node, a: Dictionary) -> bool:
 	var cands: Array = []
 	for id: String in lanes.near(focus.x, focus.z, float(t.opts.radius)):
 		var p: Dictionary = lanes.piece(id)
-		if str(p.kind) != "lane" or float(p.length) < 12.0 or not LaneRouter.usable(p, a.mode) or not (p.next as Array).size():
+		# (P2-468) no agent starts on a frame piece of the composite city (id prefix "f:"): traffic keeps to the pilot
+		if id.begins_with("f:") or str(p.kind) != "lane" or float(p.length) < 12.0 or not LaneRouter.usable(p, a.mode) or not (p.next as Array).size():
 			continue
 		var mid: Vector3 = (p.pts as PackedVector3Array)[(p.pts as PackedVector3Array).size() / 2]
 		var d := Vector2(mid.x - focus.x, mid.z - focus.z).length()

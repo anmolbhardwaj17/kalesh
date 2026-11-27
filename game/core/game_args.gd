@@ -64,10 +64,12 @@ const SCENES := {
 	"carbay": "res://scenes/carbay/carbay.tscn",
 }
 
-## The scene that streams the pilot city without a --tiles arg, and the tile set it takes then (CITY_TILES_FALLBACK when
-## the gitignored full set is missing).
+## The scene that streams the city without a --tiles arg, and the tile set it takes then: the composite city (P2-468,
+## pilot plus the whole map frame, game/world/tiles_city/), else the pilot set (CITY_TILES_PILOT), else the committed
+## test block (CITY_TILES_FALLBACK); the first whose index exists (all three are gitignored but the test block).
 const CITY_SCENE := "city"
-const CITY_TILES := "full"
+const CITY_TILES := "city"
+const CITY_TILES_PILOT := "full"
 const CITY_TILES_FALLBACK := "test"
 ## The tile set of the grey test (--grey): the frame bake's folder (game/world/streaming/tile_index.gd FOLDERS).
 const GREY_TILES := "grey"
@@ -246,8 +248,16 @@ func tiles_for(scene_id: String) -> String:
 		return tiles
 	if scene_id != CITY_SCENE:
 		return ""
-	var folder: String = load("res://world/streaming/tile_index.gd").folder_of(CITY_TILES)
-	return CITY_TILES if FileAccess.file_exists(folder + "index.json") else CITY_TILES_FALLBACK
+	return city_tiles()
+
+
+## The tile set the city scene takes without a --tiles arg (CITY_TILES, CITY_TILES_PILOT or CITY_TILES_FALLBACK).
+static func city_tiles() -> String:
+	var ti: GDScript = load("res://world/streaming/tile_index.gd")
+	for name: String in [CITY_TILES, CITY_TILES_PILOT]:
+		if FileAccess.file_exists(ti.folder_of(name) + "index.json"):
+			return name
+	return CITY_TILES_FALLBACK
 
 
 ## The look id for a --style value: "" is DEFAULT_STYLE, anything else stays. Architecture benches (--arch) set up

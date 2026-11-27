@@ -9,6 +9,8 @@ const FOLDERS := {
 	"full": "res://world/tiles/",
 	# the frame tile set of the grey test (P2-191, `npm run bake -- frame`, gitignored): the pilot plus the whole map frame
 	"grey": "res://world/tiles_frame/",
+	# the composite city (P2-468, `npm run rimtiles`, gitignored): pilot, rim and frame tiles (city_index.gd)
+	"city": "res://world/tiles_city/",
 }
 
 var folder := ""
@@ -37,6 +39,22 @@ var infra_skyline: Array = []
 ## The plot edges of the folder (plots.json, P2-038; empty when the folder has none): the cover image's frame and
 ## the tiles that have a plots/<id>.json (game/world/systems/plot_dress.gd).
 var plots := {}
+## The folder of the dressing layers (plots, vegetation, dress, building layers, far meshes, access): the tile folder
+## itself, or the pilot folder for the composite city (P2-468, city_index.gd).
+var layers := ""
+## The composite city only (city_index.gd): Vector2i -> its set (pilot, rim, framerim, frame), the lane links across
+## the pilot outline, the composite and frame bake hashes, tile id -> the folder whose baked infra store it uses, and
+## why the composite fell back to the pilot set ("" when it did not).
+var sets := {}
+var bridges: Array = []
+var composite_hash := ""
+var frame_bake_hash := ""
+var infra_store := {}
+## the pilot's own infra records (the composite's tunnel mouths, infra.gd)
+var infra_pilot := {}
+## the frame's infra records, read when a frame tile first needs them: {file, folder} (infra.gd lazy), {} otherwise
+var infra_lazy := {}
+var fallback := ""
 
 
 ## The tile folder of a --tiles value ("" for an unknown name).
@@ -50,6 +68,7 @@ static func folder_of(value: String) -> String:
 static func open(dir: String) -> RefCounted:
 	var out: RefCounted = load("res://world/streaming/tile_index.gd").new()
 	out.folder = dir
+	out.layers = dir
 	var f := dir + "index.json"
 	if not FileAccess.file_exists(f):
 		out.error = "no %s (the full set is baked by `npm run bake -- pilot`, the test block is committed)" % f
@@ -58,6 +77,8 @@ static func open(dir: String) -> RefCounted:
 	if typeof(parsed) != TYPE_DICTIONARY or typeof((parsed as Dictionary).get("tiles")) != TYPE_ARRAY:
 		out.error = "%s is not a tile index" % f
 		return out
+	if str((parsed as Dictionary).get("stage", "")) == "city":
+		return load("res://world/streaming/city_index.gd").open(dir, parsed)
 	out.take(parsed)
 	var lf := dir + "landmarks.json"
 	if FileAccess.file_exists(lf):

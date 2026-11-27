@@ -105,6 +105,9 @@ func scan(index: RefCounted, kit_of: Dictionary) -> void:
 	_kit_of = kit_of
 	_scan_jobs = []
 	for key: Vector2i in index.tiles:
+		# (P2-468) the composite city's frame tiles hold no placements: their 1,611 headers stay unread
+		if str(index.sets.get(key, "pilot")) in ["frame", "framerim"]:
+			continue
 		_scan_jobs.append([key, index.path(key)])
 	_scan_t0 = Time.get_ticks_msec()
 	_scan_task = WorkerThreadPool.add_group_task(_scan_one, _scan_jobs.size(), -1, false, "kit residency scan")

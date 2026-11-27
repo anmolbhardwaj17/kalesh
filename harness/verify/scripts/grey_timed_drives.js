@@ -19,8 +19,14 @@ const R = window.__scriptData || {};
 if (!R.drives) return S.failed('needs a group file of harness/data/fixtures/grey_drives/ (node tools/fixtures/gen_grey_drives.mjs)');
 await S.until(() => D.state().world && D.state().world.booted && D.state().world.ready, { sim: 60, label: 'the grey world is booted and its ring attached' });
 const w0 = D.state().world;
-if (!w0.grey) return S.failed(`the world is not the grey test (state().world.grey is ${w0.grey}; scenario query grey)`);
-if (w0.bakeHash !== R.bakeHash) return S.failed(`the drives were made for frame bake ${R.bakeHash}, the tiles are ${w0.bakeHash}: run node tools/fixtures/gen_grey_drives.mjs`);
+// (P2-468) a group of the composite city (world 'city', tools/fixtures/gen_city_join_drives.mjs) runs in normal play
+if (R.world === 'city') {
+  if (!w0.city) return S.failed('the world is not the composite city (state().world.city is null; needs game/world/tiles_city, npm run rimtiles)');
+  if (w0.city.compositeHash !== R.compositeHash) return S.failed(`the drives were made for composite ${R.compositeHash}, the city is ${w0.city.compositeHash}: run node tools/fixtures/gen_city_join_drives.mjs`);
+} else {
+  if (!w0.grey) return S.failed(`the world is not the grey test (state().world.grey is ${w0.grey}; scenario query grey)`);
+  if (w0.bakeHash !== R.bakeHash) return S.failed(`the drives were made for frame bake ${R.bakeHash}, the tiles are ${w0.bakeHash}: run node tools/fixtures/gen_grey_drives.mjs`);
+}
 const ROAD = new Set(['road', 'joint', 'gore', 'parking', 'marking']);
 const VEHICLE = { car: 'car', auto: 'auto', scooter: 'scooter' };
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -77,6 +83,12 @@ try {
       let wrongAt = null;
       let air = 0;
       let airMax = 0;
+      // (P2-468) the vertical step: the change, frame to frame, of the vehicle's height over the route's own height
+      // under it (a seam the wheels drop or climb), and the frames stopped away from the ends
+      let lastOff = null;
+      let stepMax = 0;
+      let stepAt = null;
+      let stopped = 0;
       await D.city('watch', { on: true });
       const kmhMin = Math.min(...d.runs.map((q) => q[1]));
       const res = await S.drive(d.points, {
@@ -90,6 +102,14 @@ try {
           seg = pr.seg;
           const a = path.points[Math.max(0, pr.seg - 1)];
           const b = path.points[Math.min(path.points.length - 1, pr.seg)];
+          if (R.stepLimitM) {
+            const L2 = (b[0] - a[0]) ** 2 + (b[2] - a[2]) ** 2;
+            const t = L2 > 1e-6 ? Math.max(0, Math.min(1, ((f.pos[0] - a[0]) * (b[0] - a[0]) + (f.pos[2] - a[2]) * (b[2] - a[2])) / L2)) : 0;
+            const off = f.pos[1] - (a[1] + t * (b[1] - a[1]));
+            if (lastOff !== null && Math.abs(off - lastOff) > stepMax) { stepMax = Math.abs(off - lastOff); stepAt = { s: Math.round(f.s), pos: f.pos.map(r2) }; }
+            lastOff = off;
+            if (f.s > 15 && f.s < path.length - 15 && Math.abs(f.speed) < 1) stopped++;
+          }
           if (Math.abs(f.speed) > 2 && Math.hypot(b[0] - a[0], b[2] - a[2]) > 0.5) {
             const off = Math.abs(wrapPi(Math.atan2(b[0] - a[0], -(b[2] - a[2])) - f.heading));
             if (off > (100 * Math.PI) / 180) { wrong++; if (!wrongAt) wrongAt = { s: Math.round(f.s), pos: f.pos.map(r1), offDeg: Math.round((off * 180) / Math.PI) }; }
@@ -109,7 +129,10 @@ try {
         samples: w.samples, offRoad, offRoadPct: w.samples ? r2((100 * offRoad) / w.samples) : null, offCells: (w.offCells || []).slice(0, 3), fallTicks: w.fallTicks, undrawn: w.undrawn,
         over: w.over, airFramesMax: airMax, wrongFrames: wrong, wrongAt, accessViolations: acc, offLanes: [...offLanes.values()],
       });
+      if (R.stepLimitM) Object.assign(rec, { stepMaxM: Math.round(stepMax * 1000) / 1000, stepAt, stoppedFrames: stopped });
       const bad = [];
+      if (R.stepLimitM && stepMax > R.stepLimitM) bad.push(`a step of ${rec.stepMaxM} m (over ${R.stepLimitM}) at ${JSON.stringify(stepAt)}`);
+      if (R.stepLimitM && stopped > 0) bad.push(`stopped for ${stopped} frames away from the ends`);
       if (w.fallTicks > 0) bad.push(`under the drawn surface for ${w.fallTicks} ticks`);
       if (w.undrawn > 0) bad.push(`${w.undrawn} contacts where nothing is drawn`);
       if (offRoad > 0.005 * w.samples) bad.push(`${offRoad} of ${w.samples} contacts off the road (${JSON.stringify(mats)})`);
