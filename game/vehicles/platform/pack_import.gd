@@ -105,6 +105,10 @@ static func _marks(pack: Dictionary) -> void:
 			"kind": str(mk.get("kind", "badge")), "cell": str(mk.get("cell", "mark")), "bend": true})
 		# it dents with the part it sits on (P2-336 round 2: a plate that stood still on a bumper pushed in 10 cm floated)
 		var w := _dent_weight(pack, str(mk.on))
+		# a mark only the cockpit sees (`l0_only`, P2-654: the hub cover) is on the player level alone
+		if bool(mk.get("l0_only", false)):
+			for lv in range(1, 4):
+				r.levels[lv] = empty_level()
 		for l: Dictionary in r.levels:
 			var cu: PackedByteArray = l.custom
 			for i in range(1, cu.size(), 4):

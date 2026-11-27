@@ -597,6 +597,8 @@ export function marksOf(map, order, levels, toPack) {
  * a steering hub's cover over the relief an erased maker mark left in the hub plate. Its face looks along the area
  * weighted normal of the cabin's player level faces within the mark's reach that face the driver's eye (gentle.cabin.eye),
  * and it stands 3 mm proud of the most outward of them under its footprint (rays along that normal at nine points).
+ * `l0_only` (P2-654): seen only from the cockpit, so the pack keeps it on the player level and the traffic levels
+ * leave it out (its slab cost 12 triangles at level 2, 902 against the 900 budget).
  */
 export function driverMark(mk, map, order, levels, toPack) {
   const eye = map.gentle?.cabin?.eye;
@@ -667,7 +669,7 @@ export function driverMark(mk, map, order, levels, toPack) {
   if (!Number.isFinite(top)) throw new Error(`mark_no_face:${mk.id}`);
   const thick = mk.thick ?? 0.002;
   const centre = [0, 1, 2].map((k) => c[k] + dir[k] * (top + 0.003 + thick));
-  return { id: mk.id, cell: mk.cell, on: mk.on, centre: centre.map((x) => +x.toFixed(4)), dir: dir.map((x) => +x.toFixed(4)), size: [w, h], thick };
+  return { id: mk.id, cell: mk.cell, on: mk.on, centre: centre.map((x) => +x.toFixed(4)), dir: dir.map((x) => +x.toFixed(4)), size: [w, h], thick, l0_only: true };
 }
 
 /**
