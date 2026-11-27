@@ -1,0 +1,192 @@
+{
+  "_doc": "Chassis spec sedan_rwd (harness/design/VEHICLE_PLATFORM.md section 2, P2-568): a big front engine, rear drive saloon on a monocoque, double wishbones in front and semi-trailing arms behind on coils (the Maroota Sultan on the Mercedes-Benz 560 SEL, W126). The shell is the body mass; this file is the running gear. Its fit ranges hold the sedan_sultan sheet with at least 3 percent to spare (game/tests/test_small_chassis.gd prints the table). Units: metres, kilograms, newtons, seconds, rpm. Front is -Z, right is +X, up is +Y, never mirrored. Ranges are [low, high].",
+  "id": "sedan_rwd",
+  "name": "Big saloon, front engine, rear drive",
+  "frame": "monocoque",
+  "fit": {
+    "_doc": "From the sedan_sultan sheet: wheelbase 3.075 m, tracks 1.555 and 1.527 m (proxies), tyre radius 0.330 m (215/65 R15); each range reaches at least 3 percent past them. Ground clearance to 0.30 m as van_rwd (the fit checks the floor between the axles).",
+    "wheelbase_m": [
+      2.9,
+      3.2
+    ],
+    "track_front_m": [
+      1.45,
+      1.65
+    ],
+    "track_rear_m": [
+      1.45,
+      1.65
+    ],
+    "ground_clearance_m": [
+      0.12,
+      0.3
+    ],
+    "tyre_radius_m": [
+      0.3,
+      0.36
+    ]
+  },
+  "mass": {
+    "_doc": "kg is the running gear without the shell (the 5.6 V8, the 4-speed automatic, the rear axle, the subframes); front_share: the V8 sits over and behind the front axle.",
+    "kg": 560,
+    "centre_height_m": 0.45,
+    "front_share": 0.58,
+    "unsprung_corner_kg": 45
+  },
+  "_ride": "P2-549: k = m (2 pi f)^2 per corner and c = 2 zeta sqrt(k m) (chassis_fit.gd) on the sheet masses; ride_hz (rear 10 to 15 percent over the front) and damping 0.28 bump, 0.55 rebound sit in the passenger car band (road cars 1 to 1.5 Hz: hpacademy.com/courses/suspension-tuning-and-optimization/foundation-concepts-suspension-frequency; damping ratio 0.2 to 0.4 and rebound over bump: bamason2.github.io/ttc066-module/notes/Section_5.html), kept as P2-447 set them. travel_bump_m is the small car class (no maker publishes it). wheelhouse_m: the tyre may rise that far behind the arch lip into the wheelhouse (a real car's liner; the imported bodies measure only the lip, 25 mm over the Balloono's tyre), so the fit keeps the bump travel (it cut it to 1 mm on the Balloono, 25 mm on the Desire: the cars stood on their bump stops, the kerb bounce of the owner note 2026-11-27).",
+  "front": {
+    "kind": "double_wishbone_coil",
+    "ride_hz": 1.15,
+    "damping_bump": 0.26,
+    "damping_rebound": 0.5,
+    "travel_bump_m": 0.09,
+    "wheelhouse_m": 0.09,
+    "travel_droop_m": 0.1,
+    "anti_roll_n_per_m": 16000,
+    "bump_stop": {
+      "last_m": 0.02,
+      "rate_x": 4
+    }
+  },
+  "rear": {
+    "kind": "semi_trailing_coil",
+    "ride_hz": 1.3,
+    "damping_bump": 0.26,
+    "damping_rebound": 0.5,
+    "travel_bump_m": 0.1,
+    "wheelhouse_m": 0.1,
+    "travel_droop_m": 0.11,
+    "anti_roll_n_per_m": 8000,
+    "bump_stop": {
+      "last_m": 0.02,
+      "rate_x": 4
+    }
+  },
+  "roll": {
+    "_doc": "A soft big saloon: more lean than the hatch, the roll axis low.",
+    "deg_per_g": 6,
+    "axis_height_m": 0.13
+  },
+  "pitch": {
+    "anti_dive": 0.2
+  },
+  "steering": {
+    "_doc": "turning_circle_m: a stand-in for a 3.075 m wheelbase saloon (no page gave the SEL figure); the rest as mono_fwd.",
+    "turning_circle_m": 12.2,
+    "ackermann": 0.5,
+    "rate_rad_s": 1,
+    "return_rad_s": 1.8,
+    "cut_max": 0.6,
+    "cut_kmh": 170
+  },
+  "engine": "m117_560",
+  "engines": {
+    "m117_560": {
+      "_doc": "M117 5.6 V8 of the 560 SEL, the catalyst car from 09.1987: 205 kW at 5,200 rpm, 430 N m at 3,750 rpm (sedan_sultan sheet). Gearbox: the 722.3 four-speed automatic ratios as a named proxy (no page read gave them), final 2.65.",
+      "idle_rpm": 650,
+      "redline_rpm": 5700,
+      "torque_nm": [
+        [
+          650,
+          300
+        ],
+        [
+          1500,
+          360
+        ],
+        [
+          2500,
+          405
+        ],
+        [
+          3750,
+          430
+        ],
+        [
+          4500,
+          418
+        ],
+        [
+          5200,
+          376
+        ],
+        [
+          5700,
+          330
+        ]
+      ],
+      "engine_brake_nm": 45,
+      "cylinders": 8,
+      "fuel": "petrol",
+      "gearbox": {
+        "ratios": [
+          3.68,
+          2.41,
+          1.44,
+          1
+        ],
+        "reverse": 5.14,
+        "final_drive": 2.65,
+        "efficiency": 0.86,
+        "shift_up_rpm": 5400,
+        "shift_down_rpm": 2000,
+        "shift_time_s": 0.3,
+        "launch_rpm": 1500
+      }
+    }
+  },
+  "gearbox": {
+    "_doc": "The default engine box.",
+    "ratios": [
+      3.68,
+      2.41,
+      1.44,
+      1
+    ],
+    "reverse": 5.14,
+    "final_drive": 2.65,
+    "efficiency": 0.86,
+    "shift_up_rpm": 5400,
+    "shift_down_rpm": 2000,
+    "shift_time_s": 0.3,
+    "launch_rpm": 1500
+  },
+  "drive": {
+    "layout": "rear",
+    "front_share": 0
+  },
+  "wheels": {
+    "tyre": "215/65 R15",
+    "radius_m": 0.33,
+    "width_m": 0.215,
+    "rim": "15 x 7",
+    "mass_kg": 20
+  },
+  "tyres": {
+    "_hop_hz": "P2-549 hop_hz: the wheel hop frequency of the unsprung corner (passenger cars 10 to 20 Hz: arxiv.org/pdf/2609.22205; a quarter car with 43 kg on a 100 kN/m tyre, 7.7 Hz: arxiv.org/pdf/2101.12629); 12 Hz on the 30 kg corner gives the tyre's radial rate 171 kN/m, the only give past full bump (the stop is solid). Before it the stop past full bump was 14 times the spring rate, about 320 kN/m on the Balloono, and threw the body.",
+    "hop_hz": 12,
+    "_doc": "Road tyre grip as mono_fwd: a wide 215 tyre on a heavy car.",
+    "grip_front": 1.05,
+    "grip_rear": 1,
+    "grip_handbrake": 0.5,
+    "side_front": 1.2,
+    "side_rear": 1.1,
+    "side_damp": 0.2
+  },
+  "brakes": {
+    "_doc": "No published 100 to 0 for the 560 SEL (sheet): a stand-in between the hatch figures and a heavy car, four discs.",
+    "stop_from_100_m": 42,
+    "front_share": 0.66,
+    "handbrake_share_of_rear": 0.5,
+    "disc_m": 0.29
+  },
+  "drag": {
+    "rolling": 0.013
+  },
+  "exhaust": {
+    "pipes": 1,
+    "side": "rear_left",
+    "tip_m": 0.06,
+    "sound": "big V8, low burble"
+  }
+}

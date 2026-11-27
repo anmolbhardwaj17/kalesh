@@ -298,6 +298,13 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/renault-triber-ab5d7009da494dc0bff20fb0f0d3d8e9",
       "since": "P2-335"
+    },
+    {
+      "id": "body_sedan_sultan",
+      "text": "Vehicle model \"owner_2026-11-27/Mercedes_Benz_560_SEL.blend/mercedes_benz_560_sel.glb\" by unknown, changed: split into parts, simplified, repainted, badges and names removed; in game as the body sedan_sultan",
+      "licence": "not stated: the owner downloaded the file (2026-11-27) and the .blend names no author or licence; to confirm before a public build",
+      "source": "",
+      "since": "P2-335"
     }
   ]
 }
