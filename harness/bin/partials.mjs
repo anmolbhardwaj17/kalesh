@@ -5,7 +5,7 @@
 // record `t.partial = { at, reason, followup, lane, legacy?, forced? }`; `task.mjs done <id>` closes it (closedAt).
 // - A partial counts as satisfied for dependencies (its code is merged and its follow-up usually depends on it), never for
 //   gates: the phase gate, gate --final and phase-done fail while it is open.
-// - One counted partial per lane (main, map, reel, cars). While a lane has one, `next` holds new look, area and prop work of that
+// - One counted partial per lane (main, map, reel, cars, prep). While a lane has one, `next` holds new look, area and prop work of that
 //   lane; the partial's follow-up and non-look tasks still go out. A follow-up that is itself merged partial continues the
 //   chain and does not count twice.
 // - Legacy partials (the 13 of the 2026-11-15 audit, decision "Audit plan") show as debt and gate the phase, but do not
@@ -14,7 +14,17 @@
 export const PARTIAL = 'partial';
 // `cars` (RP-63, P2-323): the car platform lane (VEHICLE_PLATFORM.md section 16). Never inferred from a title: car tasks carry
 // an explicit `lane: cars` (task.mjs tag), so a partial in one lane never holds look work of another.
-export const LANES = ['main', 'map', 'reel', 'cars'];
+// `prep` (P2-578, DISTRICT PREP LANE 2026-11-27): the zone studies of harness/design/ZONE_BATCHES.md (district references,
+// batch zone sheets, the PD-07, ST-01 and CP-05 studies), run by a light agent beside the builders. Explicit only, like cars.
+export const LANES = ['main', 'map', 'reel', 'cars', 'prep'];
+// The open tasks the prep lane owns (P2-578): titles of P2-577's prep tasks, plus the three named studies. Used to print the
+// tag commands and by the tests; laneOf never reads it (an untagged prep task still infers main).
+export const PREP_TITLE_RE = /^(District reference|Batch zone sheets)\b/;
+export const PREP_STUDY_IDS = ['P2-367', 'P2-368', 'P2-390'];
+/** Open (not done or skipped) tasks that belong in lane prep, by title or id. */
+export function prepCandidates(b) {
+  return (b.tasks || []).filter((t) => !['done', 'skipped'].includes(t.status) && (PREP_TITLE_RE.test(String(t.title || '')) || PREP_STUDY_IDS.includes(t.id)));
+}
 /** Statuses that satisfy a dependency. Gates still need every task done or skipped. */
 export const DEP_OK = new Set(['done', 'skipped', PARTIAL]);
 
