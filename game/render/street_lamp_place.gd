@@ -46,19 +46,48 @@ const CLASSES := ["motorway", "trunk", "primary", "secondary", "tertiary", "uncl
 ## `masts`: [[foot, out toward one carriageway, out toward the other, tip, gain, reach]] of the zones' twin-arm masts (fixed()); a fixed
 ## zone's poles join `feet` from index `fixedFrom` on.
 static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, boxes: Array, stats: Dictionary) -> Dictionary:
-	var lanes: RefCounted = stream.lanes
-	var feet: Array = []
-	var taken := {}
+	var job := begin(stream, c, boxes, stats)
+	advance(job, space, 0)
+	return finish(job, space)
+
+
+## P2-531: the same placement as a job in slices, so a rebuild while driving never lands in one frame (it cost 18 to
+## 33 ms at 140 km/h, a frame over 33 ms each half second): begin() takes the lane pieces round `c`, advance() works
+## through them until `budget_usec` is used (0: all) and answers true when every piece is done, finish() places the
+## zones' fixed lamps and answers place()'s dictionary. `zones` may be passed in (fixed_zones() reads a file).
+static func begin(stream: Node, c: Vector3, boxes: Array, stats: Dictionary, zones: Variant = null) -> Dictionary:
 	for k in ["lamps", "wall", "inLane", "junction", "ground", "blocked", "near", "street", "sparse", "zone", "masts", "fixed"]:
 		stats[k] = 0
-	var walls: Array = []
-	var zones := fixed_zones(stream)
-	for id: String in lanes.near(c.x, c.z, RADIUS):
+	return {"stream": stream, "c": c, "boxes": boxes, "stats": stats, "zones": zones if zones is Array else fixed_zones(stream),
+		"ids": stream.lanes.near(c.x, c.z, RADIUS), "i": 0, "feet": [], "walls": [], "taken": {}}
+
+
+static func advance(job: Dictionary, space: PhysicsDirectSpaceState3D, budget_usec: int) -> bool:
+	var t0 := Time.get_ticks_usec()
+	var stream: Node = job.stream
+	var lanes: RefCounted = stream.lanes
+	var c: Vector3 = job.c
+	var ids: Array = job.ids
+	var stats: Dictionary = job.stats
+	var taken: Dictionary = job.taken
+	var feet: Array = job.feet
+	var zones: Array = job.zones
+	var boxes: Array = job.boxes
+	var first := true
+	while int(job.i) < ids.size():
+		# at least one piece a call, so a job always moves on
+		if not first and budget_usec > 0 and Time.get_ticks_usec() - t0 >= budget_usec:
+			return false
+		first = false
+		var id: String = ids[job.i]
+		job.i = int(job.i) + 1
+		if not (lanes.pieces as Dictionary).has(id):
+			continue  # the tile of the piece left while the job ran
 		var p: Dictionary = lanes.pieces[id]
 		if p.kind != "lane" or int(p.layer) != 0:
 			continue
 		if not ("car" in (p.get("modes", ["car"]) as Array)):
-			_wall_lamps(stream, p, c, space, taken, walls, stats)
+			_wall_lamps(stream, p, c, space, taken, job.walls, stats)
 			continue
 		if not (str(p.cls) in CLASSES):
 			continue
@@ -99,12 +128,18 @@ static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, bo
 				continue
 			taken[cell] = true
 			feet.append([Vector3(q.x, float(g.y), q.z), s[1]])
+	return true
+
+
+static func finish(job: Dictionary, space: PhysicsDirectSpaceState3D) -> Dictionary:
+	var feet: Array = job.feet
+	var stats: Dictionary = job.stats
 	var masts: Array = []
 	var lattice := feet.size()
-	fixed(stream, space, c, zones, feet, masts, stats)
+	fixed(job.stream, space, job.c, job.zones, feet, masts, stats)
 	stats.lamps = feet.size()
-	stats.wall = walls.size()
-	return {"feet": feet, "walls": walls, "masts": masts, "fixedFrom": lattice}
+	stats.wall = (job.walls as Array).size()
+	return {"feet": feet, "walls": job.walls, "masts": masts, "fixedFrom": lattice}
 
 
 ## The fixed lamp zones in world metres: [{rect: Rect2 (x, z), slide, lamps: [{kind, at: Vector3, side}]}]; empty
