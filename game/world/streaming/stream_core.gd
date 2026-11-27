@@ -41,6 +41,11 @@ const MAX_READS := 4
 const REPLAN_M := 16.0
 ## The far rings are planned again after this much movement (see _far_rings).
 const FAR_REPLAN_M := 40.0
+## (P2-531) the whole streaming step of a frame while playing (TECH.md: at most 1 ms at p99): the attach queue gets what
+## the reads and the plan left of FRAME_MS, never under QUEUE_MIN_MS (its first step always runs, so work never stalls).
+## 0.85, not 1.0: a step that runs over its usual cost lands past the cap (stream_200 read p99 1.01 ms with 1.0)
+const FRAME_MS := 0.85
+const QUEUE_MIN_MS := 0.25
 ## A move of the focus over this in one frame is a jump: the heading starts again from nothing.
 const JUMP_M := 150.0
 ## The heading and speed of the focus are measured over at least this much wall time.
@@ -189,6 +194,7 @@ func step() -> void:
 	if _plan_dirty or Vector2(focus.x - _plan_at.x, focus.z - _plan_at.z).length() >= REPLAN_M:
 		_replan()
 	_start_reads()
+	queue.budget_ms = maxf(QUEUE_MIN_MS, FRAME_MS - float(Time.get_ticks_usec() - t0) / 1000.0)
 	for job in queue.run(burst):
 		_job_done(job)
 	if burst:

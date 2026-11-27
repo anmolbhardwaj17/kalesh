@@ -31,6 +31,9 @@ var _anim_us := 0
 var _phys_us := 0
 var _tick_end_us := 0
 var _by := {}
+## P2-531: this frame's sim split by file, and the longest frames by logic with their split (`worst` in the result)
+var _by_frame := {}
+var _worst: Array[Dictionary] = []
 var _rows: Array[Dictionary] = []
 var _last_row_us := 0
 var _post_us := 0
@@ -73,6 +76,8 @@ func _start() -> Dictionary:
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	_rows.clear()
 	_by.clear()
+	_by_frame.clear()
+	_worst.clear()
 	_last_row_us = 0
 	_forced_seen = _server_forced()
 	on = true
@@ -142,6 +147,7 @@ func _wrapped(dt: float) -> void:
 		cb.call(dt)
 		var us := Time.get_ticks_usec() - s0
 		_by[_owners[i]] = int(_by.get(_owners[i], 0)) + us
+		_by_frame[_owners[i]] = int(_by_frame.get(_owners[i], 0)) + us
 		i += 1
 	_sim_us += Time.get_ticks_usec() - t0
 
@@ -205,13 +211,34 @@ func _process(delta: float) -> void:
 	row["cpu"] = maxf(0.0, logic - forced) + anim + float(row.render)
 	if _last_row_us > 0:
 		_rows.append(row)
+		_keep_worst(row)
+	_by_frame.clear()
 	_last_row_us = now
 	_sim_us = 0
 	_phys_us = 0
 	_anim_us = 0
 
 
-## {frames, buckets: {name: {p50, p95, max, mean}}, bySystem: {file: mean ms a frame}, mixers, simCallables}
+## The six longest frames by logic, each with its buckets, the sim clock time and its sim split by file (over 0.1 ms).
+func _keep_worst(row: Dictionary) -> void:
+	if _worst.size() >= 6 and float(row.logic) <= float(_worst[-1].logic):
+		return
+	var w := row.duplicate()
+	w["t"] = snappedf(SimClock.t, 0.01)
+	var by := {}
+	for k: String in _by_frame:
+		if int(_by_frame[k]) >= 100:
+			by[k] = snappedf(int(_by_frame[k]) / 1000.0, 0.01)
+	w["bySystem"] = by
+	for k: String in ["frame", "logic", "sim", "physics", "streaming", "animation", "forcedDraw", "process", "render", "gpu", "cpu"]:
+		w[k] = snappedf(float(w[k]), 0.01)
+	_worst.append(w)
+	_worst.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.logic) > float(b.logic))
+	if _worst.size() > 6:
+		_worst.resize(6)
+
+
+## {frames, buckets: {name: {p50, p95, max, mean}}, bySystem: {file: mean ms a frame}, worst (P2-531), mixers, simCallables}
 func result() -> Dictionary:
 	var forced_frames := 0
 	for r in _rows:
@@ -228,6 +255,7 @@ func result() -> Dictionary:
 	for k: String in _by:
 		out.bySystem[k] = snappedf(float(_by[k]) / 1000.0 / _rows.size(), 0.0001)
 	out["processNodes"] = process_nodes()
+	out["worst"] = _worst.duplicate()
 	return out
 
 

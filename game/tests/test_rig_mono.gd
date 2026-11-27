@@ -1,7 +1,8 @@
 ## The running gear the chassis file picks (P2-527, game/vehicles/platform/rig/rig_mono.gd): hatch_mule (mono_fwd)
 ## draws MacPherson struts, one lower arm a side, drive shafts and a twist beam with no prop shaft; van_mule (van_rwd)
 ## struts, a live axle on leaf springs and a short prop shaft; the Bichhoo (ladder_suv) keeps the P2-326 rig. For the
-## small cars: the budgets (one wheel 1,800 triangles, the gear without wheels 4,500, 20 draw calls), no mirrored part,
+## small cars: the budgets (one wheel 1,800 triangles, the gear without wheels 5,100 and 23 draw calls with the steering
+## linkage of P2-530), no mirrored part,
 ## each drawn spring the length the wheel positions give, each strut, shaft, arm, damper and leaf meeting its mounts,
 ## and no vertex of any part inside a tyre's rubber or the rim's barrel at ride, full bump, full droop, a twisted axle
 ## and full lock both ways.
@@ -46,8 +47,9 @@ func test_the_chassis_picks_the_rig() -> void:
 		if id == "van_mule":
 			t.ok(rig._prop_len < 0.9, "the van's prop shaft is short: %.3f m (under 0.9)" % rig._prop_len)
 		if id != "suv_mule":
-			t.ok(int(s.gearTris) <= 4500 and int(s.wheelTris) <= 1800, "%s: gear %d triangles (4,500), wheel %d (1,800) %s" % [id, s.gearTris, s.wheelTris, s.parts])
-			t.ok(int(s.drawCalls) <= 20, "%s: %d draw calls (20 or less)" % [id, s.drawCalls])
+			# the steering linkage (P2-530: rack, boots, tie rods, steering arms) adds about 600 triangles and 3 draw calls
+			t.ok(int(s.gearTris) <= 5100 and int(s.wheelTris) <= 1800, "%s: gear %d triangles (5,100), wheel %d (1,800) %s" % [id, s.gearTris, s.wheelTris, s.parts])
+			t.ok(int(s.drawCalls) <= 23, "%s: %d draw calls (23 or less)" % [id, s.drawCalls])
 			for mi: Node in (b[1] as Node).find_children("*", "MeshInstance3D", true, false):
 				t.ok((mi as Node3D).global_transform.basis.determinant() > 0.0, "%s %s is not mirrored" % [id, mi.name])
 		(b[1] as Node).free()
@@ -92,7 +94,7 @@ func test_parts_meet_their_mounts() -> void:
 		(b[1] as Node).free()
 
 
-## No vertex of a part (every mesh but the wheels) inside a tyre's rubber (from the rim out, its width) or the rim's
+## No vertex of a part (every mesh but the wheels: the tie rods and the steering arms on the knuckles too, P2-530) inside a tyre's rubber (from the rim out, its width) or the rim's
 ## barrel ring, in the wheel's own frame.
 func test_nothing_pokes_through_a_tyre() -> void:
 	for id: String in ["hatch_mule", "van_mule"]:
@@ -126,16 +128,15 @@ func test_nothing_pokes_through_a_tyre() -> void:
 							var q := inv * v
 							var d := _in_wheel(L, q)
 							if d > 0.0:
-								# at full lock the inner sidewall sweeps over the lower arm's legs inside the wheel, as on the
-								# ladder rig (test_rig.gd): counted and printed, a real steering stop sets the lock to clear it
-								if steer != 0.0 and str(mi.name).begins_with("LowerArm"):
+								# (P2-527 let the hatch's lower arm into the inner tyre at full lock plus bump, 18.3 mm; P2-530's
+								# longer neck, Mono.LOWER_NECK, clears it: counted with every other part now)
+								if str(mi.name).begins_with("LowerArm"):
 									lock_arm += 1
 									worst = maxf(worst, d)
-									continue
 								if hits.size() < 12:
 									hits.append("%s %s steer %.2f: %s in wheel %d by %.1f mm" % [id, name, steer, mi.name, k, d * 1000.0])
 		t.ok(hits.is_empty(), "%s: no part inside a tyre or rim barrel in any pose (%s)" % [id, hits])
-		print("    %s full lock: %d lower arm vertices in the inner tyre, deepest %.1f mm (counted, as the ladder rig)" % [id, lock_arm, worst * 1000.0])
+		print("    %s: %d lower arm vertices in a tyre in any pose or lock, deepest %.1f mm" % [id, lock_arm, worst * 1000.0])
 		(b[1] as Node).free()
 
 

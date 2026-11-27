@@ -102,6 +102,7 @@ const POOL_ACROSS := 9.0
 const POLE_H := 8.5
 const ARM := 1.8
 const BRACKET := 0.7
+const JOB_USEC := 1200
 
 var night := 0.0
 var gain := 1.0
@@ -109,6 +110,7 @@ var _stream: Node = null
 var _centre := Vector3(INF, INF, INF)
 var _pieces_seen := -1
 var _old_boxes: Array = []
+var _job := {}  # P2-531: the placement running in slices of JOB_USEC a frame (street_lamp_place.gd begin, advance)
 ## the zones whose lamps their blueprint places (street_lamp_place.gd fixed_zones)
 var _zones: Array = []
 ## per head: position, aim (unit), colour (sRGB), energy at full night, light range, pool size [along, across], kind (0
@@ -167,25 +169,25 @@ func _ready() -> void:
 	# (a pole's origin stands on the ground; a wall bracket hangs on its wall, so it has no foot)
 	var pole_mat := Lib.surface("metal_galvanised", {"cull": false})
 	var bracket_mat := Lib.surface("metal_galvanised", {"cull": false, "contact": 0})
-	_poles = _mm("Poles", Meshes.pole(POLE_H, ARM), pole_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
-	_brackets = _mm("Brackets", Meshes.bracket(BRACKET), bracket_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_poles = Meshes.multimesh(self, "Poles", Meshes.pole(POLE_H, ARM), pole_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+	_brackets = Meshes.multimesh(self, "Brackets", Meshes.bracket(BRACKET), bracket_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	var mk := PropLib.kind(Place.MAST_KIND)
 	if not mk.is_empty():
 		# the model's own materials (galvanised steel, the lens that set_night lights)
-		_masts = _mm("Masts", mk.lods[0], null, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+		_masts = Meshes.multimesh(self, "Masts", mk.lods[0], null, GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 	_head_mat.shader = HEAD_SHADER
-	_glow = _mm("Heads", Meshes.head(), _head_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
+	_glow = Meshes.multimesh(self, "Heads", Meshes.head(), _head_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
 	_halo_mat.shader = HALO_SHADER
 	_halo_mat.render_priority = 1
 	var q := QuadMesh.new()
 	q.size = Vector2(1, 1)
-	_halos = _mm("Halos", q, _halo_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
+	_halos = Meshes.multimesh(self, "Halos", q, _halo_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
 	# the halos are billboards of a few metres: a box round every head keeps them from being culled at a frame edge
 	_halos.extra_cull_margin = 8.0
 	_pool_tex = Meshes.pool_texture(96)
 	# a faint visible cone under each lit head where the haze is thick (the old city, dusk): never strong
 	_cone_mat.shader = CONE_SHADER
-	_cones = _mm("Cones", Meshes.cone(CONE_H, CONE_R), _cone_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
+	_cones = Meshes.multimesh(self, "Cones", Meshes.cone(CONE_H, CONE_R), _cone_mat, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, true)
 	_cones.extra_cull_margin = 4.0
 	for i in LIGHT_POOL:
 		var s := SpotLight3D.new()
@@ -218,21 +220,6 @@ func _ready() -> void:
 	_street_glow.visible = false
 	add_child(_street_glow)
 	_apply_night()
-
-
-func _mm(n: String, mesh: Mesh, mat: Material, shadow: GeometryInstance3D.ShadowCastingSetting, colours := false) -> MultiMeshInstance3D:
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = colours
-	mm.mesh = mesh
-	var mi := MultiMeshInstance3D.new()
-	mi.name = n
-	mi.multimesh = mm
-	mi.material_override = mat
-	mi.cast_shadow = shadow
-	mi.set_meta("dressing", true)
-	add_child(mi)
-	return mi
 
 
 ## The night (0 day, 1 full night) and the look's lamp gain; called by stylised_b on every relight.
@@ -296,6 +283,8 @@ func _process(delta: float) -> void:
 			_street_glow.global_transform = Meshes.glow_frame(gc.global_transform, GLOW_H)
 	if not _flicker.is_empty() and night >= 0.2:
 		_flick()
+	if not _job.is_empty():
+		_build_step(JOB_USEC)
 	_pick_t += delta
 	if _pick_t >= PICK_S:
 		_pick_t = 0.0
@@ -308,7 +297,7 @@ func _process(delta: float) -> void:
 		_stream = get_tree().get_first_node_in_group("world_stream")
 		if _stream == null:
 			return
-	if not bool(_stream.get("booted")) or _stream.get("lanes") == null:
+	if not bool(_stream.get("booted")) or _stream.get("lanes") == null or not _job.is_empty():
 		return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
@@ -317,17 +306,32 @@ func _process(delta: float) -> void:
 	var n: int = (_stream.lanes.pieces as Dictionary).size()
 	var moved := Vector2(c.x - _centre.x, c.z - _centre.z).length() > REBUILD_M
 	if moved or n != _pieces_seen:
+		# a jump or a burst load (nothing is playing) places at once; a drive in slices (P2-531: 18 to 33 ms at once)
+		var now := Vector2(c.x - _centre.x, c.z - _centre.z).length() > Place.RADIUS or bool(_stream.core.get("burst"))
 		_centre = c
 		_pieces_seen = n
-		_build(c)
+		_build(c, now)
 
 
-## Places the lamps round `c` again (street_lamp_place.gd says where they stand).
-func _build(c: Vector3) -> void:
+## Places the lamps round `c` again (street_lamp_place.gd says where they stand): at once, or in slices.
+func _build(c: Vector3, now := true) -> void:
 	if _old_boxes.is_empty():
 		_old_boxes = Place.old_boxes(_stream)
 		_zones = Place.fixed_zones(_stream)
-	var at: Dictionary = Place.place(_stream, get_world_3d().direct_space_state, c, _old_boxes, stats)
+	_job = Place.begin(_stream, c, _old_boxes, {}, _zones if not _zones.is_empty() else null)
+	_build_step(0 if now else JOB_USEC)
+
+
+func _build_step(budget_usec: int) -> void:
+	if not is_instance_valid(_job.stream):
+		_job = {}
+		return
+	var space := get_world_3d().direct_space_state
+	if not Place.advance(_job, space, budget_usec):
+		return
+	var at: Dictionary = Place.finish(_job, space)
+	stats.merge(_job.stats, true)
+	_job = {}
 	_fill(at.feet, at.walls, at.masts if _masts != null else [], int(at.get("fixedFrom", at.feet.size())))
 	# (P2-430) the trees keep their crowns clear of the zone's heads (street_lamp_place.gd clear_crowns)
 	Place.clear_crowns(_stream, _heads, _fixed)
@@ -406,7 +410,7 @@ func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
 ## One head: its colour by area with a slight per-lamp shift, and its state (Delhi streets keep a few dead lamps and
 ## the odd flickering one: about 1 in 40 dead and 1 in 50 flickering, Meshes.lamp_state).
 func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e: float, rng: float, pool: Vector3, sound := false) -> void:
-	var old := _old_at(foot)
+	var old := Place.old_at(_old_boxes, foot)
 	var col := lamp_colour(old, wall, Meshes.lamp_hash(foot))
 	if old:
 		e *= OLD_GAIN
@@ -428,10 +432,6 @@ func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e
 	_range.append(rng)
 	_pool.append(pool)
 	_old.append(old)
-
-
-func _old_at(p: Vector3) -> bool:
-	return Place.old_at(_old_boxes, p)
 
 
 ## The colour of a lamp (sRGB) by area: street_lamp_meshes.gd lamp_colour. Pure.
@@ -476,7 +476,7 @@ func _pick() -> void:
 	var fwd := -cam.global_transform.basis.z
 	# the old city round the camera: less street glow and ambient fill (eased over about a second)
 	# (P2-164) not on a zone street (an arterial with its own lamp plan, the sky over a 40 m road)
-	var canyon := move_toward(_canyon, 1.0 if _old_at(c) and not Place.in_zone(_zones, c) else 0.0, 0.2)
+	var canyon := move_toward(_canyon, 1.0 if Place.old_at(_old_boxes, c) and not Place.in_zone(_zones, c) else 0.0, 0.2)
 	if canyon != _canyon:
 		_canyon = canyon
 		_apply_fill()

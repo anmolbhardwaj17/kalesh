@@ -30,6 +30,7 @@ const STRUT_TOP_DY := 0.21
 const LOWER_IN := 0.37
 const LOWER_DY := -0.13
 const LOWER_SPREAD := 0.12
+const LOWER_NECK := 0.19
 ## The lower ball joint at least this far inside the rim's radius (its stud and the arm's neck clear the barrel).
 const BJ_ROOM := 0.045
 ## Twist beam: each arm's bushing in from the wheel centre, over it, ahead of it; the arm meets its stub axle this far

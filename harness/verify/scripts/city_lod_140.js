@@ -5,7 +5,8 @@
 // detail of one such item on the live tiles; game/debug/far_probe.gd), so `cut` is the share LOD takes away (a floor:
 // landmarks, people, cars and parked models are drawn but not in the estimate; `cutBase` is the P2-012 estimate). Then it leaves the drive running for the
 // scenario's perf window (frame p95). params: {route, frames: n} with frames, the play camera is shot every `everyS`
-// (default 0.25 s of sim) for n shots (the pop check sequence; that run is not a perf run), {minCut} (default 0.85).
+// (default 0.25 s of sim) for n shots (the pop check sequence; that run is not a perf run), {minCut} (default 0.85),
+// {split: true} (P2-531) logs the CPU split of the recording (bench('split'): its six longest frames by logic, by bucket).
 const S = window.__sim;
 const D = S.D;
 const R = window.__scriptData;
@@ -46,12 +47,18 @@ if (P.frames) {
   return S.ok({ frames: shots.length, everyS: every, speedKmh: SPEED, shots });
 }
 await D.stream('record', { on: true, skipS: 2 });
+// P2-531 {split: true}: the CPU split by system for the recording (bench('split'), its six longest frames by logic)
+if (P.split) await D.bench('split', { on: true });
 // (P2-524) the probe samples itself every second of sim from the game's frame (city('lod', {watch})): no hook round
 // trip a second inside the recording
 await D.city('lod', { watch: true, everyS: 1 });
 await S.waitSim((P.samples ?? 12) + 0.5);
 const samples = (await D.city('lod', { watch: false })).samples;
 const r = await D.stream('record', { on: false });
+if (P.split) {
+  const sp = (await D.bench('split', { on: false })) || {};
+  S.log('split', { buckets: sp.buckets, bySystem: sp.bySystem, worst: sp.worst, processNodes: sp.processNodes });
+}
 if (!samples.length) return S.failed('the lod watch took no sample');
 const cuts = samples.map((s) => s.cut);
 const minCut = Math.min(...cuts);

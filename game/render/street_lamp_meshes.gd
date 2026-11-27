@@ -272,3 +272,19 @@ static func place_pool(dc: Decal, h: Vector3, a: Vector3, pool: Vector3, col: Co
 	dc.modulate = col
 	dc.emission_energy = energy
 	dc.visible = true
+
+
+## A MultiMeshInstance3D child of `parent` named `n` for the rig's lamp parts (street_lamps.gd), marked as dressing.
+static func multimesh(parent: Node, n: String, mesh: Mesh, mat: Material, shadow: GeometryInstance3D.ShadowCastingSetting, colours := false) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = colours
+	mm.mesh = mesh
+	var mi := MultiMeshInstance3D.new()
+	mi.name = n
+	mi.multimesh = mm
+	mi.material_override = mat
+	mi.cast_shadow = shadow
+	mi.set_meta("dressing", true)
+	parent.add_child(mi)
+	return mi
