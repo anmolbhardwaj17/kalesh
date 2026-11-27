@@ -839,3 +839,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:41 replan RP-117 from note mmwytmk40: applied: P2-545 added at priority 1, car lane after P2-451
 - 2026-11-27 15:41 mentor message mmwytmk40 handled (triage direction): Added P2-545 at priority 1: rework the exhaust haze and smoke so it reads as real (faint by day, soft puffs on throttle, drifts with speed, lit by the scene); it runs in the car lane right after the Eeco.
 - 2026-11-27 15:42 [P2-546] added: Traffic slides sideways when it changes lane or passes the player: steer, turn the body, then go (type bug)
+- 2026-11-27 15:42 replan RP-118 from note mmwytns7t: applied: P2-546 added
+- 2026-11-27 15:42 mentor message mmwytns7t handled (triage direction): Not planned before: added P2-546 (priority 2): traffic steers, turns its body and front wheels into a lane change or a pass, no sideways slide; checked frame by frame at the golden street.
