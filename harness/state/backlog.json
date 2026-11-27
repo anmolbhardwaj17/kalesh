@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T16:15:16.742Z",
+  "updated": "2026-11-27T16:20:08.384Z",
   "phases": [
     {
       "id": "P0",
@@ -17466,7 +17466,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-365: tools/plots/dress_write.mjs counts metric.json byArea only for pd01_ and cc_main areas; widen it for PD-02's rings (zone_report prints the missing rings).",
@@ -17477,7 +17477,10 @@
       "type": "prop",
       "lane": "main",
       "order": 80,
-      "started": "2026-11-27T14:13:48.914Z"
+      "started": "2026-11-27T14:13:48.914Z",
+      "done": "2026-11-27T16:20:08.177Z",
+      "summary": "PD-02 ring pd02_chowk before cc_main, recipe ring_pd02_chowk, median beds, fountain (k2_*) and forecourt (s3_*, quiet) points; quiet points only may stand on landmark quiet ground. zone_report PD-02: 176.5 per 100 m against 207 (14.7 percent), every kind in range or within 15 percent; 0 props in a lane, crossing, junction or doorway; jaali beds 3 of 3 closed. route_m04_main_road passes twice with real inputs (378 m, 0 contact frames). Clone check 0 flags in the ring. Checked (orchestrator, c370fd70): route_m04_gurudwara shot read; test:godot 513/514 with the one failure test_worker_safety, which passed 9/9 twice alone (the known headless thread flake). Leftovers moved to P2-626: the busiest-view perf pose (shoots black, cost unmeasured), walk shots, close prop shot, material_audit, the bollard zigzag at (928.6, -4289.5).",
+      "commit": "dc16e64a"
     },
     {
       "id": "P2-373",
