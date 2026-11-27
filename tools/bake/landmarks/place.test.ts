@@ -20,8 +20,8 @@ import { GroundHeights } from '../tile/shells';
 import { buildMassing, farSilhouette, heroSilhouette, simplifyRing, structureShapes, tiersOf } from './massing';
 import { mainAxis, orientationOf } from './orient';
 import { CLEAR_RING_M, FAR_CLEAR_M, PAD_MARGIN_M, PAD_ROAD_CLEAR_M, lodSlots, modeOf, placeLandmarks, zoneStyle } from './place';
-import type { LandmarkBudgets, PlaceFootprint, PlaceInput } from './place';
-import { PAD_FLAT_M, PAD_GAP_M, buildingsInZones, checkPads, landmarkFile, landmarkPins } from './placeout';
+import type { LandmarkBudgets, PlaceFootprint, PlaceInput, Placement } from './place';
+import { PAD_FLAT_M, PAD_GAP_M, buildingsInZones, checkPads, landmarkFile, landmarkPins, lotKeepOut } from './placeout';
 import type { Entry, Tier } from './types';
 
 const BUDGETS: LandmarkBudgets = { heroPartsMax: 8, heroTrianglesPerPart: 25000, heroMaterialsMax: 6, heroLods: 3, farSilhouetteTriangles: 2000, heroesAtFullDetailInView: 2, positionErrorM: { hero: 5, signature: 10, marker: 15 } };
@@ -434,5 +434,28 @@ describe('massing shapes and silhouettes', () => {
       expect(top).toBeCloseTo(50, 1);
       expect(f.origin).toEqual([10, 200, 20]);
     }
+  });
+});
+
+describe('the ground the lots keep off (P2-624)', () => {
+  it("a structure's whole footprint, past a road that cut its pad, is kept off; a marker's only by its pad and zone", () => {
+    // a gali crosses the footprint's back strip at z 30 to 32: the pad stops short of it, the strip behind it was open
+    const footprint = box(0, 0, 40, 36);
+    const pad = { ring: box(-3, -3, 43, 28), level: 0, marginM: 3, areaM2: 1288, cutFillM: 0, clipped: true, from: 'footprint' };
+    const sig = { id: 'sig', mode: 'structure', tier: 'signature', footprint, pad, zone: { ring: pad.ring, clearM: 0, areaM2: 1288, from: 'pad_and_clear_ring' } } as unknown as Placement;
+    const marker = { id: 'mk', mode: 'structure', tier: 'marker', footprint: box(50, 0, 60, 20), pad: { ...pad, ring: box(50, 0, 60, 15) }, zone: null } as unknown as Placement;
+    const site = { id: 'site', mode: 'site', tier: 'hero', footprint: box(100, 0, 200, 100), pad: null, zone: { ring: box(100, 0, 200, 100), clearM: 0, areaM2: 10000, from: 'site' } } as unknown as Placement;
+    const rings = lotKeepOut([sig, marker, site]);
+    const kept = (x: number, z: number): boolean => rings.some((r) => pointInRing({ x, z }, r));
+    // a lot behind the gali, inside the footprint (the P2-371 bake's lot/635_-9502 at the gurudwara): kept off now
+    expect(kept(30, 34)).toBe(true);
+    expect(kept(30, 10)).toBe(true);
+    // past the footprint the ground is open
+    expect(kept(30, 38)).toBe(false);
+    // the marker: its pad only, the rest of its footprint stays open
+    expect(kept(55, 10)).toBe(true);
+    expect(kept(55, 18)).toBe(false);
+    expect(kept(150, 50)).toBe(true);
+    expect(rings.length).toBe(5);
   });
 });

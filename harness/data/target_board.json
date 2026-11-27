@@ -5025,6 +5025,794 @@
      "open": "No free night photo of the court (High or Supreme) from 2019 or later was found. Requested through the Board page notice of P2-584."
     }
    }
+  },
+  {
+   "id": "st02_gb_road",
+   "district": "ST",
+   "name": "GB Road",
+   "street": "An old wholesale road: three and four storey fronts with deep carved balconies over hardware, pipe and steel shops, trade boards stacked two and three deep, a web of wires",
+   "zones": [
+    "ST-02"
+   ],
+   "areas": [],
+   "note": "Own target of ST-02 (P2-585). Respect rule (GAME.md): the frames show the street and its hardware trade from public ground only; nothing of the upper floors' life is shown or named. Photos are from the Ajmeri Gate end (2015, the newest free ones found). No free dusk or night photo of GB Road exists on Commons.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "st02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_simmet-alley-market_gta.jpg",
+       "game": "GTA V",
+       "shot": "01",
+       "why": "A dense market street by day: the bar for stacked boards, wear and clutter at the shop line.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9ade335034cd8312bd8cd5862172b6a494ff3f58d7dfac82dfdd78a06d94e2e6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/20_little-bighorn-fronts_gta.jpg",
+       "game": "GTA V",
+       "shot": "20",
+       "why": "Old worn fronts in a row: the bar for weathered plaster, ironwork and storefront depth.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ff20005e39e1c2a9ea7ae5abd9c72a2877f52d45e0f10478dcad3a19496af02b",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-02/day_p1_hardware-row-balconies.jpg",
+       "title": "Along Ajmeri Gate road (22227637333).jpg",
+       "date": "2015-11-06",
+       "author": "Varun Shiv Kapur from New Delhi, India",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Along_Ajmeri_Gate_road_(22227637333).jpg",
+       "why": "Deep balcony with railings over a row of painted trade boards (2015).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5681c706ef6f9716edc1707047ccd50b4519851dbb4a1ac4ddc3c89a8b7e6b9a",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-02/day_p2_balconies-over-steel-shops.jpg",
+       "title": "Along Ajmeri Gate road (22226027894).jpg",
+       "date": "2015-11-06",
+       "author": "Varun Shiv Kapur from New Delhi, India",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Along_Ajmeri_Gate_road_(22226027894).jpg",
+       "why": "Green carved balconies over a wall of steel and tool trade boards and wires (2015).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3688f379ae7909500861a44fa4d5712db3798328ab04d6209bf54504b8af0266",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/ST-02/day_p3_curved-corner-arcade.jpg",
+       "title": "Near Ajmeri Gate (22962551512).jpg",
+       "date": "2015-11-09",
+       "author": "Varun Shiv Kapur from New Delhi, India",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Near_Ajmeri_Gate_(22962551512).jpg",
+       "why": "The curved yellow corner block with lattice and arcade near Ajmeri Gate (2015).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "43ab8c86e8aeb78923377f56fcb4c02865accc0037e13be2a106fd2f03ebafb1",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of GB Road found on Commons (searched 2026-11-28: GB Road, Shraddhanand Marg, Ajmeri Gate road). Requested through the Board page notice of P2-585."
+    },
+    "night": {
+     "open": "No free night photo of GB Road found; the respect rule also keeps night frames of this road to the hardware fronts with shutters down. Requested through the Board page notice of P2-585."
+    }
+   }
+  },
+  {
+   "id": "st03_musafir_bazaar",
+   "district": "ST",
+   "name": "Musafir Bazaar (stand-in: Paharganj Main Bazar)",
+   "street": "A backpacker bazaar lane: four storey fronts wall to wall, glow boxes and tall vertical hotel boards, e-rickshaws and carts, no footpath, neon at night",
+   "zones": [
+    "ST-03"
+   ],
+   "areas": [
+    "paharganj_station"
+   ],
+   "note": "Own target of ST-03 (P2-585). Musafir Bazaar is invented; its photos are of Paharganj Main Bazar, its real stand-in (MAP_DESIGN.md). Imperial Cinema (owner pick) is placed on this street.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "st03_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/01_chinatown-lantern-street_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "01",
+       "why": "A sign heavy shopping street at walking height: the bar for layered fronts and vertical signs.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a550cadc179577fab2b4922ce158b4616150dc0237bddcb383b99d32fef6d6c2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/36_vespucci-vendors_gta.jpg",
+       "game": "GTA V",
+       "shot": "36",
+       "why": "Vendors and stalls on a busy front: the bar for street trade clutter.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b1a43a2b86d741403c43c0df3bc674c2c18f701d8e2af47bd83e9ac423714db1",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-03/day_p1_imperial-cinema-corner.jpg",
+       "title": "Imperial Cinema in Paharganj, Delhi.jpg",
+       "date": "2010-09-06",
+       "author": "runran from An island in the stream",
+       "lic": "CC BY-SA 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Imperial_Cinema_in_Paharganj,_Delhi.jpg",
+       "why": "Imperial Cinema: red brick corner, scalloped parapet, the tall name fin (2010).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "afde83cfd2b5f0e32359e4770ebce4deeb6070c55cdf414320a6b7da12231e24",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-03/day_p2_backpacker-rickshaw.jpg",
+       "title": "Street in Paharganj.jpg",
+       "date": "2009-05-04",
+       "author": "(in search for a new country of residence)",
+       "lic": "CC BY-SA 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Street_in_Paharganj.jpg",
+       "why": "Main Bazar by day: a cycle rickshaw, a backpacker, hanging goods and boards (2009).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4ad61ab0f9d13a22f251d37bf45d3a33c816b1235e91ab43c55d442a0ab4584a",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A second dated dusk photo of Main Bazar (2019 or later, eye height).",
+     "frames": [
+      {
+       "id": "st03_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A sign street at dusk: the bar for the first lit boards against a warm sky.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for low sun, long shadows and lamp start.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-03/dusk_p1_main-bazar-sunset.jpg",
+       "title": "Evening at paharganj.jpg",
+       "date": "2019-03-15",
+       "author": "Kushared",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Evening_at_paharganj.jpg",
+       "why": "Main Bazar at sunset: e-rickshaws, boards, a lamp and CCTV pole, orange sky (2019).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cfa3ce9669fcf7807b4b64a609c1bfdd27f9d295595957180644869453959b23",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "st03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A neon lane at night: the bar for coloured light on wet worn ground.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "Shopfronts at night: the bar for lit glow boxes and interior spill.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-03/night_p1_main-bazar-crowd.jpg",
+       "title": "Main Bazar in Paharganj.jpg",
+       "date": "2017-10-18",
+       "author": "Jiug",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Main_Bazar_in_Paharganj.jpg",
+       "why": "Main Bazar at night from the station end: lit fronts, a vertical hotel board, the crowd (2017).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "2369065ac2875f532e16834af17e15a80cd48450cef3c997ac5ca76e498d6b78",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st03_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-03/night_p2_tooti-chowk-stall.jpg",
+       "title": "Diwali market at Pahar ganj Delhi 01.jpg",
+       "date": "2024-10-28",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Diwali_market_at_Pahar_ganj_Delhi_01.jpg",
+       "why": "A Diwali stall at 6 Tooti Chowk under bare bulbs (2024).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fed176c8fe9f2f420f21624034fc837fc0db7b550417516fb209d1b229294de1",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "st04_sarai_road_hotels",
+   "district": "ST",
+   "name": "Sarai Road hotels (stand-in: Arakashan Road)",
+   "street": "A budget hotel strip: a wide road with a median, four and five storey hotels with glow boxes and neon stacked up both sides, travel agents, dhabas, autos and taxis",
+   "zones": [
+    "ST-04"
+   ],
+   "areas": [],
+   "note": "Own target of ST-04 (P2-585). Sarai Road is invented; its photos are of Arakashan Road and the hotel roads by the station, its real stand-in (MAP_DESIGN.md). Sheila Cinema (owner pick) stands in this block on Desh Bandhu Gupta Road.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "st04_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/20_tenderloin-fronts_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "20",
+       "why": "Run down hotel and shop fronts: the bar for worn signs and storefront grime.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f4e95057281f5565a7939fce6817391bb7d1dfb16c9d9dc48eac296fb6bc891c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide road with a median: the bar for a long road with lamps and trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-04/day_p1_arakashan-corner-sign.jpg",
+       "title": "Intersection of Qutab Road and Arakashan Road, Paharganj, Delhi, India - September 2014.jpg",
+       "date": "2014-09-16",
+       "author": "Rickard Törnblad",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Intersection_of_Qutab_Road_and_Arakashan_Road,_Paharganj,_Delhi,_India_-_September_2014.jpg",
+       "why": "The Arakashan Road sign, the corner temple and tin sheds (2014).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c561e5195aa57e95629e89718583edcad2dd90b066fdfa04ed7b0eb20f0500b0",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-04/day_p2_arakashan-road-median.jpg",
+       "title": "Qutab Road, Paharganj, Delhi, India - September 2014.jpg",
+       "date": "2014-09-16",
+       "author": "Rickard Törnblad",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Qutab_Road,_Paharganj,_Delhi,_India_-_September_2014.jpg",
+       "why": "Arakashan Road: median, double arm lamps, autos, an old carved balcony (2014).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e2cfa9e49eb830c0ada3be84e214418d35211ca59e57beb6af1596910e201bee",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/ST-04/day_p3_hotel-fronts-shutters.jpg",
+       "title": "Hotels and shops near New Delhi railway station during lockdown on 21 March 2020 IMG 20200321 165937.jpg",
+       "date": "2020-03-21",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Hotels_and_shops_near_New_Delhi_railway_station_during_lockdown_on_21_March_2020_IMG_20200321_165937.jpg",
+       "why": "Budget hotel glow box, a Hindi dhaba menu board and shutters (2020).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7b5f31ff90908946b06bf15c523cbd4787a0a32b381d5c3962a2dcc482174af9",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A second dated dusk photo of Arakashan Road or DB Gupta Road with the hotel neon on.",
+     "frames": [
+      {
+       "id": "st04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for neon coming on against the last light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "Signs at dusk: the bar for mixed sky and sign light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-04/dusk_p1_hotel-neon-wide-road.jpg",
+       "title": "Arya Nagar, Paharganj, New Delhi, Delhi 110055, India - panoramio.jpg",
+       "date": "2015-11-07",
+       "author": "::::=UT=::::",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Arya_Nagar,_Paharganj,_New_Delhi,_Delhi_110055,_India_-_panoramio.jpg",
+       "why": "Hotel neon stacked up both sides of a wide road at dusk (2015).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4af35d2ffb4dba3c78a16a27c0a283e249bb6bea65f144a9eae8b3d4cd168160",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A second dated night photo of the hotel strip at street level.",
+     "frames": [
+      {
+       "id": "st04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A street of lit signs at night: the bar for sign glow and dark upper floors.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A night street: the bar for street lamp pools and car lights.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-04/night_p1_arakashan-from-hotel.jpg",
+       "title": "Historic center of Delhi (6176258790).jpg",
+       "date": "2011-09-21",
+       "author": "kinnla from Berlin, Germany",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Historic_center_of_Delhi_(6176258790).jpg",
+       "why": "Arakashan Road at night from a hotel window: sodium light, autos, lit boards (2011).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4e244fcef1cf7bd47ae9850ffee47c6bf0e76195663c1054c986c2dc52da4150",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "st05_gali_imli_wali",
+   "district": "ST",
+   "name": "Gali Imli Wali (stand-in: the Paharganj back lanes)",
+   "street": "Old city back lanes 2 to 4 m wide: plastered walls, arches, lodge signs, scooters, porters and carts, wires overhead, a bare bulb at a bend",
+   "zones": [
+    "ST-05"
+   ],
+   "areas": [],
+   "note": "Own target of ST-05 (P2-585). Gali Imli Wali is invented; its photos are of the Paharganj back lanes (Chuna Mandi and the lanes off Main Bazar), its real stand-in (MAP_DESIGN.md). The tamarind tree at the bend is the zone's anchor and has no photo.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "st05_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/16_tenderloin-alley_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "16",
+       "why": "A narrow back alley: the bar for close walls, pipes and ground grime.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5bf0b5982f4ef8559887579fafb79e129d045cf52e82dc295a7a534631b85522",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/16_cmc-alley_gta.jpg",
+       "game": "GTA V",
+       "shot": "16",
+       "why": "A service lane: the bar for clutter, cables and wall wear in a tight space.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0849e99720e3cb52f4bc7485db900f12ffc6d2e2ec015f54f89a53556e2e46e7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-05/day_p1_chuna-mandi-gali.jpg",
+       "title": "Chuna Mandi, Paharganj, New Delhi, Delhi 110055, India - panoramio - yamarhythm (1).jpg",
+       "date": "2007-10-04",
+       "author": "yamarhythm",
+       "lic": "CC BY 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chuna_Mandi,_Paharganj,_New_Delhi,_Delhi_110055,_India_-_panoramio_-_yamarhythm_(1).jpg",
+       "why": "A Chuna Mandi gali about 2 m wide with scooters and a hanging board (2007).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "86fb810fe7633c7bb7e4f141339ee9ebd7110ac9eed6aa58a3a5b8b9af02ab74",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-05/day_p2_arched-lane-bulb.jpg",
+       "title": "Paharganj Market Old Street.jpg",
+       "date": "2012-01-14",
+       "author": "Pallav.journo",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Paharganj_Market_Old_Street.jpg",
+       "why": "Pointed brick arches over a lane, a bare bulb, sacks and cables (2012).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3f24e7322e152be1b043d64a77764e999766796d9fc0e2e88173f43e9236376e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/ST-05/day_p3_lodge-lane-porter.jpg",
+       "title": "Street Scene - Pahar Ganj - New Delhi - India (12745307785).jpg",
+       "date": "2014-02-24",
+       "author": "Adam Jones from Kelowna, BC, Canada",
+       "lic": "CC BY-SA 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Street_Scene_-_Pahar_Ganj_-_New_Delhi_-_India_(12745307785).jpg",
+       "why": "A lodge lane: narrow fronts, lodge signs, a porter with a carpet (2014).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a9230710b5658299f6cf40e286801c49d4120bc3f0c342970b0937d66593aa6d",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A second dated dusk photo of a Paharganj back lane.",
+     "frames": [
+      {
+       "id": "st05_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane in low light: the bar for a few warm sources in a dark lane.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/16c_simmet-alley-stalls_gta.jpg",
+       "game": "GTA V",
+       "shot": "16c",
+       "why": "Stalls in an alley: the bar for hanging goods and small lights.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "022f9ab081336051f38f2c5c94dbb385db0dca676937603ab1789470fca27c74",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-05/dusk_p1_lane-string-lights.jpg",
+       "title": "Pahar Ganj (44801740951).jpg",
+       "date": "2015-11-07",
+       "author": "juggadery",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Pahar_Ganj_(44801740951).jpg",
+       "why": "A Paharganj lane at dusk: hanging clothes, an LED board, string lights (2015).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "98e9d0f9eeea7756e080f280fe2d481dbe9fe639380591e86017d826973aa2cc",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of a Paharganj back lane found (2026-11-28). Requested through the Board page notice of P2-585."
+    }
+   }
+  },
+  {
+   "id": "st06_patri_wali_basti",
+   "district": "ST",
+   "name": "Patri Wali Basti (stand-in: rail-side bastis of Delhi)",
+   "street": "A rail-side basti: one and two storey huts of brick, tin and tarp, roofs held down with bricks and tyres, tin sheet lanes, a hand pump, the tracks and catenary right beside",
+   "zones": [
+    "ST-06"
+   ],
+   "areas": [
+    "patri_wali_basti"
+   ],
+   "note": "Own target of ST-06 (P2-585). Patri Wali Basti is invented; its photos are of rail-side bastis at Sarai Rohilla and Kathputli Colony (Shadipur line), the nearest free stand-ins of the bastis by the New Delhi yards (MAP_DESIGN.md). Built with the same craft as CP; people shown with dignity (GAME.md respect rule).",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "st06_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/16_cmc-alley_gta.jpg",
+       "game": "GTA V",
+       "shot": "16",
+       "why": "A rough service lane: the bar for patched surfaces, cables and clutter in a tight space.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0849e99720e3cb52f4bc7485db900f12ffc6d2e2ec015f54f89a53556e2e46e7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st06_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/18_under-freeway_gta.jpg",
+       "game": "GTA V",
+       "shot": "18",
+       "why": "A neglected edge under infrastructure: the bar for dust, debris and makeshift shelter wear.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bf7fe37c27839270cd8d091b8a080bc8ac21a530ea75f6e48ceb84d0e81fee21",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st06_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-06/day_p1_huts-by-the-tracks.jpg",
+       "title": "Slums in Delhi.jpg",
+       "date": "2012-03-14",
+       "author": "Vibhijain",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Slums_in_Delhi.jpg",
+       "why": "Huts with tin and tarp roofs held by bricks and tyres, the rail line beside (2012).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "168714c25a963a89af0ee8cd24f0ba65b222697e65c22f130e667ba287cc31d6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st06_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-06/day_p2_tarp-huts-yard.jpg",
+       "title": "Proper slum - panoramio.jpg",
+       "date": "2012-11-25",
+       "author": "Michal Huniewicz",
+       "lic": "CC BY 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Proper_slum_-_panoramio.jpg",
+       "why": "Brick and tarp huts round a dusty yard, eucalyptus, the electrified line behind (2012).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4b375e0e0b2d23d63ba286989d637b86da15993e9fdad7d4837f5436a5d35736",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st06_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/ST-06/day_p3_tin-sheet-lane.jpg",
+       "title": "Shanties on the way to a mosque (3702557483).jpg",
+       "date": "2009-06-18",
+       "author": "Varun Shiv Kapur from New Delhi, India",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Shanties_on_the_way_to_a_mosque_(3702557483).jpg",
+       "why": "A lane between corrugated tin walls and a blue tarp (2009).",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "19c63d06227a288c53c71e61dd474cf86ae1cd5a5718b0fd6c1dca7a36812298",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of a Delhi rail-side basti found (2026-11-28). Requested through the Board page notice of P2-585."
+    },
+    "night": {
+     "open": "No free night photo of a Delhi rail-side basti found (2026-11-28). Requested through the Board page notice of P2-585."
+    }
+   }
   }
  ]
 }

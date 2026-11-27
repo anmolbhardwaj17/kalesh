@@ -1,27 +1,21 @@
-## The reel camera rig (P2-107): the debug hook reel(cmd, opts) of docs/GAME_HOOKS.md. Driven by harness/bin/reel.mjs,
-## which renders each storyboard shot (harness/design/CINEMATOGRAPHY.md "Storyboard format") with Movie Maker at a
-## fixed 60 fps. A child of the debug server, made on first use; never loaded in a normal game.
-##   reel stage {shot, size: [w, h], quality: {msaa, taa, shadow_m, lod}}  staging: hides the HUD and every debug overlay,
-##       renders the root viewport at `size`, raises the render quality, teleports the player to the shot's stage point
-##       (hidden by default), starts seeded traffic, pins the hour, holds the sim and waits until the ring round the
-##       stage is attached, its queues are empty and its landmarks are built. Fails when a camera key lies outside the
-##       live tiles or the world does not load in time. Still shots (`image`, kind `image` or `draw`) build a 2D layer
-##       instead and draw no 3D.
-##   reel play {}  plays the staged shot frame by frame, one output frame per drawn frame: a magenta marker frame, the
-##       shot's frames, a magenta marker frame, then the event `reel:end` {frames, inside, ...}. Answers at once.
-##   reel status  {phase, frame, frames, result}
-## Every shot frame checks the camera against the world colliders (a 0.2 m sphere, underground, enclosed) and the
-## traffic bodies (vehicle), and lists
-## the frames where it is inside geometry: reel.mjs fails the render on any.
-## Pure maths (splines, easing, dolly zoom, shake, speed ramps, depth of field) live in reel_path.gd, still shots in
-## reel_still.gd.
-## A shot with `matte` {keep: [node name prefixes]} renders the holdout matte of the same camera path (P2-119, the cutouts
-## of the motion engine harness/bin/motion.mjs): the kept nodes and everything under them white, every other surface
-## black (so what stands in front of a kept node still hides it), no sky, fog, glow or grade (depth of field as in the beauty pass); effects
-## (particles, decals, fog volumes, halos, heat shimmer) are hidden.
+## The reel camera rig (P2-107): the debug hook reel(cmd, opts) of docs/GAME_HOOKS.md (stage, play, status), driven by
+## harness/bin/reel.mjs, which renders each storyboard shot (harness/design/CINEMATOGRAPHY.md "Storyboard format") with
+## Movie Maker at a fixed 60 fps. A child of the debug server, made on first use; never loaded in a normal game.
+## Staging hides the HUD and overlays, renders the root viewport at the shot size, raises the render quality, stands
+## the (hidden) player at the stage point with seeded traffic, holds the sim and waits for the world round it. Play
+## draws a magenta marker frame, the shot one frame per drawn frame, a second marker, then the event `reel:end`. Every
+## shot frame checks the camera against the world colliders and the traffic bodies: reel.mjs fails a render on any.
+## The camera itself is the cine core (P2-487, docs/ARCHITECTURE.md "Cine core"): the shot spec of game/cine/shot.gd
+## played frame by frame by game/cine/cine_camera.gd, the render quality of game/cine/cine_look.gd. This rig keeps the
+## staging, the marker frames and the collider checks; still shots are reel_still.gd, the holdout matte (P2-119, `matte`
+## {keep: [node name prefixes]}) reel_matte.gd, the hand drawn frames reel_drawer.gd.
 extends Node
 
-const ReelPath := preload("res://debug/reel_path.gd")
+const CamPath := preload("res://cine/cam_path.gd")
+const Shot := preload("res://cine/shot.gd")
+const CineCamera := preload("res://cine/cine_camera.gd")
+const CineLook := preload("res://cine/cine_look.gd")
+const ReelMatte := preload("res://debug/reel_matte.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
 const FPS := 60.0
 ## Marker frames bracket the shot in the movie file: reel.mjs finds them by colour and keeps the frames between.
@@ -33,22 +27,20 @@ const ReelStill := preload("res://debug/reel_still.gd")
 var phase := "idle"
 var shot: Dictionary = {}
 var result: Dictionary = {}
+var _spec: Dictionary = {}
 var _keys: Array = []
 var _frames := 0
 var _i := 0
 var _tau := 0.0
 var _tau_total := 0.0
 var _speed: Array = []
-var _ease := "linear"
-var _cam: Camera3D = null
-var _attrs: CameraAttributesPractical = null
+var _cine: Node = null
+var _matte: RefCounted = null
 var _marker: CanvasLayer = null
 var _marker_rect: ColorRect = null
 var _still: RefCounted = null
 var _inside: Array = []
 var _min_clear := INF
-var _fov0 := 60.0
-var _d0 := 10.0
 var _hour_keys := false
 var _quality: Dictionary = {}
 var _stage_pt := Vector3.ZERO
@@ -65,24 +57,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	# before the game's other _process work; the picture is drawn by ReelDrawer after everything else
 	process_priority = -200
-	var drawer := ReelDrawer.new()
+	var drawer: Node = load("res://debug/reel_drawer.gd").new()
 	drawer.name = "ReelDrawer"
 	drawer.rig = self
 	add_child(drawer)
-
-
-## Draws the frame by hand after every other node's _process (a parked, hidden window draws nothing by itself), so
-## Movie Maker records this frame's state, never the last one's.
-class ReelDrawer extends Node:
-	var rig: Node = null
-
-	func _ready() -> void:
-		process_mode = Node.PROCESS_MODE_ALWAYS
-		process_priority = 1000000
-
-	func _process(delta: float) -> void:
-		if rig != null and rig.drawing and DisplayServer.get_name() != "headless":
-			RenderingServer.force_draw(false, delta)
 
 
 func hook(a: Array) -> Dictionary:
@@ -119,20 +97,18 @@ func stage(o: Dictionary) -> Dictionary:
 	_hide_overlays()
 	_make_marker(size)
 	_frames = maxi(1, int(round(float(shot.get("duration_s", 2.0)) * FPS)))
-	_speed = shot.get("speed", []) if shot.get("speed") is Array else []
-	if _speed.is_empty() and str(shot.get("cut_in", "")) == "ramp":
-		_speed = [[0.0, 2.5], [0.45, 1.0]] # a speed ramp into the shot: fast, settling to real time
-	_tau_total = ReelPath.footage_time(_speed, _frames, FPS)
-	if _is_still():
+	_spec = Shot.spec(shot)
+	_speed = _spec.speed # a cut_in "ramp" with no speed keys ramps into the shot: fast, settling to real time
+	_tau_total = CamPath.footage_time(_speed, _frames, FPS)
+	if ReelStill.is_still(shot):
 		return await _stage_still(size)
 	return await _stage_world()
 
 
 func _stage_world() -> Dictionary:
-	_keys = ReelPath.normalise(shot.get("keys", []))
+	_keys = _spec.keys
 	if _keys.is_empty():
 		return _fail("reel('stage'): shot %s has no camera keys with pos" % shot.get("id", "?"))
-	_ease = str(shot.get("ease", "inout" if _keys.size() == 2 else "linear"))
 	var city := get_tree().get_first_node_in_group("world_stream")
 	if city == null or not city.booted:
 		return _fail("reel('stage'): no streamed city ready in this scene")
@@ -165,8 +141,9 @@ func _stage_world() -> Dictionary:
 	for k: Dictionary in _keys:
 		if float(k.hour) >= 0.0:
 			_hour_keys = true
-	_apply_quality()
-	_apply_pose(0.0)
+	_cine.on_hour = _on_hour if _hour_keys else Callable()
+	CineLook.apply_quality(get_viewport(), get_tree().current_scene, _quality, float(shot.get("haze", 1.0)), _haze_set)
+	_cine.apply(0.0, 0.0)
 	# every key must lie on a live tile, or the camera films the void
 	var missing := []
 	var t0 := Time.get_ticks_msec()
@@ -192,66 +169,11 @@ func _stage_world() -> Dictionary:
 			return _fail("reel('stage'): the world round shot %s never settled (queues %s)" % [shot.get("id", "?"), city.core.info().queue])
 		await get_tree().process_frame
 	if shot.get("matte") is Dictionary:
-		_start_matte(shot.matte)
+		_matte = ReelMatte.new()
+		_matte.start(shot.matte, _cine, get_tree())
 	phase = "staged"
 	return _ok({"stage": [_stage_pt.x, _stage_pt.y, _stage_pt.z], "frames": _frames, "footageS": _tau_total,
 		"loadMs": Time.get_ticks_msec() - t0, "tiles": city.core.live_ids().size()})
-
-
-var _matte_keep: Array = []
-var _matte_white: StandardMaterial3D = null
-var _matte_black: StandardMaterial3D = null
-## Names of effect nodes the matte hides (street lamp halos, the heat shimmer quad).
-const MATTE_HIDE := ["Halos", "HeatShimmer"]
-
-
-func _start_matte(m: Dictionary) -> void:
-	_matte_keep = m.get("keep", []) if m.get("keep") is Array else [str(m.get("keep", ""))]
-	_matte_white = _flat(Color.WHITE)
-	_matte_black = _flat(Color.BLACK)
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color.BLACK
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
-	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
-	_cam.environment = env
-	_attrs = CameraAttributesPractical.new() # exposure 1; _apply_dof writes to this one
-	_cam.attributes = _attrs
-	_matte_walk(get_tree().root)
-	if not get_tree().node_added.is_connected(_matte_node):
-		get_tree().node_added.connect(_matte_node)
-
-
-static func _flat(c: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = c
-	m.disable_fog = true
-	return m
-
-
-func _matte_walk(n: Node) -> void:
-	_matte_node(n)
-	for c in n.get_children():
-		_matte_walk(c)
-
-
-func _matte_node(n: Node) -> void:
-	if n is GPUParticles3D or n is CPUParticles3D or n is Decal or n is FogVolume or str(n.name) in MATTE_HIDE:
-		(n as Node3D).visible = false
-	elif n is GeometryInstance3D:
-		(n as GeometryInstance3D).material_override = _matte_white if _matte_kept(n) else _matte_black
-
-
-func _matte_kept(n: Node) -> bool:
-	var p := n
-	while p != null:
-		var nm := str(p.name)
-		for k: Variant in _matte_keep:
-			if str(k) != "" and nm.begins_with(str(k)):
-				return true
-		p = p.get_parent()
-	return false
 
 
 func _world_settled(city: Node) -> bool:
@@ -280,74 +202,21 @@ func _stage_point() -> Vector3:
 
 
 func _make_camera() -> void:
-	if _cam != null and is_instance_valid(_cam):
-		_cam.queue_free()
-	var scene := get_tree().current_scene
-	var game_cam := get_viewport().get_camera_3d()
-	_cam = Camera3D.new()
-	_cam.name = "ReelCamera"
-	_cam.near = float(shot.get("near", 0.05))
-	_cam.far = float(shot.get("far", game_cam.far if game_cam != null else 8000.0))
-	_attrs = CameraAttributesPractical.new()
-	_cam.attributes = _attrs
-	scene.add_child(_cam)
-	_cam.make_current()
-	_fov0 = float(_keys[0].fov)
-	_d0 = (_keys[0].look as Vector3).distance_to(_keys[0].pos)
+	if _cine == null:
+		_cine = CineCamera.new()
+		_cine.name = "Cine"
+		add_child(_cine)
+	_cine.setup(_spec, get_tree().current_scene, get_viewport().get_camera_3d(), "ReelCamera")
 
 
-## Render quality above live play where it is cheap: MSAA (or TAA), soft shadow filter high, longer sun shadows with
-## four splits, finer mesh LOD, high quality depth of field.
-func _apply_quality() -> void:
-	var vp := get_viewport()
-	var msaa := int(_quality.get("msaa", 4))
-	vp.msaa_3d = Viewport.MSAA_8X if msaa >= 8 else (Viewport.MSAA_4X if msaa >= 4 else (Viewport.MSAA_2X if msaa >= 2 else Viewport.MSAA_DISABLED))
-	vp.use_taa = bool(_quality.get("taa", false))
-	vp.mesh_lod_threshold = float(_quality.get("lod", 0.5))
-	# through the look, which skips the call when the quality is already set (P2-267)
-	load("res://render/styles/stylised_b.gd").set_shadow_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
-	RenderingServer.positional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
-	RenderingServer.camera_attributes_set_dof_blur_quality(RenderingServer.DOF_BLUR_QUALITY_HIGH, true)
-	RenderingServer.camera_attributes_set_dof_blur_bokeh_shape(RenderingServer.DOF_BOKEH_CIRCLE)
-	load("res://render/styles/stylised_b.gd").set_shadow_atlas(8192)
-	_apply_sun()
-	_apply_haze()
-
-
-## shot.haze scales the look's fog (distance and volumetric) for this shot: a high drone or top view looks through far
-## more air than live play does (re-applied after a relight changes the fog).
 var _haze_set := {}
 
 
-func _apply_haze() -> void:
-	var haze := float(shot.get("haze", 1.0))
-	if is_equal_approx(haze, 1.0):
-		return
-	var env: Environment = get_viewport().world_3d.environment if get_viewport().world_3d != null else null
-	if env == null:
-		var we := get_tree().current_scene.find_children("*", "WorldEnvironment", true, false)
-		env = (we[0] as WorldEnvironment).environment if not we.is_empty() else null
-	if env == null:
-		return
-	for prop: String in ["fog_density", "volumetric_fog_density"]:
-		var v := float(env.get(prop))
-		if not is_equal_approx(v, float(_haze_set.get(prop, -1.0))):
-			_haze_set[prop] = v * haze
-			env.set(prop, v * haze)
-
-
-## The sun's shadow reach: the live game keeps it short (80 m, the lean path); a reel sees further (re-applied every
-## frame because a relight sets the sun up again).
-func _apply_sun() -> void:
-	var reach := float(_quality.get("shadow_m", 320.0))
-	for n: Node in get_tree().current_scene.find_children("*", "DirectionalLight3D", true, false):
-		var sun := n as DirectionalLight3D
-		if not sun.shadow_enabled:
-			continue
-		if sun.directional_shadow_max_distance < reach:
-			sun.directional_shadow_max_distance = reach
-			sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-			sun.directional_shadow_blend_splits = true
+## Hour keys pin the day clock; a relight sets the sun and the fog up again, so the shot's reach and haze go back on.
+func _on_hour(h: float) -> void:
+	get_node("/root/DayClock").set_time({"hour": h, "pin": true})
+	CineLook.apply_sun(get_tree().current_scene, float(_quality.get("shadow_m", 320.0)))
+	CineLook.apply_haze(get_viewport(), get_tree().current_scene, float(shot.get("haze", 1.0)), _haze_set)
 
 
 # ---------------------------------------------------------------- playing
@@ -375,7 +244,7 @@ func _process(_delta: float) -> void:
 			_show_marker(false)
 			_frame_pose()
 			_i += 1
-			_tau += ReelPath.speed_at(_speed, _i / FPS) / FPS
+			_tau += CamPath.speed_at(_speed, _i / FPS) / FPS
 			if _i >= _frames:
 				phase = "marker_out"
 		"marker_out":
@@ -390,62 +259,22 @@ func _process(_delta: float) -> void:
 				"processFrame": Engine.get_process_frames()}
 			phase = "done"
 			drawing = false
-			if get_tree().node_added.is_connected(_matte_node):
-				get_tree().node_added.disconnect(_matte_node)
+			if _matte != null:
+				_matte.stop()
+				_matte = null
 			_events().emit_event("reel:end", result)
 
 
 func _frame_pose() -> void:
 	if not _speed.is_empty():
-		_clock().set_scale(ReelPath.speed_at(_speed, _i / FPS))
+		_clock().set_scale(CamPath.speed_at(_speed, _i / FPS))
 	var u := _tau / maxf(_tau_total, 1e-6)
-	if _is_still():
+	if ReelStill.is_still(shot):
 		_still.apply(clampf(u, 0.0, 1.0), _i / FPS)
 		return
-	_apply_pose(u)
+	_cine.apply(u, u * _tau_total) # the camera at shot time u (0..1 of the footage time)
 	if phase == "playing":
 		_check_geometry(_i)
-
-
-## The camera at normalised shot time u (0..1 of the footage time): keys, easing, dolly zoom, shake, focus, hour.
-func _apply_pose(u: float) -> void:
-	var k0: float = _keys[0].t
-	var k1: float = _keys[_keys.size() - 1].t
-	var t := k0 + ReelPath.ease_t(u, _ease) * (k1 - k0)
-	var p := ReelPath.sample(_keys, t)
-	var pos: Vector3 = p.pos
-	var look: Vector3 = p.look
-	var b := ReelPath.look_basis(pos, look, p.roll)
-	var sh: Variant = shot.get("shake")
-	if sh is Dictionary:
-		var s := ReelPath.shake(u * _tau_total, int(sh.get("seed", 3)), float(sh.get("amp_deg", 0.25)), float(sh.get("freq_hz", 0.7)))
-		b = b * Basis.from_euler(Vector3(deg_to_rad(s.x), deg_to_rad(s.y), deg_to_rad(s.z)))
-	_cam.global_transform = Transform3D(b, pos)
-	var fov: float = p.fov
-	if bool(shot.get("dolly_zoom", false)) or str(shot.get("motion", "")) == "dolly_zoom":
-		fov = ReelPath.dolly_fov(_fov0, _d0, pos.distance_to(look))
-	_cam.fov = clampf(fov, 2.0, 150.0)
-	_apply_dof(float(p.focus_m))
-	if _hour_keys and float(p.hour) >= 0.0:
-		_day().set_time({"hour": float(p.hour), "pin": true})
-		_apply_sun()
-		_apply_haze()
-
-
-func _apply_dof(focus_from_keys: float) -> void:
-	var d: Dictionary = shot.get("dof", {}) if shot.get("dof") is Dictionary else {}
-	var focus := focus_from_keys if focus_from_keys > 0.0 else float(d.get("focus_m", -1.0))
-	var on := bool(d.get("on", focus_from_keys > 0.0)) and focus > 0.0
-	_attrs.dof_blur_far_enabled = on
-	_attrs.dof_blur_near_enabled = on
-	if not on:
-		return
-	var z := ReelPath.dof(focus, float(d.get("aperture", 2.8)))
-	_attrs.dof_blur_near_distance = z.near_m
-	_attrs.dof_blur_near_transition = z.near_trans_m
-	_attrs.dof_blur_far_distance = z.far_m
-	_attrs.dof_blur_far_transition = z.far_trans_m
-	_attrs.dof_blur_amount = z.amount
 
 
 ## Inside geometry: a 0.2 m sphere touching a world collider, a camera under the ground (a ray up hits, a ray down
@@ -454,7 +283,7 @@ func _check_geometry(frame: int) -> void:
 	var space := get_viewport().world_3d.direct_space_state
 	if space == null:
 		return
-	var pos := _cam.global_position
+	var pos: Vector3 = _cine.camera.global_position
 	var why := ""
 	var q := PhysicsShapeQueryParameters3D.new()
 	var sphere := SphereShape3D.new()
@@ -509,11 +338,6 @@ func _ray(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3) -> Dicti
 
 
 # ---------------------------------------------------------------- still shots (image and drawing animator)
-
-
-func _is_still() -> bool:
-	var kind := str(shot.get("kind", ""))
-	return kind == "image" or kind == "draw" or (shot.get("image") is String and str(shot.image) != "")
 
 
 ## A still image as a shot (reel_still.gd builds the 2D layer and moves it): no 3D drawn.
@@ -584,10 +408,6 @@ static func _fail(e: String) -> Dictionary:
 
 func _clock() -> Node:
 	return get_node("/root/SimClock")
-
-
-func _day() -> Node:
-	return get_node("/root/DayClock")
 
 
 func _events() -> Node:

@@ -19,6 +19,10 @@ const POSES = [
   ['p2371_fountain_3m', 879.8, 1.7, -4339.2, 875.6, 2.6, -4335.5],
   ['p2371_fountain_10m', 887.5, 1.7, -4341.0, 875.6, 3.0, -4335.5],
   ['p2371_city_oblique', 990.0, 70.0, -4430.0, 895.0, 10.0, -4320.0],
+  // (P2-624) the Sunehri Masjid beside the gurudwara, the flat khaki block of the domes_c7 view before: its front at
+  // 3 m and from the Chowk at about 12 m
+  ['p2624_masjid_3m', 862.0, 1.7, -4326.6, 862.0, 3.2, -4323.2],
+  ['p2624_masjid_12m', 857.0, 1.7, -4335.0, 862.0, 7.5, -4323.2],
 ];
 const only = P.only || null;
 const light = (() => {

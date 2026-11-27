@@ -69,6 +69,8 @@ export function zoneProblems(id, z, { offset = OFFSET } = {}) {
     if (!g || !num(g.half_m) || g.half_m <= 0) bad.push(`zone ${id}: ground.half_m must be the metres either side of ground.line the paving reaches (got ${JSON.stringify(g && g.half_m)})`);
     if (!g || !Array.isArray(g.asphalt) || !g.asphalt.length || !g.asphalt.every((m) => typeof m === 'string')) bad.push(`zone ${id}: ground.asphalt must list the tile materials that are asphalt`);
   }
+  // P2-600: a mission set zone may count its own set pieces as ground (tools/plots/zone_ground.mjs walk_status)
+  if (z.walk_status !== undefined && (!Array.isArray(z.walk_status) || !z.walk_status.every((s) => s === 'set'))) bad.push(`zone ${id}: walk_status may only list "set" (a mission set's own paths; got ${JSON.stringify(z.walk_status)})`);
   if (z.places !== undefined && (!Array.isArray(z.places) || !z.places.every((p) => typeof p === 'string'))) bad.push(`zone ${id}: places must be a list of area ids`);
   const rows = z.rows || {};
   const known = (list, where) => { for (const n of list) if (!names.has(n)) bad.push(`zone ${id}: ${where} names ${n}, not a view of the zone`); };

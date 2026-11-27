@@ -65,6 +65,10 @@ describe('zone_views.json reader', () => {
     expect(readZone({ T: zone({ rows: { row9: { views: ['t_b'] } } }) }, 'T').reason).toMatch(/rows.row9.views names t_b/);
     expect(readZone({ T: zone({ rows: { row9: { views: ['t_a'], whole_cycle: ['t_top'] } } }) }, 'T').reason).toMatch(/whole_cycle names t_top/);
     expect(readZone({ T: zone({ rows: { row10: { views: { t_x: 'market' } } } }) }, 'T').reason).toMatch(/rows.row10.views names t_x/);
+    // P2-600: a mission set's walk_status names only set pieces
+    expect(readZone({ T: zone({ walk_status: ['set'] }) }, 'T').ok).toBe(true);
+    expect(readZone({ T: zone({ walk_status: ['set', 'closed'] }) }, 'T').reason).toMatch(/walk_status may only list "set"/);
+    expect(readZone({ T: zone({ walk_status: 'set' }) }, 'T').reason).toMatch(/walk_status may only list "set"/);
   });
 
   it('reads a paved street ground check and refuses a bad one (P2-370)', () => {

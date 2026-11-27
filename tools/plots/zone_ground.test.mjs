@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { parseCli, groundOf, segDistM, zoneGround, walkable, NETWORK_FILE } from './zone_ground.mjs';
+import { parseCli, groundOf, segDistM, zoneGround, zoneStatuses, walkable, NETWORK_FILE } from './zone_ground.mjs';
 import { loadZone, tileOffset } from './zone_views.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
@@ -29,6 +29,18 @@ describe('zone_ground.mjs', () => {
     // the nearest edge wins, not the nearest centre line
     const two = [piece('wide', [[0, 0.012], [1, 0.012]], { widthM: 20, pattern: 'main road' }), piece('lane', [[0, 0], [1, 0]], { widthM: 3, pattern: 'lane' })];
     expect(groundOf([0.5, 0.004], two).piece).toBe('wide');
+  });
+
+  it('a mission set zone with walk_status ["set"] counts its set pieces; closed and backdrop never count, and other zones never count set pieces (P2-600)', () => {
+    const set = piece('s', [[0, 0], [1, 0]], { status: 'set', pattern: 'gali' });
+    expect(walkable(set)).toBe(false);
+    expect(walkable(set, ['open', 'drive', 'set'])).toBe(true);
+    const views = [['s_eye', 500, -1, 90, 1.7]];
+    expect(zoneGround({ box_km: [0, 1, -1, 1], views }, [set], { offset: [0, 0] })[0].ok).toBe(false);
+    const rows = zoneGround({ box_km: [0, 1, -1, 1], views, walk_status: ['set', 'closed', 'backdrop'] }, [set, piece('c', [[0, 0], [1, 0]], { status: 'closed' })], { offset: [0, 0] });
+    expect(rows[0]).toMatchObject({ ok: true, ground: { piece: 's', cls: 'on gali (set piece)' } });
+    expect(zoneStatuses({ walk_status: ['set', 'closed', 'backdrop'] })).toEqual(['open', 'drive', 'set']);
+    expect(zoneStatuses({})).toEqual(['open', 'drive']);
   });
 
   it('checks every view of a zone: the top view by box_km only, an eye view by box_km and ground', () => {

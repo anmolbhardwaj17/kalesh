@@ -675,8 +675,12 @@ function directions() {
 /** Step 3: drop triangles no ray escapes from; ambient occlusion per vertex from the same rays. With `group` (one
  * value per triangle, the body intake P2-335: -1 for the body, g >= 0 for a part that opens) a triangle of group g is
  * tested against group g's opaque triangles alone (a door as if it were off the car: its inner card stays) and a body
- * triangle against the body's (what a shut door hides, the aperture and the shut faces, stays for the open door). */
-export function stripHidden(m, group = null, noFlip = false) {
+ * triangle against the body's (what a shut door hides, the aperture and the shut faces, stays for the open door).
+ * `eyes` (P2-630, the body intake's cockpit view): points inside the car; a triangle no outside ray reaches is kept
+ * when one of them sees its face (the gauge faces, the wheel's hub and the binnacle's hood face the driver behind the
+ * seats, and no ray from outside the car reaches them). `eyeTris` (one byte a triangle) limits that to the marked
+ * triangles (the cabin's: the panels keep what the outside rays alone keep, so the traffic levels cut from them stay). */
+export function stripHidden(m, group = null, noFlip = false, eyes = null, eyeTris = null) {
   const cls = (i) => m.v[i * STRIDE + 11];
   const nt = m.idx.length / 3;
   const positions = positionsOf(m);
@@ -774,6 +778,27 @@ export function stripHidden(m, group = null, noFlip = false) {
         if (front && (back || !ds)) break;
       }
       if (front && (back || !ds)) break;
+    }
+    // P2-630: the driver's eye sees the face (its front, or the back of a double-sided face) with nothing opaque between
+    if (!front && !back && eyes && (!eyeTris || eyeTris[t])) {
+      for (const e of eyes) {
+        for (const p of samples) {
+          const toEye = e.clone().sub(p);
+          const dist = toEye.length();
+          toEye.divideScalar(dist || 1);
+          const dd = toEye.dot(nrm);
+          if (dd < 0 && !ds) continue;
+          rays++;
+          ray.origin.copy(p).addScaledVector(toEye, EPS);
+          ray.direction.copy(toEye);
+          if (!bvh.raycastFirst(ray, THREE.DoubleSide, 0, Math.max(0, dist - EPS * 2))) {
+            if (dd >= 0) front = true;
+            else back = true;
+            break;
+          }
+        }
+        if (front || back) break;
+      }
     }
     if (!front && !back) continue;
     if (!ds || front || !back) {

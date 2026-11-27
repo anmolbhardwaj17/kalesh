@@ -44,6 +44,10 @@ static func cases() -> Array:
 		# P2-371: Gurdwara Sis Ganj Sahib, its front on the Chowk to the north (bearing 4), the fountain chowk before it
 		{"id": "sis_ganj", "tier": "signature", "height": 28.5, "yaw": 3.6, "worship": true, "kit": {"recipe": "gurudwara",
 			"body": [[[-40, -18.5], [40, -18.5], [40, 18.5], [-40, 18.5]]], "gurudwara": {"frontDeg": 4.0, "fountain": [-37.0, 0.0, -30.0], "alongDeg": 93.1}}},
+		# P2-624: the Sunehri Masjid beside it, a marker with no registry height: the shops, the hall and its three gilded
+		# domes to about 16 m (the finial over the middle dome)
+		{"id": "sunehri_masjid", "tier": "marker", "height": 15.9, "yaw": 92.5, "worship": true, "kit": {"recipe": "sunehri_masjid",
+			"body": [[[-6.6, -8.2], [6.6, -8.6], [6.0, 7.6], [-7.0, 8.1]]], "masjid": {"frontDeg": 3.1}}},
 		{"id": "cp_circle", "tier": "hero", "height": 11.5, "yaw": 0.0, "kit": {"recipe": "cp_circle", "sectors": [
 			{"r0": 140.0, "r1": 215.0, "a0": 10.0, "a1": 55.0, "base": 1.0, "band": "inner"},
 			{"r0": 250.0, "r1": 300.0, "a0": 200.0, "a1": 240.0, "base": 2.0, "band": "outer"}]}},

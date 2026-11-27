@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { describe, expect, it } from 'vitest';
-import { erasePieces, STRIDE } from '../build.mjs';
+import { erasePieces, STRIDE, stripHidden } from '../build.mjs';
 import { CORNER, splitPoly } from './assign.mjs';
 import { CLS_DARK, finishLevel, openEdges } from './finish.mjs';
 import { layerLock } from './layers.mjs';
@@ -458,5 +458,18 @@ describe('recolour and the hub node (P2-450)', () => {
     const near = nearWheel(p, { centre: [5, 0, 0], r: 0.3 });
     expect([...near.idx]).toEqual([3, 4, 5]);
     expect(p.idx.length).toBe(6);
+  });
+  it('keeps a cabin face only the driver sees (P2-630: stripHidden eyes)', () => {
+    // a closed box (no ray from outside gets in) round a small panel facing +z, like a gauge face behind the seats
+    const P = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1],
+      [-0.2, -0.2, 0], [0.2, -0.2, 0], [0.2, 0.2, 0], [-0.2, 0.2, 0]];
+    const box = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [3, 7, 6], [3, 6, 2], [0, 4, 7], [0, 7, 3], [1, 2, 6], [1, 6, 5]];
+    const panel = [[8, 9, 10], [8, 10, 11]];
+    const inner = (idx) => [...idx].filter((i) => i >= 8).length;
+    expect(inner(stripHidden(buffer(P, [...box, ...panel]), null, true).idx)).toBe(0);
+    const eye = [new THREE.Vector3(0, 0, 0.6)];
+    expect(inner(stripHidden(buffer(P, [...box, ...panel]), null, true, eye).idx)).toBe(6);
+    // an eye behind the panel's back sees no face of a one-sided panel
+    expect(inner(stripHidden(buffer(P, [...box, ...panel]), null, true, [new THREE.Vector3(0, 0, -0.6)]).idx)).toBe(0);
   });
 });
