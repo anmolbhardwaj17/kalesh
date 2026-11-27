@@ -11,6 +11,7 @@ const InfraKit := preload("res://world/infra/infra_kit.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const RailKit := preload("res://world/infra/kit_rail.gd")
+const Baked := preload("res://world/baked/baked_libs.gd")
 const MURAL_SHADER := preload("res://world/infra/tunnel_mural.gdshader")
 const MURAL_INSIDE_SHADER := preload("res://world/infra/tunnel_mural_inside.gdshader")
 const TUNNEL_LIT_SHADER := preload("res://world/infra/tunnel_lit.gdshader")
@@ -59,11 +60,16 @@ var images_on := true
 var _image_task := -1
 var _image_out := {}
 var _mouths := PackedVector2Array()
+## (P2-509) the code key of the kits' surfaces (baked_libs.gd): the kit files and this file
+var _code := ""
+## (P2-509) the baked store's library of this tile folder's infra (store_of): two folders never share a tile's entry
+var store := "infra"
 
 
-func _init(parent: Node3D, tile_records: Dictionary) -> void:
+func _init(parent: Node3D, tile_records: Dictionary, folder := "") -> void:
 	root = parent
 	records = tile_records
+	store = store_of(folder)
 	materials = Kit.materials()
 	# every piece draws as a library surface tinted by its vertex colour (P2-083): railings, fittings and painted
 	# parts, and since step 2 the concrete, brick and plaster of the structures and the rail ballast, a copy per
@@ -103,6 +109,7 @@ func _init(parent: Node3D, tile_records: Dictionary) -> void:
 	for k: String in MURALS:
 		if MURALS[k][1]:
 			_tunnel.append(materials[k])
+	_code = Baked.code_key(["res://world/infra/infra_kit.gd"], ["res://world/systems/infra.gd"])
 	# the main Pragati Maidan tunnel's mouths (every tile's TUN-T1 headwalls), for its garlands near them
 	for tid: String in records:
 		for h: Dictionary in (records[tid] as Dictionary).get("theads", []):
@@ -171,10 +178,42 @@ func prepare(tile: Dictionary) -> Variant:
 	var recs: Dictionary = records.get(tid, {})
 	if recs.is_empty():
 		return {"meshes": [], "triangles": 0, "nodes": [], "labels": []}
+	var built := baked(tid, recs, tile.origin)
+	var meshes := []
+	for row: Array in built.rows:
+		var g: String = row[0]
+		var mesh := ArrayMesh.new()
+		for ks: Array in row[2]:
+			var k: String = ks[0]
+			var arr: Array = ks[1]
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, KitMesh.CUSTOM_FLAGS if arr[Mesh.ARRAY_CUSTOM0] != null else 0)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, (_group_mats[g] as Dictionary).get(k, materials.get(k, materials["matte"])))
+		meshes.append({"group": g, "level": row[1], "mesh": mesh})
+	return {"meshes": meshes, "triangles": int(built.triangles), "nodes": [], "labels": built.labels}
+
+
+## (P2-509) The kits' surfaces of a tile from the baked store while the kit code, the records, the tunnel mouths and
+## the origin are unchanged (baked_libs.gd); built here and written back otherwise. Any thread (the offline step too).
+func baked(tid: String, recs: Dictionary, origin: Vector3) -> Dictionary:
+	return Baked.cached(store, tid, cache_key(recs, origin), func() -> Dictionary: return surfaces(recs, origin))
+
+
+## The baked store's library for a tile folder: "infra_<folder name>" ("infra_tiles" for the pilot), "infra" for none.
+static func store_of(folder: String) -> String:
+	return Baked.lib_for("infra", folder)
+
+
+func cache_key(recs: Dictionary, origin: Vector3) -> String:
+	return Baked.key_of(_code, [recs, var_to_str(_mouths), var_to_str(origin)])
+
+
+## The kits' surfaces of one tile's records (pure arrays, what the baked store keeps): {rows: [[group, level,
+## [[material key, arrays]]]], triangles, labels}. Any thread.
+func surfaces(recs: Dictionary, origin: Vector3) -> Dictionary:
 	var with_mouths := recs.duplicate()
 	with_mouths["tmouths"] = _mouths
-	var built := InfraKit.build(with_mouths, tile.origin)
-	var meshes := []
+	var built := InfraKit.build(with_mouths, origin)
+	var rows := []
 	for g: String in InfraKit.GROUPS:
 		for level: String in ["base", "near"]:
 			var km: KitMesh = built[g][level]
@@ -191,16 +230,9 @@ func prepare(tile: Dictionary) -> Variant:
 				km.finishing = true
 				for k: String in sl:
 					surfs.append([k, sl[k]])
-			if surfs.is_empty():
-				continue
-			var mesh := ArrayMesh.new()
-			for ks: Array in surfs:
-				var k: String = ks[0]
-				var arr: Array = ks[1]
-				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, KitMesh.CUSTOM_FLAGS if arr[Mesh.ARRAY_CUSTOM0] != null else 0)
-				mesh.surface_set_material(mesh.get_surface_count() - 1, (_group_mats[g] as Dictionary).get(k, materials.get(k, materials["matte"])))
-			meshes.append({"group": g, "level": level, "mesh": mesh})
-	return {"meshes": meshes, "triangles": int(built.triangles), "nodes": [], "labels": built.get("labels", [])}
+			if not surfs.is_empty():
+				rows.append([g, level, surfs])
+	return {"rows": rows, "triangles": int(built.triangles), "labels": built.get("labels", [])}
 
 
 func attach(tile: Dictionary, part: Variant) -> bool:

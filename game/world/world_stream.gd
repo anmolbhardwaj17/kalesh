@@ -102,7 +102,7 @@ var _fly_landmarks := []
 
 ## Opens the folder and builds the core with its systems. False (with the reason printed) when the index is missing.
 func setup(dir: String, build_landmarks := true) -> bool:
-	_t0 = Time.get_ticks_msec()
+	_t0 = StreamCore.BootProfile.start()
 	index = TileIndex.open(dir)
 	if index.error != "":
 		print("tiles: %s" % index.error)
@@ -137,7 +137,8 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	var lawn := Vegetation.lawn_material(ground)
 	Vegetation.set_hero_lawn(lawn, index.landmarks)
 	stand_ins["lawn"] = lawn
-	stand_ins["moat"] = lawn
+	# (P2-440 round 2) the moat's banks and bed rough grass, not the mown lawn
+	stand_ins["moat"] = Vegetation.moat_material(lawn)
 	ground_roads = GroundRoads.new(self, stand_ins)
 	buildings = Buildings.new(self, stand_ins)
 	buildings.layers_dir = Buildings.Layers.source(dir, index.bake_hash)
@@ -146,7 +147,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	var systems: Array = [ground_roads, buildings, colliders, lanes]
 	# the infrastructure kits (P2-034): drawn from infra.json, the tiles' plain shapes stay colliders only
 	if not index.infra.is_empty():
-		infra = Infra.new(self, index.infra)
+		infra = Infra.new(self, index.infra, index.folder)
 		ground_roads.skip.append_array(GroundRoads.KIT_ENVELOPES)
 		systems.append(infra)
 	if not index.plots.is_empty():
@@ -176,6 +177,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
 	_lane_systems(dir)
 	LifeSystems.attach(self)
+	StreamCore.BootProfile.lap("setup")
 	return true
 
 
@@ -307,11 +309,11 @@ func boot(car: Node3D) -> void:
 	if not sp.is_empty():
 		spawn = {"pin": sp.pin, "name": sp.get("name", ""), "lane": sp.lane, "pos": [sp.pos.x, sp.pos.y, sp.pos.z], "heading": sp.heading, "offM": sp.get("off_m", 0.0)}
 	core.target = car
+	StreamCore.BootProfile.lap("first_ring")
 	if car != null:
 		await landmarks.settle(car.global_position, LANDMARK_READY_M)
-	# the shop and window room images (P2-056) and the surface images (P2-082) load on the worker pool from boot: wait
-	# for them (8 s at most)
-	var rw := Time.get_ticks_msec()
+	# the room (P2-056) and surface (P2-082) images load on the worker pool from boot: wait for them (8 s at most)
+	var rw := StreamCore.BootProfile.lap("landmarks")
 	while buildings != null and buildings.rooms_pending() and Time.get_ticks_msec() - rw < 8000:
 		await get_tree().process_frame
 	if buildings != null:
@@ -322,9 +324,9 @@ func boot(car: Node3D) -> void:
 	load_ms = Time.get_ticks_msec() - _t0
 	if args != null:
 		args.world_ready = true
-	print("tiles: %s streaming, %d of %d tiles in the first ring, hash %s, %d ms%s, start %s" % [
+	print("tiles: %s streaming, %d of %d tiles in the first ring, hash %s, %d ms%s, start %s%s" % [
 		index.folder, core.live_ids().size(), index.count(), index.bake_hash, load_ms, "" if core.errors.is_empty() else " (%d refused)" % core.errors.size(),
-		spawn.get("pin", "") if spawn.get("pin", "") != "" else "near India Gate"])
+		spawn.get("pin", "") if spawn.get("pin", "") != "" else "near India Gate", StreamCore.BootProfile.finish(core)])
 
 
 ## Loads the ring round a spawn pin and finds its lane: the snap of lanes.gd plus {pin, name}, or {} when the pin is

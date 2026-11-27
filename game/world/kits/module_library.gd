@@ -21,6 +21,7 @@ const Surf := preload("res://world/kits/kit_surfaces.gd")
 const Fittings := preload("res://world/kits/kit_fittings.gd")
 const RoomNets := preload("res://world/kits/room_nets.gd")
 const BoardTrades := preload("res://world/kits/board_trades.gd")
+const Baked := preload("res://world/baked/baked_libs.gd")
 ## (P2-350) the folded shop rooms (folded_rooms.gd)
 const ROOM_SHADER := preload("res://render/shaders/room_b.gdshader")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
@@ -375,6 +376,44 @@ func _build_walls() -> void:
 
 
 func _build() -> void:
+	var list := _list()
+	# (P2-509) per kit, its distinct modules' surfaces from the baked store (baked_libs.gd) while the kit code, the
+	# kit's row and its module list are unchanged; the kits that miss are drawn here and written back
+	var specs := specs_of(list)
+	var code := Baked.code_key(KIT_CODE, ["res://world/kits/module_library.gd"])
+	var surfaces := {}
+	var misses := {}
+	var sinks := {}
+	for kit: String in specs:
+		var k := Baked.key_of(code, [kit, data.kits.get(kit, {}), (specs[kit] as Dictionary).values()])
+		var got: Variant = Baked.read("kits", kit, k)
+		if got is Dictionary and (got as Dictionary).has_all((specs[kit] as Dictionary).keys()):
+			surfaces.merge(got)
+			continue
+		misses[kit] = k
+		for key: String in specs[kit]:
+			sinks[key] = Modules.sink(specs[kit][key][0], specs[kit][key][1], kit)
+	# every distinct module drawn here, then finished on the worker pool at once (the mesh finish step is pure arrays;
+	# one after another it held the main thread 0.45 s at boot, P2-076), then made into meshes here
+	var all := sinks.values()
+	if all.size() > 1:
+		# the first one here: the finish scripts are compiled on their first call, which is not safe from two threads
+		(all[0] as Modules.M).finished()
+		var task := WorkerThreadPool.add_group_task(func(i: int) -> void: (all[i + 1] as Modules.M).finished(), all.size() - 1, -1, true, "module finish")
+		WorkerThreadPool.wait_for_group_task_completion(task)
+	for kit: String in misses:
+		var out := {}
+		for key: String in specs[kit]:
+			out[key] = _surfaces(sinks[key], specs[kit][key][0], specs[kit][key][1])
+		surfaces.merge(out)
+		Baked.write("kits", kit, misses[kit], out)
+	var by_design := {}
+	for e: Array in list:
+		_add(e[0], e[1], e[2], e[3], by_design, surfaces)
+
+
+## Every module id: [id, kit, design, options], the facade parts of each building type and the pieces of each kit.
+func _list() -> Array:
 	var list := []
 	var types: Dictionary = data.types
 	for type: String in types:
@@ -389,64 +428,80 @@ func _build() -> void:
 				list.append(["%s.%s" % [kit, piece], kit, piece, {}])
 		for piece: String in Modules.UNPLACED.get(kit, []):
 			list.append(["%s.%s" % [kit, piece], kit, piece, {}])
-	# every distinct module drawn here, then finished on the worker pool at once (the mesh finish step is pure arrays;
-	# one after another it held the main thread 0.45 s at boot, P2-076), then made into meshes here
-	var sinks := {}
+	return list
+
+
+## (P2-509) The distinct modules per kit: kit -> {module key: [design, options]} (the unit the baked store keeps).
+static func specs_of(list: Array) -> Dictionary:
+	var specs := {}
 	for e: Array in list:
-		var key := _key(e[1], e[2], e[3])
-		if not sinks.has(key):
-			sinks[key] = Modules.sink(e[2], e[3], e[1])
-	var all := sinks.values()
-	if all.size() > 1:
-		# the first one here: the finish scripts are compiled on their first call, which is not safe from two threads
-		(all[0] as Modules.M).finished()
-		var task := WorkerThreadPool.add_group_task(func(i: int) -> void: (all[i + 1] as Modules.M).finished(), all.size() - 1, -1, true, "module finish")
-		WorkerThreadPool.wait_for_group_task_completion(task)
-	var by_design := {}
-	for e: Array in list:
-		_add(e[0], e[1], e[2], e[3], by_design, sinks)
+		if not specs.has(e[1]):
+			specs[e[1]] = {}
+		specs[e[1]][_key(e[1], e[2], e[3])] = [e[2], e[3]]
+	return specs
+
+
+## The distinct modules per kit of this library (specs_of).
+func specs() -> Dictionary:
+	return specs_of(_list())
+
+
+## The roots of the code the module meshes come from (baked_libs.gd follows the files they name).
+const KIT_CODE := ["res://world/kits/kit_modules.gd", "res://world/kits/kit_pieces.gd", "res://world/kits/kit_fittings.gd", "res://world/kits/module_mesh.gd"]
 
 
 static func _key(kit: String, design: String, opts: Dictionary) -> String:
 	return "%s/%s/%s" % [kit, design, JSON.stringify(opts)]
 
 
-func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: Dictionary, sinks := {}) -> void:
+## One module's surfaces as plain data (module_mesh.gd split_surfaces): the "kit" and "surf" surfaces, then for a lit
+## sign piece, a shop with tube lights or a door with a lamp the additive light surface, named "light".
+static func _surfaces(sink: Modules.M, design: String, opts: Dictionary) -> Array:
+	var out := sink.split_surfaces()
+	if out.is_empty():
+		return out
+	var lm: MeshSink = null
+	if POOLS.has(design):
+		var pd: Array = POOLS[design]
+		lm = MeshSink.new()
+		Pieces.pool(lm, pd[0], pd[1])
+	elif design == "shop" and not Modules.shop_tubes(opts).is_empty():
+		# (P2-103) the glow round the shop's tube lights at night, in the additive light surface
+		lm = MeshSink.new()
+		for t: Array in Modules.shop_tubes(opts):
+			Pieces.tube_glow(lm, t[0], t[1], t[2], t[3], t[4])
+	elif design == "door" and Modules.door_lamp_y(opts) > 0.0:
+		# (P2-095) a door's bulkhead lamp throws its light down the wall and the door, onto the step, with a halo
+		lm = MeshSink.new()
+		Fittings.door_light(lm, Fittings.bulkhead_centre(Modules.door_lamp_y(opts)))
+	if lm != null:
+		out.append(["light", lm.arrays(), {}])
+	return out
+
+
+func _add(id: String, kit: String, design: String, opts: Dictionary, by_design: Dictionary, surfaces: Dictionary) -> void:
 	var key := _key(kit, design, opts)
 	if not by_design.has(key):
-		var mesh: ArrayMesh = (sinks[key] as Modules.M).mesh_split() if sinks.has(key) else Modules.build(design, opts, kit, true)
-		if materials.has(kit):
-			for si in mesh.get_surface_count():
-				mesh.surface_set_material(si, surf_materials[kit] if mesh.surface_get_name(si) == "surf" else materials[kit])
-		if POOLS.has(design) and mesh.get_surface_count() > 0:
-			var pd: Array = POOLS[design]
-			var pm := MeshSink.new()
-			Pieces.pool(pm, pd[0], pd[1])
-			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, pm.arrays())
-			if not materials.is_empty():
-				mesh.surface_set_material(mesh.get_surface_count() - 1, pool_material(pd[2], bool(pd[3])))
-			light_meshes[mesh] = true
-		elif design == "shop" and not Modules.shop_tubes(opts).is_empty() and mesh.get_surface_count() > 0:
-			# (P2-103) the glow round the shop's tube lights at night, in the additive light surface
-			var tm := MeshSink.new()
-			for t: Array in Modules.shop_tubes(opts):
-				Pieces.tube_glow(tm, t[0], t[1], t[2], t[3], t[4])
-			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tm.arrays())
-			if not materials.is_empty():
-				mesh.surface_set_material(mesh.get_surface_count() - 1, tube_light_material())
-			light_meshes[mesh] = true
-		elif design == "door" and Modules.door_lamp_y(opts) > 0.0 and mesh.get_surface_count() > 0:
-			# (P2-095) a door's bulkhead lamp throws its light down the wall and the door, onto the step, with a halo
-			var dm := MeshSink.new()
-			Fittings.door_light(dm, Fittings.bulkhead_centre(Modules.door_lamp_y(opts)))
-			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, dm.arrays())
-			if not materials.is_empty():
-				mesh.surface_set_material(mesh.get_surface_count() - 1, door_light_material())
-			light_meshes[mesh] = true
+		var mesh := MeshSink.mesh_of(surfaces[key])
+		for si in mesh.get_surface_count():
+			var sname := mesh.surface_get_name(si)
+			if sname == "light":
+				light_meshes[mesh] = true
+				if not materials.is_empty():
+					mesh.surface_set_material(si, _light_material(design))
+			elif materials.has(kit):
+				mesh.surface_set_material(si, surf_materials[kit] if sname == "surf" else materials[kit])
 		by_design[key] = mesh
 	meshes[id] = by_design[key]
 	kit_of[id] = kit
 	design_of[id] = design
+
+
+## The material of a module's light surface (_surfaces): a lit sign's pool, a shop's tube glow or a door lamp's light.
+func _light_material(design: String) -> ShaderMaterial:
+	if POOLS.has(design):
+		return pool_material(POOLS[design][2], bool(POOLS[design][3]))
+	return tube_light_material() if design == "shop" else door_light_material()
 
 
 ## The mesh of a module id, or null for an id no kit knows.

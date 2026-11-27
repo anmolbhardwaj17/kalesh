@@ -41,7 +41,7 @@ const LIT := ["gate", "gate0", "gate1", "masjid", "canopy", "roof_lamp"]
 ## (P2-164) The haze material's floodlit wash on a floodlit part's far levels, per unit of the wash strength.
 const FLOOD_FAR := 2.6
 ## The surfaces of a floodlit part the wash lands on (P2-364: the barracks' lime and the palaces' marble too).
-const FLOOD_KEYS := ["matte", "plaster", "marble", "rubble", "course"]
+const FLOOD_KEYS := ["matte", "plaster", "marble", "rubble", "course", "wash"]
 ## Far landmarks of the backdrop that are floodlit at night (their silhouettes keep a warm wash, P2-106).
 const FLOODLIT_FAR := ["rashtrapati_bhavan", "humayuns_tomb", "qutub_minar"]
 const CAP_EVERY_S := 0.25
@@ -177,7 +177,7 @@ func _exit_tree() -> void:
 
 
 func _build_on_worker(id: String, lm: Dictionary) -> void:
-	var r := KitBuild.build(lm)
+	var r := KitBuild.cached(lm, index.folder)
 	_mutex.lock()
 	_results[id] = r
 	_mutex.unlock()

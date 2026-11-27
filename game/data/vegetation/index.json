@@ -1,7 +1,7 @@
 {
  "_doc": "Vegetation by area (P2-037, tools/vegetation/build.mjs; do not edit by hand). tiles: id -> item count of <id>.json, whose t = trees [species, x, y, z, yaw, height, crown radius, form] and b = bushes and hedges [kind, x, y, z, yaw, height, form, width factor] (form and width: tools/vegetation/forms.ts, P2-436), tile metres from the tile origin (x * size, origin y, z * size). species and bushes: the tables of tools/vegetation/model.ts, in index order. bakeHash: the tile set it was planted on.",
  "version": 1,
- "bakeHash": "001df91df35bcc",
+ "bakeHash": "0bc6df466336bd",
  "size": 250,
  "species": [
   {
@@ -229,7 +229,7 @@
   }
  ],
  "tiles": {
-  "6_-16": 189,
+  "6_-16": 214,
   "6_-15": 53,
   "7_-7": 282,
   "3_-6": 184,
@@ -351,7 +351,7 @@
   "-3_-8": 58,
   "11_-6": 113,
   "2_-21": 83,
-  "6_-20": 160,
+  "6_-20": 163,
   "1_-9": 236,
   "9_-15": 112,
   "-6_-10": 63,
@@ -359,7 +359,7 @@
   "5_-6": 402,
   "0_-2": 322,
   "0_-3": 439,
-  "5_-16": 1394,
+  "5_-16": 1390,
   "9_-14": 155,
   "9_-10": 389,
   "9_-8": 647,
@@ -490,6 +490,7 @@
   "-1_-11": 93,
   "1_-6": 61,
   "-2_-4": 355,
+  "6_-19": 22,
   "-5_-9": 144,
   "11_-5": 126,
   "-3_-11": 177,
@@ -535,11 +536,10 @@
   "-6_-13": 55,
   "5_3": 376,
   "8_-9": 513,
-  "4_-18": 93,
+  "4_-18": 94,
   "11_-2": 63,
   "11_-1": 71,
   "9_-3": 185,
-  "6_-19": 16,
   "10_-8": 92,
   "3_-12": 111,
   "11_0": 20,

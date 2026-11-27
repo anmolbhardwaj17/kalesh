@@ -260,6 +260,61 @@
       "_note": "P1-019. Frame time while the city streams: the stream_200 drive at 140 km/h, measured by the perf window while tiles load and unload (scene kind city: draw calls warn 2,500 fail 3,500). budget: the acceptance is p95 inside the signed warn line of 10 ms, so warn is the fail line here. Stand-in look (style=none); P2 measures again with the city look."
     },
     {
+      "name": "stream_200_pd01",
+      "query": "time=15&tiles=full&traffic=on&people=on",
+      "perf": true,
+      "scene": "city",
+      "allOnly": true,
+      "solo": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/stream_200.js",
+          "timeout": 300000,
+          "data": "harness/data/fixtures/stream_routes_pd01.json",
+          "params": {
+            "route": "pd01_200",
+            "measureOnly": true
+          }
+        }
+      ],
+      "_note": "P2-508 (scaling review 2026-11-27, change 1): the stream_200 drive at 200 km/h for 60 s on the rich street (the signed look, traffic and people on), cut so it enters the golden street PD-01 at 40 s (route pd01_200 of stream_routes_pd01.json, harness/bin/worstcase.mjs route). Measures: frames over 33 ms counted and the worst named (its split), the load printed; hitches are findings, not failures (measureOnly), judged only in the daily quiet session. Not in quick."
+    },
+    {
+      "name": "stream_140_pd01",
+      "query": "time=15&tiles=full&traffic=on&people=on",
+      "perf": true,
+      "scene": "city",
+      "allOnly": true,
+      "solo": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/stream_140.js",
+          "timeout": 240000,
+          "data": "harness/data/fixtures/stream_routes_pd01.json",
+          "params": {
+            "route": "pd01_140",
+            "measureOnly": true
+          }
+        }
+      ],
+      "_note": "P2-508: the stream_140 drive at 140 km/h through PD-01 on the rich street (route pd01_140: from 150 m before PD-01 on past the Red Fort), 10 s recorded, then the perf window while it streams. Measures only (frames over 33 ms counted, the worst named, the load printed); the scene kind city budgets apply to its perf window. Not in quick."
+    },
+    {
+      "name": "worst_case_frame",
+      "perfWindow": true,
+      "query": "time=15&traffic=on&people=on",
+      "scene": "city",
+      "solo": true,
+      "allOnly": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/worst_case_frame.js",
+          "timeout": 900000
+        }
+      ],
+      "_note": "P2-508 (scaling review 2026-11-27, change 1): the worst-case frame at the golden street busiest bazaar views (pd01_market_fp_n, pd01_crossing_chowk), first as it is, then with the full-density stand-ins (far ring of merged shells 200 to 900 m, 60 traffic vehicles, 300 people, 16 V2 physics cars, TAA): frame p95, GPU cost (ballast), draw calls, triangles, video memory and the CPU split by system (bench split: sim scripts by file, physics, streaming, animation, process, render). Load printed with every number; a loaded window is not judged. Fails only when a stand-in did not load. Table against the review: node harness/bin/worstcase.mjs report. Not in quick."
+    },
+    {
       "name": "stream_teleport",
       "query": "style=none&tiles=full",
       "allOnly": true,
@@ -1429,6 +1484,34 @@
         }
       ],
       "_note": "P1-024 shot: the auto drives the road from the south-west into the India Gate hexagon (route rajpath, real inputs; P2-045: Kartavya Path is closed to cars) and stops; India Gate is in the middle half of the play camera. Shot city_india_gate_hexagon (default look)."
+    },
+    {
+      "name": "baked_libs",
+      "query": "spawn=chandni_chowk_east",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/baked_libs.js",
+          "timeout": 180000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"tag": "chandni", "route": "chandni_main", "boot": ["kits", "landmarks"], "drive": ["kits", "landmarks"]}
+        }
+      ],
+      "_note": "P2-509. The baked libraries at work on the golden street: the area kits and the Red Fort's and the Jain temple's landmarks read from the store (game/world/baked/lib/, tools/libs/bake.mjs), none built in script, at boot and while the auto drives Chandni Chowk (route chandni_main, real inputs). Shots baked_libs_chandni_start, baked_libs_chandni_drive."
+    },
+    {
+      "name": "baked_libs_infra",
+      "query": "spawn=ito_flyover_south",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/baked_libs.js",
+          "timeout": 180000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"tag": "ito", "route": "ito_flyover", "boot": ["kits", "infra"], "drive": ["infra"]}
+        }
+      ],
+      "_note": "P2-509. The baked libraries for the infrastructure kits: the ITO flyover's tiles read their kit surfaces from the store at boot and while the vehicle drives over the flyover (route ito_flyover, real inputs), none built in script. Shots baked_libs_ito_start, baked_libs_ito_drive."
     },
     {
       "name": "city_path_cp_radial_60",

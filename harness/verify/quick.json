@@ -578,6 +578,21 @@
       ]
     },
     {
+      "path": "game/world/baked/",
+      "scenarios": [
+        "baked_libs",
+        "baked_libs_infra",
+        "landmark_heroes",
+        "city_kit_shots"
+      ]
+    },
+    {
+      "path": "game/core/boot_profile.gd",
+      "scenarios": [
+        "baked_libs"
+      ]
+    },
+    {
       "path": "game/world/landmarks/",
       "scenarios": [
         "landmark_heroes",

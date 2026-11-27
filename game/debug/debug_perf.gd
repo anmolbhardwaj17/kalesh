@@ -6,10 +6,14 @@ extends Node
 const Stats := preload("res://debug/perf_stats.gd")
 const FrameProbe := preload("res://debug/frame_probe.gd")
 const GpuBallast := preload("res://debug/gpu_ballast.gd")
+const WorstCase := preload("res://debug/worst_case.gd")
+const CpuSplit := preload("res://debug/cpu_split.gd")
 
 var headless := false
 var _ballast: Node = null
 var _probe_start: Node = null
+var _worst: Node = null
+var _split: Node = null
 
 
 func _ready() -> void:
@@ -22,8 +26,22 @@ func _ready() -> void:
 	add_child(probe_end)
 
 
-## bench('ballast', {n}) and bench('blank', {on}): {ok, result} or {ok: false, error}.
+## bench('ballast', {n}) and bench('blank', {on}): {ok, result} or {ok: false, error}. P2-508: bench('worst', opts),
+## the worst-case frame stand-ins (worst_case.gd), and bench('split', opts), the CPU split by system (cpu_split.gd).
 func bench(cmd: String, o: Dictionary) -> Dictionary:
+	if cmd == "worst":
+		if _worst == null:
+			_worst = WorstCase.new()
+			_worst.name = "WorstCase"
+			add_child(_worst)
+		return _worst.apply(o)
+	if cmd == "split":
+		if _split == null:
+			_split = CpuSplit.new()
+			_split.name = "CpuSplit"
+			_split.probe = _probe_start
+			add_child(_split)
+		return _split.cmd(o)
 	if cmd == "blank":
 		# on: the root viewport draws no 3D, so a perf window measures the ballast alone
 		get_viewport().disable_3d = bool(o.get("on", false))

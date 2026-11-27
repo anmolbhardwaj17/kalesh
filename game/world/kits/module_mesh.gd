@@ -491,10 +491,15 @@ func mesh() -> ArrayMesh:
 ## their LOD levels. Why: the SURF relief writes NORMAL, and with SSAO on Godot runs a shader that writes NORMAL a
 ## second time in its depth prepass; on one surface every kit pixel paid that.
 func mesh_split() -> ArrayMesh:
-	var m := ArrayMesh.new()
+	return mesh_of(split_surfaces())
+
+
+## The surfaces of mesh_split() as plain data (P2-509, what the baked store keeps): [[name, arrays, lods]].
+func split_surfaces() -> Array:
+	var out := []
 	var a := arrays()
 	if a.is_empty():
-		return m
+		return out
 	var fi: PackedInt32Array = a[Mesh.ARRAY_INDEX]
 	var tags: PackedInt32Array = finished().tags
 	var fuv2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
@@ -509,8 +514,16 @@ func mesh_split() -> ArrayMesh:
 			continue
 		var sa := a.duplicate()
 		sa[Mesh.ARRAY_INDEX] = keep
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, sa, [], _lods(keep, lv))
-		m.surface_set_name(m.get_surface_count() - 1, "surf" if surf else "kit")
+		out.append(["surf" if surf else "kit", sa, _lods(keep, lv)])
+	return out
+
+
+## A mesh from surfaces as split_surfaces() gives them, each named.
+static func mesh_of(surfaces: Array) -> ArrayMesh:
+	var m := ArrayMesh.new()
+	for s: Array in surfaces:
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, s[1], [], s[2])
+		m.surface_set_name(m.get_surface_count() - 1, s[0])
 	return m
 
 

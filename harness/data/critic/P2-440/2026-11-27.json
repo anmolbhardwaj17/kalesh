@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-440",
+  "commit": "e11233b4",
+  "sha": "e11233b47f8dc021c323e5f7aa4f92f25fa6ec02",
+  "date": "2026-11-27",
+  "hash": "edd2e86e28b20bdb",
+  "from": "harness/reports/critic/P2-440.md",
+  "imported": "2026-11-26T21:19:50.281Z",
+  "recorded": [
+    "lm_red_fort"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "lm_red_fort",
+      "scores": {
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 5.5,
+        "detail": 6,
+        "mounting": 6.5,
+        "light": 5,
+        "game": 7
+      },
+      "why": {
+        "shape": "wide shallow grass trough, sloped outer bank, red coping, wall-side revetment read like C7 and C6 photos (rf_moat_14m_day, rf_moat_bridge_day",
+        "size": "about 22 m wide, 2.5 m deep, revetment 3 m, coping 0.5 m, reads as the real dry moat not a slot (rf_moat_14m_day",
+        "material": "revetment is bright orange regular tiles, much lighter and neater than the photos' dark red washed rubble; grass is flat saturated green (rf_moat_apron_2m_day, rf_moat_bridge_day",
+        "wear": "revetment and bank have no soot, damp, weed or patchy dry grass; the bank is a smooth green ramp (rf_moat_bridge_day",
+        "detail": "drain channel and coping present, but the bank has no near detail layer, no tufts, no stones (rf_moat_bridge_day",
+        "mounting": "grass meets forecourt sand in a wavy line (ok); at 2 m a dark open gap runs between wall foot and revetment (rf_moat_apron_2m_day",
+        "light": "at night a cream flood blows out about a third of the near bank and the bed, no visible lamp is the source (rf_moat_bridge_night",
+        "game": "a walkable moat edge a player reads as a real ditch"
+      },
+      "note": "Average 6.25. Next: dim the barbican-end night flood, darker irregular revetment, wear, grass tufts and dry patches, close the wall-foot gap"
+    }
+  ]
+}

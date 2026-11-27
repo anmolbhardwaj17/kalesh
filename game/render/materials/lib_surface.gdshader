@@ -88,6 +88,12 @@ uniform vec4 lime = vec4(0.0);
 // on the arms and heads (splats on the tops, pale drips down the pole), w the strength of the runs from the collar
 // (zinc salts and the soot the heads gather, carried down by the rain); 0: none
 uniform vec4 stains = vec4(0.0);
+// pitched rubble under a lime wash on a sloped revetment (P2-440 round 2, the Red Fort's moat, dated photos C6 and C7
+// 2025-02-15; the critic on round 1: "bright orange even tiles on a bevelled grid"; 0: off; kind 2, any slope; the
+// heights with contact_mode 4): x how far the joints wander (a share of the piece: irregular stones, no running bond),
+// y the top of the damp over the foot in metres (the bed's wet keeps the toe dark), z the weeds and grass in the joints
+// and on the toe, w the soot and grime film in patches (heavier under the head, where the wall's runs land)
+uniform vec4 rubble = vec4(0.0);
 uniform sampler2D cover_field : filter_linear, repeat_disable;
 uniform vec4 cover_rect = vec4(0.0, 0.0, 1.0, 1.0);
 // (P2-164) a floodlit wall at night: the warm wash of a row of ground floods at its foot (the Red Fort's walls, lit as
@@ -232,6 +238,8 @@ void fragment() {
 	float r = rough;
 	float m = metal;
 	float jm = 0.0;
+	// (P2-440 round 2) the piece a point lies in (the pieces' cell), for the rubble's own shade per stone
+	vec2 pid = vec2(0.0);
 	// the joints' share of the height (the bump): a coursed joint's profile is widened to about three pixels, as the
 	// bump reads it by screen derivatives a 2 by 2 block at a time (a thin joint drew a dotted serration at 2 m, P2-316)
 	float jh = 0.0;
@@ -284,12 +292,19 @@ void fragment() {
 				vec2 hq = 0.09 / cs;
 				halo = lib_lines(q.y, hq.y, fq.y, hq.y * 0.5) * (0.6 + 0.4 * lib_vn(cf * vec2(1.3, 4.0)));
 			} else {
+				if (rubble.x > 0.0) {
+					// (rubble: each row set off by its own amount, the joints wandering by a share of the piece)
+					pp.x += lib_hash(vec2(floor(pp.y / pz.y), 5.0)) * pz.x;
+					pp += (vec2(lib_vn(p * 2.1 + 3.0), lib_vn(p * 2.1 + 29.0)) - 0.5) * rubble.x * pz;
+					bond = 0.0;
+				}
 				pc = lib_pieces_f(pp, pz, jw * (kd == 2 ? 1.0 + fine : 1.0), bond, fwp);
 				jh = pc.x;
 				pf = lib_piece_fade(pz, fwp);
 				rim = lib_pieces_f(pp, pz, jw * 4.0, bond, fwp).x - pc.x;
 			}
 			jm = pc.x;
+			pid = pc.zw;
 			float d2 = lib_hash(pc.zw + 41.0);
 			// (a monument's blocks differ by a few percent only: a tone per block read as a patchwork, P2-083 step 2)
 			col = mix(base, base2, coursed ? 0.5 + (pc.y - 0.5) * 0.35 * pf : mix(0.5, pc.y, pf));
@@ -595,6 +610,39 @@ void fragment() {
 				float dust = smoothstep(0.35, 0.8, lib_fbm(p * 0.9 + 23.0)) * (0.6 + 0.4 * (1.0 - smoothstep(0.0, 4.0, hf)));
 				col = mix(col, mix(col, vec3(lib_luma(col)) * vec3(1.3, 1.18, 1.05), 0.45), dust * weather.w * 0.5);
 			}
+			if (rubble != vec4(0.0) && contact_mode == 4 && UV.x > 1.01) {
+				// pitched rubble under a lime wash (`rubble`, P2-440 round 2): every stone its own shade under the wash, the
+				// wash worn off the proud stones and gone dark in the joints, the toe damp from the bed with a ragged top,
+				// grass and weeds in the joints and thick on the toe, a soot and grime film in patches, heavier under the head
+				float hf = seam;
+				float dt = UV.x - 1.0 - hf;
+				float st = lib_hash(pid + 131.0);
+				col *= 0.92 + st * 0.14;
+				col = mix(col, col * vec3(0.92, 0.95, 1.0) * 0.86, step(0.85, lib_hash(pid + 149.0)) * 0.4);
+				// (the wash fills the joints: a softer, washed line, not the paving's dark grid)
+				col = mix(col, base * vec3(0.9, 0.86, 0.84) * 0.7, jm * 0.6);
+				float wand = lib_fbm(vec2(p.x + p.y, 1.3) * 0.11 + 3.0);
+				float dtop = rubble.y * (0.6 + 0.8 * wand) + (lib_fbm(p * 1.7 + 11.0) - 0.5) * 0.25;
+				// (the slope only: an upright face of the same wash, the bank's coping, stands out of dry ground)
+				float slope = smoothstep(0.35, 0.6, n.y);
+				float damp = (1.0 - smoothstep(dtop - 0.35, dtop + 0.05, hf)) * slope;
+				col = mix(col, mix(col, vec3(lib_luma(col)), 0.3) * vec3(0.55, 0.54, 0.56), damp * 0.8);
+				r = mix(r, 0.97, damp * 0.4);
+				float sootp = smoothstep(0.42, 0.72, lib_fbm(p * vec2(0.55, 0.55) + 91.0)) * (0.45 + 0.55 * (1.0 - smoothstep(0.2, 1.4, dt)));
+				col = mix(col, col * 0.42 + vec3(0.006, 0.0055, 0.005), sootp * rubble.w);
+				r = mix(r, 1.0, sootp * rubble.w);
+				// grass and weeds: clumps over the damp toe, and a tuft here and there up the slope where a joint holds soil
+				float clump = smoothstep(0.4, 0.62, lib_fbm(p * 1.3 + 57.0)) * (1.0 - smoothstep(0.2, 0.7 + dtop, hf));
+				float tuft = smoothstep(0.45, 0.8, lib_vn(p * 9.0 + 71.0)) * (0.55 + 0.45 * lib_vn(p * 23.0 + 5.0));
+				float lone = step(0.9, lib_hash(floor(p / 0.6) + 7.0)) * (1.0 - smoothstep(0.08, 0.2, length(fract(p / 0.6) - 0.5 + (lib_vn(p * 11.0) - 0.5) * 0.12)));
+				float weed = clamp(max(clump * tuft * 1.4, lone * 0.9), 0.0, 1.0) * rubble.z * slope;
+				vec3 blade = mix(vec3(0.035, 0.05, 0.016), vec3(0.09, 0.085, 0.04), lib_vn(p * 5.0 + 41.0));
+				col = mix(col, blade * (0.75 + 0.5 * lib_vn(p * 31.0 + 9.0)), weed);
+				r = mix(r, 0.85, weed);
+				// (the weeds stand proud; the joints keep the library's depth: a deeper one stepped along the wandering joint
+				// in the bump's 2 by 2 derivatives and drew a jagged black outline at 2 m)
+				h += weed * 0.003 * near;
+			}
 			// rain runs down walls; dust settles on tops; floors get big soft stains and small dark spots (gum, oil, paan).
 			// Every mask is read outside the branches on the normal (texture derivatives)
 			float fw = float(wall);
@@ -608,7 +656,7 @@ void fragment() {
 				col *= 1.0 - stain * (0.12 + wear * 0.2);
 				vec2 sc = floor(p / 0.23);
 				vec2 sf = fract(p / 0.23) - 0.5 + (vec2(lib_hash(sc + 1.0), lib_hash(sc + 2.0)) - 0.5) * 0.4;
-				float spot = step(1.0 - 0.02 * (0.4 + wear), lib_hash(sc + 9.0)) * near * (1.0 - smoothstep(0.012, 0.035, fp)) * (1.0 - smoothstep(0.08, 0.22, length(sf))) * ft;
+				float spot = step(1.0 - 0.02 * (0.4 + wear), lib_hash(sc + 9.0)) * step(rubble.x, 0.0) * near * (1.0 - smoothstep(0.012, 0.035, fp)) * (1.0 - smoothstep(0.08, 0.22, length(sf))) * ft;
 				col = mix(col, lib_hash(sc + 4.0) < 0.6 ? vec3(0.03, 0.028, 0.026) : vec3(0.14, 0.014, 0.008), spot * 0.7);
 				r = mix(r, 0.6, spot * 0.5);
 			}

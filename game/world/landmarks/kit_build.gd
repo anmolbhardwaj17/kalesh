@@ -4,6 +4,7 @@
 extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
+const Baked := preload("res://world/baked/baked_libs.gd")
 const RECIPES := {
 	"india_gate": preload("res://world/landmarks/recipes/india_gate.gd"),
 	"canopy": preload("res://world/landmarks/recipes/canopy.gd"),
@@ -125,6 +126,22 @@ static func build(lm: Dictionary) -> Dictionary:
 			out.topM = m.top
 	out["ms"] = (Time.get_ticks_usec() - t0) / 1000.0
 	return out
+
+
+## (P2-509) `build(lm)` through the baked store (baked_libs.gd): read from res://world/baked/lib/landmarks/ while the
+## record, this file and the files its recipe names are unchanged; else built here and written back. The key follows
+## the recipe's own sources, so a change to one recipe rebuilds that landmark only.
+## `folder` the tile folder the record comes from (its own library, Baked.lib_for); "" a test's.
+static func cached(lm: Dictionary, folder := "") -> Dictionary:
+	if not has_recipe(lm):
+		return build(lm)
+	return Baked.cached(Baked.lib_for("landmarks", folder), str(lm.get("id", "")), cache_key(lm), func() -> Dictionary: return build(lm))
+
+
+## The baked store's key of a landmark with a recipe: its recipe's sources, this file and its record.
+static func cache_key(lm: Dictionary) -> String:
+	var code := Baked.code_key([(RECIPES[str(lm.kit.recipe)] as Script).resource_path], ["res://world/landmarks/kit_build.gd"])
+	return Baked.key_of(code, lm)
 
 
 ## (P2-364 round 2, the cost check) A part's surfaces past level 0 as one: every key draws in the same haze material

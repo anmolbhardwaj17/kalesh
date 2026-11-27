@@ -28,6 +28,8 @@ var frame := {"ms": 0.0, "attach": {}, "dispose": 0, "mixed": false, "burst": fa
 ## Steps over their system's own budget, and the worst step, per "<system>:<op>".
 var over := {}
 var worst_ms := {}
+## The summed cost per "<system>:<op>" in ms (the boot profile, P2-509).
+var sum_ms := {}
 var steps_total := 0
 var _avg := {}
 var _dirty := false
@@ -123,6 +125,7 @@ func run(burst := false) -> Array[Dictionary]:
 			var cost := float(now_usec.call() - s0) / 1000.0
 			_avg[name] = cost if not _avg.has(name) else lerpf(float(_avg[name]), cost, 0.2)
 			worst_ms[name] = maxf(float(worst_ms.get(name, 0.0)), cost)
+			sum_ms[name] = float(sum_ms.get(name, 0.0)) + cost
 			if cost > sys.budget_ms:
 				over[name] = int(over.get(name, 0)) + 1
 			ran += 1

@@ -1,12 +1,14 @@
 // A fort's dry moat along its drawn walls (P2-311 round 2, moat.ts): the band runs on the high front only, from
-// just inside the wall line out to its width, keeps clear of roads and the fort's own buildings, and its bed is
-// inset from the band's edge; the wall's registry height is from the bed, so over the ground outside it stands less
-// the depth on the front and its own height at the back.
+// just inside the wall line out to its width, keeps clear of roads and the fort's own buildings; its outer bank
+// (P2-440) is every edge but the ones under the wall, with contour rings inset by shares of the bank's run; the
+// wall's registry height is from its footing, so over the ground outside it stands less the sunk part on the front
+// and its own height at the back.
 import { describe, expect, it } from 'vitest';
 import type { PathsD } from 'clipper2-ts';
 import { pointInRing, ringArea } from '../geom';
 import type { P2 } from '../geom';
-import { MOAT_BANK_M, MOAT_BED_FROM_WALL_M, MOAT_INSIDE_M, moatAlongWalls, moatSpec, visibleHeight } from './moat';
+import { pointSegment } from '../geom';
+import { MOAT_CONTOURS, MOAT_INSIDE_M, MOAT_UNDER_WALL_M, bankShare, moatAlongWalls, moatSpec, visibleHeight } from './moat';
 
 const path = (r: P2[]): PathsD => [r.map((p) => ({ x: p.x, y: p.z }))];
 const inAny = (p: P2, rings: P2[][]): boolean => rings.some((r) => pointInRing(p, r));
@@ -16,12 +18,14 @@ const W = 100;
 const wallPts: P2[] = [{ x: -W, z: -W }, { x: -W, z: W }, { x: W, z: W }, { x: W, z: -W }, { x: -W, z: -W }];
 const heightAt = (p: P2): number => (p.x < 0 ? 33 : 18);
 const walls = [{ pts: wallPts, heights: wallPts.map(heightAt) }];
-const spec = { widthM: 22, depthM: 12 };
+const spec = { widthM: 22, depthM: 2.5, bankM: 6, sunkM: 12 };
 const none = { roads: [] as PathsD, water: [] as PathsD, parts: [] as P2[][], pads: [] as PathsD };
 
 describe('a fort moat along its walls', () => {
-  it('reads its width and depth from the registry extent, none without both', () => {
-    expect(moatSpec({ moat_width_m: 22, moat_depth_m: 12 })).toEqual(spec);
+  it('reads its width, depth, bank and sunk wall from the registry extent, none without width and depth', () => {
+    expect(moatSpec({ moat_width_m: 22, moat_depth_m: 2.5, moat_bank_m: 6, wall_sunk_m: 12 })).toEqual(spec);
+    // without a bank or a sunk height: the default run and the depth (the old section: the wall's height from the bed)
+    expect(moatSpec({ moat_width_m: 22, moat_depth_m: 12 })).toEqual({ widthM: 22, depthM: 12, bankM: 6, sunkM: 12 });
     expect(moatSpec({ moat_width_m: 22 })).toBeNull();
     expect(moatSpec(null)).toBeNull();
   });
@@ -37,16 +41,30 @@ describe('a fort moat along its walls', () => {
     expect(inAny({ x: -W - 23, z: 0 }, cut.rings)).toBe(false);
     expect(inAny({ x: -W + MOAT_INSIDE_M + 0.5, z: 0 }, cut.rings)).toBe(false);
     expect(inAny({ x: W + 10, z: 0 }, cut.rings)).toBe(false);
-    // the bed: inset from the band's edge by the bank
-    expect(inAny({ x: -W - 21, z: 0 }, cut.beds)).toBe(false);
-    expect(inAny({ x: -W - 22 + MOAT_BANK_M + 0.3, z: 0 }, cut.beds)).toBe(true);
-    // the bed keeps off the wall's footing, the step down stays under the wall's foot (4 m out)
-    expect(inAny({ x: -W - MOAT_BED_FROM_WALL_M + 0.3, z: 0 }, cut.beds)).toBe(false);
-    expect(inAny({ x: -W - 4, z: 0 }, cut.beds)).toBe(true);
-    // the bed keeps off the wall's footing, the step down stays under the wall's foot (4 m out)
-    expect(inAny({ x: -W - MOAT_BED_FROM_WALL_M + 0.3, z: 0 }, cut.beds)).toBe(false);
-    expect(inAny({ x: -W - 4, z: 0 }, cut.beds)).toBe(true);
-    for (const b of cut.beds) for (const p of b) expect(inAny(p, cut.rings)).toBe(true);
+    // the outer bank: the band's edges but the one under the wall (MOAT_INSIDE_M inside its line)
+    expect(cut.bank.runM).toBe(6);
+    expect(cut.bank.edges.length).toBeGreaterThan(0);
+    const toBank = (p: P2): number => Math.min(...cut.bank.edges.map(([a, b]) => pointSegment(p, a, b).d));
+    expect(toBank({ x: -W - 22, z: 0 })).toBeLessThan(0.01);
+    expect(toBank({ x: -W + MOAT_INSIDE_M, z: 0 })).toBeGreaterThan(MOAT_UNDER_WALL_M);
+    // the bank is a slope: at its edge the ground stays up, past its run the bed lies flat at the full depth, and on
+    // the way down it only falls, never steeper than 1.25 times its mean
+    expect(bankShare(0, 6)).toBe(0);
+    expect(bankShare(6, 6)).toBe(1);
+    expect(bankShare(14, 6)).toBe(1);
+    let last = 0;
+    for (let d = 0.25; d <= 6; d += 0.25) {
+      const s = bankShare(d, 6);
+      expect(s).toBeGreaterThanOrEqual(last);
+      expect(((s - last) * spec.depthM) / 0.25).toBeLessThanOrEqual((1.25 * spec.depthM) / 6 + 1e-9);
+      last = s;
+    }
+    // the contours: a ring per share of the run, each inside the band, the toe's 6 m in from the outer edge
+    expect(cut.bank.contours.length).toBe(MOAT_CONTOURS.length);
+    for (const c of cut.bank.contours) for (const p of c) expect(inAny(p, cut.rings)).toBe(true);
+    const toe = cut.bank.contours[cut.bank.contours.length - 1] as P2[];
+    expect(inAny({ x: -W - 22 + 6 + 0.3, z: 0 }, [toe])).toBe(true);
+    expect(inAny({ x: -W - 22 + 6 - 0.3, z: 0 }, [toe])).toBe(false);
   });
 
   it('keeps clear of a road and the fort building on its causeway', () => {
@@ -76,7 +94,7 @@ describe('a fort moat along its walls', () => {
     expect(inAny({ x: -W - 10, z: -70 }, cut.rings)).toBe(true);
   });
 
-  it('the wall over the ground outside: 33 m from the bed is 21 m at the front, the back keeps its 18 m', () => {
+  it('the wall over the ground outside: 33 m from its footing, 12 m of it sunk, is 21 m at the front, the back keeps its 18 m', () => {
     expect(visibleHeight(33, 33, 18, 12)).toBe(21);
     expect(visibleHeight(18, 33, 18, 12)).toBe(18);
     // the flanks blend: never higher than the front's crest over the ground nor lower than the back

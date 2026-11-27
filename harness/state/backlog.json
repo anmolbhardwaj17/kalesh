@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-26T21:52:31.566Z",
+  "updated": "2026-11-27T01:06:17.557Z",
   "phases": [
     {
       "id": "P0",
@@ -2568,7 +2568,7 @@
       "id": "P2-012",
       "phase": "P2",
       "title": "LOD rings: block shells, the skyline and mesh LODs",
-      "desc": "TECH.md \"Streaming\", \"Rendering of the city\" (LD1); docs/ARCHITECTURE.md rows bake/lod/ and world/systems/skyline.gd. tools/bake/lod/: one merged block shell per 125 m cell for 180 to 700 m, one skyline mesh per 1 km cell that is always loaded, mesh LOD index buffers made in the bake (meshoptimizer, added with a decisions.md entry). Visibility ranges with a cross-fade, measured at speed (the cross-fade was not measured in Phase 0). Turn on the two far rings of the streaming core. Far landmark silhouettes stand on the backdrop. Pillar: the city opens up and pillar 2 (speed without pop).",
+      "desc": "TECH.md \"Streaming\", \"Rendering of the city\" (LD1); docs/ARCHITECTURE.md rows bake/lod/ and world/systems/skyline.gd. tools/bake/lod/: one merged block shell per 125 m cell for 180 to 700 m, one skyline mesh per 1 km cell that is always loaded, mesh LOD index buffers made in the bake (meshoptimizer, added with a decisions.md entry). Visibility ranges with a cross-fade, measured at speed (the cross-fade was not measured in Phase 0). Turn on the two far rings of the streaming core. Far landmark silhouettes stand on the backdrop. Pillar: the city opens up and pillar 2 (speed without pop).  Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 2: build now (shells 200 to 900 m, a skyline per 1 km; today register_ring is never called and nothing draws past about 500 m), and add the ring's measured cost to every zone cost row and to the worst-case frame (P2-508).",
       "accept": [
         "Perf scenario city_lod_140 on the Connaught Place to ITO path: triangles drawn are cut by 85% or more against no LOD (bench: 92%) and frame p95 is 10 ms or less",
         "A frame sequence at 140 km/h is read by the verifier: no block pops in a way a player would notice",
@@ -2577,14 +2577,15 @@
         "npm run typecheck, npm test and node harness/bin/verify.mjs --quick are green, with no engine or console errors",
         "Each criterion of this task names the scenario, test, view or shot that proves it and the number with its range; the report answers them one by one with the evidence",
         "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
-        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report"
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Far ring cost (ms, draws) measured at the golden street and added to the zone cost rows"
       ],
       "deps": [
         "P2-010",
         "P2-207"
       ],
       "agent": "builder",
-      "priority": 3,
+      "priority": 1,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
@@ -2593,7 +2594,8 @@
         "REPLAN 2026-11-16: the backdrop ring (P2-039, ROAD_RULES.md section 19) builds on these LOD rings: block shells and the skyline must work beyond the map edge as well as inside it."
       ],
       "created": "2026-11-11T12:31:54.059Z",
-      "type": "system"
+      "type": "system",
+      "order": 30
     },
     {
       "id": "P2-013",
@@ -3284,7 +3286,7 @@
       "id": "P3-003",
       "phase": "P3",
       "title": "Cutscene runtime: data-file scenes, one player, skip to a declared end state",
-      "desc": "Seed from the game plan (owner: decisions.md \"Cutscenes and story telling\"; signed design: TECH.md \"Story runtime (CS2, DG1, LIP2 then LIP1, FC2, SB1, SK1)\"). The slice gets short in-engine scenes; the big directed cutscenes with lip sync and face sets are RELEASE and come with the acts once voices exist. game/story/cutscene_player.gd and game/camera/cutscene_camera.gd: a cutscene is a data file game/data/cutscenes/<id>.json with shots (camera mark, lens, move, length: cuts, push in, dolly, orbit, handheld sway), actor marks, library animation clip names, look-at targets, lines by id and events. One player runs them on the sim clock. The verifier can seek to any time. Every cutscene declares its end state (actors, vehicles, camera, mission flags, clock); skip is one button, always, and jumps there through the same code as a normal ending with a 0.3 s fade and a one-line recap; a checkpoint is saved when a cutscene starts. The HUD hides in story scenes. Build one test scene with two actors and three shots. Pillar: three lives, one city (the story of the three is told in scenes), and filmi, never cheap.",
+      "desc": "Seed from the game plan (owner: decisions.md \"Cutscenes and story telling\"; signed design: TECH.md \"Story runtime (CS2, DG1, LIP2 then LIP1, FC2, SB1, SK1)\"). The slice gets short in-engine scenes; the big directed cutscenes with lip sync and face sets are RELEASE and come with the acts once voices exist. game/story/cutscene_player.gd and game/camera/cutscene_camera.gd: a cutscene is a data file game/data/cutscenes/<id>.json with shots (camera mark, lens, move, length: cuts, push in, dolly, orbit, handheld sway), actor marks, library animation clip names, look-at targets, lines by id and events. One player runs them on the sim clock. The verifier can seek to any time. Every cutscene declares its end state (actors, vehicles, camera, mission flags, clock); skip is one button, always, and jumps there through the same code as a normal ending with a 0.3 s fade and a one-line recap; a checkpoint is saved when a cutscene starts. The HUD hides in story scenes. Build one test scene with two actors and three shots. Pillar: three lives, one city (the story of the three is told in scenes), and filmi, never cheap.  RP-109 (2026-11-27): build on the cine core, not beside it. Shots use the game/cine shot schema and cine_camera.gd (P2-487); 'every actor in frame' uses game/cine/framing.gd (P2-489, via P3-009); titles and subtitles read game/data/cine/text_styles.json (P2-492). game/camera/cutscene_camera.gd is a thin caller of game/cine, with no second camera path code.",
       "accept": [
         "Test: the test scene played to the end and the same scene skipped at 3 different times give the same end state (actors, vehicles, camera, flags, clock)",
         "Scenario cutscene_seek: at 5 seeked times every actor named in the shot is inside the frame (a hook reports screen boxes), and across the whole scene no actor that the shot names leaves the frame; flakecheck 3 runs (5 when low usage mode is off)",
@@ -3297,7 +3299,9 @@
       ],
       "deps": [
         "P3-001",
-        "P2-165"
+        "P2-165",
+        "P2-487",
+        "P2-492"
       ],
       "agent": "builder",
       "priority": 2,
@@ -4802,7 +4806,7 @@
       "id": "P3-009",
       "phase": "P3",
       "title": "Cinematic camera toolkit and shot grammar for cutscenes: shot library, moves, light rigs and edit tools",
-      "desc": "Anmol 2026-11-14: amazing cinematography and cutscenes; camera angles and ambience make or break the story. STYLE_BIBLE.md 'Cinematography and cutscenes'. On top of the P3-003 cutscene runtime: (1) a shot library in data: establishing, two-shot, over-the-shoulder and reverse with the 180 degree line checked, close-up, insert, push-in, slow motion; lens per shot (focal length to FOV on a 35 mm equivalent), physical depth of field with focus pulls; (2) moves: dolly, crane, orbit, handheld with tuned noise only where asked, eased curves, a collision-safe camera; (3) per-scene light rigs: key, fill and rim on faces, practical lights, haze and grade nudges inside the signed palette; (4) edit tools: cut on action, holds, J and L cuts with the dialogue player, 2.39:1 letterbox, a smooth hand-back to the play camera; (5) a test scene in the pilot (Bittu at the CP auto stand at golden hour, 45 to 60 s, 8 to 12 shots) built from a written shot list as the reference for all later scenes. P3 plan 2026-11-20: this seed is split. It keeps parts (1) to (4): the shot library, the moves, the light rigs and the edit tools, proven with a 4 shot proof on the test scene of P3-003. Part (5), the 45 to 60 s reference scene, is P4-007: it becomes the opening scene of M01 at the Red Fort crossing stand (PD-01), where M01 starts, built from the slice script. The leads are the owner's models (P2-289). Pillar: Filmi, never cheap (the story is told like a film), and Three lives, one city.",
+      "desc": "Anmol 2026-11-14: amazing cinematography and cutscenes; camera angles and ambience make or break the story. STYLE_BIBLE.md 'Cinematography and cutscenes'. On top of the P3-003 cutscene runtime: (1) a shot library in data: establishing, two-shot, over-the-shoulder and reverse with the 180 degree line checked, close-up, insert, push-in, slow motion; lens per shot (focal length to FOV on a 35 mm equivalent), physical depth of field with focus pulls; (2) moves: dolly, crane, orbit, handheld with tuned noise only where asked, eased curves, a collision-safe camera; (3) per-scene light rigs: key, fill and rim on faces, practical lights, haze and grade nudges inside the signed palette; (4) edit tools: cut on action, holds, J and L cuts with the dialogue player, 2.39:1 letterbox, a smooth hand-back to the play camera; (5) a test scene in the pilot (Bittu at the CP auto stand at golden hour, 45 to 60 s, 8 to 12 shots) built from a written shot list as the reference for all later scenes. P3 plan 2026-11-20: this seed is split. It keeps parts (1) to (4): the shot library, the moves, the light rigs and the edit tools, proven with a 4 shot proof on the test scene of P3-003. Part (5), the 45 to 60 s reference scene, is P4-007: it becomes the opening scene of M01 at the Red Fort crossing stand (PD-01), where M01 starts, built from the slice script. The leads are the owner's models (P2-289). Pillar: Filmi, never cheap (the story is told like a film), and Three lives, one city.  RP-109 (2026-11-27): the moves (dolly, crane, orbit, tracking, handheld) are game/cine shot anchors and cam_path.gd (P2-487, follow mode P2-504); framing checks use game/cine/framing.gd (P2-489); grade nudges are game/data/cine/grades.json presets (P2-503). The shot library adds lens and shot-type data on top of the same schema, so reels, the trailer and cutscenes share one camera system.",
       "accept": [
         "The shot library is data with a schema test: establishing, two-shot, over-the-shoulder and reverse, close-up, insert, push-in and slow motion, each with its lens (focal length to FOV on a 35 mm equivalent) and depth of field; a 4 shot proof on the P3-003 test scene uses dolly, crane, orbit and handheld once each",
         "180 degree line test: no reverse shot crosses it unless marked",
@@ -4818,7 +4822,10 @@
       "deps": [
         "P3-003",
         "P3-004",
-        "P2-289"
+        "P2-289",
+        "P2-489",
+        "P2-503",
+        "P2-504"
       ],
       "agent": "builder",
       "priority": 4,
@@ -9554,7 +9561,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-486 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 810,
@@ -9585,7 +9593,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-488 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9616,7 +9625,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-494 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9650,7 +9660,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-491,P2-492 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9682,7 +9693,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-489 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9713,7 +9725,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-490 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9745,7 +9758,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-493 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9777,7 +9791,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-497 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9809,7 +9824,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-502 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9844,7 +9860,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-498 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9877,7 +9894,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one.",
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-496 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9909,7 +9927,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-499 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9940,7 +9959,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-500 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -9972,7 +9992,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one.",
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-495,P2-501 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "order": 940,
@@ -10003,7 +10024,8 @@
       "attempts": 0,
       "notes": [
         "Owner 2026-11-15: 3 reels a week; his music folder; no characters over footage; title 1.2 s; no 'AI agents' publicly; no phone check (judge sizes on a phone-size preview); wordmark as uploaded; no collage until bigger pieces; first reel satellite to street dive at India Gate; he approves the first five; art cards: no weekly cap of 15. The reel reference board (P2-177) is built by us from public trailers and creators, he does not supply one.",
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-507 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -10034,7 +10056,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed."
+        "skipped: Parked until the owner signs the golden street (owner 2026-11-19: 'Okay, then yes, cut it.'). Row in DEFERRED.md; reopen as a new task after the golden sign-off, built from the faults the golden street showed.",
+        "Replaced by P2-504 (replan RP-109, 2026-11-27: reel engine reopened as a reusable system)"
       ],
       "created": "2026-11-15T16:18:06.443Z",
       "model": "sonnet",
@@ -15236,7 +15259,8 @@
         "From P2-430 round 2 verifier: mast heads need bird stains and streaks, a number tag and more arm sweep (critic 7.06 under the 7.5 library line); Lahori forecourt plinth wall texture stretched in fn_flood_9m; shimmer flips on parked dzire bodies and electric pole print_sign (city-wide); Diwan-i-Aam face and the wall near the gate still read even at 45 m.",
         "From P2-431 verifier: the top views (day and dusk) still read one beige tint (roofs and ground within 5 degrees); dusk foreground paving and road dim brown (value 0.23 to 0.38 against 0.42 in photo 08; pd01_market_fp_n_dusk 0.225 against the 0.22 floor); one night walk cast flag w00_d2_night 65 percent warm pixels.",
         "From P2-460 verifier: Bichhoo tailgate badge fold and the plate-recess shadow serration (bichhoo_close_rear_bichhoo, same on raw); the car bay yard lamp glare on the rear door glass at night. From P2-433 verifier: the 'Janpath Handloom House' board (game/data/names/janpath.json, a CP name pack) on a Netaji Subhash Marg front: boards should follow the street's own name pack.",
-        "From P2-433 verifier: Lal Mandir spire flood even and emissive to the crest at night (add falloff and a visible lamp), tank lamps with no fitting, soot or damp streaks under the parapet, the 320 m day terrace one salmon wash, spire feet look to float in the night close shot."
+        "From P2-433 verifier: Lal Mandir spire flood even and emissive to the crest at night (add falloff and a visible lamp), tank lamps with no fitting, soot or damp streaks under the parapet, the 320 m day terrace one salmon wash, spire feet look to float in the night close shot.",
+        "Checkpoint 2026-11-27 polish: moat revetment still bright regular cobbles (rf_moat_apron_2m_day), bank grass flat green, drain a bright strip; Bichhoo body very dark at night (bichhoo_night)."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
@@ -16264,14 +16288,15 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "order": 50
+      "order": 50,
+      "started": "2026-11-26T21:53:45.623Z"
     },
     {
       "id": "P2-338",
@@ -16294,14 +16319,15 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.797Z",
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "order": 60
+      "order": 60,
+      "started": "2026-11-26T21:53:49.032Z"
     },
     {
       "id": "P2-339",
@@ -17317,7 +17343,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-25T10:04:25.564Z",
@@ -17328,7 +17354,10 @@
       "started": "2026-11-26T20:51:51.269Z",
       "zones": [
         "PD-02"
-      ]
+      ],
+      "done": "2026-11-26T23:39:30.384Z",
+      "summary": "PD-02 restyle rings (bazaar kit, plaster colours from dated photos), Central Baptist Church footprint to its 21 m block, zone views ground check. Fold census 834 folds 0 unfolded; 0 asphalt on the Chowk in 7 eye views; godot test 434/0 (orchestrator rerun); side by side read. Critic and quiet-window frame cost (11.1 to 13.5 ms under load, PD-01 reference 13.4 in the same window) come at the next checkpoint and the PD-02 gate (FAST BUILD). Kiosk spacing to P2-372, shutters to P2-435",
+      "commit": "7dd3fcac"
     },
     {
       "id": "P2-371",
@@ -17381,7 +17410,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "From P2-365: tools/plots/dress_write.mjs counts metric.json byArea only for pd01_ and cc_main areas; widen it for PD-02's rings (zone_report prints the missing rings)."
+        "From P2-365: tools/plots/dress_write.mjs counts metric.json byArea only for pd01_ and cc_main areas; widen it for PD-02's rings (zone_report prints the missing rings).",
+        "From P2-370: cc_main lays sandstone kiosks 1.9 to 2.2 m from shop fronts west of x 0.36 against plot K1; an awning clips through a kiosk in pd02_walk_n_east. Move them off the shop line."
       ],
       "created": "2026-11-25T10:04:25.564Z",
       "model": "opus",
@@ -19172,7 +19202,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-370: a few bays per PD-02 front draw as closed painted shutters at 15:00 (pd02c_n2_close, pd02c_n2_along) and fronts facing the church forecourt are all shutters."
+      ],
       "created": "2026-11-25T21:08:48.166Z",
       "model": "opus",
       "type": "look",
@@ -19340,7 +19372,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Round 1: critic lm_red_fort 6.25 (light 5, wear 5.5); night flood washes the bank cream at the bridge; revetment reads as bright even paving; wall-foot seam; flat green bank grass; two bake tests timed out under load; notes harness/reports/verify_notes/P2-440_round1.md"
@@ -19359,7 +19391,10 @@
           "approach": "Round 2: night flood moved onto a visible fitting with its spill clamped off the grass bank; revetment rebuilt as darker washed red rubble with irregular joints, damp, soot and weeds; revetment top run into the wall face; bank grass toned down with dry patches and a near detail layer",
           "at": "2026-11-26T21:24:40.325Z"
         }
-      ]
+      ],
+      "done": "2026-11-26T22:42:24.628Z",
+      "summary": "Moat section 22 m wide and 2.5 m deep with a 6 m grassy outer bank, a washed red rubble revetment with a damp weedy toe, the wall-foot seam closed, night floods kept off the bank (owner walk note fixed). Map line unchanged. Checked: godot test 432/0, landmark_heroes ok 0 console errors (orchestrator rerun), terrain and pilot_place 21/21, shots read; critic round 1 6.25 recorded, rescore at the next main verifier pass (FAST BUILD)",
+      "commit": "c2b5f689"
     },
     {
       "id": "P2-441",
@@ -20461,24 +20496,28 @@
       "id": "P2-478",
       "phase": "P2",
       "title": "Soft leaf and shadow edges: a look-wide anti-aliasing choice and a soft canopy shadow near the camera",
-      "desc": "Follow-up of P2-436 (verifier 2026-11-27, critic harness/reports/critic/P2-436_r2.md) and the owner note mmwxvtlqo (shot harness/reports/verify_notes/owner/P2-436_owner_trees_2026-11-26.png): the look runs with no MSAA, FXAA, SMAA or TAA, so alpha-cut leaf edges are pixel-hard and alpha to coverage does nothing; sun shadow edges step 4.18 px (v07) and 4.61 px (market_fp_n) at the 4096 atlas, 8192 does not reach 2 px and costs 2.2 to 5 ms, and the ground shade under trees reads as dotted specks. Compare FXAA, SMAA, MSAA 2x with alpha to coverage and TAA on the golden views (cost and look, measured in a quiet window), pick one and record it in decisions.md; add a soft projected canopy shadow (or blur) near the camera so dappled shade reads soft. Applies to every alpha-cut kind (leaves, shrubs, hedges, wires).",
+      "desc": "Follow-up of P2-436 (verifier 2026-11-27, critic harness/reports/critic/P2-436_r2.md) and the owner note mmwxvtlqo (shot harness/reports/verify_notes/owner/P2-436_owner_trees_2026-11-26.png): the look runs with no MSAA, FXAA, SMAA or TAA, so alpha-cut leaf edges are pixel-hard and alpha to coverage does nothing; sun shadow edges step 4.18 px (v07) and 4.61 px (market_fp_n) at the 4096 atlas, 8192 does not reach 2 px and costs 2.2 to 5 ms, and the ground shade under trees reads as dotted specks. Compare FXAA, SMAA, MSAA 2x with alpha to coverage and TAA on the golden views (cost and look, measured in a quiet window), pick one and record it in decisions.md; add a soft projected canopy shadow (or blur) near the camera so dappled shade reads soft. Applies to every alpha-cut kind (leaves, shrubs, hedges, wires).  Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 4: also measure upscaling, Apple MetalFX temporal and FSR 2 at 0.67 to 0.77 render scale, against TAA, SMAA, FXAA and MSAA 2x with alpha to coverage, on the golden views and the worst-case frame (P2-508). Every look decision so far (hard shadows, the 4096 atlas, leaf edges) was tuned with no anti-aliasing: list the ones to retune.",
       "accept": [
         "Leaf edges at 5 to 20 m read soft with no stair steps in the owner's view and v07 (side by side before and after, read)",
         "Shadow edges on the ground under trees: no stair-step run over 2 px (shadow_steps.mjs --texel or the new method printed), no dotted specks",
         "golden_pd01_frame_day p95 10.0 ms or less with the chosen AA, cost of each AA option printed with load",
         "No new shimmer or smear in motion (a short drive clip read)",
         "Camera and framing: the check covers every actor in the scene, the whole duration and actors that move after the shot is chosen, and a 5-run flakecheck passes (3 runs in low usage mode)",
-        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot"
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Upscaling options (MetalFX temporal, FSR 2 at 0.67 to 0.77) measured beside the AA options, cost and look, quiet window",
+        "A list of earlier look settings to retune under the chosen AA"
       ],
       "deps": [],
       "agent": "builder",
-      "priority": 2,
+      "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-26T19:21:57.605Z",
-      "type": "look"
+      "type": "look",
+      "order": 40,
+      "started": "2026-11-27T00:59:14.773Z"
     },
     {
       "id": "P2-479",
@@ -20588,13 +20627,14 @@
       ],
       "deps": [],
       "agent": "builder",
-      "priority": 3,
+      "priority": 1,
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
       "notes": [],
       "created": "2026-11-26T21:47:54.618Z",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 10
     },
     {
       "id": "P2-484",
@@ -20645,6 +20685,879 @@
       "notes": [],
       "created": "2026-11-26T21:52:17.351Z",
       "type": "vehicle"
+    },
+    {
+      "id": "P2-486",
+      "phase": "P2",
+      "title": "Reels: one rulebook and matching director and editor briefs",
+      "desc": "Reel lane task (lane reel, its own worktree .worktrees/reel). Replan RP-109. Replaces P2-167 (skipped 19 Nov). Starts once the golden fixes before the golden-scope re-judge are in (P2-434, P2-435, P2-440, P2-442, P2-443, P2-428). Pillar: 2 Filmi, never cheap (the camera, grade and text rules here also serve cutscenes and mission intros); 3 The city opens up (reels show the real city rebuilt). Read: harness/design/audits/2026-11-15_REEL_AUDIT.md (A, B R3, R4, R6, R7, R8, R11, R21, C, D2), 2026-11-15_REEL_OWNER_FEEDBACK.md, AUDIT_PLAN.md 'Owner decisions' 3 to 15 with their defaults, the owner notes on P2-177 (three reels a week, his music folder, no poster characters over game footage, title 1.2 s, no 'AI agents' in public, text sizes judged on a phone-size preview, wordmark as uploaded, no collage until 2048 px pieces, he approves the first five), decisions.md 2026-11-27 'Reel engine reopened'. Rewrite REELS.md and CINEMATOGRAPHY.md into one file, harness/design/REELS.md, holding only what is true today: the roles and the ten steps of audit section C; the never list (audit section A table); the shot rules (one sentence states the line through the reel; place subjects 30 to 55 percent of frame height; the first frame named in the plan; no text across a cut; no playback under 1x; one take allowed and preferred over a set of angles; no shot length cap for one takes); the formats and moods with the variety rules; the shot vocabulary and the shot file format kept from CINEMATOGRAPHY.md (pointing at the game/cine shot schema); the module boundary (game/cine, harness/cine, the reel layer); and a maintenance rule: a new owner note replaces the old line, never sits beside it, history goes to decisions.md. CINEMATOGRAPHY.md becomes a pointer. director.md and editor.md point at REELS.md and say makers never score. Re-point every reel row of harness/data/rules.json (class or scope reel, the ci_* rows; 35 are pending on skipped tasks) and the reel lines of harness/data/accept_templates.json from P2-167 to P2-182 to the new task ids (mapping in the note on this task).",
+      "accept": [
+        "One rulebook: CINEMATOGRAPHY.md is a pointer of 10 lines or fewer, and each of the audit's 7 contradiction pairs (R4) is resolved; the report quotes the surviving line for each, 7 of 7",
+        "A grep for the rejected wording (typewriter signature, soft shadow, place name top left, four different cut types, Helvetica, paper border, whip pans as the house style, daily at 18:00) over harness/design and .claude/agents finds 0 live rule lines; the grep and its count are in the report",
+        "director.md and editor.md name REELS.md, the preflight and the reel critic, and say makers never score (grep shows each of the 3 in both files)",
+        "rules.mjs validate passes and 0 reel rule rows and 0 reel template lines point at a skipped task P2-167 to P2-182 (count printed before and after)",
+        "The state is changed only through task.mjs and the journal and decisions.md carry the reason for each change",
+        "No owner rule or signed decision is lost or changed: every rule removed, merged or moved is listed with where it lives now, and a change to a signed design quotes the owner words it follows",
+        "Each rule the task writes lives in one place: the doc, harness/data/rules.json and the brief digest agree, and a grep for the old wording finds no stale copy (the grep and its count are in the report)"
+      ],
+      "deps": [
+        "P2-434",
+        "P2-435",
+        "P2-440",
+        "P2-442",
+        "P2-443",
+        "P2-428"
+      ],
+      "agent": "planner",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Id mapping for the rule rows and template lines (RP-109): P2-167 -> P2-486; P2-168 -> P2-488; P2-169 -> P2-494; P2-170 -> P2-491 (sources, brief, cover, caption) and P2-492 (text, end card); P2-171 -> P2-489; P2-172 -> P2-490; P2-173 -> P2-493; P2-174 -> P2-497; P2-175 -> P2-502; P2-176 -> P2-498; P2-177 -> P2-496; P2-178 -> P2-499; P2-179 -> P2-500 (the DRAFT stamp is in P2-491); P2-180 -> P2-495 (draft) and P2-501 (release); P2-181 -> P2-507; P2-182 -> P2-504."
+      ],
+      "created": "2026-11-26T22:07:31.283Z",
+      "type": "planner",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-487",
+      "phase": "P2",
+      "title": "Cine core: the game/cine module (shot schema, camera path, shot player) under the reel rig",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109, new (the audit had no shared module; the owner 2026-11-27: 'It should be built properly so that it can be reused in other places also'). Pillar: 2 Filmi, never cheap: one camera system for reels, the trailer, mission intros, cutscenes (P3-003, P3-009, P4-007) and photo mode (later). Move the pure maths of game/debug/reel_path.gd (time-knot Catmull-Rom, easing, dolly zoom, seeded shake, speed ramps, depth of field) to game/cine/cam_path.gd. Add game/cine/shot.gd: one shot schema for every caller (keys {t, pos, look, fov, roll, focus_m, hour}; anchor {kind: world, node, agent, player, id}, reserved for the follow mode task; subject {kind, id} for the scout; lens; length), with a loader that also reads the old storyboard shots and a validator that names the bad field. Add game/cine/cine_camera.gd: drives a Camera3D from a shot, stepped one frame at a time for renders or on the sim clock for play, with no reference to game/debug. game/debug/reel_rig.gd keeps staging, the marker frames and the collider checks and calls the core. A debug hook cine_play {shot} plays a shot file in normal play (no reel staging) and hands back to the chase camera; documented in docs/GAME_HOOKS.md. docs/ARCHITECTURE.md gets a 'Cine core' section that names the boundary: game/cine (runtime, ships in the game), harness/cine (offline production), the reel layer (brief, checks, critic, release, ledger). No change to any rendered frame.",
+      "accept": [
+        "game/tests/test_reel_path.gd moves to test_cine_path.gd and passes unchanged; a new test_cine_shot.gd refuses 5 or more bad shots, each with its field named",
+        "Same frames: shot 1 of harness/reports/reels/2026-11-15-scout2/storyboard.json rendered before and after the move differs by under 0.5 of 255 mean absolute difference on every frame (per-frame max printed)",
+        "grep finds 0 references to res://debug in game/cine, and reel_rig.gd is at least 30 percent shorter (line counts before and after printed)",
+        "Scenario cine_play: a 4 s shot file plays through cine_camera.gd in normal play on the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, from view pd01_stand) and the hand-back moves the camera under 0.05 m on the hand-back frame (printed)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-434",
+        "P2-435",
+        "P2-440",
+        "P2-442",
+        "P2-443",
+        "P2-428"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.283Z",
+      "type": "system",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-488",
+      "phase": "P2",
+      "title": "Reel engine cleanup and the harness/cine offline library: one path, no border, no slow playback",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-168 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R13, R15, R18, R22 and D3. Delete from harness/motion and motion_lib.mjs: border_px, withBorder, the default drop shadow on cutouts and art, the stop-motion wobble default, playback rate under 1 and the plate scale creep. reel.mjs keeps plates and scout only: its text cards, the Helvetica title, the orange rule, the ffmpeg assembly and its cut transitions go (the sound plan logic of reel_lib.mjs moves to harness/cine/audio.mjs untouched, for the audio layers task). Create harness/cine/ as the offline production library that the reel CLIs and a later trailer tool call: plates.mjs (Movie Maker plate render, mattes, --build old builds), compose.mjs (bundle and render of the Remotion composition in harness/motion/), grade.mjs (the current two LUTs until the grade presets task). reel.mjs and motion.mjs become thin CLIs; motion.mjs is the one path to a finished cut. Subtitles get a 42 character limit and one line; a longer one fails validation. Update docs/ARCHITECTURE.md 'Reel rig' and 'Reel motion engine' (no paper border, one path, harness/cine).",
+      "accept": [
+        "A test finds 0 occurrences of border_px, withBorder, feDropShadow, Helvetica, a rate under 1 and a scale creep key in harness/bin/reel*.mjs, motion*.mjs, harness/cine and harness/motion",
+        "reel.mjs --help lists only plates and scout; a unit test (vitest) renders a 2 s plate from a fixture shot through harness/cine/plates.mjs",
+        "A subtitle over 42 characters or over one line fails validateEdit with the layer named (test)",
+        "motion.mjs renders the 2026-11-15-motion edit.json with the deleted options stripped; the sample cut and its contact sheet paths are in the report and the sheet is read",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [
+        "P2-487"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.284Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-489",
+      "phase": "P2",
+      "title": "Scout with numbers: subject size, margins, movers and world edge at every key, in both shapes",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-171 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R5, R11, R21 and the landscape note, D4. game/cine/framing.gd (shared: the cutscene check 'every actor in frame' of P3-003 and photo mode guides use it later): the subject's screen box from its node bounds (landmark, building, vehicle, person), its height in percent of the frame, its margins, the horizon tilt, the count of moving agents in view, and whether ground beyond the streamed tiles or a blockout zone shows (rays across the frame, zones.json). reel.mjs scout <reel id>: a still at every camera key in 9:16 and 16:9 plus scout.json with those numbers, and a scout sheet with the numbers printed under each still (under 1600 px). Plan lint refuses a plan with no scout or a scout older than the plan's last camera edit.",
+      "accept": [
+        "On the 2026-11-15-motion storyboard keys, scout.json reproduces the audit's India Gate heights (13 to 21 percent at the hook, about 20 at the second shot) within 2 points (printed)",
+        "On the golden fixed view pd01_market_fp_n (corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km) the movers count is 3 or more with life on and 0 with life off (printed)",
+        "A fixture key aimed past the streamed tiles reports world_edge true and one inside the corridor reports false (test)",
+        "Plan lint refuses a plan with no scout and one with a stale scout (unit tests); a scout of 6 keys in both shapes takes under 4 min (printed)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-488"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.284Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-490",
+      "phase": "P2",
+      "title": "Motion-blurred plates at 30 fps, with the game's own sound as a stem",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-172 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R9 and D4. harness/cine/plates.mjs renders at 240 fps in Movie Maker (8 sub-frames per delivered frame) and blends each group with a half-open shutter (the first 4 of 8) to 30 fps; 1080 by 1920 and 1920 by 1080. The sim and traffic step at the render rate, so moving cars and people blur too. Movie Maker also writes the game's audio: keep it as a stem (plate_audio.wav) for the audio layers task. The old 60 fps path stays behind a flag for tests only.",
+      "accept": [
+        "A fixture plate of a fast pan (90 degrees in 2 s) at 30 fps shows an edge spread of 6 px or more on a vertical edge, and a static fixture shows under 1 px (printed)",
+        "0 repeated frames in either fixture plate (frame difference check, printed)",
+        "Render time against the 60 fps path printed and under 5 times; unit tests (vitest) cover the blend maths",
+        "The plate's audio stem exists and matches the plate length within 1 frame (printed)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-488"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.284Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-491",
+      "phase": "P2",
+      "title": "Reel sources and the brief: tracked harness/reels folder, cuts from the plates, cover, caption, DRAFT stamp",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces part of P2-170 and the stamp of P2-179 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R1, R2, R22, R23, R24, R25 and the cover grid note. Each reel's sources live in a tracked folder harness/reels/<id>/ (brief.json, scout.json, plan.json, edit.json, caption.txt, reports); renders stay in harness/reports/reels/<id>/. brief.json schema: subject, format (showcase, detail, process, before_after, comparison, depth, behind_scenes, feature, story, postcard), mood (day, golden, night, dark), length, the one line (three candidates and the chosen one), track id, allowed asset kinds, platforms. motion.mjs refuses an edit with no valid brief. Cuts are derived from the plate layers, never typed. motion.mjs writes the cover (subject and line inside the middle 1080 by 1440) and caption.txt with credits and a sync note (track and the start time to pick in the app). Every render before release carries a DRAFT stamp in a corner, and the dashboard live strip skips reel folders. Move the owner reel feedback file and the reports copy of the audit to harness/reels/_notes/.",
+      "accept": [
+        "motion.mjs refuses an edit with no brief and 3 kinds of invalid brief (unit tests, 4 refusals); cuts derived from the plate layers equal the hand list of the 2026-11-15-motion edit, 6 of 6",
+        "git check-ignore fails for harness/reels/ (tracked); a test render writes cover.jpg and caption.txt with a credits line and a sync line",
+        "Every one of 10 sampled frames of a draft render carries the DRAFT stamp (pixel check, printed)",
+        "The cover's subject box sits inside the middle 1080 by 1440 (scout numbers, printed)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-488"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.284Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-492",
+      "phase": "P2",
+      "title": "Text system and the wordmark end card as shared style data",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces the text and end card part of P2-170 (skipped 19 Nov). Pillar: 2 Filmi, never cheap (the same title style serves mission intros and cutscene subtitles later). Audit R16, R17; owner decisions 8, 10, 11. game/data/cine/text_styles.json is the one source: the location title (top right, appearing whole, three lines: line 1 unchanged, lines 2 and 3 at 26 px on a 1080 wide frame), the subtitle (plain translucent box, white or yellow, no shadow, no rounded box, no colour block), the one hook line, and the safe rectangles per platform (Instagram 9:16 with the top 10 percent and bottom 20 percent clear; 16:9; the cover grid 1080 by 1440). The Remotion text layers read it; the in-game title and subtitle layers of P3-003 read it later. End card: the owner's wordmark (public/assets/keyart/keyart_kalesh_wordmark.webp) on a clean dark field for 1.2 s, keyed with a tighter key until a wordmark on pure black arrives (a request card via assets.mjs, never waited for). A phone-size preview sheet (the frame at 390 px wide) for judging sizes, as the owner asked instead of a phone check.",
+      "accept": [
+        "The Remotion text layers take every size and position from text_styles.json: grep finds 0 hard-coded px sizes in harness/motion text components",
+        "A test render puts every text layer inside its platform's safe rectangle (boxes printed for 9:16 and 16:9)",
+        "End card length 1.2 s plus or minus 1 frame; the keyed wordmark has under 0.5 percent light fringe pixels on its edge (printed)",
+        "The phone-size preview sheet exists and the wordmark on black request card shows in assets.mjs list",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-491"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.285Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-493",
+      "phase": "P2",
+      "title": "Beat map, the music folder and the sync note",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-173 (skipped 19 Nov). Pillar: 2 Filmi, never cheap (the trailer cuts to the same beat map). Audit R19; owner decisions 5 and 13. harness/cine/beatmap.mjs <track>: tempo, downbeats and the drop by offline onset detection, written beside the track as <name>.beats.json. validateEdit reports the share of cuts within one frame of a beat. Music folder harness/assets/music/<mood>/ (gitignored) with a README of the moods (thriller in the Mirzapur style, Delhi rap, Punjabi, Delhi pop, high-beat Bollywood, calm hip-hop; never qawwali or shehnai by default) and a request card asking the owner for a few tracks per mood. Until his tracks arrive a licence-free stand-in is used and the reel is marked not for posting. Twitter versions bake music only when the track's rights allow it, else they post without it.",
+      "accept": [
+        "Tempo within 1 BPM and downbeats within 1 frame at 30 fps on generated click tracks at 90, 96 and 128 BPM (unit tests)",
+        "On one real stand-in track the drop is found within 0.5 s of a hand-marked time (printed)",
+        "validateEdit prints the on-beat share: an edit with 5 of 6 cuts on beats reports 83 percent (test)",
+        "The music folder README and the request card exist (assets.mjs list shows the card)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-488"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.285Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-494",
+      "phase": "P2",
+      "title": "Reel audio layers: ambience, spot effects, the game's own sound, J and L cuts, loudness",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-169 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R20. edit.json gets audio layers: music from its beat map start point, an ambience bed, the plate's game audio stem (from the plates task), spot effects with lead and tail times (J and L cuts), riser and impact, using the nine sfx_reel_* files in public/assets/audio/sfx; fades; a loudness target of -14 LUFS integrated with true peak under -1 dBTP. The logic lives in harness/cine/audio.mjs (moved from reel_lib.mjs soundPlan by the cleanup task), so the trailer uses it too.",
+      "accept": [
+        "A test edit with a J cut renders its audio starting 0.5 s before the picture cut, measured within 1 frame",
+        "Integrated loudness within 1 LU of -14 LUFS and true peak under -1 dBTP on the test render (ffmpeg ebur128 numbers printed)",
+        "The game audio stem sits under the music at its set level within 1 dB (RMS numbers printed)",
+        "Unit tests (vitest) cover the layer timing and the mix graph",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-490",
+        "P2-493"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.285Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-495",
+      "phase": "P2",
+      "title": "First reel, draft: satellite to street in one move at the Red Fort crossing",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces the first half of P2-180 (skipped 19 Nov). Pillar: 3 The city opens up (the claim nobody else can make: a real city rebuilt from satellite). Audit D7 and D8; owner decision 14, its alternative: the golden street, signed by the owner on 25 Nov, is the one final zone with traffic and people (India Gate RL-01 is not final and its empty lawns are what R21 warns about; decisions.md 2026-11-27). One continuous shot, about 12 to 15 s: open on the sharp satellite image of the Red Fort crossing and the Chandni Chowk mouth; it becomes the game's top view (fixed view pd01_top, 320 m); the camera drops in one move to Netaji Subhash Marg and runs low into the market side with its traffic and people at golden hour; it lands on the wordmark end card. Once in the game view the frame stays on the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and its fixed views (pd01_* in harness/data/zone_views.json); the satellite covers the high part, so no blockout ground shows. The hook line is on screen by 0.5 s (three plain first-person candidates in the brief; the first is used for the draft until the owner picks). The chain, with every output saved in harness/reels/<id>/: brief, scout stills and numbers, the plan (the orchestrator spawns the director agent on the scout sheet), plates, the cut (the orchestrator spawns the editor agent) to the stand-in track's beat map with audio layers. Makers never score. The draft stays stamped DRAFT and goes to nobody: the gates are built next and judge it, and the owner sees it only after the release task.",
+      "accept": [
+        "harness/reels/<id>/ holds brief.json, scout.json with its stills, plan.json and edit.json, and the draft render and its contact sheet are in harness/reports/reels/<id>/ (paths in the report; the sheet is read)",
+        "Scout numbers on every game key after the satellite match: subject 30 to 55 percent of frame height and world_edge false (table printed)",
+        "One take: 0 cuts between the satellite and the end card; length 12 to 15 s; the hook line on screen by 0.5 s (printed)",
+        "The satellite and the game top view align within 2 percent of frame width at 3 marked points, and the satellite is shown at its native resolution or better (printed)",
+        "The draft is stamped DRAFT on every frame, its audio layers are cut to the beat map, and the preflight and the reel critic run on it in their own tasks, not here",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-486",
+        "P2-489",
+        "P2-491",
+        "P2-492",
+        "P2-494"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.285Z",
+      "type": "reel",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-496",
+      "phase": "P2",
+      "title": "Reel reference board: frames and clips the critic compares against",
+      "desc": "Reel lane task (lane reel), no game run, no bake, no heavy lock: may run ahead in any free light slot. Replan RP-109. Replaces P2-177 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R7; owner decision 3 as the owner set it (we build it from public trailers and creators, he does not supply one). 20 to 30 frames and 5 or 6 short clips (game trailers, solo developer devlog reels, Indian series title work, drone city films), kept local and gitignored in harness/assets/reel_refs/, each with its source URL, a one-line reason and its format and mood tags in harness/reels/reference.json. A pick sheet image and a Needs-you notice ask the owner to pick; the default set is used, marked unsigned, until he does.",
+      "accept": [
+        "reference.json lists 20 to 30 frames and 5 or 6 clips, each with source, reason, format and mood (schema unit test)",
+        "Every brief format except postcard has 2 or more references (counts printed)",
+        "The pick sheet exists under 1600 px and the notice is on the dashboard (notice.mjs list shows it)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-486"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.285Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-497",
+      "phase": "P2",
+      "title": "Reel preflight 1: rhythm, angles, dead shots, stills, cadence, subject size, first frame, length",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-174 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R8, R11, R12, R13, R14 (replaces stillnessOf) and section C. Built after the first draft on purpose: the checks are calibrated on real cuts, the rejected ones and a new one. harness/bin/reelcheck.mjs <reel id>, pure logic in harness/cine/checks/: shot lengths all within 15 percent of each other fails unless one take; the same subject at similar size in more than half the shots fails; dead shots (camera travel under 5 percent of the subject distance and 0 movers) held over 1.5 s, more than one fails; a still held over 2 beats without a designed move, or shown above its native size; a repeated frame outside a declared hold; framing from scout (place subjects under 30 or over 55 percent of height, within 6 percent of an edge, horizon tilt over 1 degree); a dark or empty first frame, or the brief's hook line missing at 0.5 s; more than 2 styled transitions in 25 s; length under 12 or over 30 s. Calibration: the four rejected cuts (harness/reports/reels/2026-11-15, 2026-11-15-test, 2026-11-15-motion motion_dark_v1_rejected and the motion.mp4 sample) fail for the owner's reasons. The first reel draft is judged too; its fails go to the first reel release task as its second round.",
+      "accept": [
+        "Each of the 4 rejected cuts fails with at least one reason matching the owner's words in REEL_AUDIT.md section A (report sets reason and his words side by side, 4 of 4)",
+        "stillnessOf is deleted (grep 0); unit tests (vitest) with fixtures cover 10 or more checks",
+        "The first reel draft's result is printed check by check",
+        "A run on a 15 s cut takes under 60 s (printed)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-495"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-498",
+      "phase": "P2",
+      "title": "Reel preflight 2: relevance, sticker edges, text lint, safe area, sound, world edge, sameness",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-176 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit section C remaining rows, R2, R15, R16, R18, R19, R21, R26. In reelcheck.mjs: relevance against the brief's allow list (every layer and shot tagged); sticker edges (light fringe or an outline on keyed pieces over 0.5 percent of edge pixels); text lint (one line, 42 characters, at most 3 text events, no text across a cut, no shadow, no rounded box, no typed-on reveal, a banned pattern list built from the owner's rejections such as 'Real Delhi. Rebuilt.', no size under the text_styles.json minimum); safe area from text_styles.json; sound (the placeholder bed fails; under 80 percent of cuts within 1 frame of a beat fails unless one take; no ambience layer fails; loudness more than 1 LU off -14 LUFS fails); world edge and emptiness from scout (a street-level shot with 0 movers fails); sameness from harness/reels/reels_log.json (same format as the last reel; before and after over 1 in 4; a third dark reel in a row; the same place in the last four place reels; a cover within perceptual hash distance 8 of one of the last 10 covers). The ledger file gets its schema here; its slate and cadence come with the ledger task.",
+      "accept": [
+        "The collage cut (motion_dark_test) fails relevance and sticker edges, 'Real Delhi. Rebuilt.' fails text lint and the placeholder bed fails sound (unit tests, 3 of 3)",
+        "A fixture ledger triggers each of the 5 sameness rules (unit tests, 5 of 5)",
+        "The first reel draft's preflight 2 result is printed check by check",
+        "Safe area: a fixture text layer 10 px into the bottom 20 percent of a 9:16 frame fails (test)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-497"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-499",
+      "phase": "P2",
+      "title": "Reel critic agent with an exam on the rejected reels",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-178 (skipped 19 Nov). Pillar: 2 Filmi, never cheap. Audit R6 and R25: makers never score. .claude/agents/reel-critic.md: a separate agent (Opus) that sees only the cut, a frame strip at 10 fps per shot plus every cut (so it judges motion, not stills), the brief, the preflight numbers, the owner's never list and rejection table, and the reference board; never the plan, the edit file or any maker's notes. It writes pass or fail with reasons against the owner's words to harness/reels/<id>/critic.json. Packet script harness/cine/critic_packet.mjs. Exam: the four rejected cuts must fail for the owner's reasons before its verdict counts; the exam is saved with the sha256 of its inputs and rerun when reel-critic.md changes.",
+      "accept": [
+        "The packet unit test shows only allowed inputs: 0 files from plan.json, edit.json or maker notes",
+        "Exam: 4 of 4 rejected cuts fail, each with a reason matching the owner's words; saved with the input hashes",
+        "The critic's verdict on the first reel draft is saved in harness/reels/<id>/critic.json",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-496",
+        "P2-498"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-500",
+      "phase": "P2",
+      "title": "Reel release gate: preflight, then the critic, then the owner",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-179 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R1 and R25. motion.mjs release <id>: runs preflight 1 and 2, requires a critic pass newer than the render, saves both reports, renders without the DRAFT stamp, writes the three-line report (what it is, what the checks found, the weakest moment) and puts the reel (9:16 and 16:9), cover, caption and sync note in harness/reports/reels/<id>/ready/, with a Needs-you notice that links it. The two dashboard feeds (P2-140) stay parked: this is the reel's own ready list. A reel missing any chain output is labelled machinery test and cannot be released. The first five reels need the owner's yes, recorded verbatim (owner decision 15). Point the reel_owner line of harness/data/accept_templates.json at this task.",
+      "accept": [
+        "A reel missing its scout, its preflight or its critic report is refused (unit tests, 3 refusals); a complete fixture reel releases",
+        "A released render has no DRAFT stamp and a draft render has it on 10 of 10 sampled frames (pixel check)",
+        "The notice names the reel and its ready folder; the reel_owner template line points at this task (grep)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-499"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-501",
+      "phase": "P2",
+      "title": "First reel to the owner: fix what the gates found, release, record his words",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces the second half of P2-180 (skipped 19 Nov). Pillar: 3 The city opens up. The first reel's second round: fix what preflight 1, preflight 2 and the critic found on the draft (one round), then release it and put it to the owner with the three-line report. Golden corridor only once in the game view (x 0.660 to 0.740 km, y 4.620 to 4.800 km; fixed views pd01_*). His track and his line replace the stand-ins when he gives them (the stand-in version is marked not for posting). His words are recorded verbatim with task.mjs inbox-add and acknowledged; a note becomes a replaced line in REELS.md and, where it can be measured, a check. Nothing waits for his answer: the next reel tasks go on.",
+      "accept": [
+        "Preflight 1 and 2 pass and the reel critic passes; all three reports in harness/reels/<id>/ are newer than the render",
+        "The reel (9:16, 30 fps), its 16:9 cut, cover, caption and sync note are in the ready folder, and the dashboard notice gives the options (post as is, swap the line, swap the track) and the default (wait for his track before posting)",
+        "The owner's words are recorded verbatim (inbox-add) and acknowledged and decisions.md has the entry; no other task waits for them",
+        "Sound: the cut is one take or 80 percent or more of its cuts land within 1 frame of the beat map; loudness -14 LUFS within 1 LU; the draft stamp is gone only on the released file",
+        "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-500"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "reel",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-502",
+      "phase": "P2",
+      "title": "Reel-ready places, lights and angles, and the ban list",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-175 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R21. harness/data/reel_ready.json, generated by harness/cine/reelready.mjs from zones.json (final zones; today the golden corridor of PD-01, x 0.660 to 0.740 km, y 4.620 to 4.800 km, with its 10 fixed views), the judge reports and the scout runs: allowed places with their lights and angles. Bans: aerials that show ground beyond the built tiles or blockout zones (except in map and process stories), empty wide lawns, anything judged under the bar. Map stories (satellite, drawings, the map tools) are allowed citywide. Preflight 1 reads it.",
+      "accept": [
+        "reel_ready.json is generated by the script (unit test) and today lists the golden corridor with its 10 fixed views in 3 lights",
+        "Preflight 1 fails a plan that uses a banned angle (test)",
+        "A fixture zones.json with one more final zone adds that zone on regeneration (test)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-489",
+        "P2-497"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-503",
+      "phase": "P2",
+      "title": "Grade presets as shared data: the same look in the game and in the cut",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109, new (reuse). Pillar: 2 Filmi, never cheap (cutscene grade nudges and photo mode filters use the same presets). game/data/cine/grades.json: presets day_clean, golden, night_street and dark_story as exposure, contrast, saturation, temperature, tint, lift, gamma and gain, and an optional 3D LUT file. harness/cine/grade.mjs applies them with ffmpeg on plates; game/cine/grade.gd applies the same preset in the running game (Environment adjustments plus the colour correction LUT), for cutscenes, mission intros and photo mode later. The two LUTs of motion_lib.mjs (simple, dark_collage) become presets and the old table goes. Mood variety stays the owner's rule: no preset is a default.",
+      "accept": [
+        "For each of the 4 presets, a plate graded by ffmpeg and the same frame graded in the game differ by under 3 mean delta E (CIE76) on golden view pd01_market_fp_n (corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km), printed",
+        "A schema test refuses an unknown key; the LUTS table of motion_lib.mjs is gone (grep 0)",
+        "A preset in the running game costs under 0.1 ms of GPU time at the corridor view (printed)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-488"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "system",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-504",
+      "phase": "P2",
+      "title": "Cine follow mode: shot keys that ride a moving vehicle or person",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-182 (skipped 19 Nov). Pillar: 2 Filmi, never cheap (the P3-009 camera toolkit's tracking and orbit moves use it). Audit R10. game/cine anchors: a shot's keys may ride a traffic agent (picked by seed and a rule such as the next auto entering the corridor), the player's vehicle on a scripted input drive, a pedestrian or a parked vehicle; the look point follows the subject; field of view changes along the path; a collision-safe offset pulls the camera in when a wall or vehicle comes between. Uses the golden street life (P2-161) on the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) and platform cars with --platform-cars=on (the car lane's rule until they join traffic).",
+      "accept": [
+        "A 5 s low tracking shot beside a moving auto on Netaji Subhash Marg in the corridor keeps the auto's screen centre within 5 percent of its planned position on every frame (framing probe numbers printed)",
+        "The camera is inside geometry or a vehicle on 0 frames (rig check)",
+        "The shot passes a 5 run flakecheck, every actor and the whole duration covered",
+        "Unit tests (gd) cover the anchor maths and the collision pull-in",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-489"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "system",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-505",
+      "phase": "P2",
+      "title": "Second reel: the Bichhoo in Chandni Chowk traffic",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109, new. Pillar: 3 The city opens up; 2 Filmi, never cheap. A feature reel: the subject is the Bichhoo (the car lane's first platform car), not the place, so the format and the subject differ from the first reel. Bright daytime mood; a Delhi rap or Punjabi stand-in until the owner's track. Shots ride the car with the follow mode: low tracking beside it through the corridor traffic, a bumper shot, a push in then straight to a wide pulling out (the owner's example). Only the car and the street: no characters, no poster art (brief allow list). On the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km), platform cars with --platform-cars=on. The full chain with saved outputs, the gates, then the owner.",
+      "accept": [
+        "Every chain output is saved in harness/reels/<id>/; preflight 1 and 2 pass and the reel critic passes (reports newer than the render)",
+        "3 or more different moves (tracking, bumper, push in to a wide) counted from the plan, and the shot length spread check passes",
+        "Every game shot has 2 or more movers besides the Bichhoo (scout numbers printed)",
+        "Sameness passes against the ledger; 80 percent or more of cuts on the beat map; the reel is in the ready folder with its notice and stamped draft until release; the owner's words are recorded when they come",
+        "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-501",
+        "P2-502",
+        "P2-503",
+        "P2-504",
+        "P2-342"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.286Z",
+      "type": "reel",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-506",
+      "phase": "P2",
+      "title": "Third reel: depth, how a Delhi road is rebuilt from satellite",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109, new. Pillar: 3 The city opens up. A depth reel (owner 2026-11-15: show the analysis, how flyovers work, the technical drawings, 'so people see depth, not just breadth'): the satellite of a measured road, the width table and the lane model drawing themselves on (still shots of kind draw), the junction or flyover lanes, then the payoff in the game. A map story, allowed citywide by the reel-ready list; the game shots keep to final ground or to the map tools' own views. Golden or night mood; a calm hip-hop stand-in. The full chain, the gates, then the owner.",
+      "accept": [
+        "Every chain output is saved in harness/reels/<id>/; preflight 1 and 2 pass and the reel critic passes (reports newer than the render)",
+        "Every drawing and satellite still is shown at its native resolution or better and moves by design (preflight stills check, printed)",
+        "Its format differs from the last two reels and the sameness check passes against the ledger",
+        "80 percent or more of cuts on the beat map or one take; the reel is in the ready folder with its notice, stamped draft until release; the owner's words are recorded when they come",
+        "Unit tests cover the changed reel code, and a sample cut made with it is read frame by frame (the cut and its contact sheet paths are in the report)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [
+        "P2-501",
+        "P2-502"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.287Z",
+      "type": "reel",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-507",
+      "phase": "P2",
+      "title": "Reels ledger, the weekly slate and three a week",
+      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-181 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R26, R27, D9; owner decisions 4 and 15 (three a week; he approves the first five). harness/reels/reels_log.json gets its writers: date, subject, place, format, mood, hook type, track, cover hash, posted, and after a post views, stayed past 3 s and shares (added by the owner or the orchestrator). harness/cine/slate.mjs writes a weekly slate of three one-line ideas from the ideas list, reel_ready.json and the ledger, put to the owner as a Needs-you notice for his tick (the defaults are used if he does not tick). A loop step for reels in REELS.md 'Cadence' (the orchestrator links it from the project rules), off until the owner approves one reel; three a week once on; daily only when five places are reel-ready and the city has people and traffic. After ten posted reels the slate ranks ideas by the posted numbers.",
+      "accept": [
+        "Ledger schema unit test; preflight sameness reads the ledger (fixture test)",
+        "slate.mjs writes 3 ideas, none with the last reel's format and none using a place of the last four place reels (unit test)",
+        "REELS.md 'Cadence' holds the loop step with the cadence off until the first approval is recorded (grep)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-501"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:07:31.287Z",
+      "type": "tooling",
+      "lane": "reel"
+    },
+    {
+      "id": "P2-508",
+      "phase": "P2",
+      "title": "Worst-case frame scenario and a CPU split by system, plus streaming at speed through PD-01",
+      "desc": "Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 1. One scenario at the golden street's busiest bazaar view with a stand-in far ring (shells 200 to 900 m), 60 traffic cars, 300 people, 16 physics cars and anti-aliasing on, reporting frame p95, GPU cost, draw calls and a CPU split (scripts, physics, render lists, streaming attach, animation) by system; rerun stream_200 and stream_140 through PD-01 with the rich content. Measured in the daily quiet session (load printed). Its numbers replace the review's estimates in the zone cost rows.",
+      "accept": [
+        "Scenario worst_case_frame prints p95, GPU, draws and the CPU split by system in a quiet window (load printed)",
+        "stream_200 and stream_140 through PD-01: frames over 33 ms counted and the worst named",
+        "A table of measured against the review's projected numbers in the report",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-26T22:20:23.350Z",
+      "type": "tooling",
+      "order": 30,
+      "started": "2026-11-26T23:40:35.297Z",
+      "done": "2026-11-27T00:58:48.956Z",
+      "summary": "worst_case_frame scenario with stand-ins (far ring, 60 traffic, about 280 people, 16 physics cars, TAA) and a CPU split by system; stream_200_pd01 and stream_140_pd01. Quiet: market p95 10.71 ms, 1,620 draws, 3.40 M triangles, 889 MB video memory; game CPU 3.2 to 5.2 ms once the parked window's forced draw is split out: the frame is GPU bound. Stream drives: 70 to 90 ms logic stutters near PD-01 (new task). Self-checked: worstcase.test 17/17, typecheck ok. The split numbers get a quiet rerun in the daily session",
+      "commit": "561bc606"
+    },
+    {
+      "id": "P2-509",
+      "phase": "P2",
+      "title": "Kit and prop libraries baked to mesh resources offline: boot back under 3 s",
+      "desc": "Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 3a. Boot and scenario load grew from 1.06 s (11 Nov) to 7.6 to 9.0 s because kits, props, crowns, landmarks and infra kits are built in GDScript at boot or tile prepare (review projects 20 to 35 s for the full library). Bake the built meshes to .res/.mesh resources in a tools step keyed by a source hash, load them at runtime, and keep a dev path that rebuilds one kit. Measure boot and teleport before and after.",
+      "accept": [
+        "Boot to first frame under 3 s and the city scenario load under 4 s in a quiet window, before and after printed",
+        "Teleport CP and Pragati Maidan under 2 s",
+        "Shots of the golden views identical before and after (pixel diff printed)",
+        "A kit source change rebuilds only that kit's resources",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "partial",
+      "attempts": 1,
+      "notes": [
+        "partial over the lane limit (--force), lane main already had P2-165, P2-364, P2-432, P2-436"
+      ],
+      "created": "2026-11-26T22:21:00.457Z",
+      "type": "system",
+      "order": 10,
+      "started": "2026-11-26T22:45:03.197Z",
+      "partial": {
+        "at": "2026-11-27T01:06:17.538Z",
+        "reason": "Boot 4.6 s and first frame 3.0 to 3.2 s against the 3 s target; the rest is plot dressing and building prepare, parked cars and script load (P2-518)",
+        "followup": "P2-518",
+        "lane": "main",
+        "forced": true
+      },
+      "summary": "Kit, landmark and infra builds from a gitignored store keyed by their sources (npm run build; stale entries rebuilt and written back). Quiet: boot 8.4 to 4.6 s, city load 6.3 to 2.6 s; teleport CP 0.7 s, Pragati Maidan 0.7 to 0.9 s (was 5.1). Stored surfaces equal the built ones byte for byte; pixel diffs at the run-to-run noise floor. Checked (orchestrator, merged main): baked_libs, baked_libs_infra, hooks_contract, stream_teleport 4/4, godot test 447/0",
+      "done": "2026-11-27T01:06:17.538Z",
+      "commit": "9117d026"
+    },
+    {
+      "id": "P2-510",
+      "phase": "P2",
+      "title": "Landmarks, kits and textures loaded by district: video memory under 1.2 GB",
+      "desc": "Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 3b. Video memory is 752 MB today (textures 508 MB, 196 MB on 13 Nov) with 8 kits; the review projects 1.6 to 2.4 GB if every kit and landmark loads at boot (Godot has no texture streaming). Load and free kits, landmark parts and their textures by district as the player moves (a district residency set with a margin ring), keep the common library resident.",
+      "accept": [
+        "Video memory under 1.2 GB at the golden street and at India Gate, printed",
+        "Driving from the golden street to Connaught Place at 80 km/h: no frame over 33 ms from a district load (stream run printed)",
+        "Teleport under 2 s with the district swap",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:21:04.476Z",
+      "type": "system",
+      "order": 40
+    },
+    {
+      "id": "P2-511",
+      "phase": "P2",
+      "title": "Incremental bake passes: hash per kit and tile, rerun only what changed",
+      "desc": "Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 5a. Pilot bake 314 s (160 s on 12 Nov), the placement layers pass 51 min per 389 tiles and rerun for every tile on any kit change: about 4.4 hours for the full map. Key each post-bake pass (layers, dress, plots, nets) by a hash of its inputs per tile and per kit, and rerun only stale tiles.",
+      "accept": [
+        "A kit change reruns the layers pass only on tiles that place that kit (count and time printed)",
+        "A no-change rebake finishes the post-bake passes in under 60 s",
+        "Output identical to a full run (hash compare printed)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:21:07.872Z",
+      "type": "tooling",
+      "order": 50
+    },
+    {
+      "id": "P2-512",
+      "phase": "P2",
+      "title": "Generated binaries out of git: test tiles and per-tile JSON to LFS or regenerated",
+      "desc": "Scaling review 2026-11-27 (harness/design/audits/2026-11-27_SCALING_REVIEW.md), owner 2026-11-27: 'yes, cue the 5 changes from the scaling review. Implement them immediately.' Change 5b. .git is 2.0 GB after 16 days: binary test tiles and per-tile JSON were recommitted 17 to 25 times. Move generated binaries out of history going forward (Git LFS on the existing remote, or regenerate them in the snapshot and test setup and gitignore them); no history rewrite (project rule 4).",
+      "accept": [
+        "New commits no longer add the generated binaries (a test commit shows the size delta)",
+        "Snapshots and npm test still find their inputs",
+        "The repo growth per day printed before and after",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T22:21:11.353Z",
+      "type": "tooling",
+      "order": 60
+    },
+    {
+      "id": "P2-513",
+      "phase": "P2",
+      "title": "Heavy lock with two slots: shots, scenarios and tests share the machine two at a time; a cost measure holds every slot",
+      "desc": "Owner 2026-11-27: 'so we can't do anything about it.' Builder logs show 80 to 90 percent of a run waiting, mostly queued behind the one heavy lock. heavylock.mjs gets SLOTS (kit.config heavySlots, default 2; KALESH_HEAVY_SLOTS); verify takes every slot (exclusive) while its perf scenarios measure.",
+      "accept": [
+        "Two heavylock runs of sleep 4 finish in about 4 s, not 8 (printed)",
+        "verify holds every slot while perf scenarios run (exclusive call in verify.mjs)",
+        "node --check on both files",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-26T23:25:39.959Z",
+      "type": "tooling",
+      "started": "2026-11-26T23:25:51.091Z",
+      "done": "2026-11-26T23:25:57.571Z",
+      "summary": "heavylock.mjs: SLOTS slots (kit.config heavySlots, default 2, KALESH_HEAVY_SLOTS); verify takes every slot (exclusive) while its perf scenarios measure. Checked: two shared runs of sleep 4 finished in 5 s (one at a time is 8); exclusive waited for a held slot as designed; node --check ok",
+      "commit": "c2b5f689"
+    },
+    {
+      "id": "P2-514",
+      "phase": "P2",
+      "title": "Dashboard Play panel: no command list or key help under Play; the dashboard serves the current play copy",
+      "desc": "Owner 2026-11-27: 'remove this bs from below play the latest build' (screenshot: Build 0a767001 a day old, five play commands, the F8 help). The dashboard ran stale code from .worktrees/cars2 with its own old play copy. Remove the list and the key line; run the dashboard on latest main with HARNESS_ROOT at the main checkout so it shows and launches the current copy.",
+      "accept": [
+        "Under Play only the build line and Refresh show (shot or page read)",
+        "The dashboard shows the current play copy (861d14e0 or newer)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "feature",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-26T23:26:33.104Z",
+      "type": "tooling",
+      "started": "2026-11-26T23:26:36.545Z",
+      "done": "2026-11-26T23:27:10.176Z",
+      "summary": "Removed the play command list and F8 key help under Play (index and classic); the dashboard restarted on main e3dda1f8 with HARNESS_ROOT at the main checkout and shows the current play copy 861d14e0 (api/state checked)",
+      "commit": "c2b5f689"
+    },
+    {
+      "id": "P2-515",
+      "phase": "P2",
+      "title": "Red Fort 14 m view: a red ragged silhouette with white domes floats in the sky",
+      "desc": "Checkpoint 2026-11-27 on main 861d14e0 (shot rf_moat_14m_day, top right): a red ragged strip with white domes hangs in the sky with no base, likely a far landmark stand-in (Jama Masjid?) or a stray piece. Find what draws it and seat it on the ground or remove it.",
+      "accept": [
+        "rf_moat_14m_day shows no piece floating in the sky (shot read)",
+        "The piece is named and its fix explained",
+        "0 console errors",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T23:46:59.884Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-516",
+      "phase": "P2",
+      "title": "Red Fort wall moulding at night: a hard black slit along the wall and a flat orange wash above it",
+      "desc": "Checkpoint 2026-11-27 on main 861d14e0 (shot rf_moat_bridge_night, right side): a hard black slit runs diagonally along the wall about a third of the way up (a pink moulding line by day), and the face above is a flat even orange wash with no falloff. Light the moulding's underside from the floods and give the face a falloff with height and distance from the fitting.",
+      "accept": [
+        "rf_moat_bridge_night: no black slit, the face falls off from the flood (shot read beside the day shot)",
+        "0 console errors",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-26T23:47:03.136Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-517",
+      "phase": "P2",
+      "title": "Logic stutters of 70 to 90 ms when the car reaches PD-01 at speed",
+      "desc": "P2-508 (2026-11-27): stream_200_pd01 has 20 frames over 33 ms, worst 90.9 ms at 47.5 s (84 ms game logic, streaming 0.86 ms, 0 shader compiles); stream_140_pd01 worst 74.7 ms about 1 s before PD-01 (logic 70.6). Likely the street's life (people, traffic, stalls) waking at once as the car arrives. Find the frame's owner with bench('split') and spread the work over frames.",
+      "accept": [
+        "stream_200_pd01 and stream_140_pd01: no frame over 33 ms in a quiet window (load printed)",
+        "The cause named with its measured cost before and after",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T00:58:45.553Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-518",
+      "phase": "P2",
+      "title": "Boot under 3 s, part 2: bake plot dressing and building prepare per tile, parked cars off the boot path",
+      "desc": "Follow-up of partial P2-509 (boot 8.4 to 4.6 s, city load 6.3 to 2.6 s). Left: plot_dress walls and props prepare in the first ring (0.4 to 1.1 s), buildings prepare per tile (0.5 to 1.6 s of worker prepare), VehicleSet.warm parked models on the boot path (0.4 s), the 0.7 s systems script load (world_stream.gd preload tree) and the first-frame shader and pipeline cost. Store entries for the exported map stage packs.",
+      "accept": [
+        "Boot to first frame under 3 s and the city scenario load under 4 s in a quiet window, before and after printed",
+        "Golden views unchanged within the run-to-run noise floor (diff maps read)",
+        "0 console errors",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T01:06:10.317Z",
+      "type": "system",
+      "order": 20
     }
   ]
 }

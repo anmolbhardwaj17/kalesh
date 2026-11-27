@@ -7,6 +7,8 @@
 // Water lies flat a little under its banks with a bed under it. Where two road faces of different heights end at
 // one vertex (a footpath end beside a carriageway end) the ground has a height per triangle corner and a small
 // upright face closes the step. Pure.
+import { pointSegment } from '../geom.ts';
+import { bankShare } from '../landmarks/moat.ts';
 import { smoothstep } from '../roads/curve.ts';
 import { DECK_DEPTH, HEADROOM } from '../roads/model.ts';
 import type { FaceSet } from '../mesh/faces.ts';
@@ -61,7 +63,7 @@ export interface Surface {
     emitted: number; byClass: Record<string, number>; pinned: number; wallVertices: number; stepVertices: number; stepCorners: number; unresolvedSteps: number; skirts: number;
     underDeck: number; loweredUnderDeck: number; overTunnel: number; raisedOverTunnel: number; bedOverTunnel: number; mouthCorners: number; maxOffsetM: number; wallClamped: number;
     /** Landmark ground (P2-006): triangles by class, pad vertices at their level, pad corners a road pin holds off it, moat bed vertices. */
-    landmark: { pad: number; forecourt: number; wallbase: number; moat: number; walkway: number; padVertices: number; padPinnedByRoad: number; moatBed: number };
+    landmark: { pad: number; forecourt: number; wallbase: number; moat: number; walkway: number; padVertices: number; padPinnedByRoad: number; moatBed: number; moatBank: number };
     /** Kerbed forecourts (P2-275): vertices lifted by the kerb, kerb edges along a carriageway and their length (m). */
     kerb: { vertices: number; edges: number; lengthM: number };
   };
@@ -83,6 +85,10 @@ const pointInFace = (fs: FaceSet, f: number, x: number, z: number): boolean => {
   }
   return inside;
 };
+
+/** A drain along a moat's floor (P2-440): its water this far under the bed's banks, its bed this far under the water (m). */
+export const MOAT_DRAIN_LEVEL_M = 0.15;
+export const MOAT_DRAIN_BED_M = 0.3;
 
 /** Points with a value by cell: the blend of the values near a place, fading out with the distance to the nearest. */
 class Field {
@@ -196,7 +202,7 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
   const over = new Int32Array(ne).fill(-1);
   // a drain in a moat's band (P2-311 round 2, the Red Fort's moat): its water triangles go down with the bed
   const waterMoat = new Int32Array(ne).fill(-1);
-  const lmStats = { pad: 0, forecourt: 0, wallbase: 0, moat: 0, walkway: 0, padVertices: 0, padPinnedByRoad: 0, moatBed: 0 };
+  const lmStats = { pad: 0, forecourt: 0, wallbase: 0, moat: 0, walkway: 0, padVertices: 0, padPinnedByRoad: 0, moatBed: 0, moatBank: 0 };
   const padLevel = new Float64Array(nv).fill(NaN);
   if (pieces.length) {
     const PC = 50;
@@ -405,11 +411,12 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
     vy[v] = y;
   }
 
-  // a moat: the vertices inside its band (every triangle around them is moat) go down to the bed
+  // a moat: the vertices inside its band (every triangle around them is moat) go down to the bed; with a bank
+  // (P2-440) by the bank profile of the distance to its edges, so the outer bank is a grass slope, the bed flat
   if (lmStats.moat > 0) {
     const all = new Int32Array(nv);
     const moat = new Int32Array(nv);
-    const depth = new Float64Array(nv);
+    const piece = new Int32Array(nv).fill(-1);
     for (let e = 0; e < ne; e++) {
       const gi = (over[e] as number) >= 0 ? (over[e] as number) : (waterMoat[e] as number);
       const g = gi >= 0 ? (pieces[gi] as LandmarkGround) : null;
@@ -418,13 +425,22 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
         all[v] = (all[v] as number) + 1;
         if (g && g.cls === 'moat') {
           moat[v] = (moat[v] as number) + 1;
-          depth[v] = g.depth ?? 3;
+          piece[v] = gi;
         }
       }
     }
     for (let v = 0; v < nv; v++) {
       if (role[v] !== 0 || (moat[v] as number) === 0 || moat[v] !== all[v]) continue;
-      vy[v] = (vy[v] as number) - (depth[v] as number);
+      const g = pieces[piece[v] as number] as LandmarkGround;
+      let d = g.depth ?? 3;
+      if (g.bank && g.bank.edges.length) {
+        const p = { x: vx[v] as number, z: vz[v] as number };
+        let near = Infinity;
+        for (const [a, b] of g.bank.edges) near = Math.min(near, pointSegment(p, a, b).d);
+        d *= bankShare(near, g.bank.runM);
+        if (d < (g.depth ?? 3)) lmStats.moatBank++;
+      }
+      vy[v] = (vy[v] as number) - d;
       lmStats.moatBed++;
     }
   }
@@ -483,7 +499,12 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
     const fixed = verts.filter((v) => role[v] !== 0).map((v) => (vy[v] as number) - tilt(v));
     const all = verts.map((v) => (vy[v] as number) - tilt(v)).sort((p, q) => p - q);
     const low = (list: number[]): number => list[Math.floor((list.length - 1) * 0.1)] as number;
-    let level = (land.length ? low(land) : low(all)) - 0.4;
+    // (P2-440) a drain along a moat's floor is a shallow open channel in the grass bed, not a trench: the dated photos
+    // show the moat's bed flat (C7 2025-02-15); its water a hand under the bed, its bed a little under that
+    let inMoat = 0;
+    for (const e of members) if ((waterMoat[e] as number) >= 0) inMoat++;
+    const shallow = inMoat > members.length / 2;
+    let level = (land.length ? low(land) : low(all)) - (shallow ? MOAT_DRAIN_LEVEL_M : 0.4);
     for (const y of fixed) level = Math.min(level, y - 0.3);
     const plane: WaterPlane = { cx: fit.cx, cz: fit.cz, level: Math.round(level * 1000) / 1000, gx: fit.gx, gz: fit.gz };
     const lv = (v: number): number => levelAt(plane, vx[v] as number, vz[v] as number);
@@ -496,7 +517,7 @@ export function buildSurface(input: TerrainInput, tg: Triangulation, meet: Uint8
       if (role[v] !== 0 || ((flags[v] as number) & 1) === 1) continue;
       let d = 8;
       for (const b of bank) d = Math.min(d, Math.hypot((vx[b] as number) - (vx[v] as number), (vz[b] as number) - (vz[v] as number)));
-      vy[v] = Math.min(vy[v] as number, lv(v)) - (0.4 + 1.6 * smoothstep(d / 8));
+      vy[v] = Math.min(vy[v] as number, lv(v)) - (shallow ? MOAT_DRAIN_BED_M * (0.6 + 0.4 * smoothstep(d / 2)) : 0.4 + 1.6 * smoothstep(d / 8));
       // a bed over a roofed tunnel (P2-032, the Pragati Maidan pond): never under the slab over the roof
       const roof = tunnelRoofNear(vx[v] as number, vz[v] as number, BED_ROOF_REACH_M);
       if (roof > -Infinity && (vy[v] as number) < roof + BED_OVER_ROOF_M) {
