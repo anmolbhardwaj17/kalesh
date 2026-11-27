@@ -44,6 +44,9 @@ extends Node
 const DEFAULT_DEBUG_PORT := 47181
 const DEBUG_SERVER_PATH := "res://debug/debug_server.gd"
 const STYLE_RUNNER_PATH := "res://render/style_runner.gd"
+## (P2-509) the threaded preload of the city's props and kit textures (loaded by path: only a city boot needs it)
+const BOOT_PRELOAD := "res://core/boot_preload.gd"
+const BOOT_PROFILE := "res://core/boot_profile.gd"
 ## The look with no --style arg: the signed stylised B (STYLE_BIBLE.md). --style=NO_STYLE keeps the flat stand-in look.
 const DEFAULT_STYLE := "stylised_b"
 const NO_STYLE := "none"
@@ -181,6 +184,11 @@ func _ready() -> void:
 		print("game: unknown --scene=%s, staying on the main scene" % scene)
 	if arch == "" and (tiles != "" or (scene in ["", CITY_SCENE] and current_scene_id() == CITY_SCENE)):
 		world_ready = false
+		# (P2-509) the time of the first drawn frame (state().world.boot.firstFrameMs), and the street props' models and
+		# the kit textures loaded on threads while the scene and the look set up (`--style-off=preload`: the A/B)
+		RenderingServer.frame_post_draw.connect(Callable(load(BOOT_PROFILE), "first_frame"), CONNECT_ONE_SHOT)
+		if not grey and not "preload" in style_off.split(","):
+			load(BOOT_PRELOAD).start(load("res://world/streaming/tile_index.gd").folder_of(tiles_for(scene if scene != "" else CITY_SCENE)))
 		attach_tiles.call_deferred(true)
 	if debug:
 		# Loaded by path, never preloaded: without --debug the debug code is not loaded at all.
@@ -197,6 +205,9 @@ func attach_tiles(boot := false) -> void:
 	var t0 := Time.get_ticks_msec()
 	while boot and scene != "" and SCENES.has(scene) and current_scene_id() != scene and Time.get_ticks_msec() - t0 < 10000:
 		await get_tree().process_frame
+	# (P2-509) the boot preload done, with frames running: the city's setup then finds them in the resource cache
+	while boot and load(BOOT_PRELOAD).pending():
+		await get_tree().process_frame
 	var name := tiles_for(current_scene_id())
 	var dir: String = load("res://world/streaming/tile_index.gd").folder_of(name)
 	var scene := get_tree().current_scene
@@ -208,6 +219,7 @@ func attach_tiles(boot := false) -> void:
 	if dir == "":
 		print("game: unknown --tiles=%s (use test, full or a res:// folder), no tiles loaded" % name)
 	elif scene != null and load("res://world/world_stream.gd").attach(scene, dir) != null:
+		load(BOOT_PRELOAD).release()
 		return
 	world_ready = true
 

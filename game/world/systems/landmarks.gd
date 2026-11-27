@@ -177,7 +177,7 @@ func _exit_tree() -> void:
 
 
 func _build_on_worker(id: String, lm: Dictionary) -> void:
-	var r := KitBuild.build(lm)
+	var r := KitBuild.cached(lm, index.folder)
 	_mutex.lock()
 	_results[id] = r
 	_mutex.unlock()

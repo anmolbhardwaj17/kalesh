@@ -553,3 +553,8 @@ Dropped: the old ffmpeg assembly and its transitions, Helvetica cards, the paper
 New beyond the audit: the shared module above, grade presets and text styles as data read by both the game and the cut, the cine_play hook that plays a shot in normal play, and P3-003 and P3-009 rebased on game/cine so there is one camera system.
 First reel: 16 lane tasks after the lane starts (P2-486 to P2-501; the reference board P2-496 needs no game run and can run ahead), about 4 to 6 builder days; posting waits only for the owner's track and line (stand-ins are marked not for posting).
 By: planner, replan RP-109.
+
+## 2026-11-27 Kit, landmark and infra builds go to a store keyed by their sources (P2-509)
+Decision: kit, landmark and infra builds go to a gitignored store (game/world/baked/lib/) keyed by the md5 of their sources plus their inputs; npm run build brings it up to date, and the game builds and writes back any entry it finds stale.
+Why: boot 8.4 to 4.6 s, city load 6.3 to 2.6 s and the Pragati Maidan teleport 5.1 to 0.7 to 0.9 s, while other builders keep editing kit code (keys follow the sources, so a stale entry is never drawn). The 155 MB of generated binaries stay out of git (scaling review R9).
+By: builder P2-509.

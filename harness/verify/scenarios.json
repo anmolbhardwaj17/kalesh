@@ -1365,6 +1365,34 @@
       "_note": "P1-024 shot: the auto drives the road from the south-west into the India Gate hexagon (route rajpath, real inputs; P2-045: Kartavya Path is closed to cars) and stops; India Gate is in the middle half of the play camera. Shot city_india_gate_hexagon (default look)."
     },
     {
+      "name": "baked_libs",
+      "query": "spawn=chandni_chowk_east",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/baked_libs.js",
+          "timeout": 180000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"tag": "chandni", "route": "chandni_main", "boot": ["kits", "landmarks"], "drive": ["kits", "landmarks"]}
+        }
+      ],
+      "_note": "P2-509. The baked libraries at work on the golden street: the area kits and the Red Fort's and the Jain temple's landmarks read from the store (game/world/baked/lib/, tools/libs/bake.mjs), none built in script, at boot and while the auto drives Chandni Chowk (route chandni_main, real inputs). Shots baked_libs_chandni_start, baked_libs_chandni_drive."
+    },
+    {
+      "name": "baked_libs_infra",
+      "query": "spawn=ito_flyover_south",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/baked_libs.js",
+          "timeout": 180000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"tag": "ito", "route": "ito_flyover", "boot": ["kits", "infra"], "drive": ["infra"]}
+        }
+      ],
+      "_note": "P2-509. The baked libraries for the infrastructure kits: the ITO flyover's tiles read their kit surfaces from the store at boot and while the vehicle drives over the flyover (route ito_flyover, real inputs), none built in script. Shots baked_libs_ito_start, baked_libs_ito_drive."
+    },
+    {
       "name": "city_path_cp_radial_60",
       "query": "light=afternoon",
       "perf": true,
