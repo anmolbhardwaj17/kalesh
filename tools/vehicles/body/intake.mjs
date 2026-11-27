@@ -18,6 +18,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { metalRough } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
+import * as THREE from 'three';
 import { weldCopies } from './weld.mjs';
 import { attrsOf, CLASS, STRIDE, colourAndAtlas, compact, flattenForProbe, lampClass, paintTextures, positionsOf, stripHidden, WEIGHTS } from '../build.mjs';
 import { assign, CORNER } from './assign.mjs';
@@ -293,7 +294,7 @@ export async function buildBody(id, opts = {}) {
   const mFile = GENTLE && GENTLE.sides ? m : null;
   if (GENTLE) {
     m = gentleCut(m, order, GENTLE);
-    report.gentle = { first: m.idx.length / 3, layerLocked: m.layerLocked, fineTris: m.fineTris };
+    report.gentle = { first: m.idx.length / 3, layerLocked: m.layerLocked, fineTris: m.fineTris, cabin: m.cabinTris };
   } else if (!RAW && m.idx.length / 3 > PRE_MAX) {
     m.idx = simplifyPart(m, m.idx, PRE_MAX).idx;
     m = compact(m, m.idx);
@@ -318,7 +319,9 @@ export async function buildBody(id, opts = {}) {
   const groupOfPart = order.map(topOf);
   const group = new Int32Array(m.idx.length / 3);
   for (let t = 0; t < group.length; t++) group[t] = groupOfPart[partOfTri(m, m.idx, t)];
-  const hid = RAW || (GENTLE && GENTLE.strip === false) ? { idx: m.idx } : stripHidden(m, group, true);
+  // P2-630: the driver's eye (gentle.cabin.eye, pack space: the pack's eye_driver mount) keeps what the cockpit view sees
+  const eyes = GENTLE && GENTLE.cabin && GENTLE.cabin.eye ? [new THREE.Vector3(...GENTLE.cabin.eye)] : null;
+  const hid = RAW || (GENTLE && GENTLE.strip === false) ? { idx: m.idx } : stripHidden(m, group, true, eyes);
   m = GENTLE ? compactLocked(m, hid.idx) : compact(m, hid.idx);
   report.visible = m.idx.length / 3;
   let lv0 = byPart(m, m.idx, order.length);
@@ -656,10 +659,44 @@ export function gentleCut(m, order, g) {
   const all = [];
   const fine = (g.fine || []).map((f) => ({ ...f, re: new RegExp(f.part) }));
   let fineTris = 0;
+  let cabinTris = null;
   order.forEach((pid, pi) => {
     const cabin = pid.startsWith('interior');
     const err = g.part_err?.[pid] ?? g.err ?? 0.001;
-    const cut = (ix, e) => MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, ll.lock, 0, e, ['LockBorder'])[0];
+    const cut = (ix, e, n = 0) => MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, ll.lock, n * 3, e, ['LockBorder'])[0];
+    if (cabin && g.cabin) {
+      // P2-630 (gentle.cabin): the cockpit view sees the cabin at 0.3 to 1 m, where the old free-border cut to 10,000
+      // left the dashboard, the wheel, the gauges and the headliner jagged. The cabin is cut as the panels are, open
+      // borders locked: ahead of split_z (pack space, the driver's eye plus a little: the dashboard, the wheel, the
+      // binnacle, the front headliner and door cards) at err, behind it (the seats and the rear cabin) at rear_err; the
+      // split's edge is an open border of both halves, so no crack opens there
+      const cc = g.cabin;
+      const ix = parts[pi];
+      const ahead = [];
+      const behind = [];
+      for (let t = 0; t < ix.length; t += 3) {
+        const z = (m.v[ix[t] * STRIDE + 2] + m.v[ix[t + 1] * STRIDE + 2] + m.v[ix[t + 2] * STRIDE + 2]) / 3;
+        (z < cc.split_z ? ahead : behind).push(ix[t], ix[t + 1], ix[t + 2]);
+      }
+      // each half stops at its error or at its count (max_ahead, max_behind), whichever it meets first; the file's open
+      // borders can hold a half far over its count (the Bichhoo's dashboard 79,000), so a half still over it is cut
+      // again with its borders free but the split's edge and the layer locks held, never past max_err (about 1 cm at
+      // 0.002: the old count-only cut had no error cap and drew the spikes)
+      const shared = new Set(ahead);
+      const lock2 = Uint8Array.from(ll.lock);
+      for (const v of behind) if (shared.has(v)) lock2[v] = 1;
+      const fit = (ix, n, e) => {
+        if (!n || ix.length / 3 <= n) return ix;
+        return MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, lock2, n * 3, e)[0];
+      };
+      // the seats and the rear cabin, behind the driver and seen past the head rests only, may go coarser (rear_max_err)
+      const a = ahead.length ? fit(cut(Uint32Array.from(ahead), cc.err ?? 0.0003, cc.max_ahead ?? 0), cc.max_ahead ?? 0, cc.max_err ?? 0.002) : [];
+      const b = behind.length ? fit(cut(Uint32Array.from(behind), cc.rear_err ?? 0.001, cc.max_behind ?? 0), cc.max_behind ?? 0, cc.rear_max_err ?? cc.max_err ?? 0.002) : [];
+      for (const v of a) all.push(v);
+      for (const v of b) all.push(v);
+      cabinTris = { file: ix.length / 3, ahead: [ahead.length / 3, a.length / 3], behind: [behind.length / 3, b.length / 3] };
+      return;
+    }
     if (cabin) {
       for (const v of simplifyPart(m, parts[pi], g.interior ?? 25000).idx) all.push(v);
       return;
@@ -694,6 +731,7 @@ export function gentleCut(m, order, g) {
   const out = compactLocked(m, Uint32Array.from(all), ll.lock);
   out.layerLocked = ll.count;
   out.fineTris = fineTris;
+  out.cabinTris = cabinTris;
   return out;
 }
 
@@ -768,9 +806,11 @@ export function compactLocked(m, idx, lock = m.lock) {
 
 /** The gentle second cut: `total` shared over the parts by their size, borders locked, the error at most g.max_err. */
 export function gentleShare(m, order, parts, total, g) {
-  const ids = order.filter((p, pi) => parts[pi].length);
+  // the cabin is never cut here: its triangles come off the total first (P2-630), so the panels share the rest
+  const cabinOf = order.reduce((s, p, pi) => s + (p.startsWith('interior') ? parts[pi].length / 3 : 0), 0);
+  const ids = order.filter((p, pi) => parts[pi].length && !p.startsWith('interior'));
   const avail = Object.fromEntries(order.map((p, pi) => [p, parts[pi].length / 3]));
-  const tgt = share(ids, avail, avail, total);
+  const tgt = share(ids, avail, avail, Math.max(0, total - cabinOf));
   const pos = positionsOf(m);
   const attrs = attrsOf(m);
   return parts.map((idx, pi) => {
