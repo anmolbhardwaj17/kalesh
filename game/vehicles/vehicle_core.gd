@@ -103,11 +103,13 @@ var _down := PackedFloat64Array()
 ## The rate past full bump per wheel (Susp.solid_rate, P2-549).
 var _solid := PackedFloat64Array()
 ## The tyre's climb over a step (P2-549, on with a tyre rate): per wheel the ground height its ray hit last tick (NAN:
-## none yet) and how far the tyre's effective ground still sits under the hit (m, <= 0), and the distance the wheels
-## roll this tick.
+## none yet) and how far the tyre's effective ground sits under the hit (m, < 0 climbing a step) or over it (> 0
+## rolling off an edge, P2-563), the distance the centre has rolled past that edge, and the distance the wheels roll
+## this tick.
 var _env := false
 var _gy := PackedFloat64Array()
 var _env_e := PackedFloat64Array()
+var _env_s := PackedFloat64Array()
 var _env_step := 0.0
 var _arb_of := PackedInt32Array()
 var _arb_k := PackedFloat64Array()
@@ -209,6 +211,10 @@ func setup(t: Tune) -> void:
 	for i in _n:
 		# the reach as the old query had it: rest + radius, or rest + full droop + radius per axle
 		_reach[i] = t.rest + _down[i] + t.radius if _axle_mode else t.rest + t.radius
+		# P2-563: with the tyre's envelope the ray reaches a tyre radius further, so a wheel rolling off an edge sees
+		# the ground below it (a hit past full droop still hangs the wheel, as a miss did)
+		if _env:
+			_reach[i] += t.radius
 		var ray := RayCast3D.new()
 		ray.name = "Ray%d" % i
 		ray.enabled = false
@@ -237,6 +243,8 @@ func _setup_axles(t: Tune) -> void:
 	_gy.fill(NAN)
 	_env_e.resize(_n)
 	_env_e.fill(0.0)
+	_env_s.resize(_n)
+	_env_s.fill(0.0)
 	_arb_of = tb.arb_of
 	_arb_k = tb.arb_k
 	_ack = tb.ack
