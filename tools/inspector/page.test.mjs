@@ -450,12 +450,15 @@ describe('Open in game with a running game', () => {
     if (skip) return ctx.skip(skip);
     let game;
     try {
-      game = await launchGame({ debug: true, verify: true, headless: true, quitAfter: 6000 });
+      game = await launchGame({ debug: true, verify: true, headless: true, quitAfter: 20000 });
     } catch (e) {
       return ctx.skip(`the game could not start (${String(e.message).split('\n')[0]})`);
     }
     const s = await startInspector({ dataDir, overridesDir: overrides, inboxFile: inbox, gamePort: game.port });
     try {
+      // (P2-560) the button is pressed on a game that has loaded its world, as a player would: a headless boot under
+      // load spends some 20 s loading, and the inspector's own wait for its hello (GAME_HELLO_MS) is not this test
+      await game.client.waitSnapshot((snap) => !!snap.ready, { timeoutMs: 90000 });
       const p2 = await browser.newPage({ viewport: { width: 1400, height: 800 } });
       await p2.goto(s.url);
       await p2.waitForFunction(() => window.__inspector?.state().ready, null, { timeout: 60000 });
@@ -463,7 +466,8 @@ describe('Open in game with a running game', () => {
       const issue = issuesFile.issues.find((q) => q.id === id);
       await p2.locator(`.row[data-id="${id}"]`).click();
       await p2.click('#openGame');
-      await p2.waitForFunction(() => /The game is now/.test(document.querySelector('#msg')?.textContent ?? ''), null, { timeout: 20000 });
+      await p2.waitForFunction(() => /The game is now|did not answer|No game|no player/.test(document.querySelector('#msg')?.textContent ?? ''), null, { timeout: 40000 });
+      expect(await p2.locator('#msg').textContent()).toMatch(/The game is now/);
       await game.client.call('frames', 2);
       const pos = game.client.snapshot.state.player.pos;
       expect(Math.hypot(pos[0] - issue.x, pos[2] - issue.z)).toBeLessThan(5);
@@ -473,5 +477,5 @@ describe('Open in game with a running game', () => {
       await game.client.call('quit').catch(() => {});
       game.proc.kill();
     }
-  }, 120000);
+  }, 240000);
 });
