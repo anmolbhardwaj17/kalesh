@@ -1421,17 +1421,17 @@
     },
     {
       "id": "kit_shop",
-      "task": null,
-      "date": "2026-11-25",
-      "scorer": "judge",
+      "task": "P2-370",
+      "date": "2026-11-27",
+      "scorer": "critic",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "verifier P2-370 2d3d609",
+      "commit": "2d3d609",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
-        "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "b01_out_day",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "report": "harness/data/critic/P2-370/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-370",
+        "commit": "2d3d609"
       },
       "sheet": "harness/reports/judge/PD-01/2026-11-25_1/boundaries/b01_out_day.jpg",
       "refs": [
@@ -1440,24 +1440,31 @@
         "harness/design/reference/reality/kit_shop/00.jpg"
       ],
       "scores": {
-        "shape": 6.5,
+        "shape": 7,
         "size": 7,
-        "material": 6,
+        "material": 6.5,
         "wear": 5.5,
-        "detail": 5.5,
-        "mounting": 5,
-        "light": 4.5,
-        "game": 5.5
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 6.5,
+        "game": 7
       },
-      "extra": {
-        "consistency": 4.5
+      "why": {
+        "shape": "open shop bay with striped awning, framed shelf of cloth and a poster reads as a Chowk sari shop (pd02_west_fronts_day, right",
+        "size": "bay width and counter height fit a doorway beside the kiosk, shopkeeper scale ok",
+        "material": "shelves and fabric read, awning stripes are clean and flat (pd02_west_fronts_day",
+        "wear": "no stains, no dust on the shelves, awning has no fade (pd02_west_fronts_day",
+        "detail": "goods, poster and AC box present, one shop repeats the same shelf along the row (pd02_west_fronts_day",
+        "mounting": "bays sit flush under the balconies with no gap (pd02_west_fronts_day",
+        "light": "shop interior is lit even in shade, no depth (pd02_west_fronts_day",
+        "game": "a shop front a player reads as a shop"
       },
-      "average": 5.69,
+      "average": 6.63,
       "meets": false,
       "pass": false,
-      "notes": "The sari and steel shop has goods but sits under a clinic board and lights as a flat bright box at night (b01_out_night); most fronts in the zone are shut or blank glass (v13).",
+      "notes": "Average 6.69. Next: wear on awnings, varied shelf goods",
       "status": "redo",
-      "round": 6,
+      "round": 7,
       "history": [
         {
           "date": "2026-11-15",
@@ -1542,6 +1549,23 @@
             "mounting": 7.5,
             "light": 7.5,
             "game": 8
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 5.69,
+          "pass": false,
+          "scores": {
+            "shape": 6.5,
+            "size": 7,
+            "material": 6,
+            "wear": 5.5,
+            "detail": 5.5,
+            "mounting": 5,
+            "light": 4.5,
+            "game": 5.5
           }
         }
       ]
@@ -1720,12 +1744,18 @@
     },
     {
       "id": "kit_board",
-      "task": "P2-362",
-      "date": "2026-11-25",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "8f8e9e50",
+      "task": "P2-370",
+      "date": "2026-11-27",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-370 2d3d609",
+      "commit": "2d3d609",
+      "source": {
+        "report": "harness/data/critic/P2-370/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-370",
+        "commit": "2d3d609"
+      },
       "sheet": "harness/reports/reality/kit_board.jpg",
       "refs": [
         "harness/design/reference/reality/kit_board/kit_shop_05.jpg",
@@ -1733,20 +1763,30 @@
       ],
       "scores": {
         "shape": 7,
-        "size": 7,
-        "material": 6,
-        "wear": 6,
+        "size": 6.5,
+        "material": 6.5,
+        "wear": 5,
         "detail": 6,
         "mounting": 7,
-        "light": 6,
+        "light": 6.5,
         "game": 7
       },
-      "average": 6.5,
+      "why": {
+        "shape": "boards with a legible word (SHYAM MOBILE POINT) read as shop signs (pd02_west_fronts_day",
+        "size": "tall vertical boards are thin and long, some read as stripes (pd02_dome_from_east_day",
+        "material": "flat colour fields with print, no peeling (pd02_west_fronts_day",
+        "wear": "no fade or dirt (pd02_dome_from_east_day",
+        "detail": "one word each, Hindi lines are small blocks (pd02_dome_from_east_day",
+        "mounting": "hang on the face with brackets (pd02_west_fronts_day",
+        "light": "lit like paint, no glow at day, fine (pd02_west_fronts_day",
+        "game": "helps read the shop trade"
+      },
+      "average": 6.44,
       "meets": false,
       "pass": false,
-      "notes": "P2-362: the front board now names the trade of the room behind it (census 2099 of 2099 on the golden ring); look of the boards unchanged",
+      "notes": "Average 6.5. Next: wear and layered older boards",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1763,6 +1803,23 @@
             "mounting": 7,
             "light": 7,
             "game": 6
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 6.5,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6,
+            "wear": 6,
+            "detail": 6,
+            "mounting": 7,
+            "light": 6,
+            "game": 7
           }
         }
       ]
@@ -1827,17 +1884,17 @@
     },
     {
       "id": "kit_balcony",
-      "task": null,
-      "date": "2026-11-25",
-      "scorer": "judge",
+      "task": "P2-370",
+      "date": "2026-11-27",
+      "scorer": "critic",
       "verified": true,
-      "by": "look judge PD-01 2026-11-25",
+      "by": "verifier P2-370 2d3d609",
+      "commit": "2d3d609",
       "source": {
-        "report": "harness/data/judge/PD-01/2026-11-25.json",
-        "zone": "PD-01",
-        "at": "2026-11-25T20:57:39.325Z",
-        "view": "b02_in_day",
-        "packet": "harness/reports/judge/PD-01/2026-11-25_1"
+        "report": "harness/data/critic/P2-370/2026-11-27.json",
+        "role": "verifier",
+        "task": "P2-370",
+        "commit": "2d3d609"
       },
       "sheet": "harness/reports/judge/PD-01/2026-11-25_1/boundaries/b02_in_day.jpg",
       "refs": [
@@ -1845,24 +1902,31 @@
         "harness/design/reference/reality/kit_balcony/01.jpg"
       ],
       "scores": {
-        "shape": 6,
+        "shape": 7,
         "size": 7,
-        "material": 5.5,
+        "material": 6,
         "wear": 5,
-        "detail": 5,
-        "mounting": 6.5,
-        "light": 6,
-        "game": 5.5
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6.5
       },
-      "extra": {
-        "consistency": 6
+      "why": {
+        "shape": "slab balconies with blue and green railings and an outside stair read as Delhi walk-ups (pd02_west_fronts_day, left",
+        "size": "floor heights and rail height believable (pd02_west_fronts_day",
+        "material": "railings plain flat colour, slabs clean concrete (pd02_west_fronts_day",
+        "wear": "no rust, no washing, no cables on the slabs (pd02_west_fronts_day",
+        "detail": "rails and stairs present, no clutter on balconies (pd02_west_fronts_day",
+        "mounting": "attached to the face, none float (pd02_west_fronts_day",
+        "light": "shadows under slabs read (pd02_west_fronts_day",
+        "game": "gives the street a skyline"
       },
-      "average": 5.81,
+      "average": 6.44,
       "meets": false,
       "pass": false,
-      "notes": "Thin slab balconies with plain rails, no plants, clothes or clutter (b02_in_day).",
+      "notes": "Average 6.44. Next: clutter and washing, rust on rails",
       "status": "redo",
-      "round": 2,
+      "round": 3,
       "history": [
         {
           "date": "2026-11-15",
@@ -1879,6 +1943,23 @@
             "mounting": 7,
             "light": 6,
             "game": 6
+          }
+        },
+        {
+          "date": "2026-11-25",
+          "scorer": "judge",
+          "by": "look judge PD-01 2026-11-25",
+          "average": 5.81,
+          "pass": false,
+          "scores": {
+            "shape": 6,
+            "size": 7,
+            "material": 5.5,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 6.5,
+            "light": 6,
+            "game": 5.5
           }
         }
       ]
