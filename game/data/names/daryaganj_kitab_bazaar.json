@@ -1,0 +1,506 @@
+{
+ "area": "daryaganj_kitab_bazaar",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Purani Kitabein Bhandar",
+    "deva": "पुरानी किताबें भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Second Hand Books, Buy and Sell",
+    "deva": "सेकंड हैंड किताबें, खरीदें और बेचें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Medical Books Centre",
+    "deva": "मेडिकल बुक्स सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Engineering Books Depot",
+    "deva": "इंजीनियरिंग बुक्स डिपो"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Hindi Sahitya Kendra",
+    "deva": "हिंदी साहित्य केंद्र"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Urdu Kitab Ghar",
+    "deva": "उर्दू किताब घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Competition Books Wholesale",
+    "deva": "प्रतियोगिता पुस्तकें थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Old Magazines and Comics",
+    "deva": "पुरानी पत्रिकाएँ और कॉमिक्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Gupta Book Depot, Est. 1955",
+    "deva": "गुप्ता बुक डिपो, स्थापना 1955"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Law Books and Journals",
+    "deva": "कानून की किताबें और जर्नल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Rare Books, Ask Inside",
+    "deva": "दुर्लभ किताबें, अंदर पूछें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Novel Aur Kahani Ghar",
+    "deva": "उपन्यास और कहानी घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Children Story Books",
+    "deva": "बच्चों की कहानी की किताबें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Sharma Pustak Bhandar",
+    "deva": "शर्मा पुस्तक भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Atlas Maps and Dictionaries",
+    "deva": "एटलस नक्शे और शब्दकोश"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Kitab Wala, Khareed Aur Bikri",
+    "deva": "किताब वाला, खरीद और बिक्री"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Textbooks All Classes",
+    "deva": "सभी कक्षाओं की पाठ्यपुस्तकें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Exam Guide and Notes",
+    "deva": "परीक्षा गाइड और नोट्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Sahitya Aur Itihas",
+    "deva": "साहित्य और इतिहास"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Old Newspaper and Journals",
+    "deva": "पुराने अख़बार और जर्नल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Pen Pencil Copy Store",
+    "deva": "पेन पेंसिल कॉपी स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "School Stationery Wholesale",
+    "deva": "स्कूल स्टेशनरी थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Register and Ledger House",
+    "deva": "रजिस्टर और बही खाता घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Art Paper and Colours",
+    "deva": "आर्ट पेपर और रंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Files Folders Office Items",
+    "deva": "फ़ाइल फ़ोल्डर ऑफिस सामान"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Geometry Box and Drawing",
+    "deva": "ज्यामिति बॉक्स और ड्रॉइंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Ink Pens, Repair Done",
+    "deva": "इंक पेन, मरम्मत होती है"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Notebook Wholesale",
+    "deva": "नोटबुक थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Bahi Khata Aur Diary",
+    "deva": "बही खाता और डायरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stationery",
+   "text": {
+    "latn": "Greeting Cards Corner",
+    "deva": "ग्रीटिंग कार्ड कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "printing",
+   "text": {
+    "latn": "Offset Printing Press",
+    "deva": "ऑफसेट प्रिंटिंग प्रेस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "printing",
+   "text": {
+    "latn": "Photocopy and Binding",
+    "deva": "फोटोकॉपी और बाइंडिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "printing",
+   "text": {
+    "latn": "Book Binding Works",
+    "deva": "बुक बाइंडिंग वर्क्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "printing",
+   "text": {
+    "latn": "Lamination Done Here",
+    "deva": "यहाँ लेमिनेशन होता है"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "printing",
+   "text": {
+    "latn": "Visiting Cards in One Hour",
+    "deva": "विज़िटिंग कार्ड एक घंटे में"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "printing",
+   "text": {
+    "latn": "Typing and Xerox",
+    "deva": "टाइपिंग और ज़ेरॉक्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Aur Samosa Corner",
+    "deva": "चाय और समोसा कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Kulhad Chai Stall",
+    "deva": "कुल्हड़ चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Nimbu Chai Point",
+    "deva": "नींबू चाय पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "eatery",
+   "text": {
+    "latn": "Chhole Bhature Wale",
+    "deva": "छोले भटूरे वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "eatery",
+   "text": {
+    "latn": "Veg Thali Rasoi",
+    "deva": "वेज थाली रसोई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "eatery",
+   "text": {
+    "latn": "Parantha Gali Counter",
+    "deva": "पराठा गली काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Pavement Book Stall, Sunday",
+    "deva": "फुटपाथ बुक स्टॉल, रविवार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Cart Of Old Magazines",
+    "deva": "पुरानी पत्रिकाओं का ठेला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Hand Cart Hire",
+    "deva": "ठेला किराए पर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Publisher and Distributor",
+    "deva": "प्रकाशक और वितरक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Book Agency, Est. 1962",
+    "deva": "बुक एजेंसी, स्थापना 1962"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Subscription and Courier",
+    "deva": "सब्सक्रिप्शन और कूरियर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Library Supplier",
+    "deva": "लाइब्रेरी सप्लायर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Competitive Exam Coaching",
+    "deva": "प्रतियोगी परीक्षा कोचिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "coaching",
+   "text": {
+    "latn": "Typing Computer Institute",
+    "deva": "टाइपिंग कंप्यूटर इंस्टीट्यूट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Parcel Booking Office",
+    "deva": "पार्सल बुकिंग ऑफिस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Rickshaw Stand",
+    "deva": "रिक्शा स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Sunday Book Market",
+    "deva": "रविवार किताब बाज़ार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Vendor Zone, Keep Walkway Clear",
+    "deva": "विक्रेता क्षेत्र, रास्ता खाली रखें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Daryaganj Main Road",
+    "deva": "दरियागंज मुख्य मार्ग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Books Bought By Weight",
+    "deva": "किताबें तौल कर खरीदी जाती हैं"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Bhav Ka Mol Nahi",
+    "deva": "भाव का मोल नहीं"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Padhoge To Badhoge",
+    "deva": "पढ़ोगे तो बढ़ोगे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "New Edition Arrived",
+    "deva": "नया संस्करण आ गया"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Discount On All Books",
+    "deva": "सभी किताबों पर छूट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Knowledge Is Free Here Almost",
+    "deva": "ज्ञान यहाँ लगभग मुफ़्त है"
+   },
+   "weight": 2
+  }
+ ]
+}
