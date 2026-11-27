@@ -277,6 +277,13 @@
       "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
       "source": "https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5",
       "since": "P2-335"
+    },
+    {
+      "id": "body_van_ekko",
+      "text": "Vehicle model \"2024 Maruti Suzuki Eeco\" by BHP3D (https://sketchfab.com/3d-models/2024-maruti-suzuki-eeco-6d1931e262534c96a096b2d18bbc54b9), changed: split into parts, simplified, repainted, badges and names removed; in game as the body van_ekko",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/2024-maruti-suzuki-eeco-6d1931e262534c96a096b2d18bbc54b9",
+      "since": "P2-335"
     }
   ]
 }

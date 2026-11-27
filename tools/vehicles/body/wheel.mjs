@@ -112,3 +112,39 @@ export function visualWheels(flat, map, wheels, raw = false) {
   }
   return out;
 }
+
+/**
+ * Map `wheels.fit` {track_m, radius_m} (P2-451): a file whose wheels are smaller or further in than the real car's (the
+ * Eeco file: tyre radius 0.277 m and track 1.225 m against the sheet's 0.292 and 1.28) gets its wheel nodes scaled about
+ * each wheel's ground contact to the sheet's radius and moved across to the sheet's track, before anything measures
+ * them, so the needs, the drawn wheels and the arch checks all follow. A node may hold two wheels (the Eeco's rear
+ * pair): each vertex goes with the wheel of its quadrant (sign of x and z). Answers {k, moved: [m per wheel]}.
+ */
+export function fitWheels(parts, re, fit) {
+  const ws = parts.filter((p) => re.test(p.label));
+  const quad = (x, z) => (x < 0 ? 0 : 1) + (z < 0 ? 0 : 2);
+  const lo = [0, 1, 2, 3].map(() => [Infinity, Infinity, Infinity]);
+  const hi = [0, 1, 2, 3].map(() => [-Infinity, -Infinity, -Infinity]);
+  for (const p of ws) {
+    for (let i = 0; i < p.pos.length; i += 3) {
+      const q = quad(p.pos[i], p.pos[i + 2]);
+      for (let a = 0; a < 3; a++) { lo[q][a] = Math.min(lo[q][a], p.pos[i + a]); hi[q][a] = Math.max(hi[q][a], p.pos[i + a]); }
+    }
+  }
+  const c = lo.map((l, q) => l.map((v, a) => (v + hi[q][a]) / 2));
+  const r = (hi[0][1] - lo[0][1]) / 2;
+  const k = fit.radius_m ? fit.radius_m / r : 1;
+  const moved = c.map((cq) => (fit.track_m ? Math.sign(cq[0]) * fit.track_m / 2 - cq[0] : 0));
+  for (const p of ws) {
+    for (let i = 0; i < p.pos.length; i += 3) {
+      const q = quad(p.pos[i], p.pos[i + 2]);
+      const ground = c[q][1] - r;
+      p.pos[i] = c[q][0] + moved[q] + (p.pos[i] - c[q][0]) * k;
+      p.pos[i + 1] = ground + (p.pos[i + 1] - ground) * k;
+      p.pos[i + 2] = c[q][2] + (p.pos[i + 2] - c[q][2]) * k;
+    }
+    p.box.makeEmpty();
+    for (let i = 0; i < p.pos.length; i += 3) p.box.expandByPoint({ x: p.pos[i], y: p.pos[i + 1], z: p.pos[i + 2] });
+  }
+  return { k: +k.toFixed(4), moved: moved.map((m) => +m.toFixed(4)) };
+}

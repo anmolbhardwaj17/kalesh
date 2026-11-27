@@ -27,9 +27,9 @@ import { layerLock } from './layers.mjs';
 import { keepSides } from './sides.mjs';
 import { budgetOf, DROP, share, simplifyPart, touchLock } from './lods.mjs';
 import { loadMap, rawPath } from './map.mjs';
-import { archOf, boxOf, damageOf, hingeOf, wheelsOf } from './measure.mjs';
+import { archOf, boxOf, damageOf, hingeOf, slideOf, wheelsOf } from './measure.mjs';
 import { colourOf, render, writePng } from './raster.mjs';
-import { visualWheels } from './wheel.mjs';
+import { fitWheels, visualWheels } from './wheel.mjs';
 import { writePack } from './write.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../..');
@@ -57,6 +57,7 @@ export async function prepare(id, io) {
   fillMarks(flat.parts, map.fill || []);
   await colourAndAtlas(flat.parts, cfg);
   recolour(flat.parts, map.recolour || []);
+  flat.wheelFit = map.wheels.fit ? fitWheels(flat.parts, new RegExp(map.wheels.nodes, 'i'), map.wheels.fit) : null;
   const wheels = wheelsOf(flat.parts, new RegExp(map.wheels.nodes, 'i'));
   const roles = Object.entries(map.roles || {}).map(([re, r]) => [new RegExp(re, 'i'), r]);
   const codeOf = (p) => {
@@ -245,6 +246,7 @@ export async function buildBody(id, opts = {}) {
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
   const { map, flat, wheels, buckets, stats, credit } = await prepare(id, io);
   const report = { id, source: map.source.file, rawTriangles: flat.rawTris, unmatched: stats.unmatched, cutTriangles: stats.cut };
+  if (flat.wheelFit) report.wheelFit = flat.wheelFit;
   if (stats.unmatched) report.unmatchedLabels = Object.fromEntries([...stats.unmatchedLabels].slice(0, 20));
   if (opts.view) {
     const pv = await preview(id, buckets);
@@ -300,7 +302,8 @@ export async function buildBody(id, opts = {}) {
   const hinged = new Map();
   for (const pid of order) {
     const mk = map.parts[pid]?.mount;
-    if (mk && mk.kind === 'hinge') hinged.set(pid, order.indexOf(pid));
+    // a sliding door (P2-451) moves on its own like a hinged one: its hidden faces are judged in its own group
+    if (mk && (mk.kind === 'hinge' || mk.kind === 'slide')) hinged.set(pid, order.indexOf(pid));
   }
   const topOf = (pid) => {
     let cur = pid;
@@ -348,6 +351,7 @@ export async function buildBody(id, opts = {}) {
   order.forEach((pid, pi) => {
     const own = map.parts[pid]?.mount;
     if (own && own.kind === 'hinge') mounts[pid] = hingeOf(ptsOf(lv0[pi]), { ...own, door: pid.startsWith('door') });
+    else if (own && own.kind === 'slide') mounts[pid] = slideOf(ptsOf(lv0[pi]), own);
     else if (own) mounts[pid] = { ...own };
     else if (pid.startsWith('glass_screen')) mounts[pid] = { kind: 'bonded' };
     else if (pid.startsWith('bumper')) mounts[pid] = { kind: 'clips', count: 4 };
@@ -445,8 +449,8 @@ export async function buildBody(id, opts = {}) {
     if (L === 0) {
       order.forEach((pid, pi) => {
         const own = map.parts[pid]?.mount;
-        if (!own || own.kind !== 'hinge' || !finished[pi][0]) return;
-        mounts[pid] = hingeOf(finished[pi][0].verts, { ...own, door: pid.startsWith('door') });
+        if (!own || !['hinge', 'slide'].includes(own.kind) || !finished[pi][0]) return;
+        mounts[pid] = own.kind === 'slide' ? slideOf(finished[pi][0].verts, own) : hingeOf(finished[pi][0].verts, { ...own, door: pid.startsWith('door') });
         const fin = custom(pid, pi, 0, prev[pi]);
         finished[pi][0] = fin;
         levels[pi][0] = fin;

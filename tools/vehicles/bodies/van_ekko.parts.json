@@ -1,0 +1,960 @@
+{
+  "_doc": "Parts map of the Maroota Ekko (P2-451, car 4 of 6 of the import batch): the owner's 2024 Maruti Suzuki Eeco file (BHP3D, CC BY 4.0) into the pack van_ekko on the van_rwd chassis. Frame: the fitted file (metres, front -Z, x right, y up from the front tyres' contact, centred on the file's box; the file faces +Z, so source.rot turns it 180 degrees about Y). Its nodes are named in words (EECO_EX_* outside, EECO_IN_* inside): FRONT_LEFT_DOOR, FRONT_RIGHT_DOOR, RL_DOOR_MESH_ANIM and RR_DOOR_MESH_ANIM (the sliding side doors), BOOTDOOR (the tailgate), PETROL_STANDARD_CAR_BODY (the painted shell: one big piece for the sides and roof, the bonnet and the front wings as their own pieces once welded), FRONT_BUMPER_GRILL (the black bumper and the grille), LIGHT_MESH (every lamp of the car in one node: split by region), MACH_BLACK_MATEL (the underbody). The real van's bumpers are black plastic (dated photo add_00).",
+  "id": "van_ekko",
+  "source": {
+    "file": "2024_maruti_suzuki_eeco.glb",
+    "length_m": 3.675,
+    "rot": [
+      0,
+      180,
+      0
+    ],
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  "body": "van_ekko",
+  "name": "Maroota Ekko (imported body)",
+  "drop": [],
+  "erase": [
+    {
+      "pieces": true,
+      "at": [
+        -0.002,
+        0.792,
+        -1.781
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.06
+      ],
+      "max_m": 0.09,
+      "parts": "FRONT_BUMPER_GRILL_MESH_chrome",
+      "_why": "the maker's S in the grille (its own chrome piece, 1,271 triangles, 0.085 m round)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.002,
+        0.792,
+        -1.764
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.06
+      ],
+      "max_m": 0.095,
+      "parts": "FRONT_BUMPER_GRILL_MESH_blackplastic",
+      "_why": "the black plate behind the S (1,338 triangles, 0.089 m): it goes with the S, the grille's slats (0.76 m) stay"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.002,
+        0.973,
+        1.801
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.03
+      ],
+      "max_m": 0.075,
+      "parts": "BOOTDOOR_MESH_chrome",
+      "_why": "the maker's S on the tailgate (1,271 triangles, 0.069 m round)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.53,
+        0.952,
+        1.777
+      ],
+      "size": [
+        0.17,
+        0.04,
+        0.04
+      ],
+      "max_m": 0.04,
+      "parts": "BOOTDOOR_MESH_chrome",
+      "_why": "the model name lettering on the tailgate's left (four letters of about 0.037 m); their black base strip stays as trim"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.673,
+        0.278,
+        -1.174
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.05
+      ],
+      "max_m": 0.045,
+      "parts": "ALLOY_TYRE_MESH_blackplastic",
+      "_why": "the embossed mark on a centre cap (a flat 0.039 m disc of 1,223 triangles); the cap's dome (0.069 m) stays"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.669,
+        0.278,
+        -1.174
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.05
+      ],
+      "max_m": 0.045,
+      "parts": "ALLOY_TYRE_MESH_blackplastic",
+      "_why": "as the front left cap"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.673,
+        0.278,
+        1.18
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.05
+      ],
+      "max_m": 0.045,
+      "parts": "ALLOY_TYRE_MESH_blackplastic",
+      "_why": "as the front left cap"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.669,
+        0.278,
+        1.18
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.05
+      ],
+      "max_m": 0.045,
+      "parts": "ALLOY_TYRE_MESH_blackplastic",
+      "_why": "as the front left cap"
+    }
+  ],
+  "wheels": {
+    "nodes": "ALLOY_TYRE_MESH",
+    "visual": {
+      "r": "^EECO_EX_FR_ALLOY_TYRE_MESH_",
+      "l": "^EECO_EX_FL_ALLOY_TYRE_MESH_"
+    },
+    "_doc": "The file's front right (EECO_EX_FR_ALLOY_TYRE_MESH) and front left (EECO_EX_FL_ALLOY_TYRE_MESH) steel wheels with their caps and lug nuts drawn on the platform's wheel nodes (owner 2026-11-25); the rear pair is one node (EECO_EX_ALLOY_TYRE_MESH) and only measured. No caliper: the file models the brake drum ring (AutoMat_0024) inside the wheel, which spins with it.",
+    "fit": {
+      "track_m": 1.285,
+      "radius_m": 0.292
+    },
+    "_fit": "The file's wheels measure 0.277 m radius on a 1.225 m track, the sheet's 155 R13 LT 0.292 m on 1.28 and 1.29 m (5 and 4 percent off): fit scales them about their ground contact and moves them out to the sheet's mean track (wheel.mjs fitWheels, P2-451); the tyres stay inside the body side (outer face at 0.72 m, the side at 0.75)."
+  },
+  "steering": "^EECO_IN_STEERING_WHEEL_MESH",
+  "flange": "cut",
+  "belt_y": 1,
+  "rules": [
+    {
+      "part": "drop",
+      "nodes": "ALLOY_TYRE_MESH"
+    },
+    {
+      "part": "mirror_l",
+      "nodes": "^EECO_EX_FRONT_LEFT_DOOR_MESH",
+      "region": {
+        "box": [
+          [
+            -1.05,
+            1.05,
+            -1.12
+          ],
+          [
+            -0.72,
+            1.5,
+            -0.7
+          ]
+        ]
+      }
+    },
+    {
+      "part": "mirror_r",
+      "nodes": "^EECO_EX_FRONT_RIGHT_DOOR_MESH",
+      "region": {
+        "box": [
+          [
+            0.72,
+            1.05,
+            -1.12
+          ],
+          [
+            1.05,
+            1.5,
+            -0.7
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_door_fl",
+      "nodes": "^EECO_EX_FRONT_LEFT_DOOR_MESH_clearglass"
+    },
+    {
+      "part": "glass_door_fr",
+      "nodes": "^EECO_EX_FRONT_RIGHT_DOOR_MESH_clearglass"
+    },
+    {
+      "part": "glass_door_rl",
+      "nodes": "^EECO_RL_DOOR_MESH_ANIM_clearglass"
+    },
+    {
+      "part": "glass_door_rr",
+      "nodes": "^EECO_RR_DOOR_MESH_ANIM_clearglass"
+    },
+    {
+      "part": "glass_rear",
+      "nodes": "^EECO_EX_BOOTDOOR_MESH_clearglass"
+    },
+    {
+      "part": "glass_screen",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_clearglass",
+      "region": {
+        "box": [
+          [
+            -1,
+            1,
+            -1.5
+          ],
+          [
+            1,
+            1.9,
+            -0.6
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_quarter_l",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_clearglass",
+      "side": "l"
+    },
+    {
+      "part": "glass_quarter_r",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_clearglass",
+      "side": "r"
+    },
+    {
+      "part": "lens_head_l",
+      "nodes": "^EECO_EX_LIGHT_MESH_clearglass",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.5,
+            -2
+          ],
+          [
+            0,
+            1.1,
+            -1.4
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lens_head_r",
+      "nodes": "^EECO_EX_LIGHT_MESH_clearglass",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.5,
+            -2
+          ],
+          [
+            1,
+            1.1,
+            -1.4
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lens_tail_l",
+      "nodes": "^EECO_EX_LIGHT_MESH_(realightglass|reardecal|clearglass|indicator)",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.5,
+            1.4
+          ],
+          [
+            0,
+            1.2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lens_tail_r",
+      "nodes": "^EECO_EX_LIGHT_MESH_(realightglass|reardecal|clearglass|indicator)",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.5,
+            1.4
+          ],
+          [
+            1,
+            1.2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "part": "ind_fl",
+      "nodes": "^EECO_EX_LIGHT_MESH",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.7,
+            -1.35
+          ],
+          [
+            0,
+            1.1,
+            -0.95
+          ]
+        ]
+      },
+      "_why": "the side repeater on the front left wing"
+    },
+    {
+      "part": "ind_fr",
+      "nodes": "^EECO_EX_LIGHT_MESH",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.7,
+            -1.35
+          ],
+          [
+            1,
+            1.1,
+            -0.95
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_head_l",
+      "nodes": "^EECO_EX_LIGHT_MESH",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.5,
+            -2
+          ],
+          [
+            0,
+            1.1,
+            -1.4
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_head_r",
+      "nodes": "^EECO_EX_LIGHT_MESH",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0,
+            0.5,
+            -2
+          ],
+          [
+            1,
+            1.1,
+            -1.4
+          ]
+        ]
+      }
+    },
+    {
+      "part": "lamp_tail_l",
+      "nodes": "^EECO_EX_LIGHT_MESH",
+      "side": "l"
+    },
+    {
+      "part": "lamp_tail_r",
+      "nodes": "^EECO_EX_LIGHT_MESH",
+      "side": "r"
+    },
+    {
+      "part": "door_fl",
+      "nodes": "^EECO_EX_FRONT_LEFT_DOOR_MESH"
+    },
+    {
+      "part": "door_fr",
+      "nodes": "^EECO_EX_FRONT_RIGHT_DOOR_MESH"
+    },
+    {
+      "part": "door_rl",
+      "nodes": "^EECO_RL_DOOR_MESH_ANIM|^hinge_|^polySurface1_",
+      "_why": "the sliding door and its upper roller (hinge, polySurface1 at the door's front top)"
+    },
+    {
+      "part": "door_rr",
+      "nodes": "^EECO_RR_DOOR_MESH_ANIM|^hinge1_|^polySurface2_"
+    },
+    {
+      "part": "tailgate",
+      "nodes": "^EECO_EX_BOOTDOOR_MESH|^EECO_EX_LEFT_SIDE_HYDRALIC",
+      "_why": "the tailgate with its two gas struts (inside the gate when shut)"
+    },
+    {
+      "part": "interior",
+      "nodes": "^EECO_IN_"
+    },
+    {
+      "part": "grille",
+      "nodes": "^EECO_EX_FRONT_BUMPER_GRILL_MESH",
+      "region": {
+        "box": [
+          [
+            -0.8,
+            0.7,
+            -1.95
+          ],
+          [
+            0.8,
+            0.95,
+            -1.55
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bumper_f",
+      "nodes": "^EECO_EX_FRONT_BUMPER_GRILL|^EECO_EX_FOGLAMP_CAP"
+    },
+    {
+      "part": "bonnet",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_body",
+      "region": {
+        "box": [
+          [
+            -0.2,
+            0.9,
+            -1.65
+          ],
+          [
+            0.2,
+            1.15,
+            -1.35
+          ]
+        ]
+      },
+      "_why": "the bonnet is its own piece of the shell (centre y 1.02, z -1.51)"
+    },
+    {
+      "part": "wing_fl",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_body",
+      "region": {
+        "box": [
+          [
+            -0.75,
+            0.7,
+            -1.5
+          ],
+          [
+            -0.6,
+            1.0,
+            -1.25
+          ]
+        ]
+      },
+      "_why": "the front wings are their own pieces (centre x 0.67, y 0.85, z -1.37)"
+    },
+    {
+      "part": "wing_fr",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_body",
+      "region": {
+        "box": [
+          [
+            0.6,
+            0.7,
+            -1.5
+          ],
+          [
+            0.75,
+            1.0,
+            -1.25
+          ]
+        ]
+      }
+    },
+    {
+      "part": "roof",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_body",
+      "region": {
+        "box": [
+          [
+            -0.2,
+            1.35,
+            -1.1
+          ],
+          [
+            0.2,
+            1.6,
+            -0.85
+          ]
+        ]
+      },
+      "_why": "the windscreen's frame (its own piece, centre y 1.46, z -0.97)"
+    },
+    {
+      "part": "bumper_r",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH",
+      "region": {
+        "box": [
+          [
+            -0.8,
+            0.25,
+            1.6
+          ],
+          [
+            0.8,
+            0.9,
+            1.95
+          ]
+        ]
+      },
+      "_why": "the black rear bumper and the painted panel under the tailgate (pieces centred at y 0.53 and 0.85, z 1.71 to 1.75)"
+    },
+    {
+      "part": "roof",
+      "nodes": "^EECO_EX_PETROL_STANDARD_CAR_BODY_MESH_body",
+      "split": true,
+      "region": {
+        "box": [
+          [
+            -1,
+            1.72,
+            -1.3
+          ],
+          [
+            1,
+            2.2,
+            1.8
+          ]
+        ]
+      },
+      "_why": "the roof skin above the drip line: the shell's sides and roof are one piece"
+    },
+    {
+      "part": "underbody",
+      "nodes": "^EECO_EX_MACH_BLACK_MATEL"
+    },
+    {
+      "part": "quarter_l",
+      "side": "l"
+    },
+    {
+      "part": "quarter_r",
+      "side": "r"
+    },
+    {
+      "part": "roof"
+    }
+  ],
+  "parts": {
+    "door_fl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_fr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rl": {
+      "mount": {
+        "kind": "slide",
+        "dir": [
+          0,
+          0,
+          1
+        ],
+        "out_m": 0.055,
+        "travel_m": 0.76,
+        "_why": "read from the file: the door's upper roller (hinge, polySurface1) sits at its front top (y 1.65, z -0.05) and its lower arm at its front bottom (y 0.47, z 0.01), so the rails run straight back along the flat side; the door (z -0.135 to 0.855) slides back until its rear edge is 5 cm short of the tail lamp (z 1.64): 0.76 m; it first steps out 5.5 cm to clear the body"
+      }
+    },
+    "door_rr": {
+      "mount": {
+        "kind": "slide",
+        "dir": [
+          0,
+          0,
+          1
+        ],
+        "out_m": 0.055,
+        "travel_m": 0.76
+      }
+    },
+    "bonnet": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "rear",
+        "limits_deg": [
+          0,
+          50
+        ]
+      }
+    },
+    "tailgate": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "top",
+        "limits_deg": [
+          0,
+          85
+        ]
+      }
+    },
+    "mirror_l": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fl"
+      }
+    },
+    "mirror_r": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_fl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fl"
+      }
+    },
+    "glass_door_fr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_rl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rl"
+      }
+    },
+    "glass_door_rr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rr"
+      }
+    },
+    "glass_rear": {
+      "mount": {
+        "kind": "in",
+        "parent": "tailgate"
+      }
+    },
+    "lens_head_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_l"
+      }
+    },
+    "lens_head_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_r"
+      }
+    },
+    "lens_tail_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_l"
+      },
+      "budget": 150
+    },
+    "lens_tail_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_r"
+      },
+      "budget": 150
+    },
+    "lamp_tail_l": {
+      "budget": 300
+    },
+    "lamp_tail_r": {
+      "budget": 300
+    },
+    "bumper_f": {
+      "budget": 4000
+    },
+    "grille": {
+      "budget": 2000
+    },
+    "bumper_r": {
+      "budget": 3000
+    },
+    "roof": {
+      "budget": 4000
+    },
+    "underbody": {
+      "budget": 1200
+    },
+    "interior": {
+      "budget": 2500
+    }
+  },
+  "mounts": {
+    "seat_driver": [
+      0.34,
+      0.8,
+      -0.4
+    ],
+    "seat_front": [
+      -0.34,
+      0.8,
+      -0.4
+    ],
+    "seat_rear_l": [
+      -0.4,
+      0.8,
+      0.45
+    ],
+    "seat_rear_c": [
+      0,
+      0.8,
+      0.45
+    ],
+    "seat_rear_r": [
+      0.4,
+      0.8,
+      0.45
+    ],
+    "exhaust": [
+      -0.42,
+      0.22,
+      1.7
+    ],
+    "fuel_filler": [
+      -0.735,
+      0.95,
+      1.3
+    ],
+    "frame_f": [
+      0,
+      0.33,
+      -1.17
+    ],
+    "frame_r": [
+      0,
+      0.33,
+      1.18
+    ],
+    "_doc": "Seats from the file's cushions (front y 0.74 at z -0.42, the right hand drive at +x; the middle row's backs at z 0.72); frames at the file's axles (z -1.17 and 1.18)."
+  },
+  "gentle": {
+    "sides": {
+      "push_m": 0.008,
+      "sheet_m": 0.003,
+      "gap_m": 0.0005,
+      "skin_m": 0.008
+    },
+    "corners": 0,
+    "err": 0.0002,
+    "max_err": 0.0025,
+    "interior": 10000,
+    "layer_m": 0.002,
+    "normals": "surface",
+    "weld": true,
+    "mid": 12000,
+    "fine": [],
+    "part_err": {
+      "wing_fl": 0.0001,
+      "wing_fr": 0.0001,
+      "bonnet": 0.0001,
+      "tailgate": 0.0004
+    },
+    "_err": "As the Baleno (0.0002); the Eeco file's player level count is in the build report."
+  },
+  "budget": {
+    "_doc": "As the Dzire, the Yatriga and the Balloono.",
+    "l0": 262000,
+    "car": 277000,
+    "scale": 1,
+    "l1": 5000,
+    "l2": 2000,
+    "l3": 720,
+    "far": 120,
+    "wheel": [
+      4500,
+      320,
+      80,
+      30
+    ],
+    "caliper": 400
+  },
+  "glass_tint": [
+    0.03,
+    0.04,
+    0.05,
+    0.42
+  ],
+  "lamp_mask": true,
+  "roles": {
+    "LIGHT_MESH_(orange|indicator|AutoMat_0079|AutoMat_0090|decals)": 5,
+    "redbulb": 3,
+    "LIGHT_MESH_grey": 1
+  },
+  "role_clear": [
+    {
+      "parts": "^lamp_tail",
+      "below_y": 9,
+      "roles": [
+        1
+      ],
+      "set": 3,
+      "_why": "the LIGHT node's grey reflectors are one label front and rear: at the rear they are the tail lamps"
+    },
+    {
+      "parts": "^lamp_tail",
+      "below_y": 0.93,
+      "roles": [
+        3
+      ],
+      "set": 5,
+      "_why": "the tail cluster's middle cell (y 0.84 to 0.93, the amber bulb) is the indicator"
+    },
+    {
+      "parts": "^lamp_tail",
+      "below_y": 0.83,
+      "roles": [
+        5
+      ],
+      "set": 4,
+      "_why": "its lowest cell (y 0.72 to 0.82, the clear lens) is the reverse lamp"
+    }
+  ],
+  "fill": [],
+  "marks": [
+    {
+      "id": "badge_grille",
+      "cell": "maroota",
+      "on": "grille",
+      "at": [
+        -0.002,
+        0.792
+      ],
+      "end": "nose",
+      "upright": true,
+      "size": [
+        0.11,
+        0.1
+      ],
+      "_why": "P2-535 recipe: the Maroota mark over the grille's erased S and its plate"
+    },
+    {
+      "id": "badge_tail",
+      "cell": "maroota",
+      "on": "tailgate",
+      "at": [
+        -0.002,
+        0.973
+      ],
+      "end": "tail",
+      "size": [
+        0.085,
+        0.078
+      ],
+      "_why": "the Maroota mark over the tailgate's erased S"
+    },
+    {
+      "id": "plate_f",
+      "cell": "plate",
+      "on": "bumper_f",
+      "at": [
+        -0.002,
+        0.45
+      ],
+      "end": "nose",
+      "size": [
+        0.34,
+        0.085
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the invented Delhi plate over the file's blank front plate (0.33 by 0.09 m card)"
+    },
+    {
+      "id": "plate_r",
+      "cell": "plate",
+      "on": "tailgate",
+      "at": [
+        -0.002,
+        0.793
+      ],
+      "end": "tail",
+      "size": [
+        0.34,
+        0.085
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the same plate over the file's blank rear plate on the tailgate (0.32 by 0.09 m)"
+    }
+  ],
+  "needs": {
+    "_doc": "The shell, trim and seats (the chassis file's running gear is 360 kg): with van_rwd's 360 kg they make the sheet's 970 kg kerb mass. Centre of the shell's mass as mule_van (a tall one box van).",
+    "mass_kg": 610,
+    "mass_centre": {
+      "height_m": 0.78,
+      "behind_front_axle_m": 1.2
+    }
+  },
+  "classes": {},
+  "recolour": []
+}

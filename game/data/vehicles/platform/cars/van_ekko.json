@@ -1,0 +1,18 @@
+{
+  "_doc": "Build sheet van_ekko (P2-451): the Maroota Ekko, the Delhi everyday van (school runs, small shops, taxis), its body the imported model pack van_ekko (tools/vehicles/bodies/van_ekko.parts.json through the body intake, public/assets/vehicles/packs/van_ekko.glb) with the file's own steel wheels, on the van_rwd chassis (rear drive, the engine under the front seats) with the Eeco's 1.2 engine and 5-speed (k12n_eeco). extra_mass_kg is the driver. No public source gives the Eeco's 0 to 100 km/h or 100 to 0 m (the body file's sheet names the pages read): zero_100_s is van_mule's 14.3 s (P2-447: the Desire's measured 12.0 s scaled by mass over power with a driver) and brake_100_m the Desire's 44.66 m (CarDekho 2019, the same maker), both named stand-ins for the check, not Ekko figures (decisions.md 2026-11-27 P2-451). The sliding side doors open along their track (mount kind slide). The car bay: vehicle('use', {id: 'van_ekko'}); the street: --vehicle=van_ekko.",
+  "id": "van_ekko",
+  "name": "Maroota Ekko",
+  "chassis": "van_rwd",
+  "body": "van_ekko",
+  "engine": "k12n_eeco",
+  "extra_mass_kg": 75,
+  "paints": "car",
+  "_paints": "A colour of the car list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd), as the Desire, the Yatriga and the Balloono.",
+  "wear": 0.1,
+  "camera_view": "wide",
+  "rim": "steel_8",
+  "zero_100_s": 14.3,
+  "_zero_100_s": "stand-in: van_mule's 14.3 s (the Desire's 12.0 s scaled by mass over power); no public source gives the Eeco's",
+  "brake_100_m": 44.66,
+  "_brake_100_m": "stand-in: the Desire's figure (the same maker); no public source gives the Eeco's"
+}

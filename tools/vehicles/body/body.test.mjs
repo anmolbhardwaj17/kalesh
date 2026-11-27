@@ -13,10 +13,11 @@ import { keepSides } from './sides.mjs';
 import { weldCopies } from './weld.mjs';
 import { centreOffset, holesOf, loadLevel, shadeView, specksOf, VIEWS } from './shade.mjs';
 import { planesOf, validate } from './map.mjs';
-import { hingeOf } from './measure.mjs';
+import { hingeOf, slideOf } from './measure.mjs';
 import { emitterOf, lampRoles } from './lamps.mjs';
 import { recolour } from './intake.mjs';
-import { nearWheel } from './wheel.mjs';
+import { fitWheels, nearWheel } from './wheel.mjs';
+import * as THREE from 'three';
 
 const corner = (x, y, z) => [x, y, z, 0, 0, 1, 0.5, 0.5, 0.5, 0, 0, 0].slice(0, CORNER);
 const area = (poly) => {
@@ -109,6 +110,44 @@ describe('body intake', () => {
     const g = hingeOf(gate, { edge: 'top' });
     expect(g.pivot[1]).toBeCloseTo(1.69, 6);
     expect(g.axis).toEqual([-1, 0, 0]);
+  });
+
+  it('puts a sliding door on a track from its front bottom edge, out to its own side (P2-451)', () => {
+    const door = [[-0.66, 0.4, -0.13], [-0.69, 0.42, -0.13], [-0.68, 1.7, -0.1], [-0.67, 0.4, 0.86], [-0.66, 1.7, 0.86]];
+    const s = slideOf(door, { kind: 'slide', dir: [0, 0, 2], out_m: 0.055, travel_m: 0.76 });
+    expect(s.kind).toBe('slide');
+    expect(s.pivot).toEqual([-0.69, 0.4, -0.13]);
+    expect(s.axis).toEqual([0, 0, 1]);
+    expect(s.side).toBe(-1);
+    expect(s.out_m).toBe(0.055);
+    expect(s.travel_m).toBe(0.76);
+    expect(slideOf(door.map(([x, y, z]) => [-x, y, z]), { kind: 'slide' }).side).toBe(1);
+  });
+
+  it('fits a file\'s wheels to the sheet: scaled about their ground contact, moved out to the track (P2-451)', () => {
+    // two wheels in one node (a rear pair) and one alone: a ring of points round each centre, radius 0.277
+    const ring = (cx, cz) => {
+      const out = [];
+      for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; out.push(cx, 0.277 + 0.277 * Math.cos(a), cz + 0.277 * Math.sin(a)); }
+      return out;
+    };
+    const part = (label, pos) => {
+      const box = new THREE.Box3();
+      for (let i = 0; i < pos.length; i += 3) box.expandByPoint(new THREE.Vector3(pos[i], pos[i + 1], pos[i + 2]));
+      return { label, pos: Float32Array.from(pos), box };
+    };
+    const parts = [part('REAR_TYRE', [...ring(-0.6125, 1.2), ...ring(0.6125, 1.2)]), part('FL_TYRE', ring(-0.6125, -1.2)), part('BODY', [0, 1, 0])];
+    const r = fitWheels(parts, /TYRE/, { track_m: 1.28, radius_m: 0.292 });
+    expect(r.k).toBeCloseTo(0.292 / 0.277, 3);
+    const rear = parts[0].pos;
+    const ys = [];
+    for (let i = 0; i < rear.length; i += 3) ys.push(rear[i + 1]);
+    expect(Math.min(...ys)).toBeCloseTo(0, 5);
+    expect(Math.max(...ys)).toBeCloseTo(0.584, 4);
+    expect(parts[0].box.min.x).toBeCloseTo(-0.64, 4);
+    expect(parts[0].box.max.x).toBeCloseTo(0.64, 4);
+    expect((parts[1].box.min.z + parts[1].box.max.z) / 2).toBeCloseTo(-1.2, 4);
+    expect(Array.from(parts[2].pos)).toEqual([0, 1, 0]);
   });
 
   it('refuses a map with named reasons', () => {
@@ -217,6 +256,15 @@ describe('the lamps of an imported file (P2-341)', () => {
     lampRoles(['lamp_tail_l'], low, { parts: {}, role_clear: [{ parts: '^lamp_tail_', below_y: 0.7, roles: [3] }] });
     const lc = low.get('lamp_tail_l').corners;
     expect([0, 2, 3, 5].map((i) => lc[i * CORNER + CORNER - 1])).toEqual([0, 0, 4, 4]);
+    // P2-451: `set` gives the role another one, before a lens takes its lamp's top role (the Eeco's rear cluster carries
+    // the head lamps' label: role 1 becomes the tail's 3, its middle cell the indicator's 5)
+    const rear = new Map([['lamp_tail_l', { corners: [...tri(1), ...tri(1), ...tri(1)] }], ['lens_tail_l', { corners: tri(0) }]]);
+    const rc = rear.get('lamp_tail_l').corners;
+    for (let k = 0; k < rc.length; k += CORNER) rc[k + 1] = k < 3 * CORNER ? 0.88 : 0.97;
+    const rr = lampRoles(['lamp_tail_l', 'lens_tail_l'], rear, { parts: { lens_tail_l: { mount: { kind: 'in', parent: 'lamp_tail_l' } } },
+      role_clear: [{ parts: '^lamp_tail', below_y: 9, roles: [1], set: 3 }, { parts: '^lamp_tail', below_y: 0.93, roles: [3], set: 5 }] });
+    expect([0, 3, 6].map((i) => rc[i * CORNER + CORNER - 1])).toEqual([5, 3, 3]);
+    expect(rr.lens).toEqual({ lens_tail_l: 3 });
   });
   it('puts a head lamp mount at the centre of its light pieces, at their front', () => {
     const l0 = { verts: [[0, 1, -1], [0.2, 1.2, -1.1], [5, 5, -3]], cols: [[1, 1, 1], [0.9, 0.9, 0.9], [0.02, 0.02, 0.02]], custom: new Uint8Array([0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]) };
