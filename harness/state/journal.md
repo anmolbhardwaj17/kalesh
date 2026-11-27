@@ -1055,3 +1055,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 21:26 [P2-574] tagged: lane cars, look auto
 - 2026-11-27 21:26 [P2-545] start (attempt 1): Exhaust smoke looks fake: tailpipe haze and smoke that read as real exhaust
 - 2026-11-27 21:30 [P2-573] edited: accept+
+- 2026-11-27 21:30 [P2-567] partial: city_join_drive 2 of 44 drives not clean (a frame turn path cutting its own footpath corner; one drive stuck on pilot road); boot cost only measured under load. Forced past the lane limit: the follow-up P2-573 already carries these contacts (follow-up P2-573, lane map)
