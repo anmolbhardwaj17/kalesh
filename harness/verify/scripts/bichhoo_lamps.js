@@ -73,7 +73,11 @@ for (const v of ['bay_lamp_fl', 'tail_close', 'bay_front', 'bay_rear', 'bay_fron
 // 2. the paint list
 if (P.paint !== false) {
   // the distinct colours in list order (the car list holds its whites twice, P2-448)
-  const cols = [...new Set(own.colours || [])];
+  // params.pick (P2-453): indices into those distinct colours, so the sheet shows six that read apart (the car list's
+  // first two whites, #eeeeec and #e9e8e2, look the same at 1600 px)
+  const all = [...new Set(own.colours || [])];
+  const cols = Array.isArray(P.pick) ? P.pick.map((k) => all[k]).filter(Boolean) : all;
+  sum.paintSheet = cols.slice(0, 6);
   if (cols.length < 6) problems.push(`the paint list has ${cols.length} colours (6 for the sheet)`);
   for (let i = 0; i < Math.min(6, cols.length); i++) {
     await D.car('paint', { colour: cols[i] });

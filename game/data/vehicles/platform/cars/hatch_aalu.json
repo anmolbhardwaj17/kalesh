@@ -1,0 +1,19 @@
+{
+  "_doc": "Build sheet hatch_aalu (P2-453): the Maroota Aalu 800, the smallest car on Delhi's roads (parody of the 2019 to 2023 Maruti Suzuki Alto 800), its body the imported model pack hatch_aalu (tools/vehicles/bodies/hatch_aalu.parts.json through the body intake, public/assets/vehicles/packs/hatch_aalu.glb) with the file's own 12 in steel wheels under their covers, on the mono_fwd chassis with the 0.8 F8D three-cylinder (f8d_48, its gearbox a stand-in: no published ratios). extra_mass_kg is the driver. No public source gives the 2019 to 2023 car's 0 to 100 km/h or 100 to 0 m (the body file's sheet names the pages read): zero_100_s is the 14.37 s of a 2016 test of the car before the facelift (the same F8D engine and 5-speed, P2-446's notes), a named stand-in; brake_100_m is mono_fwd's 44.5 m (the Dzire and Ertiga sheets), a named stand-in. Neither is an Aalu figure (decisions.md 2026-11-27 P2-453). The car bay: vehicle('use', {id: 'hatch_aalu'}); the street: --vehicle=hatch_aalu.",
+  "id": "hatch_aalu",
+  "name": "Maroota Aalu 800",
+  "chassis": "mono_fwd",
+  "body": "hatch_aalu",
+  "engine": "f8d_48",
+  "extra_mass_kg": 75,
+  "paints": "car",
+  "_paints": "A colour of the car list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd), as the other imported family cars.",
+  "wear": 0.1,
+  "camera_view": "wide",
+  "rim": "steel_8",
+  "_rim": "the code wheel design used only where the file's own wheels are not drawn; the pack draws the file's steel wheel with its full cover",
+  "zero_100_s": 14.37,
+  "_zero_100_s": "stand-in: a 2016 test of the Alto 800 before the facelift (same F8D engine and gearbox); no public source times the 2019 to 2023 car",
+  "brake_100_m": 44.5,
+  "_brake_100_m": "stand-in: mono_fwd's stop_from_100_m (the Dzire's 44.66 and the Ertiga's 44.49 m); no public source gives the Alto 800's"
+}

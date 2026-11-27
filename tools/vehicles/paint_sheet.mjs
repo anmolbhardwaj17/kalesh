@@ -2,7 +2,7 @@
 // The paint sheet of a platform car (P2-341): the six shots of one view in the six colours of its paint list
 // (harness/verify/scripts/bichhoo_lamps.js writes p2341_paint_<i>_<tag>.png), three across and two down, each with
 // its colour named, as one JPEG of about 1600 px for reading.
-//   node tools/vehicles/paint_sheet.mjs [--tag bichhoo] [--list suv] [--shots <dir>] [--out <file>]
+//   node tools/vehicles/paint_sheet.mjs [--tag bichhoo] [--list suv] [--pick 0,2,3,5,6,7] [--shots <dir>] [--out <file>]
 // --list: the vehicle set's paint list the shots were painted from, its distinct colours in order (P2-448: car)
 // Default shots harness/reports/shots, out harness/reports/cars/suv_bichhoo/paint_sheet_<tag>.jpg.
 import fs from 'node:fs';
@@ -17,7 +17,10 @@ const arg = (k, d) => {
 const tag = arg('--tag', 'bichhoo');
 const dir = path.resolve(ROOT, arg('--shots', 'harness/reports/shots'));
 const out = path.resolve(ROOT, arg('--out', `harness/reports/cars/suv_bichhoo/paint_sheet_${tag}.jpg`));
-const colours = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/vehicles/vehicle_set.json'), 'utf8')).paints[arg('--list', 'suv')].filter((c, i, a) => a.indexOf(c) === i);
+const listColours = JSON.parse(fs.readFileSync(path.join(ROOT, 'game/data/vehicles/vehicle_set.json'), 'utf8')).paints[arg('--list', 'suv')].filter((c, i, a) => a.indexOf(c) === i);
+// --pick 0,2,3,5,6,7 (P2-453): the indices the shots were painted with (bichhoo_lamps.js params.pick)
+const pick = arg('--pick', null);
+const colours = pick ? pick.split(',').map((k) => listColours[Number(k)]) : listColours;
 const W = 533;
 const H = 300;
 const tiles = [];
