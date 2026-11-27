@@ -14,6 +14,8 @@ const RECIPES := {
 	"war_memorial": preload("res://world/landmarks/recipes/war_memorial.gd"),
 	"princely_house": preload("res://world/landmarks/recipes/princely_house.gd"),
 	"jain_temple": preload("res://world/landmarks/recipes/jain_temple.gd"),
+	# (P2-371) Gurdwara Sis Ganj Sahib's front on the Chowk and the fountain chowk before it
+	"gurudwara": preload("res://world/landmarks/recipes/gurudwara.gd"),
 	# (P2-364) the buildings inside the Red Fort's walls, a landmark of their own beside the fort (interior_of)
 	"red_fort_interior": preload("res://world/landmarks/recipes/red_fort_interior.gd"),
 }

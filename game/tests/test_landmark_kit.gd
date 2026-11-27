@@ -41,6 +41,9 @@ static func cases() -> Array:
 		{"id": "lal_mandir", "tier": "marker", "height": 26.0, "yaw": 92.8, "worship": true, "kit": {"recipe": "jain_temple",
 			"body": [[[-15, -20], [15, -20], [15, 20], [-15, 20]]], "temple": {"sides": [{"a": [-15, -20], "b": [15, -20], "streetM": 3},
 			{"a": [15, -20], "b": [15, 20], "streetM": 26}, {"a": [15, 20], "b": [-15, 20], "streetM": -1}, {"a": [-15, 20], "b": [-15, -20], "streetM": -1}]}}},
+		# P2-371: Gurdwara Sis Ganj Sahib, its front on the Chowk to the north (bearing 4), the fountain chowk before it
+		{"id": "sis_ganj", "tier": "signature", "height": 28.5, "yaw": 3.6, "worship": true, "kit": {"recipe": "gurudwara",
+			"body": [[[-40, -18.5], [40, -18.5], [40, 18.5], [-40, 18.5]]], "gurudwara": {"frontDeg": 4.0, "fountain": [-37.0, 0.0, -30.0], "alongDeg": 93.1}}},
 		{"id": "cp_circle", "tier": "hero", "height": 11.5, "yaw": 0.0, "kit": {"recipe": "cp_circle", "sectors": [
 			{"r0": 140.0, "r1": 215.0, "a0": 10.0, "a1": 55.0, "base": 1.0, "band": "inner"},
 			{"r0": 250.0, "r1": 300.0, "a0": 200.0, "a1": 240.0, "base": 2.0, "band": "outer"}]}},
@@ -359,3 +362,20 @@ func test_the_lal_mandir_roof_is_lit_and_worn() -> void:
 		t.ok(lighter >= 12.0, "lal_mandir level %d: %.0f m2 bleached lighter by the sun (12 at least)" % [lod, lighter])
 		# the coping all round: 140 m of parapet at 0.45 m
 		t.ok(coping >= 140.0 * 0.4, "lal_mandir level %d: the coping is a band %.0f m2 (0.4 m all round at least)" % [lod, coping])
+
+
+## P2-371: Gurdwara Sis Ganj Sahib (a signature) under its tier's triangle budget: level 0 at most 12,000 (the bake's
+## lodSlots for a signature), the far levels each fewer than the one before; the counts printed for the task report.
+func test_the_sis_ganj_levels_fit_the_signature_budget() -> void:
+	var lm: Dictionary = {}
+	for c: Dictionary in cases():
+		if c.id == "sis_ganj":
+			lm = c
+	var r := KitBuild.build(lm)
+	var tris := []
+	for lv: Dictionary in r.levels:
+		tris.append(int(lv.triangles))
+	print("  sis_ganj triangles by level: %s, parts at level 0: %s" % [str(tris), str((r.levels[0].partTriangles as Dictionary))])
+	t.ok(int(tris[0]) <= 12000, "level 0: %d triangles, 12,000 at most for a signature" % tris[0])
+	t.ok(int(tris[1]) <= 1500, "level 1 (180 to 700 m): %d triangles, 1,500 at most for a signature" % tris[1])
+	t.ok((r.get("colliders", []) as Array).size() >= 4, "level 0 has the body, the steps and the fountain's plinth as colliders")
