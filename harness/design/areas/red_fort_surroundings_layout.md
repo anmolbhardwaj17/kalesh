@@ -51,3 +51,7 @@ Matched: the fort wall and Lahori Gate (hero landmark), the moat line, lawns wes
 ## Checkable facts (P2-147)
 
 The checkable facts of this study, with the owner corrections, are in `red_fort_surroundings_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).
+
+## Zone sheet check of PD-S1 (P2-600, 2026-11-28)
+
+The PD-S1 box (tiles 4_-19 and 4_-20, km x 1.0 to 1.25, y 4.5 to 5.0) holds the inside of the fort east of Chhatta Chowk: the crossing [1.064, 4.759], the Naubat Khana (way/80429900), the barracks museums and the south lawns, on set pieces only (foot, closed in free roam). Lahori Gate [1] with the flag (way/80429907, [0.909, 4.762]), most of Chhatta Chowk [2] (way/80429800, [0.970, 4.766]) and the west rampart lie 30 to 120 m west of the box, in the PD-01 tiles, so the M65 set must grow west (an owner question in plan_B3.json B3-PDS1-F). Salimgarh [19] (way/80431096) is backdrop 340 m north of the box. The zone sheet is the place `pds1` of `harness/data/blueprints/red_fort_surroundings.json`, its facts are `pds1_*` in `red_fort_surroundings_layout_facts.json`.

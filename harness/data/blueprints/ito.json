@@ -1,0 +1,4533 @@
+{
+ "_doc": "Blueprint of the drawn area ito (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks, clear rings or restyle yet (the first area task of each zone in plan_B6.json adds the restyle and rebakes), so the bake changes nothing. It holds the B6 zone study places it01 (ITO crossing), it02 (press row) and its1 (the High Court), the B7 places it03 (Feroz Shah Kotla), it04 (the Purana Qila lake and the zoo gate) and it05 (Raj Ghat), which the bake ignores, and the batch deltas b6_delta and b7_delta. it02, its1, it03, it04 and it05 stand outside the drawn area ito (x 1.15 to 1.98, y 1.36 to 1.90 today) and stay here only until their fronts tasks draw press_row_zafar_marg, high_court_sher_shah_road, feroz_shah_kotla, purana_qila_lake and raj_ghat (a blueprint whose area is not drawn throws in the bake).",
+ "area": "ito",
+ "evidence": "ito.md (C1 to C11, 2022 to 2026, and the P2-584 top-up), ito_layout.md; press_row_zafar_marg.md and high_court_sher_shah_road.md (P2-584); feroz_shah_kotla.md, purana_qila_lake.md and raj_ghat.md (P2-584); feroz_shah_kotla.md, purana_qila_lake.md and raj_ghat.md (P2-584) for the places outside the area; each place names its own photos",
+ "blocks": [],
+ "it01": {
+  "_doc": "The IT-01 zone study (P2-598): the ITO crossing, the Metro gate, Thana Indraprastha, the office compounds of IP Estate and the sightlines to the skywalk and Vikas Minar. Tiles 4_-7, 4_-8, 5_-7, 5_-8 (x 1.0 to 1.5, y 1.5 to 2.0). Same keys as the cp places (format note `_places` in _format.json); the bake ignores this place and reads only blocks, clear and restyle (this blueprint has none yet: B6-IT01-F adds the restyle, widens the drawn area ito west to x 1.0 so the Metro gate and Deen Dayal Upadhyay Road are inside it, and rebakes). Its own target: target board entry it01_ito_crossing (harness/design/target/IT-01/), never the golden street look. Real points come from OSM (data/pilot_centre/osm.json, osmBase 2026-11-14) projected with tools/geo/projection.ts geoToWorld (km x = x / 1000, km y = -z / 1000); world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2. Both anchors stand just outside the tile box: the ITO Skywalk (OSM way/854903774) runs from y 1.42 south to y 1.22 and Vikas Minar (OSM way/358590976, Wikidata Q112109001) stands at x 1.61 to 1.64, 110 m east of the box edge; the views look at them from inside the box. Confidence: high for the road plan, the Metro station point and the named office footprints; medium for the crossing dressing (2022 to 2025 photos of its feeder roads, owner photos 01 to 07 of the skywalk); low for the Thana plot (an invented hub: the real I.P. Estate police station, OSM way/293395747 at km 1.487, 1.372, is 130 m south of the box) and every ground floor use.",
+  "zone": "IT-01",
+  "task": "P2-598",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/ito_layout.md (Plan [1] to [19]), ito.md (C1 to C11, the street-level top-up, the IT-01 reference top-up of P2-584), owner photos harness/design/reference/owner/ito/01 to 07; the block sheet row IT-01; the IT-01 target frames (harness/data/target_board.json it01_ito_crossing)",
+  "corridor": {
+   "x": [
+    1,
+    1.5
+   ],
+   "y": [
+    1.5,
+    2
+   ],
+   "lengthM": 1650,
+   "_note": "Bahadur Shah Zafar Marg through the box (a pair south of the crossing, a divided road north of it), the crossing itself (Lala Ramcharan Aggarwal Chowk in the data), Indraprastha Marg east to x 1.5, Deen Dayal Upadhyay Road and the Inderprastha Marg arm west, the IP Estate service lanes"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "zafar_south": "Bahadur Shah Zafar Marg south of the crossing: southbound w1376441631.0 to .3 (6.6 m) and northbound w582776169.0 (10 m) with w1425536280.0, from the crossing [1.165, 1.632] to the box edge [1.164, 1.506]; the skywalk crosses it 90 m south of the box",
+   "zafar_north": "Bahadur Shah Zafar Marg north of the crossing: northbound w293530130.0 to .4 and southbound w80499263.5 to .8 (6.6 m each, about 15 m between centres) to the box edge at y 2.0, where IT-02 takes over",
+   "crossing": "the crossing ring w154354144.0, w28103829.0, w293530134.0, w447130905.0 (6.6 m) round [1.165, 1.643]; the police post OSM node/13644328933 at [1.132, 1.607]",
+   "indraprastha_marg": "Indraprastha Marg (Vikas Marg in the sheet), eastbound w778549698.0 to .2 and westbound w370543237.4 to .6 (6.6 m), the link w707647494.0 and the left slip w1364932968.0 (4.5 m), from the crossing east to x 1.5; past the box it reaches the Ring Road and the ITO flyover at x 1.71",
+   "ddu_road": "Deen Dayal Upadhyay Road w154353378.0 and the Inderprastha Marg arm w116431919.0 (6.6 m) west from the crossing; the wide one way w38699583.0 (19.8 m) from the south pair to the west arm",
+   "ip_estate": "the IP Estate service lanes w707647493.0, w763523299.0, w686888442.0 (3.5 m) between the office compounds"
+  },
+  "section": {
+   "_doc": "Every street of IT-01 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "zafar_south",
+     "pieces": [
+      "w1376441631.0",
+      "w1376441631.1",
+      "w1376441631.2",
+      "w1376441631.3",
+      "w582776169.0",
+      "w1425536280.0"
+     ],
+     "name": "Bahadur Shah Zafar Marg, south of the crossing (to the skywalk)",
+     "width_m": [
+      6.6,
+      10
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 241,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       10,
+       11
+      ],
+      "median": [
+       2,
+       3
+      ],
+      "footway": [
+       3,
+       4
+      ],
+      "clear_way": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "4_-7"
+     ],
+     "photo": "wanted: a dated street photo of the crossing and the skywalk from the road (2019 or later; ito.md says none is free); owner photos ito/01 to 07 show the skywalk",
+     "rows": [
+      {
+       "part": "median",
+       "photos": "a raised median with a black and yellow kerb, shrubs, double-arm lamp poles 35 to 45 m apart"
+      },
+      {
+       "part": "east edge",
+       "photos": "Engineers Bhawan and ICAI behind a compound wall and hedge"
+      }
+     ],
+     "note": "The photos show three lanes a side; the signed pieces are 6.6 and 10 m: the median and the footways take the difference, never the road."
+    },
+    {
+     "lane": "crossing",
+     "pieces": [
+      "w154354144.0",
+      "w28103829.0",
+      "w293530134.0",
+      "w447130905.0"
+     ],
+     "name": "the ITO crossing (Lala Ramcharan Aggarwal Chowk in the data)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 65,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       20,
+       30
+      ],
+      "footway": [
+       3,
+       4
+      ],
+      "clear_way": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "4_-7"
+     ],
+     "photo": "it01_day_p3 (2022-08-30, Safdar Hashmi Marg: barricades, a police car, zebras); wanted: the crossing itself",
+     "rows": [
+      {
+       "part": "signals",
+       "photos": "signal poles on every corner, stop lines and zebras, orange police barricades at the mouths"
+      },
+      {
+       "part": "police post",
+       "photos": "the police post on the south-west corner (OSM node/13644328933)"
+      }
+     ]
+    },
+    {
+     "lane": "zafar_north",
+     "pieces": [
+      "w293530130.0",
+      "w293530130.1",
+      "w293530130.2",
+      "w293530130.3",
+      "w80499263.6",
+      "w80499263.7",
+      "w80499263.8",
+      "w447130906.0"
+     ],
+     "name": "Bahadur Shah Zafar Marg, north of the crossing (the Metro gate side)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 487,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       9,
+       11
+      ],
+      "median": [
+       3,
+       6
+      ],
+      "footway": [
+       3,
+       4
+      ],
+      "clear_way": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "4_-7",
+      "4_-8"
+     ],
+     "photo": "it01_day_p1 (2022-11-23, the ITO Metro entrance)",
+     "rows": [
+      {
+       "part": "west kerb",
+       "photos": "the Metro gate canopy, scooters on the ramp, autos waiting"
+      },
+      {
+       "part": "east edge",
+       "photos": "Pearey Lal Bhawan behind its wall and gate"
+      }
+     ]
+    },
+    {
+     "lane": "indraprastha_marg",
+     "pieces": [
+      "w778549698.0",
+      "w778549698.1",
+      "w778549698.2",
+      "w370543237.4",
+      "w370543237.5",
+      "w370543237.6",
+      "w707647494.0",
+      "w1364932968.0"
+     ],
+     "name": "Indraprastha Marg (Vikas Marg), east to the Ring Road",
+     "width_m": [
+      4.5,
+      6.6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 627,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       10,
+       11
+      ],
+      "median": [
+       2,
+       3
+      ],
+      "verge": [
+       1,
+       2
+      ],
+      "footway": [
+       2.5,
+       3
+      ],
+      "clear_way": [
+       2,
+       2.5
+      ]
+     },
+     "tile": [
+      "4_-7",
+      "5_-7"
+     ],
+     "photo": "it01_day_p2 (2025-02-15, Vikas Minar); ito.md C1, C2 (2022-07-08)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "compound walls with gates and guard booths, trees, grey concrete tile footpaths with tree pits"
+      },
+      {
+       "part": "median",
+       "photos": "kerbed median painted black and yellow, shrubs, tall double-arm poles"
+      }
+     ]
+    },
+    {
+     "lane": "ddu_road",
+     "pieces": [
+      "w154353378.0",
+      "w116431919.0",
+      "w38699583.0"
+     ],
+     "name": "Deen Dayal Upadhyay Road and the west arm",
+     "width_m": [
+      6.6,
+      19.8
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 308,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       7,
+       10
+      ],
+      "footway": [
+       2,
+       3
+      ],
+      "clear_way": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "4_-7"
+     ],
+     "photo": "it01_dusk_p1 (2022-08-30, Todarmal Lane at 18:26: the brick wall and green board of the Mandi House side)",
+     "rows": [
+      {
+       "part": "north edge",
+       "photos": "office and press compounds behind walls, bus stops"
+      }
+     ]
+    },
+    {
+     "lane": "ip_estate",
+     "pieces": [
+      "w707647493.0",
+      "w763523299.0",
+      "w686888442.0"
+     ],
+     "name": "the IP Estate service lanes",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 363,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       3.5,
+       6
+      ],
+      "footway": [
+       0,
+       1.5
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "4_-7",
+      "5_-7"
+     ],
+     "photo": "ito.md C3 to C5 (2022-08-30, office compounds under trees)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "gates, guard booths, parked cars under neem and rain trees, a tea stall at a gate"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "X1",
+    "side": "road",
+    "x": [
+     1.14,
+     1.19
+    ],
+    "y": [
+     1.62,
+     1.67
+    ],
+    "what": "the ITO crossing: signals, zebras, refuges, orange police barricades, the police post on the south-west corner, a blue direction gantry on each arm",
+    "buildings": "none",
+    "frontage": "the corners of the four compounds",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it01_day_p3 (2022); ito.md street-level top-up; police post OSM node/13644328933"
+   },
+   {
+    "id": "M1",
+    "side": "west",
+    "x": [
+     1.12,
+     1.15
+    ],
+    "y": [
+     1.66,
+     1.71
+    ],
+    "what": "the ITO Metro gate (Violet Line, OSM node/9584236508, Wikidata Q19580817): a canopy over the stair and ramp on the west kerb of Bahadur Shah Zafar Marg, Bittu's morning stand of autos, a tea stall",
+    "buildings": "the station canopy; office walls behind",
+    "frontage": "the gate, the ramp, a railing",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "it01_day_p1 (2022-11-23); landmark registry ito_q19580817"
+   },
+   {
+    "id": "T1",
+    "side": "north-east",
+    "x": [
+     1.18,
+     1.25
+    ],
+    "y": [
+     1.67,
+     1.72
+    ],
+    "what": "Thana Indraprastha, the cop's hub (desk, lock-up, yard; interiors come with their missions): a three storey police station block behind a wall and gate, a yard with police jeeps and an impounded car",
+    "buildings": "a plastered police block of 3 floors with a flat roof and a blue and red board, a barrack at the back",
+    "frontage": "a gate with a guard booth and a barrier on Indraprastha Marg",
+    "trades": [],
+    "evidence": "block sheet IT-01 interiors; confidence low: invented place (the real I.P. Estate police station, OSM way/293395747, is at km 1.487, 1.372, outside the box)"
+   },
+   {
+    "id": "O1",
+    "side": "south-east",
+    "x": [
+     1.196,
+     1.285
+    ],
+    "y": [
+     1.579,
+     1.62
+    ],
+    "what": "Engineers Bhawan (OSM way/1450202669) and ICAI Bhawan (way/1491701685): office slabs behind a compound wall and hedge, a canteen at the gate",
+    "buildings": "6 to 10 storey concrete slabs with window bands",
+    "frontage": "wall, gate, guard booth, hedge, trees",
+    "trades": [
+     "eatery"
+    ],
+    "evidence": "OSM footprints; ito_layout.md Plan [13]; ito.md C3 to C5"
+   },
+   {
+    "id": "O2",
+    "side": "north",
+    "x": [
+     1.183,
+     1.349
+    ],
+    "y": [
+     1.713,
+     1.852
+    ],
+    "what": "Pearey Lal Bhawan (OSM way/289908175) and the MSO Building (way/351787579): offices in walled plots under a dense canopy, a bank branch in a ground floor",
+    "buildings": "4 to 12 storey slabs, grey concrete and tinted glass, AC boxes",
+    "frontage": "walls, gates and guard booths; name letters on the facades",
+    "trades": [
+     "bank"
+    ],
+    "evidence": "OSM footprints; ito_layout.md Plan [7], [8]; ito.md street-level top-up (Shakti Sadan, PWD and Police HQ fronts)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     1,
+     1.13
+    ],
+    "y": [
+     1.62,
+     1.8
+    ],
+    "what": "the compounds on Deen Dayal Upadhyay Road west of the crossing: offices and institutions behind walls, bus stops",
+    "buildings": "4 to 10 storey office blocks",
+    "frontage": "walls and gates",
+    "trades": [],
+    "evidence": "ito.md street-level top-up; confidence low for the plot edges (the fronts task reads them off OSM)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of IT-01: the skywalk and Vikas Minar behind it. Both stand just outside the tile box, so the anchor task builds the skywalk north end and its stair tower over Bahadur Shah Zafar Marg and checks the Vikas Minar recipe (B6-IT01-A2) from the views it01_skywalk and it01_vikas_minar.",
+   "skywalk": {
+    "osm": "way/854903774",
+    "at": [
+     1.13,
+     1.33
+    ],
+    "x": [
+     1.06,
+     1.223
+    ],
+    "y": [
+     1.218,
+     1.416
+    ],
+    "world": [
+     1751.6,
+     -862.8
+    ],
+    "note": "the ITO Skywalk: an enclosed steel walkway on piers, about 535 m in all, from the ITO side over Bahadur Shah Zafar Marg and Mathura Road to Pragati Maidan, with stair and lift towers; its north end is 84 m south of the box (y 1.416); owner photos ito/01 to 07; library infra_fob_b* is the kit"
+   },
+   "vikas_minar": {
+    "osm": "way/358590976",
+    "wikidata": "Q112109001",
+    "at": [
+     1.623,
+     1.639
+    ],
+    "world": [
+     2244.6,
+     -1171.8
+    ],
+    "note": "the 23 storey slab of the Delhi Development Authority at the east end of Indraprastha Marg (x 1.611 to 1.641, y 1.622 to 1.651), 110 m east of the box: the end of the it01_vikas_minar and it01_ring_run views; window grid and wires (it01_day_p2, 2025)"
+   },
+   "metro_gate": {
+    "osm": "node/9584236508",
+    "wikidata": "Q19580817",
+    "at": [
+     1.134,
+     1.695
+    ],
+    "world": [
+     1755.6,
+     -1227.8
+    ],
+    "note": "the ITO Metro station point; the gate canopies stand on the west kerb of Bahadur Shah Zafar Marg at about [1.147, 1.69] (B4 delta kind metro_gate_kiosk)"
+   },
+   "police_post": {
+    "osm": "node/13644328933",
+    "at": [
+     1.132,
+     1.607
+    ],
+    "world": [
+     1753.6,
+     -1139.8
+    ],
+    "note": "the Lala Ramcharan Aggarwal Chowk police post at the south-west corner of the crossing (M03 barricade at ITO)"
+   },
+   "thana": {
+    "at": [
+     1.215,
+     1.695
+    ],
+    "world": [
+     1836.6,
+     -1227.8
+    ],
+    "note": "Thana Indraprastha gate on Indraprastha Marg (plot T1, invented place)"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "vikas_minar_east",
+    "what": "Vikas Minar at the end of Indraprastha Marg (views it01_vikas_minar, it01_ring_run)",
+    "band": "Indraprastha Marg y 1.64 to 1.69 from x 1.2 to 1.5",
+    "rule": "no hoarding, gantry or tree crown across the road axis between x 1.3 and 1.5 above 6 m; the median trees stay under 8 m there"
+   },
+   {
+    "id": "skywalk_south",
+    "what": "the skywalk crossing the road south of the crossing (view it01_skywalk)",
+    "band": "Bahadur Shah Zafar Marg x 1.15 to 1.19, y 1.5 to 1.56",
+    "rule": "no gantry or hoarding across the road in the band; the bus stop stays on the kerb"
+   },
+   {
+    "id": "crossing_open",
+    "what": "the crossing read as one open space (view it01_crossing)",
+    "band": "the crossing ring x 1.14 to 1.19, y 1.62 to 1.67",
+    "rule": "no kiosk, tree or parked vehicle inside the ring; barricades only at the mouths"
+   }
+  ],
+  "wires": {
+   "what": "few overhead wires on the main roads (cables underground); bundles along the service lanes and on Vikas Minar (it01_day_p2)",
+   "rule": "no cable across Bahadur Shah Zafar Marg or Indraprastha Marg"
+  },
+  "parking": {
+   "what": "cars inside the compounds and nose to tail on the service lanes, autos at the Metro gate, police jeeps at the Thana and the post, DTC buses at the stops",
+   "evidence": "ito_layout.md Parking [15], [16]; it01_day_p1 (scooters at the Metro ramp)"
+  },
+  "signage": {
+   "scripts": "English and Hindi, the green street boards in three scripts",
+   "mix": "60% institutional name boards in metal or painted letters on walls and facades, 25% painted and acrylic boards at kiosks and canteens, 15% flex notices; blue direction gantries on the arms (ito_layout.md Signage); no shop rows"
+  },
+  "trades": {
+   "_doc": "IT-01 has no shop rows (ito facts offices_no_shop_rows): a tea stall at the Metro gate, an office canteen at a gate and a bank branch in an office ground floor.",
+   "kit": {
+    "offices": "office",
+    "note": "all fronts on the office kit behind compound walls; the Thana on the office kit with a police board"
+   },
+   "rows": [
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the tea stall at the Metro gate",
+     "plots": [
+      "M1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "an office canteen at the Engineers Bhawan gate",
+     "plots": [
+      "O1"
+     ]
+    },
+    {
+     "trade": "bank",
+     "card": "tex_room_chandni_chowk_main_bank_net",
+     "what": "a bank branch in an office ground floor",
+     "plots": [
+      "O2"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b6_delta",
+   "props": [
+    "lm_vikas_minar",
+    "sign_gantry"
+   ],
+   "library": [
+    "infra_fob_b4_fobs",
+    "wall_compound",
+    "plot_gate",
+    "plot_guard_hut",
+    "parked_sedan",
+    "parked_police_van",
+    "parked_auto",
+    "parked_scooter",
+    "traffic_bus",
+    "veg_tree_neem",
+    "veg_tree_rain_tree",
+    "veg_bush_hedge"
+   ],
+   "from_batches": [
+    "metro_gate_kiosk"
+   ],
+   "polish": [
+    "lamp_highmast"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Indraprastha Marg (ring it01_avenue, both edges), of Bahadur Shah Zafar Marg in the box (ring it01_zafar, both edges), and once at the crossing and the Metro gate.",
+   "props": {
+    "avenue": {
+     "_doc": "per 100 m of Indraprastha Marg per edge",
+     "wall_compound": [
+      8,
+      14
+     ],
+     "_wall_compound": "compound walls on both edges (ito facts compounds)",
+     "plot_gate": [
+      0,
+      2
+     ],
+     "plot_guard_hut": [
+      0,
+      2
+     ],
+     "veg_tree_neem": [
+      3,
+      6
+     ],
+     "veg_tree_rain_tree": [
+      1,
+      3
+     ],
+     "veg_bush_hedge": [
+      4,
+      10
+     ],
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "road_sign": [
+      1,
+      2
+     ],
+     "parked_sedan": [
+      0,
+      4
+     ],
+     "sign_gantry": [
+      0,
+      1
+     ],
+     "_sign_gantry": "a blue direction gantry on each arm (ito facts institutional_signs)"
+    },
+    "zafar": {
+     "_doc": "per 100 m of Bahadur Shah Zafar Marg in the box per edge",
+     "wall_compound": [
+      6,
+      12
+     ],
+     "veg_tree_neem": [
+      3,
+      6
+     ],
+     "veg_bush_hedge": [
+      2,
+      6
+     ],
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "bus_stop": [
+      0,
+      1
+     ],
+     "plot_barricade": [
+      0,
+      3
+     ],
+     "parked_auto": [
+      0,
+      4
+     ]
+    },
+    "once": {
+     "crossing": {
+      "traffic_signal": [
+       4,
+       6
+      ],
+      "plot_barricade": [
+       6,
+       14
+      ],
+      "_plot_barricade": "orange police barricades at the mouths (it01_day_p3)",
+      "police_booth": [
+       1,
+       1
+      ],
+      "parked_police_van": [
+       1,
+       2
+      ],
+      "sign_gantry": [
+       2,
+       4
+      ]
+     },
+     "metro_gate": {
+      "metro_gate_kiosk": [
+       1,
+       2
+      ],
+      "_metro_gate_kiosk": "B4 delta kind, used here",
+      "tea_stall": [
+       1,
+       1
+      ],
+      "parked_scooter": [
+       6,
+       15
+      ],
+      "parked_auto": [
+       3,
+       8
+      ]
+     },
+     "thana": {
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "parked_police_van": [
+       2,
+       4
+      ]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json IT-01 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "heavy: DTC buses, cars, autos and two-wheelers at the crossing, convoys toward the flyover, police vehicles at the barricades",
+      "evidence": "ito.md Vendors and street life, Parking; it01_day_p3"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "office hours day 15 to 60 at the crossing and the Metro gate, 5 to 20 on Indraprastha Marg; dusk the evening rush; night 0 to 10 (guards, the tea stall)",
+      "evidence": "ito.md (office commuters, journalists, tea stalls); it01_day_p1, p3"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "commuters streaming to the Metro, people walking in the road at the crossing, police at the barricades, guards at the gates, a tea queue",
+      "evidence": "ito.md Footpaths, Vendors"
+     },
+     "12": {
+      "what": "animals",
+      "from": "a street dog on a verge, crows and pigeons",
+      "evidence": "ito.md street-level top-up (a dog asleep on the verge)"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json IT-01: 7 eye views (6 at 1.7 m, it01_ring_run at 1.4 m in a car) and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone IT-01)",
+   "board": "harness/data/benchmark.json views it01_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone IT-01",
+   "target": "harness/data/target_board.json it01_ito_crossing"
+  },
+  "landmarks": [
+   {
+    "name": "ITO Skywalk",
+    "pick": "block sheet anchor",
+    "where": "OSM way/854903774, km x 1.06 to 1.22, y 1.22 to 1.42: its north end 84 m south of the IT-01 box",
+    "status": "built by B6-IT01-A (the north end and the span over Bahadur Shah Zafar Marg); the rest toward Pragati Maidan is IT-04 and B7 edge"
+   },
+   {
+    "name": "Vikas Minar",
+    "pick": "block sheet anchor",
+    "where": "OSM way/358590976, Wikidata Q112109001, km 1.623, 1.639: 110 m east of the box",
+    "status": "a recipe of its own, B6-IT01-A2"
+   },
+   {
+    "name": "ITO and IP flyovers (pilot structures)",
+    "pick": "edge structure",
+    "where": "the ITO Flyover on the Ring Road at km x 1.71 (final_network.json level 1, w70220645.0 and the ramps w70237513.0, w70237514.0), 210 m east of the box; the IP flyover further south on the Ring Road",
+    "status": "pilot structures, already in the bake; seen in it01_ring_run; nothing to build here"
+   },
+   {
+    "name": "Mandi House (Blue and Violet Line)",
+    "pick": "edge station with a gate",
+    "where": "OSM node/6539894856 (Q6748047) at 28.62561 N, 77.23420 E, about km 0.48, 1.42, 544 m from the IT-01 crossing; gates 1 to 4 (OSM node/6191428420, node/6191428414, node/11973744661, node/11973750071)",
+    "status": "outside the box: its gate front goes with the Mandi House side (CP and IT edge), not this batch build"
+   },
+   {
+    "name": "Supreme Court (Blue Line)",
+    "pick": "edge station, no gate",
+    "where": "OSM node/6539894857 (Q7237614) at 28.62348 N, 77.24253 E, about km 1.25, 1.05, 329 m from the crossing (south)",
+    "status": "seen only: no gate, nothing to build in this batch"
+   },
+   {
+    "name": "Indraprastha (Blue Line)",
+    "pick": "edge station with a gate",
+    "where": "OSM node/6537193575 (Q6026956) at 28.62060 N, 77.24955 E, about km 1.95, 0.85 on the Ring Road, 798 m from the crossing",
+    "status": "gate front only, on the Ring Road: B6-IT01-D places the gate canopy at its OSM point if the Ring Road tile is drawn, else a FOLLOW-UP of the Ring Road batch"
+   },
+   {
+    "name": "Tilak Bridge halt",
+    "pick": "edge station (rail halt)",
+    "where": "OSM node/1988513599 (Q12432167) at 28.62812 N, 77.23740 E, about km 0.76, 1.70, 220 m west of the box edge",
+    "status": "platform and board: B6-IT01-D builds the board at the road end; the platform is the rail lane"
+   }
+  ],
+  "uses": "M03 (barricade at ITO, Cop), M09, M25 (chai pe charcha, Driver), M45 (Maa, Cop), M53 (chakka jam, Driver); crash and barricade calls; the flyover sprint"
+ },
+ "it02": {
+  "_doc": "The IT-02 zone study (P2-598): press row on Bahadur Shah Zafar Marg, Khooni Darwaza in the median, the medical college gate, Shaheedi Park and the newspaper lot. Tiles 4_-9, 4_-10, 4_-11 (x 1.0 to 1.25, y 2.0 to 2.75). The place stays in ito.json until B6-IT02-F draws the area press_row_zafar_marg in areas.geojson, moves this place into its own blueprint and facts file and renames press_row_zafar_marg_layout_study.md to _layout.md (a blueprint whose area is not drawn throws in the bake). The signed zone ring (harness/design/map/roads/districts/IT.json zones IT-02) is the road strip between the carriageways plus a bump east at y 2.45 to 2.63; the newspaper buildings on the east side lie just outside that ring, inside the box. Real points from OSM (data/pilot_centre/osm.json) projected with tools/geo/projection.ts. Confidence: high for the road plan, the gate footprint and the named press footprints (Pratap Bhawan, Gulab Bhawan, Times House, Express Building on the east side; the medical college on the west); medium for Khooni Darwaza (2021 photo) and the hospital gate (2021 dusk photo); low for the newspaper fronts (no free dated photo: the ITO slab family stands in) and the gate position of the medical college.",
+  "zone": "IT-02",
+  "task": "P2-598",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/press_row_zafar_marg_layout_study.md (Plan [1] to [5]), press_row_zafar_marg.md (C1 to C6, 2021 to 2022); the block sheet row IT-02; the IT-02 target frames (harness/data/target_board.json it02_press_row_zafar_marg)",
+  "corridor": {
+   "x": [
+    1,
+    1.25
+   ],
+   "y": [
+    2,
+    2.75
+   ],
+   "lengthM": 1900,
+   "_note": "Bahadur Shah Zafar Marg as a one way pair (6.6 m each, 15 to 35 m between centres, Khooni Darwaza in the median at y 2.56), the lane to Kotla east at y 2.45 to 2.48, the press service lanes and the medical college lanes"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "zafar_pair": "Bahadur Shah Zafar Marg: northbound (west) w293530130.5 to .9, southbound (east) w80499263.1 to .4 (6.6 m each) from the box edge y 2.0 to y 2.75; the median holds Khooni Darwaza between x 1.115 and 1.143 at y 2.56",
+   "kotla_lane": "the lane east to the Kotla side w97230892.0 (6 m) from [1.143, 2.477] and Kotla Road w763018855.2 (6 m) at the south-west corner",
+   "press_service": "the press service lanes w1133067684.0, w289908178.1 to .3, w163794641.0 and .1 (3.5 m): the newspaper lot behind the Express building",
+   "mamc_lanes": "the medical college lanes w1253163155.0, w1079396537.1, w686914641.0, w686914642.0, w686914643.0 (3.5 m) on the west"
+  },
+  "section": {
+   "_doc": "Every street of IT-02 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "zafar_pair",
+     "pieces": [
+      "w293530130.5",
+      "w293530130.6",
+      "w293530130.7",
+      "w293530130.8",
+      "w293530130.9",
+      "w80499263.1",
+      "w80499263.2",
+      "w80499263.3",
+      "w80499263.4"
+     ],
+     "name": "Bahadur Shah Zafar Marg (press row)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1236,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       9,
+       11
+      ],
+      "median": [
+       8,
+       25
+      ],
+      "footway": [
+       3,
+       4
+      ],
+      "clear_way": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "4_-9",
+      "4_-10",
+      "4_-11"
+     ],
+     "photo": "it02_day_p1 (2021-09-28, Khooni Darwaza in its median); wanted: a dated street photo of press row (2019 or later)",
+     "rows": [
+      {
+       "part": "median",
+       "photos": "a grass median with Khooni Darwaza on its island, an iron railing, a red ASI board on a post"
+      },
+      {
+       "part": "east edge",
+       "photos": "the newspaper compounds behind walls with gates and guard booths"
+      },
+      {
+       "part": "west edge",
+       "photos": "the medical college wall and its gate under a blue arched board"
+      }
+     ],
+     "note": "The photos read about four lanes and a raised median; the signed pair is 6.6 m each: the wide median and the footways take the difference, never the road."
+    },
+    {
+     "lane": "kotla_lane",
+     "pieces": [
+      "w97230892.0",
+      "w763018855.2"
+     ],
+     "name": "the lane to the Kotla side and Kotla Road",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 102,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       5,
+       7
+      ],
+      "footway": [
+       1,
+       2
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "4_-10"
+     ],
+     "photo": "wanted: a dated photo of the lane east of Shaheedi Park (2019 or later)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "walls of the park and the stadium side, parked cars"
+      }
+     ]
+    },
+    {
+     "lane": "press_service",
+     "pieces": [
+      "w1133067684.0",
+      "w289908178.1",
+      "w289908178.2",
+      "w289908178.3",
+      "w163794641.0",
+      "w163794641.1"
+     ],
+     "name": "the press service lanes (the newspaper lot)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 456,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       3.5,
+       6
+      ],
+      "footway": [
+       0,
+       1
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "4_-9",
+      "4_-10"
+     ],
+     "photo": "wanted: a dated photo of a newspaper loading yard on the road (2019 or later)",
+     "rows": [
+      {
+       "part": "yard",
+       "photos": "van bays, paper bundles, a loading dock (block sheet: delivery vans at dawn)"
+      }
+     ]
+    },
+    {
+     "lane": "mamc_lanes",
+     "pieces": [
+      "w1253163155.0",
+      "w1079396537.1",
+      "w686914641.0",
+      "w686914642.0",
+      "w686914643.0"
+     ],
+     "name": "the medical college lanes",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 354,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       3.5,
+       6
+      ],
+      "footway": [
+       1,
+       2
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "4_-10",
+      "4_-11"
+     ],
+     "photo": "it02_dusk_p1 (2021-10-22, the medical college entry at 18:04)",
+     "rows": [
+      {
+       "part": "gate",
+       "photos": "a sliding iron gate under a blue arched name board, lamps lit, walkers and a bike"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "K1",
+    "side": "median",
+    "x": [
+     1.122,
+     1.14
+    ],
+    "y": [
+     2.551,
+     2.569
+    ],
+    "what": "Khooni Darwaza on its grass island in the median: a squat rubble gate about 6 m high with a pointed arch and a black grille, an iron railing round the island, a red ASI board on a post",
+    "buildings": "the gate (OSM way/464253914, Wikidata Q3535259, ASI N-DL-12)",
+    "frontage": "the railing and the grass island, a path on one side",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it02_day_p1 (2021-09-28); landmark registry khooni_darwaza_q3535259"
+   },
+   {
+    "id": "P1",
+    "side": "east",
+    "x": [
+     1.148,
+     1.214
+    ],
+    "y": [
+     1.991,
+     2.288
+    ],
+    "what": "press row: Pratap Bhawan (OSM way/289908173), Gulab Bhawan (way/289908164), Times House (way/289908177) and the Express Building (way/289908162), newspaper offices behind walls; roof name letters carry invented paper names (no real masthead)",
+    "buildings": "6 to 10 storey concrete and glass slabs with a van bay at the ground floor and a name frame on the roof",
+    "frontage": "walls with gates, guard booths and booms, 10 to 20 m back",
+    "trades": [],
+    "evidence": "OSM footprints; press_row_zafar_marg_layout_study.md Plan [3]; confidence low for the fronts (the ITO slab family stands in)"
+   },
+   {
+    "id": "N1",
+    "side": "east",
+    "x": [
+     1.163,
+     1.212
+    ],
+    "y": [
+     2.023,
+     2.084
+    ],
+    "what": "NewsTez, the invented channel of M29: its studio and edit room in the Gulab Bhawan plot (interiors come with M29), a lit name board on the gate",
+    "buildings": "the Gulab Bhawan slab",
+    "frontage": "a gate with a lit NewsTez board and an OB van",
+    "trades": [],
+    "evidence": "block sheet IT-02 interiors (M29); invented tenant"
+   },
+   {
+    "id": "L1",
+    "side": "east",
+    "x": [
+     1.144,
+     1.207
+    ],
+    "y": [
+     2.185,
+     2.298
+    ],
+    "what": "the newspaper lot behind the Express building: van bays, paper bundles at dawn, a loading dock",
+    "buildings": "a low shed and the back of the press slab",
+    "frontage": "the service lane",
+    "trades": [],
+    "evidence": "block sheet IT-02 interiors (the newspaper lot); press_row_zafar_marg.md Parking"
+   },
+   {
+    "id": "H1",
+    "side": "west",
+    "x": [
+     1.06,
+     1.11
+    ],
+    "y": [
+     2.26,
+     2.34
+    ],
+    "what": "the Maulana Azad Medical College gate (campus OSM way/289405082, Wikidata Q6792427): a blue arched name board over a sliding gate in a long brick wall, ambulances, the chai stall of M09, a chemist across the gate",
+    "buildings": "hospital and college blocks of 3 to 6 floors behind the wall",
+    "frontage": "the brick wall, the gate, two lamp poles and a white flood",
+    "trades": [
+     "tea_stall",
+     "chemist"
+    ],
+    "evidence": "it02_dusk_p1 (2021-10-22); confidence low for the gate position on the road (the fronts task reads it off OSM)"
+   },
+   {
+    "id": "G1",
+    "side": "east",
+    "x": [
+     1.156,
+     1.25
+    ],
+    "y": [
+     2.302,
+     2.461
+    ],
+    "what": "Shaheedi Park (OSM way/289694487): an iron railing, busts of martyrs on plinths under trees, lawns",
+    "buildings": "none",
+    "frontage": "a railing on a low wall, a gate",
+    "trades": [],
+    "quiet": true,
+    "evidence": "OSM footprint; confidence medium for the dressing (general knowledge)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of IT-02: Khooni Darwaza, a dark gate in the median. Its footprint is the OSM way of the landmark registry; the anchor task builds it from the 2021 photo and the 197 m2 footprint.",
+   "khooni_darwaza": {
+    "osm": "way/464253914",
+    "wikidata": "Q3535259",
+    "asi": "N-DL-12",
+    "at": [
+     1.133,
+     2.561
+    ],
+    "world": [
+     1754.6,
+     -2093.8
+    ],
+    "note": "the gate on its island between the carriageways (x 1.122 to 1.140, y 2.551 to 2.569): rubble stone, a pointed arch, a black grille, about 6 m high; the grass island, its railing and the red ASI board (B6 delta asi_board)"
+   },
+   "press_letters": {
+    "at": [
+     1.17,
+     2.225
+    ],
+    "world": [
+     1791.6,
+     -1757.8
+    ],
+    "note": "the roof name frame of the tallest press building (B6 delta kit_roof_letters), invented paper names"
+   },
+   "mamc_gate": {
+    "at": [
+     1.108,
+     2.3
+    ],
+    "world": [
+     1729.6,
+     -1832.8
+    ],
+    "note": "the medical college gate and its blue arched board (M09: the chai stall)"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "khooni_median",
+    "what": "Khooni Darwaza on its island from both footways (views it02_khooni_gate, it02_khooni_close)",
+    "band": "the median x 1.115 to 1.143, y 2.50 to 2.62",
+    "rule": "no tree, lamp or sign on the island within 15 m of the gate; median trees thinned 30 m either side"
+   },
+   {
+    "id": "press_roofline",
+    "what": "the roof name frames of press row from the east footway (view it02_press_row)",
+    "band": "the east edge x 1.148 to 1.214, y 2.0 to 2.3",
+    "rule": "street trees under the name frames (crowns below 12 m); no hoarding on the walls"
+   }
+  ],
+  "wires": {
+   "what": "few overhead wires; a cable bundle along the service lanes",
+   "rule": "no cable across Bahadur Shah Zafar Marg"
+  },
+  "parking": {
+   "what": "delivery vans at the press gates at dawn, an OB van at NewsTez, ambulances and bikes at the hospital gate, no public car park",
+   "evidence": "press_row_zafar_marg_layout_study.md Parking; it02_dusk_p1"
+  },
+  "signage": {
+   "scripts": "English and Hindi; the green street boards in three scripts",
+   "mix": "60% official (red ASI boards, blue hospital boards, yellow no-parking discs, green direction boards), 30% name boards and roof letters (invented paper names), 10% notices"
+  },
+  "trades": {
+   "_doc": "IT-02 has no shop rows: a tea stall and a chemist at the medical college gate.",
+   "kit": {
+    "offices": "office",
+    "note": "press slabs on the office kit; the gate island is landmark ground"
+   },
+   "rows": [
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the chai stall at the medical college gate (M09)",
+     "plots": [
+      "H1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist opposite the hospital gate",
+     "plots": [
+      "H1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b6_delta",
+   "props": [
+    "lm_khooni_darwaza",
+    "asi_board",
+    "kit_roof_letters"
+   ],
+   "library": [
+    "wall_compound",
+    "plot_gate",
+    "plot_guard_hut",
+    "parked_van",
+    "traffic_ambulance",
+    "parked_scooter",
+    "veg_tree_neem",
+    "veg_tree_peepal",
+    "veg_bush_hedge"
+   ],
+   "from_batches": [
+    "newspaper_stand"
+   ],
+   "polish": [
+    "paper_bundle_stack"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Bahadur Shah Zafar Marg in the box (ring it02_zafar, both edges) and once at the gate island, the hospital gate and the newspaper lot.",
+   "props": {
+    "zafar": {
+     "_doc": "per 100 m of the road per edge",
+     "wall_compound": [
+      6,
+      12
+     ],
+     "plot_gate": [
+      0,
+      2
+     ],
+     "plot_guard_hut": [
+      0,
+      1
+     ],
+     "veg_tree_neem": [
+      2,
+      5
+     ],
+     "veg_tree_peepal": [
+      0,
+      2
+     ],
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "bus_stop": [
+      0,
+      1
+     ],
+     "parked_van": [
+      0,
+      3
+     ],
+     "_parked_van": "delivery vans at the press gates (block sheet: vans at dawn)",
+     "road_sign": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "khooni_island": {
+      "lm_khooni_darwaza": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "wall_railing": [
+       8,
+       14
+      ],
+      "_wall_railing": "the railing round the island (it02_day_p1)",
+      "veg_bush_hedge": [
+       2,
+       6
+      ]
+     },
+     "mamc_gate": {
+      "tea_stall": [
+       1,
+       1
+      ],
+      "traffic_ambulance": [
+       0,
+       2
+      ],
+      "parked_scooter": [
+       4,
+       12
+      ],
+      "lamp_street_pole": [
+       2,
+       2
+      ]
+     },
+     "paper_lot": {
+      "parked_van": [
+       2,
+       6
+      ],
+      "newspaper_stand": [
+       0,
+       1
+      ],
+      "_newspaper_stand": "B4 delta kind, used here at the lot gate"
+     },
+     "press_roofs": {
+      "kit_roof_letters": [
+       3,
+       4
+      ],
+      "_kit_roof_letters": "one name frame per press slab (P1)"
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json IT-02 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "buses and cars at speed, autos, ambulances at the hospital gate, newspaper vans at dawn",
+      "evidence": "press_row_zafar_marg.md Parking; it02_day_p3"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 3 to 20 on the footways, 10 to 40 at the hospital gate; dusk 5 to 25 (it02_dusk_p1 at 18:04); night 0 to 6 (guards)",
+      "evidence": "it02_dusk_p1 (2021-10-22); press_row_zafar_marg_layout_study.md Vehicles and crowd"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "patients and staff at the hospital gate, a chai queue, journalists at the press gates, guards on stools",
+      "evidence": "press_row_zafar_marg.md Vendors"
+     },
+     "12": {
+      "what": "animals",
+      "from": "crows and pigeons on the gate, a dog on the median grass",
+      "evidence": "general"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json IT-02: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone IT-02)",
+   "board": "harness/data/benchmark.json views it02_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone IT-02",
+   "target": "harness/data/target_board.json it02_press_row_zafar_marg"
+  },
+  "landmarks": [
+   {
+    "name": "Khooni Darwaza",
+    "pick": "block sheet anchor",
+    "where": "OSM way/464253914, Wikidata Q3535259, km 1.133, 2.561, in the median",
+    "status": "built by B6-IT02-A"
+   },
+   {
+    "name": "Delhi Gate",
+    "pick": "edge landmark (PD-11)",
+    "where": "OSM way/973086054, Wikidata Q5253759, km 1.087, 3.135: 385 m north of the IT-02 box",
+    "status": "belongs to PD-11 (B3); the road meets it at the north edge"
+   },
+   {
+    "name": "Feroz Shah Kotla ruins",
+    "pick": "neighbour zone IT-03 (B7)",
+    "where": "east of Shaheedi Park beyond the stadium side",
+    "status": "B7, nothing here"
+   }
+  ],
+  "uses": "M09 (Khanna says drop it, Cop: the chai stall), M29 (media trial, Fixer: NewsTez studio and edit room); chain 1; the missing page hunt"
+ },
+ "its1": {
+  "_doc": "The IT-S1 zone study (P2-598): the High Court on Sher Shah Road, outside and approach only (reach S: 3 or 4 views; the court corridor and registry room come with M46 on the interior kit P3-014). Tile 2_1 (x 0.5 to 0.75, y -0.5 to -0.25). The place stays in ito.json until B6-ITS1-F draws the area high_court_sher_shah_road in areas.geojson, moves this place into its own blueprint and facts file and renames high_court_sher_shah_road_layout_study.md to _layout.md. STAND-IN: every photo is the Supreme Court of India on Tilak Marg (P2-584), labelled so in each file; no free dated photo of the High Court exists on Commons. Real points from OSM (data/pilot_centre/osm.json): the compound way/138946116 is named Delhi High Court (tagged landuse=allotments in OSM, a tag error) and spans km x 0.536 to 0.810, y -0.609 to -0.303; Wikidata Q1184183 (Delhi High Court, from data/pilot_centre/wikidata.json joined by label: check it on the anchor task) puts its point at 28.608953 N, 77.236199 E, km 0.660, -0.437. Sher Shah Road (drive status in the signed map, open to walkers) runs along the north edge; the court lanes inside are set pieces, open to walkers only in the mission. Confidence: high for the road plan and the compound outline; low for the building form and the dome (stand-in photos and general knowledge).",
+  "zone": "IT-S1",
+  "task": "P2-598",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/high_court_sher_shah_road_layout_study.md (Plan [1] to [5]), high_court_sher_shah_road.md (C1 to C5, stand-in photos of the Supreme Court, 2019); the block sheet row IT-S1; the IT-S1 target frames (harness/data/target_board.json its1_high_court)",
+  "corridor": {
+   "x": [
+    0.5,
+    0.75
+   ],
+   "y": [
+    -0.5,
+    -0.25
+   ],
+   "lengthM": 700,
+   "_note": "Sher Shah Road (a one way pair, 6.6 m each, along the north edge of the court) and the court lanes inside the compound (set pieces)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "sher_shah_road": "Sher Shah Road: eastbound w24563446.1, w43540281.1 and westbound w677663227.2, .3 (6.6 m, drive status) from [0.543, -0.255] to [0.815, -0.385]",
+   "court_lanes": "the court lanes, set status, foot only: Justice Sunanda Bhandare Marg w116046165.2 (6 m) on the west, w1562150141.0 and w993538710.2 (3.5 m) inside the compound"
+  },
+  "section": {
+   "_doc": "Every street of IT-S1 inside its box. width_m: signed; photos_m: the stand-in photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "sher_shah_road",
+     "pieces": [
+      "w24563446.1",
+      "w43540281.1",
+      "w677663227.2",
+      "w677663227.3"
+     ],
+     "name": "Sher Shah Road",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 441,
+     "status": "drive",
+     "photos_m": {
+      "carriageway": [
+       9,
+       11
+      ],
+      "median": [
+       1.5,
+       3
+      ],
+      "footway": [
+       2.5,
+       4
+      ],
+      "clear_way": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "2_1"
+     ],
+     "photo": "wanted: a dated photo of Sher Shah Road at the High Court (2019 or later); its1_dusk_p1 (2019-01-08) is the stand-in setting",
+     "rows": [
+      {
+       "part": "south edge",
+       "photos": "the court wall and a green railing, a hedge behind, the gate with barriers; stalls at the wall (HC, general knowledge)"
+      },
+      {
+       "part": "median",
+       "photos": "black and yellow kerb, zebras at the gate (general knowledge)"
+      }
+     ]
+    },
+    {
+     "lane": "court_lanes",
+     "pieces": [
+      "w116046165.2",
+      "w1562150141.0",
+      "w993538710.2"
+     ],
+     "name": "the court lanes (set)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "in_box_m": 401,
+     "status": "set",
+     "photos_m": {
+      "carriageway": [
+       3.5,
+       6
+      ],
+      "footway": [
+       0,
+       2
+      ],
+      "clear_way": [
+       2,
+       4
+      ]
+     },
+     "tile": [
+      "2_1"
+     ],
+     "photo": "its1_day_p3 (2019-07-19, the lawn and hedge, stand-in)",
+     "rows": [
+      {
+       "part": "car park",
+       "photos": "rows of cars to the railing, orange post lamps (its1_day_p1, stand-in)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "C1",
+    "side": "south",
+    "x": [
+     0.56,
+     0.78
+    ],
+    "y": [
+     -0.55,
+     -0.38
+    ],
+    "what": "the court block: cream plaster and red sandstone bands, 3 to 4 floors with wings either side, a central dome on a red drum (the anchor), an entrance porch with steps",
+    "buildings": "the court block (form STAND-IN from the Supreme Court photos); block 2 at OSM node/4408057290 (km 0.618, -0.535) behind it",
+    "frontage": "the porch, the lawn and hedge, the car park",
+    "trades": [],
+    "evidence": "its1_day_p1, p2 (2019, stand-in); OSM way/138946116; Wikidata Q1184183 point"
+   },
+   {
+    "id": "K1",
+    "side": "south",
+    "x": [
+     0.6,
+     0.74
+    ],
+    "y": [
+     -0.38,
+     -0.33
+    ],
+    "what": "the car park in front: rows of lawyers' cars between the railing and the hedge, orange post lamps",
+    "buildings": "none",
+    "frontage": "the green railing at about 25 m from the road",
+    "trades": [],
+    "quiet": true,
+    "evidence": "its1_day_p1, its1_dusk_p1 (2019, stand-in); layout study Plan [3]"
+   },
+   {
+    "id": "G1",
+    "side": "south",
+    "x": [
+     0.69,
+     0.71
+    ],
+    "y": [
+     -0.36,
+     -0.34
+    ],
+    "what": "the guarded gate on Sher Shah Road: barriers, a bag-check booth, police, the M46 entry",
+    "buildings": "a booth and a gate frame",
+    "frontage": "the gate in the wall",
+    "trades": [],
+    "evidence": "layout study Plan [2]; general knowledge"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [
+     0.62,
+     0.69
+    ],
+    "y": [
+     -0.345,
+     -0.33
+    ],
+    "what": "the stall row outside the wall: tea, photocopy and typing, law books, lawyers' gowns on a rail",
+    "buildings": "tarp stalls and tin kiosks against the wall",
+    "frontage": "the footway",
+    "trades": [
+     "tea_stall",
+     "photocopy",
+     "bookshop"
+    ],
+    "evidence": "high_court_sher_shah_road.md Vendors (general knowledge, not in the stand-in photos)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of IT-S1: the court dome. Its spot: the Wikidata point of the court (km 0.660, -0.437), inside the OSM compound; the anchor task checks it against the OSM building footprints and satellite before building.",
+   "court_dome": {
+    "wikidata": "Q1184183",
+    "osm": "way/138946116",
+    "at": [
+     0.66,
+     -0.437
+    ],
+    "world": [
+     1281.6,
+     904.2
+    ],
+    "note": "a cream dome on a red sandstone drum with small chhatris and a flagpole, about 12 m across, over the court block (STAND-IN form from its1_day_p2, the Supreme Court dome)"
+   },
+   "gate": {
+    "at": [
+     0.7,
+     -0.345
+    ],
+    "world": [
+     1321.6,
+     812.2
+    ],
+    "note": "the M46 gate on Sher Shah Road (G1)"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "dome_over_car_park",
+    "what": "the dome over the car park and hedge from Sher Shah Road (views its1_front, its1_approach)",
+    "band": "the car park x 0.6 to 0.74, y -0.38 to -0.33",
+    "rule": "no tree crown above 8 m in the car park on the dome axis; no hoarding on the railing"
+   }
+  ],
+  "wires": {
+   "what": "none: a Lutyens edge with cables underground",
+   "rule": "no cable across Sher Shah Road"
+  },
+  "parking": {
+   "what": "dense car rows in the car park, autos and police jeeps at the gate, a bus stop outside",
+   "evidence": "its1_day_p1 (2019, stand-in); layout study Parking"
+  },
+  "signage": {
+   "scripts": "English and Hindi",
+   "mix": "70% official (gate boards, parking letters, the court name in metal letters), 30% stall boards (photocopy, typing, notary; texts invented)"
+  },
+  "trades": {
+   "_doc": "IT-S1 has no shopfronts: the stall row at the wall.",
+   "kit": {
+    "offices": "office",
+    "note": "the court block is a landmark recipe; the stalls are tarp and tin kiosks"
+   },
+   "rows": [
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the tea stall at the court wall",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "photocopy",
+     "card": "tex_room_ito_photocopy_net",
+     "night": "tex_room_ito_photocopy_night",
+     "new": true,
+     "what": "a photocopy and typing kiosk: a copier, a typist on a stool, stamp paper and forms on a rack",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "a law book stall",
+     "plots": [
+      "S1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b6_delta",
+   "props": [
+    "lm_high_court"
+   ],
+   "library": [
+    "wall_hedge",
+    "parked_sedan",
+    "parked_police_van",
+    "plot_booth",
+    "veg_bush_hedge",
+    "veg_tree_neem"
+   ],
+   "from_batches": [],
+   "polish": [
+    "gown_rail_stall"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Sher Shah Road in the box (ring its1_front, the court side) and once at the gate and the stall row.",
+   "props": {
+    "front": {
+     "_doc": "per 100 m of Sher Shah Road, court side",
+     "wall_railing": [
+      8,
+      14
+     ],
+     "_wall_railing": "the green railing (its1_day_p1, stand-in)",
+     "wall_hedge": [
+      6,
+      12
+     ],
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "parked_sedan": [
+      10,
+      30
+     ],
+     "_parked_sedan": "the car park rows (its1_day_p1)"
+    },
+    "once": {
+     "gate": {
+      "lm_high_court": [
+       1,
+       1
+      ],
+      "plot_booth": [
+       1,
+       2
+      ],
+      "plot_barricade": [
+       2,
+       4
+      ],
+      "police_booth": [
+       1,
+       1
+      ],
+      "parked_police_van": [
+       1,
+       2
+      ]
+     },
+     "stalls": {
+      "stall_tarp": [
+       3,
+       6
+      ],
+      "tea_stall": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json IT-S1 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "cars at speed on Sher Shah Road, lawyers' cars turning in, autos and police jeeps at the gate",
+      "evidence": "high_court_sher_shah_road.md Parking"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 10 to 60 at the gate and the stalls (dense at 10:00 and 16:00), dusk 3 to 15, night 0 to 4 (guards)",
+      "evidence": "high_court_sher_shah_road_layout_study.md Vehicles and crowd (general knowledge)"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "lawyers in black and white walking in pairs, clerks with files, people queuing at the bag check, stall keepers typing",
+      "evidence": "high_court_sher_shah_road.md Vendors"
+     },
+     "12": {
+      "what": "animals",
+      "from": "crows on the railing, a dog by the tea stall",
+      "evidence": "general"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json IT-S1: 4 eye views (outside and approach; its1_approach at 1.4 m in a car) and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone IT-S1)",
+   "board": "harness/data/benchmark.json views its1_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone IT-S1",
+   "target": "harness/data/target_board.json its1_high_court"
+  },
+  "landmarks": [
+   {
+    "name": "The High Court dome",
+    "pick": "block sheet anchor",
+    "where": "Wikidata Q1184183 point km 0.660, -0.437 in OSM way/138946116",
+    "status": "built by B6-ITS1-A from stand-in photos (labelled); an owner photo of the real front is wanted"
+   },
+   {
+    "name": "Purana Qila Road junction",
+    "pick": "edge item",
+    "where": "about 396 m east of IT-S1 toward Purana Qila (IT-04, B7)",
+    "status": "seen only on the its1_approach run; nothing to build here"
+   },
+   {
+    "name": "Sher Shah Suri Gate",
+    "pick": "edge landmark",
+    "where": "OSM way/973075861, Wikidata Q29860622, km 0.939, -0.468: 190 m east of the box",
+    "status": "IT-04 and B7"
+   },
+   {
+    "name": "Jaipur House (National Gallery of Modern Art)",
+    "pick": "neighbour landmark",
+    "where": "OSM way/369650195, km 0.483, -0.308, 17 m west of the box edge; library kind lm_jaipur_house",
+    "status": "already a library landmark; seen from its1_north_walk, nothing to build here"
+   }
+  ],
+  "uses": "M46 (bulldozers, converge: Danny forges the stay order here)"
+ },
+ "b6_delta": {
+  "_doc": "The one delta list of batch B6 for IT-01, IT-02 and IT-S1 (P2-598). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B6 props round with one critic batch (plan_B6.json B6-PROPS). library: kinds the library has but asset set PD-01 does not (nothing to make). from_batches: kinds an earlier batch delta makes (used here, made there). polish: the rest, rows for the golden polish batch P2-308. trades_new: the new room net cards of the batch. The bake ignores this object (no zone field).",
+  "batch": "B6",
+  "task": "P2-598",
+  "zones": [
+   "IT-01",
+   "IT-02",
+   "IT-S1"
+  ],
+  "props": [
+   {
+    "kind": "lm_khooni_darwaza",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "IT-02"
+    ],
+    "what": "Khooni Darwaza: a squat rubble stone gate about 6 m high and 15 m long on a 197 m2 footprint, one pointed arch with a black iron grille, stair openings, lime wash gone, dark stains under the arch, plant roots in the joints, on a grass island with an iron railing",
+    "photos": "it02_day_p1 (2021-09-28); press_row_zafar_marg.md C1",
+    "for": "B6-IT02-A (the anchor)"
+   },
+   {
+    "kind": "lm_vikas_minar",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "IT-01"
+    ],
+    "what": "Vikas Minar: a 23 storey slab on a narrow footprint (OSM way/358590976, about 30 by 30 m), a dense window grid in concrete frames, a top crown, AC boxes and cable bundles on the face",
+    "photos": "it01_day_p2 (2025-02-15)",
+    "for": "B6-IT01-A2 (the sightline anchor)"
+   },
+   {
+    "kind": "lm_high_court",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "IT-S1"
+    ],
+    "what": "the High Court front: a cream plaster court block of 3 to 4 floors with red sandstone bands and a deep cornice, wings either side, a central dome on a red drum with four small chhatris and a flagpole, an entrance porch with steps (STAND-IN form from the Supreme Court photos, labelled)",
+    "photos": "its1_day_p1, p2, p3, its1_dusk_p1 (2019, stand-in: the Supreme Court of India); wanted: an owner photo of the High Court front",
+    "for": "B6-ITS1-A (the anchor)"
+   },
+   {
+    "kind": "kit_roof_letters",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "IT-02",
+     "IT-01"
+    ],
+    "what": "a roof name frame: a steel lattice on a flat roof carrying tall individual letters (invented paper and office names), lit white or red at night",
+    "photos": "wanted: a dated photo of a press building roof sign on Bahadur Shah Zafar Marg (2019 or later); ito_layout.md Signage (name letters on facades)",
+    "for": "B6-IT02-F (press row) and B6-IT01-F (office names)"
+   },
+   {
+    "kind": "asi_board",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "IT-02"
+    ],
+    "what": "the red ASI name board on a post: a rectangular red sheet with white Hindi and English text (invented wording: the protected monument notice), on a steel post with a small notice plate",
+    "photos": "it02_day_p1 (2021, the board at Khooni Darwaza); press_row_zafar_marg.md C6 (2021, the Delhi Gate board)",
+    "for": "B6-IT02-A; reused by the B7 heritage zones"
+   },
+   {
+    "kind": "sign_gantry",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "IT-01"
+    ],
+    "what": "a blue overhead direction gantry: a steel truss over the carriageway on two posts with blue boards and white text and arrows in English and Hindi (place names of the map)",
+    "photos": "ito_layout.md Signage (blue direction gantries); wanted: a dated photo of an ITO gantry (2019 or later)",
+    "for": "B6-IT01-D (the arms of the crossing)"
+   }
+  ],
+  "library": [
+   {
+    "kind": "infra_fob_b4_fobs",
+    "source": "code_parametric",
+    "zones": [
+     "IT-01"
+    ],
+    "what": "the skywalk span over Bahadur Shah Zafar Marg (the foot bridge kit b4 with edges, faces, piers and soffits)"
+   },
+   {
+    "kind": "wall_compound",
+    "source": "code_parametric",
+    "zones": [
+     "IT-01",
+     "IT-02"
+    ],
+    "what": "office and press compound walls"
+   },
+   {
+    "kind": "wall_hedge",
+    "source": "code_parametric",
+    "zones": [
+     "IT-S1"
+    ],
+    "what": "the court hedge"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "IT-01",
+     "IT-02"
+    ],
+    "what": "compound gates"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "IT-01",
+     "IT-02"
+    ],
+    "what": "guard booths at the gates"
+   },
+   {
+    "kind": "plot_booth",
+    "source": "code_model",
+    "zones": [
+     "IT-S1"
+    ],
+    "what": "the bag-check booth"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "owner_upload",
+    "zones": [
+     "IT-01",
+     "IT-S1"
+    ],
+    "what": "compound and car park rows"
+   },
+   {
+    "kind": "parked_police_van",
+    "source": "owner_upload",
+    "zones": [
+     "IT-01",
+     "IT-S1"
+    ],
+    "what": "police at the crossing, the Thana and the court gate"
+   },
+   {
+    "kind": "parked_auto",
+    "source": "owner_upload",
+    "zones": [
+     "IT-01"
+    ],
+    "what": "autos at the Metro gate"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "owner_upload",
+    "zones": [
+     "IT-01",
+     "IT-02"
+    ],
+    "what": "scooters at the Metro ramp and the hospital gate"
+   },
+   {
+    "kind": "parked_van",
+    "source": "owner_upload",
+    "zones": [
+     "IT-02"
+    ],
+    "what": "newspaper vans at the press gates and the lot"
+   },
+   {
+    "kind": "traffic_bus",
+    "source": "owner_upload",
+    "zones": [
+     "IT-01"
+    ],
+    "what": "DTC buses at the stops"
+   },
+   {
+    "kind": "traffic_ambulance",
+    "source": "owner_upload",
+    "zones": [
+     "IT-02"
+    ],
+    "what": "ambulances at the hospital gate"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "IT-01",
+     "IT-02",
+     "IT-S1"
+    ],
+    "what": "the avenue canopy"
+   },
+   {
+    "kind": "veg_tree_rain_tree",
+    "source": "code_model",
+    "zones": [
+     "IT-01"
+    ],
+    "what": "the big compound trees"
+   },
+   {
+    "kind": "veg_tree_peepal",
+    "source": "code_model",
+    "zones": [
+     "IT-02"
+    ],
+    "what": "peepal over the gate island"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": [
+     "IT-01",
+     "IT-02",
+     "IT-S1"
+    ],
+    "what": "compound hedges and the island planting"
+   }
+  ],
+  "from_batches": [
+   {
+    "kind": "metro_gate_kiosk",
+    "batch": "B4 (cp_inner_circle.json b4_delta)",
+    "what": "the ITO Metro gate canopies (IT-01)"
+   },
+   {
+    "kind": "newspaper_stand",
+    "batch": "B4 (cp_inner_circle.json b4_delta)",
+    "what": "the paper stand at the lot gate (IT-02)"
+   },
+   {
+    "kind": "kerb_paint_yb",
+    "batch": "B5 polish row",
+    "what": "black and yellow median kerbs on every road of the batch"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "lamp_highmast",
+    "source": "code_parametric",
+    "zones": [
+     "IT-01"
+    ],
+    "what": "a high mast lamp at the crossing (ito.md Street lamps); lamp_street_pole stands in",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "paper_bundle_stack",
+    "source": "code_model",
+    "zones": [
+     "IT-02"
+    ],
+    "what": "stacks of tied newspaper bundles at the lot at dawn; kit_goods_cartons stands in",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "gown_rail_stall",
+    "source": "code_model",
+    "zones": [
+     "IT-S1"
+    ],
+    "what": "a rail of black lawyers' gowns and white bands at the court wall; stall_tarp stands in",
+    "for": "P2-308 polish batch"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "photocopy",
+    "card": "tex_room_ito_photocopy_net",
+    "night": "tex_room_ito_photocopy_night",
+    "zones": [
+     "IT-S1",
+     "IT-01"
+    ]
+   }
+  ]
+ },
+ "it03": {
+  "_doc": "The IT-03 zone study (P2-599): Feroz Shah Kotla, the walled ruin of Firozabad: the rubble wall and its bastions, the west gate, the bare court, the stepped ruin with the Delhi-Topra pillar on its top, the Jami Masjid ruin, the lanes under the south wall where the M03 foot chase ends. Tiles 5_-10, 6_-10 (x 1.25 to 1.75, y 2.25 to 2.5). The place stays in ito.json until B7-IT03-F draws the area feroz_shah_kotla in areas.geojson, moves this place into its own blueprint and facts file and renames feroz_shah_kotla_layout_study.md to _layout.md (a blueprint whose area is not drawn throws in the bake). The box holds only the south half of the walled enclosure (OSM way/97230893 runs y 2.33 to 2.63): the pillar (OSM node/11684986917, km 1.555, 2.537) and the stepwell (way/97230899, km 1.489, 2.561) stand just north of it, inside the wall, and the anchor task builds them at their real spots. The signed network has no walkable piece inside the wall: the views stand on the lanes round it. Real points from OSM (data/pilot_centre/osm.json) projected with tools/geo/projection.ts. Confidence: high for the wall line, the ruin and mosque footprints and the lane plan; medium for the faces (seven dated photos, 2019 to 2024, all daytime); low for the gate yard, the colony south of the lanes and any dusk or night look (no photo: the ruin closes at dusk).",
+  "zone": "IT-03",
+  "task": "P2-599",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/feroz_shah_kotla_layout_study.md (Plan [1] to [5]), feroz_shah_kotla.md (C1 to C7, 2019 to 2024); the block sheet row IT-03; the IT-03 target frames (harness/data/target_board.json it03_kotla_ruins)",
+  "corridor": {
+   "x": [
+    1.25,
+    1.75
+   ],
+   "y": [
+    2.25,
+    2.5
+   ],
+   "lengthM": 1558,
+   "_note": "No street runs through the zone: the gate lane from Bahadur Shah Zafar Marg (w97230892) and the lanes along the south wall reach the ruin; the Ring Road pair and Velodrome Road run along the east edge; the Barrage road deck (level 2, closed to walkers) crosses the north-east corner"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "kotla_lane": "the lane from Bahadur Shah Zafar Marg to the Kotla w97230892.1 to .8 (1.8 to 6 m): up past the west gate at [1.278, 2.451], then east under the south wall along y 2.36 to 2.38 and south at x 1.40",
+   "south_galis": "the galis south of the wall w720121339.0, w720121340.0, w720121341.0 to .2 (1.8 to 6 m) between x 1.41 and 1.48; the M03 foot route ends on w97230892.2 at [1.405, 2.363]",
+   "colony_lane": "the colony lane w1077608730.0 (6 m) from [1.404, 2.293] to [1.522, 2.271]",
+   "service_west": "the service lane w760442778.0 (3.5 m) from the Bahadur Shah Zafar Marg side to the gate lane, the M03 approach",
+   "stadium_forecourt": "the stadium forecourt road w696633186.0 (3.5 m) at the west gate",
+   "ring_road": "the Ring Road (Mahatma Gandhi Marg) w733804241.0 (14 m), w320354819.5 (9.9 m) and w175800220.1 (6.6 m) along x 1.69 to 1.73",
+   "velodrome": "Velodrome Road w175800282.3 to .6 (6.6 m, one way) at x 1.745"
+  },
+  "section": {
+   "_doc": "Every street of IT-03 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "kotla_lane",
+     "pieces": [
+      "w97230892.1",
+      "w97230892.2",
+      "w97230892.3",
+      "w97230892.4",
+      "w97230892.5",
+      "w97230892.6",
+      "w97230892.7",
+      "w97230892.8"
+     ],
+     "name": "the lane to the Kotla gate and under the south wall",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 284,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       3,
+       6
+      ],
+      "footway": [
+       0,
+       1
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "5_-10"
+     ],
+     "photo": "wanted: a dated photo of the gate lane and the wall from outside (2019 or later); it03_day_p3 (2024-10-13) for the wall faces",
+     "rows": [
+      {
+       "part": "north edge",
+       "photos": "the rubble wall with plaster loss and weeds, round bastions (C1, C6)"
+      },
+      {
+       "part": "south edge",
+       "photos": "not photographed: low walls of the colony (confidence low)"
+      }
+     ],
+     "note": "The signed widths step between 1.8 and 6 m: the wall line is fixed, the lane never widens into the wall."
+    },
+    {
+     "lane": "south_galis",
+     "pieces": [
+      "w720121339.0",
+      "w720121340.0",
+      "w720121341.0",
+      "w720121341.1",
+      "w720121341.2"
+     ],
+     "name": "the galis under the south wall",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 311,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       1.8,
+       6
+      ],
+      "footway": [
+       0,
+       1
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "5_-10"
+     ],
+     "photo": "wanted: a dated photo of the lanes south of the Kotla wall (2019 or later)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed: the wall face on the north, low houses on the south (confidence low)"
+      }
+     ]
+    },
+    {
+     "lane": "colony_lane",
+     "pieces": [
+      "w1077608730.0"
+     ],
+     "name": "the colony lane south of the Kotla",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 120,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       4,
+       6
+      ],
+      "footway": [
+       0,
+       1
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "5_-10",
+      "6_-10"
+     ],
+     "photo": "wanted: a dated photo of the colony lane (2019 or later)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed (confidence low)"
+      }
+     ]
+    },
+    {
+     "lane": "service_west",
+     "pieces": [
+      "w760442778.0"
+     ],
+     "name": "the service lane of the M03 approach",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 131,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       3.5,
+       5
+      ],
+      "footway": [
+       0,
+       1
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "5_-10"
+     ],
+     "photo": "wanted: a dated photo of the service lane (2019 or later)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed: walls and the stadium side (confidence low)"
+      }
+     ]
+    },
+    {
+     "lane": "stadium_forecourt",
+     "pieces": [
+      "w696633186.0"
+     ],
+     "name": "the stadium forecourt road at the west gate",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 67,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       3.5,
+       6
+      ],
+      "footway": [
+       1,
+       2
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "5_-10"
+     ],
+     "photo": "wanted: a dated photo of the Kotla gate yard (2019 or later)",
+     "rows": [
+      {
+       "part": "east edge",
+       "photos": "the west gate arch with niches (C7, 2019)"
+      }
+     ]
+    },
+    {
+     "lane": "ring_road",
+     "pieces": [
+      "w733804241.0",
+      "w320354819.5",
+      "w175800220.1"
+     ],
+     "name": "the Ring Road (Mahatma Gandhi Marg)",
+     "width_m": [
+      6.6,
+      14
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 500,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       10,
+       14
+      ],
+      "median": [
+       2,
+       6
+      ],
+      "footway": [
+       2,
+       3
+      ],
+      "clear_way": [
+       1.5,
+       2
+      ]
+     },
+     "tile": [
+      "6_-10"
+     ],
+     "photo": "wanted: a dated photo of the Ring Road at the Kotla (2019 or later)",
+     "rows": [
+      {
+       "part": "west edge",
+       "photos": "a tree belt and the east wall of the Kotla behind it (C1 from the wall top shows the road side)"
+      }
+     ],
+     "note": "The signed pieces are the trunk and its service pair: the pair keeps its signed widths; the footway and the tree belt take the rest."
+    },
+    {
+     "lane": "velodrome",
+     "pieces": [
+      "w175800282.3",
+      "w175800282.4",
+      "w175800282.5",
+      "w175800282.6"
+     ],
+     "name": "Velodrome Road",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 145,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       6,
+       7
+      ],
+      "footway": [
+       1,
+       2
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "6_-10"
+     ],
+     "photo": "wanted: a dated photo of Velodrome Road (2019 or later)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed: the Ring Road on one side, the velodrome grounds on the other"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "west",
+    "x": [
+     1.278,
+     1.3
+    ],
+    "y": [
+     2.445,
+     2.475
+    ],
+    "what": "the gate yard outside the west gate: a paved forecourt, the ticket window (OSM node/11684774625), an ASI board, a tea stall, and on Thursdays a candle and incense seller for the letters",
+    "buildings": "a one room ticket booth",
+    "frontage": "the yard against the wall, an iron gate in the arch",
+    "trades": [
+     "tea_stall",
+     "incense"
+    ],
+    "evidence": "OSM ticket node; feroz_shah_kotla.md Vendors (Thursdays: block sheet); confidence low for the yard (not photographed)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     1.299,
+     1.33
+    ],
+    "y": [
+     2.43,
+     2.5
+    ],
+    "what": "the west wall and its gate: a rubble wall 8 to 10 m high with round bastions, a pointed arch in coursed rubble with a smaller niche either side, an iron gate",
+    "buildings": "the Kotla wall (OSM way/97230893, Wikidata Q1187568)",
+    "frontage": "the wall on the plot line, a 5 to 10 m verge",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it03 C7 (2019, the entrance arch); C1, C6 (the wall)"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [
+     1.318,
+     1.603
+    ],
+    "y": [
+     2.329,
+     2.4
+    ],
+    "what": "the south wall over the lanes: battered rubble with plaster loss, soot, weeds in the joints, bastions; the breach the M03 chase runs through at x 1.40 to 1.42 (the signed Kotla ruins gate [1.42, 2.42])",
+    "buildings": "the wall",
+    "frontage": "the wall foot on the lane edge",
+    "trades": [],
+    "quiet": true,
+    "evidence": "C5, C6 (2024); IT.json gates and route m03-foot"
+   },
+   {
+    "id": "R1",
+    "side": "inside",
+    "x": [
+     1.441,
+     1.557
+    ],
+    "y": [
+     2.351,
+     2.47
+    ],
+    "what": "the palace ruin and the stepped pyramid: three tiers of arched rubble cells about 3 m high each, a stone stair, a steel rail on the top tier; the pillar stands on its top just north of the box",
+    "buildings": "Kotla Firoz Shah Palace (OSM way/97230898); the pyramid and pillar (node/11684986917, Q22806981)",
+    "frontage": "bare earth round the base, paved strips along the cells",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it03_day_p1 (2024-10-13), C2 (2021); OSM footprint"
+   },
+   {
+    "id": "M1",
+    "side": "inside",
+    "x": [
+     1.552,
+     1.599
+    ],
+    "y": [
+     2.453,
+     2.497
+    ],
+    "what": "the Jami Masjid ruin on a raised plinth of cells, a wide stone stair, roofless prayer court walls",
+    "buildings": "Jami Masjid (OSM way/97230896)",
+    "frontage": "the plinth cells face the court",
+    "trades": [],
+    "quiet": true,
+    "evidence": "C1 (2020, the domed mosque edge seen from the wall); OSM footprint and information node/11684777097"
+   },
+   {
+    "id": "C1",
+    "side": "inside",
+    "x": [
+     1.32,
+     1.61
+    ],
+    "y": [
+     2.33,
+     2.5
+    ],
+    "what": "the court: bare packed earth and dry grass, low ruined walls, a few big neem and kikar trees, paved strips along the cells, no lamps",
+    "buildings": "low wall stubs",
+    "frontage": "open ground",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it03 C6 (2024, the open court); C5"
+   },
+   {
+    "id": "E1",
+    "side": "east",
+    "x": [
+     1.61,
+     1.75
+    ],
+    "y": [
+     2.25,
+     2.5
+    ],
+    "what": "the east edge: a tree belt between the east wall and the Ring Road, the Ring Road pair, Velodrome Road and the Barrage road deck overhead in the north-east corner",
+    "buildings": "none",
+    "frontage": "a railing and the tree belt",
+    "trades": [],
+    "evidence": "OSM; confidence low for the belt (not photographed)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of IT-03: the old stone pillar on top of the stepped ruin. It stands 37 m north of the box, inside the wall: the anchor task builds the pyramid and the pillar at the OSM point and the views see it over the south wall.",
+   "topra_pillar": {
+    "osm": "node/11684986917",
+    "wikidata": "Q22806981",
+    "note": "the Delhi-Topra pillar: a polished stone shaft about 13 m, about 10 m above the top tier, on the three tier pyramid of arched cells (B7 delta lm_kotla_pyramid); the information board \"The pyramidal structure and Asokan pillar\" stands at km 1.530, 2.516 (node/11684791313)",
+    "at": [
+     1.555,
+     2.537
+    ],
+    "world": [
+     2176.6,
+     -2069.8
+    ]
+   },
+   "kotla_wall": {
+    "osm": "way/97230893",
+    "wikidata": "Q1187568",
+    "note": "the walled enclosure (B7 delta wall_rubble_bastion); its south line runs from [1.318, 2.399] to [1.603, 2.329]",
+    "at": [
+     1.453,
+     2.447
+    ],
+    "world": [
+     2074.6,
+     -1979.8
+    ]
+   },
+   "west_gate": {
+    "osm": "node/11684774625",
+    "note": "the ticket window and the visitors gate on the west side (C7: the arch with niches)",
+    "at": [
+     1.293,
+     2.467
+    ],
+    "world": [
+     1914.6,
+     -1999.8
+    ]
+   },
+   "ruins_gate": {
+    "note": "the signed Kotla ruins gate (harness/design/map/roads/districts/IT.json gates): the M03 foot chase (route m03-foot) leaves the gali at [1.405, 2.363] and enters the court here through a breach in the south wall",
+    "at": [
+     1.42,
+     2.42
+    ],
+    "world": [
+     2041.6,
+     -1952.8
+    ]
+   },
+   "jami_masjid": {
+    "osm": "way/97230896",
+    "note": "the mosque ruin on its plinth (plot M1)",
+    "at": [
+     1.571,
+     2.479
+    ],
+    "world": [
+     2192.6,
+     -2011.8
+    ]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "pillar_over_wall",
+    "what": "the pillar on the pyramid over the south wall (views it03_ruin_south, it03_south_wall, it03_colony_lane)",
+    "band": "the court between x 1.44 and 1.57 north of the south wall",
+    "rule": "no tree crown above 10 m and no structure higher than the wall in the band; the pillar top always shows above the wall from the three views"
+   },
+   {
+    "id": "gate_arch",
+    "what": "the west gate arch from the gate lane (view it03_gate_lane)",
+    "band": "the gate yard x 1.278 to 1.30",
+    "rule": "the tea stall and the seller stand beside the arch, never in front of it"
+   }
+  ],
+  "wires": {
+   "what": "none inside the wall; service cables on poles along the south lanes",
+   "rule": "no cable across the court or over the wall"
+  },
+  "parking": {
+   "what": "a few cars and bikes in the gate yard, scooters along the south lanes, none inside",
+   "evidence": "feroz_shah_kotla_layout_study.md Parking (not photographed)"
+  },
+  "signage": {
+   "scripts": "Hindi and English; Urdu on the old plaques",
+   "mix": "70% ASI boards and notices, 30% paper notes and hand-written letters in the cell niches (the djinn letters: game)"
+  },
+  "trades": {
+   "_doc": "IT-03 has no shop rows: a tea stall and the Thursday candle and incense seller in the gate yard.",
+   "kit": {
+    "ruin": "landmark ground",
+    "note": "the wall, the ruin and the mosque are landmark ground (B7 delta kinds); no shop kit in the zone"
+   },
+   "rows": [
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the tea stall at the west gate",
+     "plots": [
+      "G1"
+     ]
+    },
+    {
+     "trade": "incense",
+     "card": "tex_room_ito_incense_net",
+     "night": "tex_room_ito_incense_night",
+     "new": true,
+     "what": "the Thursday candle, incense and paper seller for the letters to the djinns",
+     "plots": [
+      "G1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b7_delta",
+   "props": [
+    "lm_kotla_pyramid",
+    "wall_rubble_bastion",
+    "wall_arcade_niches"
+   ],
+   "library": [
+    "wall_fort_fence",
+    "plot_booth",
+    "plot_cart_tea",
+    "parked_scooter",
+    "veg_tree_neem",
+    "veg_tree_babul",
+    "animal_pigeon",
+    "animal_street_dog"
+   ],
+   "from_batches": [
+    "asi_board"
+   ],
+   "polish": [
+    "stepwell_shaft",
+    "djinn_letter_niche"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the lanes under the south wall and the gate lane (ring it03_lanes, both edges) and once in the gate yard, on the ruin, in the court and at the mosque.",
+   "props": {
+    "kotla_lanes": {
+     "_doc": "per 100 m of lane per edge",
+     "wall_rubble_bastion": [
+      6,
+      10
+     ],
+     "_wall_rubble_bastion": "the wall face on the north edge",
+     "electric_pole": [
+      1,
+      2
+     ],
+     "kit_cables": [
+      0,
+      2
+     ],
+     "parked_scooter": [
+      1,
+      5
+     ],
+     "parked_moto": [
+      0,
+      3
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "animal_street_dog": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "gate_yard": {
+      "plot_booth": [
+       1,
+       1
+      ],
+      "_plot_booth": "the ticket window",
+      "asi_board": [
+       1,
+       2
+      ],
+      "tea_stall": [
+       1,
+       1
+      ],
+      "plot_cart_tea": [
+       0,
+       1
+      ],
+      "stall_tarp": [
+       0,
+       1
+      ],
+      "_stall_tarp": "the Thursday candle seller",
+      "wall_fort_fence": [
+       4,
+       10
+      ],
+      "lamp_street_pole": [
+       1,
+       2
+      ]
+     },
+     "ruin": {
+      "lm_kotla_pyramid": [
+       1,
+       1
+      ],
+      "wall_arcade_niches": [
+       12,
+       30
+      ],
+      "_wall_arcade_niches": "cell rows on the three tiers and the mosque plinth",
+      "djinn_letter_niche": [
+       3,
+       8
+      ],
+      "animal_pigeon": [
+       6,
+       20
+      ]
+     },
+     "court": {
+      "veg_tree_neem": [
+       2,
+       5
+      ],
+      "veg_tree_babul": [
+       1,
+       4
+      ],
+      "plot_bench": [
+       0,
+       2
+      ],
+      "asi_board": [
+       1,
+       3
+      ]
+     },
+     "mosque": {
+      "wall_arcade_niches": [
+       6,
+       12
+      ],
+      "asi_board": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json IT-03 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "none inside the wall; scooters on the lanes, cars in the gate yard, Ring Road traffic at speed on the east edge (heard more than seen)",
+      "evidence": "feroz_shah_kotla_layout_study.md Vehicles and crowd"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 2 to 25 (tourists, guides, school groups), dusk 0 to 10 (Thursday letter writers at the gate), night 0 to 4 (a guard)",
+      "evidence": "it03_day_p1 to p3 (2024); block sheet Thursdays"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "visitors climbing the ruin stair, couples in the cells, letter writers lighting candles in niches on Thursdays, a guard on a stool",
+      "evidence": "feroz_shah_kotla.md Vendors and street life"
+     },
+     "12": {
+      "what": "animals",
+      "from": "pigeons on the cells, bats at dusk, a dog in the gate yard",
+      "evidence": "C5 (pigeons); block sheet (bats)"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json IT-03: 6 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone IT-03)",
+   "board": "harness/data/benchmark.json views it03_<view>_<day|dusk|night> (21) at hours 15, 19 and 22, each with zone IT-03",
+   "target": "harness/data/target_board.json it03_kotla_ruins"
+  },
+  "landmarks": [
+   {
+    "name": "Delhi-Topra pillar on the stepped ruin",
+    "pick": "block sheet anchor",
+    "where": "OSM node/11684986917, Wikidata Q22806981, km 1.555, 2.537: 37 m north of the box, inside the wall",
+    "status": "built by B7-IT03-A"
+   },
+   {
+    "name": "Kotla baoli",
+    "pick": "inside the wall, north of the box",
+    "where": "OSM way/97230899, km 1.489, 2.561",
+    "status": "B7-IT03-A builds the shaft if its view reaches it (polish row stepwell_shaft otherwise)"
+   },
+   {
+    "name": "Arun Jaitley Stadium",
+    "pick": "edge landmark (backdrop zone Z-STAD)",
+    "where": "OSM way/44195469, Wikidata Q15217611, km 1.327, 2.754: north of the Kotla",
+    "status": "backdrop, not this batch"
+   },
+   {
+    "name": "Khooni Darwaza",
+    "pick": "neighbour zone IT-02 (B6)",
+    "where": "OSM way/464253914, km 1.133, 2.561: 120 m west of the box",
+    "status": "B6"
+   }
+  ],
+  "uses": "M03 (the foot chase ends in the ruins), chain 12, fixer night meets, a letter collectible in a cell niche"
+ },
+ "it04": {
+  "_doc": "The IT-04 zone study (P2-599): the Purana Qila lake under the west rampart, the west gate Bada Darwaza over the water, the approach avenue and the visitor parking, the zoo service gate on Mathura Road. Tiles 4_1, 4_2 (x 1.0 to 1.25, y -0.75 to -0.25); one of them is not in the pilot set (ZONE_BATCHES.md). The place stays in ito.json until B7-IT04-F draws the area purana_qila_lake in areas.geojson, moves this place into its own blueprint and facts file and renames purana_qila_lake_layout_study.md to _layout.md. The fort itself (Q1151529, ASI N-DL-37) lies east of the box: the west gate (OSM way/370944284) stands 4 m past its east edge and is the anchor; the lake (way/370947967) runs north out of the box to the boat jetty (way/700805214, km 1.11, -0.087). The only walkable pieces in the box are Mathura Road and its mouths, so every view stands on the Mathura Road footway. Real points from OSM projected with tools/geo/projection.ts. Confidence: high for the lake, gate, parking and road plan; medium for the faces (nine dated photos, 2019 to 2025, one night frame dated without a time); low for the zoo gate (no free photo) and the Mathura Road west side.",
+  "zone": "IT-04",
+  "task": "P2-599",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/purana_qila_lake_layout_study.md (Plan [1] to [5]), purana_qila_lake.md (C1 to C9, 2019 to 2025); the block sheet row IT-04; the IT-04 target frames (harness/data/target_board.json it04_purana_qila_lake)",
+  "corridor": {
+   "x": [
+    1,
+    1.25
+   ],
+   "y": [
+    -0.75,
+    -0.25
+   ],
+   "lengthM": 1000,
+   "_note": "Mathura Road as a one way pair (6.6 to 9.9 m) along x 1.03 to 1.06, the Sher Shah Road mouth at y -0.39 and the Subramania Bharti Marg mouth at y -0.64; no network piece enters the lake side"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked). Mathura Road is unnamed in the network (OSM highway=secondary without a name tag on these ways).",
+   "mathura_east": "Mathura Road, the east carriageway w585446280.1, R1027, R1029 (6.6 to 6.8 m) from y -0.35 to the box edge at y -0.75",
+   "mathura_west": "Mathura Road, the west carriageway w585446277.0, .1, w1273251979.0, w1273251980.0, R1025, R0820 (6.8 to 9.9 m)",
+   "sher_shah_mouth": "the Sher Shah Road mouth w1210584406.1, w1210584407.0 (6.6 m) and its links w1458939974.0, w570769017.0, w697739811.0 (4.5 m) at y -0.39 to -0.45",
+   "bharti_mouth": "the Subramania Bharti Marg mouth R0012, R1636, R1151, R0824, R0916, R1028 (6.8 m) and the link R1150 (5 m) at y -0.62 to -0.71"
+  },
+  "section": {
+   "_doc": "Every street of IT-04 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "mathura_east",
+     "pieces": [
+      "w585446280.1",
+      "R1027",
+      "R1029"
+     ],
+     "name": "Mathura Road, the east carriageway (lake and zoo side)",
+     "width_m": [
+      6.6,
+      6.8
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 484,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       7,
+       10
+      ],
+      "median": [
+       2,
+       4
+      ],
+      "footway": [
+       2,
+       4
+      ],
+      "clear_way": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "4_1",
+      "4_2"
+     ],
+     "photo": "wanted: a dated photo of Mathura Road at the lake gate (2019 or later)",
+     "rows": [
+      {
+       "part": "east edge",
+       "photos": "a railing and tree belt on the lake side; the zoo brick wall south of y -0.5 (general knowledge, low)"
+      }
+     ],
+     "note": "The signed carriageways keep their widths; the footway and the tree belt take the rest."
+    },
+    {
+     "lane": "mathura_west",
+     "pieces": [
+      "w585446277.0",
+      "w585446277.1",
+      "w1273251979.0",
+      "w1273251980.0",
+      "R1025",
+      "R0820"
+     ],
+     "name": "Mathura Road, the west carriageway",
+     "width_m": [
+      6.8,
+      9.9
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 293,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       7,
+       10
+      ],
+      "footway": [
+       2,
+       3
+      ],
+      "clear_way": [
+       1.5,
+       2
+      ]
+     },
+     "tile": [
+      "4_1",
+      "4_2"
+     ],
+     "photo": "wanted: a dated photo of the west side of Mathura Road at Purana Qila (2019 or later)",
+     "rows": [
+      {
+       "part": "west edge",
+       "photos": "not photographed: compound walls and trees (confidence low)"
+      }
+     ]
+    },
+    {
+     "lane": "sher_shah_mouth",
+     "pieces": [
+      "w1210584406.1",
+      "w1210584407.0",
+      "w1458939974.0",
+      "w570769017.0",
+      "w697739811.0"
+     ],
+     "name": "the Sher Shah Road mouth and its links",
+     "width_m": [
+      4.5,
+      6.6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 128,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       4.5,
+       7
+      ],
+      "footway": [
+       1.5,
+       3
+      ],
+      "clear_way": [
+       1,
+       2
+      ]
+     },
+     "tile": [
+      "4_1"
+     ],
+     "photo": "wanted: a dated photo of the Sher Shah Road mouth on Mathura Road (2019 or later)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed: a traffic island and railings"
+      }
+     ]
+    },
+    {
+     "lane": "bharti_mouth",
+     "pieces": [
+      "R0012",
+      "R1636",
+      "R1151",
+      "R0824",
+      "R0916",
+      "R1028",
+      "R1150"
+     ],
+     "name": "the Subramania Bharti Marg mouth",
+     "width_m": [
+      5,
+      6.8
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 259,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       6,
+       8
+      ],
+      "footway": [
+       2,
+       3
+      ],
+      "clear_way": [
+       1.5,
+       2
+      ]
+     },
+     "tile": [
+      "4_2"
+     ],
+     "photo": "wanted: a dated photo of the Subramania Bharti Marg mouth (2019 or later)",
+     "rows": [
+      {
+       "part": "east edge",
+       "photos": "the zoo wall (general knowledge, low)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "L1",
+    "side": "east",
+    "x": [
+     1.067,
+     1.202
+    ],
+    "y": [
+     -0.463,
+     -0.25
+    ],
+    "what": "the lake: still green water 60 to 130 m wide along the foot of the rampart, a stepped stone edge with a low rail, a paved walk on the near side, a floating weed patch; pedal boats from the jetty north of the box",
+    "buildings": "the lake (OSM way/370947967)",
+    "frontage": "the stepped edge and the walk",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it04_day_p1 (2022-08-08), C2, C3 (2022)"
+   },
+   {
+    "id": "K1",
+    "side": "east",
+    "x": [
+     1.05,
+     1.075
+    ],
+    "y": [
+     -0.4,
+     -0.38
+    ],
+    "what": "the lake gate on Mathura Road (signed gate [1.062, -0.39]): a gate in the railing, the boating ticket kiosk and its board, a tea and snack stall, ice cream carts in the evening",
+    "buildings": "a kiosk",
+    "frontage": "the railing gate on the footway",
+    "trades": [
+     "boating",
+     "tea_stall"
+    ],
+    "evidence": "block sheet IT-04; purana_qila_lake_layout_study.md Kiosks (likely, not seen); confidence low"
+   },
+   {
+    "id": "G1",
+    "side": "east",
+    "x": [
+     1.237,
+     1.25
+    ],
+    "y": [
+     -0.47,
+     -0.424
+    ],
+    "what": "the west gate Bada Darwaza: two round towers about 18 m of grey rubble with red sandstone and white marble inlay, a jharokha over the arch, chhatris, a paved approach with railings; lit warm from below at night",
+    "buildings": "Bada Darwaza (OSM way/370944284); the fort Purana Qila (Wikidata Q1151529, ASI N-DL-37)",
+    "frontage": "the paved approach and railings",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it04_day_p3 (2019-03-15), C9 (2022), it04_night_p1 (2020-03-12)"
+   },
+   {
+    "id": "A1",
+    "side": "east",
+    "x": [
+     1.15,
+     1.25
+    ],
+    "y": [
+     -0.52,
+     -0.44
+    ],
+    "what": "the approach avenue: a gravel road about 8 m between clipped hedges, black post lamps, the ticket window (OSM node/2592537226)",
+    "buildings": "a ticket booth",
+    "frontage": "hedges and lawns",
+    "trades": [],
+    "evidence": "it04_dusk_p1 (2019-09-23 17:49); OSM ticket node"
+   },
+   {
+    "id": "P1",
+    "side": "east",
+    "x": [
+     1.069,
+     1.18
+    ],
+    "y": [
+     -0.69,
+     -0.481
+    ],
+    "what": "the visitor parking (OSM way/1138075167 and way/80439691): cars, autos and tour buses on paved bays under trees, a public toilet block (node/10030936838)",
+    "buildings": "a toilet block",
+    "frontage": "a low wall and a gate on Mathura Road",
+    "trades": [],
+    "evidence": "OSM; confidence low (not photographed)"
+   },
+   {
+    "id": "Z1",
+    "side": "east",
+    "x": [
+     1.045,
+     1.07
+    ],
+    "y": [
+     -0.49,
+     -0.47
+    ],
+    "what": "the zoo service gate on Mathura Road (signed gate [1.055, -0.48]): a brick wall, a sliding iron gate, ticket windows and a name board (the National Zoological Park, Wikidata Q3364809; the game name Chidiyaghar of chain 15); autos at the kerb",
+    "buildings": "a one floor gate block",
+    "frontage": "the wall 5 to 10 m behind the kerb",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "block sheet IT-04; general knowledge (no free photo of the gate: owner photo wanted)"
+   },
+   {
+    "id": "M1",
+    "side": "west",
+    "x": [
+     1,
+     1.03
+    ],
+    "y": [
+     -0.75,
+     -0.25
+    ],
+    "what": "the west side of Mathura Road: a tree belt and compound walls, the Sher Shah Road mouth with its island",
+    "buildings": "none in the box",
+    "frontage": "walls and trees",
+    "trades": [],
+    "evidence": "OSM; confidence low"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of IT-04: the fort gate above the water. Bada Darwaza (OSM way/370944284) stands 4 m past the east edge of the box; the anchor task builds it at its footprint with the rampart stretch either side and its night uplight, seen over the lake from the Mathura Road views.",
+   "bada_darwaza": {
+    "osm": "way/370944284",
+    "wikidata": "Q1151529",
+    "asi": "N-DL-37",
+    "note": "the west gate of Purana Qila (B7 delta lm_purana_qila_gate); the Wikidata id is the fort; footprint x 1.237 to 1.279, y -0.47 to -0.424",
+    "at": [
+     1.258,
+     -0.447
+    ],
+    "world": [
+     1879.6,
+     914.2
+    ]
+   },
+   "old_fort_lake": {
+    "osm": "way/370947967",
+    "note": "the lake (the water surface and its stepped edge: B6 library wall_canal_edge and the B7 rampart kind)",
+    "at": [
+     1.138,
+     -0.3
+    ],
+    "world": [
+     1759.6,
+     767.2
+    ]
+   },
+   "lake_gate": {
+    "note": "the signed lake gate on Mathura Road (IT.json gates): the boating kiosk and the railing gate",
+    "at": [
+     1.062,
+     -0.39
+    ],
+    "world": [
+     1683.6,
+     857.2
+    ]
+   },
+   "zoo_gate": {
+    "osm": "way/80439686",
+    "wikidata": "Q3364809",
+    "note": "the signed zoo service gate on Mathura Road (IT.json gates); the zoo outline is the OSM way",
+    "at": [
+     1.055,
+     -0.48
+    ],
+    "world": [
+     1676.6,
+     947.2
+    ]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "gate_over_water",
+    "what": "Bada Darwaza across the lake from the lake gate (view it04_lake_gate)",
+    "band": "the line from [1.045, -0.39] to [1.258, -0.447] over the lake",
+    "rule": "no kiosk, sign or tree crown in the line within 5 m of it; lake edge trees below 8 m in the band; the gate uplight shows at night"
+   },
+   {
+    "id": "rampart_reflection",
+    "what": "the rampart and its bastions mirrored in the north arm (view it04_lake_north)",
+    "band": "the lake x 1.07 to 1.2, y -0.35 to -0.25",
+    "rule": "no boat moored in front of the bastions; the water surface stays still (no wave noise) so the reflection reads"
+   }
+  ],
+  "wires": {
+   "what": "none on the lake side; street lamp poles on Mathura Road",
+   "rule": "no cable across Mathura Road or over the lake"
+  },
+  "parking": {
+   "what": "visitor cars, autos and tour buses in the two parking lots, autos and cabs waiting at the zoo gate kerb",
+   "evidence": "OSM parking ways; purana_qila_lake.md Parking (general knowledge)"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "80% official (ASI boards, the zoo board, green direction boards, no-parking discs), 20% show and boating boards (the sound and light show, boat rates)"
+  },
+  "trades": {
+   "_doc": "IT-04 has no shop rows: the boating kiosk and a tea and snack stall at the lake gate, a tea stall at the zoo gate.",
+   "kit": {
+    "gate": "a kiosk and gate block",
+    "note": "the fort gate is landmark ground; the zoo gate block is kit_gate on wall_compound"
+   },
+   "rows": [
+    {
+     "trade": "boating",
+     "card": "tex_room_ito_boating_net",
+     "night": "tex_room_ito_boating_night",
+     "new": true,
+     "what": "the boating ticket kiosk with its rate board at the lake gate",
+     "plots": [
+      "K1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "tea and snacks at the lake gate and at the zoo gate",
+     "plots": [
+      "K1",
+      "Z1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b7_delta",
+   "props": [
+    "lm_purana_qila_gate",
+    "wall_rubble_bastion",
+    "boat_pedal"
+   ],
+   "library": [
+    "wall_canal_edge",
+    "wall_hedge",
+    "wall_compound",
+    "plot_gate",
+    "plot_booth",
+    "plot_cart_icecream",
+    "plot_balloon_seller",
+    "parked_auto",
+    "parked_sedan",
+    "traffic_bus",
+    "veg_tree_neem",
+    "veg_tree_jamun",
+    "veg_bush_hedge"
+   ],
+   "from_batches": [
+    "asi_board",
+    "kerb_paint_yb"
+   ],
+   "polish": [
+    "zoo_name_arch"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Mathura Road in the box (ring it04_mathura, both edges) and once at the lake gate, along the lake edge, at the zoo gate and in the parking.",
+   "props": {
+    "mathura": {
+     "_doc": "per 100 m of the road per edge",
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "veg_tree_neem": [
+      2,
+      5
+     ],
+     "veg_tree_jamun": [
+      0,
+      2
+     ],
+     "wall_railing": [
+      4,
+      10
+     ],
+     "wall_compound": [
+      0,
+      8
+     ],
+     "_wall_compound": "the zoo wall south of y -0.5 (east edge)",
+     "bus_stop": [
+      0,
+      1
+     ],
+     "road_sign": [
+      1,
+      2
+     ],
+     "kerb_paint_yb": [
+      6,
+      10
+     ],
+     "parked_auto": [
+      0,
+      3
+     ]
+    },
+    "once": {
+     "lake_gate": {
+      "plot_booth": [
+       1,
+       1
+      ],
+      "_plot_booth": "the boating kiosk",
+      "tea_stall": [
+       1,
+       1
+      ],
+      "plot_cart_icecream": [
+       0,
+       2
+      ],
+      "plot_balloon_seller": [
+       0,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "plot_gate": [
+       1,
+       1
+      ]
+     },
+     "lake_edge": {
+      "wall_canal_edge": [
+       20,
+       40
+      ],
+      "_wall_canal_edge": "the stepped stone edge with its low rail (metres / 10)",
+      "boat_pedal": [
+       2,
+       8
+      ],
+      "wall_rubble_bastion": [
+       8,
+       20
+      ],
+      "_wall_rubble_bastion": "the rampart stretch along the lake (bays)",
+      "plot_bench": [
+       2,
+       6
+      ],
+      "cc_lamp_heritage": [
+       3,
+       8
+      ]
+     },
+     "zoo_gate": {
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_booth": [
+       1,
+       2
+      ],
+      "wall_compound": [
+       6,
+       12
+      ],
+      "tea_stall": [
+       0,
+       1
+      ],
+      "parked_auto": [
+       2,
+       6
+      ],
+      "zoo_name_arch": [
+       0,
+       1
+      ]
+     },
+     "parking": {
+      "parked_sedan": [
+       10,
+       30
+      ],
+      "parked_auto": [
+       2,
+       8
+      ],
+      "traffic_bus": [
+       0,
+       3
+      ],
+      "wall_hedge": [
+       4,
+       10
+      ],
+      "veg_bush_hedge": [
+       6,
+       16
+      ],
+      "cc_lamp_heritage": [
+       2,
+       6
+      ]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json IT-04 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "Mathura Road buses, cars and autos at speed; parked cars and tour buses in the lots; autos at the zoo gate; boats on the lake",
+      "evidence": "purana_qila_lake_layout_study.md Vehicles and crowd; block sheet (boats)"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 2 to 30 (families, couples, school groups), dusk 1 to 15 (walkers on the avenue at 17:49), night 0 to 6 (a few at the lit gate, guards)",
+      "evidence": "it04_day_p1 to p3, it04_dusk_p1 (2019), it04_night_p1 (2020)"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "families at the boating kiosk, couples on the lake walk, guards in khaki at the gate, an ice cream queue",
+      "evidence": "purana_qila_lake.md Vendors; C6 (guards)"
+     },
+     "12": {
+      "what": "animals",
+      "from": "ducks and egrets on the lake, crows, a dog at the parking",
+      "evidence": "general"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json IT-04: 6 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone IT-04)",
+   "board": "harness/data/benchmark.json views it04_<view>_<day|dusk|night> (21) at hours 15, 19 and 22, each with zone IT-04",
+   "target": "harness/data/target_board.json it04_purana_qila_lake"
+  },
+  "landmarks": [
+   {
+    "name": "Bada Darwaza, the west gate of Purana Qila",
+    "pick": "block sheet anchor",
+    "where": "OSM way/370944284, Wikidata Q1151529 (the fort), km 1.258, -0.447: 4 m past the east edge of the box",
+    "status": "built by B7-IT04-A"
+   },
+   {
+    "name": "Talaqi Darwaza",
+    "pick": "edge landmark (the north gate, it04_day_p2)",
+    "where": "OSM way/370944286, km 1.188, -0.127: 123 m north of the box",
+    "status": "seen from it04_lake_north; built by B7-IT04-A only as a backdrop form"
+   },
+   {
+    "name": "Pragati Maidan halt",
+    "pick": "edge item the batch owns (station)",
+    "where": "OSM node/1988513583, Wikidata Q24949212, km 1.737, 0.349: 772 m from the box corner (ZONE_BATCHES.md says 775 m)",
+    "status": "listed only: the rail halt front belongs to the rail lane; nothing in this batch"
+   },
+   {
+    "name": "Pragati Maidan tunnel and the Ring Road underpass",
+    "pick": "edge item the batch owns (structure, drive-through)",
+    "where": "OSM way/973071381 (the main tunnel, maxheight 4.8) and way/973071389, km 0.85 to 1.14, 0.24 to 0.51: about 490 m north of the box at its nearest; the Ring Road underpass portals way/973071385 to 973071393 at km 1.88 to 2.10, 0.27 to 0.44 (ZONE_BATCHES.md says 937 m); shortcut 3 (IT.json route sc3-tunnel)",
+    "status": "pilot structure in the bake; checked as a drive-through in B7-GATE (no new work)"
+   },
+   {
+    "name": "National Zoological Park",
+    "pick": "chain 15 Chidiyaghar",
+    "where": "OSM way/80439686, Wikidata Q3364809: the zoo grounds south and east of the box",
+    "status": "only the service gate and wall in this batch"
+   }
+  ],
+  "uses": "chain 15 Chidiyaghar (the zoo gate), M46 nearby (the High Court, IT-S1), a stamp at the fort gate; family fares on Mathura Road"
+ },
+ "it05": {
+  "_doc": "The IT-05 zone study (P2-599): Raj Ghat, the memorial lawns: the gate from the Ring Road side, the entrance walk, the lawns, the grey court in its low arcaded wall and the black platform with its flame. Tile 7_-13 (x 1.75 to 2.0, y 3.0 to 3.25). Quiet ground: no combat, no vehicles, no vendors inside (game/world/systems/quiet_ground.gd). The place stays in ito.json until B7-IT05-F draws the area raj_ghat in areas.geojson, moves this place into its own blueprint and facts file and renames raj_ghat_layout_study.md to _layout.md. Real points from OSM projected with tools/geo/projection.ts: the platform enclosure way/1448399385 (its wikidata tag Q1001 is the person; the memorial is Q1210083 on the park way/80429893). Confidence: high for the paths, the platform point and the lawns; medium for the faces (seven dated photos, 2019 to 2024, all daytime); none for dusk and night (the garden closes at dusk).",
+  "zone": "IT-05",
+  "task": "P2-599",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/raj_ghat_layout_study.md (Plan [1] to [5]), raj_ghat.md (C1 to C7, 2019 to 2024); the block sheet row IT-05; the IT-05 target frames (harness/data/target_board.json it05_raj_ghat)",
+  "corridor": {
+   "x": [
+    1.75,
+    2
+   ],
+   "y": [
+    3,
+    3.25
+   ],
+   "lengthM": 651,
+   "_note": "No road in the zone: the memorial foot paths of the signed network (pedestrian, 4 m); the Ring Road runs 20 to 40 m west of the box (the M53 barricades stand there)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "entrance_walk": "the entrance walk w55085623.1, .2 (4 m) from the gate at x 1.783 east to the court at x 1.922, y 3.07 to 3.08",
+   "lawn_path": "the long path w163701398.0 (4 m) round the north lawns from [1.783, 3.082] to [1.959, 3.19]",
+   "court_paths": "the paths at the court w499645115.0, w499645116.0 and the south path w163701396.0 (4 m)",
+   "north_paths": "the north loop w163701399.0 and w163701415.0 to .3 (4 m)"
+  },
+  "section": {
+   "_doc": "Every path of IT-05 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "entrance_walk",
+     "pieces": [
+      "w55085623.1",
+      "w55085623.2"
+     ],
+     "name": "the entrance walk",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 139,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       0,
+       0
+      ],
+      "footway": [
+       5,
+       7
+      ],
+      "clear_way": [
+       5,
+       7
+      ]
+     },
+     "tile": [
+      "7_-13"
+     ],
+     "photo": "C5 (2019-06-04 12:44, the walk and its gate posts); it05_day_p3 (2019-06-04, the gate)",
+     "rows": [
+      {
+       "part": "surface",
+       "photos": "red sandstone and grey granite bands, pink and grey chevrons at the gate"
+      },
+      {
+       "part": "both edges",
+       "photos": "lawns, tree rows, mushroom lamps at the gate"
+      }
+     ],
+     "note": "A path of the signed network: the 4 m piece is the walk itself; the photo width (6 m) is drawn as paving either side, never as road."
+    },
+    {
+     "lane": "lawn_path",
+     "pieces": [
+      "w163701398.0"
+     ],
+     "name": "the north lawn path",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 296,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       0,
+       0
+      ],
+      "footway": [
+       2,
+       4
+      ],
+      "clear_way": [
+       2,
+       4
+      ]
+     },
+     "tile": [
+      "7_-13"
+     ],
+     "photo": "C6 (2024-05-01 15:49, the panorama: red earth paths across the lawns)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "mown lawns, steel rails and rope, frangipani and shade trees"
+      }
+     ]
+    },
+    {
+     "lane": "court_paths",
+     "pieces": [
+      "w499645115.0",
+      "w499645116.0",
+      "w163701396.0"
+     ],
+     "name": "the paths at the court",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 57,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       0,
+       0
+      ],
+      "footway": [
+       3,
+       6
+      ],
+      "clear_way": [
+       3,
+       6
+      ]
+     },
+     "tile": [
+      "7_-13"
+     ],
+     "photo": "it05_day_p2 (2023-02-13, grey paving and the cream wall)",
+     "rows": [
+      {
+       "part": "court",
+       "photos": "grey stone slabs, the low cream arcaded wall, the black platform"
+      }
+     ]
+    },
+    {
+     "lane": "north_paths",
+     "pieces": [
+      "w163701399.0",
+      "w163701415.0",
+      "w163701415.1",
+      "w163701415.2",
+      "w163701415.3"
+     ],
+     "name": "the north loop",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 159,
+     "status": "open",
+     "photos_m": {
+      "carriageway": [
+       0,
+       0
+      ],
+      "footway": [
+       2,
+       4
+      ],
+      "clear_way": [
+       2,
+       4
+      ]
+     },
+     "tile": [
+      "7_-13"
+     ],
+     "photo": "wanted: a dated photo of the north paths of Raj Ghat (2019 or later)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "lawns and trees (C6 shows them far)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "west",
+    "x": [
+     1.75,
+     1.79
+    ],
+    "y": [
+     3.065,
+     3.1
+    ],
+    "what": "the gate: a red sandstone wall with black cut name letters, a white iron gate with a decorated arch, pink and grey chevron paving, two sandstone gate posts with plaques, mushroom lamps, a guard desk and a flower seller just outside (the signed Raj Ghat gate [1.82, 3.04] is the zone gate marker 40 m south of the walk mouth)",
+    "buildings": "gate posts and the name wall",
+    "frontage": "the wall and gate",
+    "trades": [
+     "flowers"
+    ],
+    "evidence": "it05_day_p3 (2019-06-04), C5 (2019); flower seller general knowledge"
+   },
+   {
+    "id": "W1",
+    "side": "centre",
+    "x": [
+     1.783,
+     1.922
+    ],
+    "y": [
+     3.065,
+     3.09
+    ],
+    "what": "the entrance walk: red sandstone and grey granite bands about 6 m wide, tree rows either side, steel rails at the lawn edges",
+    "buildings": "none",
+    "frontage": "lawns",
+    "trades": [],
+    "quiet": true,
+    "evidence": "C5 (2019)"
+   },
+   {
+    "id": "C1",
+    "side": "east",
+    "x": [
+     1.935,
+     1.99
+    ],
+    "y": [
+     3.045,
+     3.1
+    ],
+    "what": "the court: a grey paved square about 30 m across inside a low cream wall of arched niches about 3 m high; the black platform about 4 by 4 m and 0.6 m high at its centre with marigold wreaths, a stool and the open flame at its back edge",
+    "buildings": "the platform enclosure (OSM way/1448399385)",
+    "frontage": "the arcaded wall with openings to the paths",
+    "trades": [],
+    "quiet": true,
+    "evidence": "it05_day_p1 (2022-04-27 07:32), it05_day_p2 (2023-02-13), C3 (2019)"
+   },
+   {
+    "id": "L1",
+    "side": "all",
+    "x": [
+     1.75,
+     2
+    ],
+    "y": [
+     3,
+     3.25
+    ],
+    "what": "the lawns: mown grass with red earth paths, frangipani, neem and peepal shade trees, steel rails and rope at the edges; no seat or sign beyond small plaques",
+    "buildings": "none",
+    "frontage": "open",
+    "trades": [],
+    "quiet": true,
+    "evidence": "C6 (2024), C3 (2019)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of IT-05: the black platform and its flame. Its point is the OSM enclosure way/1448399385; the anchor task builds the platform, the flame, the court paving and the arcaded wall from the 2022 and 2023 photos.",
+   "platform": {
+    "osm": "way/1448399385",
+    "wikidata": "Q1210083",
+    "note": "the black platform in its enclosure (B7 delta lm_raj_ghat_platform); the OSM way carries wikidata Q1001 (the person); Q1210083 is the memorial (park way/80429893)",
+    "at": [
+     1.961,
+     3.071
+    ],
+    "world": [
+     2582.6,
+     -2603.8
+    ]
+   },
+   "flame": {
+    "note": "the open lamp on the back edge of the platform (C1 to C3); a steady small flame, lit day and night",
+    "at": [
+     1.961,
+     3.0725
+    ],
+    "world": [
+     2582.6,
+     -2605.3
+    ]
+   },
+   "gate": {
+    "note": "the gate at the walk mouth (plot G1); the signed zone gate marker is [1.82, 3.04]",
+    "at": [
+     1.77,
+     3.084
+    ],
+    "world": [
+     2391.6,
+     -2616.8
+    ]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "walk_axis",
+    "what": "the walk from the gate to the court (views it05_gate_walk, it05_walk_mid)",
+    "band": "the walk x 1.783 to 1.922, 8 m either side of its centre line",
+    "rule": "nothing stands on the walk; tree rows stay outside the band; no lamp or sign taller than 4 m in it"
+   },
+   {
+    "id": "platform_court",
+    "what": "the platform from the court entry (views it05_platform, it05_platform_south)",
+    "band": "the court x 1.935 to 1.99",
+    "rule": "no tree, sign or lamp inside the arcaded wall except the flame and low spot lamps; the wall stays below eye height from the walk end"
+   }
+  ],
+  "wires": {
+   "what": "none",
+   "rule": "no overhead wire anywhere in the zone"
+  },
+  "parking": {
+   "what": "none inside; visitor cars and tour buses on the Ring Road service lane outside the gate",
+   "evidence": "raj_ghat_layout_study.md Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "100% official: cut stone name letters, small plaques and the do-not-walk-on-the-lawn plates; no commercial sign"
+  },
+  "trades": {
+   "_doc": "IT-05 has no trade inside: one flower seller outside the gate.",
+   "kit": {
+    "memorial": "landmark ground",
+    "note": "the court and platform are landmark ground (B7 delta lm_raj_ghat_platform, wall_arcade_niches)"
+   },
+   "rows": [
+    {
+     "trade": "flowers",
+     "card": "tex_room_ito_flowers_net",
+     "night": "tex_room_ito_flowers_night",
+     "new": true,
+     "what": "the flower and garland seller at the gate (outside the wall)",
+     "plots": [
+      "G1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b7_delta",
+   "props": [
+    "lm_raj_ghat_platform",
+    "wall_arcade_niches"
+   ],
+   "library": [
+    "wall_sandstone",
+    "wall_chain",
+    "plot_gate",
+    "plot_guard_hut",
+    "veg_tree_neem",
+    "veg_tree_peepal",
+    "veg_bush_marigold"
+   ],
+   "from_batches": [],
+   "polish": [
+    "lamp_mushroom_post",
+    "veg_tree_frangipani"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the entrance walk (ring it05_walk, both edges) and once at the gate, in the court and across the lawns.",
+   "props": {
+    "walk": {
+     "_doc": "per 100 m of the walk per edge",
+     "veg_tree_neem": [
+      3,
+      6
+     ],
+     "lamp_mushroom_post": [
+      0,
+      2
+     ],
+     "wall_chain": [
+      6,
+      12
+     ],
+     "_wall_chain": "the steel rail and rope at the lawn edge (metres / 10)"
+    },
+    "once": {
+     "gate": {
+      "wall_sandstone": [
+       4,
+       8
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "lamp_mushroom_post": [
+       2,
+       4
+      ],
+      "stall_tarp": [
+       0,
+       1
+      ],
+      "_stall_tarp": "the flower seller outside the gate"
+     },
+     "court": {
+      "lm_raj_ghat_platform": [
+       1,
+       1
+      ],
+      "wall_arcade_niches": [
+       8,
+       16
+      ],
+      "_wall_arcade_niches": "the low cream arcaded wall round the court (bays)",
+      "veg_bush_marigold": [
+       2,
+       6
+      ]
+     },
+     "lawns": {
+      "veg_tree_frangipani": [
+       6,
+       16
+      ],
+      "veg_tree_peepal": [
+       2,
+       6
+      ],
+      "veg_tree_neem": [
+       4,
+       12
+      ],
+      "wall_chain": [
+       20,
+       40
+      ]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json IT-05 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "none inside; Ring Road traffic and tour buses outside the gate",
+      "evidence": "raj_ghat_layout_study.md Vehicles and crowd"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 2 to 30 walking slowly, guards every 40 m; dusk 0 to 8 and night 0 to 3 (guards: the garden closes at dusk)",
+      "evidence": "it05_day_p1 to p3 (2019 to 2023)"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "visitors walking slowly and barefoot near the platform, laying flowers, guards standing still; nobody runs or shouts (quiet ground)",
+      "evidence": "raj_ghat.md Vendors and street life; block sheet"
+     },
+     "12": {
+      "what": "animals",
+      "from": "squirrels and birds on the lawns",
+      "evidence": "general"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json IT-05: 6 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone IT-05)",
+   "board": "harness/data/benchmark.json views it05_<view>_<day|dusk|night> (21) at hours 15, 19 and 22, each with zone IT-05",
+   "target": "harness/data/target_board.json it05_raj_ghat"
+  },
+  "landmarks": [
+   {
+    "name": "The Raj Ghat platform",
+    "pick": "block sheet anchor",
+    "where": "OSM way/1448399385, Wikidata Q1210083 (the memorial), km 1.961, 3.071",
+    "status": "built by B7-IT05-A"
+   },
+   {
+    "name": "Veer Bhumi",
+    "pick": "edge memorial in the same garden (C7)",
+    "where": "OSM way/1448399388, km 2.042, 3.317: 85 m north-east of the box",
+    "status": "listed only"
+   },
+   {
+    "name": "Gandhi Darshan and the National Gandhi Museum",
+    "pick": "edge items south and west",
+    "where": "OSM way/289912655 (km 1.78 to 2.27, 2.53 to 2.92) and way/351418767 (km 1.60, 2.877)",
+    "status": "listed only"
+   },
+   {
+    "name": "The Ring Road at Raj Ghat (the M53 barricades)",
+    "pick": "mission edge",
+    "where": "IT.json route m53-jam from [1.714, 3.065], 36 m west of the box",
+    "status": "M53 barricades belong to the mission task, outside the zone"
+   }
+  ],
+  "uses": "M53 start (outside, on the Ring Road), a stamp; a quiet place (no combat)"
+ },
+ "b7_delta": {
+  "_doc": "The one delta list of batch B7 for IT-03, IT-04 and IT-05 (P2-599). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B7 props round with one critic batch (plan_B7.json B7-PROPS). library: kinds the library has but asset set PD-01 does not (nothing to make). from_batches: kinds an earlier batch delta makes (used here, made there). polish: the rest, rows for the golden polish batch P2-308. trades_new: the new room net cards of the batch. The bake ignores this object (no zone field).",
+  "batch": "B7",
+  "task": "P2-599",
+  "zones": [
+   "IT-03",
+   "IT-04",
+   "IT-05"
+  ],
+  "props": [
+   {
+    "kind": "lm_kotla_pyramid",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "IT-03"
+    ],
+    "what": "the stepped ruin of Feroz Shah Kotla: a three tier block of rough rubble about 30 m wide and 15 m high, rows of pointed arched cells about 3 m high on every tier, a stone stair, a steel rail on the top tier and the polished Delhi-Topra pillar about 13 m on its top (OSM node/11684986917)",
+    "photos": "it03_day_p1 (2024-10-13), C2 (2021-09-28), C1 (2020)",
+    "for": "B7-IT03-A (the anchor)"
+   },
+   {
+    "kind": "lm_purana_qila_gate",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "IT-04"
+    ],
+    "what": "Bada Darwaza, the west gate of Purana Qila: two round towers about 18 m of grey rubble with red sandstone bands and white marble inlay, a pointed arch, a jharokha and chhatris over it, a paved approach with railings; warm uplights for night (OSM way/370944284)",
+    "photos": "it04_day_p3 (2019-03-15), C9 (2022), it04_night_p1 (2020-03-12), C8 (2019)",
+    "for": "B7-IT04-A (the anchor)"
+   },
+   {
+    "kind": "lm_raj_ghat_platform",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "IT-05"
+    ],
+    "what": "the Raj Ghat platform: a black stone slab about 4 by 4 m and 0.6 m high with a carved inscription, marigold wreaths, a stool and an open lamp with a steady flame on its back edge, on a grey paved court (OSM way/1448399385)",
+    "photos": "it05_day_p1 (2022-04-27), it05_day_p2 (2023-02-13), C3 (2019)",
+    "for": "B7-IT05-A (the anchor)"
+   },
+   {
+    "kind": "wall_rubble_bastion",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "IT-03",
+     "IT-04"
+    ],
+    "what": "a rubble fort wall with round bastions: battered coursed rubble 8 to 20 m high (a height parameter), arched openings, plaster loss, soot and weeds in the joints, a broken crenellated top; the Kotla wall (way/97230893) and the Purana Qila rampart over the lake",
+    "photos": "C1, C6 (Kotla, 2020, 2024); it04_day_p1, C2 (the rampart, 2022)",
+    "for": "B7-IT03-F, B7-IT04-A"
+   },
+   {
+    "kind": "wall_arcade_niches",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "IT-03",
+     "IT-05"
+    ],
+    "what": "a row of pointed arched niches or cells in a wall (bay width, depth and finish parameters): open rubble cells for the Kotla tiers and the mosque plinth, a low cream plastered arcade about 3 m high round the Raj Ghat court",
+    "photos": "it03_day_p3 (2024-10-13, the cell wall); it05_day_p2 (2023-02-13, the cream arcade)",
+    "for": "B7-IT03-A, B7-IT05-A"
+   },
+   {
+    "kind": "boat_pedal",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "IT-04"
+    ],
+    "what": "a pedal boat for two to four on the lake: a fibreglass hull in faded bright colours with a canopy, moored in rows at the jetty or drifting",
+    "photos": "wanted: a dated photo of the Purana Qila boats (2019 or later); block sheet IT-04 (boats)",
+    "for": "B7-IT04-D (the lake dressing)"
+   }
+  ],
+  "library": [
+   {
+    "kind": "wall_fort_fence",
+    "source": "code_parametric",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "the gate yard railing"
+   },
+   {
+    "kind": "plot_booth",
+    "source": "code_model",
+    "zones": [
+     "IT-03",
+     "IT-04"
+    ],
+    "what": "ticket windows and the boating kiosk"
+   },
+   {
+    "kind": "plot_cart_tea",
+    "source": "code_model",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "a tea cart at the Kotla gate"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "owner_upload",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "scooters on the Kotla lanes"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "IT-03",
+     "IT-04",
+     "IT-05"
+    ],
+    "what": "court, road and lawn trees"
+   },
+   {
+    "kind": "veg_tree_babul",
+    "source": "code_model",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "kikar in the Kotla court"
+   },
+   {
+    "kind": "animal_pigeon",
+    "source": "code_model",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "pigeons on the cells"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "dogs at the gates"
+   },
+   {
+    "kind": "wall_canal_edge",
+    "source": "code_parametric",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "the stepped lake edge and its low rail"
+   },
+   {
+    "kind": "wall_hedge",
+    "source": "code_parametric",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "the clipped hedges of the avenue and parking"
+   },
+   {
+    "kind": "wall_compound",
+    "source": "code_parametric",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "the zoo wall"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "IT-04",
+     "IT-05"
+    ],
+    "what": "the lake, zoo and Raj Ghat gates"
+   },
+   {
+    "kind": "plot_cart_icecream",
+    "source": "code_model",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "ice cream carts at the lake gate"
+   },
+   {
+    "kind": "plot_balloon_seller",
+    "source": "code_model",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "a balloon seller at the lake gate"
+   },
+   {
+    "kind": "parked_auto",
+    "source": "owner_upload",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "autos at the zoo gate and parking"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "owner_upload",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "visitor cars in the parking"
+   },
+   {
+    "kind": "traffic_bus",
+    "source": "code_model",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "tour buses in the parking"
+   },
+   {
+    "kind": "veg_tree_jamun",
+    "source": "code_model",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "jamun on Mathura Road (it04_day_p2)"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "hedge rows of the avenue"
+   },
+   {
+    "kind": "wall_sandstone",
+    "source": "code_parametric",
+    "zones": [
+     "IT-05"
+    ],
+    "what": "the red sandstone name wall at the Raj Ghat gate"
+   },
+   {
+    "kind": "wall_chain",
+    "source": "code_parametric",
+    "zones": [
+     "IT-05"
+    ],
+    "what": "the steel rails and rope at the lawn edges"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "IT-05"
+    ],
+    "what": "the guard desk at the Raj Ghat gate"
+   },
+   {
+    "kind": "veg_tree_peepal",
+    "source": "code_model",
+    "zones": [
+     "IT-05"
+    ],
+    "what": "shade trees on the lawns"
+   },
+   {
+    "kind": "veg_bush_marigold",
+    "source": "code_model",
+    "zones": [
+     "IT-05"
+    ],
+    "what": "marigold beds by the court"
+   }
+  ],
+  "from_batches": [
+   {
+    "kind": "asi_board",
+    "batch": "B6 (ito.json b6_delta)",
+    "what": "the red ASI name boards at the Kotla gate, the court and the lake gate"
+   },
+   {
+    "kind": "kerb_paint_yb",
+    "batch": "B5 polish row",
+    "what": "black and yellow kerbs on Mathura Road"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "stepwell_shaft",
+    "source": "code_model",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "the round Kotla baoli (way/97230899, just north of the box): a shaft of about 8 m with three or four niche rings and green water; a dark pit with a railing stands in",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "djinn_letter_niche",
+    "source": "code_model",
+    "zones": [
+     "IT-03"
+    ],
+    "what": "paper letters, candle stubs and soot in a cell niche (the M03 letter collectible and the Thursday dressing); kit_notice and a decal stand in",
+    "for": "P2-308 polish batch (the collectible itself comes with M03)"
+   },
+   {
+    "kind": "zoo_name_arch",
+    "source": "code_model",
+    "zones": [
+     "IT-04"
+    ],
+    "what": "the zoo name board arch over the service gate; kit_board on the gate block stands in",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "lamp_mushroom_post",
+    "source": "code_parametric",
+    "zones": [
+     "IT-05"
+    ],
+    "what": "the tall black mushroom-head lamps at the Raj Ghat gate (C5); cc_lamp_heritage stands in",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "veg_tree_frangipani",
+    "source": "code_model",
+    "zones": [
+     "IT-05"
+    ],
+    "what": "frangipani trees on the Raj Ghat lawns (C1, C6); veg_tree_ashoka stands in",
+    "for": "P2-308 polish batch"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "incense",
+    "card": "tex_room_ito_incense_net",
+    "night": "tex_room_ito_incense_night",
+    "zones": [
+     "IT-03"
+    ]
+   },
+   {
+    "trade": "boating",
+    "card": "tex_room_ito_boating_net",
+    "night": "tex_room_ito_boating_night",
+    "zones": [
+     "IT-04"
+    ]
+   },
+   {
+    "trade": "flowers",
+    "card": "tex_room_ito_flowers_net",
+    "night": "tex_room_ito_flowers_night",
+    "zones": [
+     "IT-05"
+    ]
+   }
+  ]
+ }
+}

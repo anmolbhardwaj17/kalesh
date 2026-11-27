@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import module from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { GodotDebugClient } from '../../harness/bin/godotclient.mjs';
+import { GodotDebugClient, portOpen } from '../../harness/bin/godotclient.mjs';
 import { worldToGeo } from '../geo/projection.ts';
 import { buildPatch, inboxText, mergePatch, nextPatchId, overrideFileName, worldTile } from './lib.ts';
 import { driveLaneCount, lanesInboxText, lanesIssueId } from './lanes.ts';
@@ -41,6 +41,8 @@ function send(res, code, body, type = 'application/json') {
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 }
 
+/** How long "Open in game" waits for a listening game's hello (P2-560: a game loading its world answers late). */
+export const GAME_HELLO_MS = 15000;
 const inside = (root, f) => f === root || f.startsWith(root + path.sep);
 
 function readBody(req, limit = 100000) {
@@ -257,11 +259,18 @@ export function inspectorHandler(options = {}) {
     const x = Number(body.x);
     const z = Number(body.z);
     if (!Number.isFinite(x) || !Number.isFinite(z)) return [400, { ok: false, message: 'Missing position.' }];
+    // (P2-560) Nothing listening on the port: no game, said at once. A game that listens but is still loading its world
+    // (its main thread busy for seconds a frame, measured: the hello of a second client came 20 s after boot under
+    // load 20) answers only when its frame ends, so it gets GAME_HELLO_MS to say hello, not the 1.2 s it once had.
+    if (!(await portOpen(gamePort, 800))) {
+      return [200, { ok: false, message: 'No game is running. Start it with "npm run play" or run the game with --debug, then press the button again.' }];
+    }
     const client = new GodotDebugClient();
     try {
-      await client.connect(gamePort, { timeoutMs: 1200 });
+      await client.connect(gamePort, { timeoutMs: GAME_HELLO_MS });
     } catch {
-      return [200, { ok: false, message: 'No game is running. Start it with "npm run play" or run the game with --debug, then press the button again.' }];
+      client.close();
+      return [200, { ok: false, message: 'The game is running but did not answer: it may still be loading. Press the button again in a moment.' }];
     }
     try {
       const moved = await client.call('teleport', [x, 0, z]);

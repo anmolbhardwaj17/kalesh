@@ -1,0 +1,401 @@
+{
+ "_doc": "Draft plan of batch B3 (PD-08, PD-11, PD-S1) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-600 for the planner (P2-477) to add. Studies: chandni_chowk_galis.json pd08 and pd11 (no drawn area yet: the PD-08 and PD-11 fronts tasks draw jama_masjid_steps and daryaganj_kitab_bazaar in areas.geojson, move the places and facts and rename the layout studies, in one change, since a blueprint whose area is not drawn throws in the bake), red_fort_surroundings.json pds1 (the area already draws, so PD-S1 is READY) and the batch delta chandni_chowk_galis.json b3_delta. ref is a local id; deps name refs of this plan or real task ids. Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. PD-11 has two anchor tasks to fit the 90 minute time-box (Delhi Gate, then the cinema and the office front); PD-S1 (reach S) gets outside, anchor, dressing with life, and its own lights. Owner questions raised, not waited on: the PD-S1 box misses the west rampart that M65 needs (B3-PDS1-F). Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json PD-08, PD-11, PD-S1; board views pd08_, pd11_, pds1_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B3",
+ "task": "P2-600",
+ "made": "2026-11-28",
+ "zones": [
+  "PD-08",
+  "PD-11",
+  "PD-S1"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": 2.8,
+   "anchor": [
+    1,
+    3.25
+   ],
+   "dressing": [
+    1.9,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.8
+   ]
+  },
+  "lights": [
+   1.5,
+   2.8
+  ],
+  "gate": [
+   2,
+   3
+  ],
+  "_note": "from the PD-02 pace (ZONE_BATCHES.md, B3 row: 25.2 to 41.1 h); the PD-08 and PD-11 fronts carry the area draw and the move of their places; Delhi Gate is a new landmark recipe"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PROPS",
+   "type": "prop",
+   "title": "B3 delta props round: Delhi Gate, the painted cinema hoarding, the book trestle stall, the stone step flight and the shoe stand, one critic batch",
+   "desc": "Batch B3 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The five kinds of harness/data/blueprints/chandni_chowk_galis.json b3_delta.props, each by its what line and photos: lm_delhi_gate (a landmark recipe at OSM way/973086054) and shoe_keeping_stand (code_model), cinema_hoarding_painted, book_trestle_stall and stone_step_flight (code_parametric, from data). The shared kinds of b3_delta.shared (stair_stall_tier, sharbat_cart, pavement_goods_mat from B2, metro_stair_head from PD-07, asi_board from B6, lamp_high_mast from PD-02) are made by their own batches; if one has not landed when a B3 zone needs it, the zone task uses its library stand-in and lists it. Register the four new room net cards of b3_delta.trades_new (press, cinema_lobby, stationery for chandni_chowk_galis; souvenir for red_fort_surroundings; each with _night) and the hoarding art card with assets.mjs, procedural placeholders until art arrives. Photos only from online sources (owner 2026-11-28): the wanted lines of b3_delta (a hand-painted cinema hoarding, the Jama Masjid shoe stand) are online searches, one Commons request every 8 to 10 s; a miss stays a labelled stand-in. No placement here.",
+   "accept": [
+    "The five kinds are in harness/data/asset_library.json with their planned source and a model or generator each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (lm_delhi_gate pd11_delhi_gate, cinema_hoarding_painted pd11_cinema, book_trestle_stall pd11_book_pavement, stone_step_flight pd08_east_steps, shoe_keeping_stand pd08_gate1_south); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the five (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The four new room net cards and the hoarding art card are registered requests (assets.mjs list prints them) with procedural placeholders; tests green, 0 console errors"
+   ],
+   "deps": [
+    "P2-600"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD08-F",
+   "zone": "PD-08",
+   "type": "area",
+   "title": "PD-08 fronts and ground: the shop-houses round the hill, the platform edge, the area jama_masjid_steps drawn",
+   "desc": "Fronts and ground of PD-08 (recipe step 1). First draw jama_masjid_steps in harness/data/areas/areas.geojson over the hill and the ring (the PD-08 box less the PD-09 and PD-10 streets), add its blueprint with the restyle of plots R1 and R2 of chandni_chowk_galis.json pd08 (old city shop-house types, three and four storeys) and move the place pd08 and the facts pd08_* into it (jama_masjid_steps_layout_facts.json, zones PD-08), rename jama_masjid_steps_layout_study.md to jama_masjid_steps_layout.md, point zone_views.json PD-08 and the board views pd08_* at the new area (game/data/names/jama_masjid_steps.json exists). The platform edge and the ground at the foot: paved stone at the stairs, no ramp. Trades with their room net cards (pd08.trades). Quiet ground kept (fact pd08_quiet_ground). Merge main first; bake once at the end. No road moves.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-08 prints READY (output pasted); the bake runs clean with the new area",
+    "Fixed views pd08_top, pd08_west_road, pd08_gate3_north and pd08_north_path shot at hour 15 and read: shop-houses of three and four storeys round the ring, no building over 20 m (fact pd08_tallest, count printed)",
+    "Every front on R1 and R2 has a trade with its room net card (count printed per plot); nothing built against the platform wall",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-600",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD08-A",
+   "zone": "PD-08",
+   "type": "landmark",
+   "title": "PD-08 anchor: the three gate stairs as stone step flights, the platform edge and the floodlit domes",
+   "desc": "Anchor of PD-08 (block sheet: three domes, two minarets, the long steps): stone_step_flight (b3_delta) at the three gates at their OSM nodes (Gate 1 south [0.399, 4.093], Gate 2 east [0.491, 4.198], Gate 3 north [0.387, 4.274]; fact pd08_gates_osm), replacing the smooth ramps of lm_jama_masjid (study mismatch 2); the east flight long with two landings, the Dargah of Sarmad at its north foot (way/694459055); the domes and minarets floodlit at night (study mismatch 4). Quiet ground: no combat, no entry.",
+   "accept": [
+    "The three flights within 3 m of their OSM gate nodes and on no road piece (printed); reality.mjs score stone_step_flight --by builder (unverified)",
+    "Fixed views pd08_east_steps, pd08_gate1_south and pd08_gate3_north at hours 15, 19 and 22 shot and read; the steps read as stairs with landings at 1 to 3 m and 10 m (close shots read), the domes lit at 22",
+    "Sightlines domes_from_east and red_fort_from_steps of pd08.sightlines hold in pd08_east_steps and pd08_photo_spot (nothing in the bands, printed)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD08-F",
+    "B3-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD08-D",
+   "zone": "PD-08",
+   "type": "area",
+   "title": "PD-08 dressing: the stair stalls, the shoe stands, rickshaw ranks and pigeons by the counts",
+   "desc": "Dressing of PD-08 by chandni_chowk_galis.json pd08 per100m (rings pd08_foot and pd08_ring, once groups at the three stairs): stair_stall_tier on the lower treads only (fact pd08_steps_stalls), shoe_keeping_stand at each gate, rickshaw and e-rickshaw ranks at Gate 1 and the east foot, cables on the town side only, pigeons on the steps. The plot pass draws the two rings.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-08 prints every per100m row of pd08 inside its range (output pasted)",
+    "Fixed views pd08_east_steps, pd08_south_gali and pd08_gate1_south shot at 15 and read: stalls stop at the first landing, sitters above, no cable over the steps",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD08-A",
+    "B3-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD08-L",
+   "zone": "PD-08",
+   "type": "area",
+   "title": "PD-08 life: sitters and climbers on the steps, rickshaws on the ring, the Friday crowd",
+   "desc": "Life of PD-08: a traffic zone with life.home for PD-08 in game/data/traffic/zones.json (the ring all traffic, the foot walks scooter and foot only, nothing on the steps), people by zone_views.json PD-08 rows.row10 (steps, road, gali, walk; dusk the densest), sitters on the upper treads, a Friday noon crowd rule.",
+   "accept": [
+    "zone_life.js zone=PD-08 prints the row7 checks green: no car on pd08_foot, no vehicle on the steps (output pasted)",
+    "zone_people.js zone=PD-08 prints people in view inside row10 for day, dusk and night at pd08_east_steps, pd08_photo_spot and pd08_gate1_south",
+    "Fixed views pd08_east_steps and pd08_north_path shot at 19 and read; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD08-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD11-F",
+   "zone": "PD-11",
+   "type": "area",
+   "title": "PD-11 fronts and ground: Asaf Ali Road, the Daryaganj side and Ansari Road, the area daryaganj_kitab_bazaar drawn",
+   "desc": "Fronts and ground of PD-11 (recipe step 1). First draw daryaganj_kitab_bazaar in harness/data/areas/areas.geojson over the PD-11 box, add its blueprint with the restyle of plots A1, A2, E1, E2, N1 and W1 of chandni_chowk_galis.json pd11 (commercial_midrise: arcaded colonial and 1960s fronts on Asaf Ali Road, colonial fronts on the Daryaganj side, publishers on Ansari Road, the police compound E2 with no shop), move the place pd11 and the facts pd11_* into it, rename daryaganj_kitab_bazaar_layout_study.md to _layout.md, rename the new cards to tex_room_daryaganj_kitab_bazaar_<trade>_net if the area takes them, point zone_views.json PD-11 and the board views pd11_* at the new area (game/data/names/daryaganj_kitab_bazaar.json exists). The Sunday market stays on the Asaf Ali Road pavement inside the box (the real one moved to Mahila Haat in 2019, 83 m west: recorded in pd11, fact pd11_sunday_books). Merge main first; bake once at the end.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-11 prints READY (output pasted); the bake runs clean with the new area",
+    "Fixed views pd11_top, pd11_book_pavement, pd11_metro_gate, pd11_ansari_road and pd11_daryaganj_road shot at hour 15 and read: arcaded fronts, publishers, the police compound wall with no shop (fact pd11_police_fronts, fronts on E2 counted, 0 printed)",
+    "Every other front has a trade with its room net card (count printed per plot)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-600",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD11-A",
+   "zone": "PD-11",
+   "type": "landmark",
+   "title": "PD-11 anchor, part 1: Delhi Gate in the road, its apron, railing and wall stubs",
+   "desc": "Anchor of PD-11 (block sheet: Delhi Gate in the road): lm_delhi_gate (b3_delta, from B3-PROPS) at its OSM footprint way/973086054 [1.087, 3.132] (Q5253759, ASI N-DL-3), the lawn apron inside an iron railing (wall_railing), the city wall stubs way/973086052, an ASI board and the high mast; no stall or vehicle on the apron (fact pd11_delhi_gate_island). Not the Red Fort Delhi Gate (Q16829292).",
+   "accept": [
+    "The gate footprint within 2 m of its OSM outline and on no road piece (printed); reality.mjs score lm_delhi_gate --by builder (unverified)",
+    "Fixed views pd11_delhi_gate, pd11_gate_from_south and pd11_book_pavement at hours 15, 19 and 22 shot and read; the gate read at 1 to 3 m and 10 m (close shots read), lit at 22",
+    "Sightline gate_from_north of pd11.sightlines holds in pd11_delhi_gate (nothing in the band, printed)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD11-F",
+    "B3-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD11-A2",
+   "zone": "PD-11",
+   "type": "landmark",
+   "title": "PD-11 anchor, part 2: Dilruba Talkies with its hand-painted hoarding, the lobby, and Ira Bose's office front",
+   "desc": "Anchor of PD-11 (block sheet: the cinema's hand-painted hoarding): Dilruba Talkies (invented) on plot E1 at [1.118, 3.222], a three storey cinema block with cinema_hoarding_painted (b3_delta) across the front facing west, goose-neck lamps, the ticket window, the lobby room net tex_room_chandni_chowk_galis_cinema_lobby_net (the lobby interior itself comes with M12 and M14); Ira Bose's office front on Ansari Road plot N1 (a staircase door between press fronts, a lit first floor window; the room comes with M12 and M55). The hoarding art card is a labelled placeholder until art arrives.",
+   "accept": [
+    "The cinema on plot E1 on no road piece and its hoarding facing west (printed); reality.mjs score cinema_hoarding_painted --by builder (unverified)",
+    "Fixed views pd11_cinema and pd11_ansari_road at hours 15, 19 and 22 shot and read: the hoarding lit at 22 without blowing out, the office window lit at 19",
+    "Sightline hoarding of pd11.sightlines holds in pd11_cinema (printed); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD11-F",
+    "B3-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD11-D",
+   "zone": "PD-11",
+   "type": "area",
+   "title": "PD-11 dressing: parking lanes, the Sunday book pavement, publishers cartons and the Metro gate",
+   "desc": "Dressing of PD-11 by chandni_chowk_galis.json pd11 per100m (rings pd11_road and pd11_ansari, once groups at the gate, the cinema, the book pavement, the Metro gate and the police): parking lanes both sides, book_trestle_stall and pavement_goods_mat with books on Sunday only (game day 7, 10:00 to 17:00), book cartons at the publishers, the metro_stair_head at gate 3, police vans at E2.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-11 prints every per100m row of pd11 inside its range on a weekday and on Sunday (output pasted)",
+    "Fixed views pd11_book_pavement and pd11_metro_gate shot on a Sunday and a weekday at 15 and read: trestles only on Sunday (fact pd11_sunday_books)",
+    "Fixed view pd11_ansari_road shot at 15 and read; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD11-A",
+    "B3-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PD11-L",
+   "zone": "PD-11",
+   "type": "area",
+   "title": "PD-11 life: traffic round the gate, the Sunday book crowd, the cinema show crowd",
+   "desc": "Life of PD-11: a traffic zone with life.home for PD-11 in game/data/traffic/zones.json (all traffic and buses on Asaf Ali Road, Netaji Subhash Marg and JLN Marg, the roundabout round the gate), people by zone_views.json PD-11 rows.row10 and its sunday range (the book pavement fills on game day 7), a crowd at the cinema before the 21:00 show.",
+   "accept": [
+    "zone_life.js zone=PD-11 prints the row7 checks green and vehicles circling the gate island, none on the apron (output pasted)",
+    "zone_people.js zone=PD-11 prints people in view inside row10 for day, dusk and night at pd11_cinema and pd11_book_pavement, and inside the sunday range at pd11_book_pavement on game day 7",
+    "Fixed views pd11_delhi_gate and pd11_cinema shot at 19 and 22 and read; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD11-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PDS1-F",
+   "zone": "PD-S1",
+   "type": "area",
+   "title": "PD-S1 outside and approach: the fort paths, lawns and the barracks row, the set grown west to the rampart",
+   "desc": "Outside and approach of the mission set PD-S1 (reach S) from red_fort_surroundings.json pds1 (plots C1, N1, K1, L1): the lawns in a grid, the paths, the barracks row; every way in closed in free roam (fact pds1_set_closed). The box misses the west rampart, its stairs and Lahori Gate (fact pds1_rampart_outside_box): add the set tiles that M65 needs (the 3_-19 and 3_-20 fort side) to the PD-S1 set and record it in decisions.md (orchestrator call 2026-11-28: the mission needs them; no owner question); no road moves. The arcade inside and the rampart walk come with M65 and M66. Merge main first; bake once at the end if the restyle changes.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-S1 prints READY (output pasted)",
+    "Fixed views pds1_top, pds1_barracks_road and pds1_flag_view shot at hour 15 and read: lawns in a grid, two storey barracks, no shop outside Chhatta Chowk (fact shops_only_chhatta_chowk)",
+    "Every way into the set has a wall, a gate or a guard (count printed); tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-600",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PDS1-A",
+   "zone": "PD-S1",
+   "type": "landmark",
+   "title": "PD-S1 anchor: the flag on the rampart, the Chhatta Chowk east mouth and the Naubat Khana as first seen",
+   "desc": "Anchor of PD-S1 (block sheet: the flag on the rampart): the flag over Lahori Gate (lm_red_fort, built) checked from inside the fort, the east mouth of Chhatta Chowk (lm_fort_chhatta_chowk) with its first bays of souvenir shops (tex_room_red_fort_surroundings_souvenir_net), and the Naubat Khana (lm_fort_naubat_khana) on the axis (fact pds1_chhatta_axis); Salimgarh as backdrop.",
+   "accept": [
+    "Fixed views pds1_flag_view, pds1_chhatta_mouth and pds1_naubat_khana at hours 15, 19 and 22 shot and read; the flag in view over the roofs (sightline flag, printed)",
+    "The Chhatta Chowk mouth and the Naubat Khana read at 1 to 3 m and 10 m (close shots read); reality.mjs score lm_fort_chhatta_chowk --by builder (unverified)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PDS1-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PDS1-D",
+   "zone": "PD-S1",
+   "type": "area",
+   "title": "PD-S1 dressing and life: lawn trees, lamps, benches, ASI boards, tourists by day and an empty fort at night",
+   "desc": "Dressing and life of the set (reach S: one task): red_fort_surroundings.json pds1 per100m (ring pds1_paths, once at the Chhatta mouth and the Naubat Khana): neem and peepal trees, lamps, benches, low lawn railings, ASI boards (asi_board from B6, or its library stand-in), pigeons; people by zone_views.json PD-S1 rows.row10 (tourists by day, guards only at night). No traffic zone: a mission set has none in free roam.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-S1 prints every per100m row of pds1 inside its range (output pasted)",
+    "zone_people.js zone=PD-S1 prints people in view inside row10 for day, dusk and night at pds1_chhatta_mouth and pds1_naubat_khana",
+    "Fixed views pds1_chhatta_mouth and pds1_barracks_road shot at 15 and 22 and read; tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PDS1-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-PDS1-L",
+   "zone": "PD-S1",
+   "type": "area",
+   "title": "PD-S1 lights: the fort lit at night, lamps on the paths, the floodlit Naubat Khana and walls",
+   "desc": "Lights of the set: the floodlit walls and Lahori Gate (pds1 night_p1, 2020-09-30), the Naubat Khana lit, path lamps on, the arcade mouth dark after closing (dusk_p1, 2019-08-24). Kept apart from the batch lights task because the set has its own light (it is shut at night in free roam).",
+   "accept": [
+    "Fixed views pds1_top, pds1_flag_view and pds1_naubat_khana shot at 19 and 22 and read: walls and gate lit, no blown-out glow, no dark scene",
+    "Fixed view pds1_chhatta_mouth shot at 22 and read: the arcade mouth dark, path lamps on",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PDS1-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-LIGHTS",
+   "type": "area",
+   "title": "B3 lights by the hour: the floodlit mosque and steps, the gate and the cinema at dusk and night",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): the floodlit domes and minarets and the lit steps of PD-08 (fact pd08_night_flood; floodlight_ground_rig is polish, spot lights until then), the night market under the east steps, Delhi Gate lit, the cinema hoarding goose-necks and the lobby glow, street poles on the main roads, the press windows dark after 20:00. PD-11 night is judged against its labelled stand-in frames until an online search finds a dated Daryaganj night photo.",
+   "accept": [
+    "Fixed views pd08_east_steps, pd08_photo_spot, pd08_gate1_south, pd11_delhi_gate, pd11_cinema and pd11_book_pavement shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, no dark scene",
+    "The top views pd08_top and pd11_top shot at 22:00 and read: the lit mosque on its dark hill, the lit roads round the gate",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B3-PD08-A",
+    "B3-PD11-A",
+    "B3-PD11-A2",
+    "B3-PD08-L",
+    "B3-PD11-L"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B3",
+   "ref": "B3-GATE",
+   "type": "audit",
+   "title": "B3 zone gate: PD-08, PD-11 and PD-S1, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. PD-S1 is judged on its outside and approach only (its arcade and rampart come with M65 and M66). The stand-ins (PD-11 dusk and night frames, the hoarding art placeholder) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (PD-08: pd08_top, pd08_east_steps, pd08_photo_spot, pd08_gate1_south, pd08_gate3_north, pd08_west_road, pd08_south_gali, pd08_north_path; PD-11: pd11_top, pd11_delhi_gate, pd11_cinema, pd11_book_pavement, pd11_metro_gate, pd11_ansari_road, pd11_daryaganj_road, pd11_gate_from_south; PD-S1: pds1_top, pds1_chhatta_mouth, pds1_naubat_khana, pds1_flag_view, pds1_barracks_road) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus the zone scripts zone_views.js, zone_life.js and zone_people.js for PD-08 and PD-11 (zone_views.js only for PD-S1)",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final PD-08, PD-11, PD-S1 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B3-LIGHTS",
+    "B3-PDS1-L"
+   ]
+  }
+ ]
+}

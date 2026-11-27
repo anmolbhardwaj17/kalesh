@@ -1,5 +1,5 @@
 {
- "_doc": "Blueprint of the drawn area chandni_chowk_galis (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (the area pass draws them), so the bake changes nothing. It holds the zone study places of the galis (P2-367 pd07; P2-594 adds pd04, pd05 and pd06), which the bake ignores.",
+ "_doc": "Blueprint of the drawn area chandni_chowk_galis (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (the area pass draws them), so the bake changes nothing. It holds the zone study places of the galis (P2-367 pd07; P2-594 pd04, pd05 and pd06 with the batch B1 delta list b1_delta), which the bake ignores.",
  "area": "chandni_chowk_galis",
  "evidence": "chandni_chowk_galis.md (current photos C1 to C15, sources 1 to 48) and chandni_chowk_galis_layout.md; the zone places below name their own photos",
  "blocks": [],
@@ -776,5 +776,5804 @@
    "target": "harness/data/target_board.json pd07_old_city_lane (its own frames: harness/design/target/PD-07/)"
   },
   "uses": "M01 (leg 2: the gali shortcut through Kagazi Bazaar by auto, scooter or on foot), M04 (the scooter getaway through the lanes), M08 (the elder out through the galis), M58 (the tunnel under the old city from the Metro works); chain 10 Akhada"
+ },
+ "pd04": {
+  "_doc": "The PD-04 zone study (P2-594): Meethi Baoli (invented name, the real Khari Baoli spice road) from the box edge at x -1.0 east to Church Mission Road at x -0.607, the Katra Girdhari courtyard market off its south front (added lane PD-A1), Naya Bans Road south from it, the west end of Chandni Chowk on the Fatehpuri Masjid gate and Katra Bariyan under the gateway arch PD-R1, tiles -4_-20 and -3_-20 (box_km [-1, -0.5, 4.75, 5]). Same keys as pd07. The bake ignores this place and reads only blocks, clear and restyle. Meethi Baoli has its own layout study (harness/design/areas/meethi_baoli_layout_study.md, area sheet meethi_baoli.md) but no drawn area yet: the drawn area and its own blueprint are bake inputs, so this zone sheet keeps PD-04 in chandni_chowk_galis.json and the PD-04 fronts task adds the drawn area meethi_baoli, moves this place and its pd04_ facts there and renames the study (plan_B1.json B1-PD04-F). Its own target: harness/design/target/PD-04/ (target board pd04_spice_katra), never the golden street look. Positions are game km on final_network.json; world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2.",
+  "zone": "PD-04",
+  "task": "P2-594",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/meethi_baoli_layout_study.md (Plan [1] the wholesale road, [2] the side lanes, [3] the courtyard market, [4] the roof); meethi_baoli.md (C1 to C6); the block sheet row PD-04; target board pd04_spice_katra (harness/design/target/PD-04/); harness/design/map/roads/districts/PD.json (PD-A1 Katra Girdhari, arch PD-R1, the roof route, the Fatehpuri Masjid gate)",
+  "corridor": {
+   "x": [
+    -1,
+    -0.5
+   ],
+   "y": [
+    4.75,
+    5
+   ],
+   "lengthM": 1784,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked: never moved; a difference goes into the fronts, never the road).",
+   "meethi_baoli": "Meethi Baoli (real Khari Baoli Road) w44923693.1 to .4, 6.6 m bazaar street, autos, scooters, carts and walkers, no cars: from the box edge [-1.0, 4.893] east through [-0.92, 4.897] (Naya Bans Road), [-0.849, 4.902] (Tilak Bazar gali), [-0.79, 4.907] (the Katra Girdhari gate) to [-0.607, 4.919] on Church Mission Road",
+   "katra_girdhari": "PD-A1 Katra Girdhari, 3 m katra lane, foot only: from the gate on the south front of Meethi Baoli [-0.79, 4.907] south to the court [-0.788, 4.868] (a dead end court about 24 by 20 m with the stair up to the roof where the roof route starts, [-0.776, 4.862])",
+   "naya_bans": "Naya Bans Road w264599028.0 to .3, 6.6 m, status drive (autos and carts pass, no walk-in fronts drawn on .0 to .2): from Katra Bariyan [-0.797, 4.678] north-west to Meethi Baoli [-0.92, 4.897]",
+   "chowk_west": "Chandni Chowk west end, the two 6.6 m carriageways w44141357.13 and .14 (south) and w80940694.0 and .1 (north), walking street, no cars: from x -0.44 west to the Fatehpuri Masjid gate [-0.6, 4.855] (the mosque [-0.62, 4.86] closes the street)",
+   "church_mission": "Church Mission Road w44141435.5 to .8, 6.6 m street, cars allowed: north from the Fatehpuri gate [-0.603, 4.845] past the east end of Meethi Baoli [-0.607, 4.919] to [-0.598, 5.011]",
+   "katra_bariyan": "Katra Bariyan w44141502.4 to .7, 6.6 m street (cars allowed; .4 to .6 status drive): from [-0.722, 4.728] north-east to the Fatehpuri gate [-0.603, 4.845], under the gateway arch PD-R1 at [-0.602, 4.812] (span 6.6 m, clear 5.5 m, the roof route walks over it)"
+  },
+  "section": {
+   "_doc": "Every lane of PD-04 inside its box. width_m: the signed network width; photos_m: what the photos and the area sheet show wall to wall and the clear way left between sacks, platforms and parked carts. tile: the game tile the lane crosses; photo: the dated frame or sheet photo it is read from.",
+   "lanes": [
+    {
+     "lane": "meethi_baoli_6m",
+     "pieces": [
+      "w44923693.1",
+      "w44923693.2",
+      "w44923693.3",
+      "w44923693.4"
+     ],
+     "name": "Meethi Baoli (Khari Baoli Road)",
+     "width_m": 6.6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 394,
+     "photos_m": {
+      "wall_to_wall": [
+       8,
+       10
+      ],
+      "platforms_each_side": [
+       0.4,
+       0.8
+      ],
+      "sacks_each_side": [
+       0.5,
+       1.2
+      ],
+      "clear_way": [
+       3.5,
+       4.5
+      ]
+     },
+     "tile": [
+      "-3_-20",
+      "-4_-20"
+     ],
+     "photo": "pd04_spice_katra_day_p1 (2026-02-16, carts and sacks), pd04_spice_katra_day_p2 (2026-02-16, sacks and porters), meethi_baoli.md C2 and C3 (2026-02-16)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "three and four storey godown houses, wide open ground floor bays on 0.4 to 0.8 m platforms, a loft over each bay, flats and offices above; faces stained brown to the first floor (C2, C3)"
+      },
+      {
+       "part": "edge",
+       "photos": "open-mouthed sacks of chilli, turmeric and dry fruit and price cards in the bins, bales and cartons stacked; handcarts parked in rows along the walls"
+      },
+      {
+       "part": "clear way",
+       "photos": "about 3.5 to 4.5 m between the sack rows: handcarts, goods tricycles, e-rickshaws, porters with sacks on their backs; patched concrete with cart ruts, no marks"
+      }
+     ]
+    },
+    {
+     "lane": "katra_girdhari",
+     "pieces": [
+      "PD-A1"
+     ],
+     "name": "Katra Girdhari (invented lane and court)",
+     "width_m": 3,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "in_box_m": 40,
+     "photos_m": {
+      "wall_to_wall": [
+       3,
+       3.5
+      ],
+      "clear_way": [
+       2,
+       2.5
+      ],
+      "court": [
+       20,
+       24
+      ]
+     },
+     "tile": [
+      "-4_-20"
+     ],
+     "photo": "pd04_spice_katra_day_p3 (2019-12-05, a haveli courtyard with arches, the stand-in for the katra court); wanted: a dated photo of a spice katra court and its roof (Gadodia Market kind)",
+     "rows": [
+      {
+       "part": "gate",
+       "photos": "a gate arch in the south front of Meethi Baoli, recessed 0.5 to 1 m, iron gates folded back"
+      },
+      {
+       "part": "court",
+       "photos": "arcades on the ground floor, balconies on two floors above, stairs in two corners, sacks in the arcades, at most one tree"
+      }
+     ]
+    },
+    {
+     "lane": "naya_bans",
+     "pieces": [
+      "w264599028.0",
+      "w264599028.1",
+      "w264599028.2",
+      "w264599028.3"
+     ],
+     "name": "Naya Bans Road",
+     "width_m": 6.6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 167,
+     "photos_m": {
+      "wall_to_wall": [
+       7,
+       9
+      ],
+      "clear_way": [
+       4,
+       5
+      ]
+     },
+     "tile": [
+      "-4_-19",
+      "-4_-20"
+     ],
+     "photo": "meethi_baoli.md C3 (2026-02-16); layout study Plan [2]",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "godown fronts and dry fruit shops, carts waiting at the Meethi Baoli mouth"
+      }
+     ]
+    },
+    {
+     "lane": "chowk_west_end",
+     "pieces": [
+      "w44141357.13",
+      "w44141357.14",
+      "w80940694.0",
+      "w80940694.1"
+     ],
+     "name": "Chandni Chowk, the Fatehpuri end",
+     "width_m": 6.6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 197,
+     "photos_m": {
+      "wall_to_wall": [
+       30,
+       36
+      ],
+      "clear_way": [
+       6,
+       6.6
+      ]
+     },
+     "tile": [
+      "-3_-20"
+     ],
+     "photo": "pd03_chowk_west_dusk_p1 (2019-08-18, Fatehpuri Masjid closing Chandni Chowk), pd03_chowk_west_day_p2 (2019-08-12, a Chowk shop front); the Fatehpuri Masjid front in the game is a stand-in (LANDMARKS_STATUS)",
+     "rows": [
+      {
+       "part": "end",
+       "photos": "the walking street of the golden look ends on the mosque gate; PD-04 keeps the old_city_bazaar fronts of PD-03 up to x -0.6"
+      }
+     ]
+    },
+    {
+     "lane": "church_mission",
+     "pieces": [
+      "w44141435.5",
+      "w44141435.6",
+      "w44141435.7",
+      "w44141435.8"
+     ],
+     "name": "Church Mission Road",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 156,
+     "photos_m": {
+      "wall_to_wall": [
+       9,
+       12
+      ],
+      "clear_way": [
+       5,
+       6.6
+      ]
+     },
+     "tile": [
+      "-3_-20"
+     ],
+     "photo": "meethi_baoli.md C2 (2026-02-16, the road the spice trucks use)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "the Fatehpuri Masjid wall on the west at the south end, godowns and shops north of Meethi Baoli"
+      }
+     ]
+    },
+    {
+     "lane": "katra_bariyan",
+     "pieces": [
+      "w44141502.4",
+      "w44141502.5",
+      "w44141502.6",
+      "w44141502.7"
+     ],
+     "name": "Katra Bariyan",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 141,
+     "photos_m": {
+      "wall_to_wall": [
+       6,
+       8
+      ],
+      "clear_way": [
+       4,
+       5
+      ]
+     },
+     "tile": [
+      "-3_-19",
+      "-3_-20"
+     ],
+     "photo": "chandni_chowk_galis.md sources 27 to 29 (2008-12-27, OLD: Katra Bariyan about 5 to 6 m, widths only); wanted: a dated photo of Katra Bariyan from 2019 on",
+     "rows": [
+      {
+       "part": "arch",
+       "photos": "the gateway arch PD-R1 over the lane 30 m south of the Fatehpuri gate: two piers, a pointed arch, a parapet walk on top (invented, owner 2026-11-16)"
+      }
+     ]
+    },
+    {
+     "lane": "galis",
+     "pieces": [
+      "w295636695.2",
+      "w295636695.3",
+      "w1142108846.0",
+      "w169826203.0",
+      "w320348698.0",
+      "w320348701.0",
+      "w169826213.0",
+      "w169826213.1",
+      "w169826226.0",
+      "w1360335929.0",
+      "w776026191.1",
+      "w1181137431.0",
+      "w1181137432.0"
+     ],
+     "name": "side lanes and galis (Tilak Bazar, Haidar Quli and the godown galis)",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 689,
+     "photos_m": {
+      "wall_to_wall": [
+       2,
+       4
+      ],
+      "clear_way": [
+       1.2,
+       2.5
+      ]
+     },
+     "tile": [
+      "-3_-19",
+      "-3_-20",
+      "-4_-20"
+     ],
+     "photo": "meethi_baoli.md C6 (2025-11-01, a Ballimaran gali of the same kind); layout study Plan [2] (side lanes closing to katra gates)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "godown doors, stores and house doors; sacks on the steps; Tilak Bazar sells chemicals and dyes"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "M1",
+    "side": "north",
+    "x": [
+     -1,
+     -0.85
+    ],
+    "y_front": "about y + 0.005 from the Meethi Baoli centre line",
+    "what": "north fronts west of Tilak Bazar",
+    "buildings": "three and four storey godown houses, plain concrete and old plaster stained brown below the first floor, A/C boxes and dishes",
+    "frontage": "spice and dry fruit wholesale bays 3 to 5 m wide, open, sacks on the platform",
+    "trades": [
+     "spices",
+     "dryfruit"
+    ],
+    "wires": "loops at every storey, poles every 20 to 30 m",
+    "evidence": "pd04_spice_katra_day_p1, C2"
+   },
+   {
+    "id": "M2",
+    "side": "south",
+    "x": [
+     -1,
+     -0.8
+    ],
+    "y_front": "about y - 0.005",
+    "what": "south fronts west of the katra, with the Naya Bans Road mouth at x -0.92",
+    "buildings": "the same; deeper godowns",
+    "frontage": "spice and herb bays, dry fruit, a tea stall at the Naya Bans mouth",
+    "trades": [
+     "spices",
+     "dryfruit",
+     "tea_stall"
+    ],
+    "evidence": "pd04_spice_katra_day_p2, C3, C4"
+   },
+   {
+    "id": "M3",
+    "side": "north",
+    "x": [
+     -0.85,
+     -0.607
+    ],
+    "what": "north fronts east of Tilak Bazar to Church Mission Road",
+    "buildings": "four storey houses, offices and flats above",
+    "frontage": "dry fruit and spice wholesale, tea leaf houses",
+    "trades": [
+     "dryfruit",
+     "spices"
+    ],
+    "evidence": "C1, C4"
+   },
+   {
+    "id": "M4",
+    "side": "south",
+    "x": [
+     -0.8,
+     -0.607
+    ],
+    "what": "south fronts from the Katra Girdhari gate east to the Fatehpuri corner",
+    "buildings": "the katra block (gate at x -0.79), then godown houses to the mosque wall",
+    "frontage": "spice bays, a sweet and namkeen shop at the Fatehpuri corner",
+    "trades": [
+     "spices",
+     "sweet"
+    ],
+    "evidence": "C2; layout study Plan [3]"
+   },
+   {
+    "id": "KG",
+    "side": "court",
+    "x": [
+     -0.802,
+     -0.778
+    ],
+    "y": [
+     4.858,
+     4.878
+    ],
+    "what": "the Katra Girdhari court and its three storeys",
+    "buildings": "a courtyard block: arcades on the ground, balconies on two floors above, two corner stairs, a shared flat roof with a low parapet, tanks, dishes and a pigeon loft (chain 7)",
+    "frontage": "spice godowns in the arcades (the M17 and M63 interiors: court, stairs and roof)",
+    "trades": [
+     "spices"
+    ],
+    "evidence": "pd04_spice_katra_day_p3 (stand-in), layout study [3] and [4]"
+   },
+   {
+    "id": "C1",
+    "side": "both",
+    "x": [
+     -0.6,
+     -0.5
+    ],
+    "y": [
+     4.83,
+     4.87
+    ],
+    "what": "Chandni Chowk west end fronts to the Fatehpuri gate",
+    "buildings": "PD-03 style shop-houses (old_city_bazaar), the mosque wall closing the west end",
+    "frontage": "dry fruit, sweets and namkeen near the mosque",
+    "trades": [
+     "dryfruit",
+     "sweet"
+    ],
+    "evidence": "target board pd03_chowk_west; layout study Plan"
+   },
+   {
+    "id": "NB",
+    "side": "both",
+    "x": [
+     -0.92,
+     -0.88
+    ],
+    "y": [
+     4.79,
+     4.897
+    ],
+    "what": "Naya Bans Road fronts",
+    "buildings": "godown houses",
+    "frontage": "spice and dry fruit godowns",
+    "trades": [
+     "spices",
+     "dryfruit"
+    ],
+    "evidence": "C3"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-04: Katra Girdhari, a three-storey courtyard market with the best roof in the old city; and the edge item it owns, Fatehpuri Masjid closing the Chowk view west.",
+   "katra_gate": {
+    "at": [
+     -0.79,
+     4.907
+    ],
+    "world": [
+     -168.4,
+     -4439.8
+    ],
+    "note": "the gate arch in the south front of Meethi Baoli (PD-A1 starts here); view pd04_katra_gate looks at it from the north edge"
+   },
+   "katra_court": {
+    "at": [
+     -0.788,
+     4.868
+    ],
+    "world": [
+     -166.4,
+     -4400.8
+    ],
+    "note": "the court, about 24 by 20 m, the dead end of PD-A1; view pd04_katra_court looks into it from the lane"
+   },
+   "katra_roof_stair": {
+    "at": [
+     -0.776,
+     4.862
+    ],
+    "world": [
+     -154.4,
+     -4394.8
+    ],
+    "note": "the court stair to the roof, start of the roof route (M63, chain 7; PD.json roof.access); view pd04_katra_roof stands over the court at roof height"
+   },
+   "fatehpuri_masjid": {
+    "at": [
+     -0.62,
+     4.86
+    ],
+    "gate": [
+     -0.6,
+     4.855
+    ],
+    "world": [
+     1.6,
+     -4392.8
+    ],
+    "photo": "pd03_chowk_west_dusk_p1 (2019-08-18)",
+    "note": "real spot (PD.json landmarks and gates), inside the PD-04 box: the mosque front is a stand-in today (LANDMARKS_STATUS.md, listed under PD-03); quiet ground under the respect rule. View pd04_fatehpuri looks at it from the east; its landmark recipe is a follow-up, not a B1 task"
+   },
+   "arch_pd_r1": {
+    "at": [
+     -0.602,
+     4.812
+    ],
+    "world": [
+     19.6,
+     -4344.8
+    ],
+    "note": "the gateway arch over Katra Bariyan (owner 2026-11-16), drawn by the roof route work; view pd04_bariyan_arch looks at it"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "fatehpuri_from_chowk",
+    "what": "the Fatehpuri Masjid gate and dome closing Chandni Chowk west (view pd04_fatehpuri)",
+    "band": "Chandni Chowk from x -0.44 to the gate at x -0.6",
+    "rule": "no hoarding, truss or banner across the street above 5 m and no tall stall in the median line between x -0.58 and -0.44"
+   },
+   {
+    "id": "roof_east",
+    "what": "from the Katra Girdhari roof east over the roofs to the Fatehpuri domes and the Chowk (view pd04_katra_roof, the rooftop view stamp)",
+    "band": "roofs from x -0.78 to -0.6 between y 4.84 and 4.9",
+    "rule": "no building over 4 storeys (about 15 m) in the band; tanks, dishes and lofts stay"
+   },
+   {
+    "id": "katra_gate",
+    "what": "the Katra Girdhari gate seen across Meethi Baoli (view pd04_katra_gate)",
+    "band": "Meethi Baoli x -0.80 to -0.78",
+    "rule": "no parked cart or sack stack in front of the gate arch; it stays a clear 3 m opening"
+   }
+  ],
+  "wires": {
+   "what": "wires carry everything and hang in loops over the road at every storey; sodium lamps only at the road mouths (meethi_baoli.md Street lamps, C2)",
+   "rule": "nothing under 4.5 m over the clear way (a loaded goods tricycle passes)"
+  },
+  "parking": {
+   "what": "no cars on Meethi Baoli or the katra; handcarts and goods tricycles in rows along the walls, scooters in lane mouths, trucks unload only at dawn and night on Church Mission Road",
+   "evidence": "layout study Parking; C2"
+  },
+  "signage": {
+   "scripts": "Hindi and English, a little Urdu; a painted trade board over every bay, price cards stuck in the bins",
+   "mix": "the meethi_baoli study mix: 60 percent painted wall boards, 20 percent flex, 15 percent price cards and notices, 5 percent glow boxes; shutters painted with names"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-04, each with its room net card (game/world/kits/room_nets.gd; harness/requests/assets.json). New trades are named tex_room_chandni_chowk_galis_<trade>_net and _night for the art task (not registered yet; registered by the B1 props round).",
+   "kit": {
+    "godown": "hardware",
+    "note": "the open godown bay reads like the hardware kit (wide opening, goods racks); the katra court uses gali fronts"
+   },
+   "rows": [
+    {
+     "trade": "spices",
+     "card": "tex_room_chandni_chowk_galis_spices_net",
+     "night": "tex_room_chandni_chowk_galis_spices_night",
+     "new": true,
+     "what": "spice and herb wholesale: open sacks and bins of chilli, turmeric, coriander, whole spices, a weighing scale and a man on a gaddi",
+     "plots": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "KG",
+      "NB"
+     ]
+    },
+    {
+     "trade": "dryfruit",
+     "card": "tex_room_dryfruit_net",
+     "what": "dry fruit: almonds, cashews, raisins in bins",
+     "plots": [
+      "M1",
+      "M2",
+      "M3",
+      "C1",
+      "NB"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "chai at the road mouths",
+     "plots": [
+      "M2"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "sweets and namkeen at the Fatehpuri corner",
+     "plots": [
+      "M4",
+      "C1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b1_delta",
+   "props": [
+    "spice_sack_row",
+    "haveli_gate_arch",
+    "pigeon_loft"
+   ],
+   "library": [
+    "kit_goods_sacks",
+    "kit_goods_cartons",
+    "parked_cycle_rick",
+    "parked_erick",
+    "kit_awning"
+   ],
+   "polish": [
+    "shop_platform"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Meethi Baoli inside PD-04 (ring pd04_baoli of harness/data/zone_views.json, both edges), and once at the katra. From the photos named; no golden Chowk number carries over.",
+   "props": {
+    "baoli": {
+     "_doc": "per 100 m of Meethi Baoli in PD-04",
+     "spice_sack_row": [
+      6,
+      14
+     ],
+     "_spice_sack_row": "pd04_spice_katra_day_p1, day_p2 (a sack row at nearly every bay)",
+     "kit_goods_sacks": [
+      6,
+      14
+     ],
+     "_kit_goods_sacks": "closed sacks stacked and on carts (C2, C3)",
+     "kit_goods_cartons": [
+      2,
+      6
+     ],
+     "_kit_goods_cartons": "C3",
+     "handcart": [
+      6,
+      15
+     ],
+     "_handcart": "pd04_spice_katra_day_p1 (carts in rows along the walls)",
+     "parked_cycle_rick": [
+      1,
+      4
+     ],
+     "_parked_cycle_rick": "goods tricycles (C2)",
+     "parked_erick": [
+      0,
+      3
+     ],
+     "_parked_erick": "C3",
+     "parked_moto": [
+      2,
+      6
+     ],
+     "_parked_moto": "scooters in lane mouths (layout study Parking)",
+     "electric_pole": [
+      3,
+      5
+     ],
+     "_electric_pole": "C2",
+     "kit_cables": [
+      5,
+      10
+     ],
+     "_kit_cables": "loops at every storey (C2, layout study rank 10)",
+     "kit_awning": [
+      2,
+      6
+     ],
+     "_kit_awning": "cloth and tarp awnings over the sack rows (meethi_baoli.md Boundaries)",
+     "stall_tarp": [
+      0,
+      2
+     ],
+     "tea_stall": [
+      0,
+      1
+     ],
+     "_tea_stall": "at the road mouths only",
+     "dustbin_street": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "katra": {
+      "haveli_gate_arch": 1,
+      "pigeon_loft": 1,
+      "spice_sack_row": 4,
+      "_note": "the gate arch on Meethi Baoli, the loft on the roof (chain 7 Kabootarbaaz), sacks in the court arcades"
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json PD-04 rows: the only copy of the numbers the scripts check; here the evidence of each row",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "access of the pieces: autos, scooters, motorbikes, cycle rickshaws, goods tricycles, e-rickshaws, handcarts; no cars on Meethi Baoli (Church Mission Road and Katra Bariyan allow cars)",
+      "evidence": "C2, C3, layout study Vehicles"
+     },
+     "8": {
+      "what": "handcarts and porters",
+      "from": "6 to 15 per 100 m by day, the densest in the old city",
+      "evidence": "pd04_spice_katra_day_p1, day_p2"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 30 to 90 (porters and buyers, the morning peak), dusk 15 to 50 (the road closes down by evening), night 2 to 15 (trucks unload, porters asleep on carts)",
+      "evidence": "pd04_spice_katra_day_p2, dusk_p1, night_p1; meethi_baoli.md Vendors and street life"
+     },
+     "12": {
+      "what": "animals",
+      "from": "pigeons on the roofs and cables; a cow at the Naya Bans mouth",
+      "evidence": "chain 7; layout study"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-04: 7 eye views (6 at 1.7 m, pd04_katra_roof at 13 m over the court: the rooftop view stamp) and 1 top view at 320 m, each on walkable ground of final_network.json (node tools/plots/zone_ground.mjs --zone PD-04)",
+   "board": "harness/data/benchmark.json views pd04_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-04",
+   "target": "harness/data/target_board.json pd04_spice_katra (its own frames: harness/design/target/PD-04/)"
+  },
+  "landmarks": {
+   "fatehpuri_masjid": "edge item: at its real spot [-0.62, 4.86] inside the box, closing the Chowk view west (view pd04_fatehpuri); a stand-in front today, its recipe is a follow-up",
+   "sadar_bazar_halt": "edge item: about 220 m north of the box (y about 5.22), outside our streets in the backdrop ring; not on a PD-04 view; the rough whole-map pass shows it as a pin (LANDMARKS_STATUS rail stations row)"
+  },
+  "uses": "M17 (the way out through the spice road), M63 (the roof route starts on the Katra Girdhari roof, also M63 start); chain 7 Kabootarbaaz (the pigeon loft on the katra roof); activity: collect the debt; the rooftop view stamp"
+ },
+ "pd05": {
+  "_doc": "The PD-05 zone study (P2-594): Jhalar Bazaar (invented name, the real Kinari Bazar, the wedding trim lane) from the Gali Tawe Wali mouth at [0.091, 4.758] east to Kucha Zargaran, Kucha Zargaran (the real Dariba Kalan, the silver lane) from the box edge south to [0.421, 4.504], Gali Ahar, Chel Puri, Kucha Seth and the galis between them, tiles 0_-19 and 1_-19 (box_km [0, 0.5, 4.5, 4.75]). Gali Tawe Wali (the real Paranthe Wali Gali, the owner pick) runs from Chandni Chowk [0.119, 4.805] to its mouth on Jhalar Bazaar [0.091, 4.758]: its pieces are block PD-05 in final_network.json but stand just north of the box in tile 0_-20, so the view pd05_paratha_mouth stands inside the box at the mouth and looks up the gali. Same keys as pd07; the bake ignores this place. Its target frames: target board pd07_old_city_lane (zones PD-07, PD-05, PD-06). Positions in game km; world x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2.",
+  "zone": "PD-05",
+  "task": "P2-594",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/chandni_chowk_galis_layout.md (Plan: Dariba Kalan [4] silver, Kinari Bazaar [5] trims, Paranthe Wali Gali [6]); chandni_chowk_galis.md (sources 11, 12, 14, 15, 20 Paranthe Wali Gali; 4 and 47 Kinari Bazar, OLD: layout only; C1 to C13 the 2026 bazaar lanes); the block sheet row PD-05; target board pd07_old_city_lane; PD.json route foot-1",
+  "corridor": {
+   "x": [
+    0,
+    0.5
+   ],
+   "y": [
+    4.5,
+    4.75
+   ],
+   "lengthM": 2969,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "jhalar": "Jhalar Bazaar (real Kinari Bazar) w44141146.0 to .8, a bazaar lane of 1.8 to 6 m, scooters and walkers only (no autos): from Kucha Zargaran [0.385, 4.627] west-north-west through [0.334, 4.646], [0.277, 4.67], [0.229, 4.686], [0.177, 4.712] to the Gali Tawe Wali mouth [0.091, 4.758] (foot circuit 1 runs it)",
+   "zargaran": "Kucha Zargaran (real Dariba Kalan) w44141125.0 to .6, 6 m bazaar lane, scooters and walkers: from Chandni Chowk [0.402, 4.8] south through [0.396, 4.709], the Jhalar junction [0.385, 4.627], [0.41, 4.525] to [0.443, 4.447] toward the Jama Masjid steps",
+   "tawe_wali": "Gali Tawe Wali (real Paranthe Wali Gali) w44141276.0 (1.8 m) and .1 (6 m mouth), from Chandni Chowk [0.119, 4.805] to the Jhalar Bazaar mouth [0.091, 4.758]",
+   "gali_ahar": "Gali Ahar w82710787.1 to .6, 6 m lane: from the Jhalar junction [0.334, 4.646] south-south-west to [0.247, 4.442]",
+   "chel_puri": "Chel Puri w798855531, w82946148, 1.8 to 6 m: from [0.135, 4.663] south through [0.173, 4.525] to the box edge"
+  },
+  "section": {
+   "_doc": "Every lane of PD-05 inside its box (Gali Tawe Wali is listed though it stands north of the box: it is the owner pick and the anchor).",
+   "lanes": [
+    {
+     "lane": "jhalar_bazaar",
+     "pieces": [
+      "w44141146.0",
+      "w44141146.1",
+      "w44141146.2",
+      "w44141146.3",
+      "w44141146.4",
+      "w44141146.5",
+      "w44141146.6",
+      "w44141146.7",
+      "w44141146.8"
+     ],
+     "name": "Jhalar Bazaar (Kinari Bazar)",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 304,
+     "photos_m": {
+      "wall_to_wall": [
+       2.5,
+       6
+      ],
+      "platforms_each_side": [
+       0.3,
+       0.6
+      ],
+      "clear_way": [
+       1.2,
+       3.5
+      ]
+     },
+     "tile": [
+      "0_-19",
+      "0_-20",
+      "1_-19"
+     ],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, the Old Delhi Bazaar series: narrow trim and cloth lanes of the same kind); source 4 Kinari Bazar (2013, OLD: layout only); wanted: a dated photo of Kinari Bazar from 2019 on",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "tiny shops 1.5 to 3 m wide, every front hung top to bottom with gota trim, sequin borders, tinsel garlands, wedding turbans and sehra veils"
+      },
+      {
+       "part": "overhead",
+       "photos": "cloth awnings and garlands across the lane, cables, the sky a thin strip between cantilevered balconies"
+      },
+      {
+       "part": "clear way",
+       "photos": "shoulder to shoulder on foot, scooters push through; no carts fit where it narrows to 1.8 m"
+      }
+     ]
+    },
+    {
+     "lane": "kucha_zargaran",
+     "pieces": [
+      "w44141125.1",
+      "w44141125.2",
+      "w44141125.3",
+      "w44141125.4"
+     ],
+     "name": "Kucha Zargaran (Dariba Kalan)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 254,
+     "photos_m": {
+      "wall_to_wall": [
+       5,
+       7
+      ],
+      "platforms_each_side": [
+       0.3,
+       0.6
+      ],
+      "clear_way": [
+       3,
+       4.5
+      ]
+     },
+     "tile": [
+      "1_-19"
+     ],
+     "photo": "chandni_chowk_galis.md C5, C9 (2026-02-07, bazaar lanes of the same width); wanted: a dated photo of Dariba Kalan jeweller fronts",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "jewellers: glass counters at the front with a brass balance scale, silver on red velvet, a man on a white gaddi behind; shutters with painted names; old haveli faces above"
+      },
+      {
+       "part": "edge",
+       "photos": "scooters nose in at the fronts, a guard on a stool here and there"
+      }
+     ]
+    },
+    {
+     "lane": "gali_tawe_wali",
+     "pieces": [
+      "w44141276.1",
+      "w44141276.0"
+     ],
+     "name": "Gali Tawe Wali (Paranthe Wali Gali), the owner pick",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 0,
+     "photos_m": {
+      "wall_to_wall": [
+       1.8,
+       3
+      ],
+      "clear_way": [
+       1,
+       1.8
+      ]
+     },
+     "tile": [
+      "0_-20"
+     ],
+     "photo": "chandni_chowk_galis.md sources 11 and 12 (2022-04-13, a paratha shop with its tawa and seats), 20 (2022-04-13, masala cooking), 14 and 15 (Gali Paranthe Wali, CC0, the uploader date reads 27 November with no year: check)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "paratha shops: a deep kadhai of ghee at the front, the cook on a raised platform, benches and steel tables inside, menu boards with prices, framed photos of famous visitors"
+      },
+      {
+       "part": "mouth",
+       "photos": "smoke and the smell at the Jhalar Bazaar mouth, a queue on the steps"
+      }
+     ]
+    },
+    {
+     "lane": "gali_ahar",
+     "pieces": [
+      "w82710787.3",
+      "w82710787.4",
+      "w82710787.5",
+      "w82710787.6"
+     ],
+     "name": "Gali Ahar",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 159,
+     "photos_m": {
+      "wall_to_wall": [
+       4,
+       6
+      ],
+      "clear_way": [
+       2.5,
+       4
+      ]
+     },
+     "tile": [
+      "1_-19"
+     ],
+     "photo": "chandni_chowk_galis.md C9, C10, C13 (2026-02-07)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "house doors, a few workshops and a kirana; the widest lane for gali cricket by dusk"
+      }
+     ]
+    },
+    {
+     "lane": "chel_puri",
+     "pieces": [
+      "w798855531.0",
+      "w798855531.1",
+      "w798855531.2",
+      "w82946148.2",
+      "w82946148.3"
+     ],
+     "name": "Chel Puri",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 199,
+     "photos_m": {
+      "wall_to_wall": [
+       2,
+       6
+      ],
+      "clear_way": [
+       1.2,
+       3.5
+      ]
+     },
+     "tile": [
+      "0_-19"
+     ],
+     "photo": "chandni_chowk_galis.md C9, C13 (2026-02-07)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "house doors and small stores"
+      }
+     ]
+    },
+    {
+     "lane": "galis",
+     "pieces": [
+      "w1150383464.0",
+      "w293420646.1",
+      "w293420656.1",
+      "w744801991.0",
+      "w798855529.2",
+      "w798855529.3",
+      "w82710765.1",
+      "w82710786.0",
+      "w82946100.3",
+      "w82946119.4",
+      "w293420646.0",
+      "w423608341.0",
+      "w423608342.0",
+      "w744801990.0",
+      "w798855529.1",
+      "w82946100.2",
+      "w82946100.5",
+      "w82946112.0",
+      "w82946119.0",
+      "w82946119.1",
+      "w82946119.2",
+      "w82946119.3",
+      "w260320118.0",
+      "w293420652.0",
+      "w82710765.0",
+      "w82710780.0",
+      "w1364873686.0",
+      "w798855528.0",
+      "w82946100.4",
+      "w755068996.0",
+      "w798855530.0",
+      "w293420640.0",
+      "w293420656.0",
+      "w798855529.0",
+      "w293420643.0",
+      "w293420641.0",
+      "w293420641.1",
+      "w1364873688.0"
+     ],
+     "name": "the galis and kuchas between them (Kucha Seth, Gali Darzi Wali, Gali Pipal Wali, Kucha Julla, Gali Phool Bakkal and the unnamed lanes)",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 2053,
+     "photos_m": {
+      "wall_to_wall": [
+       1.8,
+       6
+      ],
+      "clear_way": [
+       1,
+       3.5
+      ]
+     },
+     "tile": [
+      "-1_-19",
+      "0_-19",
+      "0_-20",
+      "1_-19"
+     ],
+     "photo": "chandni_chowk_galis.md sources 2 (2025-11-01), 6, 7, 35 (2019-12-05, Gali Khazanchi havelis of the same kind)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "house doors and haveli gates, workshops of trim makers and silversmiths in the kuchas, water drums and two-wheelers"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "J1",
+    "side": "both",
+    "x": [
+     0.09,
+     0.18
+    ],
+    "y": [
+     4.71,
+     4.76
+    ],
+    "what": "Jhalar Bazaar west: the Gali Tawe Wali mouth and the first trim shops",
+    "buildings": "four storey shop-houses with cantilevered balconies over the lane",
+    "frontage": "a paratha shop with seats at the mouth corner, trim and wedding goods",
+    "trades": [
+     "paratha",
+     "wedding_trim",
+     "sweet"
+    ],
+    "evidence": "sources 11, 12, 20; C1 to C13"
+   },
+   {
+    "id": "J2",
+    "side": "both",
+    "x": [
+     0.18,
+     0.39
+    ],
+    "y": [
+     4.62,
+     4.72
+    ],
+    "what": "Jhalar Bazaar east to Kucha Zargaran",
+    "buildings": "shop-houses, old haveli faces in blue and cream",
+    "frontage": "trim, sequins, tinsel garlands, wedding turbans, a sari shop",
+    "trades": [
+     "wedding_trim",
+     "cloth"
+    ],
+    "evidence": "layout study Plan [5]; C1 to C13"
+   },
+   {
+    "id": "Z1",
+    "side": "west",
+    "x": [
+     0.37,
+     0.4
+    ],
+    "y": [
+     4.52,
+     4.75
+    ],
+    "what": "Kucha Zargaran west fronts",
+    "buildings": "shop-houses with haveli faces, jharokhas",
+    "frontage": "silver and gold jewellers with glass counters and scales",
+    "trades": [
+     "jeweller"
+    ],
+    "evidence": "layout study Plan [4]"
+   },
+   {
+    "id": "Z2",
+    "side": "east",
+    "x": [
+     0.39,
+     0.43
+    ],
+    "y": [
+     4.5,
+     4.75
+    ],
+    "what": "Kucha Zargaran east fronts",
+    "buildings": "the same",
+    "frontage": "jewellers, a sweet shop near the south end (the jalebi corner kind)",
+    "trades": [
+     "jeweller",
+     "sweet"
+    ],
+    "evidence": "layout study Plan [4]"
+   },
+   {
+    "id": "G1",
+    "side": "both",
+    "x": [
+     0,
+     0.37
+    ],
+    "y": [
+     4.5,
+     4.71
+    ],
+    "what": "the galis and kuchas south of Jhalar Bazaar (Gali Ahar, Chel Puri, Kucha Seth)",
+    "buildings": "three to five storey homes and havelis round light wells, a few workshops",
+    "frontage": "house doors, haveli gates, a kirana and a tailor",
+    "trades": [
+     "tailor"
+    ],
+    "evidence": "sources 2, 6, 7, 35"
+   },
+   {
+    "id": "G2",
+    "side": "both",
+    "x": [
+     0.4,
+     0.5
+    ],
+    "y": [
+     4.5,
+     4.71
+    ],
+    "what": "the galis east of Kucha Zargaran toward PD-01",
+    "buildings": "homes and workshops",
+    "frontage": "silversmith workshops and house doors",
+    "trades": [
+     "jeweller"
+    ],
+    "evidence": "layout study"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-05: paratha smoke at the lane mouth and the jewellers' scales; the owner pick Gali Paranthe Wali at its real spot.",
+   "paratha_mouth": {
+    "at": [
+     0.091,
+     4.758
+    ],
+    "world": [
+     712.6,
+     -4290.8
+    ],
+    "note": "the mouth of Gali Tawe Wali (real Paranthe Wali Gali) on Jhalar Bazaar, 8 m north of the box edge: a paratha shop with seats on the corner, its kadhai and smoke at the front (view pd05_paratha_mouth looks into it from inside the box)"
+   },
+   "paratha_gali": {
+    "from": [
+     0.091,
+     4.758
+    ],
+    "to": [
+     0.119,
+     4.805
+    ],
+    "world": [
+     726.6,
+     -4317.8
+    ],
+    "note": "the owner pick Gali Paranthe Wali at its real spot: the gali itself, paratha shops along both sides (tile 0_-20, block PD-05 in the network); the PD-05 anchor task dresses it"
+   },
+   "jeweller_scales": {
+    "plot": "Z1",
+    "at": [
+     0.392,
+     4.68
+    ],
+    "world": [
+     1013.6,
+     -4212.8
+    ],
+    "note": "a jeweller front on the west of Kucha Zargaran with its glass counter and brass balance scale facing the lane (view pd05_zargaran_scales)"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "paratha_smoke",
+    "what": "the Gali Tawe Wali mouth with its smoke and the queue, seen from Jhalar Bazaar (view pd05_paratha_mouth)",
+    "band": "Jhalar Bazaar x 0.09 to 0.12",
+    "rule": "no parked scooter or stall in the mouth; the smoke stays under the first floor balcony"
+   },
+   {
+    "id": "jama_masjid_from_zargaran",
+    "what": "the Jama Masjid minarets above the roofs south from Kucha Zargaran (view pd05_south_mouth)",
+    "band": "Kucha Zargaran y 4.50 to 4.56",
+    "rule": "no banner or hoarding across the lane above 5 m; check in the fronts task whether the minarets clear the roofs (wanted: a dated photo)"
+   }
+  ],
+  "wires": {
+   "what": "cables and garlands across the lanes at every storey; cloth awnings on Jhalar Bazaar",
+   "rule": "nothing under 3 m over the clear way (a man with a load on his head passes); on 1.8 m pieces awnings may meet over the lane"
+  },
+  "parking": {
+   "what": "no cars and no autos (access auto false on Jhalar Bazaar, Kucha Zargaran and Gali Tawe Wali); scooters nose in at the fronts and in gali mouths",
+   "evidence": "final_network.json access; layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi first with English, some Urdu; jewellers in gold leaf on red or black",
+   "mix": "the galis mix: 50 percent painted tin and wood, 20 percent flex, 15 percent wall lettering and notices, 15 percent glow boxes; jewellers more glow boxes"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-05, each with its room net card. New trades are named tex_room_chandni_chowk_galis_<trade>_net and _night (not registered yet; registered by the B1 props round).",
+   "kit": {
+    "lane": "gali",
+    "bazaar": "bazaar",
+    "note": "Jhalar Bazaar and Gali Tawe Wali on the gali kit (tiny fronts), Kucha Zargaran on the bazaar kit"
+   },
+   "rows": [
+    {
+     "trade": "wedding_trim",
+     "card": "tex_room_chandni_chowk_galis_wedding_trim_net",
+     "night": "tex_room_chandni_chowk_galis_wedding_trim_night",
+     "new": true,
+     "what": "gota and lace trim on spools, sequin borders, tinsel garlands, wedding turbans and sehras hung floor to ceiling",
+     "plots": [
+      "J1",
+      "J2"
+     ]
+    },
+    {
+     "trade": "paratha",
+     "card": "tex_room_chandni_chowk_galis_paratha_net",
+     "night": "tex_room_chandni_chowk_galis_paratha_night",
+     "new": true,
+     "what": "a paratha shop with seats: a kadhai of ghee at the front, steel tables and benches, a menu board, framed photos on the wall",
+     "plots": [
+      "J1"
+     ]
+    },
+    {
+     "trade": "jeweller",
+     "card": "tex_room_jeweller_net",
+     "what": "silver and gold jewellers with glass counters and scales",
+     "plots": [
+      "Z1",
+      "Z2",
+      "G2"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "saris and bridal cloth",
+     "plots": [
+      "J2"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "sweets at the mouths",
+     "plots": [
+      "J1",
+      "Z2"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "tailors and trim stitchers in the kuchas",
+     "plots": [
+      "G1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b1_delta",
+   "props": [
+    "tawa_stall",
+    "jeweller_counter_scale",
+    "gota_trim_display"
+   ],
+   "library": [
+    "parked_scooter",
+    "kit_awning"
+   ],
+   "polish": [
+    "shop_platform",
+    "gali_cricket_set"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Jhalar Bazaar (ring pd05_jhalar) and Kucha Zargaran (ring pd05_zargaran) inside PD-05, both edges, and once at the paratha mouth. No golden Chowk number carries over.",
+   "props": {
+    "jhalar": {
+     "_doc": "per 100 m of Jhalar Bazaar",
+     "gota_trim_display": [
+      10,
+      25
+     ],
+     "_gota_trim_display": "every front hung with trim (layout study Plan [5]; C1 to C13 lanes of the kind)",
+     "kit_awning": [
+      4,
+      10
+     ],
+     "_kit_awning": "cloth awnings across the lane",
+     "kit_cables": [
+      5,
+      10
+     ],
+     "electric_pole": [
+      2,
+      4
+     ],
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "_parked_scooter": "scooters pushed in where it widens",
+     "electric_box": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ]
+    },
+    "zargaran": {
+     "_doc": "per 100 m of Kucha Zargaran",
+     "jeweller_counter_scale": [
+      4,
+      10
+     ],
+     "_jeweller_counter_scale": "a counter and scale at most jeweller fronts (layout study Plan [4])",
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      4,
+      8
+     ],
+     "electric_pole": [
+      3,
+      5
+     ],
+     "electric_box": [
+      1,
+      3
+     ],
+     "kit_awning": [
+      1,
+      4
+     ]
+    },
+    "once": {
+     "paratha_mouth": {
+      "tawa_stall": 2,
+      "_note": "the corner paratha shop at the mouth and one more inside the gali (sources 11, 12, 20)"
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json PD-05 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "scooters, motorbikes, cycles; no autos, no cars (piece access)",
+      "evidence": "final_network.json access"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 30 to 90 (shoulder to shoulder, block sheet), dusk 30 to 80 (wedding shoppers and the paratha queue), night 10 to 35 (the gali eats late, the trim shops shut)",
+      "evidence": "block sheet PD-05 purpose; sources 11, 12; target board pd07_night_p1 (the busy end)"
+     },
+     "12": {
+      "what": "animals",
+      "from": "pigeons on the cables, a cat or a dog in the galis",
+      "evidence": "C9, C10"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-05: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone PD-05)",
+   "board": "harness/data/benchmark.json views pd05_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-05",
+   "target": "harness/data/target_board.json pd07_old_city_lane (zones PD-07, PD-05, PD-06)"
+  },
+  "landmarks": {
+   "gali_paranthe_wali": "owner pick (LANDMARKS_BY_DISTRICT.md Owner picks): placed at its real spot, Gali Tawe Wali w44141276 from Chandni Chowk [0.119, 4.805] to the mouth [0.091, 4.758], anchor paratha_mouth; built by the PD-05 anchor task"
+  },
+  "uses": "M04 (the scooter getaway through the lanes; the pickup), M05 (the lead to the Chowk on foot); chain 3 Band master (moved here); gali cricket on Gali Ahar; foot circuit 1 (Jhalar Bazaar, Kucha Zargaran, the mosque steps)"
+ },
+ "pd06": {
+  "_doc": "The PD-06 zone study (P2-594): Kucha Gulab Rai (invented name, the real Kucha Rehman) with the godown court (added lane PD-A3) and the fire building, Kucha Shayar (the real Ballimaran) from the box edge at y 4.75 south-east to [-0.284, 4.485], Maliwara, Jogiwara, the haveli galis between them, and Kitab Sadak along the east edge (block PD-07, studied in pd07), tiles -2_-19 and -1_-19 (box_km [-0.5, 0, 4.5, 4.75]). A quiet residential quarter of havelis: the fire night (M42), the cellar safe house and the end of the roof route (M63). Same keys as pd07; the bake ignores this place. Its target frames: target board pd07_old_city_lane. Positions in game km; world x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2.",
+  "zone": "PD-06",
+  "task": "P2-594",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/chandni_chowk_galis_layout.md (Plan: Ballimaran [7], courtyard blocks [9], homes [8]); chandni_chowk_galis.md (sources 2 Gali-e-Ghalib in Ballimaran 2025-11-01, 6, 7, 35 Haveli Khazanchi 2019-12-05; 9, 10, 32 OLD: layout only); the block sheet row PD-06; PD.json places (the fire building and godown, the poet's haveli, Danny's cellar safe house), the roof route and arch PD-R2; target board pd07_old_city_lane",
+  "corridor": {
+   "x": [
+    -0.5,
+    0
+   ],
+   "y": [
+    4.5,
+    4.75
+   ],
+   "lengthM": 2186,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "gulab_rai": "Kucha Gulab Rai (real Kucha Rehman) w726131920.0 to .2, a kucha of 1.8 to 2.7 m, scooters and walkers: from Chandni Chowk [-0.244, 4.825] south through [-0.282, 4.759], [-0.277, 4.648], the godown court mouth [-0.284, 4.619] to Kucha Shayar [-0.313, 4.531]",
+   "godown_court": "PD-A3 Godown court, 2.5 m kucha: from Kucha Gulab Rai [-0.284, 4.619] east to the court end [-0.255, 4.616]; the scorched godown door closes it, the fire building stands at [-0.247, 4.612] (the roof route ends on its roof)",
+   "kucha_shayar": "Kucha Shayar (real Ballimaran) w44141545.1 to .4, 5.5 m lane, autos, scooters and walkers, no cars: from the arch PD-R2 at its Chandni Chowk mouth [-0.386, 4.815] south through [-0.395, 4.757], [-0.376, 4.664], [-0.336, 4.577] to [-0.284, 4.485] and on to Kagazi Bazaar in PD-07",
+   "maliwara": "Maliwara w1364873685.0 to .4, 1.8 to 6 m: from Jogiwara [-0.15, 4.592] north-east to [-0.037, 4.709] and on to the Gali Tawe Wali mouth in PD-05",
+   "jogiwara": "Jogiwara w82946096.2 to .4, 6 m lane: from [-0.203, 4.48] north to [-0.15, 4.592]",
+   "haveli_galis": "the haveli galis w755793905, w755793906, w755793907 (1.8 to 6 m) between Kucha Gulab Rai and Jogiwara; the poet's haveli stands on the north side of w755793905.0 at [-0.2, 4.58]"
+  },
+  "section": {
+   "_doc": "Every lane of PD-06 inside its box (Kitab Sadak along the east edge is block PD-07: its section is in pd07).",
+   "lanes": [
+    {
+     "lane": "kucha_gulab_rai",
+     "pieces": [
+      "w726131920.0",
+      "w726131920.1",
+      "w726131920.2"
+     ],
+     "name": "Kucha Gulab Rai (Kucha Rehman)",
+     "width_m": [
+      1.8,
+      2.7
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 238,
+     "photos_m": {
+      "wall_to_wall": [
+       2,
+       3
+      ],
+      "clear_way": [
+       1.2,
+       2
+      ]
+     },
+     "tile": [
+      "-2_-19"
+     ],
+     "photo": "chandni_chowk_galis.md source 2 (2025-11-01, a Ballimaran gali), 35 (2019-12-05, Gali Khazanchi)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "house doors with steps, haveli gates with carved plaster arches, a few small stores; balconies close overhead"
+      },
+      {
+       "part": "edge",
+       "photos": "water drums, scooters against the walls, a bench at a door"
+      }
+     ]
+    },
+    {
+     "lane": "godown_court",
+     "pieces": [
+      "PD-A3"
+     ],
+     "name": "Godown court (invented, M42 and M64)",
+     "width_m": 2.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 31,
+     "photos_m": {
+      "wall_to_wall": [
+       2.5,
+       3
+      ],
+      "court": [
+       8,
+       12
+      ]
+     },
+     "tile": [
+      "-2_-19"
+     ],
+     "photo": "pd07_day_p2 (2022-06-18, haveli fronts over goods shops); wanted: a dated photo of a burnt-out old city godown door (the 2019 Anaj Mandi kind is too new and too big)",
+     "rows": [
+      {
+       "part": "end",
+       "photos": "the scorched godown door: wooden double doors black with soot, the arch above it smoke-stained, a padlock and police tape remains; the fire building four storeys with blackened windows above"
+      }
+     ]
+    },
+    {
+     "lane": "kucha_shayar",
+     "pieces": [
+      "w44141545.1",
+      "w44141545.2",
+      "w44141545.3",
+      "w44141545.4"
+     ],
+     "name": "Kucha Shayar (Ballimaran)",
+     "width_m": 5.5,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 274,
+     "photos_m": {
+      "wall_to_wall": [
+       5,
+       7
+      ],
+      "platforms_each_side": [
+       0.3,
+       0.6
+      ],
+      "clear_way": [
+       3,
+       4.5
+      ]
+     },
+     "tile": [
+      "-2_-19"
+     ],
+     "photo": "chandni_chowk_galis.md source 2 (2025-11-01, Gali-e-Ghalib in Ballimaran); sources 27 to 29 (2008, OLD: Ballimaran about 5 to 6 m, widths only)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "shoe and spectacle shops on the ground floor, haveli faces with jharokhas above, Urdu boards"
+      },
+      {
+       "part": "clear way",
+       "photos": "autos, scooters and handcarts both ways"
+      }
+     ]
+    },
+    {
+     "lane": "maliwara_jogiwara",
+     "pieces": [
+      "w1364873685.0",
+      "w1364873685.1",
+      "w1364873685.2",
+      "w1364873685.3",
+      "w82946096.2",
+      "w82946096.3",
+      "w82946096.4"
+     ],
+     "name": "Maliwara and Jogiwara",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 265,
+     "photos_m": {
+      "wall_to_wall": [
+       2.5,
+       6
+      ],
+      "clear_way": [
+       1.5,
+       4
+      ]
+     },
+     "tile": [
+      "-1_-19"
+     ],
+     "photo": "chandni_chowk_galis.md C9, C10, C13 (2026-02-07)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "homes, small stores, a temple door, vegetable carts by evening"
+      }
+     ]
+    },
+    {
+     "lane": "haveli_galis",
+     "pieces": [
+      "w755793905.0",
+      "w755793906.0",
+      "w755793906.1",
+      "w755793906.2",
+      "w755793907.0",
+      "w44141529.1",
+      "w776026192.0",
+      "w798855525.0",
+      "w798855526.1",
+      "w681792944.1",
+      "w681792944.2",
+      "w681792944.3",
+      "w755793902.0",
+      "w82946116.0",
+      "w82946139.0",
+      "w82946139.1",
+      "w82946139.2",
+      "w1364873700.0",
+      "w1364873700.1",
+      "w755793904.0",
+      "w1362943964.0",
+      "w1364873692.0"
+     ],
+     "name": "the haveli galis and lanes (Gali Bhojpura and the unnamed galis)",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1378,
+     "photos_m": {
+      "wall_to_wall": [
+       1.8,
+       6
+      ],
+      "clear_way": [
+       1,
+       3.5
+      ]
+     },
+     "tile": [
+      "-1_-19",
+      "-2_-19",
+      "-3_-19"
+     ],
+     "photo": "chandni_chowk_galis.md sources 6, 7, 35 (2019-12-05, Haveli Khazanchi: courtyard, arches, carved doors)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "haveli gates and courtyards behind, blue, ochre and cream lime plaster, cusped arches, iron gates; clothes lines and tanks on the roofs"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "R1",
+    "side": "both",
+    "x": [
+     -0.31,
+     -0.26
+    ],
+    "y": [
+     4.53,
+     4.75
+    ],
+    "what": "Kucha Gulab Rai fronts",
+    "buildings": "three to five storey homes and havelis, light wells behind",
+    "frontage": "house doors, haveli gates, a kirana, a tailor",
+    "trades": [
+     "tailor",
+     "sweet"
+    ],
+    "evidence": "sources 2, 35"
+   },
+   {
+    "id": "R2",
+    "side": "court",
+    "x": [
+     -0.285,
+     -0.245
+    ],
+    "y": [
+     4.605,
+     4.63
+    ],
+    "what": "the godown court and the fire building",
+    "buildings": "the fire building: four storeys, a godown on the ground with a cellar (M42, M64), blackened windows; Danny's cellar safe house is a separate house door at [-0.275, 4.7] on Kucha Gulab Rai",
+    "frontage": "the scorched godown door; no shop",
+    "trades": [],
+    "evidence": "PD.json places; block sheet anchor"
+   },
+   {
+    "id": "S1",
+    "side": "west",
+    "x": [
+     -0.4,
+     -0.33
+    ],
+    "y": [
+     4.5,
+     4.75
+    ],
+    "what": "Kucha Shayar west fronts",
+    "buildings": "shop-houses with haveli faces",
+    "frontage": "shoes, spectacles, attar and a sweet shop",
+    "trades": [
+     "shoes",
+     "optician",
+     "sweet"
+    ],
+    "evidence": "source 2; layout study Plan [7]"
+   },
+   {
+    "id": "S2",
+    "side": "east",
+    "x": [
+     -0.37,
+     -0.28
+    ],
+    "y": [
+     4.5,
+     4.75
+    ],
+    "what": "Kucha Shayar east fronts",
+    "buildings": "the same",
+    "frontage": "shoes and spectacles, a chemist",
+    "trades": [
+     "shoes",
+     "optician",
+     "chemist"
+    ],
+    "evidence": "layout study Plan [7]"
+   },
+   {
+    "id": "H1",
+    "side": "both",
+    "x": [
+     -0.25,
+     -0.15
+    ],
+    "y": [
+     4.54,
+     4.66
+    ],
+    "what": "the haveli galis with the poet's haveli",
+    "buildings": "havelis round courtyards, the poet's haveli with a cusped arch painted blue on the north side of the gali at [-0.2, 4.58]",
+    "frontage": "haveli gates and house doors",
+    "trades": [],
+    "evidence": "sources 6, 7, 35; PD.json places"
+   },
+   {
+    "id": "H2",
+    "side": "both",
+    "x": [
+     -0.15,
+     0
+    ],
+    "y": [
+     4.5,
+     4.75
+    ],
+    "what": "Maliwara, Jogiwara and the lanes to Kitab Sadak",
+    "buildings": "homes, workshops, a few havelis",
+    "frontage": "house doors, small stores, a tailor",
+    "trades": [
+     "tailor"
+    ],
+    "evidence": "C9, C10, C13"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-06: the scorched godown door, and the poet's haveli with its blue arch.",
+   "scorched_door": {
+    "at": [
+     -0.255,
+     4.616
+    ],
+    "world": [
+     366.6,
+     -4148.8
+    ],
+    "note": "the end of the godown court PD-A3: a kit_door (wooden double door in an arch) with a soot and scorch decal, the arch above smoke-stained; view pd06_godown_door looks at it down the court"
+   },
+   "fire_building": {
+    "at": [
+     -0.247,
+     4.612
+    ],
+    "world": [
+     374.6,
+     -4144.8
+    ],
+    "note": "four storeys, blackened windows, the roof where the roof route ends (PD.json roof, M63); its cellar is the M42 and M64 interior"
+   },
+   "poets_haveli": {
+    "at": [
+     -0.2,
+     4.58
+    ],
+    "world": [
+     421.6,
+     -4112.8
+    ],
+    "note": "a haveli gate with a cusped arch painted blue (haveli_gate_arch, tint blue) on the north side of the gali w755793905.0; view pd06_poet_haveli looks at it along the gali"
+   },
+   "danny_cellar": {
+    "at": [
+     -0.275,
+     4.7
+    ],
+    "world": [
+     346.6,
+     -4232.8
+    ],
+    "note": "a plain house door with steps down, 5 m off Kucha Gulab Rai (the hub safe house); view pd06_danny_cellar passes it"
+   },
+   "arch_pd_r2": {
+    "at": [
+     -0.386,
+     4.815
+    ],
+    "world": [
+     235.6,
+     -4347.8
+    ],
+    "note": "the gateway arch over the Kucha Shayar mouth, 65 m north of the box (in tile -2_-20): seen at the end of view pd06_kucha_shayar"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "godown_door",
+    "what": "the scorched door at the end of the godown court (view pd06_godown_door)",
+    "band": "PD-A3 from x -0.284 to -0.255",
+    "rule": "nothing parked in the court; the door and the blackened building above stay in frame"
+   },
+   {
+    "id": "blue_arch",
+    "what": "the poet's haveli and its blue arch along the haveli gali (view pd06_poet_haveli)",
+    "band": "w755793905.0 x -0.215 to -0.19",
+    "rule": "no water drum, scooter or clothes line in front of the arch"
+   },
+   {
+    "id": "shayar_arch",
+    "what": "the arch PD-R2 at the north end of Kucha Shayar (view pd06_kucha_shayar)",
+    "band": "Kucha Shayar y 4.58 to 4.75",
+    "rule": "no banner across the lane above 5 m"
+   }
+  ],
+  "wires": {
+   "what": "cables across the galis at every storey, clothes lines between balconies, fewer boards than the bazaar lanes",
+   "rule": "nothing under 3 m over the clear way"
+  },
+  "parking": {
+   "what": "no cars; scooters against the walls and in gali mouths; autos only on Kucha Shayar (access auto true on w44141545)",
+   "evidence": "final_network.json access; layout study Parking"
+  },
+  "signage": {
+   "scripts": "Urdu and Hindi, English on Kucha Shayar",
+   "mix": "few signs in the residential galis (house name plates, notices, painted arrows); Kucha Shayar has the galis mix"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-06 (Kucha Shayar and a few corner shops: the galis are homes). New trades: tex_room_chandni_chowk_galis_<trade>_net and _night (not registered yet).",
+   "kit": {
+    "lane": "gali",
+    "bazaar": "bazaar",
+    "note": "Kucha Shayar on the bazaar kit, the kuchas on the gali kit with house doors"
+   },
+   "rows": [
+    {
+     "trade": "shoes",
+     "card": "tex_room_shoes_net",
+     "what": "shoe shops of Kucha Shayar",
+     "plots": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "trade": "optician",
+     "card": "tex_room_chandni_chowk_galis_optician_net",
+     "night": "tex_room_chandni_chowk_galis_optician_night",
+     "new": true,
+     "what": "spectacle shops: frames in glass cases on the walls, a test chart, a stool",
+     "plots": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "S2"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "a sweet shop on Kucha Shayar and one at the Kucha Gulab Rai corner",
+     "plots": [
+      "S1",
+      "R1"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "tailors in the kuchas",
+     "plots": [
+      "R1",
+      "H2"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b1_delta",
+   "props": [
+    "haveli_gate_arch"
+   ],
+   "library": [
+    "parked_scooter"
+   ],
+   "polish": [
+    "shop_platform",
+    "water_drum",
+    "clothes_line",
+    "gali_cricket_set"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Kucha Shayar (ring pd06_shayar) and Kucha Gulab Rai (ring pd06_gulab_rai) inside PD-06, and once at the anchors.",
+   "props": {
+    "shayar": {
+     "_doc": "per 100 m of Kucha Shayar",
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      4,
+      8
+     ],
+     "electric_pole": [
+      3,
+      5
+     ],
+     "electric_box": [
+      1,
+      3
+     ],
+     "stall_tarp": [
+      0,
+      2
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ]
+    },
+    "gulab_rai": {
+     "_doc": "per 100 m of Kucha Gulab Rai (2 m: little fits)",
+     "parked_scooter": [
+      1,
+      4
+     ],
+     "haveli_gate_arch": [
+      1,
+      3
+     ],
+     "_haveli_gate_arch": "haveli gates along the kucha (sources 6, 7, 35)",
+     "kit_cables": [
+      4,
+      8
+     ],
+     "electric_box": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "anchors": {
+      "haveli_gate_arch": 1,
+      "_note": "the poet's haveli, tint blue; the scorched door is a kit_door with a decal, not a new kind"
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json PD-06 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "scooters and motorbikes in the kuchas; autos and handcarts only on Kucha Shayar; no cars",
+      "evidence": "piece access"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "day 10 to 35 (coaching crowds and hawkers, a residential quarter), dusk 12 to 40 (vegetable carts and cricket), night 2 to 12 (gates shut, one dog)",
+      "evidence": "STAGE2_DISTRICTS.md PD-06 schedule; sources 2, 35"
+     },
+     "12": {
+      "what": "animals",
+      "from": "a dog at night, pigeons, goats tied at a door on festival weeks",
+      "evidence": "STAGE2_DISTRICTS.md PD-06"
+     }
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-06: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone PD-06)",
+   "board": "harness/data/benchmark.json views pd06_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-06",
+   "target": "harness/data/target_board.json pd07_old_city_lane (zones PD-07, PD-05, PD-06)"
+  },
+  "uses": "M04 (the getaway through the lanes), M06 (the first favour, past story), M42 (the fire night, playable flashback: the godown and its cellar), M63 (the roof route ends on the fire building), M64 (back to the cellar); chains 2 and 4; Danny's cellar safe house (hub); a 6:10 mark"
+ },
+ "b1_delta": {
+  "_doc": "The one delta list of batch B1 for PD-04, PD-05 and PD-06 (P2-594; PD-07 keeps its own list in pd07.delta, P2-367). props: at most 6 kinds the plots want that the library lacks (node harness/bin/asset_library.mjs, harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B1 props round with one critic batch (plan_B1.json B1-PROPS). library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. The bake ignores this object (no zone field).",
+  "batch": "B1",
+  "task": "P2-594",
+  "zones": [
+   "PD-04",
+   "PD-05",
+   "PD-06"
+  ],
+  "props": [
+   {
+    "kind": "spice_sack_row",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-04"
+    ],
+    "what": "a row of 3 to 6 open-mouthed jute sacks on a shop platform, rims rolled down, heaped red chilli, turmeric, coriander and whole spices, a steel scoop and price cards on sticks, about 2 to 3 m long and 0.7 m high",
+    "photos": "pd04_spice_katra_day_p1, day_p2 (2026-02-16); meethi_baoli.md C1 (2019-08-12), C4 (2022-10-21 dry fruit bins)",
+    "for": "B1-PD04-D (dressing) and the katra arcades"
+   },
+   {
+    "kind": "haveli_gate_arch",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-04",
+     "PD-06"
+    ],
+    "what": "a haveli or katra gate: a cusped or pointed arch 3 to 3.5 m wide in a plaster front, carved spandrels, wooden double doors or folding iron gates, a step; tint by palette (blue for the poet's haveli)",
+    "photos": "chandni_chowk_galis.md sources 6, 7, 35 (2019-12-05, Haveli Khazanchi); pd04_spice_katra_day_p3 (2019-12-05)",
+    "for": "B1-PD04-A (the Katra Girdhari gate), B1-PD06-A (the poet's haveli), dressing of Kucha Gulab Rai"
+   },
+   {
+    "kind": "pigeon_loft",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-04"
+    ],
+    "what": "a kabootar khana on a roof: a wire mesh cage on a bamboo or steel frame about 2 by 1.5 by 2 m, a tall bamboo pole with a cloth flag, water trays; pigeons from the life system",
+    "photos": "wanted: a dated photo of an old Delhi rooftop pigeon loft (Commons search, 8 to 10 s between requests)",
+    "for": "B1-PD04-A (the katra roof, chain 7 Kabootarbaaz)"
+   },
+   {
+    "kind": "tawa_stall",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-05"
+    ],
+    "what": "the paratha frying front: a deep iron kadhai of ghee on a raised stove at the shop front, a steel counter with dough balls and stuffing bowls, a cook's platform, smoke (VFX from the existing smoke system), about 1.5 by 1 m",
+    "photos": "chandni_chowk_galis.md sources 11, 12 (2022-04-13), 20 (2022-04-13)",
+    "for": "B1-PD05-A (the paratha mouth)"
+   },
+   {
+    "kind": "jeweller_counter_scale",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-05"
+    ],
+    "what": "a jeweller front counter: a glass display case on a wooden base with silver on red velvet, a brass balance scale in a small glass box on top, about 1.5 by 0.6 by 1.1 m",
+    "photos": "wanted: a dated photo of a Dariba Kalan jeweller front; layout study Plan [4]",
+    "for": "B1-PD05-A (the jewellers' scales) and B1-PD05-D"
+   },
+   {
+    "kind": "gota_trim_display",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-05"
+    ],
+    "what": "a shop front hung with trim: spools of gota and lace on rods, sequin borders and tinsel garlands hanging in strips, wedding turbans on hooks, about 2.5 m wide and 3 m high (a front decal plus a few hanging strips)",
+    "photos": "chandni_chowk_galis.md C1 to C13 (2026-02-07, the bazaar lane series); wanted: a dated photo of Kinari Bazar fronts",
+    "for": "B1-PD05-F and B1-PD05-D"
+   }
+  ],
+  "library": [
+   {
+    "kind": "kit_goods_sacks",
+    "source": "code_model",
+    "zones": [
+     "PD-04"
+    ],
+    "what": "closed sacks stacked and on carts"
+   },
+   {
+    "kind": "kit_goods_cartons",
+    "source": "code_model",
+    "zones": [
+     "PD-04"
+    ],
+    "what": "cartons of dry fruit"
+   },
+   {
+    "kind": "parked_cycle_rick",
+    "source": "code_model",
+    "zones": [
+     "PD-04"
+    ],
+    "what": "goods tricycles"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "PD-04"
+    ],
+    "what": "e-rickshaws loading"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "code_model",
+    "zones": [
+     "PD-05",
+     "PD-06"
+    ],
+    "what": "scooters nosed in at the fronts"
+   },
+   {
+    "kind": "kit_awning",
+    "source": "code_model",
+    "zones": [
+     "PD-04",
+     "PD-05"
+    ],
+    "what": "cloth and tarp awnings over the sack rows and across Jhalar Bazaar"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "shop_platform",
+    "source": "code_parametric",
+    "zones": [
+     "PD-04",
+     "PD-05",
+     "PD-06"
+    ],
+    "what": "the raised shop platform (chabutra) 0.4 to 0.8 m deep: building kit ground floor work (also on the PD-07 list)",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "gali_cricket_set",
+    "source": "code_model",
+    "zones": [
+     "PD-05",
+     "PD-06"
+    ],
+    "what": "stumps chalked on a wall or a crate wicket, a bat against a door (gali cricket activity)",
+    "for": "P2-308 polish batch, or the gali cricket activity task"
+   },
+   {
+    "kind": "water_drum",
+    "source": "code_model",
+    "zones": [
+     "PD-06"
+    ],
+    "what": "blue plastic water drums at house doors",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "clothes_line",
+    "source": "code_parametric",
+    "zones": [
+     "PD-06"
+    ],
+    "what": "clothes lines between balconies over the galis",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "animal_cow",
+    "source": "code_model",
+    "zones": [
+     "PD-04"
+    ],
+    "what": "a cow at the Naya Bans mouth (life, not a prop)",
+    "for": "the city-wide animals task"
+   }
+  ],
+  "trades_new": [
+   "spices",
+   "wedding_trim",
+   "paratha",
+   "optician"
+  ],
+  "_trades": "every shop trade of the three places has its room net card in its trades.rows; the four new ones are tex_room_chandni_chowk_galis_<trade>_net and _night, registered with assets.mjs by the B1 props round (none registered by this study)"
+ },
+ "pd09": {
+  "_doc": "The PD-09 zone study (P2-596): Bazaar Dastarkhwan (invented name; the real Matia Mahal food road and Chitli Qabar Bazar below Jama Masjid Gate 1), the food road w266885602 from the box edge at y 4.0 south to Chitli Qabar [0.401, 3.841], Chitli Qabar w44610937 from [0.269, 3.928] to [0.454, 3.756], the side lanes and the back galis east to Kalan Mahal Road; tiles 1_-16 and 2_-16 (box_km [0.25, 0.75, 3.75, 4]). Gate 1 [0.4, 4.085] and the Urdu Bazaar Road stretch of Bazaar Dastarkhwan (w658868906, y 4.0 to 4.08) stand just north in PD-08 and PD-10 tiles. No drawn area: this place is kept in chandni_chowk_galis.json (a blueprint whose area is not in areas.geojson throws in the bake) until the PD-09 fronts task draws bazaar_dastarkhwan in areas.geojson and moves it. The bake ignores this place. Target frames: target board pd09_food_lane. Positions in game km; world x = km x * 1000 + 621.6, world z = 467.2 - km y * 1000.",
+  "zone": "PD-09",
+  "task": "P2-596",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/bazaar_dastarkhwan_layout_study.md (Plan [1] food road, [2] side lanes, [3] the lane mouth, [4] the hub dhaba, [5] the kitchen yard; P2-582); bazaar_dastarkhwan.md (photos C1 to C6); the block sheet row PD-09; target board pd09_food_lane; PD.json streets, places (the dhaba (hub) [0.42, 3.9]) and route foot-2; OSM node/2106101596 (a kebab house on Kalan Mahal Road at [0.42, 4.049], by Gate 1, real name not used)",
+  "corridor": {
+   "x": [
+    0.25,
+    0.75
+   ],
+   "y": [
+    3.75,
+    4
+   ],
+   "lengthM": 2100,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "food_road": "Bazaar Dastarkhwan (real Matia Mahal) w266885602.0 to .2, 5 m bazaar street, autos, scooters and walkers (cars 21 to 9 by PD.json, network car false): from Gate 1 [0.398, 4.081] south through [0.406, 3.978] (the lane mouth), [0.41, 3.918] (the dhaba lane) to Chitli Qabar [0.401, 3.841]",
+   "chitli_qabar": "Chitli Qabar Bazar w44610937.3 to .6, 4 m lane, autos and scooters, no car: [0.269, 3.928] south-east through [0.372, 3.863], [0.401, 3.841] (the food road foot), [0.428, 3.802] to [0.454, 3.756]",
+   "back_gali": "the back gali w44610966.0 (1.8 m, scooters and walkers): from the lane mouth [0.406, 3.978] east through [0.471, 3.973], [0.568, 3.971] to Kalan Mahal Road [0.681, 3.961]",
+   "kalan_mahal": "Kalan Mahal Road w1155006391.0 (6 m, scooters): [0.681, 3.961] south to [0.67, 3.809]",
+   "dakhni_rai": "Dakhni Rai Street w1155006392.0 and .1 (4 m gali): [0.454, 3.756] east through [0.555, 3.773], [0.616, 3.767], [0.623, 3.807] to [0.67, 3.809]"
+  },
+  "section": {
+   "_doc": "Every lane of PD-09 inside its box.",
+   "lanes": [
+    {
+     "lane": "food_road",
+     "pieces": [
+      "w266885602.0",
+      "w266885602.1",
+      "w266885602.2"
+     ],
+     "name": "Bazaar Dastarkhwan (Matia Mahal)",
+     "width_m": 5,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 175,
+     "photos_m": {
+      "wall_to_wall": [
+       6,
+       8
+      ],
+      "seats_and_grills_on_road": [
+       0.5,
+       1.5
+      ],
+      "clear_way": [
+       3,
+       5
+      ]
+     },
+     "tile": [
+      "1_-16"
+     ],
+     "photo": "pd09_food_lane day_p1 (2024-03-25, the Gate 1 market and its food boards); dusk_p1 (2023-04-08, the Ramadan evening crowd); night_p1 (2023-08-15), night_p2 (2024-11-27)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "open food fronts: grills and tandoors at the road, a counter, steel benches inside; family rooms upstairs"
+      },
+      {
+       "part": "road",
+       "photos": "worn concrete and patched asphalt, greasy at the grills, no kerb"
+      }
+     ]
+    },
+    {
+     "lane": "chitli_qabar",
+     "pieces": [
+      "w44610937.3",
+      "w44610937.4",
+      "w44610937.5",
+      "w44610937.6"
+     ],
+     "name": "Chitli Qabar Bazar",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 259,
+     "tile": [
+      "1_-16"
+     ],
+     "photo": "pd09_food_lane day_p2 (2025-11-01, a gali of shops of the kind); wanted: a dated photo of Chitli Qabar Bazar",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "bakeries, sweet shops, tailors, house doors between"
+      }
+     ]
+    },
+    {
+     "lane": "back_gali",
+     "pieces": [
+      "w44610966.0",
+      "w1069870998.0",
+      "w1079457220.0"
+     ],
+     "name": "the back galis (kitchens and homes)",
+     "width_m": 1.8,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 620,
+     "tile": [
+      "1_-16",
+      "2_-16"
+     ],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, galis of the kind)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "kitchen back doors, charcoal sacks, house doors, scooters against the wall"
+      }
+     ]
+    },
+    {
+     "lane": "side_lanes",
+     "pieces": [
+      "w1077916787.0",
+      "w1077916788.0",
+      "w1077916788.1",
+      "w1079457219.0",
+      "w1079457219.1",
+      "w793211970.0",
+      "w164782715.0",
+      "w164782716.0",
+      "w266885601.0"
+     ],
+     "name": "the side lanes off the food road",
+     "width_m": [
+      2.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": "the 3 m and wider",
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 395,
+     "tile": [
+      "1_-16",
+      "1_-17"
+     ],
+     "photo": "bazaar_dastarkhwan.md C1 to C6 (P2-582); pd09 day_p2 (2025-11-01)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "sweets, tea, paan, small shops at the mouths; homes behind"
+      }
+     ]
+    },
+    {
+     "lane": "kalan_mahal",
+     "pieces": [
+      "w1155006391.0"
+     ],
+     "name": "Kalan Mahal Road",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 152,
+     "tile": [
+      "2_-16"
+     ],
+     "photo": "wanted: a dated photo of Kalan Mahal",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "homes, a mosque door, kirana"
+      }
+     ]
+    },
+    {
+     "lane": "dakhni_rai",
+     "pieces": [
+      "w1155006392.0",
+      "w1155006392.1"
+     ],
+     "name": "Dakhni Rai Street",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 262,
+     "tile": [
+      "1_-16",
+      "2_-16"
+     ],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "homes and a tea stall"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "F1",
+    "side": "both",
+    "x": [
+     0.39,
+     0.42
+    ],
+    "y": [
+     3.95,
+     4
+    ],
+    "what": "the food road top under Gate 1 and the lane mouth",
+    "buildings": "four storey shop-houses with balconies, old faces under flex",
+    "frontage": "kebab and nihari houses with grills and a tandoor at the road; the tandoor glows at the mouth of the back gali [0.406, 3.978]",
+    "trades": [
+     "kebab",
+     "sweet"
+    ],
+    "evidence": "pd09 day_p1 (2024-03-25); layout study Plan [1], [3]"
+   },
+   {
+    "id": "F2",
+    "side": "east",
+    "x": [
+     0.41,
+     0.43
+    ],
+    "y": [
+     3.89,
+     3.95
+    ],
+    "what": "the hub dhaba [0.42, 3.9] and its kitchen yard",
+    "buildings": "a three storey house with an open ground floor dining room, family room upstairs",
+    "frontage": "a grill at the road, a counter, steel tables and benches out on the road edge; the yard behind for charcoal and washing",
+    "trades": [
+     "dhaba",
+     "kebab"
+    ],
+    "evidence": "PD.json places (the dhaba (hub)); layout study Plan [4], [5]"
+   },
+   {
+    "id": "F3",
+    "side": "west",
+    "x": [
+     0.39,
+     0.405
+    ],
+    "y": [
+     3.84,
+     3.95
+    ],
+    "what": "the food road west side",
+    "buildings": "shop-houses",
+    "frontage": "biryani and korma houses, a sweet shop with milk pans, a sharbat cart, a tea counter",
+    "trades": [
+     "kebab",
+     "sweet",
+     "tea_stall"
+    ],
+    "evidence": "pd09 dusk_p1 (2023-04-08); layout study Kiosks"
+   },
+   {
+    "id": "F4",
+    "side": "east",
+    "x": [
+     0.41,
+     0.43
+    ],
+    "y": [
+     3.84,
+     3.89
+    ],
+    "what": "the food road east side to Chitli Qabar",
+    "buildings": "shop-houses",
+    "frontage": "a bakery with sheermal and rusk trays, a chemist",
+    "trades": [
+     "bakery",
+     "chemist"
+    ],
+    "evidence": "layout study Plan [2]; wanted: a dated bakery front"
+   },
+   {
+    "id": "C1",
+    "side": "both",
+    "x": [
+     0.27,
+     0.455
+    ],
+    "y": [
+     3.756,
+     3.93
+    ],
+    "what": "Chitli Qabar Bazar",
+    "buildings": "three and four storey shop-houses and homes",
+    "frontage": "bakeries, sweets, tailors",
+    "trades": [
+     "bakery",
+     "sweet",
+     "tailor"
+    ],
+    "evidence": "pd09 day_p2 (2025-11-01, the kind); PD.json route foot-2"
+   },
+   {
+    "id": "G1",
+    "side": "both",
+    "x": [
+     0.43,
+     0.75
+    ],
+    "y": [
+     3.75,
+     4
+    ],
+    "what": "the back galis east to Kalan Mahal",
+    "buildings": "homes, a small mosque door, store rooms",
+    "frontage": "house doors, kitchen back doors, a tea stall at a mouth",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "chandni_chowk_galis.md C1 to C13 (2026-02-07, the kind)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-09: kebab smoke and a tandoor glowing at the lane mouth; the hub dhaba with seats.",
+   "tandoor_mouth": {
+    "plot": "F1",
+    "at": [
+     0.406,
+     3.978
+    ],
+    "world": [
+     1027.6,
+     -3510.8
+    ],
+    "note": "the clay tandoor and the seekh grill at the corner of the food road and the back gali w44610966 (the lane mouth): coals glowing at night, smoke rising past the first floor balconies (smoke VFX from the existing system); views pd09_lane_mouth and pd09_gate_road"
+   },
+   "dhaba_hub": {
+    "plot": "F2",
+    "at": [
+     0.42,
+     3.9
+    ],
+    "world": [
+     1041.6,
+     -3432.8
+    ],
+    "note": "the hub dhaba (PD.json place, 12 m east of the road): an open front with a grill, a counter and benches on the road; the interior is one dining room with seats (block sheet interiors); view pd09_dhaba_hub"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "gate1_from_road",
+    "what": "Jama Masjid Gate 1 and the dome closing the food road north (view pd09_lane_mouth)",
+    "band": "the food road x 0.39 to 0.42, y 3.9 to 4.0",
+    "rule": "no banner across the road above 4 m; the tandoor smoke stays under the second floor"
+   }
+  ],
+  "wires": {
+   "what": "cables across the road at every storey, food boards and light strings",
+   "rule": "nothing under 3 m over the clear way; light strings over the road at 4 to 6 m at night"
+  },
+  "parking": {
+   "what": "scooters against the walls; delivery scooters at the lane mouth; no car parking (network access car false); autos drop at Gate 1",
+   "evidence": "layout study Parking; final_network.json access"
+  },
+  "signage": {
+   "scripts": "Urdu and Hindi first, English on the bigger houses",
+   "mix": "the layout study mix: 40 percent glow boxes and neon, 30 percent painted, 20 percent flex with dish pictures, 10 percent notices"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-09, each with its room net card. New trades are named tex_room_chandni_chowk_galis_<trade>_net and _night (the area of the blueprint that holds the place; not registered yet; registered by the B2 props round).",
+   "rows": [
+    {
+     "trade": "kebab",
+     "card": "tex_room_chandni_chowk_galis_kebab_net",
+     "night": "tex_room_chandni_chowk_galis_kebab_night",
+     "new": true,
+     "what": "a kebab and nihari house: seekh grill and tandoor at the front, big degs on a burner, a steel counter, benches and tables in a tiled room, framed photos; NEW",
+     "plots": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "trade": "dhaba",
+     "card": "tex_room_chandni_chowk_galis_dhaba_net",
+     "night": "tex_room_chandni_chowk_galis_dhaba_night",
+     "new": true,
+     "what": "the hub dhaba room: steel tables, long benches, a wash basin, a TV on a bracket, the menu painted on the wall; NEW",
+     "plots": [
+      "F2"
+     ]
+    },
+    {
+     "trade": "bakery",
+     "card": "tex_room_chandni_chowk_galis_bakery_net",
+     "night": "tex_room_chandni_chowk_galis_bakery_night",
+     "new": true,
+     "what": "an old city bakery: sheermal, rusk and khatai in trays and glass jars, an oven mouth at the back; NEW",
+     "plots": [
+      "F4",
+      "C1"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "halwais with milk pans and jalebi",
+     "plots": [
+      "F1",
+      "F3",
+      "C1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "F3",
+      "G1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "F4"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "a tailor",
+     "plots": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b2_delta",
+   "props": [
+    "tandoor_kebab_grill",
+    "dhaba_bench_set",
+    "sharbat_cart"
+   ],
+   "shared": [
+    "tawa_stall"
+   ],
+   "library": [
+    "parked_scooter",
+    "parked_erick",
+    "kit_goods_sacks",
+    "kit_awning",
+    "animal_street_dog"
+   ],
+   "polish": [
+    "light_string_festoon",
+    "paan_counter"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the food road and Chitli Qabar (ring pd09_food) and of the back galis (ring pd09_galis), and once at the two places. No golden Chowk number carries over.",
+   "props": {
+    "food": {
+     "_doc": "per 100 m of the food road and Chitli Qabar",
+     "tandoor_kebab_grill": [
+      4,
+      10
+     ],
+     "_tandoor_kebab_grill": "a grill at most food fronts on the food road (layout study Plan [1]; pd09 day_p1), fewer on Chitli Qabar",
+     "dhaba_bench_set": [
+      2,
+      6
+     ],
+     "_dhaba_bench_set": "benches on the road edge (layout study Setbacks)",
+     "sharbat_cart": [
+      1,
+      3
+     ],
+     "tawa_stall": [
+      0,
+      2
+     ],
+     "_tawa_stall": "shared kind of b1_delta: a frying front for parathas and halwa",
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "parked_erick": [
+      0,
+      2
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "kit_awning": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      5,
+      10
+     ],
+     "electric_pole": [
+      2,
+      4
+     ],
+     "electric_box": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "stall_tarp": [
+      0,
+      2
+     ]
+    },
+    "galis": {
+     "_doc": "per 100 m of the back galis",
+     "kit_goods_sacks": [
+      1,
+      4
+     ],
+     "_kit_goods_sacks": "charcoal and flour sacks at kitchen doors",
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      5,
+      10
+     ],
+     "electric_box": [
+      1,
+      3
+     ],
+     "animal_street_dog": [
+      0,
+      2
+     ]
+    },
+    "once": {
+     "pd09_lane_mouth": {
+      "tandoor_kebab_grill": [
+       1,
+       2
+      ],
+      "tea_stall": [
+       0,
+       1
+      ],
+      "_note": "the tandoor and grill at the mouth, a tea counter opposite"
+     },
+     "pd09_dhaba_hub": {
+      "dhaba_bench_set": [
+       2,
+       4
+      ],
+      "tandoor_kebab_grill": [
+       1,
+       1
+      ],
+      "_note": "the hub dhaba front"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json PD-09 rows",
+    "peak": "the block sheet: food lanes that peak after midnight; night ranges above day",
+    "dusk": "pd09 dusk_p1 (2023-04-08): a dense Ramadan evening crowd at Gate 1",
+    "vehicles": "autos, e-rickshaws and scooters on the food road; cars only 21 to 9 by PD.json access (network car false)",
+    "night": "pd09 night_p1 (2023-08-15) and night_p2 (2024-11-27): lit boards and crowds"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-09: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone PD-09)",
+   "board": "harness/data/benchmark.json views pd09_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-09",
+   "target": "harness/data/target_board.json pd09_food_lane (zone PD-09)"
+  },
+  "landmarks": {
+   "none": "no landmark of LANDMARKS_BY_DISTRICT.md stands in the box; Jama Masjid Gate 1 (PD-08) closes the food road view"
+  },
+  "uses": "M05 (the tail chase passes the food road), M08 (the elder hides here); night fares for the driver; chain 12 (a ghost fare ends at the dhaba); foot circuit 2 (Gate 1, the food road, Sitara Bazaar, the east steps)"
+ },
+ "pd10": {
+  "_doc": "The PD-10 zone study (P2-596): Sitara Bazaar (invented name; the real Meena Bazaar stall walk w44195470 from Netaji Subhash Marg [0.843, 4.22] west to the Jama Masjid east steps, Gate 2 [0.5, 4.195] in PD-08), the two carriageways of Netaji Subhash Marg, Nishadraj Marg, the Itwar Bazaar ground [0.86, 4.32] and the service galis east to the fort side; tiles 3_-17 and 3_-18 (box_km [0.75, 1, 4, 4.5]). Edge item: the Sunehri Masjid by the Red Fort (OSM node/1038357043, Wikidata Q16900896, Commons Category:Sunehri Masjid (Red Fort)), projected [0.997, 4.163], pin only today; it is NOT the Shahi Sunehri Masjid beside Gurudwara Sis Ganj on the Chowk (OSM way/265824671, Wikidata Q16900897, [0.24, 4.784], built by P2-624). No drawn area: this place is kept in chandni_chowk_galis.json until the PD-10 fronts task draws sitara_itwar_bazaar in areas.geojson and moves it. The bake ignores this place. Target frames: target board pd10_stall_bazaar. Positions in game km; world x = km x * 1000 + 621.6, world z = 467.2 - km y * 1000.",
+  "zone": "PD-10",
+  "task": "P2-596",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/sitara_itwar_bazaar_layout_study.md (Plan [1] east gate, [2] steps, [3] road, [4] rickshaw stand, [5] Metro gate, [6] boutique row, [7] Sunday ground, [8] east car park; P2-582); sitara_itwar_bazaar.md (photos C1 to C6); the block sheet row PD-10; target board pd10_stall_bazaar; PD.json streets, places, metro gates, U-turn gap PD-U1 and routes m01-gali and m01-main; OSM nodes 6166529732, 9943458604, 9943458608, 9943458603 (Jama Masjid Metro gates 1 to 4) and node/1038357043 (Sunehri Masjid)",
+  "corridor": {
+   "x": [
+    0.75,
+    1
+   ],
+   "y": [
+    4,
+    4.5
+   ],
+   "lengthM": 1900,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "sitara_walk": "Sitara Bazaar (real Meena Bazaar) w44195470.0, a 4 m stall walk on foot only: from Netaji Subhash Marg [0.843, 4.22] west to [0.615, 4.203] (box edge at x 0.75), then .1 on to the east steps",
+   "nsm_west": "Netaji Subhash Marg w605958428.0 to .3 (6.6 m): [0.939, 4.081] north-west through [0.903, 4.132], [0.843, 4.22] (the Sitara mouth), [0.798, 4.289] to [0.767, 4.337]",
+   "nsm_east": "Netaji Subhash Marg w44830361.1 to .3 (6.6 m), the other carriageway: [0.818, 4.299] south-east through [0.862, 4.233], [0.919, 4.143] to [0.955, 4.088]; the U-turn gap PD-U1 [0.734, 4.409] stands just outside the box",
+   "nishadraj": "Nishadraj Marg w605958426.0 to .2 and w320353510.3 (6.6 m): from the NSM junction [0.93, 4.093] east through [0.979, 4.123] to [1.036, 4.148], past the Sunehri Masjid pin",
+   "ground_gali": "the ground gali w264864574.0 (3.5 m): from NSM [0.818, 4.299] east along the south side of the Itwar ground through [0.857, 4.301], [0.924, 4.299] to [0.96, 4.311]"
+  },
+  "section": {
+   "_doc": "Every lane of PD-10 inside its box.",
+   "lanes": [
+    {
+     "lane": "sitara_walk",
+     "pieces": [
+      "w44195470.0"
+     ],
+     "name": "Sitara Bazaar (Meena Bazaar)",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "in_box_m": 112,
+     "photos_m": {
+      "stalls_each_side": [
+       1,
+       2
+      ],
+      "clear_way": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "3_-17"
+     ],
+     "photo": "pd10_stall_bazaar day_p1 (2019-01-24, the Meena Bazaar gate and steps), day_p3 (2024-03-25, the market below the steps), night_p1 (2024-11-27, the night market from the steps)",
+     "rows": [
+      {
+       "part": "stalls",
+       "photos": "tarp stalls on both sides, 1 to 2 m deep, clothes and caps hung to 2.5 m"
+      },
+      {
+       "part": "fronts",
+       "photos": "boutiques with lit counters behind the stalls (day_p2, 2019-11-28)"
+      }
+     ]
+    },
+    {
+     "lane": "nsm",
+     "pieces": [
+      "w605958428.0",
+      "w605958428.1",
+      "w605958428.2",
+      "w605958428.3",
+      "w44830361.1",
+      "w44830361.2",
+      "w44830361.3"
+     ],
+     "name": "Netaji Subhash Marg (both carriageways)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 666,
+     "tile": [
+      "3_-17",
+      "3_-18"
+     ],
+     "photo": "pd10 day_p3 (2024-03-25, the road below the steps); wanted: a dated photo of Netaji Subhash Marg at Meena Bazaar",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "shop-houses and the rickshaw stand at the Sitara mouth"
+      },
+      {
+       "part": "median",
+       "photos": "a divided road with a median wall"
+      },
+      {
+       "part": "east",
+       "photos": "the ground and the trees on the fort side"
+      }
+     ]
+    },
+    {
+     "lane": "nishadraj",
+     "pieces": [
+      "w605958426.0",
+      "w605958426.1",
+      "w605958426.2",
+      "w320353510.3"
+     ],
+     "name": "Nishadraj Marg",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 87,
+     "tile": [
+      "3_-17",
+      "4_-17"
+     ],
+     "photo": "wanted: a dated photo of the Sunehri Masjid (Red Fort) from the road (Commons Category:Sunehri Masjid (Red Fort))",
+     "rows": [
+      {
+       "part": "north",
+       "photos": "the Sunehri Masjid on its raised plinth with its three gilded domes"
+      }
+     ]
+    },
+    {
+     "lane": "link_road",
+     "pieces": [
+      "w1536722572.0"
+     ],
+     "name": "the link road by the Metro gates",
+     "width_m": 4.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 65,
+     "tile": [
+      "3_-17"
+     ],
+     "photo": "wanted: a dated photo of the Jama Masjid Metro gates",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "Metro gate stair heads, the auto rank"
+      }
+     ]
+    },
+    {
+     "lane": "galis",
+     "pieces": [
+      "w264864574.0",
+      "w264864576.0",
+      "w264864573.0",
+      "w264864573.1",
+      "w264864573.2",
+      "w264864573.3",
+      "w776235136.0",
+      "w1184381349.0",
+      "w1253564253.0",
+      "w1253574391.0",
+      "w360264010.0/1"
+     ],
+     "name": "the service galis round the ground",
+     "width_m": [
+      3.5,
+      4
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 400,
+     "tile": [
+      "3_-17",
+      "3_-18"
+     ],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, the kind)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the ground fence, store rooms of the stall men, a tea stall"
+      }
+     ]
+    },
+    {
+     "lane": "court_lane",
+     "pieces": [
+      "w1069870997.1"
+     ],
+     "name": "the court lane (street end: a court gate)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1,
+     "tile": [
+      "2_-17",
+      "3_-17"
+     ],
+     "photo": "wanted: none (a street end treatment from PD.json streetEnds)",
+     "rows": [
+      {
+       "part": "end",
+       "photos": "a court gate: the lane opens into a yard with a tree or a hand pump"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "B1",
+    "side": "both",
+    "x": [
+     0.75,
+     0.843
+    ],
+    "y": [
+     4.2,
+     4.232
+    ],
+    "what": "the stall walk from the box edge to the road",
+    "buildings": "two and three storey shop-houses behind the stalls",
+    "frontage": "tarp stalls on both sides (clothes, caps, attar, shoes, books), boutiques with gold lettering and lit counters behind",
+    "trades": [
+     "boutique",
+     "attar",
+     "shoes",
+     "bookshop"
+    ],
+    "evidence": "pd10 day_p1 (2019-01-24), day_p2 (2019-11-28), day_p3 (2024-03-25)"
+   },
+   {
+    "id": "R1",
+    "side": "west",
+    "x": [
+     0.76,
+     0.84
+    ],
+    "y": [
+     4.232,
+     4.34
+    ],
+    "what": "the road front north of the walk",
+    "buildings": "three storey shop-houses with flex boards",
+    "frontage": "boutiques, cloth, a snack eatery",
+    "trades": [
+     "boutique",
+     "cloth",
+     "eatery"
+    ],
+    "evidence": "layout study Plan [6]; pd10 day_p3"
+   },
+   {
+    "id": "R2",
+    "side": "west",
+    "x": [
+     0.8,
+     0.93
+    ],
+    "y": [
+     4.04,
+     4.2
+    ],
+    "what": "the road front south of the walk: the Metro gates and the rickshaw stand",
+    "buildings": "shop-houses, the Metro gate stair heads (OSM gates 1, 2 and 4 at [0.794, 4.056], [0.749, 4.181], [0.845, 4.191])",
+    "frontage": "shoes, phones, a tea stall, the auto and rickshaw stand at the Sitara mouth",
+    "trades": [
+     "shoes",
+     "phones",
+     "tea_stall"
+    ],
+    "evidence": "OSM Metro gate nodes; layout study Plan [4], [5]"
+   },
+   {
+    "id": "G1",
+    "side": "east",
+    "x": [
+     0.82,
+     0.96
+    ],
+    "y": [
+     4.3,
+     4.37
+    ],
+    "what": "the Itwar Bazaar ground [0.86, 4.32] (Sunday market)",
+    "buildings": "none: a fenced bare ground with a few trees",
+    "frontage": "a railing fence with two gaps; on Sunday rows of mats and trestles with old goods (stolen phones, tools, clothes); bare on weekdays",
+    "trades": [],
+    "evidence": "PD.json places (Itwar Bazaar ground); layout study Plan [7]; block sheet (Sunday-only market)"
+   },
+   {
+    "id": "S1",
+    "side": "north",
+    "x": [
+     0.96,
+     1
+    ],
+    "y": [
+     4.13,
+     4.2
+    ],
+    "what": "the Sunehri Masjid by the Red Fort (quiet ground), pin only today",
+    "buildings": "the 1751 mosque on a raised plinth, three gilded domes, a small court (Q16900896)",
+    "frontage": "no shops: its plinth wall and steps on Nishadraj Marg",
+    "trades": [],
+    "evidence": "OSM node/1038357043; LANDMARKS_STATUS.md (Missing, pin only)"
+   },
+   {
+    "id": "E1",
+    "side": "both",
+    "x": [
+     0.93,
+     1
+    ],
+    "y": [
+     4.2,
+     4.31
+    ],
+    "what": "the service galis east toward the fort wall",
+    "buildings": "store rooms and godowns of the stall men, a few homes",
+    "frontage": "shutters, a tea stall",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "final_network.json galis; layout study Kiosks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-10: the east steps seen from the road, with the stalls spilling down. The steps (Gate 2 [0.5, 4.195]) and the stalls on them stand in PD-08; PD-10 owns the walk and the view from its road end.",
+   "steps_from_road": {
+    "plot": "B1",
+    "at": [
+     0.8,
+     4.217
+    ],
+    "world": [
+     1421.6,
+     -3749.8
+    ],
+    "note": "the anchor view pd10_steps_from_road: down the stall walk west to the east steps 300 m away, tarp roofs in a tunnel leading the eye to the gate; the PD-10 anchor task dresses the walk and the PD-08 work dresses the steps"
+   },
+   "metro_gate": {
+    "plot": "R2",
+    "at": [
+     0.802,
+     4.112
+    ],
+    "world": [
+     1423.6,
+     -3644.8
+    ],
+    "note": "the signed PD.json metro gate place Jama Masjid (Violet Line), 71 m from the nearest road; the real gates (OSM) stand at the walk and the road: gate 4 [0.845, 4.191], gate 2 [0.749, 4.181], gate 1 [0.794, 4.056], gate 3 [0.853, 4.277]. The anchor task builds the stair head (metro_stair_head, shared kind of pd07.delta) at gate 4, beside the signed place pin; moving the pin is an owner call (FOLLOW-UP of P2-596)"
+   },
+   "itwar_ground": {
+    "plot": "G1",
+    "at": [
+     0.86,
+     4.32
+    ],
+    "world": [
+     1481.6,
+     -3852.8
+    ],
+    "note": "the Sunday ground: fence, mats and trestles on Sunday (game day 7), bare otherwise; view pd10_itwar_ground"
+   },
+   "sunehri_pin": {
+    "plot": "S1",
+    "at": [
+     0.997,
+     4.163
+    ],
+    "world": [
+     1618.6,
+     -3695.8
+    ],
+    "note": "edge item: the Sunehri Masjid (Red Fort), Q16900896, pin only today; view pd10_sunehri from Nishadraj Marg. Not the Shahi Sunehri Masjid of the Chowk (Q16900897, P2-624)"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "east_steps",
+    "what": "the Jama Masjid east gate and steps down the stall walk (view pd10_steps_from_road)",
+    "band": "the walk y 4.2 to 4.23, x 0.5 to 0.843",
+    "rule": "stall tarps under 3 m, no banner across the walk above 3 m; the gate stays in view over the tarps"
+   },
+   {
+    "id": "sunehri_domes",
+    "what": "the gilded domes of the Sunehri Masjid from Nishadraj Marg (view pd10_sunehri)",
+    "band": "x 0.96 to 1.0, y 4.12 to 4.18",
+    "rule": "no hoarding or tree crown over the domes from the road"
+   }
+  ],
+  "wires": {
+   "what": "cables over the walk from front to front and over the stalls; few over the main road",
+   "rule": "nothing under 3 m over the walk; none across Netaji Subhash Marg under 6 m"
+  },
+  "parking": {
+   "what": "the auto and rickshaw stand at the Sitara mouth on the west kerb of NSM (the M01 pickup), two-wheelers between stalls at the road end, buses and cars at the east car park",
+   "evidence": "layout study Parking; PD.json routes m01-gali and m01-main start at [0.843, 4.22]"
+  },
+  "signage": {
+   "scripts": "Urdu and Hindi, English on boutiques, Metro blue signs",
+   "mix": "the layout study mix: 35 percent flex and stall cards, 30 percent painted, 20 percent glow boxes, 15 percent Metro and government"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-10, each with its room net card. New trades are named tex_room_chandni_chowk_galis_<trade>_net and _night (not registered yet; registered by the B2 props round).",
+   "rows": [
+    {
+     "trade": "boutique",
+     "card": "tex_room_chandni_chowk_galis_boutique_net",
+     "night": "tex_room_chandni_chowk_galis_boutique_night",
+     "new": true,
+     "what": "a bridal and abaya boutique: lit glass counters, dresses on mannequins and hangers to the ceiling, gold lettering on the glass; NEW",
+     "plots": [
+      "B1",
+      "R1"
+     ]
+    },
+    {
+     "trade": "attar",
+     "card": "tex_room_chandni_chowk_galis_attar_net",
+     "night": "tex_room_chandni_chowk_galis_attar_night",
+     "new": true,
+     "what": "an attar and cap shop: rows of small cut glass bottles on mirrored shelves, prayer caps and rosaries; NEW",
+     "plots": [
+      "B1"
+     ]
+    },
+    {
+     "trade": "shoes",
+     "card": "tex_room_shoes_net",
+     "what": "shoes and sandals",
+     "plots": [
+      "B1",
+      "R2"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "religious books and calendars",
+     "plots": [
+      "B1"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "cloth",
+     "plots": [
+      "R1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a snack eatery (the PD-02 card)",
+     "plots": [
+      "R1"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "phone accessories",
+     "plots": [
+      "R2"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "R2",
+      "E1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b2_delta",
+   "props": [
+    "pavement_goods_mat",
+    "stair_stall_tier",
+    "sharbat_cart",
+    "dhaba_bench_set"
+   ],
+   "shared": [
+    "metro_stair_head"
+   ],
+   "library": [
+    "parked_auto",
+    "parked_cycle_rick",
+    "parked_erick",
+    "parked_scooter",
+    "kit_goods_rack",
+    "veg_tree_neem",
+    "animal_pigeon"
+   ],
+   "polish": [
+    "light_string_festoon"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the stall walk (ring pd10_walk) and of both footways of Netaji Subhash Marg (ring pd10_road), and once at the three places. No golden Chowk number carries over.",
+   "props": {
+    "walk": {
+     "_doc": "per 100 m of the stall walk",
+     "stall_tarp": [
+      14,
+      24
+     ],
+     "_stall_tarp": "stalls on both sides, 1 to 2 m deep (pd10 day_p1, day_p3)",
+     "kit_goods_rack": [
+      6,
+      14
+     ],
+     "_kit_goods_rack": "clothes racks and hanging rails",
+     "stair_stall_tier": [
+      0,
+      2
+     ],
+     "_stair_stall_tier": "only where the walk meets a step (the full run of stepped stalls is on the PD-08 steps)",
+     "sharbat_cart": [
+      1,
+      3
+     ],
+     "handcart": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      4,
+      8
+     ],
+     "electric_box": [
+      1,
+      2
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ]
+    },
+    "road": {
+     "_doc": "per 100 m of the NSM footways",
+     "parked_auto": [
+      3,
+      8
+     ],
+     "_parked_auto": "the stand at the Sitara mouth (M01 pickup); fewer away from it",
+     "parked_cycle_rick": [
+      2,
+      6
+     ],
+     "parked_erick": [
+      1,
+      4
+     ],
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "parked_moto": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "electric_pole": [
+      1,
+      3
+     ],
+     "veg_tree_neem": [
+      1,
+      4
+     ],
+     "_veg_tree_neem": "the fort side of the road",
+     "tea_stall": [
+      0,
+      2
+     ],
+     "bus_stop": [
+      0,
+      1
+     ],
+     "traffic_signal": [
+      0,
+      1
+     ],
+     "animal_pigeon": [
+      2,
+      10
+     ]
+    },
+    "once": {
+     "pd10_steps_foot": {
+      "stall_tarp": [
+       2,
+       4
+      ],
+      "dhaba_bench_set": [
+       0,
+       1
+      ],
+      "_note": "the walk end at the road: the busiest stalls"
+     },
+     "pd10_itwar_ground": {
+      "pavement_goods_mat": [
+       20,
+       60
+      ],
+      "wall_railing": [
+       1,
+       1
+      ],
+      "stall_tarp": [
+       4,
+       12
+      ],
+      "_note": "Sunday only; bare ground and the fence on other days"
+     },
+     "pd10_metro_gate": {
+      "metro_stair_head": [
+       1,
+       1
+      ],
+      "police_booth": [
+       0,
+       1
+      ],
+      "_note": "the stair head at OSM gate 4 (shared kind of pd07.delta)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json PD-10 rows",
+    "day": "pd10 day_p1 (2019-01-24), day_p3 (2024-03-25): a dense crowd on the walk by day",
+    "dusk": "pd10 dusk_p1 (2023-04-08): the evening peak",
+    "vehicles": "the walk is on foot only; NSM carries all traffic, autos and rickshaws at the stand",
+    "sunday": "the Itwar ground fills only on Sunday (block sheet)"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-10: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone PD-10)",
+   "board": "harness/data/benchmark.json views pd10_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-10",
+   "target": "harness/data/target_board.json pd10_stall_bazaar (zone PD-10)"
+  },
+  "landmarks": {
+   "sunehri_masjid_red_fort": "signature (LANDMARKS_STATUS.md row Sunehri Masjid, PD-10, Missing, pin only): OSM node/1038357043, Q16900896, [0.997, 4.163]; the edge item of this batch; a landmark recipe for the PD-10 anchor task (lm_sunehri_masjid_red_fort, new) or a pin if the anchor task runs out of time",
+   "meena_bazaar": "niche (Meena Bazaar under Jama Masjid): the stall walk itself"
+  },
+  "uses": "M01 (the family waits at the Sitara mouth: the hail [0.843, 4.22]; both M01 routes start here), M05 (the bike leaves at the bazaar edge), M10 (the getaway route on NSM); fixer jobs (stolen goods at the Itwar ground); the Sunday-only market"
+ },
+ "b2_delta": {
+  "_doc": "The one delta list of batch B2 for PD-03, PD-09 and PD-10 (P2-596). props: at most 6 kinds the plots want that the library lacks (node harness/bin/asset_library.mjs, harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B2 props round with one critic batch (plan_B2.json B2-PROPS). shared: kinds already planned by another delta (pd02.delta, pd07.delta, b1_delta); nothing new to make here, B2 uses them once they land. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. The bake ignores this object (no zone field).",
+  "batch": "B2",
+  "task": "P2-596",
+  "zones": [
+   "PD-03",
+   "PD-09",
+   "PD-10"
+  ],
+  "props": [
+   {
+    "kind": "tandoor_kebab_grill",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-09"
+    ],
+    "what": "a food front cooking station: a clay tandoor in a plastered box beside a long iron seekh grill on a brick base, coals glowing (emissive, night), skewers and a fan, a steel counter, about 2 by 0.8 by 1 m; smoke from the existing smoke system",
+    "photos": "pd09 day_p1 (2024-03-25), night_p1 (2023-08-15); bazaar_dastarkhwan.md C1 to C6; wanted: a dated close photo of a Matia Mahal grill",
+    "for": "B2-PD09-A (the tandoor at the lane mouth, the dhaba) and B2-PD09-D"
+   },
+   {
+    "kind": "dhaba_bench_set",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-09",
+     "PD-10"
+    ],
+    "what": "a steel table with two long benches, about 1.8 by 0.7 m, steel glasses and a jug; set out on the road edge 0.5 to 1.5 m from the line",
+    "photos": "bazaar_dastarkhwan.md C1 to C6 (P2-582); layout study Setbacks",
+    "for": "B2-PD09-A, B2-PD09-D, B2-PD10-D"
+   },
+   {
+    "kind": "sharbat_cart",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-09",
+     "PD-10"
+    ],
+    "what": "a handcart with a red cloth top, glass bottles of rose and lemon sharbat, a steel drum with ice, glasses on a tray, a lamp on a pole at night; about 1.6 by 0.8 m",
+    "photos": "pd09 dusk_p1 (2023-04-08, the Ramadan evening); pd10 dusk_p1 (2023-04-08)",
+    "for": "B2-PD09-D and B2-PD10-D"
+   },
+   {
+    "kind": "pavement_goods_mat",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "PD-10"
+    ],
+    "what": "a ground mat or tarp 1.5 by 2 m with goods laid out from data (old phones, chargers, tools, shoes, clothes heaps, brass): the Sunday flea market unit, set in rows",
+    "photos": "pd10 day_p3 (2024-03-25, the market below the steps); wanted: a dated photo of the Sunday market at Jama Masjid",
+    "for": "B2-PD10-A (the Itwar ground on Sunday)"
+   },
+   {
+    "kind": "stair_stall_tier",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "PD-10"
+    ],
+    "what": "a stall built down a flight of steps: a stepped timber platform on 2 to 6 treads with a sloping tarp roof on poles, goods on each tread; from data (tread rise and depth, width, tarp colour)",
+    "photos": "pd10 day_p1 (2019-01-24, the Meena Bazaar gate and steps); sitara_itwar_bazaar.md C1 to C6",
+    "for": "B2-PD10-A (the walk end) and the PD-08 steps"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "bunting_festoon",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "PD-03"
+    ]
+   },
+   {
+    "kind": "spice_sack_row",
+    "planned": "b1_delta",
+    "zones": [
+     "PD-03"
+    ],
+    "what": "dry fruit and spice fronts of the Fatehpuri end"
+   },
+   {
+    "kind": "haveli_gate_arch",
+    "planned": "b1_delta",
+    "zones": [
+     "PD-03"
+    ],
+    "what": "the Katra Resham gate"
+   },
+   {
+    "kind": "tawa_stall",
+    "planned": "b1_delta",
+    "zones": [
+     "PD-09"
+    ],
+    "what": "frying fronts for parathas and halwa"
+   },
+   {
+    "kind": "metro_stair_head",
+    "planned": "pd07.delta",
+    "zones": [
+     "PD-10"
+    ],
+    "what": "the Jama Masjid Metro gate 4 stair head"
+   }
+  ],
+  "library": [
+   {
+    "kind": "parked_cycle_rick",
+    "source": "code_model",
+    "zones": [
+     "PD-03",
+     "PD-10"
+    ],
+    "what": "cycle rickshaws waiting at the crossings and the stand"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "code_model",
+    "zones": [
+     "PD-03",
+     "PD-09",
+     "PD-10"
+    ],
+    "what": "scooters against the walls"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "PD-09",
+     "PD-10"
+    ],
+    "what": "e-rickshaws at Gate 1 and the stand"
+   },
+   {
+    "kind": "parked_auto",
+    "source": "code_model",
+    "zones": [
+     "PD-10"
+    ],
+    "what": "the auto stand at the Sitara mouth (M01 pickup)"
+   },
+   {
+    "kind": "kit_goods_sacks",
+    "source": "code_model",
+    "zones": [
+     "PD-03",
+     "PD-09"
+    ],
+    "what": "cloth bales, charcoal and flour sacks"
+   },
+   {
+    "kind": "kit_goods_rack",
+    "source": "code_model",
+    "zones": [
+     "PD-10"
+    ],
+    "what": "clothes racks of the stalls"
+   },
+   {
+    "kind": "kit_awning",
+    "source": "code_model",
+    "zones": [
+     "PD-09"
+    ],
+    "what": "cloth awnings over the grills"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "PD-10"
+    ],
+    "what": "trees on the fort side of NSM and at the ground"
+   },
+   {
+    "kind": "animal_pigeon",
+    "source": "code_model",
+    "zones": [
+     "PD-03",
+     "PD-10"
+    ],
+    "what": "pigeons on the katra and at the steps"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "PD-09"
+    ],
+    "what": "dogs at the kitchen doors"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "shop_platform",
+    "source": "code_parametric",
+    "zones": [
+     "PD-03"
+    ],
+    "what": "the raised shop platform (chabutra), also on the B1 polish list",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "light_string_festoon",
+    "source": "code_parametric",
+    "zones": [
+     "PD-09",
+     "PD-10"
+    ],
+    "what": "strings of small bulbs across the food road and the walk at 4 to 6 m (night; Ramadan nights brighter)",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "paan_counter",
+    "source": "code_model",
+    "zones": [
+     "PD-09"
+    ],
+    "what": "a paan box counter with a brass tray and leaves in a wet cloth",
+    "for": "P2-308 polish batch"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "bank",
+    "area": "chandni_chowk_main",
+    "card": "tex_room_chandni_chowk_main_bank_net",
+    "zones": [
+     "PD-03"
+    ]
+   },
+   {
+    "trade": "kebab",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_kebab_net",
+    "zones": [
+     "PD-09"
+    ]
+   },
+   {
+    "trade": "dhaba",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_dhaba_net",
+    "zones": [
+     "PD-09"
+    ]
+   },
+   {
+    "trade": "bakery",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_bakery_net",
+    "zones": [
+     "PD-09"
+    ]
+   },
+   {
+    "trade": "boutique",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_boutique_net",
+    "zones": [
+     "PD-10"
+    ]
+   },
+   {
+    "trade": "attar",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_attar_net",
+    "zones": [
+     "PD-10"
+    ]
+   }
+  ],
+  "_trades": "every shop trade of the three places has its room net card in its trades.rows; the six new ones are tex_room_<area>_<trade>_net and _night with the area of the blueprint that holds the place, registered with assets.mjs by the B2 props round (none registered by this study). When PD-09 and PD-10 move to their own drawn areas, their cards keep these ids."
+ },
+ "pd08": {
+  "_doc": "The PD-08 zone study (P2-600): Jama Masjid, steps and gates, from public ground only. The mosque (lm_jama_masjid, OSM relation/3926057 outer way/295323609, Wikidata Q233678) on its hill at [0.392, 4.187], 41 m minarets; its three gate stairs: Gate 1 south on the food road (OSM node/2592537221, [0.399, 4.093]), Gate 2 east to the Meena Bazaar walk (node/2990363760, [0.491, 4.198], locked to vehicles), Gate 3 north to Jama Masjid Road and the Urdu Bazaar side (node/2657888917, [0.387, 4.274]); the road ring (Jama Masjid Road w1077916785, w1077916786, w267447983) on the west and north; the Dargah of Sarmad and Hare Bhare Shah (way/694459055, [0.509, 4.221]) at the foot of the east steps; the Meena Bazaar park (Charti Lal Goel Heritage Park way/1494117348, [0.637, 4.397]) between the mosque and the Red Fort. Tiles 1_-17, 1_-18, 2_-17, 2_-18 (box_km [0.25, 0.75, 4, 4.5]). Quiet ground: no combat, no chase set piece, never entered in play (GAME.md respect rule); only the outer face, the platform edge, the stairs and the gate arches are built. No drawn area: this place is kept in chandni_chowk_galis.json until the PD-08 fronts task draws jama_masjid_steps in areas.geojson and moves it. The bake ignores this place. Target frames: target board pd08_jama_masjid_steps. Positions in game km; world x = km x * 1000 + 621.6, world z = 467.2 - km y * 1000.",
+  "zone": "PD-08",
+  "task": "P2-600",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/jama_masjid_steps_layout_study.md (Plan [1] mosque, [2] east gate, [3] Meena Bazaar, [4] and [5] the other gates (corrected by OSM: Gate 1 south, Gate 3 north), [6] road ring, [7] steps, [8] car park; P2-582); jama_masjid_steps.md (photos C1 to C8); the block sheet row PD-08; target board pd08_jama_masjid_steps; OSM nodes 2592537221, 2990363760, 2657888917 (Gates 1 to 3), way/694459055 (the dargah), way/1494117348 (the park), node/2106101596 (the kebab house by Gate 1, real name not used)",
+  "corridor": {
+   "x": [
+    0.25,
+    0.75
+   ],
+   "y": [
+    4,
+    4.5
+   ],
+   "lengthM": 3400,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "jama_masjid_road": "Jama Masjid Road (6.6 m, all traffic): the west side w1077916785.1 and w1077916786.0 from [0.307, 4.088] north to [0.291, 4.181], then w1077916786.1 and .2 to [0.356, 4.285] under Gate 3, then w267447983.0 to .7 north and east to Netaji Subhash Marg [0.686, 4.477]",
+   "food_road": "the food road under Gate 1: Bazaar Dastarkhwan (real Matia Mahal side) w658868906.6 and .7 from [0.504, 4.09] west to [0.353, 4.081] (6.6 m, the PD-09 street)",
+   "east_gali": "the east gali w1077602476.0 (1.8 m, scooter and foot) from Gate 2 [0.494, 4.194] south to [0.504, 4.09]; the north path w44830357.0 (4 m) from Gate 2 north to Jama Masjid Road [0.515, 4.463]",
+   "meena_walk": "the Meena Bazaar walk end w44195470.1 (4 m, foot) from [0.615, 4.203] west to the east steps [0.494, 4.194]; the park path w360264010.0 (4 m) north-east to [0.758, 4.33]"
+  },
+  "section": {
+   "_doc": "Every lane of PD-08 inside its box.",
+   "lanes": [
+    {
+     "lane": "jama_masjid_road",
+     "pieces": [
+      "w1077916785.0",
+      "w1077916785.1",
+      "w1077916786.0",
+      "w1077916786.1",
+      "w1077916786.2",
+      "w267447983.0",
+      "w267447983.1",
+      "w267447983.2",
+      "w267447983.3",
+      "w267447983.4",
+      "w267447983.5",
+      "w267447983.6",
+      "w267447983.7"
+     ],
+     "name": "Jama Masjid Road (the ring at the foot of the hill)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1000,
+     "tile": [
+      "1_-17",
+      "1_-18",
+      "2_-18"
+     ],
+     "photo": "pd08 day_p1 (2023-03-06, Gate 1 from the road); wanted (online search): a dated photo of Jama Masjid Road at Gate 3",
+     "rows": [
+      {
+       "part": "hill side",
+       "photos": "the platform wall and the stairs rising behind a low railing, rickshaws at the foot"
+      },
+      {
+       "part": "town side",
+       "photos": "three and four storey shop-houses: caps, attar, books, eateries, lodging above"
+      }
+     ]
+    },
+    {
+     "lane": "food_road_gate1",
+     "pieces": [
+      "w658868906.5",
+      "w658868906.6",
+      "w658868906.7"
+     ],
+     "name": "Bazaar Dastarkhwan under Gate 1 (PD-09 street)",
+     "width_m": 6.6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 344,
+     "tile": [
+      "1_-17",
+      "2_-17"
+     ],
+     "photo": "pd08 day_p1 (2023-03-06); pd09 night_p1 (2023-08-15)",
+     "rows": [
+      {
+       "part": "north",
+       "photos": "the Gate 1 stairs, the shoe stand, kebab fronts either side"
+      },
+      {
+       "part": "south",
+       "photos": "eateries and their grills (PD-09)"
+      }
+     ]
+    },
+    {
+     "lane": "east_gali",
+     "pieces": [
+      "w1077602476.0",
+      "w44830357.0"
+     ],
+     "name": "the east gali and the north path",
+     "width_m": [
+      1.8,
+      4
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 382,
+     "tile": [
+      "1_-17",
+      "1_-18",
+      "2_-17",
+      "2_-18"
+     ],
+     "photo": "pd08 day_p2 (2024-03-25, the market below the steps)",
+     "rows": [
+      {
+       "part": "hill side",
+       "photos": "the platform wall, the dargah at the foot of the east steps"
+      },
+      {
+       "part": "town side",
+       "photos": "stalls and store rooms, a tea stall"
+      }
+     ]
+    },
+    {
+     "lane": "meena_walk",
+     "pieces": [
+      "w44195470.1",
+      "w360264010.0"
+     ],
+     "name": "the Meena Bazaar walk end and the park path",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": "some",
+      "foot": true
+     },
+     "in_box_m": 362,
+     "tile": [
+      "1_-17",
+      "2_-17",
+      "2_-18"
+     ],
+     "photo": "pd08 day_p3 (2019-01-24, the Meena Bazaar gate and steps); pd10 day_p3 (2024-03-25)",
+     "rows": [
+      {
+       "part": "stalls",
+       "photos": "tarp stalls on both sides climbing onto the lowest treads of the east steps"
+      }
+     ]
+    },
+    {
+     "lane": "nsm_edge",
+     "pieces": [
+      "w605958428.4",
+      "w44830361.0"
+     ],
+     "name": "Netaji Subhash Marg at the north-east corner (both carriageways)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 240,
+     "tile": [
+      "2_-18"
+     ],
+     "photo": "wanted (online search): a dated photo of Netaji Subhash Marg by the Meena Bazaar park",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "the park fence and trees"
+      }
+     ]
+    },
+    {
+     "lane": "west_galis",
+     "pieces": [
+      "w82710760.2",
+      "w82710760.3",
+      "w82710760.4",
+      "w82710760.5",
+      "w293420636.0",
+      "w293420636.1",
+      "w293420636.2",
+      "w293420645.0",
+      "w293420645.1",
+      "w293420654.0",
+      "w1118837805.0",
+      "w1067871272.0",
+      "w82710787.1",
+      "w82710787.2"
+     ],
+     "name": "the residential lanes west and north-west (Chipwara Kalan, Wakilpura, Bazar Gulian, Gali Ahar)",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": "some",
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 611,
+     "tile": [
+      "1_-18"
+     ],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, the kind)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "house doors and small shops, cables, two-wheelers against the walls"
+      }
+     ]
+    },
+    {
+     "lane": "north_service",
+     "pieces": [
+      "w1469048725.0",
+      "w1469048725.4",
+      "w1469048725.5",
+      "w1469048726.0",
+      "w1469048727.0",
+      "w1469048727.1",
+      "w1469048729.0",
+      "w1469048731.0",
+      "w1469048732.0",
+      "w1471946393.0",
+      "w1471946394.0",
+      "w1184381349.0/1",
+      "w1503251625.0",
+      "w1503251626.0"
+     ],
+     "name": "the service galis north of the ring (Esplanade side)",
+     "width_m": [
+      3,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": "some",
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 364,
+     "tile": [
+      "2_-18"
+     ],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, the kind)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "godowns, a car and bus park on open ground (layout study [8])"
+      }
+     ]
+    },
+    {
+     "lane": "court_lanes",
+     "pieces": [
+      "w1069870997.0",
+      "w266885601.0"
+     ],
+     "name": "the court lanes south-east and south-west",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 207,
+     "tile": [
+      "1_-17",
+      "2_-17"
+     ],
+     "photo": "wanted (online search): a dated photo of the lanes behind Gate 1",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "homes, a court gate"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "M1",
+    "side": "hill",
+    "x": [
+     0.33,
+     0.46
+    ],
+    "y": [
+     4.12,
+     4.26
+    ],
+    "what": "the mosque on its platform (quiet ground)",
+    "buildings": "lm_jama_masjid: the prayer hall with three marble domes and two 41 m minarets, the arcaded court wall with corner pavilions, on a red sandstone platform about 5 m over the streets",
+    "frontage": "none: the platform wall; nothing built against it except the stairs",
+    "trades": [],
+    "evidence": "lm_jama_masjid (relation/3926057); pd08 day_p1 (2023-03-06), day_p3 (2019-01-24), dusk_p1 (2025-12-22)"
+   },
+   {
+    "id": "S2",
+    "side": "east",
+    "x": [
+     0.46,
+     0.53
+    ],
+    "y": [
+     4.18,
+     4.22
+    ],
+    "what": "the east steps from Gate 2 down to the Meena Bazaar walk (the anchor)",
+    "buildings": "stone_step_flight: a long, wide flight with two landings, the gate arch at the top; the Dargah of Sarmad (green and red) at the north foot",
+    "frontage": "stair stalls on the lower treads (stair_stall_tier), people sitting on the upper treads, the shoe stand at the gate",
+    "trades": [
+     "attar",
+     "bookshop"
+    ],
+    "evidence": "pd08 day_p3 (2019-01-24), night_p2 (2024-11-27); OSM node/2990363760, way/694459055"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [
+     0.38,
+     0.42
+    ],
+    "y": [
+     4.085,
+     4.13
+    ],
+    "what": "the Gate 1 stairs on the food road",
+    "buildings": "stone_step_flight, narrower, the gate arch; eateries either side at the foot",
+    "frontage": "kebab and biryani fronts (the PD-09 trades), the shoe stand, rickshaws",
+    "trades": [
+     "eatery",
+     "tea_stall"
+    ],
+    "evidence": "pd08 day_p1 (2023-03-06); OSM node/2592537221, node/2106101596"
+   },
+   {
+    "id": "S3",
+    "side": "north",
+    "x": [
+     0.37,
+     0.41
+    ],
+    "y": [
+     4.25,
+     4.29
+    ],
+    "what": "the Gate 3 stairs on Jama Masjid Road",
+    "buildings": "stone_step_flight, the gate arch; the police station (node/3245702592) and the fire post (node/11308955288) north of the road",
+    "frontage": "book and cap stalls on the lower treads, the shoe stand",
+    "trades": [
+     "bookshop",
+     "attar"
+    ],
+    "evidence": "OSM node/2657888917; layout study Kiosks"
+   },
+   {
+    "id": "R1",
+    "side": "west",
+    "x": [
+     0.25,
+     0.29
+    ],
+    "y": [
+     4.08,
+     4.29
+    ],
+    "what": "the town side of the west road",
+    "buildings": "three and four storey shop-houses with lodging above",
+    "frontage": "caps, cloth, books, a tea counter; the high blank west wall of the prayer hall opposite",
+    "trades": [
+     "cloth",
+     "bookshop",
+     "tea_stall"
+    ],
+    "evidence": "layout study Blocks and floors; pd08 day_p2 (2024-03-25)"
+   },
+   {
+    "id": "R2",
+    "side": "north",
+    "x": [
+     0.3,
+     0.7
+    ],
+    "y": [
+     4.29,
+     4.48
+    ],
+    "what": "the north side of the ring and the Meena Bazaar park",
+    "buildings": "shop-houses on the ring; the park with its fence and trees (way/1494117348); open ground used as a car and bus park (layout study [8])",
+    "frontage": "eateries, cloth, the bus park edge",
+    "trades": [
+     "eatery",
+     "cloth"
+    ],
+    "evidence": "layout study Parking [8]; OSM way/1494117348"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-08: three domes, two minarets, the long steps; the first sight, the stamp and the photo spot down to the Red Fort.",
+   "east_steps": {
+    "plot": "S2",
+    "at": [
+     0.53,
+     4.197
+    ],
+    "world": [
+     1151.6,
+     -3729.8
+    ],
+    "note": "the anchor view pd08_east_steps: up the east steps to Gate 2 with the domes and minarets over it; the stalls stop at the first landing, sitters above"
+   },
+   "photo_spot": {
+    "plot": "S2",
+    "at": [
+     0.495,
+     4.196
+    ],
+    "world": [
+     1116.6,
+     -3728.8
+    ],
+    "note": "the photo spot pd08_photo_spot on the upper landing by Gate 2 (camera 6.7 m over the gali): the Red Fort walls north-east over the park; the stamp of M05 / first sight is taken here"
+   },
+   "gate1": {
+    "plot": "S1",
+    "at": [
+     0.399,
+     4.093
+    ],
+    "world": [
+     1020.6,
+     -3625.8
+    ],
+    "note": "Gate 1 (OSM node/2592537221), south, the food road side"
+   },
+   "gate3": {
+    "plot": "S3",
+    "at": [
+     0.387,
+     4.274
+    ],
+    "world": [
+     1008.6,
+     -3806.8
+    ],
+    "note": "Gate 3 (OSM node/2657888917), north, the Urdu Bazaar side"
+   },
+   "sarmad_dargah": {
+    "plot": "S2",
+    "at": [
+     0.509,
+     4.221
+    ],
+    "world": [
+     1130.6,
+     -3753.8
+    ],
+    "note": "the Dargah of Sarmad and Hare Bhare Shah (way/694459055): quiet ground, red and green walls, at the north foot of the east steps"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "domes_from_east",
+    "what": "the three domes and both minarets over Gate 2 from pd08_east_steps",
+    "band": "the walk and the steps, y 4.19 to 4.205, x 0.46 to 0.6",
+    "rule": "stall tarps under 3 m, no banner across the steps; nothing between the walk and the gate above the first landing"
+   },
+   {
+    "id": "red_fort_from_steps",
+    "what": "the Red Fort walls from pd08_photo_spot",
+    "band": "the bearing 40 to 60 degrees from [0.495, 4.196] out to the fort wall",
+    "rule": "nothing over 12 m in the band inside the box: park trees and the stall roofs only"
+   }
+  ],
+  "wires": {
+   "what": "cables on the town side of the ring and over the galis; none across the stairs or over the platform",
+   "rule": "nothing over the steps; none across Jama Masjid Road under 5 m"
+  },
+  "parking": {
+   "what": "rickshaw and e-rickshaw ranks at Gate 1 and at the foot of the east steps; two-wheelers on the town side of the ring; buses and cars on the open ground north (layout study [8]); never on the steps or the platform",
+   "evidence": "layout study Parking; pd08 day_p1 (2023-03-06)"
+  },
+  "signage": {
+   "scripts": "Urdu, Hindi, English; none on the mosque (its carved names are never used as text)",
+   "mix": "the layout study mix: 35 percent painted, 30 percent flex, 20 percent glow boxes, 15 percent government and Metro"
+  },
+  "trades": {
+   "_doc": "The shop trades at the foot of PD-08, each with its room net card (attar is new in b2_delta and registered by the B2 props round).",
+   "rows": [
+    {
+     "trade": "attar",
+     "card": "tex_room_chandni_chowk_galis_attar_net",
+     "what": "attar, caps and rosaries (b2_delta card)",
+     "plots": [
+      "S2",
+      "S3"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "religious books, calendars and posters",
+     "plots": [
+      "S2",
+      "S3",
+      "R1"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "cloth and burqa shops",
+     "plots": [
+      "R1",
+      "R2"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "kebab and biryani eateries (the PD-02 card)",
+     "plots": [
+      "S1",
+      "R2"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "tea counters",
+     "plots": [
+      "S1",
+      "R1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b3_delta",
+   "props": [
+    "stone_step_flight",
+    "shoe_keeping_stand"
+   ],
+   "shared": [
+    "stair_stall_tier",
+    "sharbat_cart",
+    "asi_board"
+   ],
+   "library": [
+    "lm_jama_masjid",
+    "parked_cycle_rick",
+    "parked_erick",
+    "parked_scooter",
+    "parked_auto",
+    "animal_pigeon",
+    "veg_tree_neem",
+    "entrance_steps"
+   ],
+   "polish": [
+    "floodlight_ground_rig",
+    "prayer_cap_display"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the walks at the foot (ring pd08_foot) and of Jama Masjid Road (ring pd08_ring), and once at the three gate stairs. No golden Chowk number carries over.",
+   "props": {
+    "foot": {
+     "_doc": "per 100 m of the walks at the foot",
+     "stall_tarp": [
+      6,
+      14
+     ],
+     "_stall_tarp": "stalls at the foot of the east steps and along the gali (pd08 day_p2, day_p3)",
+     "handcart": [
+      1,
+      4
+     ],
+     "sharbat_cart": [
+      0,
+      2
+     ],
+     "tea_stall": [
+      0,
+      2
+     ],
+     "parked_cycle_rick": [
+      1,
+      4
+     ],
+     "parked_scooter": [
+      1,
+      4
+     ],
+     "animal_pigeon": [
+      4,
+      20
+     ],
+     "_animal_pigeon": "pigeon flocks on the steps and the platform edge (pd08 day_p3)",
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "electric_box": [
+      0,
+      1
+     ]
+    },
+    "ring": {
+     "_doc": "per 100 m of Jama Masjid Road",
+     "parked_cycle_rick": [
+      2,
+      6
+     ],
+     "parked_erick": [
+      1,
+      4
+     ],
+     "parked_auto": [
+      1,
+      3
+     ],
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "parked_moto": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "electric_pole": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      2,
+      6
+     ],
+     "stall_tarp": [
+      2,
+      6
+     ],
+     "tea_stall": [
+      0,
+      1
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ],
+     "_veg_tree_neem": "a few trees on the hill side only"
+    },
+    "once": {
+     "pd08_east_steps": {
+      "stone_step_flight": [
+       1,
+       1
+      ],
+      "stair_stall_tier": [
+       4,
+       10
+      ],
+      "shoe_keeping_stand": [
+       1,
+       1
+      ],
+      "asi_board": [
+       0,
+       1
+      ],
+      "_note": "the long east flight: stalls on the lower treads only, sitters above"
+     },
+     "pd08_gate1_south": {
+      "stone_step_flight": [
+       1,
+       1
+      ],
+      "shoe_keeping_stand": [
+       1,
+       1
+      ],
+      "stair_stall_tier": [
+       0,
+       3
+      ],
+      "parked_erick": [
+       2,
+       6
+      ]
+     },
+     "pd08_gate3_north": {
+      "stone_step_flight": [
+       1,
+       1
+      ],
+      "shoe_keeping_stand": [
+       1,
+       1
+      ],
+      "stair_stall_tier": [
+       1,
+       4
+      ],
+      "police_booth": [
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json PD-08 rows",
+    "day": "pd08 day_p1 (2023-03-06), day_p3 (2019-01-24): sitters on the steps, a stream of rickshaws at Gate 1",
+    "dusk": "pd08 dusk_p1 (2025-12-22), dusk_p2 (2023-04-08): the densest hour, Ramadan evenings fuller",
+    "night": "pd08 night_p1 (2019-12-07), night_p2 (2024-11-27): the floodlit domes, the night market below the steps",
+    "vehicles": "no vehicle on the steps, platform or east walk; all traffic on the ring and the food road",
+    "friday": "Friday noon fills the steps and the court (a prayer crowd; a schedule rule for the life task)"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-08: 7 eye views (pd08_photo_spot at 6.7 m on the upper landing, the rest at 1.7 m) and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone PD-08)",
+   "board": "harness/data/benchmark.json views pd08_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-08",
+   "target": "harness/data/target_board.json pd08_jama_masjid_steps (zone PD-08)"
+  },
+  "landmarks": {
+   "jama_masjid": "owner pick (LANDMARKS_BY_DISTRICT.md owner picks; LANDMARKS_STATUS.md built): lm_jama_masjid at its OSM footprint, relation/3926057, Q233678, centre [0.392, 4.187], placed at its real spot; quiet ground, never entered in play",
+   "sarmad_dargah": "niche: the dargah at the foot of the east steps (way/694459055), quiet ground, a plot detail of the PD-08 anchor task",
+   "shia_jama_masjid": "not ours: Q7495962 (Wikidata only) has no OSM object and stays a marker"
+  },
+  "uses": "M05 (the bike goes past the east steps; the witness is met near Gate 1), first sight and the stamp at pd08_photo_spot, the photo spot down to the Red Fort; Friday crowds; never a fight or chase on the steps or the platform"
+ },
+ "pd11": {
+  "_doc": "The PD-11 zone study (P2-600): Daryaganj round Delhi Gate. Delhi Gate (OSM way/973086054, Wikidata Q5253759, ASI N-DL-3, 1711) at [1.087, 3.132] in the junction of Netaji Subhash Marg, Asaf Ali Road and the Daryaganj link road, with wall stubs of the city wall (way/973086052); the Itwari Kitab Bazaar (invented name) on the north pavement of Asaf Ali Road on Sunday; Dilruba Talkies (invented single-screen cinema, standing in for the Golcha cinema about 200 m north of the box, bus stop node/5732543215) at [1.118, 3.222] on the east kerb of Netaji Subhash Marg; Ansari Road, the publishers' street, where Ira Bose works above a press (M12, M55); the DCP Central District office (node/12441175891, [1.125, 3.172]) and Daryaganj police station (way/266768715, [1.176, 3.195], 1930); the Delhi Gate Metro gate 3 (node/6194483462, [0.952, 3.096]). Tiles 3_-13 and 4_-13 (box_km [0.75, 1.25, 3, 3.25]). The real Sunday book market moved in 2019 from these pavements to Mahila Haat (way/1454838166, [0.667, 3.065], opening_hours Su), 83 m west of the box: the game keeps the old pavement market inside the box (a call recorded in plan_B3.json B3-PD11-F). No drawn area: this place is kept in chandni_chowk_galis.json until the PD-11 fronts task draws daryaganj_kitab_bazaar in areas.geojson and moves it. The bake ignores this place. Target frames: target board pd11_daryaganj_road. Positions in game km.",
+  "zone": "PD-11",
+  "task": "P2-600",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/daryaganj_kitab_bazaar_layout_study.md (Plan [1] main road, [2] pavement, [3] Delhi Gate, [4] apron, [5] cinema, [6] presses, [7] side lane; P2-582); daryaganj_kitab_bazaar.md (photos C1 to C6); the block sheet row PD-11; target board pd11_daryaganj_road; OSM way/973086054 (Delhi Gate), way/973086052 (wall), way/1454838166 (Mahila Haat), node/6194483462 (Metro gate 3), node/12441175891 and way/266768715 (police), node/5732543215 (the Golcha cinema stop)",
+  "corridor": {
+   "x": [
+    0.75,
+    1.25
+   ],
+   "y": [
+    3,
+    3.25
+   ],
+   "lengthM": 3000,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "nsm": "Netaji Subhash Marg (6.6 m each carriageway): w154355889.0 to .2 north from [1.102, 3.03] through [1.073, 3.132] (west of the gate) to [1.079, 3.186]; w44830361.11, .12 and w981820414.0 the other carriageway east of the gate",
+   "asaf_ali": "Asaf Ali Road (6.6 m): w735095128.4 (the north carriageway) and w80418124.1/1 to .5 (the south) from [0.604, 3.112] east to Delhi Gate [1.102, 3.03]",
+   "link_road": "the Daryaganj link road w80429836.0 (4.5 m) from the gate [1.102, 3.137] south-east to JLN Marg [1.223, 3.023]",
+   "ansari": "Ansari Road w80429798.0 and .1 (6.6 m) from [1.206, 3.116] east to [1.272, 3.128]"
+  },
+  "section": {
+   "_doc": "Every lane of PD-11 inside its box.",
+   "lanes": [
+    {
+     "lane": "nsm",
+     "pieces": [
+      "w154355889.0",
+      "w154355889.1",
+      "w154355889.2",
+      "w44830361.11",
+      "w44830361.12",
+      "w981820414.0"
+     ],
+     "name": "Netaji Subhash Marg (both carriageways)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 447,
+     "tile": [
+      "4_-13"
+     ],
+     "photo": "pd11 day_p3 (2024-04-27, Delhi Gate and its iron railing); wanted (online search): a dated photo of Netaji Subhash Marg at the Daryaganj cinema",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "the walled city edge: shop-houses, a mosque (node/9100607522)"
+      },
+      {
+       "part": "median",
+       "photos": "the gate island, its railing and lawn"
+      },
+      {
+       "part": "east",
+       "photos": "colonial fronts, the police fronts, the cinema and its hoarding"
+      }
+     ]
+    },
+    {
+     "lane": "asaf_ali",
+     "pieces": [
+      "w735095128.4",
+      "w80418124.1/1",
+      "w80418124.2",
+      "w80418124.3",
+      "w80418124.4",
+      "w80418124.5",
+      "w163701408.0",
+      "w1053838925.0"
+     ],
+     "name": "Asaf Ali Road (both carriageways)",
+     "width_m": [
+      4.5,
+      6.6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 653,
+     "tile": [
+      "3_-13",
+      "4_-13"
+     ],
+     "photo": "pd11 day_p1 and day_p2 (2022-08-28, the Sunday book market)",
+     "rows": [
+      {
+       "part": "north",
+       "photos": "the Sunday pavement: book trestles, tarps with books on the ground, the crowd; mid-rise fronts with hostels and electronics"
+      },
+      {
+       "part": "south",
+       "photos": "office fronts, the Metro gate"
+      }
+     ],
+     "photos_m": {
+      "pavement": [
+       3,
+       5
+      ],
+      "trestle_depth": [
+       1,
+       1.5
+      ]
+     }
+    },
+    {
+     "lane": "junction_south",
+     "pieces": [
+      "w38699599.0",
+      "w982712809.0",
+      "w982712810.8",
+      "w982712810.9",
+      "w981820413.0",
+      "w1123532428.0",
+      "w707544017.0"
+     ],
+     "name": "JLN Marg, Bahadur Shah Zafar Marg and the slip roads at the gate",
+     "width_m": [
+      4.5,
+      6.6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 371,
+     "tile": [
+      "4_-13"
+     ],
+     "photo": "pd11 day_p3 (2024-04-27)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a wide junction, signals, bus stops"
+      }
+     ]
+    },
+    {
+     "lane": "link_road",
+     "pieces": [
+      "w80429836.0"
+     ],
+     "name": "the Daryaganj link road",
+     "width_m": 4.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 168,
+     "tile": [
+      "4_-13"
+     ],
+     "photo": "wanted (online search): a dated photo of the Daryaganj side of Delhi Gate",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "colonial two and three storey fronts, presses, the police station wall"
+      }
+     ]
+    },
+    {
+     "lane": "ansari_road",
+     "pieces": [
+      "w80429798.0",
+      "w80429798.1"
+     ],
+     "name": "Ansari Road (the publishers)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 58,
+     "tile": [
+      "4_-13"
+     ],
+     "photo": "wanted (online search): a dated photo of the publishers on Ansari Road, Daryaganj",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "publishers and presses with painted boards, book cartons on the walk, offices above"
+      }
+     ]
+    },
+    {
+     "lane": "chitli_qabar_south",
+     "pieces": [
+      "w44610937.14",
+      "w44610937.15",
+      "w44610937.16"
+     ],
+     "name": "Chitli Qabar Bazar (the south end, from PD-09)",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 229,
+     "tile": [
+      "3_-13",
+      "4_-13"
+     ],
+     "photo": "pd09 day_p1 (2024-03-25, the kind)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "food and meat shops, the old city grain"
+      }
+     ]
+    },
+    {
+     "lane": "west_lanes",
+     "pieces": [
+      "w80418130.4",
+      "w80418130.5",
+      "w80418130.6",
+      "w80418130.7",
+      "w80418130.8",
+      "w993539134.0",
+      "w993539134.1",
+      "w1119545957.0",
+      "w1123532427.0"
+     ],
+     "name": "the old city lanes west of the gate",
+     "width_m": [
+      1.8,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": "some",
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 663,
+     "tile": [
+      "3_-13",
+      "4_-13"
+     ],
+     "photo": "chandni_chowk_galis.md C1 to C13 (2026-02-07, the kind)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "house doors, small shops, cables"
+      }
+     ]
+    },
+    {
+     "lane": "east_service",
+     "pieces": [
+      "w266770655.0",
+      "w266770655.1",
+      "w721557799.0"
+     ],
+     "name": "the service galis east of the road",
+     "width_m": [
+      1.8,
+      3.5
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 217,
+     "tile": [
+      "4_-13"
+     ],
+     "photo": "wanted (online search): a dated photo of a Daryaganj back lane",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "press back doors, paper bales, a tea stall"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "island",
+    "x": [
+     1.075,
+     1.1
+    ],
+    "y": [
+     3.12,
+     3.145
+    ],
+    "what": "Delhi Gate in the road (the anchor)",
+    "buildings": "lm_delhi_gate: a rubble and red sandstone gate with one deep arch, crenellations and two flanking bastion stubs, about 13 m; wall stubs (way/973086052)",
+    "frontage": "a fenced lawn apron with an iron railing, an ASI board, a high mast",
+    "trades": [],
+    "evidence": "pd11 day_p3 (2024-04-27); OSM way/973086054, way/973086052"
+   },
+   {
+    "id": "E1",
+    "side": "east",
+    "x": [
+     1.1,
+     1.14
+    ],
+    "y": [
+     3.2,
+     3.25
+    ],
+    "what": "Dilruba Talkies (invented) and the presses either side",
+    "buildings": "a three storey cinema block with a deep auditorium behind, the hand-painted hoarding (cinema_hoarding_painted) across the front at 6 to 12 m, a ticket window; presses with offices above on both sides",
+    "frontage": "the cinema lobby, a paan and snack counter, a press shop",
+    "trades": [
+     "cinema_lobby",
+     "press",
+     "tea_stall"
+    ],
+    "evidence": "layout study Plan [5], [6]; STAND-IN form from general knowledge of the single-screen cinemas (Golcha, Delite); wanted (online search): a dated photo of a hand-painted cinema hoarding in Delhi"
+   },
+   {
+    "id": "E2",
+    "side": "east",
+    "x": [
+     1.1,
+     1.2
+    ],
+    "y": [
+     3.14,
+     3.2
+    ],
+    "what": "the police fronts",
+    "buildings": "the DCP Central District office and Daryaganj police station (1930), a walled compound, colonial two storeys",
+    "frontage": "a gate, a police booth, parked police vans; no shop",
+    "trades": [],
+    "evidence": "OSM node/12441175891, way/266768715"
+   },
+   {
+    "id": "A1",
+    "side": "north",
+    "x": [
+     0.75,
+     1.07
+    ],
+    "y": [
+     3.095,
+     3.13
+    ],
+    "what": "the north side of Asaf Ali Road: the Sunday book pavement (Itwari Kitab Bazaar)",
+    "buildings": "four and five storey colonial and 1960s mid-rise fronts with arcades on the ground floor",
+    "frontage": "bookshops, a stationer, electronics (node/9048339563), a hostel (node/3698521844), the Metro gate 3 (node/6194483462); on Sunday book trestles and tarps along the whole pavement",
+    "trades": [
+     "bookshop",
+     "stationery",
+     "phones",
+     "hotel",
+     "eatery"
+    ],
+    "evidence": "pd11 day_p1, day_p2 (2022-08-28); OSM nodes"
+   },
+   {
+    "id": "A2",
+    "side": "south",
+    "x": [
+     0.75,
+     1.04
+    ],
+    "y": [
+     3,
+     3.07
+    ],
+    "what": "the south side of Asaf Ali Road",
+    "buildings": "mid-rise offices and the Delhi Gate Metro gate 2 just south of the box (node/9943458613)",
+    "frontage": "offices, a chemist, tea counters",
+    "trades": [
+     "chemist",
+     "tea_stall"
+    ],
+    "evidence": "OSM nodes; layout study Blocks and floors"
+   },
+   {
+    "id": "N1",
+    "side": "east",
+    "x": [
+     1.2,
+     1.25
+    ],
+    "y": [
+     3.115,
+     3.14
+    ],
+    "what": "Ansari Road: publishers and presses; Ira Bose's office on the first floor over a press (M12, M55)",
+    "buildings": "three and four storey fronts, painted publisher boards, a staircase door between shops",
+    "frontage": "publishers, a press, a stationer",
+    "trades": [
+     "press",
+     "bookshop",
+     "stationery"
+    ],
+    "evidence": "block sheet PD-11; Ansari Road is the Daryaganj publishers street (general knowledge); wanted (online search): a dated Ansari Road photo"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     1.04,
+     1.07
+    ],
+    "y": [
+     3.14,
+     3.25
+    ],
+    "what": "the walled city side of Netaji Subhash Marg",
+    "buildings": "three storey shop-houses on the line of the old city wall, a mosque (node/9100607522)",
+    "frontage": "eateries, tea, a tailor",
+    "trades": [
+     "eatery",
+     "tea_stall",
+     "tailor"
+    ],
+    "evidence": "OSM node/9100607522; pd09 day_p1 (2024-03-25, the kind)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of PD-11: Delhi Gate in the road, and the cinema's hand-painted hoarding.",
+   "delhi_gate": {
+    "plot": "G1",
+    "at": [
+     1.087,
+     3.132
+    ],
+    "world": [
+     1708.6,
+     -2664.8
+    ],
+    "note": "Delhi Gate (Q5253759, ASI N-DL-3) at its OSM footprint centre; views pd11_delhi_gate, pd11_gate_from_south, pd11_book_pavement. Not the Red Fort Delhi Gate (Q16829292, way/120396374, [1.048, 4.36], the fort south gate)"
+   },
+   "cinema": {
+    "plot": "E1",
+    "at": [
+     1.118,
+     3.222
+    ],
+    "world": [
+     1739.6,
+     -2754.8
+    ],
+    "note": "Dilruba Talkies (invented), the hoarding faces west over the east kerb; view pd11_cinema; its lobby is an interior of M12 and M14"
+   },
+   "ira_office": {
+    "plot": "N1",
+    "at": [
+     1.24,
+     3.134
+    ],
+    "world": [
+     1861.6,
+     -2666.8
+    ],
+    "note": "Ira Bose's office above a press on the north side of Ansari Road (M12, M55); view pd11_ansari_road"
+   },
+   "book_pavement": {
+    "plot": "A1",
+    "at": [
+     0.85,
+     3.1065
+    ],
+    "world": [
+     1471.6,
+     -2639.3
+    ],
+    "note": "the Sunday book trestles (M14 Daryaganj Sunday, missing page 1); view pd11_book_pavement"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "gate_from_north",
+    "what": "Delhi Gate down Netaji Subhash Marg from pd11_delhi_gate",
+    "band": "the carriageways y 3.13 to 3.18",
+    "rule": "no hoarding or gantry across the road; trees on the median under the gate top"
+   },
+   {
+    "id": "hoarding",
+    "what": "the cinema hoarding from pd11_cinema",
+    "band": "the east kerb y 3.2 to 3.24",
+    "rule": "no tree crown or flex over the hoarding from the road"
+   }
+  ],
+  "wires": {
+   "what": "few over the main roads; cables on the old city side and in Ansari Road and the service galis",
+   "rule": "none across Netaji Subhash Marg or Asaf Ali Road under 6 m"
+  },
+  "parking": {
+   "what": "a parking lane each side of Asaf Ali Road and Netaji Subhash Marg (cars, scooters); autos and e-rickshaws at the Metro gate; police vans at E2; on Sunday the north lane and pavement go to the book trestles",
+   "evidence": "layout study Parking; pd11 day_p1 (2022-08-28)"
+  },
+  "signage": {
+   "scripts": "Hindi, Urdu and English; publishers in English",
+   "mix": "the layout study mix: 40 percent painted, 30 percent flex, 20 percent glow boxes, 10 percent notices"
+  },
+  "trades": {
+   "_doc": "The shop trades of PD-11, each with its room net card. New trades are named tex_room_chandni_chowk_galis_<trade>_net and _night (not registered yet; registered by the B3 props round; renamed with the area when the PD-11 fronts task draws daryaganj_kitab_bazaar).",
+   "rows": [
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "new and second-hand books, exam guides",
+     "plots": [
+      "A1",
+      "N1"
+     ]
+    },
+    {
+     "trade": "press",
+     "card": "tex_room_chandni_chowk_galis_press_net",
+     "night": "tex_room_chandni_chowk_galis_press_night",
+     "new": true,
+     "what": "a small offset press: a printing machine, paper stacks, proof sheets pinned up, a counter at the front; NEW",
+     "plots": [
+      "E1",
+      "N1"
+     ]
+    },
+    {
+     "trade": "cinema_lobby",
+     "card": "tex_room_chandni_chowk_galis_cinema_lobby_net",
+     "night": "tex_room_chandni_chowk_galis_cinema_lobby_night",
+     "new": true,
+     "what": "a single-screen cinema lobby: terrazzo floor, a ticket window with a grille, film posters in frames, a snack counter; NEW",
+     "plots": [
+      "E1"
+     ]
+    },
+    {
+     "trade": "stationery",
+     "card": "tex_room_chandni_chowk_galis_stationery_net",
+     "night": "tex_room_chandni_chowk_galis_stationery_night",
+     "new": true,
+     "what": "a stationer: registers, files, pens in glass cases, wedding cards; NEW",
+     "plots": [
+      "A1",
+      "N1"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "electronics and phones",
+     "plots": [
+      "A1"
+     ]
+    },
+    {
+     "trade": "hotel",
+     "card": "tex_room_hotel_net",
+     "what": "a hostel and hotel lobby (the ST-01 card)",
+     "plots": [
+      "A1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a snack eatery (the PD-02 card)",
+     "plots": [
+      "A1",
+      "W1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "E1",
+      "A2",
+      "W1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "A2"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "a tailor",
+     "plots": [
+      "W1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b3_delta",
+   "props": [
+    "lm_delhi_gate",
+    "cinema_hoarding_painted",
+    "book_trestle_stall"
+   ],
+   "shared": [
+    "pavement_goods_mat",
+    "metro_stair_head",
+    "asi_board",
+    "lamp_high_mast"
+   ],
+   "library": [
+    "parked_auto",
+    "parked_erick",
+    "parked_scooter",
+    "parked_hatch",
+    "parked_sedan",
+    "parked_police_van",
+    "veg_tree_neem",
+    "kit_arcade",
+    "kit_colonnade",
+    "kit_goods_cartons"
+   ],
+   "polish": [
+    "cinema_ticket_window"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both footways of the main roads (ring pd11_road) and of Ansari Road and the link road (ring pd11_ansari), and once at the places. No golden Chowk number carries over.",
+   "props": {
+    "road": {
+     "_doc": "per 100 m of the footways of Asaf Ali Road and Netaji Subhash Marg",
+     "parked_hatch": [
+      2,
+      6
+     ],
+     "parked_sedan": [
+      1,
+      4
+     ],
+     "parked_scooter": [
+      3,
+      8
+     ],
+     "parked_moto": [
+      1,
+      4
+     ],
+     "parked_auto": [
+      0,
+      3
+     ],
+     "parked_erick": [
+      0,
+      2
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "electric_pole": [
+      0,
+      2
+     ],
+     "veg_tree_neem": [
+      1,
+      3
+     ],
+     "bus_stop": [
+      0,
+      1
+     ],
+     "traffic_signal": [
+      0,
+      1
+     ],
+     "tea_stall": [
+      0,
+      1
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "_note": "weekday; Sunday adds the book_pavement once group"
+    },
+    "ansari": {
+     "_doc": "per 100 m of Ansari Road and the link road",
+     "parked_hatch": [
+      3,
+      8
+     ],
+     "parked_scooter": [
+      3,
+      8
+     ],
+     "kit_goods_cartons": [
+      2,
+      6
+     ],
+     "_kit_goods_cartons": "book cartons on the walk at the publishers",
+     "kit_cables": [
+      2,
+      6
+     ],
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "handcart": [
+      0,
+      2
+     ],
+     "tea_stall": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "pd11_delhi_gate": {
+      "lm_delhi_gate": [
+       1,
+       1
+      ],
+      "wall_railing": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "lamp_high_mast": [
+       0,
+       1
+      ],
+      "_note": "the gate island and its apron"
+     },
+     "pd11_cinema": {
+      "cinema_hoarding_painted": [
+       1,
+       1
+      ],
+      "cinema_ticket_window": [
+       0,
+       1
+      ],
+      "tea_stall": [
+       1,
+       1
+      ]
+     },
+     "pd11_book_pavement": {
+      "book_trestle_stall": [
+       15,
+       40
+      ],
+      "pavement_goods_mat": [
+       10,
+       30
+      ],
+      "_pavement_goods_mat": "books laid out on tarps (the goods mat with books)",
+      "stall_tarp": [
+       4,
+       12
+      ],
+      "_note": "Sunday only (game day 7, 10:00 to 17:00); a bare pavement other days"
+     },
+     "pd11_metro_gate": {
+      "metro_stair_head": [
+       1,
+       1
+      ],
+      "parked_erick": [
+       2,
+       6
+      ]
+     },
+     "pd11_police": {
+      "parked_police_van": [
+       1,
+       3
+      ],
+      "police_booth": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json PD-11 rows",
+    "day": "pd11 day_p1, day_p2 (2022-08-28): the Sunday crowd at the trestles; weekdays from general knowledge (offices, traffic)",
+    "dusk": "STAND-IN dusk_p1 (2025-04-03, a Chandni Chowk lane)",
+    "night": "STAND-IN night_p1 (2023-08-15, an old city night bazaar)",
+    "vehicles": "all traffic on the main roads; buses on Asaf Ali Road and JLN Marg",
+    "sunday": "the book pavement fills only on Sunday (block sheet: Sunday book hunt)"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json PD-11: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone PD-11)",
+   "board": "harness/data/benchmark.json views pd11_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone PD-11",
+   "target": "harness/data/target_board.json pd11_daryaganj_road (zone PD-11)"
+  },
+  "landmarks": {
+   "delhi_gate": "edge item and anchor (LANDMARKS_STATUS.md Stand-in): Delhi Gate, OSM way/973086054, Q5253759, ASI N-DL-3, at [1.087, 3.132]: a new landmark recipe lm_delhi_gate (b3_delta) at its real spot",
+   "mahila_haat": "outside our streets: the real Sunday book market at Mahila Haat (way/1454838166, [0.667, 3.065]), 83 m west of the box; the game keeps the market on the pavement inside the box",
+   "golcha_cinema": "outside our streets: the real Golcha cinema about 200 m north of the box (bus stop node/5732543215 [1.062, 3.391]); Dilruba Talkies stands in for it"
+  },
+  "uses": "M09 (Khanna says drop it), M10 (the Red Fort rush passes the gate), M12 (Paper trail: the press), M14 (Daryaganj Sunday: the book hunt, missing page 1), M55 (Ira); the Sunday-only market"
+ },
+ "b3_delta": {
+  "_doc": "The one delta list of batch B3 for PD-08, PD-11 and PD-S1 (P2-600). props: at most 6 kinds the plots want that the library lacks (node harness/bin/asset_library.mjs, harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B3 props round with one critic batch (plan_B3.json B3-PROPS). shared: kinds already planned by another delta (pd02.delta, pd07.delta, b2_delta, ito.json b6_delta); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B3",
+  "task": "P2-600",
+  "zones": [
+   "PD-08",
+   "PD-11",
+   "PD-S1"
+  ],
+  "props": [
+   {
+    "kind": "lm_delhi_gate",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-11"
+    ],
+    "what": "Delhi Gate (1711, Q5253759): a rubble masonry gate faced in red sandstone, one deep pointed arch, crenellated parapet, two flanking half-bastions, about 13 m high; the iron railing and lawn apron are the library wall_railing; at its OSM footprint way/973086054",
+    "photos": "pd11 day_p3 (2024-04-27, Delhi Gate and its iron railing); Commons Category:Delhi Gate, Delhi (more views by online search)",
+    "for": "B3-PD11-A"
+   },
+   {
+    "kind": "cinema_hoarding_painted",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "PD-11"
+    ],
+    "what": "a hand-painted film hoarding on a steel frame across a cinema front, 10 to 16 m wide and 4 to 6 m high, an art card for the painting (registered with assets.mjs, procedural placeholder: bold faces and a title in flat colours), lit by four goose-neck lamps at night",
+    "photos": "STAND-IN: no dated photo of a Delhi hand-painted hoarding yet; wanted (online search): a dated Commons or Flickr CC photo of a hand-painted cinema hoarding in India",
+    "for": "B3-PD11-A2"
+   },
+   {
+    "kind": "book_trestle_stall",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "PD-11"
+    ],
+    "what": "a Sunday book stall: a folding trestle table 1.8 by 0.9 m with books in rows and piles, a tarp shade on poles, a stool; from data (table count, pile height, tarp colour)",
+    "photos": "pd11 day_p1, day_p2 (2022-08-28, the Daryaganj Sunday book market)",
+    "for": "B3-PD11-D"
+   },
+   {
+    "kind": "stone_step_flight",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "PD-08"
+    ],
+    "what": "a wide flight of red sandstone steps with worn nosings and one or two landings, side walls with a coping, from data (width, rise, tread, landings); replaces the smooth ramp of the Jama Masjid stairs (study mismatch 2)",
+    "photos": "pd08 day_p3 (2019-01-24, the east steps and gate), day_p1 (2023-03-06, Gate 1)",
+    "for": "B3-PD08-A"
+   },
+   {
+    "kind": "shoe_keeping_stand",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "PD-08"
+    ],
+    "what": "a shoe-keeping stand at a mosque gate: a stepped wooden rack of pigeonholes about 2 by 1.2 m, a counter with token tins, a man on a stool",
+    "photos": "layout study Kiosks (shoe-keeping stands at the gates); wanted (online search): a dated photo of the shoe stand at a Jama Masjid gate",
+    "for": "B3-PD08-D"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "stair_stall_tier",
+    "planned": "b2_delta (chandni_chowk_galis.json)",
+    "zones": [
+     "PD-08"
+    ],
+    "what": "the stalls on the lower treads of the three gate stairs"
+   },
+   {
+    "kind": "sharbat_cart",
+    "planned": "b2_delta",
+    "zones": [
+     "PD-08"
+    ]
+   },
+   {
+    "kind": "pavement_goods_mat",
+    "planned": "b2_delta",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "books laid out on tarps on the Sunday pavement"
+   },
+   {
+    "kind": "metro_stair_head",
+    "planned": "pd07.delta",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "the Delhi Gate Metro gate 3 stair head"
+   },
+   {
+    "kind": "asi_board",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "PD-08",
+     "PD-11",
+     "PD-S1"
+    ],
+    "what": "ASI boards at the gate, the fort buildings and Delhi Gate"
+   },
+   {
+    "kind": "lamp_high_mast",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "the high mast at the Delhi Gate junction"
+   }
+  ],
+  "library": [
+   {
+    "kind": "lm_jama_masjid",
+    "source": "code_model",
+    "zones": [
+     "PD-08"
+    ],
+    "what": "the mosque (built); its stairs get stone_step_flight"
+   },
+   {
+    "kind": "lm_red_fort",
+    "source": "code_model",
+    "zones": [
+     "PD-S1"
+    ],
+    "what": "the walls, Lahori Gate and the flag (built)"
+   },
+   {
+    "kind": "lm_fort_chhatta_chowk",
+    "source": "code_model",
+    "zones": [
+     "PD-S1"
+    ],
+    "what": "the covered bazaar shell"
+   },
+   {
+    "kind": "lm_fort_naubat_khana",
+    "source": "code_model",
+    "zones": [
+     "PD-S1"
+    ],
+    "what": "the drum house"
+   },
+   {
+    "kind": "lm_fort_barrack",
+    "source": "code_model",
+    "zones": [
+     "PD-S1"
+    ],
+    "what": "the barracks row"
+   },
+   {
+    "kind": "parked_auto",
+    "source": "code_model",
+    "zones": [
+     "PD-08",
+     "PD-11"
+    ],
+    "what": "autos at the ranks"
+   },
+   {
+    "kind": "parked_cycle_rick",
+    "source": "code_model",
+    "zones": [
+     "PD-08"
+    ],
+    "what": "rickshaws at Gate 1 and the east steps"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "PD-08",
+     "PD-11"
+    ],
+    "what": "e-rickshaws at Gate 1 and the Metro gate"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "code_model",
+    "zones": [
+     "PD-08",
+     "PD-11"
+    ],
+    "what": "scooters in rows"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "code_model",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "the parking lanes"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "code_model",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "the parking lanes"
+   },
+   {
+    "kind": "parked_police_van",
+    "source": "code_model",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "vans at the police fronts"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "PD-08",
+     "PD-11",
+     "PD-S1"
+    ],
+    "what": "street and lawn trees"
+   },
+   {
+    "kind": "veg_tree_peepal",
+    "source": "code_model",
+    "zones": [
+     "PD-S1"
+    ],
+    "what": "large lawn trees in the fort"
+   },
+   {
+    "kind": "animal_pigeon",
+    "source": "code_model",
+    "zones": [
+     "PD-08",
+     "PD-S1"
+    ],
+    "what": "pigeons on the steps and the lawns"
+   },
+   {
+    "kind": "entrance_steps",
+    "source": "code_model",
+    "zones": [
+     "PD-08"
+    ],
+    "what": "shop steps on the ring"
+   },
+   {
+    "kind": "kit_arcade",
+    "source": "code_model",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "the arcaded ground floors of Asaf Ali Road"
+   },
+   {
+    "kind": "kit_colonnade",
+    "source": "code_model",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "colonial fronts of Daryaganj"
+   },
+   {
+    "kind": "kit_goods_cartons",
+    "source": "code_model",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "book cartons at the publishers"
+   },
+   {
+    "kind": "wall_fort_fence",
+    "source": "code_model",
+    "zones": [
+     "PD-S1"
+    ],
+    "what": "lawn railings"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "floodlight_ground_rig",
+    "source": "code_parametric",
+    "zones": [
+     "PD-08"
+    ],
+    "what": "ground floodlights on the platform edge lighting the domes and minarets at night (pd08 night_p1); until then the lights task uses spot lights",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "prayer_cap_display",
+    "source": "code_parametric",
+    "zones": [
+     "PD-08"
+    ],
+    "what": "a stall board of prayer caps and rosaries in rows",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "cinema_ticket_window",
+    "source": "code_model",
+    "zones": [
+     "PD-11"
+    ],
+    "what": "a grilled ticket window with a painted show-times board",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "rampart_parapet_walk",
+    "source": "code_parametric",
+    "zones": [
+     "PD-S1"
+    ],
+    "what": "the walk on the rampart with its crenellated parapet and the stairs up (an M65 set piece; the walls are lm_red_fort)",
+    "for": "the M65 set task"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "press",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_press_net",
+    "zones": [
+     "PD-11"
+    ]
+   },
+   {
+    "trade": "cinema_lobby",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_cinema_lobby_net",
+    "zones": [
+     "PD-11"
+    ]
+   },
+   {
+    "trade": "stationery",
+    "area": "chandni_chowk_galis",
+    "card": "tex_room_chandni_chowk_galis_stationery_net",
+    "zones": [
+     "PD-11"
+    ]
+   },
+   {
+    "trade": "souvenir",
+    "area": "red_fort_surroundings",
+    "card": "tex_room_red_fort_surroundings_souvenir_net",
+    "zones": [
+     "PD-S1"
+    ]
+   }
+  ],
+  "_trades": "Every trade of pd08, pd11 and pds1 has a card: the new four above (with _night), the rest existing or planned cards (bookshop, cloth, phones, tea_stall, chemist, tailor, jeweller in room_nets.gd; eatery and hotel planned by PD-02 and ST-01; attar by b2_delta)."
  }
 }

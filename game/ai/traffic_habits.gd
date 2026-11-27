@@ -55,8 +55,10 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 		var lead_v := float(lead_b.get("speed", 0.0))
 		var blocked := float(a.wait) > BLOCKED_S
 		# (P2-576) behind a vehicle nobody drives it stops first and then goes round (the owner's order: see it, slow,
-		# stop behind it, pass when the lane beside is clear), never swings out at speed
-		var slow := near and float(a.speed) < cruise * 0.8 and lead_v < cruise * 0.7 and not lead_b.has("still")
+		# stop behind it, pass when the lane beside is clear), never swings out at speed; (P2-635) nor does a body in the
+		# queue behind it: one that swung out past a slowing scooter 11 m behind the car passed it at 3.5 m/s
+		var slow := near and float(a.speed) < cruise * 0.8 and lead_v < cruise * 0.7 and not lead_b.has("still") \
+			and not TG.still_ahead(i, t.bodies, TG.LOOK_M)
 		if (blocked or slow) and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
 			_move_over(t, a, i)
 	# a jam that never clears, out of the player's sight
@@ -159,7 +161,11 @@ static func room_ahead(t: Node, a: Dictionary, i: int) -> Vector2:
 		return fr
 	var aim := float(a.bias) - float(a.lat)
 	var fr2: Vector2 = TG.free_ahead(i, t.bodies, t.grid, t.CELL_M, aim)
-	if int(fr2.y) == int(fr.y) or not _clears(a, t.bodies[int(fr.y)], fr.x, signf(aim)):
+	var b: Dictionary = t.bodies[int(fr.y)]
+	# (P2-635) the real bumper gap: behind a still body the scan's room is STILL_GAP_M short of it (a scooter judged
+	# from that room stood behind an empty car for the whole watch)
+	var gap := fr.x + (TG.STILL_GAP_M if b.has("still") else 0.0)
+	if int(fr2.y) == int(fr.y) or not _clears(a, b, gap, signf(aim)):
 		return fr
 	return fr2
 

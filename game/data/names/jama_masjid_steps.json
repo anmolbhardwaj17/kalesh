@@ -1,0 +1,506 @@
+{
+ "area": "jama_masjid_steps",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Attar and Perfume House",
+    "deva": "इत्र और परफ्यूम हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Kewra Gulab Itr Wale",
+    "deva": "केवड़ा गुलाब इत्र वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Pure Oil Perfumes, Est. 1940",
+    "deva": "शुद्ध तेल इत्र, स्थापना 1940"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Mitti Attar Bhandar",
+    "deva": "मिट्टी अत्तर भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Oud and Musk Centre",
+    "deva": "ऊद और मुश्क सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Surma and Itr Corner",
+    "deva": "सुरमा और इत्र कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Khushbu Ghar",
+    "deva": "ख़ुशबू घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "caps",
+   "text": {
+    "latn": "Topi and Cap House",
+    "deva": "टोपी और कैप हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "caps",
+   "text": {
+    "latn": "Prayer Caps Wholesale",
+    "deva": "नमाज़ी टोपी थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "caps",
+   "text": {
+    "latn": "Crochet Topi Wale",
+    "deva": "क्रोशिया टोपी वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "caps",
+   "text": {
+    "latn": "Rumal and Scarves",
+    "deva": "रुमाल और स्कार्फ़"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "caps",
+   "text": {
+    "latn": "Hijab and Dupatta Store",
+    "deva": "हिजाब और दुपट्टा स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "caps",
+   "text": {
+    "latn": "Kurta Pajama Ready",
+    "deva": "कुर्ता पायजामा तैयार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Prayer Mats and Tasbeeh",
+    "deva": "जा-नमाज़ और तस्बीह"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Quran Holders and Rehal",
+    "deva": "क़ुरान रहल और स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Prayer Goods Store",
+    "deva": "नमाज़ का सामान"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Misbaha Beads Wholesale",
+    "deva": "तस्बीह मनके थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Islamic Books and Calendars",
+    "deva": "इस्लामी किताबें और कैलेंडर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Calligraphy Frames",
+    "deva": "ख़ुशख़त फ़्रेम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Zamzam Dates Corner",
+    "deva": "खजूर और ज़मज़म कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "prayer",
+   "text": {
+    "latn": "Miswak and Prayer Items",
+    "deva": "मिस्वाक और इबादत का सामान"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Sheermal Aur Kulcha",
+    "deva": "शीरमाल और कुलचा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Nihari Early Morning",
+    "deva": "निहारी सुबह सवेरे"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Kebab Paratha Stall",
+    "deva": "कबाब पराठा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Biryani Plate Take Away",
+    "deva": "बिरयानी प्लेट टेक अवे"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Phirni Kulhad Wale",
+    "deva": "फिरनी कुल्हड़ वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Jalebi Garam Garam",
+    "deva": "जलेबी गरम गरम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Dahi Bhalla Corner",
+    "deva": "दही भल्ला कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Bun Kabab Cart",
+    "deva": "बन कबाब ठेला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Kulhad Wali",
+    "deva": "चाय कुल्हड़ वाली"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Kahwa and Chai Point",
+    "deva": "कहवा और चाय पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Sharbat and Nimbu Pani",
+    "deva": "शरबत और नींबू पानी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sweets And Dry Fruit",
+    "deva": "मिठाई और मेवा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Khajoor Aur Mewa",
+    "deva": "खजूर और मेवा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sohan Halwa House",
+    "deva": "सोहन हलवा हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Peacock Feather Fans Cart",
+    "deva": "मोर पंख पंखे का ठेला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Toys and Balloons Cart",
+    "deva": "खिलौने और गुब्बारे का ठेला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Bangles Small Cart",
+    "deva": "चूड़ियों का छोटा ठेला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Hand Cart Hire",
+    "deva": "ठेला किराए पर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tourist",
+   "text": {
+    "latn": "Shoes Keep Here, Token Given",
+    "deva": "जूते यहाँ रखें, टोकन मिलेगा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tourist",
+   "text": {
+    "latn": "Head Cover Cloth For Visitors",
+    "deva": "आगंतुकों के लिए सिर ढकने का कपड़ा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tourist",
+   "text": {
+    "latn": "Guide Available, Fixed Rate",
+    "deva": "गाइड उपलब्ध, तय दर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tourist",
+   "text": {
+    "latn": "Photo Studio Old Delhi",
+    "deva": "फ़ोटो स्टूडियो पुरानी दिल्ली"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tourist",
+   "text": {
+    "latn": "Tourist Help Counter",
+    "deva": "पर्यटक सहायता काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tourist",
+   "text": {
+    "latn": "Rickshaw Ride Old City",
+    "deva": "रिक्शा सवारी पुराना शहर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Jama Masjid Gate Number One",
+    "deva": "जामा मस्जिद गेट संख्या एक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Remove Footwear Before Steps",
+    "deva": "सीढ़ियों से पहले जूते उतारें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Dress Modestly, Visitors Welcome",
+    "deva": "शालीन कपड़े पहनें, आगंतुकों का स्वागत"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Silence Near Prayer Hall",
+    "deva": "नमाज़ हॉल के पास शांति रखें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Visiting Hours Notice",
+    "deva": "दर्शन समय सूचना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Meena Bazaar Road",
+    "deva": "मीना बाज़ार रोड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Drinking Water Point",
+    "deva": "पीने के पानी की जगह"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Dharamshala Aur Musafirkhana",
+    "deva": "धर्मशाला और मुसाफ़िरख़ाना"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Lost And Found Desk",
+    "deva": "खोया पाया डेस्क"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Cycle Rickshaw Stand",
+    "deva": "साइकिल रिक्शा स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "E-Rickshaw Point",
+    "deva": "ई-रिक्शा पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Shoe Stand Keeper",
+    "deva": "जूता स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Watch Repair Corner",
+    "deva": "घड़ी मरम्मत कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Dukan Namaz Ke Waqt Band",
+    "deva": "दुकान नमाज़ के वक़्त बंद"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Mehmaan Nawazi Hamari Shaan",
+    "deva": "मेहमान नवाज़ी हमारी शान"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Eid Collection Now Open",
+    "deva": "ईद कलेक्शन शुरू"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Gift Items For Visitors",
+    "deva": "आगंतुकों के लिए उपहार"
+   },
+   "weight": 2
+  }
+ ]
+}

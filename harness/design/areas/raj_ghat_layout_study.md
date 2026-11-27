@@ -41,4 +41,4 @@ Input for the zone sheet of IT-05. Area sheet: `raj_ghat.md` (photos C1 to C7). 
 
 ## Checkable facts
 
-Not written yet. This file is named `raj_ghat_layout_study.md`, not `raj_ghat_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both (the area `raj_ghat` is not in `harness/data/areas/areas.geojson` yet).
+Written by P2-599 (2026-11-28) into `ito_layout_facts.json` (facts `it05_*`, zone IT-05) while the zone study sits in `harness/data/blueprints/ito.json` place `it05`; they move to `raj_ghat_layout_facts.json` with the area. This file is named `raj_ghat_layout_study.md`, not `raj_ghat_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both (the area `raj_ghat` is not in `harness/data/areas/areas.geojson` yet).

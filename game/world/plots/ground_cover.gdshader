@@ -23,12 +23,21 @@ uniform float wear_by_code[16];
 uniform int surface = 0;
 uniform bool has_cover = true;
 uniform float lib_layers = 1.0;
+// the footway's plain paver outside the cover image (P2-469; road_look.gd footway_grid from game/data/road_style.bin): one
+// byte a 25 m cell, 0 grey interlocking, 1 red-brown interlocking, 2 grey cement tiles, 3 worn concrete and broken
+// pavers; pave_rect: x0, z0 of the grid's corner, its width and height in metres. Outside the cover image nothing reads
+// the cover (its edge pixels clamped across the whole frame drew stripes there)
+uniform sampler2D pave_tex : filter_nearest, repeat_disable;
+uniform vec4 pave_rect = vec4(0.0, 0.0, 1.0, 1.0);
+uniform bool has_pave = false;
 
 const int L_CONCRETE = 2;
 const int L_ASPHALT = 3;
 const int L_PAVER = 4;
 
 #include "res://render/materials/material_lib.gdshaderinc"
+// (P2-471) the ground class of the whole map outside the cover image (ground_class.gd): gc_tex, gc_rect, gc_on
+#include "res://world/plots/ground_class.gdshaderinc"
 
 varying vec3 wpos;
 // the vertex colour: the Chowk's raised shop-front walk marks its top with alpha 0.5 and r the metres in from its
@@ -107,6 +116,88 @@ vec3 paver_col(vec2 p, float red, float near, vec2 fw, out float jm) {
 	return mix(c, c * 0.55, jm * 0.8);
 }
 
+// (P2-471) the open ground of one ground class outside the cover image, round the class's main colour (gc_base, which
+// the far rings draw flat): `grass` the share that is grass (blades, no spots), `jm` the joint cover of paving
+vec3 gc_cover(int k, vec2 xz, float big, float mid, float near, vec3 earth, vec3 dry_grass, vec3 ctiles, float tiles_jm, vec2 gfw, out float grass, out float jm) {
+	vec3 base = gc_base(k);
+	float fine = 1.0 - smoothstep(0.04, 0.16, max(gfw.x, gfw.y));
+	jm = 0.0;
+	if (k == GC_LAWN) {
+		// a park lawn: green, drier in big patches, worn to earth where the paths of feet cross it
+		vec3 g = base * (0.8 + mid * 0.4);
+		g = mix(g, dry_grass, 0.35 * smoothstep(0.4, 0.75, big));
+		float bare = smoothstep(0.68, 0.8, fb(xz * 0.045 + 51.0) + (vn(xz * 0.7) - 0.5) * 0.1) * 0.8;
+		grass = 1.0 - bare;
+		return mix(g, earth, bare);
+	}
+	if (k == GC_RIDGE) {
+		// the Ridge floor: dry leaf litter of keekar and babul over red earth, worn bare in patches, quartzite breaking
+		// through in grey-pink outcrops a metre or two across with a dark rim, thin straw grass in clumps
+		vec3 litter = base * (0.82 + mid * 0.36) * (0.9 + big * 0.2);
+		litter *= 1.0 + (vn(xz * 7.0) - 0.5) * 0.45 * fine + (vn(xz * 1.7 + 3.0) - 0.5) * 0.2;
+		float bare = smoothstep(0.62, 0.76, fb(xz * 0.11 + 61.0));
+		vec3 c = mix(litter, pow(vec3(0.53, 0.42, 0.33), vec3(2.2)) * (0.85 + big * 0.3), bare * 0.6);
+		// the scrub's own shade and fallen thorn: dark olive patches a few metres across under the keekar
+		float scrub = smoothstep(0.6, 0.74, fb(xz * 0.4 + 91.0) + (vn(xz * 1.3 + 9.0) - 0.5) * 0.15);
+		c = mix(c, pow(vec3(0.33, 0.33, 0.24), vec3(2.2)) * (0.85 + mid * 0.3), scrub * 0.55);
+		float tuft = smoothstep(0.6, 0.72, fb(xz * 0.25 + 5.0)) * (1.0 - bare) * (1.0 - scrub);
+		c = mix(c, dry_grass * 0.95, tuft * 0.6);
+		float rock = fb(xz * 0.5 + 17.0) + (vn(xz * 2.6) - 0.5) * 0.16;
+		float rk = smoothstep(0.73, 0.76, rock);
+		float rim = smoothstep(0.69, 0.73, rock) * (1.0 - rk);
+		vec3 stone = pow(vec3(0.5, 0.47, 0.45), vec3(2.2)) * (0.75 + vn(xz * 4.7) * 0.4);
+		c = mix(c, c * 0.65, rim * 0.6);
+		c = mix(c, stone, rk);
+		grass = tuft * 0.6 * (1.0 - rk);
+		return c;
+	}
+	if (k == GC_SAND) {
+		// the Yamuna's khadar: pale sand rippled by the wind, grey-brown silt in long streaks where the floods ran (north
+		// south, along the river), darker and damp in the hollows, clumps of kans grass
+		vec3 sand = base * (0.9 + big * 0.2);
+		float rip = sin(dot(xz, vec2(0.89, 0.45)) * 8.5 + vn(xz * 0.5) * 6.0);
+		sand *= 1.0 + rip * 0.05 * fine;
+		float silt = smoothstep(0.45, 0.66, fb(vec2(xz.x * 0.02, xz.y * 0.006) + 71.0) + (mid - 0.5) * 0.2);
+		vec3 c = mix(sand, pow(vec3(0.5, 0.47, 0.41), vec3(2.2)) * (0.9 + mid * 0.2), silt * 0.7);
+		c *= 1.0 - smoothstep(0.66, 0.8, fb(xz * 0.05 + 33.0)) * 0.18;
+		float tuft = smoothstep(0.66, 0.76, fb(xz * 0.3 + 5.0)) * (0.5 + 0.5 * vn(xz * 1.9));
+		c = mix(c, dry_grass * 1.05, tuft * 0.75);
+		grass = tuft * 0.75;
+		return c;
+	}
+	if (k == GC_DRY || k == GC_AIRSIDE) {
+		// open ground (the cloverleafs, the airfield's verges): straw-dry grass with bare earth in patches; airside the
+		// grass is mown short and even, in faint bands where the mower ran
+		vec3 straw = base * (0.8 + mid * 0.4);
+		float bare = smoothstep(0.62, 0.76, fb(xz * 0.09 + 29.0)) * (k == GC_DRY ? 0.75 : 0.3);
+		if (k == GC_AIRSIDE) {
+			straw = base * (0.93 + big * 0.14) * (1.0 + sin(xz.x * 0.349) * 0.03);
+		}
+		grass = 1.0 - bare;
+		return mix(straw, earth, bare);
+	}
+	if (k == GC_APRON) {
+		// the apron: big concrete slabs with dark joints, tyre streaks along the taxi lines, oil drips
+		float ja = 0.0;
+		vec3 c = flagged(xz, vec2(5.0, 5.0), base * 1.03, base * 0.95, base * 0.62, 3.0, gfw, ja);
+		c *= 1.0 - smoothstep(0.66, 0.8, fb(vec2(xz.x * 0.6, xz.y * 0.02) + 13.0)) * 0.16;
+		jm = ja;
+		grass = 0.0;
+		return c;
+	}
+	// built ground: dusty earth with dry grass in patches, and the broken paving of old footpaths and yards, a tile
+	// missing here and there where the earth shows through
+	float g0 = smoothstep(0.5, 0.68, fb(xz * 0.2 + 23.0)) * (0.5 + 0.5 * vn(xz * 1.3));
+	vec3 c = mix(earth, dry_grass, g0 * 0.7);
+	float pave = smoothstep(0.62, 0.66, fb(xz * 0.16 + 3.0) + (vn(xz * 1.4) - 0.5) * 0.12);
+	float gone = step(0.74, h12(floor(xz / 0.6) + 11.0)) * fine;
+	pave *= 1.0 - gone * 0.85;
+	c = mix(c, mix(ctiles * 0.9, earth, 0.25), pave);
+	grass = g0 * 0.7 * (1.0 - pave);
+	jm = tiles_jm * pave;
+	return c;
+}
+
 void fragment() {
 	vec2 xz = wpos.xz;
 	float dist = length(VERTEX);
@@ -117,8 +208,16 @@ void fragment() {
 	float road_d = 25.5;
 	float build_d = 25.5;
 	float lot_sd = 12.7;
-	if (has_cover) {
-		vec2 uvm = (xz - cover_rect.xy) / cover_rect.zw;
+	vec2 uvc = (xz - cover_rect.xy) / cover_rect.zw;
+	bool in_cover = has_cover && uvc.x >= 0.0 && uvc.y >= 0.0 && uvc.x <= 1.0 && uvc.y <= 1.0;
+	// outside the cover image: the zone's plain footway paver (P2-469), -1 where no grid is
+	int pave = -1;
+	if (!in_cover && has_pave) {
+		vec2 uvp = (xz - pave_rect.xy) / pave_rect.zw;
+		pave = int(texture(pave_tex, clamp(uvp, vec2(0.0), vec2(1.0))).r * 255.0 + 0.5);
+	}
+	if (in_cover) {
+		vec2 uvm = uvc;
 		// the area's cover read a metre or two off, so the borders between covers are ragged, never pixel stairs
 		vec2 jit = vec2(vn(xz * 0.37), vn(xz * 0.37 + 19.0)) - 0.5;
 		code = int(texture(cover_code, uvm + jit * 3.0 / cover_rect.zw).r * 255.0 + 0.5);
@@ -127,7 +226,7 @@ void fragment() {
 		build_d = f.b * 25.5;
 		lot_sd = (f.a * 255.0 - 128.0) * 0.1;
 	}
-	float wear = has_cover ? wear_by_code[clamp(code, 0, 15)] : 0.5;
+	float wear = in_cover ? wear_by_code[clamp(code, 0, 15)] : (pave < 0 ? 0.5 : (pave == 3 ? 0.8 : 0.45));
 	float big = fb(xz * 0.06);
 	float mid = fb(xz * 0.45 + 7.0);
 	float n1 = vn(xz * 2.1);
@@ -146,6 +245,12 @@ void fragment() {
 		kind = 9;
 	} else if (surface == 2) {
 		kind = 2;
+		// outside the cover image: tiles draw as the heritage walks' cement tiles (code 6), worn as the old city's ground
+		if (pave == 2) {
+			code = 6;
+		} else if (pave == 3) {
+			kind = 3;
+		}
 	} else if (surface == 1 && (kind == 4 || kind == 0)) {
 		kind = 2;
 	}
@@ -171,6 +276,10 @@ void fragment() {
 		// interlocking pavers: a red and pink band at the kerb, grey further in; under and by the colonnades of the CP
 		// outer ring, the grey stone flags of the inner circle
 		float band = 1.0 - step(1.4 + (n1 - 0.5) * 0.15, road_d);
+		// (P2-469) outside the cover image the red-brown zones are red pavers all across, the grey ones grey
+		if (pave == 1) {
+			band = 1.0;
+		}
 		col = paver_col(xz, band, near, gfw, jm);
 		col *= 0.88 + mid * 0.24;
 		if (court) {
@@ -365,6 +474,29 @@ void fragment() {
 		grass_mask = grass * 0.8 * (1.0 - path);
 		col = g;
 		rough = 0.95;
+	} else if (!in_cover && surface == 0 && gc_on) {
+		// (P2-471) the open ground outside the cover image by its ground class (the district zone map), the lookup
+		// jittered a few metres so a class line is ragged and soft; a pixel blends the classes of its four cells
+		vec2 jp = xz + (vec2(fb(xz * 0.05 + 3.0), fb(xz * 0.05 + 9.0)) - 0.5) * 14.0 + (vec2(vn(xz * 0.4), vn(xz * 0.4 + 5.0)) - 0.5) * 4.0;
+		vec4 wa;
+		vec4 wb;
+		gc_weights(jp, wa, wb);
+		col = vec3(0.0);
+		float gs = 0.0;
+		float js = 0.0;
+		float tj = jm;
+		for (int k = 0; k < 7; k++) {
+			float w = k < 4 ? wa[k] : wb[k - 4];
+			if (w > 0.004) {
+				float g;
+				float j;
+				col += w * gc_cover(k, xz, big, mid, near, earth, dry_grass, concrete_tiles, tj, gfw, g, j);
+				gs += w * g;
+				js += w * j;
+			}
+		}
+		grass_mask = gs;
+		jm = js;
 	} else {
 		// the default verge: a tiled footpath strip, dusty earth with dry grass beyond, concrete at the buildings
 		float strip = 1.0 - smoothstep(1.8, 2.05, road_d + (n1 - 0.5) * 0.25);
