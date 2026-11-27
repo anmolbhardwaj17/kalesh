@@ -817,3 +817,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:27 [P2-451] start (attempt 1): Imported car 4 of 6: 2024 Maruti Suzuki Eeco as van_ekko through the body intake, with its own wheels
 - 2026-11-27 15:29 [P2-542] added: Boot part 3: ready under 4 s (Dressing init on the main thread, stage pack store entries) (type system)
 - 2026-11-27 15:29 [P2-518] partial: Launch to ready 4.1 to 4.2 s against 4 s; stage pack store entries and buildings prepare per tile not done (follow-up P2-542, lane main)
+- 2026-11-27 15:31 [P3-005] moved P3 -> P2, priority 2
