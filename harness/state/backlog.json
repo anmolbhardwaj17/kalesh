@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:56:32.798Z",
+  "updated": "2026-11-27T16:00:13.853Z",
   "phases": [
     {
       "id": "P0",
@@ -23128,7 +23128,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-567: the composite index rows had no overhangM, so drawn_surface.gd looked for faces only in their own tile (frame strips hang up to 182 m over neighbours); rows now carry it, the likely cause of these undrawn contacts: rerun city_far_drive first. Also left by P2-567: city_join_drive 43 of 44 done, 42 clean: (a) s77.1>f:jf4865.2 has 73 off-road contacts where the frame's own turn path at a right-turn junction cuts its footpath corner (a frame bake fix); (b) f:s4841.3>s2596.3 stuck at 98 then 114 of 166 m on pilot road in rim tile 0_3 (cause not proven, possibly pilot traffic). Save each drive's result and worst step to a file."
+      ],
       "created": "2026-11-27T14:18:36.355Z",
       "type": "system"
     },
