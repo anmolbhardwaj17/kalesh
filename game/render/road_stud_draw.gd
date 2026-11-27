@@ -10,6 +10,7 @@ extends Node3D
 const SHADER := preload("res://render/shaders/road_stud.gdshader")
 const Finish := preload("res://world/kits/mesh_finish.gd")
 const Place := preload("res://world/systems/road_stud_place.gd")
+const Glint := preload("res://render/road_stud_glint.gd")
 
 const DRAW_M := 230.0
 const REBUILD_M := 30.0
@@ -28,6 +29,8 @@ const SINK := 0.004
 var mm: MultiMesh
 var inst: MultiMeshInstance3D
 var mat: ShaderMaterial
+## the night points of light (road_stud_glint.gd): what shows of a stud past a few metres
+var glint: Node3D
 ## tile key -> placement result (chunks, counts, by_class, skipped)
 var tiles := {}
 var _dirty := true
@@ -54,6 +57,8 @@ func _ready() -> void:
 	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	inst.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(inst)
+	glint = Glint.new()
+	add_child(glint)
 
 
 func add_tile(key: Vector2i, part: Dictionary) -> void:
@@ -74,8 +79,13 @@ func _process(_delta: float) -> void:
 	if _dirty or Vector2(eye.x - _centre.x, eye.z - _centre.z).length() > REBUILD_M:
 		_rebuild(eye)
 	_lamps(eye)
-	var t := float(SimClock.t) if blink_force < 0 else (0.25 if blink_force == 1 else 0.75)
+	var t := float(SimClock.t)
 	mat.set_shader_parameter("blink_t", t)
+	mat.set_shader_parameter("blink_force", blink_force)
+	glint.night = _night()
+	glint.blink_t = t
+	glint.blink_force = blink_force
+	glint.step(cam)
 
 
 ## Every stud in the chunks within DRAW_M of the eye (a chunk's middle within DRAW_M plus its half diagonal).
@@ -96,6 +106,7 @@ func _rebuild(eye: Vector3) -> void:
 	mm.instance_count = _shown
 	if _shown > 0:
 		mm.buffer = buf
+	glint.set_studs(buf, Place.FLOATS, eye, Glint.GLINT_M + REBUILD_M + 5.0)
 	# one box over every stud (the instances are in world metres)
 	inst.custom_aabb = AABB(eye - Vector3(reach, 400.0, reach), Vector3(reach * 2.0, 800.0, reach * 2.0))
 
@@ -135,6 +146,27 @@ func _lamps(eye: Vector3) -> void:
 	mat.set_shader_parameter("lamp_pos", pos)
 	mat.set_shader_parameter("lamp_dir", dirs)
 	mat.set_shader_parameter("lamp_count", _lamps_used)
+	var gl := []
+	for i in _lamps_used:
+		gl.append([cands[i][1], cands[i][2]])
+	glint.lamps = gl
+
+
+## The look's night share (the style runner's light, the value it sets as the kit_night global; a global's value is
+## not read back at run time, assembler.gd reads it the same way), 0 with no style.
+func _night() -> float:
+	var ga := get_node_or_null("/root/GameArgs")
+	if ga == null:
+		return 0.0
+	var sr: Variant = ga.get("_style_runner")
+	if not (sr is Object) or (sr as Object).get("style") == null:
+		return 0.0
+	var l: Variant = (sr.style as Object).get("light")
+	if l is Dictionary:
+		return clampf(float((l as Dictionary).get("night", 0.0)), 0.0, 1.0)
+	if l is Object:
+		return clampf(float((l as Object).get("night")), 0.0, 1.0)
+	return 0.0
 
 
 ## What the debug state reports (state().world.studs): the live studs by area grade and class, what the placement
@@ -155,7 +187,9 @@ func info() -> Dictionary:
 		for k: String in t.skipped:
 			skipped[k] = int(skipped.get(k, 0)) + int(t.skipped[k])
 	return {"tiles": tiles.size(), "placed": total, "grades": grades, "skipped": skipped, "drawn": _shown, "lamps": _lamps_used,
-		"drawM": DRAW_M, "blinkForce": blink_force}
+		"glints": glint.lit, "glintUs": glint.step_us, "glintUsMax": glint.step_us_max, "glintStuds": glint.studs.size() / Glint.STRIDE, "night": glint.night, "glintForce": glint.force,
+		"drawM": DRAW_M, "blinkForce": blink_force, "centre": [snappedf(_centre.x, 0.1), snappedf(_centre.z, 0.1)],
+		"processing": is_processing() and can_process()}
 
 
 ## The stud for a debug view (city('studs', ...)): the placed studs within `r` metres of (x, z), as
@@ -183,7 +217,7 @@ static func stud_mesh() -> ArrayMesh:
 	var nrm := PackedVector3Array()
 	var col := PackedColorArray()
 	var uv := PackedVector2Array()
-	# the part flags again in UV2 (x reflector, y glint card): the shader reads these (a MultiMesh's COLOR is not the mesh's)
+	# the part flags again in UV2 (x reflector): the shader reads these (a MultiMesh's COLOR is not the mesh's)
 	var uv2 := PackedVector2Array()
 	var n := foot.size()
 	for i in n:
@@ -223,16 +257,6 @@ static func stud_mesh() -> ArrayMesh:
 			col.append(Color(0, 0, 0, 1))
 			uv2.append(Vector2.ZERO)
 			uv.append(Vector2(q.x / TOP_X, q.z / TOP_Z) * 0.5 + Vector2(0.5, 0.5))
-	# the glint card (COLOR.g 1): a tiny upright quad at the middle that the shader turns to the eye and sizes
-	# (big enough that the finish step keeps it: a face under 1 cm2 is dropped as one with no area)
-	var gq := [Vector3(-0.012, 0.004, 0.0), Vector3(0.012, 0.004, 0.0), Vector3(0.012, 0.018, 0.0), Vector3(-0.012, 0.018, 0.0)]
-	var guv := [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
-	for k: int in [0, 2, 1, 0, 3, 2]:  # clockwise in view space once the shader turns it to the eye
-		pos.append(gq[k])
-		nrm.append(Vector3.BACK)
-		col.append(Color(0, 1, 0, 1))
-		uv2.append(Vector2(0.0, 1.0))
-		uv.append(guv[k])
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = pos

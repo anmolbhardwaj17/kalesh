@@ -1,9 +1,11 @@
 // P2-640 road studs: night (and one day) shots of the studs at a few places, with the placement counts per area grade.
 // For each spot (lat, lon, compass heading of the drive) the player's vehicle stands there facing along the road, and:
 //   chase   the camera 6.5 m behind and 3 m over the car looking 40 m ahead (the studs ahead in its beam)
-//   back    the camera over the car looking back (the studs behind it, no beam: dark)
+//   back    the camera 3.5 m behind the car and 2.6 m up looking back (the studs behind it, no beam: dark)
 //   on/off  (spots with solar studs) the chase view with every solar stud forced on, then off (the blink pair)
-//   traffic (traffic on) a moving vehicle near the spot, the camera 9 m to its side, 10 m behind, looking ahead of it
+//   traffic (traffic on) a moving vehicle 25 to 140 m behind the player (out of its beam), the camera 9 m behind it,
+//           then one lane over 5 m behind, looking ahead of it (the studs its own lamps light)
+//   perf    (params.perf ms) the cost A/B only: the chase view at the first spot, perf, PERF logged
 //   close   the camera 1.6 m from the nearest stud at eye height looking at it (the walk-up view)
 // Shots p2640_<spot>_<view>_<light>.png; the log STUDS lists per spot the studs within 60 m by colour, state and kind
 // and the counts of the live tiles per grade (city('studs')).
@@ -28,12 +30,36 @@ const r = async (p) => {
 await S.until(() => D.state().world && D.state().world.ready, { sim: 40, label: 'the city ring is attached' });
 const hour = D.state().time ? D.state().time.hour : 22;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
+if (P.perf) {
+  // the cost A/B (run once as is and once with --style-off=studs): the chase view at the first spot with its traffic
+  // moving, perf over P.perf ms (draw calls, p95 frame time, CPU time)
+  const sp = SPOTS[0];
+  const g0 = (await r(D.city('geo', { places: [{ id: sp.id, lat: sp.lat, lon: sp.lon }] })))[0];
+  const hd0 = (sp.heading * Math.PI) / 180;
+  const f0 = [Math.sin(hd0), -Math.cos(hd0)];
+  await D.teleport([g0.x + f0[0] * (P.ahead || 0), 0, g0.z + f0[1] * (P.ahead || 0), hd0]);
+  await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0, { sim: 90, label: 'tiles attached' });
+  await S.waitSim(P.warm || 10);
+  const p0 = D.state().player.pos;
+  await D.setCamera({ pos: [p0[0] - f0[0] * 6.5, p0[1] + 3.0, p0[2] - f0[1] * 6.5], target: [p0[0] + f0[0] * 40, p0[1] + 0.2, p0[2] + f0[1] * 40] });
+  await D.frames(30);
+  const pf = await r(D.perf(P.perf));
+  const st0 = D.state().world.studs;
+  const tr0 = await r(D.traffic('stats'));
+  const res = { spot: sp.id, drawCalls: pf.drawCalls, drawCallsAvg: pf.drawCallsAvg, p95FrameMs: pf.p95FrameMs, frameMs: pf.frameMs, cpuMs: pf.cpuMs, triangles: pf.triangles, studs: st0 ? { drawn: st0.drawn, glints: st0.glints, lamps: st0.lamps, glintUs: st0.glintUs, glintUsMax: st0.glintUsMax } : 'off', traffic: tr0 && tr0.count };
+  await S.shot(`p2640_perf_${st0 ? 'on' : 'off'}`);
+  S.log('PERF', res);
+  return S.ok(res);
+}
+if (P.glint) await D.city('studs', { glint: P.glint });
 const geo = await r(D.city('geo', { places: SPOTS.map((s) => ({ id: s.id, lat: s.lat, lon: s.lon })) }));
 const out = { light, spots: [] };
 for (const sp of SPOTS) {
   const g = geo.find((q) => q.id === sp.id);
   const hd = (sp.heading * Math.PI) / 180;
   const f = [Math.sin(hd), -Math.cos(hd)];
+  // the game camera again, so the stud draw follows the player to the new spot before the counts are read
+  await D.setCamera(null);
   await D.teleport([g.x, 0, g.z, hd]);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0, { sim: 90, label: 'tiles attached' });
   // the stretch with the most studs 5 to 35 m ahead, from the pin forward up to 160 m (a pin often stands at a junction)
@@ -60,7 +86,7 @@ for (const sp of SPOTS) {
     if (s[4] === 3) tally.dead++;
     if (s[5] === 1) tally.solar++;
   }
-  const rec = { id: sp.id, ahead: best.o, at: [Math.round(pos[0]), Math.round(pos[1] * 10) / 10, Math.round(pos[2])], near: near.length, tally, grades: info.grades, skipped: info.skipped, drawn: info.drawn, lamps: info.lamps, shots: [] };
+  const rec = { id: sp.id, ahead: best.o, glints: info.glints, glintUs: info.glintUs, glintStuds: info.glintStuds, night: info.night, at: [Math.round(pos[0]), Math.round(pos[1] * 10) / 10, Math.round(pos[2])], near: near.length, tally, grades: info.grades, skipped: info.skipped, drawn: info.drawn, lamps: info.lamps, shots: [] };
   // the studs in the car's frame: metres ahead and to the right, the colour and kind (the log only)
   rec.frame = near
     .map((s) => [Math.round(((s[0] - pos[0]) * f[0] + (s[2] - pos[2]) * f[1]) * 10) / 10, Math.round(((s[0] - pos[0]) * -f[1] + (s[2] - pos[2]) * f[0]) * 10) / 10, s[3], s[5]])
@@ -75,12 +101,13 @@ for (const sp of SPOTS) {
     await D.frames(4);
     const n = `p2640_${sp.id}_${name}_${light}`;
     await S.shot(n);
+    if (P.debug) S.log('GLINTDBG', (await r(D.city('studs', { debug: true }))).glintDebug, (await r(D.city('studs', { debug: true }))).cam);
     rec.shots.push(n);
   };
   await D.timeScale(0);
   if (views.includes('chase')) await shoot('chase', chase);
   if (views.includes('top')) await shoot('top', { pos: [pos[0] + f[0] * 4, y + 9, pos[2] + f[1] * 4], target: [pos[0] + f[0] * 12, y, pos[2] + f[1] * 12] });
-  if (views.includes('back')) await shoot('back', { pos: [pos[0] + f[0] * 1, y + 1.6, pos[2] + f[1] * 1], target: [pos[0] - f[0] * 30, y + 0.2, pos[2] - f[1] * 30] });
+  if (views.includes('back')) await shoot('back', { pos: [pos[0] - f[0] * 3.5, y + 2.6, pos[2] - f[1] * 3.5], target: [pos[0] - f[0] * 35, y + 0.2, pos[2] - f[1] * 35] });
   if (tally.solar > 0 && views.includes('on')) {
     await D.city('studs', { blink: 1 });
     await shoot('on', chase);
@@ -90,29 +117,37 @@ for (const sp of SPOTS) {
   }
   if (views.includes('traffic')) {
     const tr = await r(D.traffic('info'));
-    // a moving vehicle 25 to 120 m off, so the player's own beam is not on the studs ahead of it
-    const cands = ((tr && tr.agents) || []).filter((a) => a.speed > 2 && Math.hypot(a.pos[0] - pos[0], a.pos[2] - pos[2]) > 25 && Math.hypot(a.pos[0] - pos[0], a.pos[2] - pos[2]) < 120);
-    if (cands.length) {
-      const a = cands[0];
-      const t2 = await r(D.traffic('info'));
-      const b = ((t2 && t2.agents) || []).find((q) => q.id === a.id) || a;
-      let dx = b.pos[0] - a.pos[0];
-      let dz = b.pos[2] - a.pos[2];
-      const l = Math.hypot(dx, dz);
-      if (l < 1e-3) {
-        dx = f[0];
-        dz = f[1];
-      } else {
-        dx /= l;
-        dz /= l;
+    // a moving vehicle 25 to 140 m behind the player (out of the player's beam), the one with the most studs 10 to 50 m
+    // ahead of it; the camera follows it (9 m behind, 2.6 m up, 1.2 m to its side) looking 30 m ahead of it, then
+    // from across the road (9 m off)
+    const cands = ((tr && tr.agents) || []).filter((a) => {
+      const dx = a.pos[0] - pos[0];
+      const dz = a.pos[2] - pos[2];
+      return a.speed > 2 && Math.hypot(dx, dz) < 140 && dx * f[0] + dz * f[1] < -25;
+    });
+    let a = null;
+    let most = -1;
+    for (const c of cands.slice(0, 12)) {
+      const h = c.head || [f[0], f[1]];
+      const q = await r(D.city('studs', { at: [c.pos[0] + h[0] * 30, c.pos[2] + h[1] * 30], r: 20 }));
+      // a car first (the owner's note names traffic cars), else a two-wheeler
+      const n = (q.near || []).length + (c.kind === 'car' && (q.near || []).length >= 4 ? 100 : 0);
+      if (n > most) {
+        most = n;
+        a = c;
       }
+    }
+    if (a) {
+      const hl = Math.hypot(a.head[0], a.head[1]) || 1;
+      const dx = a.head[0] / hl;
+      const dz = a.head[1] / hl;
       const rx = -dz;
       const rz = dx;
-      // a following driver's view (10 m behind it, 3 m to the side) and a view from across the road (9 m off)
-      await shoot('traffic', { pos: [a.pos[0] - dx * 10 + rx * 3, a.pos[1] + 1.8, a.pos[2] - dz * 10 + rz * 3], target: [a.pos[0] + dx * 25, a.pos[1] + 0.1, a.pos[2] + dz * 25] });
-      await shoot('traffic_side', { pos: [a.pos[0] - dx * 6 + rx * 9, a.pos[1] + 2.0, a.pos[2] - dz * 6 + rz * 9], target: [a.pos[0] + dx * 16, a.pos[1] + 0.1, a.pos[2] + dz * 16] });
-      rec.traffic = { id: a.id, kind: a.kind, speed: a.speed };
-    }
+      await shoot('traffic', { pos: [a.pos[0] - dx * 9 + rx * 1.2, a.pos[1] + 2.6, a.pos[2] - dz * 9 + rz * 1.2], target: [a.pos[0] + dx * 30, a.pos[1] + 0.1, a.pos[2] + dz * 30] });
+      await shoot('traffic_side', { pos: [a.pos[0] - dx * 5 - rx * 4.5, a.pos[1] + 1.6, a.pos[2] - dz * 5 - rz * 4.5], target: [a.pos[0] + dx * 25, a.pos[1] + 0.1, a.pos[2] + dz * 25] });
+      const g2 = await r(D.city('studs', {}));
+      rec.traffic = { id: a.id, kind: a.kind, speed: a.speed, behindM: Math.round(-((a.pos[0] - pos[0]) * f[0] + (a.pos[2] - pos[2]) * f[1])), studsAhead: most % 100, glints: g2.glints, lamps: g2.lamps };
+    } else rec.traffic = { none: ((tr && tr.agents) || []).length, cands: cands.length };
   }
   if (views.includes('close') && near.length) {
     // the nearest whole yellow (median edge) stud, else the nearest one: the owner's reference is an amber prism

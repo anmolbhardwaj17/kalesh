@@ -8,11 +8,7 @@
 // chase camera sits a few degrees off it), with a weak share seen from anywhere (the beam's spill on the prisms).
 // The solar kind glows itself, faint by day and full by night, blinking slowly (about 1 s a cycle) in step along its
 // run. By day (kit_night 0) both are plain parts lit by the sun.
-// The glint (round 2): a stud is under a pixel past about 15 m, so each instance also has a small card (UV2.y
-// 1) that the vertex stage turns to face the eye at the stud, sized to at least glint_px pixels, lit by the
-// same retro term (worked out once per vertex at the stud) or by the blink, and collapsed to nothing when unlit (by
-// day, out of every beam, blink off). It fades in from glint_near to glint_full metres, where the stud's own face
-// is big enough to show.
+// The night glint is not here: road_stud_glint.gd draws it (round 3), a point of light per lit stud.
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx, shadows_disabled;
 
@@ -21,6 +17,8 @@ uniform vec4 lamp_pos[16];
 uniform vec4 lamp_dir[16];
 uniform int lamp_count = 0;
 uniform float blink_t = 0.0;
+// the blink override: -1 the clock, 0 off, 1 on
+uniform int blink_force = -1;
 // the retro return's strength (emission, linear) and its lobe exponent on the cosine of the eye-lamp angle
 uniform float retro_gain = 5.0;
 uniform float retro_lobe = 120.0;
@@ -31,19 +29,11 @@ uniform float beam_in = 0.975;
 uniform float beam_out = 0.88;
 uniform float beam_half_m = 45.0;
 uniform float led_gain = 3.2;
-// the glint card: its least size in pixels and in metres, its strength, the distances it fades in over
-uniform float glint_px = 3.0;
-uniform float glint_m = 0.05;
-uniform float glint_gain = 20.0;
-uniform float glint_near = 5.0;
-uniform float glint_full = 11.0;
 
 varying vec3 v_world;
 varying vec3 v_face;
 varying vec4 v_custom;
 varying float v_refl;
-varying float v_glint;
-varying vec3 v_gcol;
 
 vec3 refl_colour(float k) {
 	// prism plastic over a mirror backing: white, amber yellow, red (IRC:35 5.4)
@@ -77,55 +67,15 @@ float retro(vec3 p, vec3 ax, vec3 eye) {
 }
 
 float blink_on(float phase) {
+	if (blink_force >= 0) return float(blink_force);
 	return step(fract(blink_t * 0.95 + phase), 0.55);
 }
 
 void vertex() {
 	v_custom = INSTANCE_CUSTOM;
 	v_refl = UV2.x;
-	v_glint = 0.0;
-	v_gcol = vec3(0.0);
-	vec3 eye = (INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-	vec3 origin = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-	float state = floor(v_custom.g + 0.5);
-	if (UV2.y > 0.5) {
-		// the glint card: lit only at night by a beam (passive) or by its LED on (solar)
-		float d = length(origin - eye);
-		float keep = state > 0.5 && state < 1.5 ? 0.35 : (state > 1.5 && state < 2.5 ? 0.3 : 1.0);
-		float lit = 0.0;
-		vec3 c = refl_colour(v_custom.r);
-		vec3 ax = normalize(MODEL_MATRIX[0].xyz);
-		if (v_custom.b > 0.5) {
-			if (state < 2.5) {
-				lit = blink_on(v_custom.a) * led_gain;
-				c = led_colour(v_custom.r);
-			}
-		} else {
-			lit = retro(origin + vec3(0.0, 0.012, 0.0), ax, eye) * glint_gain * keep;
-		}
-		lit *= kit_night * smoothstep(glint_near, glint_full, d);
-		if (lit < 0.01) {
-			VERTEX = vec3(0.0);
-		} else {
-			// at least glint_px pixels across: metres a pixel at this distance from the projection; built in world
-			// metres facing the eye, then taken back to the instance's frame (its basis is a rotation)
-			float px_m = 2.0 * d / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
-			float size = max(glint_m, glint_px * px_m);
-			vec3 cam_x = INV_VIEW_MATRIX[0].xyz;
-			vec3 cam_y = INV_VIEW_MATRIX[1].xyz;
-			vec3 centre = origin + vec3(0.0, 0.012 + size * 0.5, 0.0);
-			centre += normalize(eye - centre) * min(0.15, d * 0.01);
-			vec2 corner = UV * 2.0 - 1.0;
-			vec3 w = centre + (cam_x * corner.x + cam_y * corner.y) * size * 0.5;
-			VERTEX = transpose(mat3(MODEL_MATRIX)) * (w - origin);
-			v_glint = lit;
-			v_gcol = c;
-		}
-		NORMAL = transpose(mat3(MODEL_MATRIX)) * normalize(eye - origin);
-	} else {
-		v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-		v_face = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
-	}
+	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_face = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
 float h21(vec2 p) {
@@ -133,15 +83,7 @@ float h21(vec2 p) {
 }
 
 void fragment() {
-	if (v_glint > 0.0) {
-		// a round dot, bright in the middle
-		float r = length(UV * 2.0 - 1.0);
-		if (r > 1.0) discard;
-		ALBEDO = vec3(0.0);
-		ROUGHNESS = 1.0;
-		SPECULAR = 0.0;
-		EMISSION = v_gcol * v_glint * (1.0 - r * r);
-	} else {
+	{
 		float state = floor(v_custom.g + 0.5);
 		bool active = v_custom.b > 0.5;
 		bool refl = v_refl > 0.5;

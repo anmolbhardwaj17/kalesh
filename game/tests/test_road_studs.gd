@@ -6,6 +6,7 @@ extends RefCounted
 
 const Place := preload("res://world/systems/road_stud_place.gd")
 const Draw := preload("res://render/road_stud_draw.gd")
+const Glint := preload("res://render/road_stud_glint.gd")
 const Studs := preload("res://world/systems/road_studs.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
 const Finish := preload("res://world/kits/mesh_finish.gd")
@@ -159,10 +160,6 @@ func test_the_stud_mesh_is_finished_and_sits_off_the_road_plane() -> void:
 			if absf(n.x) < 0.55 or n.y < 0.0:
 				refl = -1000
 	t.ok(refl == 8 or refl == 12, "two reflector faces of two triangles, facing along the road (%d vertices)" % refl)
-	var glint := 0
-	for c: Color in (a[Mesh.ARRAY_COLOR] as PackedColorArray):
-		glint += 1 if c.g > 0.5 else 0
-	t.ok(glint >= 4, "the glint card survives the finish step (%d vertices)" % glint)
 	# the placement layer resolver: a stud on the road is no fight (its only face near the road plane is under it)
 	var road_quad := ArrayMesh.new()
 	var q := []
@@ -194,3 +191,18 @@ func test_the_system_places_studs_on_a_real_tile() -> void:
 					arterial += 1
 		(sys.draw as Node).free()
 	t.ok(arterial == 0 or total > 0, "the test tiles' arterials get studs (%d studs, %d arterial lane pieces)" % [total, arterial])
+
+
+func test_the_glint_lights_a_stud_in_a_beam_and_not_behind_it() -> void:
+	# a lamp at 0.7 m looking along +x, the eye 6.5 m behind it and 3 m up (the chase camera)
+	var lamps := [[Vector3(0, 0.7, 0), Vector3(1, 0, 0)]]
+	var eye := Vector3(-6.5, 3.0, 0)
+	var ahead := Glint._retro(Vector3(40, 0.015, 0.0), Vector3(1, 0, 0), eye, lamps)
+	var side := Glint._retro(Vector3(40, 0.015, 0.0), Vector3(1, 0, 0), Vector3(30, 1.5, 25), lamps)
+	var behind := Glint._retro(Vector3(-20, 0.015, 0.0), Vector3(1, 0, 0), eye, lamps)
+	var wide := Glint._retro(Vector3(20, 0.015, 20.0), Vector3(1, 0, 0), eye, lamps)
+	var turned := Glint._retro(Vector3(40, 0.015, 0.0), Vector3(0, 0, 1), eye, lamps)
+	t.ok(ahead > 0.3, "a stud 40 m ahead in the beam returns it to the chase eye (%.3f)" % ahead)
+	t.ok(side > 0.02 and side < ahead * 0.5, "seen from the side it is a softer gleam (%.3f of %.3f)" % [side, ahead])
+	t.ok(behind == 0.0 and wide == 0.0, "nothing behind the lamp or 45 degrees off its beam (%.3f, %.3f)" % [behind, wide])
+	t.ok(turned < 0.01, "no return off a face turned across the beam (%.3f)" % turned)
