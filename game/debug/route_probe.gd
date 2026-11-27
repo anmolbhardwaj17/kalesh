@@ -3,7 +3,9 @@
 ## (start traffic, set a target); they never move the player. A child of the debug server, made on first use.
 ##   traffic start {count, radius, at: [x, z], mix: {car, auto, two_wheeler}, seed} | start {zone, seed} | stop | info
 ##           | stats {reset} | signals | life {zone} | view {reach}  (P2-161: game/debug/life_probe.gd)
-##           | solid {at: [x, z], r}  (P2-292: the vehicle colliders near, and the player's contact with them)
+##           | solid {at: [x, z], r, car}  (P2-292: the vehicle colliders near, and the player's contact with them;
+##             car true (P2-576): the contact of the player's vehicle, driven or left standing, and where it stands)
+##           | beside {piece, at}  (P2-576: the loaded lane pieces beside a piece that traffic could move over to)
 ##           | seen {reach, kinds, ring_km, parked, dressing}  (P2-432: what the camera sees, game/debug/sight_probe.gd)
 ##   gps set {to: [x, y, z] or [x, z]} | clear | info | plan {from: [x, y, z], to: [x, y, z], mode, heading}
 extends Node
@@ -11,6 +13,7 @@ extends Node
 const LifeProbe := preload("res://debug/life_probe.gd")
 const SightProbe := preload("res://debug/sight_probe.gd")
 const Solid := preload("res://ai/traffic_solid.gd")
+const Habits := preload("res://ai/traffic_habits.gd")
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -41,10 +44,21 @@ func hook(method: String, a: Array) -> Dictionary:
 				return {"ok": true, "result": LifeProbe.in_view(city, float(o.get("reach", 120.0)))}
 			"solid":
 				return {"ok": true, "result": _solid(city, o)}
+			"beside":
+				# each loaded lane beside the piece, with its nearest point to `at` ([x, z]) when given
+				var near_at: Variant = _vec(o.get("at"))
+				var rows := []
+				for id: String in Habits.siblings(str(o.get("piece", ""))):
+					var q: Dictionary = city.lanes.piece(id)
+					if q.is_empty() or str(q.kind) != "lane":
+						continue
+					var c: Dictionary = {} if near_at == null else city.lanes.closest_on(id, near_at.x, near_at.y, near_at.z)
+					rows.append({"id": id, "pos": null if c.is_empty() else [c.pos.x, c.pos.y, c.pos.z]})
+				return {"ok": true, "result": {"piece": str(o.get("piece", "")), "beside": rows}}
 			# (P2-432) the parked vehicles and street props the camera sees, each by a clear ray to its own box
 			"seen":
 				return {"ok": true, "result": SightProbe.seen(city, o)}
-		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid, seen)" % cmd}
+		return {"ok": false, "error": "traffic(cmd): unknown cmd %s (start, stop, info, stats, signals, life, view, solid, beside, seen)" % cmd}
 	match cmd:
 		"set":
 			var to: Variant = _vec(o.get("to"))
@@ -69,9 +83,13 @@ func hook(method: String, a: Array) -> Dictionary:
 
 ## The vehicle colliders (traffic_solid.gd) within `r` m (12) of `at` ([x, z]; the player when left out), and the
 ## player's own collision shape against them now: `contacts` (contact pairs, at most 16) and `depthM` (the deepest
-## pair: how far the player's shape is inside a vehicle box; a resting contact reads about 0).
+## pair: how far the player's shape is inside a vehicle box; a resting contact reads about 0). `car` true (P2-576): the
+## player's vehicle in place of the player (the one it drives, or the one it got out of), and `self`: where it stands.
 func _solid(city: Node, o: Dictionary) -> Dictionary:
 	var pl := get_tree().get_first_node_in_group("player") as Node3D
+	if bool(o.get("car", false)):
+		var pm := get_tree().get_first_node_in_group("player_mode")
+		pl = pm.vehicle as Node3D if pm != null and is_instance_valid(pm.vehicle) else null
 	var at: Vector3 = pl.global_position if pl != null else Vector3.ZERO
 	var v: Variant = _vec(o.get("at"))
 	if v != null:
@@ -86,6 +104,8 @@ func _solid(city: Node, o: Dictionary) -> Dictionary:
 				cs = c
 				break
 	var out := {"at": [at.x, at.y, at.z], "boxes": Solid.near(space, at, float(o.get("r", 12.0)), ex), "contacts": 0, "depthM": 0.0}
+	if pl != null:
+		out["self"] = [pl.global_position.x, pl.global_position.y, pl.global_position.z]
 	if cs != null and (pl as CollisionObject3D).collision_layer != 0:
 		var q := PhysicsShapeQueryParameters3D.new()
 		q.shape = cs.shape

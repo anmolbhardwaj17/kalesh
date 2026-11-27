@@ -51,9 +51,12 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 	# the lane beside: held up by a body that stands, or that crawls
 	a.lc = maxf(0.0, float(a.lc) - dt)
 	if float(a.lc) <= 0.0 and lead >= 0 and not bool(a.held) and str(a.from) == "" and bool(k.get("lane_change", true)) and str(p.kind) == "lane":
-		var lead_v := float((t.bodies[lead] as Dictionary).get("speed", 0.0))
+		var lead_b: Dictionary = t.bodies[lead]
+		var lead_v := float(lead_b.get("speed", 0.0))
 		var blocked := float(a.wait) > BLOCKED_S
-		var slow := near and float(a.speed) < cruise * 0.8 and lead_v < cruise * 0.7
+		# (P2-576) behind a vehicle nobody drives it stops first and then goes round (the owner's order: see it, slow,
+		# stop behind it, pass when the lane beside is clear), never swings out at speed
+		var slow := near and float(a.speed) < cruise * 0.8 and lead_v < cruise * 0.7 and not lead_b.has("still")
 		if (blocked or slow) and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
 			_move_over(t, a, i)
 	# a jam that never clears, out of the player's sight
@@ -168,7 +171,7 @@ static func _clears(a: Dictionary, b: Dictionary, room: float, dir: float) -> bo
 	var hw := float(a.hw)
 	var r: Vector3 = (b.p as Vector3) - (a.p as Vector3)
 	# its near side, a turned body's corner included
-	var edge := r.dot(a.l) * dir + float(b.hw) + float(b.hl) * absf(sin(float(b.get("yaw", 0.0)))) + CLEAR_M
+	var edge := r.dot(a.l) * dir + TG.side_reach(a, b) + CLEAR_M
 	var lat0 := float(a.lat)
 	var u0 := float(a.cu)
 	var length := float(a.cl)
