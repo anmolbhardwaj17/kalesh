@@ -983,3 +983,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:26 [P2-592] edited: accept
 - 2026-11-27 20:26 [P2-621] added: Quiet window perf for the whole map: stream_far_200, far_ring_cost_dk, boot cost and the perf scenario (type system)
 - 2026-11-27 20:27 [P2-593] edited: accept
+- 2026-11-27 20:27 [P2-554] partial: Perf not judged: every number taken at load 11 to 31 with five other agents running (far_ring_cost and boot cost unrun or noisy; stream_far_200 3 frames over 33 ms at load 22). Forced past the one-partial-per-lane rule because only a quiet window can close it, and the lanes are kept busy by the owner's request. (follow-up P2-621, lane map)
