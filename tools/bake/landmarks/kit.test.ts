@@ -198,6 +198,7 @@ describe('landmark parts kit inputs (P2-007)', () => {
     expect(east.streetM).toBe(26);
     expect(south.streetM).toBe(-1);
     expect(kitRecipe('sri_digambar_lal_jain_temple_way_265824666')).toBe('jain_temple');
+    expect(kitRecipe('shahi_sunehri_masjid_q16900897')).toBe('sunehri_masjid');
   });
 
   it('the tile massing leaves out what the kit builds', () => {

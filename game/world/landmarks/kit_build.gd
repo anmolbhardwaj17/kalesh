@@ -16,6 +16,8 @@ const RECIPES := {
 	"jain_temple": preload("res://world/landmarks/recipes/jain_temple.gd"),
 	# (P2-371) Gurdwara Sis Ganj Sahib's front on the Chowk and the fountain chowk before it
 	"gurudwara": preload("res://world/landmarks/recipes/gurudwara.gd"),
+	# (P2-624) the Sunehri Masjid beside it on the Chowk: shops, the hall's arches and its three gilded domes
+	"sunehri_masjid": preload("res://world/landmarks/recipes/sunehri_masjid.gd"),
 	# (P2-364) the buildings inside the Red Fort's walls, a landmark of their own beside the fort (interior_of)
 	"red_fort_interior": preload("res://world/landmarks/recipes/red_fort_interior.gd"),
 }

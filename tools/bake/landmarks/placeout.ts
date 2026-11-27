@@ -80,6 +80,20 @@ export function checkPads(g: Pick<Ground, 'tg' | 'surface'>): PadCheck[] {
 }
 
 /** Plain buildings (the footprints that stay) whose centre lies in a landmark zone: must be none. */
+/**
+ * The ground the area generator keeps its lots off (P2-624): every zone and pad, and the whole footprint of a structure
+ * that has a pad (not a marker). A pad is cut back off the roads, so where a road crosses a footprint (the gali behind
+ * Gurdwara Sis Ganj Sahib) the strip of footprint past it was open to the lots, and a lot stood inside the landmark.
+ */
+export function lotKeepOut(placements: readonly Placement[]): P2[][] {
+  const out: P2[][] = [];
+  for (const p of placements) {
+    for (const r of [p.zone?.ring, p.pad?.ring]) if (r && r.length >= 3) out.push(r);
+    if (p.mode === 'structure' && p.pad && p.tier !== 'marker' && p.footprint && p.footprint.length >= 3) out.push(p.footprint);
+  }
+  return out;
+}
+
 export function buildingsInZones(placements: readonly Placement[], footprints: readonly { id: string; ring: readonly P2[] }[]): { id: string; landmark: string }[] {
   const zones = placements.filter((p) => p.zone).map((p) => {
     const ring = (p.zone as NonNullable<Placement['zone']>).ring;

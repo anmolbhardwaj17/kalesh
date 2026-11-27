@@ -48,6 +48,7 @@ import { infraSkyline, readInfraRules, readMedianRefs, runClearStep } from './me
 import type { StepContext } from './meshstage.ts';
 import { readRepairInput } from './repairio.ts';
 import { readDesignedUnderpasses } from './underpasses.ts';
+import { lotKeepOut } from '../landmarks/placeout.ts';
 
 type Meshed = { input: MeshInput; mesh: RoadMesh };
 
@@ -131,7 +132,7 @@ export async function runContentGround(city: CitySide, districts: LayoutFile, me
   const cleared = runClearGroundStep(city.ctx, cityGraph) ?? [];
   const placed = await runPlaceStep(city.ctx, districts, meshed, cityGraph, (x, z) => model.at(x, z), city.input.elements, city.reportDir);
   if (placed) invariants.push(...placed.invariants);
-  const landmarkZones = placed ? placed.result.placements.flatMap((p) => [p.zone?.ring, p.pad?.ring].filter((r): r is P2[] => r !== undefined && r.length >= 3)) : [];
+  const landmarkZones = placed ? lotKeepOut(placed.result.placements) : [];
   const areaStep = runParcelStep(city.ctx, meshed, cityGraph, landmarkZones, city.reportDir, cleared);
   const walk = walkwayGround({ walkways: cityGraph.features.walkways ?? [], roads: roadFaceRings(meshed), footprints: cityGraph.footprints.map((f) => f.ring), water: cityGraph.features.water.map((w) => w.rings), outline: cityGraph.outline });
   city.ctx.log(`[access] walkways: ${walk.record.ways} ways: ${walk.record.areaM2} m2 of paving in ${walk.record.pieces} pieces (${walk.record.holes} holes), ${walk.record.cutM2} m2 on roads, buildings and water left to them`);

@@ -17,7 +17,7 @@ import type { PlaceFootprint, Placement } from './place.ts';
 import { partHeight, simplifyRing } from './massing.ts';
 import { FORT_MARKER_OUT_M, fortInside, isFortWall } from './fortinterior.ts';
 
-export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house' | 'jain_temple' | 'gurudwara';
+export type KitRecipe = 'india_gate' | 'canopy' | 'red_fort' | 'cp_circle' | 'jama_masjid' | 'war_memorial' | 'princely_house' | 'jain_temple' | 'gurudwara' | 'sunehri_masjid';
 
 /** The landmarks the kit builds, by registry id (the pilot heroes, Jama Masjid as a signature, the India Gate canopy). */
 export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
@@ -41,6 +41,10 @@ export const KIT_RECIPES: Readonly<Record<string, KitRecipe>> = {
   // P2-371: Gurdwara Sis Ganj Sahib, the PD-02 anchor (blueprint pd02 plot S3): its front on the Chowk with the gold
   // domes, the steps, the counters and the Nishan Sahib, and the fountain chowk before it (plot K2), one kit
   gurdwara_sis_ganj_sahib_q5620491: 'gurudwara',
+  // P2-624: the Sunehri Masjid of 1721 beside the gurudwara on the Chowk (a marker): its stand-in massing was a flat
+  // khaki block at the near right of the first sight of Sis Ganj Sahib (p2371_domes_c7); its kit builds a front on the
+  // Chowk: shops at the street, the prayer hall's arches over them and its three gilded domes
+  shahi_sunehri_masjid_q16900897: 'sunehri_masjid',
 };
 /** (P2-371) The fountain chowk (Bhai Mati Das Chowk) the gurudwara's kit builds in the median before it: the centre
  * from the PD-02 study (blueprint pd02 plot K2, game km [0.254, 4.8027]) in the placement's block metres (x = km x *
@@ -130,6 +134,8 @@ export interface KitInput {
   /** (P2-371) The gurudwara's front bearing (the registry's, deg) and the fountain chowk before it: its centre (x,
    * ground y, z; m from the foot) and the bearing of the median it stands in. */
   gurudwara?: { frontDeg: number; fountain: [number, number, number]; alongDeg: number };
+  /** (P2-624) The Sunehri Masjid's front bearing (deg): the registry's, else the Chowk's normal (its centre line's bearing less 90). */
+  masjid?: { frontDeg: number };
 }
 
 /** The point inside a ring farthest from its outline (to `step` m) and its distance to the outline. */
@@ -472,6 +478,7 @@ export function buildKitInputs(placements: readonly Placement[], footprints: Rea
       ...(recipe === 'gurudwara'
         ? { gurudwara: { frontDeg: r2(p.frontBearingDeg ?? p.yawDeg ?? 0), fountain: [r2(FOUNTAIN_CHOWK.x - p.x), r2(at(FOUNTAIN_CHOWK.x, FOUNTAIN_CHOWK.z) - y0), r2(FOUNTAIN_CHOWK.z - p.z)] as [number, number, number], alongDeg: FOUNTAIN_CHOWK.alongDeg } }
         : {}),
+      ...(recipe === 'sunehri_masjid' ? { masjid: { frontDeg: r2(p.frontBearingDeg ?? FOUNTAIN_CHOWK.alongDeg - 90) } } : {}),
     });
   }
   return { inputs, takenParts, builtBy, cleared };
