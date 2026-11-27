@@ -744,3 +744,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 07:30 [P2-520] added: Checkpoint red: snapinputs test expects the baked library input (P2-509 follow-up) (type bug)
 - 2026-11-27 07:30 [P2-520] start (attempt 1): Checkpoint red: snapinputs test expects the baked library input (P2-509 follow-up)
 - 2026-11-27 07:30 [P2-520] done: snapinputs.test.mjs expects game/world/baked/lib (added by P2-509); vitest passes
+- 2026-11-27 07:31 [P2-521] added: Checkpoint red: material_audit on PD-02, foliage near detail and folded room edges (type bug)
