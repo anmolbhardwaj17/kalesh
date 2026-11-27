@@ -47,7 +47,7 @@ func test_preloaded_spring_and_progressive_bump_stop() -> void:
 
 ## P2-549: the small cars keep their chassis's bump travel (the wheelhouse behind the arch lip) and get the tyre's
 ## radial rate from the wheel hop frequency of the unsprung corner; the Bichhoo (ladder_suv, no wheelhouse_m, no
-## hop_hz) keeps its P2-342 numbers.
+## hop_hz) kept its P2-342 numbers until P2-563 gave ladder_suv both.
 func test_small_cars_keep_bump_travel_and_tyre_rate() -> void:
 	for row: Array in [["hatch_balloono", 0.08, 0.09, 30.0], ["sedan_desire", 0.08, 0.09, 30.0], ["mpv_yatriga", 0.08, 0.09, 30.0],
 			["van_ekko", 0.08, 0.09, 32.0]]:
@@ -59,9 +59,16 @@ func test_small_cars_keep_bump_travel_and_tyre_rate() -> void:
 		t.near(float(tu.travel_up[0]), row[1], 1e-9, "%s front bump travel %.3f m" % [row[0], tu.travel_up[0]])
 		t.near(float(tu.travel_up[2]), row[2], 1e-9, "%s rear bump travel %.3f m" % [row[0], tu.travel_up[2]])
 		t.near(float(tu.tyre_rate), float(row[3]) * pow(TAU * 12.0, 2.0), 1e-6, "%s tyre rate %.0f N/m" % [row[0], tu.tyre_rate])
-	var suv := PlatformCars.build("suv_bichhoo")
-	t.ok(suv.ok and float(suv.tune.tyre_rate) == 0.0, "the Bichhoo keeps the P2-325 solid stop")
-	t.ok(suv.ok and float(suv.tune.travel_up[0]) < 0.1, "the Bichhoo keeps its arch cut (ladder_suv has no wheelhouse_m)")
+	# P2-563: the Bichhoo (ladder_suv) the same way: its bump travel 0.10 m front and 0.11 rear, hop 11 Hz on 45 kg
+	for row: Array in [["suv_bichhoo", 0.10, 0.11, 45.0, 11.0], ["suv_mule", 0.10, 0.11, 45.0, 11.0]]:
+		var b := PlatformCars.build(row[0])
+		t.ok(b.ok, "%s fits (%s)" % [row[0], b.error])
+		if not b.ok:
+			continue
+		var tu: Resource = b.tune
+		t.near(float(tu.travel_up[0]), row[1], 1e-9, "%s front bump travel %.3f m" % [row[0], tu.travel_up[0]])
+		t.near(float(tu.travel_up[2]), row[2], 1e-9, "%s rear bump travel %.3f m" % [row[0], tu.travel_up[2]])
+		t.near(float(tu.tyre_rate), float(row[3]) * pow(TAU * float(row[4]), 2.0), 1e-6, "%s tyre rate %.0f N/m" % [row[0], tu.tyre_rate])
 
 
 func test_ackermann_turns_the_inner_wheel_more() -> void:

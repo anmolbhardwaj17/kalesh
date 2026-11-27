@@ -1,33 +1,33 @@
 {
-  "_doc": "P2-357: end pose, speed, wheel spin and suspension of the platform cars' replay in game/tests/test_vehicle_replay.gd, recorded before the cheaper vehicle step (main f13fc788); recorded again for the P2-342 drive feel tune of ladder_suv (final drive 3.91, shift 0.25 s, launch 1,600 rpm, the 9.6 m geometric circle), with no step code changed. Positions in metres, euler in radians, speed in m/s, spin in rad/s, susp_x in m.",
+  "_doc": "P2-357: end pose, speed, wheel spin and suspension of the platform cars' replay in game/tests/test_vehicle_replay.gd, recorded before the cheaper vehicle step (main f13fc788). Positions in metres, euler in radians, speed in m/s, spin in rad/s, susp_x in m.",
   "ticks": 600,
   "runs": {
     "suv_mule": {
       "ok": true,
       "pos": [
-        57.957836151123,
-        0.68085777759552,
-        -39.8921546936035
+        57.9829483032227,
+        0.680857717990875,
+        -39.9535026550293
       ],
       "euler": [
-        -0.0228506624698639,
-        -1.26584982872009,
-        0.000000133213902131502
+        -0.0228506289422512,
+        -1.26450216770172,
+        0.0000000326048024135162
       ],
-      "speed": -2.51097846031189,
+      "speed": -2.50712418556213,
       "spin": [
-        -4.65566349029541,
-        -4.65566349029541,
-        -5.14533138275146,
-        -5.14532279968262
+        -4.64519691467285,
+        -4.64519739151001,
+        -5.13442945480347,
+        -5.13441801071167
       ],
       "susp_x": [
-        0.0332278460264206,
-        0.0332276672124863,
-        -0.0276062935590744,
-        -0.0276064723730087
+        0.0332277566194534,
+        0.0332276970148087,
+        -0.0276063531637192,
+        -0.0276063531637192
       ],
-      "script_ms": 0.0621471571906355
+      "script_ms": 0.0326705685618729
     }
   }
 }

@@ -1340,13 +1340,13 @@
           "params": {
             "cars": ["hatch_balloono", "sedan_desire", "mpv_yatriga", "suv_bichhoo"],
             "speeds": [20, 40, 60],
-            "judge": ["hatch_balloono", "sedan_desire", "mpv_yatriga"],
+            "judge": ["hatch_balloono", "sedan_desire", "mpv_yatriga", "suv_bichhoo"],
             "maxCycles": 1.5,
             "maxRiseMm": 60
           }
         }
       ],
-      "_note": "P2-549. The ride over a kerb and a median in the course scene (the ride lane, course.gd RIDE_*): each car at 20, 40 and 60 km/h, input only (vehicle(run, {test: ride})): heave, rise, pitch, wheel travel, airborne ticks and settle per event (up the 0.15 m kerb, off it, over the 1.2 m median). The small cars (mono_fwd: Balloono, Desire, Yatriga) are judged: every event settles within 1.5 cycles, no launch (the body under 60 mm over the highest ground a tyre stands on), no wheel off the ground climbing the kerb at 40 km/h; the Bichhoo (ladder_suv, untouched) is printed for comparison. Then the Balloono's frame sequence over the median at 40 km/h in the chase camera (car_ride_ride_0 to _5)."
+      "_note": "P2-549. The ride over a kerb and a median in the course scene (the ride lane, course.gd RIDE_*): each car at 20, 40 and 60 km/h, input only (vehicle(run, {test: ride})): heave, rise, pitch, wheel travel, airborne ticks and settle per event (up the 0.15 m kerb, off it, over the 1.2 m median). The small cars (mono_fwd: Balloono, Desire, Yatriga) are judged: every event settles within 1.5 cycles, no launch (the body under 60 mm over the highest ground a tyre stands on), no wheel off the ground climbing the kerb at 40 km/h; P2-563: the Bichhoo (ladder_suv, now with wheelhouse_m and hop_hz) is judged too. Then the Balloono's frame sequence over the median at 40 km/h in the chase camera (car_ride_ride_0 to _5)."
     },
     {
       "name": "suv_motion",

@@ -147,7 +147,12 @@ func test_swap_body_moves_hardpoints_and_keeps_ride() -> void:
 func test_arch_cuts_bump_travel() -> void:
 	var nb := _mule()
 	nb.arch_centre_up_m = 0.04
-	var r := ChassisFit.fit(_chassis(), nb)
+	# the cut itself, on an axle with no wheelhouse behind the lip (P2-563 gave ladder_suv wheelhouse_m)
+	var ch := _chassis().duplicate(true)
+	(ch.front as Dictionary).erase("wheelhouse_m")
+	var with_house := ChassisFit.fit(_chassis(), nb)
+	t.ok(with_house.ok and float(with_house.report.arch.front.bumpCutM) == 0.0, "a 0.10 m wheelhouse keeps the bump travel (P2-563)")
+	var r := ChassisFit.fit(ch, nb)
 	t.ok(r.ok, "fits with a cut")
 	var cut := float(r.report.arch.front.bumpCutM)
 	# spare = 0.42 - (0.369 + 0.10 - 0.04) = -0.009: cut 0.034 m
