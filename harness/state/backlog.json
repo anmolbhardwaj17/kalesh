@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:53:36.922Z",
+  "updated": "2026-11-27T19:54:42.995Z",
   "phases": [
     {
       "id": "P0",
@@ -24638,7 +24638,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-635 (merged): on lane s3815.3:1 an auto queued 6.4 m behind the empty car for all 60 s never moved over (find which _move_over check fails), and that staging pick's kerb-side camera stands inside a hedge; golden_pd01_solid staging failed 'no car or auto stood in a red queue' 2 of 3 at load 50 to 74 (main also showed it once at 6d6f03dc): run 3 quiet runs on main to prove a load flake or fix it."
+      ],
       "created": "2026-11-27T17:50:59.400Z",
       "type": "bug"
     },
