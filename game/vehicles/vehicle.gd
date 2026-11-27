@@ -196,6 +196,7 @@ func _step(dt: float) -> void:
 	_steer_angles()
 	for i in _n:
 		if _hit[i] == 0:
+			wheel_drive[i] = 0.0
 			continue
 		var nrm := _nrm[i]
 		var r := _r[i]
@@ -236,6 +237,7 @@ func _step(dt: float) -> void:
 			wheel_slip[i] = s.y
 			wheel_locked[i] = 1 if locked or (s.x == 0.0 and absf(v_roll) > 0.1) else 0
 		fi = fk
+		wheel_drive[i] = fk / dt if eng != 0.0 else 0.0
 		side *= k
 		var jf := f * fi
 		sum_j += jf

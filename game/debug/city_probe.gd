@@ -168,6 +168,9 @@ func hook(a: Array) -> Dictionary:
 		"tris":
 			# the triangle dump for the coplanar overlap audit (P2-076, shimmer_tris.gd)
 			return _child("ShimmerTris", "res://debug/shimmer_tris.gd").dump(o)
+		"lod":
+			# (P2-012) the far rings: what they hold, triangles drawn against the no-LOD estimate, {far: bool} the A/B
+			return load("res://debug/far_probe.gd").run(city, o)
 		"boards":
 			# (P2-362) the shop board census: every front board of the live tiles against its bay's room (board_census.gd)
 			return load("res://debug/board_census.gd").run(city, o)

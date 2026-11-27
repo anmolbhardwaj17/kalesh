@@ -27,6 +27,8 @@ const SHARES := ["mass.front_share", "steering.ackermann", "brakes.front_share",
 ## The ranges a body may stretch the chassis to: [low, high].
 const RANGES := ["fit.wheelbase_m", "fit.track_front_m", "fit.track_rear_m", "fit.ground_clearance_m", "fit.tyre_radius_m"]
 const LAYOUTS := ["front", "rear", "all"]
+## The numbers of an engine's own gearbox (P2-447), all above 0.
+const GEARBOX_NUMBERS := ["reverse", "final_drive", "efficiency", "shift_up_rpm", "shift_down_rpm", "shift_time_s"]
 
 
 ## {spec, errors}: the parsed file and what is wrong with it (empty when it is good).
@@ -110,6 +112,9 @@ static func engine_errors(e: Variant, p: String) -> Array[String]:
 			errs.append("chassis_missing:%s.%s" % [p, k])
 	if errs.is_empty() and float(e.idle_rpm) >= float(e.redline_rpm):
 		errs.append("chassis_bad:%s.redline_rpm" % p)
+	# an engine's own gearbox (P2-447): the same fields as the chassis's
+	if e.has("gearbox"):
+		errs.append_array(gearbox_errors(e.gearbox, p + ".gearbox"))
 	var curve: Variant = e.get("torque_nm")
 	if not (curve is Array) or (curve as Array).size() < 2:
 		errs.append("chassis_bad:%s.torque_nm" % p)
@@ -120,6 +125,31 @@ static func engine_errors(e: Variant, p: String) -> Array[String]:
 			errs.append("chassis_bad:%s.torque_nm" % p)
 			break
 		last = float(pt[0])
+	return errs
+
+
+## The named errors of an engine's own gearbox block (P2-447): every number of the chassis gearbox, ratios falling.
+static func gearbox_errors(g: Variant, p: String) -> Array[String]:
+	var errs: Array[String] = []
+	if not (g is Dictionary):
+		errs.append("chassis_bad:" + p)
+		return errs
+	for k: String in GEARBOX_NUMBERS:
+		var v: Variant = g.get(k)
+		if v == null:
+			errs.append("chassis_missing:%s.%s" % [p, k])
+		elif not _is_num(v) or float(v) <= 0.0 or (k == "efficiency" and float(v) > 1.0):
+			errs.append("chassis_bad:%s.%s" % [p, k])
+	var ratios: Variant = g.get("ratios")
+	var last := INF
+	if not (ratios is Array) or (ratios as Array).is_empty():
+		errs.append("chassis_bad:%s.ratios" % p)
+	else:
+		for r: Variant in ratios:
+			if not _is_num(r) or float(r) <= 0.0 or float(r) >= last:
+				errs.append("chassis_bad:%s.ratios" % p)
+				break
+			last = float(r)
 	return errs
 
 

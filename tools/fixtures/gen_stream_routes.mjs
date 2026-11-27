@@ -51,15 +51,18 @@ const across = polyline([...leg('india_gate', 'ito_crossing'), ...leg('ito_cross
 // the closed lap ends where it starts: the last leg stops before the first piece, and the first point closes it
 const loopIds = [...leg('india_gate', 'connaught_place'), ...leg('connaught_place', 'india_gate').slice(1, -1)];
 const loop = polyline(loopIds);
+// P2-012: Connaught Place to the ITO crossing (the far ring's speed drive, city_lod_140)
+const cpIto = polyline(leg('connaught_place', 'ito_crossing'));
 if (Math.hypot(loop[0][0] - loop[loop.length - 1][0], loop[0][2] - loop[loop.length - 1][2]) > 30) throw new Error('the loop does not close');
 loop.push(loop[0]);
 const out = {
-  _doc: 'Scripted routes and staging points for the streaming scenarios (P1-019), written by tools/fixtures/gen_stream_routes.mjs from the lane graph of the baked pilot tiles. World metres [x, y, z] (east +X, north -Z), every point on a drawn lane at its height. places: named places snapped to the nearest lane at grade (`at`; `world` is the place itself, `offM` how far the lane is). routes.across: one way from India Gate to the Red Fort by the ITO crossing. routes.loop: a closed lap India Gate, Connaught Place and back, about 8.2 km: two laps in 5 minutes at 200 km/h (the last point is the first). Rerun the tool after a bake that changes game/world/tiles.hash.',
+  _doc: 'Scripted routes and staging points for the streaming scenarios (P1-019), written by tools/fixtures/gen_stream_routes.mjs from the lane graph of the baked pilot tiles. World metres [x, y, z] (east +X, north -Z), every point on a drawn lane at its height. places: named places snapped to the nearest lane at grade (`at`; `world` is the place itself, `offM` how far the lane is). routes.across: one way from India Gate to the Red Fort by the ITO crossing. routes.cp_ito: Connaught Place to the ITO crossing (P2-012, city_lod_140). routes.loop: a closed lap India Gate, Connaught Place and back, about 8.2 km: two laps in 5 minutes at 200 km/h (the last point is the first). Rerun the tool after a bake that changes game/world/tiles.hash.',
   bakeHash: index.bakeHash,
   places,
   routes: {
     across: { lengthM: Math.round(lengthOf(across)), points: across },
     loop: { lengthM: Math.round(lengthOf(loop)), closed: true, points: loop },
+    cp_ito: { lengthM: Math.round(lengthOf(cpIto)), points: cpIto },
   },
 };
 fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
