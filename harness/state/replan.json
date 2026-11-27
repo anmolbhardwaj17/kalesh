@@ -1523,6 +1523,18 @@
         "by": "orchestrator",
         "note": "Added P2-634 (cars lane): working indicators for the player (keys, auto cancel, hazards) and traffic (signal before turns and lane changes)."
       }
+    },
+    {
+      "id": "RP-123",
+      "msg": "mmwzcw9lj",
+      "text": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+      "at": "2026-11-27T19:12:22.525Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T19:12:22.525Z",
+        "by": "orchestrator",
+        "note": "Signed all 246 unsigned target board frames with the owner's words; decisions.md 2026-11-28: target boards from dated photos are approved by his standing words, no more sign notices; N47 to N50 resolved."
+      }
     }
   ]
 }
