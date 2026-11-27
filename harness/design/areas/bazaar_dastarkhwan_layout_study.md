@@ -43,3 +43,7 @@ Matched: the old_city_lanes block grain and the zone placed south-west of Gate 1
 ## Checkable facts
 
 Not written yet. This file is named `bazaar_dastarkhwan_layout_study.md`, not `bazaar_dastarkhwan_layout.md`, on purpose: the study gate (`studygate.mjs`) and its test count every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it to `bazaar_dastarkhwan_layout.md` when the zone sheet adds both. A facts file `bazaar_dastarkhwan_layout_facts.json` needs `bazaar_dastarkhwan` as a drawn area of `harness/data/areas/areas.geojson` (the file lists 11 areas; this zone has none), so the zone sheet task (P2-594 to P2-600) adds the drawn area and the facts together.
+
+## Zone sheet check (P2-596, 2026-11-28)
+
+Checked against OSM and the signed network: the food road [1] is Matia Mahal (w266885602, 5 m between the walls' platforms, 6 to 8 m wall to wall), from Jama Masjid Gate 1 [0.4, 4.085] south to Chitli Qabar [0.401, 3.841]; the side lanes [2] run east and west of it (2.5 to 6 m, and 1.8 m back galis). The hub dhaba [4] is the PD.json place [0.42, 3.9]; the lane mouth [3] is the back gali mouth [0.406, 3.978]. A famous kebab house stands by Gate 1 on Kalan Mahal Road at [0.42, 4.049] (OSM node/2106101596, real name not used), just north of the PD-09 box. The zone sheet is the place `pd09` of `harness/data/blueprints/chandni_chowk_galis.json`, its facts are `pd09_*` in `chandni_chowk_galis_layout_facts.json`; this file keeps its `_study` name until the PD-09 fronts task draws the area (plan_B2.json B2-PD09-F).
