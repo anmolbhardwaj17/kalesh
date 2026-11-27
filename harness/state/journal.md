@@ -848,3 +848,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:50 [P2-549] added: Baleno bounces when it crosses a divider or kerb: suspension tune for the small cars (type vehicle)
 - 2026-11-27 15:50 [P2-550] added from note mmwyty9fb (triage broken): Baleno bounces over a divider
 - 2026-11-27 15:50 mentor message mmwyty9fb handled (triage broken): Added P2-549 at priority 1: measure and tune the small cars' suspension over kerbs and dividers (the front drive chassis still has stand-in ride numbers); it goes in the car lane next, before the exhaust fix.
+- 2026-11-27 15:50 [P2-550] skipped: Duplicate of P2-549 (same owner note, made by the inbox triage)
