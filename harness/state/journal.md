@@ -864,3 +864,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:57 [P2-556] added: Edge layer in the stylised look: walls, gates, booms and barricades from the material library (type look)
 - 2026-11-27 15:57 [P2-472] edited: desc+, accept+
 - 2026-11-27 15:57 [P2-473] edited: title, desc+
+- 2026-11-27 15:57 [P2-557] added: Ridge and Sanjay Van forest: road edge crowns and one canopy mass per tile (type look)
