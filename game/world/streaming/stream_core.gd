@@ -101,6 +101,12 @@ var _burst_read_ms := -1.0
 var _burst_frames := 0
 var _burst_job_ms := 0.0
 var _burst_job_worst := {}
+## (P2-518) the burst's reads: [tile id, ms from the burst's start to the task's start, to its collect, its job ms]
+var _burst_reads: Array = []
+## (P2-518) the burst's longest gap between two steps (a frame's draw and everything else) and longest step, ms at ms
+var _burst_gap := [0, 0]
+var _burst_step := [0, 0]
+var _step_end := 0
 
 
 func setup(tile_index: RefCounted) -> void:
@@ -183,6 +189,9 @@ func warp(pos: Vector3) -> void:
 	_burst_frames = 0
 	_burst_job_ms = 0.0
 	_burst_job_worst = {}
+	_burst_reads = []
+	_burst_gap = [0, 0]
+	_burst_step = [0, 0]
 
 
 ## One frame of the core: finished reads, the plan when the focus moved, new reads, then the queue under its cap.
@@ -199,12 +208,21 @@ func step() -> void:
 		_job_done(job)
 	if burst:
 		_burst_frames += 1
+		var at := int((Time.get_ticks_usec() - _burst_usec) / 1000)
+		var gap := int((t0 - _step_end) / 1000) if _step_end > _burst_usec else 0
+		var took := int((Time.get_ticks_usec() - t0) / 1000)
+		if gap > _burst_gap[0]:
+			_burst_gap = [gap, at]
+		if took > _burst_step[0]:
+			_burst_step = [took, at]
 		if _burst_read_ms < 0.0 and _reading.is_empty() and _to_read.is_empty():
 			_burst_read_ms = float(Time.get_ticks_usec() - _burst_usec) / 1000.0
 	if burst and ring_ready():
 		burst = false
-		last_burst = {"ms": float(Time.get_ticks_usec() - _burst_usec) / 1000.0, "readMs": maxf(_burst_read_ms, 0.0), "frames": _burst_frames, "jobMsMax": _burst_job_ms, "jobWorst": _burst_job_worst}
+		last_burst = {"ms": float(Time.get_ticks_usec() - _burst_usec) / 1000.0, "readMs": maxf(_burst_read_ms, 0.0), "frames": _burst_frames, "jobMsMax": _burst_job_ms, "jobWorst": _burst_job_worst, "reads": _burst_reads.duplicate(), "gapMax": _burst_gap.duplicate(), "stepMax": _burst_step.duplicate()}
+		BootProfile.burst(last_burst)
 	frame_ms = float(Time.get_ticks_usec() - t0) / 1000.0
+	_step_end = Time.get_ticks_usec()
 
 
 ## True when every tile the map has inside the full ring around the focus is live (a refused tile counts: it will
@@ -325,10 +343,14 @@ func _start_reads() -> void:
 			"key": next, "id": str(index.tiles[next].id), "state": READING, "bytes": int(index.tiles[next].bytes), "view": {},
 			"parts": {}, "pending": 0, "cancelled": false, "task": -1, "job": job,
 		}
+		e["t0"] = Time.get_ticks_usec()
 		tiles[next] = e
 		_reading.append(next)
 		if threaded:
-			e.task = WorkerThreadPool.add_task(_read_job.bind(job), false, "tile %s" % e.id)
+			# (P2-518) high priority while the city boots: low priority tasks get only a share of the pool's threads, and
+			# the room images' and the kit scan's group tasks started at the setup held them, so the first ring's tiles
+			# waited about 1 s before their jobs began (world.boot.bursts[].reads); teleports stay low priority
+			e.task = WorkerThreadPool.add_task(_read_job.bind(job), burst and BootProfile.booting(), "tile %s" % e.id)
 		else:
 			_read_job(job)
 
@@ -385,6 +407,8 @@ func _collect() -> void:
 		if burst and float(out.get("job_us", 0)) / 1000.0 > _burst_job_ms:
 			_burst_job_ms = float(out.get("job_us", 0)) / 1000.0
 			_burst_job_worst = {"tile": e.id, "systems": out.get("sys_us", {})}
+		if burst:
+			_burst_reads.append([e.id, int((int(e.get("t0", 0)) - _burst_usec) / 1000), int((Time.get_ticks_usec() - _burst_usec) / 1000), int(float(out.get("job_us", 0)) / 1000.0)])
 		totals.readMsMax = maxf(totals.readMsMax, ms)
 		totals.readMsSum += ms
 		if e.cancelled:
