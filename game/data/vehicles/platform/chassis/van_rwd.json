@@ -2,6 +2,7 @@
   "_doc": "Chassis spec van_rwd (harness/design/VEHICLE_PLATFORM.md section 2, P2-447): a small one box van, the engine under the front seats, rear drive through a live axle on leaf springs (the Ekko on the Eeco, P2-446). The shell is the body's mass; this file is the running gear. Its fit ranges hold the van_ekko sheet with at least 3 percent to spare (game/tests/test_small_chassis.gd prints the table). The car file picks the engine (engine: <id>); the engine entry carries its own gearbox (a stand-in set: no published ratios were found). Units: metres, kilograms, newtons, seconds, rpm. Front is -Z, right is +X, up is +Y, never mirrored. Ranges are [low, high].",
   "id": "van_rwd",
   "name": "Small van, engine under the front seats, rear drive",
+  "frame": "monocoque",
   "fit": {
     "_doc": "From the van_ekko sheet: wheelbase 2.35 m, tracks 1.28 and 1.29 m, ground clearance 0.16 m, tyre radius 0.292 m (155 R13 LT); each range reaches at least 3 percent past them.",
     "wheelbase_m": [2.25, 2.45],

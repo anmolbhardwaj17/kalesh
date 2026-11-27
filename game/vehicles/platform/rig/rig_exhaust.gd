@@ -57,8 +57,31 @@ static func route(L: Dictionary) -> Dictionary:
 	var over := r + 0.04 + bump + OVER_AXLE + PIPE_R
 	# the silencer low behind the axle, toward the exit's side (inboard of the rear tyre, behind its full reach)
 	var sx := s * SILENCER_X
+	# a monocoque car (P2-527, rig_mono.gd): the down pipe leaves the engine's rear face (engineZ: across the front, or
+	# under the front seats on the van), the pipe passes over the twist beam at its full bump, the van's silencer sits
+	# inboard of its leaf spring
+	var k: Dictionary = L.get("kinds", {})
+	var ez := zf + 0.0
+	var cat_z := zf + 1.0
+	var cat_len := 0.38
+	if str(k.get("frame", "ladder")) == "monocoque":
+		ez = float(L.engineZ)
+		cat_z = maxf(zf + 1.0, ez + 0.66)
+		cat_len = clampf(zr - 0.62 - cat_z, 0.15, 0.38)
+		if str(k.rear) == "twist_beam":
+			# the beam's top (its section 0.032 over its axis) at full bump, where it rides: TB_FRAC of the hub's travel
+			over = r + 0.03 + 0.032 + bump * 0.72 + OVER_AXLE + PIPE_R + 0.03
+		elif str(k.rear) == "leaf_axle":
+			sx = s * 0.17
+	# the manifold's span along the car: on the block's side (ladder: the block over the front axle), or ending at the
+	# monocoque engine's rear face (ez), where the down pipe leaves it
+	var mz := [zf - 0.22, zf + 0.22]
+	var p0 := ez + 0.2
+	if str(k.get("frame", "ladder")) == "monocoque":
+		mz = [ez - 0.30, ez + 0.04]
+		p0 = ez + 0.02
 	var pipe := [
-		Vector3(x, 0.60, zf + 0.20), Vector3(x, 0.52, zf + 0.47), Vector3(x, 0.30, zf + 0.62), Vector3(x, low, zf + 0.80),
+		Vector3(x, 0.60, p0), Vector3(x, 0.52, p0 + 0.27), Vector3(x, 0.30, p0 + 0.42), Vector3(x, low, p0 + 0.60),
 		Vector3(x, low, zr - 0.55), Vector3(x, low + 0.03, zr - 0.45), Vector3(x, over - 0.06, zr - 0.24),
 		Vector3(x, over, zr - 0.12), Vector3(x, over, zr + 0.08), Vector3(lerpf(x, sx, 0.3), SILENCER_Y + 0.15, zr + 0.18),
 		Vector3(lerpf(x, sx, 0.8), SILENCER_Y + 0.02, zr + 0.26), Vector3(sx, SILENCER_Y, zr + SIL_Z0 + 0.04),
@@ -68,11 +91,11 @@ static func route(L: Dictionary) -> Dictionary:
 	var tip_a := exit - Vector3(0, 0, TIP_LEN)
 	var t1 := Vector3(lerpf(sx, exit.x, 0.4), lerpf(SILENCER_Y, exit.y, 0.5), lerpf(sil_b.z, tip_a.z, 0.55))
 	var tail := [Vector3(sx, SILENCER_Y - 0.005, sil_b.z - 0.02), t1, tip_a + Vector3(0, 0, 0.02)]
-	var mx := s * 0.26
+	var mx := s * (0.26 if mz[0] == zf - 0.22 else 0.20)
 	return {
 		"side": s, "exit": exit, "pipe": pipe, "tail": tail,
-		"manifold": [Vector3(minf(mx, s * (RUN_X + 0.03)), 0.55, zf - 0.22), Vector3(maxf(mx, s * (RUN_X + 0.03)), 0.66, zf + 0.22)],
-		"cat": [Vector3(x, low + 0.01, zf + 1.0), Vector3(x, low + 0.01, zf + 1.38), CAT_R],
+		"manifold": [Vector3(minf(mx, s * (RUN_X + 0.03)), 0.55, mz[0]), Vector3(maxf(mx, s * (RUN_X + 0.03)), 0.66, mz[1])],
+		"cat": [Vector3(x, low + 0.01, cat_z), Vector3(x, low + 0.01, cat_z + cat_len), CAT_R],
 		"silencer": [sil_a, sil_b, SILENCER_R],
 		"tip": [tip_a, exit, float(ex.get("tipM", 0.06)) * 0.5],
 		"hangers": [
@@ -94,9 +117,9 @@ static func add(g: Geo, L: Dictionary) -> void:
 	g.box(m[0], m[1])
 	# four runners from the head to the log
 	var s: float = R.side
-	var zf: float = L.zf
+	var m0: float = (m[0] as Vector3).z
 	for k in 4:
-		var z := zf - 0.165 + 0.11 * k
+		var z := m0 + 0.055 + (0.11 if (m[1] as Vector3).z - m0 > 0.4 else 0.075) * k
 		g.box(Vector3(minf(s * 0.255, s * 0.3), 0.62, z - 0.025), Vector3(maxf(s * 0.255, s * 0.3), 0.71, z + 0.025))
 	g.set_paint(PIPE, Geo.CLS_METAL, 0.65)
 	g.pipe(R.pipe, PIPE_R, 8)

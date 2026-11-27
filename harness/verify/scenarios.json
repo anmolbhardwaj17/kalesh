@@ -691,6 +691,23 @@
       "_note": "P2-326. The visible running gear of suv_mule in the car bay (load('carbay'): a concrete pad with an inspection pit, the bare chassis). Staged only by car('block') (a block under a wheel or the frame, then the car settles by physics); the drive is real inputs. At ride, with a 0.10 m block under the front left wheel and with the frame on a stand (wheels hanging): the drawn hub within 3 mm of the physics wheel, the drawn coil within 5 mm of the physics length, loaded tyres on the ground within 5 mm (car('rig')); full right lock: inner minus outer 2 to 6 degrees; car('stats') in bay_front34: one wheel 1,800 triangles or less, the gear without wheels 4,500, 18 draw calls; at 40 km/h the drawn wheels turn within 2 percent of the road speed and the rear wheels stop within 0.2 s under the handbrake. Shots bay_wheel_fl_*, bay_under_*, bay_side_* (ride, block_fl, frame_stand), bay_front_lock, bay_front34, bay_drive_40, bay_handbrake."
     },
     {
+      "name": "platform_mono_rig",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_mono_rig.js",
+          "timeout": 600000,
+          "params": {
+            "expect": {
+              "hatch_mule": {"frame": "monocoque", "front": "strut", "rear": "twist_beam", "prop": false},
+              "van_mule": {"frame": "monocoque", "front": "strut", "rear": "leaf_axle", "prop": true},
+              "suv_bichhoo": {"frame": "ladder", "front": "wishbone", "rear": "coil_axle", "prop": true}
+            }
+          }
+        }
+      ],
+      "_note": "P2-527. The running gear picked by the chassis file (game/vehicles/platform/rig/rig.gd from the chassis front.kind, rear.kind, frame and drive): hatch_mule (mono_fwd) MacPherson struts, a twist beam, drive shafts and no prop shaft; van_mule (van_rwd) struts, a live axle on leaf springs and a short prop shaft; suv_bichhoo (ladder_suv) the P2-326 rig unchanged. In the car bay per car: car('stats').kinds, the drawn hubs and springs against the physics at ride, on a 0.10 m block under the front left wheel and at full right lock (hub 3 mm, spring 5 mm, loaded tyres 5 mm), one wheel 1,800 triangles, the gear without wheels 4,500, the bare chassis 20 draw calls (strut rig) or 18 (ladder rig). Shots p2527_<car>_*: the bare chassis from the pit and the arches close, the body close front, side and rear."
+    },
+    {
       "name": "platform_engine",
       "query": "style=none",
       "steps": [
