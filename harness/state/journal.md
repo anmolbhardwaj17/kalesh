@@ -1149,3 +1149,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 02:21 [P2-634] start (attempt 1): Working indicators: the player's turn signals and hazards, and traffic signalling its turns and lane changes
 - 2026-11-28 02:27 [P2-640] added: Road studs: retro-reflective cat's eyes on edge and lane lines, solar blinking studs on expressways and rich areas, broken or missing in poorer areas (type look)
 - 2026-11-28 02:27 [P2-640] tagged: lane map, look auto
+- 2026-11-28 02:27 replan RP-126 from note mmwzgpwa8: applied: Added P2-640 (road studs by area grade), map lane, priority 2
+- 2026-11-28 02:27 mentor message mmwzgpwa8 handled (triage direction): Yes, road studs (cat's eyes). Added P2-640: reflective studs that shine in your and traffic's headlights, glowing blinking solar studs on expressways and rich areas, gaps and broken ones in poorer areas, none in galis. Your photo is noted as the shape to match.
