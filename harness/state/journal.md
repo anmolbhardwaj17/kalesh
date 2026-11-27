@@ -785,3 +785,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 11:53 [P2-510] start (attempt 1): Landmarks, kits and textures loaded by district: video memory under 1.2 GB
 - 2026-11-27 11:54 [P2-530] start (attempt 1): Car lane: small car rig left over: row cost, full lock end stop, steering rack and tie rods
 - 2026-11-27 12:12 [P2-532] added: Car lane: ladder rig steering linkage, and small car cost with a body on (type vehicle)
+- 2026-11-27 12:19 [P2-530] partial: Row cost needs a body pack (box mules); ladder rig has no steering linkage yet; car cost with body on not measured (follow-up P2-532, lane cars)
