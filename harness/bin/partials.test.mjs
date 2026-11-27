@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { laneOf, isLookWork, holdReason, debtList, followupChain, countedPartials } from './partials.mjs';
+import { laneOf, isLookWork, holdReason, debtList, followupChain, countedPartials, prepCandidates, LANES } from './partials.mjs';
 
 vi.setConfig({ testTimeout: 30000 });
 
@@ -155,6 +155,50 @@ describe('task.mjs partial', () => {
     for (const id of ids) expect(main).not.toContain(id);
     expect(run('next').stdout.split('\n')[0]).toBe('TASK P2-323  [P2] Car step 0: wheels'); // no lane: the old behaviour, every lane
     for (const id of ids) expect(run('show', id).stdout).toContain('"lane": "cars"');
+  });
+
+  it('the district prep lane: tagged prep tasks go only to next --lane prep, never to main; wrong flags exit 2 (P2-578)', () => {
+    expect(LANES).toContain('prep');
+    const b = backlog();
+    b.tasks = [
+      task('P2-002', 'Golden street signs follow-up', { priority: 4 }),
+      task('P2-367', 'PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views', { priority: 2, lane: 'main' }),
+      task('P2-368', 'ST-01 zone study (Ajmeri Gate forecourt): blueprint, facts', { priority: 2, lane: 'main' }),
+      task('P2-390', 'CP-05 zone study (Pahadi Market on Janpath): blueprint, facts', { priority: 2, lane: 'main', status: 'done' }),
+      task('P2-582', 'District reference, Purani Dilli: area sheets, layout studies and dated photos for PD-03', { priority: 2 }),
+      task('P2-594', 'Batch zone sheets B1 (Old city galis): PD-04, PD-05, PD-06: blueprint places', { priority: 2 }),
+      task('P2-595', 'Batch zone sheets B5 (Janpath and the Hailey lanes): CP-04, CP-06, CP-07', { priority: 3, deps: ['P2-594'] }),
+      task('P2-600', 'Area pass: District reference shops (not a prep title)', { priority: 3 }),
+    ];
+    writeBacklog(b);
+    const ids = prepCandidates(backlog()).map((t) => t.id);
+    expect(ids).toEqual(['P2-367', 'P2-368', 'P2-582', 'P2-594', 'P2-595']); // open only, title prefix or the named studies
+    // Untagged: prep titles infer main, so a street builder would take them (why the tags matter).
+    expect(laneOf(backlog().tasks.find((t) => t.id === 'P2-582'))).toBe('main');
+    expect(run('next', '--lane', 'main').stdout.split('\n')[0]).toContain('P2-367');
+    expect(run('next', '--lane', 'prep').stdout.split('\n')[0]).toMatch(/^PHASE_GATE|^STUCK|^ALL_PHASES|^$/);
+    for (const id of ids) expect(run('tag', id, '--lane', 'prep').stdout).toContain(`${id}: lane prep`);
+    const prep = run('next', '--lane', 'prep').stdout;
+    expect(prep.split('\n')[0]).toBe('TASK P2-367  [P2] PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views');
+    const main = run('next', '--lane', 'main').stdout;
+    expect(main.split('\n')[0]).toBe('TASK P2-600  [P2] Area pass: District reference shops (not a prep title)');
+    for (const id of ids) expect(main).not.toContain(id);
+    expect(ids.filter((id) => run('show', id).stdout.includes('"lane": "prep"'))).toHaveLength(ids.length);
+    // A prep partial holds only prep look work: lane main look work still goes out.
+    setStatus('P2-368', 'done');
+    expect(run('partial', 'P2-368', '--reason', 'r', '--followup', 'P2-594').stdout).toContain('lane prep');
+    expect(run('next', '--lane', 'main').stdout.split('\n')[0]).toContain('P2-600');
+    // Wrong flags print the usage and exit 2 before the state is opened; --help exits 0.
+    const before = fs.readFileSync(file('state', 'backlog.json'), 'utf8');
+    for (const a of [['next', '--lanes', 'prep'], ['next', '--lane'], ['next', '--lane', 'moon'], ['next', 'extra'], ['tag', 'P2-582', '--lane', 'moon'],
+      ['tag', 'P2-582'], ['tag', 'P2-582', '--lane', 'prep', '--bogus'], ['tag', '--lane', 'prep'], ['tag', 'P2-582', '--look', 'maybe']]) {
+      const r = run(...a);
+      expect(r.status, a.join(' ')).toBe(2);
+      expect(r.stderr, a.join(' ')).toMatch(/^ {2}(next|tag) /m);
+    }
+    expect(run('next', '--help')).toMatchObject({ status: 0 });
+    expect(run('tag', '--help').stdout).toContain('--lane main|map|reel|cars|prep|auto');
+    expect(fs.readFileSync(file('state', 'backlog.json'), 'utf8')).toBe(before);
   });
 
   it('a legacy partial is debt but holds nothing; one counted partial per lane unless chained or forced', () => {

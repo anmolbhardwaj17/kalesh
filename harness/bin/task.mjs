@@ -23,12 +23,13 @@ import { studyGate, loadStudyContext } from './studygate.mjs';
 const HELP = `Harness task CLI
 
   status [--json]                 Compact state: phase, counts, next task, inbox, blocked
-  next [--lane main|map|reel|cars] Print the next task to work on (of one lane with --lane), or a sentinel:
+  next [--lane ${LANES.join('|')}] Print the next task to work on (of one lane with --lane), or a sentinel:
                                     RESUME <id>                a task was left in progress
                                     PHASE_NEEDS_PLANNING <P>   active phase has no tasks, or its planned flag is false: spawn planner
                                     PHASE_GATE <P>             all tasks done: run the phase gate
                                     STUCK <P>                  only blocked/waiting tasks remain
                                     ALL_PHASES_DONE            run: task.mjs gate --final
+                                  A wrong flag or lane prints this block and exits 2
   show <id>                       Full task JSON
   brief <id> [--role builder|verifier|director|editor] [--area "<READ_MAP heading>"] [--report <file>]
   brief --gate <P> [--report <file>]
@@ -49,7 +50,7 @@ const HELP = `Harness task CLI
   done <id> --summary "..." [--force-deps "reason"]
                                   Mark done, journal it (on a partial task: closes the partial). Same dependency rule as start
   deps-report                     Tasks closed (done or partial) while a dependency was still open, and tasks forced with --force-deps
-  partial <id> --reason "..." --followup <id> [--summary "..."] [--lane main|map|reel|cars] [--legacy] [--force]
+  partial <id> --reason "..." --followup <id> [--summary "..."] [--lane ${LANES.join('|')}] [--legacy] [--force]
                                   A task merged below its bar (P2-129): status partial, not done. One counted partial per
                                   lane: while a lane has one, next holds new look, area and prop work of that lane (the
                                   follow-up and non-look tasks still go out). Gates fail while a partial is open. --legacy
@@ -57,7 +58,8 @@ const HELP = `Harness task CLI
                                   A second counted partial in a lane is refused unless it continues the first one's
                                   follow-up chain, or --force (recorded)
   partials [--all]                Open partials (debt) with their follow-up chains; --all adds closed ones
-  tag <id> [--lane main|map|reel|cars|auto] [--look yes|no|auto]   Set a task's lane or look-work flag (else inferred from the title)
+  tag <id> [--lane ${LANES.join('|')}|auto] [--look yes|no|auto]   Set a task's lane or look-work flag (else inferred from the title;
+                                  lanes cars and prep only by tag). A wrong flag prints this line and exits 2
   fail <id> --reason "..."        Back to todo with the reason (3rd failure => blocked)
   block <id> --reason "..."       Mark blocked
   unblock <id> [--note "..."]     Back to todo, attempts reset
@@ -126,11 +128,29 @@ const startUsageError = () => {
   if (args._[1] === undefined) return { exit: 2, text: `start: which task?\n${startUsage()}` };
   return null;
 };
+// P2-578: next and tag take only their own flags; a wrong flag (or --lane with no value) prints the command's help lines and
+// exits 2 before the state is opened. --help prints them and exits 0.
+const CMD_FLAGS = { next: ['lane'], tag: ['lane', 'look'] };
+const cmdUsage = (c) => { const l = HELP.split('\n'); const s = l.findIndex((x) => x.startsWith(`  ${c} `)); let e = s + 1; while (e < l.length && /^ {4,}/.test(l[e])) e++; return l.slice(s, e).join('\n'); };
+const cmdUsageError = () => {
+  if (!CMD_FLAGS[cmd]) return null;
+  const bad = Object.keys(args).filter((k) => k !== '_' && k !== 'help' && !CMD_FLAGS[cmd].includes(k)).map((k) => `--${k}`);
+  const extra = args._.slice(cmd === 'tag' ? 2 : 1).map(String);
+  if (bad.length || extra.length) return { exit: 2, text: `${cmd}: unknown ${[...bad, ...extra].join(' ')}\n${cmdUsage(cmd)}` };
+  if (args.help !== undefined) return { exit: 0, text: cmdUsage(cmd) };
+  if (args.lane === true) return { exit: 2, text: `${cmd}: --lane needs a value\n${cmdUsage(cmd)}` };
+  if (cmd === 'tag' && args._[1] === undefined) return { exit: 2, text: `tag: which task?\n${cmdUsage(cmd)}` };
+  const lane = args.lane === undefined ? null : String(args.lane);
+  if (lane && !LANES.includes(lane) && !(cmd === 'tag' && lane === 'auto')) return { exit: 2, text: `${cmd}: unknown lane ${lane} (lanes: ${LANES.join(', ')}${cmd === 'tag' ? ', auto' : ''})\n${cmdUsage(cmd)}` };
+  if (cmd === 'tag' && !lane && (args.look === undefined || args.look === true)) return { exit: 2, text: `tag: which lane or look?\n${cmdUsage(cmd)}` };
+  if (cmd === 'tag' && args.look !== undefined && !['yes', 'no', 'auto'].includes(String(args.look))) return { exit: 2, text: `tag: --look yes|no|auto\n${cmdUsage(cmd)}` };
+  return null;
+};
 // P2-114: every command that writes state runs as one state write: lock the state tree, sync it to main, change the files
 // there and, when the command ends well, commit "state: ..." and push it to main (harness/bin/statestore.mjs). The files are
 // the same from every checkout and no task branch carries them. `done` lands its state early (before the slow process reap).
 const READ_ONLY = new Set([undefined, 'help', '--help', 'status', 'next', 'show', 'inbox', 'gate', 'partials', 'deps-report', 'stages', 'brief']);
-const readOnlyCmd = () => READ_ONLY.has(cmd) || ((cmd === 'promise' || cmd === 'replan') && (args._[1] === undefined || args._[1] === 'list')) || (cmd === 'inbox-ack' && (args.help === true || args._[1] === '--help' || unknownAckFlags(args).length > 0)) || startUsageError() !== null;
+const readOnlyCmd = () => READ_ONLY.has(cmd) || ((cmd === 'promise' || cmd === 'replan') && (args._[1] === undefined || args._[1] === 'list')) || (cmd === 'inbox-ack' && (args.help === true || args._[1] === '--help' || unknownAckFlags(args).length > 0)) || startUsageError() !== null || cmdUsageError() !== null;
 let stateOpen = false;
 function landState(ok = true) {
   if (!stateOpen) return;
@@ -338,9 +358,10 @@ switch (cmd) {
   }
 
   case 'next': {
+    { const ue = cmdUsageError(); if (ue) { (ue.exit ? console.error : print)(ue.text); process.exit(ue.exit); } }
     const b = loadBacklog();
     const lane = args.lane && args.lane !== true ? String(args.lane) : null;
-    if (lane && !LANES.includes(lane)) { console.error(`next --lane <${LANES.join('|')}>`); process.exit(2); }
+    if (lane && !LANES.includes(lane)) { console.error(`next: unknown lane ${lane}\n${cmdUsage('next')}`); process.exit(2); }
     const nx = computeNext(b, lane, { replan: openReplan(loadReplan()) });
     const heldNote = nx.held?.length ? `\n\nHeld by an open partial (P2-129): ${nx.held.map((h) => h.t.id).join(', ')}\n  ${[...new Set(nx.held.map((h) => h.why))].join('\n  ')}` : '';
     if (nx.sentinel === 'RESUME') print(`RESUME ${nx.task.id}\n(This task was in progress when the last session stopped. Check git status, then continue or restart it.)\n\n${fmtTask(nx.task, b)}`);
@@ -498,10 +519,11 @@ switch (cmd) {
 
   case 'tag': {
     // Lane and look-work flags for the partial limit (P2-129); without them both are inferred from the title (partials.mjs).
+    { const ue = cmdUsageError(); if (ue) { (ue.exit ? console.error : print)(ue.text); process.exit(ue.exit); } }
     const b = loadBacklog(); const t = taskById(b, args._[1]);
     const str = (v) => (v && v !== true ? String(v) : null);
     const lane = str(args.lane); const look = str(args.look);
-    if (!lane && !look) { console.error('tag <id> [--lane main|map|reel|cars|auto] [--look yes|no|auto]'); process.exit(2); }
+    if (!lane && !look) { console.error(`tag: which lane or look?\n${cmdUsage('tag')}`); process.exit(2); }
     if (lane) {
       if (lane === 'auto') delete t.lane; else if (LANES.includes(lane)) t.lane = lane;
       else { console.error(`unknown lane ${lane} (lanes: ${LANES.join(', ')}, auto)`); process.exit(2); }

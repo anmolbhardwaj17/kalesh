@@ -133,6 +133,27 @@ describe('studygate.mjs pure logic', () => {
     expect(zoneStatus('PD-01', c).frames.entries).not.toContain('pd02_chowk_east');
   });
 
+  it('the real repo: PD-07 has its place pd07 in chandni_chowk_galis and its own board entry in three lights, shared with PD-05 and PD-06 (P2-367)', () => {
+    const c = loadStudyContext(REPO);
+    const s = zoneStatus('PD-07', c);
+    expect(s.parts.find((p) => p.area === 'chandni_chowk_galis').places).toEqual([{ zone: 'PD-07', place: 'pd07' }]);
+    expect(s.frames.entries).toEqual(['pd07_old_city_lane']);
+    for (const z of ['PD-05', 'PD-06']) expect(zoneStatus(z, c).frames.entries).toContain('pd07_old_city_lane');
+    expect(zoneStatus('PD-01', c).frames.entries).not.toContain('pd07_old_city_lane');
+  });
+
+  it('the real repo: ST-01 has its place st01 in gb_road_ajmeri_gate and CP-05 its place cp05 in janpath, each with its own board entry in three lights (P2-368, P2-390)', () => {
+    const c = loadStudyContext(REPO);
+    for (const [zone, area, place, entry] of [['ST-01', 'gb_road_ajmeri_gate', 'st01', 'st01_transit_forecourt'], ['CP-05', 'janpath', 'cp05', 'cp05_janpath_market']]) {
+      const s = zoneStatus(zone, c);
+      expect(s.parts.find((p) => p.area === area).places).toEqual([{ zone, place }]);
+      expect(s.frames.entries).toEqual([entry]);
+    }
+    // neither entry reaches the neighbour that shares its area
+    expect(zoneStatus('ST-02', c).frames.entries).not.toContain('st01_transit_forecourt');
+    expect(zoneStatus('CP-04', c).frames.entries).not.toContain('cp05_janpath_market');
+  });
+
   it('a broken facts file or blueprint counts as missing; an open-ground blueprint with only clear rings counts', () => {
     fs.writeFileSync(path.join(root, 'harness/design/areas/alpha_layout_facts.json'), JSON.stringify(factsFile('alpha', ['XA-01'], [])));
     fs.writeFileSync(path.join(root, 'harness/data/blueprints/gamma.json'), '{ not json');

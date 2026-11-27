@@ -1,0 +1,168 @@
+{
+ "_doc": "The nine rough views of RP-96 step 1 (scenario city_rough_views, P2-553): each grey fly place with the car lane at grade nearest it (tools/fixtures/gen_far_routes.mjs), where the view is staged.",
+ "compositeHash": "0f00522c911119",
+ "places": [
+  {
+   "id": "ix_ridge_cross",
+   "name": "Upper Ridge Road at the cross link",
+   "x": -2448.4,
+   "z": -1942.8,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s1527.3:6",
+    "offM": 0.6,
+    "at": [
+     -2448.01,
+     248.27,
+     -1942.34
+    ],
+    "heading": 0.344
+   }
+  },
+  {
+   "id": "lm_hanuman_statue",
+   "name": "Hanuman statue",
+   "x": -1778.4,
+   "z": -2882.8,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s572.3:1",
+    "offM": 6.1,
+    "at": [
+     -1782.76,
+     236.8,
+     -2878.58
+    ],
+    "heading": -1.088
+   }
+  },
+  {
+   "id": "lm_kashmere_gate",
+   "name": "Kashmere Gate",
+   "x": 571.6,
+   "z": -5462.8,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s2200.3:1",
+    "offM": 31.4,
+    "at": [
+     577.78,
+     214.73,
+     -5431.97
+    ],
+    "heading": 1.361
+   }
+  },
+  {
+   "id": "ix_nizamuddin",
+   "name": "Nizamuddin: Mathura Road and the Lodhi Road flyover",
+   "x": 1691.6,
+   "z": 2977.2,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s8439.6:0",
+    "offM": 73.1,
+    "at": [
+     1640.68,
+     213.59,
+     3029.64
+    ],
+    "heading": -0.153
+   }
+  },
+  {
+   "id": "join_vikas_marg",
+   "name": "Vikas Marg: the 197 m join east of the bridge",
+   "x": 3291.6,
+   "z": -1212.8,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s1201.4:0",
+    "offM": 96.4,
+    "at": [
+     3387.66,
+     206.59,
+     -1205.24
+    ],
+    "heading": 1.702
+   }
+  },
+  {
+   "id": "ix_dhaula_kuan",
+   "name": "Dhaula Kuan cloverleaf",
+   "x": -3618.4,
+   "z": 1807.2,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s559.1:1",
+    "offM": 16.7,
+    "at": [
+     -3632.8,
+     246.73,
+     1815.56
+    ],
+    "heading": 2.582
+   }
+  },
+  {
+   "id": "t3_fork",
+   "name": "Terminal 3: the fork of the forecourt",
+   "x": -6158.4,
+   "z": 4007.2,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s0.2:0",
+    "offM": 5.6,
+    "at": [
+     -6157.62,
+     224.45,
+     4012.71
+    ],
+    "heading": -1.608
+   }
+  },
+  {
+   "id": "ix_cyber_city",
+   "name": "Cyber City junction and underpass",
+   "x": -6118.4,
+   "z": 6517.2,
+   "headingDeg": 0,
+   "heightM": 140,
+   "lane": {
+    "id": "f:s344.1:1",
+    "offM": 4,
+    "at": [
+     -6115.31,
+     240.61,
+     6519.66
+    ],
+    "heading": 3.034
+   }
+  },
+  {
+   "id": "lm_qutub_minar",
+   "name": "Qutub Minar (hero landmark)",
+   "x": -1968.4,
+   "z": 6377.2,
+   "headingDeg": 0,
+   "heightM": 180,
+   "lane": {
+    "id": "f:s283.3:1",
+    "offM": 121.5,
+    "at": [
+     -2073,
+     251.18,
+     6315.4
+    ],
+    "heading": -2.908
+   }
+  }
+ ]
+}

@@ -10,6 +10,13 @@ describe('baked libraries offline step', () => {
     expect(stepArgs([])).toEqual([]);
     expect(() => stepArgs(['--all'])).toThrow(/unknown argument/);
   });
+  it('adds the composite city when it is on disk, unless another folder or --no-city is named (P2-553)', () => {
+    expect(stepArgs([], { city: true })).toEqual(['--city=res://world/tiles_city/']);
+    expect(stepArgs(['--only', 'infra'], { city: true })).toEqual(['--only=infra', '--city=res://world/tiles_city/']);
+    expect(stepArgs(['--tiles', 'res://world/test_tiles/'], { city: true })).toEqual(['--tiles=res://world/test_tiles/']);
+    expect(stepArgs(['--no-city'], { city: true })).toEqual([]);
+    expect(stepArgs([], { city: false })).toEqual([]);
+  });
   it('fails on an engine or script error or a missing closing line', () => {
     const done = 'bake_libs: kits built 0, wrote 0, kept 8 (20 ms)\nbake_libs: done in 144 ms\n';
     expect(failed(done, 0)).toBe(false);

@@ -10,6 +10,7 @@ extends RefCounted
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Gate := preload("res://world/landmarks/recipes/red_fort_gate.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 
 ## The coping on the top of the moat's outer bank (P2-440; C5 people sit on it, C7 a low red coping on the grass):
 ## its height over the ground at the band's edge, its width (its inner face this far inside the band, the rest out on
@@ -44,15 +45,15 @@ const WASH_LIGHT := Color("#704740")
 ## The wall's ground floods on the moat's bed (P2-440 round 2, the critic on rf_moat_bridge_night: "a cream flood
 ## washes the near grass bank and bed, about a third of the frame, no visible lamp"): each throws this share of a
 ## flood's ground spill over a pool this fraction of its size (flood_light.gd note_fitting `reach`: the pool is gone
-## some 4.4 m out, the bank's toe stands 6.4 m out from the fitting).
+## some 1.8 m out since P2-547's round pool, the bank's toe stands 6.4 m out from the fitting).
 const FLOOD_SPILL := 0.4
 const FLOOD_REACH := 0.55
 ## A moat flood's pool ends this far short of the outer bank's toe; one with less room than MIN_REACH throws none (the
 ## round 1 pool at the barbican's end lay on the bank: the band's end is a bank too).
 const FLOOD_CLEAR_M := 0.5
 const FLOOD_MIN_REACH := 0.2
-## The spill's light is gone this far out from its fitting at reach 1 (flood_light.gd spill_texture).
-const SPILL_GONE_M := 8.0
+## The spill's light is gone this far out from its fitting at reach 1 (flood_light.gd POOL_R, P2-547's round pool).
+const SPILL_GONE_M := FloodLight.POOL_R
 
 
 ## The tops of the moat's outer banks (`_bank_lines` of every ring of the kit's moat), against the city wall's `runs`.

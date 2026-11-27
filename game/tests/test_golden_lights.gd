@@ -119,7 +119,7 @@ func test_tree_crowns_keep_clear_of_lamp_heads() -> void:
 
 
 ## P2-441 (owner walk 2026-11-26): a lit face's nearest flood fitting (flood_light.gd faces), the fittings and faces a
-## recipe notes, the spill's falloff from the fitting (round 2: clamped, faint at the face's foot, gone 10 m out), a
+## recipe notes, the spill (P2-547: a round, smooth, small pool, _pool_is_round_and_smooth), a
 ## plinth's group throwing one spill, and the far wash's foot and top on a washed part.
 func test_flood_fittings_faces_and_spill() -> void:
 	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
@@ -134,21 +134,7 @@ func test_flood_fittings_faces_and_spill() -> void:
 	t.ok(faces.size() == 2, "both faces listed")
 	t.ok(absf(float(faces[0][2]) - 1.4) < 0.01, "a face with its floods in front: nearest fitting 1.4 m (%s)" % faces[0][2])
 	t.ok(float(faces[1][2]) > 20.0, "a face with no fitting near is told (%s m)" % faces[1][2])
-	var img: Image = FL.spill_texture().get_image()
-	# the fitting at v SPILL_BACK over the box's depth; 1.5 m toward the face, 10 m out (the night checks' samples)
-	var depth: float = FL.SPILL_BACK + FL.SPILL_OUT
-	var row := func(zm: float) -> int: return clampi(int((zm + FL.SPILL_BACK) / depth * 64.0), 0, 63)
-	var at_fit := img.get_pixel(32, row.call(0.0)).r
-	var near := img.get_pixel(32, row.call(-1.5)).r
-	var face := img.get_pixel(32, row.call(-4.0)).r
-	var out10 := img.get_pixel(32, row.call(8.9)).r
-	t.ok(near > 0.5 and near >= at_fit * 0.9 and near > face and face > 0.05, "the spill is strongest round the fitting, dimmer under its housing, faint at the face's foot (%.2f, %.2f, %.2f)" % [at_fit, near, face])
-	t.ok(near > out10 * 6.0 and out10 < 0.08, "gone by 9 m out (%.2f against %.2f near)" % [out10, near])
-	var peak := 0.0
-	for y in 64:
-		for x in 64:
-			peak = maxf(peak, img.get_pixel(x, y).r)
-	t.ok(peak <= 1.0 and img.get_pixel(1, row.call(-1.5)).r < near * 0.3, "clamped at 1 and soft at its ends along the face (peak %.2f)" % peak)
+	_pool_is_round_and_smooth(FL)
 	t.ok(FL.SPILL_NORMAL_FADE >= 0.65, "steep faces (a moat's wall, a batter) take no spill")
 	var g := RefCounted.new()
 	for i in 3:
@@ -156,6 +142,55 @@ func test_flood_fittings_faces_and_spill() -> void:
 	var shares := (g.get_meta("fittings") as Array).map(func(f: Array) -> float: return float(f[4]))
 	t.ok(shares == [0.0, 3.0, 0.0], "a plinth's group throws one spill, on its middle housing")
 	t.ok(FL.OWN.has("niche") and FL.OWN.has("glow"), "lamp-lit niches and lenses keep their own surface at every level")
+
+
+## P2-547 (owner 2026-11-27, "lights inside Redford look very fake ... ground just beneath it or next to it doesn't glow
+## smoothly. Plus, these lights are expanding all where"): a flood's ground pool is round (the same light at the same
+## distance any way round), falls off smoothly (its light at full night, through the decal's warm colour, steps under
+## 0.08 in sRGB luma between 10 cm rings over a dark lawn), is black over the outer band of its square box (no box edge
+## from any view), small (gone by POOL_R), and its peak stays under the washed face's light.
+func _pool_is_round_and_smooth(FL: GDScript) -> void:
+	var img: Image = FL.spill_texture().get_image()
+	var n := img.get_width()
+	var half := n * 0.5
+	var r_px: float = half * FL.POOL_EDGE
+	# round: along the box's side and along its diagonal at the same distance from the middle
+	var worst := 0.0
+	for f in [0.2, 0.4, 0.6, 0.8]:
+		var d: float = r_px * f
+		var side := img.get_pixel(int(half + d), int(half)).r
+		var diag := img.get_pixel(int(half + d * 0.7071), int(half + d * 0.7071)).r
+		worst = maxf(worst, absf(side - diag))
+	t.ok(worst < 0.04, "the pool is round: side and diagonal agree within 0.04 (%.3f)" % worst)
+	# no box edge: black on every pixel of the box's outer band (past POOL_EDGE of its half side)
+	var rim := 0.0
+	for y in n:
+		for x in n:
+			if Vector2(x + 0.5 - half, y + 0.5 - half).length() > r_px + 1.5:
+				rim = maxf(rim, img.get_pixel(x, y).r)
+	t.ok(rim == 0.0, "black over the box's outer band: no box edge reads (brightest %.3f)" % rim)
+	# smooth: luma (Rec. 709 on sRGB) of the lawn plus the pool at full night, between 10 cm rings out from the middle
+	var e: float = FL.SPILL_E
+	var col: Color = FL.SPILL_COLOR
+	var lawn := 0.012
+	var radius: float = FL.POOL_R
+	var step := 0.0
+	var prev := -1.0
+	var peak := 0.0
+	var rr := 0.0
+	while rr <= radius + 0.5:
+		var v: float = FL.pool(rr / radius) * e
+		var c := Color(lawn + v * col.srgb_to_linear().r, lawn + v * col.srgb_to_linear().g, lawn + v * col.srgb_to_linear().b).linear_to_srgb()
+		var luma := 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+		peak = maxf(peak, luma)
+		if prev >= 0.0:
+			step = maxf(step, absf(luma - prev))
+		prev = luma
+		rr += 0.1
+	t.ok(step <= 0.08, "falls off smoothly: largest luma step between 10 cm rings %.3f (0.08 at most)" % step)
+	t.ok(FL.pool(1.0) == 0.0 and FL.pool(0.5) > 0.2 and FL.pool(0.5) < FL.pool(0.25), "bright round the foot, gone at its radius (%.2f at half)" % FL.pool(0.5))
+	t.ok(FL.POOL_R <= 4.0 and FL.GATE_POOL_R <= 4.5, "small pools: gone by %.1f m (a gate's plinth %.1f m)" % [FL.POOL_R, FL.GATE_POOL_R])
+	t.ok(e <= 0.3, "a pool's light about the washed face's, not a hot spot: emission %.2f at full night" % e)
 
 
 ## P2-462 (checkpoint 2026-11-26, city_mirror: 359 fort spill decals at scale (-1, -1, -1)): a flood's spill decal is

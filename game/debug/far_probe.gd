@@ -15,6 +15,12 @@
 ##                      Walks the scene once (about 10 ms): call it before a measured window. Then a call is a loop
 ##                      over index rows (well under 1 ms, `probeMs`).
 ##   {far: bool}        shows or hides the far rings (the cost A/B: the same view with and without them).
+##   {skyhole: "a" | "b" | "read"}  (P2-554) the sky below the horizon, in three calls with frames between: "a" sets
+##                      the background black (ambient, reflections and the fog's sky share held fixed, so the city
+##                      draws the same in both), "b" keeps that frame and sets it white, "read" compares the two and
+##                      puts the environment back. A pixel that changed is background (sky); {below, rows, horizonY,
+##                      width, height, worstColumn} counts those under the horizon line (the projection of a level
+##                      look), one pixel of slack for the anti-aliased line.
 ##   {watch: true, everyS: 1, radius}  samples itself every everyS of sim from the game's own frame (no hook round
 ##                      trip per sample: a call a second during city_lod_140's recording landed a frame over 33 ms);
 ##                      {watch: false} stops and answers {samples: [{t, drawn, noLod, noLodBase, cut, cutBase, tiles,
@@ -39,6 +45,8 @@ static func run(city: Node, o: Dictionary) -> Dictionary:
 		far.visible = bool(o.far)
 	if o.has("watch"):
 		return _set_watch(city, o)
+	if o.has("skyhole"):
+		return _skyhole(city, str(o.skyhole))
 	var folder: String = city.index.layers
 	if _cal.get("folder", "") != folder:
 		_cal = {"folder": folder, "counts": _counts(folder)}
@@ -183,3 +191,83 @@ static func _watch_tick(city: Node, w: Dictionary) -> void:
 	(w.samples as Array).append({"t": snappedf(SimClock.t, 0.1), "drawn": r.drawnTris, "noLod": r.noLod.tris, "noLodBase": r.noLod.base,
 		"cut": snappedf(r.cut, 0.0001), "cutBase": snappedf(r.cutBase, 0.0001), "tiles": r.noLod.tiles,
 		"shells": (f as Dictionary).shells.shown if f is Dictionary else 0, "focus": r.focus, "probeMs": r.probeMs})
+
+
+## (P2-554) the sky-below-the-horizon count: the saved environment and the first frame between the three calls
+static var _hole := {}
+
+
+static func _skyhole(city: Node, step: String) -> Dictionary:
+	var vp := city.get_viewport()
+	var cam := vp.get_camera_3d()
+	if cam == null:
+		return {"ok": false, "error": "city(lod, skyhole): no camera"}
+	var env: Environment = cam.environment if cam.environment != null else vp.world_3d.environment
+	if env == null:
+		return {"ok": false, "error": "city(lod, skyhole): no environment"}
+	match step:
+		"a":
+			_hole = {"env": env, "saved": {"background_mode": env.background_mode, "background_color": env.background_color,
+				"background_energy_multiplier": env.background_energy_multiplier, "ambient_light_source": env.ambient_light_source,
+				"ambient_light_color": env.ambient_light_color, "reflected_light_source": env.reflected_light_source,
+				"fog_sky_affect": env.fog_sky_affect, "fog_aerial_perspective": env.fog_aerial_perspective, "glow_enabled": env.glow_enabled}}
+			env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+			env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+			env.fog_sky_affect = 0.0
+			env.fog_aerial_perspective = 0.0
+			env.glow_enabled = false
+			env.background_mode = Environment.BG_COLOR
+			env.background_energy_multiplier = 1.0
+			env.background_color = Color.BLACK
+			return {"ok": true, "result": {"step": "a"}}
+		"b":
+			if _hole.is_empty():
+				return {"ok": false, "error": "city(lod, skyhole): call a first"}
+			_hole.a = vp.get_texture().get_image()
+			env.background_color = Color.WHITE
+			return {"ok": true, "result": {"step": "b"}}
+		"read":
+			if not _hole.has("a"):
+				return {"ok": false, "error": "city(lod, skyhole): call a and b first"}
+			var b := vp.get_texture().get_image()
+			var a: Image = _hole.a
+			var saved: Dictionary = _hole.saved
+			for k: String in saved:
+				env.set(k, saved[k])
+			_hole = {}
+			a.convert(Image.FORMAT_RGBA8)
+			b.convert(Image.FORMAT_RGBA8)
+			var w := mini(a.get_width(), b.get_width())
+			var h := mini(a.get_height(), b.get_height())
+			# the horizon line: where a level look from the camera lands on screen (a camera with no roll)
+			var fwd := -cam.global_transform.basis.z
+			var flat := Vector3(fwd.x, 0.0, fwd.z)
+			var hy := -1.0
+			if flat.length() > 1e-4 and not cam.is_position_behind(cam.global_position + flat.normalized() * 1000.0):
+				hy = cam.unproject_position(cam.global_position + flat.normalized() * 1000.0).y * float(h) / vp.get_visible_rect().size.y
+			var y0 := clampi(floori(hy) + 2, 0, h) if hy >= 0.0 else 0
+			var below := 0
+			var rows := {}
+			var cols := PackedInt32Array()
+			cols.resize(w)
+			var da := a.get_data()
+			var db := b.get_data()
+			var bpp := da.size() / (a.get_width() * a.get_height())
+			for y in range(y0, h):
+				var row := 0
+				for x in w:
+					var i := (y * a.get_width() + x) * bpp
+					if int(db[i]) - int(da[i]) + int(db[i + 1]) - int(da[i + 1]) + int(db[i + 2]) - int(da[i + 2]) > 192:
+						row += 1
+						cols[x] += 1
+				if row > 0:
+					rows[y] = row
+				below += row
+			var worst := 0
+			for x in w:
+				if cols[x] > cols[worst]:
+					worst = x
+			return {"ok": true, "result": {"below": below, "rows": rows.size(), "firstRow": rows.keys().min() if not rows.is_empty() else -1,
+				"horizonY": snappedf(hy, 0.1), "width": w, "height": h, "worstColumn": [worst, cols[worst] if w > 0 else 0],
+				"camera": [snappedf(cam.global_position.x, 0.1), snappedf(cam.global_position.y, 0.1), snappedf(cam.global_position.z, 0.1)], "far": cam.far}}
+	return {"ok": false, "error": "city(lod, skyhole): step a, b or read"}

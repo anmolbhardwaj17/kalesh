@@ -945,3 +945,119 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 19:13 mentor message mmwz14gtb handled (triage answer): Session cleared. Resuming the four builders from their working trees now.
 - 2026-11-27 19:39 [P2-572] added: PD-02 gurudwara polish: forecourt reads as asphalt, flat repeated windows, khaki block east of it (type landmark)
 - 2026-11-27 19:42 [P2-371] done: Round 2: Sis Ganj Sahib front in the owner's white marble (new Lib.surface image option), large gold domes at the front corners seen from the Chowk as in photo C7, gateway passage with door leaves, lantern and gilded hall door, forecourt and steps, sandstone fountain plinth, pd02_dome_from_east re-aimed; main merged in, one layers pass. Checked: test:godot ok (builder 510 passed; orchestrator rerun on 4533b26b exit 0), LANDMARK levels 9713/1355/763/721 signature tier, worship true, combatArena false, zone views 0 console errors; orchestrator read pd02_gurudwara_front_day and p2371_side_by_side_day. Left (P2-572): forecourt reads as asphalt in shade, flat repeated window rows, khaki neighbour block, night re-shots; critic score for lm_gurudwara at the next checkpoint.
+- 2026-11-27 19:43 [P2-372] start (attempt 1): PD-02 street dressing by recipe and points, with the M04 main road scooter route kept clear
+- 2026-11-27 19:48 [P2-573] added: Undrawn wheel contacts on city_far_drive: probe blind spot or real holes in the rim and frame (type system)
+- 2026-11-27 19:48 [P2-553] partial: city_far_drive (real inputs) fails on 207 to 217 undrawn wheel contacts (0.5 percent), first on the rim; probe blind spot or real hole not proven (follow-up P2-573, lane map)
+- 2026-11-27 19:49 [P2-554] start (attempt 1): Far city rings on the whole map: shells and skyline for the frame, a ground skirt past the edge
+- 2026-11-27 19:50 [P2-574] added: Course 0 to 100 runs quick for every small car (Tribe 19 percent, Desire, Yatriga, Balloono 7 to 9 percent) (type vehicle)
+- 2026-11-27 19:52 [P2-452] partial: mpv_tribe_accel 13.98 s against 14.75 to 19.95: the course runs quick for every small car (7 to 9 percent), so the fix is in the course model (P2-574), not this pack; forced past the one-partial-per-lane rule for that reason. Critic score and the quiet perf window still due (follow-up P2-574, lane cars)
+- 2026-11-27 19:52 [P2-453] start (attempt 1): Imported car 6 of 6: 2020 Maruti Suzuki Alto 800 as hatch_aalu through the body intake, with its own wheels
+- 2026-11-27 19:57 [P2-547] done: Flood fittings' box-shaped spill decals replaced by small round pools (flood_light.gd pool(), POOL_R 3.2 m, gate 3.6 m, soft edge); moat spill radius follows. Owner's view (16 m over the inner lawns at the Chhatta Chowk) before and after: square 13 x 10 m patches at 0.97 luma gone, round pools about 6 m across at 0.58 against the face wash 0.47; straight-down pool_rings largest ring step 0.046 (limit 0.08). test_golden_lights 4/4, Godot suite 511/511, typecheck and build ok, 0 console errors. verify --quick red only on the known inspector test P2-560 (vitest 2474/2475). Checked (orchestrator): pool_rings vitest 2/2, test_golden_lights 4/4 rerun, before/after sheet and the straight-down shot read. Polish: inner floods stand about 7 m off the faces they wash (P2-308); floods under the Chhatta Chowk roof at z -4278; moat view not re-shot.
+- 2026-11-27 19:58 mentor message mmwz2tr8k handled (triage answer): Two tracks. Rough whole map (map lane) now: far rings, then road surfaces, ground by district, verges, trees, a fly menu for every district, then plain building masses (P2-554, P2-567, P2-469 to P2-475). Full quality zones: PD-02 Chandni Chowk now (P2-372 to P2-375), then PD-07 Kagazi Bazaar and ST-01 Ajmeri Gate; CP-05 Connaught Place is the fourth, sized from those three.
+- 2026-11-27 19:59 [P2-546] start (attempt 1): Traffic slides sideways when it changes lane or passes the player: steer, turn the body, then go
+- 2026-11-27 20:00 [P2-575] added: Route fixtures stale after the P2-371 bake: regenerate stream_routes, city_routes and city_paths for bake 05ec4734077f47 (type tooling)
+- 2026-11-27 20:00 [P2-575] start (attempt 1): Route fixtures stale after the P2-371 bake: regenerate stream_routes, city_routes and city_paths for bake 05ec4734077f47
+- 2026-11-27 20:01 [P2-575] done: P2-371 rebaked the pilot in lane2 (05ec4734077f47) without regenerating the route fixtures, and the main checkout still held bake 0bc6df466336bd. Cloned lane2's tiles into the main checkout (old set kept in the scratchpad), ran gen_stream_routes, gen_city_routes and gen_city_paths. Checked: tileset.mjs check TILES ok 389 tiles, no FIXTURE STALE; snapshot.mjs of 9f3b7415 ok (godot import ok).
+- 2026-11-27 20:03 [P2-576] added from note mmwz2ziyn (triage broken): Traffic shoves the player's empty car out of its way instead of stopping and going round it
+- 2026-11-27 20:03 mentor message mmwz2ziyn handled (triage broken): Got it. Filed as a priority 1 bug: traffic will treat your empty car as an obstacle, stop behind it and steer round it (or queue on a narrow road), and never push it. It follows the lane change fix that is running now.
+- 2026-11-27 20:03 [P2-576] deps now: P2-546
+- 2026-11-27 20:06 mentor message mmwz33hkx handled (triage answer): Two full district builds at once would collide on the shared pilot bake and the machine is at load 11 to 12 of 12 cores. Proposed instead: a fifth lane for the next districts' zone studies (PD-07, ST-01, CP-05), light work, so their builds start the moment PD-02 is done. Waiting for a yes.
+- 2026-11-27 20:09 replan RP-120 from note mmwz37hcq: applied: DISTRICT PREP LANE on (project rules Modes, decisions.md): a fifth agent audits ZONE_BATCHES.md against all 82 blocks, then runs the zone studies in batch order, P2-367, P2-368, P2-390 first.
+- 2026-11-27 20:09 mentor message mmwz37hcq handled (triage direction): Started: a district prep lane. First a full audit of the district plan against all 82 blocks so nothing is missed, then the zone studies in batch order.
+- 2026-11-27 20:09 [P2-577] added: District plan audit: every one of the 82 blocks in the zone batches, with nothing missed (type planner)
+- 2026-11-27 20:09 [P2-577] start (attempt 1): District plan audit: every one of the 82 blocks in the zone batches, with nothing missed
+- 2026-11-27 20:25 added 43 tasks: P2-578, P2-579, P2-580, P2-581, P2-582, P2-583, P2-584, P2-585, P2-586, P2-587, P2-588, P2-589, P2-590, P2-591, P2-592, P2-593, P2-594, P2-595, P2-596, P2-597, P2-598, P2-599, P2-600, P2-601, P2-602, P2-603, P2-604, P2-605, P2-606, P2-607, P2-608, P2-609, P2-610, P2-611, P2-612, P2-613, P2-614, P2-615, P2-616, P2-617, P2-618, P2-619, P2-620
+- 2026-11-27 20:25 [P2-579] tagged: lane auto, look false
+- 2026-11-27 20:25 [P2-580] tagged: lane auto, look false
+- 2026-11-27 20:25 [P2-581] tagged: lane auto, look false
+- 2026-11-27 20:26 [P2-582] edited: accept
+- 2026-11-27 20:26 [P2-583] edited: accept
+- 2026-11-27 20:26 [P2-584] edited: accept
+- 2026-11-27 20:26 [P2-585] edited: accept
+- 2026-11-27 20:26 [P2-586] edited: accept
+- 2026-11-27 20:26 [P2-587] edited: accept
+- 2026-11-27 20:26 [P2-588] edited: accept
+- 2026-11-27 20:26 [P2-589] edited: accept
+- 2026-11-27 20:26 [P2-590] edited: accept
+- 2026-11-27 20:26 [P2-591] edited: accept
+- 2026-11-27 20:26 [P2-592] edited: accept
+- 2026-11-27 20:26 [P2-621] added: Quiet window perf for the whole map: stream_far_200, far_ring_cost_dk, boot cost and the perf scenario (type system)
+- 2026-11-27 20:27 [P2-593] edited: accept
+- 2026-11-27 20:27 [P2-554] partial: Perf not judged: every number taken at load 11 to 31 with five other agents running (far_ring_cost and boot cost unrun or noisy; stream_far_200 3 frames over 33 ms at load 22). Forced past the one-partial-per-lane rule because only a quiet window can close it, and the lanes are kept busy by the owner's request. (follow-up P2-621, lane map)
+- 2026-11-27 20:28 [P2-567] start (attempt 1): Whole map join: carve frame roads through the pilot ground at bridged ends, the M1147 mouth posts, boot cost of the city index
+- 2026-11-27 20:36 [P2-577] done: ZONE_BATCHES.md rewritten: coverage table 82 of 82 blocks (79 in 25 batches, 3 solo; reach A 67, S 8, H 7), all 67 missions map to batches, 31 owner picks, 41 landmarks, 31 Metro and 10 rail stations, 22 interchanges and 5 corridors each have a block; every batch names study, build and gate tasks; 43 tasks added (P2-578 prep lane tag, P2-579 to P2-581 real buildings beyond the pilot, P2-582 to P2-593 district references, P2-594 to P2-620 batch zone sheets); estimate 721 to 1,179 street hours, 24 to 39 days on both street lanes; 3 DEFERRED rows. Checked (orchestrator): the coverage one-liner prints 82 of 82, missing none, 67 of 67 missions.
+- 2026-11-27 20:39 [P2-578] start (attempt 1): Lane prep in the task tool: next, tag and partials know the district prep lane
+- 2026-11-27 20:39 [P2-367] start (attempt 1): PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views, gali target frames, delta kinds, light slot
+- 2026-11-27 20:43 [P2-622] added: npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs) (type bug)
+- 2026-11-27 20:43 [P2-622] start (attempt 1): npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs)
+- 2026-11-27 20:46 [P2-622] done: asset_library.mjs sync added lm_gurudwara (P2-371 had regenerated the reality catalog without a sync). asset_plan.test.mjs 13 of 13 (was 2 failed), sync covers 262 of 262 catalog kinds. The entry keeps the default sandstone slots: the material library has no marble material (the front is kit_stone with the owner's marble image); P2-572 can add one.
+- 2026-11-27 20:54 [P2-623] added: Checkpoint 2026-11-27 records: critic scores for lm_gurudwara and veh_mpv_tribe, the last two route fixtures for bake 05ec4734077f47 (type tooling)
+- 2026-11-27 20:54 [P2-623] start (attempt 1): Checkpoint 2026-11-27 records: critic scores for lm_gurudwara and veh_mpv_tribe, the last two route fixtures for bake 05ec4734077f47
+- 2026-11-27 20:55 [P2-623] done: Critic records from the checkpoint (lm_gurudwara 6.81 fail, veh_mpv_tribe 7.19) and stream_routes_pd01.json, district_routes.json regenerated for bake 05ec4734077f47. Checked: worstcase.test.mjs 17/17.
+- 2026-11-27 20:55 [P2-624] added: A plain building stands inside the gurudwara's landmark zone (pilot_place test red) and a flat khaki block spoils the first sight of Sis Ganj Sahib (type bug)
+- 2026-11-27 20:56 [P2-625] added: material_audit: 4 console errors 'Parameter material is null' in verify --quick (type bug)
+- 2026-11-27 21:09 [P2-582] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-583] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-584] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-585] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-586] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-587] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-588] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-589] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-590] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-591] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-592] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-593] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-594] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-595] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-596] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-597] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-598] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-599] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-600] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-601] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-602] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-603] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-604] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-605] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-606] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-607] tagged: lane prep, look auto
+- 2026-11-27 21:10 [P2-608] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-609] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-610] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-611] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-612] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-613] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-614] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-615] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-616] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-617] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-618] tagged: lane prep, look auto
+- 2026-11-27 21:11 [P2-619] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-620] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-367] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-368] tagged: lane prep, look auto
+- 2026-11-27 21:12 [P2-390] tagged: lane prep, look auto
+- 2026-11-27 21:15 [P2-578] done: Lane prep in partials.mjs (tag only, never inferred; prepCandidates), task.mjs next and tag refuse bad flags with usage and exit 2, agents.mjs and the dashboard know prep. 42 prep tasks tagged by the orchestrator (P2-367, P2-368, P2-390, P2-582 to P2-620); next --lane prep gives P2-367, next --lane main gives P2-372. Checked (orchestrator): vitest partials and agents in the 49/49 run; a bad lane exits 2. PR 342.
+- 2026-11-27 21:16 [P2-367] partial: studygate says PD-07 blueprint MISSING: a blueprint counts only when it draws (restyle ring, blocks or clear rings), which is a bake input the prep lane may not change; P2-376 adds the restyle and rebakes (follow-up P2-376, lane prep)
+- 2026-11-27 21:16 [P2-368] start (attempt 1): ST-01 zone study (Ajmeri Gate forecourt): blueprint, facts, fixed views, forecourt target frames, delta kinds, light slot
+- 2026-11-27 21:16 [P2-390] start (attempt 1): CP-05 zone study (Pahadi Market on Janpath, Rafiq's stand): blueprint, facts, fixed views, target frames, light slot
+- 2026-11-27 21:18 mentor message mmwz5ogen handled (triage answer): Answered in the terminal: car lane about midday 28 Nov (Alto, exhaust, camera, the four owner cars, small-car acceleration); district plan audit done (82 of 82 blocks, 43 tasks added), PD-07 study merged, ST-01 and CP-05 studies running.
+- 2026-11-27 21:18 mentor message mmwz5oowl handled (triage answer): Answered in the terminal: car lane about midday 28 Nov (Alto, exhaust, camera, the four owner cars, small-car acceleration); district plan audit done (82 of 82 blocks, 43 tasks added), PD-07 study merged, ST-01 and CP-05 studies running.
+- 2026-11-27 21:23 [P2-626] added: PD-02 dressing left over: the busiest-view perf pose, walk shots, a close prop shot, material_audit and the bollard zigzag (type prop)
+- 2026-11-27 21:25 [P2-453] partial: platform_row_cost_hatch_aalu not run (quiet window only); the critic score for veh_hatch_aalu is due at the next checkpoint. Forced past the one-partial-per-lane rule: both open items need a quiet window or the checkpoint, not more building (follow-up P2-574, lane cars)
+- 2026-11-27 21:25 [P2-545] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-543] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-568] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-569] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-570] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-571] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-574] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-545] start (attempt 1): Exhaust smoke looks fake: tailpipe haze and smoke that read as real exhaust
+- 2026-11-27 21:30 [P2-573] edited: accept+
+- 2026-11-27 21:30 [P2-567] partial: city_join_drive 2 of 44 drives not clean (a frame turn path cutting its own footpath corner; one drive stuck on pilot road); boot cost only measured under load. Forced past the lane limit: the follow-up P2-573 already carries these contacts (follow-up P2-573, lane map)
+- 2026-11-27 21:32 [P2-469] start (attempt 1): Frame road surfaces in stylised B: road colour, kerbs, footpaths and medians
+- 2026-11-27 21:43 [P2-368] done: st01 place in the new gb_road_ajmeri_gate blueprint (forecourt apron, auto, e-rickshaw and cab rows, the M01 drop-off bay with corners in km, arch sign, lamp masts, foot over bridge, road round the gate, per100m props and life), 5 facts, Ajmeri Gate at OSM way 973086049 / Wikidata Q12413243, 8 fixed views and 24 board views, target entry st01_transit_forecourt with 5 dated Commons photos and the owner's 3, delta of 6 kinds, 7 trades with cards, shop kits hotel and hardware. Blueprint READY waits for P2-382, which adds the restyle with its bake (by design: the prep lane never changes bake inputs). Checked (orchestrator): vitest 52/52, zone_ground ST-01 8/8, targetboard check ok. PR 345.
+- 2026-11-27 21:43 [P2-390] done: cp05 place in the new janpath blueprint (stall line, Rafiq's stand with neem and tea stall, sightlines, per100m props and life), 3 facts, 7 fixed views and 21 board views, target entry cp05_janpath_market with 5 dated Commons photos, delta of 6 kinds, 6 trades with cards, shop kit market. Blueprint READY waits for the first CP-05 build task, which adds the restyle with its bake. Checked (orchestrator): vitest 52/52, zone_ground CP-05 7/7, targetboard check ok. PR 345.
+- 2026-11-27 21:43 [P2-582] start (attempt 1): District reference, Purani Dilli: area sheets, layout studies and dated photos for PD-03, PD-04, PD-08, PD-09, PD-10, PD-11, PD-S1
+- 2026-11-27 21:45 [P2-546] done: Traffic moves across a lane on a steered curve over distance driven: the body turns about its rear axle toward the new lane (tail stays in its lane), front wheels steer, then it straightens; bodies within 40 m draw 4 wheel pivots; scans (free_ahead, side_free, overlap) see other bodies as drawn, and a nosed-out body lets one behind it wait. Owner's chase view kept as golden_pd01_pass: 7 passers, worst heading against path 0.58 deg, turns up to 36.9 deg, auto front wheels to 24.5 deg, no sideways move while standing. golden_pd01_life 0 overlaps (view count 27 then 24 on a rerun with no change: noted flake), golden_pd01_solid ok, city_access_traffic ok, stream_140_pd01 no frame over 33 ms, 0 console errors; tick cost 1.28 to 2.47 ms against main's 2.21 ms, not judged (load 9 to 36). test_a_lane_change_steers_and_never_slides_sideways failed before, passes after. Checked (orchestrator, 64a72702): test_traffic 16/16, the chase sheet read. Left: e-rickshaw and cycle rickshaw stand-ins have no separate wheels; the player's car moved 0.52 m in 30 s from one nudge (P2-576 covers traffic touching the player's car).

@@ -1,0 +1,1035 @@
+{
+ "_doc": "Parts map of the Raunak Tribe (P2-452, car 5 of 6 of the import batch): the owner's Renault Triber file (BHP3D, CC BY 4.0) into the pack mpv_tribe on the mono_fwd chassis. Frame: the fitted file (metres, front -Z, x right, y up from the tyres' contact, centred on the file's box), as `node tools/vehicles/build.mjs --body mpv_tribe --view` draws it. Not the other BHP3D cars' node names: this file is merged by material and each node is named after its first object, so a node name says little (frnt_bump_rubbrt holds black trim from the grille to the rear bumper; chassis_primary holds the whole painted shell but the doors). What the nodes hold: door.004 front left, door.003 front right, door.001 rear left, door.002 rear right (each with its glass, card and the front doors' mirrors); head (right) and head.001 (left) the head lamps; fog_* the fog lamps; chassis_glass every fixed glass and the head lamp lenses; chassis_*rear light, ssisee, glass.002 to .004, door.0, head.4 and windheat.3 the tail lamps, an outer cluster on each rear corner and an inner one on the tailgate; caepant, botpart (the spoiler), rubbrt, windheat and dashmax the tailgate's inner panel, trim and card, whose outer skin is chassis_primary pieces; rub2 the wipers and roof rail feet; wheel_fr, wheel_fl, wheel_rr, wheel_rl the wheels (wheel.3 the caliper). The painted shell is in pieces (side bodies, roof, wings, rear corners, tailgate skin) but the bonnet is one piece with the front bumper: one split rule (above a plane that runs under the bonnet's front edge and rises over the head lamps) cuts it.",
+ "id": "mpv_tribe",
+ "source": {
+  "file": "renault_triber.glb",
+  "length_m": 3.99,
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+ },
+ "body": "mpv_tribe",
+ "name": "Raunak Tribe (imported body)",
+ "drop": [],
+ "erase": [
+  {
+   "pieces": true,
+   "at": [
+    0.002,
+    1.85,
+    -0.008
+   ],
+   "size": [
+    0.05,
+    0.55,
+    0.7
+   ],
+   "max_m": 0.7,
+   "parts": "^rub2_",
+   "_why": "a thin upright card 0.5 m tall over the roof's centre (144 triangles, no part of the car): it stretched the file's box to 2.1 m tall"
+  },
+  {
+   "pieces": true,
+   "at": [
+    -0.003,
+    0.785,
+    -1.966
+   ],
+   "size": [
+    0.17,
+    0.2,
+    0.08
+   ],
+   "max_m": 0.18,
+   "parts": "^frnt_bump_(door|rubbrt)",
+   "_why": "the maker's diamond in the grille (its own chrome piece, 1,197 triangles, 0.143 by 0.171 m) and the black inlay inside it (1,094 triangles, 0.086 m)"
+  },
+  {
+   "pieces": true,
+   "at": [
+    0.005,
+    1.133,
+    1.936
+   ],
+   "size": [
+    0.11,
+    0.12,
+    0.05
+   ],
+   "max_m": 0.11,
+   "parts": "^frnt_bump_door",
+   "_why": "the maker's diamond on the tailgate (906 triangles, 0.081 by 0.099 m)"
+  },
+  {
+   "pieces": true,
+   "at": [
+    0.005,
+    1.04,
+    1.942
+   ],
+   "size": [
+    0.56,
+    0.045,
+    0.035
+   ],
+   "max_m": 0.06,
+   "parts": "^frnt_bump_door",
+   "_why": "the maker's name in letters across the tailgate's strip between the lamps (seven letters of 0.027 m)"
+  },
+  {
+   "pieces": true,
+   "at": [
+    -0.453,
+    0.686,
+    1.936
+   ],
+   "size": [
+    0.18,
+    0.045,
+    0.045
+   ],
+   "max_m": 0.16,
+   "parts": "^frnt_bump_door",
+   "_why": "the lettering on the tailgate's lower left (3,706 triangles, 0.148 by 0.019 m)"
+  },
+  {
+   "pieces": true,
+   "at": [
+    0.516,
+    0.711,
+    1.927
+   ],
+   "size": [
+    0.12,
+    0.045,
+    0.045
+   ],
+   "max_m": 0.1,
+   "parts": "^frnt_bump_door|^sell_",
+   "_why": "the model name lettering on the tailgate's lower right (1,543 triangles, 0.088 m, and its letters' faces in sell.0)"
+  },
+  {
+   "pieces": true,
+   "at": [
+    -0.832,
+    0.328,
+    -1.334
+   ],
+   "size": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "max_m": 0.046,
+   "parts": "^wheel_[a-z]+_door\\.0",
+   "_why": "the maker's diamond on a centre cap (476 triangles, 0.044 m); the cap's disc behind it (0.062 m) stays"
+  },
+  {
+   "pieces": true,
+   "at": [
+    0.84,
+    0.328,
+    -1.334
+   ],
+   "size": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "max_m": 0.046,
+   "parts": "^wheel_[a-z]+_door\\.0",
+   "_why": "the maker's diamond on a centre cap (476 triangles, 0.044 m); the cap's disc behind it (0.062 m) stays"
+  },
+  {
+   "pieces": true,
+   "at": [
+    -0.832,
+    0.328,
+    1.298
+   ],
+   "size": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "max_m": 0.046,
+   "parts": "^wheel_[a-z]+_door\\.0",
+   "_why": "the maker's diamond on a centre cap (476 triangles, 0.044 m); the cap's disc behind it (0.062 m) stays"
+  },
+  {
+   "pieces": true,
+   "at": [
+    0.84,
+    0.328,
+    1.298
+   ],
+   "size": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "max_m": 0.046,
+   "parts": "^wheel_[a-z]+_door\\.0",
+   "_why": "the maker's diamond on a centre cap (476 triangles, 0.044 m); the cap's disc behind it (0.062 m) stays"
+  }
+ ],
+ "wheels": {
+  "nodes": "^wheel_",
+  "visual": {
+   "r": "^wheel_fr_",
+   "l": "^wheel_fl_"
+  },
+  "caliper": "^wheel\\.3$",
+  "_doc": "The file's front right (wheel_fr) and front left (wheel_fl) wheels drawn on the platform's wheel nodes (owner 2026-11-25); the caliper is the dark material wheel.3 (0.1 m tall ahead of the hub) of each wheel node.",
+  "fit": {
+   "track_m": 1.526,
+   "radius_m": 0.311,
+   "width_m": 0.185
+  },
+  "_fit": "The file's wheels measure 0.328 m radius on a 1.492 m track with a 0.178 m tread, the sheet's 185/65 R15 0.311 m and 0.185 m on 1.527 and 1.525 m (5.5, 4 and 2.3 percent off): fit scales them about their ground contact, the tread across to the sheet's width (width_m, P2-452), and moves them out to the sheet's mean track (wheel.mjs fitWheels, as the Ekko)."
+ },
+ "steering": "^int_windheat\\.3_",
+ "flange": "cut",
+ "belt_y": 1.05,
+ "rules": [
+  {
+   "part": "drop",
+   "nodes": "^wheel_"
+  },
+  {
+   "part": "mirror_l",
+   "nodes": "^door\\.004_",
+   "region": {
+    "box": [
+     [
+      -1.05,
+      0.95,
+      -0.82
+     ],
+     [
+      -0.79,
+      1.3,
+      -0.5
+     ]
+    ]
+   }
+  },
+  {
+   "part": "mirror_r",
+   "nodes": "^door\\.003_",
+   "region": {
+    "box": [
+     [
+      0.79,
+      0.95,
+      -0.82
+     ],
+     [
+      1.05,
+      1.3,
+      -0.5
+     ]
+    ]
+   }
+  },
+  {
+   "part": "glass_door_fl",
+   "nodes": "^door\\.004_glass"
+  },
+  {
+   "part": "glass_door_fr",
+   "nodes": "^door\\.003_glass"
+  },
+  {
+   "part": "glass_door_rl",
+   "nodes": "^door\\.001_glass"
+  },
+  {
+   "part": "glass_door_rr",
+   "nodes": "^door\\.002_glass"
+  },
+  {
+   "part": "door_fl",
+   "nodes": "^door\\.004_"
+  },
+  {
+   "part": "door_fr",
+   "nodes": "^door\\.003_"
+  },
+  {
+   "part": "door_rl",
+   "nodes": "^door\\.001_"
+  },
+  {
+   "part": "door_rr",
+   "nodes": "^door\\.002_"
+  },
+  {
+   "part": "glass_screen",
+   "nodes": "^chassis_glass_",
+   "region": {
+    "box": [
+     [
+      -0.85,
+      0.95,
+      -1.3
+     ],
+     [
+      0.85,
+      1.6,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "part": "glass_rear",
+   "nodes": "^chassis_glass_",
+   "region": {
+    "box": [
+     [
+      -0.7,
+      1.15,
+      1.4
+     ],
+     [
+      0.7,
+      1.65,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "part": "lens_head_l",
+   "nodes": "^chassis_glass_",
+   "side": "l",
+   "region": {
+    "box": [
+     [
+      -1,
+      0.6,
+      -2.1
+     ],
+     [
+      0,
+      1,
+      -1.2
+     ]
+    ]
+   }
+  },
+  {
+   "part": "lens_head_r",
+   "nodes": "^chassis_glass_",
+   "side": "r",
+   "region": {
+    "box": [
+     [
+      0,
+      0.6,
+      -2.1
+     ],
+     [
+      1,
+      1,
+      -1.2
+     ]
+    ]
+   }
+  },
+  {
+   "part": "lamp_fog_l",
+   "nodes": "^fog_left|^chassis_glass_",
+   "side": "l",
+   "region": {
+    "box": [
+     [
+      -1,
+      0.4,
+      -2.1
+     ],
+     [
+      0,
+      0.6,
+      -1.5
+     ]
+    ]
+   }
+  },
+  {
+   "part": "lamp_fog_r",
+   "nodes": "^fog_right|^chassis_glass_",
+   "side": "r",
+   "region": {
+    "box": [
+     [
+      0,
+      0.4,
+      -2.1
+     ],
+     [
+      1,
+      0.6,
+      -1.5
+     ]
+    ]
+   }
+  },
+  {
+   "part": "glass_quarter_l",
+   "nodes": "^chassis_glass_",
+   "side": "l"
+  },
+  {
+   "part": "glass_quarter_r",
+   "nodes": "^chassis_glass_",
+   "side": "r"
+  },
+  {
+   "part": "lamp_head_l",
+   "nodes": "^head\\.001_"
+  },
+  {
+   "part": "lamp_head_r",
+   "nodes": "^head_"
+  },
+  {
+   "part": "lamp_gate_l",
+   "nodes": "^chassis_(left rear light|right rear light|ssisee|glass\\.00[234]|door\\.0|head\\.4|windheat\\.3)",
+   "side": "l",
+   "region": {
+    "box": [
+     [
+      -0.58,
+      0.9,
+      1.5
+     ],
+     [
+      0,
+      1.7,
+      2.1
+     ]
+    ]
+   },
+   "_why": "the inner section of each tail lamp sits on the tailgate (it opens with it); the high stop lamp over the glass too"
+  },
+  {
+   "part": "lamp_gate_r",
+   "nodes": "^chassis_(left rear light|right rear light|ssisee|glass\\.00[234]|door\\.0|head\\.4|windheat\\.3)",
+   "side": "r",
+   "region": {
+    "box": [
+     [
+      0,
+      0.9,
+      1.5
+     ],
+     [
+      0.58,
+      1.7,
+      2.1
+     ]
+    ]
+   }
+  },
+  {
+   "part": "lamp_tail_l",
+   "nodes": "^chassis_(left rear light|right rear light|ssisee|glass\\.00[234]|door\\.0|head\\.4|windheat\\.3)",
+   "side": "l"
+  },
+  {
+   "part": "lamp_tail_r",
+   "nodes": "^chassis_(left rear light|right rear light|ssisee|glass\\.00[234]|door\\.0|head\\.4|windheat\\.3)",
+   "side": "r"
+  },
+  {
+   "part": "interior",
+   "nodes": "^int_|^prtseat|^roof int|^seat|^mate_"
+  },
+  {
+   "part": "tailgate",
+   "nodes": "^caepant_",
+   "region": {
+    "box": [
+     [
+      -0.6,
+      0.5,
+      1.45
+     ],
+     [
+      0.6,
+      1.7,
+      2.1
+     ]
+    ]
+   }
+  },
+  {
+   "part": "tailgate",
+   "nodes": "^botpart_|^windheat_|^rubbrt_|^dashmax_"
+  },
+  {
+   "part": "tailgate",
+   "nodes": "^chassis_primary",
+   "region": {
+    "box": [
+     [
+      -0.64,
+      0.62,
+      1.45
+     ],
+     [
+      0.64,
+      1.7,
+      2.1
+     ]
+    ]
+   },
+   "_why": "the tailgate's outer skin: the shell's pieces 1.18 m wide between the lamps' outer clusters, from the bumper's top to the spoiler"
+  },
+  {
+   "part": "tailgate",
+   "region": {
+    "box": [
+     [
+      -0.6,
+      0.63,
+      1.75
+     ],
+     [
+      0.6,
+      1.62,
+      2.1
+     ]
+    ]
+   },
+   "_why": "trim on the tailgate: the strip between the lamps, the plate and its lamp, the wiper"
+  },
+  {
+   "part": "interior",
+   "nodes": "^frnt_bump_|^sell_|^mir_|^rub2_",
+   "region": {
+    "box": [
+     [
+      -0.62,
+      0.25,
+      -1.2
+     ],
+     [
+      0.62,
+      1.2,
+      1.55
+     ]
+    ]
+   },
+   "_why": "black trim of the merged nodes inside the cabin (dash, consoles, floor)"
+  },
+  {
+   "part": "interior",
+   "nodes": "^frnt_bump_|^sell_|^mir_|^rub2_",
+   "region": {
+    "box": [
+     [
+      -0.62,
+      0.25,
+      -0.55
+     ],
+     [
+      0.62,
+      1.45,
+      1.4
+     ]
+    ]
+   }
+  },
+  {
+   "part": "wipers",
+   "nodes": "^rub2_",
+   "region": {
+    "box": [
+     [
+      -0.8,
+      1,
+      -1.3
+     ],
+     [
+      0.8,
+      1.2,
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "part": "wing_fl",
+   "nodes": "^chassis_primary",
+   "region": {
+    "box": [
+     [
+      -1.2,
+      0.3,
+      -1.7
+     ],
+     [
+      -0.6,
+      1.3,
+      -0.9
+     ]
+    ]
+   },
+   "_why": "the front wings are pieces of their own"
+  },
+  {
+   "part": "wing_fr",
+   "nodes": "^chassis_primary",
+   "region": {
+    "box": [
+     [
+      0.6,
+      0.3,
+      -1.7
+     ],
+     [
+      1.2,
+      1.3,
+      -0.9
+     ]
+    ]
+   }
+  },
+  {
+   "part": "bonnet",
+   "nodes": "^chassis_primary",
+   "split": true,
+   "region": {
+    "box": [
+     [
+      -1.2,
+      0.6,
+      -2.1
+     ],
+     [
+      1.2,
+      1.3,
+      -1.1
+     ]
+    ],
+    "planes": [
+     [
+      0,
+      -1,
+      0.15,
+      -1.16
+     ]
+    ]
+   },
+   "_why": "the bonnet is one piece with the front bumper: above y = 1.16 + 0.15 z (0.87 m at the grille's top, 0.96 m over the head lamps' rear)"
+  },
+  {
+   "part": "grille",
+   "nodes": "^frnt_bump_|^sell_",
+   "region": {
+    "box": [
+     [
+      -0.55,
+      0.62,
+      -2.1
+     ],
+     [
+      0.55,
+      0.92,
+      -1.85
+     ]
+    ]
+   }
+  },
+  {
+   "part": "bumper_f",
+   "region": {
+    "box": [
+     [
+      -1.2,
+      -0.1,
+      -2.1
+     ],
+     [
+      1.2,
+      1.3,
+      -1.45
+     ]
+    ]
+   }
+  },
+  {
+   "part": "bumper_r",
+   "region": {
+    "box": [
+     [
+      -1.2,
+      -0.1,
+      1.55
+     ],
+     [
+      1.2,
+      0.64,
+      2.1
+     ]
+    ]
+   }
+  },
+  {
+   "part": "roof",
+   "region": {
+    "box": [
+     [
+      -1.2,
+      1.45,
+      -0.7
+     ],
+     [
+      1.2,
+      2.2,
+      1.8
+     ]
+    ]
+   }
+  },
+  {
+   "part": "quarter_l",
+   "side": "l"
+  },
+  {
+   "part": "quarter_r",
+   "side": "r"
+  },
+  {
+   "part": "roof"
+  }
+ ],
+ "parts": {
+  "door_fl": {
+   "mount": {
+    "kind": "hinge",
+    "edge": "front",
+    "limits_deg": [
+     0,
+     68
+    ]
+   }
+  },
+  "door_fr": {
+   "mount": {
+    "kind": "hinge",
+    "edge": "front",
+    "limits_deg": [
+     0,
+     68
+    ]
+   }
+  },
+  "door_rl": {
+   "mount": {
+    "kind": "hinge",
+    "edge": "front",
+    "limits_deg": [
+     0,
+     68
+    ]
+   }
+  },
+  "door_rr": {
+   "mount": {
+    "kind": "hinge",
+    "edge": "front",
+    "limits_deg": [
+     0,
+     68
+    ]
+   }
+  },
+  "bonnet": {
+   "mount": {
+    "kind": "hinge",
+    "edge": "rear",
+    "limits_deg": [
+     0,
+     55
+    ]
+   }
+  },
+  "tailgate": {
+   "mount": {
+    "kind": "hinge",
+    "edge": "top",
+    "limits_deg": [
+     0,
+     80
+    ]
+   }
+  },
+  "mirror_l": {
+   "mount": {
+    "kind": "clips",
+    "parent": "door_fl"
+   }
+  },
+  "mirror_r": {
+   "mount": {
+    "kind": "clips",
+    "parent": "door_fr"
+   }
+  },
+  "glass_door_fl": {
+   "mount": {
+    "kind": "in",
+    "parent": "door_fl"
+   }
+  },
+  "glass_door_fr": {
+   "mount": {
+    "kind": "in",
+    "parent": "door_fr"
+   }
+  },
+  "glass_door_rl": {
+   "mount": {
+    "kind": "in",
+    "parent": "door_rl"
+   }
+  },
+  "glass_door_rr": {
+   "mount": {
+    "kind": "in",
+    "parent": "door_rr"
+   }
+  },
+  "glass_rear": {
+   "mount": {
+    "kind": "in",
+    "parent": "tailgate"
+   }
+  },
+  "lens_head_l": {
+   "mount": {
+    "kind": "in",
+    "parent": "lamp_head_l"
+   }
+  },
+  "lens_head_r": {
+   "mount": {
+    "kind": "in",
+    "parent": "lamp_head_r"
+   }
+  },
+  "lamp_tail_l": {
+   "budget": 300
+  },
+  "lamp_tail_r": {
+   "budget": 300
+  },
+  "bumper_f": {
+   "budget": 5000
+  },
+  "grille": {
+   "budget": 3000
+  },
+  "bumper_r": {
+   "budget": 3500
+  },
+  "interior": {
+   "budget": 2500
+  },
+  "lamp_gate_l": {
+   "mount": {
+    "kind": "in",
+    "parent": "tailgate"
+   },
+   "budget": 300
+  },
+  "lamp_gate_r": {
+   "mount": {
+    "kind": "in",
+    "parent": "tailgate"
+   },
+   "budget": 300
+  }
+ },
+ "mounts": {
+  "seat_driver": [
+   0.36,
+   0.52,
+   -0.15
+  ],
+  "seat_front": [
+   -0.36,
+   0.52,
+   -0.15
+  ],
+  "seat_rear_l": [
+   -0.4,
+   0.56,
+   0.65
+  ],
+  "seat_rear_c": [
+   0,
+   0.56,
+   0.65
+  ],
+  "seat_rear_r": [
+   0.4,
+   0.56,
+   0.65
+  ],
+  "exhaust": [
+   -0.45,
+   0.22,
+   1.95
+  ],
+  "fuel_filler": [
+   0.83,
+   0.99,
+   1.27
+  ],
+  "frame_f": [
+   0,
+   0.35,
+   -1.33
+  ],
+  "frame_r": [
+   0,
+   0.35,
+   1.3
+  ]
+ },
+ "gentle": {
+  "sides": {
+   "push_m": 0.008,
+   "sheet_m": 0.003,
+   "gap_m": 0.0005,
+   "skin_m": 0.008
+  },
+  "corners": 0,
+  "err": 0.0002,
+  "max_err": 0.0025,
+  "interior": 10000,
+  "layer_m": 0.002,
+  "normals": "surface",
+  "weld": true,
+  "mid": 12000,
+  "fine": [],
+  "part_err": {
+   "wing_fl": 0.0001,
+   "wing_fr": 0.0001,
+   "bonnet": 0.0001,
+   "tailgate": 0.0004
+  }
+ },
+ "budget": {
+  "_doc": "As the Dzire, the Yatriga, the Balloono and the Ekko.",
+  "l0": 262000,
+  "car": 277000,
+  "scale": 1,
+  "l1": 5000,
+  "l2": 2000,
+  "l3": 720,
+  "far": 120,
+  "wheel": [
+   4500,
+   320,
+   80,
+   30
+  ],
+  "caliper": 400
+ },
+ "glass_tint": [
+  0.03,
+  0.04,
+  0.05,
+  0.42
+ ],
+ "lamp_mask": true,
+ "roles": {
+  "indicator|indi": 5,
+  "rev": 4,
+  "rear light|rear_light|ssisee": 3,
+  "fog": 6,
+  "head|front light|front_light": 1
+ },
+ "fill": [],
+ "marks": [
+  {
+   "id": "badge_grille",
+   "cell": "maroota",
+   "on": "grille",
+   "at": [
+    -0.003,
+    0.785
+   ],
+   "end": "nose",
+   "upright": true,
+   "size": [
+    0.17,
+    0.15
+   ],
+   "_why": "P2-535 recipe: the family mark of the imported cars (plate_sheet.gd) over the grille's erased diamond"
+  },
+  {
+   "id": "badge_tail",
+   "cell": "maroota",
+   "on": "tailgate",
+   "at": [
+    0.005,
+    1.133
+   ],
+   "end": "tail",
+   "size": [
+    0.1,
+    0.088
+   ],
+   "_why": "over the tailgate's erased diamond"
+  },
+  {
+   "id": "plate_f",
+   "cell": "plate",
+   "on": "bumper_f",
+   "at": [
+    0,
+    0.512
+   ],
+   "end": "nose",
+   "size": [
+    0.5,
+    0.115
+   ],
+   "thick": 0.004,
+   "upright": true,
+   "_why": "the invented Delhi plate over the file's blank front plate (0.55 by 0.12 m card)"
+  },
+  {
+   "id": "plate_r",
+   "cell": "plate",
+   "on": "tailgate",
+   "at": [
+    0.005,
+    0.91
+   ],
+   "end": "tail",
+   "size": [
+    0.5,
+    0.105
+   ],
+   "thick": 0.004,
+   "upright": true,
+   "_why": "the same plate over the file's blank rear plate on the tailgate (0.52 by 0.105 m)"
+  }
+ ],
+ "needs": {
+  "_doc": "The shell, trim and seats (the chassis file's running gear is 380 kg): with mono_fwd's 380 kg they make the sheet's 947 kg kerb mass (Autocar India 2019). Centre of the shell's mass as the Yatriga's, a little lower and further forward (a shorter MPV).",
+  "mass_kg": 567,
+  "mass_centre": {
+   "height_m": 0.64,
+   "behind_front_axle_m": 1.2
+  }
+ },
+ "classes": {},
+ "recolour": []
+}
