@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T13:06:47.971Z",
+  "updated": "2026-11-27T13:06:51.535Z",
   "phases": [
     {
       "id": "P0",
@@ -20294,7 +20294,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Ordering dep on P2-435 (orchestrator 2026-11-26: the street builder's next tasks after P2-435). If P2-435 stalls, remove it with deps --remove P2-435; nothing in this task needs P2-435's code."
@@ -20304,7 +20304,10 @@
       "type": "system",
       "lane": "map",
       "order": 10,
-      "started": "2026-11-27T11:21:06.960Z"
+      "started": "2026-11-27T11:21:06.960Z",
+      "done": "2026-11-27T13:06:51.516Z",
+      "summary": "Normal play streams the composite city: CityIndex reads tiles_city/index.json (pilot 314, rim 75, framerim 3, frame 1608), frame lane ids get the f: prefix, 44 bridges join pilot and frame lanes (all at 0.000 m), frame infra merged per set (lazy, from the store per set), the frame edge layer only off pilot tiles (0 edge items on pilot tiles), traffic not put down on frame pieces. GPS India Gate to t3_fork 14.83 km, back 13.43 km; city_join_drive 42 of 44 drives done, worst step 0.017 m. Golden corridor views differ only by foliage sway (diffs read). Flyover decks, piers and rails draw at Dhaula Kuan and Cyber City. Checked (orchestrator, main merged in): godot test 509 plus the 2 material tests fixed (skirt surface), hooks_contract, boot_title, city_rough_views ok with 0 console errors, rough Dhaula Kuan eye and Kashmere Gate 120 m shots read. Left over in P2-567 and P2-553 (play copy and snapshot)",
+      "commit": "d8d55d2e"
     },
     {
       "id": "P2-469",
