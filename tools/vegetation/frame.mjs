@@ -17,6 +17,11 @@ import { BUSHES } from './model.ts';
 import { assignForms, widthOf } from './forms.ts';
 import { ZoneField } from '../bake/areas/zonemap.ts';
 import { F_BUILDING, F_GREEN, F_MEDIAN, F_OPEN, F_PLANTER, F_ROAD, F_WALK, F_WATER, checkFrame, planFrame } from './frameplan.ts';
+import { checkTrees, fillPerM2, planTrees } from './frametrees.ts';
+import { SPECIES, speciesOf } from './model.ts';
+import { geoToWorld } from '../geo/projection.ts';
+import { loadWarp } from '../bake/frame/warp.ts';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SIZE = 250;
@@ -44,6 +49,54 @@ const ARTERIAL = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary
 const NO_PLANTING_ZONES = new Set(['AR/Z-AIR', 'AR/AR-S1']);
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+
+/** (P2-473) The OSM trees of the frame extract (natural=tree nodes; tree_row ways as a tree every 9 m), carried through
+ *  the layout warp into frame tile metres: [{x, z, species}]. The extract is gitignored data: a worktree reads the main
+ *  checkout's (as harness/design/map/tools/svg.mjs dataRoot). Cached as data/frame/derived/trees.geojsonseq (osmium). */
+function osmTrees(offset) {
+  const dataRoot = fs.existsSync(path.join(ROOT, 'data', 'frame', 'osm', 'frame.osm.pbf')) ? ROOT : path.resolve(ROOT, '..', '..');
+  const pbf = path.join(dataRoot, 'data', 'frame', 'osm', 'frame.osm.pbf');
+  const der = path.join(ROOT, 'data', 'frame', 'derived');
+  const seq = path.join(der, 'trees.geojsonseq');
+  if (!fs.existsSync(pbf)) { console.warn(`vegetation:frame: no ${pbf}; no OSM trees`); return []; }
+  if (!fs.existsSync(seq) || fs.statSync(seq).mtimeMs < fs.statSync(pbf).mtimeMs) {
+    fs.mkdirSync(der, { recursive: true });
+    const tmp = path.join(der, 'trees.osm.pbf');
+    try {
+      execFileSync('osmium', ['tags-filter', pbf, 'n/natural=tree', 'w/natural=tree_row', '--overwrite', '-o', tmp], { stdio: ['ignore', 'pipe', 'inherit'] });
+      execFileSync('osmium', ['export', tmp, '-f', 'geojsonseq', '-x', 'print_record_separator=false', '--overwrite', '-o', seq], { stdio: ['ignore', 'pipe', 'inherit'] });
+    } catch (e) {
+      console.warn(`vegetation:frame: osmium failed (${e.message}); no OSM trees`);
+      return [];
+    } finally { fs.rmSync(tmp, { force: true }); }
+  }
+  const warp = loadWarp(readJson(path.join(ROOT, 'harness', 'design', 'map', 'roads', 'warp.json')));
+  const toTile = (lon, lat) => {
+    const p = geoToWorld(lat, lon);
+    const g = warp.realToGame([p.x / 1000, -p.z / 1000]);
+    return g ? [g[0] * 1000 + offset[0], -g[1] * 1000 + offset[1]] : null;
+  };
+  const out = [];
+  const sp = (t) => speciesOf(t['species:en'] ?? t.species ?? t.genus ?? t.taxon ?? t.name ?? null);
+  for (const line of fs.readFileSync(seq, 'utf8').split('\n')) {
+    if (!line.trim()) continue;
+    const f = JSON.parse(line);
+    const t = f.properties ?? {};
+    if (f.geometry?.type === 'Point' && t.natural === 'tree') {
+      const q = toTile(...f.geometry.coordinates);
+      if (q) out.push({ x: q[0], z: q[1], species: sp(t) });
+    } else if (f.geometry?.type === 'LineString' && t.natural === 'tree_row') {
+      const pts = f.geometry.coordinates.map((c) => toTile(...c)).filter(Boolean);
+      for (let q = 1; q < pts.length; q++) {
+        const [ax, az] = pts[q - 1];
+        const [bx, bz] = pts[q];
+        const L = Math.hypot(bx - ax, bz - az);
+        for (let s = q === 1 ? 0 : 9; s < L; s += 9) out.push({ x: ax + ((bx - ax) * s) / L, z: az + ((bz - az) * s) / L, species: sp(t) });
+      }
+    }
+  }
+  return out;
+}
 
 function args() {
   const a = process.argv.slice(2);
@@ -177,6 +230,21 @@ export async function buildFrameVegetation(opts = {}) {
     return ARTERIAL.has(rc) ? 'full' : 'light';
   };
   const lutyensAt = (x, z) => LUTYENS.has(field.zoneAt(x - off[0], z - off[1])?.set ?? '');
+  // (P2-473) the trees: the zone set by point ('none' on the airfield), the road class, the OSM trees by tile
+  const setAt = (x, z) => {
+    const zone = field.zoneAt(x - off[0], z - off[1]);
+    return zone && NO_PLANTING_ZONES.has(zone.id) ? 'none' : (zone?.set ?? '');
+  };
+  const roadAt = (x, z) => roadCls(x - off[0], z - off[1]);
+  const osmByTile = new Map();
+  const osmAll = osmTrees(off);
+  for (const t of osmAll) {
+    const id = `${Math.floor(t.x / SIZE)}_${Math.floor(t.z / SIZE)}`;
+    const l = osmByTile.get(id);
+    if (l) l.push(t); else osmByTile.set(id, [t]);
+  }
+  log(`${osmAll.length} OSM trees in the frame box through the warp`);
+  const allTrees = [];
 
   // a few rows of parsed tiles kept (the tiles are walked row by row)
   const cache = new Map();
@@ -190,7 +258,7 @@ export async function buildFrameVegetation(opts = {}) {
   };
 
   const out = {};
-  const totals = { bushes: 0, dropped: 0, planterLine: 0, planterLinePlanted: 0, islands: 0, islandsPlanted: 0, roundabouts: 0, roundaboutsPlanted: 0, byKind: {}, stats: {}, checks: { bushOnRoad: 0, bushOnWalk: 0, bushOnKerb: 0, bushInBuilding: 0, bushUnderDeck: 0, exactOnHard: 0 } };
+  const totals = { trees: 0, treesDropped: 0, bushesAtTrunk: 0, treeStats: {}, byDistrict: {}, bySpecies: {}, bushes: 0, dropped: 0, planterLine: 0, planterLinePlanted: 0, islands: 0, islandsPlanted: 0, roundabouts: 0, roundaboutsPlanted: 0, byKind: {}, stats: {}, checks: { bushOnRoad: 0, bushOnWalk: 0, bushOnKerb: 0, bushInBuilding: 0, bushUnderDeck: 0, exactOnHard: 0, treeOnRoad: 0, treeOnWalk: 0, treeOnKerb: 0, treeInBuilding: 0, treeNearWalk: 0, treeNearBuilding: 0, treeUnderDeck: 0, treeExactOnHard: 0 } };
   const roundabouts = [];
   let done = 0;
   for (const id of want) {
@@ -201,7 +269,9 @@ export async function buildFrameVegetation(opts = {}) {
     const tiles = [];
     for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) { const t = tileOf(`${tx + dx}_${tz + dz}`); if (t) tiles.push(t); }
     const self = tileOf(id);
-    if (!self.meshes.some((m) => m.material !== 'ground')) { done++; continue; }
+    // a tile of bare ground only: skipped unless it has OSM trees or fill ground (a park, a compound, open ground)
+    if (!self.meshes.some((m) => m.material !== 'ground') && !osmByTile.has(id)
+      && ![[0.25, 0.25], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75], [0.75, 0.75]].some(([u, v]) => fillPerM2(setAt(own[0] + u * SIZE, own[1] + v * SIZE)) > 0)) { done++; continue; }
     // the lowest ground per 10 m, to tell a deck from the ground under it
     const CG = 10;
     const cw = g.w * RES / CG;
@@ -272,6 +342,28 @@ export async function buildFrameVegetation(opts = {}) {
     const ch = checkFrame(inp, plan.bushes);
     for (const [k, v] of Object.entries(ch)) totals.checks[k] += v;
     for (const b of plan.bushes) if (hard(b.x, b.y, b.z, 0.6)) totals.checks.exactOnHard++;
+    // (P2-473) the trees, the exact check on the tile triangles, then no bush within 1 m of a trunk
+    const tp = planTrees({ ...inp, setAt, roadAt, osm: osmByTile.get(id) ?? [], seed: 473 + tx * 7919 + tz * 104729 });
+    const t0n = tp.trees.length;
+    tp.trees = tp.trees.filter((t) => !hard(t.x, t.y, t.z, 0.6));
+    totals.treesDropped += t0n - tp.trees.length;
+    for (const [k, v] of Object.entries(checkTrees(inp, tp.trees))) totals.checks[k] = (totals.checks[k] ?? 0) + v;
+    for (const t of tp.trees) if (hard(t.x, t.y, t.z, 0.6)) totals.checks.treeExactOnHard++;
+    for (const [k, v] of Object.entries(tp.stats)) totals.treeStats[k] = (totals.treeStats[k] ?? 0) + v;
+    if (tp.trees.length) {
+      const near = new Map();
+      for (const t of tp.trees) { const k = `${Math.floor(t.x)},${Math.floor(t.z)}`; near.set(k, t); }
+      const nearTrunk = (b) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const t = near.get(`${Math.floor(b.x) + i},${Math.floor(b.z) + j}`); if (t && Math.hypot(t.x - b.x, t.z - b.z) < 1.0) return true; } return false; };
+      const nb = plan.bushes.length;
+      plan.bushes = plan.bushes.filter((b) => !nearTrunk(b));
+      totals.bushesAtTrunk += nb - plan.bushes.length;
+      for (const t of tp.trees) {
+        allTrees.push({ ...t, tile: id });
+        const d = field.zoneAt(t.x - off[0], t.z - off[1])?.district ?? '?';
+        totals.byDistrict[d] = (totals.byDistrict[d] ?? 0) + 1;
+        totals.bySpecies[SPECIES[t.s].id] = (totals.bySpecies[SPECIES[t.s].id] ?? 0) + 1;
+      }
+    }
     totals.bushes += plan.bushes.length;
     totals.planterLine += plan.planterLine;
     totals.planterLinePlanted += plan.planterLinePlanted;
@@ -288,23 +380,40 @@ export async function buildFrameVegetation(opts = {}) {
       }
     }
     if (o.preview) await preview(id, g, cls, deck, plan.bushes);
-    if (plan.bushes.length) {
+    if (plan.bushes.length || tp.trees.length) {
       const wide = plan.bushes.map((b) => widthOf(b.x, b.z));
       const forms = assignForms(plan.bushes.map((b, i) => ({ k: b.k, x: b.x, z: b.z, h: b.h, spread: wide[i] })), { seed: 29 });
       const oy = byId.get(id).origin[1];
       const r2 = (v) => Math.round(v * 100) / 100;
-      out[id] = { t: [], b: plan.bushes.map((b, i) => [b.k, r2(b.x - own[0]), r2(b.y - oy), r2(b.z - own[1]), r2(b.yaw), r2(b.h), forms[i], r2(wide[i])]) };
+      out[id] = { t: [], oy, b: plan.bushes.map((b, i) => [b.k, r2(b.x - own[0]), r2(b.y - oy), r2(b.z - own[1]), r2(b.yaw), r2(b.h), forms[i], r2(wide[i])]) };
       for (const b of plan.bushes) totals.byKind[BUSHES[b.k].id] = (totals.byKind[BUSHES[b.k].id] ?? 0) + 1;
     }
     done++;
     if (done % 100 === 0) log(`${done} of ${want.length} tiles, ${totals.bushes} plants, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   }
+  // (P2-473) tree forms over the whole set (look-alike neighbours across a tile edge too), then the tile records
+  const tForm = assignForms(allTrees.map((t) => ({ k: t.s, x: t.x, z: t.z, h: t.h, spread: t.r / t.h })));
+  const r2t = (v) => Math.round(v * 100) / 100;
+  allTrees.forEach((t, i) => {
+    const rec = out[t.tile];
+    const [tx, tz] = t.tile.split('_').map(Number);
+    rec.t.push([t.s, r2t(t.x - tx * SIZE), r2t(t.y - rec.oy), r2t(t.z - tz * SIZE), r2t(t.yaw), r2t(t.h), r2t(t.r), tForm[i]]);
+  });
+  for (const rec of Object.values(out)) delete rec.oy;
+  totals.trees = allTrees.length;
   const share = totals.planterLine ? totals.planterLinePlanted / totals.planterLine : 0;
   const summary = {
     bakeHash: index.bakeHash,
     seconds: Math.round((Date.now() - t0) / 100) / 10,
     tiles: want.length,
     tilesPlanted: Object.keys(out).length,
+    trees: totals.trees,
+    treesDroppedByExactCheck: totals.treesDropped,
+    treesByDistrict: totals.byDistrict,
+    treesBySpecies: totals.bySpecies,
+    treeStats: totals.treeStats,
+    osmTrees: osmAll.length,
+    bushesDroppedAtTrunk: totals.bushesAtTrunk,
     bushes: totals.bushes,
     droppedByExactCheck: totals.dropped,
     byKind: totals.byKind,
@@ -324,6 +433,7 @@ export async function buildFrameVegetation(opts = {}) {
   fs.writeFileSync(path.join(rep, 'summary.json'), JSON.stringify(summary, null, 1));
   log(`median planter line ${summary.planterLineM} m, planted ${summary.planterLinePlantedM} m (${(share * 100).toFixed(1)} percent)`);
   log(`roundabouts ${totals.roundaboutsPlanted} of ${totals.roundabouts} with beds; islands ${totals.islandsPlanted} of ${totals.islands}`);
+  log(`trees ${totals.trees} (${JSON.stringify(totals.treeStats)}); by district ${JSON.stringify(totals.byDistrict)}; by species ${JSON.stringify(totals.bySpecies)}`);
   log(`checks ${JSON.stringify(totals.checks)}; ${totals.dropped} dropped by the exact check; kinds ${JSON.stringify(totals.byKind)}`);
   const bad = Object.entries(totals.checks).filter(([, v]) => v > 0);
   if (o.dry) return summary;
@@ -339,18 +449,20 @@ export async function buildFrameVegetation(opts = {}) {
     counts[id] = rec.t.length + rec.b.length;
   }
   const head = JSON.stringify({
-    _doc: 'Planted verges, medians and roundabouts of the frame tiles (P2-472, tools/vegetation/frame.mjs; do not edit by hand; not committed, it travels with the frame set). tiles: id -> item count of <id>.json, laid out as game/data/vegetation/<id>.json (t trees, b bushes [kind, x, y, z, yaw, height, form, width], tile metres from x * size, origin y, z * size). bushes: the table of tools/vegetation/model.ts. bakeHash: the frame set it was planted on.',
+    _doc: 'Trees, planted verges, medians and roundabouts of the frame tiles (P2-472, P2-473, tools/vegetation/frame.mjs; do not edit by hand; not committed, it travels with the frame set). tiles: id -> item count of <id>.json, laid out as game/data/vegetation/<id>.json (t trees [species, x, y, z, yaw, height, crown radius, form], b bushes [kind, x, y, z, yaw, height, form, width], tile metres from x * size, origin y, z * size). species and bushes: the tables of tools/vegetation/model.ts (the game reads the species of game/data/vegetation/index.json, the same table). bakeHash: the frame set it was planted on.',
     version: 1,
     bakeHash: index.bakeHash,
     size: SIZE,
+    species: SPECIES,
     bushes: BUSHES,
     tiles: counts,
   }, null, 1);
   fs.writeFileSync(path.join(o.out, 'index.json'), head);
   bytes += head.length;
   summary.bytes = bytes;
+  summary.treeBytes = Object.values(out).reduce((a, rec) => a + JSON.stringify(rec.t).length, 0);
   fs.writeFileSync(path.join(rep, 'summary.json'), JSON.stringify(summary, null, 1));
-  log(`wrote ${Object.keys(counts).length} tile files, ${(bytes / 1e6).toFixed(2)} MB, in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  log(`wrote ${Object.keys(counts).length} tile files, ${(bytes / 1e6).toFixed(2)} MB (trees ${(summary.treeBytes / 1e6).toFixed(2)} MB), in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   return summary;
 }
 

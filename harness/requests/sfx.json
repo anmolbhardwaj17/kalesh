@@ -493,6 +493,19 @@
       ],
       "priority": 2,
       "created": "2026-11-25T00:54:21.594Z"
+    },
+    {
+      "id": "sfx_indicator_tick",
+      "desc": "The flasher relay of a small Indian car heard from the driver's seat: one dry plastic tick as the indicator lamps come on (the game plays it a little lower and softer for the off click). No echo, no music.",
+      "prompt": "Close recording of a car turn signal relay click, one single short dry tick, plastic dashboard, Maruti hatchback cabin, no reverb, no background noise, 0.1 seconds",
+      "duration_s": 0.1,
+      "loop": false,
+      "mood": null,
+      "used_by": [
+        "P2-634"
+      ],
+      "priority": 3,
+      "created": "2026-11-27T21:14:04.564Z"
     }
   ]
 }

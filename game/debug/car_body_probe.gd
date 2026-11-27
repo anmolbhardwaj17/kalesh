@@ -7,7 +7,7 @@
 ##                        the hull fit: for every skin vertex of a part in a hull, a ray in along its normal against the
 ##                        car's own shapes gives the gap from the body surface to the hull
 ##   open {part, amount}  a hinged part to amount 0..1 (0 shuts it); answers the hinge report and the draw calls
-##   lamps {low, high, hazard, fog}  the light switches; answers the lamp states
+##   lamps {low, high, hazard, fog, indicator}  the light switches; answers the lamp states (P2-634: indicators)
 ##   paint {colour | seed, wear}  a respray (P2-341, as a garage would): a colour '#rrggbb', or the build sheet's paint
 ##                        list picked by a seed (car_paint.gd), and the paint's wear 0..1; answers {paint, list, colours, wear}
 ## No class_name: loaded by path.

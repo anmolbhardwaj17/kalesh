@@ -88,6 +88,11 @@ uniform float lamp_brake = 0.0;
 uniform float lamp_reverse = 0.0;
 uniform float lamp_hazard = 0.0;
 uniform float lamp_fog = 0.0;
+// the indicators (P2-634, platform/indicators.gd): the left and right lamps' lit share this frame, the blink already in
+// it (the car's script blinks them on the sim clock, so the relay tick and the lamp agree); a role 5 lamp is left or right
+// by its side of the body (x < 0 left, in the body's frame: a part apart adds its pivot, dent_shift)
+uniform float lamp_ind_l = 0.0;
+uniform float lamp_ind_r = 0.0;
 uniform bool zebra = false;
 uniform bool lamp_mask = false;
 // the cabin's daylight share (P2-455): an interior vertex (class 4) adds its colour times this, by how much it looks up
@@ -388,8 +393,9 @@ float lamp_lit(vec3 lin) {
 	return lamp_mask ? smoothstep(0.06, 0.5, max(lin.r, max(lin.g, lin.b))) : 1.0;
 }
 
-// The light of a lamp vertex by its role (lamps_live): linear colour times strength.
-vec3 lamp_light(float role) {
+// The light of a lamp vertex by its role (lamps_live): linear colour times strength; side_x the vertex's x in the body's
+// frame (an indicator's side).
+vec3 lamp_light(float role, float side_x) {
 	// the low beam and the tail lamps switch on with the dusk (half night), as a driver does, not a glow through the day
 	float low = lamp_low < 0.0 ? smoothstep(0.4, 0.6, kit_night) : lamp_low;
 	if (role < 1.5) {
@@ -404,7 +410,10 @@ vec3 lamp_light(float role) {
 	} else if (role < 4.5) {
 		return vec3(1.0, 0.97, 0.92) * 1.9 * lamp_reverse;
 	} else if (role < 5.5) {
-		return vec3(1.0, 0.42, 0.04) * 2.4 * lamp_hazard * step(0.5, fract(TIME * 1.4));
+		// an indicator reads plainly in the sun (a 21 W amber bulb or LED behind an amber lens: the brightest lamp a car
+		// shows by day after the brake), so by day it burns well over the paint; by night less, or it blooms to a
+		// yellow-white blob (P2-634: the owner's eye of a lit on frame at 3 m and at 20 m)
+		return vec3(1.0, 0.36, 0.02) * mix(9.0, 4.0, kit_night) * (side_x < 0.0 ? lamp_ind_l : lamp_ind_r);
 	} else if (role < 6.5) {
 		return vec3(1.0, 0.95, 0.8) * 1.6 * lamp_fog;
 	}
@@ -532,7 +541,9 @@ void fragment() {
 		spec = 0.6;
 	}
 	if (lamps_live && v_role > 0.5) {
-		emit = lamp_light(v_role) * lamp_lit(v_lin);
+		// an indicator's whole piece lights (P2-634: a file's amber pieces are often dark in the file, so lamp_lit left only
+		// a thin line of the strip lit by day)
+		emit = lamp_light(v_role, v_dp.x) * (abs(v_role - 5.0) < 0.5 ? max(lamp_lit(v_lin), 0.9) : lamp_lit(v_lin));
 		// a file's head lamp (P2-460 round 2): its LED strips and projector at full strength burned to flat white
 		// shapes at 1 to 3 m (bichhoo_close_front34_night); an LED throws its light ahead, so seen from the side it is
 		// dimmer and each curved piece shades from a hot face to a softer turn: under the tonemapper's shoulder
