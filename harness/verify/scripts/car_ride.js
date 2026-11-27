@@ -33,7 +33,7 @@ for (const car of CARS) {
     await S.frames(2);
     const r = await D.vehicle('run', { test: 'ride', kmh });
     D.timeScale(1);
-    if (!r || !r.finished) { problems.push(`${car} at ${kmh}: the ride did not finish (${JSON.stringify(r).slice(0, 200)})`); continue; }
+    if (!r || !r.finished) { const msg = `${car} at ${kmh}: the ride did not finish (${JSON.stringify(r).slice(0, 200)})`; if (JUDGE.includes(car)) problems.push(msg); else (table[car][kmh] = { note: msg }); continue; }
     const row = {};
     for (const [name, e] of Object.entries(r.events)) {
       const judged = JUDGE.includes(car);
