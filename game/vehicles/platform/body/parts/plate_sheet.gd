@@ -30,6 +30,9 @@ const BADGE := Rect2i(0, 52, 128, 12)
 const WORD := Rect2i(128, 52, 112, 12)
 const MARK := Rect2i(212, 2, 42, 42)
 const MAROOTA := Rect2i(0, 66, 64, 56)
+## The Mahabali mark on an opaque enamel disc (P2-638): the steering hub's cover, where the erased maker mark left a
+## relief in the hub plate that the cut-out mark alone would show through.
+const MARK_CAP := Rect2i(66, 68, 42, 42)
 ## The Maroota mark's enamel field.
 const ENAMEL := Color(0.06, 0.07, 0.09)
 const BICHHOO := "BICHHOO"
@@ -102,6 +105,7 @@ static func image() -> Image:
 	_badge(img)
 	_text(img, BICHHOO, Rect2(WORD.position.x + 2.0, WORD.position.y + 1.0, WORD.size.x - 4.0, WORD.size.y - 2.0), CHROME, 1.6)
 	_mark(img)
+	_mark_cap(img)
 	_maroota(img)
 	img.generate_mipmaps()
 	return img
@@ -206,9 +210,9 @@ static func _stroke(img: Image, segs: Array, w: float, ink: Color) -> void:
 
 ## The Mahabali mark in its cell: a shield ring, a bar across its lower half (the shield's boss), and the scorpion's
 ## tail: up from the ring's foot on the right, over the top in segments, curled forward and down to a hooked sting.
-static func _mark(img: Image) -> void:
-	var c := Vector2(MARK.position.x + MARK.size.x * 0.5, MARK.position.y + MARK.size.y * 0.56)
-	var r := MARK.size.x * 0.34
+static func _mark(img: Image, cell := MARK) -> void:
+	var c := Vector2(cell.position.x + cell.size.x * 0.5, cell.position.y + cell.size.y * 0.56)
+	var r := cell.size.x * 0.34
 	_disc_ring(img, c, r, 2.6, CHROME)
 	_stroke(img, [[c + Vector2(-r * 0.55, r * 0.28), c + Vector2(r * 0.55, r * 0.28)]], 2.0, CHROME)
 	# the tail: a chain of short segments (round joints read as the tail's rings)
@@ -222,6 +226,19 @@ static func _mark(img: Image) -> void:
 	# the sting: a short hook down and back
 	var tip: Vector2 = pts[pts.size() - 1]
 	_stroke(img, [[tip, tip + Vector2(-r * 0.05, r * 0.3)], [tip + Vector2(-r * 0.05, r * 0.3), tip + Vector2(r * 0.12, r * 0.42)]], 2.0, CHROME)
+
+
+## The hub cover (P2-638): an enamel disc filling the cell (anti-aliased edge, alpha 1 inside), the Mahabali mark on it.
+static func _mark_cap(img: Image) -> void:
+	var c := Vector2(MARK_CAP.position) + Vector2(MARK_CAP.size) * 0.5
+	var r := MARK_CAP.size.x * 0.5 - 1.5
+	for y in MARK_CAP.size.y:
+		for x in MARK_CAP.size.x:
+			var d := (Vector2(MARK_CAP.position.x + x + 0.5, MARK_CAP.position.y + y + 0.5) - c).length() - r
+			var a := clampf(0.5 - d, 0.0, 1.0)
+			if a > 0.0:
+				img.set_pixel(MARK_CAP.position.x + x, MARK_CAP.position.y + y, Color(ENAMEL, a))
+	_mark(img, MARK_CAP)
 
 
 ## The Maroota mark in its cell: the enamel oval (anti-aliased edge, alpha 1 inside), its chrome ring, and three

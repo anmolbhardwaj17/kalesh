@@ -9,7 +9,7 @@
  "body": "mpv_tribe",
  "name": "Raunak Tribe (imported body)",
  "drop": [],
- "erase": [
+ "erase": [{"pieces": true, "at": [0.355, 1.037, -0.528], "size": [0.02, 0.02, 0.02], "max_m": 0.06, "parts": "^int_(windheat\\.3|int\\.[12])_", "_why": "P2-638: the maker's diamond on the steering hub (its chrome and inlay pieces, 4 to 73 triangles, 0.033 to 0.055 m, on the hub axis); the airbag cover (int.1, 0.17 m) stays, the Maroota badge covers the place"},
   {
    "pieces": true,
    "at": [
@@ -854,6 +854,7 @@
   }
  },
  "mounts": {
+  "steering_wheel": [0.355, 1.037, -0.529], "_steering_wheel_doc": "P2-638: the wheel's centre (its rim 0.27 m across about the hub): the steering nodes (int_windheat.3) span more than the wheel, so their box put the wheel 12 cm low and the eye (wheel plus 0.22 up, 0.5 back) over the seat backs",
   "seat_driver": [
    0.36,
    0.52,
@@ -901,7 +902,7 @@
   ]
  },
  "gentle": {
-   "shell": 254262, "_shell_doc": "P2-630 round 2: as the Bichhoo, 262,000 times 277,338 panels over 285,779 with the old cabin.", "cabin": {"eye": [0.289,1.101,1.424], "split_z": 1.624, "err": 0.0004, "rear_err": 0.003, "max_ahead": 17000, "max_behind": 3000, "max_err": 0.0025, "rear_max_err": 0.03}, "_cabin_doc": "P2-630: the cockpit view's cabin (intake.mjs gentleCut): cut with its open borders locked, ahead of split_z (the driver's eye z plus 0.2 m: dashboard, wheel, binnacle, front headliner) at err, behind it at rear_err, each stopped at max_ahead or max_behind; eye (the pack's eye_driver mount) keeps what the driver sees in the hidden part strip. The old free-border cut to 10,000 (interior) left the dash, wheel and gauges jagged at 0.5 to 1 m.",
+   "shell": 254262, "_shell_doc": "P2-630 round 2: as the Bichhoo, 262,000 times 277,338 panels over 285,779 with the old cabin.", "cabin": {"eye": [0.355,1.257,1.309], "split_z": 1.509, "err": 0.0004, "rear_err": 0.003, "max_ahead": 17000, "max_behind": 3000, "max_err": 0.0025, "rear_max_err": 0.03}, "_cabin_doc": "P2-630: the cockpit view's cabin (intake.mjs gentleCut): cut with its open borders locked, ahead of split_z (the driver's eye z plus 0.2 m: dashboard, wheel, binnacle, front headliner) at err, behind it at rear_err, each stopped at max_ahead or max_behind; eye (the pack's eye_driver mount) keeps what the driver sees in the hidden part strip. The old free-border cut to 10,000 (interior) left the dash, wheel and gauges jagged at 0.5 to 1 m.",
   "sides": {
    "push_m": 0.008,
    "sheet_m": 0.003,
@@ -957,6 +958,7 @@
  },
  "fill": [],
  "marks": [
+    {"id": "badge_hub", "cell": "maroota", "on": "interior", "end": "driver", "at3": [0.355, 1.037, -0.529], "size": [0.075, 0.066], "_why": "P2-638: the family mark on the steering hub where the maker's diamond was (erased above)"},
   {
    "id": "badge_grille",
    "cell": "maroota",
