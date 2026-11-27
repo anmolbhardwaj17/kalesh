@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:16:34.909Z",
+  "updated": "2026-11-27T15:24:33.298Z",
   "phases": [
     {
       "id": "P0",
@@ -24231,6 +24231,28 @@
       "done": "2026-11-27T15:16:34.878Z",
       "summary": "asset_library.mjs sync added lm_gurudwara (P2-371 had regenerated the reality catalog without a sync). asset_plan.test.mjs 13 of 13 (was 2 failed), sync covers 262 of 262 catalog kinds. The entry keeps the default sandstone slots: the material library has no marble material (the front is kit_stone with the owner's marble image); P2-572 can add one.",
       "commit": "6d6f03dc"
+    },
+    {
+      "id": "P2-623",
+      "phase": "P2",
+      "title": "Checkpoint 2026-11-27 records: critic scores for lm_gurudwara and veh_mpv_tribe, the last two route fixtures for bake 05ec4734077f47",
+      "desc": "Checkpoint verifier on b1b23b83: worstcase.test.mjs red because stream_routes_pd01.json and district_routes.json still carry bake 0bc6df466336bd (P2-575 regenerated only three fixtures). Critic records from the snapshot: lm_gurudwara 6.81 (fail, bar 7.0), veh_mpv_tribe 7.19.",
+      "accept": [
+        "worstcase.test.mjs green",
+        "The critic records are in harness/data/critic and reality_scores.json on main",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T15:24:33.288Z",
+      "type": "tooling"
     }
   ]
 }
