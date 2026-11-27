@@ -202,6 +202,36 @@ describe('the composite city and the far meshes of a copy (P2-553)', () => {
     expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'kept' });
   });
 
+  it('P2-636: replaces a copy of the same two bakes that is another composite than the source\'s, and says both hashes', () => {
+    sets(dest, 'p1', 'f1');
+    comp(main, 'p1', 'f1', ['3_4']);
+    expect(provideComposite(dest, main)).toMatchObject({ status: 'copied' });
+    // rimtiles run again in main: same bakes, new composite hash and another rim tile
+    comp(main, 'p1', 'f1', ['3_4', '5_6']);
+    const idx = JSON.parse(fs.readFileSync(path.join(main, COMPOSITE_DIR, 'index.json'), 'utf8'));
+    idx.compositeHash = 'c-new';
+    fs.writeFileSync(path.join(main, COMPOSITE_DIR, 'index.json'), JSON.stringify(idx));
+    const r = provideComposite(dest, main);
+    expect(r).toMatchObject({ ok: true, status: 'replaced', compositeHash: 'c-new' });
+    expect(r.reason).toMatch(/was composite c-p1-f1, replaced by the source's current c-new/);
+    expect(JSON.parse(fs.readFileSync(path.join(dest, COMPOSITE_DIR, 'index.json'), 'utf8')).compositeHash).toBe('c-new');
+    expect(fs.existsSync(path.join(dest, COMPOSITE_DIR, '5_6.ktl'))).toBe(true);
+    // again: the same composite is kept, nothing copied
+    expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'kept', compositeHash: 'c-new' });
+  });
+
+  it('P2-636: keeps dest\'s good composite when the source\'s is cut short or of other bakes, and never touches the source itself', () => {
+    sets(dest, 'p1', 'f1');
+    comp(main, 'p1', 'f1');
+    provideComposite(dest, main);
+    comp(main, 'p1', 'f1', ['3_4', '5_6']);
+    fs.writeFileSync(path.join(main, COMPOSITE_DIR, '5_6.ktl'), 'x');
+    expect(provideComposite(dest, main)).toMatchObject({ ok: true, status: 'kept', compositeHash: 'c-p1-f1' });
+    expect(fs.existsSync(path.join(dest, COMPOSITE_DIR, '5_6.ktl'))).toBe(false);
+    sets(main, 'p1', 'f1');
+    expect(provideComposite(main, main)).toMatchObject({ ok: false, status: 'mismatch' });
+  });
+
   it('refuses a composite of another bake or with a rim tile cut short, with the rebuild command', () => {
     sets(dest, 'p1', 'f1');
     comp(main, 'p1', 'f0');

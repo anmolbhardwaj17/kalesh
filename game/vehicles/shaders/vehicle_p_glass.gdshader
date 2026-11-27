@@ -29,6 +29,9 @@ uniform float lamp_brake = 0.0;
 uniform float lamp_reverse = 0.0;
 uniform float lamp_hazard = 0.0;
 uniform float lamp_fog = 0.0;
+// the indicators (P2-634): as vehicle_p, left and right by the lens's side of the body
+uniform float lamp_ind_l = 0.0;
+uniform float lamp_ind_r = 0.0;
 uniform bool lamp_mask = false;
 // the city's night glow the glass reflects at the horizon (P2-455), linear
 uniform vec4 night_glow : source_color = vec4(0.22, 0.17, 0.13, 1.0);
@@ -81,7 +84,7 @@ void vertex() {
 }
 
 // A lens's own glow by its lamp role (a share of vehicle_p's lamp_light: the bowl behind carries the rest).
-float lens_on(float role) {
+float lens_on(float role, float side_x) {
 	float low = lamp_low < 0.0 ? smoothstep(0.4, 0.6, kit_night) : lamp_low;
 	if (role < 0.5) {
 		return 0.0;
@@ -93,7 +96,7 @@ float lens_on(float role) {
 	if (role < 2.5) return lamp_high;
 	if (role < 3.5) return max(low * (lamp_mask ? 0.25 : 0.6), lamp_brake);
 	if (role < 4.5) return lamp_reverse;
-	if (role < 5.5) return lamp_hazard * step(0.5, fract(TIME * 1.4));
+	if (role < 5.5) return side_x < 0.0 ? lamp_ind_l : lamp_ind_r;
 	if (role < 6.5) return lamp_fog;
 	return lamp_brake;
 }
@@ -163,7 +166,7 @@ void fragment() {
 	if (lc >= 5 && lc <= 7) {
 		vec3 lcol = pow(COLOR.rgb, vec3(2.2));
 		float f = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 4.0);
-		float on = lens_on(v_role);
+		float on = lens_on(v_role, v_pos.x + dent_shift.x);
 		// haze: a soft milky film, blotchy; a clear lens yellows a little with it
 		float haze = 0.035 + 0.045 * vnoise(v_pos * 30.0);
 		// dust specks (about 2 mm), sparse and only in patches, fading out with distance
@@ -179,7 +182,12 @@ void fragment() {
 		// a file's tail lens (lamp_mask) may be a clear outer cover over the red lamp: it glows the lamp's red, never its
 		// own grey (a clear cover lit by its own colour read as a white patch on braking)
 		vec3 tail_glow = lamp_mask && lc == 6 ? vec3(1.0, 0.03, 0.015) * 0.6 : lcol * 0.9;
-		EMISSION = (lc == 5 ? vec3(1.0, 0.95, 0.85) * (lamp_mask ? 0.06 : 0.25) * on : tail_glow * on) * (1.0 - v_dead);
+		// an indicator's lens (a role 5 piece of any lens colour: a file's clear outer cover over the amber bulb too) glows
+		// a saturated amber when lit, strongly by day (P2-634)
+		if (v_role > 4.5 && v_role < 5.5) {
+			tail_glow = vec3(1.0, 0.36, 0.02) * mix(3.0, 1.4, kit_night);
+		}
+		EMISSION = (lc == 5 && abs(v_role - 5.0) > 0.5 ? vec3(1.0, 0.95, 0.85) * (lamp_mask ? 0.06 : 0.25) * on : tail_glow * on) * (1.0 - v_dead);
 	} else {
 		vec3 c = pow(COLOR.rgb, vec3(2.2));
 		float mx = max(c.r, max(c.g, c.b));

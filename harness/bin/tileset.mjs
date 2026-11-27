@@ -139,7 +139,8 @@ export function checkComposite(from, wantPilot, wantFrame) {
 /**
  * Gives `dest` the composite city of `source` (P2-553) when dest expects both the pilot and the frame set and the
  * composite in source was made from those two bakes. Never a stop: without it the city streams the pilot alone
- * (city_index.gd fallback). {ok, status: 'none' | 'kept' | 'copied' | 'mismatch', reason, compositeHash}.
+ * (city_index.gd fallback). {ok, status: 'none' | 'kept' | 'copied' | 'replaced' | 'mismatch', reason, compositeHash}. A copy in dest that is good
+ * for the same bakes but is another composite than source's (rimtiles rerun, P2-636) is replaced, and the line says both hashes.
  */
 export function provideComposite(dest, source = ROOT) {
   const p = expectedTiles(dest, SETS.pilot);
@@ -147,8 +148,27 @@ export function provideComposite(dest, source = ROOT) {
   if (!p || !f) return { ok: true, status: 'none', reason: 'the commit names no pilot and frame bake: no composite expected' };
   const here = checkComposite(dest, p.bakeHash, f.bakeHash);
   if (here.ok) {
+    const same = path.resolve(source) === path.resolve(dest);
+    // (P2-636) A composite of the right two bakes is not always the source's current one: `npm run rimtiles` makes a new
+    // composite (new compositeHash, other rim tiles) from the same pilot and frame bakes, so a snapshot kept a stale copy and
+    // city scenarios failed falsely. When the source's composite is good for these bakes and its index differs, replace dest's.
+    let replaced = null;
+    if (!same) {
+      const c = checkComposite(source, p.bakeHash, f.bakeHash);
+      const idx = (d) => { try { return fs.readFileSync(path.join(d, COMPOSITE_DIR, 'index.json'), 'utf8'); } catch { return null; } };
+      if (c.ok && idx(source) !== idx(dest)) {
+        const target = path.join(dest, COMPOSITE_DIR);
+        fs.rmSync(target, { recursive: true, force: true });
+        cloneDir(path.join(source, COMPOSITE_DIR), target);
+        const after = checkComposite(dest, p.bakeHash, f.bakeHash);
+        if (!after.ok) return { ok: false, status: 'mismatch', compositeHash: c.compositeHash, reason: `after the copy: ${after.reason}` };
+        replaced = { from: here.compositeHash, to: c.compositeHash };
+      }
+    }
     // (P2-554) the composite's far meshes (lod/, npm run farlod:city) come with it when they are of the same composite
-    const lod = provideCompositeLod(dest, source, here.compositeHash);
+    const now = replaced ? checkComposite(dest, p.bakeHash, f.bakeHash) : here;
+    const lod = provideCompositeLod(dest, source, now.compositeHash);
+    if (replaced) return { ok: true, status: 'replaced', compositeHash: replaced.to, reason: `the copy here was composite ${replaced.from}, replaced by the source's current ${replaced.to} (${now.reason}); far meshes ${lod}` };
     return { ok: true, status: 'kept', compositeHash: here.compositeHash, reason: `already there (${here.reason}); far meshes ${lod}` };
   }
   if (path.resolve(source) === path.resolve(dest)) return { ok: false, status: 'mismatch', compositeHash: here.compositeHash ?? null, reason: here.reason };
