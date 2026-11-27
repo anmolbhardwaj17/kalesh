@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:01:12.623Z",
+  "updated": "2026-11-27T02:01:16.007Z",
   "phases": [
     {
       "id": "P0",
@@ -21589,7 +21589,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Checkpoint 2026-11-27: the black engine smoke reads as a flat blurred oval floating over the bonnet (p2338_engine_black_day): a shaped, rising, wind-bent plume from the bonnet gap. The night proof arena has no light, so the dead-lamp night shot is too dark to judge: add a street lamp."
+      ],
       "created": "2026-11-27T01:19:26.254Z",
       "type": "vehicle"
     },
