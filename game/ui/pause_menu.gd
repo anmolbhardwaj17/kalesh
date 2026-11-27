@@ -21,7 +21,7 @@ const HINT_S := 10.0
 ## [group title, [[action, what it does], ...]]: the controls help, key names read from the InputMap.
 const HELP := [
 	["Drive", [["throttle", "throttle"], ["brake", "brake"], ["steer_left", "left"], ["steer_right", "right"],
-		["handbrake", "handbrake"], ["camera_view", "camera"], ["look_back", "look back"]]],
+		["handbrake", "handbrake"], ["camera_view", "camera view"], ["look_back", "look back"]]],
 	["On foot", [["move_forward", "forward"], ["move_back", "back"], ["move_left", "left"], ["move_right", "right"],
 		["sprint", "run"], ["walk", "walk"], ["crouch", "crouch"], ["jump", "jump"]]],
 	["Any time", [["enter_exit", "get in or out"], ["time_cycle", "next time of day"], ["pause_menu", "this menu"],

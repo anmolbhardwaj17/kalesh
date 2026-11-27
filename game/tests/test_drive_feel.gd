@@ -39,8 +39,8 @@ func test_bichhoo_tune_carries_its_rigs() -> void:
 	t.ok(tune.has_meta("camera_rigs"), "the tune carries the body's chase rigs")
 	var rigs: Dictionary = tune.get_meta("camera_rigs")
 	var com := float(r.report.mass.comHeightM)
-	t.near((rigs.wide as Vector3).y + com, 1.857 + 1.4, 1e-4, "the wide camera sits 1.4 m over the roof rails")
-	t.ok((rigs.wide as Vector3).y >= 2.5, "no lower than the ordinary car's wide chase (2.5 m over the vehicle origin)")
+	t.near((rigs.wide as Vector3).y + com, 1.857 + 0.8, 1e-4, "the far camera sits 0.8 m over the roof rails (P2-543, was 1.4)")
+	t.ok((rigs.wide as Vector3).y >= 1.9, "no lower than the ordinary car's far chase (1.9 m over the vehicle origin)")
 	# the mule body has no hints: the chase camera keeps its own rigs
 	t.ok(not (PlatformCars.build("suv_mule").tune as Resource).has_meta("camera_rigs"), "a body without hints carries none")
 

@@ -1441,6 +1441,60 @@
       "_note": "P2-342 criterion 3. chase_cam_floor with the Bichhoo (its body camera hints set the chase rig): every drawn frame the camera is 0.5 m or more above the car, not inside geometry, no wall between, and a road point 30 m ahead of the car is on screen (vehicle(camrec) aheadOffFrames). Shots suv_bichhoo_cam_*. Lockstep."
     },
     {
+      "name": "cam_views_bichhoo",
+      "query": "spawn=chandni_bollards_nsm&vehicle=suv_bichhoo&time=15",
+      "lockstep": true,
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_city.js",
+          "timeout": 420000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"id": "suv_bichhoo", "tag": "bichhoo"}
+        }
+      ],
+      "_note": "P2-543. The Bichhoo's camera views on Netaji Subhash Marg by day (15:00), real C key events (fly('key')): the far chase at the start, then C goes bonnet, cockpit, near, far (shots cam_bichhoo_<view>); each chase view looks 3 to 6.5 degrees down (logged with its height); a drive in the near chase with vehicle(camrec): never inside geometry, no wall between (cam_bichhoo_close_drive); the cockpit survives F out, C on foot (a crouch) and F in (cam_bichhoo_cockpit_again); the auto starts in its own near chase and the Bichhoo comes back in the cockpit kept for its kind; close shots at 2.5 m, sim held: cam_bichhoo_close_front, _close_side, _close_rear. Lockstep."
+    },
+    {
+      "name": "cam_views_gali_bichhoo",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_gali.js",
+          "timeout": 420000,
+          "params": {"id": "suv_bichhoo", "tag": "bichhoo"}
+        }
+      ],
+      "_note": "P2-543. The Bichhoo in the course gali (3 m between 2.5 m walls) in each view of the C cycle (picked with real C key events): up the lane to the end wall and 8 m back looking back (V held); every drawn frame (vehicle(camrec)) the camera is not inside geometry and no wall stands between the car and it; the chase views 0.5 m or more over the car. Shots gali_bichhoo_<view>. Lockstep."
+    },
+    {
+      "name": "cam_views_balloono",
+      "query": "spawn=chandni_bollards_nsm&vehicle=hatch_balloono&time=15",
+      "lockstep": true,
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_city.js",
+          "timeout": 420000,
+          "data": "harness/data/fixtures/city_routes.json",
+          "params": {"id": "hatch_balloono", "tag": "balloono"}
+        }
+      ],
+      "_note": "P2-543. The Balloono's camera views on Netaji Subhash Marg by day (15:00), real C key events (fly('key')): the far chase at the start, then C goes bonnet, cockpit, near, far (shots cam_balloono_<view>); each chase view looks 3 to 6.5 degrees down (logged with its height); a drive in the near chase with vehicle(camrec): never inside geometry, no wall between (cam_balloono_close_drive); the cockpit survives F out, C on foot (a crouch) and F in (cam_balloono_cockpit_again); the auto starts in its own near chase and the Balloono comes back in the cockpit kept for its kind; close shots at 2.5 m, sim held: cam_balloono_close_front, _close_side, _close_rear. Lockstep."
+    },
+    {
+      "name": "cam_views_gali_balloono",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/cam_views_gali.js",
+          "timeout": 420000,
+          "params": {"id": "hatch_balloono", "tag": "balloono"}
+        }
+      ],
+      "_note": "P2-543. The Balloono in the course gali (3 m between 2.5 m walls) in each view of the C cycle (picked with real C key events): up the lane to the end wall and 8 m back looking back (V held); every drawn frame (vehicle(camrec)) the camera is not inside geometry and no wall stands between the car and it; the chase views 0.5 m or more over the car. Shots gali_balloono_<view>. Lockstep."
+    },
+    {
       "name": "suv_street_drive",
       "perfWindow": true,
       "query": "time=15&traffic=on&people=on&spawn=chandni_bollards_nsm&vehicle=suv_bichhoo",
