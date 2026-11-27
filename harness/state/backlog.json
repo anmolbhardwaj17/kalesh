@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:38:56.007Z",
+  "updated": "2026-11-27T23:39:45.391Z",
   "phases": [
     {
       "id": "P0",
@@ -19555,7 +19555,7 @@
       "id": "P2-442",
       "phase": "P2",
       "title": "Aviation beacon: a blinking red light on the temple spire tips at night (owner walk 2026-11-26)",
-      "desc": "Owner (shot ..._33.png, the Gauri Shankar or Lal Mandir spires at the crossing): 'The tip of this temple should have a red dot light which should blink on and off like we see on those telecom towers.' A small red lamp on each spire finial, about 1 s on and 1 s off, visible at night from the crossing, off by day.",
+      "desc": "Owner (shot ..._33.png, the Gauri Shankar or Lal Mandir spires at the crossing): 'The tip of this temple should have a red dot light which should blink on and off like we see on those telecom towers.' A small red lamp on each spire finial, about 1 s on and 1 s off, visible at night from the crossing, off by day.  Owner 2026-11-28 (mmwzmim0i): widen it to every tall structure: buildings over about 45 m (the Connaught Place and Nehru Place towers, Gurugram towers, ITO offices), telecom and broadcast masts, chimneys and power-line pylons, and tall monuments where dated night photos show a light; red obstruction lamps on the top corners and on the roof edge of wide buildings, steady or slow blink, synced per site, visible from far, from the height data, cheap (one MultiMesh).",
       "accept": [
         "A red beacon on each spire tip blinks at night (two shots 1 s apart, luma on and off printed), off by day",
         "It reads as a point light at 50 m and 200 m (shots read); 0 console errors",
