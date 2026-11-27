@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T22:48:32.594Z",
+  "updated": "2026-11-27T22:48:42.396Z",
   "phases": [
     {
       "id": "P0",
@@ -25329,6 +25329,28 @@
       "notes": [],
       "created": "2026-11-27T22:48:32.593Z",
       "type": "look"
+    },
+    {
+      "id": "P2-651",
+      "phase": "P2",
+      "title": "Main red: test:godot fails on assembler.gd over the line cap and indicator_glow.gdshader not registered (P2-634)",
+      "desc": "Found by P2-373's test:godot on main: 2 failures from P2-634 (indicators): game/vehicles/platform/assembler.gd is 621 lines, over the file line cap, and game/ai/indicator_glow.gdshader is not registered where the shader registry test expects it. Split assembler.gd along a clean seam (indicator wiring into its own file) and register the shader; no behaviour change. Pillar: The city opens up (a green main keeps every lane moving).",
+      "accept": [
+        "npm run test:godot passes with 0 failed (summary line pasted)",
+        "assembler.gd under the cap (line count printed) and the shader registered (the test that failed names it and passes)",
+        "car_indicators and traffic_indicators still pass with 0 console errors",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T22:48:42.394Z",
+      "type": "bug"
     }
   ]
 }
