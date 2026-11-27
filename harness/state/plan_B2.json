@@ -1,0 +1,418 @@
+{
+ "_doc": "Draft plan of batch B2 (PD-03, PD-09, PD-10) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-596 for the planner (P2-477) to add. Studies: chandni_chowk_main.json pd03 (the area already draws, so PD-03 is READY), chandni_chowk_galis.json pd09 and pd10 (no drawn area yet: the PD-09 and PD-10 fronts tasks draw bazaar_dastarkhwan and sitara_itwar_bazaar in areas.geojson, move the places and facts and rename the layout studies, in one change, since a blueprint whose area is not drawn throws in the bake) and the batch delta chandni_chowk_galis.json b2_delta. ref is a local id; deps name refs of this plan or real task ids. Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. Two anchors are split to fit the 90 minute time-box: PD-03 (the Town Hall recipe, then the witness's shop and the katra gate) and PD-10 (the walk, gate and ground, then the Sunehri Masjid edge item). Edge item: the Sunehri Masjid by the Red Fort (Q16900896, OSM node/1038357043), never the Chowk Shahi Sunehri Masjid (Q16900897, P2-624). Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json PD-03, PD-09, PD-10; board views pd03_, pd09_, pd10_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B2",
+ "task": "P2-596",
+ "made": "2026-11-28",
+ "zones": [
+  "PD-03",
+  "PD-09",
+  "PD-10"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": 2.8,
+   "anchor": [
+    1,
+    3.25
+   ],
+   "anchor_landmark_split": [
+    3,
+    6
+   ],
+   "dressing": [
+    1.9,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.8
+   ]
+  },
+  "lights": [
+   1.5,
+   2.8
+  ],
+  "gate": [
+   2,
+   3
+  ],
+  "_note": "from the PD-02 pace (ZONE_BATCHES.md); the PD-03 Town Hall and the PD-10 Sunehri Masjid are landmark recipes; PD-09 and PD-10 fronts carry the area draw and the move of their places"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PROPS",
+   "type": "prop",
+   "title": "B2 delta props round: tandoor kebab grill, dhaba bench set, sharbat cart, pavement goods mat and stair stall tier, one critic batch",
+   "desc": "Batch B2 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The five kinds of harness/data/blueprints/chandni_chowk_galis.json b2_delta.props, each by its what line and photos (four code_model, two of them parametric: pavement_goods_mat and stair_stall_tier from data). The shared kinds of b2_delta.shared (bunting_festoon, spice_sack_row, haveli_gate_arch, tawa_stall, metro_stair_head) are made by their own batches (PD-02, B1, PD-07); if one has not landed when a B2 zone needs it, the zone task uses its library stand-in and lists it. Register the six new room net cards of b2_delta.trades_new (tex_room_chandni_chowk_main_bank_net and tex_room_chandni_chowk_galis_kebab_net, _dhaba_net, _bakery_net, _boutique_net, _attar_net, each with _night) with assets.mjs, procedural placeholders until art arrives. No placement here. Wanted photos of b2_delta (a Matia Mahal grill close up, the Sunday market at Jama Masjid): one Commons request every 8 to 10 s.",
+   "accept": [
+    "The five kinds are in harness/data/asset_library.json with their planned source and a model or generator each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (tandoor_kebab_grill pd09_lane_mouth, dhaba_bench_set pd09_dhaba_hub, sharbat_cart pd09_gate_road and pd10_stall_walk_east, pavement_goods_mat pd10_itwar_ground, stair_stall_tier pd10_steps_from_road); the grill coals glow at night without blowing out; self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the five (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The six new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders in game/world/kits/room_nets.gd; tests green, 0 console errors"
+   ],
+   "deps": [
+    "P2-596"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD03-F",
+   "type": "area",
+   "title": "PD-03 fronts and ground: the west half of the Chowk, the banks, the Katra Resham mouth and the Town Hall forecourt",
+   "desc": "Fronts and ground of PD-03 (recipe step 1). The chandni_chowk_main.json restyle for the west half (plots W1 to W4, S1 to S4, K1 of place pd03): bazaar_block and shop_house types with the Chowk kit (knowledge: a Chowk front ring keeps shop_house and bazaar_block or its fronts read shut), colonial bank fronts on W4 and S4 (kit_arcade, kit_colonnade), the Town Hall plot W3 kept clear of shop fronts for the anchor, trades with their room net cards (pd03.trades), the witness's shop front and room (M05). The sandstone walk and median carry on from PD-02. One rebake at the end (the area already draws for PD-01 and PD-02: rerun their views too). No road moves. The zone's own target frames, not the golden street look.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-03 prints READY (output pasted); the PD-01 and PD-02 fixed views unchanged except at the x 0 seam (shots read)",
+    "No shop front between x -0.243 and -0.146 on the north walk (fact pd03_town_hall_front: fronts counted, 0 printed); every other front has a trade with its room net card (count printed per plot)",
+    "Fixed views pd03_top, pd03_fatehpuri_west, pd03_town_hall, pd03_east_end, pd03_nai_sarak_mouth, pd03_witness_shop, pd03_katra_resham, pd03_kedarnath shot at hour 15 and read (zone_views.js zone=PD-03); the bank fronts and the witness's shop (pd03_witness_shop) show no seam, float or z-fight at 1.5 to 3 m",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-596",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD03-A",
+   "type": "landmark",
+   "title": "PD-03 anchor, part 1: the Town Hall as a landmark recipe, its forecourt and the lit clock",
+   "desc": "Anchor of PD-03 (block sheet: Town Hall and the mosque gate closing the street; chandni_chowk_main.json pd03.anchors town_hall): a landmark recipe lm_town_hall at the OSM footprint centre [-0.186, 4.908] (way/265824673): two storeys of arcades, the central clock bay and pediment, cream and red, its railing, gate piers and forecourt on the drive w320348686. Wanted: a dated front photo (Commons Category:Town Hall, Delhi), one request every 8 to 10 s. The Fatehpuri gate stays PD-04 edge work (B1); this task only holds the sightline.",
+   "accept": [
+    "The Town Hall footprint within 2 m of its OSM outline and on no road piece (printed); reality.mjs score lm_town_hall --by builder (unverified)",
+    "Fixed views pd03_town_hall, pd03_nai_sarak_mouth, pd03_kedarnath at hours 15, 19 and 22 shot and read; the Town Hall read at 1 to 3 m and 10 m (shots read); the clock lit at 22",
+    "Sightlines fatehpuri_gate and town_hall_clock of pd03.sightlines hold in pd03_east_end, pd03_fatehpuri_west and pd03_nai_sarak_mouth (nothing in the bands, printed)",
+    "Tests green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD03-A2",
+   "type": "area",
+   "title": "PD-03 anchor, part 2: the witness's shop (M05) and the Katra Resham gate",
+   "desc": "The M05 place and the katra mouth (pd03.anchors witness_shop; plot K1): the witness's cloth shop on the north walk with its room (one counter, bolts, a mattress floor), the Katra Resham gate (haveli_gate_arch, shared kind of b1_delta; its library stand-in if B1 has not landed) and the cloth wholesalers on platforms inside.",
+   "accept": [
+    "The witness's shop at [-0.352, 4.85] within 2 m, the third front east of the katra gate (printed); its room seen through the open shutter in pd03_witness_shop",
+    "Fixed views pd03_witness_shop and pd03_katra_resham at hours 15, 19 and 22 shot and read; the gate and the shop read at 1.5 to 3 m (shots read)",
+    "Katra Resham stays open on foot only (fact pd03_katra_foot: no vehicle piece changed, printed); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD03-D",
+   "type": "prop",
+   "title": "PD-03 street dressing by recipe and points: the west half and Katra Resham",
+   "desc": "Dressing of PD-03: rings pd03_chowk and pd03_katra of zone_views.json PD-03 (harness/data/dressing.json), a recipe from pd03.per100m.props (golden numbers only where the PD-03 photos agree: fewer stalls on the quieter end), the once points at the Town Hall forecourt and the witness's shop, the clear way of each section kept open. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-03: every per100m row of pd03 inside its range on its ring (table pasted)",
+    "Clear way: no prop leaves less than the section photos_m minimum on either walk (printed per lane)",
+    "Fixed views pd03_fatehpuri_west, pd03_town_hall, pd03_east_end, pd03_nai_sarak_mouth, pd03_witness_shop, pd03_katra_resham, pd03_kedarnath shot at hour 15 and read; no prop through a wall, a front or another prop, nothing on the Town Hall lawn but its furniture",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD03-F",
+    "B2-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD03-L",
+   "type": "area",
+   "title": "PD-03 life by data: the quieter end, rickshaws at the crossings and the Fatehpuri prayer crowd",
+   "desc": "Life of PD-03 by data (traffic zone in game/data/traffic/zones.json, life.home, crowd targets): the rows of zone_views.json PD-03 (row7 car free walk, row8 handcarts, row10) with the evidence of pd03.per100m.life; fewer walkers than PD-02; cars only on the Town Hall crossing pieces.",
+   "accept": [
+    "zone_people.js zone=PD-03: people in view inside the row10 ranges at 15, 19 and 22 for pd03_fatehpuri_west, pd03_town_hall, pd03_east_end, pd03_witness_shop (table pasted)",
+    "zone_life.js zone=PD-03: no car on the walk pieces except w44141357.9 and .10 (fact pd03_car_free, printed); cycle rickshaws present by day",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD09-F",
+   "type": "area",
+   "title": "PD-09 fronts and ground: Bazaar Dastarkhwan, the food road, Chitli Qabar and the back galis",
+   "desc": "Fronts and ground of PD-09 (recipe step 1). Draw the area bazaar_dastarkhwan in harness/data/areas/areas.geojson over the PD-09 box, move place pd09 and its facts from chandni_chowk_galis.json and chandni_chowk_galis_layout_facts.json into harness/data/blueprints/bazaar_dastarkhwan.json and bazaar_dastarkhwan_layout_facts.json, and rename harness/design/areas/bazaar_dastarkhwan_layout_study.md to bazaar_dastarkhwan_layout.md (P2-582 note), all in one change, since a blueprint whose area is not drawn throws in the bake. Then the restyle (the first bake input of the zone: studygate counts the blueprint only from here): open food fronts with grills and benches (plots F1 to F4), bakeries and sweets on Chitli Qabar (C1), homes on the back galis (G1); the greasy worn concrete road; trades with their room net cards (pd09.trades). One rebake at the end. No road moves.",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-09 prints READY with area bazaar_dastarkhwan (output pasted); the bake runs clean (no checkBlueprint throw)",
+    "Every food front of F1 to F3 has a kebab or sweet trade with its room net card and an open front (count printed per plot); no shop shelf module on the food road",
+    "Fixed views pd09_top, pd09_gate_road, pd09_lane_mouth, pd09_dhaba_hub, pd09_chitli_qabar, pd09_south_road, pd09_back_gali, pd09_dakhni_rai shot at hour 15 and read (zone_views.js zone=PD-09); no seam, float or z-fight at 1.5 to 3 m in pd09_gate_road and pd09_dhaba_hub",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-596",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD09-A",
+   "type": "area",
+   "title": "PD-09 anchor: the tandoor glowing at the lane mouth and the hub dhaba with seats",
+   "desc": "Anchor of PD-09 (block sheet; pd09.anchors and sightlines): the tandoor and seekh grill (tandoor_kebab_grill) at the lane mouth [0.406, 3.978] with smoke from the existing smoke system and coals lit at night; the hub dhaba at [0.42, 3.9]: its open front, grill, counter, benches on the road (dhaba_bench_set) and one dining room with seats inside (the interior kit P3-014 when it exists, a front room until then).",
+   "accept": [
+    "Anchor pieces at their pd09.anchors positions within 1 m (printed), none on a road piece (no road moved)",
+    "Fixed views pd09_lane_mouth, pd09_gate_road and pd09_dhaba_hub at hours 15, 19 and 22 shot and read; the tandoor and the dhaba read at 1 to 3 m and 10 m (shots read); smoke under the second floor, no blown-out glow at 22",
+    "Sightline gate1_from_road of pd09.sightlines holds in pd09_lane_mouth (nothing in the band, printed); reality.mjs score of the grill --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD09-F",
+    "B2-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD09-D",
+   "type": "prop",
+   "title": "PD-09 street dressing by recipe and points: the food road, Chitli Qabar and the back galis",
+   "desc": "Dressing of PD-09: rings pd09_food and pd09_galis of zone_views.json PD-09 (harness/data/dressing.json), a recipe from pd09.per100m.props, the once points at the lane mouth and the dhaba, the clear way of each section kept open (benches and grills 0.5 to 1.5 m into the road, 3 m clear). One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-09: every per100m row of pd09 inside its range on its ring (table pasted)",
+    "Clear way: no prop leaves less than the section photos_m clear_way minimum on the food road (printed per lane)",
+    "Fixed views pd09_gate_road, pd09_lane_mouth, pd09_dhaba_hub, pd09_chitli_qabar, pd09_south_road, pd09_back_gali, pd09_dakhni_rai shot at hour 15 and read; no prop through a wall, a front or another prop",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD09-F",
+    "B2-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD09-L",
+   "type": "area",
+   "title": "PD-09 life by data: the night peak, delivery scooters and the night fares",
+   "desc": "Life of PD-09 by data (traffic zone, life.home, crowd targets): the rows of zone_views.json PD-09 (row7 no car, row8, row10 with night above day) and the evidence of pd09.per100m.life; delivery scooters at the lane mouth; the hub as a night fare point for the driver.",
+   "accept": [
+    "zone_people.js zone=PD-09: people in view inside the row10 ranges at 15, 19 and 22 for pd09_gate_road, pd09_lane_mouth, pd09_dhaba_hub, pd09_chitli_qabar (table pasted); the night count above the day count on pd09_gate_road (fact pd09_night_peak)",
+    "zone_life.js zone=PD-09: no car on the food road or Chitli Qabar (fact pd09_no_car_day, printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD09-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD10-F",
+   "type": "area",
+   "title": "PD-10 fronts and ground: the Sitara Bazaar walk, the road fronts, the Metro gate row and the Itwar ground",
+   "desc": "Fronts and ground of PD-10 (recipe step 1). Draw the area sitara_itwar_bazaar in harness/data/areas/areas.geojson over the PD-10 box, move place pd10 and its facts from chandni_chowk_galis.json and chandni_chowk_galis_layout_facts.json into harness/data/blueprints/sitara_itwar_bazaar.json and sitara_itwar_bazaar_layout_facts.json, and rename sitara_itwar_bazaar_layout_study.md to sitara_itwar_bazaar_layout.md, all in one change. Then the restyle: boutiques and attar shops behind the stalls (B1), the road fronts (R1, R2), the ground fenced and bare (G1), the Sunehri plot S1 kept clear for the pin; trades with their room net cards (pd10.trades). One rebake at the end. No road moves; the metro gate place pin is not moved without the owner (FOLLOW-UP of P2-596).",
+   "accept": [
+    "node harness/bin/studygate.mjs status PD-10 prints READY with area sitara_itwar_bazaar (output pasted); the bake runs clean",
+    "The boutique fronts carry gold lettering and lit counters (layout study mismatch 3); every front has a trade with its room net card (count printed per plot); no building on the Itwar ground G1 (count printed, 0)",
+    "Fixed views pd10_top, pd10_steps_from_road, pd10_stall_walk_east, pd10_metro_gate, pd10_road_south, pd10_itwar_ground, pd10_east_gali, pd10_sunehri shot at hour 15 and read (zone_views.js zone=PD-10); no seam, float or z-fight at 1.5 to 3 m in pd10_stall_walk_east",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-596",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD10-A",
+   "type": "area",
+   "title": "PD-10 anchor: the east steps seen from the road with the stalls spilling down, the Metro gate and the Sunday ground",
+   "desc": "Anchor of PD-10 (block sheet; pd10.anchors and sightlines): the stall walk dressed as a tunnel of tarps leading to the east steps (the steps and their stalls are PD-08 ground: stair_stall_tier where the walk meets a step, the PD-08 work does the full flight), the Metro gate stair head (metro_stair_head, shared kind of pd07.delta) at OSM gate 4 [0.845, 4.191], the Itwar ground on Sunday (pavement_goods_mat rows, trestles, the fence) and bare on other days, the rickshaw and auto stand at the Sitara mouth (the M01 hail, with P2-389).",
+   "accept": [
+    "Anchor pieces at their pd10.anchors positions within 1 m (printed), none on a road piece; the Sunday ground full on game day 7 and bare on day 3 (counts printed)",
+    "Fixed views pd10_steps_from_road, pd10_metro_gate, pd10_itwar_ground at hours 15, 19 and 22 shot and read; the stall tarps and the stair head read at 1 to 3 m and 10 m (shots read)",
+    "Sightline east_steps of pd10.sightlines holds in pd10_steps_from_road: the east gate visible over the tarps (printed); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD10-F",
+    "B2-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD10-A2",
+   "type": "landmark",
+   "title": "PD-10 edge item: the Sunehri Masjid by the Red Fort (Q16900896) at its real place, quiet ground",
+   "desc": "The edge item of batch B2 (ZONE_BATCHES.md; LANDMARKS_STATUS.md Sunehri Masjid, PD-10, Missing, pin only): the 1751 mosque on its raised plinth with three gilded domes at OSM node/1038357043, projected [0.997, 4.163], on Nishadraj Marg (pd10.anchors sunehri_pin). Not the Shahi Sunehri Masjid on the Chowk (Q16900897, OSM way/265824671, built by P2-624): check both ids before building. A place of worship (GAME.md respect rule): built with care, never a combat place. Photos: Commons Category:Sunehri Masjid (Red Fort), one request every 8 to 10 s. If the recipe does not fit the run, a lit pin with its footprint and the rest as a follow-up.",
+   "accept": [
+    "The mosque at [0.997, 4.163] within 2 m and on no road piece (printed), its wikidata id Q16900896 in its landmark record; the Chowk Shahi Sunehri Masjid untouched (diff printed)",
+    "Fixed view pd10_sunehri at hours 15, 19 and 22 shot and read; the domes read at 10 m and the plinth at 1.5 to 3 m (shots read); sightline sunehri_domes holds (printed)",
+    "reality.mjs score of the mosque --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD10-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD10-D",
+   "type": "prop",
+   "title": "PD-10 street dressing by recipe and points: the stall walk and the road footways",
+   "desc": "Dressing of PD-10: rings pd10_walk and pd10_road of zone_views.json PD-10 (harness/data/dressing.json), a recipe from pd10.per100m.props, the once points at the walk end, the ground and the Metro gate, the clear way of the walk kept at 1.5 m or more. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone PD-10: every per100m row of pd10 inside its range on its ring (table pasted)",
+    "Clear way: the walk keeps at least 1.5 m clear between the stall rows (fact pd10_walk_foot, printed per 10 m)",
+    "Fixed views pd10_steps_from_road, pd10_stall_walk_east, pd10_metro_gate, pd10_road_south, pd10_itwar_ground, pd10_east_gali, pd10_sunehri shot at hour 15 and read; no prop through a wall, a front or another prop",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD10-F",
+    "B2-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-PD10-L",
+   "type": "area",
+   "title": "PD-10 life by data: the crowd on the walk, the auto stand, the NSM traffic and the Sunday market",
+   "desc": "Life of PD-10 by data (traffic zone, life.home, crowd targets): the rows of zone_views.json PD-10 (row7 foot-only walk, the road; row8; row10) with the evidence of pd10.per100m.life; autos and rickshaws wait at the stand (the M01 family waits here); the Sunday crowd on the ground.",
+   "accept": [
+    "zone_people.js zone=PD-10: people in view inside the row10 ranges at 15, 19 and 22 for pd10_steps_from_road, pd10_stall_walk_east, pd10_metro_gate, pd10_road_south (table pasted)",
+    "zone_life.js zone=PD-10: no vehicle on the walk (fact pd10_walk_foot, printed); autos at the stand at [0.843, 4.22] (fact pd10_m01_stand, count printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD10-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-LIGHTS",
+   "type": "look",
+   "title": "B2 in day, dusk and night: the quiet west Chowk, the food road after midnight, the stall bulbs and the gilded domes (PD-03, PD-09, PD-10)",
+   "desc": "Lights by the hour for the batch (one task per batch): heritage lamps and shut fronts on the west half by 22, the Town Hall clock lit; the food road the brightest ground of the batch at 22 (glow boxes, neon, light strings, coals); the stall bulbs and boutique counters on the walk; the Sunehri domes washed. Against each zone's target frames per light.",
+   "accept": [
+    "All 72 board views (pd03_, pd09_, pd10_<view>_<day|dusk|night>) shot with benchmark.mjs and their sheets read",
+    "Night: no blown-out glow, no black street (luma of each eye view at 22 printed, inside the look_rules range)",
+    "The food road (pd09_gate_road, pd09_lane_mouth) is the brightest ground of the batch at 22 and pd03_fatehpuri_west the darkest eye view (luma printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B2-PD03-A",
+    "B2-PD03-A2",
+    "B2-PD09-A",
+    "B2-PD10-A",
+    "B2-PD10-A2",
+    "B2-PD03-L",
+    "B2-PD09-L",
+    "B2-PD10-L"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B2",
+   "ref": "B2-GATE",
+   "type": "audit",
+   "title": "B2 zone gate: PD-03, PD-09 and PD-10, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. A zone that fails goes to a second round alone. The owner is asked about the Jama Masjid Metro gate pin (signed place 71 m from a road against the OSM gates on the walk).",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (PD-03: pd03_top, pd03_fatehpuri_west, pd03_town_hall, pd03_east_end, pd03_nai_sarak_mouth, pd03_witness_shop, pd03_katra_resham, pd03_kedarnath; PD-09: pd09_top, pd09_gate_road, pd09_lane_mouth, pd09_dhaba_hub, pd09_chitli_qabar, pd09_south_road, pd09_back_gali, pd09_dakhni_rai; PD-10: pd10_top, pd10_steps_from_road, pd10_stall_walk_east, pd10_metro_gate, pd10_road_south, pd10_itwar_ground, pd10_east_gali, pd10_sunehri) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus the zone scripts zone_views.js, zone_life.js and zone_people.js for each zone, and milestone M01 (the PD-10 hail) replayed once",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final PD-03, PD-09, PD-10 (or the failing zone named with its second round task); the owner shown one view per zone and the metro gate pin question"
+   ],
+   "deps": [
+    "B2-LIGHTS"
+   ]
+  }
+ ]
+}
