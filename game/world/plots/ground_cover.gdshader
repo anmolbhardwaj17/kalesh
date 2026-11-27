@@ -23,6 +23,13 @@ uniform float wear_by_code[16];
 uniform int surface = 0;
 uniform bool has_cover = true;
 uniform float lib_layers = 1.0;
+// the footway's plain paver outside the cover image (P2-469; road_look.gd footway_grid from game/data/road_style.bin): one
+// byte a 25 m cell, 0 grey interlocking, 1 red-brown interlocking, 2 grey cement tiles, 3 worn concrete and broken
+// pavers; pave_rect: x0, z0 of the grid's corner, its width and height in metres. Outside the cover image nothing reads
+// the cover (its edge pixels clamped across the whole frame drew stripes there)
+uniform sampler2D pave_tex : filter_nearest, repeat_disable;
+uniform vec4 pave_rect = vec4(0.0, 0.0, 1.0, 1.0);
+uniform bool has_pave = false;
 
 const int L_CONCRETE = 2;
 const int L_ASPHALT = 3;
@@ -117,8 +124,16 @@ void fragment() {
 	float road_d = 25.5;
 	float build_d = 25.5;
 	float lot_sd = 12.7;
-	if (has_cover) {
-		vec2 uvm = (xz - cover_rect.xy) / cover_rect.zw;
+	vec2 uvc = (xz - cover_rect.xy) / cover_rect.zw;
+	bool in_cover = has_cover && uvc.x >= 0.0 && uvc.y >= 0.0 && uvc.x <= 1.0 && uvc.y <= 1.0;
+	// outside the cover image: the zone's plain footway paver (P2-469), -1 where no grid is
+	int pave = -1;
+	if (!in_cover && has_pave) {
+		vec2 uvp = (xz - pave_rect.xy) / pave_rect.zw;
+		pave = int(texture(pave_tex, clamp(uvp, vec2(0.0), vec2(1.0))).r * 255.0 + 0.5);
+	}
+	if (in_cover) {
+		vec2 uvm = uvc;
 		// the area's cover read a metre or two off, so the borders between covers are ragged, never pixel stairs
 		vec2 jit = vec2(vn(xz * 0.37), vn(xz * 0.37 + 19.0)) - 0.5;
 		code = int(texture(cover_code, uvm + jit * 3.0 / cover_rect.zw).r * 255.0 + 0.5);
@@ -127,7 +142,7 @@ void fragment() {
 		build_d = f.b * 25.5;
 		lot_sd = (f.a * 255.0 - 128.0) * 0.1;
 	}
-	float wear = has_cover ? wear_by_code[clamp(code, 0, 15)] : 0.5;
+	float wear = in_cover ? wear_by_code[clamp(code, 0, 15)] : (pave < 0 ? 0.5 : (pave == 3 ? 0.8 : 0.45));
 	float big = fb(xz * 0.06);
 	float mid = fb(xz * 0.45 + 7.0);
 	float n1 = vn(xz * 2.1);
@@ -146,6 +161,12 @@ void fragment() {
 		kind = 9;
 	} else if (surface == 2) {
 		kind = 2;
+		// outside the cover image: tiles draw as the heritage walks' cement tiles (code 6), worn as the old city's ground
+		if (pave == 2) {
+			code = 6;
+		} else if (pave == 3) {
+			kind = 3;
+		}
 	} else if (surface == 1 && (kind == 4 || kind == 0)) {
 		kind = 2;
 	}
@@ -171,6 +192,10 @@ void fragment() {
 		// interlocking pavers: a red and pink band at the kerb, grey further in; under and by the colonnades of the CP
 		// outer ring, the grey stone flags of the inner circle
 		float band = 1.0 - step(1.4 + (n1 - 0.5) * 0.15, road_d);
+		// (P2-469) outside the cover image the red-brown zones are red pavers all across, the grey ones grey
+		if (pave == 1) {
+			band = 1.0;
+		}
 		col = paver_col(xz, band, near, gfw, jm);
 		col *= 0.88 + mid * 0.24;
 		if (court) {

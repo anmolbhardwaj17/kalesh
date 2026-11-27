@@ -9,7 +9,9 @@ extends RefCounted
 const SHADER := preload("res://render/shaders/road_b.gdshader")
 const AssetImages := preload("res://core/asset_images.gd")
 const STYLE_FILE := "res://data/road_style.json"
-const TILE_INDEX := "res://world/tiles/index.json"
+## The index whose world frame offset places the grid: the composite city's first (P2-469), the pilot set's otherwise
+## (both use one offset today).
+const TILE_INDEXES := ["res://world/tiles_city/index.json", "res://world/tiles/index.json"]
 ## tile material -> the shader's `surface`
 const SURFACES := {"road": 0, "parking": 1, "gore": 2, "joint": 3, "marking": 4, "kerb": 5, "median": 6, "planter": 6}
 ## shader uniform -> [asset id, longest side in px, the switch uniform]
@@ -136,30 +138,68 @@ func _noise_texture() -> Texture2D:
 ## The style grid as a texture (RGBA8, one texel a cell) and its place in world metres: the bake frame grid moved by
 ## the world frame offset of the tile index (game/geo/world_frame.gd).
 func _load_style() -> void:
-	if not FileAccess.file_exists(STYLE_FILE):
+	var grid := load_grid()
+	if grid.is_empty():
 		return
+	_style = ImageTexture.create_from_image(Image.create_from_data(int(grid.w), int(grid.h), false, Image.FORMAT_RGBA8, grid.rgba))
+	_rect = grid.rect
+	_cells = Vector2(int(grid.w), int(grid.h))
+	_walls = grid.walls
+
+
+static var _grid := {}
+
+
+## The style grid of game/data/road_style.json and its binary (P2-469: the whole map, written by
+## tools/bake/areas/write_roadstyle.mjs), read once: {w, h, rgba: PackedByteArray, pave: PackedByteArray (the footway
+## paver a cell: 0 grey, 1 red, 2 tiles, 3 worn), rect: Vector4(world x0, z0, cell m, 1), walls: PackedVector4Array}, or
+## {} when the files are missing or do not match. The world frame offset comes from the tile index.
+static func load_grid() -> Dictionary:
+	if not _grid.is_empty() or not FileAccess.file_exists(STYLE_FILE):
+		return _grid
 	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(STYLE_FILE))
 	if not (j is Dictionary):
-		return
+		return _grid
 	var g: Dictionary = j
-	var bytes := Marshalls.base64_to_raw(str(g.get("rgba", "")))
 	var w := int(g.get("w", 0))
 	var h := int(g.get("h", 0))
-	if w <= 0 or h <= 0 or bytes.size() != w * h * 4:
+	var bytes := PackedByteArray()
+	if g.has("file"):
+		bytes = FileAccess.get_file_as_bytes(STYLE_FILE.get_base_dir().path_join(str(g.file)))
+	else:
+		bytes = Marshalls.base64_to_raw(str(g.get("rgba", "")))
+	if w <= 0 or h <= 0 or bytes.size() < w * h * 4:
 		push_warning("road_look: %s does not match its size" % STYLE_FILE)
-		return
+		return _grid
 	var off := Vector2.ZERO
-	if FileAccess.file_exists(TILE_INDEX):
-		var idx: Variant = JSON.parse_string(FileAccess.get_file_as_string(TILE_INDEX))
+	for f: String in TILE_INDEXES:
+		if not FileAccess.file_exists(f):
+			continue
+		var idx: Variant = JSON.parse_string(FileAccess.get_file_as_string(f))
 		if idx is Dictionary and (idx as Dictionary).get("offset") is Array and (idx.offset as Array).size() == 2:
 			off = Vector2(float(idx.offset[0]), float(idx.offset[1]))
-	_style = ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, bytes))
-	_rect = Vector4(float(g.x0) + off.x, float(g.z0) + off.y, float(g.cell_m), 1.0)
-	_cells = Vector2(w, h)
+			break
+	var pave := PackedByteArray()
+	if bytes.size() >= w * h * 5:
+		pave = bytes.slice(w * h * 4, w * h * 5)
 	# the medians built as a wall (P2-159): boxes in world metres, the bake frame moved by the same offset
-	_walls = PackedVector4Array()
-	var walls: Variant = g.get("walls", [])
-	if walls is Array:
-		for b: Variant in walls:
-			if b is Array and (b as Array).size() == 4 and _walls.size() < 4:
-				_walls.append(Vector4(float(b[0]) + off.x, float(b[1]) + off.y, float(b[2]) + off.x, float(b[3]) + off.y))
+	var walls := PackedVector4Array()
+	var wl: Variant = g.get("walls", [])
+	if wl is Array:
+		for b: Variant in wl:
+			if b is Array and (b as Array).size() == 4 and walls.size() < 4:
+				walls.append(Vector4(float(b[0]) + off.x, float(b[1]) + off.y, float(b[2]) + off.x, float(b[3]) + off.y))
+	_grid = {"w": w, "h": h, "rgba": bytes.slice(0, w * h * 4), "pave": pave, "walls": walls,
+		"rect": Vector4(float(g.x0) + off.x, float(g.z0) + off.y, float(g.cell_m), 1.0)}
+	return _grid
+
+
+## The footway paver grid as a texture (R8, one texel a cell; P2-469) and its world rect (x0, z0, width m, height m) for
+## the footway outside the plots cover image (plot_dress.gd ground_materials), or [] without one.
+static func footway_grid() -> Array:
+	var g := load_grid()
+	if g.is_empty() or (g.pave as PackedByteArray).is_empty():
+		return []
+	var tex := ImageTexture.create_from_image(Image.create_from_data(int(g.w), int(g.h), false, Image.FORMAT_R8, g.pave))
+	var r: Vector4 = g.rect
+	return [tex, Vector4(r.x, r.y, int(g.w) * r.z, int(g.h) * r.z)]
