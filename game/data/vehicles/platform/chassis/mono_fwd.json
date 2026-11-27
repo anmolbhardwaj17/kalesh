@@ -2,6 +2,7 @@
   "_doc": "Chassis spec mono_fwd (harness/design/VEHICLE_PLATFORM.md section 2, P2-447): a monocoque small car, engine across the front, front drive. The shell is the body's mass; this file is the running gear (engine, gearbox, suspension, wheels, brakes, fuel system). It holds the five front drive cars of P2-446 (Aalu on the Alto 800, Desire on the Dzire, Balloono on the Baleno, Tribe on the Triber, Yatriga on the Ertiga): every fit range holds all five sheets with at least 3 percent to spare (game/tests/test_small_chassis.gd prints the table). Each car picks its engine (engine: <id> in its car file); each engine entry carries its own gearbox (gear ratios are the published set where one was found, else a stand-in named in its _doc). The default engine is the K12N of the Dzire and the Baleno. Units: metres, kilograms, newtons, seconds, rpm. Front is -Z, right is +X, up is +Y, never mirrored. Ranges are [low, high].",
   "id": "mono_fwd",
   "name": "Monocoque small car, front engine, front drive",
+  "frame": "monocoque",
   "fit": {
     "_doc": "From the five sheets: wheelbase 2.36 (Alto 800) to 2.74 m (Ertiga), front track 1.295 to 1.53 m, rear track 1.29 to 1.525 m, ground clearance 0.16 to 0.182 m, tyre radius 0.268 (145/80 R12) to 0.311 m (185/65 R15); each range reaches at least 3 percent past the extremes.",
     "wheelbase_m": [2.28, 2.83],
