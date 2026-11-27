@@ -240,5 +240,92 @@
     }
    }
   }
+ },
+ "ST-01": {
+  "_note": "The Ajmeri Gate forecourt (P2-368, block sheet: M01 ends here; porters in red, a hundred taxis, nobody in a line; the three lives first meet here in M07; anchor the station clock and Ajmeri Gate standing in the road). box_km: the four ST-01 tiles -3_-14, -3_-15, -2_-14, -2_-15 (x -0.75 to -0.25, y 3.25 to 3.75, a full rectangle: no tile of another zone inside). The study and its numbers: harness/data/blueprints/gb_road_ajmeri_gate.json place st01. Every eye view stands on walkable ground of final_network.json: node tools/plots/zone_ground.mjs --zone ST-01.",
+  "area": "gb_road_ajmeri_gate",
+  "box_km": [-0.75, -0.25, 3.25, 3.75],
+  "views": [
+   ["st01_top", 121.6, -2982.8, -1, 320],
+   ["st01_gate_west", 121.6, -3121.9, 103, 1.7],
+   ["st01_gate_close", 261.6, -3066.5, 62, 1.7],
+   ["st01_crossing", 73.6, -3025.8, 355, 1.7],
+   ["st01_auto_dropoff", 66.4, -2934.8, 186, 1.4],
+   ["st01_dropoff_bay", 55.6, -2882.8, 268, 1.7],
+   ["st01_rows", -6.4, -2884.8, 78, 1.7],
+   ["st01_fob", -98.4, -2903.3, 293, 1.7]
+  ],
+  "rings": {
+   "_note": "The plot pass has no ST-01 rings yet: the ST-01 dressing task draws st01_forecourt along the apron in front of the colonnade (x -0.634 to -0.575, y 3.300 to 3.385, 85 m of front) and st01_gate_road along Asaf Ali Road from the GB Road crossing to the gate (244 m); until then zone_report finds nothing to count.",
+   "st01_forecourt": {"group": "forecourt", "m": 85},
+   "st01_gate_road": {"group": "gate_road", "m": 244}
+  },
+  "places": ["st01_dropoff", "st01_gate"],
+  "report": {"blueprint": "st01", "file": "harness/reports/zones/ST-01_placement.json"},
+  "_life": "no life record yet: the forecourt has no traffic zone in game/data/traffic/zones.json (the ST-01 life task adds it, the auto and cab rows and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for a transit forecourt; every number from the ST-01 photos (blueprint st01 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {"ring": "st01_forecourt", "allow": ["auto", "taxi", "hatch", "sedan", "erick", "cycle_rick", "scooter", "moto"]}
+   },
+   "row10": {
+    "views": {
+     "st01_gate_west": "road",
+     "st01_gate_close": "road",
+     "st01_crossing": "road",
+     "st01_auto_dropoff": "forecourt",
+     "st01_dropoff_bay": "forecourt",
+     "st01_rows": "forecourt",
+     "st01_fob": "forecourt"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day the crowd with luggage of st01_day_p1 (2022) and st01_day_p2 (2025), dusk st01_dusk_p1, night the 19:30 series st01_night_p1 and p2 (fewer people, the auto rows full); the gate road is traffic first",
+    "ranges": {
+     "day": {"forecourt": [30,120,10], "road": [8,40,0]},
+     "dusk": {"forecourt": [30,120,10], "road": [8,40,0]},
+     "night": {"forecourt": [10,50,3], "road": [3,20,0]}
+    }
+   }
+  }
+ },
+ "CP-05": {
+  "_note": "Pahadi Market on Janpath (invented name; the real Tibetan Market) and Rafiq's auto stand (P2-390, block sheet: a stall market on the pavement and the driver's home stand; anchor the stand's neem tree and its tea stall; M01 ends a fare here, M02 starts near it). box_km: the two CP-05 tiles -5_-7 and -4_-7 (x -1.25 to -0.75, y 1.5 to 1.75). The study and its numbers: harness/data/blueprints/janpath.json place cp05. Every eye view stands on walkable ground of final_network.json: node tools/plots/zone_ground.mjs --zone CP-05.",
+  "area": "janpath",
+  "box_km": [-1.25, -0.75, 1.5, 1.75],
+  "views": [
+   ["cp05_top", -378.4, -1157.8, -1, 320],
+   ["cp05_auto_stand", -372.9, -1070.8, 358, 1.4],
+   ["cp05_neem_tea", -390.4, -1113.3, 140, 1.7],
+   ["cp05_stalls_north", -374.9, -1132.8, 2, 1.7],
+   ["cp05_stalls_south", -367.9, -1247.8, 182, 1.7],
+   ["cp05_across", -356.2, -1172.8, 268, 1.7],
+   ["cp05_lane_east", -438.4, -1113.3, 90, 1.7]
+  ],
+  "rings": {
+   "_note": "The plot pass has no CP-05 rings yet: the CP-05 dressing task draws cp05_stalls along the west footpath of Janpath from the Janpath Lane mouth north (y 1.585 to 1.735, 150 m) and cp05_avenue along both verges of Janpath through the zone (2 x 250 m); until then zone_report finds nothing to count.",
+   "cp05_stalls": {"group": "stalls", "m": 150},
+   "cp05_avenue": {"group": "avenue", "m": 500}
+  },
+  "places": ["cp05_stand"],
+  "report": {"blueprint": "cp05", "file": "harness/reports/zones/CP-05_placement.json"},
+  "_life": "no life record yet: Janpath has no traffic zone in game/data/traffic/zones.json (the CP-05 life task adds it, the stand's autos and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for a market footpath on a planned avenue; every number from the CP-05 photos (blueprint cp05 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp05_auto_stand": "road",
+     "cp05_neem_tea": "footpath",
+     "cp05_stalls_north": "footpath",
+     "cp05_stalls_south": "footpath",
+     "cp05_across": "road",
+     "cp05_lane_east": "road"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day the shoppers of cp05_day_p1 and p2 (2025, 15:05), dusk cp05_dusk_p1 (2022, 17:55, after rain, thin), night a CP street after the shops shut (cp05_night_p1)",
+    "ranges": {
+     "day": {"footpath": [8,40,3], "road": [3,20,0]},
+     "dusk": {"footpath": [5,30,2], "road": [2,15,0]},
+     "night": {"footpath": [2,15,0], "road": [0,10,0]}
+    }
+   }
+  }
  }
 }

@@ -1,0 +1,125 @@
+{
+ "_doc": "Blueprint of the drawn area janpath (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (the first CP-05 area task, planned by P2-166, draws them and adds the restyle, then rebakes), so the bake changes nothing. It holds the zone study place of Pahadi Market and Rafiq's auto stand (P2-390 cp05), which the bake ignores. CP-04 (the Janpath mouth) gets its own place when its study runs.",
+ "area": "janpath",
+ "evidence": "janpath.md (current photos C1 to C12) and janpath_layout.md; the zone place below names its own photos",
+ "blocks": [],
+ "cp05": {
+  "_doc": "The CP-05 zone study (P2-390): Pahadi Market (invented name; the real Tibetan Market on Janpath) and Rafiq's auto stand, the driver's home stand, on upper Janpath from Tolstoy Marg at y 1.50 north to y 1.75, with Janpath Lane and the market lanes behind the west row, tiles -5_-7 and -4_-7 (x -1.25 to -0.75, y 1.5 to 1.75). Same keys as pd07 in chandni_chowk_galis.json (format note `_places` in _format.json); the bake ignores this place and reads only blocks, clear and restyle. Its own target: dated photos of the Janpath market (harness/design/target/CP-05/, target board entry cp05_janpath_market), never the golden street look. The stand, its neem tree and its tea stall are invented (block sheet); no photo shows them. Positions are game km (x east, y north) on final_network.json; world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2.",
+  "zone": "CP-05",
+  "task": "P2-390",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/janpath_layout.md (plan: the mini markets [2], the Tibet Market row [3], the car park [17], the taxi stand [12]; Blocks and floors, Setbacks and frontages, Signage); janpath.md (current photos C1 to C10, What it is made of today); the block sheet row CP-05 (harness/design/map/block_sheet.json); the CP-05 target frames (harness/data/target_board.json cp05_janpath_market)",
+  "corridor": {
+   "x": [-1.25, -0.75],
+   "y": [1.5, 1.75],
+   "lengthM": 360,
+   "_note": "the walkable spine inside the zone box: Janpath's west carriageway 177 m and east carriageway 183 m from Tolstoy Marg to y 1.693 and on to the box edge, the west footpath with the stall line 150 m (y 1.585 to 1.735), Janpath Lane 207 m west to x -1.199; the 3.5 m market and service lanes behind the row (open to scooters and walkers) stay as they are"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked: never moved; a difference goes into the footpath and the fronts, never the road).",
+   "janpath_west": "Janpath west carriageway, one way north, 9.9 m, open: w614072000.0 from Tolstoy Marg [-0.997, 1.502], w563679821.0 to .3 through [-0.994, 1.553], [-0.992, 1.579], [-0.988, 1.654] to [-0.985, 1.693] and on north (CP-04)",
+   "janpath_east": "Janpath east carriageway, one way south, 9.9 m, open: w596373332.1 to .4 from [-0.975, 1.693] through [-0.977, 1.653], [-0.981, 1.581], [-0.984, 1.525] to Tolstoy Marg [-0.986, 1.501]; the centre lines lie 10 to 11 m apart with a narrow planted median between the two kerbs",
+   "janpath_lane": "Janpath Lane w235103610.0 to .3, 6 m, open (autos, scooters, walkers; no cars): from the west carriageway at [-0.992, 1.579] west to [-1.199, 1.583]",
+   "tolstoy": "Tolstoy Marg (6.6 m and 9.9 m, one way pairs) along the south edge at y 1.49 to 1.50",
+   "market_lanes": "the 3.5 m service lanes behind the west row (a loop at x -1.05 to -1.02, y 1.60 to 1.70) and the 1.8 m passages w1253829196.0 (y 1.654, from the footpath into the market) and w970566724.3 (x -1.018, y 1.598 to 1.629)",
+   "car_park_lane": "the 3.5 m lane at y 1.553 west of the west carriageway: the entry to the surface car park behind the stand (layout study [17])"
+  },
+  "section": {
+   "_doc": "West to east across Janpath at the stall line (y 1.62), then at the stand (y 1.566). width_m: the signed network width where a piece exists; photos_m: what the photos and the area sheet show. tile: the game tile; photo: the target frame it is read from (dated).",
+   "market": [
+    {"part": "market row", "x": [-1.012, -0.998], "width_m": 14, "tile": "-5_-7", "what": "one storey row of small shops (a second storey of stores in places), shutters, boards at one height with shop and phone numbers, goods hung at the shutters", "photo": "cp05_day_p1 (2025-02-18 15:04), cp05_dusk_p1 (2022-08-16 17:55)"},
+    {"part": "footpath", "x": [-0.998, -0.995], "width_m": 3, "photos_m": [3, 3.5], "tile": "-5_-7", "what": "grey and red concrete pavers with a red and white strip at the shop line; the stalls stand on its kerb half, a walk of 1.2 to 1.8 m stays clear at the shops", "photo": "cp05_day_p1, cp05_dusk_p1"},
+    {"part": "west carriageway", "pieces": ["w563679821.2"], "width_m": 9.9, "tile": "-4_-7", "what": "dark asphalt, white lane lines, scooters parked at the kerb in the market stretch", "photo": "cp05_dusk_p2 (2022-08-16 17:43)"},
+    {"part": "median", "width_m": 1, "photos_m": [1, 2], "tile": "-4_-7", "what": "a raised planted median, black and yellow painted kerb stones, trees in it", "photo": "janpath.md Median (C-photos 2022)"},
+    {"part": "east carriageway", "pieces": ["w596373332.2"], "width_m": 9.9, "tile": "-4_-7", "what": "the same, buses and autos southbound", "photo": "cp05_dusk_p2"},
+    {"part": "east verge and fronts", "x": [-0.970, -0.940], "tile": "-4_-7", "what": "a wide planted verge under the canopy, a grey stone kerb, office and hotel blocks set back behind walls and lawns (the white CBD side)", "photo": "janpath.md C2 to C7 (2022)"}
+   ],
+   "stand": [
+    {"part": "stand lay-by", "x": [-1.0015, -0.9985], "y": [1.556, 1.576], "width_m": 3, "tile": "-4_-7", "what": "Rafiq's stand: a 20 m lay-by off the west kerb of the northbound carriageway, six auto bays nose to tail facing north, a painted stand board on a pole at its south end", "photo": "invented (block sheet); kerb and verge from cp05_day_p2"},
+    {"part": "stand footpath", "x": [-1.0045, -1.0015], "y": [1.552, 1.579], "width_m": 3, "tile": "-4_-7", "what": "the footpath behind the lay-by up to the Janpath Lane corner: the neem tree in a ring of painted bricks, the tea stall against the corner wall, a bench and plastic stools, drivers sitting on the kerb", "photo": "cp05_day_p2 (men on the kerb under the trees)"}
+   ]
+  },
+  "plots": [
+   {"id": "W1", "side": "west", "x": [-1.012, -0.998], "y": [1.585, 1.652], "what": "the south half of the Pahadi Market row, from the Janpath Lane corner to the passage at y 1.654", "buildings": "one storey shops (stores over some), flat roofs, the facade colours of the sheet (#5D594F to #CECBC3 plaster), red and white boards", "frontage": "shops 3 to 4 m wide, goods at the shutters, the stall line on the footpath in front", "trades": ["jeweller", "handicrafts", "stoles", "cloth"], "evidence": "cp05_day_p1, cp05_day_p2; layout study Plan [2][3]"},
+   {"id": "W2", "side": "west", "x": [-1.012, -0.998], "y": [1.656, 1.735], "what": "the north half of the row to the box edge, the blue TIBETAN MARKET sign on its pole at about y 1.66", "buildings": "the same row", "frontage": "the same; the market passage at y 1.654 opens between W1 and W2", "trades": ["jeweller", "handicrafts", "stoles", "shoes", "tea_stall"], "evidence": "cp05_dusk_p1 (the sign), cp05_day_p1"},
+   {"id": "W3", "side": "west", "x": [-1.03, -0.999], "y": [1.505, 1.552], "what": "the surface car park behind the stand and the corner with Tolstoy Marg", "buildings": "none (a lot with a kiosk); trees", "frontage": "the lot gate on the 3.5 m lane at y 1.553", "trades": [], "evidence": "layout study Parking [17]"},
+   {"id": "E1", "side": "east", "x": [-0.970, -0.940], "y": [1.50, 1.75], "what": "the east side of Janpath: office and hotel blocks set back behind walls, lawns and the verge", "buildings": "white and cream office blocks of 4 to 6 storeys with name letters on the walls, a compound wall with a gate", "frontage": "no shops", "trades": [], "evidence": "layout study Blocks and floors, Setbacks (lower Janpath offices); janpath.md C2 to C7; fact hotels_set_back"}
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of CP-05: the stand's neem tree and its tea stall.",
+   "stand_neem": {"at": [-1.0035, 1.5745], "world": [-381.9, -1107.3], "note": "a mature neem, trunk about 0.6 m across, canopy 10 to 12 m, standing in a ring of bricks painted red and white on the footpath at the stand's north end, by the Janpath Lane corner"},
+   "tea_stall": {"at": [-1.0055, 1.5755], "world": [-383.9, -1108.3], "note": "a tea stall against the corner wall under the neem: a counter with a kerosene stove and kettle, glasses in a wire rack, a bench and plastic stools; the hub of the block sheet (a chai stall with seats)"},
+   "stand": {"corners": [[-0.9985, 1.556], [-0.9985, 1.576], [-1.0015, 1.576], [-1.0015, 1.556]], "world": [[-376.9, -1088.8], [-376.9, -1108.8], [-379.9, -1108.8], [-379.9, -1088.8]], "note": "Rafiq's stand, six bays; the free drive start and M02's start are near it"},
+   "m01_fare_end": {"at": [-0.9945, 1.600], "world": [-372.9, -1132.8], "note": "where the M01 second passenger gets out in a hurry: the west kerb of the northbound carriageway at the stall line, 25 m north of the stand"}
+  },
+  "sightlines": [
+   {"id": "neem_from_janpath", "what": "the neem and the tea stall seen from an auto coming up Janpath (view cp05_auto_stand)", "band": "the west kerb and footpath from y 1.53 to 1.58", "rule": "no bus stop, hoarding or parked van between y 1.53 and the stand; the stand board stays low (under 2.5 m)"},
+   {"id": "row_from_across", "what": "the market row and its boards seen across Janpath (view cp05_across)", "band": "the median between y 1.60 and 1.68", "rule": "median trees keep their crowns over 4 m; no hoarding on the median"}
+  ],
+  "wires": {"what": "few overhead wires (sheet: galvanised poles with cobra-head lamps, few wires); the market row has a few service drops at its back", "rule": "no cable bundle across Janpath"},
+  "parking": {"what": "Rafiq's stand in its lay-by; scooters and motorbikes at the kerb along the market stretch; the surface car park behind the stand; cars do not park on the market kerb (the stand and the scooters hold it)", "evidence": "cp05_dusk_p1 (scooters at the kerb), layout study Parking"},
+  "signage": {"scripts": "English first with Hindi; Tibetan script on a few handicraft boards", "mix": "the layout study mix (50 percent printed acrylic, 30 percent flex, 20 percent painted), one board per shop at one height with shop and phone numbers, red and white; the blue TIBETAN MARKET sign on a pole; the green JANPATH road sign in three scripts; a painted AUTO STAND board at the stand"},
+  "trades": {
+   "_doc": "The shop trades of CP-05, each with its room net card (tex_room_<trade>_net and _net_night, harness/requests/assets.json; game/world/kits/room_nets.gd). Trades with a card already keep it; the new ones are named tex_room_janpath_<trade>_net and _night for the art task (not registered yet).",
+   "kit": {"market_row": "market", "note": "the market row W1 and W2 uses the market kit (Janpath in SHELL_SIGNS; TRADES.market has cloth, jeweller, utensils, tailor, bookshop, phones, tea_stall); the CP-05 build task turns its folded rooms on (interior_rooms.gd FOLDED gets \"market\": [\"gf_shop\"]) and adds handicrafts, stoles and shoes to TRADES.market. The east side E1 is the office kit (no shop rooms)."},
+   "rows": [
+    {"trade": "jeweller", "card": "tex_room_jeweller_net", "what": "silver and costume jewellery walls, boards of earrings and necklaces (the street jewellery shops of Janpath)", "plots": ["W1", "W2"]},
+    {"trade": "cloth", "card": "tex_room_cloth_net", "what": "kurtas, skirts and dresses on racks", "plots": ["W1"]},
+    {"trade": "shoes", "card": "tex_room_shoes_net", "what": "juttis and sandals on wall racks", "plots": ["W2"]},
+    {"trade": "tea_stall", "card": "tex_room_tea_stall_net", "what": "the stand's tea stall and a tea corner in the row", "plots": ["W2"]},
+    {"trade": "handicrafts", "card": "tex_room_janpath_handicrafts_net", "night": "tex_room_janpath_handicrafts_night", "new": true, "what": "Indian and Tibetan handicrafts: thangkas and prayer flags on the walls, singing bowls, brass Buddhas and masks on glass shelves", "plots": ["W1", "W2"]},
+    {"trade": "stoles", "card": "tex_room_janpath_stoles_net", "night": "tex_room_janpath_stoles_night", "new": true, "what": "stoles, shawls and bags hung floor to ceiling in bright colours, folded stacks on the counter", "plots": ["W1", "W2"]}
+   ]
+  },
+  "delta": {
+   "_doc": "Every kind the CP-05 plots want that asset set PD-01 lacks (node harness/bin/asset_library.mjs plans PD-01, 30 kinds). At most 6 go to the CP-05 props, each with its planned source (harness/data/asset_library.json sources); the rest are polish rows.",
+   "props": [
+    {"kind": "parked_auto", "source": "owner_upload", "what": "the autos of Rafiq's stand, nose to tail in the lay-by (library, outside set PD-01)", "photos": "cp05_dusk_p2 (autos on Janpath)", "for": "the CP-05 delta props task"},
+    {"kind": "veg_tree_neem", "source": "code_model", "what": "the stand's neem (the anchor) and the avenue trees of Janpath (library)", "photos": "cp05_day_p2, cp05_dusk_p2; janpath.md Trees (neem, rain tree)", "for": "the CP-05 delta props task"},
+    {"kind": "kit_goods_rack", "source": "code_model", "what": "racks of stoles, bags and clothes at the shutters and on the footpath (library)", "photos": "cp05_day_p1", "for": "the CP-05 delta props task"},
+    {"kind": "jewellery_display_board", "source": "code_model", "new": true, "what": "a folding board about 1.2 by 1.8 m covered in velvet with earrings and necklaces pinned in rows, on a stand at the footpath kerb, a bulb over it", "photos": "Commons 'Street Jewellery shops in New Delhi Janpath market in India 01' (Pinakpani, 2025-02-18 14:43, not on the board)", "for": "the CP-05 delta props task"},
+    {"kind": "parked_scooter", "source": "owner_upload", "what": "scooters at the kerb of the market stretch (library)", "photos": "cp05_dusk_p1", "for": "the CP-05 delta props task"},
+    {"kind": "plot_stand_sign", "source": "code_model", "what": "the painted AUTO STAND board on a pole at the stand's south end (library)", "photos": "wanted", "for": "the CP-05 delta props task"}
+   ],
+   "polish": [
+    {"kind": "tree_ring_bricks", "source": "code_model", "what": "the ring of bricks painted red and white round the neem and the avenue tree pits", "photos": "wanted", "for": "P2-308 polish batch"},
+    {"kind": "kerb_paint_yb", "source": "code_parametric", "what": "the black and yellow median kerb stones: a road_kerb paint style", "photos": "janpath.md Kerbs (C-photos 2022)", "for": "P2-308 polish batch"},
+    {"kind": "plot_cart_tea", "source": "code_model", "what": "a tea cart at the passage mouth (library)", "photos": "wanted", "for": "P2-308 polish batch"}
+   ]
+  },
+  "per100m": {
+   "props": {
+    "stalls": {
+     "_doc": "per 100 m of the west footpath along the market row (ring cp05_stalls)",
+     "kit_goods_rack": [6, 12], "_kit_goods_rack": "cp05_day_p1 (goods at most shutters)",
+     "jewellery_display_board": [2, 6], "_jewellery_display_board": "the Janpath jewellery stalls (2025-02-18 series)",
+     "stall_tarp": [1, 3], "_stall_tarp": "janpath.md Typical clutter (hawker stands)",
+     "parked_scooter": [6, 15], "_parked_scooter": "cp05_dusk_p1",
+     "parked_moto": [2, 6], "_parked_moto": "cp05_dusk_p1",
+     "dustbin_street": [1, 2], "sign_post": [1, 3], "_sign_post": "the TIBETAN MARKET sign, the road name sign (cp05_dusk_p1)"
+    },
+    "avenue": {
+     "_doc": "per 100 m of Janpath per verge (ring cp05_avenue, both verges and the median)",
+     "veg_tree_neem": [4, 8], "_veg_tree_neem": "janpath.md Trees: a dense canopy of mature trees on both sides and in the median (cp05_dusk_p2)",
+     "lamp_street_pole": [3, 5], "_lamp_street_pole": "janpath.md Poles and wires (galvanised poles, cobra heads)",
+     "bollard_striped": [3, 8], "_bollard_striped": "cp05_dusk_p1 (black and yellow bollards on the verge)",
+     "road_sign": [0, 2], "bus_stop": [0, 1], "_bus_stop": "DTC buses on Janpath (cp05_dusk_p2)"
+    },
+    "once": {
+     "_doc": "counted once in the place cp05_stand (zone_views.json CP-05 places)",
+     "parked_auto": [4, 6], "_parked_auto": "the six bays of the stand, four to six filled",
+     "veg_tree_neem": [1, 1], "tea_stall": [1, 1], "plot_bench": [1, 2], "plot_stand_sign": [1, 1]
+    }
+   },
+   "life": {
+    "_doc": "GOLDEN_STREET.md section 6 rows for the market footpath and the stand; the zone_views.json CP-05 rows hold the ranges the scripts check",
+    "7": {"what": "vehicles", "from": "Janpath carries cars, DTC buses, autos, scooters and taxis; the stand holds autos only; scooters park at the market kerb", "evidence": "cp05_dusk_p2, cp05_dusk_p1"},
+    "10": {"what": "people in view", "from": "footpath day 8 to 40, dusk 5 to 30, night 2 to 15", "evidence": "cp05_day_p1, p2 (2025, 15:05); cp05_dusk_p1 (after rain, thin); night from cp05_night_p1 (CP after the shops shut)"},
+    "11": {"what": "behaviour", "from": "shopkeepers at their doors calling to tourists, shoppers browsing the stall line, drivers of the stand on the kerb and at the tea stall, one driver washing his auto", "evidence": "cp05_day_p1, cp05_day_p2"},
+    "12": {"what": "animals", "from": "a street dog asleep under the neem, crows and pigeons in the canopy", "evidence": "general; no photo shows them"}
+   }
+  },
+  "views": {"record": "harness/data/zone_views.json CP-05: 6 eye views (5 at 1.7 m, cp05_auto_stand at 1.4 m in an auto arriving at the stand) and 1 top view at 320 m, each on walkable ground of final_network.json (node tools/plots/zone_ground.mjs --zone CP-05)", "board": "harness/data/benchmark.json views cp05_<view>_<day|dusk|night> (21) at hours 15, 19 and 22, each with zone CP-05", "target": "harness/data/target_board.json cp05_janpath_market (its own frames: harness/design/target/CP-05/)"},
+  "uses": "M01 (step 5: the second passenger gets out in a hurry at Pahadi Market and leaves the bag), M02 (starts near it, in the auto at CP), M08, M25; chain 1; stand fares and rival autos; the free drive start"
+ }
+}
