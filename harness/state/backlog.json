@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:18:59.159Z",
+  "updated": "2026-11-27T23:30:58.943Z",
   "phases": [
     {
       "id": "P0",
@@ -25389,7 +25389,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "fix",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-28 (mmwzl8pob): studs show in the middle of the road on ordinary roads. Decision: white lane-line studs only on motorway, trunk and NH and on flyover and elevated decks; primary and secondary city roads get studs on the edge and median lines only (red left edge, yellow median edge). Re-shoot Janpath and NSM at night to show no lane-line studs there, and Ring Road or a flyover with them.",
@@ -25398,7 +25398,10 @@
       "created": "2026-11-27T22:50:25.111Z",
       "type": "look",
       "lane": "map",
-      "started": "2026-11-27T23:07:24.639Z"
+      "started": "2026-11-27T23:07:24.639Z",
+      "done": "2026-11-27T23:30:58.907Z",
+      "summary": "Owner notes done: white lane and centre studs only on motorway, trunk and decks (Janpath white 0, yellow 14, red 13; NSM white 0; ITO flyover white 100); glints drawn mixed at the lens colour with a capped peak, so every visible glint on Janpath and NSM reads red (hue 2 to 9) or amber (hue 33 to 39), saturation 0.78 or more, 0 white (before: lemon hue 42 to 53). Studs do stand within 20 m on Janpath; the near edge studs sit outside the headlamp cone. Shimmer flags none on studs; builder pre-score 7.0 (critic due). Checked (orchestrator): test_road_studs 9/9 after merging main; the Janpath night shot read. Left: an independent critic score with a dated Delhi stud photo, the CP-05 walk flicker and the gali_foot lookproof walk stall (P2-308 rows). PR #393.",
+      "commit": "1a01e8f2d"
     },
     {
       "id": "P2-653",
