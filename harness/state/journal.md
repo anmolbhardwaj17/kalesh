@@ -1048,3 +1048,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 21:25 [P2-453] partial: platform_row_cost_hatch_aalu not run (quiet window only); the critic score for veh_hatch_aalu is due at the next checkpoint. Forced past the one-partial-per-lane rule: both open items need a quiet window or the checkpoint, not more building (follow-up P2-574, lane cars)
 - 2026-11-27 21:25 [P2-545] tagged: lane cars, look auto
 - 2026-11-27 21:26 [P2-543] tagged: lane cars, look auto
+- 2026-11-27 21:26 [P2-568] tagged: lane cars, look auto
