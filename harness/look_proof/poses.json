@@ -1525,6 +1525,97 @@
         {"call": "hold", "args": [{"at": 0}]},
         {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
       ]
+    },
+    {
+      "name": "pd02_dome_from_east",
+      "group": "area_pd02",
+      "size": [1920, 1080],
+      "_note": "P2-370 perf: the PD-02 view pd02_dome_from_east (harness/verify/scripts/zone_views.js zone PD-02, harness/data/zone_views.json) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/zone_views.js", "timeout": 120000, "params": {"zone": "PD-02", "only": ["pd02_dome_from_east"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd02_fountain_e",
+      "group": "area_pd02",
+      "size": [1920, 1080],
+      "_note": "P2-370 perf: the PD-02 view pd02_fountain_e (harness/verify/scripts/zone_views.js zone PD-02, harness/data/zone_views.json) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/zone_views.js", "timeout": 120000, "params": {"zone": "PD-02", "only": ["pd02_fountain_e"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd02_gurudwara_front",
+      "group": "area_pd02",
+      "size": [1920, 1080],
+      "_note": "P2-370 perf: the PD-02 view pd02_gurudwara_front (harness/verify/scripts/zone_views.js zone PD-02, harness/data/zone_views.json) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/zone_views.js", "timeout": 120000, "params": {"zone": "PD-02", "only": ["pd02_gurudwara_front"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd02_hcsen_mouth",
+      "group": "area_pd02",
+      "size": [1920, 1080],
+      "_note": "P2-370 perf: the PD-02 view pd02_hcsen_mouth (harness/verify/scripts/zone_views.js zone PD-02, harness/data/zone_views.json) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/zone_views.js", "timeout": 120000, "params": {"zone": "PD-02", "only": ["pd02_hcsen_mouth"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd02_walk_n_east",
+      "group": "area_pd02",
+      "size": [1920, 1080],
+      "_note": "P2-370 perf: the PD-02 view pd02_walk_n_east (harness/verify/scripts/zone_views.js zone PD-02, harness/data/zone_views.json) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/zone_views.js", "timeout": 120000, "params": {"zone": "PD-02", "only": ["pd02_walk_n_east"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd02_west_fronts",
+      "group": "area_pd02",
+      "size": [1920, 1080],
+      "_note": "P2-370 perf: the PD-02 view pd02_west_fronts (harness/verify/scripts/zone_views.js zone PD-02, harness/data/zone_views.json) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/zone_views.js", "timeout": 120000, "params": {"zone": "PD-02", "only": ["pd02_west_fronts"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
+    },
+    {
+      "name": "pd02_dariba_mouth",
+      "group": "area_pd02",
+      "size": [1920, 1080],
+      "_note": "P2-370 perf: the PD-02 view pd02_dariba_mouth (harness/verify/scripts/zone_views.js zone PD-02, harness/data/zone_views.json) at eye height, staged by the views script itself.",
+      "steps": [
+        {"script": "harness/verify/scripts/zone_views.js", "timeout": 120000, "params": {"zone": "PD-02", "only": ["pd02_dariba_mouth"], "pose": true}},
+        {"call": "hud", "args": [false]},
+        {"settle": 2},
+        {"call": "hold", "args": [{"at": 0}]},
+        {"waitFor": "window.__game.debug.clock().paused === true", "timeout": 10000}
+      ]
     }
   ]
 }

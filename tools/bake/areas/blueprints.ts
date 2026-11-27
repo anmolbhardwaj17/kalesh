@@ -41,8 +41,11 @@ export interface Blueprint {
    * India Gate is Lutyens bungalows and low admin blocks, never the shop houses or flats of the rule cells): type by
    * share, floors from..to (a footprint with a height or levels tag keeps it), a colour word. `lots` (P2-433): the
    * lots the generator cuts in the ring's street rows take its style too (the generator restyles them after the infill;
-   * without it a lot keeps its profile's height, so a four to six storey lot stood in the low market's ring). */
-  restyle?: { rings: [number, number][][]; types: Record<string, number>; floors: [number, number]; tints: string[]; evidence: string; lots?: boolean }[];
+   * without it a lot keeps its profile's height, so a four to six storey lot stood in the low market's ring).
+   * `profile` (P2-370): the profile key the ring's buildings follow (`area:<id>` or `rule:<archetype>`, tag gen:profile),
+   * so a front that the blend gave to a neighbouring rule (the old city bazaar behind the Chowk) takes the area's front
+   * rules (a shop in every street bay, views.ts shopEvery) with the ring's style. */
+  restyle?: { rings: [number, number][][]; types: Record<string, number>; floors: [number, number]; tints: string[]; evidence: string; lots?: boolean; profile?: string }[];
   blocks: BlueprintBlock[];
 }
 
@@ -82,6 +85,7 @@ export function checkBlueprint(bp: Blueprint, file: string, areaIds: ReadonlySet
     if (!Array.isArray(rs.tints) || !rs.tints.every((t) => t in palette)) out.push(`${file}: restyle tints must be palette words`);
     if (typeof rs.evidence !== 'string' || rs.evidence.length < 25) out.push(`${file}: a restyle needs an evidence line`);
     if (rs.lots !== undefined && typeof rs.lots !== 'boolean') out.push(`${file}: restyle lots must be true or false`);
+    if (rs.profile !== undefined && !(typeof rs.profile === 'string' && /^(area|rule):[a-z0-9_]+$/.test(rs.profile))) out.push(`${file}: restyle profile must be "area:<id>" or "rule:<archetype>"`);
   }
   if (bp.clear_keep !== undefined && !(Array.isArray(bp.clear_keep) && bp.clear_keep.every((k) => typeof k === 'string' && k.length > 0))) out.push(`${file}: clear_keep must be a list of footprint ids`);
   if (!Array.isArray(bp.blocks)) return [...out, `${file}: blocks must be a list`];
@@ -208,7 +212,8 @@ export function restyleFootprints<F extends BlueprintFootprint>(footprints: read
     const tagged = f.height !== null || f.levels !== null;
     const floors = tagged ? (f.levels ?? Math.max(1, Math.round((f.height as number) / 3.2))) : f0 + Math.floor(hash01(`${f.id}:f`) * (f1 - f0 + 1));
     const tint = hit.rs.tints[Math.floor(hash01(`${f.id}:t`) * hit.rs.tints.length)] as string;
-    return { ...f, source: 'blueprint', tags: { ...f.tags, 'gen:type': type, 'gen:floors': String(floors), 'gen:tint': tint, 'gen:tints': hit.rs.tints.join(' '), 'gen:blueprint': hit.bp, 'gen:restyle': '1' } };
+    const profile = hit.rs.profile ? { 'gen:profile': hit.rs.profile } : {};
+    return { ...f, source: 'blueprint', tags: { ...f.tags, ...profile, 'gen:type': type, 'gen:floors': String(floors), 'gen:tint': tint, 'gen:tints': hit.rs.tints.join(' '), 'gen:blueprint': hit.bp, 'gen:restyle': '1' } };
   });
   return { footprints: out, restyled };
 }

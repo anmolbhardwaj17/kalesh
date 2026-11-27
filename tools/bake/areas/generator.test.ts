@@ -348,6 +348,18 @@ describe('area blueprints', () => {
     for (const l of styled) expect(l.tags).toMatchObject({ 'gen:type': 'shed', 'gen:floors': '1', 'gen:tint': 'ochre', 'gen:restyle': '1' });
     for (const l of without) expect(l.tags['gen:restyle']).toBeUndefined();
   });
+
+  it('a restyle ring with a profile makes its buildings follow that profile (P2-370)', () => {
+    const ring: Blueprint = { area: 'old', evidence: 'sheet old: the bazaar fronts', blocks: [], restyle: [{ rings: [square(0, 0, 100, 100) as [number, number][]], types: { shed: 1 }, floors: [1, 1], tints: ['ochre'], evidence: 'sheet old: the fronts follow the bazaar profile', profile: 'rule:plain' }] };
+    expect(checkBlueprint(ring, 'f', new Set(['old']), data.palette)).toEqual([]);
+    expect(checkBlueprint({ ...ring, restyle: [{ ...ring.restyle![0]!, profile: 'plain' }] }, 'f', new Set(['old']), data.palette)).toHaveLength(1);
+    const r = restyleFootprints([fp('ov/a', rect(10, 10, 20, 20)), fp('ov/out', rect(200, 10, 210, 20))], [ring], project);
+    expect(r.footprints[0]!.tags['gen:profile']).toBe('rule:plain');
+    expect(r.footprints[1]!.tags['gen:profile']).toBeUndefined();
+    // without `profile` the ring leaves the profile to the blend
+    const plain = restyleFootprints([fp('ov/a', rect(10, 10, 20, 20))], [{ ...ring, restyle: [{ ...ring.restyle![0]!, profile: undefined }] }], project);
+    expect(plain.footprints[0]!.tags['gen:profile']).toBeUndefined();
+  });
 });
 
 // ------------------------------------------------------------------ lots from block faces

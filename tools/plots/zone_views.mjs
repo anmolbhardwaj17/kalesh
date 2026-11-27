@@ -61,6 +61,14 @@ export function zoneProblems(id, z, { offset = OFFSET } = {}) {
     if (!r || typeof r.group !== 'string' || !r.group) bad.push(`zone ${id}: ring ${ring} has no blueprint group`);
     if (!r || !num(r.m) || r.m <= 0) bad.push(`zone ${id}: ring ${ring} has no length: m must be the metres its counts are per 100 m of (got ${JSON.stringify(r && r.m)})`);
   }
+  // P2-370: a paved street's ground check (zone_views.js counts asphalt samples within half_m of the line)
+  if (z.ground !== undefined) {
+    const g = z.ground;
+    const lineOk = g && Array.isArray(g.line) && g.line.length >= 2 && g.line.every((p) => Array.isArray(p) && p.length === 2 && p.every(num));
+    if (!lineOk) bad.push(`zone ${id}: ground.line must be at least two [world x, z] points (got ${JSON.stringify(g && g.line)})`);
+    if (!g || !num(g.half_m) || g.half_m <= 0) bad.push(`zone ${id}: ground.half_m must be the metres either side of ground.line the paving reaches (got ${JSON.stringify(g && g.half_m)})`);
+    if (!g || !Array.isArray(g.asphalt) || !g.asphalt.length || !g.asphalt.every((m) => typeof m === 'string')) bad.push(`zone ${id}: ground.asphalt must list the tile materials that are asphalt`);
+  }
   if (z.places !== undefined && (!Array.isArray(z.places) || !z.places.every((p) => typeof p === 'string'))) bad.push(`zone ${id}: places must be a list of area ids`);
   const rows = z.rows || {};
   const known = (list, where) => { for (const n of list) if (!names.has(n)) bad.push(`zone ${id}: ${where} names ${n}, not a view of the zone`); };
