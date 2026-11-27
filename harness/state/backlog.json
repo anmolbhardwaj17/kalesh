@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:04:17.302Z",
+  "updated": "2026-11-27T21:06:03.258Z",
   "phases": [
     {
       "id": "P0",
@@ -20502,7 +20502,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-471 (merged, leftovers moved here): shoot lookproof --set P2-471 --group frame_rough --no-build and --compare; walk shots of the changed frame zones; the per-rule OWNER_EYE, WORLD_LOGIC, REALITY_MATCH table for the ground; a GDScript test of ground_class.gd class_at at the seven known points (built -2200.5,1510.9; lawn -1989.9,4450.6; ridge -3459.3,6157.0; sand 3430.3,1762.2; dry grass -3156.5,2242.2; airside -5586.6,3617.7; apron -7195.7,3338.7); far_floor.gdshader does not read the class grid. Polish (P2-308): the Ridge floor reads flat from 20 m and needs scrub."
@@ -20512,7 +20512,10 @@
       "type": "look",
       "lane": "map",
       "order": 50,
-      "started": "2026-11-27T19:53:36.922Z"
+      "started": "2026-11-27T19:53:36.922Z",
+      "done": "2026-11-27T21:06:03.232Z",
+      "summary": "Frame planting by zone recipe (full on Lutyens and arterials, light on markets and minor roads, scrub on Ridge, river and rail land): median line 95.2% planted (18,766 of 19,706 m), 43 of 43 roundabouts, 355 of 395 islands, 209k bushes, every placement check 0; 8.19 MB of planting, gitignored, built by npm run vegetation:frame (passcache). Checked (orchestrator): frameplan.test 3/3 after merging main, scenarios.json parses, Hanuman statue before and after sheet read (bare grass median now flowering shrubs). Perf provisional (load 30 to 48): Dhaula Kuan p95 10.8 then 16.0 ms, stream_far_200 has a stale route fixture; both to P2-621. Leftovers moved to P2-473. PR #373.",
+      "commit": "d1e5f1daa"
     },
     {
       "id": "P2-473",
