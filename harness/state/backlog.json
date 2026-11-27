@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:06:32.960Z",
+  "updated": "2026-11-27T21:06:36.461Z",
   "phases": [
     {
       "id": "P0",
@@ -177,16 +177,18 @@
     },
     {
       "id": "P7",
-      "name": "The centre opens: the rest of the centre block with Laxmi Nagar",
-      "goal": "Pillar 3 (the city opens up: districts open through the story, never an invisible wall). The rest of the centre block at true scale, in the area order Anmol gave: Kashmere Gate with ISBT, Lutyens and Delhi Gymkhana, Khan Market, Lodhi and the Golf Club, Nizamuddin with Humayun's Tomb, the Ridge with Malcha Mahal, the Yamuna with its bridges and floodplain, Laxmi Nagar, and the real streets between them. Every area gets its area sheet and reference board before it is built.",
+      "name": "Map for Act 2, near: the bridge and Laxmi Nagar, Kashmere Gate, the South spine to AIIMS, and the Metro",
+      "goal": "Pillar 3 (the city opens up: districts open through the story, never an invisible wall). The ground Act 2 needs within the first 8 km, on the signed final map (harness/design/map/roads/final_network.json, edge.json, metro.json and block_sheet.json, laid out by roads/warp.json): the Act 2 blocks of Jamna paar (JP-01 to JP-03, with the Vikas Marg bridge), Kashmere Gate (KG-01 to KG-04) and the South spine (SS-01 the AIIMS gates with the Sethi Seva hospital, SS-02 Fauji Market and Rajdhani Haat, SS-03 Nalini Nagar Market); the Act 2 blocks inside the pilot (PD-04, ST-02, ST-04, IT-04, IT-05, RL-02, RL-03 and the Rajdhani Gymkhana set RL-S1); the drive-through roads that reach them; the exits and closed arms on those roads; the Metro layer with 20 gates as fast travel and the built Laxmi Nagar station; the flooded underpasses of the monsoon state. No block is built to walkable quality unless the block sheet gives it to Act 2. Places the map audit cut are not built. P2-166 folds this phase into or beside P9. Finish pass (RP-96, RP-97): the rough whole-map pass P2-468 to P2-476 already shows the roads, ground, verges, trees and plain masses; this phase finishes that ground to the golden bar, zone by zone, sized by harness/design/ZONE_BATCHES.md.",
       "exit": [
-        "an area sheet and reference board exist for every new area before its build task starts",
-        "the whole centre block bakes with gate counts 0 or explained, and every centre pair keeps its real bearing within 0.5 degrees and distance within 0.5%",
-        "landmark position tests, the area difference metric and the side by side sheets pass for the new areas",
-        "perf on camera paths through the new areas and over the Yamuna bridges is inside the signed budgets",
-        "districts that the story has not opened are closed for a story reason and shown as unopened on the map",
-        "the high impact issues of the new areas are in the map inspector queue for Anmol",
-        "the respect rule check passes on every new area",
+        "every block built here is an Act 2 block of the block sheet and has its layout study, blueprint and target frames before its build task starts",
+        "the frame stage bakes twice with identical hashes and gate counts 0 or explained, and the placement, slope, clear height, edge and reach checks of the grey test pass on it",
+        "the travel budget check passes for every Act 2 leg on the built roads (auto 5 minutes, others 6, one journey of up to 10)",
+        "20 Metro gates work as fast travel, by scenario",
+        "blocks the story has not opened are closed for a story reason and shown as unopened on the map",
+        "the look-judge passes each block that asks to become final, and perf on the camera paths through the new blocks and over the bridge is inside the signed budgets",
+        "every new district has its city life row and the places of its main beats or side chain built",
+        "the respect rule check passes on every new block",
+        "the gate report states what new thing can be played at the end of the phase",
         "verify --all is green"
       ],
       "milestones": [],
