@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T07:40:48.246Z",
+  "updated": "2026-11-27T07:41:08.384Z",
   "phases": [
     {
       "id": "P0",
@@ -21585,13 +21585,14 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "P2-510 drive golden street to Connaught Place (kit_residency_drive_off, residency off): 62 frames over 33 ms, 40 to 100 ms logic spikes every 2 to 3 s. Use bench('split') worst and hand timing as P2-531 did for the street lamps."
       ],
       "created": "2026-11-27T00:58:45.553Z",
-      "type": "bug"
+      "type": "bug",
+      "started": "2026-11-27T07:41:08.384Z"
     },
     {
       "id": "P2-518",

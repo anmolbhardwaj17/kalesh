@@ -794,3 +794,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 13:07 [P2-535] added: Dzire follow-ups: grille badge void, 30 draw calls against 24, black square in the open boot (type vehicle)
 - 2026-11-27 13:10 [P2-536] added: Repo growth: keep look_proof task shots and map renders out of git going forward (type tooling)
 - 2026-11-27 13:10 [P2-512] skipped: Built and measured, not merged: the generated tile sets are 1.1 MB of 112.5 MB a day of repo growth, so three git hooks and a pinned store on every commit buy about 1 percent. Work kept on branch task/P2-512-binaries-out (facebb25). The real growth (look_proof shots, map renders) is P2-536.
+- 2026-11-27 13:11 [P2-517] start (attempt 1): Logic stutters of 70 to 90 ms when the car reaches PD-01 at speed
