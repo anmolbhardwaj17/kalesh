@@ -1236,3 +1236,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:08 replan RP-128 from note mmwzmhhut: applied: P2-568 also makes the W126 the default player car with no --vehicle arg; play copy refreshed on merge
 - 2026-11-28 05:08 mentor message mmwzmhhut handled (triage direction): Yes. The Mercedes import (P2-568) is running now; it will also become the car you start in. I refresh your play copy the moment it merges.
 - 2026-11-28 05:09 [P2-442] edited: desc+
+- 2026-11-28 05:09 [P2-442] edited: accept+
