@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T14:31:17.438Z",
+  "updated": "2026-11-27T14:33:12.714Z",
   "phases": [
     {
       "id": "P0",
@@ -23122,6 +23122,30 @@
       "done": "2026-11-27T14:31:17.418Z",
       "summary": "P2-371 rebaked the pilot in lane2 (05ec4734077f47) without regenerating the route fixtures, and the main checkout still held bake 0bc6df466336bd. Cloned lane2's tiles into the main checkout (old set kept in the scratchpad), ran gen_stream_routes, gen_city_routes and gen_city_paths. Checked: tileset.mjs check TILES ok 389 tiles, no FIXTURE STALE; snapshot.mjs of 9f3b7415 ok (godot import ok).",
       "commit": "6d6f03dc"
+    },
+    {
+      "id": "P2-576",
+      "phase": "P2",
+      "title": "Traffic shoves the player's empty car out of its way instead of stopping and going round it",
+      "desc": "From owner note mmwz2ziyn (2026-11-27): \"Also, I noticed one more thing. Suppose I'm not in a card and card is in the middle of the street. The other traffic just pushes the car and car just immediately moves rather than they finding their way out.\". Owner 2026-11-27: 'Suppose I'm not in a car and car is in the middle of the street. The other traffic just pushes the car and car just immediately moves rather than they finding their way out.' A car the player left in a lane is an obstacle: traffic must see it, slow and stop behind it, then pass it on a steered path (the P2-546 lane change: body yaws, wheels steer) when the next lane is clear, or wait and honk when it is not. Traffic must never move a parked or player car by contact: no shove at any speed. The same for a car left across a lane, at a junction and on a narrow road with no free lane (traffic queues). Check autos, scooters and buses too. Builds on P2-546 (do it after that task).",
+      "accept": [
+        "A scenario with real inputs only: the player stops a car in a lane, gets out and walks off; 60 s of traffic: the parked car moves under 5 cm (printed), every traffic car that reaches it stops and then passes it or queues (counts printed), 0 contacts with it",
+        "The pass is steered: heading against path tangent under 5 degrees every frame, a frame sequence read",
+        "A narrow road with no free lane: traffic queues behind the car, no shove, no car through it",
+        "Traffic scenarios and golden_pd01_solid stay green with 0 console errors",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T14:33:12.713Z",
+      "type": "bug"
     }
   ]
 }
