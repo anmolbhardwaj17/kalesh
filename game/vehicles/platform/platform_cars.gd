@@ -45,6 +45,20 @@ static func build(id_or_path: String) -> Dictionary:
 	var sheet: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not (sheet is Dictionary):
 		return _fail("car_not_json:%s" % path)
+	# a preset (P2-343): `base` names the car it builds on; its own keys (its `build`, its name) win
+	var base_id := str((sheet as Dictionary).get("base", ""))
+	if base_id != "":
+		var bp := path_of(base_id)
+		var base: Variant = JSON.parse_string(FileAccess.get_file_as_string(bp)) if bp != "" else null
+		if not (base is Dictionary) or (base as Dictionary).has("base"):
+			return _fail("car_base_not_found:%s" % base_id)
+		var merged: Dictionary = (base as Dictionary).duplicate(true)
+		for k: String in sheet:
+			merged[k] = sheet[k]
+		merged.erase("base")
+		if not (sheet as Dictionary).has("id"):
+			merged["id"] = path.get_file().get_basename()
+		sheet = merged
 	var ch := ChassisSpec.load_id(str(sheet.get("chassis", "")))
 	if not (ch.errors as Array).is_empty():
 		return _fail(ch.errors[0], ch.errors)
@@ -56,7 +70,17 @@ static func build(id_or_path: String) -> Dictionary:
 		s["id"] = path.get_file().get_basename()
 	var needs: Dictionary = (body.needs as Dictionary).duplicate()
 	needs["id"] = str((body.body as Dictionary).get("id", sheet.get("body", "")))
+	# the body's mod hooks (P2-343, build_sheet.gd): its stock tyre and rim and its part variants
+	if (body.body as Dictionary).get("mods") is Dictionary:
+		needs["mods"] = body.body.mods
 	var r := ChassisFit.fit(ch.spec, needs, s)
+	# what the build sheet changed against the same car with no build (the fit report's build.changed)
+	if r.ok and s.get("build") is Dictionary:
+		var s0 := s.duplicate()
+		s0.erase("build")
+		var r0 := ChassisFit.fit(ch.spec, needs, s0)
+		if r0.ok:
+			r.report.build["changed"] = changed(r0.report, r.report)
 	# the body's pack (P2-329, body_pack.gd): the vehicle's assembler builds the drawn body and its hulls from it
 	if r.ok and str((body.body as Dictionary).get("pack", "")) != "":
 		(r.tune as Resource).set_meta("body_pack", str(body.body.pack))
@@ -68,6 +92,27 @@ static func build(id_or_path: String) -> Dictionary:
 			r.report["camera"] = {"wide": [rigs.wide.x, snappedf(rigs.wide.y, 0.001), rigs.wide.z],
 				"close": [rigs.close.x, snappedf(rigs.close.y, 0.001), rigs.close.z]}
 	return r
+
+
+## What a build sheet changed: {name: [stock, built]} for the mass, the sill clearance, the centre of mass, the spring
+## rates, the torque and power, the top speed and the tyre; only the rows that moved.
+static func changed(a: Dictionary, b: Dictionary) -> Dictionary:
+	var rows := {
+		"massKg": [a.mass.totalKg, b.mass.totalKg], "sillClearanceM": [a.ride.sillClearanceM, b.ride.sillClearanceM],
+		"comHeightM": [a.mass.comHeightM, b.mass.comHeightM], "frontShare": [a.mass.frontShare, b.mass.frontShare],
+		"wheelRateFrontNPerM": [a.axles.front.wheelRateNPerM, b.axles.front.wheelRateNPerM],
+		"wheelRateRearNPerM": [a.axles.rear.wheelRateNPerM, b.axles.rear.wheelRateNPerM],
+		"bumpTravelFrontM": [a.axles.front.travelUpM, b.axles.front.travelUpM], "bumpTravelRearM": [a.axles.rear.travelUpM, b.axles.rear.travelUpM],
+		"meanTorqueNm": [a.engineFit.meanTorqueNm, b.engineFit.meanTorqueNm], "peakPowerKw": [a.engineFit.peakPowerKw, b.engineFit.peakPowerKw],
+		"topSpeedKmh": [a.drivetrain.topSpeedKmh, b.drivetrain.topSpeedKmh], "tyreRadiusM": [a.ride.tyreRadiusM, b.ride.tyreRadiusM],
+		"rim": [a.rig.rim if a.rig.get("ownWheels", true) == false else "stock", b.rig.rim if b.rig.get("ownWheels", true) == false else "stock"],
+	}
+	var out := {}
+	for k: String in rows:
+		var p: Array = rows[k]
+		if str(p[0]) != str(p[1]):
+			out[k] = p
+	return out
 
 
 ## The chase rigs of a body's camera hints: {top_m (the body's highest point over the ground, roof rails included),

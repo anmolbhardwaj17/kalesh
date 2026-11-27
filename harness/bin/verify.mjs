@@ -292,6 +292,8 @@ async function runScenario(browser, base, sc, solo) {
     for (const [id, w] of Object.entries(res.perfWindow.poses)) console.log(`    perf window ${id}: ${w.costMs != null ? `cost ${w.costMs.toFixed(3)} ms${w.budgetMs != null ? ` (budget ${w.budgetMs})` : ''}${w.spread != null ? `, spread ${w.spread.toFixed(2)}` : ''}, ` : ''}${windowText(w)}${w.costShareOfRef != null ? `, cost / ref ${w.costShareOfRef}` : ''}`);
     if (!res.perfWindow.clean) console.log(`    NOT CLEAN: the budget is not judged (${res.perfWindow.notJudged.join('; ') || 'not a quiet window'})`);
   }
+  // P2-464: a script's own result lines (platform_row_cost.js: both rows, the ratio, the load, the street target)
+  for (const l of Array.isArray(res.summary?.printLines) ? res.summary.printLines.slice(0, 6) : []) console.log(`    ${l}`);
   return { res, log };
 }
 

@@ -832,6 +832,29 @@
       "_note": "P2-337 and P2-338 unit shots in the car bay with the Bichhoo (car('hit'), the path a contact takes): a door pane cracks at the hit point, then is gone with one burst of 24 shards or fewer, the windscreen cracks twice and stays (bay_cabin, bay_front); 13 loose pieces keep 12 and each is gone after 30 s; repair() leaves no part apart and the merged draw calls; a car with a hanging bumper and a dead lamp saved and loaded differs in under 0.5 percent of bay_front34 (the smoke held off in both frames); the hanging maths under 10 us a tick; a 70 km/h hit at the front left wheel bends its camber 6 degrees, the drawn wheel leans 5 to 7, no rig part crosses the tyre, the flat corner 30 to 40 mm lower. Shots p2337_*, p2338_wheel_*."
     },
     {
+      "name": "platform_build_bay",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_build_bay.js",
+          "timeout": 420000
+        }
+      ],
+      "_note": "P2-343 criteria 2, 4, 5. The Bichhoo's three build sheet presets (suv_bichhoo_stock, _lifted, _lowered) in the car bay, swapped with vehicle('use'): the physics and the drawn sill at the pack's 0.302 m, plus 50 mm, minus 50 mm within 5 mm; the lifted car's steel code wheels, black second paint and bull bar part; the lowered car's matt black, gun metal on the file's alloys and 0.6 glass tint; the fit report's changed rows; body_pack_check of each assembled pack. The bull bar hit twice at 45 km/h: it dents and hangs, then falls. Shots p2343_*_bay_front34, p2343_*_bay_side, p2343_bullbar_*."
+    },
+    {
+      "name": "platform_build_drive",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_build_drive.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-343 criteria 3, 5. On the course, real inputs only (vehicle(run)): the stock Bichhoo, the stage 0 preset and the stage 2 fixture (suv_bichhoo_stage2): 0 to 100 km/h and 100 to 0, then the engine note at idle on the Engine bus. Stage 2 quicker to 100 by 12 to 22 percent and 2 to 5 dB louder; stage 0 within 1 percent of stock. Windowed (the imported body's dent bake needs a renderer), time scale 4 for the runs. Shot p2343_stage2_course."
+    },
+    {
       "name": "platform_loose_parts",
       "query": "light=afternoon",
       "viewport": [1600, 900],
@@ -918,7 +941,7 @@
           "timeout": 900000
         }
       ],
-      "_note": "P2-330 perf. The GPU cost of the bay's test row (40 parked in bands, 16 traffic bodies of suv_mule's versions) in bay_row: car('rowshow') on against off, the perf window method of platform_exhaust_cost (quiet machine, same-run reference, 8 alternating pairs, the largest dropped); budget 0.4 ms (the vehicles line of section 9). GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged."
+      "_note": "P2-330 perf. The GPU cost of the bay's test row (40 parked in bands, 16 traffic bodies of suv_mule's versions) in bay_row: car('rowshow') on against off, the perf window method of platform_exhaust_cost (quiet machine, same-run reference, 8 alternating pairs, the largest dropped). P2-464: the reference row of the platform bodies, a record: the 0.4 ms street target (the vehicles line of section 9, P2-454) is printed, not judged (params budgetMs makes it a gate). GPU times need HARNESS_GODOT_ARGS=\"--rendering-driver vulkan\" on macOS; a number that is not clean is printed as not judged."
     },
     {
       "name": "platform_row_cost_bichhoo",
@@ -930,7 +953,7 @@
           "params": {"car": "suv_bichhoo"}
         }
       ],
-      "_note": "P2-344 perf. platform_row_cost with the imported Bichhoo (pack suv_bichhoo, its own wheels merged into the traffic levels): budget 0.4 ms in bay_row, the perf window method, the machine load printed."
+      "_note": "P2-344 perf. platform_row_cost with the imported Bichhoo (pack suv_bichhoo, its own wheels merged into the traffic levels): in bay_row, the perf window method. P2-464: the suv_mule row is measured after it in the same session and window, and the Bichhoo passes at a cost ratio of 1.35 or less (decisions 2026-11-26; perfwindow.mjs judgeRatio), not judged at load over 6; prints both rows, the ratio, the load and the 0.4 ms street target (P2-454). Run with --jobs 1."
     },
     {
       "name": "platform_row_cost_bands",
@@ -942,7 +965,7 @@
           "params": {"car": "suv_bichhoo", "bands": true}
         }
       ],
-      "_note": "P2-455 perf. platform_row_cost_bichhoo with the parked cost split by band (car('rowshow', {kind: 'band:<name>:colour|shadow'}), 4 pairs each): which band of the bay row costs what. A record for the budget, not a gate."
+      "_note": "P2-455 perf. platform_row_cost_bichhoo with the parked cost split by band (car('rowshow', {kind: 'band:<name>:colour|shadow'}), 4 pairs each): which band of the bay row costs what. A record for the budget, not a gate (the mule row and the ratio are measured as in platform_row_cost_bichhoo)."
     },
     {
       "name": "platform_car_cost",

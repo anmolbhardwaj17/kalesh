@@ -31,6 +31,8 @@ const RIGHT := 2
 const CEIL := 3
 const FLOOR := 4
 const PROP := 5
+## the chamfer on a prop box's street edges (metres; a third of its smallest side at most)
+const PROP_CHAMFER := 0.03
 ## a hole must lose at least this share of its area from the shell, or its wall is not where the module says
 const CUT_MIN := 0.5
 
@@ -141,18 +143,49 @@ class Sink:
 			prop(p)
 
 	## A prop box of interior_rooms.gd PROPS ([x0, x1, z0, z1, top y] over the room box): its top, its front and the
-	## sides that do not stand against a wall (its back faces the back wall: never seen from the street).
+	## sides that do not stand against a wall (its back faces the back wall: never seen from the street). Every edge
+	## the street sees is chamfered by PROP_CHAMFER (P2-521: a counter's top front edge is worn round, never a bare
+	## right angle), with a corner triangle where three chamfers meet.
 	func prop(p: Array) -> void:
 		var a := at(Vector3(float(p[0]), float(p[4]), float(p[2])))
 		var b := at(Vector3(float(p[1]), 1.0, float(p[3])))
 		var lo := a.min(b)
 		var hi := a.max(b)
-		quad(PROP, [Vector3(lo.x, hi.y, hi.z), Vector3(hi.x, hi.y, hi.z), Vector3(hi.x, hi.y, lo.z), Vector3(lo.x, hi.y, lo.z)])
-		quad(PROP, [Vector3(lo.x, lo.y, hi.z), Vector3(hi.x, lo.y, hi.z), Vector3(hi.x, hi.y, hi.z), Vector3(lo.x, hi.y, hi.z)])
-		if float(p[0]) > 0.01:
-			quad(PROP, [Vector3(lo.x, lo.y, lo.z), Vector3(lo.x, lo.y, hi.z), Vector3(lo.x, hi.y, hi.z), Vector3(lo.x, hi.y, lo.z)])
-		if float(p[1]) < 0.99:
-			quad(PROP, [Vector3(hi.x, lo.y, hi.z), Vector3(hi.x, lo.y, lo.z), Vector3(hi.x, hi.y, lo.z), Vector3(hi.x, hi.y, hi.z)])
+		var size := hi - lo
+		var c := minf(PROP_CHAMFER, minf(size.x, minf(size.y, size.z)) / 3.0)
+		var sides := [float(p[0]) > 0.01, float(p[1]) < 0.99]
+		var cl := c if sides[0] else 0.0
+		var cr := c if sides[1] else 0.0
+		var x0 := lo.x
+		var x1 := hi.x
+		var y0 := lo.y
+		var y1 := hi.y
+		var z0 := lo.z
+		var z1 := hi.z
+		# the top, the front and the open sides, each shrunk off its chamfered edges
+		face(Vector3.UP, [Vector3(x0 + cl, y1, z1 - c), Vector3(x1 - cr, y1, z1 - c), Vector3(x1 - cr, y1, z0), Vector3(x0 + cl, y1, z0)])
+		face(Vector3.BACK, [Vector3(x0 + cl, y0, z1), Vector3(x1 - cr, y0, z1), Vector3(x1 - cr, y1 - c, z1), Vector3(x0 + cl, y1 - c, z1)])
+		# the top front chamfer
+		face(Vector3(0, 1, 1), [Vector3(x0 + cl, y1 - c, z1), Vector3(x1 - cr, y1 - c, z1), Vector3(x1 - cr, y1, z1 - c), Vector3(x0 + cl, y1, z1 - c)])
+		for i in 2:
+			if not sides[i]:
+				continue
+			var s := -1.0 if i == 0 else 1.0
+			var xo := x0 if i == 0 else x1
+			var xi := xo - s * c
+			var out := Vector3(s, 0, 0)
+			face(out, [Vector3(xo, y0, z0), Vector3(xo, y0, z1 - c), Vector3(xo, y1 - c, z1 - c), Vector3(xo, y1 - c, z0)])
+			# the top side chamfer, the front side chamfer and their corner
+			face(out + Vector3.UP, [Vector3(xo, y1 - c, z0), Vector3(xo, y1 - c, z1 - c), Vector3(xi, y1, z1 - c), Vector3(xi, y1, z0)])
+			face(out + Vector3.BACK, [Vector3(xo, y0, z1 - c), Vector3(xi, y0, z1), Vector3(xi, y1 - c, z1), Vector3(xo, y1 - c, z1 - c)])
+			face(out + Vector3(0, 1, 1), [Vector3(xo, y1 - c, z1 - c), Vector3(xi, y1 - c, z1), Vector3(xi, y1, z1 - c)])
+
+	## A prop polygon (3 or 4 corners of the module frame) facing `out`: wound so its normal points there.
+	func face(out: Vector3, c: Array) -> void:
+		var nm: Vector3 = ((c[1] as Vector3) - (c[0] as Vector3)).cross((c[2] as Vector3) - (c[0] as Vector3))
+		if nm.dot(out) < 0.0:
+			c.reverse()
+		quad(PROP, c)
 
 	## A point of the room box over its size (x 0 left to 1 right, y 0 ceiling to 1 floor, z 0 front to 1 back) in the
 	## module frame, and back.
@@ -162,7 +195,8 @@ class Sink:
 	func over(p: Vector3) -> Vector3:
 		return Vector3((p.x + _w) / (2.0 * _w), (TOP - p.y) / (TOP - FLOOR_Y), (FRONT - p.z) / (FRONT + DEPTH))
 
-	## A quad of the module frame (corners counter-clockwise seen from the side it faces), drawn in the tile frame.
+	## A quad (or a triangle) of the module frame (corners counter-clockwise seen from the side it faces), drawn in the
+	## tile frame.
 	func quad(face: int, c: Array) -> void:
 		var c0: Vector3 = c[0]
 		var nm: Vector3 = ((c[1] as Vector3) - c0).cross((c[2] as Vector3) - c0)
@@ -175,4 +209,6 @@ class Sink:
 			uv2.append(Vector2(_depth, 0.0))
 			var h := over(p)
 			cu.append_array([h.x, h.y, h.z, float(face + 8 * _room)])
-		idx.append_array([base, base + 2, base + 1, base, base + 3, base + 2])
+		idx.append_array([base, base + 2, base + 1])
+		if c.size() == 4:
+			idx.append_array([base, base + 3, base + 2])
