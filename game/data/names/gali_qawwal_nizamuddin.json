@@ -1,0 +1,975 @@
+{
+ "area": "gali_qawwal_nizamuddin",
+ "note": "Invented sign names for the lane to the shrine in Nizamuddin (SS-04): rose petal and flower sellers, attar and chadar shops, kebab and nihari kitchens, sweets, caps and prayer beads, books and tea. All invented; no real shop of Nizamuddin is named, and the shrine itself carries no board in the game (P2-589).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab Phoolwale",
+    "deva": "गुलाब फूलवाले"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab Corner",
+    "deva": "गुलाब कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab Stall",
+    "deva": "गुलाब स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Gulab House",
+    "deva": "गुलाब हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Phoolwale",
+    "deva": "फूल फूलवाले"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Corner",
+    "deva": "फूल कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Stall",
+    "deva": "फूल स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool House",
+    "deva": "फूल हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Rose Phoolwale",
+    "deva": "गुलाब फूलवाले"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Rose Corner",
+    "deva": "गुलाब कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Rose Stall",
+    "deva": "गुलाब स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Rose House",
+    "deva": "गुलाब हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Noor Phoolwale",
+    "deva": "नूर फूलवाले"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Noor Corner",
+    "deva": "नूर कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Noor Stall",
+    "deva": "नूर स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Noor House",
+    "deva": "नूर हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Roshan Phoolwale",
+    "deva": "रोशन फूलवाले"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Roshan Corner",
+    "deva": "रोशन कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Roshan Stall",
+    "deva": "रोशन स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Roshan House",
+    "deva": "रोशन हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Attar House",
+    "deva": "अत्तर हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Attar Corner",
+    "deva": "अत्तर कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Attar Bhandar",
+    "deva": "अत्तर भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Attar Shop",
+    "deva": "अत्तर शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Itr House",
+    "deva": "इत्र हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Itr Corner",
+    "deva": "इत्र कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Itr Bhandar",
+    "deva": "इत्र भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Itr Shop",
+    "deva": "इत्र शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Noor Bhandar",
+    "deva": "नूर भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Noor Shop",
+    "deva": "नूर शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Roshan Bhandar",
+    "deva": "रोशन भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "attar",
+   "text": {
+    "latn": "Roshan Shop",
+    "deva": "रोशन शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chadar House",
+    "deva": "चादर हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chadar Corner",
+    "deva": "चादर कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chadar Bhandar",
+    "deva": "चादर भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chadar Shop",
+    "deva": "चादर शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chiragh House",
+    "deva": "चिराग हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chiragh Corner",
+    "deva": "चिराग कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chiragh Bhandar",
+    "deva": "चिराग भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chadar",
+   "text": {
+    "latn": "Chiragh Shop",
+    "deva": "चिराग शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Kebab Corner",
+    "deva": "कबाब कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Kebab House",
+    "deva": "कबाब हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Kebab Dastarkhwan",
+    "deva": "कबाब दस्तरख़्वान"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Kebab Kitchen",
+    "deva": "कबाब किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Nihari Corner",
+    "deva": "निहारी कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Nihari House",
+    "deva": "निहारी हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Nihari Dastarkhwan",
+    "deva": "निहारी दस्तरख़्वान"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Nihari Kitchen",
+    "deva": "निहारी किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Paya Corner",
+    "deva": "पाये कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Paya House",
+    "deva": "पाये हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Paya Dastarkhwan",
+    "deva": "पाये दस्तरख़्वान"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Paya Kitchen",
+    "deva": "पाये किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Korma Corner",
+    "deva": "कोरमा कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Korma House",
+    "deva": "कोरमा हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Korma Dastarkhwan",
+    "deva": "कोरमा दस्तरख़्वान"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Korma Kitchen",
+    "deva": "कोरमा किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Biryani Corner",
+    "deva": "बिरयानी कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Biryani House",
+    "deva": "बिरयानी हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Biryani Dastarkhwan",
+    "deva": "बिरयानी दस्तरख़्वान"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Biryani Kitchen",
+    "deva": "बिरयानी किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Sheermal House",
+    "deva": "शीरमाल हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Sheermal Corner",
+    "deva": "शीरमाल कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Sheermal Bhandar",
+    "deva": "शीरमाल भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Sheermal Shop",
+    "deva": "शीरमाल शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Bakery House",
+    "deva": "बेकरी हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Bakery Corner",
+    "deva": "बेकरी कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Bakery Bhandar",
+    "deva": "बेकरी भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Bakery Shop",
+    "deva": "बेकरी शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Dilli House",
+    "deva": "दिल्ली हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Dilli Corner",
+    "deva": "दिल्ली कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Dilli Bhandar",
+    "deva": "दिल्ली भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Dilli Shop",
+    "deva": "दिल्ली शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Purani House",
+    "deva": "पुरानी हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Purani Corner",
+    "deva": "पुरानी कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Purani Bhandar",
+    "deva": "पुरानी भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Purani Shop",
+    "deva": "पुरानी शॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai House",
+    "deva": "मिठाई हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai Corner",
+    "deva": "मिठाई कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai Bhandar",
+    "deva": "मिठाई भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai Shop",
+    "deva": "मिठाई शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sweets House",
+    "deva": "स्वीट्स हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sweets Corner",
+    "deva": "स्वीट्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sweets Bhandar",
+    "deva": "स्वीट्स भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sweets Shop",
+    "deva": "स्वीट्स शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sabri House",
+    "deva": "साबरी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sabri Corner",
+    "deva": "साबरी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sabri Bhandar",
+    "deva": "साबरी भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sabri Shop",
+    "deva": "साबरी शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Topi House",
+    "deva": "टोपी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Topi Corner",
+    "deva": "टोपी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Topi Bhandar",
+    "deva": "टोपी भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Topi Shop",
+    "deva": "टोपी शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Cap House",
+    "deva": "टोपी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Cap Corner",
+    "deva": "टोपी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Cap Bhandar",
+    "deva": "टोपी भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Cap Shop",
+    "deva": "टोपी शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Tasbeeh House",
+    "deva": "तस्बीह हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Tasbeeh Corner",
+    "deva": "तस्बीह कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Tasbeeh Bhandar",
+    "deva": "तस्बीह भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cap",
+   "text": {
+    "latn": "Tasbeeh Shop",
+    "deva": "तस्बीह शॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Kitab Ghar",
+    "deva": "किताब घर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Kitab House",
+    "deva": "किताब हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Kitab Corner",
+    "deva": "किताब कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Kitab Shop",
+    "deva": "किताब शॉप"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Books Ghar",
+    "deva": "किताबें घर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Books House",
+    "deva": "किताबें हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Books Corner",
+    "deva": "किताबें कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Books Shop",
+    "deva": "किताबें शॉप"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Noor Ghar",
+    "deva": "नूर घर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai House",
+    "deva": "चाय हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea House",
+    "deva": "चाय हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Stall",
+    "deva": "चाय स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Point",
+    "deva": "चाय पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Qawwali Thursday Night"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Shoe Stand Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Heads Covered Please"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Slow Please Narrow Lane"
+   },
+   "weight": 1
+  }
+ ]
+}
