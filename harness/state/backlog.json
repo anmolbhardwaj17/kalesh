@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T11:29:43.461Z",
+  "updated": "2026-11-27T11:49:19.050Z",
   "phases": [
     {
       "id": "P0",
@@ -22431,14 +22431,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner 2026-11-27: 'Can't you find these values online so that we can just copy paste them'. Method: do not tune by feel. Start from published numbers for each car (kerb weight, front and rear axle split, wheelbase, tyre size, ground clearance from the maker's sheet and road tests) and the standard values for small hatchbacks and sedans (ride frequency about 1.2 to 1.5 Hz front, rear 10 to 20 percent higher; damping ratio about 0.25 to 0.35 bump, 0.5 to 0.7 rebound; suspension travel from the sheet or class), then compute spring rate k = m (2 pi f)^2 per corner and damper c = 2 zeta sqrt(k m). Cite each source in the car file and decisions.md. Tune only if the measured settle misses the target, and say what changed."
       ],
       "created": "2026-11-27T10:20:06.361Z",
       "type": "vehicle",
-      "started": "2026-11-27T10:34:08.505Z"
+      "started": "2026-11-27T10:34:08.505Z",
+      "done": "2026-11-27T11:49:19.010Z",
+      "summary": "The bounce was not the springs: the fit cut bump travel to the space under the imported body's arch lip (Balloono 1 mm, Desire 25, Yatriga 48, Ekko 38), so the car rode on its stops and a 0.15 m kerb threw it 0.74 to 0.85 m up. Bump travel now comes from the wheelhouse (wheelhouse_m per axle, class values with sources), tyre hop 12 Hz, the tyre climbs a step along its circle. car_ride (kerb and median at 20, 40, 60 km/h): Balloono rises 22/35/49 mm (was 736/807/851), settles in 1 to 1.5 cycles (was 3 to 3.5), 0 wheels off; Desire and Yatriga the same. Springs and dampers unchanged (computed from sheet masses). Checked (orchestrator, main merged in): car_ride ok with 0 console errors (the unjudged Bichhoo's unfinished run is a note, its fix is P2-563), hatch_balloono_accel, fwd_accel, car_accel ok, godot test 503/0, the after frame sheet read (wheels down, shadow under the car)",
+      "commit": "6e5f96a7"
     },
     {
       "id": "P2-550",
