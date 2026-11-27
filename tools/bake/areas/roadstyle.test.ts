@@ -1,9 +1,10 @@
 // Road surface style grid (P2-035): the table checks, the area over archetype over default order, the byte layout the
 // game reads back, and that the written grid matches the table and the area files (rerun roadstyle.mjs when not).
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import tableRaw from '../../../harness/data/road_style.json?raw';
 import gridRaw from '../../../game/data/road_style.json?raw';
-import { buildGrid, checkTable, decodeStyle, encodeStyle, styleFor } from './roadstyle';
+import { FOOTWAY_KINDS, buildGrid, checkTable, decodeStyle, encodeStyle, footwayFor, styleFor } from './roadstyle';
 import type { RoadStyleTable } from './roadstyle';
 import { buildIndex, parseAreaFiles, resolveAt } from './profiles';
 import { geoToWorld } from '../../geo/projection';
@@ -35,9 +36,12 @@ describe('road style', () => {
   });
 
   it('the written grid matches the table at the sheet areas (ITO painted kerbs, the galis no paint and drains)', () => {
-    const g = JSON.parse(gridRaw) as { x0: number; z0: number; cell_m: number; w: number; h: number; rgba: string };
-    const bytes = Uint8Array.from(atob(g.rgba), (ch) => ch.charCodeAt(0));
-    expect(bytes.length).toBe(g.w * g.h * 4);
+    const g = JSON.parse(gridRaw) as { x0: number; z0: number; cell_m: number; w: number; h: number; file: string; bytes: number };
+    const bin = new Uint8Array(fs.readFileSync(`game/data/${g.file}`));
+    expect(bin.length).toBe(g.bytes);
+    expect(bin.length).toBe(g.w * g.h * 5);
+    const bytes = bin.subarray(0, g.w * g.h * 4);
+    const pave = bin.subarray(g.w * g.h * 4);
     const index = buildIndex(parseAreaFiles(FILES), (lon, lat) => geoToWorld(lat, lon));
     const at = (lat: number, lon: number) => {
       const p = geoToWorld(lat, lon);
@@ -56,5 +60,20 @@ describe('road style', () => {
     // a small grid built here equals the same cells of the written one
     const small = buildGrid(table, (x, z) => resolveAt(index, x, z), { x0: g.x0, z0: g.z0, x1: g.x0 + 3 * g.cell_m, z1: g.z0 + 2 * g.cell_m });
     expect(Array.from(small.bytes.slice(0, 12))).toEqual(Array.from(bytes.slice(0, 12)));
+    expect(Array.from(small.pave.slice(0, 3))).toEqual(Array.from(pave.slice(0, 3)));
+  });
+
+  it('the grid covers the whole composite city and the footway paver follows the zone archetype (P2-469)', () => {
+    const g = JSON.parse(gridRaw) as { x0: number; z0: number; cell_m: number; w: number; h: number };
+    // world x -9000 to 6250, z -6500 to 8250 less the world frame offset (621.6, 467.2)
+    expect(g.x0).toBeLessThanOrEqual(-9000 - 621.6);
+    expect(g.z0).toBeLessThanOrEqual(-6500 - 467.2);
+    expect(g.x0 + g.w * g.cell_m).toBeGreaterThanOrEqual(6250 - 621.6);
+    expect(g.z0 + g.h * g.cell_m).toBeGreaterThanOrEqual(8250 - 467.2);
+    expect(footwayFor(table, { kind: 'rule', id: 'lutyens_bungalow', archetype: 'lutyens_bungalow' })).toBe('red');
+    expect(footwayFor(table, { kind: 'rule', id: 'old_city_dense', archetype: 'old_city_dense' })).toBe('worn');
+    expect(footwayFor(table, { kind: 'none', id: '', archetype: '' })).toBe(table.footway?.default);
+    expect(checkTable({ ...table, footway: { default: 'pink' as never, archetypes: {} } })).toHaveLength(1);
+    expect(FOOTWAY_KINDS.indexOf('worn')).toBe(3);
   });
 });

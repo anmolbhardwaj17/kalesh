@@ -552,9 +552,13 @@ void fragment() {
 		} else if (contact_mode == 4) {
 			seam = UV.x > 0.5 ? max(v_l.y - UV.y, 0.0) : 99.0;
 		} else if (contact_mode == 3) {
-			vec4 f = texture(cover_field, (v_w.xz - cover_rect.xy) / cover_rect.zw);
-			seam = f.g * 25.5;
-			seam2 = f.b * 25.5;
+			// (P2-469) outside the cover image no seam data: its clamped edge pixels drew stripes across the whole map
+			vec2 cuv = (v_w.xz - cover_rect.xy) / cover_rect.zw;
+			if (cuv.x >= 0.0 && cuv.y >= 0.0 && cuv.x <= 1.0 && cuv.y <= 1.0) {
+				vec4 f = texture(cover_field, cuv);
+				seam = f.g * 25.5;
+				seam2 = f.b * 25.5;
+			}
 		}
 		float contact = 0.0;
 		if (kd != 7) {

@@ -23,6 +23,21 @@ export interface RoadStyleTable {
   default: RoadStyle;
   archetypes: Record<string, Partial<RoadStyle>>;
   areas: Record<string, Partial<RoadStyle>>;
+  /** The footway paver outside the plots cover image by archetype (P2-469); absent: grey everywhere. */
+  footway?: { default: FootwayKind; archetypes: Record<string, FootwayKind> };
+}
+
+// The footway's plain paver outside the plots cover image (P2-469), its index the byte of the grid's footway layer
+// (game/world/plots/ground_cover.gdshader `pave`): grey interlocking, red-brown interlocking, grey cement tiles, worn
+// concrete with broken pavers.
+export const FOOTWAY_KINDS = ['grey', 'red', 'tiles', 'worn'] as const;
+export type FootwayKind = (typeof FOOTWAY_KINDS)[number];
+
+/** The footway paver at a resolved place: its archetype's, else the table's default (grey without a table). */
+export function footwayFor(t: RoadStyleTable, r: Resolved): FootwayKind {
+  const fw = t.footway;
+  if (!fw) return 'grey';
+  return (r.archetype && fw.archetypes[r.archetype]) || fw.default;
 }
 
 /** Problems with the table (unknown kerb kinds, values out of 0..1). Empty when all is well. */
@@ -39,6 +54,9 @@ export function checkTable(t: RoadStyleTable): string[] {
   for (const [k, s] of Object.entries(t.archetypes)) one(`archetypes.${k}`, s);
   for (const [k, s] of Object.entries(t.areas)) one(`areas.${k}`, s);
   if (!(t.cell_m > 0)) out.push('cell_m must be over 0');
+  if (t.footway) {
+    for (const [k, v] of Object.entries({ default: t.footway.default, ...t.footway.archetypes })) if (!FOOTWAY_KINDS.includes(v)) out.push(`footway.${k} = ${v} is not one of ${FOOTWAY_KINDS.join(', ')}`);
+  }
   return out;
 }
 
@@ -72,6 +90,8 @@ export interface StyleGrid {
   h: number;
   /** RGBA, row by row from z0 (north) south, w * h * 4 bytes. */
   bytes: Uint8Array;
+  /** The footway paver (FOOTWAY_KINDS index) of every cell, row by row as `bytes`, w * h bytes (P2-469). */
+  pave: Uint8Array;
 }
 
 /** The grid over a box in bake frame metres, each cell styled at its centre. */
@@ -82,7 +102,9 @@ export function buildGrid(t: RoadStyleTable, at: (x: number, z: number) => Resol
   const w = Math.max(1, Math.ceil((box.x1 - x0) / c));
   const h = Math.max(1, Math.ceil((box.z1 - z0) / c));
   const bytes = new Uint8Array(w * h * 4);
+  const pave = new Uint8Array(w * h);
   const memo = new Map<string, [number, number, number, number]>();
+  const memoPave = new Map<string, number>();
   for (let j = 0; j < h; j++) {
     for (let i = 0; i < w; i++) {
       const r = at(x0 + (i + 0.5) * c, z0 + (j + 0.5) * c);
@@ -90,7 +112,10 @@ export function buildGrid(t: RoadStyleTable, at: (x: number, z: number) => Resol
       let e = memo.get(key);
       if (!e) memo.set(key, (e = encodeStyle(styleFor(t, r))));
       bytes.set(e, (j * w + i) * 4);
+      let p = memoPave.get(key);
+      if (p === undefined) memoPave.set(key, (p = FOOTWAY_KINDS.indexOf(footwayFor(t, r))));
+      pave[j * w + i] = p;
     }
   }
-  return { x0, z0, cell_m: c, w, h, bytes };
+  return { x0, z0, cell_m: c, w, h, bytes, pave };
 }
