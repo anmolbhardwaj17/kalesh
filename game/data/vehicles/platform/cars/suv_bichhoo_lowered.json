@@ -1,0 +1,14 @@
+{
+  "_doc": "Build sheet preset (P2-343): the lowered Bichhoo, minus 50 mm (the bump travel left is what the arch allows: the fit reports it) on firm springs, gun metal on the file's own alloys, matt black paint, glass tint 0.6, engine stage 1.",
+  "base": "suv_bichhoo",
+  "name": "Mahabali Bichhoo (lowered)",
+  "build": {
+    "paint": {"main": "#1b1c1e", "finish": "matt", "glass_tint": 0.6},
+    "rims": {"design": "stock", "colour": "#43464b"},
+    "ride_height_mm": -50,
+    "springs": "firm",
+    "engine_stage": 1,
+    "exhaust": {"tip": "slash"},
+    "plate": "DL 8C AF 0001"
+  }
+}

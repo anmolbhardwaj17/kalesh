@@ -832,6 +832,29 @@
       "_note": "P2-337 and P2-338 unit shots in the car bay with the Bichhoo (car('hit'), the path a contact takes): a door pane cracks at the hit point, then is gone with one burst of 24 shards or fewer, the windscreen cracks twice and stays (bay_cabin, bay_front); 13 loose pieces keep 12 and each is gone after 30 s; repair() leaves no part apart and the merged draw calls; a car with a hanging bumper and a dead lamp saved and loaded differs in under 0.5 percent of bay_front34 (the smoke held off in both frames); the hanging maths under 10 us a tick; a 70 km/h hit at the front left wheel bends its camber 6 degrees, the drawn wheel leans 5 to 7, no rig part crosses the tyre, the flat corner 30 to 40 mm lower. Shots p2337_*, p2338_wheel_*."
     },
     {
+      "name": "platform_build_bay",
+      "query": "light=afternoon",
+      "viewport": [1600, 900],
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_build_bay.js",
+          "timeout": 420000
+        }
+      ],
+      "_note": "P2-343 criteria 2, 4, 5. The Bichhoo's three build sheet presets (suv_bichhoo_stock, _lifted, _lowered) in the car bay, swapped with vehicle('use'): the physics and the drawn sill at the pack's 0.302 m, plus 50 mm, minus 50 mm within 5 mm; the lifted car's steel code wheels, black second paint and bull bar part; the lowered car's matt black, gun metal on the file's alloys and 0.6 glass tint; the fit report's changed rows; body_pack_check of each assembled pack. The bull bar hit twice at 45 km/h: it dents and hangs, then falls. Shots p2343_*_bay_front34, p2343_*_bay_side, p2343_bullbar_*."
+    },
+    {
+      "name": "platform_build_drive",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/platform_build_drive.js",
+          "timeout": 300000
+        }
+      ],
+      "_note": "P2-343 criteria 3, 5. On the course, real inputs only (vehicle(run)): the stock Bichhoo, the stage 0 preset and the stage 2 fixture (suv_bichhoo_stage2): 0 to 100 km/h and 100 to 0, then the engine note at idle on the Engine bus. Stage 2 quicker to 100 by 12 to 22 percent and 2 to 5 dB louder; stage 0 within 1 percent of stock. Windowed (the imported body's dent bake needs a renderer), time scale 4 for the runs. Shot p2343_stage2_course."
+    },
+    {
       "name": "platform_loose_parts",
       "query": "light=afternoon",
       "viewport": [1600, 900],
