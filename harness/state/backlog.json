@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:06:47.294Z",
+  "updated": "2026-11-27T21:06:50.976Z",
   "phases": [
     {
       "id": "P0",
@@ -281,13 +281,17 @@
     },
     {
       "id": "P11",
-      "name": "East of the river for Act 4: the floodplain, Shahdara and Noida",
-      "goal": "Pillar 3 (the city opens up). The places Act 4 needs: the Yamuna floodplain with the invented Bela basti, Shahdara with its rail yard, and Noida on its expressway. The basti and the lower income areas get the same craft as the rich ones (respect rule). GAME.md tags Noida and Shahdara as later unlocks while the story uses them in Act 4: the tag is settled with a decisions.md entry when this phase is planned.",
+      "name": "Map for Act 4: the Bela basti and the floodplain, the Loha Pul, Purana Yard and the den",
+      "goal": "Pillar 3 (the city opens up) and pillar 2. The ground Act 4 needs on the signed final map: the Bela basti (JP-05) with its before and after demolition states (M46) and its flood in the monsoon state; the Khadar tracks (JP-H2) and Pushta Road on the east bund (M34, M39); the Loha Pul (JP-H1) with trains above and the narrow road below, joined to Pushta Road as a link of the north river loop (M50, M52); Purana Yard with the Yard Phatak (KG-S1, M49); the den in Gali Kabadi Wali (JP-04, M40); Rangrez Gali with Chhota Phatak (SS-07, M43); the Ridge block RG-03 and the Upper Ridge Road (RG-H1, M44); the High Court set (IT-S1, M46); and boats on the Yamuna (M52). East of the bund is backdrop (the roofs of East Delhi below the road). The basti gets the same craft as the rich areas (respect rule). P2-166 folds this phase into or beside P12.",
       "exit": [
-        "the map stage of Noida and Shahdara is settled in decisions.md before any build task",
-        "area sheets and reference boards exist for every new area before its build",
-        "the new areas bake with gate counts 0 or explained and pass the landmark, area metric and perf checks",
-        "the respect rule check passes on the basti, Shahdara and Noida",
+        "a layout study, blueprint and reference board exist for the floodplain, the basti and the yard before their build tasks, and every block built here is an Act 4 block of the block sheet",
+        "the new ground bakes on the frame stage with gate counts 0 or explained and passes the coverage sweep and perf checks",
+        "the Bela basti switches between its states (before, after the demolition, flooded) through the mission system, with player-height shots of each",
+        "a fisherman's boat and a police boat are drivable on the flowing river, by scenario",
+        "the Loha Pul carries a train above and traffic below and the north river loop is driven over it, by scenario",
+        "both level crossings close before a train and never trap a vehicle, by scenario",
+        "the respect rule check passes on the basti, the den and the floodplain",
+        "the gate report states what new thing can be played at the end of the phase",
         "verify --all is green"
       ],
       "milestones": [],
