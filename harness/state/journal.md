@@ -1076,3 +1076,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 23:16 [P2-628] added: intake.test red on main: lm_gurudwara has no size row in asset_sizes.json (type bug)
 - 2026-11-27 23:16 [P2-628] start (attempt 1): intake.test red on main: lm_gurudwara has no size row in asset_sizes.json
 - 2026-11-27 23:16 [P2-628] done: asset_sizes.json gets a lm_gurudwara row (height 20 to 35 m, footprint 30 to 90 m; built 29.12 m). P2-622 had added the library entry without one. Checked: intake.test and asset_plan.test 29/29.
+- 2026-11-27 23:20 [P2-629] added: Empty car left over: a narrow-road scenario, buses wait for ever behind it, two-wheelers wait 40 s, a riderless traffic scooter (type bug)
