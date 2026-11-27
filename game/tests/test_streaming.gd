@@ -5,6 +5,7 @@
 ## and skipped while its neighbours load, the far ring hooks and the threaded read.
 extends RefCounted
 
+const Check := preload("res://tests/check.gd")
 const GameArgs := preload("res://core/game_args.gd")
 const TileIndex := preload("res://world/streaming/tile_index.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
@@ -20,7 +21,6 @@ const Colliders := preload("res://world/systems/colliders.gd")
 const Lanes := preload("res://world/systems/lanes.gd")
 const TEST_TILES := "res://world/test_tiles/"
 const FIXTURE := "res://../harness/data/fixtures/tile_t1_sample.json"
-const TMP := "user://stream_test/"
 ## The corner the four ITO tiles of the test block share, and the one four Connaught Place tiles share.
 const ITO := Vector3(2250.0, 206.0, -1250.0)
 const CP := Vector3(-750.0, 214.0, -1750.0)
@@ -406,8 +406,9 @@ func test_the_core_keeps_the_cap_while_playing() -> void:
 
 
 func test_a_bad_tile_is_reported_and_skipped() -> void:
-	# a copy of the four ITO tiles: one with a wrong version, one with a vertex 5 km outside its tile
-	DirAccess.make_dir_recursive_absolute(TMP)
+	# a copy of the four ITO tiles: one with a wrong version, one with a vertex 5 km outside its tile; in this run's own
+	# folder (P2-537: a shared user://stream_test/ was deleted under a run in another worktree by that run's clean up)
+	var tmp := Check.tmp_dir("stream_test")
 	var src: RefCounted = TileIndex.open(TEST_TILES)
 	var recs := []
 	for rec: Dictionary in src.raw.tiles:
@@ -420,20 +421,20 @@ func test_a_bad_tile_is_reported_and_skipped() -> void:
 		elif str(rec.id) == "8_-5":
 			var head: Dictionary = JSON.parse_string(bytes.slice(12, 12 + bytes.decode_u32(8)).get_string_from_ascii())
 			bytes.encode_float(12 + bytes.decode_u32(8) + int(head.meshes[0].pos), 5000.0)
-		var f := FileAccess.open(TMP + str(rec.file), FileAccess.WRITE)
+		var f := FileAccess.open(tmp + str(rec.file), FileAccess.WRITE)
 		f.store_buffer(bytes)
 		f.close()
 	var index := (src.raw as Dictionary).duplicate()
 	index["tiles"] = recs
-	var fi := FileAccess.open(TMP + "index.json", FileAccess.WRITE)
+	var fi := FileAccess.open(tmp + "index.json", FileAccess.WRITE)
 	fi.store_string(JSON.stringify(index))
 	fi.close()
-	var wrong: Dictionary = TileReader.read(TMP + "9_-6.ktl")
+	var wrong: Dictionary = TileReader.read(tmp + "9_-6.ktl")
 	t.ok(not wrong.ok and str(wrong.error).contains("version 2 is not supported"), "a wrong version fails loudly (%s)" % str(wrong.get("error", "")))
-	t.ok(not TileReader.parse("KTL1".to_ascii_buffer()).ok and not TileReader.parse(PackedByteArray()).ok and not TileReader.read(TMP + "none.ktl").ok, "a short, empty or missing file is refused")
+	t.ok(not TileReader.parse("KTL1".to_ascii_buffer()).ok and not TileReader.parse(PackedByteArray()).ok and not TileReader.read(tmp + "none.ktl").ok, "a short, empty or missing file is refused")
 	var cut := FileAccess.get_file_as_bytes(TEST_TILES + "8_-6.ktl")
 	t.ok(not TileReader.parse(cut.slice(0, cut.size() / 2)).ok, "a file cut in half is refused before any array is read")
-	var city := _city(TMP)
+	var city := _city(tmp)
 	t.ok(city != null, "the copied block opens")
 	if city == null:
 		return
@@ -455,9 +456,7 @@ func test_a_bad_tile_is_reported_and_skipped() -> void:
 	t.ok(core.errors.size() == 2 and int(core.totals.read) == 4, "a bad tile is not read again")
 	core.unload_all()
 	city.free()
-	for f in DirAccess.get_files_at(TMP):
-		DirAccess.remove_absolute(TMP + f)
-	DirAccess.remove_absolute(TMP)
+	Check.remove_tree(tmp)
 
 
 ## Regression (P1-019): the game aborted while quitting ("pointer being freed was not allocated"). The core unloads

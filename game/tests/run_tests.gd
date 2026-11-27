@@ -81,6 +81,7 @@ const SUITES := [
 	"res://tests/test_shimmer_layers.gd",
 	"res://tests/test_mesh_finish.gd",
 	"res://tests/test_placement_layers.gd",
+	"res://tests/test_test_dirs.gd",
 ]
 
 
@@ -100,6 +101,8 @@ func _run_all() -> void:
 	var gargs := root.get_node_or_null("GameArgs")
 	if gargs != null:
 		gargs.stop_style_runner()
+	# (P2-537) each run writes under its own user://test_runs/<pid>/ (Check.tmp_dir); gone runs' folders are cleared
+	Check.prune_runs()
 	var passed := 0
 	var failed := 0
 	# GODOT_TEST_ONLY=<part of a suite path>[,<another>] runs only the matching suites (a quick loop on a few suites)
@@ -135,5 +138,6 @@ func _run_all() -> void:
 				print("FAIL ", label)
 				for f in t.failures:
 					print("    ", f)
+	Check.remove_tree(Check.run_dir())
 	print("godot tests: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 or passed == 0 else 0)

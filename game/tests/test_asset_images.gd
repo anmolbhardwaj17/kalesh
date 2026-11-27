@@ -3,6 +3,7 @@
 ## texture at most max_px on its longer side.
 extends RefCounted
 
+const Check := preload("res://tests/check.gd")
 const AssetImages := preload("res://core/asset_images.gd")
 
 var t
@@ -10,7 +11,7 @@ var tree: SceneTree
 
 
 func test_an_image_is_found_by_its_id_and_a_missing_one_keeps_the_placeholder() -> void:
-	var dir := OS.get_user_data_dir().path_join("asset_images_test")
+	var dir := ProjectSettings.globalize_path(Check.tmp_dir("asset_images_test")).trim_suffix("/")
 	DirAccess.make_dir_recursive_absolute(dir.path_join("public/assets/textures"))
 	var img := Image.create_empty(64, 32, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0.6, 0.4, 0.2))

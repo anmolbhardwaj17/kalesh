@@ -4,6 +4,7 @@
 ## points they were given, and the ground cover materials read their image.
 extends RefCounted
 
+const Check := preload("res://tests/check.gd")
 const PlotDress := preload("res://world/systems/plot_dress.gd")
 const PlotKit := preload("res://world/plots/plot_kit.gd")
 const Geo := preload("res://scenes/standin/geo.gd")
@@ -53,7 +54,7 @@ func test_vehicle_parts_are_meshes_on_the_ground() -> void:
 
 
 func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
-	var dir := "user://plots_test/"
+	var dir := Check.tmp_dir("plots_test")
 	DirAccess.make_dir_recursive_absolute(dir + "plots")
 	var rec := {
 		"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["scooter", 14.0, 0.0, 20.0, 1.5, 0.6], ["gate", 30.0, 0.0, 5.0, 0.0, 0.5],
@@ -136,8 +137,7 @@ func test_a_tile_record_builds_walls_vehicles_props_and_paint() -> void:
 
 
 func test_ground_cover_materials_read_the_image() -> void:
-	var dir := "user://plots_test/"
-	DirAccess.make_dir_recursive_absolute(dir)
+	var dir := Check.tmp_dir("plots_cover")
 	var w := 4
 	var h := 3
 	var bytes := PackedByteArray()
@@ -175,7 +175,7 @@ func test_parked_kinds_draw_delivered_models_as_banded_multimeshes() -> void:
 	if VehicleSet.pick("parked", "sedan", "", r).is_empty():
 		print("  no delivered sedan model: skipped")
 		return
-	var dir := "user://plots_test2/"
+	var dir := Check.tmp_dir("plots_test2")
 	DirAccess.make_dir_recursive_absolute(dir + "plots")
 	var rec := {"p": [["sedan", 10.0, 0.0, 20.0, 0.0, 0.3], ["sedan", 16.0, 0.0, 20.0, 0.0, 0.7], ["erick", 22.0, 0.0, 20.0, 0.0, 0.5]], "w": [], "l": []}
 	var f := FileAccess.open(dir + "plots/0_0.json", FileAccess.WRITE)

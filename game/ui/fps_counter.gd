@@ -11,6 +11,9 @@ extends CanvasLayer
 const WINDOW := 0.25
 const SETTINGS_PATH := "user://settings.cfg"
 const ACTION := "toggle_fps"
+## (P2-537) where the setting is read and kept: SETTINGS_PATH in the game; a test points it into its own run folder, so
+## a test run never writes the player's settings file (user:// is shared by every checkout and the played game)
+static var settings_path := SETTINGS_PATH
 
 var shown := false
 var _label: Label
@@ -85,9 +88,9 @@ func set_shown(on: bool, save: bool) -> void:
 		var args := get_node_or_null("/root/GameArgs")
 		if args == null or not args.verify:
 			var cfg := ConfigFile.new()
-			cfg.load(SETTINGS_PATH)
+			cfg.load(settings_path)
 			cfg.set_value("display", "fps_counter", on)
-			cfg.save(SETTINGS_PATH)
+			cfg.save(settings_path)
 
 
 func _process(_delta: float) -> void:
@@ -101,7 +104,7 @@ func _process(_delta: float) -> void:
 
 func _saved() -> int:
 	var cfg := ConfigFile.new()
-	if cfg.load(SETTINGS_PATH) != OK or not cfg.has_section_key("display", "fps_counter"):
+	if cfg.load(settings_path) != OK or not cfg.has_section_key("display", "fps_counter"):
 		return -1
 	return 1 if bool(cfg.get_value("display", "fps_counter")) else 0
 

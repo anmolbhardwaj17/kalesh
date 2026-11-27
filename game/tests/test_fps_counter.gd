@@ -2,6 +2,7 @@
 ## hud(false) leaves it alone.
 extends RefCounted
 
+const Check := preload("res://tests/check.gd")
 const Fps := preload("res://ui/fps_counter.gd")
 
 var t
@@ -37,6 +38,8 @@ func test_args_and_input() -> void:
 
 
 func test_cost_and_hud_hook() -> void:
+	# (P2-537) F3 saves the choice: into this run's own folder, never the player's user://settings.cfg
+	Fps.settings_path = Check.tmp_dir("fps_counter") + "settings.cfg"
 	var c: CanvasLayer = Fps.new()
 	tree.root.add_child(c)
 	c.set_shown(true, false)
@@ -57,3 +60,5 @@ func test_cost_and_hud_hook() -> void:
 	t.ok(not c.is_processing(), "hidden, it does not process")
 	t.ok(not c.is_in_group("hud"), "not in the group hud")
 	c.queue_free()
+	t.ok(FileAccess.file_exists(Fps.settings_path), "the toggle kept its choice in the test's own file")
+	Fps.settings_path = Fps.SETTINGS_PATH
