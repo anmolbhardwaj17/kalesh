@@ -1197,3 +1197,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 03:39 [P2-646] added: Main red: districts.json KG target frame slot KG.evening.01 not on the board after P2-586 (type bug)
 - 2026-11-28 03:40 mentor message mmwzjayi9 handled (triage known): Yes: every vehicle's headlights light the studs, traffic beside, ahead and oncoming, not only yours. Passed to the studs builder (P2-640), with a night shot to prove it.
 - 2026-11-28 03:40 [P2-646] start (attempt 1): Main red: districts.json KG target frame slot KG.evening.01 not on the board after P2-586
+- 2026-11-28 03:40 [P2-646] done: districts.json KG.evening.01 now KG.evening.04 (the Old Delhi station row has dusk frames; P2-586 left rows 01 and 02 without dusk). Checked: zonemap.test 27/27; boardSlots lists KG.evening.03 and .04.

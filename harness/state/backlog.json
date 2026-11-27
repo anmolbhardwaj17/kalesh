@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T22:10:07.295Z",
+  "updated": "2026-11-27T22:10:29.135Z",
   "phases": [
     {
       "id": "P0",
@@ -25210,12 +25210,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T22:09:52.676Z",
       "type": "bug",
-      "started": "2026-11-27T22:10:07.294Z"
+      "started": "2026-11-27T22:10:07.294Z",
+      "done": "2026-11-27T22:10:29.105Z",
+      "summary": "districts.json KG.evening.01 now KG.evening.04 (the Old Delhi station row has dusk frames; P2-586 left rows 01 and 02 without dusk). Checked: zonemap.test 27/27; boardSlots lists KG.evening.03 and .04.",
+      "commit": "b69fc66f6"
     }
   ]
 }
