@@ -1583,6 +1583,18 @@
         "by": "orchestrator",
         "note": "P2-652 now also limits lane-line studs to expressways, flyovers and NH; ordinary arterials get edge and median studs only"
       }
+    },
+    {
+      "id": "RP-128",
+      "msg": "mmwzmhhut",
+      "text": "can u make mercedes 560 sel as a main car in play latest build",
+      "at": "2026-11-27T23:38:52.765Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:38:52.765Z",
+        "by": "orchestrator",
+        "note": "P2-568 also makes the W126 the default player car with no --vehicle arg; play copy refreshed on merge"
+      }
     }
   ]
 }
