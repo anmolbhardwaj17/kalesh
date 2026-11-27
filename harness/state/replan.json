@@ -1571,6 +1571,42 @@
         "by": "orchestrator",
         "note": "Added P2-640 (road studs by area grade), map lane, priority 2"
       }
+    },
+    {
+      "id": "RP-127",
+      "msg": "mmwzl8pob",
+      "text": "Bro, in some places these road starts are coming on the middle of the road as well rather than edges. Is that true? Because I have no idea. Do roads have those roadsters in the middle as well? Middle lane.",
+      "at": "2026-11-27T23:04:03.499Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:04:03.499Z",
+        "by": "orchestrator",
+        "note": "P2-652 now also limits lane-line studs to expressways, flyovers and NH; ordinary arterials get edge and median studs only"
+      }
+    },
+    {
+      "id": "RP-128",
+      "msg": "mmwzmhhut",
+      "text": "can u make mercedes 560 sel as a main car in play latest build",
+      "at": "2026-11-27T23:38:52.765Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:38:52.765Z",
+        "by": "orchestrator",
+        "note": "P2-568 also makes the W126 the default player car with no --vehicle arg; play copy refreshed on merge"
+      }
+    },
+    {
+      "id": "RP-129",
+      "msg": "mmwzmim0i",
+      "text": "also these tall building have this beacon red dot on their top some tall buildings or monuments which blink , do we have plan to add them",
+      "at": "2026-11-27T23:39:52.678Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:39:52.678Z",
+        "by": "orchestrator",
+        "note": "P2-442 widened to every tall structure"
+      }
     }
   ]
 }

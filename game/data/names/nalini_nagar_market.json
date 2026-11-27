@@ -1,0 +1,1216 @@
+{
+ "area": "nalini_nagar_market",
+ "note": "Invented sign names for the Nalini Nagar street market of SS-03 (inspired by Sarojini Nagar): clothes, footwear, bags, bangles, earrings, cosmetics, mobile covers, chaat and juice stalls, tailors. All invented (P2-589).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Fashion Corner",
+    "deva": "फैशन कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Fashion House",
+    "deva": "फैशन हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Fashion Point",
+    "deva": "फैशन पॉइंट"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Fashion Stall",
+    "deva": "फैशन स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Style Corner",
+    "deva": "स्टाइल कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Style House",
+    "deva": "स्टाइल हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Style Point",
+    "deva": "स्टाइल पॉइंट"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Style Stall",
+    "deva": "स्टाइल स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Trends Corner",
+    "deva": "ट्रेंड्स कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Trends House",
+    "deva": "ट्रेंड्स हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Trends Point",
+    "deva": "ट्रेंड्स पॉइंट"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Trends Stall",
+    "deva": "ट्रेंड्स स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Kapde Corner",
+    "deva": "कपड़े कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Kapde House",
+    "deva": "कपड़े हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Kapde Point",
+    "deva": "कपड़े पॉइंट"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Kapde Stall",
+    "deva": "कपड़े स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Cloth Corner",
+    "deva": "कपड़ा कॉर्नर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Cloth House",
+    "deva": "कपड़ा हाउस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Cloth Point",
+    "deva": "कपड़ा पॉइंट"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "clothes",
+   "text": {
+    "latn": "Cloth Stall",
+    "deva": "कपड़ा स्टॉल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Kurti Corner",
+    "deva": "कुर्ती कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Kurti House",
+    "deva": "कुर्ती हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Kurti Point",
+    "deva": "कुर्ती पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Kurti Stall",
+    "deva": "कुर्ती स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Suits Corner",
+    "deva": "सूट कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Suits House",
+    "deva": "सूट हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Suits Point",
+    "deva": "सूट पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Suits Stall",
+    "deva": "सूट स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Tops Corner",
+    "deva": "टॉप्स कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Tops House",
+    "deva": "टॉप्स हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Tops Point",
+    "deva": "टॉप्स पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Tops Stall",
+    "deva": "टॉप्स स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Dupatta Corner",
+    "deva": "दुपट्टा कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Dupatta House",
+    "deva": "दुपट्टा हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Dupatta Point",
+    "deva": "दुपट्टा पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kurti",
+   "text": {
+    "latn": "Dupatta Stall",
+    "deva": "दुपट्टा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Denim Corner",
+    "deva": "डेनिम कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Denim House",
+    "deva": "डेनिम हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Denim Point",
+    "deva": "डेनिम पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Denim Stall",
+    "deva": "डेनिम स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Jeans Corner",
+    "deva": "जीन्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Jeans House",
+    "deva": "जीन्स हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Jeans Point",
+    "deva": "जीन्स पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Jeans Stall",
+    "deva": "जीन्स स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Shirts Corner",
+    "deva": "शर्ट्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Shirts House",
+    "deva": "शर्ट्स हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Shirts Point",
+    "deva": "शर्ट्स पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "denim",
+   "text": {
+    "latn": "Shirts Stall",
+    "deva": "शर्ट्स स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Juta Corner",
+    "deva": "जूता कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Juta House",
+    "deva": "जूता हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Juta Point",
+    "deva": "जूता पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Juta Stall",
+    "deva": "जूता स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Chappal Corner",
+    "deva": "चप्पल कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Chappal House",
+    "deva": "चप्पल हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Chappal Point",
+    "deva": "चप्पल पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Chappal Stall",
+    "deva": "चप्पल स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Footwear Corner",
+    "deva": "फुटवियर कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Footwear House",
+    "deva": "फुटवियर हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Footwear Point",
+    "deva": "फुटवियर पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "footwear",
+   "text": {
+    "latn": "Footwear Stall",
+    "deva": "फुटवियर स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Bags Corner",
+    "deva": "बैग्स कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Bags House",
+    "deva": "बैग्स हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Bags Point",
+    "deva": "बैग्स पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Bags Stall",
+    "deva": "बैग्स स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Purse Corner",
+    "deva": "पर्स कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Purse House",
+    "deva": "पर्स हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Purse Point",
+    "deva": "पर्स पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Purse Stall",
+    "deva": "पर्स स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Belt Corner",
+    "deva": "बेल्ट कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Belt House",
+    "deva": "बेल्ट हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Belt Point",
+    "deva": "बेल्ट पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Belt Stall",
+    "deva": "बेल्ट स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Scarf Corner",
+    "deva": "स्कार्फ कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Scarf House",
+    "deva": "स्कार्फ हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Scarf Point",
+    "deva": "स्कार्फ पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bags",
+   "text": {
+    "latn": "Scarf Stall",
+    "deva": "स्कार्फ स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Bangles Corner",
+    "deva": "चूड़ियाँ कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Bangles House",
+    "deva": "चूड़ियाँ हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Bangles Point",
+    "deva": "चूड़ियाँ पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Bangles Stall",
+    "deva": "चूड़ियाँ स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Churiyan Corner",
+    "deva": "चूड़ियाँ कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Churiyan House",
+    "deva": "चूड़ियाँ हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Churiyan Point",
+    "deva": "चूड़ियाँ पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Churiyan Stall",
+    "deva": "चूड़ियाँ स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Earrings Corner",
+    "deva": "झुमके कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Earrings House",
+    "deva": "झुमके हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Earrings Point",
+    "deva": "झुमके पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Earrings Stall",
+    "deva": "झुमके स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Beads Corner",
+    "deva": "मनके कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Beads House",
+    "deva": "मनके हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Beads Point",
+    "deva": "मनके पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "jewellery",
+   "text": {
+    "latn": "Beads Stall",
+    "deva": "मनके स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Cosmetics Corner",
+    "deva": "कॉस्मेटिक्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Cosmetics House",
+    "deva": "कॉस्मेटिक्स हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Cosmetics Point",
+    "deva": "कॉस्मेटिक्स पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Cosmetics Stall",
+    "deva": "कॉस्मेटिक्स स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Beauty Corner",
+    "deva": "ब्यूटी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Beauty House",
+    "deva": "ब्यूटी हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Beauty Point",
+    "deva": "ब्यूटी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Beauty Stall",
+    "deva": "ब्यूटी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Gift Corner",
+    "deva": "गिफ्ट कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Gift House",
+    "deva": "गिफ्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Gift Point",
+    "deva": "गिफ्ट पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "beauty",
+   "text": {
+    "latn": "Gift Stall",
+    "deva": "गिफ्ट स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Mobile Cover Corner",
+    "deva": "मोबाइल कवर कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Mobile Point",
+    "deva": "मोबाइल पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Mobile Stall",
+    "deva": "मोबाइल स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Mobile House",
+    "deva": "मोबाइल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Gadget Cover Corner",
+    "deva": "गैजेट कवर कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Gadget Point",
+    "deva": "गैजेट पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Gadget Stall",
+    "deva": "गैजेट स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Gadget House",
+    "deva": "गैजेट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Chaat Corner",
+    "deva": "चाट कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Chaat Point",
+    "deva": "चाट पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Chaat Stall",
+    "deva": "चाट स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Chaat Palace",
+    "deva": "चाट पैलेस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Golgappa Corner",
+    "deva": "गोलगप्पे कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Golgappa Point",
+    "deva": "गोलगप्पे पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Golgappa Stall",
+    "deva": "गोलगप्पे स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Golgappa Palace",
+    "deva": "गोलगप्पे पैलेस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Momo Corner",
+    "deva": "मोमो कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Momo Point",
+    "deva": "मोमो पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Momo Stall",
+    "deva": "मोमो स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Momo Palace",
+    "deva": "मोमो पैलेस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Bhel Corner",
+    "deva": "भेल कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Bhel Point",
+    "deva": "भेल पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Bhel Stall",
+    "deva": "भेल स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chaat",
+   "text": {
+    "latn": "Bhel Palace",
+    "deva": "भेल पैलेस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Juice Corner",
+    "deva": "जूस कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Juice Point",
+    "deva": "जूस पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Juice Stall",
+    "deva": "जूस स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Juice House",
+    "deva": "जूस हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fruit Corner",
+    "deva": "फल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fruit Point",
+    "deva": "फल पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fruit Stall",
+    "deva": "फल स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fruit House",
+    "deva": "फल हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor Corner",
+    "deva": "टेलर कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor Point",
+    "deva": "टेलर पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor Stall",
+    "deva": "टेलर स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor House",
+    "deva": "टेलर हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi Corner",
+    "deva": "दर्ज़ी कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi Point",
+    "deva": "दर्ज़ी पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi Stall",
+    "deva": "दर्ज़ी स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Darzi House",
+    "deva": "दर्ज़ी हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration Corner",
+    "deva": "अल्टरेशन कॉर्नर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration Point",
+    "deva": "अल्टरेशन पॉइंट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration Stall",
+    "deva": "अल्टरेशन स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration House",
+    "deva": "अल्टरेशन हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Peepal Chowk Parking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep Your Bags Close"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Trial Room Here"
+   },
+   "weight": 1
+  }
+ ]
+}

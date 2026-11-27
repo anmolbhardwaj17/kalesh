@@ -1,0 +1,1072 @@
+{
+ "area": "aiims_gates",
+ "note": "Invented sign names for the AIIMS gates and the Seva hospital pavement (SS-01): chemists, labs, photocopy shops, tea tapris, dhabas, lodges, ambulance and wheelchair hire, fruit stalls and the free kitchen. All invented; no real hospital shop, trust or chain (P2-589).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Jan Seva Medical Store",
+    "deva": "जन सेवा मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Jan Seva Pharmacy",
+    "deva": "जन सेवा फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Jan Seva Dawai Ghar",
+    "deva": "जन सेवा दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Sanjeevani Medical Store",
+    "deva": "संजीवनी मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Sanjeevani Pharmacy",
+    "deva": "संजीवनी फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Sanjeevani Dawai Ghar",
+    "deva": "संजीवनी दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Arogya Medical Store",
+    "deva": "आरोग्य मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Arogya Pharmacy",
+    "deva": "आरोग्य फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Arogya Dawai Ghar",
+    "deva": "आरोग्य दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Nirog Medical Store",
+    "deva": "निरोग मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Nirog Pharmacy",
+    "deva": "निरोग फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Nirog Dawai Ghar",
+    "deva": "निरोग दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Amrit Medical Store",
+    "deva": "अमृत मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Amrit Pharmacy",
+    "deva": "अमृत फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Amrit Dawai Ghar",
+    "deva": "अमृत दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Dhanvantari Medical Store",
+    "deva": "धन्वंतरि मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Dhanvantari Pharmacy",
+    "deva": "धन्वंतरि फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Dhanvantari Dawai Ghar",
+    "deva": "धन्वंतरि दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Raahat Medical Store",
+    "deva": "राहत मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Raahat Pharmacy",
+    "deva": "राहत फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Raahat Dawai Ghar",
+    "deva": "राहत दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Shanti Medical Store",
+    "deva": "शांति मेडिकल स्टोर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Shanti Pharmacy",
+    "deva": "शांति फार्मेसी"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Shanti Dawai Ghar",
+    "deva": "शांति दवाई घर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Sagar Pathology",
+    "deva": "सागर पैथोलॉजी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Sagar Diagnostic Centre",
+    "deva": "सागर डायग्नोस्टिक सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Sagar Blood Test Lab",
+    "deva": "सागर ब्लड टेस्ट लैब"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Sagar Xray Scan",
+    "deva": "सागर एक्स-रे स्कैन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Kiran Pathology",
+    "deva": "किरण पैथोलॉजी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Kiran Diagnostic Centre",
+    "deva": "किरण डायग्नोस्टिक सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Kiran Blood Test Lab",
+    "deva": "किरण ब्लड टेस्ट लैब"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Kiran Xray Scan",
+    "deva": "किरण एक्स-रे स्कैन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Deep Pathology",
+    "deva": "दीप पैथोलॉजी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Deep Diagnostic Centre",
+    "deva": "दीप डायग्नोस्टिक सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Deep Blood Test Lab",
+    "deva": "दीप ब्लड टेस्ट लैब"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Deep Xray Scan",
+    "deva": "दीप एक्स-रे स्कैन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Asha Pathology",
+    "deva": "आशा पैथोलॉजी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Asha Diagnostic Centre",
+    "deva": "आशा डायग्नोस्टिक सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Asha Blood Test Lab",
+    "deva": "आशा ब्लड टेस्ट लैब"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Asha Xray Scan",
+    "deva": "आशा एक्स-रे स्कैन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Navjeevan Pathology",
+    "deva": "नवजीवन पैथोलॉजी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Navjeevan Diagnostic Centre",
+    "deva": "नवजीवन डायग्नोस्टिक सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Navjeevan Blood Test Lab",
+    "deva": "नवजीवन ब्लड टेस्ट लैब"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lab",
+   "text": {
+    "latn": "Navjeevan Xray Scan",
+    "deva": "नवजीवन एक्स-रे स्कैन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Mitra Photocopy",
+    "deva": "मित्र फोटोकॉपी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Mitra Xerox Print",
+    "deva": "मित्र ज़ेरॉक्स प्रिंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Mitra Xerox Corner",
+    "deva": "मित्र ज़ेरॉक्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Jan Seva Photocopy",
+    "deva": "जन सेवा फोटोकॉपी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Jan Seva Xerox Print",
+    "deva": "जन सेवा ज़ेरॉक्स प्रिंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Jan Seva Xerox Corner",
+    "deva": "जन सेवा ज़ेरॉक्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Deep Photocopy",
+    "deva": "दीप फोटोकॉपी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Deep Xerox Print",
+    "deva": "दीप ज़ेरॉक्स प्रिंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Deep Xerox Corner",
+    "deva": "दीप ज़ेरॉक्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Asha Photocopy",
+    "deva": "आशा फोटोकॉपी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Asha Xerox Print",
+    "deva": "आशा ज़ेरॉक्स प्रिंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photocopy",
+   "text": {
+    "latn": "Asha Xerox Corner",
+    "deva": "आशा ज़ेरॉक्स कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Shanti Chai Tapri",
+    "deva": "शांति चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Shanti Tea Corner",
+    "deva": "शांति चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Jan Seva Chai Tapri",
+    "deva": "जन सेवा चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Jan Seva Tea Corner",
+    "deva": "जन सेवा चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Sagar Chai Tapri",
+    "deva": "सागर चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Sagar Tea Corner",
+    "deva": "सागर चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Mitra Chai Tapri",
+    "deva": "मित्र चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Mitra Tea Corner",
+    "deva": "मित्र चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Raahat Chai Tapri",
+    "deva": "राहत चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Raahat Tea Corner",
+    "deva": "राहत चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Annapurna Dhaba",
+    "deva": "अन्नपूर्णा ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Annapurna Bhojnalaya",
+    "deva": "अन्नपूर्णा भोजनालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Annapurna Tiffin Centre",
+    "deva": "अन्नपूर्णा टिफिन सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjab Dhaba",
+    "deva": "पंजाब ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjab Bhojnalaya",
+    "deva": "पंजाब भोजनालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjab Tiffin Centre",
+    "deva": "पंजाब टिफिन सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Bihari Dhaba",
+    "deva": "बिहारी ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Bihari Bhojnalaya",
+    "deva": "बिहारी भोजनालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Bihari Tiffin Centre",
+    "deva": "बिहारी टिफिन सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Pahadi Dhaba",
+    "deva": "पहाड़ी ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Pahadi Bhojnalaya",
+    "deva": "पहाड़ी भोजनालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Pahadi Tiffin Centre",
+    "deva": "पहाड़ी टिफिन सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Sagar Dhaba",
+    "deva": "सागर ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Sagar Bhojnalaya",
+    "deva": "सागर भोजनालय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Sagar Tiffin Centre",
+    "deva": "सागर टिफिन सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Rain Basera",
+    "deva": "रैन बसेरा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Rain Dharamshala",
+    "deva": "रैन धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Rain Guest House",
+    "deva": "रैन गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Rain Rest Lodge",
+    "deva": "रैन रेस्ट लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Basera",
+    "deva": "शांति बसेरा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Dharamshala",
+    "deva": "शांति धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Guest House",
+    "deva": "शांति गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shanti Rest Lodge",
+    "deva": "शांति रेस्ट लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Jan Seva Basera",
+    "deva": "जन सेवा बसेरा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Jan Seva Dharamshala",
+    "deva": "जन सेवा धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Jan Seva Guest House",
+    "deva": "जन सेवा गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Jan Seva Rest Lodge",
+    "deva": "जन सेवा रेस्ट लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Arogya Basera",
+    "deva": "आरोग्य बसेरा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Arogya Dharamshala",
+    "deva": "आरोग्य धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Arogya Guest House",
+    "deva": "आरोग्य गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Arogya Rest Lodge",
+    "deva": "आरोग्य रेस्ट लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Asha Basera",
+    "deva": "आशा बसेरा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Asha Dharamshala",
+    "deva": "आशा धर्मशाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Asha Guest House",
+    "deva": "आशा गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Asha Rest Lodge",
+    "deva": "आशा रेस्ट लॉज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Amrit Fruit Juice",
+    "deva": "अमृत फल जूस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Amrit Phal Mandi",
+    "deva": "अमृत फल मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Amrit Fruit Corner",
+    "deva": "अमृत फल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Sagar Fruit Juice",
+    "deva": "सागर फल जूस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Sagar Phal Mandi",
+    "deva": "सागर फल मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Sagar Fruit Corner",
+    "deva": "सागर फल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Kiran Fruit Juice",
+    "deva": "किरण फल जूस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Kiran Phal Mandi",
+    "deva": "किरण फल मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Kiran Fruit Corner",
+    "deva": "किरण फल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Mitra Fruit Juice",
+    "deva": "मित्र फल जूस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Mitra Phal Mandi",
+    "deva": "मित्र फल मंडी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Mitra Fruit Corner",
+    "deva": "मित्र फल कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Jan Seva Ambulance",
+    "deva": "जन सेवा एंबुलेंस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Jan Seva Wheelchair Hire",
+    "deva": "जन सेवा व्हीलचेयर किराया"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Arogya Ambulance",
+    "deva": "आरोग्य एंबुलेंस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Arogya Wheelchair Hire",
+    "deva": "आरोग्य व्हीलचेयर किराया"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Raahat Ambulance",
+    "deva": "राहत एंबुलेंस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Raahat Wheelchair Hire",
+    "deva": "राहत व्हीलचेयर किराया"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Deep Ambulance",
+    "deva": "दीप एंबुलेंस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ambulance",
+   "text": {
+    "latn": "Deep Wheelchair Hire",
+    "deva": "दीप व्हीलचेयर किराया"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Sanjeevani Surgical Store",
+    "deva": "संजीवनी सर्जिकल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Sanjeevani Surgical Bhandar",
+    "deva": "संजीवनी सर्जिकल भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Dhanvantari Surgical Store",
+    "deva": "धन्वंतरि सर्जिकल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Dhanvantari Surgical Bhandar",
+    "deva": "धन्वंतरि सर्जिकल भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Nirog Surgical Store",
+    "deva": "निरोग सर्जिकल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Nirog Surgical Bhandar",
+    "deva": "निरोग सर्जिकल भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Care Surgical Store",
+    "deva": "केयर सर्जिकल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "surgical",
+   "text": {
+    "latn": "Care Surgical Bhandar",
+    "deva": "केयर सर्जिकल भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Langar Seva Today",
+    "deva": "लंगर सेवा आज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Parking Ambulance Lane"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Rain Basera Free Beds"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Lockers Here"
+   },
+   "weight": 1
+  }
+ ]
+}
