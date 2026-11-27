@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T18:26:24.715Z",
+  "updated": "2026-11-27T18:31:54.799Z",
   "phases": [
     {
       "id": "P0",
@@ -24615,6 +24615,28 @@
       "notes": [],
       "created": "2026-11-27T18:26:24.712Z",
       "type": "tooling"
+    },
+    {
+      "id": "P2-632",
+      "phase": "P2",
+      "title": "test_materials red on main: far_floor.gdshader not registered (P2-554); floating 'Arrivals kerb' text at T3",
+      "desc": "From P2-469: game/tests test_materials fails because game/world/lod/far_floor.gdshader (P2-554) is not listed in materials.json shaders (every shader must be). Also the T3 walk shots show floating text 'Arrivals kerb: the prepaid rank' in the world (a debug or place label drawn in normal play).",
+      "accept": [
+        "test_materials passes",
+        "No place label or debug text is drawn in the T3 walk shots (shot read)",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:31:54.796Z",
+      "type": "bug"
     }
   ]
 }
