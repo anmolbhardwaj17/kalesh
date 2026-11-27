@@ -60,7 +60,32 @@ static func build(id_or_path: String) -> Dictionary:
 	# the body's pack (P2-329, body_pack.gd): the vehicle's assembler builds the drawn body and its hulls from it
 	if r.ok and str((body.body as Dictionary).get("pack", "")) != "":
 		(r.tune as Resource).set_meta("body_pack", str(body.body.pack))
+	# the body's camera hints (P2-342): the chase rigs over its own roof (game/camera/chase_camera.gd)
+	if r.ok and (body.body as Dictionary).has("camera"):
+		var rigs := camera_rigs(body.body.camera, float(r.report.mass.comHeightM))
+		if not rigs.is_empty():
+			(r.tune as Resource).set_meta("camera_rigs", rigs)
+			r.report["camera"] = {"wide": [rigs.wide.x, snappedf(rigs.wide.y, 0.001), rigs.wide.z],
+				"close": [rigs.close.x, snappedf(rigs.close.y, 0.001), rigs.close.z]}
 	return r
+
+
+## The chase rigs of a body's camera hints: {top_m (the body's highest point over the ground, roof rails included),
+## over_top_m [wide, close] (the camera over that top), back_m [wide, close], ahead_m [wide, close] (the look-ahead)}.
+## The chase camera measures from the vehicle origin, the centre of mass (com_height over the ground at ride), so each
+## view is Vector3(back, top - com_height + over_top, ahead). Empty for a hint block that is not whole.
+static func camera_rigs(hints: Dictionary, com_height: float) -> Dictionary:
+	for k: String in ["top_m", "over_top_m", "back_m", "ahead_m"]:
+		if not hints.has(k):
+			return {}
+	for k: String in ["over_top_m", "back_m", "ahead_m"]:
+		if not (hints[k] is Array) or (hints[k] as Array).size() != 2:
+			return {}
+	var top := float(hints.top_m) - com_height
+	var out := {}
+	for i in 2:
+		out["wide" if i == 0 else "close"] = Vector3(float(hints.back_m[i]), top + float(hints.over_top_m[i]), float(hints.ahead_m[i]))
+	return out
 
 
 ## The tune at a path: a .tres loads, a build sheet is fitted. A sheet that does not fit is an error and the vehicle

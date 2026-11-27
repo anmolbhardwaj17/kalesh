@@ -1053,6 +1053,239 @@
       "_note": "P1-021. The scooter (two wheels with the hidden stabiliser): 30 s full throttle on the straight, then a 12 s slalom at 40 km/h (2 m either side, 24 m wave): no fall, roll of the physics body under 10 degrees on the straight and 15 in the slalom, the drawn body leans into it. Runs in the course scene (load('course')) after vehicle('use') swaps in the tune, headless, at time scale 4; the probe is the debug hook vehicle('run') (game/debug/vehicle_probe.gd), which presses the InputMap actions and measures in sim ticks."
     },
     {
+      "name": "suv_accel",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "accel",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: 0 to 100 km/h in 11 to 13 s, input answered in 1 tick. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_top",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "top",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: top speed 150 to 170 km/h. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_brake",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "brake",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: 100 to 0 in 40 to 46 m. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_lock",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "lock",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: turning circle kerb to kerb 10.5 to 11.5 m at 5 km/h full right lock (vehicle(run walk_circle)). GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_kerb",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "kerb",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: the one-sided 0.15 m course kerb at 40 km/h: under 8 degrees of roll, no flip. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_flyover",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_course.js",
+          "timeout": 180000,
+          "params": {
+            "test": "flyover",
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342. The Bichhoo (vehicle(use, {id: suv_bichhoo}), ladder_suv chassis) in the course scene: the flyover deck joints at 100 km/h: 0 wheel-off ticks outside the joint window. GAME.md Movement and camera feel, the SUV row. Windowed (the imported body's dent bake needs a renderer: headless logs RID errors), time scale 4, input only (vehicle(run) presses the InputMap actions)."
+    },
+    {
+      "name": "suv_motion",
+      "query": "style=none",
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_motion.js",
+          "timeout": 600000,
+          "params": {
+            "car": "suv_bichhoo"
+          }
+        }
+      ],
+      "_note": "P2-342 criterion 2. The Bichhoo body motion on the course, input only: roll 3 to 5 degrees on a 30 m circle at about 0.7 g, dive 1.5 to 3 degrees under the full brake from 100 km/h, squat 1 to 2.5 degrees at a launch, full lock at 20, 40, 60, 80 km/h never tips, 5 handbrake turns at 50 km/h each within 25 degrees of a 90 degree aim; three chase shots suv_motion_roll, suv_motion_dive, suv_motion_squat."
+    },
+    {
+      "name": "suv_chase_cam_floor",
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/chase_cam_floor.js",
+          "timeout": 180000,
+          "params": {
+            "id": "suv_bichhoo",
+            "ahead": 30
+          }
+        }
+      ],
+      "_note": "P2-342 criterion 3. chase_cam_floor with the Bichhoo (its body camera hints set the chase rig): every drawn frame the camera is 0.5 m or more above the car, not inside geometry, no wall between, and a road point 30 m ahead of the car is on screen (vehicle(camrec) aheadOffFrames). Shots suv_bichhoo_cam_*. Lockstep."
+    },
+    {
+      "name": "suv_street_drive",
+      "perfWindow": true,
+      "query": "time=15&traffic=on&people=on&spawn=chandni_bollards_nsm&vehicle=suv_bichhoo",
+      "scene": "city",
+      "solo": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/suv_street_drive.js",
+          "timeout": 600000,
+          "params": {
+            "kmh": 34,
+            "clipKmh": 32,
+            "lengthM": 300,
+            "windowMs": 30000,
+            "bollards": [
+              [
+                1347.21,
+                -4291.34
+              ],
+              [
+                1347.01,
+                -4289.88
+              ],
+              [
+                1346.17,
+                -4282.72
+              ],
+              [
+                1345.99,
+                -4281.18
+              ],
+              [
+                1345.79,
+                -4279.86
+              ],
+              [
+                1345.62,
+                -4278.4
+              ],
+              [
+                1345.46,
+                -4276.88
+              ],
+              [
+                1344.64,
+                -4270.41
+              ],
+              [
+                1344.48,
+                -4269.03
+              ],
+              [
+                1344.3,
+                -4267.47
+              ],
+              [
+                1344.06,
+                -4265.88
+              ],
+              [
+                1343.33,
+                -4260.04
+              ],
+              [
+                1343.17,
+                -4258.72
+              ],
+              [
+                1342.97,
+                -4257.43
+              ],
+              [
+                1342.82,
+                -4256.15
+              ],
+              [
+                1342.66,
+                -4254.74
+              ],
+              [
+                1342.44,
+                -4253.36
+              ],
+              [
+                1342.21,
+                -4250.3
+              ],
+              [
+                1341.9,
+                -4248.87
+              ],
+              [
+                1341.76,
+                -4247.48
+              ],
+              [
+                1340.46,
+                -4237.94
+              ],
+              [
+                1340.26,
+                -4236.67
+              ],
+              [
+                1340.11,
+                -4235.4
+              ]
+            ]
+          }
+        }
+      ],
+      "_note": "P2-342 criterion 4. The owner drive in the city: --vehicle=suv_bichhoo at spawn pin chandni_bollards_nsm, inputs only: south on Netaji Subhash Marg about 300 m, a stop for the crossing, a bollard or barricade clipped at 25 to 40 km/h, drive on. End shot: a dent on the nose and a loose or cracked part; health 600 to 1,000; p95 frame time 10 ms or less with the gentle-cut player body (load printed). The owner command: npm run play -- --vehicle=suv_bichhoo --spawn=chandni_bollards_nsm. Bollards: the east kerb line of Netaji Subhash Marg south of the crossing, from the dress files of tiles 5_-18 and 5_-17 (bollard_striped). Solo, a perf window."
+    },
+    {
       "name": "chase_cam_auto",
       "lockstep": true,
       "steps": [
