@@ -811,3 +811,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 14:33 [P2-517] partial: stream_200_pd01 still 3 frames over 33 ms; people GPU cost at the crossing chowk 0.605 to 0.612 ms on the 0.6 ms line (main 0.577) (follow-up P2-540, lane main)
 - 2026-11-27 14:34 [P2-540] start (attempt 1): stream_200_pd01: last 3 frames over 33 ms (first traffic body, two people ticks)
 - 2026-11-27 14:34 [P2-518] start (attempt 1): Boot under 3 s, part 2: bake plot dressing and building prepare per tile, parked cars off the boot path
+- 2026-11-27 14:34 [P2-450] start (attempt 1): Imported car 3 of 6: 2022 Maruti Suzuki Baleno as hatch_balloono through the body intake, with its own wheels
