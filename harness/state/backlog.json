@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:20:16.513Z",
+  "updated": "2026-11-27T10:21:04.111Z",
   "phases": [
     {
       "id": "P0",
@@ -22424,7 +22424,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-27: 'Can't you find these values online so that we can just copy paste them'. Method: do not tune by feel. Start from published numbers for each car (kerb weight, front and rear axle split, wheelbase, tyre size, ground clearance from the maker's sheet and road tests) and the standard values for small hatchbacks and sedans (ride frequency about 1.2 to 1.5 Hz front, rear 10 to 20 percent higher; damping ratio about 0.25 to 0.35 bump, 0.5 to 0.7 rebound; suspension travel from the sheet or class), then compute spring rate k = m (2 pi f)^2 per corner and damper c = 2 zeta sqrt(k m). Cite each source in the car file and decisions.md. Tune only if the measured settle misses the target, and say what changed."
+      ],
       "created": "2026-11-27T10:20:06.361Z",
       "type": "vehicle"
     },
