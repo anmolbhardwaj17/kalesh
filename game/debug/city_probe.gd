@@ -171,6 +171,9 @@ func hook(a: Array) -> Dictionary:
 		"lod":
 			# (P2-012) the far rings: what they hold, triangles drawn against the no-LOD estimate, {far: bool} the A/B
 			return load("res://debug/far_probe.gd").run(city, o)
+		"vram":
+			# (P2-510) video memory by owner: kit textures per kit, landmarks, props, script images; the kit residency
+			return load("res://debug/vram_probe.gd").run(city, o)
 		"boards":
 			# (P2-362) the shop board census: every front board of the live tiles against its bay's room (board_census.gd)
 			return load("res://debug/board_census.gd").run(city, o)

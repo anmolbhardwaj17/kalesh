@@ -22,6 +22,7 @@ const Fittings := preload("res://world/kits/kit_fittings.gd")
 const RoomNets := preload("res://world/kits/room_nets.gd")
 const BoardTrades := preload("res://world/kits/board_trades.gd")
 const Baked := preload("res://world/baked/baked_libs.gd")
+const Residency := preload("res://world/kits/kit_residency.gd")
 ## (P2-350) the folded shop rooms (folded_rooms.gd)
 const ROOM_SHADER := preload("res://render/shaders/room_b.gdshader")
 ## Lit sign pieces (P2-048) that throw light round them at night: design -> [ground pool [half width, reach] or [],
@@ -89,11 +90,16 @@ var _words := []
 var _word_names := []
 ## kit id -> word index -> PackedInt32Array of the kit's wall colours (0xRRGGBB) for walls tinted with that word
 var _walls := {}
+## (P2-510) the district residency set of the kit textures (kit_residency.gd); null: every kit bound from the start
+var residency: Residency = null
+## (P2-510) true: the next library made with materials binds no kit textures until the residency set asks for them
+static var lazy := false
 
 
 func _init(with_materials := true) -> void:
 	data = load_data()
 	boards = BoardTrades.new()
+	var eager := not lazy
 	if with_materials:
 		for kit: String in data.kits:
 			materials[kit] = material(kit)
@@ -102,7 +108,6 @@ func _init(with_materials := true) -> void:
 		for kit: String in data.kits:
 			var sm := material(SHELL_KIT, true)
 			sm.resource_name = "kit_shell_%s" % kit
-			sm.set_shader_parameter("kit_signs", load(TEX_DIR + kit + "_signs.png"))
 			var ss: Array = SHELL_SIGNS.get(kit, [0.0, 0.0])
 			sm.set_shader_parameter("shell_signs", float(ss[0]))
 			sm.set_shader_parameter("shell_glow", float(ss[1]))
@@ -122,6 +127,45 @@ func _init(with_materials := true) -> void:
 		room_material.set_shader_parameter("room_back", Rooms.back_rects())
 		room_material.set_shader_parameter("net_base", nets.bases())
 		room_material.set_shader_parameter("kit_noise", load(TEX_DIR + "kit_noise.png"))
+		# (P2-510) the kits' own images: every kit now, or by district (kit_residency.gd: the shell kit at once)
+		if eager:
+			for kit: String in data.kits:
+				bind_kit(kit, {"tiles": load(TEX_DIR + kit + "_tiles.png"), "atlas": load(TEX_DIR + kit + "_atlas.png"),
+					"signs": load(TEX_DIR + kit + "_signs.png")})
+		else:
+			residency = Residency.new(self, PackedStringArray([SHELL_KIT]))
+
+
+## (P2-510) Gives a kit's images to its materials: its modules' (and close surfaces') tiles, atlas and signs, the signs of
+## the shells of its tiles; the shell kit's tiles and atlas reach every shell. `tex` {tiles, atlas, signs}.
+func bind_kit(kit: String, tex: Dictionary) -> void:
+	for m: Variant in [materials.get(kit), surf_materials.get(kit)]:
+		if m is ShaderMaterial:
+			for k: String in ["tiles", "atlas", "signs"]:
+				(m as ShaderMaterial).set_shader_parameter("kit_" + k, tex.get(k))
+	if shell_materials.get(kit) is ShaderMaterial:
+		(shell_materials[kit] as ShaderMaterial).set_shader_parameter("kit_signs", tex.get("signs"))
+	if kit == SHELL_KIT:
+		var shells: Array = shell_materials.values()
+		if shell_material != null:
+			shells.append(shell_material)
+		for m: ShaderMaterial in shells:
+			m.set_shader_parameter("kit_tiles", tex.get("tiles"))
+			m.set_shader_parameter("kit_atlas", tex.get("atlas"))
+		if shell_material != null:
+			shell_material.set_shader_parameter("kit_signs", tex.get("signs"))
+
+
+## (P2-510) Takes a kit's images off its materials (the last reference: the engine frees them). Never the shell kit.
+func unbind_kit(kit: String) -> void:
+	if kit == SHELL_KIT:
+		return
+	for m: Variant in [materials.get(kit), surf_materials.get(kit)]:
+		if m is ShaderMaterial:
+			for k: String in ["tiles", "atlas", "signs"]:
+				(m as ShaderMaterial).set_shader_parameter("kit_" + k, null)
+	if shell_materials.get(kit) is ShaderMaterial:
+		(shell_materials[kit] as ShaderMaterial).set_shader_parameter("kit_signs", null)
 
 
 ## Main thread: hands the room images to the kit materials once they are loaded (true the call they arrive).
@@ -212,10 +256,8 @@ func material(kit: String, shell := false, surf := false) -> ShaderMaterial:
 	var s := ShaderMaterial.new()
 	s.shader = SHELL_SHADER if shell else (SURF_SHADER if surf else KIT_SHADER)
 	s.resource_name = "kit_%s%s" % [kit, "_surf" if surf else ""]
-	s.set_shader_parameter("kit_tiles", load(TEX_DIR + kit + "_tiles.png"))
-	s.set_shader_parameter("kit_atlas", load(TEX_DIR + kit + "_atlas.png"))
+	# (P2-510) the kit's tiles, atlas and signs come from bind_kit (every kit at once, or by district)
 	s.set_shader_parameter("kit_noise", load(TEX_DIR + "kit_noise.png"))
-	s.set_shader_parameter("kit_signs", load(TEX_DIR + kit + "_signs.png"))
 	var acc := PackedVector3Array()
 	for h: String in k.accent:
 		var c := Color.html(h)
