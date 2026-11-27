@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T22:50:21.062Z",
+  "updated": "2026-11-27T22:50:25.112Z",
   "phases": [
     {
       "id": "P0",
@@ -25355,6 +25355,31 @@
       "created": "2026-11-27T22:48:42.394Z",
       "type": "bug",
       "started": "2026-11-27T22:48:51.557Z"
+    },
+    {
+      "id": "P2-652",
+      "phase": "P2",
+      "title": "Road studs checks left: shimmer scan, lookproof, random walk, the reality score, no studs in the first 20 m ahead",
+      "desc": "Map lane. From P2-640: run shimmer.mjs scan on the stud placement, lookproof --set P2-640 and --compare, the random walk checks, score the stud against the owner photo with reality.mjs (critic), and check against photos why Janpath and India Gate show no studs in the first 20 m ahead of the car. The debug force modes of city('studs') stay as test hooks. Pillar: The city opens up.",
+      "accept": [
+        "shimmer.mjs scan shows no z-fighting on road paint with the studs (output pasted)",
+        "lookproof --set P2-640 then --compare: sheets read",
+        "A critic score for the road stud against the owner photo, 7.5 or more with no line under 6, or the fixes listed",
+        "Studs appear within 20 m ahead of the car on Janpath at the IRC spacing, or the gap is explained by the placement and a photo",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-640"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "fix",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T22:50:25.111Z",
+      "type": "look"
     }
   ]
 }
