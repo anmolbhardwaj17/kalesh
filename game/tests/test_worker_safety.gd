@@ -6,6 +6,7 @@
 ## One task at a time: the headless renderer's mesh storage takes meshes from one thread at a time (stream_core.gd).
 extends RefCounted
 
+const Check := preload("res://tests/check.gd")
 const Prims := preload("res://scenes/standin/prims.gd")
 const TileIndex := preload("res://world/streaming/tile_index.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
@@ -116,7 +117,7 @@ func test_streamed_systems_prepare_on_a_worker() -> void:
 
 
 func test_plot_dress_prepares_on_a_worker() -> void:
-	var dir := "user://worker_safety/"
+	var dir := Check.tmp_dir("worker_safety")
 	DirAccess.make_dir_recursive_absolute(dir + "plots")
 	# every prop and wall kind the dress kit knows, so each primitive it asks for is built on the worker
 	var props := []

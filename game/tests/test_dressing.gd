@@ -6,6 +6,7 @@
 ## nothing behind.
 extends RefCounted
 
+const Check := preload("res://tests/check.gd")
 const Dressing := preload("res://world/systems/dressing.gd")
 const PropLib := preload("res://world/props/prop_library.gd")
 const Scan := preload("res://ai/people_scan.gd")
@@ -15,8 +16,8 @@ var tree: SceneTree
 
 
 func _folder() -> String:
-	var dir := "user://test_dressing/"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir + "dress"))
+	var dir := Check.tmp_dir("test_dressing")
+	DirAccess.make_dir_recursive_absolute(dir + "dress")
 	var rec := {
 		"d": [["bollard_striped", 10.0, 0.15, 10.0, 0.3, 1.02], ["bollard_striped", 12.0, 0.15, 10.0, 2.1, 0.95],
 			["dustbin_street", 14.0, 0.15, 10.5, 3.0, 1.0], ["stall_tarp", 20.0, 0.15, 12.0, 1.57, 1.0],
@@ -150,8 +151,8 @@ func test_a_level_is_culled_by_the_box_of_its_drawn_props() -> void:
 	# every tile's level stayed in the view and the sun's shadow pass (a third of the dressing's draw calls at the
 	# Chowk mouth, city_dressing_busiest). The box is the MultiMesh's custom_aabb (the headless server keeps no box of
 	# its own: get_aabb() reads empty here)
-	var dir := "user://test_dressing_box/"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir + "dress"))
+	var dir := Check.tmp_dir("test_dressing_box")
+	DirAccess.make_dir_recursive_absolute(dir + "dress")
 	var f := FileAccess.open(dir + "dress/0_0.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify({"d": [["bollard_striped", 100.0, 0.15, 100.0, 0.3, 1.0], ["bollard_striped", 101.0, 0.15, 100.0, 1.0, 1.1],
 		["bollard_striped", 180.0, 0.4, 100.0, 2.0, 0.9]], "life": []}))

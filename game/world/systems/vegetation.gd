@@ -170,7 +170,11 @@ static func leaf_atlas() -> Image:
 		if src != null and not src.is_empty():
 			img = Crowns.owner_cells(img, src)
 	DirAccess.make_dir_recursive_absolute(file.get_base_dir())
-	if img.save_png(file) != OK:
+	# (P2-537) written whole, then renamed in: user:// is shared by every checkout's game and test runs, and a run that
+	# read the file while another was still writing it got a cut image
+	var part := "%s.%d.part" % [file, OS.get_process_id()]
+	if img.save_png(part) != OK or DirAccess.rename_absolute(part, file) != OK:
+		DirAccess.remove_absolute(part)
 		push_warning("vegetation: could not keep the leaf atlas in %s" % file)
 	img.generate_mipmaps()
 	return img

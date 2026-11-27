@@ -4,6 +4,7 @@
 ## its normal faces (Godot front faces), level 0 has colliders, and a delivered model's node names map to levels.
 extends RefCounted
 
+const Check := preload("res://tests/check.gd")
 const KitBuild := preload("res://world/landmarks/kit_build.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
@@ -196,7 +197,7 @@ func test_a_delivered_model_replaces_the_stand_in_by_id() -> void:
 		mi.position = Vector3(0, 21, 0)
 		root.add_child(mi)
 		mi.owner = root
-	var dir := OS.get_user_data_dir().path_join("landmark_model_test")
+	var dir := ProjectSettings.globalize_path(Check.tmp_dir("landmark_model_test")).trim_suffix("/")
 	DirAccess.make_dir_recursive_absolute(dir.path_join("public/assets/models"))
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
