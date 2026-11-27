@@ -989,3 +989,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:39 [P2-578] start (attempt 1): Lane prep in the task tool: next, tag and partials know the district prep lane
 - 2026-11-27 20:39 [P2-367] start (attempt 1): PD-07 zone study (Kagazi Bazaar and Kitab Sadak): blueprint, facts, fixed views, gali target frames, delta kinds, light slot
 - 2026-11-27 20:43 [P2-622] added: npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs) (type bug)
+- 2026-11-27 20:43 [P2-622] start (attempt 1): npm test red on main: lm_gurudwara in the reality catalog but not in the asset library (asset_plan.test.mjs)
