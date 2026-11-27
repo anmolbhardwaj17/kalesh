@@ -235,7 +235,9 @@ const LANDMARK_EXTRA := {"gurudwara": {"sandstone": ["kit_stone", {"courses": [0
 ## P2-314 (the audit: its north face in the afternoon shade, seen along the Chowk, read 0.006 to 0.011 near detail
 ## against 0.0105): the lime's brush and chalky cloud at every scale the screen draws, damp up to about 0.9 m on the
 ## plinth with a tide mark, and the red coat flaked off in patches low on the plinth (`lime`).
-const LANDMARK_SURFACE := {"jain_temple": ["kit_limewash", {"wear": 0.65, "contact": 1, "age": [1.0, 0.0, 0.85, 0.6], "marks": [0.0, 0.45, 0.0, 0.0], "render": [3.4, 0.16, 1.0, 9.0], "lime": [0.3, 0.9, 0.55, 0.0]}]}
+const LANDMARK_SURFACE := {"jain_temple": ["kit_limewash", {"wear": 0.65, "contact": 1, "age": [1.0, 0.0, 0.85, 0.6], "marks": [0.0, 0.45, 0.0, 0.0], "render": [3.4, 0.16, 1.0, 9.0], "lime": [0.3, 0.9, 0.55, 0.0]}],
+	# (P2-624) the Sunehri Masjid beside Sis Ganj Sahib: painted render over the shops, worn like the Chowk's fronts
+	"sunehri_masjid": ["kit_limewash", {"wear": 0.55, "contact": 1, "age": [1.0, 0.0, 0.8, 0.55], "render": [3.2, 0.12, 1.0, 9.0]}]}
 ## The Lal Qila metro lodge (P2-298 round 2, the critic: "flat saturated orange blocks, almost no wear; toy-like at
 ## 1.5 m"): the fort's coursed sandstone (kit_stone), worn harder than the fort far off: more block tone, cracks and
 ## chipped arrises (wear), runs from the chhajja and the merlons (`age` z) and the city's grime film low down (`age` w).
