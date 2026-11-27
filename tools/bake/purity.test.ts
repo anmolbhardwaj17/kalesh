@@ -1,13 +1,17 @@
-// Purity rule of the bake (docs/ARCHITECTURE.md "How the pieces fit"): tools/bake/main.ts and tools/bake/sources/
-// are the only bake files that touch files or the network. Every other file under tools/bake/ is pure functions, so
+// Purity rule of the bake (docs/ARCHITECTURE.md "How the pieces fit"): tools/bake/main.ts, tools/bake/sources/ and the named
+// driver entries (DRIVER_ENTRIES) are the only bake files that touch files or the network. Every other file under tools/bake/ is pure functions, so
 // the same inputs give the same tiles and every step can be tested without a disk or a network.
 import { describe, expect, it } from 'vitest';
 
 // Every TypeScript file under tools/bake/, read by vite at test time (keys are '/tools/bake/...').
 const FILES = import.meta.glob(['/tools/bake/**/*.ts'], { query: '?raw', import: 'default', eager: true });
 
+/** Named driver entries besides main.ts: post-bake passes run on their own over the finished tiles, each one file
+ * that reads and writes and calls pure code (P2-524: the far ring meshes, whose maths is tools/bake/lod/farlod.ts). */
+export const DRIVER_ENTRIES = ['tools/bake/lod/build.ts'];
+
 /** Files allowed to touch files and the network. */
-export const isDriver = (file: string): boolean => file === 'tools/bake/main.ts' || file.startsWith('tools/bake/sources/');
+export const isDriver = (file: string): boolean => file === 'tools/bake/main.ts' || file.startsWith('tools/bake/sources/') || DRIVER_ENTRIES.includes(file);
 
 // Built from pieces so this file never matches its own patterns.
 const NODE_IO = ['fs', 'fs/promises', 'net', 'http', 'https', 'http2', 'tls', 'dgram', 'child_process', 'worker_threads'];

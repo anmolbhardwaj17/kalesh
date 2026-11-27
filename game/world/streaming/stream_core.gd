@@ -39,6 +39,8 @@ const DISPOSING := 3
 const MAX_READS := 4
 ## The focus moves this far before the wanted set is worked out again.
 const REPLAN_M := 16.0
+## The far rings are planned again after this much movement (see _far_rings).
+const FAR_REPLAN_M := 40.0
 ## A move of the focus over this in one frame is a jump: the heading starts again from nothing.
 const JUMP_M := 150.0
 ## The heading and speed of the focus are measured over at least this much wall time.
@@ -85,6 +87,8 @@ var _ready_dirty := true
 var _anchor := Vector3.ZERO
 var _anchor_usec := 0
 var _sky_cells: Array = []
+## ring -> {r: its radius, at: the focus (x, z)} of its last far plan
+var _far_last := {}
 var _ids: Array = []
 var _ids_dirty := true
 var _burst_usec := 0
@@ -437,12 +441,21 @@ func _set_gone(e: Dictionary) -> void:
 	tile_gone.emit(e.key)
 
 
-## The far rings: tells the registered systems which cells came inside and which left.
+## The far rings: tells the registered systems which cells came inside and which left. Their cells are 250 m and
+## 1 km, so a ring is planned again only when the focus moved FAR_REPLAN_M since its last plan, its radius changed or
+## it has no cells yet; the skyline (no radius) only once (P2-524: planning both on every 16 m replan put the whole
+## streaming step over its 1 ms line at p99 on the 200 km/h drive). The shells' enter radius is 50 m past the edge.
 func _far_rings() -> void:
+	var here := Vector2(focus.x, focus.z)
 	for ring: int in ring_systems:
 		if (ring_systems[ring] as Array).is_empty():
 			continue
 		var cells: Dictionary = ring_cells[ring]
+		var r: float = plan.radius[ring]
+		var last: Dictionary = _far_last.get(ring, {})
+		if not cells.is_empty() and float(last.get("r", NAN)) == r and (is_inf(r) or here.distance_to(last.at) < FAR_REPLAN_M):
+			continue
+		_far_last[ring] = {"r": r, "at": here}
 		var exists := func(key: Vector2i) -> bool: return index.has(key)
 		var now := {}
 		for key in plan.wanted(focus.x, focus.z, heading, speed, exists, ring, _sky_cells):

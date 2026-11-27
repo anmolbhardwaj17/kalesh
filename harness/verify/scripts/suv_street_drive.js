@@ -197,6 +197,21 @@ await D.frames(3);
 await S.shot('suv_street_drive_nose');
 await D.setCamera(null);
 await D.hold({ release: true });
+// (P2-528) the far rings' share of the frame: the stopped chase view with them shown, then hidden (city('lod', {far}),
+// game/debug/far_probe.gd); draw calls, triangles and the cpu and frame interval p95 of each 3 s window, load printed
+if (D.state().world && D.state().world.farRing) {
+  const ab = async (on) => { await D.city('lod', { far: on }); await S.frames(10); await D.perf(400); return D.perf(3000); };
+  const fOn = await ab(true);
+  const fOff = await ab(false);
+  const l = await D.city('lod', { far: true });
+  const d = (a, b) => (num(a) && num(b) ? r2(a - b) : null);
+  sum.farRing = {
+    drawCalls: d(fOn.drawCalls, fOff.drawCalls), triangles: d(fOn.triangles, fOff.triangles), cpuP95Ms: d(fOn.cpuMs?.p95, fOff.cpuMs?.p95),
+    frameP95Ms: d(fOn.frameMs?.p95, fOff.frameMs?.p95), on: { drawCalls: fOn.drawCalls, triangles: fOn.triangles, cpuP95Ms: r2(fOn.cpuMs?.p95), frameP95Ms: r2(fOn.frameMs?.p95) },
+    shellsShown: l.far.shells.shown, skyCells: l.far.sky.loaded, load: PW ? PW.load() : null,
+  };
+  S.log(`far ring share at the stop: ${sum.farRing.drawCalls} of ${fOn.drawCalls} draw calls, ${sum.farRing.triangles} of ${fOn.triangles} triangles, cpu p95 ${sum.farRing.cpuP95Ms} ms, frame p95 ${sum.farRing.frameP95Ms} ms (${l.far.shells.shown} shells, ${l.far.sky.loaded} sky cells); load ${sum.farRing.load}`);
+}
 S.log('street drive', sum);
 if (warns.length) S.log('warn', warns);
 return problems.length ? S.failed(problems.join('; '), sum) : S.ok(sum);
