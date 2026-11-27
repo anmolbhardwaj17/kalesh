@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { judgeCost, pairStats, pairText, perfWindowConfig, refKey, refRatio, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
+import { ROW_RATIO_MAX, judgeCost, judgeRatio, parseSessionArgs, pairStats, pairText, perfWindowConfig, refKey, refRatio, waitQuiet, windowText, windowVerdict } from './perfwindow.mjs';
 
 // P2-108: perf only in a quiet window, a same-run reference, the median of 8 pairs with the largest dropped.
 describe('perf window (P2-108)', () => {
@@ -103,5 +103,40 @@ describe('perf window (P2-108)', () => {
 
   it('the repo config sets the quiet limit to 6 on this machine', () => {
     expect(perfWindowConfig({ env: {} }).quietLoad).toBe(6);
+  });
+});
+
+describe('row cost against the mule row (P2-464)', () => {
+  const mule = 0.5;
+  it('ratio 1.33 is ok, 1.40 fails, at the 1.35 line', () => {
+    expect(ROW_RATIO_MAX).toBe(1.35);
+    const ok = judgeRatio({ ms: 0.665, refMs: mule, loadMax: 2 });
+    expect(ok.level).toBe('ok');
+    expect(ok.ratio).toBeCloseTo(1.33, 3);
+    const bad = judgeRatio({ ms: 0.7, refMs: mule, loadMax: 2 });
+    expect(bad.level).toBe('fail');
+    expect(bad.ratio).toBeCloseTo(1.4, 3);
+    expect(bad.message).toContain('ratio 1.40, line 1.35');
+  });
+  it('the line itself passes', () => {
+    expect(judgeRatio({ ms: 0.675, refMs: mule, loadMax: 1 }).level).toBe('ok');
+  });
+  it('load 7 is not judged (quiet limit 6), whatever the ratio', () => {
+    expect(judgeRatio({ ms: 0.665, refMs: mule, loadMax: 7 }).level).toBe('not_judged');
+    const v = judgeRatio({ ms: 0.7, refMs: mule, loadMax: 7 });
+    expect(v.level).toBe('not_judged');
+    expect(v.message).toContain('load 7.0 over the quiet limit 6');
+    expect(judgeRatio({ ms: 0.7, refMs: mule, loadMax: 6 }).level).toBe('fail');
+  });
+  it('a window that is not clean, or no mule reading, is not judged; no body reading fails', () => {
+    expect(judgeRatio({ ms: 0.6, refMs: mule, loadMax: 2, clean: false }).level).toBe('not_judged');
+    expect(judgeRatio({ ms: 0.6, refMs: null, loadMax: 2 }).level).toBe('not_judged');
+    expect(judgeRatio({ ms: null, refMs: mule, loadMax: 2 }).level).toBe('fail');
+  });
+  it('the CLI parses --ratio and refuses a wrong value or a stray flag', () => {
+    expect(parseSessionArgs(['--ratio', '0.762/0.567', '--load', '1.8']).opts).toMatchObject({ bodyMs: 0.762, muleMs: 0.567, load: '1.8' });
+    expect(parseSessionArgs(['--ratio', '0.8']).error).toContain('--ratio wants');
+    expect(parseSessionArgs(['--load', '3']).error).toContain('go with --ratio');
+    expect(parseSessionArgs(['--ratoi', '1/2']).error).toContain('unknown argument --ratoi');
   });
 });
