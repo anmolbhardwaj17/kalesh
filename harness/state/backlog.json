@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T17:51:03.227Z",
+  "updated": "2026-11-27T17:51:07.868Z",
   "phases": [
     {
       "id": "P0",
@@ -23246,12 +23246,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:33:12.713Z",
       "type": "bug",
-      "started": "2026-11-27T16:20:59.363Z"
+      "started": "2026-11-27T16:20:59.363Z",
+      "done": "2026-11-27T17:51:07.826Z",
+      "summary": "Cars nobody drives (the player's left car and every unused vehicle) are traffic bodies sized by their real collision box (traffic_player.gd); traffic sees one as an obstacle whichever way it faces, stops before going round it and keeps 2 m extra room so the steered turn clears it, honks and waits where no lane is free. golden_pd01_empty_car before: the car shoved 40.5 m, 141 contact frames, 10 bodies through it; after: 0 m, 0 contacts, 0 through; of 4 that reached it, 1 e-rickshaw stopped then passed, 1 two-wheeler crawled then passed, 2 queued; passers at most 1.8 deg off their path. golden_pd01_solid, golden_pd01_pass (the player's car now 0 depth, 0 m moved), city_access_traffic ok, 0 console errors. Owner view (kerb, eye height) kept as a test view. Checked (orchestrator, 7c87def6): test_traffic 21/21, the after shot read. Left in P2-629: the narrow-road scenario, buses, long two-wheeler waits, a riderless scooter.",
+      "commit": "8e68a33e"
     },
     {
       "id": "P2-577",
