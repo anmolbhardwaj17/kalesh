@@ -123,6 +123,7 @@ Notes: `harness/state/knowledge/world-and-map.md`
 - Grey test drives (P2-194): ARCH row `tools/fixtures/greydrive.mjs`; the route fixtures `tools/fixtures/gen_grey_*.mjs` with `lanegraph.mjs`, the scripts `harness/verify/scripts/grey_*.js`, the reports `harness/bin/greydrives.mjs` and `greydrives_draw.mjs`; data `harness/design/map/roads/drive_times.json`, `drive_lines.json`, `GREY_TEST_BRIEF.md` section 3.
 - Grey test checks and photo sweep (P2-204): ARCH row `harness/bin/greytest.mjs`; STAGE4_GREY_TEST.md "Automatic checks" and "Route rhythm".
 - Pilot issue map and its counts on the one bake (P2-245): ARCH row `tools/bake/repair/render.ts`, `frame/pilotrecheck.ts`, `sources/pilotissues.ts`; health.json `counts` and `oneBakeRecheck`.
+- Rim tiles and the composite index of the city (P2-552): ARCH row `tools/bake/frame/rimtiles.ts`; `npm run rimtiles`; output `game/world/tiles_city/` (index.json, census.json); test `tools/bake/frame/rimtiles.test.ts`.
 - Bends of the road map (P2-239): ARCH row `harness/bin/bentmap.mjs`; MAP_REPAIR.md "Bend the map", ROAD_RULES.md 21.28, `harness/design/map/BENT_MAP.md`.
 
 ## Streaming and world runtime

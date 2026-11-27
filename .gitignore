@@ -46,6 +46,8 @@ game/world/tiles/
 game/world/baked/lib/
 # the frame tile set of the grey test (P2-191, `npm run bake -- frame`): the pilot tiles plus the whole map frame
 game/world/tiles_frame/
+# the composite tile folder of the city (P2-552, `npm run rimtiles`): rim tiles and the composite index, made from the two sets above
+game/world/tiles_city/
 # the Universal Animation Library .glb files while tools/characters/ual_build.mjs imports them (removed after the build)
 game/characters/ual_src/
 # the owner's lead models while tools/characters/lead_build.mjs imports them (removed after the build)
