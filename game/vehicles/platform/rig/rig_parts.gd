@@ -31,11 +31,11 @@ const TURNS := 5.0
 
 
 ## pan: where along the arm the coil's seat stands (0: no seat): a spring pan across the legs there.
-static func arm(len0: float, spread: float, lower: bool, pan := 0.0) -> Geo:
+static func arm(len0: float, spread: float, lower: bool, pan := 0.0, neck := Layout.NECK) -> Geo:
 	var g := Geo.new()
 	g.set_paint(ARM, Geo.CLS_DARK, 0.8)
 	var t := 0.016 if lower else 0.013
-	var apex := Vector3(len0 - Layout.NECK, 0.0, 0.0)
+	var apex := Vector3(len0 - neck, 0.0, 0.0)
 	for s: float in [-1.0, 1.0]:
 		var p := Vector3(0.0, 0.0, s * spread)
 		var q := apex + Vector3(0.012, 0.0, s * 0.01)
