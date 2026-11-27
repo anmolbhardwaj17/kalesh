@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:12:06.399Z",
+  "updated": "2026-11-27T10:13:21.217Z",
   "phases": [
     {
       "id": "P0",
@@ -22361,6 +22361,27 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-27T10:12:06.397Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-547",
+      "phase": "P2",
+      "title": "Red Fort night lights: square glowing pools on the lawns, walls barely lit (owner screenshot)",
+      "desc": "Owner 2026-11-27, screenshot harness/reports/owner/2026-11-27_red_fort_night_lights.png (fly view 16 m up inside the Red Fort at night): 'lights inside Redford look very fake ... ground just beneath it or next to it doesn't glow smoothly. Plus, these lights are expanding all where'. Seen: every small ground light on the lawns throws a large soft-edged square or rectangular bright patch (box-shaped spill decals, P2-441 style), patches merge into bands, the lawn is far brighter than the fort walls and buildings the fittings should wash, and the pools end on box edges. Fix: a ground fitting lights what it points at (an uplighter washes the wall above it, a bollard or path light makes a small round pool that falls off smoothly with distance, no square or box edge from any view including above), pool brightness under the lit wall's, warm and matched to the fitting, decal or light boxes clipped so no edge reads; re-check the Lahori Gate and Naubat views (P2-441, P2-428). Same view before and after: the owner's camera (fly at 16 m over the inner lawns) and the PD-01 night views of the fort.",
+      "accept": [
+        "The owner's view re-shot at night before and after: no square or rectangular light patch, pools round and falling off smoothly (no luma step over 0.08 between 10 cm rings at a pool edge, printed), walls brighter than the lawn pools (shots read at 1600 px)",
+        "The fort night views and the Lahori Gate view re-shot and read; night light extras within the 0.8 ms line; 0 console errors",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T10:13:21.216Z",
       "type": "bug"
     }
   ]
