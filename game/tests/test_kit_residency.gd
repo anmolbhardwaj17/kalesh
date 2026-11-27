@@ -1,11 +1,13 @@
 ## The district residency set of the kit textures (P2-510, game/world/kits/kit_residency.gd): the common kit bound at
 ## once, a wanted kit loaded on the threaded loader and bound by tick, ensure binding at once (counted), a kit no tile
 ## wants freed after the grace, the margin ring from the district map, stale wants dropped, and the lazy module library:
-## only the shell kit's images until the set binds a kit, and unbind taking them off again.
+## only the shell kit's images until the set binds a kit, and unbind taking them off again. (P2-541) The buildings
+## system's tick follows the streaming focus with the margin ring and passes over a focus node that was freed.
 extends RefCounted
 
 const Residency := preload("res://world/kits/kit_residency.gd")
 const Library := preload("res://world/kits/module_library.gd")
+const Buildings := preload("res://world/systems/buildings.gd")
 
 var t
 var tree: SceneTree
@@ -22,6 +24,35 @@ class FakeLib:
 	func unbind_kit(kit: String) -> void:
 		bound.erase(kit)
 		unbound.append(kit)
+
+
+## (P2-541) The streamed city as the buildings system's tick reads it: core.target, booted, index.
+class FakeCity:
+	extends Node3D
+	var core: Node = null
+	var booted := true
+	var index: RefCounted = null
+
+
+class FakeCore:
+	extends Node
+	var target: Node3D = null
+
+
+## A residency set that counts what the buildings system's tick asks of it.
+class CountingResidency:
+	extends Residency
+	var ticks := 0
+	var nears: Array = []
+
+	func scan(_index: RefCounted, _kit_of: Dictionary) -> void:
+		pass
+
+	func near(focus: Vector3) -> void:
+		nears.append(focus)
+
+	func tick() -> void:
+		ticks += 1
 
 
 func _settle(r: Residency, kit: String) -> void:
@@ -111,3 +142,31 @@ func test_the_lazy_library_binds_only_the_shell_kit_until_asked() -> void:
 	for kit: String in eager.data.kits:
 		t.ok(eager.materials[kit].get_shader_parameter("kit_tiles") is TextureLayered, "an eager library binds %s at once" % kit)
 	t.ok(eager.residency == null, "an eager library has no residency set")
+
+
+## (P2-541) vehicle('use') frees the player's vehicle; for one frame the streaming focus (core.target) is that freed
+## node, and the tick read it with `is` before is_instance_valid ("Left operand of 'is' is a previously freed instance",
+## golden_pd01_solid). The tick must pass over it and still tick the set.
+func test_the_buildings_tick_passes_over_a_freed_focus() -> void:
+	var keep: Variant = Buildings._lib
+	Buildings._lib = Library.new(false)
+	var city := FakeCity.new()
+	var core := FakeCore.new()
+	city.core = core
+	tree.root.add_child(city)
+	var b := Buildings.new(city, {})
+	var r := CountingResidency.new(FakeLib.new(), PackedStringArray())
+	b.lib.residency = r
+	var car := Node3D.new()
+	car.position = Vector3(3.0, 0.0, 4.0)
+	city.add_child(car)
+	core.target = car
+	b.tick()
+	t.ok(r.nears.size() == 1 and r.nears[0] == Vector3(3.0, 0.0, 4.0) and r.ticks == 1, "a live focus gives the set its margin ring (%s, %d ticks)" % [r.nears, r.ticks])
+	car.free()
+	b.tick()
+	t.ok(r.nears.size() == 1, "a freed focus gives no margin ring (%d)" % r.nears.size())
+	t.ok(r.ticks == 2, "the tick runs on past a freed focus (%d ticks)" % r.ticks)
+	core.free()
+	city.free()
+	Buildings._lib = keep
