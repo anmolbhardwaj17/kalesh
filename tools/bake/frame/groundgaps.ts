@@ -131,6 +131,17 @@ export class GapRaster {
     for (let k = 0; k + 8 < faces.length; k += 9) this.addFace('collider', (faces[k] as number) + ox, (faces[k + 2] as number) + oz, (faces[k + 3] as number) + ox, (faces[k + 5] as number) + oz, (faces[k + 6] as number) + ox, (faces[k + 8] as number) + oz);
   }
 
+  /** Grid indices (j * n + i) of one tile that lack a drawn face or a collider face (P2-552: holes two tile sets share). */
+  lacking(tx: number, tz: number): Set<number> {
+    const out = new Set<number>();
+    const pair = this.bits.get(`${tx}_${tz}`);
+    for (let k = 0; k < this.n * this.n; k++) {
+      const bit = 1 << (k & 7);
+      if (!pair || ((pair[0][k >> 3] as number) & bit) === 0 || ((pair[1][k >> 3] as number) & bit) === 0) out.add(k);
+    }
+    return out;
+  }
+
   /** The gaps inside a ring (world metres). */
   gaps(ring: readonly P2[]): GapResult {
     const S = this.size;
