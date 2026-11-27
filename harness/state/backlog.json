@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T23:54:25.904Z",
+  "updated": "2026-11-27T23:56:17.733Z",
   "phases": [
     {
       "id": "P0",
@@ -23779,7 +23779,7 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
@@ -23787,7 +23787,10 @@
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T23:01:54.182Z"
+      "started": "2026-11-27T23:01:54.182Z",
+      "done": "2026-11-27T23:56:17.709Z",
+      "summary": "Hauz Khas and Mehrauli references for eight zones: sheets and studies talaab_wali_gali, hauz_khas_tank, qutub_complex, phoolwalon_ki_gali, mehrauli_archaeological_park, sanjay_van_lal_kot, shehnai_farms, khanna_farmhouse_amrai; dated photos 4 to 10 per zone (HM-01, HM-04, HM-07 lean on old labelled stand-ins); eight names files; 8 board entries, 68 frames signed with the owner's standing approval; monuments, mosques and dargahs from public ground only. Checked (orchestrator): targetboard check ok 60 entries, 567 frames; names.test 216/216. PR #396.",
+      "commit": "984a78e00"
     },
     {
       "id": "P2-591",
