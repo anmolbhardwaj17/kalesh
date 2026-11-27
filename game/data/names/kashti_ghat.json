@@ -1,0 +1,497 @@
+{
+ "area": "kashti_ghat",
+ "note": "Invented sign names for Kashti Ghat (KG-03), an invented boat ghat on the Yamuna behind the ISBT; stand-in the Yamuna Bazaar and Qudsia ghats. Boat hire, tea, bird feed, the boatmen, nursery plots and river notices. The cremation ghat beside it is quiet ground: no names there (P2-586).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Kashti Ghat Nav Sewa",
+    "deva": "कश्ती घाट नाव सेवा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Boat Ride Rs 50 Per Head",
+    "deva": "नाव की सैर 50 रुपये"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Mallah Sangh Yamuna Ghat",
+    "deva": "मल्लाह संघ यमुना घाट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Raju Boatman",
+    "deva": "राजू नाविक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Kishan Nav Wala",
+    "deva": "किशन नाव वाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Boat Number 7",
+    "deva": "नाव नंबर 7"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Boat Number 12",
+    "deva": "नाव नंबर 12"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Boat Number 21",
+    "deva": "नाव नंबर 21"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Jamuna Rani",
+    "deva": "जमुना रानी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Ganga Maiya",
+    "deva": "गंगा मैया"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Sunrise Boating",
+    "deva": "सूर्योदय नौका विहार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Boat Repair and Tar Work",
+    "deva": "नाव मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "feed",
+   "text": {
+    "latn": "Chidiya Dana Rs 10",
+    "deva": "चिड़िया दाना 10 रुपये"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "feed",
+   "text": {
+    "latn": "Machhli Dana",
+    "deva": "मछली दाना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "feed",
+   "text": {
+    "latn": "Sev for Birds",
+    "deva": "पक्षियों के लिए सेव"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "feed",
+   "text": {
+    "latn": "Bird Feed Here",
+    "deva": "दाना यहाँ मिलता है"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Ghat Wali Chai",
+    "deva": "घाट वाली चाय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Pandit Ji Tea Stall",
+    "deva": "पंडित जी टी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Kesar Chai Mathri",
+    "deva": "केसर चाय मठरी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Bun Makhan Chai",
+    "deva": "बन मक्खन चाय"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Bedmi Puri Halwai",
+    "deva": "बेड़मी पूरी हलवाई"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Kachori Sabzi Corner",
+    "deva": "कचौड़ी सब्ज़ी कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Jalebi Fresh",
+    "deva": "ताज़ा जलेबी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Bhutta Wala",
+    "deva": "भुट्टे वाला"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Phool Mala Bhandar",
+    "deva": "फूल माला भंडार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Genda Phool Wholesale",
+    "deva": "गेंदा फूल थोक"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "flowers",
+   "text": {
+    "latn": "Diya and Flowers",
+    "deva": "दीया और फूल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Yamuna Nursery",
+    "deva": "यमुना नर्सरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Hariyali Plant Nursery",
+    "deva": "हरियाली प्लांट नर्सरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Gamla Ghar",
+    "deva": "गमला घर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Sabzi Beej Bhandar",
+    "deva": "सब्ज़ी बीज भंडार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Khet Number 9 Lauki Kheera"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "fisheries",
+   "text": {
+    "latn": "Machhua Samiti",
+    "deva": "मछुआ समिति"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "fisheries",
+   "text": {
+    "latn": "Fish Net Repair",
+    "deva": "जाल मरम्मत"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "fisheries",
+   "text": {
+    "latn": "Taaza Machhli",
+    "deva": "ताज़ा मछली"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "akhara",
+   "text": {
+    "latn": "Pehlwan Akhara Yamuna Ghat",
+    "deva": "पहलवान अखाड़ा यमुना घाट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "akhara",
+   "text": {
+    "latn": "Kushti Dangal Sunday",
+    "deva": "कुश्ती दंगल रविवार"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kabadi",
+   "text": {
+    "latn": "Kabadi Wala Bottle Plastic",
+    "deva": "कबाड़ी वाला बोतल प्लास्टिक"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kabadi",
+   "text": {
+    "latn": "Raddi Wala Ramu",
+    "deva": "रद्दी वाला रामू"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Danger Deep Water",
+    "deva": "ख़तरा गहरा पानी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Bathe Here",
+    "deva": "यहाँ स्नान न करें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Throw Waste in the River",
+    "deva": "नदी में कूड़ा न डालें"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Swimming Prohibited",
+    "deva": "तैरना मना है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Flood Level Mark 1978",
+    "deva": "बाढ़ स्तर 1978"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Flood Warning Siren",
+    "deva": "बाढ़ चेतावनी सायरन"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep Yamuna Clean",
+    "deva": "यमुना को स्वच्छ रखें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Life Jacket Compulsory",
+    "deva": "लाइफ़ जैकेट अनिवार्य"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Boating After Sunset",
+    "deva": "सूर्यास्त के बाद नौका बंद"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Irrigation and Flood Control Department"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Path to the Bund",
+    "deva": "बाँध की ओर रास्ता"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Quiet Area Please",
+    "deva": "कृपया शांति रखें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Bhola Painter 9810",
+    "deva": "भोला पेंटर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Tent House for All Functions",
+    "deva": "टेंट हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Cycle Repair Under the Tree",
+    "deva": "साइकिल रिपेयर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Ice Cream Kulfi Thela",
+    "deva": "कुल्फ़ी ठेला"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Chhath Ghat Prepared by Samiti",
+    "deva": "छठ घाट समिति"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Ghat Sweeping Every Morning",
+    "deva": "रोज़ सुबह सफ़ाई"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "boat",
+   "text": {
+    "latn": "Boat Number 3",
+    "deva": "नाव नंबर 3"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chacha Ki Chai",
+    "deva": "चाचा की चाय"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "feed",
+   "text": {
+    "latn": "Atta Goli for Fish",
+    "deva": "मछली के लिए आटा गोली"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "nursery",
+   "text": {
+    "latn": "Ram Bagh Nursery",
+    "deva": "राम बाग नर्सरी"
+   },
+   "weight": 1
+  }
+ ]
+}

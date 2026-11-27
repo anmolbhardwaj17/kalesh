@@ -1,6 +1,6 @@
-## Pure maths of the reel camera rig (P2-107, game/debug/reel_rig.gd): camera paths from key lists, easing, dolly zoom,
-## handheld shake, speed ramps and the rack focus depth of field. No nodes, no engine state: tested by
-## game/tests/test_reel_path.gd.
+## Pure maths of the cine camera (P2-107, moved from game/debug/reel_path.gd to the cine core in P2-487): camera paths
+## from key lists, easing, dolly zoom, handheld shake, speed ramps and the rack focus depth of field. No nodes, no
+## engine state: tested by game/tests/test_cine_path.gd. Used by game/cine/cine_camera.gd and the reel stills.
 ##
 ## A key is {t, pos: [x, y, z], look: [x, y, z], fov, roll, focus_m, hour}; only t and pos are required (look falls
 ## back to the next key's look or a point 10 m ahead). Positions and look points follow a Catmull-Rom spline with the

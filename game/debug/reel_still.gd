@@ -1,15 +1,21 @@
 ## Still shots of the reel rig (P2-107, game/debug/reel_rig.gd): a real photo or satellite image, or a technical
 ## drawing that draws itself on (kind `draw`, reel_draw.gdshader), as a 2D layer with a slow pan and zoom and label
-## pop-ins. Keys {t, center: [u, v], zoom} ride the camera spline of reel_path.gd (x, y the centre, z the log zoom).
+## pop-ins. Keys {t, center: [u, v], zoom} ride the camera spline of game/cine/cam_path.gd (x, y the centre, z the log zoom).
 extends RefCounted
 
-const ReelPath := preload("res://debug/reel_path.gd")
+const CamPath := preload("res://cine/cam_path.gd")
 const DRAW_SHADER := preload("res://debug/reel_draw.gdshader")
 
 var image_size: Array = []
 var _keys: Array = []
 var _ease := "inout"
 var _still: Dictionary = {}
+
+
+## True for a still shot: kind `image` or `draw`, or an `image` path.
+static func is_still(shot: Dictionary) -> bool:
+	var kind := str(shot.get("kind", ""))
+	return kind == "image" or kind == "draw" or (shot.get("image") is String and str(shot.image) != "")
 
 
 ## A still image as a shot: pan and zoom keys {t, center: [u, v], zoom} over the image (zoom 1 fits it: `fit` contain
@@ -71,7 +77,7 @@ func build(shot: Dictionary, size: Vector2i, parent: Node) -> String:
 			var c: Array = k.get("center", [0.5, 0.5])
 			# pan and zoom ride the camera spline: x, y the centre in image uv, z the log of the zoom
 			frames_keys.append({"t": float(k.get("t", 0.0)), "pos": [float(c[0]), float(c[1]), log(maxf(float(k.get("zoom", 1.0)), 0.01))]})
-	_keys = ReelPath.normalise(frames_keys)
+	_keys = CamPath.normalise(frames_keys)
 	_ease = str(shot.get("ease", "inout" if _keys.size() <= 2 else "linear"))
 	var isize := Vector2(img.get_width(), img.get_height())
 	var fit := str(shot.get("fit", "contain"))
@@ -86,7 +92,7 @@ func build(shot: Dictionary, size: Vector2i, parent: Node) -> String:
 func apply(u: float, secs: float) -> void:
 	var k0: float = _keys[0].t
 	var k1: float = _keys[_keys.size() - 1].t
-	var p := ReelPath.sample(_keys, k0 + ReelPath.ease_t(u, _ease) * (k1 - k0))
+	var p := CamPath.sample(_keys, k0 + CamPath.ease_t(u, _ease) * (k1 - k0))
 	var c: Vector3 = p.pos
 	var scale: float = float(_still.base) * exp(c.z)
 	var sz: Vector2 = (_still.isize as Vector2) * scale

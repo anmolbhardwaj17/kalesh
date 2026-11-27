@@ -1,0 +1,503 @@
+{
+ "area": "kashmere_gate_transit",
+ "note": "Invented sign names for the Kashmere Gate transit zones: ISBT (KG-01) and the Old Delhi station front (KG-04). Bus booking counters, travel agents, cloak rooms, lodges, dhabas, tea, fruit and the station notices (P2-586).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Himachal Tour and Travels",
+    "deva": "हिमाचल टूर एंड ट्रेवल्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Dev Bhoomi Travels",
+    "deva": "देव भूमि ट्रेवल्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Vaishno Yatra Bus Service",
+    "deva": "वैष्णो यात्रा बस सर्विस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Kullu Manali Volvo Booking",
+    "deva": "कुल्लू मनाली वोल्वो बुकिंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Haridwar Rishikesh Daily Bus",
+    "deva": "हरिद्वार ऋषिकेश डेली बस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Jammu Express Travels"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Chandigarh Taxi Service",
+    "deva": "चंडीगढ़ टैक्सी सर्विस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Shimla Night Coach",
+    "deva": "शिमला नाइट कोच"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Pahadi Travel Agency",
+    "deva": "पहाड़ी ट्रेवल एजेंसी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "travel",
+   "text": {
+    "latn": "Mussoorie Dehradun Booking",
+    "deva": "मसूरी देहरादून बुकिंग"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Enquiry",
+    "deva": "पूछताछ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Reservation Counter",
+    "deva": "आरक्षण केंद्र"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Current Booking",
+    "deva": "करंट बुकिंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Ticket Window 4",
+    "deva": "टिकट खिड़की 4"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Bay 12 to 24 This Way",
+    "deva": "बे 12 से 24 इधर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Arrival",
+    "deva": "आगमन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "counter",
+   "text": {
+    "latn": "Departure",
+    "deva": "प्रस्थान"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cloak",
+   "text": {
+    "latn": "Cloak Room",
+    "deva": "अमानती सामान घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloak",
+   "text": {
+    "latn": "Luggage Kept Here Rs 20",
+    "deva": "सामान यहाँ रखें"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "cloak",
+   "text": {
+    "latn": "Porter Licence Office",
+    "deva": "कुली लाइसेंस कार्यालय"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Hotel Pahadi View",
+    "deva": "होटल पहाड़ी व्यू"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Shiv Shakti Guest House",
+    "deva": "शिव शक्ति गेस्ट हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Hotel Mount Peace"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Rooms Available 24 Hours",
+    "deva": "कमरे उपलब्ध 24 घंटे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lodge",
+   "text": {
+    "latn": "Yatri Niwas",
+    "deva": "यात्री निवास"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Pahalwan Dhaba",
+    "deva": "पहलवान ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Sher-e-Punjab Dhaba",
+    "deva": "शेर-ए-पंजाब ढाबा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Garhwal Bhojnalaya",
+    "deva": "गढ़वाल भोजनालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Pure Veg Thali Rs 80",
+    "deva": "शुद्ध शाकाहारी थाली"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Pahadi Rajma Chawal",
+    "deva": "पहाड़ी राजमा चावल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Nonveg Dhaba Shamim",
+    "deva": "शमीम नॉनवेज ढाबा"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Musafir Chai",
+    "deva": "मुसाफ़िर चाय"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Platform Tea Stall",
+    "deva": "प्लेटफ़ॉर्म टी स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Garam Chai Samosa",
+    "deva": "गरम चाय समोसा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Ganesh Coffee House"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Fresh Fruit Juice Corner",
+    "deva": "फ्रेश फ्रूट जूस कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Shimla Seb Mandi Rate",
+    "deva": "शिमला सेब मंडी भाव"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "fruit",
+   "text": {
+    "latn": "Ramesh Fruit Chaat",
+    "deva": "रमेश फ्रूट चाट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Safar Bag House",
+    "deva": "सफ़र बैग हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Book Stall Magazines",
+    "deva": "बुक स्टॉल पत्रिकाएँ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Woollen Shawl Emporium",
+    "deva": "ऊनी शॉल एम्पोरियम"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Gift and Toys Corner"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Mobile Charging Rs 10",
+    "deva": "मोबाइल चार्जिंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Chemist 24 Hours",
+    "deva": "केमिस्ट 24 घंटे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Lock and Chain Bag Cover",
+    "deva": "ताला चेन बैग कवर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Prepaid Auto Booth",
+    "deva": "प्रीपेड ऑटो बूथ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "E Rickshaw Stand",
+    "deva": "ई रिक्शा स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Taxi Stand",
+    "deva": "टैक्सी स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Parking Contractor Slip Rs 30",
+    "deva": "पार्किंग पर्ची"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Accept Food From Strangers",
+    "deva": "अजनबी से खाने की चीज़ न लें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Beware of Touts",
+    "deva": "दलालों से सावधान"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep Your Luggage With You",
+    "deva": "अपने सामान की सुरक्षा स्वयं करें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Smoking",
+    "deva": "धूम्रपान निषेध"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Help Desk Police Booth",
+    "deva": "पुलिस सहायता केंद्र"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Drinking Water",
+    "deva": "पीने का पानी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Toilet Rs 5",
+    "deva": "शौचालय"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Women Waiting Room",
+    "deva": "महिला प्रतीक्षालय"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Foot Over Bridge to Platform 2 and 3",
+    "deva": "पैदल पुल प्लेटफ़ॉर्म 2 और 3"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Exit Kashmere Gate Side",
+    "deva": "निकास कश्मीरी गेट की ओर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Exit Chandni Chowk Side",
+    "deva": "निकास चांदनी चौक की ओर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Uttarakhand Pahadi Khana",
+    "deva": "उत्तराखंड पहाड़ी खाना"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shop",
+   "text": {
+    "latn": "Rain Cover and Umbrella",
+    "deva": "बरसाती छाता"
+   },
+   "weight": 1
+  }
+ ]
+}
