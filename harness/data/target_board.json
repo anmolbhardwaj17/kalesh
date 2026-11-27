@@ -2927,6 +2927,628 @@
      ]
     }
    }
+  },
+  {
+   "id": "it01_ito_crossing",
+   "district": "IT",
+   "name": "ITO crossing and Vikas Marg",
+   "street": "A wide office crossing under a flyover: slab government towers behind compound walls and hedges, a Metro entrance, orange barricades and police on the road, a green direction board in a tree canopy",
+   "zones": [
+    "IT-01"
+   ],
+   "areas": [],
+   "note": "Own target of IT-01 (P2-584). All frames are the place or its feeder roads (Safdar Hashmi Marg and Todarmal Lane at Mandi House, 500 m from the crossing). The crossing itself has no free dated photo from street level; the sheet ito.md says so. Game frames are craft only.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it01_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue by day: the bar for a big road and its kerb, median and lamps.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/31_union-square-junction_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "31",
+       "why": "A big junction: the bar for crossing paint, signals and how a wide crossing reads.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/day_p1_ito-metro-gate.jpg",
+       "title": "ITO - Income Tax Office metro station (Delhi).jpg",
+       "date": "2022-11-23",
+       "author": "Santosh4118",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:ITO_-_Income_Tax_Office_metro_station_(Delhi).jpg",
+       "why": "The ITO Metro entrance (2022): concrete canopy, station sign, steel rail and scooters on the ramp.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/day_p2_vikas-minar.jpg",
+       "title": "Vikas Minar, New Delhi, Delhi.jpg",
+       "date": "2025-02-15",
+       "author": "Kool Nerd 123",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Vikas_Minar,_New_Delhi,_Delhi.jpg",
+       "why": "Vikas Minar (2025): the 23-storey slab with its window grid and wires.",
+       "signed": null
+      },
+      {
+       "id": "it01_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/day_p3_safdar-hashmi-marg.jpg",
+       "title": "Safdar Hashmi Marg in New Delhi 03.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Safdar_Hashmi_Marg_in_New_Delhi_03.jpg",
+       "why": "Safdar Hashmi Marg (2022): wide road under a tree canopy, barricades, a police car, a zebra crossing.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of the ITO crossing itself with the lights on (2019 or later). Until then the late-light view is Todarmal Lane at 18:26 (2022), grey and flat.",
+     "frames": [
+      {
+       "id": "it01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "it01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk: the bar for lamps coming on and the warm and cool balance.",
+       "signed": null
+      },
+      {
+       "id": "it01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-01/dusk_p1_todarmal-lane.jpg",
+       "title": "Todarmal Lane in New Delhi 01.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Todarmal_Lane_in_New_Delhi_01.jpg",
+       "why": "Todarmal Lane at 18:26 (2022): brick compound wall, a green direction board, a yellow silence-zone sign.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of the ITO crossing or its feeder roads from 2019 or later was found on Commons. Requested from the owner through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "it02_press_row_zafar_marg",
+   "district": "IT",
+   "name": "Press row and Khooni Darwaza, Bahadur Shah Zafar Marg",
+   "street": "A busy government road with a squat rubble gate sitting in its median under peepal trees, hospital and newspaper gates along the kerb",
+   "zones": [
+    "IT-02"
+   ],
+   "areas": [],
+   "note": "Own target of IT-02 (P2-584). No free dated photo of the newspaper buildings was found: the content frames are Khooni Darwaza, its twin Delhi Gate at the south end of the road, and the Maulana Azad Medical College gate on the same road. The press buildings are written from general knowledge in the sheet and flagged low confidence.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A stone wall and path: the bar for rubble stone and ground at a gate.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/05_tenderloin-footpath_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "05",
+       "why": "A worn footpath and kerb: the bar for ground at the edge of a road.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/day_p1_khooni-darwaza.jpg",
+       "title": "Khooni Darwaza - Wide View.jpg",
+       "date": "2021-09-28",
+       "author": "IshiSenpai",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Khooni_Darwaza_-_Wide_View.jpg",
+       "why": "Khooni Darwaza (2021): squat rubble gate, iron grille, ASI board, green median.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/day_p2_delhi-gate-front.jpg",
+       "title": "Delhi Gate Front.jpg",
+       "date": "2021-09-28",
+       "author": "IshiSenpai",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Front.jpg",
+       "why": "Delhi Gate (2021): crenellated rubble and red sandstone gate, dappled shade.",
+       "signed": null
+      },
+      {
+       "id": "it02_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/day_p3_delhi-gate-auto.jpg",
+       "title": "Delhi Gate, an ASI monument in Delhi 01.jpg",
+       "date": "2022-08-28",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate,_an_ASI_monument_in_Delhi_01.jpg",
+       "why": "Delhi Gate across the road (2022): an auto, iron railing, trees.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of Bahadur Shah Zafar Marg with the press buildings (2019 or later).",
+     "frames": [
+      {
+       "id": "it02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "it02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk: lamps coming on.",
+       "signed": null
+      },
+      {
+       "id": "it02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-02/dusk_p1_mamc-gate.jpg",
+       "title": "Maulana Azad Medical College entry, New Delhi.jpg",
+       "date": "2021-10-22",
+       "author": "TheAafi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Maulana_Azad_Medical_College_entry,_New_Delhi.jpg",
+       "why": "The Maulana Azad Medical College gate on the road at 18:04 (2021): lit lamps, walkers, a blue board.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of Bahadur Shah Zafar Marg or Khooni Darwaza from 2019 or later was found. Requested through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "it03_kotla_ruins",
+   "district": "IT",
+   "name": "Feroz Shah Kotla ruins",
+   "street": "A stepped rubble ruin with a stone pillar on top, arched cells, a stepwell and a bare earth court inside a high wall",
+   "zones": [
+    "IT-03"
+   ],
+   "areas": [],
+   "note": "Own target of IT-03 (P2-584). The place is real; all frames are the place. No dusk or night photo exists on Commons: the ruin closes at dusk.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it03_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/11_coit-tower-door-close_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "11",
+       "why": "A stone doorway close up: the bar for stone, edges and wear.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A stone wall and path: the bar for rubble stone and ground.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-03/day_p1_stepped-ruin-pillar.jpg",
+       "title": "Ashoka Pillar 2024.jpg",
+       "date": "2024-10-13",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Ashoka_Pillar_2024.jpg",
+       "why": "The stepped ruin with the Ashoka pillar (2024): rows of arched cells in rough stone.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-03/day_p2_stepwell.jpg",
+       "title": "Baoli(Stepwell) in Firoj Shah Kotla.jpg",
+       "date": "2024-10-13",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Baoli(Stepwell)_in_Firoj_Shah_Kotla.jpg",
+       "why": "The stepwell inside the kotla (2024): round shaft, niches, green water.",
+       "signed": null
+      },
+      {
+       "id": "it03_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-03/day_p3_cell-wall.jpg",
+       "title": "A wall of Firoj Shah Kotla.jpg",
+       "date": "2024-10-13",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:A_wall_of_Firoj_Shah_Kotla.jpg",
+       "why": "A cell wall (2024): pointed arches in plastered rubble, stone paving.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of the kotla from 2019 or later was found; the ruin closes at dusk. Requested through the Board page notice of P2-584."
+    },
+    "night": {
+     "open": "No free night photo of the kotla was found. The game night is a dark stone place with a few lamps; requested from the owner through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "it04_purana_qila_lake",
+   "district": "IT",
+   "name": "Purana Qila lake and the zoo gate",
+   "street": "A still lake under a broken fort wall, a lit gate with two round towers, a gravel avenue between clipped hedges",
+   "zones": [
+    "IT-04"
+   ],
+   "areas": [],
+   "note": "Own target of IT-04 (P2-584). The zoo gate on Mathura Road has no free dated photo from 2019 on Commons (the zoo files found were small); the zoo side is written from general knowledge and flagged low confidence. The one night frame is dated by the uploader without a time.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it04_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/15_golden-gate-park-lake_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "15",
+       "why": "A park lake: the bar for still water, its edge and the trees round it.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/12_palace-of-fine-arts_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "12",
+       "why": "A monument over water: the bar for a big stone building and its reflection.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/day_p1_lake-fort-wall.jpg",
+       "title": "Lake side view of Old Fort.jpg",
+       "date": "2022-08-08",
+       "author": "Arjunfotografer",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Lake_side_view_of_Old_Fort.jpg",
+       "why": "The lake and the fort wall (2022): still water, stepped edge, the broken rampart.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/day_p2_talaqi-darwaza.jpg",
+       "title": "Talaqi Darwaza, Purana Qila.jpg",
+       "date": "2025-11-16",
+       "author": "Axshazxaf",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Talaqi_Darwaza,_Purana_Qila.jpg",
+       "why": "Talaqi Darwaza (2025): the north gate framed by trees along a stone path.",
+       "signed": null
+      },
+      {
+       "id": "it04_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/day_p3_west-gate.jpg",
+       "title": "WestGate of Purana Qilla - Delhi.jpg",
+       "date": "2019-03-15",
+       "author": "Kushared (Muhammed Sardar)",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:WestGate_of_Purana_Qilla_-_Delhi.jpg",
+       "why": "The west gate (2019): two round bastions, red sandstone and white inlay, guards walking in.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A sharper dusk photo of the lake edge or the gate with lamps (2019 or later). The late light frame here is the approach avenue at 17:49 under a heavy sky.",
+     "frames": [
+      {
+       "id": "it04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park edge in low light: trees and ground at the edge of a quiet place.",
+       "signed": null
+      },
+      {
+       "id": "it04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A street at dusk: warm lamps against a cool sky.",
+       "signed": null
+      },
+      {
+       "id": "it04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/dusk_p1_avenue-hedges.jpg",
+       "title": "Purana Qila (Q1151529) -New Delhi -N-DL-37 1.jpg",
+       "date": "2019-09-23",
+       "author": "Pawan.kamrani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Purana_Qila_(Q1151529)_-New_Delhi_-N-DL-37_1.jpg",
+       "why": "The approach avenue at 17:49 (2019): gravel road, clipped hedges, walkers, the gate at the far end.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "wanted": "A second dated night photo of the lit gate or the lake (2019 or later).",
+     "frames": [
+      {
+       "id": "it04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A night crossing: the bar for lamp light on ground.",
+       "signed": null
+      },
+      {
+       "id": "it04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "A city at night from above: the bar for the distant glow.",
+       "signed": null
+      },
+      {
+       "id": "it04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-04/night_p1_west-gate-lit.jpg",
+       "title": "Purana quila entrance.jpg",
+       "date": "2020-03-12",
+       "author": "RahulGarg0126",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Purana_quila_entrance.jpg",
+       "why": "The west gate lit at night (2020): warm light under the towers against a blue sky.",
+       "signed": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "it05_raj_ghat",
+   "district": "IT",
+   "name": "Raj Ghat",
+   "street": "A memorial garden: a low black stone platform with wreaths and an open lamp, cream arcaded walls, red sandstone gates, wide lawns and shade trees",
+   "zones": [
+    "IT-05"
+   ],
+   "areas": [],
+   "note": "Own target of IT-05 (P2-584). A memorial, photographed from public ground. No dusk or night photo on Commons: it closes at dusk. The pillar of the sheet is the platform and its flame.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "it05_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_mission-dolores-park_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "13",
+       "why": "A park: the bar for lawns, paths and tree shade.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/35_union-square-plaza_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "35",
+       "why": "A paved plaza: the bar for large flat stone ground.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-05/day_p1_platform-morning.jpg",
+       "title": "Raj Ghat – Memorial of Mahatma Gandhi.jpg",
+       "date": "2022-04-27",
+       "author": "Mbigul",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Raj_Ghat_–_Memorial_of_Mahatma_Gandhi.jpg",
+       "why": "The black platform at 07:32 (2022): wreaths, the lamp, frangipani trees, the arcaded wall.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-05/day_p2_platform-front.jpg",
+       "title": "Samadhi of Mahatma Gandhi at Rajghat, Delhi.jpg",
+       "date": "2023-02-13",
+       "author": "Snehrashmi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Samadhi_of_Mahatma_Gandhi_at_Rajghat,_Delhi.jpg",
+       "why": "The platform from the front (2023): grey paving, lawn, cream wall with arches.",
+       "signed": null
+      },
+      {
+       "id": "it05_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-05/day_p3_rajghat-gate.jpg",
+       "title": "Rajghat, the garden and memorials in Delhi 01.jpg",
+       "date": "2019-06-04",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Rajghat,_the_garden_and_memorials_in_Delhi_01.jpg",
+       "why": "The Rajghat gate (2019): red sandstone wall with cut name letters, white iron gate.",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dusk photo of Raj Ghat from 2019 or later was found; the garden closes at dusk. Requested through the Board page notice of P2-584."
+    },
+    "night": {
+     "open": "No free night photo of Raj Ghat or the Ring Road outside it was found. Requested through the Board page notice of P2-584."
+    }
+   }
+  },
+  {
+   "id": "its1_high_court",
+   "district": "IT",
+   "name": "The High Court on Sher Shah Road",
+   "street": "A cream and red sandstone court block with a central dome behind a hedge, a green railing and a car park",
+   "zones": [
+    "IT-S1"
+   ],
+   "areas": [],
+   "note": "Own target of IT-S1 (P2-584). STAND-IN: Commons holds no photo of the Delhi High Court from 2019 or later (only documents and a logo), so the content frames are the Supreme Court of India on Tilak Marg, about 1.5 km away, which has the same dome-and-wings form the block sheet asks for. Confirm the High Court front with an owner photo.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "its1_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/12_city-hall-overview_gta.jpg",
+       "game": "GTA V",
+       "shot": "12",
+       "why": "A civic building seen from the street: the bar for a big institutional front and its dome.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/04_city-hall-covered-entry_gta.jpg",
+       "game": "GTA V",
+       "shot": "04",
+       "why": "A civic entry: the bar for stone steps, columns and a guarded door.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/day_p1_front-railing-cars.jpg",
+       "title": "Supreme Court of India front view 06.jpg",
+       "date": "2019-01-09",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_front_view_06.jpg",
+       "why": "Supreme Court front (2019, stand-in): cream wings with red bands behind a green railing and cars.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/day_p2_dome-close.jpg",
+       "title": "Supreme Court of India.jpg",
+       "date": "2019-12-11",
+       "author": "Subhashish Panigrahi",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India.jpg",
+       "why": "The dome close (2019, stand-in): cream dome on a red sandstone drum with small chhatris.",
+       "signed": null
+      },
+      {
+       "id": "its1_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/day_p3_lawn-hedge.jpg",
+       "title": "Garden of the Supreme Court of India 01.jpg",
+       "date": "2019-07-19",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Supreme_Court_of_India_01.jpg",
+       "why": "The lawn and hedge in front (2019, stand-in).",
+       "signed": null
+      }
+     ]
+    },
+    "dusk": {
+     "wanted": "A dated dusk photo of the Delhi High Court itself.",
+     "frames": [
+      {
+       "id": "its1_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A road in the last light.",
+       "signed": null
+      },
+      {
+       "id": "its1_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park edge in low light.",
+       "signed": null
+      },
+      {
+       "id": "its1_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/IT-S1/dusk_p1_front-haze.jpg",
+       "title": "Supreme Court of India front view 01.jpg",
+       "date": "2019-01-08",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_front_view_01.jpg",
+       "why": "Supreme Court front at 17:38 (2019, stand-in): pale dusk haze, the dome and wings behind cars and a hedge.",
+       "signed": null
+      }
+     ]
+    },
+    "night": {
+     "open": "No free night photo of the court (High or Supreme) from 2019 or later was found. Requested through the Board page notice of P2-584."
+    }
+   }
   }
  ]
 }
