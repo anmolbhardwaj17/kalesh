@@ -188,6 +188,28 @@ static func side_free(i: int, bodies: Array, g: Dictionary, cell: float, shift: 
 	return true
 
 
+## (P2-635) True when a vehicle nobody drives (`still`) stands within `look` metres ahead of body i in its path (its
+## footprint within SIDE_M of i's), whatever stands between them: the queue behind an empty car. Those bodies are the
+## player's, appended after the agents (traffic_player.gd), so the walk from the end stops at the first agent (`k`).
+static func still_ahead(i: int, bodies: Array, look: float) -> bool:
+	var A: Dictionary = bodies[i]
+	var af: Vector3 = A.f
+	var al: Vector3 = A.l
+	for j in range(bodies.size() - 1, -1, -1):
+		var B: Dictionary = bodies[j]
+		if B.has("k"):
+			break
+		if j == i or not B.has("still"):
+			continue
+		var r: Vector3 = (B.p as Vector3) - (A.p as Vector3)
+		if absf(r.y) > 3.0:
+			continue
+		var fwd := r.dot(af)
+		if fwd > 0.0 and fwd <= look and absf(r.dot(al)) < float(A.hw) + side_reach(A, B) + SIDE_M:
+			return true
+	return false
+
+
 ## How far body B's footprint reaches to either side of its middle across A's heading: a turned agent by its turn off
 ## its lane (P2-546), a vehicle nobody drives (`still`, P2-576) by its own heading against A's, whichever way it faces.
 static func side_reach(A: Dictionary, B: Dictionary) -> float:

@@ -118,6 +118,50 @@ func test_on_a_narrow_road_the_traffic_queues_behind_it() -> void:
 	host.free()
 
 
+## (P2-635) A scooter 0.6 m left of its lane's middle stopped behind a car left in the lane (the scan keeps STILL_GAP_M
+## more, so it stands GAP_M + STILL_GAP_M back) and moving over to the lane on its right, keeping its place (0.6 m left
+## of the new lane's middle): its pull-out is judged from the real bumper gap, so the car stops limiting its room. In the
+## 2026-11-28 runs it stood there for the whole watch (the scan's room, 2 m short, said the corner would not clear).
+func test_a_scooter_stopped_behind_a_still_car_pulls_out() -> void:
+	var host := NarrowHost.new()
+	var me := _body(-0.6, 0.0, 0.95, 0.3)
+	me.merge({"lat": 3.9, "bias": 0.6, "from": "s1.2:0", "speed": 0.0, "k": {}})
+	Habits._curve(me, 0.0)
+	host.bodies = [me, _parked(0.0, -(TG.GAP_M + TG.STILL_GAP_M + 0.95 + 2.395), 0.0)]
+	host.grid = TG.grid(host.bodies, 24.0)
+	var fr := TG.free_ahead(0, host.bodies, host.grid, 24.0)
+	t.ok(int(fr.y) == 1, "standing still, the car limits its room (%.2f m)" % fr.x)
+	var ra: Vector2 = Habits.room_ahead(host, me, 0)
+	t.ok(int(ra.y) != 1, "on its pull-out the car no longer does (room %.2f m, body %d)" % [ra.x, int(ra.y)])
+	host.free()
+
+
+## (P2-635) An e-rickshaw at 3.5 m/s behind a scooter slowing to the queue behind an empty car: with the car in its
+## path it stops in the queue first (no look at the lane beside at speed); with no car it swings out past the scooter.
+func test_the_queue_behind_a_still_car_does_not_swing_out_at_speed() -> void:
+	for with_car: bool in [true, false]:
+		var host := NarrowHost.new()
+		host.rng.seed = 7
+		var a := _body(0, 0, 1.42, 0.58)
+		a.merge({"k": {"horn": 0.0, "lane_change": true}, "piece": "s1.1:0", "from": "", "held": false, "wait": 0.0,
+			"horn_at": 0.0, "horn_t": -99.0, "lc": 0.0, "s": 40.0, "speed": 3.5, "mode": "car", "id": 0})
+		var scooter := _body(0.6, -5.0, 0.95, 0.3)
+		scooter.merge({"speed": 0.75, "k": {}})
+		host.bodies = [a, scooter]
+		if with_car:
+			host.bodies.append(_parked(0, -11.0, 0))
+		host.grid = TG.grid(host.bodies, 24.0)
+		Habits.step(host, a, 0, {"kind": "lane", "length": 200.0}, 1.0 / 60.0, 1, 6.2, true)
+		if with_car:
+			t.ok(is_zero_approx(float(a.lc)), "a car left in the lane 11 m ahead: it does not look at the lane beside at speed (lc %.1f)" % a.lc)
+		else:
+			t.ok(float(a.lc) > 0.0, "no car ahead: it looks at the lane beside to pass the slow scooter (lc %.1f)" % a.lc)
+		host.free()
+	t.ok(TG.still_ahead(0, [_body(0, 0), _body(0, -5), _parked(1.2, -20, 0)], TG.LOOK_M), "a still car 20 m ahead, 1.2 m off its middle, is in its path")
+	t.ok(not TG.still_ahead(0, [_body(0, 0), _parked(3.3, -12, 0)], TG.LOOK_M), "one in the lane beside is not")
+	t.ok(not TG.still_ahead(0, [_body(0, 0), _parked(0, 6, 0)], TG.LOOK_M), "nor one behind it")
+
+
 func test_the_traffic_sees_the_player_and_the_car_it_left() -> void:
 	var root := Node3D.new()
 	tree.root.add_child(root)
