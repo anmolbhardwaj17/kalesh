@@ -205,6 +205,14 @@ func attach_tiles(boot := false) -> void:
 	var t0 := Time.get_ticks_msec()
 	while boot and scene != "" and SCENES.has(scene) and current_scene_id() != scene and Time.get_ticks_msec() - t0 < 10000:
 		await get_tree().process_frame
+	# (P2-518) one frame on screen before the city's setup (its script tree and systems hold the main thread about 1.3 s):
+	# the window shows the scene at once instead of after the setup (`--style-off=early_frame`: the A/B)
+	var tf := Time.get_ticks_msec()
+	while boot and Engine.get_frames_drawn() < 1 and Time.get_ticks_msec() - tf < 1500 and not "early_frame" in style_off.split(","):
+		await get_tree().process_frame
+	# (P2-518) the city's script tree (0.7 s of compile) on the main thread while the preload's threads load, not after
+	# them; held here so it stays compiled until the city is made
+	var _city_script: GDScript = load("res://world/world_stream.gd") if boot else null
 	# (P2-509) the boot preload done, with frames running: the city's setup then finds them in the resource cache
 	while boot and load(BOOT_PRELOAD).pending():
 		await get_tree().process_frame
@@ -218,9 +226,16 @@ func attach_tiles(boot := false) -> void:
 	world_ready = false
 	if dir == "":
 		print("game: unknown --tiles=%s (use test, full or a res:// folder), no tiles loaded" % name)
-	elif scene != null and load("res://world/world_stream.gd").attach(scene, dir) != null:
-		load(BOOT_PRELOAD).release()
-		return
+	else:
+		var city_node: Node = load("res://world/world_stream.gd").attach(scene, dir) if scene != null else null
+		if city_node != null:
+			# (P2-518) the preloaded kit textures and prop models stay held until the city is ready: let go at its setup
+			# (before), the kit residency of the first ring loaded them from disk again and its bind waited on them in
+			# an attach step (up to 0.7 s of one frame at boot)
+			while is_instance_valid(city_node) and not bool(city_node.get("booted")) and Time.get_ticks_msec() - t0 < 60000:
+				await get_tree().process_frame
+			load(BOOT_PRELOAD).release()
+			return
 	world_ready = true
 
 

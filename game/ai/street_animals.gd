@@ -25,8 +25,17 @@ var _rng := RandomNumberGenerator.new()
 
 
 func setup(owner_node: Node3D, bounds: AABB) -> void:
+	while not setup_next(owner_node, bounds):
+		pass
+
+
+## (P2-540) One kind of setup() a call (its mesh built and its node entering the tree, the first making the shader's
+## pipelines: both at once took 12 ms in one tick of a zone waking at speed). True when every kind is in.
+func setup_next(owner_node: Node3D, bounds: AABB) -> bool:
 	people = owner_node
 	for kind: String in KINDS:
+		if _mm.has(kind):
+			continue
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = true
@@ -47,6 +56,15 @@ func setup(owner_node: Node3D, bounds: AABB) -> void:
 		add_child(node)
 		_mm[kind] = mm
 		_mat[kind] = mat
+		return _mm.size() == KINDS.size()
+	return true
+
+
+## (P2-540) Every kind's node drawn inside `bounds` (made before their zone woke, they take the zone's box).
+func set_bounds(bounds: AABB) -> void:
+	for n in get_children():
+		if n is GeometryInstance3D:
+			(n as GeometryInstance3D).custom_aabb = bounds
 
 
 ## Lays out every group of the zone (the places a bird or a dog may be); nothing is shown until tick().

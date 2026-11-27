@@ -4,7 +4,10 @@
 ## them with frames still running (GameArgs.attach_tiles polls `pending`, never a blocking load: a main thread that
 ## blocks on a load which needs a renderer flush hangs, P2-216), then the street dressing and the kit materials find them
 ## in the resource cache. Only resource files (models, images): scripts compile where they are first used.
-## Static, main thread only.
+## (P2-518) The parked vehicle models (VehicleSet.warm, 0.4 s on the main thread in the plot dressing's setup before) load
+## on a Thread of their own from the same moment, and `pending` waits for it with frames running: a load that needs a
+## renderer flush finishes on the next frame and never hangs the boot (P2-216; test_worker_safety.gd proves the warm
+## runs with the main thread spinning). The plot dressing's own warm then reads the cache. Static, main thread only.
 extends RefCounted
 
 const PropKinds := preload("res://world/props/prop_kinds.gd")
@@ -19,6 +22,13 @@ static var _held: Array = []
 static var _t0 := 0
 static var _ms := -1
 static var _files := 0
+## The parked models' warm thread (null when none runs) and its start time.
+static var _warm: Thread = null
+static var _warm_ms := -1
+## Frames that ran and were drawn while the boot waited on the loads, and the engine ms of the start and the end.
+static var _polls := 0
+static var _drawn := 0
+static var _end := -1
 
 
 ## The files to preload for a tile folder: every prop kind of its dress.json (the model and the baked maps of its
@@ -49,12 +59,27 @@ static func start(dir: String) -> int:
 	_ms = -1
 	for p: String in _paths:
 		ResourceLoader.load_threaded_request(p)
+	if not "--vehicle-models=off" in OS.get_cmdline_user_args() and not _off("parked"):
+		var vs: GDScript = load("res://vehicles/vehicle_set.gd")
+		_warm = Thread.new()
+		_warm.start(func() -> int:
+			var t := Time.get_ticks_msec()
+			vs.warm("parked")
+			return Time.get_ticks_msec() - t, Thread.PRIORITY_NORMAL)
 	return _paths.size()
 
 
 ## True while a started load still runs (and WAIT_MS has not passed). Never blocks: call it once a frame. When all are
 ## done it takes them from the loader and holds them.
 static func pending() -> bool:
+	_polls += 1
+	_drawn = Engine.get_frames_drawn()
+	_end = Time.get_ticks_msec()
+	if _warm != null:
+		if _warm.is_alive():
+			return true
+		_warm_ms = int(_warm.wait_to_finish())
+		_warm = null
 	if _paths.is_empty():
 		return false
 	for p: String in _paths:
@@ -69,11 +94,21 @@ static func pending() -> bool:
 	return false
 
 
+## True when `--style-off=` names `what` (the A/B of one boot step).
+static func _off(what: String) -> bool:
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--style-off=") and what in a.get_slice("=", 1).split(","):
+			return true
+	return false
+
+
 ## Lets the held resources go (the city's systems hold what they use).
 static func release() -> void:
 	_held = []
 
 
-## {files (loaded), ms (start to all loaded, -1 while loading or never started)}.
+## {files (loaded), ms (start to all loaded, -1 while loading or never started), parkedMs (the parked models' warm on
+## its thread, -1 when none ran), startAtMs and endAtMs (engine ms of the start and the last poll), polls (frames the
+## boot waited) and drawn (frames drawn by the last poll)}.
 static func info() -> Dictionary:
-	return {"files": _files, "ms": _ms}
+	return {"files": _files, "ms": _ms, "parkedMs": _warm_ms, "startAtMs": _t0, "endAtMs": _end, "polls": _polls, "drawn": _drawn}

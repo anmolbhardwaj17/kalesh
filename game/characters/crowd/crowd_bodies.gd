@@ -50,6 +50,8 @@ var _alive := PackedByteArray()
 ## The MultiMesh a person is drawn in now (its RenderingServer id; invalid while hidden): a walker's tick writes there.
 var _rid: Array[RID] = []
 var _next_check := 0
+var _pending: Array[String] = []
+var _bounds := AABB()
 var _cone_dir := Vector3.FORWARD
 var _cone_cos := -2.0
 
@@ -88,23 +90,29 @@ static func _built(path: String) -> Resource:
 
 ## Loads every built body. False (and `error`) when the data or a built file is missing: the caller draws nobody.
 func setup(max_people: int, bounds: AABB) -> bool:
+	if not setup_begin(max_people, bounds):
+		return false
+	while not _pending.is_empty():
+		if not add_next():
+			return false
+	return not bodies.is_empty()
+
+
+## (P2-540) The first half of setup(): the data read, the rows of every person made, no body yet. add_next() then adds
+## one body a call (its bone texture made and its levels' nodes entering the tree, the first making the shader's
+## pipelines: 16 ms in one tick for both as a car came into PD-01). False (and `error`) when the data is missing.
+func setup_begin(max_people: int, bounds: AABB) -> bool:
 	capacity = max_people
+	_bounds = bounds
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
 	if not (data is Dictionary):
 		error = "%s is missing or does not parse" % DATA
 		return false
 	_look_img = Image.create(Looks.ROW_W, capacity, false, Image.FORMAT_RGBAF)
 	_look_tex = ImageTexture.create_from_image(_look_img)
+	_pending.clear()
 	for b: Dictionary in data.get("bodies", []):
-		var path := str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res"
-		if not ResourceLoader.exists(path):
-			error = "body %s is not built (%s): run node tools/characters/crowd_build.mjs" % [b.id, path]
-			return false
-		var built: Dictionary = _built(path).get_meta("crowd", {})
-		if built.is_empty():
-			error = "%s has no crowd data" % path
-			return false
-		_add_body(built, bounds)
+		_pending.append(str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res")
 	for i in capacity:
 		_body.append("")
 		_xf.append(Transform3D.IDENTITY)
@@ -116,7 +124,42 @@ func setup(max_people: int, bounds: AABB) -> bool:
 	_level.fill(-1)
 	_slot.resize(capacity)
 	_alive.resize(capacity)
-	return not bodies.is_empty()
+	return true
+
+
+## (P2-540) Adds the next body of setup_begin(). False (and `error`) when its built file is missing or empty; `pending()`
+## is 0 when every body is in.
+func add_next() -> bool:
+	if _pending.is_empty():
+		return true
+	var path: String = _pending.pop_front()
+	if not ResourceLoader.exists(path):
+		error = "body %s is not built (%s): run node tools/characters/crowd_build.mjs" % [path.get_file().get_basename(), path]
+		return false
+	var built: Dictionary = _built(path).get_meta("crowd", {})
+	if built.is_empty():
+		error = "%s has no crowd data" % path
+		return false
+	_add_body(built, _bounds)
+	return true
+
+
+func pending() -> int:
+	return _pending.size()
+
+
+## (P2-540) True when the next body's file is in memory (its prefetch done, or never asked): add_next() will not wait
+## on a loader thread.
+func next_ready() -> bool:
+	return _pending.is_empty() or ResourceLoader.load_threaded_get_status(_pending[0]) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
+
+
+## (P2-540) Every level's node drawn inside `bounds` (bodies made before their zone woke take the zone's box).
+func set_bounds(bounds: AABB) -> void:
+	_bounds = bounds
+	for id in body_ids:
+		for l: Dictionary in bodies[id].levels:
+			(l.node as GeometryInstance3D).custom_aabb = bounds
 
 
 func _add_body(built: Dictionary, bounds: AABB) -> void:

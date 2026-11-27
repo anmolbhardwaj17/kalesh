@@ -84,6 +84,8 @@ var _hints := {}
 var _bounds := Rect2()
 var _corridor := PackedVector2Array()
 var _poll := 0
+## (P2-540) The crowd's bodies and the animals' nodes made while asleep (people_wake.gd early).
+var _early := false
 ## (P2-517) The end of a wake in slices once the walk grids are done: 0 grids, 1 links, 2 stands (_layout), 3 people
 ## (_fill_si, _fill_pi: the next stand and path to fill), 4 the animals, then awake.
 var _finish := 0
@@ -158,6 +160,8 @@ func _tick(dt: float) -> void:
 			_poll += 1
 			if _poll % 10 == 0:
 				_try_wake(focus)
+			elif not _early and _poll % 10 == 5:
+				_early = Wake.early(self)
 		"waking":
 			Wake.step(self)
 		"awake":

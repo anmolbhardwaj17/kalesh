@@ -179,8 +179,7 @@ func body(a: Dictionary, kit: String) -> void:
 	var m := MeshInstance3D.new()
 	m.name = "Agent%d" % a.id
 	m.mesh = Bodies.mesh_for(a, int(opts.get("seed", 7)), kit, str(opts.get("mesh", "")) == "parked", models_used)
-	m.visible = false
-	m.visibility_range_end = 420.0
+	Bodies.dress(m, a)
 	add_child(m)
 	Solid.attach(m, float(a.hl), float(a.hw), Solid.height_of(a))
 	a.node = m
@@ -564,6 +563,7 @@ func _auto(dt: float) -> void:
 		if Vector2(focus.x - zone.centre.x, focus.z - zone.centre.z).length() > float(zone.d.get("sleep_m", 700.0)):
 			stop()
 		return
+	Bodies.early(self)
 	for id: String in Zone.zones():
 		var z: Dictionary = Zone.zones()[id]
 		var c := Zone.km_world(z.centre_km, Vector2(float(off[0]), float(off[1])))

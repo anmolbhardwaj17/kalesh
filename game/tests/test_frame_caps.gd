@@ -106,3 +106,76 @@ func test_tree_trim_only_where_the_heads_changed() -> void:
 	t.ok((g1.mm as MultiMesh).buffer == (Veg.trim_buffer(g1.orig, b, ext).buf as PackedFloat32Array), "the second cell is trimmed for its new head")
 	t.ok(int(veg.trimmed) > cut, "the count of trimmed trees keeps the skipped cell's (%d, was %d)" % [veg.trimmed, cut])
 	holder.free()
+
+
+## P2-540: a traffic body of a delivered model shares the model's mesh (no copy read back from the GPU) with its paint
+## as surface overrides and the headlamp pool as a child; the kinds whose first body costs a frame (stand-in shapes,
+## procedural models) are named, and warming one puts its body on the shelf without using up an agent id.
+func test_traffic_bodies_share_meshes_and_warm_costly_kinds() -> void:
+	var Bodies: GDScript = load("res://ai/traffic_bodies.gd")
+	var Pool: GDScript = load("res://vehicles/headlight_pool.gd")
+	t.ok(Bodies.costly("cycle_rick") and Bodies.costly("erick") and Bodies.costly("bus"), "stand-in shapes and the procedural bus are costly")
+	t.ok(not Bodies.costly("auto") and not Bodies.costly("car"), "delivered model kinds are not")
+	var a := {"id": 3, "k": Bodies.kind("bus"), "hl": 6.0, "hw": 1.3}
+	var mesh: Mesh = Bodies.mesh_for(a, 7, "", false, {})
+	t.ok(mesh != null and a.get("mats") is Array and (a.mats as Array).size() == mesh.get_surface_count(), "one paint material a surface (%d)" % mesh.get_surface_count())
+	var b := {"id": 4, "k": Bodies.kind("bus"), "hl": 6.0, "hw": 1.3}
+	t.ok(Bodies.mesh_for(b, 7, "", false, {}) == mesh, "every body of the model shares its mesh")
+	var m := MeshInstance3D.new()
+	m.mesh = mesh
+	Bodies.dress(m, a)
+	var pool := m.get_node_or_null("pool") as MeshInstance3D
+	t.ok(pool != null and (pool.mesh as ArrayMesh).surface_get_material(0).shader == Pool.SHADER, "the pool is a child on the pool shader")
+	t.ok(pool != null and pool.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and not m.visible, "it casts no shadow; the body starts hidden")
+	t.ok(m.get_surface_override_material(0) != null, "the paint is set on the node")
+	t.ok(not a.has("mats") and not a.has("pool"), "the agent keeps no dressing")
+	t.ok(Pool.quad(6.0, false) == Pool.quad(6.0, false), "the pool quad is cached per size")
+	m.free()
+	var fake := _ShelfStub.new()
+	var warmed: Variant = Bodies.get("_early")
+	if warmed is Dictionary:
+		(warmed as Dictionary).erase("cycle_rick")
+	t.ok(Bodies.warm(fake, "cycle_rick") and fake.spared == ["cycle_rick"] and fake._next_id == 10, "a costly kind's first body goes on the shelf, the agent id given back")
+	t.ok(not Bodies.warm(fake, "cycle_rick") and not Bodies.warm(fake, "auto"), "once a game, and never for a cheap kind")
+	fake.free()
+
+
+class _ShelfStub extends Node:
+	var _next_id := 10
+	var spared: Array[String] = []
+
+	func spare(id: String) -> void:
+		spared.append(id)
+		_next_id += 1
+
+
+## P2-540: the crowd's bodies made one a call (setup_begin, add_next) are the bodies setup() makes at once, and the
+## animals' kinds one a call likewise.
+func test_crowd_bodies_and_animals_made_a_part_a_call() -> void:
+	var Crowd: GDScript = load("res://characters/crowd/crowd_bodies.gd")
+	var Animals: GDScript = load("res://ai/street_animals.gd")
+	var box := AABB(Vector3(-50, -10, -50), Vector3(100, 40, 100))
+	var all: Node3D = Crowd.new()
+	tree.root.add_child(all)
+	t.ok(all.setup(16, box), "setup makes every body")
+	var parts: Node3D = Crowd.new()
+	tree.root.add_child(parts)
+	t.ok(parts.setup_begin(16, box) and parts.pending() == (all.body_ids as Array).size() and (parts.body_ids as Array).is_empty(), "begin makes no body yet (%d pending)" % parts.pending())
+	var calls := 0
+	while parts.pending() > 0 and calls < 10:
+		t.ok(parts.next_ready() and parts.add_next(), "a body a call")
+		calls += 1
+	t.ok(parts.body_ids == all.body_ids and parts.capacity == 16, "the same bodies (%s)" % [parts.body_ids])
+	var other := AABB(Vector3(1000, 0, 1000), Vector3(10, 10, 10))
+	parts.set_bounds(other)
+	t.ok((parts.get_child(0) as GeometryInstance3D).custom_aabb == other, "a zone's box is set on every level")
+	var an: Node3D = Animals.new()
+	tree.root.add_child(an)
+	var n := 0
+	while not an.setup_next(null, box) and n < 10:
+		n += 1
+	t.ok(an.get_child_count() == Animals.KINDS.size() and n == Animals.KINDS.size() - 1, "one animal kind a call (%d nodes)" % an.get_child_count())
+	an.set_bounds(other)
+	t.ok((an.get_child(0) as GeometryInstance3D).custom_aabb == other, "the animals take the zone's box too")
+	for x: Node in [all, parts, an]:
+		x.free()
