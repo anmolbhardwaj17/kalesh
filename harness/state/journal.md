@@ -1179,3 +1179,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 03:02 [P2-641] start (attempt 1): Main red: bake purity test fails on groundclass.test.ts and roadstyle.test.ts reading files
 - 2026-11-28 03:02 [P2-587] start (attempt 1): District reference, Jamna paar: area sheets, layout studies and dated photos for JP-01, JP-02, JP-03, JP-04
 - 2026-11-28 03:03 [P2-488] start (attempt 1): Reel engine cleanup and the harness/cine offline library: one path, no border, no slow playback
+- 2026-11-28 03:05 [P2-641] done: The disk-reading checks of groundclass.test.ts and roadstyle.test.ts move to groundclass.test.mjs and roadstyle.test.mjs beside them with the same assertions; the purity rule is unchanged. Checked (orchestrator): purity, groundclass and roadstyle 5 files 11/11; purity failed before on 2 node:fs imports. PR #377.

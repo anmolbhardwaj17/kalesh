@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T21:33:40.680Z",
+  "updated": "2026-11-27T21:35:01.168Z",
   "phases": [
     {
       "id": "P0",
@@ -25059,12 +25059,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T21:31:17.475Z",
       "type": "bug",
-      "started": "2026-11-27T21:32:37.380Z"
+      "started": "2026-11-27T21:32:37.380Z",
+      "done": "2026-11-27T21:35:01.146Z",
+      "summary": "The disk-reading checks of groundclass.test.ts and roadstyle.test.ts move to groundclass.test.mjs and roadstyle.test.mjs beside them with the same assertions; the purity rule is unchanged. Checked (orchestrator): purity, groundclass and roadstyle 5 files 11/11; purity failed before on 2 node:fs imports. PR #377.",
+      "commit": "72e9aac3d"
     },
     {
       "id": "P2-642",
