@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T05:49:12.215Z",
+  "updated": "2026-11-27T05:55:26.730Z",
   "phases": [
     {
       "id": "P0",
@@ -21865,6 +21865,29 @@
       "notes": [],
       "created": "2026-11-27T05:49:12.214Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-530",
+      "phase": "P2",
+      "title": "Car lane: small car rig left over: row cost, full lock end stop, steering rack and tie rods",
+      "desc": "P2-527 left over. Run platform_row_cost with hatch_mule and van_mule (ratio to the mule row). Add a steering end stop so the hatch's inner tyre clears the lower arm at full lock plus full bump (today 18 vertices, 18.3 mm deep). Steering rack and tie rods on every rig kind.",
+      "accept": [
+        "platform_row_cost for hatch_mule and van_mule printed within the 1.35 line",
+        "test_rig_mono: 0 vertices in the tyre at full lock plus bump",
+        "rack and tie rods turn with the knuckles in lock shots, nothing poking through",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
+        "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "task",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T05:55:26.729Z",
+      "type": "vehicle"
     }
   ]
 }
