@@ -1,6 +1,6 @@
 {
  "_doc": "The nine rough views of RP-96 step 1 (scenario city_rough_views, P2-553): each grey fly place with the car lane at grade nearest it (tools/fixtures/gen_far_routes.mjs), where the view is staged.",
- "compositeHash": "0f00522c911119",
+ "compositeHash": "1afa089160c8bc",
  "places": [
   {
    "id": "ix_ridge_cross",

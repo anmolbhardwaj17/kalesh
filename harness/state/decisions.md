@@ -788,3 +788,6 @@ By: planner P2-486.
 
 ## 2026-11-28 Station cinemas placed (P2-585)
 Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, tile -5_-15), not ST-03 or ST-05 as ZONE_BATCHES.md guessed. Imperial Cinema goes at the west end of ST-03 on Main Bazar near Chuna Mandi (not in OSM; estimate 28.6408, 77.2108); the ST-03 zone sheet (P2-604) confirms the spot. Why: OSM and the real street decide.
+
+## 2026-11-28 Frame trees (P2-473)
+Avenue spacing by zone set and road class: Lutyens 11 m, parks and ruins 13 m, primary and trunk 13 m, secondary 15 m, tertiary 19 m, minor 27 m, market 30 to 46 m, river and rail 22 to 34 m; uneven (0.8 to 1.3 times) with about 1 in 8 spots open. Median rows only in planters 3.2 m wide or more on arterials and the Lutyens sets. Fill only in parks, ruins, bungalow compounds, government and campus land and open ground, never in plots of other sets (P2-475 builds those). ridge_forest is left to P2-557; the airfield gets none. Why: owner bar "trees in every area" and real Delhi avenues, without planting where the frame buildings will stand.
