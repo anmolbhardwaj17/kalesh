@@ -10,6 +10,7 @@
  "name": "Maroota Aalu 800 (imported body)",
  "drop": [],
  "erase": [
+   {"pieces": true, "at": [0.289, 0.915, -0.271], "size": [0.02, 0.02, 0.02], "max_m": 0.06, "parts": "^steering_steering\\.1_", "_why": "P2-630: the maker S on the steering hub (steering.1, 760 triangles, 0.047 m)"},
   {"pieces": true, "at": [0, 0.70, -1.65], "size": [0.14, 0.14, 0.1], "max_m": 0.13, "parts": "^chassis_(chassis\\.3|seat\\.0)_", "_why": "the maker's S in the grille: its chrome (seat.0, 1,300 triangles, 0.1 m) and the black plate behind it (chassis.3, 2,005 triangles, 0.121 m)"},
   {"pieces": true, "at": [0.002, 0.879, 1.706], "size": [0.09, 0.09, 0.05], "max_m": 0.08, "parts": "^glass_steering\\.1_", "_why": "the maker's S on the tailgate (760 triangles, 0.068 m)"},
   {"pieces": true, "at": [-0.38, 0.897, 1.678], "size": [0.16, 0.05, 0.05], "max_m": 0.08, "parts": "^glass_steering\\.1_", "_why": "the model name in chrome letters on the tailgate's left (four pieces of 0.034 to 0.071 m)"},
@@ -42,7 +43,7 @@
  "flange": "cut",
  "belt_y": 0.92,
  "gentle": {
-   "cabin": {"eye": [0.288,1.127,1.311], "split_z": 1.511, "err": 0.0004, "rear_err": 0.003, "max_ahead": 28000, "max_behind": 6000}, "_cabin_doc": "P2-630: the cockpit view's cabin (intake.mjs gentleCut): cut with its open borders locked, ahead of split_z (the driver's eye z plus 0.2 m: dashboard, wheel, binnacle, front headliner) at err, behind it at rear_err, each stopped at max_ahead or max_behind; eye (the pack's eye_driver mount) keeps what the driver sees in the hidden part strip. The old free-border cut to 10,000 (interior) left the dash, wheel and gauges jagged at 0.5 to 1 m.",
+   "cabin": {"eye": [0.288,1.127,1.311], "split_z": 1.511, "err": 0.0004, "rear_err": 0.003, "max_ahead": 40000, "max_behind": 8000}, "_cabin_doc": "P2-630: the cockpit view's cabin (intake.mjs gentleCut): cut with its open borders locked, ahead of split_z (the driver's eye z plus 0.2 m: dashboard, wheel, binnacle, front headliner) at err, behind it at rear_err, each stopped at max_ahead or max_behind; eye (the pack's eye_driver mount) keeps what the driver sees in the hidden part strip. The old free-border cut to 10,000 (interior) left the dash, wheel and gauges jagged at 0.5 to 1 m.",
   "sides": {"push_m": 0.008, "sheet_m": 0.003, "gap_m": 0.0005, "skin_m": 0.008},
   "corners": 0,
   "err": 0.00008,

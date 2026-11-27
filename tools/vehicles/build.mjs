@@ -678,8 +678,9 @@ function directions() {
  * triangle against the body's (what a shut door hides, the aperture and the shut faces, stays for the open door).
  * `eyes` (P2-630, the body intake's cockpit view): points inside the car; a triangle no outside ray reaches is kept
  * when one of them sees its face (the gauge faces, the wheel's hub and the binnacle's hood face the driver behind the
- * seats, and no ray from outside the car reaches them). */
-export function stripHidden(m, group = null, noFlip = false, eyes = null) {
+ * seats, and no ray from outside the car reaches them). `eyeTris` (one byte a triangle) limits that to the marked
+ * triangles (the cabin's: the panels keep what the outside rays alone keep, so the traffic levels cut from them stay). */
+export function stripHidden(m, group = null, noFlip = false, eyes = null, eyeTris = null) {
   const cls = (i) => m.v[i * STRIDE + 11];
   const nt = m.idx.length / 3;
   const positions = positionsOf(m);
@@ -779,7 +780,7 @@ export function stripHidden(m, group = null, noFlip = false, eyes = null) {
       if (front && (back || !ds)) break;
     }
     // P2-630: the driver's eye sees the face (its front, or the back of a double-sided face) with nothing opaque between
-    if (!front && !back && eyes) {
+    if (!front && !back && eyes && (!eyeTris || eyeTris[t])) {
       for (const e of eyes) {
         for (const p of samples) {
           const toEye = e.clone().sub(p);

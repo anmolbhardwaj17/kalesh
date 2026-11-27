@@ -320,8 +320,10 @@ export async function buildBody(id, opts = {}) {
   const group = new Int32Array(m.idx.length / 3);
   for (let t = 0; t < group.length; t++) group[t] = groupOfPart[partOfTri(m, m.idx, t)];
   // P2-630: the driver's eye (gentle.cabin.eye, pack space: the pack's eye_driver mount) keeps what the cockpit view sees
+  // (the cabin's triangles only: the panels' strip stays as it was, so the traffic levels cut from them do too)
   const eyes = GENTLE && GENTLE.cabin && GENTLE.cabin.eye ? [new THREE.Vector3(...GENTLE.cabin.eye)] : null;
-  const hid = RAW || (GENTLE && GENTLE.strip === false) ? { idx: m.idx } : stripHidden(m, group, true, eyes);
+  const eyeTris = eyes ? Uint8Array.from({ length: m.idx.length / 3 }, (_, t) => (order[partOfTri(m, m.idx, t)].startsWith('interior') ? 1 : 0)) : null;
+  const hid = RAW || (GENTLE && GENTLE.strip === false) ? { idx: m.idx } : stripHidden(m, group, true, eyes, eyeTris);
   m = GENTLE ? compactLocked(m, hid.idx) : compact(m, hid.idx);
   report.visible = m.idx.length / 3;
   let lv0 = byPart(m, m.idx, order.length);
@@ -685,9 +687,12 @@ export function gentleCut(m, order, g) {
       const shared = new Set(ahead);
       const lock2 = Uint8Array.from(ll.lock);
       for (const v of behind) if (shared.has(v)) lock2[v] = 1;
+      // a cabin of many small loose pieces (the Tribe's) stalls over its count even then: the last step is the count
+      // cut of the old path (simplifyPart), on what the bounded pass left, so the pack stays within its cap
       const fit = (ix, n, e) => {
         if (!n || ix.length / 3 <= n) return ix;
-        return MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, lock2, n * 3, e)[0];
+        const out = MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, attrs, 10, WEIGHTS, lock2, n * 3, e)[0];
+        return out.length / 3 <= n * 1.1 ? out : simplifyPart(m, out, n).idx;
       };
       // the seats and the rear cabin, behind the driver and seen past the head rests only, may go coarser (rear_max_err)
       const a = ahead.length ? fit(cut(Uint32Array.from(ahead), cc.err ?? 0.0003, cc.max_ahead ?? 0), cc.max_ahead ?? 0, cc.max_err ?? 0.002) : [];
@@ -806,11 +811,14 @@ export function compactLocked(m, idx, lock = m.lock) {
 
 /** The gentle second cut: `total` shared over the parts by their size, borders locked, the error at most g.max_err. */
 export function gentleShare(m, order, parts, total, g) {
-  // the cabin is never cut here: its triangles come off the total first (P2-630), so the panels share the rest
+  // the cabin is never cut here: its triangles come off the total first (P2-630), so the panels share the rest; or
+  // g.shell names the panels' total (P2-630 round 2: the Bichhoo's and the Tribe's panels as before the cabin cut, as
+  // the old share gave them, total times panels over panels plus the old 9,000 cabin: the traffic levels are cut from
+  // these panels, and level 1's shell keeps its joints)
   const cabinOf = order.reduce((s, p, pi) => s + (p.startsWith('interior') ? parts[pi].length / 3 : 0), 0);
   const ids = order.filter((p, pi) => parts[pi].length && !p.startsWith('interior'));
   const avail = Object.fromEntries(order.map((p, pi) => [p, parts[pi].length / 3]));
-  const tgt = share(ids, avail, avail, Math.max(0, total - cabinOf));
+  const tgt = share(ids, avail, avail, g.shell ?? Math.max(0, total - cabinOf));
   const pos = positionsOf(m);
   const attrs = attrsOf(m);
   return parts.map((idx, pi) => {

@@ -15,6 +15,7 @@
   "name": "Maroota Ekko (imported body)",
   "drop": [],
   "erase": [
+    {"pieces": true, "at": [0.303, 1.176, -0.685], "size": [0.02, 0.02, 0.02], "max_m": 0.06, "parts": "^EECO_IN_STEERING_WHEEL_MESH_chrome_", "_why": "P2-630: the maker S on the steering hub (its chrome piece, 1,582 triangles, 0.049 m)"},
     {
       "pieces": true,
       "at": [
@@ -798,7 +799,7 @@
     "_doc": "Seats from the file's cushions (front y 0.74 at z -0.42, the right hand drive at +x; the middle row's backs at z 0.72); frames at the file's axles (z -1.17 and 1.18)."
   },
   "gentle": {
-    "cabin": {"eye": [0.301,1.384,0.973], "split_z": 1.173, "err": 0.0004, "rear_err": 0.003, "max_ahead": 28000, "max_behind": 6000}, "_cabin_doc": "P2-630: the cockpit view's cabin (intake.mjs gentleCut): cut with its open borders locked, ahead of split_z (the driver's eye z plus 0.2 m: dashboard, wheel, binnacle, front headliner) at err, behind it at rear_err, each stopped at max_ahead or max_behind; eye (the pack's eye_driver mount) keeps what the driver sees in the hidden part strip. The old free-border cut to 10,000 (interior) left the dash, wheel and gauges jagged at 0.5 to 1 m.",
+    "cabin": {"eye": [0.301,1.384,0.973], "split_z": 1.173, "err": 0.0004, "rear_err": 0.003, "max_ahead": 40000, "max_behind": 8000}, "_cabin_doc": "P2-630: the cockpit view's cabin (intake.mjs gentleCut): cut with its open borders locked, ahead of split_z (the driver's eye z plus 0.2 m: dashboard, wheel, binnacle, front headliner) at err, behind it at rear_err, each stopped at max_ahead or max_behind; eye (the pack's eye_driver mount) keeps what the driver sees in the hidden part strip. The old free-border cut to 10,000 (interior) left the dash, wheel and gauges jagged at 0.5 to 1 m.",
     "sides": {
       "push_m": 0.008,
       "sheet_m": 0.003,
