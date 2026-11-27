@@ -1,0 +1,20 @@
+{
+  "_doc": "Body mule_hatch (P2-447): the plain box test body of the mono_fwd chassis, numbers only, at the Balloono's sheet (the 2022 Baleno: wheelbase 2.52 m, tracks 1.51 and 1.515 m, ground clearance 0.17 m, 195/55 R16 tyres, 3.99 by 1.745 by 1.50 m). The vehicle draws the plain box sized from the needs, so the chassis drives before any import. mass_kg is the shell, trim and seats: with the chassis's 380 kg it makes the Baleno's 955 kg kerb mass. drag_area_m2: Cd about 0.33 times about 2.2 m2. exhaust_exit_m: the tip under the rear bumper (rear right on the hatch, rear left on the van). The fields are as mule_suv's (body_needs.gd).",
+  "id": "mule_hatch",
+  "name": "Mule hatch (plain box test body)",
+  "draw": "box",
+  "needs": {
+    "wheelbase_m": 2.52,
+    "track_front_m": 1.51,
+    "track_rear_m": 1.515,
+    "sill_clearance_m": 0.17,
+    "mass_kg": 575,
+    "mass_centre": {"height_m": 0.58, "behind_front_axle_m": 1.25},
+    "box_m": [1.745, 1.33, 3.99],
+    "drag_area_m2": 0.73,
+    "arch_radius_m": 0.35,
+    "tyre_radius_m": 0.31,
+    "tyre_width_m": 0.195,
+    "exhaust_exit_m": [0.5, 0.2, 0.01]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "_doc": "Chassis spec van_rwd (harness/design/VEHICLE_PLATFORM.md section 2, P2-447): a small one box van, the engine under the front seats, rear drive through a live axle on leaf springs (the Ekko on the Eeco, P2-446). The shell is the body's mass; this file is the running gear. Its fit ranges hold the van_ekko sheet with at least 3 percent to spare (game/tests/test_small_chassis.gd prints the table). The car file picks the engine (engine: <id>); the engine entry carries its own gearbox (a stand-in set: no published ratios were found). Units: metres, kilograms, newtons, seconds, rpm. Front is -Z, right is +X, up is +Y, never mirrored. Ranges are [low, high].",
+  "id": "van_rwd",
+  "name": "Small van, engine under the front seats, rear drive",
+  "fit": {
+    "_doc": "From the van_ekko sheet: wheelbase 2.35 m, tracks 1.28 and 1.29 m, ground clearance 0.16 m, tyre radius 0.292 m (155 R13 LT); each range reaches at least 3 percent past them.",
+    "wheelbase_m": [2.25, 2.45],
+    "track_front_m": [1.22, 1.36],
+    "track_rear_m": [1.22, 1.36],
+    "ground_clearance_m": [0.15, 0.20],
+    "tyre_radius_m": [0.27, 0.31]
+  },
+  "mass": {
+    "_doc": "kg is the running gear without the shell; front_share: the engine sits under the front seats, behind the front axle, and the live axle and leaf springs at the rear.",
+    "kg": 360,
+    "centre_height_m": 0.42,
+    "front_share": 0.62,
+    "unsprung_corner_kg": 32
+  },
+  "front": {
+    "kind": "macpherson_coil",
+    "ride_hz": 1.4,
+    "damping_bump": 0.28,
+    "damping_rebound": 0.55,
+    "travel_bump_m": 0.08,
+    "travel_droop_m": 0.09,
+    "anti_roll_n_per_m": 12000,
+    "bump_stop": {"last_m": 0.02, "rate_x": 4}
+  },
+  "rear": {
+    "kind": "live_axle_leaf",
+    "ride_hz": 1.6,
+    "damping_bump": 0.28,
+    "damping_rebound": 0.55,
+    "travel_bump_m": 0.09,
+    "travel_droop_m": 0.10,
+    "anti_roll_n_per_m": 3000,
+    "bump_stop": {"last_m": 0.02, "rate_x": 4}
+  },
+  "roll": {"_doc": "A tall van leans more; the live axle's roll centre is high behind.", "deg_per_g": 6.5, "axis_height_m": 0.25},
+  "pitch": {"anti_dive": 0.1},
+  "steering": {
+    "_doc": "turning_circle_m kerb to kerb (Eeco 4.5 m radius); the rest as ladder_suv.",
+    "turning_circle_m": 9.0,
+    "ackermann": 0.5,
+    "rate_rad_s": 1.1,
+    "return_rad_s": 1.85,
+    "cut_max": 0.6,
+    "cut_kmh": 170
+  },
+  "engine": "k12n_eeco",
+  "engines": {
+    "k12n_eeco": {
+      "_doc": "1.2 K12N petrol four of the Eeco: 59.4 kW at 6,000 rpm, 104.4 N m at 3,000 rpm (van_ekko sheet). Gearbox: a stand-in 5-speed with a direct 4th (no published ratios found).",
+      "idle_rpm": 800,
+      "redline_rpm": 6300,
+      "torque_nm": [[800, 72], [1500, 90], [2200, 100], [3000, 104.4], [4000, 103], [5000, 99], [6000, 94.5], [6300, 88]],
+      "engine_brake_nm": 25,
+      "cylinders": 4,
+      "fuel": "petrol",
+      "gearbox": {"ratios": [3.579, 2.081, 1.397, 1.0, 0.858], "reverse": 3.727, "final_drive": 4.3, "efficiency": 0.9,
+        "shift_up_rpm": 6000, "shift_down_rpm": 2200, "shift_time_s": 0.3, "launch_rpm": 1800}
+    }
+  },
+  "gearbox": {
+    "_doc": "The default engine's box.",
+    "ratios": [3.579, 2.081, 1.397, 1.0, 0.858],
+    "reverse": 3.727,
+    "final_drive": 4.3,
+    "efficiency": 0.9,
+    "shift_up_rpm": 6000,
+    "shift_down_rpm": 2200,
+    "shift_time_s": 0.3,
+    "launch_rpm": 1800
+  },
+  "drive": {"layout": "rear", "front_share": 0.0},
+  "wheels": {
+    "tyre": "155 R13 LT",
+    "radius_m": 0.292,
+    "width_m": 0.155,
+    "rim": "13 x 4.5",
+    "mass_kg": 14
+  },
+  "tyres": {
+    "_doc": "Narrow light truck tyres: a little less grip than the hatch.",
+    "grip_front": 0.98,
+    "grip_rear": 0.95,
+    "grip_handbrake": 0.5,
+    "side_front": 1.1,
+    "side_rear": 1.0,
+    "side_damp": 0.2
+  },
+  "brakes": {
+    "_doc": "No published stop for the Eeco (sheet); front discs, rear drums: a little longer than the hatch.",
+    "stop_from_100_m": 47,
+    "front_share": 0.65,
+    "handbrake_share_of_rear": 0.5,
+    "disc_m": 0.22
+  },
+  "drag": {"rolling": 0.014},
+  "exhaust": {"pipes": 1, "side": "rear_left", "tip_m": 0.045, "sound": "small petrol four, buzzy under the seats"}
+}
