@@ -632,3 +632,7 @@ By: builder P2-531.
 Decision: the hatch's inner tyre cleared its lower arm at full lock plus full bump by a longer neck on the strut rig's lower arm (`rig_mono.gd LOWER_NECK` 0.19 m, was the ladder's 0.14), not by less lock: the turning circle stays the Baleno's 9.6 m and the rack's end stop is the travel at the tune's full lock (the physics' own limit, `drive_input.gd` clamps steer to max_steer). The monocoque rigs draw a rack behind the axle, sliding rack ends with boots and two tie rods (`rig_steer.gd`): their budget becomes 23 draw calls and 5,100 gear triangles (was 20 and 4,500; the car's 24 call and 40,000 triangle lines are unchanged). A drawn tie rod stretches up to 6.5 percent at full droop and lock, as the arms do (the physics moves the hub straight). The ladder rig has no linkage yet: its lower arm brackets (z -0.2 to +0.2 under the rails) and rails leave no path for a rod inside the rim's cavity; a follow-up opens the brackets.
 Why: cutting the lock to clear the arm needed under 80 percent of it (a far bigger turning circle than any real hatch); a real strut arm has a long narrow ball joint tongue.
 By: builder P2-530.
+
+## 2026-11-27 P2-512 not merged
+- Decision: P2-512 (generated binaries out of git) is built on its branch but not merged; the measured cause of repo growth is look_proof task shots and map renders, now P2-536.
+- Why: repogrowth.mjs showed 112.5 MB a day, of which the generated tile sets are 1.1 MB. Three git hooks and a shared store on every commit for 1 percent is not worth the risk to the three worktrees.
