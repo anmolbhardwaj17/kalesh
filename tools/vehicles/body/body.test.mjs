@@ -15,7 +15,7 @@ import { centreOffset, holesOf, loadLevel, shadeView, specksOf, VIEWS } from './
 import { planesOf, validate } from './map.mjs';
 import { hingeOf, slideOf } from './measure.mjs';
 import { emitterOf, lampRoles } from './lamps.mjs';
-import { recolour } from './intake.mjs';
+import { driverMark, recolour } from './intake.mjs';
 import { fitWheels, nearWheel } from './wheel.mjs';
 import * as THREE from 'three';
 
@@ -471,5 +471,16 @@ describe('recolour and the hub node (P2-450)', () => {
     expect(inner(stripHidden(buffer(P, [...box, ...panel]), null, true, eye).idx)).toBe(6);
     // an eye behind the panel's back sees no face of a one-sided panel
     expect(inner(stripHidden(buffer(P, [...box, ...panel]), null, true, [new THREE.Vector3(0, 0, -0.6)]).idx)).toBe(0);
+  });
+
+  it('stands a hub cover facing the driver 3 mm proud of the relief under it (P2-638: marks end driver)', () => {
+    // a hub plate 0.2 m square facing +z at z 0 (either winding), a 5 mm relief in its middle, the eye up and behind
+    const verts = [[-0.1, -0.1, 0], [0.1, -0.1, 0], [0.1, 0.1, 0], [-0.1, 0.1, 0], [-0.02, -0.02, 0.005], [0.02, -0.02, 0.005], [0.02, 0.02, 0.005], [-0.02, 0.02, 0.005]];
+    const idx = [0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6];
+    const map = { gentle: { cabin: { eye: [0, 0.25, 0.6] } } };
+    const mk = driverMark({ id: 'badge_hub', cell: 'maroota', on: 'interior', at3: [0, 0, 0], size: [0.08, 0.07] }, map, ['interior'], [[{ verts, idx }]], (p) => p);
+    expect(mk.dir[2]).toBeGreaterThan(0.999);
+    expect(mk.centre[2]).toBeCloseTo(0.005 + 0.003 + 0.002, 4);
+    expect(mk.size).toEqual([0.08, 0.07]);
   });
 });

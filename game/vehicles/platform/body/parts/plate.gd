@@ -5,7 +5,7 @@
 ## its sides on a clear texel so only the letters show near; class 3 (bright metal).
 ## spec: {idx, centre (pack space, the face's centre), dir (the face's outward normal, +-Z), size: [w, h] (m),
 ##        thick (m), kind: plate | badge, cell: the sheet cell of a badge (badge: KHATARA, word: BICHHOO, mark: the
-##        Mahabali mark; maroota: the Maroota mark of the imported family cars, P2-535; P2-344 round 2), bend (P2-467: level 0 a 5 cm grid that the dents bend; the imported packs'
+##        Mahabali mark; maroota: the Maroota mark of the imported family cars, P2-535; mark_cap: the Mahabali mark on an opaque disc, a steering hub's cover, P2-638; P2-344 round 2), bend (P2-467: level 0 a 5 cm grid that the dents bend; the imported packs'
 ##        marks, pack_import.gd: the code-built fixtures keep the slab inside their budgets)}. Answers {levels: [4 level arrays], tris}. Levels 1 and 2 an untextured
 ## slab, level 3 the same (the far proxy keeps the plate's white). No class_name: loaded by path.
 extends RefCounted
@@ -56,7 +56,7 @@ static func build(spec: Dictionary) -> Dictionary:
 ## move each vertex by the field at its point, so a plate on a crushed bumper bends with it instead of staying a flat
 ## card over the folds (the sides share the face's edge points, so the slab stays closed when it bends).
 static func _slab(g: Geo, hw: float, hh: float, t: float, badge: bool, tex: bool, cell_name := "badge", bend := false) -> void:
-	var cells := {"badge": Sheet.BADGE, "word": Sheet.WORD, "mark": Sheet.MARK, "maroota": Sheet.MAROOTA}
+	var cells := {"badge": Sheet.BADGE, "word": Sheet.WORD, "mark": Sheet.MARK, "maroota": Sheet.MAROOTA, "mark_cap": Sheet.MARK_CAP}
 	var cell := Sheet.uv_rect(cells.get(cell_name, Sheet.BADGE) if badge else Sheet.PLATE)
 	var cls := CLS_METAL if badge else CLS_PLATE
 	var flag := (TEXTURED + (CUT if badge else 0)) if tex else 0
