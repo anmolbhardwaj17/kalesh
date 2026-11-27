@@ -35,13 +35,18 @@ export function loadWorld(gameDir, rect, margin = 100) {
   const idx = tileIndex(gameDir);
   if (!idx) throw new Error(`no baked tiles in ${path.join(gameDir, 'world', 'tiles')} (npm run bake)`);
   const size = idx.size ?? 250;
-  const files = new Map((idx.tiles || []).map((t) => [t.id, t.file]));
+  const files = new Map((idx.tiles || []).map((t) => [t.id, path.join('tiles', t.file)]));
+  // (P2-469) a tile the pilot set does not have comes from the composite city (world/tiles_city/index.json, the frame
+  // tiles of the whole map; its files are relative to world/), so a walk can run in a frame zone. Pilot tiles stay
+  // the pilot set's own.
+  const city = readJ(path.join(gameDir, 'world', 'tiles_city', 'index.json'));
+  if (city) for (const t of city.tiles || []) if (!files.has(t.id)) files.set(t.id, t.file);
   const tiles = [];
   const origins = {};
   for (const id of tilesOver(rect, size, margin)) {
     const f = files.get(id);
     if (!f) continue;
-    const t = readTile(fs.readFileSync(path.join(gameDir, 'world', 'tiles', f)));
+    const t = readTile(fs.readFileSync(path.join(gameDir, 'world', f)));
     origins[id] = t.origin;
     tiles.push(t);
   }

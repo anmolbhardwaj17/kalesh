@@ -1,0 +1,562 @@
+{
+ "area": "bazaar_dastarkhwan",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Seekh Kebab Corner",
+    "deva": "सीख कबाब कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Shami Kebab Wale",
+    "deva": "शामी कबाब वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Bihari Kebab House",
+    "deva": "बिहारी कबाब हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Galouti Aur Paratha",
+    "deva": "गलौटी और पराठा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Tikka Tandoor Point",
+    "deva": "टिक्का तंदूर पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Boti Kebab, Fresh Coal",
+    "deva": "बोटी कबाब, ताज़ा कोयला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Chicken Tikka Ready",
+    "deva": "चिकन टिक्का तैयार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Chapli Kebab Stall",
+    "deva": "चपली कबाब स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kebab",
+   "text": {
+    "latn": "Reshmi Kebab Centre",
+    "deva": "रेशमी कबाब सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "biryani",
+   "text": {
+    "latn": "Dilli Biryani House",
+    "deva": "दिल्ली बिरयानी हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "biryani",
+   "text": {
+    "latn": "Hyderabadi Dum Biryani",
+    "deva": "हैदराबादी दम बिरयानी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "biryani",
+   "text": {
+    "latn": "Mutton Biryani, Est. 1958",
+    "deva": "मटन बिरयानी, स्थापना 1958"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "biryani",
+   "text": {
+    "latn": "Zaika Biryani Corner",
+    "deva": "ज़ायका बिरयानी कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "biryani",
+   "text": {
+    "latn": "Pulao and Zarda",
+    "deva": "पुलाव और ज़र्दा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "biryani",
+   "text": {
+    "latn": "Handi Biryani Take Away",
+    "deva": "हांडी बिरयानी टेक अवे"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "biryani",
+   "text": {
+    "latn": "Chicken Biryani Full Plate",
+    "deva": "चिकन बिरयानी फुल प्लेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "korma",
+   "text": {
+    "latn": "Mutton Korma and Nihari",
+    "deva": "मटन कोरमा और निहारी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "korma",
+   "text": {
+    "latn": "Nihari Kulcha Early Morning",
+    "deva": "निहारी कुलचा सुबह सवेरे"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "korma",
+   "text": {
+    "latn": "Paya Shorba House",
+    "deva": "पाया शोरबा हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "korma",
+   "text": {
+    "latn": "Butter Chicken Special",
+    "deva": "बटर चिकन स्पेशल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "korma",
+   "text": {
+    "latn": "Qorma Roti Hotel",
+    "deva": "कोरमा रोटी होटल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "korma",
+   "text": {
+    "latn": "Haleem Season Special",
+    "deva": "हलीम सीज़न स्पेशल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Dastarkhwan Dhaba, Open Late",
+    "deva": "दस्तरख़्वान ढाबा, देर रात तक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjabi Dhaba Family Section",
+    "deva": "पंजाबी ढाबा फैमिली सेक्शन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Rasoi Ghar Dhaba",
+    "deva": "रसोई घर ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Sardar Ji Ka Dhaba, Est. 1970",
+    "deva": "सरदार जी का ढाबा, स्थापना 1970"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Truck Wala Dhaba",
+    "deva": "ट्रक वाला ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Roti Tandoori Fresh",
+    "deva": "रोटी तंदूरी ताज़ा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Daal Makhani Special",
+    "deva": "दाल मखनी स्पेशल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Chai Parantha Corner",
+    "deva": "चाय पराठा कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bread",
+   "text": {
+    "latn": "Sheermal Aur Bakarkhani",
+    "deva": "शीरमाल और बाकरखानी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bread",
+   "text": {
+    "latn": "Naan Roti Tandoor",
+    "deva": "नान रोटी तंदूर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bread",
+   "text": {
+    "latn": "Rumali Roti Wale",
+    "deva": "रुमाली रोटी वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bread",
+   "text": {
+    "latn": "Kulcha Naan Bakery",
+    "deva": "कुलचा नान बेकरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Phirni Aur Kheer",
+    "deva": "फिरनी और खीर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shahi Tukda Kulhad",
+    "deva": "शाही टुकड़ा कुल्हड़"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Sheer Khurma House",
+    "deva": "शीर खुरमा हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Jalebi Garam Garam",
+    "deva": "जलेबी गरम गरम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Rabri Falooda Corner",
+    "deva": "रबड़ी फालूदा कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Imarti Aur Jalebi Wale",
+    "deva": "इमरती और जलेबी वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Zarda Mithai Store",
+    "deva": "ज़र्दा मिठाई स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Kulhad Chai Point",
+    "deva": "कुल्हड़ चाय पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Sulaimani Chai Stall",
+    "deva": "सुलेमानी चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Kahwa and Bun Maska",
+    "deva": "कहवा और बन मस्का"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Biscuit, Fresh Milk",
+    "deva": "चाय बिस्कुट, ताज़ा दूध"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cold",
+   "text": {
+    "latn": "Lassi Shikanji Wale",
+    "deva": "लस्सी शिकंजी वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cold",
+   "text": {
+    "latn": "Rooh Afza Sharbat Stall",
+    "deva": "रूह अफ़ज़ा शरबत स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cold",
+   "text": {
+    "latn": "Nimbu Pani Soda",
+    "deva": "नींबू पानी सोडा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cold",
+   "text": {
+    "latn": "Falooda Kulfi Corner",
+    "deva": "फालूदा कुल्फ़ी कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cold",
+   "text": {
+    "latn": "Badam Doodh Wale",
+    "deva": "बादाम दूध वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "meat",
+   "text": {
+    "latn": "Fresh Meat Shop, Halal",
+    "deva": "ताज़ा गोश्त की दुकान, हलाल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "meat",
+   "text": {
+    "latn": "Chicken Centre, Fresh Daily",
+    "deva": "चिकन सेंटर, रोज़ ताज़ा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "meat",
+   "text": {
+    "latn": "Mutton Qeema Counter",
+    "deva": "मटन कीमा काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "meat",
+   "text": {
+    "latn": "Gosht Aur Machhli Bhandar",
+    "deva": "गोश्त और मछली भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Tandoor and Chulha Repair",
+    "deva": "तंदूर और चूल्हा मरम्मत"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Knife Sharpening Here",
+    "deva": "यहाँ चाकू पर धार लगती है"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Gas Cylinder Delivery",
+    "deva": "गैस सिलेंडर डिलीवरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Catering and Parcel Service",
+    "deva": "केटरिंग और पार्सल सर्विस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Auto and Rickshaw Stand",
+    "deva": "ऑटो और रिक्शा स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Hand Cart Hire",
+    "deva": "ठेला किराए पर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Food License Displayed",
+    "deva": "खाद्य लाइसेंस प्रदर्शित"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "No Parking, Tow Zone",
+    "deva": "पार्किंग निषेध, टो ज़ोन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Keep The Lane Clean",
+    "deva": "गली को साफ़ रखें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Dum Pukht Aaj Ka Special",
+    "deva": "दम पुख़्त आज का स्पेशल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Family Seating Upstairs",
+    "deva": "फैमिली बैठने की जगह ऊपर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Rate List Inside",
+    "deva": "रेट लिस्ट अंदर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Home Delivery Available",
+    "deva": "होम डिलीवरी उपलब्ध"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Taste Of Old Delhi Since 1960",
+    "deva": "पुरानी दिल्ली का स्वाद 1960 से"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Open Till Midnight",
+    "deva": "रात बारह बजे तक खुला"
+   },
+   "weight": 2
+  }
+ ]
+}

@@ -2,8 +2,9 @@
 // I'm not in a car and car is in the middle of the street. The other traffic just pushes the car"). The zone pd01 runs
 // (seed 7). Staging: the player's car is put on the lane of a moving car, auto or bus of the traffic, 30 m ahead of it
 // and facing the way it goes (params.narrow: a lane with no lane beside it; else one with a lane beside it). Real
-// inputs from there: the car is driven 8 m on and braked to a stop in the lane, the player gets out (F) and walks 6 m
-// off toward the kerb side (away from the lane beside). Then params.watchS (60) s of traffic, every frame:
+// inputs from there: the car is driven 8 m on and braked to a stop in the lane, the player gets out (F) and walks off to
+// the kerb side (away from the lane beside), to a mark KERB_M (4) off the lane's middle and 4.6 m behind the car;
+// the walk must reach it (within 1 m; P2-635: a mark 6 m off stalled on the footpath at 4.4 m in every run). Then params.watchS (60) s of traffic, every frame:
 //   - the parked car's movement from where it stood when the player got out (traffic('solid', {car: true}).self) and
 //     its contact with any traffic box (contacts, depthM): moves under 5 cm, 0 contacts;
 //   - every traffic body that reaches it (its middle within 11 m behind the car's middle, in the car's lane band): it
@@ -77,14 +78,18 @@ await S.waitSim(0.5);
 const car0 = (await D.traffic('solid', { car: true, r: 6 })).self;
 const me = D.state().player.pos;
 let walkErr = '';
+let mark = null;
+const KERB_M = 4;
 try {
   // the door may be on either side: back along the car past its rear, then across behind it to the kerb side
   const back = [car0[0] - hx * 4.6, me[1], car0[2] - hz * 4.6];
   const side0 = (me[0] - car0[0]) * lx + (me[2] - car0[2]) * lz;
-  await S.walk([me, [back[0] + lx * side0, me[1], back[2] + lz * side0], [back[0] + lx * pick.kerb * 6, me[1], back[2] + lz * pick.kerb * 6]], { gait: 'jog', stuckS: 3, maxOffM: 3, label: 'off to the kerb' });
+  mark = [back[0] + lx * pick.kerb * KERB_M, me[1], back[2] + lz * pick.kerb * KERB_M];
+  await S.walk([me, [back[0] + lx * side0, me[1], back[2] + lz * side0], [mark[0], me[1], mark[2]]], { gait: 'jog', stuckS: 3, maxOffM: 3, label: 'off to the kerb' });
 } catch (e) { walkErr = String(e.message || e); }
 const away = Math.hypot(D.state().player.pos[0] - car0[0], D.state().player.pos[2] - car0[2]);
-S.log('out and away', { car0, walkErr, awayM: +away.toFixed(2) });
+const markOffM = mark ? Math.hypot(D.state().player.pos[0] - mark[0], D.state().player.pos[2] - mark[2]) : -1;
+S.log('out and away', { car0, walkErr, awayM: +away.toFixed(2), markOffM: +markOffM.toFixed(2) });
 
 // ---------------------------------------------------------------- the watch
 const track = new Map();
@@ -177,7 +182,7 @@ const worstTurned = reached.filter((r) => r.passed).reduce((m, r) => Math.max(m,
 const worstOther = turned.reduce((m, r) => Math.max(m, r.worst), 0);
 const passers = rows.filter((r) => r.passed);
 const out = {
-  narrow: NARROW, pick, walkErr, awayM: +away.toFixed(2), watchS: WATCH_S,
+  narrow: NARROW, pick, walkErr, awayM: +away.toFixed(2), markOffM: +markOffM.toFixed(2), watchS: WATCH_S,
   carMovedM: +moved.toFixed(4), contactFrames, depthM: +deepest.toFixed(3), through,
   counts: { near: rows.length, reached: reached.length, stoppedThenPassed: stoppedPassed.length, crawledThenPassed: crawledPassed.length, passedWithoutStop: passedNoStop.length, queued: queued.length, leftOther: lost.length, turned: turned.length },
   worstTurnedDeg: +worstTurned.toFixed(2),
@@ -188,6 +193,7 @@ const out = {
   shots,
 };
 S.log('empty car', out);
+need(!walkErr && markOffM >= 0 && markOffM < 1.0, `the staging walk did not reach its mark (${walkErr || `${out.markOffM} m off`})`);
 need(moved < 0.05, `the empty car moved ${out.carMovedM} m (under 0.05)`);
 need(contactFrames === 0, `a traffic box touched the empty car on ${contactFrames} frames (depth ${out.depthM} m)`);
 need(through === 0, `${through} traffic bodies went through the empty car's lane band`);

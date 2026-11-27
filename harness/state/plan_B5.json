@@ -1,0 +1,512 @@
+{
+ "_doc": "Draft plan of batch B5 (CP-04, CP-05, CP-06, CP-07) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-595 for the planner (P2-477) to add. CP-05 was studied by P2-390 (janpath.json cp05); CP-04, CP-06 and CP-07 by P2-595 (janpath.json cp04 and cp07, jantar_mantar.json cp06; the batch delta janpath.json b5_delta). ref is a local id; deps name refs of this plan or real task ids; `existing` names a backlog task the ref is (B5-CP04-F is P2-286: widen it, do not add a second task). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. The two landmark anchors (the Jantar Mantar instruments and the baoli) are split in two runs each to fit the 90 minute time-box. Edge items: Bangla Sahib (outside our streets until P2-579 pins its site), Palika Kendra (CP-06 plot K1), the churches as candidates for the owner, two edge stations with no gate (cp06.landmarks). Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json CP-04 to CP-07; board views cp04_ to cp07_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B5",
+ "task": "P2-595",
+ "made": "2026-11-27",
+ "zones": [
+  "CP-04",
+  "CP-05",
+  "CP-06",
+  "CP-07"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": 2.8,
+   "anchor": [
+    1,
+    3.25
+   ],
+   "anchor_landmark_split": [
+    3,
+    6
+   ],
+   "dressing": [
+    1.9,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.8
+   ]
+  },
+  "lights": [
+   1.5,
+   2.8
+  ],
+  "gate": [
+   2,
+   3
+  ],
+  "_note": "from the PD-02 pace (ZONE_BATCHES.md); CP-06 and CP-07 anchors are landmark recipes (two runs each)"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-PROPS",
+   "type": "prop",
+   "title": "B5 delta props round: sunken stair mouth, park vent dome, protest banner railing, ASI board, arch screen kit and jewellery display board, one critic batch",
+   "desc": "Batch B5 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/janpath.json b5_delta.props, each a code_model by its what line and photos (jewellery_display_board from cp05.delta); register the three new room net cards of b5_delta.trades_new (tex_room_janpath_electronics_net, _handicrafts_net, _stoles_net and their _night) with assets.mjs, procedural placeholders until art arrives. No placement here: the anchor and dressing tasks place them. Banner texts are invented (no real party or person). Wanted photos named in b5_delta (the park dome, the railings by day): one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with source code_model and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (sunken_stair_mouth cp04_stair_outer and cp04_stair_janpath, park_vent_dome cp04_dome_lawn, protest_banner_railing cp06_protest_road, asi_board_plinth cp07_gate_yard, kit_arch_screen cp07_banga_bhawan, jewellery_display_board cp05_stalls_north); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The three new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders in game/world/kits/room_nets.gd; tests green, 0 console errors"
+   ],
+   "deps": [
+    "P2-595",
+    "P2-390"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP04-F",
+   "existing": "P2-286",
+   "type": "area",
+   "title": "CP-04 fronts and ground: the open park over Patal Bazaar and the Janpath mouth (P2-286 widened)",
+   "desc": "Fronts and ground of CP-04 (recipe step 1). This is the owner task P2-286 (no buildings on top of Patal Bazaar, the park over it): the planner widens its acceptance with these lines instead of adding a second task. The janpath.json restyle that clears plot P1 and draws W1 and E1 (the first bake input of the zone: studygate counts the blueprint only from here) and one rebake at the end; cp_outer_circle needs a blueprint too (studygate lists CP-04 under both areas): a restyle-only cp_outer_circle.json for the circle faces in the box. Plots, trades and kits: janpath.json place cp04. No road moves. Not the golden street look: the zone's own target frames.",
+   "accept": [
+    "node harness/bin/studygate.mjs status CP-04 prints READY (output pasted)",
+    "No building, block or roof on plot P1 (the park over Patal Bazaar, cp04 fact cp04_park_open): the bake buildings inside x -1.103 to -0.976, y 1.895 to 2.0 counted, 0 (printed)",
+    "Fixed views cp04_top, cp04_dome_lawn, cp04_stair_janpath, cp04_stair_outer, cp04_janpath_north, cp04_janpath_south, cp04_circle_mouth, cp04_sansad_corner shot at hour 15 and read (zone_views.js zone=CP-04); W1 fronts carry their trades with room net cards, no seam, float or z-fight at 1.5 to 3 m in cp04_janpath_north",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-595",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP04-A",
+   "type": "landmark",
+   "title": "CP-04 anchor: the sunken dome and the three stair mouths in the lawn",
+   "desc": "Anchor of CP-04 (block sheet; janpath.json cp04.anchors and sightlines): the dome (park_vent_dome) at [-1.037, 1.974], the vent row, the stair mouths (sunken_stair_mouth) at the signed CP-L4 access points (Outer Circle side, Janpath side 6 m into the lawn, by the dome), each with its board, barricade and planted pots. The stairs go down to a lit landing only; the Patal Bazaar interior (two rings of stalls, the M12 phone stall) is the interior task.",
+   "accept": [
+    "Anchor pieces at their cp04.anchors positions within 1 m (printed), none on a road piece (no road moved)",
+    "Fixed views cp04_dome_lawn, cp04_stair_janpath, cp04_stair_outer, cp04_sansad_corner at hours 15, 19 and 22 shot and read; the stair mouths read at 1 to 3 m and 10 m (shots read)",
+    "Sightlines dome_from_radial and park_open of cp04.sightlines hold in their views (nothing in the bands, printed)",
+    "reality.mjs score of the dome and a stair mouth --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP04-F",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP04-D",
+   "type": "prop",
+   "title": "CP-04 street dressing by recipe and points: the Janpath mouth and the park edge",
+   "desc": "Dressing of CP-04: rings cp04_janpath and cp04_park of zone_views.json CP-04 (harness/data/dressing.json), a recipe from cp04.per100m.props, the once points at the stair mouths, the clear way of each section kept open. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone CP-04: every per100m row of cp04 inside its range on its ring (table pasted)",
+    "Clear way: no prop leaves less than the section photos_m clear_way minimum on any footway (printed per lane)",
+    "Fixed views cp04_dome_lawn, cp04_stair_janpath, cp04_stair_outer, cp04_janpath_north, cp04_janpath_south, cp04_circle_mouth, cp04_sansad_corner shot at hour 15 and read; no prop through a wall, a front or another prop, nothing on the lawn but the anchors and benches",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP04-F",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP04-L",
+   "type": "area",
+   "title": "CP-04 life by data: shoppers at the stair mouths, the circle traffic and the sound bed",
+   "desc": "Life of CP-04 by data (traffic zone in game/data/traffic/zones.json, life.home, crowd targets): the rows of zone_views.json CP-04 (row10) with the evidence of cp04.per100m.life; shoppers go down and come up the stair mouths.",
+   "accept": [
+    "zone_people.js zone=CP-04: people in view inside the row10 ranges at 15, 19 and 22 for cp04_dome_lawn, cp04_stair_janpath, cp04_stair_outer, cp04_janpath_north (table pasted)",
+    "No vehicle on the lawn (zone_life.js zone=CP-04, printed); people walk into and out of the stair mouths (count per minute printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP04-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP05-F",
+   "type": "area",
+   "title": "CP-05 fronts, ground and folded rooms: Pahadi Market on the market kit at the signed Janpath widths",
+   "desc": "Fronts and ground of CP-05 (P2-390 study, janpath.json cp05): the restyle of W1 and W2 on the market kit with folded rooms (interior_rooms.gd FOLDED market gets gf_shop; TRADES.market gains handicrafts, stoles and shoes), E1 on the office kit, the stand lay-by kept clear; one rebake at the end. No road moves.",
+   "accept": [
+    "node harness/bin/studygate.mjs status CP-05 prints READY (output pasted)",
+    "Every plot of place cp05 has fronts of its kit and trade with its room net card; the market footpath 3 to 3.5 m wide at cp05_stalls_north and cp05_stalls_south (measured, printed)",
+    "Fixed views cp05_top, cp05_auto_stand, cp05_neem_tea, cp05_stalls_north, cp05_stalls_south, cp05_across, cp05_lane_east shot at hour 15 and read (zone_views.js zone=CP-05); no seam, float or z-fight at 1.5 to 3 m in cp05_stalls_north",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-595",
+    "P2-477",
+    "P2-390"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP05-A",
+   "type": "landmark",
+   "title": "CP-05 anchor: Rafiq's stand, its neem and the tea stall",
+   "desc": "Anchor of CP-05 (janpath.json cp05.anchors): the six bay lay-by, the neem in its painted brick ring, the tea stall with bench and stools, the stand board; the M01 fare end kept clear.",
+   "accept": [
+    "Anchor pieces at their cp05.anchors positions within 1 m (printed), the lay-by clear of the through lane",
+    "Fixed views cp05_auto_stand, cp05_neem_tea, cp05_lane_east at hours 15, 19 and 22 shot and read; the stand reads at 1 to 3 m and 10 m",
+    "Sightline neem_from_janpath holds (nothing in the band, printed); reality.mjs score of the neem and the tea stall --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP05-F",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP05-D",
+   "type": "prop",
+   "title": "CP-05 street dressing by recipe and points: the stall line and the avenue",
+   "desc": "Dressing of CP-05: rings cp05_stalls and cp05_avenue, a recipe from cp05.per100m.props, the once points of the stand. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone CP-05: every per100m row of cp05 inside its range on its ring (table pasted)",
+    "A clear walk of 1.2 m or more at the shops along the stall line (printed)",
+    "Fixed views cp05_auto_stand, cp05_neem_tea, cp05_stalls_north, cp05_stalls_south, cp05_across, cp05_lane_east shot at hour 15 and read; no prop through a wall, a front or another prop",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP05-F",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP05-L",
+   "type": "area",
+   "title": "CP-05 life by data: shoppers on the stall line, the stand's autos and the sound bed",
+   "desc": "Life of CP-05 by data: the Janpath traffic zone, the stand autos (life.home), the rows of zone_views.json CP-05 with the evidence of cp05.per100m.life.",
+   "accept": [
+    "zone_people.js zone=CP-05: people in view inside the row10 ranges at 15, 19 and 22 for cp05_auto_stand, cp05_neem_tea, cp05_stalls_north, cp05_stalls_south, cp05_across, cp05_lane_east (table pasted)",
+    "zone_life.js zone=CP-05: four to six autos at the stand, only autos in the lay-by (printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP05-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP06-F",
+   "type": "area",
+   "title": "CP-06 fronts and ground: Sansad Marg walls, the police headquarters and Palika Kendra on the office kit",
+   "desc": "Fronts and ground of CP-06: the jantar_mantar.json restyle (the first bake input of the zone) for plots W1, P1 and K1 of place cp06 on the office kit (red jali walls, set back blocks), the police headquarters tower and Palika Kendra as building recipes of their own (stepped wedge; P2-087 names it), the observatory left quiet ground; one rebake at the end. No road moves.",
+   "accept": [
+    "node harness/bin/studygate.mjs status CP-06 prints READY (output pasted)",
+    "Plots W1, P1 and K1 have their fronts; no shop board anywhere in the zone (jantar_mantar fact no_shop_boards, count 0 printed)",
+    "Fixed views cp06_top, cp06_instruments, cp06_gate, cp06_protest_road, cp06_protest_south, cp06_sansad_taxis, cp06_jai_singh_hq, cp06_palika_kendra shot at hour 15 and read (zone_views.js zone=CP-06); Palika Kendra reads over the canopy in cp06_palika_kendra",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-595",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP06-A",
+   "type": "landmark",
+   "title": "CP-06 anchor 1: the Jantar Mantar instruments (Samrat Yantra, Misra Yantra, Jai Prakash and Ram Yantras)",
+   "desc": "Anchor of CP-06, part 1 (a landmark recipe, ZONE_BATCHES.md: anchors cost more than a front, so the banners are part 2): the four instruments of cp06.anchors at their OSM positions (checked first; the layout study order is the fallback), red-ochre and pink plaster with white edges, the lawns and the red path, the railing on its low wall; the real ticket entry read off OSM (the signed gate place stays).",
+   "accept": [
+    "Instrument positions read off OSM and printed against cp06.anchors (each within 3 m or the blueprint updated with the reason)",
+    "Fixed views cp06_instruments, cp06_gate, cp06_top at hours 15, 19 and 22 shot and read; the Samrat Yantra reads at 10 m and its steps at 1 to 3 m (shots read)",
+    "Sightline samrat_over_trees holds (nothing in the band, printed); reality.mjs score of the Samrat Yantra --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP06-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP06-A2",
+   "type": "landmark",
+   "title": "CP-06 anchor 2: the banners on the railings and the protest site of Jantar Mantar Road",
+   "desc": "Anchor of CP-06, part 2: protest_banner_railing along both kerbs of Jantar Mantar Road y 1.30 to 1.46, the protest site on the west verge (stall_tarp tents, a low stage, chairs, the tea stall, barricades, a police bus), invented banner texts only (respect rule: no real party, faith or person mocked); M56 uses it.",
+   "accept": [
+    "Banner railings along both kerbs for 160 m and the protest site at cp06.anchors.protest_site within 2 m (printed), none on the carriageway",
+    "Fixed views cp06_protest_road, cp06_protest_south at hours 15, 19 and 22 shot and read; banners read at 1 to 3 m (text legible, no z-fight with the rail)",
+    "Respect rule read on every banner text and the shots (pass printed); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP06-F",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP06-D",
+   "type": "prop",
+   "title": "CP-06 street dressing by recipe and points: Sansad Marg and the protest road",
+   "desc": "Dressing of CP-06: rings cp06_sansad and cp06_protest of zone_views.json CP-06, a recipe from cp06.per100m.props (taxis nose to tail, the red jali wall, the canopy), the once points of the protest site. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone CP-06: every per100m row of cp06 inside its range on its ring (table pasted)",
+    "Fixed views cp06_instruments, cp06_gate, cp06_protest_road, cp06_protest_south, cp06_sansad_taxis, cp06_jai_singh_hq, cp06_palika_kendra shot at hour 15 and read; no prop through a wall or another prop, taxis at the kerb not in the lane",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP06-F",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP06-L",
+   "type": "area",
+   "title": "CP-06 life by data: a protest crowd, police at the barricades, taxis and the sound bed",
+   "desc": "Life of CP-06 by data: the traffic zone of Sansad Marg and Jantar Mantar Road, the protest crowd (a quiet day and a protest day), police at the barricades, the rows of zone_views.json CP-06 with the evidence of cp06.per100m.life.",
+   "accept": [
+    "zone_people.js zone=CP-06: people in view inside the row10 ranges at 15, 19 and 22 for cp06_protest_road, cp06_protest_south, cp06_gate, cp06_sansad_taxis (table pasted, protest day and quiet day)",
+    "Police at the barricades and a police bus on Jantar Mantar Road (zone_life.js zone=CP-06, printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP06-D",
+    "B5-CP06-A2"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP07-F",
+   "type": "area",
+   "title": "CP-07 fronts and ground: the Hailey lanes towers, Banga Bhawan and the canyon round the baoli",
+   "desc": "Fronts and ground of CP-07. First CP-07 gets its own drawn area: add agrasen_baoli_hailey_lanes (archetype commercial_midrise) to harness/data/areas/areas.geojson over the CP-07 tile, move the place cp07 and the cp07_ facts from janpath to agrasen_baoli_hailey_lanes.json and agrasen_baoli_hailey_lanes_layout_facts.json (zones CP-07; drop CP-07 from janpath facts), rename agrasen_baoli_hailey_lanes_layout_study.md to _layout.md and update zone_views.json CP-07 area and its 24 board views (area agrasen_baoli_hailey_lanes, benchmark.json areas glob). Then the restyle: tower plots T1 to T3 and H2 (12 to 20 storeys on podiums, blank podiums to the rim), Banga Bhawan H1 with kit_arch_screen, the cut left open ground for the anchor; one rebake at the end. Hailey Road stays 6 m (signed): the verges and setbacks take the difference.",
+   "accept": [
+    "node harness/bin/studygate.mjs status CP-07 prints READY (output pasted)",
+    "No building inside the baoli footprint (x -0.4406 to -0.4267, y 1.4264 to 1.4993, count 0 printed); towers of 12 or more storeys on T1 and T2 within 30 m of the rim (printed)",
+    "Fixed views cp07_top, cp07_hailey_road, cp07_banga_bhawan, cp07_lane_mouth, cp07_rim_south, cp07_lane_rim, cp07_gate_yard, cp07_hailey_east shot at hour 15 and read (zone_views.js zone=CP-07); Banga Bhawan reads pink with its arch screens in cp07_banga_bhawan",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-595",
+    "P2-477",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP07-A",
+   "type": "landmark",
+   "title": "CP-07 anchor 1: the stepwell cut, the stair and the parapet of Agrasen ki Baoli",
+   "desc": "Anchor of CP-07, part 1 (a landmark recipe): the 60 by 15 m cut down 15 m along the registry footprint, the stair on the axis from the north end (108 steps), the parapet at street level, the rubble wall flush with Hailey Lane; the ground of the cut walkable down to the well landing (no road moved).",
+   "accept": [
+    "The cut at the registry footprint within 1 m, 15 m deep at the well end, 108 steps (printed); the player walks from the stair head to the bottom and back (a play script with real inputs, its log)",
+    "Fixed views cp07_gate_yard, cp07_lane_rim, cp07_rim_south, cp07_top at hours 15, 19 and 22 shot and read; the stair reads at 1 to 3 m and the cut at 10 m (shots read)",
+    "Sightline stair_axis holds (nothing on the stair, printed); reality.mjs score of the cut --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP07-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP07-A2",
+   "type": "landmark",
+   "title": "CP-07 anchor 2: the three levels of niches, the well and the gate pavilion",
+   "desc": "Anchor of CP-07, part 2: the arched niches of three levels with their galleries on both long walls, the round well at the south end (a dark lit floor until the interior kit), the gate pavilion with its two cusped arches and low dome at the stair head, the ASI board (asi_board_plinth), the big tree; pigeons in the niches by the life system.",
+   "accept": [
+    "Three levels of niches on both walls (count per wall printed), the gate pavilion and the ASI board at cp07.anchors within 1 m (printed)",
+    "Fixed views cp07_gate_yard, cp07_lane_rim at hours 15, 19 and 22 shot and read; at 22 the well is the darkest part of cp07_gate_yard and no niche glows (luma printed)",
+    "reality.mjs score of the niches and the pavilion --by builder (unverified); tests green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP07-A",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP07-D",
+   "type": "prop",
+   "title": "CP-07 street dressing by recipe and points: Hailey Road's canopy and hedges, the lane and the baoli gate",
+   "desc": "Dressing of CP-07: rings cp07_hailey and cp07_lane of zone_views.json CP-07, a recipe from cp07.per100m.props (the closed canopy, the clipped hedge, gates and guard huts), the once points of the baoli gate. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone CP-07: every per100m row of cp07 inside its range on its ring (table pasted)",
+    "Fixed views cp07_hailey_road, cp07_banga_bhawan, cp07_lane_mouth, cp07_rim_south, cp07_lane_rim, cp07_gate_yard, cp07_hailey_east shot at hour 15 and read; the canopy closes over Hailey Road in cp07_hailey_road (shot read), no prop on the stair or in the cut",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP07-F",
+    "B5-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-CP07-L",
+   "type": "area",
+   "title": "CP-07 life by data: a quiet office road, visitors in the baoli, an empty night and the sound bed",
+   "desc": "Life of CP-07 by data: the Hailey Road traffic zone, no cars in the lane (row7 no_car on cp07_lane), visitors on the stair by day, nobody at night (the M02 night visit), pigeons and bats in the niches, the rows of zone_views.json CP-07.",
+   "accept": [
+    "zone_life.js zone=CP-07: no car on ring cp07_lane (printed)",
+    "zone_people.js zone=CP-07: people in view inside the row10 ranges at 15, 19 and 22 for cp07_gate_yard, cp07_lane_rim, cp07_hailey_road (table pasted); 0 to 3 at night in the baoli views",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP07-D",
+    "B5-CP07-A2"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-LIGHTS",
+   "type": "look",
+   "title": "B5 in day, dusk and night: the CP avenues under sodium, the market glow, the protest lamps and the dark baoli (CP-04 to CP-07)",
+   "desc": "Lights by the hour for the batch (one task per batch): sodium and LED lamps on the CP avenues, the lit stair mouths of Patal Bazaar, the Janpath stall bulbs, one sodium lamp over the protest site, the dark baoli with spotlights low on its wall. Against each zone's target frames per light.",
+   "accept": [
+    "All 96 board views (cp04_ to cp07_<view>_<day|dusk|night>, CP-05 included) shot with benchmark.mjs and their sheets read",
+    "Night: no blown-out glow, no black street (luma of each eye view at 22 printed, inside the look_rules range); the cut of cp07_gate_yard stays the darkest view of the batch",
+    "The stair mouths of CP-04 and the stall line of CP-05 are the brightest ground at 22 in their zones (luma printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B5-CP04-A",
+    "B5-CP05-A",
+    "B5-CP06-A",
+    "B5-CP06-A2",
+    "B5-CP07-A2",
+    "B5-CP04-L",
+    "B5-CP05-L",
+    "B5-CP06-L",
+    "B5-CP07-L"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B5",
+   "ref": "B5-GATE",
+   "type": "audit",
+   "title": "B5 zone gate: CP-04, CP-05, CP-06 and CP-07, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. A zone that fails goes to a second round alone. The owner picks among the candidates (Sacred Heart Cathedral, Gole Dak Khana) shown here.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (CP-04: cp04_top, cp04_dome_lawn, cp04_stair_janpath, cp04_stair_outer, cp04_janpath_north, cp04_janpath_south, cp04_circle_mouth, cp04_sansad_corner; CP-05: cp05_top, cp05_auto_stand, cp05_neem_tea, cp05_stalls_north, cp05_stalls_south, cp05_across, cp05_lane_east; CP-06: cp06_top, cp06_instruments, cp06_gate, cp06_protest_road, cp06_protest_south, cp06_sansad_taxis, cp06_jai_singh_hq, cp06_palika_kendra; CP-07: cp07_top, cp07_hailey_road, cp07_banga_bhawan, cp07_lane_mouth, cp07_rim_south, cp07_lane_rim, cp07_gate_yard, cp07_hailey_east) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus the zone scripts zone_views.js, zone_life.js and zone_people.js for each zone",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final CP-04, CP-05, CP-06, CP-07 (or the failing zone named with its second round task); the owner shown one view per zone and the edge candidates of cp06.landmarks"
+   ],
+   "deps": [
+    "B5-LIGHTS"
+   ]
+  }
+ ]
+}

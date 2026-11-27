@@ -244,6 +244,12 @@ func test_the_road_look_gives_tile_road_materials_its_shader_and_the_style_grid(
 	var look: RefCounted = RoadLook.new(false)
 	var info: Dictionary = look.info()
 	t.ok(info.style, "the style grid (game/data/road_style.json) loads")
+	# (P2-469) the grid covers the whole composite city (world x -9000 to 6250, z -6500 to 8250) and has its footway layer
+	var grid: Dictionary = RoadLook.load_grid()
+	var gr: Vector4 = grid.rect
+	t.ok(gr.x <= -9000.0 and gr.y <= -6500.0 and gr.x + int(grid.w) * gr.z >= 6250.0 and gr.y + int(grid.h) * gr.z >= 8250.0, "the road style grid covers the whole map: %s, %d x %d" % [gr, int(grid.w), int(grid.h)])
+	var fw: Array = RoadLook.footway_grid()
+	t.ok(fw.size() == 2 and fw[0] is Texture2D and (fw[0] as Texture2D).get_width() == int(grid.w), "the footway paver grid is a texture a cell")
 	var stand: Dictionary = TileMesh.stand_ins()
 	t.ok(str((stand["road"] as Material).get_meta(TileMesh.TILE_META, "")) == "road", "stand-ins carry their bake material name")
 	var m: ShaderMaterial = look.material("road", (stand["road"] as StandardMaterial3D).albedo_color)

@@ -748,3 +748,36 @@ By: planner P2-577, recorded by the orchestrator.
 Decision: every vehicle that is not the player joins the traffic's bodies as a `still` body with its tune's collision box (game/ai/traffic_player.gd); the scans read it by its footprint whatever way it faces; an agent behind it stops first (no swing out at speed past it), keeps 2 m more room (traffic_geo STILL_GAP_M) so its steered pull-out clears the car, then moves over when the lane beside is free, or queues and honks. The empty car is never frozen or made kinematic: avoidance, not a stronger body, keeps it from being shoved.
 Why: the owner saw traffic push his parked car down the street (note 2026-11-27); before the fix the scenario golden_pd01_empty_car measured the car shoved 40.5 m with traffic boxes 0.64 m inside it. A frozen car would hide the bug and let traffic drive through it. At GAP_M alone a body that stood off its lane's middle could not clear the car and stood nosed out for ever.
 By: builder P2-576.
+
+## 2026-11-28 The whole queue behind an empty car stops first (P2-635)
+Decision: the "slow" swing-out (moving over at speed past a slow body) is off for any agent with a car nobody drives in its path within LOOK_M (24 m), whatever stands between (traffic_geo.gd still_ahead); such an agent stops in the queue and pulls out from standing once blocked. A pull-out behind a still body is judged from the real bumper gap (the scan's room plus STILL_GAP_M).
+Why: golden_pd01_empty_car failed about 1 run in 3: an e-rickshaw behind a scooter slowing into the queue swung out 11 m behind the car and passed it at 3.5 m/s (the owner's order is see it, slow, stop, then pass). The pull-out judged from the scan's room (2 m short) left a scooter on the far side of the lane standing behind the car for the whole watch, and the queue behind it with it. Swinging out past a slow body elsewhere is unchanged.
+By: builder P2-635.
+## 2026-11-28 Target boards approved by the owner's standing words (owner)
+Decision: target board entries built from dated, licensed photos of the real place and game frames from the local games folder count as approved by the owner. No Board page signature and no notice are asked for them. The orchestrator relays his words from inbox mmwzcw9lj with `targetboard.mjs sign` for every new entry when its task merges. The prep lane's tasks no longer add a sign notice.
+Why: the owner, 2026-11-28: "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved". All 246 unsigned frames of 23 entries were signed that day.
+By: orchestrator, owner's words.
+
+## 2026-11-28 One reel rulebook (P2-486)
+Decision: harness/design/REELS.md is the one reel rulebook; CINEMATOGRAPHY.md is a 4-line pointer to it. A new owner note replaces its line there and never sits beside it; the old line and its date come here. The director and editor files point at REELS.md, name the preflight and the reel critic, and say makers never score.
+Why: the reel audit (2026-11-15, R4): "every one of your notes was appended as a patch. The old line was never deleted. An agent reading both picks one at random." Kept by replan RP-109 (decisions.md 2026-11-27 "Reel engine reopened").
+The seven contradictions of audit R4, and the line that survives in REELS.md:
+1. Typed-on title vs "no type-on": "Every text appears whole (a cut or a 4 to 6 frame fade), holds 2 to 3 s, then cuts out." Owner 2026-11-15: "no need to type this location words by word, show directly".
+2. Soft shadow vs "no text shadow": "No shadow, no box behind a title, no dark patch". Owner: "this text looks weird man with this black shadow".
+3. Place name top left vs top right: "The location title sits top right, right aligned". Owner: "those thriller ones, lets show top right".
+4. At least four cut types vs mostly hard cuts: "Most cuts are clean hard cuts on the beat or on motion. Each cut is chosen for a reason". The four-types count is dropped (owner on sample 1: "a lot of transitions").
+5. Shot lengths (0.5 to 1.5 s, no shot over 4 s, 2 to 4 s in the editor file): "There is no cap on shot length; shot lengths vary with the music", one take preferred (audit D7, RP-109).
+6. Whip pans and ffmpeg assembly as the house style: "One path makes a reel: reel.mjs renders plates and scout stills only; motion.mjs makes the cut, the cover and the caption"; whips are seasoning, at most 2 styled transitions in 25 s.
+7. KALESH in Magnuvo vs Geist vs the wordmark: "The KALESH name is never typed in a font: the end card is the owner's wordmark as uploaded ... for about 1.2 s (owner decision 8)". Owner 2026-11-15 answers: "title card about 1.2 s", "the wordmark file stays as uploaded".
+Also resolved: the two safe areas (top 10 and bottom 20 percent vs the owner's pixel numbers): the pixel numbers stay (top 230, bottom 480, right 140 px from y 900).
+Changed owner lines, with the later owner words they follow:
+- "One reel on every day it is possible" and "rendered about 18:00": now three a week from a weekly slate, daily only when five places are reel-ready (owner answers 2026-11-15: "3 a week from a weekly list he ticks"; RP-109 dropped the daily 18:00 rule). The posting times (11:00 or 19:00) stay.
+- "No end card for now": now the wordmark end card of about 1.2 s (owner answer: "title card about 1.2 s").
+- "Twitter needs royalty-free or AI music baked in": now baked only when the track's rights allow it (owner answer: "no baked music on Twitter unless the track's rights allow it").
+- Text sizes 30, 20 and 18 px: lines 2 and 3 now 26 px, judged on a 390 px phone preview (owner answer: "no phone check, we set text sizes ourselves and judge them on a phone-size preview"; audit R17 default).
+- "Length 20 to 30 s": now 12 to 30 s, so a one take of 12 to 15 s fits (audit section C table, kept by RP-109 with the first reel as one take).
+- Location title variants T1 to T4: only the top-right title stays (T1 typed on and T4 centred broke the owner's "show directly" and "top right").
+- Movie Maker at 60 fps: plates now 8 sub-frames blended to 30 fps (RP-109 change c).
+- "Anmol posts; [the agent] prepares the video": the owner posts; the reel lane prepares the video, cover, caption and sync note.
+Removed, merged or moved rule rows (rules.json, scope reel): re_english_text merged into re_creator_voice; ci_why_this_layer merged into ci_relevance; ci_location_titles merged into ci_text_placement; ci_type_rejected moved into re_never (the never table); ci_type_liked dropped (its soft shadow and top-left parts were rejected; its one-line subtitle and top-right title live in ci_titles_cut_in, ci_text_placement and ci_text_sizes); ci_four_cut_types dropped (replaced by ci_cut_on_beat). The complaint ledger rows r_reel_captions and r_reel_graphics now point at re_never. New rows: re_one_rulebook, re_no_ai_agents, re_makers_never_score, re_ten_steps, re_draft_gates, re_ready_time, re_never, ci_plan_line, ci_one_take, ci_live_camera, ci_no_slow_playback, re_reel_ready, re_both_shapes, ci_flow, re_poster_cover_only, re_one_path, re_sameness, re_module_boundary. Every pending row now names a task of the reel lane (P2-487 to P2-507); none names a skipped task P2-167 to P2-182.
+By: planner P2-486.

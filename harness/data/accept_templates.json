@@ -64,7 +64,7 @@
       { "id": "reel_pre", "text": "The reel preflight (length, rhythm, first frame, vertical safe area, dead shots, text) passes on the cut", "covers": "preflight", "rule": "ci_vertical_safe" },
       { "id": "reel_critic", "text": "The reel critic reads the cut and its frames: motive, depth and relevance of every shot pass", "covers": "reel critic|critic", "rule": "ci_motive" },
       { "id": "reel_sound", "text": "The sound bed, the spot effects and the mix are present and the cuts land on the beat map", "covers": "sound bed|beat map|audio layers", "rule": "ci_sound_bed" },
-      { "id": "reel_owner", "text": "A draft is stamped as a draft and kept off the live strip until the gates (preflight, critic, owner) are passed in order", "covers": "stamped|draft", "task": "P2-179" }
+      { "id": "reel_owner", "text": "A draft is stamped as a draft and kept out of the ready folder until the gates (preflight, critic, owner) are passed in order", "covers": "stamped|draft", "task": "P2-500" }
     ],
     "bug": [],
     "content": [

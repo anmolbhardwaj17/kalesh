@@ -34,6 +34,8 @@ export { npmRun } from './browser.mjs';
 export const AUTO_PROGRESS_MIN_MS = 150000;
 const ERROR_LINE = /^\s*(ERROR|SCRIPT ERROR|USER ERROR|USER SCRIPT ERROR)\b/;
 const WARNING_LINE = /^\s*(WARNING|USER WARNING|SCRIPT WARNING)\b/;
+/** The engine's source line printed under an error or warning. */
+const AT_LINE = /^\s+at:\s/;
 /** Frames before Godot quits on its own: a safety net only, close() ends every run. About an hour at 60 fps, 25 minutes at the 145 fps a windowed run draws. */
 const QUIT_AFTER = 216000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -133,11 +135,22 @@ function newPage(browser, headless, width, height) {
   const onLog = (line) => {
     log.lines.push(line);
     if (log.lines.length > 400) log.lines.splice(0, log.lines.length - 400);
-    const k = classifyLine(line);
-    if (k === 'error') log.errors.push({ text: line.trim() });
-    else if (k === 'warning' && log.warnings.length < 50) log.warnings.push(line.trim());
+    logLine(log, line);
   };
   return { page, log, onLog };
+}
+
+/**
+ * Sorts one engine output line into log.errors and log.warnings. (P2-625) The engine's source line under an ERROR
+ * ("   at: material_casts_shadows (servers/...cpp:123)") goes on that error as `at`: an engine error that names no
+ * function cannot be traced after a run that shows it once in four.
+ */
+export function logLine(log, line) {
+  const k = classifyLine(line);
+  if (k === 'error') log.errors.push({ text: line.trim() });
+  else if (k === 'warning' && log.warnings.length < 50) log.warnings.push(line.trim());
+  else if (!k && AT_LINE.test(line) && log.prevKind === 'error' && log.errors.length) log.errors[log.errors.length - 1].at ??= line.trim().replace(/^at:\s*/, '');
+  log.prevKind = k;
 }
 
 function wireGame(page) {
@@ -213,6 +226,11 @@ async function closePage(page) {
   for (const e of page.log.eventErrors) {
     const msg = String(e.data?.message ?? e.message ?? JSON.stringify(e.data ?? e));
     if (!lines.includes(msg)) page.log.errors.push({ text: `error event: ${msg}${e.data?.file ? ` (${e.data.file}:${e.data.line})` : ''}` });
+    else if (e.data?.function) {
+      // (P2-625) the same error as an engine line: name its function and file there when the line had no `at`
+      const same = page.log.errors.find((x) => !x.at && x.text.includes(msg));
+      if (same) same.at = `${e.data.function} (${e.data.file}:${e.data.line})`;
+    }
   }
   // A run that ended on its own (a crash) before close is an error too.
   if (page.exitedEarly !== undefined) page.log.errors.push({ text: `godot exited on its own (code ${page.exitedEarly}) before the run ended` });

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T18:10:59.631Z",
+  "updated": "2026-11-27T20:20:38.101Z",
   "phases": [
     {
       "id": "P0",
@@ -20399,7 +20399,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Lane map allows one counted partial: close RP-96 tasks as done with leftovers moved to the next task's text, not as partials, or the next look task is held."
@@ -20409,7 +20409,10 @@
       "type": "look",
       "lane": "map",
       "order": 20,
-      "started": "2026-11-27T16:02:02.407Z"
+      "started": "2026-11-27T16:02:02.407Z",
+      "done": "2026-11-27T18:32:34.614Z",
+      "summary": "Road style grid for the whole map (road_style.json header plus road_style.bin, 611 x 591 cells of 25 m: RGBA then a footway byte; the pilot grid unchanged); road_look.gd reads it with the composite offset; outside the plots cover image the footway draws one plain paver per zone archetype (grey, red on the Lutyens and Central Vista avenues, worn in the old city, tiles in the quarters) and no clamped streaks. frame_surfaces at the 9 views and the CP-05 reference: 0 stand-ins, 0 unregistered materials; kerb, footway and road tone pass at all 9 by day and night; lanepaint: painted lanes equal the lane model at Dhaula Kuan 9/9, Kashmere Gate 2/2, Nizamuddin 6/6, t3_fork 3/3, 0 over a median; edge strips show no stripes. p95 provisional (load 20 to 60). Checked (orchestrator, ceb5c790): roadstyle and walk tests 27/27, test_tiles 9/9, fs_day_ix_dhaula_kuan_eye and fs_day_lm_kashmere_gate_eye read. Left: the critic score (checkpoint), lookproof approval, ground (P2-471), dust band and lamps (P2-470), test_materials and T3 text (P2-632).",
+      "commit": "d22e7f69"
     },
     {
       "id": "P2-470",
@@ -20427,14 +20430,20 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "done",
+      "attempts": 1,
+      "notes": [
+        "From P2-469: a dust drift band runs across a lane at merge noses (Nizamuddin) from lane-edge code 0 or 3 next to another road. No street lamps at 5 of the 9 frame views, so those night shots are dark. The flyover kit_structure at Dhaula Kuan measures flat (detail 0.0058)."
+      ],
       "created": "2026-11-26T16:46:11.374Z",
       "model": "opus",
       "type": "map",
       "lane": "map",
-      "order": 30
+      "order": 30,
+      "started": "2026-11-27T18:34:00.586Z",
+      "done": "2026-11-27T19:17:34.434Z",
+      "summary": "Stop line census (tools/bake/frame/stopcensus.ts, harness/reports/map/stop_census.json) on lane model 1b779623141068: 551 arms that stop, 551 with a stop line, 0 missing; zebras 542 of 542; no bake needed, tiles_frame.hash unchanged 130115d1226b21. Lane lines are drawn by road_b.gdshader, not baked. stop_line_views shots at Dhaula Kuan and Kashmere Gate show stop lines and zebras. Checked (orchestrator): stopcensus tests 4/4. Follow-ups noted on P2-471: add stopcensus to the frame bake as a gate; the Kashmere Gate zebras read notched at 12 m (polish).",
+      "commit": "f903e988"
     },
     {
       "id": "P2-471",
@@ -20457,14 +20466,21 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "done",
+      "attempts": 1,
+      "notes": [
+        "From P2-469: frame open ground is flat and repeats (material audit detail 0.0086 to 0.010 at Kashmere Gate, t3_fork, Qutub; 10 walkshot repeat flags on the earth and grass texture in AR-01); a hard green-to-earth line at the plots cover image's east edge.",
+        "From P2-470: add stopcensus.mjs to the frame bake as a gate (MESH-04, the pilot has it); rerun it with the default --lanes after the next frame bake. Polish: Kashmere Gate zebras and stop lines read notched at 12 m (road_marking wear noise or a z-fight with the 2 cm lift)."
+      ],
       "created": "2026-11-26T16:46:11.374Z",
       "model": "opus",
       "type": "look",
       "lane": "map",
-      "order": 40
+      "order": 40,
+      "started": "2026-11-27T19:18:19.056Z",
+      "done": "2026-11-27T19:53:06.871Z",
+      "summary": "Ground classes from the zone map at game time (no frame bake): tools/bake/areas/groundclass.ts writes game/data/ground_class.bin (10 m cells, 1526 x 1476, 2.2 MB; built, lawn, ridge, sand, dry_grass, airside, apron; belts dithered); ground_cover.gdshader and far_lod.gdshader read it; the pilot's cover image wins inside its rect. 200 of 200 sample points on their zone's class; worst tile-line luma step 0.0137 over nine views (control 0.0006 to 0.0109); ring step 0.0055 at Dhaula Kuan and 0.0 at the Ridge; video memory +2.4 MB. Cost provisional (load 17 to 41): rerun in P2-621. Checked (orchestrator): groundclass tests 3/3, the grid up to date, test_materials 10/10, the Ridge eye shot read. Leftovers moved to P2-472: lookproof set, walk shots, the rule table, a class_at test.",
+      "commit": "7fcf72dc"
     },
     {
       "id": "P2-472",
@@ -20486,14 +20502,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 1,
+      "notes": [
+        "From P2-471 (merged, leftovers moved here): shoot lookproof --set P2-471 --group frame_rough --no-build and --compare; walk shots of the changed frame zones; the per-rule OWNER_EYE, WORLD_LOGIC, REALITY_MATCH table for the ground; a GDScript test of ground_class.gd class_at at the seven known points (built -2200.5,1510.9; lawn -1989.9,4450.6; ridge -3459.3,6157.0; sand 3430.3,1762.2; dry grass -3156.5,2242.2; airside -5586.6,3617.7; apron -7195.7,3338.7); far_floor.gdshader does not read the class grid. Polish (P2-308): the Ridge floor reads flat from 20 m and needs scrub."
+      ],
       "created": "2026-11-26T16:46:11.375Z",
       "model": "opus",
       "type": "look",
       "lane": "map",
-      "order": 50
+      "order": 50,
+      "started": "2026-11-27T19:53:36.922Z"
     },
     {
       "id": "P2-473",
@@ -20635,7 +20654,12 @@
       "attempts": 0,
       "notes": [
         "P2-577 audit (ZONE_BATCHES.md 'What P2-477 must re-check'): the estimate is now in measured hours (721 to 1179 street hours, batching saves about a quarter, not half); fold B1 part 2 (P2-594) into B1, do not duplicate it; M01 needs PD-10 (B2) and CP-05 (B5) too; write B1, B5, B2 builds from plan_B1/B5/B2.json with fronts and anchor as separate 90 minute runs; check P2-213 and P2-579 before B12.",
-        "From P2-594: harness/state/plan_B1.json holds B1's 15 build and gate tasks (PD-04 to PD-06; PD-07 stays as P2-376 to P2-381 unless this task folds it in); add them from that file. The PD-04 fronts task carries the restyle, the drawn area meethi_baoli and the rebake. Fatehpuri Masjid needs a real landmark recipe (stand-in today)."
+        "From P2-594: harness/state/plan_B1.json holds B1's 15 build and gate tasks (PD-04 to PD-06; PD-07 stays as P2-376 to P2-381 unless this task folds it in); add them from that file. The PD-04 fronts task carries the restyle, the drawn area meethi_baoli and the rebake. Fatehpuri Masjid needs a real landmark recipe (stand-in today).",
+        "From P2-595: harness/state/plan_B5.json holds B5's 21 tasks (B5-CP04-F is the existing P2-286: widen it). ZONE_BATCHES.md says Bangla Sahib is 240 m west of CP-06; the projected real site is about 500 m (km -2.0, 1.475): correct the row.",
+        "From P2-596: harness/state/plan_B2.json holds B2's 17 tasks.",
+        "From P2-597: harness/state/plan_B4.json holds B4's 17 tasks (B4-CP01-F is the existing P2-111: widen it).",
+        "From P2-598: harness/state/plan_B6.json holds B6's 15 tasks.",
+        "plan_B7.json ready (P2-599): 14 tasks; B7-IT04-F adds the Purana Qila tile to the bake set first; anchors stand just outside the IT-03 and IT-04 boxes at their real OSM spots"
       ],
       "created": "2026-11-26T16:46:11.376Z",
       "type": "planner"
@@ -20868,14 +20892,45 @@
       "agent": "planner",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
-        "Id mapping for the rule rows and template lines (RP-109): P2-167 -> P2-486; P2-168 -> P2-488; P2-169 -> P2-494; P2-170 -> P2-491 (sources, brief, cover, caption) and P2-492 (text, end card); P2-171 -> P2-489; P2-172 -> P2-490; P2-173 -> P2-493; P2-174 -> P2-497; P2-175 -> P2-502; P2-176 -> P2-498; P2-177 -> P2-496; P2-178 -> P2-499; P2-179 -> P2-500 (the DRAFT stamp is in P2-491); P2-180 -> P2-495 (draft) and P2-501 (release); P2-181 -> P2-507; P2-182 -> P2-504."
+        "Id mapping for the rule rows and template lines (RP-109): P2-167 -> P2-486; P2-168 -> P2-488; P2-169 -> P2-494; P2-170 -> P2-491 (sources, brief, cover, caption) and P2-492 (text, end card); P2-171 -> P2-489; P2-172 -> P2-490; P2-173 -> P2-493; P2-174 -> P2-497; P2-175 -> P2-502; P2-176 -> P2-498; P2-177 -> P2-496; P2-178 -> P2-499; P2-179 -> P2-500 (the DRAFT stamp is in P2-491); P2-180 -> P2-495 (draft) and P2-501 (release); P2-181 -> P2-507; P2-182 -> P2-504.",
+        "start forced over open deps P2-434:todo, P2-442:todo, P2-443:todo, P2-428:todo: Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now while his usage lasts, if it does not lag the machine. P2-486 is docs only (no game run), so it does not wait for the golden fixes; the code tasks P2-487 on still wait for a free builder slot.",
+        "Rulebook written (branch task/P2-486-reel-rulebook): REELS.md is the one reel rulebook, CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 audit R4 contradictions resolved; reel rows of rules.json 53 to 65 (6 merged or dropped, 18 new), 0 on skipped P2-167 to P2-182 (was 35); reel_owner template line on P2-500; digest lines rl_* rewritten; director.md and editor.md say makers never score. Reason and the list of moved rules: decisions.md 2026-11-28 'One reel rulebook (P2-486)'.",
+        "done forced over open deps P2-434:todo, P2-442:todo, P2-443:todo, P2-428:todo: Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now; P2-486 is docs only and does not need the golden fixes"
       ],
       "created": "2026-11-26T22:07:31.283Z",
       "type": "planner",
-      "lane": "reel"
+      "lane": "reel",
+      "forcedDeps": [
+        {
+          "at": "2026-11-27T19:46:15.571Z",
+          "cmd": "start",
+          "reason": "Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now while his usage lasts, if it does not lag the machine. P2-486 is docs only (no game run), so it does not wait for the golden fixes; the code tasks P2-487 on still wait for a free builder slot.",
+          "deps": [
+            "P2-434:todo",
+            "P2-442:todo",
+            "P2-443:todo",
+            "P2-428:todo"
+          ]
+        },
+        {
+          "at": "2026-11-27T20:05:34.637Z",
+          "cmd": "done",
+          "reason": "Owner 2026-11-28 (inbox mmwze5fg3): start the reel engine now; P2-486 is docs only and does not need the golden fixes",
+          "deps": [
+            "P2-434:todo",
+            "P2-442:todo",
+            "P2-443:todo",
+            "P2-428:todo"
+          ]
+        }
+      ],
+      "started": "2026-11-27T19:46:15.904Z",
+      "done": "2026-11-27T20:05:34.637Z",
+      "summary": "REELS.md is the one reel rulebook; CINEMATOGRAPHY.md a 4-line pointer; 7 of 7 contradictions resolved in favour of the owner's later words; director.md and editor.md name REELS.md, the preflight and the reel critic, makers never score; 35 rule rows and 1 template line re-pointed off skipped P2-167..182 (now 0). Checked (orchestrator): rules.mjs validate ok (314 rules); 6 test files 98/98. Stale wording in reel code left for P2-488. PR #367.",
+      "commit": "e1defbf5e"
     },
     {
       "id": "P2-487",
@@ -20929,7 +20984,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Stale reel wording left for this task (code and its docs, out of P2-486's docs-only scope): docs/ARCHITECTURE.md 'Reel motion engine' paper border; harness/bin/motion.mjs and motion_lib.mjs paper border comments; harness/bin/reel.mjs soft shadow text card; harness/bin/brief_lib.mjs line 268 still lists CINEMATOGRAPHY.md for reel briefs (point it at REELS.md only); harness/assets/fonts/README.md names Magnuvo for the title (REELS.md: KALESH is the owner wordmark, never typed)."
+      ],
       "created": "2026-11-26T22:07:31.284Z",
       "type": "tooling",
       "lane": "reel"
@@ -21034,7 +21091,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "REELS.md 'Text rules' (P2-486) is the source for text_styles.json: title line 30 px, lines 2 and 3 at 26 px, subtitle 34 px white or yellow in a square translucent box; safe area on 1080x1920 is the top 230 px, bottom 480 px and right 140 px from y 900 down (stricter than the 10 and 20 percent in this task's text: the pixel numbers win)."
+      ],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "tooling",
       "lane": "reel"
@@ -21117,7 +21176,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "REELS.md 'Text rules' (P2-486): the one line reads like a film title (1 to 5 words, names the place or the feeling); first person is fine but never 'I built', 'I rebuilt' or 'my game' (owner 2026-11-15: \"'I rebuilt India Gate for my game' looks so lame\"). Write the three hook candidates in that register."
+      ],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "reel",
       "lane": "reel"
@@ -21220,7 +21281,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "The critic's packet gets the never list and the roles table of REELS.md (rows re_never, re_makers_never_score); rule rows ci_motive, ci_depth, ci_flow, ci_pace, ci_line_film_title, re_creator_voice are pending on this task (P2-486)."
+      ],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "tooling",
       "lane": "reel"
@@ -22846,12 +22909,15 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T10:35:18.877Z",
       "type": "bug",
-      "started": "2026-11-27T18:01:20.935Z"
+      "started": "2026-11-27T18:01:20.935Z",
+      "done": "2026-11-27T18:44:52.377Z",
+      "summary": "Root cause: a headless game takes the connection at once but sends a client its hello only at the end of a frame, so while it loads its world (about 20 s) every second client failed the 1.2 s wait. server.mjs checks the port first (no game: 'No game is running' at once) then waits up to 15 s for the hello; page.test waits for the game's ready snapshot. page.test 16/16 twice; new opengame.test fails on the old server and passes on the new one. Checked (orchestrator): opengame and godotshim tests 14/14.",
+      "commit": "c2b58a4f"
     },
     {
       "id": "P2-561",
@@ -23483,7 +23549,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
       "lane": "prep"
@@ -23505,7 +23573,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
       "lane": "prep"
@@ -23527,7 +23597,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
       "lane": "prep"
@@ -23549,7 +23621,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep"
@@ -23571,7 +23645,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep"
@@ -23593,7 +23669,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep"
@@ -23615,7 +23693,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep"
@@ -23637,7 +23717,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.552Z",
       "type": "art",
       "lane": "prep"
@@ -23659,7 +23741,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
+      ],
       "created": "2026-11-27T14:55:29.558Z",
       "type": "art",
       "lane": "prep"
@@ -23713,7 +23797,7 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
@@ -23721,7 +23805,10 @@
       "created": "2026-11-27T14:55:29.560Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-27T18:10:59.631Z"
+      "started": "2026-11-27T18:10:59.631Z",
+      "done": "2026-11-27T18:36:09.626Z",
+      "summary": "B5 sheets: places cp04 and cp07 in janpath.json, new jantar_mantar.json with cp06 (no blocks), b5_delta (6 new code_model kinds: sunken_stair_mouth, park_vent_dome, protest_banner_railing, asi_board_plinth, kit_arch_screen, jewellery_display_board; 17 library kinds; 3 polish rows; 3 new trade cards), facts, 8 views per zone, 72 board views, plan_B5.json with 21 tasks (B5-CP04-F is the existing P2-286, to be widened). Bangla Sahib listed outside our streets at its real site (about 500 m west, not 240 m). Blueprint READY waits for each zone's first build task. Checked (orchestrator): zone_ground 8/8 x3, tests 72/72. PR 357.",
+      "commit": "c2b58a4f"
     },
     {
       "id": "P2-596",
@@ -23740,14 +23827,18 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
       ],
       "created": "2026-11-27T14:55:29.560Z",
       "type": "tooling",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-27T18:36:33.251Z",
+      "done": "2026-11-27T18:57:36.239Z",
+      "summary": "B2 sheets: place pd03 in chandni_chowk_main.json (studygate READY), places pd09 and pd10 and b2_delta (5 new kinds: tandoor_kebab_grill, dhaba_bench_set, sharbat_cart, pavement_goods_mat, stair_stall_tier; 6 new trade cards) in chandni_chowk_galis.json, facts, 8 views per zone, 72 board views, plan_B2.json with 17 tasks (Town Hall and the Red Fort side Sunehri Masjid, OSM node/1038357043, as extra anchors). PD-09 and PD-10 READY wait for their first build tasks. Owner question at B2-GATE: the signed Jama Masjid Metro gate pin sits 71 m from any road; the plan builds the stair head at OSM gate 4. Checked (orchestrator): zone_ground 8/8 x3, tests 87/87, PD-03 READY. PR 361.",
+      "commit": "f903e988"
     },
     {
       "id": "P2-597",
@@ -23767,14 +23858,18 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
       ],
       "created": "2026-11-27T14:55:29.560Z",
       "type": "tooling",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-27T18:57:54.140Z",
+      "done": "2026-11-27T19:20:40.686Z",
+      "summary": "B4 sheets: new blueprints cp_inner_circle.json (cp01, b4_delta: 6 new kinds metro_gate_kiosk, cinema_marquee, rooftop_bar_canopy, kit_channel_letters, kit_end_pavilion, newspaper_stand; 19 library kinds; 3 new trade cards) and cp_outer_circle.json (cp02, cp03), no blocks; facts; 8 views per zone, 72 board views; plan_B4.json with 17 tasks. Statesman House placed at its real spot (km -0.552, 1.947); Hanuman Mandir listed 65 m outside the CP-02 box for B4-GATE; the CP-01 flag to move 83 m to its real mast (B4-CP01-A); the cp_outer_circle area to widen (B4-CP02-F). READY waits for each zone's first build task. Checked (orchestrator): zone_ground 8/8 x3, tests 174/174. PR 363.",
+      "commit": "7fcf72dc"
     },
     {
       "id": "P2-598",
@@ -23793,14 +23888,18 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
       ],
       "created": "2026-11-27T14:55:29.561Z",
       "type": "tooling",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-27T19:20:55.104Z",
+      "done": "2026-11-27T19:57:33.346Z",
+      "summary": "B6 sheets: new ito.json blueprint (places it01, it02, its1 and b6_delta: 6 new code_model kinds lm_khooni_darwaza, lm_vikas_minar, lm_high_court, kit_roof_letters, asi_board, sign_gantry; 1 new trade card), 9 facts, zone views 8, 8, 5 (IT-S1 outside and approach only), 63 board views, plan_B6.json with 15 tasks. READY waits for each zone's first build task (restyle) and night photos (none on Commons; dusk stands in, labelled). Positions from the local osm.json (all Overpass mirrors down). Checked (orchestrator): zone_ground 8/8, 8/8, 5/5; tests 189/189. PR 366.",
+      "commit": "e1defbf5"
     },
     {
       "id": "P2-599",
@@ -23819,14 +23918,18 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
       ],
       "created": "2026-11-27T14:55:29.561Z",
       "type": "tooling",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-27T19:57:45.815Z",
+      "done": "2026-11-27T20:20:24.378Z",
+      "summary": "B7 sheets: places it03 (Feroz Shah Kotla), it04 (Purana Qila lake, zoo gate), it05 (Raj Ghat) and b7_delta (6 new kinds with sources, every trade carded) in ito.json; 12 facts; zone views 6 eye + 1 top per zone, 7 of 7 on ground; 63 board views in 3 lights; plan_B7.json 14 tasks. Checked (orchestrator): zone_study 102/102, zone_views 9/9, zone_ground IT-05 7/7, plan parses. Blueprint MISSING by design (ito draws nothing until the fronts task restyles); IT-03 and IT-05 dusk and night frames are day stand-ins (no dated photo; both close at dusk). PR #368.",
+      "commit": "4961fadf5"
     },
     {
       "id": "P2-600",
@@ -23846,14 +23949,15 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-582: Purani Dilli area sheets exist for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar as <area>_layout_study.md; add the drawn area in areas.geojson and the facts file together, then rename to <area>_layout.md so studygate counts it. The night stand-in photo n5 (Old Delhi Ramadan night bazaar) has an EXIF time of 07:36 that contradicts its night scene: replace it when a dated night photo is found. The sheet text was written from photos and general knowledge: check it against OSM and satellite."
       ],
       "created": "2026-11-27T14:55:29.561Z",
       "type": "tooling",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-27T20:20:38.101Z"
     },
     {
       "id": "P2-601",
@@ -24361,7 +24465,9 @@
       "kind": "bug",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-471: also rerun frame_ground in the quiet window (ground cost on minus off; at load 17 to 41 it read 0.07 to 0.68 ms against the 0.2 ms line, each window swinging 1 to 2 ms)."
+      ],
       "created": "2026-11-27T14:56:57.915Z",
       "type": "system"
     },
@@ -24459,12 +24565,15 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T15:26:03.565Z",
       "type": "bug",
-      "started": "2026-11-27T18:01:24.738Z"
+      "started": "2026-11-27T18:01:24.738Z",
+      "done": "2026-11-27T18:44:57.755Z",
+      "summary": "Not reproduced: material_audit passed 4 runs of 4 with 0 console errors at ce1a4df6 (load 15 to 43); the 4 'Parameter material is null' lines appeared once, at b1b23b83 under load 60 (about 1 run in 7). So the next occurrence names its source, every engine error in a report now carries 'at' (the engine function and file), from the at: line or the game's error event (godotdriver.mjs logLine, unit test). Reopen when a report shows the line again: its 'at' names the function. Checked (orchestrator): godotshim tests pass.",
+      "commit": "c2b58a4f"
     },
     {
       "id": "P2-626",
@@ -24561,11 +24670,14 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 0,
-      "notes": [],
+      "status": "doing",
+      "attempts": 1,
+      "notes": [
+        "From P2-635 (merged): on lane s3815.3:1 an auto queued 6.4 m behind the empty car for all 60 s never moved over (find which _move_over check fails), and that staging pick's kerb-side camera stands inside a hedge; golden_pd01_solid staging failed 'no car or auto stood in a red queue' 2 of 3 at load 50 to 74 (main also showed it once at 6d6f03dc): run 3 quiet runs on main to prove a load flake or fix it."
+      ],
       "created": "2026-11-27T17:50:59.400Z",
-      "type": "bug"
+      "type": "bug",
+      "started": "2026-11-27T19:55:24.626Z"
     },
     {
       "id": "P2-630",
@@ -24592,6 +24704,179 @@
       "created": "2026-11-27T17:58:29.835Z",
       "type": "vehicle",
       "started": "2026-11-27T17:58:59.037Z"
+    },
+    {
+      "id": "P2-631",
+      "phase": "P2",
+      "title": "Stale street layers after a merge: catch a change to a layers input before it reaches main",
+      "desc": "Found by P2-624: editing any file in the layers pass's own inputs (layers_inputs.gd OWN: tile_index.gd, tile_mesh.gd, buildings.gd, tile_reader.gd and others) stales every tile's layers file through the global key. P2-468 merged without rerunning the pass, and after P2-624 merged main in, all 389 tiles were stale again (a later merge, likely P2-627's world_stream.gd split, is in the key). Each stale merge costs the next baker an 85 minute pass under load. Fix: a quick check (shimmer.mjs layers --dry in verify --quick or the merge step) that fails when committed layers are stale, and narrow the global key to the files that change what the pass writes, so a refactor that moves code does not stale every tile.",
+      "accept": [
+        "A check in verify --quick (or the PR step) fails when shimmer.mjs layers --dry reports stale tiles, and names the input that changed",
+        "The global key holds only files that change the pass's output; a test shows a move-only refactor of world_stream.gd leaves 0 tiles stale",
+        "docs and a knowledge line say what to do when the check fails",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:26:24.712Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-632",
+      "phase": "P2",
+      "title": "test_materials red on main: far_floor.gdshader not registered (P2-554); floating 'Arrivals kerb' text at T3",
+      "desc": "From P2-469: game/tests test_materials fails because game/world/lod/far_floor.gdshader (P2-554) is not listed in materials.json shaders (every shader must be). Also the T3 walk shots show floating text 'Arrivals kerb: the prepaid rank' in the world (a debug or place label drawn in normal play).",
+      "accept": [
+        "test_materials passes",
+        "No place label or debug text is drawn in the T3 walk shots (shot read)",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-27T18:31:54.796Z",
+      "type": "bug",
+      "lane": "map",
+      "started": "2026-11-27T18:33:46.272Z",
+      "done": "2026-11-27T19:17:28.545Z",
+      "summary": "materials.json registers far_floor.gdshader (P2-554) and exhaust_smoke.gdshader (P2-545, also missing); the composite city's edge layer draws no edges.json labels (grey test review text) and counts them as labelsLeftOut. test_materials 9/10 before, 10/10 after; city_no_place_labels FAIL before ('71 place labels are drawn in normal play'), ok after (0 drawn, 71 left out), 0 console errors; the T3 view kept as a permanent test view. Checked (orchestrator, 9bcc384b): test_materials 10/10, before and after shots read.",
+      "commit": "f903e988"
+    },
+    {
+      "id": "P2-633",
+      "phase": "P2",
+      "title": "Hailey Road near Agrasen ki Baoli as the divided road it is today (owner yes), if the latest evidence confirms it",
+      "desc": "Owner 2026-11-28, answering notice N51: 'yes divider road if thats latest otherwise leave'. The signed map has Hailey Road (CP-07) as a 6 m piece; 2022 Commons photos show a divided road, 3 lanes each way. First confirm it is the current layout from the newest evidence (satellite imagery and dated photos from 2022 on; OSM lanes and divider tags). If confirmed, widen the final_network.json pieces to the divided section (median, lanes each way, footways), list the change in BENT_MAP.md as a correction to reality (not a bend), rebake the frame and pilot as needed, and update the CP-07 study (janpath.json cp07 section, plan_B5.json B5-CP07-F). If the newest evidence shows a narrow road, leave it and record why.",
+      "accept": [
+        "The evidence is printed with dates (satellite, photos, OSM tags) and the call: widen or leave",
+        "If widened: Hailey Road pieces carry the divided section, maphealth and the bake gates report no new problem, an eye-level shot at the baoli mouth shows the median (read)",
+        "The CP-07 study and plan_B5.json follow the new section",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:38:33.410Z",
+      "type": "map"
+    },
+    {
+      "id": "P2-634",
+      "phase": "P2",
+      "title": "Working indicators: the player's turn signals and hazards, and traffic signalling its turns and lane changes",
+      "desc": "Owner 2026-11-28: 'also i hope car as indicators as well'. Today every platform and imported car has indicator lamps modelled (lamp role 5, amber lenses, vehicle_p.gdshader) but nothing switches them on: no input, no blink, traffic never signals. Build: indicator state per vehicle (left, right, hazard, off) feeding the role 5 lamps with a real blink (about 1.5 Hz, front, rear and side repeaters where the pack has them, lit lens plus a small glow, visible by day, brighter at night); the player's keys (left and right indicator and hazards; pick keys that do not clash with C, V, F, Y; pad buttons too) with auto cancel after the steering returns from a turn; traffic agents signal before a turn at a junction and before a steered lane change or pass (P2-546, P2-576) for 1 to 2 s, and hazards when stopped in a lane; autos and two-wheelers too where they have lamps. A ticking sound for the player, registered as an audio request if no sound exists.",
+      "accept": [
+        "Shots of a car's front and rear at 3 m with the left, right and hazard indicators on, day and night: the amber lamps blink on the right side only (frame pair read)",
+        "A play script with real inputs: indicator keys switch left, right, hazard; the indicator cancels after a turn; 0 console errors",
+        "In golden_pd01_pass, a traffic car signals 1 to 2 s before its steered pass (printed per pass)",
+        "Car scenarios and the replay fixture stay green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "Close shots (1 to 3 m) from the front, the side and the rear read as the real vehicle: paint, glass, lamps, number plate, wear (sheet read)",
+        "Draw calls and triangles of a traffic scene with this vehicle stay inside the vehicle budget (perf scenario named in the report)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:39:55.691Z",
+      "type": "vehicle"
+    },
+    {
+      "id": "P2-635",
+      "phase": "P2",
+      "title": "golden_pd01_empty_car unstable: a traffic body passes the empty car without slowing in some runs",
+      "desc": "Checkpoint 2026-11-28 on ce1a4df6 (load 20 to 30): two runs, two different faults. Run 1 passed the script but logged 2 console errors at exit ('1 shaders of type SceneForwardClusteredShaderRD were never freed', '1 RID allocations were leaked at exit', a known load pattern) and its staging walk stalled at 10.8 of 12 m. Run 2 failed: '1 bodies that reached the car passed it without stopping or slowing to a crawl (1.5 m/s)'. Find which body kind passes (likely a two-wheeler squeezing past, or an agent whose scan missed the parked car's turned box) and make the rule hold every run; make the staging walk reliable. A flakecheck of 3 runs passes.",
+      "accept": [
+        "golden_pd01_empty_car passes 3 runs of 3 with real inputs, 0 console errors (or only the known exit leak lines, noted), every body that reaches the car stops, crawls or queues (printed per run)",
+        "The staging walk reaches its mark in every run",
+        "Traffic scenarios and golden_pd01_solid stay green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [
+        "P2-576"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-27T18:46:46.603Z",
+      "type": "bug",
+      "started": "2026-11-27T18:48:14.277Z",
+      "done": "2026-11-27T19:54:46.892Z",
+      "summary": "Root cause: e-rickshaw 152, behind a scooter slowing into the queue, swung out 10.9 m behind the empty car at 3.53 m/s (the 'slow' habit); second fault: the pull-out check used the scan's room, 2 m short of the real gap, so a scooter stood behind the car for good. Fix: traffic_geo still_ahead (a car nobody drives in the path within 24 m) blocks a swing-out at speed; room_ahead judges a pull-out from the real bumper gap; the staging walk mark at 4 m and a missed mark fails the run. golden_pd01_empty_car 3/3 at load 11 to 16, 0 console errors, the car moved 0 m, 0 contacts, the walk reached its mark every run; test_traffic_empty_car failed 2 before, 7/7 after. Checked (orchestrator, 4d61c248): test_traffic 23/23, test_traffic_empty_car 7/7. Left in P2-629: one staging lane where an auto never moves over; golden_pd01_solid staging under load.",
+      "commit": "7fcf72dc"
+    },
+    {
+      "id": "P2-636",
+      "phase": "P2",
+      "title": "Snapshots copy a stale whole-map composite (tiles_city), so city scenarios fail falsely in checkpoints",
+      "desc": "Checkpoint 2026-11-28: the verify snapshot held tiles_city composite 0f00522c911119 instead of the main checkout's 1afa089160c8bc, so city_chandni_walk, city_ito_flyover_drive and city_collide_probe failed until the verifier copied the right one. snapshot.mjs provideComposite must copy the main checkout's current composite when it differs, not keep an older one. Also city_chandni_walk flaked once with the right tiles ('6.0 m off the route at 60 of 188 m'): check whether it depends on the traffic seed or load.",
+      "accept": [
+        "snapshot.mjs replaces a snapshot's tiles_city whose composite hash differs from the main checkout's (printed); a test covers it",
+        "city_chandni_walk passes 3 of 3 on a fresh snapshot, or its flake is named",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T18:46:50.105Z",
+      "type": "tooling"
+    },
+    {
+      "id": "P2-637",
+      "phase": "P2",
+      "title": "Sign names files for the five new Purani Dilli areas (names.test red on main)",
+      "desc": "names.test.mjs requires game/data/names/<area>.json (60 or more invented shop and board names, 8 or more kinds, Latin always, Devanagari and Urdu where the place uses them) for every area that has both a sheet in harness/design/areas and photos in current_photos.json. P2-582 added five without one: bazaar_dastarkhwan, daryaganj_kitab_bazaar, jama_masjid_steps, meethi_baoli, sitara_itwar_bazaar. Follow the format of game/data/names/chandni_chowk_galis.json and jantar_mantar.json, the trades of each area sheet, and GAME.md's respect rule (invented names, no real business, nothing mocking near places of worship).",
+      "accept": [
+        "names.test.mjs passes",
+        "Each of the five files has 60 or more names over 8 or more kinds, every one with a Latin text, Devanagari where the trade uses it",
+        "Every written file parses (JSON.parse or the schema check) and every line has an id, a speaker and a place in a named scene",
+        "Every voice line and effect the text needs is registered with assets.mjs (voice or sfx request) so nothing waits for audio",
+        "Respect rule (GAME.md): the lines are read for it, and the text is plain direct English or natural Hinglish with no em dashes"
+      ],
+      "deps": [],
+      "agent": "content-writer",
+      "priority": 1,
+      "kind": "bug",
+      "status": "done",
+      "attempts": 1,
+      "notes": [],
+      "created": "2026-11-27T18:46:53.409Z",
+      "type": "content",
+      "started": "2026-11-27T18:48:41.918Z",
+      "done": "2026-11-27T18:51:55.066Z",
+      "summary": "Sign names for meethi_baoli (68 names, 14 kinds), bazaar_dastarkhwan (69, 15), daryaganj_kitab_bazaar (62, 12), jama_masjid_steps (62, 14, dignified boards near the mosque), sitara_itwar_bazaar (61, 14): invented, Latin and Devanagari, no Urdu script yet (left for a later pass rather than guess the spelling). Checked (orchestrator): names.test 81/81, names sampled. PR 360.",
+      "commit": "c2b58a4f"
     }
   ]
 }

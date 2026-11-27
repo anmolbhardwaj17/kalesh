@@ -25,15 +25,25 @@ uniform float window_dark = 0.3;
 uniform float window_glow = 0.55;
 uniform vec3 window_light : source_color = vec3(1.0, 0.74, 0.46);
 
+// (P2-471) the bare ground (the bake's KIND_BARE colour, tools/bake/lod/farlod.ts KIND_RGB) takes the mean colour of
+// its ground class, as the near ground shader builds it (ground_class.gdshaderinc), outside the pilot's cover image
+#include "res://world/plots/ground_class.gdshaderinc"
+// the near ground's albedo is its colour times the look's 0.55 (ground_cover.gdshader); its wear, stains and shade
+// darken it a little more on average: this is that mean share (measured, P2-471)
+uniform float gc_gain = 0.55;
+
 varying vec3 tint;
 varying vec3 wpos;
 varying vec3 wnrm;
+varying float bare;
 
 void vertex() {
 	vec3 c = CUSTOM0.rgb;
 	tint = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)) * gain;
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = (MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	vec3 d = abs(c * 255.0 - vec3(152.0, 140.0, 112.0));
+	bare = (gc_on && max(d.x, max(d.y, d.z)) < 0.5) ? 1.0 : 0.0;
 }
 
 float hash12(vec2 p) {
@@ -57,6 +67,12 @@ void fragment() {
 		discard;
 	}
 	vec3 alb = tint;
+	if (bare > 0.5 && !gc_kept(wpos.xz)) {
+		vec4 wa;
+		vec4 wb;
+		gc_weights(wpos.xz, wa, wb);
+		alb = gc_mean(wa, wb) * gc_gain;
+	}
 	// derivatives outside any branch (the wall mask multiplies instead)
 	float wall = 1.0 - step(0.5, abs(wnrm.y));
 	vec2 along = normalize(vec2(-wnrm.z, wnrm.x) + vec2(1e-5));

@@ -1,0 +1,423 @@
+{
+ "_doc": "Draft plan of batch B4 (CP-01, CP-02, CP-03) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-597 for the planner (P2-477) to add. Studies: cp_inner_circle.json cp01 and the batch delta b4_delta, cp_outer_circle.json cp02 and cp03. ref is a local id; deps name refs of this plan or real task ids; `existing` names a backlog task the ref is (B4-CP01-F is P2-111: widen it, do not add a second task). Neither blueprint draws yet, so all three zones stay at blueprint MISSING in studygate until their fronts task adds the restyle and rebakes: B4-CP01-F for CP-01, B4-CP02-F for CP-02 (it also widens the drawn area cp_outer_circle, which today ends 30 m past the Outer Circle and leaves the cinema corner, Shanti Market and the round tower outside every area), B4-CP03-F for CP-03. Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. The round tower anchor (Statesman House) is split in two runs to fit the 90 minute time-box. Other related work: P13-001 builds the Connaught Place Metro station under the park; the CP-01 anchor places its gate kiosks only. Edge items: the Hanuman Mandir (candidate, 65 m south of CP-02), the Barakhamba towers, the Ranjit Singh and Shivaji flyovers, Shivaji Bridge halt and Barakhamba Road station are seen only (cp03.landmarks, cp02.landmarks). Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json CP-01 to CP-03; board views cp01_ to cp03_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B4",
+ "task": "P2-597",
+ "made": "2026-11-28",
+ "zones": [
+  "CP-01",
+  "CP-02",
+  "CP-03"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts": 2.8,
+   "anchor": [
+    1,
+    3.25
+   ],
+   "anchor_landmark_split": [
+    3,
+    6
+   ],
+   "dressing": [
+    1.9,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.8
+   ]
+  },
+  "lights": [
+   1.5,
+   2.8
+  ],
+  "gate": [
+   2,
+   3
+  ],
+  "_note": "from the PD-02 pace (ZONE_BATCHES.md); CP-01 has a second anchor run (the roof route), CP-03 a landmark anchor in two runs; B4-CP02-F carries the area widening"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-PROPS",
+   "type": "prop",
+   "title": "B4 delta props round: Metro gate kiosk, cinema marquee, rooftop bar canopy, channel letter fascia, end pavilion and newspaper stand, one critic batch",
+   "desc": "Batch B4 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/cp_inner_circle.json b4_delta.props, each a code_model or code_parametric by its what line and photos; register the three new room net cards of b4_delta.trades_new (tex_room_cp_inner_circle_cafe_net, _optician_net, tex_room_cp_outer_circle_handloom_net and their _night) with assets.mjs, procedural placeholders until art arrives. No placement here: the anchor and dressing tasks place them. Poster and board texts invented. Wanted photos named in b4_delta: one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (metro_gate_kiosk cp01_flag, cinema_marquee cp02_cinema, rooftop_bar_canopy cp01_top, kit_channel_letters cp01_colonnade, kit_end_pavilion cp01_radial_mouth, newspaper_stand cp01_inner_drive); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The three new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-597"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP01-F",
+   "existing": "P2-111",
+   "type": "area",
+   "title": "CP-01 fronts and ground: the parking band, the park laid out as the real place, the colonnade fronts and the end pavilions (P2-111 widened)",
+   "desc": "Fronts and ground of CP-01 (recipe step 1). This is the owner task P2-111 (no stray railings in Central Park, the real park layout): the planner widens its acceptance with these lines instead of adding a second task. The cp_inner_circle.json restyle and clear rings (the first bake input of the zone: studygate counts the blueprint only from here): the paved parking band of plots A to F, the park ring of plot P1 (open lawns, paths, the amphitheatre ground), the colonnade bays with the CP sign mix (kit_channel_letters once B4-PROPS lands, kit_board until then) and the end pavilions at the radials. One rebake at the end. No road moves; the ring blocks stay with cp_circle.gd.",
+   "accept": [
+    "node harness/bin/studygate.mjs status CP-01 prints READY (output pasted)",
+    "The parking band of every inner block in the box is paved ground with bays, not bare ground (fact cp01_parking_band_rows; ground class per block printed); no railing or wall run under 8 m inside the park (P2-111 check, count 0)",
+    "Fixed views cp01_top, cp01_colonnade, cp01_parking_band, cp01_flag, cp01_park_gate, cp01_middle_circle, cp01_radial_mouth, cp01_inner_drive shot at hour 15 and read (zone_views.js zone=CP-01); one board per bay in cp01_colonnade, the end pavilions in cp01_radial_mouth",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-597",
+    "P2-477",
+    "P2-111"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP01-A",
+   "type": "landmark",
+   "title": "CP-01 anchor: the national flag at its OSM point and the eight Rajiv Chowk gate kiosks",
+   "desc": "The CP-01 anchor (block sheet: the big flag in Central Park). Move the flag of cp_circle.gd from the circle centre to OSM node/3686760511 (km -0.982, 2.127; Wikidata Q17156018) with its plinth, railing and lights; place metro_gate_kiosk at the OSM points of gates 1, 2, 3, 5, 6, 7 and 8 (cp01.anchors.metro_gates; gate 4 is wanted). The station below is P13-001.",
+   "accept": [
+    "The flag stands within 2 m of km -0.982, 2.127 (printed from the landmark registry or a probe); fact cp01_flag_at_osm checked",
+    "Seven gate kiosks within 2 m of their OSM points (table printed), none on the carriageway",
+    "Fixed views cp01_flag, cp01_park_gate and cp01_top shot at 15, 19 and 22 and read; the flag reads over the trees in cp01_park_gate",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP01-F",
+    "B4-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP01-A2",
+   "type": "area",
+   "title": "CP-01 roof route and hub front: the roof terraces of blocks E and F and the first floor bar board",
+   "desc": "The roof terrace route on two blocks (block sheet interiors, M02): stairs in a block passage of E, rooftop_bar_canopy terraces on E and F, the jump over the Radial Road 7 gap; the hub bar front on the first floor of F (its lit parapet board). The bar interior is its own hub task.",
+   "accept": [
+    "A walker reaches the roof of block E by its stair and walks to the F terrace (a play script with real inputs, its beats logged and shot)",
+    "The hub bar board on block F lit at 22 (luma printed) and read in cp01_top and cp01_parking_band",
+    "Fixed views cp01_top, cp01_parking_band and cp01_flag shot at 15 and 22 and read; no roof prop floating or through the parapet",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP01-F",
+    "B4-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP01-D",
+   "type": "prop",
+   "title": "CP-01 street dressing by recipe and points: the parking band, the park edge and the Middle Circle",
+   "desc": "Dressing of CP-01: rings cp01_band, cp01_park_edge and cp01_middle of zone_views.json CP-01, a recipe from cp01.per100m.props (nose-in rows, tree islands, attendant booths, the green railing and hedge, the Middle Circle rows), the once points (the flag plaza, Akhbaar Chacha at gate 7, a petrol pump in a radial gap). One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone CP-01: every per100m row of cp01 inside its range on its ring (table pasted)",
+    "Fixed views cp01_colonnade, cp01_parking_band, cp01_flag, cp01_park_gate, cp01_middle_circle, cp01_radial_mouth, cp01_inner_drive shot at hour 15 and read; no car through a column or another car, cars in bays not in the lane",
+    "The Middle Circle keeps one moving lane between its parked rows (fact middle_circle_not_thin; clear width printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP01-F",
+    "B4-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP01-L",
+   "type": "area",
+   "title": "CP-01 life by data: shoppers in the colonnade, families in the park, the circle traffic and the sound bed",
+   "desc": "Life of CP-01 by data: the traffic zone of the Inner and Middle Circles, people in the colonnade, at the gates and on the lawns, sellers of balloons and maps, attendants, the rows of zone_views.json CP-01 with the evidence of cp01.per100m.life.",
+   "accept": [
+    "zone_people.js zone=CP-01: people in view inside the row10 ranges at 15, 19 and 22 for cp01_colonnade, cp01_parking_band, cp01_flag, cp01_park_gate (table pasted)",
+    "Traffic on the Inner Circle clockwise only, autos queued at gate 7 (zone_life.js zone=CP-01, printed)",
+    "Fixed views cp01_colonnade and cp01_inner_drive shot at 19 and read; nobody walking through a column or a car",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP01-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP02-F",
+   "type": "area",
+   "title": "CP-02 fronts and ground: widen the drawn area, the outer side of the west arc, the cinema block and the temple lane",
+   "desc": "Fronts and ground of CP-02. First widen the drawn area cp_outer_circle in harness/data/areas/areas.geojson to the CP-02 and CP-03 boxes and the round tower plot R1 (today it ends 30 m past the Outer Circle, so the cinema corner and most of the box are outside every area; a new area instead needs its names file, 60 names and 8 kinds), then the cp_outer_circle.json restyle for plots C1, E1, W1, S1, D1 and the quiet plot Q1. One rebake at the end. No road moves.",
+   "accept": [
+    "node harness/bin/studygate.mjs status CP-02 prints READY (output pasted); the bake and its area checks pass with the widened area",
+    "Plots C1, E1, W1 and D1 have their fronts; Q1 and the temple lane are quiet ground (fact cp02_temple_quiet)",
+    "Fixed views cp02_top, cp02_cinema, cp02_temple_lane, cp02_subway, cp02_outer_arc, cp02_auto_arc, cp02_panchkuian, cp02_stadium_terminal shot at hour 15 and read (zone_views.js zone=CP-02)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-597",
+    "P2-477"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP02-A",
+   "type": "landmark",
+   "title": "CP-02 anchor: the marquee of Rajmahal Cinema at the Rivoli corner and the foot subway heads",
+   "desc": "The CP-02 anchor (block sheet: the marquee of Rajmahal Cinema). The cinema front at OSM node/7040469986 (km -1.281, 2.006) with cinema_marquee, its name blade and painted poster board (invented titles), the lobby front; the stair heads of the foot subway w611101892.0 at both kerbs (infra_sub_s4_theads). The second subway of the block sheet is not in the signed map: listed as wanted, never drawn (a map change goes to the owner).",
+   "accept": [
+    "The marquee faces the corner within 3 m of the OSM point (printed); fact cp02_cinema_corner checked",
+    "Two subway stair heads at the ends of w611101892.0, open to a walker (a play script walks down one, beats logged)",
+    "Fixed views cp02_cinema, cp02_outer_arc and cp02_subway shot at 15, 19 and 22 and read; the marquee letters lit at 22",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP02-F",
+    "B4-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP02-D",
+   "type": "prop",
+   "title": "CP-02 street dressing by recipe and points: the west arc, the temple lane and the terminal",
+   "desc": "Dressing of CP-02: rings cp02_arc and cp02_bks of zone_views.json CP-02, a recipe from cp02.per100m.props, the once points (the cinema forecourt, the subway mouth with a newspaper stand, the Shivaji Stadium terminal). Bangle stalls on stall_tarp until the polish row. One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone CP-02: every per100m row of cp02 inside its range on its ring (table pasted)",
+    "Fixed views cp02_cinema, cp02_temple_lane, cp02_subway, cp02_outer_arc, cp02_auto_arc, cp02_panchkuian, cp02_stadium_terminal shot at hour 15 and read; no stall on the carriageway, nothing tall in the temple spire sightline",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP02-F",
+    "B4-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP02-L",
+   "type": "area",
+   "title": "CP-02 life by data: cinema goers, devotees in the temple lane, the subway crossing and the sound bed",
+   "desc": "Life of CP-02 by data: the traffic zone of the west arc and Baba Kharak Singh Marg, cinema goers at show times, devotees and sellers in the temple lane, buses at the terminal, the rows of zone_views.json CP-02.",
+   "accept": [
+    "zone_people.js zone=CP-02: people in view inside the row10 ranges at 15, 19 and 22 for cp02_cinema, cp02_temple_lane, cp02_subway, cp02_outer_arc (table pasted)",
+    "Autos queued at the cinema and buses at the terminal (zone_life.js zone=CP-02, printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP03-F",
+   "type": "area",
+   "title": "CP-03 fronts and ground: the east arc, the Barakhamba corner, Shanti Market and the tower plots",
+   "desc": "Fronts and ground of CP-03 on the area widened by B4-CP02-F: the cp_outer_circle.json restyle for plots E1 and B1 (colonnade kit), M1 (Shanti Market on the shop kit, at most 2 floors) and T1 (office towers set back behind walls); the plot R1 left for the anchor. One rebake at the end. No road moves.",
+   "accept": [
+    "node harness/bin/studygate.mjs status CP-03 prints READY (output pasted)",
+    "Shanti Market is low shop rows, never a colonnade block (fact cp03_shanti_market; kit and floors of M1 printed); the towers stand back 5 to 15 m behind walls (fact towers_set_back)",
+    "Fixed views cp03_top, cp03_barakhamba_mouth, cp03_statesman, cp03_lane_south, cp03_outer_east, cp03_shanti_mouth, cp03_shanti_inside, cp03_tower_lane shot at hour 15 and read (zone_views.js zone=CP-03)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-165",
+    "P2-365",
+    "P2-597",
+    "P2-477",
+    "B4-CP02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP03-A",
+   "type": "landmark",
+   "title": "CP-03 anchor 1: the round tower (Statesman House) at its real spot, body and footprint",
+   "desc": "The CP-03 anchor, run one: the footprint of Statesman House read off a fresh OSM fetch or the satellite at km about -0.552, 1.947 (no named building in our extract; pinned by the OSM bus stops node/3744502773 and node/5068213689), the curved stepped body as a building recipe of its own (P2-087), its forecourt to Barakhamba Road.",
+   "accept": [
+    "The tower body stands on its read footprint (source and id printed); fact cp03_round_tower checked",
+    "Fixed views cp03_barakhamba_mouth, cp03_statesman and cp03_lane_south shot at 15 and read; the tower reads as round and stepped down Barakhamba Road",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP03-A2",
+   "type": "landmark",
+   "title": "CP-03 anchor 2: the round tower face, name band and the M62 stair and roof",
+   "desc": "The CP-03 anchor, run two: the deep recess and the name band of the curved face, its lights by night, the tower stair and the broadcast roof of M62 (block sheet interiors) reachable on foot.",
+   "accept": [
+    "A walker climbs the tower stair to the roof (a play script with real inputs, beats logged and shot)",
+    "Fixed views cp03_statesman and cp03_barakhamba_mouth shot at 15, 19 and 22 and read; the name band lit at 22 without blown-out glow",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP03-A",
+    "B4-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP03-D",
+   "type": "prop",
+   "title": "CP-03 street dressing by recipe and points: the east arc, the Barakhamba canopy and Shanti Market",
+   "desc": "Dressing of CP-03: rings cp03_arc, cp03_barakhamba and cp03_market of zone_views.json CP-03, a recipe from cp03.per100m.props (the canopy, median kerbs and zebras, tower walls and guard huts, the market scooters and cables), the once points (the mouth signals, the tower gates). One layers pass at the end.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone CP-03: every per100m row of cp03 inside its range on its ring (table pasted)",
+    "Fixed views cp03_barakhamba_mouth, cp03_statesman, cp03_lane_south, cp03_outer_east, cp03_shanti_mouth, cp03_shanti_inside, cp03_tower_lane shot at hour 15 and read; nothing taller than 3 m on the median in the round tower sightline",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP03-F",
+    "B4-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-CP03-L",
+   "type": "area",
+   "title": "CP-03 life by data: office workers, the market, the mouth traffic and the sound bed",
+   "desc": "Life of CP-03 by data: the traffic zone of the east arc and Barakhamba Road, office workers at the gates (office schedule), shoppers and tailors in Shanti Market, the rows of zone_views.json CP-03.",
+   "accept": [
+    "zone_people.js zone=CP-03: people in view inside the row10 ranges at 15, 19 and 22 for cp03_barakhamba_mouth, cp03_shanti_mouth, cp03_shanti_inside, cp03_tower_lane (table pasted)",
+    "Traffic on the east arc heading south only, the mouth signals cycling (zone_life.js zone=CP-03, printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-LIGHTS",
+   "type": "look",
+   "title": "B4 in day, dusk and night: the white colonnades lit from below, the flag lit, the marquee and the dark tower lanes (CP-01 to CP-03)",
+   "desc": "Lights by the hour for the batch (one task per batch): warm downlights in the arcades and lit channel letters, the flag floodlit, the first floor bar boards, the cinema marquee, LED street lamps on the circles, sodium on Barakhamba Road, Shanti Market bulbs. Against each zone's target frames per light (cp01_night_p1, p2; cp02_night_p1; cp03_dusk_p1, p2).",
+   "accept": [
+    "All 72 board views (cp01_ to cp03_<view>_<day|dusk|night>) shot with benchmark.mjs and their sheets read",
+    "Night: no blown-out glow, no black street (luma of each eye view at 22 printed, inside the look_rules range); cp01_colonnade is the brightest walk of the batch at 22",
+    "The flag reads lit at 22 in cp01_park_gate and the marquee in cp02_cinema (luma printed)",
+    "Tests and the task scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B4-CP01-A",
+    "B4-CP01-A2",
+    "B4-CP02-A",
+    "B4-CP03-A2",
+    "B4-CP01-L",
+    "B4-CP02-L",
+    "B4-CP03-L"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B4",
+   "ref": "B4-GATE",
+   "type": "audit",
+   "title": "B4 zone gate: CP-01, CP-02 and CP-03, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. A zone that fails goes to a second round alone. The owner decides on the Hanuman Mandir (candidate, 65 m outside CP-02) shown here.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (CP-01: cp01_top, cp01_colonnade, cp01_parking_band, cp01_flag, cp01_park_gate, cp01_middle_circle, cp01_radial_mouth, cp01_inner_drive; CP-02: cp02_top, cp02_cinema, cp02_temple_lane, cp02_subway, cp02_outer_arc, cp02_auto_arc, cp02_panchkuian, cp02_stadium_terminal; CP-03: cp03_top, cp03_barakhamba_mouth, cp03_statesman, cp03_lane_south, cp03_outer_east, cp03_shanti_mouth, cp03_shanti_inside, cp03_tower_lane) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus the zone scripts zone_views.js, zone_life.js and zone_people.js for each zone",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final CP-01, CP-02, CP-03 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B4-LIGHTS"
+   ]
+  }
+ ]
+}

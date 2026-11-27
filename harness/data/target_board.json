@@ -402,7 +402,13 @@
        "game": "GTA V",
        "shot": "01",
        "why": "A dense market street at street level by day: stacked shop signs, banners over the street, crowds and goods at the fronts. The bar for sign density, wear and how a busy walking front reads.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9ade335034cd8312bd8cd5862172b6a494ff3f58d7dfac82dfdd78a06d94e2e6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_day_g2",
@@ -411,7 +417,13 @@
        "game": "GTA V",
        "shot": "35",
        "why": "A wide paved forecourt before a big landmark with people on it: the bar for the paving, the steps and the scale of people against the gurudwara front and the fountain chowk.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "13c5616eed4ffdebe4f068df76d3604bb64a28ca321be88a8b98927845005a6f",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_day_p1",
@@ -423,7 +435,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_01.jpg",
        "why": "The Chowk at the Sis Ganj end at 16:53: the gold domes over the fronts, red sandstone jaali screens and round sandstone stump bollards along the planted median, big terracotta urns with clipped trees, cycle rickshaws, a steel event truss over the walk, haze.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0154806a285f1912ac2fa5727cf7fbce88226ee33f1b11126af9a409c1084474",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_day_p2",
@@ -435,7 +453,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:32_-_Old_Delhi_Chandni_Chowk.jpg",
        "why": "The upper floors of the Chowk fronts in the morning: three and four storey shop-houses in white, pink and yellow plaster with arched and grilled windows, clothes drying, AC units, a lattice roof frame, painted boards (an Ayurvedic store), a heritage lamp head in front.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b266ffbfc9a94bec4c9b4d6ec49a27d559e22e054de055387dc6ddad6336f32f",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_day_o1",
@@ -446,7 +470,13 @@
        "by": "owner",
        "source": "owner photo 01 (2026-11-14, current per the owner; local only, harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "PD-02 itself: the red sandstone street wall to wall at the gurudwara, the median beds fenced in green net with sandstone stump bollards in rows, heritage double-arm lamps, cycle rickshaws with red and blue seats, handcarts, the crowd, the gurudwara gate and gold domes, a Raymond front.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cd59a765e34c191fe1369fc2190dfecf3f8cd5c3b2dc6cd79502ef51ead72933",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_day_o4",
@@ -457,7 +487,13 @@
        "by": "owner",
        "source": "owner photo 04 (2026-11-14, current per the owner; local only)",
        "why": "The carved red sandstone name stone reading Chandni Chowk in English, Hindi, Punjabi and Urdu before the gurudwara, palms and netted beds behind: the scripts and the stone work of the gurudwara end.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8eb39e86ad2cdac4ac9871c215864c6542476381555c3c7ac24224b061db6677",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -470,7 +506,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense shopping street at dusk: many small lights over the street, signs lit, warm pools on the paving. The bar for the Chowk as the boards come on.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_dusk_g2",
@@ -479,7 +521,13 @@
        "game": "Watch Dogs 2",
        "shot": "35",
        "why": "A wide plaza before big buildings in low warm light: paving, palms, long shadows. The bar for the fountain chowk and the gurudwara forecourt in the last light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "eca15efcd1f2fd2efa8c50f6f77f100705e8f3847f03aed1aa67b266d9b730f7",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_dusk_p1",
@@ -491,7 +539,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_03.jpg",
        "why": "The gurudwara front at 17:30: cream sandstone with jaali windows lit warm, a gold dome kiosk with a red lit band, a clipped tree in a big pot, a glass food counter, women walking past. The front and its light at dusk; quiet ground.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "58e466b9d827f88e9ae0d4ae9a4311dd1b747d3d5fd06bb165d2a24a984a1101",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_dusk_p2",
@@ -503,7 +557,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_09.jpg",
        "why": "The walking street at 17:31: wide sandstone paving, cycle rickshaws with red canopies, a dense crowd, palms, heritage lamps lit, the north fronts with lit boards, yellow and blue striped banners and bunting.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "aa68eefd1cd10878cfe84b165c8a29807b491b31c8ba733c93207862fd85bee8",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_dusk_p3",
@@ -515,7 +575,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_08.jpg",
        "why": "The fronts at 17:31 from the crowd: lit vertical and box boards stacked over the shops (a dosa eatery among them), a red sandstone jaali bed screen, rickshaws, wires across the sky, a small domed front between the shop-houses.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "29472c05c6ae4531cbe686a15b13f83e22d874c16a28b81a685969280f187c0c",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -528,7 +594,13 @@
        "game": "GTA V",
        "shot": "03",
        "why": "Shop fronts at night at street level: lit signs, shop glow spilling on the paving, a dark sky. The bar for light pools and glow that stays natural.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_night_g2",
@@ -537,7 +609,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A street at night from a little above: shop lights along the street, street lights in rhythm. The bar for a readable walking street at night.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_night_p1",
@@ -549,7 +627,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2,_%E0%A4%9A%E0%A4%BE%E0%A4%82%E0%A4%A6%E0%A4%A8%E0%A5%80_%E0%A4%9A%E0%A5%8C%E0%A4%95_2.jpg",
        "why": "The fountain chowk (Shaheedi Sthal) at 02:35: the striped fountain column with its bowl inside an octagonal sandstone jaali enclosure, lit warm, a tall high mast, potted plants round it, yellow Delhi Police barricades, saree and suiting fronts with lit boards behind, a gold dome at the left edge. Cars park round it after 21:00; the game keeps the Chowk car free (owner 2026-11-18).",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f8d60d403402f8d2daa8196912483c9fb05922d048b132f5708fa0debd7077ea",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd02_night_o2",
@@ -560,7 +644,13 @@
        "by": "owner",
        "source": "owner photo 02 (2026-11-14, current per the owner; local only)",
        "why": "PD-02 at night: warm lamp light on the wet sandstone, lit shop fronts, crowds, the median beds and lamps in a line, Sis Ganj floodlit white and gold.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "81fd9582b2812c2850b4f1573b4218bdf0448bf27c3ebbfdb7877b15e796fe48",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -588,7 +678,13 @@
        "game": "GTA V",
        "shot": "16c",
        "why": "A back lane with market stalls by day: the bar for goods and stalls at the lane edge, bunting and boards overhead, the wear on the ground and walls.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "022f9ab081336051f38f2c5c94dbb385db0dca676937603ab1789470fca27c74",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_day_g2",
@@ -597,7 +693,13 @@
        "game": "Watch Dogs 2",
        "shot": "16",
        "why": "A narrow lane between tall walls by day: the bar for the strip of sky, fire escapes and cables, patched ground, how close walls read at 1.7 m.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5bf0b5982f4ef8559887579fafb79e129d045cf52e82dc295a7a534631b85522",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_day_p1",
@@ -609,7 +711,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Chawri_Bazaar_Rickshaw.jpg",
        "why": "Chawri Bazar from a cycle rickshaw in the jam: red rickshaw frames and canopies, scooters and riders packed in one clear way, painted boards and grey fronts above. The density and the height of the view from a vehicle (the view pd07_auto_shortcut).",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "527d86a588d5a6a4b5dad6ff18f7ae4fe638e7f262a170ff7a9088a470add373",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_day_p2",
@@ -621,7 +729,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Zeenat_Mahal_at_Lal_Kuan_in_Old_Delhi.jpg",
        "why": "Lal Kuan (the 9 m arm): a worn haveli front with jharokhas and arched windows over shops, blue tarps, red flex boards, a dense cable mesh at first floor, a loaded handcart.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a773da22c650485bff3ad4b47d9aebdc15991ac1499b9612d71b890ca9c40c96",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_day_p3",
@@ -633,7 +747,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Chawri_Bazar_metro_station_gate_number_2.jpg",
        "why": "The long escalator up out of Chawri Bazar Metro, granite walls and steel: the deepest station of the block sheet and the stair head anchor.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "25aa62cbc9962f0c935c67ef32c6f66ad8c1c4e6a32d973541cc1d8d17110ae1",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -646,7 +766,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense shopping street at dusk: many small lights, signs coming on, warm pools on the ground. The bar for the lanes as the boards light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_dusk_g2",
@@ -655,7 +781,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it (light only; the street itself is wide).",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_dusk_p1",
@@ -667,7 +799,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid_in_2023_from_Chawari_Bazar.jpg",
        "why": "The east end of Chawri Bazar at 17:56: the Jama Masjid dome over the lane, cable bundles and poles, a green bin truck, a goods tempo with Hindi lettering, rickshaws, grey shop-houses. The sightline jama_masjid_from_kagazi.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7fb0d4b3fb7c43b0312abed63cb14e47df2a3ef377a3dbaedf590f292bfeefaf",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_dusk_p2",
@@ -679,7 +817,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jain_Coffee_House_in_Chawri_bazaar.jpg",
        "why": "A Chawri Bazar shop at 18:10: a deep narrow room under a bare tube light, steel pots and counters, worn wood: the shop interior light of a lane at dusk.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "24f551b4514166b74417ce67ae2540fd69aec28046f4767e3e48974ef66b5ee7",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -693,7 +837,13 @@
        "game": "GTA V",
        "shot": "17",
        "why": "A back lane at night: dark walls, a few warm windows and pools, headlights. The bar for a lane after the shutters come down.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_night_g2",
@@ -702,7 +852,13 @@
        "game": "Watch Dogs 2",
        "shot": "17",
        "why": "A narrow lane at night lit by strips and signs: how a close lane reads at 1.7 m with only sign and shop light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd07_night_p1",
@@ -714,7 +870,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
        "why": "An old city bazaar lane at night (Matia Mahal, Ramadan): neon boards stacked up the fronts, string lights, cables across, a dense crowd. The busy end of the PD-07 night; a wholesale lane is quieter on an ordinary night.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "97bf6b808c18b4696af682f1786798e5a46473932f0edbb3f664de8a7e5f9da9",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -740,7 +902,13 @@
        "game": "GTA V",
        "shot": "04",
        "why": "A covered public entry by day: the bar for a long colonnade and its shade line, stone and paint wear at the column feet, people under the arcade.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9af3a3a57782552f66ac4e5c759220d4c1ffa1070e9901af1d7127e732543f14",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_day_g2",
@@ -749,7 +917,13 @@
        "game": "Watch Dogs 2",
        "shot": "35",
        "why": "A busy open plaza by day: the bar for a wide paved apron with crowds, kerbs and street furniture at its edge, and how its ground reads at 1.7 m.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "eca15efcd1f2fd2efa8c50f6f77f100705e8f3847f03aed1aa67b266d9b730f7",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_day_p1",
@@ -761,7 +935,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_Railway_Station_Ajmeri_Gate_side,_India._03.jpg",
        "why": "The Ajmeri Gate side colonnade itself (sheet C3): two storeys of white columns on a red brick base, the green and yellow monument wrap and the NEW DELHI letters in three scripts, the apron with its yellow and black kerb, e-rickshaws, an auto and a cycle rickshaw at the kerb, a red promo balloon. The views st01_dropoff_bay and st01_rows.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "71f26f74749d27ff3b1172a0ac717d0703d25082bdb8470bbe76e705f244ef53",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_day_p2",
@@ -773,7 +953,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_ajmeri_gate_entrance.jpg",
        "why": "The entry road under the NEW DELHI arch sign (sheet C10, 2025): a box girder gantry on two posts with the name in three scripts, the 24/7 parking board, autos and cycle rickshaws waiting with their canopies, a red umbrella stall, trees beyond. The view st01_auto_dropoff.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7d6b225fb97ef4e829213733c3462a21ab5e1b2e31479086f4f82f2fd4907949",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_day_o1",
@@ -784,7 +970,13 @@
        "by": "owner",
        "source": "owner photo 01 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "The gate front: a pointed arch in red sandstone in a grey rubble wall, sandstone panels with blind arches, crenellated parapet, the iron grille in the arch, a red police booth, scooters and handcarts, the iron fence. The views st01_gate_west and st01_gate_close.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "155bc80b8b4699e0c7ee6cfce52aed38be246ebc6de3b2fe6ac285cfda702dc0",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_day_o3",
@@ -795,7 +987,13 @@
        "by": "owner",
        "source": "owner photo 03 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "The octagonal bastion in dressed grey stone with red bands and arrow slits, the small paved plaza with a big tree in a round stone planter, a heritage lamp post, railings: the island the gate stands on.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "809a47b061f4ca598594363d761bda884fa00d10b08f92521d6e6f93d6cb9ec4",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -809,7 +1007,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_dusk_g2",
@@ -818,7 +1022,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for the forecourt as the stalls and the colonnade light up.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_dusk_p1",
@@ -830,7 +1040,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_from_Ajmeri_Gate_side.jpg",
        "why": "The colonnade in warm low sun (sheet C7; the time of day is not given, the light is late): an auto in the foreground, travellers and porters on the apron, the colonnade and its wrap, a lamp pole. Content only: the light is set by the game frames.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8f913035d42047187b8bc2cc22db85bd1b045ffcfbcad9739ac18420ee686fd0",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_dusk_o2",
@@ -841,7 +1057,13 @@
        "by": "owner",
        "source": "owner photo 02 (sent 2026-11-14, current per the owner; local only, never committed; harness/design/reference/owner/OWNER_PHOTOS.md)",
        "why": "The gate at the road in winter haze: the round bastion with merlons, the railing round the island, green and yellow autos, a car and scooters passing, shops and a mosque minaret beyond. Content only (what stands where at the gate road); the hazy flat light is not a dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3014d0208697950de3cd6ba6b627300c6c0e1f3dac40be4c6b27fb2e67020673",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -854,7 +1076,13 @@
        "game": "GTA V",
        "shot": "32",
        "why": "Night traffic in a city street: the bar for headlights and tail lights, wet looking asphalt and lit fronts at night.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_night_g2",
@@ -863,7 +1091,13 @@
        "game": "Watch Dogs 2",
        "shot": "32",
        "why": "A junction at night with traffic: the bar for street light pools, signs and the glow over a busy crossing.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_night_p1",
@@ -875,7 +1109,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_01.jpg",
        "why": "The forecourt at 19:29 (sheet C8): the colonnade lit white from inside, the red lit station name on the roof line, autos and cars packed in rows in front, a high mast pole, a dark sky.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cc842333add2d0c5f71b2e1f815dc32206ec88e46df8f17b44e7fc29a37661c7",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "st01_night_p2",
@@ -887,7 +1127,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_04.jpg",
        "why": "The forecourt road at 19:30 (sheet C9): autos with hoardings on their backs in a queue, the high mast cluster and street lamps glaring white, a green direction sign, the lit station front with its ad wrap.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "257f33ff9da321b6c52d2531cf5efc9b224c087e5cdeac8570428916c7e59eb4",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -913,7 +1159,13 @@
        "game": "GTA V",
        "shot": "09",
        "why": "A tree lined avenue by day: the bar for a canopy over a wide road, dappled light, verges and kerbs.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fcd3cbf8fcc323087b2249c04b4c22fa4216bc23d7c272b93158b0d149197bc5",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_day_g2",
@@ -922,7 +1174,13 @@
        "game": "GTA V",
        "shot": "36",
        "why": "Vendors along a walk by day: the bar for stalls, hung goods and people at the edge of a footpath.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b1a43a2b86d741403c43c0df3bc674c2c18f701d8e2af47bd83e9ac423714db1",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_day_p1",
@@ -934,7 +1192,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Tibetan_Market,_at_Janpath_in_New_Delhi_01.jpg",
        "why": "The market row at 15:04: one storey shops with printed boards at one height (shop numbers, Indian and Tibetan handicrafts), thangkas and goods at the shutters, the paver footpath with its red strip, shopkeepers at the doors, the avenue trees beyond. The views cp05_stalls_north and cp05_stalls_south.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "2ccb64de016ad1a76c7dd9b127bd131e8079006b914f906c0a4a16b27e7e6c79",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_day_p2",
@@ -946,7 +1210,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Tibetan_Market,_at_Janpath_in_New_Delhi_03.jpg",
        "why": "The row and the kerb at 15:07: men sitting on the black and yellow kerb under the trees, a sign on a pole, shoppers on the footpath: the life of the stand corner.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "537c5cc65af010bf0223a382d751d7e1834e0810a8033db85e5bf8731555330b",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -959,7 +1229,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_dusk_g2",
@@ -968,7 +1244,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue with trees: the bar for the canopy, the long view down a planned road and the light under the trees.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_dusk_p1",
@@ -980,7 +1262,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Tibet_Market,_Janpath_in_New_Delhi_01.jpg",
        "why": "The market at 17:55 after rain: the blue TIBETAN MARKET sign on its pole, the row of shutters and boards, parked scooters at the kerb, a wet road, the planted verge with black and yellow bollards.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "37eadd6463e26bdd0d54d7b504d6f8d35b688256d4910e3f3dff5bb020caca60",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_dusk_p2",
@@ -992,7 +1280,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_06.jpg",
        "why": "Janpath at 17:43: an orange DTC bus, autos and cars on the wet road, the dense canopy over both footpaths and the median, the white edge line and a grey kerb. The views cp05_auto_stand and cp05_across.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d8bee248081590edacb41becdd633a01524b746242f30799136cf623d29aaed2",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1006,7 +1300,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A shopping street at night: the bar for lit shop fronts, signs and pools of light on the footpath.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_night_g2",
@@ -1015,7 +1315,13 @@
        "game": "GTA V",
        "shot": "24",
        "why": "A wet street at night: the bar for reflections, street light and the dark between pools.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp05_night_p1",
@@ -1027,7 +1333,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Delhi_cp_night.jpg",
        "why": "Connaught Place at 20:24: the white colonnade block lit at night, a white LED street light, the black and yellow kerb, cars on the road. The light of the planned white CBD at night, a short walk north of the market.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8c4ed2fa6e04c28664bf4db4a483e7334fbfaa1b98294bf20067fe94e62b66a9",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -1053,7 +1365,13 @@
        "game": "Watch Dogs 2",
        "shot": "01",
        "why": "A sign heavy shopping street by day from a low vantage: layered fronts, signs and dressing. The bar for a dense front.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a550cadc179577fab2b4922ce158b4616150dc0237bddcb383b99d32fef6d6c2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_day_g2",
@@ -1062,7 +1380,13 @@
        "game": "GTA V",
        "shot": "08",
        "why": "A footpath with people by day: how a crowd, kerb and shop edge read together. The bar for street life at walking height.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "46ddea7ac8ccd66bf75036892487e010a61a4c908b2c03067181ff5c0be72b92",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_day_p1",
@@ -1074,7 +1398,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India,_Chandni_Chowk_branch,_Delhi_01.jpg",
        "why": "A heritage bank front on the Chowk (2022): cream plaster two storeys, tall arched windows, banks signs, a deep cornice. What a civic front of the west half looks like and how plain it is beside the shops.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5e64ea513f80c36d1c64f7d3aa4d29c36721fd0e4ba39f865316d4442f688343",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_day_p2",
@@ -1086,7 +1416,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Shop_in_Chandni_Chowk_3.jpg",
        "why": "A Chandni Chowk shopfront at eye height (2019): hanging garlands and goods to the ceiling, the counter at the lane edge, a crowd at the front. The density of one shop.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3d5bd379cc885c77d4fe4b0495f0a6c5714201615e26000a81e17682c6a01b54",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1099,7 +1435,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_dusk_g2",
@@ -1108,7 +1450,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_dusk_p1",
@@ -1120,7 +1468,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Fatehpuri_Masjid_CC.jpg",
        "why": "The west end of the Chowk (2019-08-18 17:53): the red sandstone Fatehpuri gate and minarets over a red paved forecourt, street lamp masts, evening sky, walkers. What closes the street.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "486fed4894ccc32de49eec645138aa910b3456c84b1ff57351f1e6157cd6af67",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_dusk_p2",
@@ -1132,7 +1486,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
        "why": "A Chandni Chowk lane at 17:43 (2025): tangled wires over a narrow bazaar street, boards and shutters, scooters, a crowd. Stand-in for the Chowk side lanes at dusk.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c9da9c82c1bf024c903ab4e76e34cfa3228c34c9199e644f9141a93353219e5b",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated dusk photo along the Chowk itself (the road, not a lane), with the shop lights coming on."
@@ -1146,7 +1506,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_night_g2",
@@ -1155,7 +1521,13 @@
        "game": "GTA V",
        "shot": "03",
        "why": "Shopfronts at night: lit boards, glass, shutters and the dark between. The bar for lit fronts.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd03_chowk_west_night_p1",
@@ -1167,7 +1539,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
        "why": "An Old Delhi bazaar street at night in Ramadan (2023, the place is not named, so a stand-in): neon and lit boards on both sides, a dense crowd, smoke, wires. The lit sign density of a Chowk night. The EXIF time of day is not trusted; the lit crowd is night.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "181a74211cc49cc7ab6a3f8326820307773b3551db4127322351f855cad23cb6",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated night photo of Chandni Chowk west (the road with its lit fronts), 2019 on."
@@ -1194,7 +1572,13 @@
        "game": "GTA V",
        "shot": "16c",
        "why": "A back lane with market stalls by day: goods stacked at the lane edge, boards overhead, worn ground. The bar for stacks, sacks and stall wear.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "022f9ab081336051f38f2c5c94dbb385db0dca676937603ab1789470fca27c74",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_day_g2",
@@ -1203,7 +1587,13 @@
        "game": "Watch Dogs 2",
        "shot": "21",
        "why": "A shop door and front at close range: shutter, frame, sign and wear. The bar for one trade front.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cdf9816b92696cb08ad89556d712d0a4d1ca3249c30fd766338f25e4ff45ef16",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_day_p1",
@@ -1215,7 +1605,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:33_-_Old_Delhi_Khari_Baoli.jpg",
        "why": "Khari Baoli (2026-02-16 07:55): handcarts, e-rickshaws, sacks and bales in the road, four storey fronts with cables, shutters, signs and A/C boxes. The stand-in street.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f0cd04ec59447447d4335827253c68b40646233a03dbfd540cd747493a925114",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_day_p2",
@@ -1227,7 +1623,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:36_-_Old_Delhi_Khari_Baoli.jpg",
        "why": "Khari Baoli (2026-02-16 08:12): porters on carts with white sacks, godown fronts, wires over the road, the light of a hazy morning.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b98c7fcf463af8abf77c0cbbf24d6946bb21f72b0c997decd903d69334d73f9a",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_day_p3",
@@ -1239,7 +1641,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:20191205_Haveli_Khazanchi,_Gali_Khazanchi,_Old_Delhi_0631_6740.jpg",
        "why": "Haveli Khazanchi courtyard (2019): scalloped arches, thin pillars, peeling plaster, blue tarps over the ruined floor. The katra courtyard stand-in.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "42c7faa4b3989f04f1cc595101b854659801bd31d3e069c1cb4de989eaa4b1b7",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1252,7 +1660,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_dusk_g2",
@@ -1261,7 +1675,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_dusk_p1",
@@ -1273,7 +1693,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
        "why": "A lane at 17:43 (2025): the only dated dusk photo of an old city lane we hold; stand-in for the Khari Baoli end.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c9da9c82c1bf024c903ab4e76e34cfa3228c34c9199e644f9141a93353219e5b",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated dusk photo of Khari Baoli or a katra courtyard, 2019 on."
@@ -1287,7 +1713,13 @@
        "game": "GTA V",
        "shot": "17",
        "why": "A back lane at night: sparse lamps, deep dark, a few lit doors. The bar for a dim lane.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_night_g2",
@@ -1296,7 +1728,13 @@
        "game": "Watch Dogs 2",
        "shot": "17",
        "why": "A neon alley at night: tight walls, many lit signs, wet ground. The bar for a narrow lit lane.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd04_spice_katra_night_p1",
@@ -1308,7 +1746,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
        "why": "An Old Delhi bazaar at night (2023): stand-in for the lit lane. Spice lanes close early, so the night is dim with shutters down; this shows the lit core only.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "181a74211cc49cc7ab6a3f8326820307773b3551db4127322351f855cad23cb6",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated night photo of Khari Baoli or a katra, shutters down and a few bulbs."
@@ -1335,7 +1779,13 @@
        "game": "GTA V",
        "shot": "35",
        "why": "A broad stone plaza by day: paving, steps, scale against people. The bar for big paved ground and stair edges.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "13c5616eed4ffdebe4f068df76d3604bb64a28ca321be88a8b98927845005a6f",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_day_g2",
@@ -1344,7 +1794,13 @@
        "game": "Watch Dogs 2",
        "shot": "34",
        "why": "A stone wall and path in daylight: block joints, edge wear, grit. The bar for a heavy masonry wall seen close.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_day_p1",
@@ -1356,7 +1812,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_masjid_gate_1_delhi.jpg",
        "why": "Gate 1 side from the road (2023-03-06): the red sandstone gate, the wall, a minaret, autos and people at the base, a bright sky.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4e1695da4585887530330c77d35b101aaeeebdccc73417b6163e0a73ff936ee2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_day_p2",
@@ -1368,7 +1830,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
        "why": "The market below the mosque (2024-03-25 16:35): lit bunting over a crowded street, signs, scooters, the gate above the stalls.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b913fc409aa0d31b2d0ee661d4f67bf783353bf23a489de81ea46ca1512352a3",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_day_p3",
@@ -1380,7 +1848,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:The_Meena_Bazaar_Gate_of_the_Jama_Masjid,_New_Delhi.jpg",
        "why": "The east gate seen from the Meena Bazaar steps (2019): the high gateway, stair width, people on the steps, a grey sky. The scale of the steps.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "741b9e1b7c32198dd4d26f5e9f84ad33ccce035aa8bdc555aab0af07eb324f25",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1393,7 +1867,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_dusk_g2",
@@ -1402,7 +1882,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_dusk_p1",
@@ -1414,7 +1900,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid_evening_December_2025.jpg",
        "why": "The mosque at dusk (2025-12-22 17:54): lit domes and minarets, arches, the crowd at the base, the sky.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5b90b04db3d59036beb3c1f22c7acbdf54d8d44547ccef6cb16210adc8b296dd",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_dusk_p2",
@@ -1426,7 +1918,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_at_evening_of_Ramadan.jpg",
        "why": "The forecourt at the evening of Ramadan (2023-04-08 19:18): a crowd at the base of the mosque, the lit minarets.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8849ad59ac96566fdb08b1c2af1d8bae1042b3631fdc00c03ee383ac4db7d34b",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1439,7 +1937,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_night_g2",
@@ -1448,7 +1952,13 @@
        "game": "GTA V",
        "shot": "24",
        "why": "A wet night street: lamp reflections, sheen on the road, haze. The bar for night ground light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_night_p1",
@@ -1460,7 +1970,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_a_night-view.jpg",
        "why": "The mosque at night (2019-12-07): the lit central arch and arcade across a dark forecourt, minarets in the dark.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7781b81b7debfb4fffdcf8884920388f1e04784898cf01190de491ca3dbdb337",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd08_jama_masjid_steps_night_p2",
@@ -1472,7 +1988,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_3.jpg",
        "why": "The night market seen from the steps (2024-11-27): a lit street of stalls, many lamps, a crowd on the stairs.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "654d4ecaf250c09165fcaf0c0954cc80e1af102dcf08d2df1a8f6460aded3e5a",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -1498,7 +2020,13 @@
        "game": "GTA V",
        "shot": "36",
        "why": "Vendors along a promenade by day: stalls, awnings, crowd. The bar for vendor rows and how they crowd the edge.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b1a43a2b86d741403c43c0df3bc674c2c18f701d8e2af47bd83e9ac423714db1",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_day_g2",
@@ -1507,7 +2035,13 @@
        "game": "Watch Dogs 2",
        "shot": "36",
        "why": "A flea market with stalls and tents: goods on tables and the ground, crowd density. The bar for a stall ground.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "2516c87b33b6011745328ebd8abf1659dad3bb36219cd31d70787df5bd61df01",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_day_p1",
@@ -1519,7 +2053,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
        "why": "The street below Jama Masjid Gate 1 (2024-03-25 16:35): restaurant and food boards (a kulfi and tukda sign), lights over the street, a dense crowd.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b913fc409aa0d31b2d0ee661d4f67bf783353bf23a489de81ea46ca1512352a3",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_day_p2",
@@ -1531,7 +2071,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Narrow_Lane_of_Ballimaran,_Old_Delhi_(Gali-E-Ghalib).jpg",
        "why": "A narrow Old Delhi lane (2025-11-01 15:23): shop fronts, a walker, wires, worn walls. The width and wear of a food gali.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4fe0a35d8c9aa13a6e4ba28152b0be5b64be470079491756460b11ca807781eb",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1544,7 +2090,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_dusk_g2",
@@ -1553,7 +2105,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_dusk_p1",
@@ -1565,7 +2123,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_at_evening_of_Ramadan.jpg",
        "why": "The evening of Ramadan at Jama Masjid (2023-04-08 19:18): people gathering to break the fast; the scale of the evening crowd at the food end.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8849ad59ac96566fdb08b1c2af1d8bae1042b3631fdc00c03ee383ac4db7d34b",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated dusk photo of a kebab lane near Jama Masjid Gate 1 with the grills lit."
@@ -1579,7 +2143,13 @@
        "game": "Watch Dogs 2",
        "shot": "17",
        "why": "A neon alley at night: tight walls, many lit signs, wet ground. The bar for a narrow lit lane.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_night_g2",
@@ -1588,7 +2158,13 @@
        "game": "GTA V",
        "shot": "03",
        "why": "Shopfronts at night: lit boards, glass, shutters and the dark between. The bar for lit fronts.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_night_p1",
@@ -1600,7 +2176,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
        "why": "An Old Delhi bazaar at night in Ramadan (2023): a lit sharbat board, neon, smoke and a dense crowd.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "181a74211cc49cc7ab6a3f8326820307773b3551db4127322351f855cad23cb6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd09_food_lane_night_p2",
@@ -1612,7 +2194,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_3.jpg",
        "why": "The night market below the steps (2024-11-27): lamps and stalls in a long lit street.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "654d4ecaf250c09165fcaf0c0954cc80e1af102dcf08d2df1a8f6460aded3e5a",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -1638,7 +2226,13 @@
        "game": "Watch Dogs 2",
        "shot": "36",
        "why": "A flea market with stalls and tents: goods on tables and the ground, crowd density. The bar for a stall ground.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "2516c87b33b6011745328ebd8abf1659dad3bb36219cd31d70787df5bd61df01",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_day_g2",
@@ -1647,7 +2241,13 @@
        "game": "GTA V",
        "shot": "01",
        "why": "A dense market street at street level by day: stacked signs, worn kerb and footpath. The bar for sign density and wear.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9ade335034cd8312bd8cd5862172b6a494ff3f58d7dfac82dfdd78a06d94e2e6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_day_p1",
@@ -1659,7 +2259,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:The_Meena_Bazaar_Gate_of_the_Jama_Masjid,_New_Delhi.jpg",
        "why": "The Meena Bazaar gate and steps (2019-01-24 15:53): the high gateway, the stairs and the people on them, the street at the foot.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "741b9e1b7c32198dd4d26f5e9f84ad33ccce035aa8bdc555aab0af07eb324f25",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_day_p2",
@@ -1671,7 +2277,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Boutiques_dans_le_vieux_Delhi_(4).jpg",
        "why": "A boutique front in an Old Delhi bazaar at eye height (2019-11-28): glass-front shop with gold lettering boards and lit goods; the shop type of the bazaar behind the stalls.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a648497e0e489cd1fe55809d832defe304544de6013d24f31ef91a31c41333e8",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_day_p3",
@@ -1683,7 +2295,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi_market,_Jama_Masjid.jpg",
        "why": "The market under the mosque (2024-03-25 16:35): bunting, signs and stalls crowding the road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b913fc409aa0d31b2d0ee661d4f67bf783353bf23a489de81ea46ca1512352a3",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1696,7 +2314,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_dusk_g2",
@@ -1705,7 +2329,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_dusk_p1",
@@ -1717,7 +2347,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_at_evening_of_Ramadan.jpg",
        "why": "The evening crowd at the steps (2023-04-08 19:18).",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8849ad59ac96566fdb08b1c2af1d8bae1042b3631fdc00c03ee383ac4db7d34b",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated dusk photo of the stalls on the east steps with lamps coming on."
@@ -1731,7 +2367,13 @@
        "game": "GTA V",
        "shot": "17",
        "why": "A back lane at night: sparse lamps, deep dark, a few lit doors. The bar for a dim lane.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_night_g2",
@@ -1740,7 +2382,13 @@
        "game": "Watch Dogs 2",
        "shot": "17",
        "why": "A neon alley at night: tight walls, many lit signs, wet ground. The bar for a narrow lit lane.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_night_p1",
@@ -1752,7 +2400,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Jama_Masjid,_Delhi_3.jpg",
        "why": "The night market from the steps (2024-11-27): a river of lit stalls and people.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "654d4ecaf250c09165fcaf0c0954cc80e1af102dcf08d2df1a8f6460aded3e5a",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd10_stall_bazaar_night_p2",
@@ -1764,7 +2418,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
        "why": "An Old Delhi bazaar at night (2023): lit boards and crowd.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "181a74211cc49cc7ab6a3f8326820307773b3551db4127322351f855cad23cb6",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -1790,7 +2450,13 @@
        "game": "GTA V",
        "shot": "36",
        "why": "Vendors along a promenade by day: stalls, awnings, crowd. The bar for vendor rows and how they crowd the edge.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b1a43a2b86d741403c43c0df3bc674c2c18f701d8e2af47bd83e9ac423714db1",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_day_g2",
@@ -1799,7 +2465,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue by day: lane marks, kerbs, trees, traffic. The bar for a road with real kerb and lane finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_day_p1",
@@ -1811,7 +2483,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Daryaganj_Book_Market_in_Daryaganj,_New_Delhi_19.jpg",
        "why": "The Sunday book market (2022-08-28 11:35): trestle tables of books under a blue tarp and a SALE banner, shoppers browsing, a pavement and street trees behind.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "79f11fdf0b7b7bb260f571cdb9b826fc14284eef74ff2e483b61b446a27298f5",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_day_p2",
@@ -1823,7 +2501,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Daryaganj_Book_Market_in_Daryaganj,_New_Delhi_04.jpg",
        "why": "The same market (2022-08-28 11:23): stacked books on tables and the ground, a mixed crowd, red tarps, kerb and road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4f5339644c852e7ccff27c4529e5f869eb40ae0cdd3d1405efe83aa1ef6ef7a5",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_day_p3",
@@ -1835,7 +2519,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate,_Old_Delhi.jpg",
        "why": "Delhi Gate (2024-04-27 11:57): the sandstone and rubble gate behind an iron railing, a paved apron, traffic and a mast beyond. view delhi_gate_in_road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7a3ccd3a9182c11c39dff24f8506da045821cf4b7972f851d64833b3244c6534",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1848,7 +2538,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_dusk_g2",
@@ -1857,7 +2553,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_dusk_p1",
@@ -1869,7 +2571,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
        "why": "Stand-in only: an Old Delhi lane at 17:43 (2025). The Daryaganj road has no dated dusk photo.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c9da9c82c1bf024c903ab4e76e34cfa3228c34c9199e644f9141a93353219e5b",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated dusk photo of Asaf Ali Road or Daryaganj with the cinema hoarding lit."
@@ -1883,7 +2591,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_night_g2",
@@ -1892,7 +2606,13 @@
        "game": "GTA V",
        "shot": "24",
        "why": "A wet night street: lamp reflections, sheen on the road, haze. The bar for night ground light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pd11_daryaganj_road_night_p1",
@@ -1904,7 +2624,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
        "why": "Stand-in only: an Old Delhi bazaar at night (2023). The Daryaganj road at night is unphotographed on Commons.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "181a74211cc49cc7ab6a3f8326820307773b3551db4127322351f855cad23cb6",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated night photo of Daryaganj (the road, the cinema hoarding, Delhi Gate lit), 2019 on."
@@ -1931,7 +2657,13 @@
        "game": "GTA V",
        "shot": "04",
        "why": "A covered public entry by day: the bar for a long arcade, its shade line and the stone around it.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9af3a3a57782552f66ac4e5c759220d4c1ffa1070e9901af1d7127e732543f14",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_day_g2",
@@ -1940,7 +2672,13 @@
        "game": "Watch Dogs 2",
        "shot": "34",
        "why": "A stone wall and path in daylight: block joints, edge wear, grit. The bar for a heavy masonry wall seen close.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_day_p1",
@@ -1952,7 +2690,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Chhatta_Chowk_market_inside_the_Red_fort_01.jpg",
        "why": "The covered bazaar (2025-02-15 10:06): a long vaulted arcade with scalloped niches, shop stalls both sides, people walking toward the bright gate.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "69900dc5302d31ff5bf455e1ca1c6ce91a5b06288694f5d8ec10e3060583cdfa",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_day_p2",
@@ -1964,7 +2708,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Walls_and_entry_gates_of_Red_Fort_in_Delhi_05.jpg",
        "why": "The wall and moat strip (2025-02-15 09:47): red sandstone rampart with crenellations and a bastion, grass in the dry moat, a hazy sky.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f89af5a036495ada85c0232f4e1e91333dbf07043743db396a91f45bb9155293",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_day_p3",
@@ -1976,7 +2726,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Lahori_Gate,_Red_Fort,_Delhi.jpg",
        "why": "The Lahori Gate arch from outside (2021-10-08 12:30): the deep pointed arch and its dark passage, red stone.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "36aaf1fa71eb35abab40035e3e2fe1aa660c3ee04ba3a1b56dcad82137937aa6",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -1989,7 +2745,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A dense street at dusk: many small lights and signs coming on, warm pools on the ground. The bar for dusk finish.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_dusk_g2",
@@ -1998,7 +2760,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split, how lit fronts read. The bar for dusk light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_dusk_p1",
@@ -2010,7 +2778,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Chhatta_Chowk,_Red_Fort_(After_Dusk).jpg",
        "why": "The covered bazaar after dusk (2019-08-24 18:39): lit stalls under the vault, warm light on the ribs of the arches, people.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf20327283ea76b94d0508190fb04da760d8cf97527ec39e00d3910d9b664608",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A second dated dusk photo of the Lahori Gate approach or the rampart in the last light."
@@ -2024,7 +2798,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A lit street at night: window light, signs, pools on the road. The bar for night finish at walking height.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_night_g2",
@@ -2033,7 +2813,13 @@
        "game": "GTA V",
        "shot": "24",
        "why": "A wet night street: lamp reflections, sheen on the road, haze. The bar for night ground light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "pds1_red_fort_set_night_p1",
@@ -2045,7 +2831,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:EVENING_SHOT_OF_RED_FORT-NEW_DELHI-1.jpg",
        "why": "The fort wall lit at night (2020-09-30): the lit gate towers and wall against a dark sky, visitors small at the base.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "13ebf2c32a36640a76ea1b0f93dc29cb35628953d4ba0af63d441d2cb5cc8d47",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated night photo of the Lahori Gate forecourt, 2019 on."
@@ -2072,7 +2864,13 @@
        "game": "GTA V",
        "shot": "04",
        "why": "A covered civic arcade by day: the bar for columns, shade and the depth of a colonnade.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9af3a3a57782552f66ac4e5c759220d4c1ffa1070e9901af1d7127e732543f14",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_day_g2",
@@ -2081,7 +2879,13 @@
        "game": "Watch Dogs 2",
        "shot": "13",
        "why": "A city park with lawn, paths and people by day: the bar for a lawn, planting and trees round a public space.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bc30568d1985e199e61ba1b212e1d1436610973756d1a296281c904bd7ed5c56",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_day_p1",
@@ -2093,7 +2897,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Connaught_place,_Delhi.jpg",
        "why": "The colonnade at 08:31 (2019): white columns, shop signs under the arcade, a green railing along the footpath, a bicycle and a parked car on the broad road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e3a8665ff4893ae1a3434713a47144dc76927bc8c35f4afada81d43500c70cad",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_day_p2",
@@ -2105,7 +2915,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Empty_connaught_place,_inner_circle_at_New_Delhi_during_the_COVID-19_pandemic_in_DelhiIMG_20200321_163957.jpg",
        "why": "The footpath at 16:39 (2020): a paver strip with a tactile guide line, the green railing round the park, a flower bed on the verge, trees and the colonnade far down the curve.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "45d80c7f7363bf11dc8b56611fff57148371be9a0222c72c672004414d13d1c4",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2119,7 +2935,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A street in the last light: the sky, the warm and cool split and how lit fronts read against it.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_dusk_g2",
@@ -2128,7 +2950,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue with trees at dusk: the long view and the light under the trees.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_dusk_p1",
@@ -2140,7 +2968,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Connaught_Place,_New_Delhi_during_COVID-19_pandemic_in_Delhi_IMG_20210309_165217_05.jpg",
        "why": "Central Park at 17:56 (2021): the clipped hedge and flower bed at the lawn edge, a low stone sign, palms and a low warm sun, a stream of walkers on the path.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "66929622b560959dd5ff00643a16952e251016d0ce24ca7fe8a9e9c73894b9f6",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2153,7 +2987,13 @@
        "game": "GTA V",
        "shot": "03",
        "why": "A lit shopfront at night: the bar for signs, glass and the pool of light on the footpath.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_night_g2",
@@ -2162,7 +3002,13 @@
        "game": "Watch Dogs 2",
        "shot": "24",
        "why": "A wet crossing at night: reflections, street lights and the dark between them.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c44a9bd48d807f8a96e4e09d4dfc535ab532810458200ddead1ba0826084bbd6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_night_p1",
@@ -2174,7 +3020,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Delhi_cp_night.jpg",
        "why": "A corner block at 20:24 (2019): the white block lit from below with a pediment and glowing signs, a white LED street lamp, the black and yellow kerb on the circle and cars with headlights.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "19434a8bc0d24df3c22218cd379b0890f2405085a1bd1472c1d5a01b778fe421",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp01_night_p2",
@@ -2186,7 +3038,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Corridor_at_Connaught_Place_at_night,_New_Delhi.jpg",
        "why": "The colonnade corridor at night (2026): lit shop signs between the columns, green accent light on the upper storey, a crowd on the footpath, an orange-lit arch at the end.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d6d44dc201266a91dc9c0ae3a188c2d724ff173ef6be16a5be4fcd5df7b8e213",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -2212,7 +3070,13 @@
        "game": "Watch Dogs 2",
        "shot": "31",
        "why": "A big junction by day with a signal, crossing and fronts: the bar for a busy corner.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a3dff135a970a85a3f9414d1e089f6de526aba842e36264d9f681ad99f8cd477",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_day_g2",
@@ -2221,7 +3085,13 @@
        "game": "GTA V",
        "shot": "20",
        "why": "A run of fronts and signs by day: the bar for sign density on a block face.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ff20005e39e1c2a9ea7ae5abd9c72a2877f52d45e0f10478dcad3a19496af02b",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_day_p1",
@@ -2233,7 +3103,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Closed_PVR_Plaza_-_Connaught_Place_in_fourth_phase_of_the_lockdown_Economic_impact_of_the_COVID-19_pandemic_in_Delhi_IMG_20200523_124156(1).jpg",
        "why": "The cinema corner at 12:41 (2020-05-23, closed): a white block with a curved corner and a rooftop name, a painted poster board, small signs over the arcade, shutters down, a broad road with a black and yellow kerb and a person pushing a cart.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4f3774d91add212191db7278dc8e08d094ecab6bab51207eb3f982f3119a33c8",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_day_p2",
@@ -2245,7 +3121,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Everyday_Buzz_at_Connaught_Place,_Delhi.jpg",
        "why": "The crossing at 14:42 (2022): green and yellow autos at a signal, people crossing a wide road, the green railing of the park and a canopy of trees.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5e957c6bde58ef62a28cc2137f93380b2893b27e242f950691470e052f278ea7",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_day_p3",
@@ -2257,7 +3139,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Deserted_outer_circle_of_Connaught_Place_in_the_wake_of_the_novel_coronavirus_outbreak.IMG_20200428_172744.jpg",
        "why": "The west arc at 16:25 (2020): a row of parked cars along the colonnade under trees, a black and yellow kerb, a wide road with broken lane lines.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e54d8b943fd365dd7fce29ae7e70005ddbcbef33c4d746a5c49e6785ce601f69",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2271,7 +3159,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A street at dusk with lit signs coming on: the bar for the split of sky and lit fronts.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_dusk_g2",
@@ -2280,7 +3174,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A road in the last light: sky, warm and cool split.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_dusk_p1",
@@ -2292,7 +3192,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Connaught_Place,_New_Delhi_during_COVID-19_pandemic_in_Delhi_IMG_20210309_165217_05.jpg",
        "why": "Same circle at 17:56 (2021): the warm low light on the park hedge and palms, a stream of walkers.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "66929622b560959dd5ff00643a16952e251016d0ce24ca7fe8a9e9c73894b9f6",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2305,7 +3211,13 @@
        "game": "GTA V",
        "shot": "32",
        "why": "Night traffic on a wide road: head lights, tail lights and the dark between.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_night_g2",
@@ -2314,7 +3226,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A lit shopping street at night: signs and pools of light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_night_p1",
@@ -2326,7 +3244,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Looking_towards_Radial_Road_Number_3,_Connaught_Place,_New_Delhi.jpg",
        "why": "A corner of the circle at 22:06 (2026): a pale block with arched windows and a lit coffee sign, auto rickshaws and cars on a dark road, a street lamp, a tree at the edge.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f3a1b1df3f37d53fff49b4f63e5ce464c8c99d14b144f86628fc7330b1fe4105",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp02_night_p2",
@@ -2338,7 +3262,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Delhi_cp_night.jpg",
        "why": "The lit corner block at 20:24 (2019): pediment, glowing signs, the black and yellow kerb and a white street lamp.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "19434a8bc0d24df3c22218cd379b0890f2405085a1bd1472c1d5a01b778fe421",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -2364,7 +3294,13 @@
        "game": "GTA V",
        "shot": "09",
        "why": "A tree lined avenue by day: the bar for a canopy over a wide road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fcd3cbf8fcc323087b2249c04b4c22fa4216bc23d7c272b93158b0d149197bc5",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_day_g2",
@@ -2373,7 +3309,13 @@
        "game": "GTA V",
        "shot": "31",
        "why": "A junction with towers by day: the bar for crossings, signs and tall fronts.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "db1889a886d055dd4655de5b40cb7f1a225a901b70b2db65092f8d6c7502ba5f",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_day_p1",
@@ -2385,7 +3327,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Statesman_House,_Connaught_Lane,_Barakhamba_Road,_New_Delhi,_Delhi_-_110001.jpg",
        "why": "Statesman House (2023): a stepped curved concrete face with a deep recess and a name band, cars in front, trees and an older white block beside it.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d3d5ac4522f24e0676bbf2bfa117060821ed3321a599f8c49d49122b16b255df",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_day_p2",
@@ -2397,7 +3345,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Kasturba_Gandhi_Marg_01.jpg",
        "why": "Kasturba Gandhi Marg at 17:35 (2022): a green road sign in three scripts, a zebra crossing, a truck and autos, a black and yellow kerb and a hedge.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "061bfc5567d705b8054d5130bf7f4aa5f6da47eb88bec2183cf49775a890abbb",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2410,7 +3364,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A road in the last light: the sky and warm and cool split.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_dusk_g2",
@@ -2419,7 +3379,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue with trees: the long view and the light under the trees.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_dusk_p1",
@@ -2431,7 +3397,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_01.jpg",
        "why": "Barakhamba Road at 18:32 (2022): a wide divided road, a blurred car, black and yellow kerbs, a zebra crossing and a canopy closing over the road with a tower at the end.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fce27e08dc70ef0dde8a544e111d17be146457e70e67223e8e78732ce1623684",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_dusk_p2",
@@ -2443,7 +3415,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_06.jpg",
        "why": "Barakhamba Road at 18:34 (2022): the median with its kerb and markers, a long tunnel of trees, boundary walls and a scooter.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "00eb8f5e7098e308c1f40051f80bd9afa5ad9db64476d764d0d28d90e0ec0233",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2457,7 +3435,13 @@
        "game": "Watch Dogs 2",
        "shot": "32",
        "why": "A night junction with traffic: head lights, tail lights and signals.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_night_g2",
@@ -2466,7 +3450,13 @@
        "game": "GTA V",
        "shot": "23",
        "why": "A city at night from above: the bar for lit towers against the dark.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "acc54efaee272c6bb51d1871bf1132cb43d3f75981ea66aff80c7596df9f0db7",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp03_night_p1",
@@ -2478,7 +3468,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Looking_towards_Radial_Road_Number_3,_Connaught_Place,_New_Delhi.jpg",
        "why": "The Outer Circle at 22:06 (2026): the lit pale block, autos and cars on a dark road, a street lamp.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f3a1b1df3f37d53fff49b4f63e5ce464c8c99d14b144f86628fc7330b1fe4105",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -2504,7 +3500,13 @@
        "game": "Watch Dogs 2",
        "shot": "04",
        "why": "A paved public walk: the bar for paving, edges and people.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "74271cc4c5e5e9cc48c7dfb2ec7deab9bbcbdc7a36ea66ada3575e8f623b0ddc",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_day_g2",
@@ -2513,7 +3515,13 @@
        "game": "GTA V",
        "shot": "19",
        "why": "A covered tunnel or underpass by day: the bar for a stair mouth and underground light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f57ac1e58a9683670ca94638a173f24d6d9b901cdeb23f9b24419baa93de5294",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_day_p1",
@@ -2525,7 +3533,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:পালিকা_বাজার,_দিল্লি.jpg",
        "why": "Palika Bazaar Gate 1 (2023): a wide paved walk sunk into the lawn, a signboard over the stair, a yellow police barricade, students walking in, a stone retaining wall with planted pots.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cba6f6cb283daa75c3aac0739bceb1de80cc1cdc209b31b5481d52e40d18347a",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_day_p2",
@@ -2537,7 +3551,13 @@
        "lic": "Public domain",
        "source": "https://commons.wikimedia.org/wiki/File:Janpath1.jpg",
        "why": "The Tibetan market row at 18:01 (2020): a low two storey stall row with name boards at one height, a black railing along a painted black and yellow kerb, a big tree above.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "4f9ca3713889bfa55717603d121d6708ac0cac55dad28507f891670a82fb3570",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2550,7 +3570,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A street at dusk with lit signs: the split of sky and lit fronts.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_dusk_g2",
@@ -2559,7 +3585,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue with trees: the long view and the light under the trees.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_dusk_p1",
@@ -2571,7 +3603,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_12.jpg",
        "why": "Janpath at 17:55 after rain (2022): green direction boards (Connaught Place, Jantar Mantar), an auto and cars on a wet road, a black rail on the kerb, tall towers behind the canopy.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ae1b9768a7226158df356e1133be2f4f1f39646de20f3dd3e024d650dcdb28ce",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_dusk_p2",
@@ -2583,7 +3621,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Janpath,_a_road_in_New_Delhi_10.jpg",
        "why": "Janpath at 17:52 (2022): wet asphalt with leaves, a yellow sign pole, a black rail on the median, towers at the end of the street.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cb726aa4b5926be0185b62fbe96f7f254d08a44e50b19c85435c6198aa8024c8",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2597,7 +3641,13 @@
        "game": "Watch Dogs 2",
        "shot": "03",
        "why": "A lit shopping street at night.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_night_g2",
@@ -2606,7 +3656,13 @@
        "game": "GTA V",
        "shot": "24",
        "why": "A wet street at night: reflections and the dark between pools.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp04_night_p1",
@@ -2618,7 +3674,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Corridor_at_Connaught_Place_at_night,_New_Delhi.jpg",
        "why": "The CP corridor at night (2026): lit shop signs between columns, a pavement crowd, the light of the planned white CBD at night.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d6d44dc201266a91dc9c0ae3a188c2d724ff173ef6be16a5be4fcd5df7b8e213",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -2644,7 +3706,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue with trees: the bar for a canopy over a wide road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_day_g2",
@@ -2653,7 +3721,13 @@
        "game": "GTA V",
        "shot": "05",
        "why": "A footpath, kerb and road: the bar for the edge of a wide street.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3db89318e467734943db3cfc02eb1cb5bd07a9f692e6e0ef971f2c47a34b427e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_day_p1",
@@ -2665,7 +3739,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Sansad_Marg,_a_street_in_New_Delhi,_India_03.jpg",
        "why": "Sansad Marg at 13:24 (2022): white taxis in a row at the kerb under big trees, a red jali boundary wall, yellow barricades, a green sign.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a52307e976c88ecb69e70dfb4817c07b37f694a125cdd33a79c2a64b4d33881b",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_day_p2",
@@ -2677,7 +3757,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Sansad_Marg,_a_street_in_New_Delhi,_India_07.jpg",
        "why": "Sansad Marg at 13:26 (2022): the black and yellow median kerb with white lines, parked cars along the verge, blue direction boards, a long canopy.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "1d1676db60c0640c20d248e31396f2454e373aa8229d2f704319592572bd5fef",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_day_p3",
@@ -2689,7 +3775,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Delhi_Jantar_Mantar.jpg",
        "why": "A Jantar Mantar instrument (2021): a pale ochre stone ramp with arched openings in a lawn, trees and two visitors.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "57f969a0cb1c969122e6b4c2c0254e9f4f709bfd8d78abb59061c687a3427d61",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2702,7 +3794,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A road in the last light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_dusk_g2",
@@ -2711,7 +3809,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue: the long view and the light under the trees.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_dusk_p1",
@@ -2723,7 +3827,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_Protest.jpg",
        "why": "A crowd with a national flag on the road at 19:34 (2026): a sodium street lamp, trees, phone lights. Density and evening light only.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "374f17faa8799d171776cfbef3c6b6ca08b02e4713eba8bb57c30690058415ac",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_dusk_p2",
@@ -2735,7 +3845,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Vakil_Lane,_in_New_Delhi_01.jpg",
        "why": "Vakil Lane at 17:54 (2022): a narrow tree-lined lane, a brick wall with a ventilated block, a scooter and a car in the shade.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fdae4720d62e4d122fe6c9670378efbd20b98dbf5dcd5f811de819ac8f569d3d",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2749,7 +3865,13 @@
        "game": "Watch Dogs 2",
        "shot": "24",
        "why": "A wet crossing at night.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c44a9bd48d807f8a96e4e09d4dfc535ab532810458200ddead1ba0826084bbd6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_night_g2",
@@ -2758,7 +3880,13 @@
        "game": "GTA V",
        "shot": "32",
        "why": "Night traffic on a wide road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp06_night_p1",
@@ -2770,7 +3898,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_Protest.jpg",
        "why": "The road at 19:34 (2026) in the last light: a sodium lamp over a crowd, dark trees. The nearest night photo of this place.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "374f17faa8799d171776cfbef3c6b6ca08b02e4713eba8bb57c30690058415ac",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -2796,7 +3930,13 @@
        "game": "Watch Dogs 2",
        "shot": "11",
        "why": "A stone doorway close up: the bar for stone, edges and wear on a monument.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "1bbc901e6eaf5f8d289a83846974e13e0bd0820d4cda77de27685aabcf3636f1",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_day_g2",
@@ -2805,7 +3945,13 @@
        "game": "Watch Dogs 2",
        "shot": "34",
        "why": "A stone wall and path: the bar for rubble stone and ground at a gate.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_day_p1",
@@ -2817,7 +3963,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Hailey_Road_in_New_Delhi_01.jpg",
        "why": "Hailey Road at 10:36 (2022): a wide empty dual carriageway, a black and yellow verge kerb, green direction boards and a full canopy.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9941acf8a1aeba50140f1eee71ed10b152cb9e944a53a6a81153a9285b3da721",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_day_p2",
@@ -2829,7 +3981,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_at_Haily_Road,_New_Delhi_05.jpg",
        "why": "The gate pavilion (2019): a low domed stone pavilion with two arches on red pillars, dappled shade under a tree, a paved yard.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f951a3586beb1eb38187036f70182f9e89e71a1d6658736808160d09c38a1102",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_day_p3",
@@ -2841,7 +3999,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_at_Haily_Road,_New_Delhi_09.jpg",
        "why": "The outer rubble wall (2019): niches in grey stone, a red sandstone board on a plinth, a bicycle and a scooter against the wall.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9c021dafdf9f22b0b5c2eeecb6fb4fda1526f052c04ec31c2c5da998368ee8de",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2854,7 +4018,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A road in the last light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_dusk_g2",
@@ -2863,7 +4033,13 @@
        "game": "GTA V",
        "shot": "13",
        "why": "A park edge in low light: the bar for trees and the ground at the edge of a quiet place.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6d3499ed03b9203f324f9a8628aa3dc78461cd85074df8420363f90797d9dee6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_dusk_p1",
@@ -2875,7 +4051,13 @@
        "lic": "CC BY 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli_at_Haily_Lane,_New_Delhi_01.jpg",
        "why": "The baoli from the rim at 17:51 (2025): two long stone walls with arched niches going down to a dark well, tree tops and a tower beyond.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "eb593d8c1be291d46cd6faa607b5c0445ae654af6f8fbd759fdb8096a5123c7e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_dusk_p2",
@@ -2887,7 +4069,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Banga_Bhawan_I_in_Hailey_Road,_New_Delhi_01.jpg",
        "why": "Banga Bhawan at 18:40 (2022): the pink arch-screen face in dusk light under trees, a gate, a silver car and a guard.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "065bcbea73ea2e0fa4f46f0f6ff2f35cab9aa0549b93b5d6c5482eb5acd107af",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -2901,7 +4089,13 @@
        "game": "GTA V",
        "shot": "17",
        "why": "A back lane at night: the bar for a dark narrow place and the few lights in it.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_night_g2",
@@ -2910,7 +4104,13 @@
        "game": "GTA V",
        "shot": "18",
        "why": "A dark underpass: the bar for depth and the dark at the end of a view.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bf7fe37c27839270cd8d091b8a080bc8ac21a530ea75f6e48ceb84d0e81fee21",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "cp07_night_p1",
@@ -2922,7 +4122,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Wide_view_of_Agrasen_Ki_Baoli.jpg",
        "why": "The cut at 17:51 (2023): three levels of niches in shade, the stair on the axis and the dark arch of the well at the end.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "1185b478d87e9fc375e26e7da204397e5dd0d7b0e75c9d495742698eca1458e3",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -2948,7 +4154,13 @@
        "game": "Watch Dogs 2",
        "shot": "09",
        "why": "A wide avenue by day: the bar for a big road and its kerb, median and lamps.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it01_day_g2",
@@ -2957,7 +4169,13 @@
        "game": "Watch Dogs 2",
        "shot": "31",
        "why": "A big junction: the bar for crossing paint, signals and how a wide crossing reads.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a3dff135a970a85a3f9414d1e089f6de526aba842e36264d9f681ad99f8cd477",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it01_day_p1",
@@ -2969,7 +4187,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:ITO_-_Income_Tax_Office_metro_station_(Delhi).jpg",
        "why": "The ITO Metro entrance (2022): concrete canopy, station sign, steel rail and scooters on the ramp.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6d4604aabc6ed5cbc8338ac4f14ff7fd9ee9e829dc6b30482721bc39a37f6e0c",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it01_day_p2",
@@ -2981,7 +4205,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Vikas_Minar,_New_Delhi,_Delhi.jpg",
        "why": "Vikas Minar (2025): the 23-storey slab with its window grid and wires.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "84ac68b93303818548fd2e9624dd7c2a82c18d67587097ff98252b8b7e3de75e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it01_day_p3",
@@ -2993,7 +4223,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Safdar_Hashmi_Marg_in_New_Delhi_03.jpg",
        "why": "Safdar Hashmi Marg (2022): wide road under a tree canopy, barricades, a police car, a zebra crossing.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "11a96d25cd6369b90533bf25480a49b71734ff5e3423f6788d47a879fa20d7ed",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3007,7 +4243,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A road in the last light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it01_dusk_g2",
@@ -3016,7 +4258,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A street at dusk: the bar for lamps coming on and the warm and cool balance.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it01_dusk_p1",
@@ -3028,7 +4276,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Todarmal_Lane_in_New_Delhi_01.jpg",
        "why": "Todarmal Lane at 18:26 (2022): brick compound wall, a green direction board, a yellow silence-zone sign.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a926214507514a2846693d21e8e8d1ae0a37496842f9a1b142664e9206019a2a",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3057,7 +4311,13 @@
        "game": "Watch Dogs 2",
        "shot": "34",
        "why": "A stone wall and path: the bar for rubble stone and ground at a gate.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it02_day_g2",
@@ -3066,7 +4326,13 @@
        "game": "Watch Dogs 2",
        "shot": "05",
        "why": "A worn footpath and kerb: the bar for ground at the edge of a road.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "d56a809a4dff2a21b5fc233ddc9e85cd9986c17d935c0e37ac4b80de5edc862e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it02_day_p1",
@@ -3078,7 +4344,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Khooni_Darwaza_-_Wide_View.jpg",
        "why": "Khooni Darwaza (2021): squat rubble gate, iron grille, ASI board, green median.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a543956164f5f43fea49017022506cf30ed631983b118a4db6040e79b7d618ff",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it02_day_p2",
@@ -3090,7 +4362,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate_Front.jpg",
        "why": "Delhi Gate (2021): crenellated rubble and red sandstone gate, dappled shade.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "91ef4f46562090ea0e6d04aadd1c128bebbcbf07a592fcd45e8b3992742a3576",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it02_day_p3",
@@ -3102,7 +4380,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Delhi_Gate,_an_ASI_monument_in_Delhi_01.jpg",
        "why": "Delhi Gate across the road (2022): an auto, iron railing, trees.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f12132aa786a037861a4fb08b4f1c7529dca4d97190a7145e4b6fb02fecd2e0e",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3116,7 +4400,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A road in the last light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it02_dusk_g2",
@@ -3125,7 +4415,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A street at dusk: lamps coming on.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it02_dusk_p1",
@@ -3137,7 +4433,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Maulana_Azad_Medical_College_entry,_New_Delhi.jpg",
        "why": "The Maulana Azad Medical College gate on the road at 18:04 (2021): lit lamps, walkers, a blue board.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6325fba67a4c962ce42cef6cd6eeddc05c0b5dd8ceaf12bfa994c4066e09fc24",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3166,7 +4468,13 @@
        "game": "Watch Dogs 2",
        "shot": "11",
        "why": "A stone doorway close up: the bar for stone, edges and wear.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "1bbc901e6eaf5f8d289a83846974e13e0bd0820d4cda77de27685aabcf3636f1",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it03_day_g2",
@@ -3175,7 +4483,13 @@
        "game": "Watch Dogs 2",
        "shot": "34",
        "why": "A stone wall and path: the bar for rubble stone and ground.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it03_day_p1",
@@ -3187,7 +4501,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Ashoka_Pillar_2024.jpg",
        "why": "The stepped ruin with the Ashoka pillar (2024): rows of arched cells in rough stone.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "29e36e1175b5cb1f811757599904d2a7ba79c12d9f9813311f2b4deea9d76c31",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it03_day_p2",
@@ -3199,7 +4519,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Baoli(Stepwell)_in_Firoj_Shah_Kotla.jpg",
        "why": "The stepwell inside the kotla (2024): round shaft, niches, green water.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf76cddad46143b997fe09e8eda6a971cf27c4a17cb153f65c3fdd7486f1253a",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it03_day_p3",
@@ -3211,7 +4537,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:A_wall_of_Firoj_Shah_Kotla.jpg",
        "why": "A cell wall (2024): pointed arches in plastered rubble, stone paving.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f735f14289c7a9923ba7fe7c27296b3af33d8d4734ca48f61107c292e48144cf",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3243,7 +4575,13 @@
        "game": "Watch Dogs 2",
        "shot": "15",
        "why": "A park lake: the bar for still water, its edge and the trees round it.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "993811b559193fcdad796b4bb81544af8d30508ad6605ea99c2864f19ece575e",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_day_g2",
@@ -3252,7 +4590,13 @@
        "game": "Watch Dogs 2",
        "shot": "12",
        "why": "A monument over water: the bar for a big stone building and its reflection.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "08d03cd8574fcd48538490651d65b4cc586dd5a63aa8bb16ba26beac03023181",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_day_p1",
@@ -3264,7 +4608,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Lake_side_view_of_Old_Fort.jpg",
        "why": "The lake and the fort wall (2022): still water, stepped edge, the broken rampart.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "8df0cf5eeffe0a7945784fa56082448c1e74414c2506d3da8bac05c6606fead0",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_day_p2",
@@ -3276,7 +4626,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Talaqi_Darwaza,_Purana_Qila.jpg",
        "why": "Talaqi Darwaza (2025): the north gate framed by trees along a stone path.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6cc8a048fa532b1eab8cfc38a3ee04118b0c6a65203007da2a444932b8a0c17a",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_day_p3",
@@ -3288,7 +4644,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:WestGate_of_Purana_Qilla_-_Delhi.jpg",
        "why": "The west gate (2019): two round bastions, red sandstone and white inlay, guards walking in.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a8deaf7f2bfefb0312264380dc1abf9d8a255d19df6055774db01558b170f233",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3302,7 +4664,13 @@
        "game": "GTA V",
        "shot": "13",
        "why": "A park edge in low light: trees and ground at the edge of a quiet place.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6d3499ed03b9203f324f9a8628aa3dc78461cd85074df8420363f90797d9dee6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_dusk_g2",
@@ -3311,7 +4679,13 @@
        "game": "Watch Dogs 2",
        "shot": "02",
        "why": "A street at dusk: warm lamps against a cool sky.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_dusk_p1",
@@ -3323,7 +4697,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Purana_Qila_(Q1151529)_-New_Delhi_-N-DL-37_1.jpg",
        "why": "The approach avenue at 17:49 (2019): gravel road, clipped hedges, walkers, the gate at the far end.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "70d42716a1f5d8ee409dfe5c9c94d7418b4931772718a88dbe8ce928403c22da",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3337,7 +4717,13 @@
        "game": "Watch Dogs 2",
        "shot": "24",
        "why": "A night crossing: the bar for lamp light on ground.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c44a9bd48d807f8a96e4e09d4dfc535ab532810458200ddead1ba0826084bbd6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_night_g2",
@@ -3346,7 +4732,13 @@
        "game": "GTA V",
        "shot": "23",
        "why": "A city at night from above: the bar for the distant glow.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "acc54efaee272c6bb51d1871bf1132cb43d3f75981ea66aff80c7596df9f0db7",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it04_night_p1",
@@ -3358,7 +4750,13 @@
        "lic": "CC0",
        "source": "https://commons.wikimedia.org/wiki/File:Purana_quila_entrance.jpg",
        "why": "The west gate lit at night (2020): warm light under the towers against a blue sky.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "aa5fddee3c6b9d4e94af7adb36a70c3310e00af5650890f52592d0df0904a1cf",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     }
@@ -3384,7 +4782,13 @@
        "game": "Watch Dogs 2",
        "shot": "13",
        "why": "A park: the bar for lawns, paths and tree shade.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bc30568d1985e199e61ba1b212e1d1436610973756d1a296281c904bd7ed5c56",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it05_day_g2",
@@ -3393,7 +4797,13 @@
        "game": "Watch Dogs 2",
        "shot": "35",
        "why": "A paved plaza: the bar for large flat stone ground.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "eca15efcd1f2fd2efa8c50f6f77f100705e8f3847f03aed1aa67b266d9b730f7",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it05_day_p1",
@@ -3405,7 +4815,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Raj_Ghat_–_Memorial_of_Mahatma_Gandhi.jpg",
        "why": "The black platform at 07:32 (2022): wreaths, the lamp, frangipani trees, the arcaded wall.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "35e22c3fd29db0d78846877ccf99ab601d7a900b22a9b9a095eeb5fc52a3c322",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it05_day_p2",
@@ -3417,7 +4833,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Samadhi_of_Mahatma_Gandhi_at_Rajghat,_Delhi.jpg",
        "why": "The platform from the front (2023): grey paving, lawn, cream wall with arches.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6ae575a19433711b2225555d280606bd7c761840147823ae108b5bcca368c584",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "it05_day_p3",
@@ -3429,7 +4851,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Rajghat,_the_garden_and_memorials_in_Delhi_01.jpg",
        "why": "The Rajghat gate (2019): red sandstone wall with cut name letters, white iron gate.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f855f800429b306239dd4e90de81a222d74cd938b583d9a09fdc758d06bdd5d5",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3461,7 +4889,13 @@
        "game": "GTA V",
        "shot": "12",
        "why": "A civic building seen from the street: the bar for a big institutional front and its dome.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "7c04c20143e2a5dcf7aecc8894c590769002e9d4778dc228ce9f2ae4dbe9541a",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "its1_day_g2",
@@ -3470,7 +4904,13 @@
        "game": "GTA V",
        "shot": "04",
        "why": "A civic entry: the bar for stone steps, columns and a guarded door.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "9af3a3a57782552f66ac4e5c759220d4c1ffa1070e9901af1d7127e732543f14",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "its1_day_p1",
@@ -3482,7 +4922,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_front_view_06.jpg",
        "why": "Supreme Court front (2019, stand-in): cream wings with red bands behind a green railing and cars.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e3a4482ebc34f0c1f7be5ecdf88bc9e1ddeb199c1ac2e682a6c536b77add8d57",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "its1_day_p2",
@@ -3494,7 +4940,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India.jpg",
        "why": "The dome close (2019, stand-in): cream dome on a red sandstone drum with small chhatris.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "5be5938cbe580e129bdb81889dadfef1652856d1f0ba695d4d64daa53fb4aba2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "its1_day_p3",
@@ -3506,7 +4958,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Garden_of_the_Supreme_Court_of_India_01.jpg",
        "why": "The lawn and hedge in front (2019, stand-in).",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "30a4d6fb5dcd73ab63a7a1b84b5a57130d1e8da18b94926443bc47a2b31a8e6f",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
@@ -3520,7 +4978,13 @@
        "game": "GTA V",
        "shot": "02",
        "why": "A road in the last light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "its1_dusk_g2",
@@ -3529,7 +4993,13 @@
        "game": "GTA V",
        "shot": "13",
        "why": "A park edge in low light.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6d3499ed03b9203f324f9a8628aa3dc78461cd85074df8420363f90797d9dee6",
+        "inbox": "mmwzcw9lj"
+       }
       },
       {
        "id": "its1_dusk_p1",
@@ -3541,7 +5011,13 @@
        "lic": "CC BY-SA 4.0",
        "source": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_India_front_view_01.jpg",
        "why": "Supreme Court front at 17:38 (2019, stand-in): pale dusk haze, the dome and wings behind cars and a hedge.",
-       "signed": null
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "a9cc609e50a39352b22987f0978e0c694308585bde92aaf5a6b8076285ceca56",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ]
     },
