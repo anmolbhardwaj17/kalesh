@@ -60,3 +60,49 @@ func test_lamps_placed_in_slices_match_lamps_placed_at_once() -> void:
 	t.ok(b <= StreamCore.FRAME_MS and b >= StreamCore.QUEUE_MIN_MS, "the attach queue's cap is inside the step's frame budget (%.3f ms)" % b)
 	core.unload_all()
 	city.free()
+
+
+## P2-517: the lamp rig names its zone's heads again on every placement; the trees are trimmed again only in the cells
+## whose heads within reach changed (game/world/systems/vegetation.gd _trim_part, reach_of). Trimming every tree of
+## every tile against every head cost 32 to 49 ms in one frame at PD-01. The result is the same as trimming all.
+func test_tree_trim_only_where_the_heads_changed() -> void:
+	var Veg: GDScript = load("res://world/systems/vegetation.gd")
+	var PlantMeshes: GDScript = load("res://world/vegetation/plant_meshes.gd")
+	var holder := Node3D.new()
+	var veg: RefCounted = Veg.new(holder)
+	var ext: Vector3 = Veg.crown_extent(PlantMeshes.tree(ShaderMaterial.new()))
+	veg.crowns = [ext] as Array[Vector3]
+	# two cells of trees 200 m apart, each a row of 12 trees 12 m tall along x, 4 m apart
+	var parts: Array = []
+	for cell in 2:
+		var buf := PackedFloat32Array()
+		for i in 12:
+			var o := Vector3(cell * 200.0 + i * 4.0, 0.0, 0.0)
+			buf.append_array(PackedFloat32Array([1, 0, 0, o.x, 0, 1, 0, o.y, 0, 0, 1, o.z, 0.3, 0.4, 0.2, 0.5, 1.0, 0.95, 0.5, 0.0]))
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.instance_count = 12
+		mm.buffer = buf
+		parts.append({"origin": Vector3.ZERO, "groups": [{"mm": mm, "slot": 0, "cell": cell, "build": 0, "orig": buf}]})
+	veg._parts = parts
+	var r: Rect2 = Veg.reach_of(parts[0].groups[0].orig)
+	t.ok(r.has_point(Vector2(-15.0, 0.0)) and not r.has_point(Vector2(-17.0, 0.0)), "a cell's reach is its trees' box grown by CLEAR_NEAR_M (%s)" % [r])
+	# heads 9.5 m up among the first cell's trees
+	var a := PackedVector3Array([Vector3(10.0, 9.5, 1.0), Vector3(30.0, 9.5, -1.0)])
+	veg.set_clear(a)
+	var g0: Dictionary = parts[0].groups[0]
+	var g1: Dictionary = parts[1].groups[0]
+	t.ok((g0.near as PackedVector3Array).size() == 2 and (g1.near as PackedVector3Array).is_empty(), "each cell keeps only the heads in its reach (%d, %d)" % [(g0.near as PackedVector3Array).size(), (g1.near as PackedVector3Array).size()])
+	var buf0: PackedFloat32Array = (g0.mm as MultiMesh).buffer
+	t.ok(buf0 == (Veg.trim_buffer(g0.orig, a, ext).buf as PackedFloat32Array) and buf0 != (g0.orig as PackedFloat32Array), "the first cell is trimmed as trim_buffer trims it with every head")
+	var cut := int(veg.trimmed)
+	# a head added by the second cell: the first cell's heads in reach did not change, it is passed by
+	var b := PackedVector3Array([a[0], a[1], Vector3(208.0, 9.5, 0.5)])
+	g0.mm = MultiMesh.new()
+	veg.set_clear(b)
+	t.ok((g0.mm as MultiMesh).buffer.is_empty(), "the first cell is not trimmed again when its heads did not change")
+	t.ok((g1.mm as MultiMesh).buffer == (Veg.trim_buffer(g1.orig, b, ext).buf as PackedFloat32Array), "the second cell is trimmed for its new head")
+	t.ok(int(veg.trimmed) > cut, "the count of trimmed trees keeps the skipped cell's (%d, was %d)" % [veg.trimmed, cut])
+	holder.free()

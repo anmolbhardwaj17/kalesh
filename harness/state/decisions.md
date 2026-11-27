@@ -636,3 +636,8 @@ By: builder P2-530.
 ## 2026-11-27 P2-512 not merged
 - Decision: P2-512 (generated binaries out of git) is built on its branch but not merged; the measured cause of repo growth is look_proof task shots and map renders, now P2-536.
 - Why: repogrowth.mjs showed 112.5 MB a day, of which the generated tile sets are 1.1 MB. Three git hooks and a shared store on every commit for 1 percent is not worth the risk to the three worktrees.
+
+## 2026-11-27 Street life wakes in frame slices (P2-517)
+- Decision: the people zone's wake runs in parts and time slices (start one part a tick, end 3 ms a tick, body files prefetched on the loader threads), the tree trim round the lamp heads redoes only the cells whose heads in reach changed, and a traffic zone's fill puts down a second vehicle in a tick only when the first took under 1.5 ms.
+- Why: stream_200_pd01 and stream_140_pd01 hitched 50 to 117 ms at PD-01, owned by the trim (32 to 49 ms a lamp placement), the people wake (40 and 58 ms ticks) and traffic bodies (up to 47 ms). The people come in about 0.3 s later than before on a jump into the zone (the same draws, the same people).
+By: builder P2-517.

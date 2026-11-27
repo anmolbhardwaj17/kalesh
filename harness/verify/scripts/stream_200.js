@@ -10,6 +10,8 @@ const R = window.__scriptData;
 // P2-508 params: {route} a route of the data file (default across; stream_*_pd01 drive routes pd01_200 and pd01_140
 // of stream_routes_pd01.json through the golden street with life on), {measureOnly} hitches are findings, not failures
 // (the drive is a measurement of the rich street, judged only in a quiet window); the load is printed either way.
+// P2-517 {split: true}: the CPU split by system of the recording (bench('split'): its six longest frames by logic, by
+// bucket and sim file), logged and kept as summary.split.
 const P = window.__scriptParams || {};
 const PW = window.__perfWindow;
 const load0 = PW ? PW.load() : null;
@@ -28,8 +30,15 @@ const start = await D.stream('info');
 S.log('start', { tiles: start.tiles, queue: start.queue, loadMs: start.loadMs });
 await D.stream('path', { points: route.points, speedKmh: SPEED });
 await D.stream('record', { on: true, skipS: 2 });
+if (P.split) await D.bench('split', { on: true });
 await S.waitSim(SECONDS);
 const r = await D.stream('record', { on: false });
+let split = null;
+if (P.split) {
+  const sp = (await D.bench('split', { on: false })) || {};
+  split = { buckets: sp.buckets, bySystem: sp.bySystem, worst: sp.worst };
+  S.log('split', { ...split, processNodes: sp.processNodes });
+}
 S.log('record', r);
 await S.shot('stream_200');
 const end = await D.stream('info');
@@ -55,6 +64,7 @@ summary.over33 = r.over33;
 summary.worst = Array.isArray(r.worstList) ? r.worstList[0] || null : null;
 summary.over33List = (r.over33List || []).slice(0, 8);
 summary.route = P.route || 'across';
+if (split) summary.split = { worst: (split.worst || []).slice(0, 3), bySystem: split.bySystem };
 const load1 = PW ? PW.load() : null;
 summary.load = load0 != null && load1 != null ? Math.max(load0, load1) : load1 ?? load0;
 summary.loads = [load0, load1];

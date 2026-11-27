@@ -435,7 +435,10 @@ func set_clear(points: PackedVector3Array) -> void:
 
 
 ## Trims the trees of one tile's part round the heads (from each group's planted buffer; the shadow stand-in of the
-## same cell takes the same buffer).
+## same cell takes the same buffer). (P2-517) A group is trimmed only by the heads within CLEAR_NEAR_M of its trees'
+## box, and again only when those heads change: the lamp rig names its zone's heads again on every placement (every
+## 60 m of a drive), and trimming every tree of every attached tile against every head each time took 32 to 49 ms
+## in one frame at the golden street; a head further than CLEAR_NEAR_M from every tree of a group changes nothing.
 func _trim_part(part: Dictionary) -> void:
 	var origin: Vector3 = part.get("origin", Vector3.ZERO)
 	var shadows := {}
@@ -446,18 +449,45 @@ func _trim_part(part: Dictionary) -> void:
 		if int(g.slot) != 0:
 			continue
 		var orig: PackedFloat32Array = g.orig
+		if not g.has("reach"):
+			g["reach"] = reach_of(orig)
+			g["near"] = PackedVector3Array()
+			g["cut"] = Vector2i.ZERO
+		var reach: Rect2 = g.reach
 		var near := PackedVector3Array()
 		for h in _clear:
-			near.append(h - origin)
+			var q := h - origin
+			if reach.has_point(Vector2(q.x, q.z)):
+				near.append(q)
+		if near == (g.near as PackedVector3Array):
+			trimmed += (g.cut as Vector2i).x
+			dropped += (g.cut as Vector2i).y
+			continue
+		g.near = near
 		var sk := int(g.cell) * 8 + int(g.get("build", 0))
 		var out := trim_buffer(orig, near, crowns[int(g.get("build", 0))])
 		var buf: PackedFloat32Array = out.buf
+		g.cut = Vector2i(int(out.trimmed), int(out.dropped))
 		trimmed += int(out.trimmed)
 		dropped += int(out.dropped)
 		if (g.mm as MultiMesh).buffer != buf:
 			(g.mm as MultiMesh).buffer = buf
 			if shadows.has(sk):
 				(shadows[sk].mm as MultiMesh).buffer = buf
+
+
+## (P2-517) The box (x, z in the buffer's frame) of a planted buffer's trees grown by CLEAR_NEAR_M: a head outside it is
+## CLEAR_NEAR_M or more from every tree, which trim_buffer passes by.
+static func reach_of(orig: PackedFloat32Array) -> Rect2:
+	if orig.size() < 20:
+		return Rect2()
+	var lo := Vector2(orig[3], orig[11])
+	var hi := lo
+	for i in orig.size() / 20:
+		var k := i * 20
+		lo = lo.min(Vector2(orig[k + 3], orig[k + 11]))
+		hi = hi.max(Vector2(orig[k + 3], orig[k + 11]))
+	return Rect2(lo, hi - lo).grow(CLEAR_NEAR_M)
 
 
 ## The leaf crown of a tree mesh at scale 1, before the species deform: [radius round the trunk, lowest y, highest y]
