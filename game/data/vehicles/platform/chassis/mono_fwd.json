@@ -8,7 +8,8 @@
     "wheelbase_m": [2.28, 2.83],
     "track_front_m": [1.25, 1.58],
     "track_rear_m": [1.25, 1.58],
-    "ground_clearance_m": [0.15, 0.20],
+    "ground_clearance_m": [0.15, 0.30],
+    "_ground_clearance": "P2-448: the fit checks the imported body's sill_clearance_m (the lowest point of the file's body between the axles inboard of the wheels; the files have no floor pan, so it is the sill's inner lip, 0.265 m on the Dzire, not the sheet's 0.163 m to the underbody). 0.30 holds the measured sills of the six imports with room; the low end stays the sheets' 0.15.",
     "tyre_radius_m": [0.255, 0.33]
   },
   "mass": {

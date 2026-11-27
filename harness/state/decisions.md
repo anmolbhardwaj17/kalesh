@@ -624,6 +624,10 @@ Decision: a chassis file names its `frame` (ladder or monocoque); with its `fron
 Why: one rig for every car showed frame rails and a prop shaft under a front drive hatch; the chassis data already named the suspension kinds, so the picture follows the data and a new chassis only needs data.
 By: builder P2-527.
 
+## 2026-11-27 Kit textures held by district, measured by owner (P2-510)
+Decision: the area kits' images are bound to their materials only while the streamed city needs the kit (game/world/kits/kit_residency.gd): a worker reads every tile header once after the boot (the district map), the kits of tiles within 750 m of the focus are loaded ahead on the threaded loader (the play ring, its hysteresis band and a 250 m margin ring), a tile's attach binds any kit still missing at once, and a kit unwanted for 20 s is unbound and freed. The shell kit and the kit noise stay. Video memory is measured by owner with city('vram') (the 4.7 engine binds no per-texture list: the loaded image files are estimated from size and format, the rest is "script").
+Why: Godot has no texture streaming, so each new building set would add its images for the whole session. Measured on 27 Nov: 828 to 875 MB video memory (textures 475 to 511 MB) with every kit loaded, under the 1.2 GB line already; a kit is only about 6 MB, so the kits are the mechanism and not the big saving. The big owners are the library props' baked maps (about 204 MB, 47 files, loaded per kind and never freed) and images made in script (rooms, surfaces, nets, render targets, about 200 MB): they are the next users of the same set.
+By: builder P2-510.
 ## 2026-11-27 Frame-bound work while driving: lamps in slices, the streaming step capped as a whole (P2-531)
 Decision: the street lamp rig places its lamps as a job in slices of 1.2 ms a frame while driving (`street_lamp_place.gd` begin, advance, finish; `place()` stays as the at-once call, the same lamps), and at once only after a jump past the placement radius or during a burst load. The streaming core gives its attach queue what is left of `FRAME_MS` 0.85 ms after the reads and the plan, not a fixed 1 ms.
 Why: city_lod_140's frames over 33 ms were the lamp rebuild, 18 to 33 ms each half second at 140 km/h (the kerb point checks, rays and lane lookups); slices keep the same result and cost one frame's 1.2 ms. stream_200's whole step read p99 1.09 ms because a replan frame ran the plan and a full 1 ms queue; 1.0 left p99 at 1.01 ms (a step over its usual cost lands past the cap), 0.85 reads 0.88 ms at p99 with the same tiles read (60) and none held over the cap.
@@ -633,6 +637,10 @@ Decision: the hatch's inner tyre cleared its lower arm at full lock plus full bu
 Why: cutting the lock to clear the arm needed under 80 percent of it (a far bigger turning circle than any real hatch); a real strut arm has a long narrow ball joint tongue.
 By: builder P2-530.
 
+## 2026-11-27: Imported small cars fit mono_fwd by their measured sill; coplanar lamp covers dropped (P2-448)
+Decision: mono_fwd's fit range ground_clearance_m goes from [0.15, 0.20] to [0.15, 0.30]: the fit checks an imported body's measured sill_clearance_m (the lowest point of the file's body between the axles inboard of the wheels), and the BHP3D files have no floor pan, so it is the sill's inner lip (0.265 m on the Dzire), not the sheet's 0.163 m to the underbody. The Dzire file's lamp covers that lie on their own lamps (the rear reflector bar's red cover, the mirror indicators' covers) are dropped in its parts map.
+Why: the task says fit the chassis to the measured needs; the sheets keep the low end. The covers fight the lamps in depth (P3-042's flicker on model_veh_dzire), found by a scan of coplanar triangles of the raw file.
+By: builder P2-448.
 ## 2026-11-27 P2-512 not merged
 - Decision: P2-512 (generated binaries out of git) is built on its branch but not merged; the measured cause of repo growth is look_proof task shots and map renders, now P2-536.
 - Why: repogrowth.mjs showed 112.5 MB a day, of which the generated tile sets are 1.1 MB. Three git hooks and a shared store on every commit for 1 percent is not worth the risk to the three worktrees.
@@ -641,3 +649,7 @@ By: builder P2-530.
 - Decision: the people zone's wake runs in parts and time slices (start one part a tick, end 3 ms a tick, body files prefetched on the loader threads), the tree trim round the lamp heads redoes only the cells whose heads in reach changed, and a traffic zone's fill puts down a second vehicle in a tick only when the first took under 1.5 ms.
 - Why: stream_200_pd01 and stream_140_pd01 hitched 50 to 117 ms at PD-01, owned by the trim (32 to 49 ms a lamp placement), the people wake (40 and 58 ms ticks) and traffic bodies (up to 47 ms). The people come in about 0.3 s later than before on a jump into the zone (the same draws, the same people).
 By: builder P2-517.
+## 2026-11-27: The Yatriga's 0 to 100 figure is the petrol manual road test, 12.1 s (P2-449)
+Decision: the mpv_yatriga sheet's zero_100_s is 12.1 s (Autocar India 2019 road test, the petrol manual column; Zigwheels 2019 gives 12 s), not the 13.9 s of the 2022 CNG review, and mpv_yatriga_accel holds the car to it within 15 percent (11.02 s measured, 9 percent quick, like the Dzire's 7 percent).
+Why: the 13.9 s is the heavier CNG car in its petrol mode; the build sheet drives the petrol manual at the base kerb mass, so the CNG figure held it to the wrong car (11.02 s failed its 11.81 s floor).
+By: builder P2-449.

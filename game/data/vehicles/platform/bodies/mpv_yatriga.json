@@ -54,10 +54,7 @@
     },
     "kerb_mass_kg": {
       "value": 1150,
-      "range": [
-        1150,
-        1205
-      ],
+      "range": [1150, 1205],
       "source": "https://www.autocarindia.com/cars/maruti-suzuki/ertiga/specifications (\"Kerb weight 1,150 kg (base) to 1,205 kg (top variant)\"); Wikipedia Suzuki_Ertiga 1,135 to 1,225 kg petrol",
       "read": "2026-11-26"
     },
@@ -80,13 +77,7 @@
     },
     "gear_ratios": {
       "value": {
-        "ratios": [
-          3.909,
-          2.043,
-          1.407,
-          1.065,
-          0.769
-        ],
+        "ratios": [3.909, 2.043, 1.407, 1.065, 0.769],
         "reverse": 3.25,
         "final": 4.353
       },
@@ -94,9 +85,9 @@
       "read": "2026-11-26"
     },
     "zero_100_s": {
-      "value": 13.9,
-      "source": "https://www.autocarindia.com/car-reviews-amp/2022-maruti-suzuki-ertiga-cng-review-peoples-champion-424152 (\"the petrol mode takes 13.9 secs\", 2022 facelift K15C, published 2022-06-24)",
-      "read": "2026-11-26"
+      "value": 12.1,
+      "source": "https://www.autocarindia.com/car-reviews-amp/2019-maruti-suzuki-ertiga-review-road-test-411641/tech-specs (\"0 - 100 kph 12.10s\", the petrol manual column of the 2019 road test, same body, K15B 105 hp); https://zigwheels.com/reviews-advice/reviews/maruti-suzuki-ertiga-petrol-review-road-test/32861 gives 12 s (petrol, January 2019). P2-449: replaces the 13.9 s of the 2022 CNG review, which is the heavier CNG car in its petrol mode, not the petrol manual the build sheet drives.",
+      "read": "2026-11-27"
     },
     "braking_m": {
       "value": {
@@ -126,5 +117,34 @@
     "credits_row": "veh_ertiga",
     "credit": "Vehicle model \"2022 Suzuki Ertiga\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Yatriga",
     "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  },
+  "needs": {
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body mpv_yatriga (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table. The dimension sheet with its sources is the sheet block; the code body's traced needs are in git history.",
+    "wheelbase_m": 2.74,
+    "track_front_m": 1.53,
+    "track_rear_m": 1.53,
+    "sill_clearance_m": 0.258,
+    "mass_kg": 770,
+    "mass_centre": {
+      "height_m": 0.66,
+      "behind_front_axle_m": 1.3
+    },
+    "box_m": [1.738, 1.695, 4.395],
+    "drag_area_m2": 1.063,
+    "arch_radius_m": 0.337,
+    "arch_centre_up_m": 0.051,
+    "tyre_radius_m": 0.315,
+    "tyre_width_m": 0.178,
+    "front_overhang_m": 0.774,
+    "rear_overhang_m": 0.881,
+    "exhaust_exit_m": [-0.5, 0.24, 0.02]
+  },
+  "pack": "mpv_yatriga",
+  "pack_source": {
+    "kind": "import",
+    "map": "mpv_yatriga",
+    "file": "public/assets/vehicles/packs/mpv_yatriga.glb",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "credit": "Vehicle model \"2022 Suzuki Ertiga\" by BHP3D (https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b), changed: split into parts, simplified, repainted, badges and names removed"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "_doc": "Build sheet sedan_desire (P2-448): the Maroota Swish Desire, its body the imported model pack sedan_desire (tools/vehicles/bodies/sedan_desire.parts.json through the body intake, public/assets/vehicles/packs/sedan_desire.glb) with the file's own wheels, on the mono_fwd chassis with the K12N engine. extra_mass_kg is the driver. zero_100_s is the sheet's figure (Autocar India 2020, 12.0 s, the facelift VXi manual) that sedan_desire_accel holds it to within 15 percent; brake_100_m the sheet's 44.66 m (CarDekho 2019 road test) for sedan_desire_brake. The car bay: vehicle('use', {id: 'sedan_desire'}); the street: --vehicle=sedan_desire.",
+  "id": "sedan_desire",
+  "name": "Maroota Swish Desire",
+  "chassis": "mono_fwd",
+  "body": "sedan_desire",
+  "engine": "k12n_88",
+  "extra_mass_kg": 75,
+  "paints": "car",
+  "_paints": "A colour of the car list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd): the list holds the whites twice, so the Desire is most often white, as in Delhi traffic and as a taxi.",
+  "wear": 0.1,
+  "camera_view": "wide",
+  "rim": "alloy_6",
+  "zero_100_s": 12.0,
+  "brake_100_m": 44.66
+}

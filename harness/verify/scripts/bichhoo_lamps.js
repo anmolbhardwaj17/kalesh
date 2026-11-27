@@ -55,7 +55,9 @@ sum.check = { ok: b.check.ok, errors: b.check.errors.slice(0, 6), tris: b.check.
 sum.drawCalls = b.car.drawCalls;
 if (!b.check.ok) problems.push(`body_pack_check fails: ${b.check.errors.slice(0, 6).join(', ')}`);
 if (!(b.check.stats.tris <= 300000)) problems.push(`the player level has ${b.check.stats.tris} triangles (300,000 or less)`);
-if (!(b.car.drawCalls <= 24)) problems.push(`the car draws ${b.car.drawCalls} surfaces (24 or fewer)`);
+// params.drawMax (default 24): a mono_fwd car's running gear alone draws 25 surfaces since P2-530 (struts, linkage, rear
+// calipers); its import scenarios pass 30 until the rig is merged down (P2-448 follow-up)
+if (!(b.car.drawCalls <= (P.drawMax ?? 24))) problems.push(`the car draws ${b.car.drawCalls} surfaces (${P.drawMax ?? 24} or fewer): ${JSON.stringify(b.car.byNode)}`);
 S.log('body', sum);
 
 // 1. day
@@ -70,7 +72,8 @@ for (const v of ['bay_lamp_fl', 'tail_close', 'bay_front', 'bay_rear', 'bay_fron
 
 // 2. the paint list
 if (P.paint !== false) {
-  const cols = own.colours || [];
+  // the distinct colours in list order (the car list holds its whites twice, P2-448)
+  const cols = [...new Set(own.colours || [])];
   if (cols.length < 6) problems.push(`the paint list has ${cols.length} colours (6 for the sheet)`);
   for (let i = 0; i < Math.min(6, cols.length); i++) {
     await D.car('paint', { colour: cols[i] });

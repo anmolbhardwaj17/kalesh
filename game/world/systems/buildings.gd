@@ -61,7 +61,13 @@ var fold_stats := {"shops": 0, "unfolded": 0, "partial": 0, "holeM2": 0.0, "cutM
 
 func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	root = parent
+	# (P2-510) the streamed city loads the kit textures by district (kit_residency.gd), unless --style-off=residency
+	if _lib == null:
+		Library.lazy = not "residency" in _style_off()
 	lib = library()
+	Library.lazy = false
+	if lib.residency != null and parent != null:
+		parent.tree_exiting.connect(lib.residency.finish)
 	materials = stand_ins.duplicate()
 	materials["building"] = lib.shell_material
 	if lib.rooms != null:
@@ -101,6 +107,8 @@ func prepare(tile: Dictionary) -> Variant:
 	_tile_kits_mutex.lock()
 	_tile_kits[tile.key] = kit
 	_tile_kits_mutex.unlock()
+	if lib.residency != null:
+		lib.residency.want(tile.key, cells.kits)
 	# the shell takes the sign atlas of the tile's main kit (P2-048 fix round 3: boards on walls that carry no modules)
 	var mats := materials
 	if lib.shell_materials.has(kit):
@@ -133,7 +141,7 @@ func prepare(tile: Dictionary) -> Variant:
 		mm.buffer = g.buffer
 		groups.append({"mm": mm, "cell": g.cell, "small": g.small, "count": g.count, "id": g.id})
 	var rmesh: ArrayMesh = Folded.mesh(rooms.ok, lib.room_material) if not (rooms.ok as Array).is_empty() else null
-	return {"mesh": shell.mesh, "triangles": int(shell.triangles) + (rmesh.surface_get_array_index_len(0) / 3 if rmesh != null else 0),
+	return {"kits": cells.kits, "mesh": shell.mesh, "triangles": int(shell.triangles) + (rmesh.surface_get_array_index_len(0) / 3 if rmesh != null else 0),
 		"node": null, "groups": groups, "instances": cells.instances, "unknown": cells.unknown, "nodes": [], "at": 0, "rooms": rmesh,
 		"fold": rooms.stats}
 
@@ -340,7 +348,12 @@ static func cells_of(tile: Dictionary, library: Library, back_faces: Array = [],
 	for k: String in kit_n:
 		if top == "" or int(kit_n[k]) > int(kit_n[top]):
 			top = k
-	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": top if top != "" else Library.SHELL_KIT, "folds": folds}
+	var main := top if top != "" else Library.SHELL_KIT
+	# (P2-510) every kit the tile draws: its modules' and its shells' sign kit (kit_residency.gd)
+	var kits := kit_n.keys()
+	if not kits.has(main):
+		kits.append(main)
+	return {"groups": groups, "instances": total, "unknown": unknown_n, "tints": tints, "kit": main, "folds": folds, "kits": kits}
 
 
 ## The shell UV2 with every wall tint repainted: the colour its modules took (same building, same baked tint), else the
@@ -413,6 +426,16 @@ static func room_codes(tile: Dictionary, library: Library) -> Dictionary:
 
 ## Main thread, every frame (world_stream.gd): hands the room images to the kit materials once they are loaded.
 func tick() -> void:
+	if lib != null and lib.residency != null:
+		# (P2-510) the district map of the kits, read once; the margin ring round the streamed city's focus
+		var core: Variant = root.get("core")
+		if core != null and root.get("booted") == true:
+			# (after the boot: the scan's workers would slow the first ring)
+			lib.residency.scan(root.get("index"), lib.kit_of)
+			var tgt: Variant = core.get("target")
+			if tgt is Node3D and is_instance_valid(tgt):
+				lib.residency.near((tgt as Node3D).global_position)
+		lib.residency.tick()
 	if lib != null and lib.poll_rooms():
 		if "rooms" in _style_off():
 			lib.set_rooms(false)
@@ -443,6 +466,10 @@ static func bay_hash(x: float, z: float, hy: int, salt: int) -> float:
 
 func attach(tile: Dictionary, part: Variant) -> bool:
 	if int(part.at) == 0:
+		# (P2-510) the tile's kits are bound before it draws (loaded ahead by tick in the common case)
+		if lib.residency != null:
+			lib.residency.ensure(part.get("kits", []))
+			lib.residency.attached(tile.key)
 		TileMesh.attach(root, id, tile, part)
 		if part.node != null:
 			part.nodes.append(part.node)
@@ -489,7 +516,9 @@ func attach(tile: Dictionary, part: Variant) -> bool:
 	return true
 
 
-func dispose(_tile: Dictionary, part: Variant) -> bool:
+func dispose(tile: Dictionary, part: Variant) -> bool:
+	if lib.residency != null:
+		lib.residency.drop(tile.key)
 	if part.get("on", false):
 		part["on"] = false
 		_fold_add(part.get("fold", {}), -1)
@@ -517,6 +546,13 @@ func _fold_add(st: Dictionary, k: int) -> void:
 		fold_stats[key] = fold_stats[key] + st[key] * k
 
 
+## (P2-510) The kit residency set: {on, resident, loading, common, tiles, loads, frees, syncLoads, worstBindMs, ...}.
+func residency() -> Dictionary:
+	if lib == null or lib.residency == null:
+		return {"on": false, "resident": lib.data.kits.keys() if lib != null else []}
+	return lib.residency.info()
+
+
 func info() -> Dictionary:
-	return {"tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info(),
+	return {"residency": residency(), "tiles": live, "triangles": triangles, "instances": instances, "multimeshes": multimeshes, "unknownModules": unknown, "rooms": lib.rooms_info(), "surfaces": lib.surfaces_info(),
 		"folded": fold_stats.merged({"on": folded_on, "nets": lib.nets_info()})}

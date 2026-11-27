@@ -1,0 +1,743 @@
+{
+  "_doc": "Parts map of the Maroota Yatriga (P2-449, car 2 of 6 of the import batch): the owner's 2022 Suzuki Ertiga file (BHP3D, CC BY 4.0) into the pack mpv_yatriga on the mono_fwd chassis. Frame: the fitted file (metres, front -Z, x right, y up from the front tyres' contact, centred on the file's box), as `node tools/vehicles/build.mjs --body mpv_yatriga --view` draws it. Same maker as the Dzire (sedan_desire.parts.json, the import batch recipe): doors, tailgate (node boot), glass, lamps and wheels are their own nodes; the painted shell is one node (chassis_primary) with the bonnet, bumpers, wings, roof and quarters fused, cut by the regions below; the black and chrome trim of the shell is three more nodes (ertiga_bodyshell*, ertiga_misc_a) cut by the same regions. The brake calipers are their own nodes (bp_rf, bp_lf), drawn with the file's wheels. Settings of the player level (`gentle`), budgets, roles and glass from the Dzire and the Bichhoo.",
+  "id": "mpv_yatriga",
+  "source": {
+    "file": "2022_suzuki_ertiga.glb",
+    "length_m": 4.395,
+    "rot": [
+      0.084,
+      0,
+      0
+    ],
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "_rot": "P2-449: the file's rear wheel centres sit about 4 mm higher than its front ones over the 2.741 m wheelbase; a 0.084 degree pitch (rear down) levels the axles (the Dzire's 0.245 degree fix)."
+  },
+  "body": "mpv_yatriga",
+  "name": "Maroota Yatriga (imported body)",
+  "drop": [],
+  "erase": [
+    {
+      "pieces": true,
+      "at": [
+        0,
+        0.737,
+        -2.186
+      ],
+      "size": [
+        0.14,
+        0.14,
+        0.04
+      ],
+      "max_m": 0.13,
+      "parts": "^ertiga_bodyshell_02_wheel_rf\\.0_",
+      "_why": "the maker's S in the grille (its own piece of the grille's chrome, 1,102 triangles)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0,
+        0.738,
+        -2.173
+      ],
+      "size": [
+        0.16,
+        0.16,
+        0.05
+      ],
+      "max_m": 0.15,
+      "parts": "^ertiga_bodyshell_02_wheel_rf\\.2_",
+      "_why": "the black plate behind the S (2,216 triangles): it goes with the S, the grille's slats behind it stay (the Dzire's recipe)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0,
+        1.085,
+        2.176
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.04
+      ],
+      "max_m": 0.09,
+      "parts": "^boot_wheel_rf\\.0_",
+      "_why": "the maker's S on the tailgate"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.474,
+        0.868,
+        2.11
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.06
+      ],
+      "max_m": 0.05,
+      "parts": "^boot_wheel_rf\\.0_",
+      "_why": "the model name lettering, tailgate left"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.486,
+        0.861,
+        2.108
+      ],
+      "size": [
+        0.18,
+        0.04,
+        0.06
+      ],
+      "max_m": 0.14,
+      "parts": "^boot_wheel_rf\\.0_|^boot_movsteer",
+      "_why": "the trim badge lettering and its dark backing, tailgate right"
+    },
+    {
+      "pieces": true,
+      "at": [
+        0.831,
+        0.315,
+        -1.425
+      ],
+      "size": [
+        0.03,
+        0.06,
+        0.06
+      ],
+      "max_m": 0.05,
+      "parts": "^wheel_rf[^|]*_wheel_rf\\.0_",
+      "_why": "the maker's mark on a front centre cap (1,153 triangles; the cap's flat base wheel_rf.1 stays)"
+    },
+    {
+      "pieces": true,
+      "at": [
+        -0.832,
+        0.315,
+        -1.425
+      ],
+      "size": [
+        0.03,
+        0.06,
+        0.06
+      ],
+      "max_m": 0.05,
+      "parts": "^wheel_rf[^|]*_wheel_rf\\.0_",
+      "_why": "the maker's mark on a front centre cap (1,153 triangles; the cap's flat base wheel_rf.1 stays)"
+    }
+  ],
+  "wheels": {
+    "nodes": "^wheel_rf",
+    "visual": {
+      "r": "^wheel_rf_|^bp_rf_",
+      "l": "^wheel_rf\\.003_|^bp_lf_"
+    },
+    "caliper": "^bp_rf\\.0$",
+    "_doc": "The file's front right (wheel_rf_) and front left (wheel_rf.003_) wheels drawn on the platform's wheel nodes (owner 2026-11-25); the caliper is its own node in this file (bp_rf, bp_lf, material bp_rf.0, 0.17 m tall ahead of the hub), taken with its wheel."
+  },
+  "steering": "^movsteer",
+  "flange": "cut",
+  "belt_y": 1.05,
+  "rules": [
+    {
+      "part": "drop",
+      "nodes": "^wheel_rf|^bp_"
+    },
+    {
+      "part": "mirror_l",
+      "nodes": "^door_lf|^indicator_lm",
+      "region": {
+        "box": [
+          [
+            -1.15,
+            0.98,
+            -1.1
+          ],
+          [
+            -0.88,
+            1.3,
+            -0.6
+          ]
+        ]
+      }
+    },
+    {
+      "part": "mirror_r",
+      "nodes": "^door_rf|^indicator_rm",
+      "region": {
+        "box": [
+          [
+            0.88,
+            0.98,
+            -1.1
+          ],
+          [
+            1.15,
+            1.3,
+            -0.6
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_screen",
+      "nodes": "^windscreen_glass",
+      "region": {
+        "box": [
+          [
+            -0.8,
+            0.9,
+            -1.7
+          ],
+          [
+            0.8,
+            1.8,
+            -0.3
+          ]
+        ]
+      }
+    },
+    {
+      "part": "glass_quarter_l",
+      "nodes": "^windscreen_glass",
+      "side": "l"
+    },
+    {
+      "part": "glass_quarter_r",
+      "nodes": "^windscreen_glass",
+      "side": "r"
+    },
+    {
+      "part": "glass_rear",
+      "nodes": "^windscreen_r_"
+    },
+    {
+      "part": "glass_door_fl",
+      "nodes": "^window_lf"
+    },
+    {
+      "part": "glass_door_fr",
+      "nodes": "^window_rf"
+    },
+    {
+      "part": "glass_door_rl",
+      "nodes": "^window_lr"
+    },
+    {
+      "part": "glass_door_rr",
+      "nodes": "^window_rr"
+    },
+    {
+      "part": "lens_head_l",
+      "nodes": "^headlight_glass|^foglight_glass",
+      "side": "l"
+    },
+    {
+      "part": "lens_head_r",
+      "nodes": "^headlight_glass|^foglight_glass",
+      "side": "r"
+    },
+    {
+      "part": "lens_tail_l",
+      "nodes": "^taillight_glass",
+      "side": "l"
+    },
+    {
+      "part": "lens_tail_r",
+      "nodes": "^taillight_glass",
+      "side": "r"
+    },
+    {
+      "part": "lamp_fog_l",
+      "nodes": "^foglight_l"
+    },
+    {
+      "part": "lamp_fog_r",
+      "nodes": "^foglight_r"
+    },
+    {
+      "part": "lamp_head_l",
+      "nodes": "^headlight|^indicator_lf",
+      "side": "l"
+    },
+    {
+      "part": "lamp_head_r",
+      "nodes": "^headlight|^indicator_rf",
+      "side": "r"
+    },
+    {
+      "part": "lamp_tail_l",
+      "nodes": "^tailights_|^breaklight_l|^reverselight_l|^indicator_lr",
+      "side": "l"
+    },
+    {
+      "part": "lamp_tail_r",
+      "nodes": "^tailights_|^breaklight_r|^reverselight_r|^indicator_rr",
+      "side": "r"
+    },
+    {
+      "part": "door_fl",
+      "nodes": "^door_lf"
+    },
+    {
+      "part": "door_fr",
+      "nodes": "^door_rf"
+    },
+    {
+      "part": "door_rl",
+      "nodes": "^door_lr"
+    },
+    {
+      "part": "door_rr",
+      "nodes": "^door_rr"
+    },
+    {
+      "part": "tailgate",
+      "nodes": "^boot"
+    },
+    {
+      "part": "interior",
+      "nodes": "^movsteer|^ertiga_int|^ertiga_seats|^ertiga_dashboard|^ertiga_chassis0[12]|^bonnet_movsteer"
+    },
+    {
+      "part": "bumper_r",
+      "nodes": "^downlights"
+    },
+    {
+      "part": "bonnet",
+      "nodes": "^chassis_primary",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.86,
+            -2.25
+          ],
+          [
+            1,
+            1.25,
+            -1.05
+          ]
+        ]
+      }
+    },
+    {
+      "part": "grille",
+      "nodes": "^ertiga_bodyshell|^ertiga_misc",
+      "region": {
+        "box": [
+          [
+            -0.55,
+            0.58,
+            -2.25
+          ],
+          [
+            0.55,
+            0.86,
+            -1.9
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bumper_f",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            -0.1,
+            -2.3
+          ],
+          [
+            1.2,
+            0.8,
+            -1.7
+          ]
+        ]
+      }
+    },
+    {
+      "part": "bumper_r",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            -0.1,
+            1.85
+          ],
+          [
+            1.2,
+            0.78,
+            2.3
+          ]
+        ]
+      }
+    },
+    {
+      "part": "wing_fl",
+      "nodes": "^chassis_primary",
+      "side": "l",
+      "region": {
+        "box": [
+          [
+            -1,
+            0.3,
+            -2.25
+          ],
+          [
+            -0.3,
+            1.1,
+            -0.95
+          ]
+        ]
+      }
+    },
+    {
+      "part": "wing_fr",
+      "nodes": "^chassis_primary",
+      "side": "r",
+      "region": {
+        "box": [
+          [
+            0.3,
+            0.3,
+            -2.25
+          ],
+          [
+            1,
+            1.1,
+            -0.95
+          ]
+        ]
+      }
+    },
+    {
+      "part": "roof",
+      "region": {
+        "box": [
+          [
+            -1.2,
+            1.5,
+            -0.7
+          ],
+          [
+            1.2,
+            2.2,
+            1.9
+          ]
+        ]
+      }
+    },
+    {
+      "part": "quarter_l",
+      "side": "l"
+    },
+    {
+      "part": "quarter_r",
+      "side": "r"
+    },
+    {
+      "part": "roof"
+    }
+  ],
+  "parts": {
+    "door_fl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_fr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rl": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "door_rr": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "front",
+        "limits_deg": [
+          0,
+          68
+        ]
+      }
+    },
+    "bonnet": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "rear",
+        "limits_deg": [
+          0,
+          55
+        ]
+      }
+    },
+    "mirror_l": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fl"
+      }
+    },
+    "mirror_r": {
+      "mount": {
+        "kind": "clips",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_fl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fl"
+      }
+    },
+    "glass_door_fr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_fr"
+      }
+    },
+    "glass_door_rl": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rl"
+      }
+    },
+    "glass_door_rr": {
+      "mount": {
+        "kind": "in",
+        "parent": "door_rr"
+      }
+    },
+    "lens_head_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_l"
+      }
+    },
+    "lens_head_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_head_r"
+      }
+    },
+    "lens_tail_l": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_l"
+      },
+      "budget": 150
+    },
+    "lens_tail_r": {
+      "mount": {
+        "kind": "in",
+        "parent": "lamp_tail_r"
+      },
+      "budget": 150
+    },
+    "lamp_tail_l": {
+      "budget": 300
+    },
+    "lamp_tail_r": {
+      "budget": 300
+    },
+    "interior": {
+      "budget": 2500
+    },
+    "tailgate": {
+      "mount": {
+        "kind": "hinge",
+        "edge": "top",
+        "limits_deg": [
+          0,
+          80
+        ]
+      }
+    },
+    "glass_rear": {
+      "mount": {
+        "kind": "in",
+        "parent": "tailgate"
+      }
+    },
+    "bumper_f": {
+      "budget": 5000
+    },
+    "grille": {
+      "budget": 3000
+    },
+    "bumper_r": {
+      "budget": 3500
+    }
+  },
+  "mounts": {
+    "seat_driver": [
+      0.36,
+      0.55,
+      -0.2
+    ],
+    "seat_front": [
+      -0.36,
+      0.55,
+      -0.2
+    ],
+    "seat_rear_l": [
+      -0.4,
+      0.6,
+      0.65
+    ],
+    "seat_rear_c": [
+      0,
+      0.6,
+      0.65
+    ],
+    "seat_rear_r": [
+      0.4,
+      0.6,
+      0.65
+    ],
+    "exhaust": [
+      -0.5,
+      0.24,
+      2.18
+    ],
+    "fuel_filler": [
+      -0.86,
+      1.0,
+      1.5
+    ],
+    "frame_f": [
+      0,
+      0.35,
+      -1.42
+    ],
+    "frame_r": [
+      0,
+      0.35,
+      1.32
+    ]
+  },
+  "gentle": {
+    "sides": {
+      "push_m": 0.008,
+      "sheet_m": 0.003,
+      "gap_m": 0.0005,
+      "skin_m": 0.008
+    },
+    "corners": 0,
+    "err": 0.00022,
+    "max_err": 0.0025,
+    "interior": 10000,
+    "layer_m": 0.002,
+    "normals": "surface",
+    "weld": true,
+    "mid": 12000,
+    "fine": [],
+    "part_err": {
+      "wing_fl": 0.0001,
+      "wing_fr": 0.0001,
+      "bonnet": 0.0001,
+      "tailgate": 0.0004
+    },
+    "_part_err_doc": "As the Bichhoo (P2-460 round 2): the bonnet and the wings near their full file, the boot lid at 0.0004, so their glossy paint shows no wave at 1 to 3 m.",
+    "_fine_doc": "Door handle recesses: none cut finer yet (the Dzire's need came from its close shots; added here only if a close shot shows a crumpled rim).",
+    "_err": "P2-449: the Ertiga file is lighter on its panels than the Dzire (975k welded against 1.29 M); at the Dzire's 0.001 the player level came to 127k, under the 200,000 floor, so the general error is 0.00022 (156k at 0.0005)."
+  },
+  "budget": {
+    "_doc": "As the Bichhoo (suv_bichhoo.parts.json budget): l0 the body after the gentle cut, car the cap body_pack.gd checks (CAR_TRIS_MAX 277,000 with the wheels and running gear), traffic level 0 l1 plus four wheels of 320 (15,000 or less with a cabin of 400 or less), then 3,000, 900 and 250.",
+    "l0": 262000,
+    "car": 277000,
+    "scale": 1,
+    "l1": 5000,
+    "l2": 2000,
+    "l3": 720,
+    "far": 120,
+    "wheel": [
+      4500,
+      320,
+      80,
+      30
+    ],
+    "caliper": 400
+  },
+  "glass_tint": [
+    0.03,
+    0.04,
+    0.05,
+    0.42
+  ],
+  "lamp_mask": true,
+  "roles": {
+    "indicator|indi": 5,
+    "rev": 4,
+    "taillight|tailight|rear light|tailights": 3,
+    "fog": 6,
+    "head|front light|led": 1
+  },
+  "fill": [],
+  "marks": [
+    {
+      "id": "plate_f",
+      "cell": "plate",
+      "on": "bumper_f",
+      "at": [
+        0,
+        0.542
+      ],
+      "end": "nose",
+      "size": [
+        0.5,
+        0.115
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the invented Delhi plate of the plate sheet over the file's blank front plate (chassis.1, 0.36 by 0.11 m)"
+    },
+    {
+      "id": "plate_r",
+      "cell": "plate",
+      "on": "tailgate",
+      "at": [
+        0,
+        0.83
+      ],
+      "end": "tail",
+      "size": [
+        0.5,
+        0.115
+      ],
+      "thick": 0.004,
+      "upright": true,
+      "_why": "the same plate on the tailgate's plate recess, under the chrome bar between the two lettering badges (dated photo add_02)"
+    }
+  ],
+  "needs": {
+    "_doc": "The shell, trim and seats (the chassis file's running gear is 380 kg): with mono_fwd's 380 kg they make the sheet's 1,150 kg kerb mass (base petrol, Autocar India). Centre of the shell's mass higher than the Dzire's (a tall MPV) and a little further back (third row).",
+    "mass_kg": 770,
+    "mass_centre": {
+      "height_m": 0.66,
+      "behind_front_axle_m": 1.3
+    }
+  }
+}
