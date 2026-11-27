@@ -32,6 +32,14 @@ const CLEAR_M := 0.15
 const STEER_MAX := 0.6
 ## Seconds between two horns of one driver.
 const HORN_REST_S := 6.0
+## (P2-629) Seconds an agent stands queued behind a vehicle nobody drives before it takes a gap in the lane beside that
+## the body coming up there can stop for (its own brake, PULL_REACT_S of reaction and PULL_ROOM_M to spare), not only
+## a long empty stretch: in dense flow a scooter stood 40 s and more behind the empty car.
+const PATIENT_S := 6.0
+const PULL_REACT_S := 0.3
+const PULL_ROOM_M := 1.0
+## (P2-629) How far back it looks for a body coming up in the lane beside, metres.
+const PULL_LOOK_M := 40.0
 
 
 ## One tick of an agent's habits. `lead` is the body that limits its room (-1 none), `cruise` the speed it would
@@ -50,7 +58,14 @@ static func step(t: Node, a: Dictionary, i: int, p: Dictionary, dt: float, lead:
 			t.sound_horn(a, "blocked")
 	# the lane beside: held up by a body that stands, or that crawls
 	a.lc = maxf(0.0, float(a.lc) - dt)
-	if float(a.lc) <= 0.0 and lead >= 0 and not bool(a.held) and str(a.from) == "" and bool(k.get("lane_change", true)) and str(p.kind) == "lane":
+	# (P2-629) a kind that keeps its lane (the bus) still goes round a vehicle nobody drives when it stands behind it,
+	# or it queued behind the empty car for ever
+	var keeps := not bool(k.get("lane_change", true))
+	if keeps and float(a.lc) <= 0.0 and float(a.wait) > BLOCKED_S and lead >= 0 and not bool(a.held) and str(a.from) == "" \
+		and str(p.kind) == "lane" and TG.still_ahead(i, t.bodies, TG.LOOK_M) \
+		and float(p.length) - float(a.s) > END_KEEP_M and float(a.s) > 4.0:
+		_move_over(t, a, i)
+	if float(a.lc) <= 0.0 and lead >= 0 and not bool(a.held) and str(a.from) == "" and not keeps and str(p.kind) == "lane":
 		var lead_b: Dictionary = t.bodies[lead]
 		var lead_v := float(lead_b.get("speed", 0.0))
 		var blocked := float(a.wait) > BLOCKED_S
@@ -252,7 +267,12 @@ static func _move_over(t: Node, a: Dictionary, i: int) -> void:
 		if absf(shift) < 1.5 or absf(shift) > 5.0 or float(q.length) - float(c.t) < END_KEEP_M * 0.5:
 			continue
 		var back := 6.0 + maxf(0.0, 10.0 - float(a.speed))
-		if not TG.side_free(i, t.bodies, t.grid, t.CELL_M, shift, back, 4.0):
+		# (P2-629) queued a while behind a vehicle nobody drives: a gap the body coming up behind can stop for will do
+		var patient := float(a.wait) > PATIENT_S and float(a.speed) < 0.5 and TG.still_ahead(i, t.bodies, TG.LOOK_M)
+		if patient:
+			if not TG.side_free(i, t.bodies, t.grid, t.CELL_M, shift, 0.0, 4.0) or not behind_clear(t, i, shift):
+				continue
+		elif not TG.side_free(i, t.bodies, t.grid, t.CELL_M, shift, back, 4.0):
 			continue
 		a.from = a.piece
 		a.piece = sib
@@ -270,6 +290,36 @@ static func _move_over(t: Node, a: Dictionary, i: int) -> void:
 		t.audit.laneChanges += 1
 		return
 	a.lc = 1.0
+
+
+## (P2-629) True when every body coming up behind agent i in the band it sweeps `shift` metres across (the lane beside)
+## can stop before it: its bumper gap at least its speed over PULL_REACT_S, its braking distance at its own brake and
+## PULL_ROOM_M. A body that stands there leaves PULL_ROOM_M.
+static func behind_clear(t: Node, i: int, shift: float) -> bool:
+	var A: Dictionary = t.bodies[i]
+	var ap: Vector3 = A.p
+	var af: Vector3 = A.f
+	var al: Vector3 = A.l
+	for j in (t.bodies as Array).size():
+		var B: Dictionary = t.bodies[j]
+		if j == i or not bool(B.get("vis", true)):
+			continue
+		var r: Vector3 = (B.get("dp", B.p) as Vector3) - ap
+		if absf(r.y) > 3.0:
+			continue
+		var fwd := r.dot(af)
+		var reach := float(A.hl) + float(B.hl)
+		if fwd >= 0.0 or fwd < -PULL_LOOK_M - reach:
+			continue
+		var side := r.dot(al)
+		var clear := float(A.hw) + TG.side_reach(A, B) + TG.SIDE_M
+		if side <= minf(0.0, shift) - clear or side >= maxf(0.0, shift) + clear or absf(side) <= clear - TG.SIDE_M * 0.5:
+			continue
+		var v := maxf(0.0, float(B.get("speed", 0.0)))
+		var brake := float((B.get("k", {}) as Dictionary).get("brake", 4.0))
+		if -fwd - reach < v * PULL_REACT_S + v * v / (2.0 * maxf(1.0, brake)) + PULL_ROOM_M:
+			return false
+	return true
 
 
 ## The lane pieces beside a piece: the same strip and part, one lane to either side ("s3815.2:1" -> s3815.3:1 and
