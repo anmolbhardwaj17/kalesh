@@ -772,3 +772,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 10:06 [P2-527] start (attempt 1): Car lane: monocoque running gear for small cars (struts, twist beam, no prop shaft on front drive)
 - 2026-11-27 10:18 [P2-528] added: Red checkpoint fb6926cc: far ring breaks purity test, worstcase fixture and material_audit (type bug)
 - 2026-11-27 10:18 [P2-528] start (attempt 1): Red checkpoint fb6926cc: far ring breaks purity test, worstcase fixture and material_audit
+- 2026-11-27 11:19 [P2-529] added: Heavy lock deadlock: two verify runs each hold one slot and wait in exclusive() for the other (type bug)

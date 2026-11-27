@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T04:48:34.601Z",
+  "updated": "2026-11-27T05:49:12.215Z",
   "phases": [
     {
       "id": "P0",
@@ -21845,6 +21845,26 @@
       "created": "2026-11-27T04:48:22.694Z",
       "type": "bug",
       "started": "2026-11-27T04:48:31.338Z"
+    },
+    {
+      "id": "P2-529",
+      "phase": "P2",
+      "title": "Heavy lock deadlock: two verify runs each hold one slot and wait in exclusive() for the other",
+      "desc": "P2-513 follow-up. heavylock.mjs exclusive() keeps the slot it holds and waits for the rest. Two verify runs with perf scenarios (lane2 verify --quick on slot 1, main checkout verify --only city_lod_140,... on slot 0) each waited for the other: 63 min with no child process (P2-511 report, 2026-11-27). Fix: exclusive() releases the slots it holds and takes every slot in index order (no partial hold while waiting), then gives back what it held before; a waiter for exclusive must not deadlock with plain acquire() either. Unit test with two processes on a scratch lock dir.",
+      "accept": [
+        "A vitest starts two processes that each hold one slot and call exclusive(): both finish within 30 s, one after the other",
+        "verify.mjs perf scenarios still measure with every slot held (label printed); heavylock tests green",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T05:49:12.214Z",
+      "type": "bug"
     }
   ]
 }
