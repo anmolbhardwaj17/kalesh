@@ -101,6 +101,18 @@ func hook(a: Array) -> Dictionary:
 	match cmd:
 		"pins":
 			return {"ok": true, "result": city.live_pins()}
+		"studs":
+			# the road studs (P2-640): counts by grade, the blink override (blink -1 clock, 0 off, 1 on) and the studs
+			# within r metres of `at` [x, z] as [x, y, z, colour, state, active]
+			var sd: Node = city.get("studs")
+			if sd == null:
+				return {"ok": false, "error": "city: the road studs are off (--style-off=studs)"}
+			if o.has("blink"):
+				sd.set("blink_force", int(o.blink))
+			var res: Dictionary = sd.call("info")
+			if o.get("at") is Array:
+				res["near"] = sd.call("near", float(o.at[0]), float(o.at[1]), float(o.get("r", 60.0)))
+			return {"ok": true, "result": res}
 		"landmarks":
 			# the landmark file of the tile folder and the LOD plan from a point (the camera when none is given)
 			var eye := Vector3.ZERO
