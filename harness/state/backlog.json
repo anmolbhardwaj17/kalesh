@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T17:15:35.289Z",
+  "updated": "2026-11-27T17:45:21.119Z",
   "phases": [
     {
       "id": "P0",
@@ -23447,13 +23447,16 @@
       "agent": "art-director",
       "priority": 2,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.551Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T17:15:28.632Z"
+      "started": "2026-11-27T17:15:28.632Z",
+      "done": "2026-11-27T17:45:21.051Z",
+      "summary": "ITO and riverfront references: dated Commons photos with licences, none before 2019 (IT-01 7, IT-02 6, IT-03 7, IT-04 9, IT-05 7, IT-S1 5), frames read before tagging their light; area sheets and layout studies for press_row_zafar_marg, feroz_shah_kotla, purana_qila_lake, raj_ghat, high_court_sher_shah_road; ito.md topped up; 6 target board entries, unsigned. Gaps: IT-S1 uses the Supreme Court as a labelled stand-in (no 2019+ free photo of the Delhi High Court); IT-02 has no newspaper building photo; IT-04 no zoo gate; night only at IT-04. Checked (orchestrator): targetboard check ok (24 entries, 267 frames), target and studygate tests 37/37, JSON parse. PR 351.",
+      "commit": "00c50540"
     },
     {
       "id": "P2-585",
