@@ -678,3 +678,8 @@ By: builder P2-450.
 Decision: the Baleno file paints things the real car does not have (blue calipers, the tail lamps' red housing texture inside the head lamps, a cyan belt strip, a mid grey tyre) and holds every wheel's discs and front calipers in one node; the parts map gets `recolour` (vertex colours to one colour with the luminance kept, or flat in a box) and `wheels.hub` (each drawn wheel takes that node's triangles near its own hub), instead of editing the raw file.
 Why: the raw files stay the owner's untouched downloads; both keys are small, data-driven and reusable by the next three imports.
 By: builder P2-450.
+
+## 2026-11-27 Whole-map pass reviewed on Fable (RP-96)
+- Decision: the rough whole-map pass keeps its seven steps and order, with the Fable review applied: rim tiles and one composite index first (P2-552), the frame at speed with its store, snapshot and play copy (P2-553), far rings on the whole map (P2-554), the Yamuna (P2-555), the edge layer look (P2-556), the Ridge forest (P2-557), landmark stand-ins split in two (P2-476 now, P2-558 after the PD-02 gate), the drive and precision check split from the fly check (P2-559). P2-470 is a census (lane lines come from the road shader). P2-468 no longer waits for P2-435 or P2-165 (owner wants the whole map soon; two street builders run).
+- Why: the plan predated the scaling work; the review measured 75 partial pilot tiles, 56 unresolved lane links at the outline, far meshes only for the pilot, a dry river outside the pilot and no landmarks at four of the nine views.
+- Outside the centre the owner gets roads, ground, plants and lamps; no buildings, traffic, people or sound yet, and a dry river until P2-555.
