@@ -1,0 +1,499 @@
+{
+ "area": "laxmi_nagar_back_lanes",
+ "note": "Invented sign names for the back lanes of Laxmi Nagar: Kiran Mohalla (JP-02, house lanes) and Gali Kabadi Wali (JP-04, scrap godowns). Kirana shops, milk, tailors, tuition at home, small clinics, house name plates, scrap dealers, cycle repair and lane notices (P2-587).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Bansal General Store",
+    "deva": "बंसल जनरल स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Rawat Kirana Store",
+    "deva": "रावत किराना स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Shree Ram Provision",
+    "deva": "श्री राम प्रोविज़न"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Daily Needs Store",
+    "deva": "डेली नीड्स स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Atta Chakki",
+    "deva": "आटा चक्की"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Ande Wala",
+    "deva": "अंडे वाला"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Yadav Dairy",
+    "deva": "यादव डेयरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Shudh Doodh Paneer",
+    "deva": "शुद्ध दूध पनीर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "dairy",
+   "text": {
+    "latn": "Krishna Milk Booth",
+    "deva": "कृष्णा मिल्क बूथ"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tuition",
+   "text": {
+    "latn": "Home Tuition Class 1 to 12",
+    "deva": "होम ट्यूशन कक्षा 1 से 12"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tuition",
+   "text": {
+    "latn": "Neha Maam Maths Classes",
+    "deva": "नेहा मैम मैथ्स क्लासेज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tuition",
+   "text": {
+    "latn": "Drawing and Dance Classes",
+    "deva": "ड्राइंग और डांस क्लासेज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tuition",
+   "text": {
+    "latn": "Little Stars Play School",
+    "deva": "लिटिल स्टार्स प्ले स्कूल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "clinic",
+   "text": {
+    "latn": "Dr Bhatia Clinic",
+    "deva": "डॉ भाटिया क्लिनिक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clinic",
+   "text": {
+    "latn": "Homeopathic Dispensary",
+    "deva": "होम्योपैथिक डिस्पेंसरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "clinic",
+   "text": {
+    "latn": "Sharma Chemist",
+    "deva": "शर्मा केमिस्ट"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "Kiran Kunj",
+    "deva": "किरण कुंज"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "Bhagwati Niwas",
+    "deva": "भगवती निवास"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "Gupta Bhawan",
+    "deva": "गुप्ता भवन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "House No 2/41",
+    "deva": "मकान नंबर 2/41"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "Sai Kripa",
+    "deva": "साईं कृपा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "Rawat Sadan",
+    "deva": "रावत सदन"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "Om Villa",
+    "deva": "ओम विला"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Sunita Silai Centre",
+    "deva": "सुनीता सिलाई सेंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Press Wala",
+    "deva": "प्रेस वाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Dry Clean and Rafoo",
+    "deva": "ड्राई क्लीन और रफू"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Sonu Momos",
+    "deva": "सोनू मोमोज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Chai Point Bhola",
+    "deva": "चाय पॉइंट भोला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Tiffin Service Ghar Ka Khana",
+    "deva": "टिफिन सर्विस घर का खाना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Samosa Jalebi",
+    "deva": "समोसा जलेबी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Saleem Kabadi Wala",
+    "deva": "सलीम कबाड़ी वाला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Bharat Scrap Traders",
+    "deva": "भारत स्क्रैप ट्रेडर्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Raddi Kharidne Wala",
+    "deva": "रद्दी खरीदने वाला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Lohe Ka Kabad",
+    "deva": "लोहे का कबाड़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Plastic Bottle Godown",
+    "deva": "प्लास्टिक बोतल गोदाम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Purani Cycle Kharid Bikri",
+    "deva": "पुरानी साइकिल खरीद बिक्री"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Copper Brass Aluminium",
+    "deva": "तांबा पीतल एल्युमिनियम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Ganesh Metal Store",
+    "deva": "गणेश मेटल स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Gatta Paper Mill Supply",
+    "deva": "गत्ता पेपर मिल सप्लाई"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Kabad Ka Rate Board",
+    "deva": "कबाड़ का रेट बोर्ड"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Pappu Cycle Repair",
+    "deva": "पप्पू साइकिल रिपेयर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Puncture Wala",
+    "deva": "पंक्चर वाला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Welding Works",
+    "deva": "वेल्डिंग वर्क्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Cooler Repair Centre",
+    "deva": "कूलर रिपेयर सेंटर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Rickshaw Body Maker",
+    "deva": "रिक्शा बॉडी मेकर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Tempo Available Shifting",
+    "deva": "टेम्पो उपलब्ध शिफ्टिंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Thela Kiraye Par",
+    "deva": "ठेला किराए पर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Loading Rickshaw",
+    "deva": "लोडिंग रिक्शा"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Gali Band Hai",
+    "deva": "गली बंद है"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Yahan Kooda Na Daalein",
+    "deva": "यहाँ कूड़ा न डालें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Gate Ke Saamne Parking Mana",
+    "deva": "गेट के सामने पार्किंग मना"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Water Supply 6 to 8 Morning",
+    "deva": "पानी सप्लाई सुबह 6 से 8"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Beware Of Dog",
+    "deva": "कुत्ते से सावधान"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "RWA Kiran Mohalla",
+    "deva": "आरडब्ल्यूए किरण मोहल्ला"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Cricket Khelna Mana Hai",
+    "deva": "क्रिकेट खेलना मना है"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Room For Rent",
+    "deva": "कमरा किराए के लिए"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Plumber Electrician Call Now",
+    "deva": "प्लंबर इलेक्ट्रीशियन तुरंत कॉल करें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Tanki Safai",
+    "deva": "टंकी सफाई"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "wall",
+   "text": {
+    "latn": "Pest Control Rs 499",
+    "deva": "पेस्ट कंट्रोल 499 रुपये"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "scrap",
+   "text": {
+    "latn": "Bottle Raddi Lohe Wale",
+    "deva": "बोतल रद्दी लोहे वाले"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "house",
+   "text": {
+    "latn": "Rani Kutir",
+    "deva": "रानी कुटीर"
+   },
+   "weight": 1
+  }
+ ]
+}

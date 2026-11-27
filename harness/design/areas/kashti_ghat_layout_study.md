@@ -38,7 +38,7 @@ Input for the zone sheet of KG-03 (P2-606, batch B11). Area sheet: `kashti_ghat.
 |---|---|---|---|
 | 1 | The painted boat row (the anchor) is missing; there is no boat prop | LANDMARKS_STATUS.md row 6 "KG-03 Kashti Ghat boats Missing" | P11-007 (boats on the Yamuna) and the KG-03 zone build, B11 |
 | 2 | The zone uses the `open_land` archetype: no ghat steps, bund or shed | zone_map.json KG/KG-03 archetype open_land; photos C2, C6 | the KG-03 zone build, B11 (P2-606) |
-| 3 | The grey fly place "KG-03 Kashti Ghat" is at x 1622, z -5158, outside the ring (x 750 to 1250, z -5750 to -5458) | game/data/grey_fly_places.json | the KG-03 zone sheet, B11 |
+| 3 | Corrected by P2-587: not a mismatch. The grey fly place "KG-03 Kashti Ghat" (x 1622, z -5158, world frame) is (1000, -5625) in the bake frame after India Gate's offset (x 621.6, z 467.2, harness/data/districts.json): inside the ring (x 750 to 1250, z -5750 to -5458) | game/data/grey_fly_places.json; districts.json offset | none |
 | 4 | The cremation ghat next door must be quiet ground; no rule in the zone data marks it yet | GAME.md respect rule; block sheet purpose "the cremation ghat beside it is quiet ground" | the KG-03 zone sheet, B11 |
 | 5 | No gull flocks: the winter gulls are the life of the zone | photos C2, C3, C5, C7 | the KG-03 zone build, B11 |
 
