@@ -820,3 +820,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:31 [P3-005] moved P3 -> P2, priority 2
 - 2026-11-27 15:31 [P2-543] added: Chase camera lower, and a camera cycle on C: near chase, far chase, bonnet, cockpit (type vehicle)
 - 2026-11-27 15:31 mentor message mmwyt5k21 handled (triage answer): Builders had finished and I was rerunning their checks; the Eeco import started at once, the other lanes start as their merges land.
+- 2026-11-27 15:31 replan RP-115 from note mmwyt6xvz: applied: P3-005 moved to P2 priority 2; P2-543 added
+- 2026-11-27 15:31 mentor message mmwyt6xvz handled (triage direction): Car entry animation (P3-005) moved into this phase at priority 2; new task P2-543: lower chase camera and a C key camera cycle (near, far, bonnet, cockpit).
