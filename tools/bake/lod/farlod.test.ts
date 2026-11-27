@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Blocks, Ground, Grid, KIND_GREEN, KIND_ROAD, SHELL_SPEC, colourBucket, decodeKFL1, emptyMesh, encodeKFL1, farMesh, greedyRects, quad } from './farlod';
+import { Blocks, Ground, Grid, KIND_GREEN, KIND_ROAD, SHELL_SPEC, SKIRT_SINK_M, colourBucket, decodeKFL1, emptyMesh, encodeKFL1, farMesh, greedyRects, quad, skirtMesh, skirtSquares } from './farlod';
 
 // a flat square at height y over [x0, x1] x [z0, z1], two triangles
 function square(x0: number, z0: number, x1: number, z1: number, y: number): { pos: number[]; idx: number[] } {
@@ -92,5 +92,24 @@ describe('far ring bake', () => {
     const back = decodeKFL1(bytes);
     expect(back.origin).toEqual([250, 210, -500]);
     expect(back.mesh).toEqual(m);
+  });
+
+  it('the skirt rings the map out to its reach, never on a map square, and stands under the edge (P2-554)', () => {
+    const map = new Set(['0_0', '1_0']);
+    const { cells, boundary } = skirtSquares(map, 250, 500, 1000);
+    expect(boundary.length).toBe(2);
+    const all = [...cells.values()].flat();
+    for (const [x, z] of all) {
+      expect(map.has(`${x}_${z}`)).toBe(false);
+      // within two squares of the map (500 m of gap)
+      expect(x >= -3 && x <= 4 && z >= -3 && z <= 3).toBe(true);
+    }
+    // the eight touching neighbours of the two squares are there
+    for (const k of ['-1_0', '2_0', '0_-1', '1_1', '-1_-1', '2_1']) expect(all.some(([x, z]) => `${x}_${z}` === k)).toBe(true);
+    const sq: [number, number][] = [[2, 0]];
+    const m = skirtMesh(sq, 250, () => true, (x) => ({ h: 200, d: Math.max(0, x - 500) }), [500, 190, 0]);
+    // 5 x 5 quads of 50 m, every corner at or under 200 - sink, falling away from the edge
+    expect(m.idx.length / 3).toBe(50);
+    for (let i = 1; i < m.pos.length; i += 3) expect((m.pos[i] as number) + 190).toBeLessThanOrEqual(200 - SKIRT_SINK_M + 1e-6);
   });
 });
