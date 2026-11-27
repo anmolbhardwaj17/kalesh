@@ -7640,11 +7640,17 @@
     {
       "id": "veh_hatch_aalu",
       "task": "P2-453",
-      "date": "2026-11-27",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "7758fcd1",
+      "date": "2026-11-28",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-453 ce1a4df",
+      "commit": "ce1a4df",
+      "source": {
+        "report": "harness/data/critic/P2-453/2026-11-28.json",
+        "role": "verifier",
+        "task": "P2-453",
+        "commit": "ce1a4df"
+      },
       "sheet": "harness/reports/reality/veh_hatch_aalu.jpg",
       "refs": [],
       "scores": {
@@ -7652,18 +7658,46 @@
         "size": 8,
         "material": 7,
         "wear": 6,
-        "detail": 7,
-        "mounting": 7,
+        "detail": 7.5,
+        "mounting": 8,
         "light": 7,
-        "game": 7
+        "game": 7.5
       },
-      "average": 7.13,
+      "why": {
+        "shape": "right Alto 800 facelift proportions, grille, split lamps, tall roof, rear lamps (bichhoo_bay_front34, rear34, side aalu, beside add_00 and add_01",
+        "size": "3.4 m hatch, wheels fill the arches, arch error 0.39 mm worst",
+        "material": "blue paint has clear coat and a soft mottle; a pale streak on the rear pillar in the side view and a soft wobble on the tailgate panel",
+        "wear": "paint is uniformly clean, no dust or sill grime (the Aalu is a work car",
+        "detail": "plate, handles, mirrors, wipers, wheel covers, interior seen through glass, an invented Maroota oval and no real maker mark (bay_front, bay_rear",
+        "mounting": "four wheels at rest, contacts 4 before and after the brake run, shadow under the car",
+        "light": "day and night lamps read (bichhoo_bay_front34_night_aalu), body sheen flat at night",
+        "game": "reads as a Delhi small car at once, chase view shows lamps and plate"
+      },
+      "average": 7.38,
       "meets": false,
       "pass": false,
-      "notes": "Self score from bay_front34, bay_rear34, bay_side, bay_chase by day and front34 at night (P2-453). Needs within 0.3 percent of the sheet (width 1.486 against 1.49). Maroota marks on grille and tailgate, invented plates. Open: the maker's S still reads on the wheel cover centre at 1.4 m (geometry or the cover texture, a flat recolour of the cap did not hide it); a dark exhaust puff under the rear bumper in the rear views. Unverified.",
+      "notes": "Passes 7.0 mean with no line under 6; wear is the shared wear system's job",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-27",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 7.13,
+          "pass": false,
+          "scores": {
+            "shape": 8,
+            "size": 8,
+            "material": 7,
+            "wear": 6,
+            "detail": 7,
+            "mounting": 7,
+            "light": 7,
+            "game": 7
+          }
+        }
+      ]
     }
   ]
 }

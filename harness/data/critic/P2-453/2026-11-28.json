@@ -1,0 +1,41 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-453",
+  "commit": "ce1a4df6",
+  "sha": "ce1a4df678fd3ffb09d8260876000c49100bb563",
+  "date": "2026-11-28",
+  "hash": "1172a8eaca2742b2",
+  "from": "../../../../../private/tmp/claude-501/-Users-apple-Desktop-code-kalesh/861649b9-7498-4b09-a91d-52643a82ea86/scratchpad/critic_P2-453.md",
+  "imported": "2026-11-27T18:47:42.978Z",
+  "recorded": [
+    "veh_hatch_aalu"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "veh_hatch_aalu",
+      "scores": {
+        "shape": 8,
+        "size": 8,
+        "material": 7,
+        "wear": 6,
+        "detail": 7.5,
+        "mounting": 8,
+        "light": 7,
+        "game": 7.5
+      },
+      "why": {
+        "shape": "right Alto 800 facelift proportions, grille, split lamps, tall roof, rear lamps (bichhoo_bay_front34, rear34, side aalu, beside add_00 and add_01",
+        "size": "3.4 m hatch, wheels fill the arches, arch error 0.39 mm worst",
+        "material": "blue paint has clear coat and a soft mottle; a pale streak on the rear pillar in the side view and a soft wobble on the tailgate panel",
+        "wear": "paint is uniformly clean, no dust or sill grime (the Aalu is a work car",
+        "detail": "plate, handles, mirrors, wipers, wheel covers, interior seen through glass, an invented Maroota oval and no real maker mark (bay_front, bay_rear",
+        "mounting": "four wheels at rest, contacts 4 before and after the brake run, shadow under the car",
+        "light": "day and night lamps read (bichhoo_bay_front34_night_aalu), body sheen flat at night",
+        "game": "reads as a Delhi small car at once, chase view shows lamps and plate"
+      },
+      "note": "Passes 7.0 mean with no line under 6; wear is the shared wear system's job"
+    }
+  ]
+}
