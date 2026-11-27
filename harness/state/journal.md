@@ -936,3 +936,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 18:57 [P2-568] added: Owner car: Mercedes-Benz 560 SEL (W126) through the body intake (type vehicle)
 - 2026-11-27 18:57 [P2-569] added: Owner car: Range Rover Sport 2018 through the body intake (type vehicle)
 - 2026-11-27 18:57 [P2-570] added: Owner car: Mercedes-Benz S-Class W222 AMG through the body intake (type vehicle)
+- 2026-11-27 18:57 [P2-571] added: Owner car: Volvo S90 through the body intake (decimate and shrink textures first) (type vehicle)
