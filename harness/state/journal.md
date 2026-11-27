@@ -812,3 +812,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 14:34 [P2-540] start (attempt 1): stream_200_pd01: last 3 frames over 33 ms (first traffic body, two people ticks)
 - 2026-11-27 14:34 [P2-518] start (attempt 1): Boot under 3 s, part 2: bake plot dressing and building prepare per tile, parked cars off the boot path
 - 2026-11-27 14:34 [P2-450] start (attempt 1): Imported car 3 of 6: 2022 Maruti Suzuki Baleno as hatch_balloono through the body intake, with its own wheels
+- 2026-11-27 15:20 [P2-541] added: golden_pd01_solid: SCRIPT ERROR 'Left operand of is is a previously freed instance' on main (type bug)
