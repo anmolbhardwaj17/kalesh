@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T19:53:06.920Z",
+  "updated": "2026-11-27T19:53:36.922Z",
   "phases": [
     {
       "id": "P0",
@@ -20502,8 +20502,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-471 (merged, leftovers moved here): shoot lookproof --set P2-471 --group frame_rough --no-build and --compare; walk shots of the changed frame zones; the per-rule OWNER_EYE, WORLD_LOGIC, REALITY_MATCH table for the ground; a GDScript test of ground_class.gd class_at at the seven known points (built -2200.5,1510.9; lawn -1989.9,4450.6; ridge -3459.3,6157.0; sand 3430.3,1762.2; dry grass -3156.5,2242.2; airside -5586.6,3617.7; apron -7195.7,3338.7); far_floor.gdshader does not read the class grid. Polish (P2-308): the Ridge floor reads flat from 20 m and needs scrub."
       ],
@@ -20511,7 +20511,8 @@
       "model": "opus",
       "type": "look",
       "lane": "map",
-      "order": 50
+      "order": 50,
+      "started": "2026-11-27T19:53:36.922Z"
     },
     {
       "id": "P2-473",
