@@ -1202,3 +1202,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 03:40 [P2-648] added: Traffic e-rickshaw reads as a grey slab with a box driver at kerb distance (type vehicle)
 - 2026-11-28 03:41 [P2-648] tagged: lane cars, look auto
 - 2026-11-28 03:41 [P2-645] start (attempt 1): Play copy and snapshot carry the frame planting (tiles_frame/veg)
+- 2026-11-28 03:46 [P2-645] done: tileset.mjs provideVeg copies tiles_frame/veg into a play copy or snapshot when its index bakeHash matches the frame set and every listed tile exists; prints 'frame planting: copied|kept (<n> tiles)' or a warning naming npm run vegetation:frame; playcopy gets --help and exits 2 on a wrong flag. Checked (orchestrator): tileset and playcopy tests 35/35; wrong flag exits 2; the live play copy 084e6a786 printed 'frame planting: kept (1188 tiles)'. PR #384.
