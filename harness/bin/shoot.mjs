@@ -31,10 +31,14 @@ target web: serves the build folder, public/ first for new assets)
   --frames 4 --every 500  a sequence of shots (animation checks)
   --out name              file name (default shot_<time>) -> harness/reports/shots/<name>.png
   --size 1280x720 | --headed | --dpr 2     (--headed and --dpr: web only)
+  --warm                  godot: use the warm game of this checkout (harness/bin/warmgame.mjs, P2-483): the first call
+                          boots it, later calls with the same args, size and game files reset it instead of booting
+                          (about 1 s, not a boot and a city load); a refused game (other args, game/ changed, busy) is
+                          restarted or the call runs cold, and the line "warm:" says which. HARNESS_WARM=1 does the same.
   --zone PD-01            the zone the shot shows (harness/data/zones.json, P2-138): its state, blockout or final, is
                           printed with the shots; an id that is not a zone stops before the boot
 Order: --load, --teleport, --keys, --camera, --hud, --script, --eval, --wait, --input, shots.
-Prints the screenshot paths, console errors and debug.state(). Hook contract: docs/GAME_HOOKS.md.`;
+Prints the screenshot paths, console errors, debug.state() and "times:" (ready, steps, shots, close and total, in s). Hook contract: docs/GAME_HOOKS.md.`;
 
 const args = parseArgs(process.argv.slice(2));
 if (process.argv.length <= 2 || args.help) { console.log(HELP); process.exit(0); }
@@ -47,7 +51,9 @@ const ZONE = str(args.zone) ? zoneLine(readZones(), str(args.zone)) : null;
 if (str(args.zone) && !ZONE) { console.log(`--zone ${args.zone} is not a zone of harness/data/zones.json (node harness/bin/zones.mjs list)`); process.exit(2); }
 
 async function main() {
+  const tLock0 = process.uptime();
   await (await import('./heavylock.mjs')).acquire('shoot');
+  const tLock = process.uptime() - tLock0;
   if (args.build) { const b = npmRun('build'); if (!b.ok) { console.log(`build failed:\n${b.tail}`); process.exit(1); } }
   const built = GODOT ? R(CFG.buildDir) : R(CFG.buildDir, 'index.html');
   if ((GODOT || !args.play) && !fs.existsSync(built)) { console.log(`${CFG.buildDir}${GODOT ? '' : '/index.html'} missing: run with --build`); process.exit(1); }
@@ -61,8 +67,23 @@ async function main() {
     target = base + (str(args.url) ? str(args.url).replace(/^\//, '') : `index.html?${CFG.pageQuery}`);
     if (str(args.quality)) target += `${target.includes('?') ? '&' : '?'}quality=${encodeURIComponent(str(args.quality))}`;
   }
+  // P2-483: --warm (or HARNESS_WARM=1) uses the checkout's warm game; a refused one runs cold and says why
+  let warm = null;
+  if (GODOT && (args.warm || process.env.HARNESS_WARM === '1')) {
+    const { warmPage } = await import('./warmgame.mjs');
+    const { specArgs, engineArgs } = await import('./godotdriver.mjs');
+    const spec = {
+      binary: browser.binary, project: process.env.HARNESS_GODOT_PROJECT || CFG.godot?.project || 'game', projectDir: process.env.HARNESS_GODOT_PROJECT || '',
+      extra: [...specArgs(target), ...target.args], engineExtra: engineArgs(), size: [w, h],
+      show: process.env.HARNESS_SHOW_WINDOW || '', exported: process.env.HARNESS_EXPORTED_APP || '',
+    };
+    warm = spec.exported ? { cold: 'an exported app (HARNESS_EXPORTED_APP) runs cold' } : await warmPage(DRV, browser, spec, { gameDir: spec.projectDir || R(spec.project) });
+    console.log(warm.cold ? `warm: cold, ${warm.cold}` : `warm: ${warm.warm.action}${warm.warm.reason ? ` (${warm.warm.reason})` : ''}, start ${(warm.warm.startMs / 1000).toFixed(1)} s, reset ${(warm.warm.resetMs / 1000).toFixed(1)} s${warm.warm.action === 'use' ? (warm.warm.soft ? ' (soft)' : ' (full)') : ''}`);
+    if (warm.cold) warm = null;
+  }
   // a hung boot (P2-216) is sampled into harness/reports/boot_hangs/ and booted once more (bootretry.mjs)
-  const { page, log, ready, bootRetry } = await bootWithRetry(DRV, () => DRV.openPage(browser, target, { width: w, height: h, dpr: str(args.dpr) ? Number(args.dpr) : 1 }), { label: `shoot-${str(args.out) || 'shot'}` });
+  const { page, log, ready, bootRetry } = warm || await bootWithRetry(DRV, () => DRV.openPage(browser, target, { width: w, height: h, dpr: str(args.dpr) ? Number(args.dpr) : 1 }), { label: `shoot-${str(args.out) || 'shot'}` });
+  const tReady = process.uptime();
   const { debugCall, runStep } = DRV;
   const ctx = { page, shotsDir: PATHS.shots, shots: [], perf: null };
   const problems = [];
@@ -91,11 +112,16 @@ async function main() {
         await step({ input: action, value: v, ms: ms ? Number(ms) : 0 });
       }
     }
+    const tSteps = process.uptime();
     const name = str(args.out) || `shot_${new Date().toISOString().replace(/[:.]/g, '-')}`;
     const frames = Number(args.frames || 1);
     for (let i = 0; i < frames; i++) { await step({ shot: frames > 1 ? `${name}_${i + 1}` : name }); if (i < frames - 1) await page.waitForTimeout(Number(args.every || 500)); }
     const st = await debugCall(page, 'state', [], 5000);
+    const tShots = process.uptime();
     await page.close(); // a Godot run's last output lines (errors at quit) reach the log on close
+    const tEnd = process.uptime();
+    const f = (x) => x.toFixed(1);
+    console.log(`times: lock wait ${f(tLock)} s, ready ${f(tReady)} s (${f(tReady - tLock)} s without the lock wait), steps ${f(tSteps - tReady)} s, shots ${f(tShots - tSteps)} s, close ${f(tEnd - tShots)} s, total ${f(tEnd)} s (${warm ? `warm ${warm.warm.action}` : 'cold'})`);
     console.log(`${GODOT ? 'driver: godot,' : 'webgl:'} ${gl.renderer}${gl.software ? ' (software)' : ''}`);
     console.log(`screenshots:\n${ctx.shots.map((s) => '  ' + s).join('\n')}`);
     if (ZONE) console.log(`zone: ${ZONE}`);

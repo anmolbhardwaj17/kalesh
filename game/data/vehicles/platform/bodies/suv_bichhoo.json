@@ -5,6 +5,13 @@
   "make": "Mahabali",
   "kind": "veh_suv_bichhoo",
   "draw": "box",
+  "camera": {
+    "_doc": "Camera hints (VEHICLE_PLATFORM.md section 3; P2-342): the chase rigs over this body (game/vehicles/platform/platform_cars.gd camera_rigs). top_m is the top of the roof rails (the sheet's 1.857 m); over_top_m, back_m and ahead_m are [wide, close]: the camera over that top, behind the centre of mass, and the look-ahead. The ordinary car's rig sits 1.29 m (wide) and 0.84 m (close) over its roof; the Bichhoo's taller, squarer tail gets a little more height, distance and look-ahead so the road 30 m ahead shows over the roof rails.",
+    "top_m": 1.857,
+    "over_top_m": [1.4, 1.0],
+    "back_m": [6.9, 4.8],
+    "ahead_m": [4.4, 3.4]
+  },
   "sheet": {
     "_doc": "The dimension sheet (P2-339 criterion 2). Public figures read 2026-11-25. India-spec figures win where they exist; tracks, kerb mass and unladen clearance only had an Australian-spec source (same body). Traced numbers come from the owner's photos through the trace tool and are checked against the public ones in trace_report.json.",
     "length_m": {

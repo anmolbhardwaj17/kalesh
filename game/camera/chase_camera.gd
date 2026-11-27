@@ -6,6 +6,9 @@
 ## geometry) and lifts it over the roof when that brings it close. V toggles wide and close (blended over 0.6 s on an arc over the roof), C looks back while held. A sudden
 ## stop above 16 km/h shakes it a little. Follows on _physics_process after the vehicle (process_physics_priority 10).
 ## A new target (another vehicle) snaps the camera to it in the view its tune names (`camera_view`: the auto starts close).
+## A platform car's body may carry camera hints (P2-342: the tune's meta `camera_rigs`, platform_cars.gd camera_rigs):
+## its own [back, up, look-ahead] of each view, so a tall body gets the same view over its roof; other vehicles keep
+## the exported rigs.
 extends Camera3D
 
 @export var target_path: NodePath
@@ -49,6 +52,8 @@ var _fresh := true
 var _sphere := PhysicsShapeQueryParameters3D.new()
 var _view_was := false
 var _target_id := 0
+var _wide := Vector3.ZERO
+var _close := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -102,6 +107,12 @@ func follow(dt: float) -> void:
 		var t = car.get("tune")
 		if t != null and "camera_view" in t and str(t.camera_view) in ["wide", "close"]:
 			view = str(t.camera_view)
+		_wide = wide
+		_close = close
+		if t is Resource and (t as Resource).has_meta("camera_rigs"):
+			var rigs: Dictionary = (t as Resource).get_meta("camera_rigs")
+			_wide = rigs.get("wide", wide)
+			_close = rigs.get("close", close)
 	var b := car.global_transform.basis
 	var p := car.global_position
 	var flat := -b.z
@@ -111,7 +122,7 @@ func follow(dt: float) -> void:
 	flat = flat.normalized()
 	var kmh: float = absf(float(car.speed)) * 3.6 if "speed" in car else 0.0
 	var s := smoothstep(0.0, 1.0, clampf(kmh / full_kmh, 0.0, 1.0))
-	var rig := (wide if view == "wide" else close) + at_speed * s
+	var rig := (_wide if view == "wide" else _close) + at_speed * s
 	var dir := -flat if looking_back else flat
 	var want := p - dir * rig.x + Vector3.UP * rig.y
 	# pulled in by a wall (last frame), the look point comes back toward the vehicle so it stays in the frame

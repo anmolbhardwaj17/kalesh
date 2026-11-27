@@ -73,7 +73,10 @@ func test_fit_ladder_suv_with_mule() -> void:
 	t.ok(kf >= 27000.0 and kf <= 29500.0, "front spring %.0f N/m (27 to 29.5 kN/m)" % kf)
 	t.ok(kr >= 31000.0 and kr <= 34000.0, "rear spring %.0f N/m (31 to 34 kN/m)" % kr)
 	var lock := float(rep.steering.lockOuterRad)
-	t.ok(lock >= 0.50 and lock <= 0.54, "outer wheel lock %.4f rad (0.50 to 0.54) from the 10.8 m circle" % lock)
+	# the outer front tyre's centre runs on the circle less half a tyre width: asin(wheelbase / that radius)
+	var circle := float(_chassis().steering.turning_circle_m)
+	var want := asin(2.680 / (circle * 0.5 - float(rep.ride.tyreWidthM) * 0.5))
+	t.near(lock, want, 0.001, "outer wheel lock %.4f rad from the %.1f m circle (want %.4f)" % [lock, circle, want])
 	t.ok(float(rep.steering.lockInnerRad) > lock, "the inner wheel turns more (Ackermann)")
 	# the old single spring numbers stay in the tune for the report; the body level and on its sill at rest
 	t.near(tune.stiffness * tune.mass, (kf + kr) * 0.5, 2.0, "one stiffness from the mean rate")
