@@ -1,5 +1,5 @@
 {
- "_doc": "Blueprint of the drawn area janpath (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (the first CP-05 area task, planned by P2-166, draws them and adds the restyle, then rebakes), so the bake changes nothing. It holds the zone study place of Pahadi Market and Rafiq's auto stand (P2-390 cp05), which the bake ignores. CP-04 (the Janpath mouth) gets its own place when its study runs.",
+ "_doc": "Blueprint of the drawn area janpath (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (the first CP-05 area task draws them and adds the restyle, then rebakes), so the bake changes nothing. It holds the zone study places of Pahadi Market and Rafiq's auto stand (P2-390 cp05), Patal Bazaar and the Janpath mouth (P2-595 cp04) and, until its own area is drawn, Agrasen ki Baoli and the Hailey lanes (P2-595 cp07), plus the batch B5 delta list b5_delta; the bake ignores all four.",
  "area": "janpath",
  "evidence": "janpath.md (current photos C1 to C12) and janpath_layout.md; the zone place below names its own photos",
  "blocks": [],
@@ -121,5 +121,732 @@
   },
   "views": {"record": "harness/data/zone_views.json CP-05: 6 eye views (5 at 1.7 m, cp05_auto_stand at 1.4 m in an auto arriving at the stand) and 1 top view at 320 m, each on walkable ground of final_network.json (node tools/plots/zone_ground.mjs --zone CP-05)", "board": "harness/data/benchmark.json views cp05_<view>_<day|dusk|night> (21) at hours 15, 19 and 22, each with zone CP-05", "target": "harness/data/target_board.json cp05_janpath_market (its own frames: harness/design/target/CP-05/)"},
   "uses": "M01 (step 5: the second passenger gets out in a hurry at Pahadi Market and leaves the bag), M02 (starts near it, in the auto at CP), M08, M25; chain 1; stand fares and rival autos; the free drive start"
+ },
+ "cp04": {
+  "_doc": "The CP-04 zone study (P2-595): Patal Bazaar (invented name; the real Palika Bazaar) under the park inside the Outer Circle, and the Janpath mouth where Janpath meets the circle. Tiles -5_-8 and -4_-8 (x -1.25 to -0.75, y 1.75 to 2.0). Same keys as cp05 (format note `_places` in _format.json); the bake ignores this place and reads only blocks, clear and restyle. Its own target: the dated photos of target board entry cp04_patal_bazaar_janpath (harness/design/target/CP-04/), never the golden street look. The park top is open ground (owner 2026-11-20, P2-286: no buildings on top). The underground footprint is the signed foot layer CP-L4 of harness/design/map/roads/districts/CP.json (from OSM way/1393736849, x -1.103 to -0.972, y 1.895 to 2.053; its north end runs past the box into CP-01). Positions are game km (x east, y north) on final_network.json; world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2. Confidence: high for the park, the stair mouths and the road plan (signed map, OSM footprint, the 2023 Gate 1 photo); low for the fronts of the block between Sansad Marg and Janpath south of the circle (no dated photo of them; the fronts task reads them off OSM and the satellite).",
+  "zone": "CP-04",
+  "task": "P2-595",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/janpath_layout.md (Plan [1] [2], Kiosks and entrances), harness/design/areas/cp_outer_circle_layout.md (the outer face, the ring trees), janpath.md (C1 to C12); the block sheet row CP-04 (harness/design/map/block_sheet.json); the foot layer CP-L4 Patal Bazaar and its three access points (harness/design/map/roads/districts/CP.json); the CP-04 target frames (harness/data/target_board.json cp04_patal_bazaar_janpath)",
+  "corridor": {
+   "x": [-1.25, -0.75],
+   "y": [1.75, 2],
+   "lengthM": 640,
+   "_note": "the walkable spine inside the zone box: the Janpath mouth (both carriageways from y 1.783 to the circle, 2 x 105 m), the Outer Circle from the Sansad Marg corner to east of the Janpath mouth (about 340 m), the Radial Road along the east edge of the park (89 m); the lawn has no walkable piece (it is walked from these footways and the stair mouths)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked: never moved; a difference goes into the footpath, the lawn edge and the fronts, never the road).",
+   "janpath_west": "Janpath west carriageway, one way north, 9.9 m: w563679821.4 from [-0.98, 1.783] to the circle at [-0.974, 1.884]",
+   "janpath_east": "Janpath east carriageway, one way south, 9.9 m: w596373332.0 from the circle at [-0.947, 1.883] to [-0.97, 1.783]; a planted median with a black rail between the two",
+   "outer_circle": "the Outer Circle, one way, 17 m: w562340245.0, w23133709.0 to .4 from the east past the Janpath mouth, then w562340241.0, .1 and w562340248.0, .1 west round the south of the park to the Sansad Marg corner [-1.129, 1.933]",
+   "radial_road": "the Radial Road, one way north, 9.9 m: w24577480.0 from the Janpath mouth [-0.974, 1.884] to the Middle Circle [-0.969, 1.973], the east edge of the park",
+   "park_lane": "the tertiary lane w391534135.0 (6.6 m, two way) from the Sansad Marg corner [-1.129, 1.933] north-east to [-1.059, 2.039], the west edge of the park",
+   "sansad_marg": "Sansad Marg one way pair (6.6 m) w570616028.0, .1 and w570616029.0, .1 entering the circle at the south-west corner",
+   "connaught_lane": "Connaught Lane w253307767.0 to .6 (6 m, narrowing to 4.2 m; scooters and walkers, no cars) east from Janpath at y 1.78; the lane w223906999.0 (6 m, no cars) west from Janpath at y 1.785 to Sansad Marg",
+   "car_park_ramp": "the ramp of the underground car park at [-1.135, 2.03], off the park lane (signed place, CP-01 edge, outside this box)"
+  },
+  "section": {
+   "_doc": "Every street of CP-04 inside its box. width_m: the signed network width (a range where the pieces differ); photos_m: what the photos and the area sheets show; tile: the game tiles inside the box; photo: the target frame or sheet photo it is read from (dated) or a wanted line.",
+   "lanes": [
+    {
+     "lane": "janpath_mouth",
+     "pieces": ["w563679821.4", "w596373332.0"],
+     "name": "Janpath (both carriageways)",
+     "width_m": 9.9,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 210,
+     "photos_m": {"carriageway": [9, 11], "footpath": [3, 4], "median": [1, 2], "clear_way": [1.5, 2.5]},
+     "tile": ["-4_-8"],
+     "photo": "cp04_day_p2 (2020-05-07), cp04_dusk_p1 and p2 (2022-08-16)",
+     "rows": [
+      {"part": "west footpath", "photos": "grey and red pavers, the end of the stall line, a black rail on the painted black and yellow kerb"},
+      {"part": "carriageways", "photos": "dark asphalt, white lane lines, autos and cars, green direction boards (Connaught Place, Jantar Mantar)"},
+      {"part": "median", "photos": "a raised planted median with a black rail and painted kerb stones"},
+      {"part": "east footpath", "photos": "pavers under the canopy, an office block set back behind a wall"}
+     ]
+    },
+    {
+     "lane": "outer_circle_south",
+     "pieces": ["w23133709.3", "w23133709.4", "w562340241.0", "w562340241.1", "w562340248.0", "w562340248.1"],
+     "name": "Outer Circle (south of the park)",
+     "width_m": 17,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 254,
+     "photos_m": {"carriageway": [15, 18], "inner_footway": [3, 5], "outer_footway": [4, 6], "clear_way": [2, 4]},
+     "tile": ["-4_-8", "-5_-8"],
+     "photo": "cp_outer_circle.md (2022 to 2026 sheet photos); cp04_dusk_p1 (2022-08-16)",
+     "rows": [
+      {"part": "inner footway", "photos": "pavers along the park railing and the lawn edge, trees"},
+      {"part": "carriageway", "photos": "a wide one way ring, buses, autos and cars"},
+      {
+       "part": "outer footway",
+       "photos": "the outer face of the circle: white blocks set back behind parking (cp_outer_circle facts outer_face_colonnade, towers_set_back)"
+      }
+     ]
+    },
+    {
+     "lane": "radial_road",
+     "pieces": ["w24577480.0"],
+     "name": "Radial Road (Janpath to the Middle Circle)",
+     "width_m": 9.9,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 89,
+     "photos_m": {"carriageway": [9, 10], "footway": [3, 4], "clear_way": [1.5, 3]},
+     "tile": ["-4_-8"],
+     "photo": "cp04_day_p1 (2023-08-13): the paved walk from this side",
+     "rows": [
+      {"part": "west footway", "photos": "pavers along the lawn, the Janpath side stair mouth opening off it"},
+      {"part": "carriageway", "photos": "one way north to the Middle Circle"}
+     ]
+    },
+    {
+     "lane": "park_lane",
+     "pieces": ["w391534135.0"],
+     "name": "the lane on the west edge of the park",
+     "width_m": 6.6,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 64,
+     "photos_m": {"carriageway": [6, 7], "footway": [2, 3], "clear_way": [1.2, 2]},
+     "tile": ["-5_-8"],
+     "photo": "wanted: a dated photo of the west edge of Palika park (2019 or later)",
+     "rows": [
+      {"part": "east edge", "photos": "the lawn and the dome side stair mouth"},
+      {"part": "lane", "photos": "cars to the car park ramp at its north end (CP-01 edge)"}
+     ]
+    },
+    {
+     "lane": "connaught_lane",
+     "pieces": ["w253307767.0", "w253307767.1", "w253307767.1/1", "w253307767.2", "w253307767.3"],
+     "name": "Connaught Lane (east of Janpath)",
+     "width_m": [4.2, 6],
+     "access": {"car": false, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 100,
+     "photos_m": {"wall_to_wall": [6, 9], "clear_way": [2, 4]},
+     "tile": ["-4_-8"],
+     "photo": "wanted: a dated photo of Connaught Lane at Janpath (2019 or later)",
+     "rows": [{"part": "lane", "photos": "a back service lane behind office blocks, parked scooters, gates"}]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "P1",
+    "side": "park",
+    "x": [-1.103, -0.976],
+    "y": [1.895, 2],
+    "what": "the park over Patal Bazaar: an open lawn with trees round its edge, three stair mouths, the sunken dome and a row of vents; no building on top (P2-286)",
+    "buildings": "none above ground; the market is two rings of stalls 5 m down (CP-L4, level -1) and the car park two levels under it",
+    "frontage": "the stair mouths: a paved walk sunk into the lawn between stone retaining walls with planted pots, a board over each stair",
+    "trades": ["phones", "electronics", "cloth", "shoes"],
+    "interior": true,
+    "evidence": "cp04_day_p1 (2023-08-13 Gate 1); CP.json CP-L4; block sheet CP-04 interiors"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [-1.14, -0.986],
+    "y": [1.786, 1.88],
+    "what": "the block between Sansad Marg and Janpath south of the circle: the north end of the Janpath market rows on the Janpath front, office blocks behind",
+    "buildings": "one and two storey market rows on Janpath (layout study [2]); 3 to 6 storey white office blocks behind on the Sansad Marg side",
+    "frontage": "shops 3 to 4 m wide with boards at one height on Janpath; walls and gates on Sansad Marg",
+    "trades": ["handicrafts", "stoles", "cloth"],
+    "evidence": "cp04_day_p2 (2020-05-07 the row with its black rail); janpath_layout.md Plan [2], Blocks and floors; confidence low for the block interior (check against OSM in the fronts task)"
+   },
+   {
+    "id": "E1",
+    "side": "east",
+    "x": [-0.945, -0.86],
+    "y": [1.785, 1.88],
+    "what": "the block east of the Janpath mouth between Connaught Lane and the circle: office blocks set back behind walls, the service lane w708405195.0 behind",
+    "buildings": "white and cream office blocks of 4 to 6 storeys, name letters on the walls",
+    "frontage": "compound walls with gates, no shops on Janpath",
+    "trades": [],
+    "evidence": "janpath_layout.md Setbacks; janpath facts hotels_set_back; cp_outer_circle facts towers_set_back"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of CP-04: the sunken dome and the stair mouths in the lawn. The stair mouths are the signed access points of foot layer CP-L4 (CP.json); the Janpath side mouth is drawn 6 m into the lawn from its access point [-0.975, 1.985] so it opens off the Radial Road footway without touching the road.",
+   "sunken_dome": {
+    "at": [-1.037, 1.974],
+    "world": [-415.4, -1506.8],
+    "note": "a low wide dome of concrete ribs and glass, about 18 to 20 m across and 2 to 3 m over the lawn, the market skylight; a ring of planted pots round it; no stair on it (the owner: the park over the sunken dome)"
+   },
+   "stair_outer": {
+    "at": [-1.02, 1.945],
+    "world": [-398.4, -1477.8],
+    "note": "the Outer Circle side stair mouth (the Gate 1 walk of cp04_day_p1): a paved walk about 6 m wide sunk into the lawn between stone retaining walls with planted pots, a stair down at its end under a sign board, a yellow police barricade at the top"
+   },
+   "stair_janpath": {
+    "at": [-0.981, 1.985],
+    "world": [-359.4, -1517.8],
+    "note": "the Janpath side stair mouth, off the Radial Road west footway: the same walk and board, shorter (about 15 m)",
+    "signed": [-0.975, 1.985]
+   },
+   "stair_dome": {"at": [-1.06, 2], "world": [-438.4, -1532.8], "note": "the stair mouth by the dome, at the north edge of the box (CP-01 side)"},
+   "vents": {
+    "at": [-1.01, 1.96],
+    "world": [-388.4, -1492.8],
+    "note": "a row of four low vent boxes with louvres in the lawn between the dome and the Outer Circle side stair, painted grey-green"
+   },
+   "car_park_ramp": {
+    "at": [-1.135, 2.03],
+    "world": [-513.4, -1562.8],
+    "note": "the car park ramp (signed place, outside the box in CP-01): two levels down, the chase and hiding place of the block sheet"
+   },
+   "phone_stall": {
+    "at": [-1.02, 1.97],
+    "world": [-398.4, -1502.8],
+    "note": "M12: the phone stall in the inner ring of stalls 5 m under the lawn (interior; the stair mouth stair_outer is the way in the mission uses)",
+    "level": -1
+   }
+  },
+  "sightlines": [
+   {
+    "id": "dome_from_radial",
+    "what": "the dome low in the lawn seen from the Radial Road footway (view cp04_dome_lawn)",
+    "band": "the lawn between x -1.03 and -0.98, y 1.95 to 1.99",
+    "rule": "nothing over 1.2 m on the lawn in the band but the stair mouth boards; no kiosk, hoarding or parked van on the lawn"
+   },
+   {
+    "id": "park_open",
+    "what": "the park reads as open ground from every view (the owner, P2-286)",
+    "band": "the whole plot P1",
+    "rule": "no building, block or roof on the park; trees only round the edge and in two or three groups"
+   },
+   {
+    "id": "janpath_to_circle",
+    "what": "Janpath north to the white colonnade of the circle (view cp04_janpath_north)",
+    "band": "Janpath y 1.80 to 1.88",
+    "rule": "no hoarding or banner across Janpath; the median trees keep their crowns over 4 m"
+   }
+  ],
+  "wires": {
+   "what": "no overhead wires on the circle or in the park; a few service drops at the back of the Janpath market row",
+   "rule": "no cable across Janpath or the circle"
+  },
+  "parking": {
+   "what": "the underground car park (two levels under the park, the ramp in CP-01); kerb parking of cars on the outer side of the circle; scooters at the Janpath market kerb; no parking in the park",
+   "evidence": "block sheet CP-04 interiors; cp_outer_circle facts outer_parking_lane; cp04_day_p2"
+  },
+  "signage": {
+   "scripts": "English first with Hindi",
+   "mix": "a printed board over each stair mouth (PATAL BAZAAR and the gate number; invented name), green direction boards on Janpath in three scripts, the market row boards of the CP-05 mix (printed acrylic and flex, one per shop at one height)"
+  },
+  "trades": {
+   "_doc": "The trades of CP-04, each with its room net card (tex_room_<trade>_net and _net_night, harness/requests/assets.json; game/world/kits/room_nets.gd). Trades with a card keep it; the new ones are named tex_room_janpath_<trade>_net and _night (handicrafts and stoles as in cp05; electronics new here), registered by the B5 props round.",
+   "kit": {
+    "market_row": "market",
+    "underground": "the Patal Bazaar stall rings are an interior (block sheet: two rings of stalls, the hub); their stall backs take the same room net cards",
+    "note": "W1 Janpath front on the market kit (as cp05 W1 and W2); E1 on the office kit"
+   },
+   "rows": [
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "phone and parts stalls: covers, chargers, repair benches (M12 phone unlock; fixer jobs: phones and parts)",
+     "plots": ["P1"]
+    },
+    {
+     "trade": "electronics",
+     "card": "tex_room_janpath_electronics_net",
+     "night": "tex_room_janpath_electronics_night",
+     "new": true,
+     "what": "electronics and gadget stalls: speakers, game cartridges, cameras, cables in glass cases and on pegboard",
+     "plots": ["P1"]
+    },
+    {"trade": "cloth", "card": "tex_room_cloth_net", "what": "jeans, shirts and jackets on racks and hangers", "plots": ["P1", "W1"]},
+    {"trade": "shoes", "card": "tex_room_shoes_net", "what": "shoes and bags on wall racks", "plots": ["P1"]},
+    {
+     "trade": "handicrafts",
+     "card": "tex_room_janpath_handicrafts_net",
+     "night": "tex_room_janpath_handicrafts_night",
+     "new": true,
+     "what": "Indian and Tibetan handicrafts (as cp05)",
+     "plots": ["W1"]
+    },
+    {
+     "trade": "stoles",
+     "card": "tex_room_janpath_stoles_net",
+     "night": "tex_room_janpath_stoles_night",
+     "new": true,
+     "what": "stoles and bags hung floor to ceiling (as cp05)",
+     "plots": ["W1"]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b5_delta",
+   "props": ["sunken_stair_mouth", "park_vent_dome"],
+   "library": ["veg_tree_neem", "veg_tree_jamun", "kit_goods_rack", "parked_scooter", "parked_taxi"],
+   "polish": ["kerb_paint_yb"]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the Janpath mouth (ring cp04_janpath, both footpaths and the median) and the park edge (ring cp04_park, the inner footways of the circle and the Radial Road), and once at the stair mouths. No golden Chowk number carries over.",
+   "props": {
+    "janpath": {
+     "_doc": "per 100 m of Janpath per side, y 1.783 to the circle",
+     "veg_tree_neem": [4, 8],
+     "_veg_tree_neem": "a dense canopy both sides and in the median (cp04_dusk_p1, p2)",
+     "lamp_street_pole": [3, 5],
+     "wall_railing": [4, 10],
+     "_wall_railing": "the black rail along the kerb and the median (cp04_day_p2, cp04_dusk_p2)",
+     "bollard_striped": [2, 6],
+     "parked_scooter": [3, 10],
+     "_parked_scooter": "scooters at the market kerb (cp04_day_p2)",
+     "kit_goods_rack": [2, 8],
+     "_kit_goods_rack": "the end of the stall line on the west footpath",
+     "sign_post": [1, 3],
+     "road_sign": [1, 2],
+     "_road_sign": "green direction boards (cp04_dusk_p1)"
+    },
+    "park": {
+     "_doc": "per 100 m of the park edge (inner footway of the circle and the Radial Road)",
+     "veg_tree_jamun": [2, 5],
+     "_veg_tree_jamun": "big trees round the lawn edge (cp04_day_p1)",
+     "veg_tree_neem": [1, 3],
+     "plot_bench": [1, 3],
+     "dustbin_street": [1, 2],
+     "lamp_street_pole": [2, 4],
+     "wall_railing": [5, 10],
+     "_wall_railing": "the low park railing on the footway edge",
+     "parked_taxi": [0, 4],
+     "_parked_taxi": "taxis waiting on the circle kerb (cp_outer_circle facts outer_parking_lane)"
+    },
+    "once": {
+     "stair_mouths": {
+      "sunken_stair_mouth": [3, 3],
+      "_sunken_stair_mouth": "the three signed access points of CP-L4",
+      "park_vent_dome": [1, 1],
+      "plot_barricade": [1, 3],
+      "_plot_barricade": "a yellow police barricade at a mouth (cp04_day_p1)",
+      "police_booth": [0, 1],
+      "cc_planter_terracotta": [6, 16],
+      "_cc_planter_terracotta": "planted pots on the retaining walls (cp04_day_p1)"
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json CP-04 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "the circle and Janpath: cars, DTC buses, autos, scooters and taxis; no vehicle in the park",
+      "evidence": "cp04_dusk_p1 (an auto and cars on Janpath), final_network.json classes"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "park and stair mouths: day 10 to 50 (students and shoppers going down, people on the lawn), dusk 10 to 45, night 2 to 20 (the market shuts at about 21:00); Janpath footpath day 8 to 35",
+      "evidence": "cp04_day_p1 (2023, students walking in); cp04_night_p1 (CP at night, 2026)"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "shoppers going down and coming up the stairs with bags, touts at the mouths, people sitting on the lawn and the retaining walls, a police constable at the barricade",
+      "evidence": "cp04_day_p1"
+     },
+     "12": {"what": "animals", "from": "crows and pigeons on the lawn, a street dog asleep by a mouth", "evidence": "general; no photo shows them"}
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json CP-04: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone CP-04)",
+   "board": "harness/data/benchmark.json views cp04_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone CP-04",
+   "target": "harness/data/target_board.json cp04_patal_bazaar_janpath (its own frames: harness/design/target/CP-04/)"
+  },
+  "landmarks": [
+   {
+    "name": "Palika Bazaar as Patal Bazaar",
+    "pick": "owner pick",
+    "where": "CP-04, the park P1 and the foot layer CP-L4 at its real place (OSM way/1393736849)",
+    "status": "placed here: the anchors above; built by P2-286 (fronts and park) and the CP-04 anchor task"
+   }
+  ],
+  "uses": "M12 (a phone stall in Patal Bazaar unlocks the munshi's phone), M55 (Danny works the CP crowds); fixer jobs: phones and parts; the underground car park for chases and hiding"
+ },
+ "cp07": {
+  "_doc": "The CP-07 zone study (P2-595): Agrasen ki Baoli and the Hailey lanes. One tile -2_-6 (x -0.5 to -0.25, y 1.25 to 1.5). CP-07 has no drawn area in harness/data/areas/areas.geojson (a blueprint of an undrawn area throws in the bake), so its place stays in this janpath blueprint and its facts in janpath_layout_facts.json until the CP-07 fronts task adds the area agrasen_baoli_hailey_lanes, moves this place and the cp07_ facts there and renames agrasen_baoli_hailey_lanes_layout_study.md to _layout.md (as PD-04 in P2-594). The bake ignores this place. Its own target: target board entry cp07_stepwell_hailey (harness/design/target/CP-07/). The stepwell is the OSM footprint of the registry (harness/data/landmarks/agrasen_ki_baoli_q4693773.json): x -0.4406 to -0.4267, y 1.4264 to 1.4993, a 15 by 73 m cut running north to south along Hailey Lane (w142216383.0/1), the stair head at the north end and the well at the south. Positions are game km; world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2. Confidence: high for the stepwell (nine dated photos and the registry footprint); medium for Hailey Road (three 2022 photos); low for Hailey Lane and the tower faces (no photo of the lane).",
+  "zone": "CP-07",
+  "task": "P2-595",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/agrasen_baoli_hailey_lanes_layout_study.md (Plan [1] to [6], the current build table), agrasen_baoli_hailey_lanes.md (C1 to C12); the block sheet row CP-07; the landmark registry extent (60 by 15 m, 108 steps); the CP-07 target frames (harness/data/target_board.json cp07_stepwell_hailey)",
+  "corridor": {
+   "x": [-0.5, -0.25],
+   "y": [1.25, 1.5],
+   "lengthM": 640,
+   "_note": "Hailey Road from KG Marg [-0.498, 1.316] east to the box edge (about 300 m), Hailey Lane from Hailey Road north along the baoli to the box edge (150 m), Vakil Lane (154 m) and the KG Marg pair along the west edge; the 3.5 m service lanes of the tower compounds stay as they are"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "hailey_road": "Hailey Road, 6 m, two way, open: w562499724.0 to .13 from KG Marg [-0.498, 1.316] east-north-east to [-0.258, 1.434] and on (w562499724.14) out of the box",
+   "hailey_lane": "Hailey Lane, 6 m, two way, no cars: w142216383.0 from Hailey Road at [-0.425, 1.352] and w142216383.0/1 north past the baoli west rim (x -0.455 to -0.444 at y 1.42 to 1.49) to [-0.443, 1.5] and on east out of the box",
+   "vakil_lane": "Vakil Lane w24583594.1, 4 m, no cars: from [-0.376, 1.261] east to [-0.237, 1.327] along the south of the box",
+   "kg_marg": "Kasturba Gandhi Marg, one way pair 6.6 m: w563679836.8, w116046167.2 and .3 along the west edge (x -0.46 to -0.51)",
+   "service": "the 3.5 m service lanes (no cars in the data) of the tower compounds: w1121189632.*, w1121189634.*, w1121189636.* and the rest"
+  },
+  "section": {
+   "_doc": "Every street of CP-07 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile; photo.",
+   "lanes": [
+    {
+     "lane": "hailey_road",
+     "pieces": ["w562499724.0", "w562499724.1", "w562499724.2", "w562499724.3", "w562499724.4", "w562499724.5", "w562499724.6", "w562499724.7", "w562499724.8", "w562499724.9", "w562499724.10", "w562499724.11", "w562499724.12", "w562499724.13"],
+     "name": "Hailey Road",
+     "width_m": 6,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 268,
+     "photos_m": {"carriageway": [18, 24], "median": [1, 2], "verge": [3, 6], "footway": [1, 2], "clear_way": [1, 2]},
+     "tile": ["-2_-6"],
+     "photo": "cp07_day_p1 (2022-09-10 10:36); agrasen_baoli_hailey_lanes.md C1 to C3",
+     "rows": [
+      {"part": "carriageway", "photos": "dark asphalt, broken white lane lines, a solid yellow line at the median edge"},
+      {"part": "verges", "photos": "black and yellow kerbs, a clipped hedge, a 1 to 2 m earth or paver strip, the full canopy of neem, gulmohar and jamun"},
+      {"part": "plots", "photos": "state guest houses and towers 15 to 25 m back behind hedges and gates"}
+     ],
+     "note": "The photos show a divided road of three lanes each way; the signed network keeps Hailey Road at 6 m (a residential piece). The road is never widened here: the verges, hedges and plot setbacks take the difference, and a real width change is a bend for the owner (BENT_MAP.md), listed as a follow-up of this study."
+    },
+    {
+     "lane": "hailey_lane",
+     "pieces": ["w142216383.0", "w142216383.0/1"],
+     "name": "Hailey Lane (the baoli approach)",
+     "width_m": 6,
+     "access": {"car": false, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 155,
+     "photos_m": {"wall_to_wall": [4, 6], "clear_way": [2.5, 4]},
+     "tile": ["-2_-6", "-2_-7"],
+     "photo": "wanted: a dated photo of Hailey Lane (none on Commons); the gate and wall from cp07_day_p2, p3 (2019-06-04)",
+     "rows": [
+      {"part": "east edge", "photos": "the rubble stone wall of the baoli, about 3 m high with a few niches, flush with the lane; the gate yard at the north end"},
+      {"part": "west edge", "photos": "tower plot walls and gates, scooters and a bicycle at the wall"}
+     ]
+    },
+    {
+     "lane": "vakil_lane",
+     "pieces": ["w24583594.1"],
+     "name": "Vakil Lane",
+     "width_m": 4,
+     "access": {"car": false, "auto": false, "scooter": true, "foot": true},
+     "in_box_m": 154,
+     "photos_m": {"wall_to_wall": [5, 7], "clear_way": [2.5, 4]},
+     "tile": ["-2_-6"],
+     "photo": "cp06_dusk_p2 (2022-08-24, Vakil Lane at 17:54)",
+     "rows": [{"part": "lane", "photos": "a narrow tree-lined lane, a brick wall with a ventilated block, a scooter and a car in the shade"}]
+    },
+    {
+     "lane": "kg_marg",
+     "pieces": ["w563679836.8", "w116046167.2", "w116046167.3"],
+     "name": "Kasturba Gandhi Marg (west edge)",
+     "width_m": 6.6,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 108,
+     "photos_m": {"carriageway": [9, 11], "footway": [2, 4], "clear_way": [1.5, 3]},
+     "tile": ["-2_-6"],
+     "photo": "wanted: a dated photo of Kasturba Gandhi Marg at Hailey Road (2019 or later)",
+     "rows": [{"part": "edge", "photos": "office towers on podiums, gates, the canopy"}]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "B1",
+    "side": "baoli",
+    "x": [-0.4406, -0.4267],
+    "y": [1.4264, 1.4993],
+    "what": "the stepwell: a straight cut 60 m long and 15 m wide (the registry footprint, 73 m with the gate end), the stair on the long axis from the north end down about 15 m past 108 steps, three levels of arched niches on both long walls, the round well at the south end",
+    "buildings": "no building above ground: a low parapet at street level, the gate pavilion at the north end",
+    "frontage": "the rubble wall flush with Hailey Lane",
+    "trades": [],
+    "quiet": true,
+    "evidence": "cp07_dusk_p1 (2025), cp07_night_p1 (2023), C8 to C12; registry extent"
+   },
+   {
+    "id": "T1",
+    "side": "east",
+    "x": [-0.4267, -0.39],
+    "y": [1.42, 1.5],
+    "what": "office towers east of the cut, the canyon wall over the rim",
+    "buildings": "12 to 20 storey glass and concrete towers on 2 to 3 storey podiums, flat roofs with plant",
+    "frontage": "blank podium walls to the baoli, gates to the service lanes",
+    "trades": [],
+    "evidence": "cp07_dusk_p1 (a tower beyond the rim); layout study [5]"
+   },
+   {
+    "id": "T2",
+    "side": "south",
+    "x": [-0.45, -0.395],
+    "y": [1.372, 1.426],
+    "what": "the plots between Hailey Road and the well end of the cut",
+    "buildings": "towers and a guest house behind walls",
+    "frontage": "gates on Hailey Road and the lane",
+    "trades": [],
+    "evidence": "layout study [5]; confidence low"
+   },
+   {
+    "id": "T3",
+    "side": "west",
+    "x": [-0.495, -0.458],
+    "y": [1.335, 1.49],
+    "what": "tower plots west of Hailey Lane to Kasturba Gandhi Marg",
+    "buildings": "12 to 20 storey towers",
+    "frontage": "gated forecourts with a few cars",
+    "trades": [],
+    "evidence": "layout study [5], Parking"
+   },
+   {
+    "id": "H1",
+    "side": "south",
+    "x": [-0.395, -0.36],
+    "y": [1.335, 1.366],
+    "what": "Banga Bhawan on Hailey Road: the one lower, warmer building",
+    "buildings": "five storeys, a pink face with a row of tall cusped arch screens over white window bands, a flat roof",
+    "frontage": "set back behind a hedge and a gate with a guard",
+    "trades": [],
+    "evidence": "cp07_dusk_p2 (2022-08-30 18:40), C4, C5; placed here as the nearest plot of its kind (its exact plot is checked against OSM in the fronts task)"
+   },
+   {
+    "id": "H2",
+    "side": "both",
+    "x": [-0.36, -0.25],
+    "y": [1.28, 1.48],
+    "what": "the tower and guest house compounds along the east half of Hailey Road and Vakil Lane",
+    "buildings": "low guest houses and towers 15 to 25 m back",
+    "frontage": "hedges, gates, guard huts",
+    "trades": [],
+    "evidence": "cp07_day_p1 (2022)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of CP-07: the steps going down into the dark. The stair head is at the north end of the registry footprint, the well at the south end; the signed gate place [-0.43, 1.47] of CP.json stays the rim stop the missions use.",
+   "stair_head": {
+    "at": [-0.4337, 1.4975],
+    "world": [187.9, -1030.3],
+    "note": "the head of the stair at street level, under the gate pavilion: the stair runs south down the long axis"
+   },
+   "well": {
+    "at": [-0.4337, 1.4285],
+    "world": [187.9, -961.3],
+    "note": "the round well at the south end, 15 m down, its floor flooded and dark (a lit floor only until the interior kit exists)",
+    "depth_m": 15
+   },
+   "gate_pavilion": {
+    "at": [-0.4337, 1.4985],
+    "world": [187.9, -1031.3],
+    "note": "the low domed stone pavilion with two cusped arches on red pillars across the stair head, a black iron gate, a big tree shading it"
+   },
+   "asi_board": {
+    "at": [-0.4392, 1.4955],
+    "world": [182.4, -1028.3],
+    "note": "the red sandstone ASI board on a stone plinth by the lane, a bicycle and scooters against the wall (cp07_day_p3)"
+   },
+   "rim_stop": {"at": [-0.43, 1.47], "world": [191.6, -1002.8], "note": "the signed gate place of CP.json on the east rim: where M02 hides out and the 6:10 mark is read"},
+   "niches": {
+    "levels": 3,
+    "level_h_m": [3, 4],
+    "steps": 108,
+    "length_m": 60,
+    "width_m": 15,
+    "note": "three levels of arched niches on both long walls with a gallery at each level; pigeons and bats in the niches"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "stair_axis",
+    "what": "from the stair head down the axis to the dark well (view cp07_gate_yard)",
+    "band": "the cut x -0.437 to -0.430, y 1.43 to 1.497",
+    "rule": "nothing on the stair or in the cut; the well end stays the darkest point of the view"
+   },
+   {
+    "id": "rim_canyon",
+    "what": "the towers over the rim like canyon walls (views cp07_lane_rim, cp07_rim_south)",
+    "band": "plots T1 and T2 within 30 m of the cut",
+    "rule": "tower podiums blank and tall; no low infill between the rim and the towers"
+   },
+   {
+    "id": "canopy_road",
+    "what": "Hailey Road under a closed canopy (views cp07_hailey_road, cp07_hailey_east)",
+    "band": "Hailey Road verges",
+    "rule": "tree crowns meet over the road; no hoarding on the verge"
+   }
+  ],
+  "wires": {"what": "no overhead wires (an office district with cables underground); spotlights low on the rubble wall", "rule": "no cable over the cut or the road"},
+  "parking": {
+   "what": "cars at the tower gates (forecourt parking), a silver hatchback at Banga Bhawan, a few scooters and a bicycle at the baoli wall; no autos wait at the baoli; no trucks",
+   "evidence": "C4, C7 (cp07_day_p3)"
+  },
+  "signage": {
+   "scripts": "English and Hindi",
+   "mix": "70 percent official road signs (yellow no-stopping discs, green direction boards), 20 percent gate plates and tower names, 10 percent notices; the red sandstone ASI board"
+  },
+  "trades": {
+   "_doc": "CP-07 has no shopfronts (layout study Signage: no shopfronts; no vendor is seen in the photos, so none is assumed).",
+   "kit": {"towers": "office", "note": "towers and guest houses on the office kit; Banga Bhawan needs the arch screen face (kit_arch_screen, b5_delta)"},
+   "rows": []
+  },
+  "delta": {
+   "batch": "b5_delta",
+   "props": ["asi_board_plinth", "kit_arch_screen"],
+   "library": ["veg_tree_neem", "veg_tree_jamun", "veg_tree_peepal", "veg_tree_gulmohar", "veg_bush_hedge", "wall_compound", "kit_glass", "parked_hatch", "parked_scooter", "plot_gate", "plot_guard_hut", "plot_booth", "animal_pigeon"],
+   "polish": ["kerb_paint_yb", "tree_ring_bricks"]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Hailey Road (ring cp07_hailey, both verges) and Hailey Lane (ring cp07_lane), and once at the baoli gate.",
+   "props": {
+    "hailey": {
+     "_doc": "per 100 m of Hailey Road per verge",
+     "veg_tree_neem": [4, 8],
+     "_veg_tree_neem": "the full canopy (cp07_day_p1)",
+     "veg_tree_gulmohar": [1, 3],
+     "veg_tree_jamun": [1, 3],
+     "veg_bush_hedge": [8, 16],
+     "_veg_bush_hedge": "the clipped hedge along the verge (C1 to C3)",
+     "lamp_street_pole": [3, 4],
+     "_lamp_street_pole": "tall single arm lamps about 30 m apart",
+     "road_sign": [1, 3],
+     "plot_gate": [1, 3],
+     "plot_guard_hut": [0, 2],
+     "parked_hatch": [0, 3]
+    },
+    "lane": {"_doc": "per 100 m of Hailey Lane", "wall_compound": [6, 12], "plot_gate": [1, 3], "parked_scooter": [1, 4], "lamp_street_pole": [1, 3]},
+    "once": {
+     "baoli_gate": {
+      "asi_board_plinth": [1, 1],
+      "plot_booth": [1, 1],
+      "_plot_booth": "the ticket desk at the gate",
+      "veg_tree_peepal": [1, 1],
+      "_veg_tree_peepal": "the big tree at the gate (C6)",
+      "parked_scooter": [2, 5],
+      "animal_pigeon": [10, 40],
+      "_animal_pigeon": "pigeons in the niches (C8 to C12)"
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json CP-07 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "Hailey Road: cars and buses at speed by day, empty at weekends; the lane: no cars (signed access), a few scooters; no autos wait",
+      "evidence": "cp07_day_p1 (an empty weekend morning), final_network.json access"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "road day 0 to 10, dusk 2 to 15 (staff leaving the towers at 6 pm), night 0 to 5; lane and baoli day 3 to 25 (visitors, students, couples), dusk 2 to 15, night 0 to 3 (the baoli is closed after dusk: the M02 night visit is empty)",
+      "evidence": "C1 to C3 (2022), C8 to C12 (2023, 2025)"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "visitors on the stair and at the rim taking photos, a guard at the gate, staff at the tower gates at lunch and 6 pm",
+      "evidence": "C7, C10"
+     },
+     "12": {"what": "animals", "from": "pigeons and bats in the niches, crows on the rim", "evidence": "agrasen_baoli_hailey_lanes.md Buildings (pigeons in the niches)"}
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json CP-07: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone CP-07)",
+   "board": "harness/data/benchmark.json views cp07_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone CP-07",
+   "target": "harness/data/target_board.json cp07_stepwell_hailey"
+  },
+  "uses": "M02 (the hide-out; chain 4; a 6:10 mark; the night visit)"
+ },
+ "b5_delta": {
+  "_doc": "The one delta list of batch B5 for CP-04, CP-06 and CP-07 (P2-595), with the one new kind of CP-05 (P2-390 cp05.delta) so the batch stays at 6. props: at most 6 kinds the plots want that the library lacks (node harness/bin/asset_library.mjs, harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B5 props round with one critic batch (plan_B5.json B5-PROPS). library: kinds the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. trades_new: the new room net cards of the batch. The bake ignores this object (no zone field).",
+  "batch": "B5",
+  "task": "P2-595",
+  "zones": ["CP-04", "CP-05", "CP-06", "CP-07"],
+  "props": [
+   {
+    "kind": "sunken_stair_mouth",
+    "source": "code_model",
+    "new": true,
+    "zones": ["CP-04"],
+    "what": "a stair mouth sunk into a lawn: a paved walk about 6 m wide and 15 to 25 m long ramping down between stone retaining walls with planted pots on the coping, a stair at its end going under a concrete lintel, a printed board on two posts over it",
+    "photos": "cp04_day_p1 (2023-08-13, Palika Bazaar Gate 1)",
+    "for": "B5-CP04-A (the three mouths)"
+   },
+   {
+    "kind": "park_vent_dome",
+    "source": "code_model",
+    "new": true,
+    "zones": ["CP-04"],
+    "what": "the sunken dome of the market: a low ribbed concrete and glass dome about 18 to 20 m across and 2 to 3 m over the lawn, with louvred vent boxes (one kind, two pieces: the dome and a vent box)",
+    "photos": "wanted: a dated photo of the Palika park dome from the lawn (2019 or later)",
+    "for": "B5-CP04-A (the anchor)"
+   },
+   {
+    "kind": "protest_banner_railing",
+    "source": "code_model",
+    "new": true,
+    "zones": ["CP-06"],
+    "what": "a 2 to 3 m run of iron kerb railing with banners tied to it: cloth and printed flex in red, white, saffron and green, tied with rope at the corners, some sagging, invented texts in Hindi and English (no real party or person)",
+    "photos": "cp06_dusk_p1 (2026-07-21); wanted: a dated daylight photo of the Jantar Mantar Road railings with banners",
+    "for": "B5-CP06-A (the anchor) and B5-CP06-D"
+   },
+   {
+    "kind": "asi_board_plinth",
+    "source": "code_model",
+    "new": true,
+    "zones": ["CP-07"],
+    "what": "the red sandstone ASI board: an engraved sandstone slab about 1.2 by 0.9 m on a stone plinth about 0.8 m high, text in Hindi and English",
+    "photos": "cp07_day_p3 (2019-06-04)",
+    "for": "B5-CP07-A"
+   },
+   {
+    "kind": "kit_arch_screen",
+    "source": "code_model",
+    "new": true,
+    "zones": ["CP-07"],
+    "what": "a facade kit piece: a tall cusped arch screen (jali) about 2 by 6 m in pink sandstone colour over white window bands, repeated along a front (Banga Bhawan)",
+    "photos": "cp07_dusk_p2 (2022-08-30), agrasen_baoli_hailey_lanes.md C4, C5",
+    "for": "B5-CP07-F (the Banga Bhawan face)"
+   },
+   {
+    "kind": "jewellery_display_board",
+    "source": "code_model",
+    "new": true,
+    "zones": ["CP-05"],
+    "what": "as cp05.delta (P2-390): a velvet folding board of earrings and necklaces on a stand at the kerb, a bulb over it",
+    "photos": "Commons Street Jewellery shops in New Delhi Janpath market in India 01 (2025-02-18)",
+    "for": "B5-CP05-D"
+   }
+  ],
+  "library": [
+   {"kind": "parked_taxi", "source": "owner_upload", "zones": ["CP-04", "CP-06"], "what": "white taxis nose to tail on Sansad Marg and the circle kerb"},
+   {"kind": "parked_police_van", "source": "owner_upload", "zones": ["CP-06"], "what": "the police bus and vans on Jantar Mantar Road"},
+   {"kind": "parked_scooter", "source": "owner_upload", "zones": ["CP-04", "CP-07"], "what": "scooters at the market kerb and the baoli wall"},
+   {"kind": "parked_hatch", "source": "owner_upload", "zones": ["CP-07"], "what": "cars at the tower gates"},
+   {"kind": "veg_tree_neem", "source": "code_model", "zones": ["CP-04", "CP-06", "CP-07"], "what": "the avenue canopy"},
+   {"kind": "veg_tree_jamun", "source": "code_model", "zones": ["CP-04", "CP-06", "CP-07"], "what": "big trees round the park and on the verges"},
+   {"kind": "veg_tree_peepal", "source": "code_model", "zones": ["CP-07"], "what": "the big tree at the baoli gate"},
+   {"kind": "veg_tree_gulmohar", "source": "code_model", "zones": ["CP-07"], "what": "Hailey Road canopy"},
+   {"kind": "veg_bush_hedge", "source": "code_model", "zones": ["CP-07"], "what": "the clipped verge hedge of Hailey Road"},
+   {"kind": "wall_compound", "source": "code_parametric", "zones": ["CP-07"], "what": "tower plot walls on the lane"},
+   {"kind": "wall_sandstone", "source": "code_parametric", "zones": ["CP-06"], "what": "the red jali boundary wall of Sansad Marg"},
+   {"kind": "kit_goods_rack", "source": "code_model", "zones": ["CP-04"], "what": "goods racks at the end of the Janpath stall line"},
+   {"kind": "kit_glass", "source": "code_parametric", "zones": ["CP-07"], "what": "tower glass shafts"},
+   {"kind": "plot_gate", "source": "code_model", "zones": ["CP-07"], "what": "tower and guest house gates"},
+   {"kind": "plot_guard_hut", "source": "code_model", "zones": ["CP-07"], "what": "guard huts at the gates"},
+   {"kind": "plot_booth", "source": "code_model", "zones": ["CP-06", "CP-07"], "what": "the ticket booths of the observatory and the baoli"},
+   {"kind": "animal_pigeon", "source": "code_model", "zones": ["CP-07"], "what": "pigeons in the niches"}
+  ],
+  "polish": [
+   {
+    "kind": "kerb_paint_yb",
+    "source": "code_parametric",
+    "zones": ["CP-04", "CP-06", "CP-07"],
+    "what": "black and yellow painted kerb stones (a road_kerb paint style; as cp05)",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "protest_tent_stage",
+    "source": "code_model",
+    "zones": ["CP-06"],
+    "what": "a protest tent of tarps with a low stage and a microphone stand; stall_tarp (set PD-01) stands in until then",
+    "for": "P2-308 polish batch"
+   },
+   {"kind": "tree_ring_bricks", "source": "code_model", "zones": ["CP-07"], "what": "painted brick rings round tree pits (as cp05)", "for": "P2-308 polish batch"}
+  ],
+  "trades_new": [
+   {"trade": "electronics", "card": "tex_room_janpath_electronics_net", "night": "tex_room_janpath_electronics_night", "zones": ["CP-04"]},
+   {"trade": "handicrafts", "card": "tex_room_janpath_handicrafts_net", "night": "tex_room_janpath_handicrafts_night", "zones": ["CP-04", "CP-05"]},
+   {"trade": "stoles", "card": "tex_room_janpath_stoles_net", "night": "tex_room_janpath_stoles_night", "zones": ["CP-04", "CP-05"]}
+  ]
  }
 }

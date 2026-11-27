@@ -540,5 +540,104 @@
     }
    }
   }
+ },
+ "CP-04": {
+  "_note": "Patal Bazaar and the Janpath mouth (P2-595, block sheet: an underground market under a park; anchor the sunken dome and the stair mouths in the lawn; M12 phone unlock, M55). box_km: the two CP-04 tiles -5_-8 and -4_-8 (x -1.25 to -0.75, y 1.75 to 2.0). The lawn has no walkable piece, so its views stand on the footways of the Radial Road and the Outer Circle and look in. The study: harness/data/blueprints/janpath.json place cp04. Check: node tools/plots/zone_ground.mjs --zone CP-04.",
+  "area": "janpath",
+  "box_km": [-1.25, -0.75, 1.75, 2],
+  "views": [["cp04_top", -378.4, -1407.8, -1, 320], ["cp04_dome_lawn", -356.9, -1494.8, 285, 1.7], ["cp04_stair_janpath", -356.9, -1487.8, 345, 1.7], ["cp04_stair_outer", -398.4, -1434.8, 0, 1.7], ["cp04_janpath_north", -364.9, -1332.8, 2, 1.7], ["cp04_janpath_south", -328.4, -1405.8, 182, 1.7], ["cp04_circle_mouth", -313.4, -1425.8, 262, 1.7], ["cp04_sansad_corner", -490.4, -1467.8, 110, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no CP-04 rings yet: the CP-04 dressing task draws cp04_janpath along both footpaths and the median of Janpath from y 1.783 to the circle (2 x 105 m) and cp04_park along the inner footways of the Outer Circle and the Radial Road round the park (about 430 m); until then zone_report finds nothing to count.",
+   "cp04_janpath": {"group": "janpath", "m": 210},
+   "cp04_park": {"group": "park", "m": 430}
+  },
+  "places": ["cp04_stair_mouths"],
+  "report": {"blueprint": "cp04", "file": "harness/reports/zones/CP-04_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-04 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp04 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp04_dome_lawn": "park",
+     "cp04_stair_janpath": "park",
+     "cp04_stair_outer": "park",
+     "cp04_janpath_north": "footpath",
+     "cp04_janpath_south": "road",
+     "cp04_circle_mouth": "road",
+     "cp04_sansad_corner": "park"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day the Gate 1 walk of cp04_day_p1 (2023), dusk Janpath after rain (cp04_dusk_p1, 2022), night CP at night (cp04_night_p1, 2026); the market shuts at about 21:00",
+    "ranges": {
+     "day": {"park": [10, 50, 3], "footpath": [8, 35, 3], "road": [3, 20, 0]},
+     "dusk": {"park": [10, 45, 2], "footpath": [5, 30, 2], "road": [2, 15, 0]},
+     "night": {"park": [2, 20, 0], "footpath": [2, 15, 0], "road": [0, 10, 0]}
+    }
+   }
+  }
+ },
+ "CP-06": {
+  "_note": "Jantar Mantar and the protest road (P2-595, block sheet: the observatory, the protest site, police HQ on Jai Singh Road; anchor the red instruments and the banners tied to the railings). box_km: the two CP-06 tiles -6_-6 and -6_-7 (x -1.5 to -1.25, y 1.25 to 1.75); the observatory compound runs east past the box, so its views look in from the west. The study: harness/data/blueprints/jantar_mantar.json place cp06. Check: node tools/plots/zone_ground.mjs --zone CP-06.",
+  "area": "jantar_mantar",
+  "box_km": [-1.5, -1.25, 1.25, 1.75],
+  "views": [["cp06_top", -738.4, -1032.8, -1, 320], ["cp06_instruments", -716.7, -1128.7, 100, 1.7], ["cp06_gate", -714.9, -1010.8, 45, 1.7], ["cp06_protest_road", -708.9, -932.8, 357, 1.7], ["cp06_protest_south", -707.4, -812.8, 2, 1.7], ["cp06_sansad_taxis", -787.8, -1048.3, 35, 1.7], ["cp06_jai_singh_hq", -765.5, -1118.3, 290, 1.7], ["cp06_palika_kendra", -663.9, -1223.5, 290, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no CP-06 rings yet: the CP-06 dressing task draws cp06_sansad along both verges of Sansad Marg in the box (2 x 450 m) and cp06_protest along both kerbs of Jantar Mantar Road from y 1.30 to 1.46 (2 x 160 m); until then zone_report finds nothing to count.",
+   "cp06_sansad": {"group": "sansad", "m": 900},
+   "cp06_protest": {"group": "protest", "m": 320}
+  },
+  "places": ["cp06_protest_site"],
+  "report": {"blueprint": "cp06", "file": "harness/reports/zones/CP-06_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-06 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp06 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp06_instruments": "road",
+     "cp06_gate": "footpath",
+     "cp06_protest_road": "road",
+     "cp06_protest_south": "road",
+     "cp06_sansad_taxis": "road",
+     "cp06_jai_singh_hq": "road",
+     "cp06_palika_kendra": "road"
+    },
+    "_ranges": "[min, max] people in view on a protest day (M56 sets the crowd; a quiet day sits at the low end): day cp06_day_p1, p2 (2022, thin footways), dusk cp06_dusk_p1 (2026-07-21, the crowd at 19:34), night the road after the crowd",
+    "ranges": {
+     "day": {"road": [5, 60, 0], "footpath": [5, 30, 1]},
+     "dusk": {"road": [10, 80, 0], "footpath": [3, 25, 0]},
+     "night": {"road": [0, 20, 0], "footpath": [0, 8, 0]}
+    }
+   }
+  }
+ },
+ "CP-07": {
+  "_note": "Agrasen ki Baoli and the Hailey lanes (P2-595, block sheet: a stepwell between office towers; anchor the steps going down into the dark; M02 hide-out). box_km: the one CP-07 tile -2_-6 (x -0.5 to -0.25, y 1.25 to 1.5). Area janpath until the CP-07 fronts task draws agrasen_baoli_hailey_lanes (no drawn area yet; every board view carries zone CP-07). The stair head stands at the box north edge, so cp07_gate_yard looks south down the axis from y 1.496. The study: harness/data/blueprints/janpath.json place cp07. Check: node tools/plots/zone_ground.mjs --zone CP-07.",
+  "area": "janpath",
+  "box_km": [-0.5, -0.25, 1.25, 1.5],
+  "views": [["cp07_top", 191.6, -972.8, -1, 320], ["cp07_hailey_road", 216.6, -887.8, 64, 1.7], ["cp07_banga_bhawan", 249.6, -915.8, 200, 1.7], ["cp07_lane_mouth", 189.1, -894.8, 340, 1.7], ["cp07_rim_south", 166.1, -955.8, 20, 1.7], ["cp07_lane_rim", 172.1, -987.8, 95, 1.7], ["cp07_gate_yard", 183.1, -1028.8, 175, 1.7], ["cp07_hailey_east", 333.7, -945.8, 244, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no CP-07 rings yet: the CP-07 dressing task draws cp07_hailey along both verges of Hailey Road in the box (2 x 300 m) and cp07_lane along Hailey Lane (150 m); until then zone_report finds nothing to count.",
+   "cp07_hailey": {"group": "hailey", "m": 600},
+   "cp07_lane": {"group": "lane", "m": 150}
+  },
+  "places": ["cp07_baoli_gate"],
+  "report": {"blueprint": "cp07", "file": "harness/reports/zones/CP-07_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-07 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp07 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {"no_car": {"ring": "cp07_lane", "deny": ["car"]}},
+   "row10": {
+    "views": {
+     "cp07_hailey_road": "road",
+     "cp07_banga_bhawan": "road",
+     "cp07_lane_mouth": "lane",
+     "cp07_rim_south": "lane",
+     "cp07_lane_rim": "lane",
+     "cp07_gate_yard": "lane",
+     "cp07_hailey_east": "road"
+    },
+    "_ranges": "[min, max] people in view: day C1 to C3 (2022, an empty morning) and C8 to C12 (visitors in the baoli), dusk staff leaving the towers, night the baoli closed (the M02 night visit is empty)",
+    "ranges": {"day": {"road": [0, 10, 0], "lane": [3, 25, 0]}, "dusk": {"road": [2, 15, 0], "lane": [2, 15, 0]}, "night": {"road": [0, 5, 0], "lane": [0, 3, 0]}}
+   }
+  }
  }
 }
