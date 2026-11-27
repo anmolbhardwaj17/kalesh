@@ -4,6 +4,9 @@
 // half width), beside it (the footway or shop-front walk, at most `reach` metres past its edge) or off the walkable map.
 // A zone study checks its new views with it before they go on the board: every eye view must stand on walkable ground
 // and inside box_km. The top view is in the air; its ground point is printed and only box_km counts.
+// A mission set zone (reach S) whose box holds only set pieces names them in its record: `walk_status: ["set"]` adds
+// that status to the walkable ones for that zone only (ROAD_RULES.md: inside a mission set the paths are set pieces,
+// walked in its mission; P2-600 PD-S1). Only 'set' may be added; closed and backdrop never count.
 //
 // usage: node tools/plots/zone_ground.mjs --zone <id> [--json]
 //   --zone <id>   a zone of harness/data/zone_views.json (PD-01, PD-02, ...)
@@ -22,6 +25,8 @@ export const NETWORK_FILE = 'harness/design/map/roads/final_network.json';
 export const REACH_M = 6;
 /** Piece statuses a walker may stand on (ROAD_RULES.md section 21: backdrop and closed are shut at their mouths). */
 export const WALK_STATUS = ['open', 'drive'];
+/** Statuses a zone record may add with walk_status (a mission set's own paths). */
+export const ZONE_EXTRA_STATUS = ['set'];
 
 export const USAGE = `usage: node tools/plots/zone_ground.mjs --zone <id> [--json]
   --zone <id>   a zone of harness/data/zone_views.json (PD-01, PD-02, ...)
@@ -54,16 +59,16 @@ export function segDistM(p, a, b) {
 }
 
 /** A piece a walker may stand on: ground level, open to walkers, not closed and not a backdrop. */
-export const walkable = (pc) => pc && pc.level === 0 && WALK_STATUS.includes(pc.status) && !!pc.access?.foot && Array.isArray(pc.pts) && pc.pts.length > 1;
+export const walkable = (pc, statuses = WALK_STATUS) => pc && pc.level === 0 && statuses.includes(pc.status) && !!pc.access?.foot && Array.isArray(pc.pts) && pc.pts.length > 1;
 
 /**
  * The ground under one point (game km): {cls, ok, piece, name, pattern, dM, halfM} with cls 'on <pattern>' (inside the
  * half width), 'beside <pattern>' (footway, at most reach m past the edge) or 'off the walkable map'.
  */
-export function groundOf(km, pieces, { reach = REACH_M } = {}) {
+export function groundOf(km, pieces, { reach = REACH_M, statuses = WALK_STATUS } = {}) {
   let best = null;
   for (const pc of pieces) {
-    if (!walkable(pc)) continue;
+    if (!walkable(pc, statuses)) continue;
     const half = (Number(pc.widthM) || 0) / 2;
     let d = Infinity;
     for (let i = 1; i < pc.pts.length; i++) d = Math.min(d, segDistM(km, pc.pts[i - 1], pc.pts[i]));
@@ -71,20 +76,27 @@ export function groundOf(km, pieces, { reach = REACH_M } = {}) {
     if (!best || past < best.past) best = { pc, d, half, past };
   }
   if (!best) return { cls: 'off the walkable map', ok: false, piece: null, name: null, pattern: null, dM: null, halfM: null };
-  const pattern = best.pc.pattern || best.pc.kind || 'piece';
+  const pattern = `${best.pc.pattern || best.pc.kind || 'piece'}${WALK_STATUS.includes(best.pc.status) ? '' : ` (${best.pc.status} piece)`}`;
   const cls = best.past <= 0 ? `on ${pattern}` : best.past <= reach ? `beside ${pattern}` : 'off the walkable map';
   return { cls, ok: best.past <= reach, piece: best.pc.id, name: best.pc.name || best.pc.realName || '', pattern, dM: Math.round(best.d * 10) / 10, halfM: best.half };
+}
+
+/** The walkable statuses of a zone record: WALK_STATUS plus the allowed ones of its walk_status (others are ignored). */
+export function zoneStatuses(zone) {
+  const extra = Array.isArray(zone?.walk_status) ? zone.walk_status.filter((s) => ZONE_EXTRA_STATUS.includes(s)) : [];
+  return [...WALK_STATUS, ...extra];
 }
 
 /** One row per view of a zone record: {name, top, km, inBox, ground, ok}. An eye view needs walkable ground and box_km. */
 export function zoneGround(zone, pieces, { offset, reach = REACH_M } = {}) {
   const b = zone.box_km;
+  const statuses = zoneStatuses(zone);
   const near = pieces.filter((pc) => Array.isArray(pc?.pts) && pc.pts.some(([x, y]) => x > b[0] - 0.05 && x < b[1] + 0.05 && y > b[2] - 0.05 && y < b[3] + 0.05));
   return zone.views.map(([name, x, z, heading, h]) => {
     const km = worldToKm(x, z, offset);
     const inBox = km[0] >= b[0] && km[0] <= b[1] && km[1] >= b[2] && km[1] <= b[3];
     const top = heading === -1;
-    const ground = groundOf(km, near, { reach });
+    const ground = groundOf(km, near, { reach, statuses });
     return { name, top, heightM: h, km, inBox, ground, ok: inBox && (top || ground.ok) };
   });
 }
@@ -106,7 +118,8 @@ function main(argv) {
   const rows = zoneGround(z.zone, net.pieces || [], { offset: tileOffset(ROOT) });
   if (a.json) console.log(JSON.stringify(rows, null, 1));
   else {
-    console.log(`zone ${z.id} (${z.zone.area}), box_km ${JSON.stringify(z.zone.box_km)}, ${rows.length} views on ${NETWORK_FILE}:`);
+    const st = zoneStatuses(z.zone);
+    console.log(`zone ${z.id} (${z.zone.area}), box_km ${JSON.stringify(z.zone.box_km)}, ${rows.length} views on ${NETWORK_FILE}${st.length > WALK_STATUS.length ? ` (mission set: ${st.slice(WALK_STATUS.length).join(', ')} pieces count as ground)` : ''}:`);
     for (const r of rows) console.log(`  ${rowLine(r)}`);
     console.log(`${rows.filter((r) => r.ok).length} of ${rows.length} views ok`);
   }
