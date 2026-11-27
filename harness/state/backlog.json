@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T04:07:35.236Z",
+  "updated": "2026-11-27T04:09:09.510Z",
   "phases": [
     {
       "id": "P0",
@@ -21707,12 +21707,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T02:25:09.349Z",
       "type": "bug",
-      "started": "2026-11-27T02:25:59.531Z"
+      "started": "2026-11-27T02:25:59.531Z",
+      "done": "2026-11-27T04:09:09.493Z",
+      "summary": "Baked store reads off the main thread load on a short-lived plain Thread: ResourceLoader.load on a WorkerThreadPool thread leaks a load token in Godot 4.7.2 and a second load returns null, which rebuilt landmarks in script. test_worker_safety now reads an entry twice on a worker (hit >= 2, stale 0): failed before, passes after. Builder: npm test ok (730 s). Checked (orchestrator): godot test ok, no PagedAllocator error",
+      "commit": "64051e40"
     },
     {
       "id": "P2-524",
