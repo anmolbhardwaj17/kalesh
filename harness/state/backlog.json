@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T01:19:33.754Z",
+  "updated": "2026-11-27T01:20:05.714Z",
   "phases": [
     {
       "id": "P0",
@@ -16471,8 +16471,8 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "From P2-326: at full lock the front arm legs dip up to 2.6 cm into the inner tyre sidewall at ride and 4 cm in bump (counted in test_rig): fix with geometry or a steering stop before the street drive."
       ],
@@ -16480,7 +16480,8 @@
       "model": "opus",
       "type": "system",
       "lane": "cars",
-      "order": 70
+      "order": 70,
+      "started": "2026-11-27T01:20:05.714Z"
     },
     {
       "id": "P2-343",
@@ -20635,12 +20636,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-26T21:47:54.618Z",
       "type": "tooling",
-      "order": 10
+      "order": 10,
+      "started": "2026-11-27T01:20:02.371Z"
     },
     {
       "id": "P2-484",
