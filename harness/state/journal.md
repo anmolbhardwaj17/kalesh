@@ -1237,3 +1237,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:08 mentor message mmwzmhhut handled (triage direction): Yes. The Mercedes import (P2-568) is running now; it will also become the car you start in. I refresh your play copy the moment it merges.
 - 2026-11-28 05:09 [P2-442] edited: desc+
 - 2026-11-28 05:09 [P2-442] edited: accept+
+- 2026-11-28 05:09 replan RP-129 from note mmwzmim0i: applied: P2-442 widened to every tall structure
+- 2026-11-28 05:09 mentor message mmwzmim0i handled (triage direction): Yes, a task exists (P2-442, aviation lights). It only covered temple spires, so I widened it to all tall buildings, towers, masts and chimneys: red lamps on the top corners, blinking in sync, seen from far.

@@ -1595,6 +1595,18 @@
         "by": "orchestrator",
         "note": "P2-568 also makes the W126 the default player car with no --vehicle arg; play copy refreshed on merge"
       }
+    },
+    {
+      "id": "RP-129",
+      "msg": "mmwzmim0i",
+      "text": "also these tall building have this beacon red dot on their top some tall buildings or monuments which blink , do we have plan to add them",
+      "at": "2026-11-27T23:39:52.678Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:39:52.678Z",
+        "by": "orchestrator",
+        "note": "P2-442 widened to every tall structure"
+      }
     }
   ]
 }
