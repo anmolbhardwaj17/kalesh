@@ -1,0 +1,496 @@
+{
+ "area": "kashmere_gate_purza_bazaar",
+ "note": "Invented sign names for Kashmere Gate and Purza Bazaar (KG-02): the motor parts market on Lothian and Nicholson Roads by the old gate. Parts, bearings, tyres, batteries, oil, workshops, transport agents and the tea and food that feed them (P2-586).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Sharma Motor Parts",
+    "deva": "शर्मा मोटर पार्ट्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "New Punjab Auto Stores",
+    "deva": "न्यू पंजाब ऑटो स्टोर्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Kashmere Auto Agency",
+    "deva": "कश्मीरी ऑटो एजेंसी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Gulati Spares House",
+    "deva": "गुलाटी स्पेयर्स हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Lothian Motor Corporation"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Anand Diesel Parts",
+    "deva": "आनंद डीज़ल पार्ट्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Jain Tractor Spares",
+    "deva": "जैन ट्रैक्टर स्पेयर्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Raunak Truck Parts",
+    "deva": "रौनक ट्रक पार्ट्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Chawla Clutch and Brake",
+    "deva": "चावला क्लच एंड ब्रेक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Delhi Gear Box House",
+    "deva": "दिल्ली गियर बॉक्स हाउस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Mehra Radiator Works",
+    "deva": "मेहरा रेडियेटर वर्क्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "auto_parts",
+   "text": {
+    "latn": "Sethi Leaf Spring Co."
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bearings",
+   "text": {
+    "latn": "Bhatia Bearing Company",
+    "deva": "भाटिया बेयरिंग कंपनी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bearings",
+   "text": {
+    "latn": "Kohli Ball Bearings"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bearings",
+   "text": {
+    "latn": "Star Bearing Traders",
+    "deva": "स्टार बेयरिंग ट्रेडर्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bearings",
+   "text": {
+    "latn": "Uttam Oil Seal House"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bearings",
+   "text": {
+    "latn": "Arora Bush and Bearing",
+    "deva": "अरोड़ा बुश एंड बेयरिंग"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tyres",
+   "text": {
+    "latn": "Gill Tyre House",
+    "deva": "गिल टायर हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tyres",
+   "text": {
+    "latn": "Ganpati Tube and Tyre",
+    "deva": "गणपति ट्यूब एंड टायर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tyres",
+   "text": {
+    "latn": "Retreading Works Kashmere Gate"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tyres",
+   "text": {
+    "latn": "Balaji Tyre Point",
+    "deva": "बालाजी टायर पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tyres",
+   "text": {
+    "latn": "Puncture Repair Here",
+    "deva": "पंक्चर यहाँ लगाया जाता है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "batteries",
+   "text": {
+    "latn": "Power House Batteries",
+    "deva": "पावर हाउस बैटरीज़"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "batteries",
+   "text": {
+    "latn": "Sunder Battery Service",
+    "deva": "सुंदर बैटरी सर्विस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "batteries",
+   "text": {
+    "latn": "Jyoti Inverter and Battery"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "lubricants",
+   "text": {
+    "latn": "Khanna Oil Traders",
+    "deva": "खन्ना ऑयल ट्रेडर्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lubricants",
+   "text": {
+    "latn": "Grease and Mobil Oil Depot",
+    "deva": "ग्रीस एवं मोबिल ऑयल डिपो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "lubricants",
+   "text": {
+    "latn": "Ratan Lubricants"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "workshop",
+   "text": {
+    "latn": "Pappu Denting Painting",
+    "deva": "पप्पू डेंटिंग पेंटिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "workshop",
+   "text": {
+    "latn": "Lucky Motor Workshop",
+    "deva": "लकी मोटर वर्कशॉप"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "workshop",
+   "text": {
+    "latn": "Ustad Engine Repair",
+    "deva": "उस्ताद इंजन रिपेयर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "workshop",
+   "text": {
+    "latn": "Rehman Welding Works",
+    "deva": "रहमान वेल्डिंग वर्क्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "workshop",
+   "text": {
+    "latn": "Self Dynamo Rewinding",
+    "deva": "सेल्फ डायनमो रिवाइंडिंग"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "workshop",
+   "text": {
+    "latn": "Lathe Machine Work Done Here"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "hardware",
+   "text": {
+    "latn": "Goyal Nut Bolt Store",
+    "deva": "गोयल नट बोल्ट स्टोर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hardware",
+   "text": {
+    "latn": "Mittal Hardware and Tools",
+    "deva": "मित्तल हार्डवेयर एंड टूल्स"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hardware",
+   "text": {
+    "latn": "Chabra Pipe Fittings"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "hardware",
+   "text": {
+    "latn": "Ajanta Rubber Goods",
+    "deva": "अजंता रबर गुड्स"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Jammu Kashmir Roadways Agency",
+    "deva": "जम्मू कश्मीर रोडवेज़ एजेंसी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Himgiri Goods Carrier",
+    "deva": "हिमगिरि गुड्स कैरियर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Parcel Booking Office",
+    "deva": "पार्सल बुकिंग ऑफिस"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Loading Tempo Available",
+    "deva": "लोडिंग टेम्पो उपलब्ध"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Raju Tea Stall",
+    "deva": "राजू टी स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Bhai Ji Chai Point",
+    "deva": "भाई जी चाय पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Mohan Kulhad Chai",
+    "deva": "मोहन कुल्हड़ चाय"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Amritsari Kulcha Corner",
+    "deva": "अमृतसरी कुल्चा कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Gupta Chole Bhature",
+    "deva": "गुप्ता छोले भटूरे"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Kashmere Gate Bhojnalaya",
+    "deva": "कश्मीरी गेट भोजनालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Sardar Ji Paratha",
+    "deva": "सरदार जी परांठा"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Bengali Mishti Ghar",
+    "deva": "बंगाली मिष्टी घर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Jagdish Book Depot",
+    "deva": "जगदीश बुक डिपो"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "books",
+   "text": {
+    "latn": "Students Photostat and Binding",
+    "deva": "स्टूडेंट्स फ़ोटोस्टेट एंड बाइंडिंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Parking Tow Away Zone",
+    "deva": "नो पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Wholesale Only",
+    "deva": "केवल थोक"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Goods Once Sold Will Not Be Taken Back",
+    "deva": "बिका हुआ माल वापस नहीं होगा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Beware of Pickpockets",
+    "deva": "जेबकतरों से सावधान"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Cash Only No Udhaar",
+    "deva": "उधार बंद है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Market Closed on Sunday",
+    "deva": "रविवार बंद"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Old City Gate Protected Monument"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Bansal General Store",
+    "deva": "बंसल जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Nicholson Medical Hall"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "mobile",
+   "text": {
+    "latn": "Sai Mobile Recharge",
+    "deva": "साईं मोबाइल रिचार्ज"
+   },
+   "weight": 1
+  }
+ ]
+}
