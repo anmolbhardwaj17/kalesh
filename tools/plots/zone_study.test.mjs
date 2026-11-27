@@ -273,3 +273,241 @@ describe('B1 zone sheets PD-04, PD-05, PD-06 (P2-594)', () => {
     });
   }
 });
+
+// The B5 zone sheets (P2-595): places cp04 and cp07 of janpath.json and cp06 of jantar_mantar.json, the batch delta
+// b5_delta, their facts, fixed views and board views, and the draft plan harness/state/plan_B5.json.
+describe('B5 zone sheets CP-04, CP-06, CP-07 (P2-595)', () => {
+  const zvAll = readJ('harness/data/zone_views.json');
+  const bm = readJ('harness/data/benchmark.json').views;
+  const jp = readJ('harness/data/blueprints/janpath.json');
+  const jm = readJ('harness/data/blueprints/jantar_mantar.json');
+  const d = jp.b5_delta;
+  const known = new Set(Object.keys(lib.kinds ? (Array.isArray(lib.kinds) ? Object.fromEntries(lib.kinds.map((k) => [k.id || k.kind, 1])) : lib.kinds) : {}));
+  const pd01 = lib.sets['PD-01'].kinds;
+
+  it('neither blueprint draws anything yet; the batch delta names at most 6 new kinds, none in the library, each with a known source', () => {
+    for (const b of [jp, jm]) {
+      expect(b.blocks).toEqual([]);
+      expect(b.restyle).toBeUndefined();
+      expect(b.clear).toBeUndefined();
+    }
+    expect(jm.area).toBe('jantar_mantar');
+    expect(d.zone).toBeUndefined();
+    expect(d.props.length).toBeLessThanOrEqual(6);
+    for (const x of [...d.props, ...d.library, ...d.polish]) {
+      expect(Object.keys(lib.sources), x.kind).toContain(x.source);
+      expect(pd01, x.kind).not.toContain(x.kind);
+    }
+    for (const x of d.props) expect(known.has(x.kind), `${x.kind} is already a library kind`).toBe(false);
+    for (const x of d.library) expect(known.has(x.kind), `${x.kind} is no library kind`).toBe(true);
+    for (const t of d.trades_new) expect(t.card).toBe(`tex_room_janpath_${t.trade}_net`);
+  });
+
+  for (const [zone, key, bp, area, factsFile] of [
+    ['CP-04', 'cp04', jp, 'janpath', 'janpath'],
+    ['CP-06', 'cp06', jm, 'jantar_mantar', 'jantar_mantar'],
+    ['CP-07', 'cp07', jp, 'janpath', 'janpath'],
+  ]) {
+    describe(`${zone} (${key})`, () => {
+      const place = bp[key];
+      const zv = zvAll[zone];
+      const facts = readJ(`harness/design/areas/${factsFile}_layout_facts.json`);
+      it('the place names its zone and task; every section piece is in the signed network with its signed width; tiles and a dated or wanted photo', () => {
+        expect(place).toMatchObject({ zone, task: 'P2-595' });
+        expect(zv.report.blueprint).toBe(key);
+        expect(zv.area).toBe(area);
+        for (const l of place.section.lanes) {
+          for (const id of l.pieces) expect(pieceOf(id), id).toBeTruthy();
+          const ws = l.pieces.map((id) => pieceOf(id).widthM);
+          expect(Array.isArray(l.width_m) ? [Math.min(...ws), Math.max(...ws)] : [ws[0], ws[0]], l.lane).toEqual(Array.isArray(l.width_m) ? l.width_m : [l.width_m, l.width_m]);
+          expect(l.tile.length, l.lane).toBeGreaterThan(0);
+          expect(l.photo, l.lane).toMatch(/\d{4}-\d{2}-\d{2}|wanted/);
+        }
+      });
+      it('every per100m kind outside PD-01 is on the batch delta, its own delta names only batch kinds, every trade has its card', () => {
+        const listed = new Set([...d.props, ...d.library, ...d.polish].map((x) => x.kind));
+        for (const [g, rows] of Object.entries(place.per100m.props)) {
+          if (g.startsWith('_')) continue;
+          const flat = g === 'once' ? Object.values(rows).flatMap((o) => Object.entries(o)) : Object.entries(rows);
+          for (const [k, r] of flat) {
+            if (k.startsWith('_')) continue;
+            if (Array.isArray(r)) expect(r[0] <= r[1], `${g} ${k}`).toBe(true);
+            if (!pd01.includes(k)) expect(listed.has(k), `${g} ${k} outside PD-01 and not on b5_delta`).toBe(true);
+          }
+        }
+        for (const k of [...place.delta.props, ...place.delta.library, ...place.delta.polish]) expect(listed.has(k), k).toBe(true);
+        for (const t of place.trades.rows) expect(t.card, t.trade).toMatch(t.new ? new RegExp(`^tex_room_janpath_${t.trade}_net$`) : /^tex_room_[a-z_]+_net$/);
+        for (const t of place.trades.rows.filter((x) => x.new)) expect(t.night, t.trade).toBe(`tex_room_janpath_${t.trade}_night`);
+        for (const p of place.plots) for (const tr of p.trades) expect(place.trades.rows.map((r) => r.trade), `${p.id} ${tr}`).toContain(tr);
+      });
+      it('6 to 8 eye views and 1 top view inside box_km; the board carries every view in three lights at 15, 19 and 22', () => {
+        const eye = zv.views.filter((v) => v[3] >= 0);
+        expect(eye.length).toBeGreaterThanOrEqual(6);
+        expect(eye.length).toBeLessThanOrEqual(8);
+        expect(zv.views.filter((v) => v[3] === -1)).toHaveLength(1);
+        const [x0, x1, y0, y1] = zv.box_km;
+        for (const v of zv.views) {
+          const kx = (v[1] - 621.6) / 1000, ky = (467.2 - v[2]) / 1000;
+          expect(kx >= x0 && kx <= x1 && ky >= y0 && ky <= y1, v[0]).toBe(true);
+        }
+        const mine = bm.filter((v) => v.zone === zone);
+        expect(mine.map((v) => v.id).sort()).toEqual(zv.views.flatMap((v) => ['day', 'dusk', 'night'].map((l) => `${v[0]}_${l}`)).sort());
+        for (const v of mine) {
+          expect(v.id.startsWith(`${key}_`)).toBe(true);
+          expect(v.area).toBe(area);
+          expect({ day: 15, dusk: 19, night: 22 }[v.id.split('_').pop()]).toBe(v.time);
+          expect(v.real.length).toBeGreaterThan(0);
+          for (const r of v.real) expect(fs.existsSync(path.join(ROOT, r.file)), r.file).toBe(true);
+        }
+      });
+      it('the facts file lists the zone and carries at least 3 of its facts with check null', () => {
+        expect(facts.zones).toContain(zone);
+        const own = facts.facts.filter((x) => x.id.startsWith(`${key}_`));
+        expect(own.length).toBeGreaterThanOrEqual(3);
+        for (const x of own) expect(x).toMatchObject({ check: null });
+      });
+    });
+  }
+
+  it('plan_B5.json: build and gate tasks for the four zones, each with 3 to 5 acceptance lines, its fixed views named, deps inside the plan or real ids', () => {
+    const plan = readJ('harness/state/plan_B5.json');
+    expect(plan).toMatchObject({ batch: 'B5', task: 'P2-595' });
+    const refs = new Set(plan.tasks.map((t) => t.ref));
+    for (const r of ['B5-PROPS', 'B5-LIGHTS', 'B5-GATE']) expect(refs.has(r), r).toBe(true);
+    const views = new Set(['CP-04', 'CP-05', 'CP-06', 'CP-07'].flatMap((z) => zvAll[z].views.map((v) => v[0])));
+    for (const t of plan.tasks) {
+      expect(t.accept.length, t.ref).toBeGreaterThanOrEqual(3);
+      expect(t.accept.length, t.ref).toBeLessThanOrEqual(5);
+      expect([...views].some((v) => t.accept.join(' ').includes(v)), `${t.ref} names a fixed view`).toBe(true);
+      for (const dep of t.deps) expect(refs.has(dep) || /^P2-\d+$/.test(dep), `${t.ref} dep ${dep}`).toBe(true);
+    }
+    for (const z of ['cp04', 'cp05', 'cp06', 'cp07']) for (const s of ['F', 'A', 'D', 'L']) expect(refs.has(`B5-${z.toUpperCase()}-${s}`), `${z} ${s}`).toBe(true);
+  });
+});
+
+// The B2 zone sheets (P2-596): place pd03 of chandni_chowk_main.json, places pd09 and pd10 of chandni_chowk_galis.json
+// (kept there until their fronts tasks draw bazaar_dastarkhwan and sitara_itwar_bazaar), the batch delta b2_delta, their
+// facts, fixed views and board views, and the draft plan harness/state/plan_B2.json.
+describe('B2 zone sheets PD-03, PD-09, PD-10 (P2-596)', () => {
+  const zvAll = readJ('harness/data/zone_views.json');
+  const bm = readJ('harness/data/benchmark.json').views;
+  const main = readJ('harness/data/blueprints/chandni_chowk_main.json');
+  const galis = readJ('harness/data/blueprints/chandni_chowk_galis.json');
+  const d = galis.b2_delta;
+  const known = new Set(Object.keys(lib.kinds ? (Array.isArray(lib.kinds) ? Object.fromEntries(lib.kinds.map((k) => [k.id || k.kind, 1])) : lib.kinds) : {}));
+  const pd01 = lib.sets['PD-01'].kinds;
+  // kinds planned by an earlier delta that B2 only uses
+  const planned = new Set([
+    ...main.pd02.delta.props.map((x) => x.kind),
+    ...galis.pd07.delta.props.map((x) => x.kind),
+    ...galis.b1_delta.props.map((x) => x.kind),
+  ]);
+
+  it('galis still draws nothing and main only what it drew before; the batch delta names at most 6 new kinds, none in the library, each with a known source; shared kinds are planned elsewhere', () => {
+    expect(galis.blocks).toEqual([]);
+    expect(galis.restyle).toBeUndefined();
+    expect(galis.clear).toBeUndefined();
+    expect(main.pd03.zone).toBe('PD-03');
+    expect(d.zone).toBeUndefined();
+    expect(d.props.length).toBeLessThanOrEqual(6);
+    for (const x of [...d.props, ...d.library, ...d.polish]) {
+      expect(Object.keys(lib.sources), x.kind).toContain(x.source);
+      expect(pd01, x.kind).not.toContain(x.kind);
+    }
+    for (const x of d.props) expect(known.has(x.kind) || planned.has(x.kind), `${x.kind} is already a library or planned kind`).toBe(false);
+    for (const x of d.library) expect(known.has(x.kind), `${x.kind} is no library kind`).toBe(true);
+    for (const x of d.shared) expect(planned.has(x.kind), `${x.kind} is not planned by pd02, pd07 or b1`).toBe(true);
+    for (const t of d.trades_new) expect(t.card).toBe(`tex_room_${t.area}_${t.trade}_net`);
+    expect(d.props.map((x) => x.kind)).not.toContain('sunehri_masjid');
+  });
+
+  for (const [zone, key, bp, area] of [
+    ['PD-03', 'pd03', main, 'chandni_chowk_main'],
+    ['PD-09', 'pd09', galis, 'chandni_chowk_galis'],
+    ['PD-10', 'pd10', galis, 'chandni_chowk_galis'],
+  ]) {
+    describe(`${zone} (${key})`, () => {
+      const place = bp[key];
+      const zv = zvAll[zone];
+      const facts = readJ(`harness/design/areas/${area}_layout_facts.json`);
+      it('the place names its zone and task; every section piece is in the signed network with its signed width; tiles and a dated or wanted photo', () => {
+        expect(place).toMatchObject({ zone, task: 'P2-596' });
+        expect(zv.report.blueprint).toBe(key);
+        expect(zv.area).toBe(area);
+        for (const l of place.section.lanes) {
+          for (const id of l.pieces) expect(pieceOf(id), id).toBeTruthy();
+          const ws = l.pieces.map((id) => pieceOf(id).widthM);
+          expect([Math.min(...ws), Math.max(...ws)], l.lane).toEqual(Array.isArray(l.width_m) ? l.width_m : [l.width_m, l.width_m]);
+          expect(l.tile.length, l.lane).toBeGreaterThan(0);
+          expect(l.photo, l.lane).toMatch(/\d{4}-\d{2}-\d{2}|wanted/);
+        }
+      });
+      it('every per100m kind outside PD-01 is on the batch delta, its own delta names only batch kinds, every trade has its card', () => {
+        const listed = new Set([...d.props, ...d.library, ...d.polish, ...d.shared].map((x) => x.kind));
+        for (const [g, rows] of Object.entries(place.per100m.props)) {
+          if (g.startsWith('_')) continue;
+          const flat = g === 'once' ? Object.values(rows).flatMap((o) => Object.entries(o)) : Object.entries(rows);
+          for (const [k, r] of flat) {
+            if (k.startsWith('_')) continue;
+            if (Array.isArray(r)) expect(r[0] <= r[1], `${g} ${k}`).toBe(true);
+            if (!pd01.includes(k)) expect(listed.has(k), `${g} ${k} outside PD-01 and not on b2_delta`).toBe(true);
+          }
+        }
+        for (const k of [...place.delta.props, ...place.delta.library, ...place.delta.polish, ...place.delta.shared]) expect(listed.has(k), k).toBe(true);
+        for (const t of place.trades.rows) expect(t.card, t.trade).toMatch(t.new ? new RegExp(`^tex_room_${area}_${t.trade}_net$`) : /^tex_room_[a-z_]+_net$/);
+        for (const t of place.trades.rows.filter((x) => x.new)) expect(t.night, t.trade).toBe(`tex_room_${area}_${t.trade}_night`);
+        for (const p of place.plots) for (const tr of p.trades) expect(place.trades.rows.map((r) => r.trade), `${p.id} ${tr}`).toContain(tr);
+      });
+      it('6 to 8 eye views and 1 top view inside box_km; the board carries every view in three lights at 15, 19 and 22', () => {
+        const eye = zv.views.filter((v) => v[3] >= 0);
+        expect(eye.length).toBeGreaterThanOrEqual(6);
+        expect(eye.length).toBeLessThanOrEqual(8);
+        expect(zv.views.filter((v) => v[3] === -1)).toHaveLength(1);
+        const [x0, x1, y0, y1] = zv.box_km;
+        for (const v of zv.views) {
+          const kx = (v[1] - 621.6) / 1000, ky = (467.2 - v[2]) / 1000;
+          expect(kx >= x0 && kx <= x1 && ky >= y0 && ky <= y1, v[0]).toBe(true);
+        }
+        const mine = bm.filter((v) => v.zone === zone);
+        expect(mine.map((v) => v.id).sort()).toEqual(zv.views.flatMap((v) => ['day', 'dusk', 'night'].map((l) => `${v[0]}_${l}`)).sort());
+        for (const v of mine) {
+          expect(v.id.startsWith(`${key}_`)).toBe(true);
+          expect(v.area).toBe(area);
+          expect({ day: 15, dusk: 19, night: 22 }[v.id.split('_').pop()]).toBe(v.time);
+          expect(v.real.length).toBeGreaterThan(0);
+          for (const r of v.real) expect(fs.existsSync(path.join(ROOT, r.file)), r.file).toBe(true);
+        }
+      });
+      it('the facts file lists the zone and carries at least 3 of its facts with check null', () => {
+        expect(facts.zones).toContain(zone);
+        const own = facts.facts.filter((x) => x.id.startsWith(`${key}_`));
+        expect(own.length).toBeGreaterThanOrEqual(3);
+        for (const x of own) expect(x).toMatchObject({ check: null });
+      });
+    });
+  }
+
+  it('the PD-10 edge item is the Sunehri Masjid by the Red Fort (Q16900896), not the Chowk one (Q16900897)', () => {
+    const pin = galis.pd10.anchors.sunehri_pin;
+    expect(pin.at).toEqual([0.997, 4.163]);
+    expect(pin.note).toContain('Q16900896');
+    const chowk = readJ('harness/data/landmarks_markers.json');
+    expect(JSON.stringify(chowk)).toContain('Q16900897');
+    expect(Math.hypot(pin.at[0] - 0.24, pin.at[1] - 4.784)).toBeGreaterThan(0.5);
+  });
+
+  it('plan_B2.json: build and gate tasks for the three zones, each with 3 to 5 acceptance lines, its fixed views named, deps inside the plan or real ids', () => {
+    const plan = readJ('harness/state/plan_B2.json');
+    expect(plan).toMatchObject({ batch: 'B2', task: 'P2-596' });
+    const refs = new Set(plan.tasks.map((t) => t.ref));
+    for (const r of ['B2-PROPS', 'B2-LIGHTS', 'B2-GATE']) expect(refs.has(r), r).toBe(true);
+    const views = new Set(['PD-03', 'PD-09', 'PD-10'].flatMap((z) => zvAll[z].views.map((v) => v[0])));
+    for (const t of plan.tasks) {
+      expect(t.accept.length, t.ref).toBeGreaterThanOrEqual(3);
+      expect(t.accept.length, t.ref).toBeLessThanOrEqual(5);
+      expect([...views].some((v) => t.accept.join(' ').includes(v)), `${t.ref} names a fixed view`).toBe(true);
+      for (const dep of t.deps) expect(refs.has(dep) || /^P2-\d+$/.test(dep), `${t.ref} dep ${dep}`).toBe(true);
+    }
+    for (const z of ['pd03', 'pd09', 'pd10']) for (const s of ['F', 'A', 'D', 'L']) expect(refs.has(`B2-${z.toUpperCase()}-${s}`), `${z} ${s}`).toBe(true);
+  });
+});

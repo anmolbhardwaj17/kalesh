@@ -74,6 +74,16 @@
       "msg": null,
       "added": "2026-11-18T13:55:30.977Z",
       "kept": null
+    },
+    {
+      "id": "PR-8",
+      "text": "New target boards built from dated photos are approved by the owner's standing words: signed by the orchestrator on merge, no sign notice",
+      "by": [
+        "P2-578"
+      ],
+      "msg": "mmwzcw9lj",
+      "added": "2026-11-27T19:12:17.871Z",
+      "kept": null
     }
   ]
 }

@@ -1,0 +1,554 @@
+{
+ "area": "meethi_baoli",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Gupta Masala Bhandar, Est. 1952",
+    "deva": "गुप्ता मसाला भंडार, स्थापना 1952"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Whole Spices Wholesale",
+    "deva": "साबुत मसाले थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Lal Mirch Mandi",
+    "deva": "लाल मिर्च मंडी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Haldi Dhaniya Jeera Traders",
+    "deva": "हल्दी धनिया जीरा ट्रेडर्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Kashmiri Mirch Depot",
+    "deva": "कश्मीरी मिर्च डिपो"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Garam Masala Ghar",
+    "deva": "गरम मसाला घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Elaichi Laung Wale",
+    "deva": "इलायची लौंग वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Sharma Masale Wale",
+    "deva": "शर्मा मसाले वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Hing Aur Ajwain Store",
+    "deva": "हींग और अजवाइन स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spice",
+   "text": {
+    "latn": "Pure Kesar and Masala",
+    "deva": "शुद्ध केसर और मसाला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Kishmish Badam Bhandar",
+    "deva": "किशमिश बादाम भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Dry Fruit Wholesale, Phone 98xxxx 1142",
+    "deva": "ड्राई फ्रूट थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Kaju Pista House",
+    "deva": "काजू पिस्ता हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Akhrot Anjeer Centre",
+    "deva": "अखरोट अंजीर सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Khajoor Mandi",
+    "deva": "खजूर मंडी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Mewa Mahal",
+    "deva": "मेवा महल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Agarwal Dry Fruits, Est. 1948",
+    "deva": "अग्रवाल ड्राई फ्रूट्स, स्थापना 1948"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Chhuhara Makhana Traders",
+    "deva": "छुहारा मखाना ट्रेडर्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Gift Packs Available",
+    "deva": "गिफ्ट पैक उपलब्ध"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dryfruit",
+   "text": {
+    "latn": "Munakka Aur Mewa",
+    "deva": "मुनक्का और मेवा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Kirana and General Merchants",
+    "deva": "किराना एवं जनरल मर्चेंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Daal Chawal Aata Wholesale",
+    "deva": "दाल चावल आटा थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Basmati Rice Depot",
+    "deva": "बासमती राइस डिपो"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Sugar and Gur Traders",
+    "deva": "चीनी और गुड़ ट्रेडर्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Tel Ghee Bhandar",
+    "deva": "तेल घी भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Mishra Kirana Store",
+    "deva": "मिश्रा किराना स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Papad Achar Murabba",
+    "deva": "पापड़ अचार मुरब्बा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "grocery",
+   "text": {
+    "latn": "Saffron Rock Salt Supplies",
+    "deva": "सेंधा नमक केसर सप्लाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "pickle",
+   "text": {
+    "latn": "Aam Ka Achar Ghar",
+    "deva": "आम का अचार घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "pickle",
+   "text": {
+    "latn": "Homestyle Pickles and Chutney",
+    "deva": "घर के अचार और चटनी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "pickle",
+   "text": {
+    "latn": "Nimbu Mirchi Achar Wale",
+    "deva": "नींबू मिर्ची अचार वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "pickle",
+   "text": {
+    "latn": "Mixed Achar Loose and Packed",
+    "deva": "मिक्स अचार खुला और पैक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai and Namkeen Counter",
+    "deva": "मिठाई और नमकीन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gajak Revdi Til Wale",
+    "deva": "गज़क रेवड़ी तिल वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Petha and Sohan Papdi",
+    "deva": "पेठा और सोहन पापड़ी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Garam, Kulhad Wali",
+    "deva": "चाय गरम, कुल्हड़ वाली"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Tea Leaf Wholesale",
+    "deva": "चाय पत्ती थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Aur Biscuit",
+    "deva": "चाय और बिस्कुट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Goods Transport Company",
+    "deva": "गुड्स ट्रांसपोर्ट कंपनी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Tempo and Rickshaw Booking",
+    "deva": "टेम्पो और रिक्शा बुकिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Cart Loading Point",
+    "deva": "ठेला लोडिंग पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Bags Weighed Here",
+    "deva": "यहाँ बोरे तौले जाते हैं"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Ready Packing Service",
+    "deva": "पैकिंग सर्विस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Hand Cart Hire",
+    "deva": "ठेला किराए पर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Sack Trolley Parking",
+    "deva": "बोरा ट्रॉली पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Commission Agent, Est. 1961",
+    "deva": "कमीशन एजेंट, स्थापना 1961"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Mandi Trading Office",
+    "deva": "मंडी ट्रेडिंग ऑफिस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Weights and Measures Verified",
+    "deva": "तौल और माप प्रमाणित"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Accounts and Godown",
+    "deva": "हिसाब और गोदाम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Godown Number Seven",
+    "deva": "गोदाम संख्या सात"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Ayurvedic Jadi Booti",
+    "deva": "आयुर्वेदिक जड़ी बूटी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Herbal Churan Store",
+    "deva": "हर्बल चूरन स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Hakim Dawakhana",
+    "deva": "हकीम दवाखाना"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chemist",
+   "text": {
+    "latn": "Desi Dawa Aur Jadi Booti",
+    "deva": "देसी दवा और जड़ी बूटी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Meethi Baoli Well, Do Not Climb",
+    "deva": "मीठी बावली, चढ़ना मना है"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Protected Monument Notice",
+    "deva": "संरक्षित स्मारक सूचना"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "No Dumping of Waste",
+    "deva": "कचरा डालना मना है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Gali Number Three",
+    "deva": "गली संख्या तीन"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Parking Only By Permission",
+    "deva": "पार्किंग केवल अनुमति से"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Slow, Narrow Lane",
+    "deva": "धीरे चलें, संकरी गली"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Do Not Park Here",
+    "deva": "यहाँ गाड़ी खड़ी न करें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Dhaniya Mirch Haldi, Sasta",
+    "deva": "धनिया मिर्च हल्दी, सस्ता"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Bhav Poochh Kar Lein",
+    "deva": "भाव पूछ कर लें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Maal Yahan Utarta Hai",
+    "deva": "माल यहाँ उतरता है"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Sale on Bulk Orders",
+    "deva": "थोक ऑर्डर पर छूट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Fresh Stock This Week",
+    "deva": "इस हफ़्ते नया माल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Trusted Since Three Generations",
+    "deva": "तीन पीढ़ियों का भरोसा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Quality Guaranteed",
+    "deva": "गुणवत्ता की गारंटी"
+   },
+   "weight": 2
+  }
+ ]
+}

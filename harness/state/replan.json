@@ -1499,6 +1499,42 @@
         "by": "orchestrator",
         "note": "DISTRICT PREP LANE on (project rules Modes, decisions.md): a fifth agent audits ZONE_BATCHES.md against all 82 blocks, then runs the zone studies in batch order, P2-367, P2-368, P2-390 first."
       }
+    },
+    {
+      "id": "RP-121",
+      "msg": "mmwzbr8q9",
+      "text": "yes divider road if thats latest otherwise leave",
+      "at": "2026-11-27T18:38:39.130Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T18:38:39.130Z",
+        "by": "orchestrator",
+        "note": "Added a map task: confirm Hailey Road's current layout from the newest evidence, and if it is a divided road, widen it in the map and the CP-07 study; else leave it."
+      }
+    },
+    {
+      "id": "RP-122",
+      "msg": "mmwzbt10l",
+      "text": "also i hope car as indicators as well",
+      "at": "2026-11-27T18:40:00.754Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T18:40:00.754Z",
+        "by": "orchestrator",
+        "note": "Added P2-634 (cars lane): working indicators for the player (keys, auto cancel, hazards) and traffic (signal before turns and lane changes)."
+      }
+    },
+    {
+      "id": "RP-123",
+      "msg": "mmwzcw9lj",
+      "text": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+      "at": "2026-11-27T19:12:22.525Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T19:12:22.525Z",
+        "by": "orchestrator",
+        "note": "Signed all 246 unsigned target board frames with the owner's words; decisions.md 2026-11-28: target boards from dated photos are approved by his standing words, no more sign notices; N47 to N50 resolved."
+      }
     }
   ]
 }

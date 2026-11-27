@@ -540,5 +540,235 @@
     }
    }
   }
+ },
+ "CP-04": {
+  "_note": "Patal Bazaar and the Janpath mouth (P2-595, block sheet: an underground market under a park; anchor the sunken dome and the stair mouths in the lawn; M12 phone unlock, M55). box_km: the two CP-04 tiles -5_-8 and -4_-8 (x -1.25 to -0.75, y 1.75 to 2.0). The lawn has no walkable piece, so its views stand on the footways of the Radial Road and the Outer Circle and look in. The study: harness/data/blueprints/janpath.json place cp04. Check: node tools/plots/zone_ground.mjs --zone CP-04.",
+  "area": "janpath",
+  "box_km": [-1.25, -0.75, 1.75, 2],
+  "views": [["cp04_top", -378.4, -1407.8, -1, 320], ["cp04_dome_lawn", -356.9, -1494.8, 285, 1.7], ["cp04_stair_janpath", -356.9, -1487.8, 345, 1.7], ["cp04_stair_outer", -398.4, -1434.8, 0, 1.7], ["cp04_janpath_north", -364.9, -1332.8, 2, 1.7], ["cp04_janpath_south", -328.4, -1405.8, 182, 1.7], ["cp04_circle_mouth", -313.4, -1425.8, 262, 1.7], ["cp04_sansad_corner", -490.4, -1467.8, 110, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no CP-04 rings yet: the CP-04 dressing task draws cp04_janpath along both footpaths and the median of Janpath from y 1.783 to the circle (2 x 105 m) and cp04_park along the inner footways of the Outer Circle and the Radial Road round the park (about 430 m); until then zone_report finds nothing to count.",
+   "cp04_janpath": {"group": "janpath", "m": 210},
+   "cp04_park": {"group": "park", "m": 430}
+  },
+  "places": ["cp04_stair_mouths"],
+  "report": {"blueprint": "cp04", "file": "harness/reports/zones/CP-04_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-04 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp04 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp04_dome_lawn": "park",
+     "cp04_stair_janpath": "park",
+     "cp04_stair_outer": "park",
+     "cp04_janpath_north": "footpath",
+     "cp04_janpath_south": "road",
+     "cp04_circle_mouth": "road",
+     "cp04_sansad_corner": "park"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day the Gate 1 walk of cp04_day_p1 (2023), dusk Janpath after rain (cp04_dusk_p1, 2022), night CP at night (cp04_night_p1, 2026); the market shuts at about 21:00",
+    "ranges": {
+     "day": {"park": [10, 50, 3], "footpath": [8, 35, 3], "road": [3, 20, 0]},
+     "dusk": {"park": [10, 45, 2], "footpath": [5, 30, 2], "road": [2, 15, 0]},
+     "night": {"park": [2, 20, 0], "footpath": [2, 15, 0], "road": [0, 10, 0]}
+    }
+   }
+  }
+ },
+ "CP-06": {
+  "_note": "Jantar Mantar and the protest road (P2-595, block sheet: the observatory, the protest site, police HQ on Jai Singh Road; anchor the red instruments and the banners tied to the railings). box_km: the two CP-06 tiles -6_-6 and -6_-7 (x -1.5 to -1.25, y 1.25 to 1.75); the observatory compound runs east past the box, so its views look in from the west. The study: harness/data/blueprints/jantar_mantar.json place cp06. Check: node tools/plots/zone_ground.mjs --zone CP-06.",
+  "area": "jantar_mantar",
+  "box_km": [-1.5, -1.25, 1.25, 1.75],
+  "views": [["cp06_top", -738.4, -1032.8, -1, 320], ["cp06_instruments", -716.7, -1128.7, 100, 1.7], ["cp06_gate", -714.9, -1010.8, 45, 1.7], ["cp06_protest_road", -708.9, -932.8, 357, 1.7], ["cp06_protest_south", -707.4, -812.8, 2, 1.7], ["cp06_sansad_taxis", -787.8, -1048.3, 35, 1.7], ["cp06_jai_singh_hq", -765.5, -1118.3, 290, 1.7], ["cp06_palika_kendra", -663.9, -1223.5, 290, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no CP-06 rings yet: the CP-06 dressing task draws cp06_sansad along both verges of Sansad Marg in the box (2 x 450 m) and cp06_protest along both kerbs of Jantar Mantar Road from y 1.30 to 1.46 (2 x 160 m); until then zone_report finds nothing to count.",
+   "cp06_sansad": {"group": "sansad", "m": 900},
+   "cp06_protest": {"group": "protest", "m": 320}
+  },
+  "places": ["cp06_protest_site"],
+  "report": {"blueprint": "cp06", "file": "harness/reports/zones/CP-06_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-06 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp06 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "cp06_instruments": "road",
+     "cp06_gate": "footpath",
+     "cp06_protest_road": "road",
+     "cp06_protest_south": "road",
+     "cp06_sansad_taxis": "road",
+     "cp06_jai_singh_hq": "road",
+     "cp06_palika_kendra": "road"
+    },
+    "_ranges": "[min, max] people in view on a protest day (M56 sets the crowd; a quiet day sits at the low end): day cp06_day_p1, p2 (2022, thin footways), dusk cp06_dusk_p1 (2026-07-21, the crowd at 19:34), night the road after the crowd",
+    "ranges": {
+     "day": {"road": [5, 60, 0], "footpath": [5, 30, 1]},
+     "dusk": {"road": [10, 80, 0], "footpath": [3, 25, 0]},
+     "night": {"road": [0, 20, 0], "footpath": [0, 8, 0]}
+    }
+   }
+  }
+ },
+ "CP-07": {
+  "_note": "Agrasen ki Baoli and the Hailey lanes (P2-595, block sheet: a stepwell between office towers; anchor the steps going down into the dark; M02 hide-out). box_km: the one CP-07 tile -2_-6 (x -0.5 to -0.25, y 1.25 to 1.5). Area janpath until the CP-07 fronts task draws agrasen_baoli_hailey_lanes (no drawn area yet; every board view carries zone CP-07). The stair head stands at the box north edge, so cp07_gate_yard looks south down the axis from y 1.496. The study: harness/data/blueprints/janpath.json place cp07. Check: node tools/plots/zone_ground.mjs --zone CP-07.",
+  "area": "janpath",
+  "box_km": [-0.5, -0.25, 1.25, 1.5],
+  "views": [["cp07_top", 191.6, -972.8, -1, 320], ["cp07_hailey_road", 216.6, -887.8, 64, 1.7], ["cp07_banga_bhawan", 249.6, -915.8, 200, 1.7], ["cp07_lane_mouth", 189.1, -894.8, 340, 1.7], ["cp07_rim_south", 166.1, -955.8, 20, 1.7], ["cp07_lane_rim", 172.1, -987.8, 95, 1.7], ["cp07_gate_yard", 183.1, -1028.8, 175, 1.7], ["cp07_hailey_east", 333.7, -945.8, 244, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no CP-07 rings yet: the CP-07 dressing task draws cp07_hailey along both verges of Hailey Road in the box (2 x 300 m) and cp07_lane along Hailey Lane (150 m); until then zone_report finds nothing to count.",
+   "cp07_hailey": {"group": "hailey", "m": 600},
+   "cp07_lane": {"group": "lane", "m": 150}
+  },
+  "places": ["cp07_baoli_gate"],
+  "report": {"blueprint": "cp07", "file": "harness/reports/zones/CP-07_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the CP-07 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint cp07 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {"no_car": {"ring": "cp07_lane", "deny": ["car"]}},
+   "row10": {
+    "views": {
+     "cp07_hailey_road": "road",
+     "cp07_banga_bhawan": "road",
+     "cp07_lane_mouth": "lane",
+     "cp07_rim_south": "lane",
+     "cp07_lane_rim": "lane",
+     "cp07_gate_yard": "lane",
+     "cp07_hailey_east": "road"
+    },
+    "_ranges": "[min, max] people in view: day C1 to C3 (2022, an empty morning) and C8 to C12 (visitors in the baoli), dusk staff leaving the towers, night the baoli closed (the M02 night visit is empty)",
+    "ranges": {"day": {"road": [0, 10, 0], "lane": [3, 25, 0]}, "dusk": {"road": [2, 15, 0], "lane": [2, 15, 0]}, "night": {"road": [0, 5, 0], "lane": [0, 3, 0]}}
+   }
+  }
+ },
+ "PD-03": {
+  "_note": "Chandni Chowk, west half (P2-596, block sheet: the quieter end, the witness shop (M05), old banks, the Town Hall front; anchor Town Hall and the Fatehpuri mosque gate closing the street, which stands 100 m past the box edge at [-0.6, 4.855]). box_km: the two PD-03 tiles -2_-20 and -1_-20 (x -0.5 to 0, y 4.75 to 5.0). The study: harness/data/blueprints/chandni_chowk_main.json place pd03 (the area already draws for PD-01 and PD-02). Check: node tools/plots/zone_ground.mjs --zone PD-03.",
+  "area": "chandni_chowk_main",
+  "box_km": [-0.5, 0, 4.75, 5],
+  "views": [["pd03_top", 371.6, -4407.8, -1, 320], ["pd03_fatehpuri_west", 151.6, -4372.8, 276, 1.7], ["pd03_town_hall", 435.6, -4368.8, 0, 1.7], ["pd03_east_end", 601.6, -4346.8, 268, 1.7], ["pd03_nai_sarak_mouth", 424.6, -4327.8, 0, 1.7], ["pd03_witness_shop", 271.6, -4371.8, 345, 1.7], ["pd03_katra_resham", 259.6, -4457.8, 185, 1.7], ["pd03_kedarnath", 478.6, -4452.8, 180, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no PD-03 rings yet: the PD-03 dressing task draws pd03_chowk along both carriageways, the median and both shop-front walks from x -0.5 to 0 (the west half of the golden ring shape, about 495 m) and pd03_katra inside Katra Resham (about 170 m); until then zone_report finds nothing to count.",
+   "pd03_chowk": {"group": "chowk", "m": 495},
+   "pd03_katra": {"group": "katra", "m": 170}
+  },
+  "places": ["pd03_town_hall_forecourt", "pd03_witness_shop"],
+  "report": {"blueprint": "pd03", "file": "harness/reports/zones/PD-03_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the PD-03 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd03 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {"ring": "pd03_chowk", "allow": ["cycle_rick", "scooter", "moto"]},
+    "car_free": {
+     "allow": ["cycle_rick", "cycle"],
+     "need": "cycle_rick",
+     "slow": "cycle_rick",
+     "kmh": 10,
+     "_note": "the Chowk walk is car free from 9 to 21 (PD.json access); only the Town Hall crossing pieces w44141357.9 and .10 carry cars"
+    }
+   },
+   "row8": {"kinds": ["handcart"], "areas": ["pd03_chowk"], "ring": "pd03_chowk", "per100": [1, 4]},
+   "row10": {
+    "views": {
+     "pd03_fatehpuri_west": "walk",
+     "pd03_town_hall": "walk",
+     "pd03_east_end": "walk",
+     "pd03_nai_sarak_mouth": "lane",
+     "pd03_witness_shop": "walk",
+     "pd03_katra_resham": "lane",
+     "pd03_kedarnath": "road"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: the quieter end of the Chowk (block sheet), fewer than the PD-02 ranges by day; pd03_day_p2 (2019-08-12, shopfronts with garlands), pd03_dusk_p2 (2025-04-03, the lane wires at dusk), pd03_night_p1 (2023-08-15, a night bazaar of the kind)",
+    "ranges": {
+     "day": {"walk": [25, 70, 0], "lane": [8, 30, 0], "road": [5, 25, 0]},
+     "dusk": {"walk": [30, 80, 0], "lane": [8, 30, 0], "road": [5, 25, 0]},
+     "night": {"walk": [8, 35, 0], "lane": [2, 12, 0], "road": [2, 12, 0]}
+    }
+   }
+  }
+ },
+ "PD-09": {
+  "_note": "Bazaar Dastarkhwan (P2-596, invented name for the real Matia Mahal and Chitli Qabar food lanes below Jama Masjid Gate 1; block sheet: food lanes that peak after midnight; anchor kebab smoke and a tandoor at the lane mouth; the hub dhaba). box_km: the two PD-09 tiles 1_-16 and 2_-16 (x 0.25 to 0.75, y 3.75 to 4.0); Gate 1 itself stands 85 m north at [0.4, 4.085] in PD-08. No drawn area yet: the place pd09 is kept in harness/data/blueprints/chandni_chowk_galis.json (a blueprint whose area is not in areas.geojson throws in the bake) until the PD-09 fronts task draws bazaar_dastarkhwan. Check: node tools/plots/zone_ground.mjs --zone PD-09.",
+  "area": "chandni_chowk_galis",
+  "box_km": [0.25, 0.75, 3.75, 4],
+  "views": [["pd09_top", 1121.6, -3407.8, -1, 320], ["pd09_gate_road", 1025.6, -3528.8, 182, 1.7], ["pd09_lane_mouth", 1031.6, -3484.8, 355, 1.7], ["pd09_dhaba_hub", 1026.6, -3437.8, 100, 1.7], ["pd09_chitli_qabar", 987.6, -3400.8, 127, 1.7], ["pd09_south_road", 1023.6, -3380.8, 2, 1.7], ["pd09_back_gali", 1171.6, -3502.8, 272, 1.7], ["pd09_dakhni_rai", 1221.6, -3299.8, 268, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no PD-09 rings yet: the PD-09 dressing task draws pd09_food along the food road (Matia Mahal w266885602, 0.24 km in the box) and Chitli Qabar (w44610937.3 to .6, 0.26 km) and pd09_galis along the back galis (about 0.6 km); until then zone_report finds nothing to count.",
+   "pd09_food": {"group": "food", "m": 500},
+   "pd09_galis": {"group": "galis", "m": 600}
+  },
+  "places": ["pd09_lane_mouth", "pd09_dhaba_hub"],
+  "report": {"blueprint": "pd09", "file": "harness/reports/zones/PD-09_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the PD-09 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd09 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {"ring": "pd09_food", "allow": ["auto", "scooter", "moto", "cycle_rick", "erick", "cycle"]},
+    "no_car": {
+     "ring": "pd09_food",
+     "deny": ["car"],
+     "_note": "cars and vans only from 21 to 9 (PD.json access); network access car false on Matia Mahal and Chitli Qabar"
+    }
+   },
+   "row8": {"kinds": ["handcart"], "areas": ["pd09_food"], "ring": "pd09_food", "per100": [2, 6]},
+   "row10": {
+    "views": {
+     "pd09_gate_road": "road",
+     "pd09_lane_mouth": "road",
+     "pd09_dhaba_hub": "road",
+     "pd09_chitli_qabar": "lane",
+     "pd09_south_road": "road",
+     "pd09_back_gali": "gali",
+     "pd09_dakhni_rai": "gali"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: the food road peaks after midnight (block sheet), so night is the busiest light; pd09_day_p1 (2024-03-25, the Gate 1 market by day), pd09_dusk_p1 (2023-04-08, the Ramadan evening crowd), pd09_night_p1 (2023-08-15) and night_p2 (2024-11-27)",
+    "ranges": {
+     "day": {"road": [15, 50, 0], "lane": [6, 25, 0], "gali": [2, 12, 0]},
+     "dusk": {"road": [30, 90, 0], "lane": [10, 35, 0], "gali": [3, 15, 0]},
+     "night": {"road": [40, 110, 0], "lane": [10, 40, 0], "gali": [3, 15, 0]}
+    }
+   }
+  }
+ },
+ "PD-10": {
+  "_note": "Sitara Bazaar and the Itwar Bazaar ground (P2-596, invented names for the real Meena Bazaar walk and the Sunday ground; block sheet: stalls from the east steps to the main road, the Sunday market, the M01 pickup; anchor the east steps seen from the road with the stalls spilling down). box_km: the two PD-10 tiles 3_-17 and 3_-18 (x 0.75 to 1.0, y 4.0 to 4.5); the east steps (Gate 2 [0.5, 4.195]) stand in PD-08, so the anchor view looks west along the walk. Edge item: the Sunehri Masjid by the Red Fort (OSM node/1038357043, Wikidata Q16900896, [0.997, 4.163]), not the Shahi Sunehri Masjid on the Chowk (Q16900897, P2-624). No drawn area yet: the place pd10 is kept in harness/data/blueprints/chandni_chowk_galis.json until the PD-10 fronts task draws sitara_itwar_bazaar. Check: node tools/plots/zone_ground.mjs --zone PD-10.",
+  "area": "chandni_chowk_galis",
+  "box_km": [0.75, 1, 4, 4.5],
+  "views": [["pd10_top", 1496.6, -3782.8, -1, 320], ["pd10_steps_from_road", 1421.6, -3749.8, 266, 1.7], ["pd10_stall_walk_east", 1386.6, -3744.8, 86, 1.7], ["pd10_metro_gate", 1461.6, -3750.8, 170, 1.7], ["pd10_road_south", 1406.6, -3842.8, 147, 1.7], ["pd10_itwar_ground", 1461.6, -3835.8, 40, 1.7], ["pd10_east_gali", 1596.6, -3794.8, 352, 1.7], ["pd10_sunehri", 1589.6, -3649.8, 32, 1.7]],
+  "rings": {
+   "_note": "The plot pass has no PD-10 rings yet: the PD-10 dressing task draws pd10_walk along the Sitara Bazaar stall walk inside the box (w44195470.0, about 95 m of 230 m; the rest is PD-08) and pd10_road along both footways of Netaji Subhash Marg (about 2 x 330 m); until then zone_report finds nothing to count.",
+   "pd10_walk": {"group": "walk", "m": 95},
+   "pd10_road": {"group": "road", "m": 660}
+  },
+  "places": ["pd10_steps_foot", "pd10_itwar_ground", "pd10_metro_gate"],
+  "report": {"blueprint": "pd10", "file": "harness/reports/zones/PD-10_placement.json"},
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the PD-10 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint pd10 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "walk_foot": {
+     "ring": "pd10_walk",
+     "deny": ["car", "auto", "erick", "scooter", "moto"],
+     "_note": "the Sitara Bazaar walk w44195470 is open on foot only (network access)"
+    },
+    "road": {"ring": "pd10_road", "allow": ["car", "auto", "erick", "scooter", "moto", "cycle_rick", "bus"]}
+   },
+   "row8": {"kinds": ["handcart"], "areas": ["pd10_walk"], "ring": "pd10_walk", "per100": [2, 8]},
+   "row10": {
+    "views": {
+     "pd10_steps_from_road": "walk",
+     "pd10_stall_walk_east": "walk",
+     "pd10_metro_gate": "walk",
+     "pd10_road_south": "road",
+     "pd10_itwar_ground": "ground",
+     "pd10_east_gali": "gali",
+     "pd10_sunehri": "road"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: a dense crowd by day, peak at evening (layout study); pd10_day_p1 (2019-01-24, the gate steps), day_p3 (2024-03-25), pd10_dusk_p1 (2023-04-08), pd10_night_p1 (2024-11-27); the Sunday ground is a weekday view (bare) unless the Sunday flag is set",
+    "ranges": {
+     "day": {"walk": [30, 90, 0], "road": [10, 40, 0], "ground": [0, 15, 0], "gali": [2, 12, 0]},
+     "dusk": {"walk": [40, 110, 0], "road": [10, 45, 0], "ground": [0, 15, 0], "gali": [2, 12, 0]},
+     "night": {"walk": [10, 45, 0], "road": [5, 25, 0], "ground": [0, 6, 0], "gali": [0, 8, 0]}
+    }
+   }
+  }
  }
 }

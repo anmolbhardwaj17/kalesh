@@ -1,0 +1,324 @@
+{
+ "_doc": "Blueprint of the drawn area jantar_mantar (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks, clear rings or restyle yet (the first CP-06 area task of plan_B5.json adds the restyle and rebakes), so the bake changes nothing. It holds the zone study place of Jantar Mantar and the protest road (P2-595 cp06), which the bake ignores. The batch delta of B5 is in janpath.json b5_delta.",
+ "area": "jantar_mantar",
+ "evidence": "jantar_mantar.md (current photos C1 to C16) and jantar_mantar_layout.md; the zone place below names its own photos",
+ "blocks": [],
+ "cp06": {
+  "_doc": "The CP-06 zone study (P2-595): Jantar Mantar and the protest road. Tiles -6_-6 and -6_-7 (x -1.5 to -1.25, y 1.25 to 1.75). Same keys as cp05 (format note `_places` in _format.json); the bake ignores this place and reads only blocks, clear and restyle (this blueprint has none yet: the first CP-06 area task adds the restyle and rebakes). Its own target: target board entry cp06_protest_road (harness/design/target/CP-06/), never the golden street look. The place is real (block sheet nameKind real): the observatory, Sansad Marg, Jantar Mantar Road with the protest site, the police headquarters on Jai Singh Road and Palika Kendra. The observatory compound is the OSM footprint of the landmark registry (harness/data/landmarks/jantar_mantar.json: x -1.31 to -1.20, y 1.454 to 1.695); its east half lies past the box edge x -1.25, so the views look at it from the box. Positions are game km on final_network.json; world metres: x = km x * 1000 + 621.6, z = -(km y * 1000) + 467.2. Confidence: high for the road plan, the observatory footprint, Sansad Marg (2022 photos) and the instrument kinds (2021 photo); medium for the protest site dressing (one 2026 crowd photo, the layout study); low for the instrument positions inside the garden (the north to south order of the layout study, not surveyed: the anchor task reads them off OSM) and the police headquarters plot.",
+  "zone": "CP-06",
+  "task": "P2-595",
+  "made": "2026-11-27",
+  "study": "harness/design/areas/jantar_mantar_layout.md (Plan [1] to [8], Kiosks, Signage), jantar_mantar.md (C1 to C16, 2019 to 2026); cp_west_edge_sites.md (Palika Kendra, Bangla Sahib, the churches); the block sheet row CP-06; the CP-06 target frames (harness/data/target_board.json cp06_protest_road)",
+  "corridor": {
+   "x": [-1.5, -1.25],
+   "y": [1.25, 1.75],
+   "lengthM": 1150,
+   "_note": "Sansad Marg (a one way pair, about 2 x 450 m in the box), Jantar Mantar Road (240 m from the south edge to the observatory corner), the road along the observatory west side (Tolstoy Marg in the data, 255 m) and Jai Singh Road (130 m); the service lanes of the office compounds stay as they are"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "sansad_marg": "Sansad Marg, one way pair, 6.6 m each: north-east w24583327.1 to .8 and w24577478.0 to .2, south-west w997761545.0 and w996679779.0 to .4, from the box corner [-1.5, 1.37] to the CP-04 corner [-1.259, 1.718], about 10 m between the centre lines",
+   "jantar_mantar_road": "Jantar Mantar Road, 6 m, two way: w24583495.3 to .8 from the south edge [-1.327, 1.235] north to the observatory corner [-1.319, 1.473]",
+   "observatory_west": "the road along the west side of the observatory, named Tolstoy Marg in the data: w563974730.3 (9.9 m one way, from the east at y 1.45), w563974730.4 and .5 north to Sansad Marg at [-1.377, 1.553]; the 6.6 m return w74851428.0 and .1",
+   "jai_singh_road": "Jai Singh Road, 13.2 m: w1066619121.0, .1, w1066619122.0, .1 (one way pair) and w24583487.0 (two way) from Sansad Marg at [-1.377, 1.566] west to the box edge [-1.5, 1.555]",
+   "cross_streets": "w997761547.0 and w997761548.0 (the Jai Singh Road mouth at Sansad Marg), w686664590.0 and w612750030.0, w612750032.2 (4.5 m slip roads)"
+  },
+  "section": {
+   "_doc": "Every street of CP-06 inside its box. width_m: signed; photos_m: the photos and the area sheet; tile: game tiles in the box; photo: dated frame or wanted.",
+   "lanes": [
+    {
+     "lane": "sansad_marg",
+     "pieces": ["w24583327.3", "w24583327.4", "w24583327.5", "w24583327.6", "w24577478.0", "w997761545.0", "w996679779.0", "w996679779.1", "w996679779.2", "w996679779.3"],
+     "name": "Sansad Marg",
+     "width_m": 6.6,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 634,
+     "photos_m": {"carriageway": [9, 11], "median": [1.5, 3], "verge": [4, 8], "footway": [2, 3], "clear_way": [1.5, 2.5]},
+     "tile": ["-6_-6", "-6_-7"],
+     "photo": "cp06_day_p1, cp06_day_p2 (2022-08-25)",
+     "rows": [
+      {"part": "verge", "photos": "a wide planted verge under big trees, white taxis nose to tail at the kerb, yellow barricades"},
+      {"part": "boundary", "photos": "a red jali boundary wall of sandstone on the office side, gates with guards"},
+      {"part": "median", "photos": "black and yellow median kerb with white lines, trees"}
+     ],
+     "note": "The photos show two carriageways of three lanes; the signed pair is 6.6 m each with about 10 m between centres: the median, the verges and the taxi kerb take the difference, never the road."
+    },
+    {
+     "lane": "jantar_mantar_road",
+     "pieces": ["w24583495.3", "w24583495.4", "w24583495.5", "w24583495.6", "w24583495.7", "w24583495.8"],
+     "name": "Jantar Mantar Road (the protest site)",
+     "width_m": 6,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 224,
+     "photos_m": {"carriageway": [6, 8], "footway": [2, 3], "clear_way": [1, 3]},
+     "tile": ["-6_-6"],
+     "photo": "cp06_dusk_p1 (2026-07-21, a crowd on the road at 19:34); jantar_mantar.md C9 (2026)",
+     "rows": [
+      {"part": "railings", "photos": "iron railings on both kerbs with banners and flex tied to them, the crowd on the road"},
+      {"part": "verge", "photos": "a tent and a small stage, police barricades, a police bus at the south end"}
+     ]
+    },
+    {
+     "lane": "observatory_west",
+     "pieces": ["w563974730.4", "w563974730.5"],
+     "name": "the road on the west side of the observatory (Tolstoy Marg in the data)",
+     "width_m": 9.9,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 108,
+     "photos_m": {"carriageway": [9, 10], "footway": [2, 3], "clear_way": [1.5, 2.5]},
+     "tile": ["-6_-6", "-6_-7"],
+     "photo": "cp06_day_p3 (2021-09-10, an instrument in its lawn)",
+     "rows": [{"part": "east edge", "photos": "the observatory railing on a low wall, the lawn and the instruments behind"}]
+    },
+    {
+     "lane": "jai_singh_road",
+     "pieces": ["w1066619121.0", "w1066619122.0", "w1066619122.1", "w24583487.0"],
+     "name": "Jai Singh Road",
+     "width_m": 13.2,
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "in_box_m": 164,
+     "photos_m": {"carriageway": [12, 14], "footway": [2, 3], "clear_way": [1.5, 2.5]},
+     "tile": ["-6_-7"],
+     "photo": "wanted: a dated photo of Jai Singh Road at the police headquarters (2019 or later)",
+     "rows": [{"part": "north side", "photos": "the police headquarters tower behind a gate and a barrier, police vehicles at the kerb"}]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "O1",
+    "side": "east",
+    "x": [-1.31, -1.25],
+    "y": [1.454, 1.695],
+    "what": "the observatory garden (its west half in the box; the compound runs to x -1.2025): lawns, a red path, the instruments, a railing on a low wall",
+    "buildings": "no buildings: the instruments, plastered brick and stone in red-ochre and pink with white edges",
+    "frontage": "the railing on a low wall, the signed gate place at the south-west corner, the ticket entry at the north end (layout study [5])",
+    "trades": [],
+    "quiet": true,
+    "evidence": "cp06_day_p3 (2021); layout study Plan; landmark registry footprint"
+   },
+   {
+    "id": "S1",
+    "side": "road",
+    "x": [-1.345, -1.315],
+    "y": [1.29, 1.465],
+    "what": "the protest stretch of Jantar Mantar Road: railings with banners both sides, the protest site on the west verge (tents, a small stage), a tea stall",
+    "buildings": "compound walls of the bungalows and offices behind both railings",
+    "frontage": "walls and gates, the protest dressing in front",
+    "trades": ["tea_stall"],
+    "evidence": "cp06_dusk_p1 (2026); layout study Kiosks [7]"
+   },
+   {
+    "id": "P1",
+    "side": "north-west",
+    "x": [-1.49, -1.37],
+    "y": [1.59, 1.7],
+    "what": "the Delhi Police headquarters on Jai Singh Road: a tower of about 17 storeys behind a gated forecourt with a barrier (Police HQ lobby, evidence room and records basement: M33, M54)",
+    "buildings": "a glass and stone tower on a podium, the forecourt with flagpoles",
+    "frontage": "the gate and barrier on Jai Singh Road, a guard post",
+    "trades": [],
+    "evidence": "block sheet CP-06 purpose; confidence low for the plot edge (the fronts task reads it off OSM)"
+   },
+   {
+    "id": "K1",
+    "side": "north",
+    "x": [-1.4, -1.355],
+    "y": [1.7, 1.745],
+    "what": "Palika Kendra (NDMC headquarters): the tall stepped grey wedge tower on Sansad Marg, seen over the trees (owner watch list)",
+    "buildings": "a concrete tower with recessed sky openings, about 20 storeys",
+    "frontage": "a chain fence and lawn to Sansad Marg",
+    "trades": [],
+    "evidence": "cp_west_edge_sites.md (3 photos); landmarks_markers palika_kendra_q97357472 (28.62839 N, 77.21536 E, game km about -1.378, 1.718)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [-1.49, -1.42],
+    "y": [1.38, 1.55],
+    "what": "the office compounds west of Sansad Marg: buildings 10 to 30 m back behind red sandstone walls and gates",
+    "buildings": "3 to 8 storey office and institution blocks",
+    "frontage": "red jali walls, gates with guards, taxis at the kerb",
+    "trades": [],
+    "evidence": "cp06_day_p1, p2 (2022); layout study Setbacks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of CP-06: the red instruments and the banners tied to the railings. Instrument positions follow the layout study order north to south inside the registry footprint; the anchor task checks them against the OSM nodes before building.",
+   "samrat_yantra": {
+    "at": [-1.262, 1.585],
+    "world": [-640.4, -1117.8],
+    "note": "the big triangle: a ramp of steps about 20 m high with two quadrant arcs, ochre and red with white edges"
+   },
+   "misra_yantra": {"at": [-1.27, 1.64], "world": [-648.4, -1172.8], "note": "the mixed instrument near the north end, its curved walls"},
+   "jai_prakash": {"at": [-1.258, 1.53], "world": [-636.4, -1062.8], "note": "two sunk hemispherical bowls with marked rims"},
+   "ram_yantra": {"at": [-1.255, 1.488], "world": [-633.4, -1020.8], "note": "two round open walls with pillars"},
+   "gate": {
+    "at": [-1.33, 1.47],
+    "world": [-708.4, -1002.8],
+    "note": "the signed gate place of CP.json at the south-west corner: the red ASI board on the railing; the layout study and fact railing_and_gate put the ticket entry at the north end, so the anchor task reads the real gate off OSM and the photos and builds the booth there (the signed place stays a gate of the railing)"
+   },
+   "banner_railings": {
+    "from": [-1.335, 1.3],
+    "to": [-1.33, 1.46],
+    "world": [[-713.4, -832.8], [-708.4, -992.8]],
+    "note": "the anchor banners: red, white and saffron cloth and printed flex tied along the railings both sides of Jantar Mantar Road for 160 m"
+   },
+   "protest_site": {
+    "at": [-1.341, 1.4],
+    "world": [-719.4, -932.8],
+    "note": "the protest site on the west verge: a tent of tarps, a low stage with a microphone stand, plastic chairs, a tea stall, barricades across the road ends (M56: the families of the basti)"
+   },
+   "police_hq": {"at": [-1.43, 1.62], "world": [-808.4, -1152.8], "note": "the police headquarters gate (M33 the promotion, M54 the records basement)"}
+  },
+  "sightlines": [
+   {
+    "id": "samrat_over_trees",
+    "what": "the Samrat Yantra ramp seen from Sansad Marg over the railing (view cp06_instruments)",
+    "band": "the observatory west edge y 1.55 to 1.62",
+    "rule": "no hoarding, kiosk or bus shelter on the observatory railing between y 1.55 and 1.62; trees thinned on that edge"
+   },
+   {
+    "id": "palika_over_trees",
+    "what": "Palika Kendra over the canopy of Sansad Marg (view cp06_palika_kendra)",
+    "band": "Sansad Marg y 1.66 to 1.72",
+    "rule": "nothing tall in front of the tower on its Sansad Marg lawn"
+   },
+   {
+    "id": "protest_road_north",
+    "what": "down the protest stretch to the observatory trees (view cp06_protest_road)",
+    "band": "Jantar Mantar Road y 1.40 to 1.47",
+    "rule": "banners stay on the railings (under 2.5 m), nothing across the road above head height"
+   }
+  ],
+  "wires": {"what": "no overhead wires (Lutyens: cables underground); loudspeaker cables at the protest stage", "rule": "no cable across any road"},
+  "parking": {
+   "what": "white taxis nose to tail on the Sansad Marg kerb, a police bus and police vehicles on Jantar Mantar Road and Jai Singh Road, cars at the office gates",
+   "evidence": "cp06_day_p1 (2022), jantar_mantar facts taxis_parked"
+  },
+  "signage": {
+   "scripts": "English, Hindi and the third script of the green boards",
+   "mix": "official: green street boards, the red ASI board, office name letters; at the protest site printed flex banners and painted cloth (texts invented, no real party or person); no shop boards"
+  },
+  "trades": {
+   "_doc": "CP-06 has no shopfronts (jantar_mantar facts no_shop_boards). One trade: the tea stall at the protest site.",
+   "kit": {"offices": "office", "note": "all fronts on the office kit; the observatory is quiet ground"},
+   "rows": [{"trade": "tea_stall", "card": "tex_room_tea_stall_net", "what": "a tea and snack stall at the protest site", "plots": ["S1"]}]
+  },
+  "delta": {
+   "batch": "b5_delta",
+   "props": ["protest_banner_railing"],
+   "library": ["parked_taxi", "parked_police_van", "veg_tree_neem", "veg_tree_jamun", "wall_sandstone", "plot_booth"],
+   "polish": ["protest_tent_stage", "kerb_paint_yb"]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Sansad Marg (ring cp06_sansad, both verges) and of the protest stretch of Jantar Mantar Road (ring cp06_protest), and once at the protest site.",
+   "props": {
+    "sansad": {
+     "_doc": "per 100 m of Sansad Marg per verge",
+     "veg_tree_neem": [3, 6],
+     "_veg_tree_neem": "the long canopy (cp06_day_p2)",
+     "veg_tree_jamun": [1, 3],
+     "parked_taxi": [4, 12],
+     "_parked_taxi": "white taxis nose to tail (cp06_day_p1)",
+     "wall_sandstone": [6, 12],
+     "_wall_sandstone": "the red jali wall (cp06_day_p1)",
+     "plot_barricade": [0, 3],
+     "lamp_street_pole": [3, 4],
+     "road_sign": [1, 2]
+    },
+    "protest": {
+     "_doc": "per 100 m of Jantar Mantar Road y 1.30 to 1.46",
+     "protest_banner_railing": [8, 20],
+     "_protest_banner_railing": "banners on the railings both sides (block sheet anchor; cp06_dusk_p1)",
+     "wall_railing": [8, 14],
+     "plot_barricade": [2, 6],
+     "parked_police_van": [0, 2],
+     "_parked_police_van": "a police bus (layout study [8])",
+     "veg_tree_neem": [2, 5],
+     "lamp_street_pole": [3, 4]
+    },
+    "once": {
+     "protest_site": {
+      "stall_tarp": [2, 4],
+      "_stall_tarp": "the tents (stand-in for protest_tent_stage, polish row)",
+      "tea_stall": [1, 1],
+      "plot_booth": [1, 1],
+      "_plot_booth": "the ticket booth at the observatory gate",
+      "police_booth": [1, 1]
+     }
+    }
+   },
+   "life": {
+    "source": "harness/data/zone_views.json CP-06 rows",
+    "rows": {
+     "7": {
+      "what": "vehicles",
+      "from": "Sansad Marg: cars, taxis, buses and autos at speed; Jantar Mantar Road: police vehicles, a police bus, few cars on protest days",
+      "evidence": "cp06_day_p1, p2 (2022)"
+     },
+     "10": {
+      "what": "people in view",
+      "from": "protest road day 15 to 120 on a protest day (5 to 30 on a quiet day), dusk 20 to 150, night 0 to 25; Sansad Marg footway day 2 to 20; observatory day 5 to 30 visitors",
+      "evidence": "cp06_dusk_p1 (2026-07-21, the crowd at 19:34); cp06_day_p1, p2 (thin footways)"
+     },
+     "11": {
+      "what": "behaviour",
+      "from": "protesters sitting under the tent and standing at the railings, a speaker at the stage, police at the barricades, taxi drivers by their cars, visitors at the gate",
+      "evidence": "cp06_dusk_p1; layout study Kiosks [7]"
+     },
+     "12": {"what": "animals", "from": "pigeons and crows on the instruments, a street dog by the tea stall", "evidence": "general"}
+    }
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json CP-06: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone CP-06)",
+   "board": "harness/data/benchmark.json views cp06_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone CP-06",
+   "target": "harness/data/target_board.json cp06_protest_road"
+  },
+  "landmarks": [
+   {
+    "name": "Jantar Mantar",
+    "pick": "owner list",
+    "where": "CP-06 edge, plot O1 (registry footprint)",
+    "status": "stand-in today; the CP-06 anchor task builds the instruments"
+   },
+   {
+    "name": "Palika Kendra",
+    "pick": "owner watch list",
+    "where": "CP-06 north edge on Sansad Marg, plot K1 at about km -1.378, 1.718 (world -756.4, -1250.8) from its Wikidata point",
+    "status": "placed here: a building recipe of its own (stepped wedge) in the CP-06 fronts task, P2-087 names it"
+   },
+   {
+    "name": "Gurudwara Bangla Sahib",
+    "pick": "owner watch list",
+    "where": "outside our streets: its real site (28.6262 N, 77.2090 E) is at game km about -2.0, 1.475 (world -1378.4, -1007.8), north of Ashoka Road in the frame, about 500 m west of the CP-06 box edge x -1.5 (ZONE_BATCHES.md says 240 m; measured from the projected real site the gap is 500 m)",
+    "status": "listed as outside our streets: built at its real place when the batch builds and P2-579 has pinned its site (buildings and plots beyond the pilot); quiet ground under the respect rule; frames harness/design/target/site_bangla_sahib/"
+   },
+   {
+    "name": "Sacred Heart Cathedral",
+    "pick": "candidate (owner asked where it is)",
+    "where": "outside our streets: Ashok Place, real 28.6262 N, 77.2105 E, game km about -1.853, 1.475, on the road to Bangla Sahib",
+    "status": "candidate for the owner's choice, not built by this batch"
+   },
+   {
+    "name": "Gole Dak Khana",
+    "pick": "candidate (owner asked where it is)",
+    "where": "outside our streets: the round post office on the Baba Kharak Singh Marg roundabout, real 28.6256 N, 77.2117 E, game km about -1.735, 1.408",
+    "status": "candidate; no dated photo from 2019 on (cp_west_edge_sites.md): wanted from the owner"
+   },
+   {
+    "name": "Shivaji Stadium (Airport Express)",
+    "pick": "edge station, no gate",
+    "where": "metro.json at [-1.773, 1.776], about 274 m west of the box",
+    "status": "seen only: no gate, nothing to build in this batch"
+   },
+   {
+    "name": "Janpath (Violet Line)",
+    "pick": "edge station, no gate",
+    "where": "metro.json at [-0.999, 1.236], south of CP-05, about 250 m from the CP-06 ring",
+    "status": "seen only: no gate, nothing to build in this batch"
+   }
+  ],
+  "uses": "M12 (the cop's desk), M33 (the promotion at police HQ), M54 (the records basement), M56 (the protest at Jantar Mantar, Cop and Fixer); chain 11 ends here; protest and pickpocket calls"
+ }
+}

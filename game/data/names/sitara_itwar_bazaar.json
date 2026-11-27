@@ -1,0 +1,498 @@
+{
+ "area": "sitara_itwar_bazaar",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Sitara Cloth House, Est. 1965",
+    "deva": "सितारा क्लॉथ हाउस, स्थापना 1965"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Printed Suit Pieces Wholesale",
+    "deva": "प्रिंटेड सूट पीस थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Bedsheet and Curtain Centre",
+    "deva": "चादर और पर्दा सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Saree Aur Dupatta Bhandar",
+    "deva": "साड़ी और दुपट्टा भंडार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Kurta Pajama Cloth Store",
+    "deva": "कुर्ता पायजामा कपड़ा स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Cotton Metre Cloth, Cut Here",
+    "deva": "सूती कपड़ा मीटर में, यहीं कटता है"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Rida Aur Chunni Wale",
+    "deva": "चुन्नी और रिदा वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Remnant Cloth Sale",
+    "deva": "कतरन कपड़ा सेल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Quilt Razai Gadda House",
+    "deva": "रज़ाई गद्दा हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cloth",
+   "text": {
+    "latn": "Mishra Textiles",
+    "deva": "मिश्रा टेक्सटाइल्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Itwar Bazaar Sunday Special",
+    "deva": "इतवार बाज़ार रविवार स्पेशल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Everything Fifty Rupees",
+    "deva": "हर माल पचास रुपये"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Sunday Market Stall Number Twelve",
+    "deva": "रविवार बाज़ार स्टॉल संख्या बारह"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Chor Bazaar Old Goods, Fixed Price",
+    "deva": "पुराना सामान, तय दाम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Tools and Gadgets Stall",
+    "deva": "औज़ार और गैजेट स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Mobile Covers and Chargers",
+    "deva": "मोबाइल कवर और चार्जर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Used Shoes and Chappal",
+    "deva": "इस्तेमाल किए जूते और चप्पल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Belts Wallets Bags Stall",
+    "deva": "बेल्ट पर्स बैग स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Watches Old and New",
+    "deva": "घड़ियाँ पुरानी और नई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stall",
+   "text": {
+    "latn": "Jeans Shirts Sasta Maal",
+    "deva": "जींस शर्ट सस्ता माल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Steel Utensils Counter",
+    "deva": "स्टील बर्तन काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Plastic Bucket Mug Store",
+    "deva": "प्लास्टिक बाल्टी मग स्टोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Household Items Wholesale",
+    "deva": "घरेलू सामान थोक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Kitchen Cookware Ghar",
+    "deva": "किचन कुकवेयर घर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Broom Jhadu Mop Wale",
+    "deva": "झाड़ू पोछा वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Gas Stove Repair",
+    "deva": "गैस स्टोव मरम्मत"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Rope Plastic Sheet Tarpaulin",
+    "deva": "रस्सी प्लास्टिक शीट तिरपाल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "household",
+   "text": {
+    "latn": "Mat Carpet and Dari",
+    "deva": "चटाई कालीन और दरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Toys and Gifts Stall",
+    "deva": "खिलौने और उपहार स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Balloons Whistle Wale",
+    "deva": "गुब्बारे सीटी वाले"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toys",
+   "text": {
+    "latn": "Kids Clothes Corner",
+    "deva": "बच्चों के कपड़े कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bangles",
+   "text": {
+    "latn": "Churi Bindi Sringar",
+    "deva": "चूड़ी बिंदी श्रृंगार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bangles",
+   "text": {
+    "latn": "Artificial Jewellery Stall",
+    "deva": "आर्टिफिशियल ज्वेलरी स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bangles",
+   "text": {
+    "latn": "Hair Clips And Ribbons",
+    "deva": "हेयर क्लिप और रिबन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Tailor Master, Same Day Fitting",
+    "deva": "टेलर मास्टर, उसी दिन फिटिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Alteration Done Here",
+    "deva": "यहाँ अल्टरेशन होता है"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tailor",
+   "text": {
+    "latn": "Zip Button Repair",
+    "deva": "ज़िप बटन मरम्मत"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Chappal Joota Repair",
+    "deva": "चप्पल जूता मरम्मत"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Umbrella Repair",
+    "deva": "छाता मरम्मत"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "repair",
+   "text": {
+    "latn": "Cycle Puncture Wala",
+    "deva": "साइकिल पंचर वाला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Chaat Papdi Corner",
+    "deva": "चाट पापड़ी कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Samosa Kachori Garam",
+    "deva": "समोसा कचौड़ी गरम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Chhole Kulche Cart",
+    "deva": "छोले कुलचे का ठेला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Momos Veg Non Veg",
+    "deva": "मोमोज़ वेज नॉन वेज"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Bread Pakoda Stall",
+    "deva": "ब्रेड पकोड़ा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Chai Tapri, Kulhad",
+    "deva": "चाय टपरी, कुल्हड़"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Sugarcane Juice Machine",
+    "deva": "गन्ने का रस मशीन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea",
+   "text": {
+    "latn": "Nimbu Soda Stall",
+    "deva": "नींबू सोडा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Hand Cart Hire",
+    "deva": "ठेला किराए पर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cart",
+   "text": {
+    "latn": "Fruit Cart Seasonal",
+    "deva": "मौसमी फल ठेला"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Tempo Goods Pickup",
+    "deva": "टेम्पो माल पिकअप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "transport",
+   "text": {
+    "latn": "Cycle Rickshaw Stand",
+    "deva": "साइकिल रिक्शा स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Sunday Market, Vendors Only Inside",
+    "deva": "रविवार बाज़ार, केवल विक्रेता अंदर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Lane Closed To Vehicles Sunday",
+    "deva": "रविवार को गली वाहन के लिए बंद"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "govt_board",
+   "text": {
+    "latn": "Keep Pavement Free",
+    "deva": "फुटपाथ खाली रखें"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Dam Kam, Maal Zyada",
+    "deva": "दाम कम, माल ज़्यादा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Bhav Mat Poochho, Le Jao",
+    "deva": "भाव मत पूछो, ले जाओ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "wall_writing",
+   "text": {
+    "latn": "Aaj Ka Sasta Bazaar",
+    "deva": "आज का सस्ता बाज़ार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Wholesale and Retail",
+    "deva": "थोक और खुदरा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Festival Sale On",
+    "deva": "त्योहार सेल जारी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "poster_line",
+   "text": {
+    "latn": "Open Seven Days",
+    "deva": "सातों दिन खुला"
+   },
+   "weight": 2
+  }
+ ]
+}
