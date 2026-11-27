@@ -7,7 +7,8 @@
 ## deviation of 16 luma samples over their mean) says how much detail the eye gets there. Per material: its share of
 ## the frame, the median detail of its near blocks (within `nearM`), where its flattest near block is in the world,
 ## the mesh and node that draw it, and what the library says it is. Nothing moves; debug only.
-##   {minM: 0.8, nearM: 25, rangeM: 220, minBlocks: 30, flat: 0.0105, edgeM: 8, idsPng: "<path>", edges: true, flush: true}
+##   {minM: 0.8, nearM: 25, rangeM: 220, minBlocks: 30, flat: 0.0105, edgeM: 8, idsPng: "<path>", edges: true, flush: true,
+##    aa: false (true measures the frame with the look's AA on)}
 ## Answers {size, blocks, materials: [...], problems: [...], counts}. A problem is one of:
 ##   flat          a surface whose near blocks show no detail (a flat colour), or a plain StandardMaterial3D
 ##   unregistered  a material the library does not know
@@ -21,6 +22,8 @@ extends Node
 
 const Lib := preload("res://render/materials/material_library.gd")
 const Edges := preload("res://debug/material_edges.gd")
+const CodeShader := preload("res://debug/code_shader.gd")
+const AntiAlias := preload("res://render/anti_alias.gd")
 const BLOCK := 8
 ## Near detail under this is a flat colour.
 const FLAT := 0.0105
@@ -69,9 +72,20 @@ func run(o: Dictionary) -> Dictionary:
 		fixture = _fixture(cam)
 		await RenderingServer.frame_post_draw
 		await RenderingServer.frame_post_draw
-	# 1. the frame as drawn
+	# 1. the frame as drawn. (P2-521) With the look's temporal AA (P2-478: MetalFX from a 0.77 view) the history
+	# averages the fine grain away: road, kerb and ground read 25 to 40 percent less detail and fall under the flat line
+	# the measure was set on (no AA, 2026-11-15). So the measured frame is drawn without AA at full size (`aa: true`
+	# keeps the player's AA); the shots of the views keep it.
+	var aa := AntiAlias.current(vp)
+	var aa_off: bool = aa != "off" and not bool(o.get("aa", false))
+	if aa_off:
+		AntiAlias.apply(vp, "off")
+		for k in 3:
+			await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	var beauty := vp.get_texture().get_image()
+	if aa_off:
+		AntiAlias.apply(vp, aa)
 	if beauty == null or beauty.is_empty():
 		_end_fixture(fixture)
 		return {"ok": false, "error": "materials: the viewport gave no image (headless?)"}
@@ -340,6 +354,12 @@ func _code_material(i: int, m: Material, range_m: float) -> ShaderMaterial:
 			_hide.shader = Shader.new()
 			_hide.shader.code = HIDE_SHADER
 		return _hide
+	# number i + 1 as two 6 bit digits, each on a byte value that is a multiple of 4 (0 is "nothing drawn")
+	var n := i + 1
+	var code := Vector2(float((n & 63) * 4) / 255.0, float(((n >> 6) & 63) * 4) / 255.0)
+	# (P2-521) foliage folds its far tree levels and cuts its cards: its own shader draws its code
+	if CodeShader.wants(m):
+		return CodeShader.material(m as ShaderMaterial, code, range_m)
 	if _id_back == null:
 		_id_back = Shader.new()
 		_id_back.code = ID_SHADER.replace("CULL", "cull_back")
@@ -347,9 +367,7 @@ func _code_material(i: int, m: Material, range_m: float) -> ShaderMaterial:
 		_id_both.code = ID_SHADER.replace("CULL", "cull_disabled")
 	var s := ShaderMaterial.new()
 	s.shader = _id_both if _two_sided(m) else _id_back
-	# number i + 1 as two 6 bit digits, each on a byte value that is a multiple of 4 (0 is "nothing drawn")
-	var n := i + 1
-	s.set_shader_parameter("code", Vector2(float((n & 63) * 4) / 255.0, float(((n >> 6) & 63) * 4) / 255.0))
+	s.set_shader_parameter("code", code)
 	s.set_shader_parameter("range_m", range_m)
 	return s
 

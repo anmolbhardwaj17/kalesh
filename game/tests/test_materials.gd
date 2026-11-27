@@ -153,6 +153,26 @@ func test_audit_fails_flat_colour_and_no_wear_fixtures() -> void:
 	t.ok(Lib.problems(claim).size() == 1, "a contact mask with no contact mode is a registry problem: %s" % ", ".join(Lib.problems(claim)))
 
 
+## (P2-521) The audit's code view of foliage runs the foliage shader itself (code_shader.gd): its tree level fold and
+## leaf cut stay, it draws unshaded, and the code colour is the last line of its fragment().
+func test_the_foliage_code_view_keeps_its_own_shader() -> void:
+	var CodeShader: GDScript = load("res://debug/code_shader.gd")
+	var src: Shader = load("res://world/vegetation/foliage.gdshader")
+	var m := ShaderMaterial.new()
+	m.shader = src
+	t.ok(CodeShader.wants(m), "a foliage material takes its code from its own shader")
+	t.ok(not CodeShader.wants(StandardMaterial3D.new()), "a plain material does not")
+	var code: String = CodeShader.derive(src.code)
+	t.ok(code.contains("lod_keep(") and code.contains("ALPHA_SCISSOR_THRESHOLD"), "the level fold and the leaf cut stay")
+	var rm := RegEx.create_from_string("render_mode\\s+([^;]*);").search(code)
+	t.ok(rm != null and rm.get_string(1).contains("unshaded") and not rm.get_string(1).contains("diffuse_"), "unshaded: %s" % (rm.get_string(1) if rm != null else "none"))
+	var tail := code.rfind("mp_lin(mp_code.x)")
+	var frag := code.find("void fragment()")
+	t.ok(frag > 0 and tail > frag and code.substr(tail).strip_edges().count("}") == 1, "the code colour is written last in fragment()")
+	var mat: ShaderMaterial = CodeShader.material(m, Vector2(0.2, 0.0), 220.0)
+	t.ok(mat.get_shader_parameter("lod_near_m") == m.get_shader_parameter("lod_near_m") and mat.get_shader_parameter("mp_code") == Vector2(0.2, 0.0), "the uniforms and the code are set")
+
+
 ## Step 2: the kits' stand-ins are library kinds, tagged with their options.
 func test_kit_stand_ins_are_library_kinds() -> void:
 	Lib.reset()

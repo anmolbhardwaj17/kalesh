@@ -11,6 +11,7 @@ const ShellCut := preload("res://world/kits/shell_cut.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 const TileMesh := preload("res://world/systems/tile_mesh.gd")
 const TileReader := preload("res://world/streaming/tile_reader.gd")
+const Edges := preload("res://debug/material_edges.gd")
 ## (P2-359) with the golden street ring's tiles whose shops stood on tile lines (4_-18, 5_-18, 4_-17, 3_-17)
 const CHOWK_TILES := ["res://world/tiles/2_-19.ktl", "res://world/tiles/2_-20.ktl", "res://world/tiles/1_-20.ktl", "res://world/tiles/0_-20.ktl",
 	"res://world/tiles/4_-18.ktl", "res://world/tiles/5_-18.ktl", "res://world/tiles/4_-17.ktl", "res://world/tiles/3_-17.ktl"]
@@ -181,6 +182,35 @@ func test_the_room_box_stands_behind_the_opening() -> void:
 	t.ok(cu.size() == pos.size() * 4 and int(cu[3]) % 8 == Folded.BACK and int(cu[3]) / 8 == Rooms.index_of("cloth"), "each corner carries its panel and room")
 	var with_props := Folded.arrays([f], true)
 	t.ok((with_props[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3 > 10, "a stand-in cloth room adds its gaddi and desk")
+
+
+## (P2-521) The material audit's hard edge check (material_edges.gd) on a stand-in room with its props: the room box's
+## own corners are inside corners, and every prop edge the street sees is chamfered, so no long edge is a bare right
+## angle (the checkpoint of 2026-11-27 measured 9.1 of 24.3 m hard at ma_chandni_street_eye). Every prop face faces
+## out of its box toward the street side (up, front or an open side), wound to be seen from there.
+func test_the_room_props_have_no_bare_right_angles() -> void:
+	var xf := PackedFloat32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0])
+	for trade: String in ["cloth", "sweet", "jeweller"]:
+		var f := {"xf": xf, "room": Rooms.index_of(trade), "w": 1.3}
+		var e: Dictionary = Edges.new().edges(Folded.mesh([f], null, true))
+		t.ok(float(e.long_m) > 2.0 and float(e.hard_m) == 0.0, "%s: no hard edge (%.2f of %.2f m)" % [trade, e.hard_m, e.long_m])
+		var a := Folded.arrays([f], true)
+		var pos: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var nrm: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		var cu: PackedFloat32Array = a[Mesh.ARRAY_CUSTOM0]
+		var bad := 0
+		var props := 0
+		for i in idx.size() / 3:
+			var i0 := idx[i * 3]
+			if int(cu[i0 * 4 + 3]) % 8 != Folded.PROP:
+				continue
+			props += 1
+			var n := nrm[i0]
+			var cr := (pos[idx[i * 3 + 1]] - pos[i0]).cross(pos[idx[i * 3 + 2]] - pos[i0])
+			if n.y < -1e-4 or n.z < -1e-4 or cr.dot(n) >= 0.0:
+				bad += 1
+		t.ok(props > 0 and bad == 0, "%s: %d prop triangles face the street, wound right (%d off)" % [trade, props, bad])
 
 
 func test_the_chowk_shells_have_the_shop_walls() -> void:
