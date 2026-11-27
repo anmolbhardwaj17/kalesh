@@ -67,6 +67,17 @@ describe('zone_views.json reader', () => {
     expect(readZone({ T: zone({ rows: { row10: { views: { t_x: 'market' } } } }) }, 'T').reason).toMatch(/rows.row10.views names t_x/);
   });
 
+  it('reads a paved street ground check and refuses a bad one (P2-370)', () => {
+    const g = { line: [[611.6, -4350.2], [1121.6, -4322]], half_m: 13, asphalt: ['road', 'marking'] };
+    expect(readZone({ T: zone({ ground: g }) }, 'T').ok).toBe(true);
+    expect(readZone({ T: zone({ ground: { ...g, line: [[611.6, -4350.2]] } }) }, 'T').reason).toMatch(/ground.line must be/);
+    expect(readZone({ T: zone({ ground: { ...g, half_m: 0 } }) }, 'T').reason).toMatch(/ground.half_m must be/);
+    expect(readZone({ T: zone({ ground: { ...g, asphalt: [] } }) }, 'T').reason).toMatch(/ground.asphalt must list/);
+    const pd = loadZone('PD-02', ROOT);
+    expect(pd.ok).toBe(true);
+    expect(pd.zone.ground.asphalt).toContain('road');
+  });
+
   it('turns world metres and game km into each other with the tile offset, and names the view prefix', () => {
     expect(worldToKm(1323.5, -4168.8)).toEqual([0.7019, 4.636]);
     expect(kmToWorld(0.7019, 4.636)).toEqual([1323.5, -4168.8]);

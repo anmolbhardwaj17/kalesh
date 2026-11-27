@@ -19,6 +19,60 @@ await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 
 const hour = D.state().time ? D.state().time.hour : 15;
 const light = hour >= 5.5 && hour < 17 ? 'day' : hour >= 17 && hour < 19.5 ? 'dusk' : 'night';
 const out = { zone: Z.id, light, hour };
+// P2-370: the paved street's ground check (zone_views.json `ground`): a 40 x 24 grid of rays through the held frame
+// onto the ground plane at the view's ground height, kept within 80 m and within half_m of the street's line, and the
+// drawn tile surface there (city('surface'); hidden samples count too, so the check is the stricter one)
+const G = Z.zone.ground || null;
+const nearLine = (px, pz) => {
+  let best = Infinity;
+  for (let i = 0; i + 1 < G.line.length; i++) {
+    const [ax, az] = G.line[i];
+    const [bx, bz] = G.line[i + 1];
+    const dx = bx - ax;
+    const dz = bz - az;
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz)));
+    best = Math.min(best, Math.hypot(px - ax - dx * t, pz - az - dz * t));
+  }
+  return best <= G.half_m;
+};
+const groundOf = async (groundY) => {
+  const c = D.state().camera || {};
+  const p = c.pos;
+  const f0 = c.dir;
+  const fl = Math.hypot(f0[0], f0[1], f0[2]);
+  const f = [f0[0] / fl, f0[1] / fl, f0[2] / fl];
+  let r = [-f[2], 0, f[0]];
+  const rl = Math.hypot(r[0], r[2]) || 1;
+  r = [r[0] / rl, 0, r[2] / rl];
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const tv = Math.tan((((c.fov || 70) * Math.PI) / 180) / 2);
+  const th = tv * (16 / 9);
+  const pts = [];
+  for (let j = 0; j < 24; j++) {
+    for (let i = 0; i < 40; i++) {
+      const sx = ((i + 0.5) / 40) * 2 - 1;
+      const sy = 1 - ((j + 0.5) / 24) * 2;
+      const d = [f[0] + r[0] * sx * th + u[0] * sy * tv, f[1] + r[1] * sx * th + u[1] * sy * tv, f[2] + r[2] * sx * th + u[2] * sy * tv];
+      if (d[1] >= -1e-3) continue;
+      const t = (groundY - p[1]) / d[1];
+      const gx = p[0] + d[0] * t;
+      const gz = p[2] + d[2] * t;
+      if (Math.hypot(gx - p[0], gz - p[2]) > 80 || !nearLine(gx, gz)) continue;
+      pts.push([Math.round(gx * 100) / 100, Math.round(gz * 100) / 100]);
+    }
+  }
+  const res = [];
+  for (let k = 0; k < pts.length; k += 200) res.push(...(await D.city('surface', { points: pts.slice(k, k + 200) })));
+  const materials = {};
+  const at = [];
+  for (const s of res) {
+    const m = s && s.material ? String(s.material) : 'none';
+    materials[m] = (materials[m] || 0) + 1;
+    if (G.asphalt.includes(m) && at.length < 6) at.push([s.x, s.z]);
+  }
+  const asphalt = G.asphalt.reduce((a, m) => a + (materials[m] || 0), 0);
+  return { samples: res.length, asphalt, materials, at };
+};
 // the pose the camera holds: its place and its compass heading (from its direction; -1 looking straight down)
 const held = () => {
   const c = D.state().camera || {};
@@ -35,7 +89,17 @@ for (const [name, x, z, heading, h] of VIEWS) {
   const fz = heading < 0 ? 0 : -Math.cos(rad);
   const ok = await D.teleport([x - fx * 14, 0, z - fz * 14]);
   await S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label: `${name}: tiles attached` });
-  const y = D.state().player.pos[1];
+  // the ground under the camera: the player's height, unless the player's spot 14 m behind stands on something else
+  // (a roof: P2-370, pd02_hcsen_mouth stood the camera 21 m up); then the surface under the view point itself
+  let y = D.state().player.pos[1];
+  if (heading >= 0) {
+    const s = (await D.city('surface', { points: [[x, z]] }))[0] || {};
+    const g = Number.isFinite(s.colliderY) ? s.colliderY : Number.isFinite(s.drawnY) ? s.drawnY : null;
+    if (g !== null && Math.abs(g - y) > 1) {
+      S.log(`VIEW ${name}: the player stands at y ${Math.round(y * 10) / 10}, the ground under the view point at ${Math.round(g * 10) / 10}: the camera takes the ground's`);
+      y = g;
+    }
+  }
   if (heading < 0) await D.setCamera({ pos: [x, y + h, z + h * 0.06], target: [x, y, z] });
   else await D.setCamera({ pos: [x, y + h, z], target: [x + fx * 40, y + h + 0.5, z + fz * 40] });
   await S.waitSim(heading < 0 ? 3 : 2);
@@ -43,6 +107,19 @@ for (const [name, x, z, heading, h] of VIEWS) {
   S.log(`VIEW ${name}: data ${x}, ${z}, heading ${heading}, ${h} m; held ${JSON.stringify(out[name].held)}; ground y ${out[name].y}`);
   if (pose) return S.ok(out);
   await S.shot(`${name}_${light}`);
+  if (G && heading >= 0) {
+    out[name].ground = await groundOf(y);
+    const g = out[name].ground;
+    S.log(`GROUND ${name}: ${g.samples} samples on the paved street within 80 m, asphalt ${g.asphalt}${g.asphalt ? ` at ${JSON.stringify(g.at)}` : ''}; materials ${JSON.stringify(g.materials)}`);
+  }
 }
 await D.setCamera(null);
+if (G) {
+  const eye = Object.values(out).filter((v) => v && v.ground);
+  const asphalt = eye.reduce((a, v) => a + v.ground.asphalt, 0);
+  const samples = eye.reduce((a, v) => a + v.ground.samples, 0);
+  S.log(`GROUND ${Z.id}: ${eye.length} eye views, ${samples} samples on the paved street, asphalt ${asphalt}`);
+  out.ground = { views: eye.length, samples, asphalt };
+  if (asphalt > 0) return S.failed(`zone_views.js: ${asphalt} asphalt samples on the paved street of ${Z.id}`, out);
+}
 return S.ok(out);
