@@ -121,7 +121,7 @@ func setup(tile_index: RefCounted, build := true) -> void:
 	# (P2-364) the buildings inside the fort: its stone, the barracks' lime and rubble, the palaces' marble
 	if _recipe_mats.has("red_fort"):
 		_recipe_mats["red_fort_interior"] = lib.fort_interior(_recipe_mats["red_fort"], materials["matte"])
-	# (P2-430) the washed string course and the lamp-lit niche of every set (flood_light.gd)
+	# (P2-430) the washed string course and the lamp-lit niche of every set (flood_light.gd; P2-371 the recipes' extra surfaces first)
 	FloodLight.materials(materials, _recipe_mats)
 	for lm: Dictionary in KitBuild.with_interiors(index.landmarks):
 		if not KitBuild.has_recipe(lm):

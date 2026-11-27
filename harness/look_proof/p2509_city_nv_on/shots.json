@@ -1,0 +1,43 @@
+{
+  "views": {
+    "cp_street_eye": {
+      "file": "cp_street_eye.png",
+      "at": "2026-11-27T00:21:32.674Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "ito_junction": {
+      "file": "ito_junction.png",
+      "at": "2026-11-27T00:21:41.820Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "city_flyover_ramp": {
+      "file": "city_flyover_ramp.png",
+      "at": "2026-11-27T00:21:50.719Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "gali_foot": {
+      "file": "gali_foot.png",
+      "at": "2026-11-27T00:22:28.141Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": "script harness/verify/scripts/city_look_gali.js: into the gali: stuck at 88.6 of 255 m (1198.57, 219.44, -4161.80)"
+    },
+    "india_gate_lawns": {
+      "file": "india_gate_lawns.png",
+      "at": "2026-11-27T00:22:36.903Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    },
+    "city_busiest_40m": {
+      "file": "city_busiest_40m.png",
+      "at": "2026-11-27T00:22:46.554Z",
+      "query": "debug=1&verify=1&style-off=vegetation",
+      "error": null
+    }
+  },
+  "commit": "861d14e0",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-27T00:22:46.927Z"
+}

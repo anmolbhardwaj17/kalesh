@@ -11,6 +11,11 @@ const POSES = [
   ['p2371_gate_3m', 911.4, 1.7, -4327.0, 911.0, 3.6, -4321.4],
   ['p2371_counter_2m', 919.6, 1.6, -4324.4, 916.2, 1.6, -4320.6],
   ['p2371_front_photo', 962.0, 1.7, -4334.0, 885.0, 16.0, -4320.0],
+  // (round 2) the corner domes as photo C7 (day_p1) frames them: from the median west of the fountain, the big kiosk at
+  // the near corner and the front running away down the Chowk
+  ['p2371_domes_c7', 846.0, 1.7, -4337.0, 884.0, 22.0, -4319.0],
+  // the passage through the gateway at 3 m: the hall's inner door, its leaves, the lantern
+  ['p2371_passage_3m', 912.4, 1.7, -4326.5, 912.4, 2.6, -4316.0],
   ['p2371_fountain_3m', 879.8, 1.7, -4339.2, 875.6, 2.6, -4335.5],
   ['p2371_fountain_10m', 887.5, 1.7, -4341.0, 875.6, 3.0, -4335.5],
   ['p2371_city_oblique', 990.0, 70.0, -4430.0, 895.0, 10.0, -4320.0],

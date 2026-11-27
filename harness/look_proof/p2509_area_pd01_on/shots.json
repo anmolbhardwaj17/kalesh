@@ -1,0 +1,67 @@
+{
+  "views": {
+    "pd01_crossing_chowk": {
+      "file": "pd01_crossing_chowk.png",
+      "at": "2026-11-26T23:57:48.989Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "pd01_market_fp_n": {
+      "file": "pd01_market_fp_n.png",
+      "at": "2026-11-26T23:58:00.246Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "pd01_fortside_to_market": {
+      "file": "pd01_fortside_to_market.png",
+      "at": "2026-11-26T23:58:11.357Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "pd01_stand": {
+      "file": "pd01_stand.png",
+      "at": "2026-11-26T23:58:22.665Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "pd01_to_lahori": {
+      "file": "pd01_to_lahori.png",
+      "at": "2026-11-26T23:58:33.771Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "pd01_south_drive": {
+      "file": "pd01_south_drive.png",
+      "at": "2026-11-26T23:58:44.931Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "fn_gate_plaza": {
+      "file": "fn_gate_plaza.png",
+      "at": "2026-11-26T23:58:55.826Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "fn_barrack_40m": {
+      "file": "fn_barrack_40m.png",
+      "at": "2026-11-26T23:59:06.198Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "fn_owner_32": {
+      "file": "fn_owner_32.png",
+      "at": "2026-11-26T23:59:16.874Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    },
+    "pd01_chowk_mouth_w": {
+      "file": "pd01_chowk_mouth_w.png",
+      "at": "2026-11-26T23:59:28.174Z",
+      "query": "debug=1&verify=1",
+      "error": null
+    }
+  },
+  "commit": "861d14e0",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-26T23:59:28.499Z"
+}

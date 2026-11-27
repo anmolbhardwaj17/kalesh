@@ -38,14 +38,19 @@ static func build(m: KitMesh, g: Dictionary, lod: int) -> void:
 	m.use("fountain")
 	m.push(Transform3D(Basis(Vector3.UP, atan2(-dir.y, dir.x)), Vector3(float(f[0]), float(f[1]), float(f[2]))))
 	var ring := _octagon(HALF_L, HALF_W, CUT)
-	# the plinth from a hand under the paving, its coping a little proud, the paved floor inside
+	# the plinth from a hand under the paving, its coping a little proud, the paved floor inside; dressed red sandstone
+	# (round 2: the owner's tex_sandstone_red_dressed, the recipe set's "sandstone", landmarks.gd LANDMARK_EXTRA)
+	m.use("fountain", "sandstone")
 	m.prism(ring, -0.2, PLINTH_Y, SANDSTONE, FLOOR, true)
+	m.use("fountain")
 	var cope := Geometry2D.offset_polygon(ring, 0.06)
 	m.prism(cope[0] if cope.size() == 1 else ring, PLINTH_Y, COPE_Y, COPING, COPING, false)
 	if lod == 0:
 		# a darker foot band where the Chowk's wash water reaches
 		var foot := Geometry2D.offset_polygon(ring, 0.012)
+		m.use("fountain", "sandstone")
 		m.prism(foot[0] if foot.size() == 1 else ring, -0.05, 0.22, SANDSTONE.darkened(0.22), Color(0, 0, 0, 0), false)
+		m.use("fountain")
 		_parapet(m, ring)
 	_column(m, lod)
 	m.pop()
