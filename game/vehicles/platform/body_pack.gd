@@ -21,7 +21,10 @@ extends RefCounted
 const BodyNeeds := preload("res://vehicles/platform/body_needs.gd")
 
 const PACK_DIR := "res://vehicles/platform/packs/"
-const MOUNT_KINDS := ["fixed", "hinge", "clips", "bonded", "in", "screws"]
+const MOUNT_KINDS := ["fixed", "hinge", "clips", "bonded", "in", "screws", "slide"]
+## A sliding door (P2-451): this share of its travel (amount 0..SLIDE_POP) steps it out from the body, the rest slides it
+## back along its track.
+const SLIDE_POP := 0.2
 const BREAKS := ["hang_fall", "flap_fly", "swing_fall", "bounce_fall", "dent_only", "crack_stay", "crack_shatter", "crack_dead", "fold_fall", "crack_fall", "fall", "none"]
 const CLASS_MAX := 11
 const CLS_DARK := 2
@@ -52,6 +55,14 @@ const BUDGETS := {"door": 3000, "bonnet": 2500, "tailgate": 2500, "boot": 2500, 
 	"handle": 200}
 ## A pivot may sit this far outside its part's box (a hinge line on the part's skin).
 const PIVOT_SLACK_M := 0.01
+
+
+## Where a sliding door's pivot goes at amount a (0 shut, 1 open), from its shut place (P2-451): out to its side by
+## out_m over the first SLIDE_POP of the amount, then along its track (axis) by travel_m.
+static func slide_offset(mount: Dictionary, a: float) -> Vector3:
+	var out := clampf(a / SLIDE_POP, 0.0, 1.0) * float(mount.get("out_m", 0.0)) * signf(float(mount.get("side", 1.0)))
+	var run := clampf((a - SLIDE_POP) / (1.0 - SLIDE_POP), 0.0, 1.0) * float(mount.get("travel_m", 0.0))
+	return Vector3(out, 0.0, 0.0) + (mount.get("axis", Vector3.BACK) as Vector3) * run
 
 
 ## The part kind of an id: its BUDGETS prefix ("" when none fits).
@@ -188,6 +199,17 @@ static func _check_part(id: String, p: Dictionary, parts: Dictionary, errs: Arra
 			var lim: Variant = mount.get("limits_deg")
 			if not (lim is Array) or (lim as Array).size() != 2 or float(lim[0]) > float(lim[1]) or float(lim[1]) > 180.0:
 				errs.append("pack_bad_limits:%s" % id)
+		elif mk == "slide":
+			var spv: Variant = mount.get("pivot")
+			var sax: Variant = mount.get("axis")
+			if not (spv is Vector3) or not _aabb(verts).grow(PIVOT_SLACK_M).has_point(spv):
+				errs.append("pack_pivot_outside:%s" % id)
+			if not (sax is Vector3) or absf((sax as Vector3).length() - 1.0) > 0.01:
+				errs.append("pack_bad_axis:%s" % id)
+			var tr := float(mount.get("travel_m", -1.0))
+			var om := float(mount.get("out_m", -1.0))
+			if tr <= 0.0 or tr > 2.0 or om < 0.0 or om > 0.2 or absf(float(mount.get("side", 0.0))) != 1.0:
+				errs.append("pack_bad_slide:%s" % id)
 		var par := str(mount.get("parent", ""))
 		if (mk == "in" and not parts.has(par)) or (par != "" and not parts.has(par)) or par == id:
 			errs.append("pack_bad_parent:%s:%s" % [id, mount.get("parent", "")])

@@ -21,26 +21,33 @@ static func prep_step(pp: Node) -> bool:
 			pp.scan.props = pp.city.get("dressing")
 			pp.scan.load_lanes(pp.city.lanes, pp._bounds)
 		2:
-			if pp.bodies == null:
-				var bodies: Node3D = CrowdBodies.new()
-				bodies.name = "Bodies"
-				pp.bodies = bodies
-				pp.add_child(bodies)
-				var b: Rect2 = pp._bounds
-				var y0: float = pp.city.ground_at(b.get_center().x, b.get_center().y, NAN, false, true).y
-				if not bodies.setup(_k(pp, "CAPACITY"), AABB(Vector3(b.position.x - 30.0, y0 - 40.0, b.position.y - 30.0), Vector3(b.size.x + 60.0, 90.0, b.size.y + 60.0))):
-					pp.error = bodies.error
-					print("people: %s" % pp.error)
-					pp.state = "asleep"
-					pp.data = {}
+			# (P2-540) the crowd's bodies one a tick (setup_begin, then add_next until none is pending), unless early()
+			# made them before the zone came near; either way they take this zone's box
+			var b: Rect2 = pp._bounds
+			var y0: float = pp.city.ground_at(b.get_center().x, b.get_center().y, NAN, false, true).y
+			var box := AABB(Vector3(b.position.x - 30.0, y0 - 40.0, b.position.y - 30.0), Vector3(b.size.x + 60.0, 90.0, b.size.y + 60.0))
+			var fresh: bool = pp.bodies == null
+			if fresh:
+				_make_bodies(pp)
+				if not pp.bodies.setup_begin(_k(pp, "CAPACITY"), box):
+					return _no_bodies(pp)
+			pp.bodies.set_bounds(box)
+			if pp.animals != null:
+				pp.animals.set_bounds(box)
+			if int(pp.bodies.pending()) > 0:
+				if not fresh and not pp.bodies.add_next():
+					return _no_bodies(pp)
+				if int(pp.bodies.pending()) > 0 or fresh:
 					return false
+			if (pp.bodies.bodies as Dictionary).is_empty():
+				pp.bodies.error = "no crowd body is built"
+				return _no_bodies(pp)
 		3:
 			if pp.animals == null:
-				var animals: Node3D = Animals.new()
-				animals.name = "Animals"
-				pp.animals = animals
-				pp.add_child(animals)
-				animals.setup(pp, pp.bodies.get_child(0).custom_aabb)
+				_make_animals(pp)
+			# (P2-540) one kind a tick
+			if not pp.animals.setup_next(pp, pp.bodies.get_child(0).custom_aabb):
+				return false
 		4:
 			for p: Dictionary in pp.zone.get("paths", []):
 				var pts := PackedVector3Array()
@@ -54,6 +61,46 @@ static func prep_step(pp: Node) -> bool:
 					pp._queue.append([pi, i])
 	pp._prep = int(pp._prep) + 1
 	return int(pp._prep) > 4
+
+
+## (P2-540) While every zone sleeps, a part a call of what a wake would make first: the crowd's bodies and the animals'
+## nodes (their pipelines, 12 to 25 ms a tick, made on entering the tree), one body or kind a call, each only once its
+## file is in memory. Done when the game starts, so no wake as a car comes into a zone pays for them. True when done.
+static func early(pp: Node) -> bool:
+	var box := AABB(Vector3(-1.0, -1.0, -1.0), Vector3(2.0, 2.0, 2.0))
+	if pp.bodies == null:
+		_make_bodies(pp)
+		return not pp.bodies.setup_begin(_k(pp, "CAPACITY"), box) and _no_bodies(pp)
+	if int(pp.bodies.pending()) > 0:
+		if pp.bodies.next_ready() and not pp.bodies.add_next():
+			return _no_bodies(pp)
+		return false
+	if pp.animals == null:
+		_make_animals(pp)
+	return pp.animals.setup_next(pp, box)
+
+
+static func _make_bodies(pp: Node) -> void:
+	var bodies: Node3D = CrowdBodies.new()
+	bodies.name = "Bodies"
+	pp.bodies = bodies
+	pp.add_child(bodies)
+
+
+static func _make_animals(pp: Node) -> void:
+	var animals: Node3D = Animals.new()
+	animals.name = "Animals"
+	pp.animals = animals
+	pp.add_child(animals)
+
+
+## The crowd's bodies could not be made: the zone stays asleep and draws nobody.
+static func _no_bodies(pp: Node) -> bool:
+	pp.error = pp.bodies.error
+	print("people: %s" % pp.error)
+	pp.state = "asleep"
+	pp.data = {}
+	return false
 
 
 ## A tick of a waking zone: a prep part, a slice of the walk grids (each cell asks the world whether a body fits there

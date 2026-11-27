@@ -9,6 +9,7 @@ const Kit := preload("res://scenes/standin/kit.gd")
 const KitGeo := preload("res://scenes/standin/geo.gd")
 const Standins := preload("res://vehicles/vehicle_standins.gd")
 const VehicleSet := preload("res://vehicles/vehicle_set.gd")
+const VehicleModels := preload("res://vehicles/vehicle_models.gd")
 const Pool := preload("res://vehicles/headlight_pool.gd")
 const DATA := "res://data/traffic/kinds.json"
 ## The kinds ring mode draws for each access mode (the traffic hook's start with count and radius).
@@ -16,6 +17,7 @@ const RING_KIND := {"car": "car_any", "auto": "auto", "two_wheeler": "two_wheele
 
 static var _kinds := {}
 static var _meshes := {}
+static var _early := {}
 
 
 ## Every kind by id (read once): the fields of kinds.json with `id` and `class` filled in.
@@ -60,8 +62,16 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 			a.hh = float(dims[1])
 		if parked:
 			return VehicleSet.mesh(pk, "parked")
-		# a moving vehicle throws its headlamps' pool on the road at night (P2-292)
-		return Pool.with_pool(VehicleSet.mesh(pk, "traffic"), float(a.hl), float(a.hw) < 0.5)
+		# (P2-540) the model's own mesh, shared by every body of the model, with the paint as surface overrides and the
+		# headlamps' pool (P2-292) as a child: a painted copy of the mesh read its buffers back from the GPU (4 to 10 ms
+		# a new paint, twice with the pool), which a zone filling at speed paid on every body
+		var src: ArrayMesh = (pk.model as Dictionary).traffic
+		var mats: Array[Material] = []
+		for s in src.get_surface_count():
+			mats.append(VehicleModels.glass() if src.surface_get_name(s) == "veh_glass" else VehicleModels.material(pk.model, pk.paint, float(pk.wear), true))
+		a.mats = mats
+		a.pool = Pool.quad(float(a.hl), float(a.hw) < 0.5)
+		return src
 	var shape := str(body.get("standin", body.get("set", "car")))
 	var variant := id % 3
 	var key := "%s|%d|%s" % [shape, variant, str(body.get("rider", false))]
@@ -80,6 +90,52 @@ static func mesh_for(a: Dictionary, seed: int, kit: String, parked: bool, used: 
 		_rider(sink, shape, variant)
 	_meshes[key] = sink.to_mesh(Kit.materials())
 	return _meshes[key]
+
+
+## (P2-540) Dresses a new body node with what mesh_for left on `a`: the paint per surface and the headlamps' pool as
+## a child instance (no shadow, drawn as far as the body).
+static func dress(m: MeshInstance3D, a: Dictionary) -> void:
+	m.visible = false
+	m.visibility_range_end = 420.0
+	var mats: Array = a.get("mats", [])
+	for s in mats.size():
+		m.set_surface_override_material(s, mats[s])
+	if a.get("pool") is Mesh:
+		var p := MeshInstance3D.new()
+		p.name = "pool"
+		p.mesh = a.pool
+		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p.visibility_range_end = m.visibility_range_end
+		m.add_child(p)
+	a.erase("mats")
+	a.erase("pool")
+
+
+## (P2-540) True for a kind whose first body costs a frame: a stand-in shape (its node's pipelines made as it enters
+## the tree, 22 to 30 ms) or a procedural model (its mesh built, 10 to 15 ms). A delivered model's body takes about 1 ms.
+static func costly(id: String) -> bool:
+	var body: Dictionary = kind(id).get("body", {})
+	return body.has("standin") or str(body.get("model", "")).begins_with("proc_")
+
+
+## (P2-540) Puts the first body of a costly kind on the traffic's shelf (once a game per kind; the agent id it drew is
+## given back, so the traffic's picks stay as they were). True when it made one.
+static func warm(traffic: Node, id: String) -> bool:
+	if _early.has(id) or not costly(id):
+		return false
+	_early[id] = true
+	var next_id: int = traffic._next_id
+	traffic.spare(id)
+	traffic._next_id = next_id
+	return true
+
+
+## (P2-540) One costly kind warmed a call while no zone runs (traffic.gd _auto, once a second): done as the game
+## starts, so no zone filling as a car comes in at speed pays for them.
+static func early(traffic: Node) -> void:
+	for id: String in kinds():
+		if warm(traffic, id):
+			return
 
 
 ## The rider of a stand-in body: the puller on a cycle rickshaw's saddle, or the driver on an e-rickshaw's front seat.

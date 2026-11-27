@@ -25,6 +25,21 @@ export function lampRoles(order, buckets, map) {
       if (r && r !== 5) { setRole(c, k, 0); out.cleared++; }
     }
   }
+  // map `role_clear` [{parts (regex), below_y, roles}]: a lamp node that reaches down into the bumper (the Scorpio N's
+  // tail lamp node holds the bumper's reflector housing too) loses those roles below a height: a reflector is not lit.
+  // With `set` (P2-451) the role becomes that one instead: the Eeco's one lamp node gives the rear cluster the head
+  // lamps' label, so the cluster's cells take the tail, indicator and reverse roles by height
+  for (const rc of map.role_clear || []) {
+    const re = new RegExp(rc.parts);
+    for (const pid of order) {
+      if (!re.test(pid)) continue;
+      const c = buckets.get(pid).corners;
+      for (let k = 0; k < c.length; k += CORNER) {
+        if (c[k + 1] < rc.below_y && rc.roles.includes(roleAt(c, k))) { setRole(c, k, rc.set || 0); out.cleared++; }
+      }
+    }
+  }
+  // the lenses after role_clear, so a lens takes its lamp's roles as set there
   for (const pid of order) {
     if (!pid.startsWith('lens_')) continue;
     const par = map.parts[pid]?.mount?.parent;
@@ -37,18 +52,6 @@ export function lampRoles(order, buckets, map) {
     const c = buckets.get(pid).corners;
     for (let k = 0; k < c.length; k += CORNER) setRole(c, k, top[0]);
     out.lens[pid] = top[0];
-  }
-  // map `role_clear` [{parts (regex), below_y, roles}]: a lamp node that reaches down into the bumper (the Scorpio N's
-  // tail lamp node holds the bumper's reflector housing too) loses those roles below a height: a reflector is not lit
-  for (const rc of map.role_clear || []) {
-    const re = new RegExp(rc.parts);
-    for (const pid of order) {
-      if (!re.test(pid)) continue;
-      const c = buckets.get(pid).corners;
-      for (let k = 0; k < c.length; k += CORNER) {
-        if (c[k + 1] < rc.below_y && rc.roles.includes(roleAt(c, k))) { setRole(c, k, 0); out.cleared++; }
-      }
-    }
   }
   return out;
 }
