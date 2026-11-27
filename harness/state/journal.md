@@ -1114,3 +1114,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 00:42 promise PR-8 added (by P2-578): New target boards built from dated photos are approved by the owner's standing words: signed by the orchestrator on merge, no sign notice
 - 2026-11-28 00:42 replan RP-123 from note mmwzcw9lj: applied: Signed all 246 unsigned target board frames with the owner's words; decisions.md 2026-11-28: target boards from dated photos are approved by his standing words, no more sign notices; N47 to N50 resolved.
 - 2026-11-28 00:42 mentor message mmwzcw9lj handled (triage direction): Done: all 246 frames of the target boards are signed with your words, and from now on new boards built from dated photos count as approved without asking you.
+- 2026-11-28 00:42 mentor message mmwzczhr8 handled (triage answer): Removed: the Fable run notice (N45), the whole map in Play notice (N46) and the new play copy notice (N44). No open notices are left.
