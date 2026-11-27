@@ -998,3 +998,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 20:56 [P2-625] added: material_audit: 4 console errors 'Parameter material is null' in verify --quick (type bug)
 - 2026-11-27 21:09 [P2-582] tagged: lane prep, look auto
 - 2026-11-27 21:09 [P2-583] tagged: lane prep, look auto
+- 2026-11-27 21:09 [P2-584] tagged: lane prep, look auto
