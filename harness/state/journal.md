@@ -819,3 +819,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:29 [P2-518] partial: Launch to ready 4.1 to 4.2 s against 4 s; stage pack store entries and buildings prepare per tile not done (follow-up P2-542, lane main)
 - 2026-11-27 15:31 [P3-005] moved P3 -> P2, priority 2
 - 2026-11-27 15:31 [P2-543] added: Chase camera lower, and a camera cycle on C: near chase, far chase, bonnet, cockpit (type vehicle)
+- 2026-11-27 15:31 mentor message mmwyt5k21 handled (triage answer): Builders had finished and I was rerunning their checks; the Eeco import started at once, the other lanes start as their merges land.
