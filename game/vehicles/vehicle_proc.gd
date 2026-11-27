@@ -8,15 +8,17 @@
 ## Built from the stand-in kit's shapes (scenes/standin/geo.gd Sink) into vehicle_b.gdshader's format: vertex colour
 ## (sRGB), class and occlusion in UV2 (classes: paint 0 repainted by the set's paint, trim 1, dark 2, metal 3, head lamp 5,
 ## tail lamp 6, amber 7, plate 8, tyre 10). Faces -Z, origin on the ground at its middle, metres.
-## Ids: proc_veh_dtc_bus, proc_veh_truck, proc_veh_loader.
+## Ids: proc_veh_dtc_bus, proc_veh_truck, proc_veh_loader, and (P2-648) proc_veh_erickshaw, the battery e-rickshaw of
+## the traffic (vehicle_proc_erick.gd; interior class 4 for its rexine seats).
 extends RefCounted
 
 const Geo := preload("res://scenes/standin/geo.gd")
+const Erick := preload("res://vehicles/vehicle_proc_erick.gd")
 
-const IDS := ["proc_veh_dtc_bus", "proc_veh_truck", "proc_veh_loader"]
+const IDS := ["proc_veh_dtc_bus", "proc_veh_truck", "proc_veh_loader", "proc_veh_erickshaw"]
 ## The paint class base colour (a mid grey): the set's paint replaces it one to one (paintRef is its linear luminance).
 const BASE := Color("#b5b5b5")
-const CLASS := {"paint": 0, "trim": 1, "dark": 2, "metal": 3, "head": 5, "tail": 6, "amber": 7, "plate": 8, "tyre": 10}
+const CLASS := {"paint": 0, "trim": 1, "dark": 2, "metal": 3, "interior": 4, "head": 5, "tail": 6, "amber": 7, "plate": 8, "tyre": 10}
 const GLASS := Color("#2a3238")
 ## Mesh LOD key of the reduced mesh (vehicle_models.gd LOD_KEYS lod2: from about 60 m).
 const LOD_KEY := 0.078
@@ -46,6 +48,8 @@ static func model(id: String) -> Dictionary:
 			meta = _truck(big, small)
 		"proc_veh_loader":
 			meta = _loader(big, small)
+		"proc_veh_erickshaw":
+			meta = Erick.build(big, small, BASE, GLASS)
 		_:
 			return {}
 	meta.card = id

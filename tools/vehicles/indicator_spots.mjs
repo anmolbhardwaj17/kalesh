@@ -113,6 +113,9 @@ function main() {
     out.models[id] = s;
     console.log(id, s.map((g) => `${g.side}_${g.end}(${g.n})`).join(' ') || 'none');
   }
+  // (P2-648) the procedural models (vehicle_proc*.gd, no .glb) keep the spots written by hand from their amber lamps
+  const old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).models || {} : {};
+  for (const [id, s] of Object.entries(old)) if (id.startsWith('proc_')) out.models[id] = s;
   if (!process.argv.includes('--check')) fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
 }
 

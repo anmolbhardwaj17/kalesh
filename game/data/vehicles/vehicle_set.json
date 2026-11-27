@@ -7,7 +7,8 @@
     "taxi": ["#f1f0eb"],
     "bus": ["#2f8a4a", "#2f8a4a", "#2f8a4a", "#b7302a", "#d9741c"],
     "truck": ["#e07b1a", "#e8b923", "#2b5fa8", "#b03a2e", "#2e7d4f", "#e07b1a"],
-    "loader": ["#eeeeec", "#eeeeec", "#c9cbcd", "#7fa7c9", "#e9e3cf"]
+    "loader": ["#eeeeec", "#eeeeec", "#c9cbcd", "#7fa7c9", "#e9e3cf"],
+    "erick": ["#2c5aa0", "#2c5aa0", "#24508f", "#2e7d4a", "#2f8a52", "#3f86b8", "#a62a2a", "#8d9399"]
   },
   "models": {
     "model_veh_auto_rickshaw": {"kind": "auto", "make": "Bajrang", "name": "Tez 3W", "paints": "own", "wear": [0.3, 0.85]},
@@ -24,7 +25,8 @@
     "model_veh_ambulance": {"kind": "ambulance", "make": "Zor", "name": "Sevak Care", "paints": "own", "wear": [0.15, 0.45]},
     "proc_veh_dtc_bus": {"kind": "bus", "make": "Rajdhani", "name": "Nagar 12", "paints": "bus", "wear": [0.4, 0.9]},
     "proc_veh_truck": {"kind": "truck", "make": "Bhim", "name": "Haulmaster 1109", "paints": "truck", "wear": [0.5, 1.0]},
-    "proc_veh_loader": {"kind": "loader", "make": "Chhotu", "name": "Loader 1T", "paints": "loader", "wear": [0.3, 0.8]}
+    "proc_veh_loader": {"kind": "loader", "make": "Chhotu", "name": "Loader 1T", "paints": "loader", "wear": [0.3, 0.8]},
+    "proc_veh_erickshaw": {"kind": "erick", "make": "Chakra", "name": "Sawari E4", "paints": "erick", "wear": [0.35, 0.85]}
   },
   "traffic": {
     "car": {
