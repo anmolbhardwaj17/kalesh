@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T15:25:35.842Z",
+  "updated": "2026-11-27T15:25:56.616Z",
   "phases": [
     {
       "id": "P0",
@@ -24257,6 +24257,31 @@
       "done": "2026-11-27T15:25:35.787Z",
       "summary": "Critic records from the checkpoint (lm_gurudwara 6.81 fail, veh_mpv_tribe 7.19) and stream_routes_pd01.json, district_routes.json regenerated for bake 05ec4734077f47. Checked: worstcase.test.mjs 17/17.",
       "commit": "6d6f03dc"
+    },
+    {
+      "id": "P2-624",
+      "phase": "P2",
+      "title": "A plain building stands inside the gurudwara's landmark zone (pilot_place test red) and a flat khaki block spoils the first sight of Sis Ganj Sahib",
+      "desc": "Checkpoint 2026-11-27 on b1b23b83: tools/bake/landmarks/pilot_place.test.mjs 'no plain building stands in a landmark zone' fails: a plain building vertex at 941.0, -4288.6 stands in gurdwara_sis_ganj_sahib_q5620491 (the P2-371 bake). The verifier also read a flat khaki brick block at the near right of p2371_domes_c7_day that blocks the approach from the Chowk; check whether it is the same building. Fix in the PD-02 lane (lane2) after P2-372: clear the zone in the bake (landmark zone or blueprint clear ring), give the neighbour a real PD-02 front, one bake, one layers pass, regenerate the route fixtures after the bake (stream_routes, city_routes, city_paths, stream_routes_pd01, district_routes) and run asset_library.mjs sync if the catalog changes.",
+      "accept": [
+        "pilot_place.test.mjs green",
+        "p2371_domes_c7_day re-shot: no flat khaki block at the near right, the gold dome and front read from the Chowk (shot read)",
+        "tileset.mjs check prints no FIXTURE STALE line",
+        "0 console errors in the PD-02 zone views",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report"
+      ],
+      "deps": [
+        "P2-372"
+      ],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-27T15:25:56.612Z",
+      "type": "bug"
     }
   ]
 }
