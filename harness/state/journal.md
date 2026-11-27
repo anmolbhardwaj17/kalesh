@@ -767,3 +767,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 09:39 [P2-511] start (attempt 1): Incremental bake passes: hash per kit and tile, rerun only what changed
 - 2026-11-27 09:48 [P2-012] partial: 90 minute time-box (FAST BUILD): triangle cut 0.80 to 0.84 against 0.85, two frames over 33 ms from the lod probe, C2 C4 C8 C9 not run (follow-up P2-524, lane main)
 - 2026-11-27 09:49 [P2-524] start (attempt 1): Far city rings part 2: lift the triangle cut over 0.85 and prove the rest of P2-012
+- 2026-11-27 09:53 [P2-527] added: Car lane: monocoque running gear for small cars (struts, twist beam, no prop shaft on front drive) (type vehicle)
