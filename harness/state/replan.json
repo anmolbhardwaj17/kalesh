@@ -1499,6 +1499,18 @@
         "by": "orchestrator",
         "note": "DISTRICT PREP LANE on (project rules Modes, decisions.md): a fifth agent audits ZONE_BATCHES.md against all 82 blocks, then runs the zone studies in batch order, P2-367, P2-368, P2-390 first."
       }
+    },
+    {
+      "id": "RP-121",
+      "msg": "mmwzbr8q9",
+      "text": "yes divider road if thats latest otherwise leave",
+      "at": "2026-11-27T18:38:39.130Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T18:38:39.130Z",
+        "by": "orchestrator",
+        "note": "Added a map task: confirm Hailey Road's current layout from the newest evidence, and if it is a divided road, widen it in the map and the CP-07 study; else leave it."
+      }
     }
   ]
 }
