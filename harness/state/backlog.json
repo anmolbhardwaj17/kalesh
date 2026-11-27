@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T17:15:08.714Z",
+  "updated": "2026-11-27T17:15:13.106Z",
   "phases": [
     {
       "id": "P0",
@@ -13419,7 +13419,8 @@
       "status": "skipped",
       "attempts": 0,
       "notes": [
-        "skipped: Owner 2026-11-20: no separate build-first chain; keep a note and build the landmark when work reaches its region, only at its real place on our streets (harness/design/LANDMARKS_STATUS.md watch list)"
+        "skipped: Owner 2026-11-20: no separate build-first chain; keep a note and build the landmark when work reaches its region, only at its real place on our streets (harness/design/LANDMARKS_STATUS.md watch list)",
+        "From P2-583: confirm on OSM the positions of Sacred Heart Cathedral (Ashok Place) and Gole Dak Khana (the roundabout beside it), written in harness/design/areas/cp_west_edge_sites.md from general knowledge."
       ],
       "created": "2026-11-19T20:30:28.507Z",
       "model": "opus",
