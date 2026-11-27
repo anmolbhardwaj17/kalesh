@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T22:11:03.665Z",
+  "updated": "2026-11-27T22:11:07.291Z",
   "phases": [
     {
       "id": "P0",
@@ -15302,7 +15302,8 @@
         "Checkpoint 2026-11-27 polish: moat revetment still bright regular cobbles (rf_moat_apron_2m_day), bank grass flat green, drain a bright strip; Bichhoo body very dark at night (bichhoo_night).",
         "From P2-343 (2026-11-27): the steel_8 code wheel reads as a plain grey disc next to the file's alloy; the bull bar is plain chamfered tubes with no chrome option and stands against the nose after it falls; plate text and exhaust tip are data only (a plate sheet per car to draw the text); the lowered Bichhoo floor is about -52 mm (arch radius).",
         "Polish (checkpoint 813c6604): imported car paint has no clear coat or sky reflection and no grime on sills and bumpers (Dzire critic material 6.5, wear 6). A gloss variant and a wear pass for the platform paint class.",
-        "Checkpoint ee7ccae4: all four imported cars score 6.5 on paint (flat satin, no clear coat or sky reflection) and 6 on wear; the platform paint class needs a clear coat and a wear pass."
+        "Checkpoint ee7ccae4: all four imported cars score 6.5 on paint (flat satin, no clear coat or sky reflection) and 6 on wear; the platform paint class needs a clear coat and a wear pass.",
+        "Checkpoint 2026-11-28 polish: wear on the Dzire cabin (veh_sedan_desire 6.81, wear 5.5) and the Gurudwara white wall (lm_gurudwara 6.81, wear 5.5); the saturated flat orange median stripe at Nizamuddin; the Dhaula Kuan planting spot camera stands against a pier (P2-474 holds the spot fix). Flake: tools/inspector/page.test.mjs afterAll hook times out at 10 s under load 50 to 70 (passes alone)."
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
