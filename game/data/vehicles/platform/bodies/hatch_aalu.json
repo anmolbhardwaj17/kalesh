@@ -114,5 +114,34 @@
     "credits_row": "veh_alto800",
     "credit": "Vehicle model \"2020 Maruti Suzuki Alto 800\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Aalu 800",
     "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  },
+  "needs": {
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body hatch_aalu (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table. The dimension sheet with its sources is the sheet block; the code body's traced needs are in git history.",
+    "wheelbase_m": 2.362,
+    "track_front_m": 1.293,
+    "track_rear_m": 1.293,
+    "sill_clearance_m": 0.229,
+    "mass_kg": 382,
+    "mass_centre": {
+      "height_m": 0.6,
+      "behind_front_axle_m": 1.05
+    },
+    "box_m": [1.486, 1.292, 3.438],
+    "drag_area_m2": 0.77,
+    "arch_radius_m": 0.312,
+    "arch_centre_up_m": 0.006,
+    "tyre_radius_m": 0.268,
+    "tyre_width_m": 0.145,
+    "front_overhang_m": 0.614,
+    "rear_overhang_m": 0.461,
+    "exhaust_exit_m": [0.35, 0.2, 0.02]
+  },
+  "pack": "hatch_aalu",
+  "pack_source": {
+    "kind": "import",
+    "map": "hatch_aalu",
+    "file": "public/assets/vehicles/packs/hatch_aalu.glb",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "credit": "Vehicle model \"2020 Maruti Suzuki Alto 800\" by BHP3D (https://sketchfab.com/3d-models/2020-maruti-suzuki-alto-800-dad66ee4a05a4f51bd0b9bf64ba6d4ef), changed: split into parts, simplified, repainted, badges and names removed"
   }
 }
