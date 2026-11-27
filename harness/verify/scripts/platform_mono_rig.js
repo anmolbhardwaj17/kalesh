@@ -60,12 +60,15 @@ for (const id of cars) {
   const st = await D.car('stats');
   row.kinds = st.kinds;
   row.stats = { wheelTris: st.wheelTris, gearTris: st.gearTris, drawCalls: st.drawCalls, frameGearDrawCalls: st.frameGearDrawCalls, parts: st.parts };
-  const callCap = st.kinds && st.kinds.front === 'strut' ? 20 : 18;
+  // the strut rigs carry the steering linkage (P2-530: rack ends, two tie rods): 23 draw calls, 5,100 gear triangles
+  const strut = st.kinds && st.kinds.front === 'strut';
+  const callCap = strut ? 23 : 18;
+  const gearCap = strut ? 5100 : 4500;
   // an imported body's own wheels and calipers (the Bichhoo, P2-335) carry their own budget: its numbers are printed,
   // the code rig's budgets apply to the code wheels
   const budget = !(P.noBudget || ['suv_bichhoo']).includes(id);
   if (budget && !(st.wheelTris <= 1800)) problems.push(`${id}: one wheel ${st.wheelTris} triangles (1,800 or less)`);
-  if (budget && !(st.gearTris <= 4500)) problems.push(`${id}: the gear without wheels ${st.gearTris} triangles (4,500 or less)`);
+  if (budget && !(st.gearTris <= gearCap)) problems.push(`${id}: the gear without wheels ${st.gearTris} triangles (${gearCap} or less)`);
   if (budget && !(st.drawCalls <= callCap)) problems.push(`${id}: the bare chassis ${st.drawCalls} draw calls (${callCap} or less)`);
   if (P.expect && P.expect[id]) {
     for (const [k, want] of Object.entries(P.expect[id])) {

@@ -781,3 +781,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 11:52 [P2-531] added: Far city rings part 3: city_lod_140 frames over 33 ms, stream_200 step 1.09 ms, far ring cost rows (type system)
 - 2026-11-27 11:52 [P2-528] done: Red checkpoint fixed: purity.test.ts names tools/bake/lod/build.ts as a driver entry (failed before, 3/3 after); stream_routes_pd01.json re-cut to bake 0bc6df466336bd (worstcase.test 17/17); far_lod.gdshader maps to a far_city library entry with an exempt reason, material_audit ok (18 problems before). suv_street_drive p95 10.64 ms clean window, far ring 44 of 1329 draws and +0.77 ms at the stop (follow-up P2-531). Checked (orchestrator, main merged in): npm test vitest 2429/2429 and godot ok after the 600 line split, material_audit and hooks_contract ok
 - 2026-11-27 11:52 [P2-524] partial: Time-box: city_lod_140 4 frames over 33 ms (logic 22 to 29 ms), stream_200 step p99 1.09 ms over 1 ms, far_ring_cost not run (follow-up P2-531, lane main)
+- 2026-11-27 11:53 [P2-531] start (attempt 1): Far city rings part 3: city_lod_140 frames over 33 ms, stream_200 step 1.09 ms, far ring cost rows
+- 2026-11-27 11:53 [P2-510] start (attempt 1): Landmarks, kits and textures loaded by district: video memory under 1.2 GB
+- 2026-11-27 11:54 [P2-530] start (attempt 1): Car lane: small car rig left over: row cost, full lock end stop, steering rack and tie rods
+- 2026-11-27 12:12 [P2-532] added: Car lane: ladder rig steering linkage, and small car cost with a body on (type vehicle)
+- 2026-11-27 12:19 [P2-530] partial: Row cost needs a body pack (box mules); ladder rig has no steering linkage yet; car cost with body on not measured (follow-up P2-532, lane cars)
+- 2026-11-27 12:19 [P2-448] start (attempt 1): Imported car 1 of 6: 2022 Maruti Suzuki Swift Dzire as sedan_desire through the body intake, with its own wheels
