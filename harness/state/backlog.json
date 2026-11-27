@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T14:30:57.452Z",
+  "updated": "2026-11-27T14:31:17.438Z",
   "phases": [
     {
       "id": "P0",
@@ -23113,12 +23113,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:30:43.636Z",
       "type": "tooling",
-      "started": "2026-11-27T14:30:57.452Z"
+      "started": "2026-11-27T14:30:57.452Z",
+      "done": "2026-11-27T14:31:17.418Z",
+      "summary": "P2-371 rebaked the pilot in lane2 (05ec4734077f47) without regenerating the route fixtures, and the main checkout still held bake 0bc6df466336bd. Cloned lane2's tiles into the main checkout (old set kept in the scratchpad), ran gen_stream_routes, gen_city_routes and gen_city_paths. Checked: tileset.mjs check TILES ok 389 tiles, no FIXTURE STALE; snapshot.mjs of 9f3b7415 ok (godot import ok).",
+      "commit": "6d6f03dc"
     }
   ]
 }
