@@ -791,3 +791,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 12:57 [P2-531] partial: suv_street_drive p95 10.61 ms against the 10 ms warn line (follow-up P2-533, lane main)
 - 2026-11-27 12:58 [P2-512] start (attempt 1): Generated binaries out of git: test tiles and per-tile JSON to LFS or regenerated
 - 2026-11-27 12:59 [P2-534] added: Library prop textures and script-made images by district (the big video memory owners) (type system)
+- 2026-11-27 13:07 [P2-535] added: Dzire follow-ups: grille badge void, 30 draw calls against 24, black square in the open boot (type vehicle)
