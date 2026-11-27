@@ -835,3 +835,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:37 mentor message mmwytilv6 handled (triage answer): You are right: the rough whole-map pass was planned on 2026-11-26 (RP-96, seven tasks P2-468 to P2-474) and reuses the already baked frame tiles. It needs no Fable run; my suggestion was wrong.
 - 2026-11-27 15:39 mentor message mmwytk08j handled (triage answer): A planner is reviewing P2-468 to P2-476 against today's scaling changes (far rings, district loading, boot store, bake passes); its fixes get applied before P2-468 starts.
 - 2026-11-27 15:40 mentor message mmwytl6aa handled (triage answer): Done: the Opus review is stopped and the review now runs on Fable (budget raised to 62, used 62).
+- 2026-11-27 15:41 [P2-545] added: Exhaust smoke looks fake: tailpipe haze and smoke that read as real exhaust (type vehicle)
