@@ -131,7 +131,7 @@
     "box_m": [1.742, 1.444, 3.99],
     "drag_area_m2": 1.008,
     "arch_radius_m": 0.369,
-    "arch_centre_up_m": 0.037,
+    "arch_centre_up_m": 0.038,
     "tyre_radius_m": 0.311,
     "tyre_width_m": 0.185,
     "front_overhang_m": 0.661,
