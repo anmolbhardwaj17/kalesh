@@ -844,3 +844,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-27 15:43 [P2-547] added: Red Fort night lights: square glowing pools on the lawns, walls barely lit (owner screenshot) (type bug)
 - 2026-11-27 15:43 [P2-548] added from note mmwytpb3w (triage broken): Red Fort night lights: square glowing pools, walls barely lit
 - 2026-11-27 15:43 mentor message mmwytpb3w handled (triage broken): Added P2-547 at priority 1: the ground lights throw square glowing pools and barely light the walls; fix so fittings wash the walls and pools are small, round and fade smoothly. Your screenshot is saved as the before view.
+- 2026-11-27 15:43 [P2-548] skipped: Duplicate of P2-547 (same owner note, made by the inbox triage)
