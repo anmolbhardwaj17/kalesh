@@ -1230,3 +1230,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 04:38 [P2-654] tagged: lane cars, look auto
 - 2026-11-28 04:38 [P2-654] start (attempt 1): Main red: test_bichhoo_gentle_pack traffic level 2 at 902 triangles over the 900 budget (P2-638)
 - 2026-11-28 04:47 [P2-654] done: Each parody mark is a 12-triangle slab on every level; the P2-638 hub badge took Bichhoo traffic level 2 to 902 vs 900. A driver-facing mark is now l0_only (intake.mjs driverMark, pack_import.gd _marks), so the badge exists only on the player level; budget unchanged. Checked (orchestrator): test_pack_import 6/6 (failed before on test_bichhoo_gentle_pack), body.test 25/25. Builder: cam_cockpit_bichhoo still shows the badge. The Balloono, Tribe and Yatriga badges get l0_only at their next rebuild (noted on P2-653). PR #392.
+- 2026-11-28 04:48 [P2-568] start (attempt 1): Owner car: Mercedes-Benz 560 SEL (W126) through the body intake
