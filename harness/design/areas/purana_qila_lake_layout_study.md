@@ -41,4 +41,4 @@ Input for the zone sheet of IT-04. Area sheet: `purana_qila_lake.md` (photos C1 
 
 ## Checkable facts
 
-Not written yet. This file is named `purana_qila_lake_layout_study.md`, not `purana_qila_lake_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both (the area `purana_qila_lake` is not in `harness/data/areas/areas.geojson` yet).
+Written by P2-599 (2026-11-28) into `ito_layout_facts.json` (facts `it04_*`, zone IT-04) while the zone study sits in `harness/data/blueprints/ito.json` place `it04`; they move to `purana_qila_lake_layout_facts.json` with the area. This file is named `purana_qila_lake_layout_study.md`, not `purana_qila_lake_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both (the area `purana_qila_lake` is not in `harness/data/areas/areas.geojson` yet).
