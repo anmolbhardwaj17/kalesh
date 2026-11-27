@@ -104,7 +104,7 @@ describe('buildBrief over five fixture tasks (look, area, tooling, map, reel)', 
     expect(briefs.map.text).not.toMatch(/Emptiness is a blocker/);
     expect(briefs.look.text).toMatch(/Emptiness is a blocker/);
     expect(briefs.reel.role).toBe('director');
-    expect(briefs.reel.text).toMatch(/hook in the first second/);
+    expect(briefs.reel.text).toMatch(/hook line by 0\.5 s/);
     expect(briefs.area.text).toMatch(/## Target frames/);
     expect(briefs.area.text).toMatch(/chandni_chowk_main/);
     expect(briefs.tooling.text).not.toMatch(/## Target frames/);
