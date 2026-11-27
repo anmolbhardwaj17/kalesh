@@ -126,5 +126,34 @@
     "credits_row": "veh_baleno",
     "credit": "Vehicle model \"2022 Maruti Suzuki Baleno\" by BHP3D (Sketchfab), changed: simplified, repainted, badges and names removed; in game as the Maroota Balloono",
     "verdict": "usable: CC BY 4.0 allows a free public game (and a paid one) as long as the credit line ships with it; changes are allowed and are named in the credit"
+  },
+  "needs": {
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body hatch_balloono (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table. The dimension sheet with its sources is the sheet block; the code body's traced needs are in git history.",
+    "wheelbase_m": 2.526,
+    "track_front_m": 1.485,
+    "track_rear_m": 1.485,
+    "sill_clearance_m": 0.238,
+    "mass_kg": 575,
+    "mass_centre": {
+      "height_m": 0.58,
+      "behind_front_axle_m": 1.15
+    },
+    "box_m": [1.741, 1.378, 3.99],
+    "drag_area_m2": 0.902,
+    "arch_radius_m": 0.352,
+    "arch_centre_up_m": 0.001,
+    "tyre_radius_m": 0.327,
+    "tyre_width_m": 0.205,
+    "front_overhang_m": 0.808,
+    "rear_overhang_m": 0.655,
+    "exhaust_exit_m": [-0.45, 0.22, 0.02]
+  },
+  "pack": "hatch_balloono",
+  "pack_source": {
+    "kind": "import",
+    "map": "hatch_balloono",
+    "file": "public/assets/vehicles/packs/hatch_balloono.glb",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "credit": "Vehicle model \"2022 Maruti Suzuki Baleno\" by BHP3D (https://sketchfab.com/3d-models/2022-maruti-suzuki-baleno-438c1b0c1a4e4732aa1a3cbb505d19e5), changed: split into parts, simplified, repainted, badges and names removed"
   }
 }

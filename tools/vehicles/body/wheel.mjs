@@ -64,24 +64,38 @@ function levelsOf(parts, centre, budgets, classOf, raw = false) {
   return out;
 }
 
+/** A copy of a flat part with only its triangles whose centre lies near wheel w (map `wheels.hub`). */
+export function nearWheel(p, w) {
+  const keep = [];
+  for (let i = 0; i < p.idx.length; i += 3) {
+    const c = [0, 1, 2].map((a) => (p.pos[p.idx[i] * 3 + a] + p.pos[p.idx[i + 1] * 3 + a] + p.pos[p.idx[i + 2] * 3 + a]) / 3);
+    if (Math.abs(c[0] - w.centre[0]) < 0.3 && Math.hypot(c[1] - w.centre[1], c[2] - w.centre[2]) < w.r) keep.push(p.idx[i], p.idx[i + 1], p.idx[i + 2]);
+  }
+  return { ...p, idx: Uint32Array.from(keep) };
+}
+
 /** The visual wheels of a map from the flat parts (fitted frame) and the measured wheels (wheelsOf). */
 export function visualWheels(flat, map, wheels, raw = false) {
   const vw = map.wheels.visual;
   if (!vw) return null;
   const calRe = map.wheels.caliper ? new RegExp(map.wheels.caliper, 'i') : null;
+  // map `wheels.hub` (P2-450): a node that holds the discs and calipers of all four wheels; each drawn wheel takes its
+  // triangles near its own hub (centre within the radius on the axis plane, within 0.3 m across)
+  const hubRe = map.wheels.hub ? new RegExp(map.wheels.hub, 'i') : null;
   // a raw pack (map `raw`): the file's wheel whole, one level
   const B = raw ? [Infinity] : map.budget.wheel || [1650, 240, 80, 30];
   const out = {};
   for (const [side, key] of [['r', 'rf'], ['l', 'lf']]) {
     const re = new RegExp(vw[side], 'i');
     const w = wheels[key];
-    const mine = flat.parts.filter((p) => re.test(p.label));
+    const own = flat.parts.filter((p) => re.test(p.label));
+    const mine = own.concat(hubRe ? flat.parts.filter((p) => hubRe.test(p.label)).map((p) => nearWheel(p, w)).filter((p) => p.idx.length) : []);
     const wheelParts = mine.filter((p) => !(calRe && calRe.test(p.mname)));
     const calParts = mine.filter((p) => calRe && calRe.test(p.mname));
     // the tyre's width: the x extent of what lies over 0.9 of the radius from the axis (tread and upper sidewall)
     let x0 = Infinity;
     let x1 = -Infinity;
-    for (const p of wheelParts) {
+    for (const p of own.filter((q) => !(calRe && calRe.test(q.mname)))) {
       for (let i = 0; i < p.pos.length; i += 3) {
         const d = Math.hypot(p.pos[i + 1] - w.centre[1], p.pos[i + 2] - w.centre[2]);
         if (d < w.r * 0.9) continue;

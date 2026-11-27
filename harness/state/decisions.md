@@ -658,3 +658,13 @@ By: builder P2-449.
 Decision: rig_merge.gd draws every rig part that hides past HIDE_M as one skinned surface with a bone per part, the part nodes kept as hidden pose proxies (a mono_fwd rig 25 surfaces down to 5). The plate sheet grows to 256 x 128 for a parody maker mark, Maroota (a chrome ring and wind gusts on opaque dark enamel), placed over the Dzire's and Ertiga's erased grille and tail marks and used by the next four imports.
 Why: merging by hand per part pair would save a few calls and break again with each new part; a skeleton keeps every part's own pose (lengths stretch through bone scale) at one draw call. The erased marks left hollows that read as the real badge; a cut-out cell shows them through, an opaque oval covers them.
 By: builder P2-535.
+
+## 2026-11-27: The Balloono's 0 to 100 and 100 to 0 are named stand-ins (P2-450)
+Decision: hatch_balloono_accel holds the Balloono to 12.7 s (the Desire's 12.0 s, same K12N engine and 5-speed, times the mass ratio with a driver, as hatch_mule) and hatch_balloono_brake to the Desire's 44.66 m, both within 15 percent, and the build sheet names them as stand-ins. No public source gives a timed 0 to 100 or a braking distance for the 2022 Baleno 1.2 (P2-446's sheet lists the pages read; the CarDekho 2022 road test read in P2-450 gives none).
+Why: criterion 4 asks for the sheet's figures or the name of the missing one; a check against the sister car keeps the course honest until a road test appears.
+By: builder P2-450.
+
+## 2026-11-27: Import intake map keys `recolour` and `wheels.hub` (P2-450)
+Decision: the Baleno file paints things the real car does not have (blue calipers, the tail lamps' red housing texture inside the head lamps, a cyan belt strip, a mid grey tyre) and holds every wheel's discs and front calipers in one node; the parts map gets `recolour` (vertex colours to one colour with the luminance kept, or flat in a box) and `wheels.hub` (each drawn wheel takes that node's triangles near its own hub), instead of editing the raw file.
+Why: the raw files stay the owner's untouched downloads; both keys are small, data-driven and reusable by the next three imports.
+By: builder P2-450.

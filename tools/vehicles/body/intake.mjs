@@ -56,6 +56,7 @@ export async function prepare(id, io) {
   const flat = await flattenForProbe(doc, cfg);
   fillMarks(flat.parts, map.fill || []);
   await colourAndAtlas(flat.parts, cfg);
+  recolour(flat.parts, map.recolour || []);
   const wheels = wheelsOf(flat.parts, new RegExp(map.wheels.nodes, 'i'));
   const roles = Object.entries(map.roles || {}).map(([re, r]) => [new RegExp(re, 'i'), r]);
   const codeOf = (p) => {
@@ -69,6 +70,34 @@ export async function prepare(id, io) {
   };
   const { buckets, stats } = assign(flat.parts, map, codeOf, roleOf);
   return { map, flat, wheels, buckets, stats, credit };
+}
+
+/**
+ * A part of the file painted a colour the real car does not have (the Baleno file's blue brake calipers): map
+ * `recolour` [{parts, rgb, at?, size?}] (P2-450). Each vertex colour of the matching parts (label regex) becomes `rgb` (the
+ * vertex colours' own scale) times its luminance over the part's mean, so the texture's shading stays.
+ */
+export function recolour(parts, rules) {
+  for (const r of rules) {
+    const re = new RegExp(r.parts, 'i');
+    for (const p of parts) {
+      if (!re.test(p.label) || !p.col) continue;
+      const n = p.col.length / 4;
+      const lum = (i) => 0.2126 * p.col[i * 4] + 0.7152 * p.col[i * 4 + 1] + 0.0722 * p.col[i * 4 + 2];
+      // `at` and `size` (a box, metres of the fitted file): only the vertices inside, one flat colour (a mark the
+      // file's texture draws on a cap: its vertex colours are a blotch of the mark)
+      const inBox = (i) => !r.at || [0, 1, 2].every((a) => Math.abs(p.pos[i * 3 + a] - r.at[a]) <= r.size[a] / 2);
+      let mean = 0;
+      let cnt = 0;
+      for (let i = 0; i < n; i++) if (inBox(i)) { mean += lum(i); cnt++; }
+      mean = Math.max(1e-4, mean / Math.max(1, cnt));
+      for (let i = 0; i < n; i++) {
+        if (!inBox(i)) continue;
+        const k = r.at ? 1 : Math.min(1.6, lum(i) / mean);
+        for (let a = 0; a < 3; a++) p.col[i * 4 + a] = Math.min(1, r.rgb[a] * k);
+      }
+    }
+  }
 }
 
 /**
