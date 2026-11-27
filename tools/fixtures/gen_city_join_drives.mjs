@@ -34,16 +34,26 @@ function back(id, m) {
   }
   return out;
 }
+/** Whether piece `p` is entered at its far end from the point `at` (a both-ways piece driven against its points). */
+const entersAtEnd = (p, at) => {
+  const a = p.pts[0], b = p.pts[p.pts.length - 1];
+  return Math.hypot(b[0] - at[0], b[2] - at[2]) + 0.5 < Math.hypot(a[0] - at[0], a[2] - at[2]);
+};
+/** Pieces ahead of `id` until `m` metres are covered. (P2-567) A both-ways piece (one shared lane) entered at its far
+ * end is driven against its points and goes on from the pieces at its near end (`back` in the tile). */
 function ahead(id, m) {
   const out = [];
   let cur = pieces.get(id);
+  let rev = false;
   let got = 0;
   while (got < m) {
-    const nx = (cur.next || []).map((b) => pieces.get(b)).filter((p) => carOk(p) && !out.includes(p.id));
+    const at = rev ? cur.pts[0] : cur.pts[cur.pts.length - 1];
+    const nx = ((rev ? cur.back : cur.next) || []).map((b) => pieces.get(b)).filter((p) => carOk(p) && !out.includes(p.id) && p.id !== id);
     const lane = nx.find((p) => p.kind === 'lane') || nx[0];
     if (!lane) break;
     out.push(lane.id);
     got += lane.len;
+    rev = entersAtEnd(lane, at);
     cur = lane;
   }
   return out;
@@ -56,9 +66,13 @@ for (const b of index.bridges) {
   if (!MODE) { drives.push({ id, notFound: `a piece of the bridge is open to no vehicle (${from.modes.join(' ')} / ${to.modes.join(' ')})` }); continue; }
   const ids = [...back(b.from, Math.max(0, LEAD_M - from.len)), b.from, b.to, ...ahead(b.to, Math.max(0, TAIL_M - to.len))];
   const points = [];
-  for (const pid of ids) for (const q of pieces.get(pid).pts) {
+  for (const pid of ids) {
+    const prev = points[points.length - 1];
+    const pts = pieces.get(pid).pts;
+    for (const q of prev && entersAtEnd(pieces.get(pid), prev) ? [...pts].reverse() : pts) {
     const last = points[points.length - 1];
     if (!last || Math.hypot(q[0] - last[0], q[2] - last[2]) > 0.3) points.push(q.map((v) => Math.round(v * 100) / 100));
+    }
   }
   let len = 0;
   for (let i = 1; i < points.length; i++) len += Math.hypot(points[i][0] - points[i - 1][0], points[i][2] - points[i - 1][2]);
