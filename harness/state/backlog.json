@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T10:53:25.871Z",
+  "updated": "2026-11-27T10:57:18.676Z",
   "phases": [
     {
       "id": "P0",
@@ -17407,8 +17407,8 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "doing",
+      "attempts": 1,
       "notes": [
         "Checkpoint 2026-11-27: the view pd02_dome_from_east has no dome in frame: re-aim it at the Sis Ganj Sahib dome or rename it."
       ],
@@ -17416,7 +17416,8 @@
       "model": "opus",
       "type": "landmark",
       "lane": "main",
-      "order": 60
+      "order": 60,
+      "started": "2026-11-27T10:57:18.676Z"
     },
     {
       "id": "P2-372",
