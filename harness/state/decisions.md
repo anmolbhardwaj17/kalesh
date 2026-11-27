@@ -794,3 +794,6 @@ The cine core lives in game/cine and never names game/debug: cam_path (maths), s
 
 ## 2026-11-28 Station cinemas placed (P2-585)
 Sheila Cinema goes in block ST-04 (OSM way 351385942 on Desh Bandhu Gupta Road, tile -5_-15), not ST-03 or ST-05 as ZONE_BATCHES.md guessed. Imperial Cinema goes at the west end of ST-03 on Main Bazar near Chuna Mandi (not in OSM; estimate 28.6408, 77.2108); the ST-03 zone sheet (P2-604) confirms the spot. Why: OSM and the real street decide.
+
+## 2026-11-28 St James Church placed in KG-02 (P2-586)
+Its geotag projects to x 100, z -5848, inside the KG-02 ring about 160 m south-east of the gate, not at the B11 edge as ZONE_BATCHES.md guessed. It stays a candidate for the owner pick (DEFERRED.md); the KG-02 zone sheet (P2-606) builds it only if picked, in its 2024 red and white paint. Why: OSM, the geotag and the real street decide.
