@@ -1547,6 +1547,18 @@
         "by": "orchestrator",
         "note": "Started the reel lane's first task P2-486 (the reel rulebook, docs only, no game run) in .worktrees/reel, forced over the golden fix deps with the owner's words; the code and render tasks P2-487 on wait for a free builder slot so the machine does not lag."
       }
+    },
+    {
+      "id": "RP-125",
+      "msg": "mmwzfi48j",
+      "text": "i wont take photos u find online only",
+      "at": "2026-11-27T20:23:24.290Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T20:23:24.290Z",
+        "by": "orchestrator",
+        "note": "Standing rule: the owner takes no photos; agents find every reference online and never list owner photos as wanted; a missing dated photo gets a labelled stand-in and an online search, never an owner ask"
+      }
     }
   ]
 }
