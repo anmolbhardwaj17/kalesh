@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T02:35:38.969Z",
+  "updated": "2026-11-27T02:35:42.334Z",
   "phases": [
     {
       "id": "P0",
@@ -16507,7 +16507,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-24T16:37:10.798Z",
@@ -16515,7 +16515,10 @@
       "type": "system",
       "lane": "cars",
       "order": 80,
-      "started": "2026-11-27T02:17:33.195Z"
+      "started": "2026-11-27T02:17:33.195Z",
+      "done": "2026-11-27T02:35:42.311Z",
+      "summary": "build_sheet.gd (paint, glass tint, rims, tyre, part variants, ride height, springs, engine stage 0 to 3, exhaust tip, plate text) with named refusals, read by fit after the body, round trip through JSON and the save; presets stock, lifted (+50 mm, steel rims, bull bar, black second paint), lowered (-50 mm, matt black, gun metal alloys, tint). Sills 0.302 / 0.352 / 0.252 m within 0.5 mm; bull bar dents, hangs and falls; stage 2 0 to 100 21.8 percent quicker, exhaust 3.6 dB louder; stage 0 matches stock. Checked (orchestrator, merged main): platform_build_bay, platform_build_drive, suv_accel and the replay fixture 7/7",
+      "commit": "18b35d73"
     },
     {
       "id": "P2-344",
