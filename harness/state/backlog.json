@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-27T16:21:13.863Z",
+  "updated": "2026-11-27T16:40:06.507Z",
   "phases": [
     {
       "id": "P0",
@@ -23389,13 +23389,16 @@
       "agent": "art-director",
       "priority": 2,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.550Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-27T16:13:58.828Z"
+      "started": "2026-11-27T16:13:58.828Z",
+      "done": "2026-11-27T16:40:06.469Z",
+      "summary": "Purani Dilli references: 44 dated Commons photos with licences (PD-03 6, PD-04 6, PD-08 8, PD-09 6, PD-10 6, PD-11 6, PD-S1 6; none before 2019) in current_photos.json; area sheets and layout studies for meethi_baoli, jama_masjid_steps, bazaar_dastarkhwan, sitara_itwar_bazaar, daryaganj_kitab_bazaar (named *_layout_study.md until each gets a drawn area and facts file); 7 target board entries, unsigned, with wanted lines where Commons has no dusk or night photo. Checked (orchestrator): targetboard check ok (12 entries, 153 frames), target and studygate tests 37/37, both JSON parse. PR 348.",
+      "commit": "d45f7a19"
     },
     {
       "id": "P2-583",
