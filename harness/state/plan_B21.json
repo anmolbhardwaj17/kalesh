@@ -1,0 +1,384 @@
+{
+ "_doc": "Draft plan of batch B21 (AR-01 Terminal 3 forecourt, AR-S1 the apron and the perimeter road, AR-H1 Dhaula Kuan cloverleaf) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-610 for the planner to add two batches ahead. Studies: harness/data/blueprints/india_gate_kartavya_path.json places ar01, ars1, arh1 and the batch delta b21_delta, held there like B8 and B14 (decisions.md 2026-11-28, P2-607, P2-608): none of the three zones has a drawn area and the prep lane may not draw one (a bake input); a place adds nothing to the bake, so studygate prints READY. Each fronts task draws its area with the B12-JP01-F area call and moves its place: B21-AR01-F (terminal_3_forecourt), B21-ARS1-F (apron_perimeter_road), B21-ARH1-F (dhaula_kuan_cloverleaf). None of the three is in the pilot set: every fronts task waits for P2-580 (buildings and plots beyond the pilot) and P2-213 (the bake reads the final road map); AR-01 and AR-S1 also wait for P8-008 (the airport as designed: the wall, the runways, the apron, the Terminal 3 roads) and AR-H1 for P8-003 (the drive-through roads of the far west). AR-S1 is a mission set (reach S): the outside and the approach with 4 views, its stairs and tug come with M38. AR-H1 is a hero strip (reach H): 4 drive views at 1.4 m and a top view, judged at speed, no walk density. Target frames: AR-01 dusk and night, AR-S1 dusk and AR-H1 dusk and night carry labelled stand-ins with wanted lines (online search only; the owner takes no photos); every AR-H1 content frame is a stand-in (no free dated photo of Dhaula Kuan on Commons). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life (AR-H1 adds its edge task: the Dhaula Kuan gate), then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json AR-01, AR-S1, AR-H1; board views ar01_, ars1_, arh1_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B21",
+ "task": "P2-610",
+ "made": "2026-11-28",
+ "zones": [
+  "AR-01",
+  "AR-S1",
+  "AR-H1"
+ ],
+ "estimate_h": {
+  "props": [
+   3,
+   4
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    2.5,
+    4
+   ],
+   "anchor": [
+    2,
+    4
+   ],
+   "dressing": [
+    1,
+    2
+   ],
+   "life": [
+    1,
+    2
+   ]
+  },
+  "edge": [
+   1.5,
+   2.5
+  ],
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B22, B23 plans; the tower and the wide-body are new kits (B21-PROPS) and carry most of their anchors (ZONE_BATCHES.md: the T3 tower may need a kit recipe of its own, 4 to 8 h); the hero strip and the set carry no walk density, so their dressing sits at the low end"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-PROPS",
+   "type": "prop",
+   "title": "B21 delta props round: the control tower, the terminal front kit, the big hands wall, the wide-body, the apron service set and the apron edge lights, one critic batch",
+   "desc": "Batch B21 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/india_gate_kartavya_path.json b21_delta.props by their what lines and photos: lm_atc_tower (code_model), kit_terminal_front, mudra_hands_wall, aircraft_widebody, apron_service_set, apron_edge_lights (code_parametric). Register the three new room net cards of b21_delta.trades_new (departures_hall, taxi_booth, courier: net and night) with assets.mjs, procedural placeholders until art arrives. No placement here. No real airline, brand or artwork copied (the hands are our own design). Wanted photos named in b21_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read (lm_atc_tower, kit_terminal_front and aircraft_widebody also at 10 m), with the fixed view it is judged in later named per kind (lm_atc_tower ar01_tower_lawn, kit_terminal_front ar01_terminal_front, mudra_hands_wall ar01_tower_lawn, aircraft_widebody ars1_service_lane, apron_service_set ars1_apron_edge, apron_edge_lights ars1_apron_edge); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The three new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-610"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-AR01-F",
+   "zone": "AR-01",
+   "type": "area",
+   "title": "AR-01 fronts and ground: the terminal front under the deck, the kerb lanes, the car park, the drawn area terminal_3_forecourt",
+   "desc": "Fronts and ground from harness/data/blueprints/india_gate_kartavya_path.json ar01 (plots T1, R1, P1, S1, the section lanes). First: draw the area terminal_3_forecourt (the B12-JP01-F area call), move the place ar01 out of harness/data/blueprints/india_gate_kartavya_path.json into harness/data/blueprints/terminal_3_forecourt.json with its facts (ar01_*), rename terminal_3_forecourt_layout_study.md to terminal_3_forecourt_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. The glass front 25 to 40 m behind the pickup lane (fact ar01_front_set_back), the deck over the arrivals road (fact ar01_deck_over_arrivals), the four floor car park, lawns and hedges at the kerb; the Metro gate box at its AR.json point (fact ar01_metro_gate_edge). Security rule: no security post in detail, no plan.",
+   "accept": [
+    "studygate status AR-01 prints blueprint ok for terminal_3_forecourt (output pasted); the bake runs clean",
+    "Fixed views ar01_terminal_front, ar01_arrivals_kerb, ar01_car_park_loop and ar01_metro_approach shot in day and read against the target frames of the zone; close views at 1.5 and 3 m of the kerb read",
+    "zone_ground --zone AR-01 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B21-PROPS",
+    "P8-008",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-AR01-A",
+   "zone": "AR-01",
+   "type": "landmark",
+   "title": "AR-01 anchors: the control tower on its lawn and the big hands on the terminal end wall",
+   "desc": "The anchors of harness/data/blueprints/india_gate_kartavya_path.json ar01: the control tower at [-7.43, -3.36] (fact ar01_tower_on_lawn, kind lm_atc_tower) with its masts and lawn, and the big hands on the south end wall (mudra_hands_wall, plot H1). Sightline tower_over_lawn kept clear.",
+   "accept": [
+    "Fixed views ar01_tower_lawn and ar01_ramp_foot shot in day and night and read: the lattice shaft and the cab read over the lawn, the hands on the end wall",
+    "Close views of the tower foot and the hands at 1.5, 3 and 10 m read; no floating part, no z-fighting",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B21-AR01-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-AR01-D",
+   "zone": "AR-01",
+   "type": "area",
+   "title": "AR-01 dressing: palms, bollards, the taxi rank and booth, trolleys and the police post by the counts",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json ar01.per100m (rings ar01_forecourt and ar01_car_park, once groups ar01_tower_lawn, ar01_hall_front, ar01_taxi_rank, ar01_police_post).",
+   "accept": [
+    "zone_report --zone AR-01 counts inside the ar01 ranges for both rings and every once group (output pasted)",
+    "Fixed views ar01_arrivals_kerb and ar01_police_post shot in day and read: the rank, the trolleys and the barricades by the counts, no stall in front of the doors",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B21-AR01-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-AR01-L",
+   "zone": "AR-01",
+   "type": "area",
+   "title": "AR-01 life: travellers, porters and taxis at the kerb, the night fare rush",
+   "desc": "Life by zone_views.json AR-01 rows: add the traffic zone in game/data/traffic/zones.json and life.home (taxis, cabs and buses in slow lanes, travellers with trolleys, heavier at night and before dawn).",
+   "accept": [
+    "zone_people.js AR-01: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "zone_life.js AR-01 runs green; fixed views ar01_arrivals_kerb and ar01_terminal_front shot at 22:00 and read",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B21-AR01-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARS1-F",
+   "zone": "AR-S1",
+   "type": "area",
+   "title": "AR-S1 fronts and ground: the apron paving, the fence and the perimeter road, the crash gates, the drawn area apron_perimeter_road",
+   "desc": "Mission set (reach S): the outside and the approach only, from harness/data/blueprints/india_gate_kartavya_path.json ars1 (plots A1, E1, F1, G1). First: draw the area apron_perimeter_road (the B12-JP01-F area call), move the place ars1 out of harness/data/blueprints/india_gate_kartavya_path.json into harness/data/blueprints/apron_perimeter_road.json with its facts (ars1_*), rename apron_perimeter_road_layout_study.md to apron_perimeter_road_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. The apron paving class, the fence 15 to 20 m back (fact ars1_clear_paving), the sheds, the three crash gates shut until M38 (fact ars1_set_only), the edge lights along the taxiway edge. The stairs and the tug come with M38.",
+   "accept": [
+    "studygate status AR-S1 prints blueprint ok for apron_perimeter_road (output pasted); the bake runs clean",
+    "Fixed views ars1_crash_gate, ars1_fence_road and ars1_apron_edge shot in day and read: the fence continuous but for the gates, no shed within 50 m of the paving",
+    "zone_ground --zone AR-S1 prints every view ok after the move (output pasted); no road moved",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B21-PROPS",
+    "P8-008",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARS1-A",
+   "zone": "AR-S1",
+   "type": "landmark",
+   "title": "AR-S1 anchor: the parked wide-body at its stand under floodlights",
+   "desc": "The anchor of harness/data/blueprints/india_gate_kartavya_path.json ars1: aircraft_widebody at [-7.62, -3.02] with 2 to 4 lamp_high_mast heads over it (fact ars1_widebody_stand); a plain livery of our own.",
+   "accept": [
+    "Fixed views ars1_service_lane and ars1_top shot at 15:00 and 22:00 and read: the tail and the masts over the fence line, the stand lit at night",
+    "Close views of the nose and the wheels at 3 and 10 m read; no floating part",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B21-ARS1-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARS1-D",
+   "zone": "AR-S1",
+   "type": "area",
+   "title": "AR-S1 dressing and life: the stand set, the edge lights, cones and the gate posts by the counts; ground crew",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json ars1.per100m (ring ars1_perimeter, once groups ars1_stand and ars1_crash_gates) and the people by zone_views.json AR-S1 rows; a mission set has no free-roam traffic zone.",
+   "accept": [
+    "zone_report --zone AR-S1 counts inside the ars1 ranges for ars1_perimeter and both once groups (output pasted)",
+    "zone_people.js AR-S1: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed view ars1_apron_edge shot in day and read: marker poles and edge lights in rows, no public, no stall",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B21-ARS1-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARH1-F",
+   "zone": "AR-H1",
+   "type": "area",
+   "title": "AR-H1 fronts and ground at driving speed: the loops, the inner slopes, the Ring Road median, the drawn area dhaula_kuan_cloverleaf",
+   "desc": "Hero strip (reach H): road class and fronts for driving speed from harness/data/blueprints/india_gate_kartavya_path.json arh1 (plots L1, S1, the section lanes), judged from the four drive views, no walk density. First: draw the area dhaula_kuan_cloverleaf (the B12-JP01-F area call), move the place arh1 out of harness/data/blueprints/india_gate_kartavya_path.json into harness/data/blueprints/dhaula_kuan_cloverleaf.json with its facts (arh1_*), rename dhaula_kuan_cloverleaf_layout_study.md to dhaula_kuan_cloverleaf_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. Planted inner slopes, nothing within 20 m of the ramps (fact arh1_clear_ramps), the decks clear over the loops (fact arh1_three_levels).",
+   "accept": [
+    "studygate status AR-H1 prints blueprint ok for dhaula_kuan_cloverleaf (output pasted); the bake runs clean",
+    "Drive views arh1_ring_road_north, arh1_sp_marg_in and arh1_start_line shot in day and read at driving speed against the target frames of the zone",
+    "zone_ground --zone AR-H1 prints every view ok after the move (output pasted); no road moved; tools/infra/clearance.mjs clean in the box",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B21-PROPS",
+    "P8-003",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARH1-A",
+   "zone": "AR-H1",
+   "type": "landmark",
+   "title": "AR-H1 anchor: the Airport Express viaduct crossing the loops, and the sign gantry",
+   "desc": "The anchor of harness/data/blueprints/india_gate_kartavya_path.json arh1: the viaduct AR-L1 on piers at 12 m over the west loop and the flyover (fact arh1_viaduct_over_loops), with the viaduct kits (infra_met_vb1_*); the sign gantry over the Ring Road. Sightline viaduct_over_loops kept clear.",
+   "accept": [
+    "Drive views arh1_loop_west and arh1_ring_road_north shot in day and night and read: the box girder against the sky over the loop, piers clear of the ramps",
+    "Close views of a pier foot at 3 and 10 m read; no floating deck, no pier on a carriageway (clearance.mjs output pasted)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B21-ARH1-F",
+    "P7-009"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARH1-E",
+   "zone": "AR-H1",
+   "type": "area",
+   "title": "AR-H1 edge: the Dhaula Kuan Airport Express gate on NH-48 and the approach to the M37 barricade",
+   "desc": "The edge items B21 owns (ZONE_BATCHES.md B21): the Dhaula Kuan Airport Express gate (AR.json metroGates [-4.732, -1.653], 278 m from AR-H1) as an enterable station gate on NH-48 with its stair head and boards, and the approach of the M37 barricade [-4.6, -1.62] dressed on the signed map (no road moved).",
+   "accept": [
+    "Drive view arh1_start_line shot in day and night and read: the NH-48 approach into the box without a seam at the box edge",
+    "The gate shot at 3 and 10 m from NH-48 in day and night and read; a drive along NH-48 from the gate into the loops (grey drive scenario) green",
+    "Tests and the zone scenarios green, 0 console errors; no road moved (final_network.json unchanged)"
+   ],
+   "deps": [
+    "B21-ARH1-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARH1-D",
+   "zone": "AR-H1",
+   "type": "area",
+   "title": "AR-H1 dressing: crash barriers, striped bollards, median shrubs, lamps and hoardings by the counts",
+   "desc": "Road class dressing by harness/data/blueprints/india_gate_kartavya_path.json arh1.per100m (rings arh1_loops and arh1_main, once groups arh1_viaduct_crossing, arh1_start_line, arh1_service_road); no walk density on the loops (fact arh1_no_walk_density).",
+   "accept": [
+    "zone_report --zone AR-H1 counts inside the arh1 ranges for both rings and every once group (output pasted)",
+    "Drive views arh1_loop_west and arh1_start_line shot in day and read at driving speed: barriers continuous, no prop within 20 m of a ramp but lamps and barriers",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B21-ARH1-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-ARH1-L",
+   "zone": "AR-H1",
+   "type": "area",
+   "title": "AR-H1 life: fast traffic on the loops at every hour, the 09:00 and 18:00 peaks, trucks on NH-48",
+   "desc": "Life by zone_views.json AR-H1 rows: add the traffic zone in game/data/traffic/zones.json (fast traffic, thick at 09:00 and 18:00, trucks on NH-48, very few walkers).",
+   "accept": [
+    "zone_life.js AR-H1 runs green; vehicles in view on arh1_ring_road_north and arh1_sp_marg_in at 09:00 and 22:00 (numbers pasted)",
+    "zone_people.js AR-H1: people in view inside the row10 ranges (numbers pasted)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B21-ARH1-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-LIGHTS",
+   "type": "area",
+   "title": "B21 lights by the hour: the lit terminal front and canopy, the tower lights, the apron masts and edge lights, the cloverleaf lamps",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): the glass front lit from inside and the canopy tubes, the tower cab and its red lights, the car park decks in AR-01; the floodlight masts over the stand, the blue and white edge light rows in AR-S1; lamp rows on the loops and the decks, the viaduct dark against them in AR-H1. AR-01 dusk and night, AR-S1 dusk and AR-H1 dusk and night are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views ar01_terminal_front, ar01_tower_lawn, ars1_service_lane, arh1_loop_west and arh1_ring_road_north shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, the front, the stand and the loops the brightest places of their zones",
+    "The top views ar01_top, ars1_top and arh1_top shot at 22:00 and read: the lit front and car park, the masts over the stand, the lamp rows of the loops",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B21-AR01-L",
+    "B21-ARS1-D",
+    "B21-ARH1-L",
+    "B21-AR01-A",
+    "B21-ARS1-A",
+    "B21-ARH1-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B21",
+   "ref": "B21-GATE",
+   "type": "audit",
+   "title": "B21 zone gate: AR-01, AR-S1 and AR-H1, look-judge in three lights (the hero strip at driving speed), measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone (AR-H1 judged at speed from its drive views, AR-S1 from its outside views), one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here: the Dhaula Kuan gate (B21-ARH1-E) and the Terminal 3 Metro gate. The stand-ins (AR-01 dusk and night, AR-S1 dusk, AR-H1 every light) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (AR-01: ar01_top, ar01_arrivals_kerb, ar01_terminal_front, ar01_tower_lawn, ar01_police_post, ar01_ramp_foot, ar01_car_park_loop, ar01_metro_approach; AR-S1: ars1_top, ars1_crash_gate, ars1_fence_road, ars1_service_lane, ars1_apron_edge; AR-H1: arh1_top, arh1_start_line, arh1_ring_road_north, arh1_loop_west, arh1_sp_marg_in) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for AR-01, AR-S1 and AR-H1",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final AR-01, AR-S1, AR-H1 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B21-LIGHTS",
+    "B21-ARH1-E"
+   ]
+  }
+ ]
+}

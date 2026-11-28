@@ -313,37 +313,10 @@ func _flood_part(mesh: ArrayMesh, i: int, strength: float, fl: Variant, r: Dicti
 	mesh.surface_set_material(i, lib.tag(mt.duplicate(), id, opts))
 
 
-## The visibility ranges of a landmark's levels: `rows` holds per level its MeshInstance3D per part, each with the meta
-## `reach` (half the width of a long part, measured to its middle). Every part of every level switches with the
-## landmark's longest one (P2-316: a gate went far 500 m before the wall), one reach for all levels (P2-358: a reach per
-## level left a 17 m gap between the Red Fort's levels 0 and 1). A part with the meta `own` (P2-364, the fort's inside)
-## switches with its own widest level instead (and casts no shadow past level 0, _attach). Answers the reach.
+## The visibility ranges of a landmark's levels, every part with the landmark's longest one (P2-316, P2-358, P2-364):
+## landmark_model.gd set_ranges (moved there in P2-669 for the module size rule). Answers the reach.
 static func set_ranges(rows: Array, ranges: Array) -> float:
-	var reach := 0.0
-	var own := {}
-	for row: Array in rows:
-		for mi: GeometryInstance3D in row:
-			reach = maxf(reach, float(mi.get_meta("reach", 0.0)))
-			own[mi.get_meta("own", "")] = maxf(float(own.get(mi.get_meta("own", ""), 0.0)), float(mi.get_meta("reach", 0.0)))
-	for lod in rows.size():
-		for mi: GeometryInstance3D in rows[lod]:
-			_set_range(mi, ranges, lod, reach if str(mi.get_meta("own", "")) == "" else float(own[mi.get_meta("own")]))
-			mi.set_meta("begin", mi.visibility_range_begin)
-	return reach
-
-
-## The visibility range of level `lod`: from its begin to its end, cross-fading over a tenth of each distance.
-## Measured in the engine (P2-007 sweep through 900 m): an instance shows from begin + begin_margin to end - end_margin,
-## so the set values are pushed out by their margin and two levels meet exactly at the switch distance (no gap).
-static func _set_range(mi: GeometryInstance3D, ranges: Array, lod: int, reach := 0.0) -> void:
-	var rg: Array = ranges[mini(lod, ranges.size() - 1)]
-	var b := float(rg[0])
-	var e := float(rg[1])
-	mi.visibility_range_begin_margin = b * FADE
-	mi.visibility_range_begin = maxf(0.0, b + reach - b * FADE) if b > 0.0 else 0.0
-	mi.visibility_range_end_margin = e * FADE
-	mi.visibility_range_end = e + reach + e * FADE
-	mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	return LandmarkModel.set_ranges(rows, ranges, FADE)
 
 
 func _colliders(root: Node3D, shapes: Array) -> StaticBody3D:
