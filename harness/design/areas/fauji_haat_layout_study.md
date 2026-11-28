@@ -43,3 +43,7 @@ Input for the zone sheet of SS-02 (batch B14 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `fauji_haat_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `fauji_haat_layout_study.md`, not `fauji_haat_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-608, 2026-11-28)
+
+Checked against final_network.json, SS.json and the OSM extract. The haat gate [1] is at [-1.7, -3.34] on the haat front lane f26664738.4 (no cars); the craft lanes [2] are f423593922.0, f423593944.x and their links; the food court seats [3] are at [-1.5, -3.4] and the Fauji Market covered lanes gate [4] at [-1.46, -3.36], both east of Aurobindo Marg. The Metro gate [5] is 90 m north of the box at [-1.55, -3.16]. The real Dilli Haat footprint (OSM way/44315454) straddles the north box edge; the game haat follows the signed places. The Barapullah deck (level 1) runs along the north edge and the flyover ramps R1413 and R1501 (level 1) cross the middle. The study lives in india_gate_kartavya_path.json place ss02 (P2-608) until this area is drawn; keep this file named _layout_study.md until then.

@@ -4630,5 +4630,941 @@
     }
    }
   }
+ },
+ "RL-S1": {
+  "_note": "Rajdhani Gymkhana (P2-607, block sheet: low density compounds, a club; anchor the white portico; interiors lounge, ballroom and lawn come with M19, M22 and M35). Reach S: 4 eye views of the outside and the approach on Safdarjung Road only (one at 1.4 m in a car). box_km: the RL-S1 tile -10_6 (x -2.5 to -2.25, y -1.75 to -1.5), not in the pilot set. Safdarjung Road (R0658, R1751, drive, open to walkers) runs on its east edge; the gate (RL.json gates [-2.3, -1.52]) and the portico (RL.json places [-2.31, -1.54]) face it; the real Delhi Gymkhana Club compound (OSM way/80954566) fills the box west of the road. No drawn area covers it: the record and the place sit in area india_gate_kartavya_path (the one drawn Lutyens area) until B8-RLS1-F draws lutyens_compounds. The study: harness/data/blueprints/india_gate_kartavya_path.json place rls1. Check: node tools/plots/zone_ground.mjs --zone RL-S1.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -2.5,
+   -2.25,
+   -1.75,
+   -1.5
+  ],
+  "views": [
+   [
+    "rls1_top",
+    -1753.4,
+    2092.2,
+    -1,
+    320
+   ],
+   [
+    "rls1_gate_front",
+    -1670.4,
+    1989.2,
+    235,
+    1.7
+   ],
+   [
+    "rls1_portico",
+    -1684.4,
+    1991.2,
+    195,
+    1.7
+   ],
+   [
+    "rls1_wall_south",
+    -1665.4,
+    2015.2,
+    157,
+    1.7
+   ],
+   [
+    "rls1_approach",
+    -1636.9,
+    2092.2,
+    337,
+    1.4
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no RL-S1 ring yet: the RL-S1 dressing task draws rls1_front along the club side of Safdarjung Road in the box (R0658 and R1751, about 149 m).",
+   "rls1_front": {
+    "group": "front",
+    "m": 149
+   }
+  },
+  "places": [
+   "rls1_gate",
+   "rls1_forecourt"
+  ],
+  "report": {
+   "blueprint": "rls1",
+   "file": "harness/reports/zones/RL-S1_placement.json"
+  },
+  "_life": "no life record: a mission set has no free-roam traffic zone; the M19, M22 and M35 tasks set their own actors (the outside views carry the road traffic of the city). zone_life.js refuses the zone",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint rls1 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "rls1_gate_front": "gate",
+     "rls1_portico": "gate",
+     "rls1_wall_south": "road",
+     "rls1_approach": "road"
+    },
+    "_ranges": "[min, max] people in view: by day a guard, a gardener, a driver or two (lutyens_compounds.md C1 to C3, almost empty); at dusk club evenings bring cars and waiting drivers; at night a guard and the drivers on gala nights",
+    "ranges": {
+     "day": {
+      "gate": [
+       1,
+       5,
+       0
+      ],
+      "road": [
+       0,
+       3,
+       0
+      ]
+     },
+     "dusk": {
+      "gate": [
+       1,
+       8,
+       0
+      ],
+      "road": [
+       0,
+       3,
+       0
+      ]
+     },
+     "night": {
+      "gate": [
+       1,
+       6,
+       0
+      ],
+      "road": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "RL-S2": {
+  "_note": "Rajdhani Golf Club (P2-607, block sheet: open land, a golf course; anchor a tomb on the seventh fairway; interiors the club veranda and the course come with M59). Reach S: 3 eye views of the outside and the approach on Lala Lajpat Rai Path only (one at 1.4 m in a car). box_km is the RL-S2 tiles 2_7 and 3_7 widened east to x 1.1 (tile 4_7): the block sheet box (x 0.5 to 1.0) holds no walkable or drivable piece (the nearest, ramp R0797, is 52 m east of it), while the RL.json zone ring runs to x 1.088 and the club gate (RL.json gates [1.083, -1.82]) and the veranda place ([1.075, -1.845]) stand on Lala Lajpat Rai Path at x 1.07 to 1.09 (decisions.md 2026-11-28). The tomb (OSM way/1394471611, [0.647, -1.972]) and the fairways inside are the mission set. Not in the pilot set. No drawn area: kept in india_gate_kartavya_path until B8-RLS2-F draws rajdhani_golf_club. The study: harness/data/blueprints/india_gate_kartavya_path.json place rls2. Check: node tools/plots/zone_ground.mjs --zone RL-S2.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   0.5,
+   1.1,
+   -2.0,
+   -1.75
+  ],
+  "views": [
+   [
+    "rls2_top",
+    1421.6,
+    2342.2,
+    -1,
+    320
+   ],
+   [
+    "rls2_gate",
+    1709.6,
+    2277.2,
+    255,
+    1.7
+   ],
+   [
+    "rls2_approach",
+    1696.1,
+    2362.2,
+    7,
+    1.4
+   ],
+   [
+    "rls2_wall_north",
+    1709.1,
+    2257.2,
+    200,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no RL-S2 ring yet: the RL-S2 dressing task draws rls2_front along the course side of Lala Lajpat Rai Path in the box (R0357, R0796, R0358, about 227 m).",
+   "rls2_front": {
+    "group": "front",
+    "m": 227
+   }
+  },
+  "places": [
+   "rls2_gate",
+   "rls2_tomb"
+  ],
+  "report": {
+   "blueprint": "rls2",
+   "file": "harness/reports/zones/RL-S2_placement.json"
+  },
+  "_life": "no life record: a mission set has no free-roam traffic zone; the M59 tasks set their own actors (the outside views carry the road traffic of the city). zone_life.js refuses the zone",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint rls2 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "rls2_gate": "gate",
+     "rls2_approach": "road",
+     "rls2_wall_north": "road"
+    },
+    "_ranges": "[min, max] people in view: a guard and a few members and caddies at the gate by day (rajdhani_golf_club.md C3, C4), drivers waiting at dusk, the guard only at night; the road side is a fast road with few walkers",
+    "ranges": {
+     "day": {
+      "gate": [
+       1,
+       6,
+       0
+      ],
+      "road": [
+       0,
+       2,
+       0
+      ]
+     },
+     "dusk": {
+      "gate": [
+       1,
+       5,
+       0
+      ],
+      "road": [
+       0,
+       2,
+       0
+      ]
+     },
+     "night": {
+      "gate": [
+       0,
+       2,
+       0
+      ],
+      "road": [
+       0,
+       1,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "RL-S3": {
+  "_note": "The bungalow on Amaltas Lane (P2-607, block sheet: lutyens_bungalow; anchor a white bungalow behind a hedge and a guard hut; interiors the veranda, three rooms and staff quarters come with M60). Reach S: 4 eye views of the outside and the approach only: two on Janpath (one at 1.4 m in a car), two in Amaltas Lane (f80950060.0, a set piece shut at its mouth by the guard hut, RL.json closures; walked in M60) outside the bungalow hedge. box_km: the RL-S3 tile -5_3 (x -1.25 to -1.0, y -1.0 to -0.75), not in the pilot set. walk_status ['set'] lets zone_ground count the lane. No drawn area: kept in india_gate_kartavya_path until B8-RLS3-F draws lutyens_compounds. The study: harness/data/blueprints/india_gate_kartavya_path.json place rls3. Check: node tools/plots/zone_ground.mjs --zone RL-S3.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -1.25,
+   -1.0,
+   -1.0,
+   -0.75
+  ],
+  "walk_status": [
+   "set"
+  ],
+  "views": [
+   [
+    "rls3_top",
+    -503.4,
+    1342.2,
+    -1,
+    320
+   ],
+   [
+    "rls3_lane_mouth",
+    -494.4,
+    1309.2,
+    275,
+    1.7
+   ],
+   [
+    "rls3_janpath_south",
+    -509.0,
+    1417.2,
+    358,
+    1.4
+   ],
+   [
+    "rls3_lane_tunnel",
+    -528.4,
+    1302.5,
+    263,
+    1.7
+   ],
+   [
+    "rls3_bungalow_gate",
+    -578.4,
+    1308.6,
+    0,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "The plot pass has no RL-S3 ring yet: the RL-S3 dressing task draws rls3_janpath along both sides of Janpath in the box (R0212, R0224, about 253 m) and rls3_lane along Amaltas Lane (f80950060.0, about 147 m in the box).",
+   "rls3_janpath": {
+    "group": "janpath",
+    "m": 253
+   },
+   "rls3_lane": {
+    "group": "lane",
+    "m": 147
+   }
+  },
+  "places": [
+   "rls3_guard",
+   "rls3_bungalow"
+  ],
+  "report": {
+   "blueprint": "rls3",
+   "file": "harness/reports/zones/RL-S3_placement.json"
+  },
+  "_life": "no life record: a mission set has no free-roam traffic zone; the M60 tasks set their own actors (the outside views carry the road traffic of the city). zone_life.js refuses the zone",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint rls3 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "rls3_lane_mouth": "janpath",
+     "rls3_janpath_south": "janpath",
+     "rls3_lane_tunnel": "lane",
+     "rls3_bungalow_gate": "lane"
+    },
+    "_ranges": "[min, max] people in view: Janpath has a constable, a few walkers and a bus stop crowd (lutyens_compounds.md C7, C8); the lane is empty but for the guard, a gardener and a driver (C9, C10); the M60 night: a guard and one parked car",
+    "ranges": {
+     "day": {
+      "janpath": [
+       1,
+       6,
+       0
+      ],
+      "lane": [
+       0,
+       3,
+       0
+      ]
+     },
+     "dusk": {
+      "janpath": [
+       1,
+       5,
+       0
+      ],
+      "lane": [
+       0,
+       2,
+       0
+      ]
+     },
+     "night": {
+      "janpath": [
+       0,
+       3,
+       0
+      ],
+      "lane": [
+       0,
+       1,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "RL-04": {
+  "_note": "Lodhi Garden corner (P2-607, block sheet: ridge and parks with tombs; anchor the big dome among the trees; no interiors; schedule lutyens; a 6:10 mark, a stamp). Reach A: 7 eye views and 1 top view. box_km: the RL-04 tiles -5_8 and -4_8 (x -1.25 to -0.75, y -2.25 to -2.0), not in the pilot set. The garden is on foot inside its walls (RL.json conflictsWithTheBake): the signed walk is the foot layer RL-L5 of final_network.json (from the corner gate past the glazed dome and the big dome to Gate 1 on Lodhi Road, 410 m inside the box), so walk_layers ['RL-L5'] lets zone_ground count it (3 m wide); the west wall views stand on the colony road f738895057.1. Owner pick Lodhi Garden and its tombs: Bara Gumbad (OSM way/220693076, Q11914956, [-0.892, -2.199]) and Shish Gumbad (way/163779658, Q22077087, [-0.907, -2.121]) are inside the box at their real spots; Sikandar Lodi's tomb (166 m north) and Muhammad Shah Sayyid's tomb (175 m south) are in the garden outside the box. Respect: the Bara Gumbad mosque is seen, no prayer is shown. No drawn area: kept in india_gate_kartavya_path until B8-RL04-F draws lodhi_garden_corner. The study: harness/data/blueprints/india_gate_kartavya_path.json place rl04. Check: node tools/plots/zone_ground.mjs --zone RL-04.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -1.25,
+   -0.75,
+   -2.25,
+   -2.0
+  ],
+  "walk_layers": [
+   "RL-L5"
+  ],
+  "views": [
+   [
+    "rl04_top",
+    -378.4,
+    2592.2,
+    -1,
+    320
+   ],
+   [
+    "rl04_big_dome",
+    -293.4,
+    2621.2,
+    153,
+    1.7
+   ],
+   [
+    "rl04_glazed_dome",
+    -348.4,
+    2584.9,
+    93,
+    1.7
+   ],
+   [
+    "rl04_two_domes",
+    -438.4,
+    2557.2,
+    110,
+    1.7
+   ],
+   [
+    "rl04_corner_walk",
+    -513.8,
+    2487.2,
+    133,
+    1.7
+   ],
+   [
+    "rl04_lawn_south",
+    -275.9,
+    2708.7,
+    7,
+    1.7
+   ],
+   [
+    "rl04_wall_road",
+    -497.1,
+    2647.3,
+    42,
+    1.7
+   ],
+   [
+    "rl04_gate_lane",
+    -477.9,
+    2485.7,
+    120,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No RL-04 rings yet: the RL-04 dressing task draws rl04_walk along the garden walk RL-L5 (410 m in the box) and rl04_wall_road along the colony road on the west wall (f738895057.1, 305 m in the box).",
+   "rl04_walk": {
+    "group": "walk",
+    "m": 410
+   },
+   "rl04_wall_road": {
+    "group": "wall_road",
+    "m": 305
+   }
+  },
+  "places": [
+   "rl04_big_dome",
+   "rl04_glazed_dome"
+  ],
+  "report": {
+   "blueprint": "rl04",
+   "file": "harness/reports/zones/RL-04_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the RL-04 life task adds it and life.home: walkers, joggers and families on foot); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint rl04 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "rl04_big_dome": "walk",
+     "rl04_glazed_dome": "walk",
+     "rl04_two_domes": "walk",
+     "rl04_corner_walk": "walk",
+     "rl04_lawn_south": "walk",
+     "rl04_wall_road": "road",
+     "rl04_gate_lane": "road"
+    },
+    "_ranges": "[min, max] people in view: visitors on mats and walkers by day (lodhi_garden_corner.md C1, C4; 2019, a weekday at 14:00 and 13:55), the evening walk crowd at dusk (C5, C6 at 17:37 and 17:53), near empty after dark (C7 at 17:56, the gates shut at 20:00); the colony road has few walkers",
+    "ranges": {
+     "day": {
+      "walk": [
+       3,
+       20,
+       0
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "dusk": {
+      "walk": [
+       4,
+       25,
+       0
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "night": {
+      "walk": [
+       0,
+       2,
+       0
+      ],
+      "road": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "SS-01": {
+  "_note": "AIIMS gates and the Seva hospital (P2-608, block sheet: hospital campus fronts; anchor Gate 1 and the pavement of waiting families; interiors Seva hospital lobby, ward and billing office (M20, M43, M48), night shelter, foot subway; schedule hospital). Reach A: 7 eye views (one at 1.4 m in a car) and 1 top view. box_km: the SS-01 tiles -7_16, -7_15, -6_16, -6_15 (x -1.75 to -1.25, y -4.25 to -3.75), not in the pilot set. Aurobindo Marg (open) runs on the west edge with Gate 1 ([-1.628, -3.82]) on its east kerb; the west kerb holds the chemists row, the AIIMS Metro gate and the Safdarjung Hospital east gate (owner pick, OSM node/5595955621 at [-1.718, -4.026]); the colony road on the east edge holds the Seva hospital lobby ([-1.3, -3.78]). Respect: the waiting pavement is props and seated walkers, no crowd of faces. No drawn area: the record and the place sit in area india_gate_kartavya_path until the SS-01 fronts task draws aiims_gates. The study: harness/data/blueprints/india_gate_kartavya_path.json place ss01. Check: node tools/plots/zone_ground.mjs --zone SS-01.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -1.75,
+   -1.25,
+   -4.25,
+   -3.75
+  ],
+  "views": [
+   [
+    "ss01_top",
+    -878.4,
+    4467.2,
+    -1,
+    320
+   ],
+   [
+    "ss01_gate1",
+    -1024.4,
+    4272.2,
+    125,
+    1.7
+   ],
+   [
+    "ss01_pavement",
+    -1016.4,
+    4257.2,
+    170,
+    1.7
+   ],
+   [
+    "ss01_chemists",
+    -1062.4,
+    4319.2,
+    285,
+    1.7
+   ],
+   [
+    "ss01_metro_gate",
+    -1080.4,
+    4422.2,
+    190,
+    1.7
+   ],
+   [
+    "ss01_safdarjung_gate",
+    -1113.4,
+    4488.2,
+    280,
+    1.7
+   ],
+   [
+    "ss01_flyover",
+    -1026.4,
+    4227.2,
+    345,
+    1.4
+   ],
+   [
+    "ss01_seva_lobby",
+    -634.4,
+    4267.2,
+    275,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No SS-01 rings yet: the SS-01 dressing task draws ss01_pavement along the AIIMS footway on the east kerb of Aurobindo Marg (about 170 m from the flyover foot past Gate 1 to the OPD) and ss01_west_kerb along the west kerb row and its service lanes (about 150 m).",
+   "ss01_pavement": {
+    "group": "pavement",
+    "m": 170
+   },
+   "ss01_west_kerb": {
+    "group": "west_kerb",
+    "m": 150
+   }
+  },
+  "places": [
+   "ss01_gate1",
+   "ss01_seva_lobby",
+   "ss01_night_shelter"
+  ],
+  "report": {
+   "blueprint": "ss01",
+   "file": "harness/reports/zones/SS-01_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the SS-01 life task adds it: the waiting families as seated walkers, guards, ambulances in bursts on the kerb lane); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint ss01 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "ss01_gate1": "gate",
+     "ss01_pavement": "pavement",
+     "ss01_chemists": "road",
+     "ss01_metro_gate": "road",
+     "ss01_safdarjung_gate": "road",
+     "ss01_flyover": "road",
+     "ss01_seva_lobby": "gate"
+    },
+    "_ranges": "[min, max] people in view: the waiting pavement is never empty (block sheet: full from before dawn, thickest 04:00 to 10:00), sitting and slow; the gates hold guards, autos and a queue; the road kerbs have a few walkers (aiims_gates.md C1, 2025: a few at the far end of the coned road); at night the shelter is full and a few sit by the gate",
+    "ranges": {
+     "day": {
+      "gate": [
+       4,
+       20,
+       0
+      ],
+      "pavement": [
+       6,
+       30,
+       0
+      ],
+      "road": [
+       1,
+       8,
+       0
+      ]
+     },
+     "dusk": {
+      "gate": [
+       4,
+       18,
+       0
+      ],
+      "pavement": [
+       6,
+       30,
+       0
+      ],
+      "road": [
+       1,
+       8,
+       0
+      ]
+     },
+     "night": {
+      "gate": [
+       2,
+       10,
+       0
+      ],
+      "pavement": [
+       3,
+       15,
+       0
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "SS-02": {
+  "_note": "Fauji Market and Rajdhani Haat (P2-608, block sheet: covered market and craft bazaar; anchor the haat's thatched gate; interiors covered market lanes, food court seats (hub), Fauji Market Metro gate; schedule retail; mission M48; two stamps). Reach A: 7 eye views (one at 1.4 m in a car) and 1 top view. box_km: the SS-02 tiles -7_13 and -6_13 (x -1.75 to -1.25, y -3.5 to -3.25), not in the pilot set. The haat lanes (no cars) west of Aurobindo Marg with the thatched gate at [-1.7, -3.34]; Fauji Market's covered lanes (no cars) east of it with the gate at [-1.46, -3.36] and the food court at [-1.5, -3.4]; the Barapullah deck and the flyover ramps at level 1 cross the box. No drawn area: kept in india_gate_kartavya_path until the SS-02 fronts task draws fauji_haat. The study: harness/data/blueprints/india_gate_kartavya_path.json place ss02. Check: node tools/plots/zone_ground.mjs --zone SS-02.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -1.75,
+   -1.25,
+   -3.5,
+   -3.25
+  ],
+  "views": [
+   [
+    "ss02_top",
+    -878.4,
+    3842.2,
+    -1,
+    320
+   ],
+   [
+    "ss02_haat_gate",
+    -1078.4,
+    3796.2,
+    185,
+    1.7
+   ],
+   [
+    "ss02_craft_lane",
+    -1046.4,
+    3822.2,
+    215,
+    1.7
+   ],
+   [
+    "ss02_haat_walk",
+    -1033.4,
+    3846.2,
+    275,
+    1.7
+   ],
+   [
+    "ss02_food_court",
+    -891.4,
+    3872.2,
+    95,
+    1.7
+   ],
+   [
+    "ss02_fauji_lanes",
+    -858.4,
+    3816.2,
+    120,
+    1.7
+   ],
+   [
+    "ss02_aurobindo",
+    -919.4,
+    3802.2,
+    355,
+    1.4
+   ],
+   [
+    "ss02_market_back",
+    -839.4,
+    3907.2,
+    0,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No SS-02 rings yet: the SS-02 dressing task draws ss02_haat along the haat lanes (front lane and craft lanes, about 580 m in the box) and ss02_market along the Fauji Market lanes (about 595 m).",
+   "ss02_haat": {
+    "group": "haat",
+    "m": 583
+   },
+   "ss02_market": {
+    "group": "market",
+    "m": 595
+   }
+  },
+  "places": [
+   "ss02_haat_gate",
+   "ss02_food_court"
+  ],
+  "report": {
+   "blueprint": "ss02",
+   "file": "harness/reports/zones/SS-02_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the SS-02 life task adds it: walkers in the haat and market lanes, no cars inside); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint ss02 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "ss02_haat_gate": "haat",
+     "ss02_craft_lane": "haat",
+     "ss02_haat_walk": "haat",
+     "ss02_food_court": "market",
+     "ss02_fauji_lanes": "market",
+     "ss02_aurobindo": "road",
+     "ss02_market_back": "market"
+    },
+    "_ranges": "[min, max] people in view: families and couples walking slowly in the haat (fauji_haat.md C1, 2021 15:34 at a fair; C4, C5 at dusk), thicker at dusk and weekends; the market lanes busy by day and dusk, shut at night; the road has a few walkers at the crossing",
+    "ranges": {
+     "day": {
+      "haat": [
+       4,
+       25,
+       0
+      ],
+      "market": [
+       4,
+       20,
+       0
+      ],
+      "road": [
+       0,
+       6,
+       0
+      ]
+     },
+     "dusk": {
+      "haat": [
+       6,
+       30,
+       0
+      ],
+      "market": [
+       4,
+       20,
+       0
+      ],
+      "road": [
+       0,
+       6,
+       0
+      ]
+     },
+     "night": {
+      "haat": [
+       0,
+       10,
+       0
+      ],
+      "market": [
+       0,
+       4,
+       0
+      ],
+      "road": [
+       0,
+       3,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "SS-03": {
+  "_note": "Nalini Nagar Market (P2-608, block sheet: street market in a government colony; anchor the banyan in the middle with clothes hanging from it; interiors stall shopfronts; schedule retail; no mission; haggling, a fixer debt job, fares). Reach A: 7 eye views and 1 top view. box_km: the SS-03 tiles -11_12 and -10_12 (x -2.75 to -2.25, y -3.25 to -3.0), not in the pilot set. The bazaar street (f253134131.0 and .1, no cars 9 am to 9 pm) at x -2.69 with the banyan at [-2.7, -3.18]; Lane D on the east side of the market; the Nalini Nagar halt at the north-west corner. No drawn area: kept in india_gate_kartavya_path until the SS-03 fronts task draws nalini_nagar_market. The study: harness/data/blueprints/india_gate_kartavya_path.json place ss03. Check: node tools/plots/zone_ground.mjs --zone SS-03.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -2.75,
+   -2.25,
+   -3.25,
+   -3
+  ],
+  "views": [
+   [
+    "ss03_top",
+    -1878.4,
+    3592.2,
+    -1,
+    320
+   ],
+   [
+    "ss03_banyan",
+    -2070.4,
+    3632.2,
+    180,
+    1.7
+   ],
+   [
+    "ss03_clothes_lane",
+    -2066.4,
+    3702.2,
+    0,
+    1.7
+   ],
+   [
+    "ss03_market_mouth",
+    -2071.4,
+    3527.2,
+    180,
+    1.7
+   ],
+   [
+    "ss03_cross_road",
+    -2018.4,
+    3508.2,
+    270,
+    1.7
+   ],
+   [
+    "ss03_west_link",
+    -2118.4,
+    3657.2,
+    90,
+    1.7
+   ],
+   [
+    "ss03_lane_d",
+    -1868.4,
+    3667.2,
+    270,
+    1.7
+   ],
+   [
+    "ss03_halt_corner",
+    -2123.4,
+    3511.2,
+    330,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No SS-03 rings yet: the SS-03 dressing task draws ss03_bazaar along the bazaar street (261 m in the box) and ss03_lane_d along Lane D on the market side (about 238 m).",
+   "ss03_bazaar": {
+    "group": "bazaar",
+    "m": 261
+   },
+   "ss03_lane_d": {
+    "group": "lane_d",
+    "m": 238
+   }
+  },
+  "places": [
+   "ss03_banyan",
+   "ss03_market_mouth"
+  ],
+  "report": {
+   "blueprint": "ss03",
+   "file": "harness/reports/zones/SS-03_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the SS-03 life task adds it: a dense shopping crowd and haggling at the stalls, handcarts, no cars by day); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint ss03 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "ss03_banyan": "bazaar",
+     "ss03_clothes_lane": "bazaar",
+     "ss03_market_mouth": "bazaar",
+     "ss03_cross_road": "road",
+     "ss03_west_link": "bazaar",
+     "ss03_lane_d": "road",
+     "ss03_halt_corner": "road"
+    },
+    "_ranges": "[min, max] people in view: college crowds and families packed from midday to 21:00 (layout study; nalini_nagar_market.md C1 2025 by day, C3 to C5 2024 after dark: shoppers with big bags); the colony roads have scooters and a few walkers; late at night the stalls fold",
+    "ranges": {
+     "day": {
+      "bazaar": [
+       10,
+       40,
+       0
+      ],
+      "road": [
+       1,
+       8,
+       0
+      ]
+     },
+     "dusk": {
+      "bazaar": [
+       15,
+       50,
+       0
+      ],
+      "road": [
+       2,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "bazaar": [
+       8,
+       35,
+       0
+      ],
+      "road": [
+       1,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }

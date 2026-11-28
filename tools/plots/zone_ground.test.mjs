@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { parseCli, groundOf, segDistM, zoneGround, zoneStatuses, walkable, drivable, DRIVE_EYE_M, NETWORK_FILE } from './zone_ground.mjs';
+import { parseCli, groundOf, segDistM, zoneGround, zoneStatuses, walkable, drivable, layerPieces, LAYER_WIDTH_M, DRIVE_EYE_M, NETWORK_FILE } from './zone_ground.mjs';
 import { loadZone, tileOffset } from './zone_views.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
@@ -41,6 +41,18 @@ describe('zone_ground.mjs', () => {
     expect(rows[0]).toMatchObject({ ok: true, ground: { piece: 's', cls: 'on gali (set piece)' } });
     expect(zoneStatuses({ walk_status: ['set', 'closed', 'backdrop'] })).toEqual(['open', 'drive', 'set']);
     expect(zoneStatuses({})).toEqual(['open', 'drive']);
+  });
+
+  it('a zone with walk_layers counts only the named foot layers of the signed map as walkable ground, 3 m wide; other zones never do (P2-607 RL-04)', () => {
+    const layers = [{ id: 'L1', name: 'garden walk', kind: 'track', level: 0, pts: [[0, 0], [1, 0]] }, { id: 'L2', kind: 'track', level: 0, pts: [[0, 0.5], [1, 0.5]] }];
+    const views = [['g_eye', 500, -1, 90, 1.7]];
+    expect(layerPieces({}, layers)).toEqual([]);
+    const lp = layerPieces({ walk_layers: ['L1'] }, layers);
+    expect(lp.map((x) => x.id)).toEqual(['L1']);
+    expect(lp[0]).toMatchObject({ widthM: LAYER_WIDTH_M, status: 'open', access: { foot: true, car: false } });
+    expect(zoneGround({ box_km: [0, 1, -1, 1], views }, [], { offset: [0, 0] })[0].ok).toBe(false);
+    expect(zoneGround({ box_km: [0, 1, -1, 1], views }, lp, { offset: [0, 0] })[0]).toMatchObject({ ok: true, ground: { piece: 'L1', cls: 'on foot layer' } });
+    expect(zoneGround({ box_km: [0, 1, -1, 1], views: [['far', 500, -20, 90, 1.7]] }, lp, { offset: [0, 0] })[0].ok).toBe(false);
   });
 
   it('a drive view (camera below 1.5 m, in a car) counts drivable foot-false pieces as ground; an eye view at 1.7 m does not (P2-603 hero strips)', () => {

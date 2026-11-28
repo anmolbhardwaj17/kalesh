@@ -286,5 +286,4550 @@
    ],
    "evidence": "owner 2026-11-15 on the India Gate lawns: no commercial or residential building kits in the precinct; what stands there is administrative, a toilet or a guard room in a pale Lutyens or Central Vista style (low sandstone or buff plaster, flat roof, simple openings, no shop boards). Layout study india_gate_kartavya_path_layout.md 'Blocks and floors' and 'Setbacks': institutional buildings one to three storeys in lawns (Baroda House, Patiala House, NGMA, Bikaner House), the Lutyens bungalow zone beyond"
   }
- ]
+ ],
+ "rls1": {
+  "_doc": "The RL-S1 zone study (P2-607, batch B8): Rajdhani Gymkhana, invented (block sheet nameKind invented), a colonial club in a walled compound on Safdarjung Road, inspired by the Delhi Gymkhana Club, whose real compound (OSM way/80954566, leisure sports_centre, 518 by 460 m, centre [-2.423, -1.637]) fills the RL-S1 box west of the road. Reach S, a mission set: only the outside and the approach are studied here (the road side, the gate, the forecourt and the portico seen from the gate); the lounge, ballroom and lawn come with M19, M22 and M35 (P3-014 interior kit). The signed map: Safdarjung Road (R0658, R1751, 13.6 m, drive, open to walkers) along the east edge; RL.json gates 'Gymkhana gate on Safdarjung Road' [-2.3, -1.52] and places 'Rajdhani Gymkhana: the white portico' [-2.31, -1.54]. Tile -10_6 (box_km [-2.5, -2.25, -1.75, -1.5]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json (the one drawn Lutyens area) until the RL-S1 fronts task (plan_B8.json B8-RLS1-F) draws lutyens_compounds and moves it. The bake ignores this place (no blocks, clear or restyle in it). Respect: invented names only; the Gymkhana and Chelmsford Club names never on a sign. Positions in game km (true scale here: within 3 km of India Gate).",
+  "zone": "RL-S1",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/lutyens_compounds_layout_study.md (Plan [1] portico, [2] gate, [3] ballroom, lounge and lawn; P2-588); lutyens_compounds.md (photos C1 to C4); the block sheet row RL-S1; target board rls1_rajdhani_gymkhana; RL.json gates, places and zones RL-S1; OSM way/80954566 (frame.osm.pbf, projected with tools/geo/projection.ts)",
+  "corridor": {
+   "x": [
+    -2.5,
+    -2.25
+   ],
+   "y": [
+    -1.75,
+    -1.5
+   ],
+   "lengthM": 149,
+   "_note": "walkable length inside the box: Safdarjung Road only; the compound is the mission set"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "safdarjung_road": "R1751 [-2.241, -1.66] to [-2.278, -1.571] and R0658 on to [-2.309, -1.496] (13.6 m, two way), the club on its west side"
+  },
+  "section": {
+   "_doc": "Every lane of RL-S1 inside its box.",
+   "lanes": [
+    {
+     "lane": "safdarjung_road",
+     "pieces": [
+      "R0658",
+      "R1751"
+     ],
+     "name": "Safdarjung Road (real, main road, drive)",
+     "width_m": 13.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 149,
+     "tile": [
+      "-10_6"
+     ],
+     "photo": "rls1 day_p2 (2022-08-22, a Lutyens club gate: red pillars, black fence, black and yellow kerb, the kind); lutyens_compounds.md C9 (2022-08-31, the hedge belt)",
+     "rows": [
+      {
+       "part": "west (club)",
+       "photos": "a 2 to 3 m hedge over a white wall, big neem and jamun trees, the gate with red pillars and a black iron gate, a guard hut, a grass verge"
+      },
+      {
+       "part": "east",
+       "photos": "compound hedges and walls of the next belt behind trees (backdrop), black and yellow kerb"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "west",
+    "x": [
+     -2.31,
+     -2.296
+    ],
+    "y": [
+     -1.53,
+     -1.512
+    ],
+    "what": "the gate (RL.json gate)",
+    "buildings": "two red brick gate pillars about 3 m with a lantern each, a black iron double gate and fence on a low brick base, a guard hut of white plaster",
+    "frontage": "the gate mouth with black and yellow kerb stones, a green name board with an invented club name",
+    "trades": [],
+    "evidence": "rls1 day_p2, day_p3 (2022-08-22, Chelmsford Club gate, stand-in); RL.json gates"
+   },
+   {
+    "id": "F1",
+    "side": "west",
+    "x": [
+     -2.33,
+     -2.3
+    ],
+    "y": [
+     -1.55,
+     -1.52
+    ],
+    "what": "the forecourt",
+    "buildings": "none: a wide asphalt forecourt with a round planted bed and a flagpole",
+    "frontage": "cars in rows, potted plants, drivers waiting at dusk",
+    "trades": [],
+    "evidence": "rls1 day_p1 (2017-12-02, the forecourt); layout study Parking"
+   },
+   {
+    "id": "C1",
+    "side": "west",
+    "x": [
+     -2.36,
+     -2.3
+    ],
+    "y": [
+     -1.58,
+     -1.54
+    ],
+    "what": "the club house and its white portico (the anchor)",
+    "buildings": "a long low white building, one storey about 5 to 6 m with a parapet, the portico on four columns about 7 m high in the middle of its east face (kit_club_portico); the lounge and ballroom inside are the mission set",
+    "frontage": "the portico steps, potted palms, the flagpole",
+    "trades": [],
+    "evidence": "rls1 day_p1 (2017-12-02, the Gymkhana portico, building unchanged); layout study Blocks and floors"
+   },
+   {
+    "id": "L1",
+    "side": "west",
+    "x": [
+     -2.5,
+     -2.36
+    ],
+    "y": [
+     -1.75,
+     -1.5
+    ],
+    "what": "the lawns and sports grounds behind (mission set)",
+    "buildings": "lawns, a colonnade court (rls1 day_p3 stand-in), tennis courts and service sheds; seen only from above here",
+    "frontage": "none from the road",
+    "trades": [],
+    "evidence": "OSM way/80954566; rls1 day_p3 (2022-06-03, Hyderabad House court, stand-in)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     -2.3,
+     -2.25
+    ],
+    "y": [
+     -1.66,
+     -1.53
+    ],
+    "what": "the compound edge on Safdarjung Road",
+    "buildings": "a white wall about 1.2 m under a clipped hedge 2 to 3 m high, big trees behind it",
+    "frontage": "a grass verge, no footpath on the club side for most of it",
+    "trades": [],
+    "evidence": "lutyens_compounds.md C9, C10 (2022-08-31); layout study Setbacks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-S1: the white portico; the gate is its approach.",
+   "portico": {
+    "plot": "C1",
+    "at": [
+     -2.31,
+     -1.54
+    ],
+    "world": [
+     -1688.4,
+     2007.2
+    ],
+    "note": "RL.json places 'Rajdhani Gymkhana: the white portico'; faces the gate across the forecourt; views rls1_portico (16 m), rls1_gate_front"
+   },
+   "gate": {
+    "plot": "G1",
+    "at": [
+     -2.3,
+     -1.52
+    ],
+    "world": [
+     -1678.4,
+     1987.2
+    ],
+    "note": "RL.json gates 'Gymkhana gate on Safdarjung Road'; views rls1_gate_front, rls1_approach"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "portico_from_gate",
+    "what": "the portico from rls1_gate_front and rls1_portico",
+    "band": "the forecourt x -2.31 to -2.296",
+    "rule": "no tree, car or kiosk between the gate and the portico columns; the flagpole beside, not in front"
+   },
+   {
+    "id": "hedge_road",
+    "what": "the hedge wall from rls1_wall_south and rls1_approach",
+    "band": "the west verge of Safdarjung Road",
+    "rule": "the hedge continuous but for the gate; no shop, stall or sign board on it"
+   }
+  ],
+  "wires": {
+   "what": "none overhead: Lutyens roads have buried cables",
+   "rule": "no wires in RL-S1"
+  },
+  "parking": {
+   "what": "cars in rows in the forecourt (6 to 20), drivers waiting at dusk; none on Safdarjung Road",
+   "evidence": "layout study Parking; rls1 day_p3 (stand-in)"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 35 percent name plates and numbers, 30 percent warning and guard boards, 20 percent club room boards, 15 percent lane notices; names from game/data/names/lutyens_compounds.json (invented, never Gymkhana or Chelmsford)"
+  },
+  "trades": {
+   "_doc": "RL-S1 has no shopfront and no stall trade on its public side (a closed compound or a walled garden): nothing needs a room net card. Interiors come with their missions.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "kit_club_portico",
+    "veg_topiary_clipped"
+   ],
+   "shared": [
+    "veg_palm"
+   ],
+   "library": [
+    "wall_hedge",
+    "wall_compound",
+    "kit_gate_pier",
+    "plot_gate",
+    "plot_guard_hut",
+    "plot_lamp_lantern",
+    "plot_sign_green",
+    "veg_tree_neem",
+    "veg_tree_jamun",
+    "parked_sedan",
+    "parked_suv"
+   ],
+   "polish": [
+    "flag_pole_club",
+    "boom_barrier"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the club side of Safdarjung Road (ring rls1_front) and once at the places. From rls1 day_p1 to day_p3, lutyens_compounds.md C9, C10 and the layout study.",
+   "props": {
+    "front": {
+     "_doc": "per 100 m of the club side of Safdarjung Road",
+     "wall_hedge": [
+      2,
+      4
+     ],
+     "wall_compound": [
+      1,
+      3
+     ],
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "veg_tree_jamun": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "plot_sign_green": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "rls1_gate": {
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "plot_lamp_lantern": [
+       2,
+       2
+      ],
+      "plot_sign_green": [
+       1,
+       1
+      ],
+      "boom_barrier": [
+       0,
+       1
+      ]
+     },
+     "rls1_forecourt": {
+      "kit_club_portico": [
+       1,
+       1
+      ],
+      "veg_palm": [
+       2,
+       6
+      ],
+      "veg_topiary_clipped": [
+       2,
+       6
+      ],
+      "flag_pole_club": [
+       1,
+       1
+      ],
+      "parked_sedan": [
+       6,
+       16
+      ],
+      "parked_suv": [
+       2,
+       6
+      ],
+      "_note": "the portico, its potted palms and clipped shrubs, the flagpole and the forecourt cars"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-S1 rows",
+    "day": "rls1 day_p1 to day_p3 (2017, 2022): almost empty, a guard, a gardener, a driver",
+    "dusk": "STAND-IN dusk_p1 (Kartavya Path, 2022): club evenings, cars arriving, drivers waiting (layout study)",
+    "night": "STAND-IN night_p1 (the lit Raisina blocks, 2019): gala nights (M22), the portico lit, drivers by the cars",
+    "vehicles": "cars only, through the gate; nothing parks on Safdarjung Road"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-S1: 4 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-S1)",
+   "board": "harness/data/benchmark.json views rls1_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone RL-S1",
+   "target": "harness/data/target_board.json rls1_rajdhani_gymkhana (zone RL-S1)",
+   "names": [
+    "rls1_top",
+    "rls1_gate_front",
+    "rls1_portico",
+    "rls1_wall_south",
+    "rls1_approach"
+   ]
+  },
+  "landmarks": {
+   "teen_murti_roundabout": "edge item, structure signed by the map (RL.json interchanges 'Teen Murti roundabout' [-2.178, -1.85], a roundabout with slips), 123 m south-east of the box corner on Safdarjung Road; seen down the road from rls1_approach, built by the map, nothing to add here",
+   "indira_gandhi_assassination_point": "outside our streets: an OSM memorial node at [-2.27, -1.353], 147 m north of the box, inside the real bungalow museum compound on Safdarjung Road (lutyens_compounds.md C5, C6 are that museum, the RL-S3 stand-in); not built, never shown as a place (respect rule)"
+  },
+  "uses": "M19 (arrive as Kabir's guest, RL.json route m19-club ends at the gate), M22 (the charity gala in the ballroom), M35; the M19 and M22 start"
+ },
+ "rls2": {
+  "_doc": "The RL-S2 zone study (P2-607, batch B8): Rajdhani Golf Club, invented, inspired by the Delhi Golf Club (OSM way/77339782, leisure golf_course, Q1923182). Reach S, a mission set: only the outside and the approach on Lala Lajpat Rai Path are studied here; the club veranda and the course (the seventh fairway and its tomb) come with M59. The anchor: a tomb on the seventh fairway, at the real unnamed tomb of the course OSM way/1394471611 (historic tomb, about 13 by 18 m) at [0.647, -1.972], inside the box. The signed map has no piece inside the block sheet box x 0.5 to 1.0 (the course is closed ground); the RL.json zone ring runs east to x 1.088 on Lala Lajpat Rai Path, where the gate (RL.json gates [1.083, -1.82]) and the veranda place ([1.075, -1.845]) stand, so the zone record box is widened east to x 1.1 (tile 4_7; decisions.md 2026-11-28). Tiles 2_7, 3_7 and 4_7, outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until B8-RLS2-F draws rajdhani_golf_club. The bake ignores this place.",
+  "zone": "RL-S2",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/rajdhani_golf_club_layout_study.md (Plan [1] gate, [2] veranda, [3] seventh fairway tomb, [4] fairways, [5] pool and monument; P2-588); rajdhani_golf_club.md (photos C1 to C5); the block sheet row RL-S2; target board rls2_rajdhani_golf_club; RL.json gates, places, zones RL-S2 and Z-GOLF; OSM way/1394471611 and way/77339782 (frame.osm.pbf, projected with tools/geo/projection.ts)",
+  "corridor": {
+   "x": [
+    0.5,
+    1.1
+   ],
+   "y": [
+    -2.0,
+    -1.75
+   ],
+   "lengthM": 227,
+   "_note": "drivable length on the course side of Lala Lajpat Rai Path in the widened box; the course is the mission set"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "lajpat_rai_west": "R0796, R0357, R0358 [1.061, -1.976] to [1.094, -1.751] (6.8 m one way north, the course side)",
+   "lajpat_rai_east": "R0576, R0011 [1.107, -1.778] to [1.072, -1.977] (6.8 m one way south)",
+   "ramps": "R0353, R0369, R0370, R1186, R0797 (5 m) to the Oberoi flyover and Lodhi Road",
+   "raised": "R0368, R0376 (level 2) over the south-east corner"
+  },
+  "section": {
+   "_doc": "Every lane of RL-S2 inside its widened box (none inside the block sheet box).",
+   "lanes": [
+    {
+     "lane": "lajpat_rai_west",
+     "pieces": [
+      "R0796",
+      "R0357",
+      "R0358"
+     ],
+     "name": "Lala Lajpat Rai Path, the course side (real, main road, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 228,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "wanted (online search): a dated photo of the Delhi Golf Club gate on Zakir Hussain Marg",
+     "rows": [
+      {
+       "part": "west (course)",
+       "photos": "a white course wall about 2 m with trees over it, the gate with pillars and a guard hut"
+      },
+      {
+       "part": "east",
+       "photos": "the median, the other carriageway"
+      }
+     ]
+    },
+    {
+     "lane": "lajpat_rai_east",
+     "pieces": [
+      "R0576",
+      "R0011"
+     ],
+     "name": "Lala Lajpat Rai Path, the far carriageway (drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 183,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "none: a drive road seen across the median",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the median trees, compound walls of the next belt"
+      }
+     ]
+    },
+    {
+     "lane": "ramps",
+     "pieces": [
+      "R0353",
+      "R0369",
+      "R0370",
+      "R1186",
+      "R0797"
+     ],
+     "name": "the ramps and slips of the Oberoi flyover and Lodhi Road (drive)",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 189,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "none: slips seen from the road",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "kerbs, crash barrier, lamp poles"
+      }
+     ]
+    },
+    {
+     "lane": "raised",
+     "pieces": [
+      "R0368",
+      "R0376"
+     ],
+     "name": "Lala Lajpat Rai Path raised over Lodhi Road (level 2, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 47,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "none: a deck over the south-east corner",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the deck edge and its lamps"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "west",
+    "x": [
+     1.07,
+     1.083
+    ],
+    "y": [
+     -1.83,
+     -1.81
+    ],
+    "what": "the club gate (RL.json gate)",
+    "buildings": "two white gate pillars with lanterns, an iron gate, a guard hut, a name board with an invented club name",
+    "frontage": "the gate mouth on Lala Lajpat Rai Path",
+    "trades": [],
+    "evidence": "RL.json gates; layout study [1]; wanted (online search): a dated gate photo"
+   },
+   {
+    "id": "C1",
+    "side": "west",
+    "x": [
+     1.0,
+     1.07
+    ],
+    "y": [
+     -1.86,
+     -1.81
+    ],
+    "what": "the drive, lawn and the low club house with its veranda (mission set)",
+    "buildings": "a one storey white club house with a long veranda about 40 m or more in from the gate behind a drive and a lawn; the RL.json veranda place [1.075, -1.845] marks its gate side",
+    "frontage": "the drive with a car park beside the house, golf carts",
+    "trades": [],
+    "evidence": "rls2 day_p2 (2009-09-15, the club house across its lawn, old: form only); layout study Setbacks, Parking"
+   },
+   {
+    "id": "T1",
+    "side": "course",
+    "x": [
+     0.638,
+     0.656
+    ],
+    "y": [
+     -1.98,
+     -1.963
+    ],
+    "what": "the tomb on the seventh fairway (the anchor)",
+    "buildings": "a square Lodi era tomb of grey rubble about 13 by 18 m and 8 to 12 m to the top of its dome, a plinth, arched openings, at OSM way/1394471611 (kit_lodi_tomb, the square form)",
+    "frontage": "the fairway grass to its plinth, an ASI board, two or three neem trees",
+    "trades": [],
+    "evidence": "OSM way/1394471611 (historic tomb, frame.osm.pbf); rls2 night_p1 (2012-09-30, a protected monument by the club pool, old: form only); layout study [3]"
+   },
+   {
+    "id": "F1",
+    "side": "course",
+    "x": [
+     0.5,
+     1.0
+    ],
+    "y": [
+     -2.0,
+     -1.75
+    ],
+    "what": "fairways, greens, bunkers and tree belts (mission set)",
+    "buildings": "none: mown fairways, greens with flags, sand bunkers, a pond, tree belts of neem, jamun and arjun",
+    "frontage": "none from the road (seen over the wall and from above)",
+    "trades": [],
+    "evidence": "rls2 day_p1 (2022-03-25, the eighth hole), day_p3 (2010-01-13), rajdhani_golf_club.md C4 (2007, from a roof)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     1.06,
+     1.09
+    ],
+    "y": [
+     -1.98,
+     -1.75
+    ],
+    "what": "the course wall on Lala Lajpat Rai Path",
+    "buildings": "a white plastered wall about 2 m, trees over it",
+    "frontage": "a grass verge and a narrow footpath",
+    "trades": [],
+    "evidence": "layout study; Z-GOLF 'golf course behind its wall' (RL.json zones)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-S2: a tomb on the seventh fairway; the gate is its approach.",
+   "fairway_tomb": {
+    "plot": "T1",
+    "at": [
+     0.647,
+     -1.972
+    ],
+    "world": [
+     1268.6,
+     2439.2
+    ],
+    "note": "OSM way/1394471611 (historic tomb, unnamed in OSM); inside the course, seen in M59 and from rls2_top; the hole numbering is ours (the seventh fairway)",
+    "osm": "way/1394471611"
+   },
+   "gate": {
+    "plot": "G1",
+    "at": [
+     1.083,
+     -1.82
+    ],
+    "world": [
+     1704.6,
+     2287.2
+    ],
+    "note": "RL.json gates 'Golf Club gate on Zakir Hussain Marg'; views rls2_gate, rls2_approach"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "drive_from_gate",
+    "what": "the drive and the club house from rls2_gate",
+    "band": "y -1.83 to -1.81 west of the gate",
+    "rule": "the drive open from the gate to the veranda; trees frame it, none in its middle"
+   },
+   {
+    "id": "tomb_on_fairway",
+    "what": "the tomb in open grass (M59, rls2_top)",
+    "band": "the fairway round [0.647, -1.972]",
+    "rule": "no building within 60 m of the tomb; trees only at the fairway edges"
+   }
+  ],
+  "wires": {
+   "what": "none overhead",
+   "rule": "no wires in RL-S2"
+  },
+  "parking": {
+   "what": "a club car park beside the house; golf carts on the paths; nothing on Lala Lajpat Rai Path",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 40 percent tee and course boards, 25 percent heritage boards (asi_board), 20 percent club house boards, 15 percent notices; names from game/data/names/rajdhani_golf_club.json"
+  },
+  "trades": {
+   "_doc": "RL-S2 has no shopfront and no stall trade on its public side (a closed compound or a walled garden): nothing needs a room net card. Interiors come with their missions.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "kit_lodi_tomb",
+    "golf_turf_set"
+   ],
+   "shared": [
+    "asi_board"
+   ],
+   "library": [
+    "wall_compound",
+    "kit_gate_pier",
+    "plot_gate",
+    "plot_guard_hut",
+    "plot_lamp_lantern",
+    "plot_sign_green",
+    "veg_tree_neem",
+    "veg_tree_jamun",
+    "veg_tree_arjun",
+    "parked_sedan"
+   ],
+   "polish": [
+    "golf_cart"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the course side of Lala Lajpat Rai Path (ring rls2_front) and once at the places. From the layout study and rls2 day_p1 to day_p3.",
+   "props": {
+    "front": {
+     "_doc": "per 100 m of the course side of Lala Lajpat Rai Path",
+     "wall_compound": [
+      2,
+      4
+     ],
+     "veg_tree_neem": [
+      2,
+      5
+     ],
+     "veg_tree_arjun": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "plot_sign_green": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "rls2_gate": {
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "plot_lamp_lantern": [
+       2,
+       2
+      ],
+      "plot_sign_green": [
+       1,
+       1
+      ],
+      "parked_sedan": [
+       0,
+       3
+      ],
+      "golf_cart": [
+       0,
+       2
+      ]
+     },
+     "rls2_tomb": {
+      "kit_lodi_tomb": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "golf_turf_set": [
+       1,
+       1
+      ],
+      "veg_tree_neem": [
+       2,
+       4
+      ],
+      "veg_tree_jamun": [
+       0,
+       2
+      ],
+      "_note": "the tomb in open fairway grass, an ASI board at its plinth, trees at the fairway edge"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-S2 rows",
+    "day": "rls2 day_p1 (2022-03-25, a player and caddie on the eighth hole); morning rounds (layout study)",
+    "dusk": "STAND-IN dusk_p1 (the glazed dome tomb in Lodhi Garden, 2023): the last carts in, drivers at the gate",
+    "night": "rls2 night_p1 (2012, the monument by the pool, dark): only the M59 walk and a guard",
+    "vehicles": "cars through the gate to the car park; carts on the course paths"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-S2: 3 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-S2)",
+   "board": "harness/data/benchmark.json views rls2_<view>_<day|dusk|night> (12) at hours 15, 19 and 22, each with zone RL-S2",
+   "target": "harness/data/target_board.json rls2_rajdhani_golf_club (zone RL-S2)",
+   "names": [
+    "rls2_top",
+    "rls2_gate",
+    "rls2_approach",
+    "rls2_wall_north"
+   ]
+  },
+  "landmarks": {
+   "oberoi_flyover": "edge item, structure signed by the map (RL.json interchanges 'Oberoi flyover' [1.077, -1.467], Zakir Hussain Marg over Lodhi Road and the golf course corner, +7 m, true scale), 293 m north of the box; seen ahead from rls2_approach, built by the map, nothing to add here",
+   "lal_bangla": "candidate, outside our box: Lal Bangla Mausoleums (OSM way/1394167948, [0.857, -1.392]) on the course 358 m north of the box, in Z-GOLF; built with kit_lodi_tomb on the rough pass of the course ground if the owner picks it (DEFERRED.md \"Further landmarks\")",
+   "course_tomb_north": "candidate, outside our box: an unnamed tomb (OSM way/1141999791, [0.292, -1.977]) 208 m west of the box in Z-GOLF; the same kit"
+  },
+  "uses": "M59 (the golf club walk at night: the veranda and the course), its start"
+ },
+ "rls3": {
+  "_doc": "The RL-S3 zone study (P2-607, batch B8): the bungalow on Amaltas Lane, invented, a Lutyens bungalow behind a hedge on a lane that opens on Janpath at a guard hut. Reach S, a mission set: only the outside and the approach are studied here (Janpath, the guard hut, the lane, the bungalow behind its hedge and gate); the veranda, three rooms and staff quarters come with M60. The signed map: Janpath as two one way carriageways (R0212 north, R0224 south, 6.8 m each, drive); Amaltas Lane f80950060.0 (6 m, status set, foot only: a set piece) from the lane mouth [-1.126, -0.833] west to [-1.213, -0.843] and south-west out of the box; RL.json closures: 'a guard hut and a shut gate (it opens in its mission)' at [-1.126, -0.833] (its leadsInto says RL-S1, a slip: the lane is block RL-S3; listed for P2-210); RL.json gates 'Amaltas Lane: the guard hut at the lane mouth' [-1.118, -0.846]. Tile -5_3 (box_km [-1.25, -1.0, -1.0, -0.75]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until B8-RLS3-F draws lutyens_compounds and moves it. The bake ignores this place. Respect: an invented family house; no real resident, officer or owner appears.",
+  "zone": "RL-S3",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/lutyens_compounds_layout_study.md (Plan [4] guard hut, [5] white bungalow, [6] tree lane; P2-588); lutyens_compounds.md (photos C5 to C10); the block sheet row RL-S3; target board rls3_amaltas_lane_bungalow; RL.json gates, closures and zones RL-S3",
+  "corridor": {
+   "x": [
+    -1.25,
+    -1.0
+   ],
+   "y": [
+    -1.0,
+    -0.75
+   ],
+   "lengthM": 400,
+   "_note": "walkable length inside the box: Janpath (253 m) and the lane (147 m, a set piece)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "janpath": "R0212 north and R0224 south, x -1.119 to -1.135 through the box (6.8 m each, one way)",
+   "amaltas_lane": "f80950060.0 [-1.126, -0.833] to [-1.225, -0.849] and on south-west to [-1.324, -0.996] (6 m, set)"
+  },
+  "section": {
+   "_doc": "Every lane of RL-S3 inside its box.",
+   "lanes": [
+    {
+     "lane": "janpath",
+     "pieces": [
+      "R0212",
+      "R0224"
+     ],
+     "name": "Janpath (real, main road, two one way carriageways, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 502,
+     "tile": [
+      "-5_3"
+     ],
+     "photo": "rls3 day_p3 (2022-08-16, Janpath: wide black road, big trees, black and yellow kerb); lutyens_compounds.md C8 (2022-08-16, the paver footpath and railing)",
+     "rows": [
+      {
+       "part": "west (lane side)",
+       "photos": "hedges and compound walls behind big trees, the guard hut and the lane mouth, a grass verge"
+      },
+      {
+       "part": "east",
+       "photos": "paver footpath, black railing on a red base, a bus shelter, compound hedges behind"
+      }
+     ]
+    },
+    {
+     "lane": "amaltas_lane",
+     "pieces": [
+      "f80950060.0"
+     ],
+     "name": "Amaltas Lane (invented name, a set piece shut at its mouth; walked in M60)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "in_box_m": 147,
+     "tile": [
+      "-5_3"
+     ],
+     "photo": "rls3 day_p2 (2022-08-31, Ashoka Road hedge belt, the kind); lutyens_compounds.md C10 (2022-08-31, trees over the road)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "amaltas and arjun crowns meeting over a quiet 6 m asphalt road, clipped hedges and white walls with creepers, grass verges, fallen leaves"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "H1",
+    "side": "west",
+    "x": [
+     -1.135,
+     -1.118
+    ],
+    "y": [
+     -0.85,
+     -0.83
+    ],
+    "what": "the guard hut and the shut gate at the lane mouth",
+    "buildings": "a white plaster guard hut about 2 by 2 m with a bulb and a stool, a black iron gate and a boom across the lane mouth",
+    "frontage": "a guard board, kerb stones black and yellow",
+    "trades": [],
+    "evidence": "RL.json gates and closures; layout study [4]"
+   },
+   {
+    "id": "B1",
+    "side": "north",
+    "x": [
+     -1.235,
+     -1.165
+    ],
+    "y": [
+     -0.837,
+     -0.775
+    ],
+    "what": "the white bungalow behind its hedge (the anchor)",
+    "buildings": "a single storey white plastered Lutyens bungalow 5 to 6 m high with a deep columned veranda, a flat roof with a parapet and two chimneys, staff quarters at the back; set 20 to 30 m behind a lawn (kit_bungalow_veranda)",
+    "frontage": "a clipped hedge 2 to 3 m over a white wall with creepers, two gate pillars with a lantern, an iron gate, topiary at the gate",
+    "trades": [],
+    "evidence": "rls3 day_p1 (2022-09-10, a Lutyens bungalow wall and topiary, stand-in); lutyens_compounds.md C6 (the room, for M60); layout study [5]"
+   },
+   {
+    "id": "N1",
+    "side": "south",
+    "x": [
+     -1.25,
+     -1.135
+    ],
+    "y": [
+     -1.0,
+     -0.85
+    ],
+    "what": "neighbour compounds south of the lane (backdrop)",
+    "buildings": "bungalows hidden behind hedges and walls, big trees",
+    "frontage": "hedges and shut gates",
+    "trades": [],
+    "evidence": "lutyens_compounds.md C9 (2022-08-31)"
+   },
+   {
+    "id": "N2",
+    "side": "east",
+    "x": [
+     -1.11,
+     -1.0
+    ],
+    "y": [
+     -1.0,
+     -0.75
+    ],
+    "what": "compounds east of Janpath (backdrop)",
+    "buildings": "bungalows and offices behind hedges and trees",
+    "frontage": "the Janpath footpath with its railing, a bus shelter",
+    "trades": [],
+    "evidence": "lutyens_compounds.md C7, C8 (2022-08-16)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-S3: a white bungalow behind a hedge and a guard hut.",
+   "bungalow": {
+    "plot": "B1",
+    "at": [
+     -1.2,
+     -0.805
+    ],
+    "world": [
+     -578.4,
+     1272.2
+    ],
+    "note": "the house 30 m behind its gate on the north side of the lane at [-1.2, -0.837]; views rls3_bungalow_gate, rls3_lane_tunnel"
+   },
+   "guard_hut": {
+    "plot": "H1",
+    "at": [
+     -1.118,
+     -0.846
+    ],
+    "world": [
+     -496.4,
+     1313.2
+    ],
+    "note": "RL.json gates 'Amaltas Lane: the guard hut at the lane mouth'; views rls3_lane_mouth, rls3_janpath_south"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "lane_tunnel",
+    "what": "the tree tunnel from rls3_lane_tunnel",
+    "band": "the lane x -1.25 to -1.13",
+    "rule": "crowns meet over the road; no pole or wire in the middle of the view; the far end soft in shade"
+   },
+   {
+    "id": "bungalow_over_hedge",
+    "what": "the bungalow roof and veranda over the hedge from rls3_bungalow_gate",
+    "band": "B1",
+    "rule": "the hedge hides the ground floor but the gate shows the veranda; no tree in front of the gate"
+   }
+  ],
+  "wires": {
+   "what": "none overhead",
+   "rule": "no wires in RL-S3"
+  },
+  "parking": {
+   "what": "one or two cars inside the bungalow gate; none in the lane; M60 night: one parked car",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: name plates and house numbers on the gate pillars, warning and guard boards at the hut, lane notices; names from game/data/names/lutyens_compounds.json"
+  },
+  "trades": {
+   "_doc": "RL-S3 has no shopfront and no stall trade on its public side (a closed compound or a walled garden): nothing needs a room net card. Interiors come with their missions.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "kit_bungalow_veranda",
+    "veg_topiary_clipped"
+   ],
+   "shared": [],
+   "library": [
+    "wall_hedge",
+    "wall_compound",
+    "kit_gate_pier",
+    "plot_gate",
+    "plot_guard_hut",
+    "plot_gate_light",
+    "kit_notice",
+    "veg_tree_amaltas",
+    "veg_tree_arjun",
+    "veg_tree_jamun",
+    "veg_tree_neem",
+    "parked_sedan",
+    "plot_sign_green"
+   ],
+   "polish": [
+    "boom_barrier"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of Janpath (ring rls3_janpath) and of Amaltas Lane (ring rls3_lane), and once at the places. From rls3 day_p1 to day_p3, lutyens_compounds.md C7 to C10 and the layout study.",
+   "props": {
+    "janpath": {
+     "_doc": "per 100 m of both sides of Janpath",
+     "veg_tree_jamun": [
+      2,
+      4
+     ],
+     "veg_tree_neem": [
+      1,
+      3
+     ],
+     "wall_hedge": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "wall_railing": [
+      1,
+      3
+     ],
+     "bus_stop": [
+      0,
+      1
+     ],
+     "plot_sign_green": [
+      0,
+      1
+     ]
+    },
+    "lane": {
+     "_doc": "per 100 m of both sides of Amaltas Lane",
+     "veg_tree_amaltas": [
+      3,
+      6
+     ],
+     "veg_tree_arjun": [
+      1,
+      3
+     ],
+     "wall_hedge": [
+      2,
+      4
+     ],
+     "wall_compound": [
+      1,
+      2
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "parked_sedan": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "rls3_guard": {
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "kit_notice": [
+       1,
+       2
+      ],
+      "boom_barrier": [
+       0,
+       1
+      ]
+     },
+     "rls3_bungalow": {
+      "kit_bungalow_veranda": [
+       1,
+       1
+      ],
+      "veg_topiary_clipped": [
+       2,
+       6
+      ],
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "plot_gate_light": [
+       1,
+       2
+      ],
+      "parked_sedan": [
+       1,
+       2
+      ],
+      "_note": "the house, the topiary at its gate, the lantern pillars and one or two cars inside"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-S3 rows",
+    "day": "rls3 day_p1 to day_p3 (2022): Janpath with a constable and a few walkers, the lane empty but for a gardener",
+    "dusk": "STAND-IN dusk_p1 (Kartavya Path in the evening, 2022)",
+    "night": "STAND-IN night_p1 (Kartavya Path wet at night, 2023): the M60 night, a guard and one parked car",
+    "vehicles": "Janpath traffic (cars, autos, buses); the lane: one car at most"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-S3: 4 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-S3)",
+   "board": "harness/data/benchmark.json views rls3_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone RL-S3",
+   "target": "harness/data/target_board.json rls3_amaltas_lane_bungalow (zone RL-S3)",
+   "names": [
+    "rls3_top",
+    "rls3_lane_mouth",
+    "rls3_janpath_south",
+    "rls3_lane_tunnel",
+    "rls3_bungalow_gate"
+   ]
+  },
+  "landmarks": {},
+  "uses": "M60 (Amma: the driver collects her at the bungalow and drives to India Gate, RL-01), its start"
+ },
+ "rl04": {
+  "_doc": "The RL-04 zone study (P2-607, batch B8): Lodhi Garden corner, real (Lodhi Gardens, OSM way/80442502, Q2985076). Reach A. Owner pick (LANDMARKS_BY_DISTRICT.md 'Lodhi Garden and its tombs'): Bara Gumbad (OSM way/220693076, Q11914956, about 48 by 47 m with its mosque and guest hall, centre [-0.892, -2.199]) and Shish Gumbad (way/163779658, Q22077087, about 19 by 19 m, [-0.907, -2.121]) stand inside the box at their real spots; Sikandar Lodi's tomb (way/359512682, [-0.773, -1.839], 161 m north of the box) and Muhammad Shah Sayyid's tomb (way/243175581, [-1.091, -2.425], 175 m south) are in the garden outside it (listed under landmarks). The garden is on foot inside its walls (RL.json conflictsWithTheBake: a listed exception): the signed walk is the foot layer RL-L5 (from the corner gate [-1.2, -1.96] past the glazed dome and the big dome to Gate 1 on Lodhi Road, 410 m in the box; a design line the bake fits to the garden paths; where it crosses the Bara Gumbad footprint at [-0.88, -2.21] it goes round its plinth). The west wall stands on the colony road Amrita Shergil Lane (f738895057.1, open). Tiles -5_8 and -4_8 (box_km [-1.25, -0.75, -2.25, -2.0]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until B8-RL04-F draws lodhi_garden_corner and moves it. The bake ignores this place. Respect: the Bara Gumbad mosque is shown as a building, no prayer is staged; the tombs are never climbed or damaged in play.",
+  "zone": "RL-04",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/lodhi_garden_corner_layout_study.md (Plan [1] big dome and mosque, [2] glazed dome, [3] red wall, [4] lawns and palm walk, [5] Gate 1, [6] corner gate; P2-588); lodhi_garden_corner.md (photos C1 to C7); the block sheet row RL-04; target board rl04_lodhi_garden; RL.json footLayers RL-L5, gates and zones RL-04 and Z-LODHI; OSM ways 220693076, 163779658, 80442502 (frame.osm.pbf, projected with tools/geo/projection.ts)",
+  "corridor": {
+   "x": [
+    -1.25,
+    -0.75
+   ],
+   "y": [
+    -2.25,
+    -2.0
+   ],
+   "lengthM": 753,
+   "_note": "walkable length inside the box: the garden walk RL-L5 and the colony roads on the west wall"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "garden_walk": "footLayers RL-L5 [-1.2, -1.96] to [-1.06, -2.09] to [-0.93, -2.13] to [-0.88, -2.21] to [-0.93, -2.3] (on foot, a track)",
+   "wall_road": "Amrita Shergil Lane f738895057.1 [-1.23, -2.311] to [-1.108, -2.029] (6 m, open)",
+   "colony_links": "f28121486.1 and f1075051012.1 at the north-west corner (6 m, open)",
+   "backdrop": "colony lanes f28121486.0, f28121486.2, f264104068.0, f275449089.0 (shut at their mouths)"
+  },
+  "section": {
+   "_doc": "Every lane of RL-04 inside its box, and its foot layer.",
+   "lanes": [
+    {
+     "lane": "wall_road",
+     "pieces": [
+      "f738895057.1"
+     ],
+     "name": "Amrita Shergil Lane on the garden west wall (colony road, open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 305,
+     "tile": [
+      "-5_8"
+     ],
+     "photo": "rl04 night_p1 (2023-11-23, the long garden wall at dusk, the kind); wanted (online search): a dated day photo of the Lodhi Garden west wall on Amrita Shergil Marg",
+     "rows": [
+      {
+       "part": "east (garden)",
+       "photos": "a low wall with a railing, trees and hedges over it, the lawns behind"
+      },
+      {
+       "part": "west",
+       "photos": "bungalow hedges and walls of Amrita Shergil Marg"
+      }
+     ]
+    },
+    {
+     "lane": "colony_links",
+     "pieces": [
+      "f28121486.1",
+      "f1075051012.1"
+     ],
+     "name": "the colony road links at the north-west corner (open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 38,
+     "tile": [
+      "-5_8"
+     ],
+     "photo": "none: short links",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "hedges, the garden corner wall"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f28121486.0",
+      "f28121486.2",
+      "f264104068.0",
+      "f275449089.0"
+     ],
+     "name": "colony lanes shut at their mouths (backdrop)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "in_box_m": 327,
+     "tile": [
+      "-4_8",
+      "-5_8"
+     ],
+     "photo": "none: backdrop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "hedges and shut gates"
+      }
+     ]
+    }
+   ],
+   "foot_layers": [
+    {
+     "layer": "RL-L5",
+     "name": "Garden walk past the tombs",
+     "kind": "track",
+     "width_m": 3,
+     "in_box_m": 410,
+     "tile": [
+      "-5_8",
+      "-4_8"
+     ],
+     "photo": "rl04 day_p1 (2019-11-17, the big dome across the lawn), day_p3 (2022-04-28, a paved path to the glazed dome)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a paved path 2 to 3 m between mown lawns, clipped hedges and bushes, palms and shade trees, benches"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "D1",
+    "side": "garden",
+    "x": [
+     -0.916,
+     -0.868
+    ],
+    "y": [
+     -2.223,
+     -2.175
+    ],
+    "what": "Bara Gumbad with its mosque and guest hall (the anchor)",
+    "buildings": "the big dome: a square gateway tomb of grey quartzite rubble with buff and red sandstone dressings, about 20 m to the top of its dome, a tall arched entrance on each face, small windows in two tiers; the mosque of five arches with three small domes and carved plaster, and the guest hall (mehman khana) on a raised court (lm_bara_gumbad)",
+    "frontage": "the raised court and its steps, the lawn round it, visitors on mats",
+    "trades": [],
+    "evidence": "OSM way/220693076; rl04 day_p1 (2019-11-17), day_p2 (2022-04-28, the facade), dusk_p2 (2025-10-11, the mosque arches)"
+   },
+   {
+    "id": "S1",
+    "side": "garden",
+    "x": [
+     -0.917,
+     -0.898
+    ],
+    "y": [
+     -2.131,
+     -2.111
+    ],
+    "what": "Shish Gumbad, the glazed dome tomb",
+    "buildings": "a square tomb about 19 m a side that reads as two storeys of arched niches, a dome with traces of blue glazed tiles, a band of blue tiles, on a low stepped base (kit_lodi_tomb, the square form with tiles)",
+    "frontage": "steps up to its door, a paved path, clipped bushes",
+    "trades": [],
+    "evidence": "OSM way/163779658; rl04 day_p3 (2022-04-28), dusk_p1 (2023-11-23)"
+   },
+   {
+    "id": "L1",
+    "side": "garden",
+    "x": [
+     -1.15,
+     -0.75
+    ],
+    "y": [
+     -2.25,
+     -2.0
+    ],
+    "what": "the lawns, the palm walk and the tree groves",
+    "buildings": "none: mown lawns, clipped hedges and shrubs, tall palms, neem, shade trees, benches on the walk",
+    "frontage": "the garden walk RL-L5",
+    "trades": [],
+    "evidence": "lodhi_garden_corner.md C4 (2019-02-12, palms and clipped hedges); rl04 day_p1"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     -1.23,
+     -1.09
+    ],
+    "y": [
+     -2.31,
+     -2.0
+    ],
+    "what": "the garden west wall on Amrita Shergil Lane",
+    "buildings": "a low wall about 1.2 m with a black railing on it, trees over it; the battlemented red sandstone wall with arched niches belongs to the Sikandar Lodi enclosure (north, outside the box)",
+    "frontage": "a grass verge, a few parked cars",
+    "trades": [],
+    "evidence": "layout study [3]; rl04 night_p1 (2023-11-23, the enclosure wall, the kind)"
+   },
+   {
+    "id": "G1",
+    "side": "north-west",
+    "x": [
+     -1.21,
+     -1.13
+    ],
+    "y": [
+     -2.0,
+     -1.95
+    ],
+    "what": "the corner gate approach (the gate itself at [-1.2, -1.96] is 40 m north of the box)",
+    "buildings": "gate pillars, a board with the garden hours and rules, coconut water and snack carts outside",
+    "frontage": "the walk starts here",
+    "trades": [],
+    "evidence": "RL.json gates 'Lodhi Garden, corner gate'; layout study [6], Kiosks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-04: the big dome among the trees; the glazed dome is its second place.",
+   "big_dome": {
+    "plot": "D1",
+    "at": [
+     -0.892,
+     -2.199
+    ],
+    "world": [
+     -270.4,
+     2666.2
+    ],
+    "note": "Bara Gumbad at its OSM footprint centre (way/220693076, Q11914956); views rl04_big_dome, rl04_lawn_south, rl04_two_domes",
+    "osm": "way/220693076",
+    "wikidata": "Q11914956"
+   },
+   "glazed_dome": {
+    "plot": "S1",
+    "at": [
+     -0.907,
+     -2.121
+    ],
+    "world": [
+     -285.4,
+     2588.2
+    ],
+    "note": "Shish Gumbad at its OSM footprint centre (way/163779658, Q22077087); views rl04_glazed_dome, rl04_two_domes",
+    "osm": "way/163779658",
+    "wikidata": "Q22077087"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "big_dome_across_lawn",
+    "what": "the big dome and the mosque from rl04_big_dome and rl04_lawn_south",
+    "band": "the lawn 20 to 60 m round D1",
+    "rule": "open lawn to the plinth; trees frame the dome, none in front of its entrance arch"
+   },
+   {
+    "id": "two_domes",
+    "what": "both domes over the trees from rl04_two_domes",
+    "band": "bearing 95 to 125 from [-1.06, -2.09]",
+    "rule": "both dome tops visible over the crowns; palms in front are allowed, a building is not"
+   },
+   {
+    "id": "respect",
+    "what": "the Bara Gumbad mosque",
+    "band": "D1",
+    "rule": "shown as a building; no prayer staged; no light show on it at night (the garden is dark)"
+   }
+  ],
+  "wires": {
+   "what": "none in the garden; a few on poles on the colony road",
+   "rule": "no wires over the lawns"
+  },
+  "parking": {
+   "what": "none inside; cars on the verge of Amrita Shergil Lane and at the gates",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 35 percent rules and gate boards, 30 percent plant labels, 25 percent heritage boards (asi_board), 10 percent bench plaques; names from game/data/names/lodhi_garden_corner.json"
+  },
+  "trades": {
+   "_doc": "RL-04 has no shopfront: the coconut water and snack carts stand outside the corner gate (north of the box) and the cafe and nursery at another gate; the carts are props (cart_coconut, plot_cart_icecream), not room nets.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "lm_bara_gumbad",
+    "kit_lodi_tomb",
+    "veg_topiary_clipped"
+   ],
+   "shared": [
+    "veg_palm",
+    "asi_board",
+    "wall_arcade_niches"
+   ],
+   "library": [
+    "veg_bush_hedge",
+    "veg_tree_neem",
+    "veg_tree_arjun",
+    "veg_bush_bougainvillea",
+    "wall_compound",
+    "kit_notice",
+    "parked_sedan",
+    "animal_street_dog",
+    "plot_cart_icecream"
+   ],
+   "polish": [
+    "lamp_mushroom_post",
+    "cart_coconut"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the garden walk (ring rl04_walk) and of the garden side of the wall road (ring rl04_wall_road), and once at the places. From rl04 day_p1 to day_p3, lodhi_garden_corner.md C4 and the layout study.",
+   "props": {
+    "walk": {
+     "_doc": "per 100 m of both sides of the garden walk RL-L5",
+     "veg_palm": [
+      2,
+      6
+     ],
+     "veg_tree_neem": [
+      1,
+      4
+     ],
+     "veg_tree_arjun": [
+      0,
+      2
+     ],
+     "veg_bush_hedge": [
+      4,
+      10
+     ],
+     "veg_topiary_clipped": [
+      0,
+      4
+     ],
+     "veg_bush_bougainvillea": [
+      0,
+      2
+     ],
+     "plot_bench": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "kit_notice": [
+      0,
+      1
+     ],
+     "lamp_mushroom_post": [
+      1,
+      3
+     ],
+     "animal_street_dog": [
+      0,
+      1
+     ]
+    },
+    "wall_road": {
+     "_doc": "per 100 m of Amrita Shergil Lane, the garden side",
+     "wall_compound": [
+      1,
+      3
+     ],
+     "wall_railing": [
+      1,
+      3
+     ],
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "parked_sedan": [
+      0,
+      4
+     ]
+    },
+    "once": {
+     "rl04_big_dome": {
+      "lm_bara_gumbad": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "veg_palm": [
+       2,
+       4
+      ],
+      "plot_bench": [
+       1,
+       3
+      ],
+      "_note": "the big dome, mosque and guest hall on their court, the ASI board at the court steps"
+     },
+     "rl04_glazed_dome": {
+      "kit_lodi_tomb": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "veg_topiary_clipped": [
+       2,
+       6
+      ],
+      "_note": "the glazed dome tomb, its board, clipped bushes on its path"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-04 rows",
+    "day": "rl04 day_p1 (2019-11-17 14:57: visitors on mats on the lawn), lodhi_garden_corner.md C4 (2019-02-12 13:55)",
+    "dusk": "rl04 dusk_p1, dusk_p2 (2023 17:37, 2025 17:53): the evening walkers",
+    "night": "rl04 night_p1 (2023-11-23 17:56, dark): the garden near empty, the gates shut at 20:00 (schedule lutyens)",
+    "vehicles": "none inside; cars on the wall road",
+    "dawn": "the morning walk 5 to 8 (layout study): joggers, yoga groups; a 6:10 mark"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-04: 7 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-04)",
+   "board": "harness/data/benchmark.json views rl04_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone RL-04",
+   "target": "harness/data/target_board.json rl04_lodhi_garden (zone RL-04)",
+   "names": [
+    "rl04_top",
+    "rl04_big_dome",
+    "rl04_glazed_dome",
+    "rl04_two_domes",
+    "rl04_corner_walk",
+    "rl04_lawn_south",
+    "rl04_wall_road",
+    "rl04_gate_lane"
+   ]
+  },
+  "landmarks": {
+   "sikandar_lodi_tomb": "owner pick (Lodhi Garden and its tombs), outside the box: the octagonal tomb of Sikandar Lodi in its battlemented walled enclosure (OSM way/359512682, Q21475086, [-0.773, -1.839]), 161 m north of the box in Z-LODHI; built from kit_lodi_tomb (the octagonal form) and wall_arcade_niches on the rough pass of the garden ground (P2-557 kind) or a later RL-04 widening; until then the Z-LODHI ground carries trees only",
+   "muhammad_shah_tomb": "owner pick (Lodhi Garden and its tombs), outside the box: the octagonal tomb of Muhammad Shah Sayyid (OSM way/243175581, Q11947897, [-1.091, -2.425]), 175 m south of the box near Gate 1; the same kit and pass",
+   "athpula": "candidate, outside the box: Athpula, the eight-pier bridge (OSM way/275400778, [-0.643, -1.821]) over the garden stream, 181 m north-east",
+   "edge_items": "Lutyens junction and Akbar Road (the RL roads north of the garden) and the Safdarjung Road roundabout (RL.json interchanges [-1.637, -2.339], a roundabout with slips) lie about 370 to 400 m from the box: structures signed by the map, nothing to add here"
+  },
+  "uses": "Stamp. Atmosphere. A 6:10 mark (block sheet). No mission; free roam on foot."
+ },
+ "b8_delta": {
+  "_doc": "The one delta list of batch B8 for RL-S1, RL-S2, RL-S3 and RL-04 (P2-607). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B8 props round with one critic batch (plan_B8.json B8-PROPS). shared: kinds already planned by another delta (pd02.delta in chandni_chowk_main.json, b6_delta and b7_delta in ito.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308 or the vehicle lane. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B8",
+  "task": "P2-607",
+  "zones": [
+   "RL-S1",
+   "RL-S2",
+   "RL-S3",
+   "RL-04"
+  ],
+  "props": [
+   {
+    "kind": "lm_bara_gumbad",
+    "source": "code_model",
+    "new": true,
+    "photos": "rl04 day_p1 (2019-11-17, across the lawn), day_p2 (2022-04-28, the facade close), dusk_p2 (2025-10-11, the mosque arches)",
+    "for": "B8-RL04-A",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "Bara Gumbad (1490s): a square gateway tomb of grey quartzite rubble with buff and red sandstone bands, about 20 m to the top of a plain dome on a drum, a tall pointed arch with a smaller arch inside on each face, two tiers of small windows, carved plaster in the arch heads; the mosque beside it (five arches, three small domes, rich carved plaster, a raised court) and the guest hall opposite, all on one raised court; at its OSM footprint way/220693076"
+   },
+   {
+    "kind": "kit_lodi_tomb",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rl04 day_p3 (2022-04-28, Shish Gumbad), dusk_p1 (2023-11-23); rls2 night_p1 (2012-09-30, a tomb by the club pool, form only)",
+    "for": "B8-RL04-A, B8-RLS2-A",
+    "zones": [
+     "RL-04",
+     "RL-S2"
+    ],
+    "what": "a Lodi era tomb from parameters: plan square (13 to 20 m a side) or octagonal (an arcade round the chamber, Sikandar Lodi and Muhammad Shah), a stepped plinth, one or two tiers of pointed arched niches, a drum and dome, optional chhatris at the corners, optional blue glazed tile bands (Shish Gumbad); grey rubble with buff and red sandstone dressings; Shish Gumbad (way/163779658) and the golf course tomb (way/1394471611) first"
+   },
+   {
+    "kind": "kit_club_portico",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls1 day_p1 (2017-12-02, the Gymkhana portico, building unchanged); day_p3 (2022-06-03, a cream colonnade, stand-in)",
+    "for": "B8-RLS1-A",
+    "zones": [
+     "RL-S1"
+    ],
+    "what": "a white colonial club front: a long one storey block 5 to 6 m with a parapet and a portico on four (2 to 6) round columns about 7 m high with a flat entablature, steps, a cream and white plaster finish; parameters front length, column count, portico depth"
+   },
+   {
+    "kind": "kit_bungalow_veranda",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls3 day_p1 (2022-09-10, a Lutyens bungalow wall and forecourt, stand-in); lutyens_compounds.md C6 (2022-09-10, the rooms inside, for M60); wanted (online search): a dated photo of a Lutyens bungalow front behind its gate",
+    "for": "B8-RLS3-A",
+    "zones": [
+     "RL-S3"
+    ],
+    "what": "a single storey white plastered Lutyens bungalow 5 to 6 m high: a deep veranda on square or round columns across the front, tall windows with green shutters, a flat roof with a parapet and two chimneys, staff quarters as a low back wing; parameters width (25 to 45 m), veranda bays, chimneys"
+   },
+   {
+    "kind": "golf_turf_set",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls2 day_p1 (2022-03-25, the eighth hole fairway), day_p3 (2010-01-13, a flag in fog)",
+    "for": "B8-RLS2-F",
+    "zones": [
+     "RL-S2"
+    ],
+    "what": "golf ground from data: fairway mowing stripes, a close-mown green with a hole flag and pin, sand bunkers with raked edges, tee boxes with markers and a hole board; ground decals and low meshes over the terrain; parameters per hole"
+   },
+   {
+    "kind": "veg_topiary_clipped",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls3 day_p1 (2022-09-10, the topiary and hedge word); rl04 day_p3 (2022-04-28, clipped bushes on the path)",
+    "for": "B8-RLS3-D, B8-RL04-D, B8-RLS1-D",
+    "zones": [
+     "RL-S1",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "clipped shrubs from parameters: balls, cones, low boxes and a hedge word (rls3 day_p1), murraya and duranta green, on a lawn or in a pot; parameters shape, size 0.5 to 2 m"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "veg_palm",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "RL-04",
+     "RL-S1"
+    ],
+    "what": "the tall palms of the Lodhi Garden walk (lodhi_garden_corner.md C4) and the potted palms at the club portico"
+   },
+   {
+    "kind": "asi_board",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "RL-04",
+     "RL-S2"
+    ],
+    "what": "the ASI boards at Bara Gumbad, Shish Gumbad and the fairway tomb"
+   },
+   {
+    "kind": "wall_arcade_niches",
+    "planned": "ito.json b7_delta",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "the battlemented red sandstone enclosure wall with arched niches (Sikandar Lodi, rl04 night_p1), and the Bara Gumbad court plinth; a crenellated top parameter"
+   }
+  ],
+  "library": [
+   {
+    "kind": "wall_hedge",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S3"
+    ],
+    "what": "clipped hedges 2 to 3 m over the compound walls"
+   },
+   {
+    "kind": "wall_compound",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "white plastered compound walls, the course wall and the garden west wall"
+   },
+   {
+    "kind": "kit_gate_pier",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "red brick or white gate pillars"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "black iron gates"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "guard huts at the gates and the lane mouth"
+   },
+   {
+    "kind": "plot_lamp_lantern",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2"
+    ],
+    "what": "lanterns on the gate pillars"
+   },
+   {
+    "kind": "plot_gate_light",
+    "source": "code_model",
+    "zones": [
+     "RL-S3"
+    ],
+    "what": "the lantern at the bungalow gate"
+   },
+   {
+    "kind": "plot_sign_green",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "green road and name boards (lutyens_compounds.md C8, C9)"
+   },
+   {
+    "kind": "kit_notice",
+    "source": "code_model",
+    "zones": [
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "guard and lane notices, garden rule boards and plant labels"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "neem over the roads, the course edge and the lawns"
+   },
+   {
+    "kind": "veg_tree_jamun",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "jamun on the Lutyens roads"
+   },
+   {
+    "kind": "veg_tree_arjun",
+    "source": "code_model",
+    "zones": [
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "arjun in the tree belts and the lane"
+   },
+   {
+    "kind": "veg_tree_amaltas",
+    "source": "code_model",
+    "zones": [
+     "RL-S3"
+    ],
+    "what": "amaltas over Amaltas Lane (yellow in May)"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "the clipped hedges of the garden walk"
+   },
+   {
+    "kind": "veg_bush_bougainvillea",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "bougainvillea at the garden beds"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "club and bungalow cars, cars on the wall road"
+   },
+   {
+    "kind": "parked_suv",
+    "source": "code_model",
+    "zones": [
+     "RL-S1"
+    ],
+    "what": "members' cars in the club forecourt"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "a garden dog on the lawn"
+   },
+   {
+    "kind": "plot_cart_icecream",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "the snack and ice cream carts at the garden gates"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "flag_pole_club",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-S1"
+    ],
+    "what": "a white flagpole about 10 m with the national flag in the club forecourt (rls1 day_p1); until then none"
+   },
+   {
+    "kind": "boom_barrier",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-S1",
+     "RL-S3"
+    ],
+    "what": "a striped boom at the guard hut; until then plot_gate carries the closure"
+   },
+   {
+    "kind": "golf_cart",
+    "source": "code_model",
+    "for": "P2-308 polish batch (or the vehicle lane)",
+    "zones": [
+     "RL-S2"
+    ],
+    "what": "a white two seat golf cart at the club house and on the course paths"
+   },
+   {
+    "kind": "lamp_mushroom_post",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "short garden path lamps (also on b7_delta polish); cc_lamp_heritage stands in; the garden is dark after 20:00"
+   },
+   {
+    "kind": "cart_coconut",
+    "source": "code_model",
+    "for": "P2-308 polish batch (life)",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "a green coconut water cart with a chopper at the garden gate; plot_cart_icecream stands in"
+   }
+  ],
+  "trades_new": [],
+  "_trades": "No zone of B8 has a shopfront trade: the club, the course and the bungalow are closed compounds and Lodhi Garden is a walled garden (its carts are props outside the gates). Nothing needs a new room net card; the interiors come with their missions (P3-014)."
+ },
+ "ss01": {
+  "_doc": "The SS-01 zone study (P2-608, batch B14 part 1): AIIMS gates and the Seva hospital, real place (block sheet nameKind real) with the invented Sethi Seva hospital. Reach A. The box holds the AIIMS west front on the east side of Aurobindo Marg (OSM: AIIMS Medicine and Pediatrics OPD way/351149728 at [-1.567, -3.753], AIIMS Pharmacy way/354466629 at [-1.517, -3.757], AIIMS Emergency node/7130306819 at [-1.515, -3.907]) and the colony road on its east edge where the Seva hospital lobby door stands (SS.json places [-1.3, -3.78]). Owner pick Safdarjung Hospital opposite AIIMS: its compound (OSM way/454523330, centre [-1.959, -3.94], about 480 by 450 m) lies west of Aurobindo Marg outside the box; its east gate (node/5595955621 'Safdarjung H back gate', [-1.718, -4.026]) is inside the box on the service lane f1237197569.0, so the gate front is placed here and the blocks are listed under landmarks. Edge item: the AIIMS flyover and loops (SS.json interchanges 'AIIMS and INA' [-1.6, -3.68], at +7 m) sit 20 to 70 m north of the box; the foot subway SS-L1 (level -1) runs from Gate 1 under Aurobindo Marg. Tiles -7_16, -7_15, -6_16, -6_15 (box_km [-1.75, -1.25, -4.25, -3.75]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the SS-01 fronts task draws aiims_gates and moves it. The bake ignores this place. Respect (GAME.md, aiims_gates.md): no patient, family or staff is a subject; the waiting pavement is built as empty space with its props, never a crowd of faces; nothing mocks a patient.",
+  "zone": "SS-01",
+  "task": "P2-608",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/aiims_gates_layout_study.md (Plan [1] Gate 1, [2] the waiting pavement, [3] chemists and lodges, [4] the Seva hospital, [5] the foot subway and Metro gate, [6] the flyover; P2-589); aiims_gates.md (photos C1 to C6); the block sheet row SS-01; target board ss01_aiims_gates; SS.json gates, places, metroGates, footLayers SS-L1, interchanges; OSM frame.osm.pbf (projected with tools/geo/projection.ts through the layout warp)",
+  "corridor": {
+   "x": [
+    -1.75,
+    -1.25
+   ],
+   "y": [
+    -4.25,
+    -3.75
+   ],
+   "lengthM": 1991,
+   "_note": "walkable length inside the box: Aurobindo Marg and its slip ramps (both kerbs), the service lanes of the west kerb, the colony road on the east edge"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "aurobindo": "Aurobindo Marg R0997 to R1143, R1264, R0999, R0166, R0453 from [-1.65, -3.752] south to [-1.74, -4.176] (10.2 m, two carriageways, open)",
+   "slips": "the slip ramps R1241 (Gate 1 side), R1301 and R1767 (west kerb) at 5 m, open",
+   "west_lanes": "service lanes f1237197575.0, f1237197576.0 (the chemists row) and f1237197569.0 (the Safdarjung Hospital east gate), 3.5 m",
+   "colony": "the colony road f31756505.0 and f686556551.0 on the east edge (6 m, open): the Seva hospital lobby side",
+   "subway": "foot layer SS-L1 [-1.69, -3.8] to [-1.6, -3.8] to [-1.6, -3.68], 4 m down (level -1)"
+  },
+  "section": {
+   "_doc": "Every lane of SS-01 inside its box, and its foot layer.",
+   "lanes": [
+    {
+     "lane": "aurobindo",
+     "pieces": [
+      "R0997",
+      "R0998",
+      "R0999",
+      "R1139",
+      "R1140",
+      "R1141",
+      "R1142",
+      "R1143",
+      "R1264",
+      "R0166",
+      "R0453"
+     ],
+     "name": "Aurobindo Marg, both carriageways (main road, open)",
+     "width_m": 10.2,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 852,
+     "tile": [
+      "-7_15",
+      "-7_16"
+     ],
+     "photo": "ss01 day_p1 (2025-06-01, the coned road along the AIIMS wall), day_p3 (2010-12-13, the flyover from the south, form only)",
+     "rows": [
+      {
+       "part": "east (AIIMS)",
+       "photos": "the cream plaster wall with a yellow kerb line, cone rows, trees over the wall, the waiting pavement"
+      },
+      {
+       "part": "west",
+       "photos": "the chemists and lodges row, the Safdarjung Hospital gate, the Metro gate"
+      }
+     ]
+    },
+    {
+     "lane": "slips",
+     "pieces": [
+      "R1241",
+      "R1301",
+      "R1767"
+     ],
+     "name": "the slip ramps at ground level (open)",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 309,
+     "tile": [
+      "-7_15",
+      "-7_16"
+     ],
+     "photo": "ss01 day_p3 (2010-12-13, striped kerbs and railings, form only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "striped kerbs, orange and white railings, lamp poles"
+      }
+     ]
+    },
+    {
+     "lane": "drive_ends",
+     "pieces": [
+      "R0254",
+      "R0454",
+      "R0884",
+      "R0961",
+      "R1214",
+      "R0165"
+     ],
+     "name": "Aurobindo Marg pieces and ramps open to vehicles only at the box edges (drive)",
+     "width_m": [
+      5,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 278,
+     "tile": [
+      "-7_15",
+      "-7_16"
+     ],
+     "photo": "none: drive pieces at the edges",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "carriageway only"
+      }
+     ]
+    },
+    {
+     "lane": "west_lanes",
+     "pieces": [
+      "f1237197575.0",
+      "f1237197576.0",
+      "f1237197569.0"
+     ],
+     "name": "the service lanes of the west kerb: the chemists row and the Safdarjung Hospital east gate (open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 83,
+     "tile": [
+      "-7_15",
+      "-7_16"
+     ],
+     "photo": "ss01 day_p2 (2025-05-09, the Safdarjung glass block and canopy)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "two and three storey shop-houses with flex boards; the hospital gate"
+      }
+     ]
+    },
+    {
+     "lane": "colony",
+     "pieces": [
+      "f31756505.0",
+      "f686556551.0"
+     ],
+     "name": "the colony road on the east edge (open): the Seva hospital side",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 469,
+     "tile": [
+      "-6_15",
+      "-6_16"
+     ],
+     "photo": "wanted (online search): a dated photo of the Ansari Nagar road on the east side of AIIMS",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "the Seva hospital front and its canopy, the auto rank"
+      },
+      {
+       "part": "east",
+       "photos": "campus and colony walls, trees"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f1186684419.0"
+     ],
+     "name": "a campus service lane shut at its mouth (backdrop)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "backdrop",
+     "in_box_m": 24,
+     "tile": [
+      "-6_16"
+     ],
+     "photo": "none: backdrop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "campus walls"
+      }
+     ]
+    }
+   ],
+   "foot_layers": [
+    {
+     "layer": "SS-L1",
+     "name": "AIIMS foot subway",
+     "kind": "subway",
+     "level": -1,
+     "in_box_m": 138,
+     "tile": [
+      "-7_15"
+     ],
+     "photo": "ss01 aiims_gates.md C3 (2018-07-26, the Metro hall, form only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "beige stone walls, a wide stair, ceiling lamps"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "east (AIIMS)",
+    "x": [
+     -1.64,
+     -1.6
+    ],
+    "y": [
+     -3.84,
+     -3.8
+    ],
+    "what": "Gate 1 (the anchor): an iron gate in a plaster wall with a guard hut and the night shelter beside it",
+    "buildings": "a cream plaster boundary wall about 2.5 m with brick piers, the iron gate about 6 m wide, a guard hut; the night shelter (a porta cabin row, SS.json places [-1.5, -3.76]) inside the wall to the north-east",
+    "frontage": "the waiting pavement 4 to 6 m wide, the yellow kerb line and cones",
+    "trades": [],
+    "evidence": "SS.json gates [-1.628, -3.82]; layout study [1]; aiims_gates.md C1 (2025-06-01, the wall and the coned kerb)"
+   },
+   {
+    "id": "P1",
+    "side": "east (AIIMS)",
+    "x": [
+     -1.66,
+     -1.62
+    ],
+    "y": [
+     -3.92,
+     -3.76
+    ],
+    "what": "the waiting pavement along the AIIMS wall from the flyover foot to the OPD",
+    "buildings": "none: the footway, the wall, trees over it",
+    "frontage": "mats, bags, kettles, water cans; a tea tapri, a fruit seller, the langar van at the kerb (no stall on the wall line)",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "block sheet anchor; layout study [2]; aiims_gates.md C1"
+   },
+   {
+    "id": "H1",
+    "side": "east (AIIMS)",
+    "x": [
+     -1.6,
+     -1.45
+    ],
+    "y": [
+     -3.8,
+     -3.74
+    ],
+    "what": "the AIIMS OPD and pharmacy blocks behind the wall",
+    "buildings": "hospital blocks 4 to 8 storeys, a concrete frame with window bands and air conditioners, cream and brick (OSM way/351149728, way/354466629)",
+    "frontage": "a lawn and a drive behind the wall; the boards of the departments",
+    "trades": [],
+    "evidence": "OSM; aiims_gates.md C1, C4 (2016, the lit wards, form only)"
+   },
+   {
+    "id": "H2",
+    "side": "east (AIIMS)",
+    "x": [
+     -1.6,
+     -1.3
+    ],
+    "y": [
+     -4.2,
+     -3.85
+    ],
+    "what": "the AIIMS campus: the emergency block, the central lawn edge, ward blocks",
+    "buildings": "pale ward blocks of five to eight storeys with a long white covered walk between them (C4), the emergency block at [-1.515, -3.907]",
+    "frontage": "internal roads, lawns and palms; nothing faces a public street but the wall",
+    "trades": [],
+    "evidence": "OSM node/7130306819, way/292483462 (the central lawn, east of the box); aiims_gates.md C4"
+   },
+   {
+    "id": "C1",
+    "side": "west",
+    "x": [
+     -1.75,
+     -1.69
+    ],
+    "y": [
+     -3.87,
+     -3.83
+    ],
+    "what": "the chemists and lodges row opposite Gate 1, on the service lanes of the west kerb",
+    "buildings": "two and three storey shop-houses 3 to 4 m wide, flex boards, a lodge stair between shops",
+    "frontage": "open chemist counters with glow boxes, a photocopy shop, a diagnostic collection centre, a dhaba, the lodge door",
+    "trades": [
+     "chemist",
+     "photocopy",
+     "lab",
+     "lodge",
+     "eatery",
+     "tea_stall"
+    ],
+    "evidence": "layout study [3] and Signage (45 percent chemist and lab boards); aiims_gates.md Vendors"
+   },
+   {
+    "id": "S1",
+    "side": "west",
+    "x": [
+     -1.75,
+     -1.72
+    ],
+    "y": [
+     -4.05,
+     -4
+    ],
+    "what": "the Safdarjung Hospital east gate (owner pick: across the road from AIIMS)",
+    "buildings": "the gate on the service lane; behind it, outside the box, the new glass block with a honeycomb steel canopy (C2) and the older blocks",
+    "frontage": "gate pillars, a board in Hindi and English, an ambulance bay, a fruit cart",
+    "trades": [],
+    "evidence": "OSM node/5595955621 and way/454523330; aiims_gates.md C2 (2025-05-09)"
+   },
+   {
+    "id": "M1",
+    "side": "west",
+    "x": [
+     -1.71,
+     -1.68
+    ],
+    "y": [
+     -3.99,
+     -3.95
+    ],
+    "what": "the AIIMS Metro gate on the west kerb (SS.json metroGates [-1.697, -3.971])",
+    "buildings": "a stair head with a canopy and the round board (our own name board)",
+    "frontage": "the stair mouth, autos and e-rickshaws at the kerb",
+    "trades": [],
+    "evidence": "SS.json metroGates; OSM node/5777602034; aiims_gates.md C3, C6 (form only)"
+   },
+   {
+    "id": "K1",
+    "side": "east (colony road)",
+    "x": [
+     -1.32,
+     -1.26
+    ],
+    "y": [
+     -3.82,
+     -3.76
+    ],
+    "what": "the Sethi Seva hospital (invented): lobby, ward and billing office (M20, M43, M48)",
+    "buildings": "a five storey block with a canopy over the lobby door (C2 is the kind), a billing window on the ground floor, signs in Hindi and English",
+    "frontage": "the lobby door at [-1.3, -3.78], an auto rank, a chemist at the corner",
+    "trades": [
+     "chemist"
+    ],
+    "evidence": "SS.json places Sethi Seva hospital [-1.3, -3.78]; layout study [4]"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of SS-01: Gate 1 and the pavement of waiting families; the Seva hospital lobby is its mission door.",
+   "gate1": {
+    "plot": "G1",
+    "at": [
+     -1.628,
+     -3.82
+    ],
+    "world": [
+     -1006.4,
+     4287.2
+    ],
+    "note": "AIIMS Gate 1 at its SS.json gate point, 16 m from Aurobindo Marg; views ss01_gate1, ss01_pavement"
+   },
+   "seva_lobby": {
+    "plot": "K1",
+    "at": [
+     -1.3,
+     -3.78
+    ],
+    "world": [
+     -678.4,
+     4247.2
+    ],
+    "note": "the Seva hospital lobby door (SS.json places); view ss01_seva_lobby"
+   },
+   "safdarjung_gate": {
+    "plot": "S1",
+    "at": [
+     -1.718,
+     -4.026
+    ],
+    "world": [
+     -1096.4,
+     4493.2
+    ],
+    "note": "Safdarjung Hospital east gate at its OSM node (node/5595955621); view ss01_safdarjung_gate",
+    "osm": "node/5595955621"
+   },
+   "metro_gate": {
+    "plot": "M1",
+    "at": [
+     -1.697,
+     -3.971
+    ],
+    "world": [
+     -1075.4,
+     4438.2
+    ],
+    "note": "the AIIMS Metro gate (SS.json metroGates; OSM node/5777602034); view ss01_metro_gate",
+    "osm": "node/5777602034"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "gate_from_kerb",
+    "what": "Gate 1 and the pavement from ss01_gate1 and ss01_pavement",
+    "band": "the footway 4 to 6 m in front of the wall, 60 m either side of G1",
+    "rule": "no stall, kiosk or parked car on the footway in front of the gate; the cone row and the kerb lane stay clear"
+   },
+   {
+    "id": "safdarjung_across",
+    "what": "the Safdarjung Hospital gate and its glass block from ss01_safdarjung_gate",
+    "band": "bearing 260 to 300 from [-1.735, -4.021]",
+    "rule": "the canopy block reads over the gate; no hoarding in front"
+   },
+   {
+    "id": "respect",
+    "what": "the waiting pavement",
+    "band": "P1",
+    "rule": "mats, bags and kettles as props; walkers pass and sit, but no scripted grief, no faces as a crowd prop, no mockery"
+   }
+  ],
+  "wires": {
+   "what": "few: lamp poles on Aurobindo Marg, a few spans on the west kerb shop row",
+   "rule": "no wires across Aurobindo Marg; spans only over the service lanes, never under 6 m"
+  },
+  "parking": {
+   "what": "none on the main road: an ambulance lane kept clear by cones; autos and e-rickshaws at Gate 1 and the Metro gate; a few cars on the colony road",
+   "evidence": "layout study Parking; aiims_gates.md C1"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 45 percent chemist and lab boards, 20 percent lodges and dhabas, 20 percent notices, 15 percent services; hospital direction boards; no hoardings on the AIIMS wall; names from game/data/names/aiims_gates.json"
+  },
+  "trades": {
+   "_doc": "The shop trades of SS-01, each with its room net card. New trades are named after the future area: tex_room_aiims_gates_<trade>_net and _night (registered by the B14 props round; no rename when the fronts task draws the area).",
+   "rows": [
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "chemists with green and white glow boxes, open counters, medicine shelves to the ceiling (layout study Signage)",
+     "plots": [
+      "C1",
+      "K1"
+     ]
+    },
+    {
+     "trade": "photocopy",
+     "card": "tex_room_aiims_gates_photocopy_net",
+     "night": "tex_room_aiims_gates_photocopy_night",
+     "new": true,
+     "what": "a photocopy and form shop: two copiers, a laminator, a counter piled with files, a board of form prices; NEW",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "lab",
+     "card": "tex_room_aiims_gates_lab_net",
+     "night": "tex_room_aiims_gates_lab_night",
+     "new": true,
+     "what": "a diagnostic sample collection centre: a white counter, two chairs, a fridge, a board of test prices; NEW",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "lodge",
+     "card": "tex_room_aiims_gates_lodge_net",
+     "night": "tex_room_aiims_gates_lodge_night",
+     "new": true,
+     "what": "a lodge for patient families: a narrow reception with a register, a key board and a stair going up; NEW",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a dhaba with a counter at the front (the PD-02 card)",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "C1",
+      "P1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b14_delta",
+   "props": [
+    "pavement_wait_mats",
+    "kit_hospital_front"
+   ],
+   "shared": [],
+   "library": [
+    "traffic_ambulance",
+    "wall_compound",
+    "plot_gate",
+    "plot_guard_hut",
+    "veg_tree_neem",
+    "veg_tree_peepal",
+    "parked_auto",
+    "parked_erick",
+    "kit_flex",
+    "kit_glow",
+    "plot_cart_tea",
+    "kit_notice"
+   ],
+   "polish": [
+    "langar_van",
+    "shelter_portacabin"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the waiting pavement on the AIIMS wall (ring ss01_pavement) and of the west kerb row (ring ss01_west_kerb), and once at the places. From aiims_gates.md C1, C2 and C5, the layout study and the block sheet.",
+   "props": {
+    "pavement": {
+     "_doc": "per 100 m of the AIIMS footway (east kerb of Aurobindo Marg)",
+     "pavement_wait_mats": [
+      3,
+      8
+     ],
+     "traffic_cone": [
+      6,
+      14
+     ],
+     "wall_compound": [
+      1,
+      1
+     ],
+     "veg_tree_neem": [
+      1,
+      3
+     ],
+     "veg_tree_peepal": [
+      0,
+      1
+     ],
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "tea_stall": [
+      0,
+      1
+     ],
+     "plot_cart_tea": [
+      0,
+      1
+     ],
+     "parked_auto": [
+      0,
+      3
+     ],
+     "kit_notice": [
+      0,
+      2
+     ]
+    },
+    "west_kerb": {
+     "_doc": "per 100 m of the west kerb shop row and its service lanes",
+     "kit_flex": [
+      4,
+      10
+     ],
+     "kit_glow": [
+      2,
+      6
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "parked_erick": [
+      0,
+      3
+     ],
+     "traffic_cone": [
+      2,
+      6
+     ],
+     "electric_pole": [
+      1,
+      2
+     ],
+     "kit_cables": [
+      1,
+      3
+     ],
+     "handcart": [
+      0,
+      2
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "ss01_gate1": {
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "traffic_cone": [
+       6,
+       12
+      ],
+      "pavement_wait_mats": [
+       4,
+       10
+      ],
+      "barricade_water_red": [
+       0,
+       2
+      ],
+      "_note": "Gate 1: the gate, the hut, the cone row along the kerb lane, the mats"
+     },
+     "ss01_seva_lobby": {
+      "kit_hospital_front": [
+       1,
+       1
+      ],
+      "parked_auto": [
+       2,
+       5
+      ],
+      "traffic_ambulance": [
+       0,
+       1
+      ],
+      "kit_notice": [
+       1,
+       2
+      ],
+      "_note": "the Seva hospital front with its canopy, the auto rank, an ambulance at the door"
+     },
+     "ss01_night_shelter": {
+      "shelter_portacabin": [
+       1,
+       1
+      ],
+      "langar_van": [
+       0,
+       1
+      ],
+      "_note": "the night shelter cabins beside the gate and the free kitchen van at the kerb (polish kinds; until then plot_site_hut stands in)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json SS-01 rows",
+    "day": "aiims_gates.md C1 (2025-06-01: a few people at the far end of the coned road), C2 (2025-05-09); the block sheet: the pavement full from before dawn, thickest 04:00 to 10:00",
+    "dusk": "STAND-IN dusk_p1 (the haat arch, 2026-06-14 19:05, 600 m north on Aurobindo Marg): the evening, families back on the mats, the tapris lit",
+    "night": "aiims_gates.md C4 (2016, the lit ward windows and the covered walk): the night shelter full, a few sitting by the gate, ambulances in bursts",
+    "vehicles": "ambulances in short bursts in the kept lane, autos and e-rickshaws at the gate, buses and cars on Aurobindo Marg"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json SS-01: 7 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone SS-01)",
+   "board": "harness/data/benchmark.json views ss01_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone SS-01",
+   "target": "harness/data/target_board.json ss01_aiims_gates (zone SS-01)",
+   "names": [
+    "ss01_top",
+    "ss01_gate1",
+    "ss01_pavement",
+    "ss01_chemists",
+    "ss01_metro_gate",
+    "ss01_safdarjung_gate",
+    "ss01_flyover",
+    "ss01_seva_lobby"
+   ]
+  },
+  "landmarks": {
+   "safdarjung_hospital": "owner pick (Safdarjung Hospital opposite AIIMS): the compound OSM way/454523330 (centre [-1.959, -3.94], about 480 by 450 m) is west of Aurobindo Marg, outside the box; its east gate node/5595955621 at [-1.718, -4.026] is placed in the box (plot S1, view ss01_safdarjung_gate). The blocks behind it (the glass block with the honeycomb canopy, aiims_gates.md C2) are built by the SS-01 fronts task on the Z-SAFD ground beside the box (the belt SS-01 to Z-SAFD, SS.json belts) with kit_hospital_front",
+   "aiims_flyover": "edge item (structure): the AIIMS flyover and loops (SS.json interchanges AIIMS and INA, [-1.6, -3.68], +7 m; OSM AIIMS Flyover ways 44315449, 44315450) start 20 to 70 m north of the box; its piers and railings (orange and white, striped kerbs, aiims_gates.md C5) are seen from ss01_flyover; signed by the map, its look comes with the infra_fly kits",
+   "foot_subway": "edge item: the AIIMS subway (places_check AIIMS subway, foot layer SS-L1, 210 m, 138 m in the box) from Gate 1 under Aurobindo Marg to the far kerb and under the Ring Road; M48 shortcut 9; its stair heads at [-1.6, -3.8] and [-1.69, -3.8]",
+   "aiims_metro": "station (Yellow Line, enterable gate): AIIMS at [-1.697, -3.971] in the box (plot M1)"
+  },
+  "uses": "Missions M20, M26, M43, M48 (the Seva hospital lobby, ward and billing office interiors come with them, P3-014). Chain 13 Bahar wale. The ambulance run. Schedule hospital."
+ },
+ "ss02": {
+  "_doc": "The SS-02 zone study (P2-608, batch B14 part 1): Fauji Market and Rajdhani Haat, invented (block sheet nameKind insp), made to look like INA Market (Fauji Market, owner pick, low priority) and Dilli Haat INA (Rajdhani Haat), which face each other across Aurobindo Marg. Reach A. The signed places put the haat's thatched gate at [-1.7, -3.34] and the haat at [-1.71, -3.37] west of Aurobindo Marg, and Fauji Market's covered lanes gate at [-1.46, -3.36] east of it, with the food court seats (the hub) at [-1.5, -3.4] (SS.json gates and places). The real Dilli Haat footprint (OSM way/44315454, centre [-1.703, -3.262], about 300 by 120 m) straddles the north box edge; the game haat follows the signed places, south of it. INA Market has no OSM footprint in the frame extract: the covered lanes follow the block sheet and the signed gate. Edge items: the west end of the Barapullah elevated road (R1120, R1124, level 1, on the north edge) and the AIIMS flyover ramps R1413 and R1501 (level 1) through the middle of the box. The Fauji Market Metro gate (SS.json metroGates [-1.55, -3.16]) is 90 m north of the box. Tiles -7_13 and -6_13 (box_km [-1.75, -1.25, -3.5, -3.25]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the SS-02 fronts task draws fauji_haat and moves it. The bake ignores this place.",
+  "zone": "SS-02",
+  "task": "P2-608",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/fauji_haat_layout_study.md (Plan [1] the haat gate, [2] the craft lane, [3] the food court seats, [4] the covered market lanes, [5] the Metro gate, [6] the two stamps; P2-589); fauji_haat.md (photos C1 to C6); the block sheet row SS-02; target board ss02_fauji_haat; SS.json gates, places, metroGates, streetsOnRamps, interchanges; OSM way/44315454 (frame.osm.pbf, through the layout warp)",
+  "corridor": {
+   "x": [
+    -1.75,
+    -1.25
+   ],
+   "y": [
+    -3.5,
+    -3.25
+   ],
+   "lengthM": 3813,
+   "_note": "walkable length inside the box: the haat lanes, the Fauji Market lanes and Veer Chandra Singh Garhwali Marg (no cars), Aurobindo Marg and its ground ramps"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "haat_lane": "the haat front lane f26664738.3 to .6 at y -3.33 from x -1.75 to -1.568 (6 m, no cars)",
+   "haat_inner": "the haat lanes f423593922.0, f423593944.0 and .1, f1187077174.0 and .1, f44315453.15, f1253890951.0, f1253890952.0, f1253890953.0, f1076238139.0 (6 m, no cars)",
+   "aurobindo": "Aurobindo Marg R0189, R0190, R1345, R1346, R1347, R0940, R1005, R0452 (6.8 to 10.2 m, open) with the ground ramps R1502, R1728, R0246 and the rest",
+   "market_lanes": "the Fauji Market lanes f1534772678.0, f1534772651.x, f1060429949.0 and .1, f1489755475.0, f1489755476.0 (6 m, no cars)",
+   "garhwali": "Veer Chandra Singh Garhwali Marg f265847405.3, f1207417316.x, f1207417317.0, f1163938861.x and the colony lanes east of the market (6 m, no cars)",
+   "elevated": "Barapullah elevated road R1120, R1121, R1124 and the ramps R1413, R1501 at level 1 (drive only above, not ground)"
+  },
+  "section": {
+   "_doc": "Every lane of SS-02 inside its box.",
+   "lanes": [
+    {
+     "lane": "haat_front",
+     "pieces": [
+      "f26664738.3",
+      "f26664738.4",
+      "f26664738.5",
+      "f26664738.6"
+     ],
+     "name": "the haat front lane (no cars)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 182,
+     "tile": [
+      "-7_13"
+     ],
+     "photo": "ss02 day_p1 (2021-02-14, the thatched gate), dusk_p1 (2026-06-14, the arch and the walk)",
+     "rows": [
+      {
+       "part": "south (haat)",
+       "photos": "the thatched gate, the court, stall gates, trees"
+      },
+      {
+       "part": "north",
+       "photos": "the car park and the auto rank, the haat wall"
+      }
+     ]
+    },
+    {
+     "lane": "haat_inner",
+     "pieces": [
+      "f423593922.0",
+      "f423593944.0",
+      "f423593944.1",
+      "f1187077174.0",
+      "f1187077174.1",
+      "f44315453.15",
+      "f1253890951.0",
+      "f1253890952.0",
+      "f1253890953.0",
+      "f1076238139.0"
+     ],
+     "name": "the haat craft lanes (no cars)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 401,
+     "tile": [
+      "-7_13"
+     ],
+     "photo": "ss02 dusk_p2 (2021-02-14, the walk under bunting), day_p2 (2017-02-03, goods only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "stall gates with thatch and tin roofs, hung goods, bunting, tall trees"
+      }
+     ]
+    },
+    {
+     "lane": "aurobindo",
+     "pieces": [
+      "R0189",
+      "R0190",
+      "R1345",
+      "R1346",
+      "R1347",
+      "R0940",
+      "R1005",
+      "R0452",
+      "R1910",
+      "R1821",
+      "R1822",
+      "R1412"
+     ],
+     "name": "Aurobindo Marg and the Barapullah west end at ground (main road, open)",
+     "width_m": [
+      6.8,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 534,
+     "tile": [
+      "-7_13"
+     ],
+     "photo": "wanted (online search): a dated photo of Aurobindo Marg between Dilli Haat and INA Market",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "the haat wall and trees"
+      },
+      {
+       "part": "east",
+       "photos": "the Fauji Market front, a bus stop"
+      }
+     ]
+    },
+    {
+     "lane": "ramps",
+     "pieces": [
+      "R0246",
+      "R1502",
+      "R1728",
+      "R1729",
+      "R1730",
+      "R1827",
+      "R1911",
+      "R1912",
+      "R1938",
+      "R1984",
+      "R1985",
+      "R1986",
+      "R1987",
+      "R1988"
+     ],
+     "name": "the ground ramps of the AIIMS and INA interchange (open)",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 575,
+     "tile": [
+      "-6_13",
+      "-7_13"
+     ],
+     "photo": "none: ramps",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "striped kerbs, railings, piers of the level 1 ramps"
+      }
+     ]
+    },
+    {
+     "lane": "elevated",
+     "pieces": [
+      "R1120",
+      "R1121",
+      "R1124",
+      "R1413",
+      "R1501"
+     ],
+     "name": "the Barapullah elevated road and the flyover ramps at level 1 (open above; not ground)",
+     "width_m": [
+      5,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 1,
+     "status": "open",
+     "in_box_m": 1007,
+     "tile": [
+      "-6_13",
+      "-7_13"
+     ],
+     "photo": "none: decks seen from below",
+     "rows": [
+      {
+       "part": "under",
+       "photos": "piers and deck edges"
+      }
+     ]
+    },
+    {
+     "lane": "street_north",
+     "pieces": [
+      "R1992",
+      "R1993"
+     ],
+     "name": "Pandit Bhagwan Sahay Vats Vitthi on the north edge (street)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 143,
+     "tile": [
+      "-6_13",
+      "-7_13"
+     ],
+     "photo": "none: the north edge",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "colony walls"
+      }
+     ]
+    },
+    {
+     "lane": "market_lanes",
+     "pieces": [
+      "f1534772678.0",
+      "f1534772651.0",
+      "f1534772651.1",
+      "f1534772651.2",
+      "f1060429949.0",
+      "f1060429949.1",
+      "f1489755475.0",
+      "f1489755476.0",
+      "f1118600424.0",
+      "f1489755472.0"
+     ],
+     "name": "the Fauji Market lanes (no cars)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 595,
+     "tile": [
+      "-6_13",
+      "-7_13"
+     ],
+     "photo": "wanted (online search): a dated photo of the INA Market covered lanes (none free on Commons, searched 2026-11-28)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "two storey shop rows 3 to 4 m wide, a lane roof, goods on the lane"
+      }
+     ]
+    },
+    {
+     "lane": "garhwali",
+     "pieces": [
+      "f265847405.3",
+      "f1207417316.0",
+      "f1207417316.1",
+      "f1207417317.0",
+      "f1163938861.0",
+      "f1163938861.1",
+      "f1327847218.0",
+      "f1530870675.0",
+      "f1071566270.0"
+     ],
+     "name": "Veer Chandra Singh Garhwali Marg and its links north of the market (no cars)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 426,
+     "tile": [
+      "-6_13",
+      "-7_13"
+     ],
+     "photo": "none: colony lanes",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "colony walls, the market back"
+      }
+     ]
+    },
+    {
+     "lane": "colony_east",
+     "pieces": [
+      "f1076522332.1",
+      "f1076522333.3",
+      "f1076522334.0",
+      "f1060418473.3",
+      "f1060418473.4",
+      "f1489755480.1",
+      "f1534772656.2",
+      "f1534772657.0",
+      "f1534772657.1",
+      "f1534772657.2",
+      "f1534772657.3",
+      "f1534772657.4",
+      "f1534772670.0"
+     ],
+     "name": "the colony lanes east of the market (no cars)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 848,
+     "tile": [
+      "-6_13"
+     ],
+     "photo": "none: colony lanes",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "government quarters, walls, trees"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f423593944.2",
+      "f423593981.0",
+      "f1060418473.2",
+      "f1060429949.2",
+      "f1118600424.1",
+      "f1532896598.0"
+     ],
+     "name": "lanes shut at their mouths (backdrop)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "backdrop",
+     "in_box_m": 288,
+     "tile": [
+      "-6_13",
+      "-7_13"
+     ],
+     "photo": "none: backdrop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "walls and shut gates"
+      }
+     ]
+    },
+    {
+     "lane": "drive_ends",
+     "pieces": [
+      "R0670",
+      "R0963",
+      "R1122",
+      "R1176",
+      "R0188"
+     ],
+     "name": "drive pieces at the box edges",
+     "width_m": [
+      5,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 109,
+     "tile": [
+      "-6_13",
+      "-7_13"
+     ],
+     "photo": "none: drive pieces at the edges",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "carriageway only"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "H1",
+    "side": "west (haat)",
+    "x": [
+     -1.72,
+     -1.68
+    ],
+    "y": [
+     -3.35,
+     -3.33
+    ],
+    "what": "the thatched gate of Rajdhani Haat (the anchor)",
+    "buildings": "a stall gate about 4 m high: an orange wall with a woven pattern, a thatch roof, banners; a small court in front (C1)",
+    "frontage": "the court, the ticket window, the guards, the paid car park and the auto rank outside",
+    "trades": [],
+    "evidence": "SS.json gates [-1.7, -3.34]; fauji_haat.md C1 (2021-02-14), C4 (2026-06-14, the red entrance arch at dusk)"
+   },
+   {
+    "id": "H2",
+    "side": "west (haat)",
+    "x": [
+     -1.75,
+     -1.62
+    ],
+    "y": [
+     -3.43,
+     -3.35
+    ],
+    "what": "the craft lanes of the haat: stall gates under tall trees, a paved walk",
+    "buildings": "stalls 3 to 4 m high with thatch or tin roofs, stall gates painted by state, bamboo poles and bunting",
+    "frontage": "craft and textile stalls, carved panels, puppets and ornaments hung on the gates, food counters at the south end",
+    "trades": [
+     "craft",
+     "cloth",
+     "food_counter",
+     "tea_stall"
+    ],
+    "evidence": "fauji_haat.md C2 (2017, goods only), C5, C6 (2021-02-14 17:54)"
+   },
+   {
+    "id": "F1",
+    "side": "east (market)",
+    "x": [
+     -1.52,
+     -1.48
+    ],
+    "y": [
+     -3.42,
+     -3.38
+    ],
+    "what": "the food court seats (the hub interior, SS.json places [-1.5, -3.4])",
+    "buildings": "a roofed court with benches and tables, counters on three sides",
+    "frontage": "open on the lane; lit at dusk",
+    "trades": [
+     "food_counter",
+     "tea_stall"
+    ],
+    "evidence": "SS.json places; layout study [3]"
+   },
+   {
+    "id": "M1",
+    "side": "east (market)",
+    "x": [
+     -1.5,
+     -1.42
+    ],
+    "y": [
+     -3.38,
+     -3.34
+    ],
+    "what": "the covered lanes of Fauji Market (owner pick INA market, low priority)",
+    "buildings": "a two storey market block about 8 m with plot widths 3 to 4 m, a roof over the lanes, shutters",
+    "frontage": "spice, dry fruit and grocery fronts, a cloth shop, a tea counter; goods stacked on the lane",
+    "trades": [
+     "provisions",
+     "dryfruit",
+     "cloth",
+     "tea_stall"
+    ],
+    "evidence": "SS.json gates [-1.46, -3.36]; layout study [4]; no free photo (fauji_haat.md Place and evidence)"
+   },
+   {
+    "id": "M2",
+    "side": "east (market)",
+    "x": [
+     -1.47,
+     -1.36
+    ],
+    "y": [
+     -3.48,
+     -3.38
+    ],
+    "what": "the back of the market and the colony lanes south and east of it",
+    "buildings": "two and three storey blocks, back doors, stores",
+    "frontage": "cartons and sacks, scooters, a tea stall",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "layout study Blocks and floors"
+   },
+   {
+    "id": "R1",
+    "side": "middle",
+    "x": [
+     -1.6,
+     -1.52
+    ],
+    "y": [
+     -3.5,
+     -3.25
+    ],
+    "what": "Aurobindo Marg and the flyover ramps between the haat and the market",
+    "buildings": "none: the road, the ramps at ground and the piers of the level 1 ramps R1413 and R1501, the Barapullah deck on the north edge",
+    "frontage": "the kerbs, a bus stop, the crossing between haat and market",
+    "trades": [],
+    "evidence": "final_network.json; SS.json interchanges AIIMS and INA"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of SS-02: the haat's thatched gate; the food court seats are its hub and Fauji Market its second place.",
+   "haat_gate": {
+    "plot": "H1",
+    "at": [
+     -1.7,
+     -3.34
+    ],
+    "world": [
+     -1078.4,
+     3807.2
+    ],
+    "note": "the thatched gate at its SS.json gate point; view ss02_haat_gate"
+   },
+   "food_court": {
+    "plot": "F1",
+    "at": [
+     -1.5,
+     -3.4
+    ],
+    "world": [
+     -878.4,
+     3867.2
+    ],
+    "note": "the food court seats (hub) at the SS.json place; view ss02_food_court"
+   },
+   "fauji_market": {
+    "plot": "M1",
+    "at": [
+     -1.46,
+     -3.36
+    ],
+    "world": [
+     -838.4,
+     3827.2
+    ],
+    "note": "the Fauji Market covered lanes gate (SS.json gates); view ss02_fauji_lanes"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "haat_gate_court",
+    "what": "the thatched gate from ss02_haat_gate",
+    "band": "the court 10 to 30 m north of H1",
+    "rule": "no parked car or kiosk in the court in front of the gate; banners on the gate only"
+   },
+   {
+    "id": "craft_lane",
+    "what": "the craft lane from ss02_craft_lane",
+    "band": "the lane f423593922.0 and 6 m either side",
+    "rule": "stall gates both sides, goods hung on the gates, trees over; no vehicle in the haat"
+   }
+  ],
+  "wires": {
+   "what": "overhead wires at the haat entrance (C4); spans over the market lanes",
+   "rule": "no wires over the haat craft lanes (bunting only); spans never under 6 m"
+  },
+  "parking": {
+   "what": "a paid car park and an auto rank at the haat gate, scooters in front of the market, nothing inside the haat",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 40 percent craft and textile stalls, 30 percent food counters, 20 percent spice and tea, 10 percent notices; fair boards on stall gates, hand lettered state boards, lit stall names at dusk, no hoardings; names from game/data/names/fauji_haat.json"
+  },
+  "trades": {
+   "_doc": "The shop trades of SS-02, each with its room net card. New trades are named after the future area: tex_room_fauji_haat_<trade>_net and _night.",
+   "rows": [
+    {
+     "trade": "craft",
+     "card": "tex_room_fauji_haat_craft_net",
+     "night": "tex_room_fauji_haat_craft_night",
+     "new": true,
+     "what": "a haat craft stall: carved and painted panels, puppets, brass and wood goods on shelves and hooks, a cloth on the floor (C2, C6); NEW",
+     "plots": [
+      "H2"
+     ]
+    },
+    {
+     "trade": "food_counter",
+     "card": "tex_room_fauji_haat_food_counter_net",
+     "night": "tex_room_fauji_haat_food_counter_night",
+     "new": true,
+     "what": "a state food counter: a menu board, steel pots, a tawa, a hatch with plates (the haat food court); NEW",
+     "plots": [
+      "H2",
+      "F1"
+     ]
+    },
+    {
+     "trade": "provisions",
+     "card": "tex_room_fauji_haat_provisions_net",
+     "night": "tex_room_fauji_haat_provisions_night",
+     "new": true,
+     "what": "a Fauji Market grocery: shelves of tins, packets and bottles to the ceiling, sacks at the counter; NEW",
+     "plots": [
+      "M1"
+     ]
+    },
+    {
+     "trade": "dryfruit",
+     "card": "tex_room_dryfruit_net",
+     "what": "spice and dry fruit shops with open trays",
+     "plots": [
+      "M1"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "textile stalls in the haat and a cloth shop in the market",
+     "plots": [
+      "H2",
+      "M1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "H2",
+      "F1",
+      "M1",
+      "M2"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b14_delta",
+   "props": [
+    "haat_stall_thatch"
+   ],
+   "shared": [
+    "bunting_festoon",
+    "bazaar_gate_arch",
+    "dhaba_bench_set"
+   ],
+   "library": [
+    "veg_tree_neem",
+    "veg_tree_jamun",
+    "kit_goods_rack",
+    "kit_goods_cartons",
+    "kit_goods_sacks",
+    "parked_scooter",
+    "parked_auto",
+    "kit_board",
+    "plot_stand_sign"
+   ],
+   "polish": [
+    "craft_goods_hung",
+    "kit_covered_market_roof"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the haat lanes (ring ss02_haat) and of the Fauji Market lanes (ring ss02_market), and once at the places. From fauji_haat.md C1, C4 to C6 and the layout study.",
+   "props": {
+    "haat": {
+     "_doc": "per 100 m of both sides of the haat lanes",
+     "haat_stall_thatch": [
+      6,
+      14
+     ],
+     "bunting_festoon": [
+      1,
+      3
+     ],
+     "veg_tree_neem": [
+      2,
+      5
+     ],
+     "veg_tree_jamun": [
+      0,
+      2
+     ],
+     "craft_goods_hung": [
+      4,
+      10
+     ],
+     "plot_bench": [
+      0,
+      2
+     ],
+     "dustbin_street": [
+      1,
+      2
+     ],
+     "stall_tarp": [
+      0,
+      2
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ]
+    },
+    "market": {
+     "_doc": "per 100 m of both sides of the Fauji Market lanes",
+     "kit_goods_rack": [
+      4,
+      10
+     ],
+     "kit_board": [
+      6,
+      12
+     ],
+     "kit_goods_cartons": [
+      2,
+      6
+     ],
+     "kit_goods_sacks": [
+      2,
+      6
+     ],
+     "parked_scooter": [
+      2,
+      8
+     ],
+     "handcart": [
+      0,
+      2
+     ],
+     "electric_pole": [
+      1,
+      2
+     ],
+     "kit_cables": [
+      1,
+      3
+     ],
+     "tea_stall": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "ss02_haat_gate": {
+      "bazaar_gate_arch": [
+       1,
+       1
+      ],
+      "haat_stall_thatch": [
+       1,
+       2
+      ],
+      "plot_stand_sign": [
+       1,
+       2
+      ],
+      "parked_auto": [
+       2,
+       6
+      ],
+      "_note": "the thatched gate stall and the red entrance arch over the walk (C4), the auto rank outside"
+     },
+     "ss02_food_court": {
+      "dhaba_bench_set": [
+       4,
+       10
+      ],
+      "tea_stall": [
+       1,
+       2
+      ],
+      "bunting_festoon": [
+       1,
+       2
+      ],
+      "_note": "the food court seats (the hub): benches and tables, the counters"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json SS-02 rows",
+    "day": "fauji_haat.md C1 (2021-02-14 15:34: visitors in the court at a fair), C2 (2017, goods)",
+    "dusk": "fauji_haat.md C4 (2026-06-14 19:05: visitors under the arch), C5 (2021-02-14 17:54: the walk under bunting, lit stall signs)",
+    "night": "STAND-IN night_p1 (the lit clothes stall at Nalini Nagar, 2024-10-17 18:59): the haat shuts at 22:00, the food counters lit till close; the market shutters down",
+    "vehicles": "none inside the haat or the market lanes (no cars); autos, buses and cars on Aurobindo Marg; scooters at the market front"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json SS-02: 7 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone SS-02)",
+   "board": "harness/data/benchmark.json views ss02_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone SS-02",
+   "target": "harness/data/target_board.json ss02_fauji_haat (zone SS-02)",
+   "names": [
+    "ss02_top",
+    "ss02_haat_gate",
+    "ss02_craft_lane",
+    "ss02_haat_walk",
+    "ss02_food_court",
+    "ss02_fauji_lanes",
+    "ss02_aurobindo",
+    "ss02_market_back"
+   ]
+  },
+  "landmarks": {
+   "dilli_haat_footprint": "the real stand-in Dilli Haat INA (OSM way/44315454, Q3595641, centre [-1.703, -3.262], about 300 by 120 m) straddles the north box edge; the game haat follows the signed places south of it (gate [-1.7, -3.34]); the haat photos are of the real place",
+   "ina_market": "owner pick (INA market as Fauji Market, low priority): placed at the signed covered lanes gate [-1.46, -3.36] east of Aurobindo Marg (plot M1); no OSM footprint in the frame extract",
+   "barapullah_west_end": "edge item (structure, 94 m in the batch table): the west end of the Barapullah elevated road (R1120, R1124 at level 1) runs along the north edge of the box at y -3.265 to -3.29, and the AIIMS flyover ramps R1413 and R1501 (level 1) cross the middle; their piers and deck edges come with the infra_fly kits; seen from ss02_aurobindo",
+   "fauji_market_metro": "station (Yellow Line, enterable gate): Fauji Market at [-1.55, -3.16] (SS.json metroGates), 90 m north of the box; its board form from fauji_haat.md C3"
+  },
+  "uses": "Mission M48 (the getaway). Two stamps (one in each half). The food court seats are the hub. Schedule retail."
+ },
+ "ss03": {
+  "_doc": "The SS-03 zone study (P2-608, batch B14 part 1): Nalini Nagar Market, invented (block sheet nameKind invented), made to look like Sarojini Nagar Market. Reach A. The signed bazaar street Nalini Nagar Market (namedPaths: f253134131.0, f253134131.1, f176466589.1, 6 m, no cars from 9 am to 9 pm) runs north to south at x -2.69 on the west side of the real market (OSM way/287240064 'Sarojini Nagar Market', landuse retail, centre [-2.601, -3.206], about 195 by 280 m); Lane D (f69684646.x, f777211363.0) is its east side. The banyan with clothes hanging from it (the anchor) is at [-2.7, -3.18] (SS.json places). Edge items: the Nalini Nagar halt (places_check [-2.75, -3.0], the north-west box corner) and the colony gate shut at night ([-2.798, -2.891], 110 m north-west); the Safdarjung halt ([-2.3, -2.85], 150 m north); the Nalini Nagar Metro gate (Pink Line, [-2.411, -3.31], 60 m south). Owner pick Safdarjung Tomb is outside our streets for this zone (OSM node/5716610652 at [-1.593, -2.616]; SS.json landmark [-1.84, -2.62]; the batch table says 559 m from SS-03, on Lodhi Road at Aurobindo Marg). Tiles -11_12 and -10_12 (box_km [-2.75, -2.25, -3.25, -3.0]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the SS-03 fronts task draws nalini_nagar_market and moves it. The bake ignores this place.",
+  "zone": "SS-03",
+  "task": "P2-608",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/nalini_nagar_market_layout_study.md (Plan [1] the gate and the banyan, [2] the clothes lane, [3] the trinkets lane, [4] the pavement edge, [5] the Metro gate; P2-589); nalini_nagar_market.md (photos C1 to C6); the block sheet row SS-03; target board ss03_nalini_nagar_market; SS.json namedPaths, places, gates, metroGates; places_check halts; OSM way/287240064 (frame.osm.pbf, through the layout warp)",
+  "corridor": {
+   "x": [
+    -2.75,
+    -2.25
+   ],
+   "y": [
+    -3.25,
+    -3
+   ],
+   "lengthM": 1242,
+   "_note": "walkable length inside the box: the bazaar street, the colony roads Cross Road Number 1, Lane D and the link west, and the streets on the east edge"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "bazaar": "Nalini Nagar Market f253134131.0 and .1 from [-2.695, -3.043] south to [-2.686, -3.28], and f176466589.1 west to [-2.767, -3.045] (6 m, bazaar street, no cars 9 am to 9 pm)",
+   "cross_road": "Cross Road Number 1 f176466589.0 [-2.497, -3.036] to [-2.695, -3.043] (6 m, open)",
+   "lane_d": "Lane D f69684646.0 to .2 and f777211363.0 at x -2.49 (6 m, open), the service lane f1447690674.0",
+   "west_link": "the colony road f686551762.2 [-2.766, -3.191] to [-2.69, -3.187] (6 m, no cars)",
+   "east_edge": "R1875 and Shri Vinayak Mandir Marg R1876 at x -2.32 to -2.33 (5 m, open), 2nd Cross Road f96198012.0, Brigadier Hoshiar Singh Marg SS-D4 at the south-east corner"
+  },
+  "section": {
+   "_doc": "Every lane of SS-03 inside its box.",
+   "lanes": [
+    {
+     "lane": "bazaar",
+     "pieces": [
+      "f253134131.0",
+      "f253134131.1",
+      "f176466589.1"
+     ],
+     "name": "Nalini Nagar Market, the bazaar street (no cars 9 am to 9 pm)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 261,
+     "tile": [
+      "-11_12"
+     ],
+     "photo": "ss03 day_p1 (2025-11-18, the gate and the banyan), night_p1 (2024-10-17, the lit clothes rack)",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "clothes stalls on the footway in front of painted shutters"
+      },
+      {
+       "part": "east",
+       "photos": "the trinkets racks, the market block fronts"
+      }
+     ]
+    },
+    {
+     "lane": "cross_road",
+     "pieces": [
+      "f176466589.0"
+     ],
+     "name": "Cross Road Number 1, the north mouth (colony road, open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 198,
+     "tile": [
+      "-10_12",
+      "-11_12"
+     ],
+     "photo": "wanted (online search): a dated photo of the road at the north mouth of Sarojini Nagar Market",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "colony walls, trees, scooters"
+      }
+     ]
+    },
+    {
+     "lane": "lane_d",
+     "pieces": [
+      "f69684646.0",
+      "f69684646.1",
+      "f69684646.2",
+      "f777211363.0",
+      "f1447690674.0"
+     ],
+     "name": "Lane D on the east side of the market (colony road, open)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 238,
+     "tile": [
+      "-10_12",
+      "-11_12"
+     ],
+     "photo": "ss03 night_p3 (nalini_nagar_market.md C5, 2024-10-17, lit fronts and the ground seller)",
+     "rows": [
+      {
+       "part": "west (market)",
+       "photos": "shop fronts with fairy lights, the pavement edge"
+      },
+      {
+       "part": "east",
+       "photos": "colony quarters"
+      }
+     ]
+    },
+    {
+     "lane": "west_link",
+     "pieces": [
+      "f686551762.2"
+     ],
+     "name": "the colony link west of the banyan (no cars)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 61,
+     "tile": [
+      "-11_12"
+     ],
+     "photo": "none: a short link",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "colony walls, stalls at its east end"
+      }
+     ]
+    },
+    {
+     "lane": "east_edge",
+     "pieces": [
+      "R1875",
+      "R1876",
+      "f96198012.0",
+      "SS-D4"
+     ],
+     "name": "the streets on the east edge (street, open)",
+     "width_m": [
+      5,
+      9
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 445,
+     "tile": [
+      "-10_12"
+     ],
+     "photo": "none: the east edge",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "colony walls, a temple lane"
+      }
+     ]
+    },
+    {
+     "lane": "drive_ends",
+     "pieces": [
+      "f777211363.1"
+     ],
+     "name": "Lane D north of the box (drive)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 39,
+     "tile": [
+      "-10_12"
+     ],
+     "photo": "none: drive piece at the edge",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "carriageway only"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "B1",
+    "side": "bazaar",
+    "x": [
+     -2.71,
+     -2.68
+    ],
+    "y": [
+     -3.2,
+     -3.16
+    ],
+    "what": "the banyan in the middle with clothes hanging from it (the anchor)",
+    "buildings": "a big banyan with aerial roots over a low round platform; clothes on hangers hung from its lower branches; stalls round the trunk",
+    "frontage": "the court round the tree, a tea kiosk, juice and chaat stands",
+    "trades": [
+     "tea_stall",
+     "eatery"
+    ],
+    "evidence": "SS.json places [-2.7, -3.18]; nalini_nagar_market.md C1 (2025-11-18, the banyan over the yellow gate arch)"
+   },
+   {
+    "id": "L1",
+    "side": "bazaar west",
+    "x": [
+     -2.75,
+     -2.695
+    ],
+    "y": [
+     -3.25,
+     -3.05
+    ],
+    "what": "the clothes lane: the west fronts of the bazaar street",
+    "buildings": "colony blocks of 2 to 3 storeys (7 to 10 m), shop fronts 3 to 5 m wide with painted names on the shutters",
+    "frontage": "pipe and tarpaulin stalls 2.5 to 3 m high in front of the shops on the footway: racks of shirts and trousers, SALE cards, piles of bags",
+    "trades": [
+     "cloth",
+     "shoes",
+     "tailor"
+    ],
+    "evidence": "layout study [2]; nalini_nagar_market.md C3 (2024-10-17 18:59)"
+   },
+   {
+    "id": "L2",
+    "side": "bazaar east",
+    "x": [
+     -2.69,
+     -2.6
+    ],
+    "y": [
+     -3.25,
+     -3.05
+    ],
+    "what": "the trinkets lane and the market block east of the bazaar street",
+    "buildings": "the market block of 2 storeys (OSM way/287240064 is the real market), shop fronts on both its sides",
+    "frontage": "spinning racks of earrings and bangles, hook racks of bags and belts, lit shop fronts at night",
+    "trades": [
+     "trinkets",
+     "cloth",
+     "shoes"
+    ],
+    "evidence": "layout study [3]; nalini_nagar_market.md C4 (2024-10-17 19:41)"
+   },
+   {
+    "id": "E1",
+    "side": "east (Lane D)",
+    "x": [
+     -2.6,
+     -2.49
+    ],
+    "y": [
+     -3.25,
+     -3.04
+    ],
+    "what": "the pavement edge of the market on Lane D",
+    "buildings": "shop fronts with fairy lights over them, a lattice front (C5), two and three storey blocks",
+    "frontage": "a pavement with the ground seller on a mat, scooters at the road edge",
+    "trades": [
+     "eatery",
+     "cloth"
+    ],
+    "evidence": "layout study [4]; nalini_nagar_market.md C5 (2024-10-17)"
+   },
+   {
+    "id": "N1",
+    "side": "north",
+    "x": [
+     -2.75,
+     -2.5
+    ],
+    "y": [
+     -3.05,
+     -3
+    ],
+    "what": "the north mouth of the market on Cross Road Number 1 and the halt corner",
+    "buildings": "the yellow gate arch at the bazaar mouth (C1), colony walls, the Nalini Nagar halt platform board beyond the north-west corner",
+    "frontage": "e-rickshaws, scooters, the crowd from the halt",
+    "trades": [],
+    "evidence": "nalini_nagar_market.md C1; places_check Nalini Nagar halt [-2.75, -3.0]"
+   },
+   {
+    "id": "C1",
+    "side": "east edge",
+    "x": [
+     -2.49,
+     -2.25
+    ],
+    "y": [
+     -3.25,
+     -3
+    ],
+    "what": "the government colony east of Lane D",
+    "buildings": "government quarters of 2 and 3 storeys in rows, small parks, trees",
+    "frontage": "colony walls and gates, parked cars and scooters",
+    "trades": [],
+    "evidence": "block sheet type street market in a government colony; layout study Open space"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of SS-03: the banyan in the middle with clothes hanging from it.",
+   "banyan": {
+    "plot": "B1",
+    "at": [
+     -2.7,
+     -3.18
+    ],
+    "world": [
+     -2078.4,
+     3647.2
+    ],
+    "note": "the banyan at its SS.json place; views ss03_banyan, ss03_west_link"
+   },
+   "market_mouth": {
+    "plot": "N1",
+    "at": [
+     -2.695,
+     -3.043
+    ],
+    "world": [
+     -2073.4,
+     3510.2
+    ],
+    "note": "the north mouth of the bazaar street where the yellow gate arch stands; view ss03_market_mouth"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "banyan_down_lane",
+    "what": "the banyan crown from ss03_banyan and ss03_clothes_lane",
+    "band": "the bazaar street 30 to 60 m either side of B1",
+    "rule": "the crown reads over the stall roofs; no wire span or hoarding across the street in front of it"
+   },
+   {
+    "id": "gate_arch",
+    "what": "the yellow gate arch from ss03_market_mouth",
+    "band": "the north mouth",
+    "rule": "the arch and its name board read from the mouth; no brand board copied from the real market (names from game/data/names/nalini_nagar_market.json)"
+   }
+  ],
+  "wires": {
+   "what": "many: spans over the bazaar street and the lanes, poles at the corners (C1)",
+   "rule": "spans never under 5 m over the bazaar street; none through the banyan crown"
+  },
+  "parking": {
+   "what": "scooters at the road edge, no car park; a few e-rickshaws at the halt and the Metro gate",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 55 percent clothes and bag stalls, 15 percent trinkets, 15 percent food, 15 percent notices; handwritten price cards, SALE cards, painted shop names on shutters, small lit boards; no real brand boards; names from game/data/names/nalini_nagar_market.json"
+  },
+  "trades": {
+   "_doc": "The shop trades of SS-03, each with its room net card. New trades are named after the future area: tex_room_nalini_nagar_market_<trade>_net and _night.",
+   "rows": [
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "clothes shops and stalls: shirts, trousers, kurtis, piles under SALE cards (C3)",
+     "plots": [
+      "L1",
+      "L2",
+      "E1"
+     ]
+    },
+    {
+     "trade": "shoes",
+     "card": "tex_room_shoes_net",
+     "what": "bags and footwear shops",
+     "plots": [
+      "L1",
+      "L2"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "an alterations tailor at a machine",
+     "plots": [
+      "L1"
+     ]
+    },
+    {
+     "trade": "trinkets",
+     "card": "tex_room_nalini_nagar_market_trinkets_net",
+     "night": "tex_room_nalini_nagar_market_trinkets_night",
+     "new": true,
+     "what": "an imitation jewellery and trinkets shop: walls of earrings, bangles and hair clips on hooks and cards, a glass counter, mirrors (C4); NEW",
+     "plots": [
+      "L2"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a snack and sweet shop with a counter (the PD-02 card; C5 shows the kind)",
+     "plots": [
+      "B1",
+      "E1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the tea kiosk at the banyan",
+     "plots": [
+      "B1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b14_delta",
+   "props": [
+    "veg_tree_banyan",
+    "garment_rack_rail"
+   ],
+   "shared": [
+    "bazaar_gate_arch",
+    "jewellery_display_board",
+    "pavement_goods_mat",
+    "led_string_facade",
+    "sharbat_cart"
+   ],
+   "library": [
+    "parked_scooter",
+    "parked_erick",
+    "kit_goods_rack",
+    "kit_board",
+    "animal_street_dog",
+    "veg_tree_neem"
+   ],
+   "polish": []
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the bazaar street (ring ss03_bazaar) and of Lane D on the market side (ring ss03_lane_d), and once at the places. From nalini_nagar_market.md C1, C3 to C5 and the layout study.",
+   "props": {
+    "bazaar": {
+     "_doc": "per 100 m of both sides of the bazaar street",
+     "stall_tarp": [
+      10,
+      20
+     ],
+     "garment_rack_rail": [
+      8,
+      18
+     ],
+     "kit_goods_rack": [
+      2,
+      6
+     ],
+     "jewellery_display_board": [
+      1,
+      4
+     ],
+     "kit_board": [
+      8,
+      16
+     ],
+     "electric_pole": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      2,
+      5
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "animal_street_dog": [
+      0,
+      1
+     ]
+    },
+    "lane_d": {
+     "_doc": "per 100 m of Lane D, the market side",
+     "led_string_facade": [
+      2,
+      6
+     ],
+     "pavement_goods_mat": [
+      0,
+      2
+     ],
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "parked_erick": [
+      0,
+      2
+     ],
+     "kit_board": [
+      4,
+      8
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ]
+    },
+    "once": {
+     "ss03_banyan": {
+      "veg_tree_banyan": [
+       1,
+       1
+      ],
+      "garment_rack_rail": [
+       2,
+       4
+      ],
+      "tea_stall": [
+       1,
+       1
+      ],
+      "sharbat_cart": [
+       0,
+       2
+      ],
+      "_note": "the banyan with clothes hung from its branches, racks round it, the tea kiosk, a juice cart"
+     },
+     "ss03_market_mouth": {
+      "bazaar_gate_arch": [
+       1,
+       1
+      ],
+      "parked_erick": [
+       1,
+       4
+      ],
+      "_note": "the yellow gate arch with its name board at the north mouth (C1), the e-rickshaw rank"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json SS-03 rows",
+    "day": "nalini_nagar_market.md C1 (2025-11-18: shoppers beyond the arch), C2 (2022-11-23, the Metro gate)",
+    "dusk": "STAND-IN dusk_p1 (the haat stalls under bunting, 2021-02-14 17:54): the evening rush, stalls lighting up",
+    "night": "nalini_nagar_market.md C3, C4 (2024-10-17 18:59 and 19:41: shoppers with big bags at lit racks), C5 (lit fronts, a ground seller); packed until 21:00",
+    "vehicles": "no cars in the bazaar street by day (9 am to 9 pm); handcarts; scooters and e-rickshaws on the colony roads"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json SS-03: 7 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone SS-03)",
+   "board": "harness/data/benchmark.json views ss03_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone SS-03",
+   "target": "harness/data/target_board.json ss03_nalini_nagar_market (zone SS-03)",
+   "names": [
+    "ss03_top",
+    "ss03_banyan",
+    "ss03_clothes_lane",
+    "ss03_market_mouth",
+    "ss03_cross_road",
+    "ss03_west_link",
+    "ss03_lane_d",
+    "ss03_halt_corner"
+   ]
+  },
+  "landmarks": {
+   "safdarjung_tomb": "owner pick (watch list), outside our streets for SS-03: Safdarjung's Tomb (OSM node/5716610652 at [-1.593, -2.616]; SS.json landmarks [-1.84, -2.62], reached by Aurobindo Marg at 213 m), on Lodhi Road at Aurobindo Marg, about 559 m from the SS-03 block (batch table); the first South spine task builds it (stand-in in P2-558); nalini_nagar_market.md C6 gives its material only",
+   "nalini_nagar_halt": "edge item (rail halt, platform and board): places_check Nalini Nagar halt [-2.75, -3.0] at the north-west box corner, seen from ss03_halt_corner; the platform and board come with the ring railway kits (infra_rail_plat_platforms)",
+   "safdarjung_halt": "edge item (rail halt): places_check Safdarjung halt [-2.3, -2.85], 150 m north of the box (OSM node/1988513597 Sarojini Nagar station projects to [-2.64, -2.779]); not reached by a street of the box; listed, nothing to add here",
+   "colony_gate": "edge item: the Nalini Nagar colony gate shut at night (SS.json gates [-2.798, -2.891]) at the north end of the market road, 110 m north-west of the box",
+   "nalini_nagar_metro": "station (Pink Line, enterable gate): Nalini Nagar at [-2.411, -3.31] (SS.json metroGates), 60 m south of the box; its form from nalini_nagar_market.md C2"
+  },
+  "uses": "No mission. Activity: haggling. A fixer debt job. Fares. Schedule retail."
+ },
+ "b14_delta": {
+  "_doc": "The one delta list of batch B14 (ZONE_BATCHES.md row 15). Part 1 (P2-608) writes SS-01, SS-02 and SS-03; part 2 (P2-609) adds SS-07 and RL-03 and completes it (at most 6 new kinds for the batch: part 1 takes 5, so part 2 has 1 slot; whatever else part 2 needs goes to shared, library or polish). props: kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B14 props round with one critic batch (plan_B14.json, written by part 2). shared: kinds already planned by another delta (pd02.delta in chandni_chowk_main.json, b2_delta in chandni_chowk_galis.json, b5_delta in janpath.json, b24_delta in paharganj_station.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B14",
+  "task": "P2-608",
+  "part": 1,
+  "parts": {
+   "1": "P2-608 (SS-01, SS-02, SS-03)",
+   "2": "P2-609 (SS-07, RL-03; the plan)"
+  },
+  "zones": [
+   "SS-01",
+   "SS-02",
+   "SS-03"
+  ],
+  "slots_left": 1,
+  "props": [
+   {
+    "kind": "pavement_wait_mats",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ss01 day_p1 (2025-06-01, the footway along the wall); the block sheet anchor (no free photo of the pavement of waiting families: the respect rule keeps faces out)",
+    "for": "B14-SS01-D",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "a waiting family's ground from parameters, no people: one to three mats or durries, cloth bundles and bags, a steel kettle and cups, water cans, a folded blanket, a plastic sheet; laid in clusters 2 to 4 m apart along a wall; parameters cluster size, wear, night (blankets out)"
+   },
+   {
+    "kind": "kit_hospital_front",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ss01 day_p2 (2025-05-09, the Safdarjung glass block and honeycomb canopy), day_p1 (2025-06-01, cream and brick blocks), night_p1 (2016, the lit ward windows, form only)",
+    "for": "B14-SS01-A",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "a hospital block from parameters: 4 to 8 storeys of a concrete frame with window bands and air conditioners (cream, brick) or a glass and steel block; an entrance canopy (flat or honeycomb steel lattice over the drop off), a Hindi and English name band, a ramp and an ambulance bay; parameters storeys, finish, canopy; the Seva hospital (5 storeys) and the Safdarjung blocks first"
+   },
+   {
+    "kind": "haat_stall_thatch",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ss02 day_p1 (2021-02-14, the thatched gate and woven wall), dusk_p2 (2021-02-14, stall gates under bunting)",
+    "for": "B14-SS02-A, B14-SS02-D",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "a haat stall from parameters: a 3 by 3 m booth 3 to 4 m high with a thatch or tin roof, a painted wall with a woven or state pattern (orange, ochre, white motifs), an open front with a cloth counter, a fair board; the thatched gate variant is wider (6 m) with banners; parameters roof, pattern, width"
+   },
+   {
+    "kind": "veg_tree_banyan",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ss03 day_p1 (2025-11-18, the banyan over the market gate)",
+    "for": "B14-SS03-A",
+    "zones": [
+     "SS-03"
+    ],
+    "what": "a banyan from parameters: a broad crown 15 to 25 m across, a fluted trunk and aerial roots dropping to the ground as pillars, a low round platform at its foot; an option to hang clothes on hangers from the lower branches (the SS-03 anchor); parameters crown, roots, platform"
+   },
+   {
+    "kind": "garment_rack_rail",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ss03 night_p1 (2024-10-17, a lit clothes rack with a SALE card)",
+    "for": "B14-SS03-D",
+    "zones": [
+     "SS-03"
+    ],
+    "what": "a street stall clothes rail from parameters: a steel pipe frame 2 to 3 m long with shirts and trousers on hangers in printed colours, a top row hung higher, a yellow SALE or price card, a tarpaulin over it, a bulb at night; parameters length, garment mix, card"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "bunting_festoon",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "bunting and cloth banners over the haat walks (fauji_haat.md C5, C6)"
+   },
+   {
+    "kind": "bazaar_gate_arch",
+    "planned": "paharganj_station.json b24_delta",
+    "zones": [
+     "SS-02",
+     "SS-03"
+    ],
+    "what": "the red haat entrance arch with its name (fauji_haat.md C4) and the yellow market gate arch (nalini_nagar_market.md C1)"
+   },
+   {
+    "kind": "dhaba_bench_set",
+    "planned": "chandni_chowk_galis.json b2_delta",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "the food court benches and tables (the hub)"
+   },
+   {
+    "kind": "jewellery_display_board",
+    "planned": "janpath.json b5_delta",
+    "zones": [
+     "SS-03"
+    ],
+    "what": "the spinning racks and boards of earrings and bangles (nalini_nagar_market.md C4)"
+   },
+   {
+    "kind": "pavement_goods_mat",
+    "planned": "chandni_chowk_galis.json b2_delta",
+    "zones": [
+     "SS-03"
+    ],
+    "what": "the ground seller's goods on a mat at the pavement edge (nalini_nagar_market.md C5)"
+   },
+   {
+    "kind": "led_string_facade",
+    "planned": "paharganj_station.json b24_delta",
+    "zones": [
+     "SS-03"
+    ],
+    "what": "fairy lights over the market fronts at night (nalini_nagar_market.md C5)"
+   },
+   {
+    "kind": "sharbat_cart",
+    "planned": "chandni_chowk_galis.json b2_delta",
+    "zones": [
+     "SS-03"
+    ],
+    "what": "the juice and sharbat carts at the banyan"
+   }
+  ],
+  "library": [
+   {
+    "kind": "traffic_ambulance",
+    "source": "owner_upload",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "ambulances in the kept kerb lane and at the Seva hospital door"
+   },
+   {
+    "kind": "wall_compound",
+    "source": "code_parametric",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "the AIIMS boundary wall in cream plaster about 2.5 m"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "the iron gate of Gate 1"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "the guard hut at Gate 1"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "SS-01",
+     "SS-02",
+     "SS-03"
+    ],
+    "what": "neem over the AIIMS wall, the haat walks and Lane D"
+   },
+   {
+    "kind": "veg_tree_peepal",
+    "source": "code_model",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "a peepal on the AIIMS footway"
+   },
+   {
+    "kind": "veg_tree_jamun",
+    "source": "code_model",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "jamun among the haat trees"
+   },
+   {
+    "kind": "parked_auto",
+    "source": "owner_upload",
+    "zones": [
+     "SS-01",
+     "SS-02"
+    ],
+    "what": "the auto ranks at Gate 1, the Seva hospital and the haat gate"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "SS-01",
+     "SS-03"
+    ],
+    "what": "e-rickshaws at the Metro gate and the market mouth"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "owner_upload",
+    "zones": [
+     "SS-02",
+     "SS-03"
+    ],
+    "what": "scooters at the market fronts and on Lane D"
+   },
+   {
+    "kind": "kit_flex",
+    "source": "code_model",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "the green and white chemist and lodge flex boards"
+   },
+   {
+    "kind": "kit_glow",
+    "source": "code_model",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "chemist glow boxes"
+   },
+   {
+    "kind": "kit_board",
+    "source": "code_model",
+    "zones": [
+     "SS-02",
+     "SS-03"
+    ],
+    "what": "painted shop name boards"
+   },
+   {
+    "kind": "kit_goods_rack",
+    "source": "code_model",
+    "zones": [
+     "SS-02",
+     "SS-03"
+    ],
+    "what": "racks of goods at the market fronts"
+   },
+   {
+    "kind": "kit_notice",
+    "source": "code_model",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "hospital direction boards and notices"
+   },
+   {
+    "kind": "plot_cart_tea",
+    "source": "code_model",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "the tea cart on the waiting pavement"
+   },
+   {
+    "kind": "kit_goods_cartons",
+    "source": "code_model",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "cartons stacked at the Fauji Market fronts and back doors"
+   },
+   {
+    "kind": "kit_goods_sacks",
+    "source": "code_model",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "spice and grain sacks at the market fronts"
+   },
+   {
+    "kind": "plot_stand_sign",
+    "source": "code_model",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "the fair board at the haat gate"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "SS-03"
+    ],
+    "what": "a dog asleep at the steps (nalini_nagar_market.md C2)"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "langar_van",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "a free kitchen van at the kerb with a serving hatch and steel buckets; until then plot_cart_tea stands in"
+   },
+   {
+    "kind": "shelter_portacabin",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "SS-01"
+    ],
+    "what": "the night shelter: a row of porta cabins with a board (rain basera); until then plot_site_hut stands in"
+   },
+   {
+    "kind": "craft_goods_hung",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "puppets, ornaments, bells and painted panels hung on stall gates (fauji_haat.md C2, C6); until then kit_goods_rack"
+   },
+   {
+    "kind": "kit_covered_market_roof",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "SS-02"
+    ],
+    "what": "the roof over the Fauji Market lanes (a tin or concrete cover on posts over a 3 to 6 m lane); until then stall_tarp"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "photocopy",
+    "area": "aiims_gates",
+    "card": "tex_room_aiims_gates_photocopy_net",
+    "night": "tex_room_aiims_gates_photocopy_night",
+    "zones": [
+     "SS-01"
+    ]
+   },
+   {
+    "trade": "lab",
+    "area": "aiims_gates",
+    "card": "tex_room_aiims_gates_lab_net",
+    "night": "tex_room_aiims_gates_lab_night",
+    "zones": [
+     "SS-01"
+    ]
+   },
+   {
+    "trade": "lodge",
+    "area": "aiims_gates",
+    "card": "tex_room_aiims_gates_lodge_net",
+    "night": "tex_room_aiims_gates_lodge_night",
+    "zones": [
+     "SS-01"
+    ]
+   },
+   {
+    "trade": "craft",
+    "area": "fauji_haat",
+    "card": "tex_room_fauji_haat_craft_net",
+    "night": "tex_room_fauji_haat_craft_night",
+    "zones": [
+     "SS-02"
+    ]
+   },
+   {
+    "trade": "food_counter",
+    "area": "fauji_haat",
+    "card": "tex_room_fauji_haat_food_counter_net",
+    "night": "tex_room_fauji_haat_food_counter_night",
+    "zones": [
+     "SS-02"
+    ]
+   },
+   {
+    "trade": "provisions",
+    "area": "fauji_haat",
+    "card": "tex_room_fauji_haat_provisions_net",
+    "night": "tex_room_fauji_haat_provisions_night",
+    "zones": [
+     "SS-02"
+    ]
+   },
+   {
+    "trade": "trinkets",
+    "area": "nalini_nagar_market",
+    "card": "tex_room_nalini_nagar_market_trinkets_net",
+    "night": "tex_room_nalini_nagar_market_trinkets_night",
+    "zones": [
+     "SS-03"
+    ]
+   }
+  ],
+  "_trades": "New trades of part 1: SS-01 photocopy, lab and lodge (area aiims_gates), SS-02 craft, food_counter and provisions (area fauji_haat), SS-03 trinkets (area nalini_nagar_market). Each has a card tex_room_<area>_<trade>_net and _night, registered by the B14 props round; the rest use the library cards (chemist, cloth, shoes, tailor, dryfruit, tea_stall) and the PD-02 eatery card."
+ }
 }
