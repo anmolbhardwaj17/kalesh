@@ -12,6 +12,7 @@ extends RefCounted
 const AssetImages := preload("res://core/asset_images.gd")
 const Plate := preload("res://vehicles/platform/body/parts/plate.gd")
 const Sheet := preload("res://vehicles/platform/body/parts/plate_sheet.gd")
+const ImportCabin := preload("res://vehicles/platform/import_cabin.gd")
 
 const DIR := "public/assets/vehicles/packs/"
 const VEC_KEYS := ["pivot", "axis", "pos", "dir", "at", "centre"]
@@ -63,6 +64,9 @@ static func load_pack(id: String) -> Dictionary:
 			levels.append(level(json, g.bin, int(by_name[nm])) if by_name.has(nm) else empty_level())
 		p.levels = levels
 	_marks(pack)
+	# a file with no interior gets the code cabin, sized to its body (P2-667, import_cabin.gd)
+	if not bool(pack.get("raw", false)):
+		pack["cabin"] = "code" if not ImportCabin.add(pack).is_empty() else "file"
 	pack.far = level(json, g.bin, int(by_name.far)) if by_name.has("far") else empty_level()
 	var wheels := {}
 	for side: String in ["r", "l"]:

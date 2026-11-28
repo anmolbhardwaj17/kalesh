@@ -127,8 +127,11 @@ static func _full(g: Geo, spec: Dictionary, off: Vector3, wheel: Dictionary, fz:
 	var ring := []
 	var us := []
 	var vs := []
-	for k in 12:
-		var a := TAU * k / 12.0
+	# the spec's `wheel.sides` (P2-667: an imported pack's cabin takes 24, at the cockpit view's 0.5 m twelve read as a
+	# polygon; a code pack's budget keeps 12)
+	var sides := int((spec.wheel as Dictionary).get("sides", 12))
+	for k in sides:
+		var a := TAU * k / float(sides)
 		var d := up_w * cos(a) + x_w * sin(a)
 		ring.append(wc + d * R)
 		us.append(d)
