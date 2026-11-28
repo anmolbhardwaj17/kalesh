@@ -41,15 +41,15 @@ for (const f of fs.readdirSync(path.join(ROOT, 'harness/data/blueprints')).filte
 }
 
 describe('B14 part 1 zone sheets SS-01, SS-02, SS-03 (P2-608)', () => {
-  it('the holding blueprint draws what it drew before (2 clear rings, 1 restyle, no blocks) and no place draws; the batch delta names at most 6 new kinds (5 here, 1 left for part 2), none in the library or planned, each with a known source; shared kinds are planned elsewhere', () => {
+  it('the holding blueprint draws what it drew before (2 clear rings, 1 restyle, no blocks) and no place draws; the batch delta names at most 6 new kinds (5 from part 1, the last from part 2), none in the library or planned, each with a known source; shared kinds are planned elsewhere', () => {
     expect(bp.area).toBe(AREA);
     expect(bp.blocks).toEqual([]);
     expect(bp.clear).toHaveLength(2);
     expect(bp.restyle).toHaveLength(1);
     for (const z of Object.values(ZONES)) for (const k of ['blocks', 'clear', 'restyle']) expect(bp[z.key][k], `${z.key} ${k}`).toBeUndefined();
     expect(d.zone).toBeUndefined();
-    expect(d).toMatchObject({ batch: 'B14', task: 'P2-608', part: 1 });
-    expect(d.zones).toEqual(Object.keys(ZONES));
+    expect(d).toMatchObject({ batch: 'B14' });
+    expect(d.zones.slice(0, 3)).toEqual(Object.keys(ZONES)); // part 2 (P2-609) appends SS-07 and RL-03
     expect(d.props.length).toBeLessThanOrEqual(6);
     expect(d.props.length + d.slots_left).toBe(6);
     for (const x of [...d.props, ...d.library, ...d.polish]) {
@@ -59,8 +59,9 @@ describe('B14 part 1 zone sheets SS-01, SS-02, SS-03 (P2-608)', () => {
     for (const x of d.props) expect(known.has(x.kind) || planned.has(x.kind), `${x.kind} is already a library or planned kind`).toBe(false);
     for (const x of d.library) { expect(known.has(x.kind), `${x.kind} is no library kind`).toBe(true); expect(x.source, x.kind).toBe(lib.kinds.find((k) => k.id === x.kind).source); }
     for (const x of d.shared) expect(planned.has(x.kind), `${x.kind} is not planned elsewhere`).toBe(true);
-    for (const t of d.trades_new) { expect(t.area).toBe(ZONES[t.zones[0]].future); expect(t.card).toBe(`tex_room_${t.area}_${t.trade}_net`); expect(t.night).toBe(`tex_room_${t.area}_${t.trade}_night`); }
-    expect(d.trades_new.map((t) => t.trade).sort()).toEqual(['craft', 'food_counter', 'lab', 'lodge', 'photocopy', 'provisions', 'trinkets']);
+    const part1 = d.trades_new.filter((t) => ZONES[t.zones[0]]);
+    for (const t of part1) { expect(t.area).toBe(ZONES[t.zones[0]].future); expect(t.card).toBe(`tex_room_${t.area}_${t.trade}_net`); expect(t.night).toBe(`tex_room_${t.area}_${t.trade}_night`); }
+    expect(part1.map((t) => t.trade).sort()).toEqual(['craft', 'food_counter', 'lab', 'lodge', 'photocopy', 'provisions', 'trinkets']);
     expect(JSON.stringify([bp.ss01, bp.ss02, bp.ss03, d])).not.toMatch(/owner photo/i);
   });
 

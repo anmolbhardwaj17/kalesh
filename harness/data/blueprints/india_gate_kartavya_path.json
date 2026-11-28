@@ -4427,11 +4427,1410 @@
   },
   "uses": "No mission. Activity: haggling. A fixer debt job. Fares. Schedule retail."
  },
+ "ss07": {
+  "_doc": "The SS-07 zone study (P2-609, batch B14 part 2): Rangrez Gali, invented (block sheet nameKind invented), made to look like the Lodhi Colony flats and their street art (owner pick: Lodhi Colony street art, must have). Reach A. The signed mural street Rangrez Gali (SS-D1, 9 m colony road, open, drawn by the district table: no road of the map data stands behind it) runs north to south at x -0.38 from [-0.381, -2.946] to the ring railway; the service lane SS-D2 (4 m) loops round the west blocks to Jor Bagh Road. The woman three storeys tall (the anchor) is at [-0.385, -3.06] (SS.json places); Chhota Phatak, the gateman's hut, at [-0.37, -3.225] in the box and the level crossing at [-0.36, -3.256], 6 m south of it. The real Lodhi Art District (OSM node/10823999060 at [-0.713, -2.979]) and its artworks (OSM tourism=artwork nodes, [-0.37, -2.924] to [-0.821, -2.912]) lie 30 to 440 m north-west of the box after the layout warp: the signed street wins and our walls carry our own art, never copies. Edge items: the Lodhi Colony halt (places_check [-0.45, -3.4], 150 m south), Chhota Phatak (P11-009 level crossings). Tile -2_12 (box_km [-0.5, -0.25, -3.25, -3.0]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the SS-07 fronts task draws rangrez_gali and moves it. The bake ignores this place.",
+  "zone": "SS-07",
+  "task": "P2-609",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/rangrez_gali_layout_study.md (Plan [1] the woman three storeys tall, [2] the red lace block, [3] the pink silhouette block, [4] the orange faces block, [5] the tree bird wall, [6] the colony avenue edge; P2-589); rangrez_gali.md (photos C1 to C8); the block sheet row SS-07; target board ss07_rangrez_gali; SS.json drawn SS-D1 and SS-D2, places, levelCrossings Chhota Phatak, routes m43-under; places_check Lodhi Colony halt; OSM tourism=artwork nodes of the Lodhi Art District (frame.osm.pbf, through the layout warp)",
+  "corridor": {
+   "x": [
+    -0.5,
+    -0.25
+   ],
+   "y": [
+    -3.25,
+    -3
+   ],
+   "lengthM": 434,
+   "_note": "walkable length inside the box: Rangrez Gali and the service lane"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "gali": "Rangrez Gali SS-D1 from [-0.381, -2.946] (north of the box) by [-0.387, -3.02] and [-0.384, -3.1] south to [-0.356, -3.3] past Chhota Phatak (9 m colony road, open, all vehicles)",
+   "service_lane": "the service lane SS-D2 from the gali at [-0.384, -3.1] west to [-0.47, -3.098] and north to Jor Bagh Road at [-0.47, -2.942] (4 m, open, all vehicles, slow)"
+  },
+  "section": {
+   "_doc": "Every lane of SS-07 inside its box.",
+   "lanes": [
+    {
+     "lane": "gali",
+     "pieces": [
+      "SS-D1"
+     ],
+     "name": "Rangrez Gali, the mural street (colony road, open)",
+     "width_m": 9,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 250,
+     "tile": [
+      "-2_12"
+     ],
+     "photo": "ss07 day_p1 (rangrez_gali.md C1, 2023-11-30, the red lace end wall and its arch), day_p2 (C2, 2023-11-30, the pink silhouette block), day_p3 (C3, 2023-11-30, the orange faces)",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "three storey flat blocks 6 to 10 m back behind a black and yellow painted kerb and a grass strip, whole end walls painted, arches through the blocks"
+      },
+      {
+       "part": "east",
+       "photos": "the pink and orange blocks, a lamp pole, cars along the kerb"
+      }
+     ]
+    },
+    {
+     "lane": "service_lane",
+     "pieces": [
+      "SS-D2"
+     ],
+     "name": "the service lane round the west blocks (open, slow)",
+     "width_m": 4,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 184,
+     "tile": [
+      "-2_12"
+     ],
+     "photo": "ss07 rangrez_gali.md C5 (2023-11-30, the giant bird round a tree on the wall line)",
+     "rows": [
+      {
+       "part": "inner",
+       "photos": "the plain plaster backs of the blocks, wires, a utility box, the bird tree wall"
+      },
+      {
+       "part": "outer",
+       "photos": "colony walls and trees"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "M1",
+    "side": "gali west",
+    "x": [
+     -0.42,
+     -0.39
+    ],
+    "y": [
+     -3.075,
+     -3.045
+    ],
+    "what": "the block whose end wall carries the woman three storeys tall (the anchor)",
+    "buildings": "a three storey government flat block 8 to 9 m, its 6 to 8 m end wall facing the gali painted whole: a woman's face and shoulders three storeys tall in our own art (orange, teal and black on cream)",
+    "frontage": "a grass strip and the painted kerb, a lamp pole, a parked car",
+    "trades": [],
+    "evidence": "SS.json places [-0.385, -3.06]; block sheet anchor; rangrez_gali.md C3 (2023-11-30, the nearest to the anchor)"
+   },
+   {
+    "id": "W1",
+    "side": "gali west",
+    "x": [
+     -0.465,
+     -0.392
+    ],
+    "y": [
+     -3.098,
+     -3
+    ],
+    "what": "the west blocks between the gali and the service lane",
+    "buildings": "three storey flat blocks 20 to 40 m long with central arches 3 m wide, balconies, small windows with air conditioners; painted end walls on the gali",
+    "frontage": "grass strips, iron gates in some arches, cars along the kerb",
+    "trades": [],
+    "evidence": "layout study Blocks and floors, Setbacks; rangrez_gali.md C1, C2"
+   },
+   {
+    "id": "S1",
+    "side": "gali west",
+    "x": [
+     -0.44,
+     -0.385
+    ],
+    "y": [
+     -3.2,
+     -3.11
+    ],
+    "what": "the red lace block with its arch (C1)",
+    "buildings": "a three storey block, its end painted in red and white lace, an arched gap through it",
+    "frontage": "the black and yellow kerb, an auto, a lamp pole",
+    "trades": [],
+    "evidence": "layout study [2]; rangrez_gali.md C1 (2023-11-30 12:45)"
+   },
+   {
+    "id": "E1",
+    "side": "gali east",
+    "x": [
+     -0.37,
+     -0.3
+    ],
+    "y": [
+     -3.25,
+     -3.19
+    ],
+    "what": "the pink silhouette block (C2) and the colony clinic",
+    "buildings": "a three storey block painted pink with black silhouettes of plants and people, an arch with an iron gate; a plain two storey government clinic block (OSM node/7138493172, CGHS Wellness Centre, at [-0.31, -3.205]) behind",
+    "frontage": "a parked car, the painted kerb",
+    "trades": [],
+    "evidence": "layout study [3]; rangrez_gali.md C2 (2023-11-30 13:23); OSM frame.osm.pbf"
+   },
+   {
+    "id": "E2",
+    "side": "gali east",
+    "x": [
+     -0.37,
+     -0.25
+    ],
+    "y": [
+     -3.19,
+     -3.03
+    ],
+    "what": "the orange faces block (C3) and the teal birds block (C4), plain blocks toward the east edge",
+    "buildings": "three storey blocks: orange with large painted faces either side of an arch, white with teal and brown birds; plain plaster blocks east of them where the murals stop",
+    "frontage": "dirt patches at the road edge, cars along the kerb, monkeys on the sills",
+    "trades": [],
+    "evidence": "layout study [4]; rangrez_gali.md C3, C4 (2023-11-30); area sheet Edge blending"
+   },
+   {
+    "id": "T1",
+    "side": "service lane",
+    "x": [
+     -0.47,
+     -0.43
+    ],
+    "y": [
+     -3.1,
+     -3.06
+    ],
+    "what": "the tree bird wall (C5)",
+    "buildings": "a block end on the service lane with a giant bird painted round a tree that grows out of the wall line (blue and orange)",
+    "frontage": "a delivery scooter, a white car",
+    "trades": [],
+    "evidence": "layout study [5]; rangrez_gali.md C5 (2023-11-30 13:29)"
+   },
+   {
+    "id": "N1",
+    "side": "north mouth",
+    "x": [
+     -0.4,
+     -0.36
+    ],
+    "y": [
+     -3.03,
+     -3
+    ],
+    "what": "the north mouth: the corner shop and the tea stall, the auto corner",
+    "buildings": "the end of a three storey block with a small shop in its ground floor; the colony avenue beyond the box",
+    "frontage": "a tea stall, autos at the corner, a resident notice board",
+    "trades": [
+     "provisions",
+     "tea_stall"
+    ],
+    "evidence": "layout study Parking, Signage (30 percent corner shop and tea); rangrez_gali.md C7 (2026-06-04, the avenue at dusk)"
+   },
+   {
+    "id": "G1",
+    "side": "south",
+    "x": [
+     -0.38,
+     -0.35
+    ],
+    "y": [
+     -3.25,
+     -3.215
+    ],
+    "what": "Chhota Phatak: the gateman's hut at the crossing",
+    "buildings": "a one room brick hut with a tin roof beside the gali, the railway fence; the crossing gates and the bell 6 to 30 m south of the box",
+    "frontage": "the gali narrowing to the crossing, a warning board",
+    "trades": [],
+    "evidence": "SS.json places Chhota Phatak [-0.37, -3.225], levelCrossings [-0.36, -3.256]"
+   },
+   {
+    "id": "B1",
+    "side": "west",
+    "x": [
+     -0.5,
+     -0.47
+    ],
+    "y": [
+     -3.1,
+     -3
+    ],
+    "what": "the colony beyond the service lane",
+    "buildings": "plain government flat blocks of three storeys, courts with lawns and trees",
+    "frontage": "colony walls, scooters",
+    "trades": [],
+    "evidence": "area sheet Edge blending; block sheet type government flats with murals"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of SS-07: a mural of a woman three storeys tall.",
+   "woman_mural": {
+    "plot": "M1",
+    "at": [
+     -0.385,
+     -3.06
+    ],
+    "world": [
+     236.6,
+     3527.2
+    ],
+    "note": "the mural at its SS.json place on the west kerb of the gali; the end wall faces east across the gali; views ss07_woman_mural, ss07_north_mouth"
+   },
+   "gateman_hut": {
+    "plot": "G1",
+    "at": [
+     -0.37,
+     -3.225
+    ],
+    "world": [
+     251.6,
+     3692.2
+    ],
+    "note": "Chhota Phatak, the gateman's hut (SS.json places); the crossing itself is 6 m south of the box; view ss07_crossing_drive"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "woman_whole",
+    "what": "the woman three storeys tall from ss07_woman_mural and ss07_north_mouth",
+    "band": "the gali 30 m south and 55 m north of the end wall",
+    "rule": "the whole painted end wall reads from the kerb: no tree crown, wire span or parked truck across it below 9 m; the face is our own art, never a copy of a real mural"
+   },
+   {
+    "id": "walls_step",
+    "what": "the painted end walls stepping down the gali from ss07_north_mouth and ss07_crossing_drive",
+    "band": "the gali",
+    "rule": "every block end on the gali between y -3.02 and -3.22 carries a mural; plain plaster begins only east of x -0.3 and beyond the service lane (area sheet: the murals stop at the last block)"
+   }
+  ],
+  "wires": {
+   "what": "few: a span or two at the corners and along the service lane (C1, C4)",
+   "rule": "no span across a painted end wall below its top; none over the gali between the woman mural and the lace block"
+  },
+  "parking": {
+   "what": "cars along the kerb, autos at the north corner, no marked bays; scooters on the service lane",
+   "evidence": "layout study Parking; rangrez_gali.md C1, C2, C5, C6"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 50 percent notices (a blue municipal plate on each block, a small yellow road sign, a resident notice board), 30 percent the corner shop and tea, 20 percent studio and tuition boards; no shop signs on the gali; names from game/data/names/rangrez_gali.json"
+  },
+  "trades": {
+   "_doc": "The shop trades of SS-07: only the corner shop and the tea stall at the north mouth (no shop on the gali). Both use cards that exist or are planned: provisions is the batch card of SS-02 (tex_room_fauji_haat_provisions_net, b14_delta trades_new), tea_stall the library card.",
+   "rows": [
+    {
+     "trade": "provisions",
+     "card": "tex_room_fauji_haat_provisions_net",
+     "what": "a corner kirana shop: shelves of packets, a counter, a fridge (the SS-02 batch card)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea stall at the corner with a bench",
+     "plots": [
+      "N1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b14_delta",
+   "props": [
+    "mural_end_wall"
+   ],
+   "shared": [
+    "parked_delivery_scooter"
+   ],
+   "library": [
+    "parked_sedan",
+    "parked_hatch",
+    "parked_taxi",
+    "parked_auto",
+    "parked_scooter",
+    "veg_tree_neem",
+    "veg_tree_peepal",
+    "kit_notice",
+    "kit_ac",
+    "plot_gate",
+    "plot_guard_hut",
+    "kit_board"
+   ],
+   "polish": [
+    "kerb_paint_stripes",
+    "animal_monkey"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of Rangrez Gali (ring ss07_gali) and of the service lane (ring ss07_lane), and once at the places. From rangrez_gali.md C1 to C7 and the layout study.",
+   "props": {
+    "gali": {
+     "_doc": "per 100 m of both sides of Rangrez Gali",
+     "mural_end_wall": [
+      2,
+      4
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "parked_sedan": [
+      2,
+      6
+     ],
+     "parked_hatch": [
+      1,
+      4
+     ],
+     "parked_taxi": [
+      0,
+      1
+     ],
+     "veg_tree_neem": [
+      2,
+      5
+     ],
+     "kit_ac": [
+      4,
+      10
+     ],
+     "kit_notice": [
+      1,
+      3
+     ],
+     "plot_gate": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      0,
+      2
+     ],
+     "electric_box": [
+      0,
+      1
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "kerb_paint_stripes": [
+      2,
+      4
+     ],
+     "animal_monkey": [
+      0,
+      2
+     ]
+    },
+    "lane": {
+     "_doc": "per 100 m of the service lane, both sides",
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "parked_delivery_scooter": [
+      0,
+      1
+     ],
+     "veg_tree_peepal": [
+      1,
+      3
+     ],
+     "kit_ac": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      1,
+      3
+     ],
+     "electric_box": [
+      0,
+      1
+     ],
+     "lamp_street_pole": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "ss07_woman_mural": {
+      "mural_end_wall": [
+       1,
+       1
+      ],
+      "lamp_street_pole": [
+       1,
+       1
+      ],
+      "_note": "the woman three storeys tall on the end wall of M1, a lamp pole at the kerb"
+     },
+     "ss07_north_mouth": {
+      "tea_stall": [
+       1,
+       1
+      ],
+      "kit_board": [
+       1,
+       2
+      ],
+      "parked_auto": [
+       1,
+       3
+      ],
+      "kit_notice": [
+       1,
+       1
+      ],
+      "_note": "the corner shop board, the tea stall, the auto corner, the resident notice board"
+     },
+     "ss07_gateman_hut": {
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "kit_notice": [
+       1,
+       1
+      ],
+      "_note": "the gateman's hut of Chhota Phatak (a guard hut stands in until the level crossing kit of P11-009), its warning board"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json SS-07 rows",
+    "day": "rangrez_gali.md C1 to C6 (2023-11-30, 12:45 to 13:41): a man crossing, two walkers in the road, a delivery rider, autos and a taxi passing; tourists with phones at the walls; very quiet",
+    "dusk": "rangrez_gali.md C7 (2026-06-04, the colony avenue at dusk, 659 m away): parked cars with lamps on, a deep canopy, a few walkers",
+    "night": "STAND-IN night_p1 (Kartavya Path wet at night, 2023): lamp pools on dark asphalt; the colony is near empty after 22:00",
+    "vehicles": "cars along the kerb, an auto or a taxi passing, a delivery scooter; the M43 chase runs through over Chhota Phatak"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json SS-07: 7 eye views (one at 1.4 m in a car) and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone SS-07)",
+   "board": "harness/data/benchmark.json views ss07_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone SS-07",
+   "target": "harness/data/target_board.json ss07_rangrez_gali (zone SS-07)",
+   "names": [
+    "ss07_top",
+    "ss07_woman_mural",
+    "ss07_north_mouth",
+    "ss07_lace_arch",
+    "ss07_pink_block",
+    "ss07_bird_tree",
+    "ss07_back_lane",
+    "ss07_crossing_drive"
+   ]
+  },
+  "landmarks": {
+   "lodhi_colony_street_art": "owner pick (must have), placed here: the woman three storeys tall at [-0.385, -3.06] and the painted end walls of plots M1, W1, S1, E1, E2 and T1, our own art in the manner of the Lodhi Art District. The real district (OSM node/10823999060 Lodhi Art District at [-0.713, -2.979]; artwork nodes such as node/12073817835 at [-0.509, -3.031] and The Tourist at [-0.37, -2.924]) lies 30 to 440 m north-west of the box after the layout warp; the signed street wins (decisions.md 2026-11-28 B14 part 1)",
+   "lodhi_colony_halt": "edge item (rail halt, platform and board): places_check Lodhi Colony halt [-0.45, -3.4], 150 m south of the box beyond the ring railway (OSM node/1988513582 Lodhi Colony station projects to [-0.992, -3.037]); not reached by a street of the box; the platform and board come with the ring railway kits (infra_rail_plat_platforms)",
+   "chhota_phatak": "edge item (structure): the level crossing of the ring railway on Rangrez Gali at [-0.36, -3.256], 6 m south of the box, one of the two level crossings of the map (ROAD_RULES.md section 12): gates, a bell, the gateman's hut (the hut is in the box, plot G1); the gates and the bell come with P11-009 level crossings",
+   "barapullah_deck": "edge item (structure): the Barapullah elevated road passes 11 m from the zone point (places_check Rangrez Gali, R0625) at level 1 east of the box; seen over the east blocks, nothing to add here"
+  },
+  "uses": "Mission M43 (Driver: Settlement): Bittu loses Rawat's men here, the chase off the elevated road at Bhishma Pitamah Marg, under the deck, over Chhota Phatak and into Rangrez Gali (SS.json routes m43-under); also the M43 end. Photo spot. Schedule resi."
+ },
+ "rl03": {
+  "_doc": "The RL-03 zone study (P2-609, batch B14 part 2): Nawab Market, invented (block sheet nameKind invented), made to look like Khan Market (owner pick). Reach A. The signed middle lane Nawab Market (RL.json namedPaths: f112102217.0, f112102217.1 and f1449309510.0, on foot and two-wheelers at walking pace, real name Prithviraj Lane) runs from [-0.284, -1.378] north-west to [-0.363, -1.314] inside the real market (OSM way/80442501 Khan Market, landuse retail, centre [-0.305, -1.404], x -0.431 to -0.125, y -1.519 to -1.296; true scale here, the layout warp keeps it). The middle lane of the U (the anchor) is at [-0.323, -1.346]; the cafe with seats (the hub) at its north end [-0.356, -1.322] (RL.json namedPaths: the cafe hub at its north end); the car park mouth at [-0.26, -1.43] (RL.json gates). Edge items: the Nawab Market Metro gate (Violet Line, RL.json metroGates [-0.033, -1.183], 67 m north of the box), the Zakir Hussain Marg junction (272 m). Tiles -2_5 and -1_5 (box_km [-0.5, 0, -1.5, -1.25]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the RL-03 fronts task draws nawab_market and moves it. The bake ignores this place.",
+  "zone": "RL-03",
+  "task": "P2-609",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/nawab_market_layout_study.md (Plan [1] the middle lane of the U, [2] the court arms, [3] the cafe with seats, [4] the car park mouth, [5] the back lane, [6] the Metro gate; P2-588); nawab_market.md (photos C1 to C7); the block sheet row RL-03; target board rl03_nawab_market; RL.json namedPaths, gates, metroGates, streets, closures, routes m19-club; OSM way/80442501 and the shop and cafe nodes of Khan Market (frame.osm.pbf)",
+  "corridor": {
+   "x": [
+    -0.5,
+    0
+   ],
+   "y": [
+    -1.5,
+    -1.25
+   ],
+   "lengthM": 3461,
+   "_note": "walkable length inside the box: the market lanes, the court arms and back lanes, the car park lanes, Prithviraj Lane, Subramania Bharti Marg and Maharishi Raman Marg, the colony lanes west and the service lanes east"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "middle": "Nawab Market f112102217.0 and .1 from [-0.284, -1.378] to [-0.363, -1.314] (6 m) and f1449309510.0 (3.5 m), the market lanes (on foot, a two-wheeler at walking pace)",
+   "arms": "the east arm loop f1449309510.1, .2 and f1449309511.0 at x -0.25 to -0.29 (3.5 m), the west back lane f139069649.0 at x -0.35 (3.5 m), the north links f1537150507.0 and f1537150508.0",
+   "prithviraj": "Prithviraj Lane round the north and east of the court: f112102217.2, f1345093243.0 to .3, f1306567320.1, f1306567319.0 and the links north (6 m, open)",
+   "car_park": "the car park and south lanes: f313088987.0, f311785389.0 and .1, f139069652.0 (3.5 m), f686624707.0, f139069651.x, f1187268497.x (6 m)",
+   "main_roads": "Subramania Bharti Marg (R1392 to R1678) on the south-east and Maharishi Raman Marg (R0478, R0569, R0570, R1398, R1672) at x -0.1 (6.8 m, open), the ramps R1399 and R1877 (5 m)"
+  },
+  "section": {
+   "_doc": "Every lane of RL-03 inside its box.",
+   "lanes": [
+    {
+     "lane": "middle",
+     "pieces": [
+      "f112102217.0",
+      "f112102217.1",
+      "f1449309510.0"
+     ],
+     "name": "Nawab Market, the middle lane of the U (on foot; a two-wheeler at walking pace)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 119,
+     "tile": [
+      "-2_5"
+     ],
+     "photo": "rl03 day_p1 (nawab_market.md C1, 2024-10-08, the book shop door), dusk_p1 (C5, 2026-02-05, the lane at blue hour)",
+     "rows": [
+      {
+       "part": "north-east",
+       "photos": "two storey blocks, lit glass boutiques, boards stacked up the facade, the book shop"
+      },
+      {
+       "part": "south-west",
+       "photos": "boutiques under the covered walk, air conditioners above, potted plants at the doors"
+      }
+     ]
+    },
+    {
+     "lane": "arms",
+     "pieces": [
+      "f1449309510.1",
+      "f1449309510.2",
+      "f1449309511.0",
+      "f139069649.0",
+      "f1537150507.0",
+      "f1537150508.0"
+     ],
+     "name": "the arms and back lanes of the U (service lanes, open, slow)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 216,
+     "tile": [
+      "-2_5"
+     ],
+     "photo": "rl03 nawab_market.md C4 (2016-07-10, a back lane of shutters and utility boxes, old: clutter only)",
+     "rows": [
+      {
+       "part": "fronts",
+       "photos": "shop fronts under covered walks, flex boards for repair shops"
+      },
+      {
+       "part": "backs",
+       "photos": "roller shutters, window air conditioners, a blue utility box, scooters"
+      }
+     ]
+    },
+    {
+     "lane": "prithviraj",
+     "pieces": [
+      "f112102217.2",
+      "f1345093243.0",
+      "f1345093243.1",
+      "f1345093243.2",
+      "f1345093243.3",
+      "f1306567320.1",
+      "f1306567319.0",
+      "f28121518.4",
+      "f1190145016.0",
+      "f1204190064.0"
+     ],
+     "name": "Prithviraj Lane round the north and east of the court (colony road, open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 481,
+     "tile": [
+      "-1_5",
+      "-2_5"
+     ],
+     "photo": "rl03 day_p2 (nawab_market.md C2, 2024-01-28, the gramophone shop front and the dry cleaner, a cycle at the kerb)",
+     "rows": [
+      {
+       "part": "market side",
+       "photos": "shop fronts with flex boards and a green awning"
+      },
+      {
+       "part": "outer",
+       "photos": "bungalow hedges and big trees (Z-BUNG)"
+      }
+     ]
+    },
+    {
+     "lane": "car_park",
+     "pieces": [
+      "f313088987.0",
+      "f311785389.0",
+      "f311785389.1",
+      "f1161668990.0",
+      "f686624707.0",
+      "f139069651.0",
+      "f139069651.1",
+      "f1187268497.0",
+      "f1187268497.1",
+      "f1057067149.0",
+      "f139069652.0",
+      "f1120299294.0",
+      "f1510245461.0"
+     ],
+     "name": "the car park lanes and the south and east lanes of the court (open)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 828,
+     "tile": [
+      "-1_5",
+      "-2_5"
+     ],
+     "photo": "rl03 dusk_p2 (nawab_market.md C6, 2026-02-05, parked cars at the lane mouth and a big shade tree), C7 (2016-06-04 18:22, cars and a crowd in the court, old: clutter only)",
+     "rows": [
+      {
+       "part": "court",
+       "photos": "cars nose to tail, drivers waiting, valet cones, a big shade tree"
+      },
+      {
+       "part": "outer",
+       "photos": "the back of the shop rows, the bungalow hedges"
+      }
+     ]
+    },
+    {
+     "lane": "main_roads",
+     "pieces": [
+      "R1675",
+      "R1392",
+      "R1400",
+      "R1518",
+      "R1669",
+      "R1671",
+      "R1673",
+      "R1674",
+      "R1678",
+      "R1394",
+      "R0478",
+      "R0569",
+      "R0570",
+      "R1398",
+      "R1672"
+     ],
+     "name": "Subramania Bharti Marg and Maharishi Raman Marg (main roads, open; the pieces of the same id past the box edges are drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 833,
+     "tile": [
+      "-1_5",
+      "-2_5"
+     ],
+     "photo": "wanted (online search): a dated photo of Subramania Bharti Marg at the Khan Market car park",
+     "rows": [
+      {
+       "part": "market side",
+       "photos": "the car park edge, a footway, trees"
+      },
+      {
+       "part": "outer",
+       "photos": "bungalow walls and hedges, the ramps"
+      }
+     ]
+    },
+    {
+     "lane": "ramps",
+     "pieces": [
+      "R1399",
+      "R1877"
+     ],
+     "name": "the slip ramps at the Bharti Marg junction (open)",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 93,
+     "tile": [
+      "-1_5"
+     ],
+     "photo": "none: ramps",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "kerbs and hedges"
+      }
+     ]
+    },
+    {
+     "lane": "west_colony",
+     "pieces": [
+      "f28121513.5",
+      "f28121520.0",
+      "f1345105351.0",
+      "f370955222.0",
+      "f370955222.1",
+      "f370955230.0",
+      "f370955243.0",
+      "f370955243.1",
+      "f370955243.2",
+      "f370955243.3",
+      "f370955249.1",
+      "f370955249.2",
+      "f370955249.3",
+      "f370955249.4",
+      "f370955249.5",
+      "f370955250.0"
+     ],
+     "name": "Amrita Shergil Lane and the colony lanes west of the court (open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 588,
+     "tile": [
+      "-2_5"
+     ],
+     "photo": "none: colony lanes",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "government colony houses, park edges, hedges"
+      }
+     ]
+    },
+    {
+     "lane": "east_service",
+     "pieces": [
+      "f235103580.0",
+      "f1243927872.0",
+      "f1243927873.0",
+      "f1243927874.0",
+      "f1243927874.1",
+      "f1243927874.2",
+      "f1243927877.0"
+     ],
+     "name": "the service lanes on the east edge toward the Metro gate (open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 303,
+     "tile": [
+      "-1_5"
+     ],
+     "photo": "rl03 nawab_market.md C3 (2022-04-13, the Metro gate board)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "compound walls, hedges, the lit Metro board beyond the box"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f112102217.3",
+      "f370955229.0",
+      "f370955235.0",
+      "f370955239.0",
+      "f370955249.0",
+      "f370955250.1",
+      "f1057067142.0",
+      "f1057067145.0",
+      "f1075056953.0",
+      "f1243927874.3",
+      "f1445348641.0"
+     ],
+     "name": "lanes shut at their mouths (backdrop)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "backdrop",
+     "in_box_m": 248,
+     "tile": [
+      "-1_5",
+      "-2_5"
+     ],
+     "photo": "none: backdrop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "walls, hedges and shut gates"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "U1",
+    "side": "middle lane",
+    "x": [
+     -0.37,
+     -0.28
+    ],
+    "y": [
+     -1.385,
+     -1.31
+    ],
+    "what": "the two rows of the middle lane of the U (the anchor)",
+    "buildings": "two storey blocks 8 to 9 m in cream plaster and stone, plots 3 to 5 m wide, glass fronts below and plain plaster above, flat roofs with tanks and cables",
+    "frontage": "zero setback on paver blocks laid wall to wall, a covered walk with low iron railings, lit glass boutiques, boards stacked up the facades, potted plants at the doors",
+    "trades": [
+     "boutique",
+     "bookshop",
+     "records"
+    ],
+    "evidence": "layout study [1], Blocks and floors; nawab_market.md C1, C5 (2024-10-08, 2026-02-05)"
+   },
+   {
+    "id": "H1",
+    "side": "middle lane north end",
+    "x": [
+     -0.365,
+     -0.345
+    ],
+    "y": [
+     -1.33,
+     -1.31
+    ],
+    "what": "the cafe with seats (the hub)",
+    "buildings": "a two storey corner unit of the U with a glass front and a striped awning",
+    "frontage": "four to six cafe tables under the awning on the paving, menu board, planters",
+    "trades": [
+     "cafe"
+    ],
+    "evidence": "block sheet interiors (one cafe with seats, hub); RL.json namedPaths (the cafe hub at its north end); layout study [3]"
+   },
+   {
+    "id": "U2",
+    "side": "east arm",
+    "x": [
+     -0.29,
+     -0.245
+    ],
+    "y": [
+     -1.395,
+     -1.355
+    ],
+    "what": "the east arm of the U",
+    "buildings": "two storey shop blocks under a covered walk",
+    "frontage": "book and gift shops, a florist with buckets, flex boards for repair shops (C2)",
+    "trades": [
+     "florist",
+     "boutique",
+     "records"
+    ],
+    "evidence": "layout study [2]; nawab_market.md C2 (2024-01-28)"
+   },
+   {
+    "id": "U3",
+    "side": "west back lane",
+    "x": [
+     -0.36,
+     -0.34
+    ],
+    "y": [
+     -1.41,
+     -1.33
+    ],
+    "what": "the back lane of the west row",
+    "buildings": "the backs of the two storey blocks: roller shutters, window air conditioners, cable bundles, a blue utility box",
+    "frontage": "scooters, cartons at the doors, a chemist and a dry cleaner opening on the lane",
+    "trades": [
+     "chemist",
+     "laundry"
+    ],
+    "evidence": "layout study [5]; nawab_market.md C4 (2016, old: clutter only)"
+   },
+   {
+    "id": "E1",
+    "side": "east rows",
+    "x": [
+     -0.25,
+     -0.14
+    ],
+    "y": [
+     -1.44,
+     -1.3
+    ],
+    "what": "the east rows of the market on the service lane (the real market's cafes and grocers)",
+    "buildings": "two storey shop rows with upper floor cafes, boards stacked up the facades",
+    "frontage": "a bakery, a fruit and grocery store, a cafe stair, delivery scooters at the doors",
+    "trades": [
+     "bakery",
+     "cafe",
+     "boutique"
+    ],
+    "evidence": "OSM shop and cafe nodes of Khan Market at x -0.16 to -0.21 (frame.osm.pbf); nawab_market.md C5"
+   },
+   {
+    "id": "P1",
+    "side": "south",
+    "x": [
+     -0.33,
+     -0.2
+    ],
+    "y": [
+     -1.46,
+     -1.4
+    ],
+    "what": "the jammed car park and its mouth",
+    "buildings": "open asphalt ground at the court edge, no building; the police post of the market at its west end",
+    "frontage": "cars nose to tail with no lane marks, drivers waiting, a valet stand and cones at the mouth [-0.26, -1.43], big shade trees, a single lamp post",
+    "trades": [],
+    "evidence": "RL.json gates (Nawab Market car park mouth); layout study [4], Parking; nawab_market.md C6, C7; OSM node Police Post, Khan Market at [-0.313, -1.393]"
+   },
+   {
+    "id": "M1",
+    "side": "north-east",
+    "x": [
+     -0.07,
+     0
+    ],
+    "y": [
+     -1.33,
+     -1.25
+    ],
+    "what": "the walk to the Metro gate",
+    "buildings": "compound walls and hedges; the Metro gate board 67 m north of the box",
+    "frontage": "a footway, autos waiting",
+    "trades": [],
+    "evidence": "RL.json metroGates [-0.033, -1.183]; nawab_market.md C3 (2022-04-13)"
+   },
+   {
+    "id": "B1",
+    "side": "west",
+    "x": [
+     -0.5,
+     -0.37
+    ],
+    "y": [
+     -1.5,
+     -1.25
+    ],
+    "what": "the colony houses and park edges west of the court",
+    "buildings": "government colony houses of one and two storeys behind hedges, big trees",
+    "frontage": "hedges, gates, parked cars",
+    "trades": [],
+    "evidence": "area sheet Edge blending (west and south: government colony houses and park edges)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-03: the middle lane of the U-shaped market.",
+   "middle_lane": {
+    "plot": "U1",
+    "at": [
+     -0.323,
+     -1.346
+    ],
+    "world": [
+     298.6,
+     1813.2
+    ],
+    "note": "the middle of the named lane f112102217.0 (RL.json namedPaths); views rl03_middle_lane, rl03_cafe_hub"
+   },
+   "cafe_hub": {
+    "plot": "H1",
+    "at": [
+     -0.356,
+     -1.322
+    ],
+    "world": [
+     265.6,
+     1789.2
+    ],
+    "note": "the cafe with seats at the north end of the middle lane (the hub); view rl03_cafe_hub"
+   },
+   "car_park_mouth": {
+    "plot": "P1",
+    "at": [
+     -0.26,
+     -1.43
+    ],
+    "world": [
+     361.6,
+     1897.2
+    ],
+    "note": "the jammed car park mouth (RL.json gates); view rl03_car_park"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "lane_boards",
+    "what": "the stacked boards and lit glass down the middle lane from rl03_middle_lane",
+    "band": "the middle lane, 20 to 90 m ahead",
+    "rule": "the lane reads as one paved room: no car, cart or hawker in it; boards stacked up both facades; no real brand board (names from game/data/names/nawab_market.json)"
+   },
+   {
+    "id": "cafe_end",
+    "what": "the cafe tables and awning at the lane end from rl03_middle_lane and rl03_cafe_hub",
+    "band": "the north end of the middle lane",
+    "rule": "the cafe front and its seats are the brightest thing at the lane end at dusk and night"
+   }
+  ],
+  "wires": {
+   "what": "cable bundles on the upper fronts and roofs (C4, C5), no spans across the middle lane",
+   "rule": "no span across the middle lane; bundles stay on the facades and the back lanes"
+  },
+  "parking": {
+   "what": "cars nose to tail at the court edge and in the car park, drivers waiting, valet cones at the mouth; scooters and cycles at the doors",
+   "evidence": "layout study Parking; nawab_market.md C2, C6, C7"
+  },
+  "signage": {
+   "scripts": "English first, Hindi second",
+   "mix": "the layout study mix: 40 percent boutique and cafe boards, 25 percent book and gift shops, 20 percent services, 15 percent notices; small stacked boards: painted wood for old shops (C1), lit acrylic for boutiques (C5, C6), flex for repair shops (C2); no real brand boards; names from game/data/names/nawab_market.json"
+  },
+  "trades": {
+   "_doc": "The shop trades of RL-03, each with its room net card. One new trade, records (tex_room_nawab_market_records_net and _night, area nawab_market); the cafe, boutique, bakery, florist and laundry use cards planned by other batches (cp_inner_circle cafe B4, chandni_chowk_galis boutique and bakery B1 and B2, ito flowers B6, paharganj_station laundry B24); bookshop and chemist are library cards.",
+   "rows": [
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "what": "a cafe with seats inside and out: the hub (block sheet), and upper floor cafes on the east rows",
+     "plots": [
+      "H1",
+      "E1"
+     ]
+    },
+    {
+     "trade": "boutique",
+     "card": "tex_room_chandni_chowk_galis_boutique_net",
+     "what": "lit glass boutiques with clothes on rails and mannequins (C5)",
+     "plots": [
+      "U1",
+      "U2",
+      "E1"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "the old book shop with books stacked to the frame and a painted board (C1)",
+     "plots": [
+      "U1"
+     ]
+    },
+    {
+     "trade": "records",
+     "card": "tex_room_nawab_market_records_net",
+     "night": "tex_room_nawab_market_records_night",
+     "new": true,
+     "what": "a gramophone and music shop: records in crates, horns and players on shelves, a counter (C2); NEW",
+     "plots": [
+      "U1",
+      "U2"
+     ]
+    },
+    {
+     "trade": "bakery",
+     "card": "tex_room_chandni_chowk_galis_bakery_net",
+     "what": "a bakery and fruit store with glass counters",
+     "plots": [
+      "E1"
+     ]
+    },
+    {
+     "trade": "florist",
+     "card": "tex_room_ito_flowers_net",
+     "what": "a florist with buckets of flowers at the door",
+     "plots": [
+      "U2"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "U3"
+     ]
+    },
+    {
+     "trade": "laundry",
+     "card": "tex_room_paharganj_station_laundry_net",
+     "what": "a dry cleaner with hangers in plastic (C2)",
+     "plots": [
+      "U3"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b14_delta",
+   "props": [],
+   "shared": [
+    "led_string_facade",
+    "book_trestle_stall",
+    "parked_delivery_scooter"
+   ],
+   "library": [
+    "kit_stack",
+    "kit_upboards",
+    "kit_glow",
+    "kit_board",
+    "kit_flex",
+    "kit_ac",
+    "kit_awning",
+    "kit_arcade",
+    "parked_sedan",
+    "parked_suv",
+    "parked_hatch",
+    "parked_scooter",
+    "veg_tree_neem",
+    "veg_tree_rain_tree"
+   ],
+   "polish": [
+    "cafe_bistro_set",
+    "veg_creeper_wall",
+    "valet_stand"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the middle lane and the arms (ring rl03_lane) and of the car park edge (ring rl03_court), and once at the places. From nawab_market.md C1 to C7 and the layout study.",
+   "props": {
+    "lane": {
+     "_doc": "per 100 m of both sides of the middle lane and the arms",
+     "kit_stack": [
+      6,
+      12
+     ],
+     "kit_upboards": [
+      2,
+      6
+     ],
+     "kit_glow": [
+      4,
+      10
+     ],
+     "kit_board": [
+      4,
+      10
+     ],
+     "kit_flex": [
+      1,
+      3
+     ],
+     "kit_ac": [
+      8,
+      16
+     ],
+     "kit_awning": [
+      2,
+      6
+     ],
+     "kit_arcade": [
+      2,
+      4
+     ],
+     "cc_planter_terracotta": [
+      4,
+      10
+     ],
+     "led_string_facade": [
+      1,
+      4
+     ],
+     "kit_cables": [
+      1,
+      3
+     ],
+     "electric_box": [
+      0,
+      2
+     ],
+     "parked_scooter": [
+      1,
+      4
+     ],
+     "parked_delivery_scooter": [
+      0,
+      2
+     ]
+    },
+    "court": {
+     "_doc": "per 100 m of the car park edge, both sides",
+     "parked_sedan": [
+      8,
+      16
+     ],
+     "parked_suv": [
+      3,
+      8
+     ],
+     "parked_hatch": [
+      3,
+      8
+     ],
+     "traffic_cone": [
+      2,
+      6
+     ],
+     "veg_tree_neem": [
+      1,
+      2
+     ],
+     "veg_tree_rain_tree": [
+      0,
+      2
+     ],
+     "lamp_street_pole": [
+      1,
+      2
+     ],
+     "kit_board": [
+      2,
+      6
+     ]
+    },
+    "once": {
+     "rl03_cafe_hub": {
+      "cafe_bistro_set": [
+       4,
+       6
+      ],
+      "kit_awning": [
+       1,
+       1
+      ],
+      "cc_planter_terracotta": [
+       2,
+       4
+      ],
+      "_note": "the cafe tables under the awning at the lane end (the hub)"
+     },
+     "rl03_book_shop": {
+      "book_trestle_stall": [
+       1,
+       2
+      ],
+      "veg_creeper_wall": [
+       1,
+       1
+      ],
+      "kit_board": [
+       1,
+       1
+      ],
+      "_note": "books stacked at the old book shop door, creepers over its air conditioner, the painted board (C1)"
+     },
+     "rl03_car_park_mouth": {
+      "valet_stand": [
+       1,
+       1
+      ],
+      "traffic_cone": [
+       4,
+       10
+      ],
+      "parked_sedan": [
+       6,
+       14
+      ],
+      "_note": "the valet stand and cones at the mouth, the jam of cars (C6, C7)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-03 rows",
+    "day": "nawab_market.md C1 (2024-10-08, shoppers in the book shop), C2 (2024-01-28, a cycle at the kerb); quiet before 10:00",
+    "dusk": "nawab_market.md C5, C6 (2026-02-05 blue hour: a few shoppers, signs lit, cars at the lane mouth); C7 (2016-06-04 18:22, old: a crowd in the court) gives the peak",
+    "night": "STAND-IN night_p1 (a lit market stall at Sarojini Nagar, 2024): the boutiques and cafes lit and busy until 23:00, drivers waiting in the car park",
+    "vehicles": "no car in the middle lane; cars jammed in the car park and on Prithviraj Lane, delivery scooters at the doors, autos on the main roads"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-03: 7 eye views (one at 1.4 m in a car) and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-03)",
+   "board": "harness/data/benchmark.json views rl03_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone RL-03",
+   "target": "harness/data/target_board.json rl03_nawab_market (zone RL-03)",
+   "names": [
+    "rl03_top",
+    "rl03_middle_lane",
+    "rl03_cafe_hub",
+    "rl03_east_arm",
+    "rl03_car_park",
+    "rl03_back_lane",
+    "rl03_bharti_marg",
+    "rl03_metro_walk"
+   ]
+  },
+  "landmarks": {
+   "khan_market": "owner pick (Nawab Market made to look like Khan Market), placed here: the U-shaped court round the signed middle lane inside the real footprint (OSM way/80442501, centre [-0.305, -1.404]); real shop names are never used (names from game/data/names/nawab_market.json)",
+   "nawab_market_metro": "station (Violet Line, enterable gate): Nawab Market at [-0.033, -1.183] (RL.json metroGates, built false), 67 m north of the box; seen from rl03_metro_walk; its form from nawab_market.md C3; the gate itself comes with the Metro gate kits (metro_gate_kiosk, b4_delta)",
+   "zakir_hussain_junction": "edge item (structure): the Zakir Hussain Marg junction, 272 m from the box (ZONE_BATCHES.md edge list); a map structure, nothing to add here",
+   "police_post": "the market police post (OSM node at [-0.313, -1.393]) at the west end of the car park: a police_booth (PD-01 kind) in plot P1"
+  },
+  "uses": "Missions M19 (Fixer: Gymkhana favour, starts at the car park, RL.json routes m19-club) and M26 (Cop: Undercover ride, its opening scene). Fixer jobs: rich clients. Cafe fares. Schedule retail."
+ },
  "b14_delta": {
-  "_doc": "The one delta list of batch B14 (ZONE_BATCHES.md row 15). Part 1 (P2-608) writes SS-01, SS-02 and SS-03; part 2 (P2-609) adds SS-07 and RL-03 and completes it (at most 6 new kinds for the batch: part 1 takes 5, so part 2 has 1 slot; whatever else part 2 needs goes to shared, library or polish). props: kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B14 props round with one critic batch (plan_B14.json, written by part 2). shared: kinds already planned by another delta (pd02.delta in chandni_chowk_main.json, b2_delta in chandni_chowk_galis.json, b5_delta in janpath.json, b24_delta in paharganj_station.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "_doc": "The one delta list of batch B14 (ZONE_BATCHES.md row 15). Part 1 (P2-608) wrote SS-01, SS-02 and SS-03; part 2 (P2-609) added SS-07 and RL-03 and completed it: 6 new kinds for the batch (part 1 took 5, part 2 the last: mural_end_wall); the rest part 2 needs is shared, library or polish. props: kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B14 props round with one critic batch (plan_B14.json, written by part 2). shared: kinds already planned by another delta (pd02.delta in chandni_chowk_main.json, b2_delta in chandni_chowk_galis.json, b5_delta in janpath.json, b24_delta in paharganj_station.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
   "batch": "B14",
-  "task": "P2-608",
-  "part": 1,
+  "task": "P2-609",
+  "part": 2,
   "parts": {
    "1": "P2-608 (SS-01, SS-02, SS-03)",
    "2": "P2-609 (SS-07, RL-03; the plan)"
@@ -4439,9 +5838,11 @@
   "zones": [
    "SS-01",
    "SS-02",
-   "SS-03"
+   "SS-03",
+   "SS-07",
+   "RL-03"
   ],
-  "slots_left": 1,
+  "slots_left": 0,
   "props": [
    {
     "kind": "pavement_wait_mats",
@@ -4497,6 +5898,17 @@
      "SS-03"
     ],
     "what": "a street stall clothes rail from parameters: a steel pipe frame 2 to 3 m long with shirts and trousers on hangers in printed colours, a top row hung higher, a yellow SALE or price card, a tarpaulin over it, a bulb at night; parameters length, garment mix, card"
+   },
+   {
+    "kind": "mural_end_wall",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ss07 day_p1 (rangrez_gali.md C1, 2023-11-30, the red lace end wall), day_p2 (C2, the pink silhouettes), day_p3 (C3, the orange faces, the nearest to the anchor), C4 (the teal birds), C5 (the bird round a tree), C8 (2016, a painter on a lift: the scale only)",
+    "for": "B14-SS07-A, B14-SS07-D",
+    "zones": [
+     "SS-07"
+    ],
+    "what": "a whole painted end wall from parameters: a block end 6 to 8 m wide and 8 to 9 m high (three storeys) with an optional central arch 3 m wide, covered edge to edge by one painting; the painting is a texture id tex_mural_<name> (our own art, never a copy of a real mural; registered by the B14 props round through assets.mjs as owner art requests) with a procedural flat colour placeholder of bold shapes until the art arrives; parameters width, storeys, arch, art id, wear (drips and pasted notices on the lower 1.5 m); the woman three storeys tall (tex_mural_woman) first, then lace, silhouettes, faces, birds, the bird round a tree"
    }
   ],
   "shared": [
@@ -4545,7 +5957,8 @@
     "kind": "led_string_facade",
     "planned": "paharganj_station.json b24_delta",
     "zones": [
-     "SS-03"
+     "SS-03",
+     "RL-03"
     ],
     "what": "fairy lights over the market fronts at night (nalini_nagar_market.md C5)"
    },
@@ -4556,6 +5969,23 @@
      "SS-03"
     ],
     "what": "the juice and sharbat carts at the banyan"
+   },
+   {
+    "kind": "book_trestle_stall",
+    "planned": "chandni_chowk_galis.json b3_delta",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "books stacked at the old book shop door (nawab_market.md C1)"
+   },
+   {
+    "kind": "parked_delivery_scooter",
+    "planned": "jantar_mantar.json b22_delta",
+    "zones": [
+     "SS-07",
+     "RL-03"
+    ],
+    "what": "the delivery rider on the service lane (rangrez_gali.md C5) and delivery scooters at the market doors"
    }
   ],
   "library": [
@@ -4579,17 +6009,19 @@
     "kind": "plot_gate",
     "source": "code_model",
     "zones": [
-     "SS-01"
+     "SS-01",
+     "SS-07"
     ],
-    "what": "the iron gate of Gate 1"
+    "what": "the iron gate of Gate 1; SS-07 the iron gates in the arches (C2)"
    },
    {
     "kind": "plot_guard_hut",
     "source": "code_model",
     "zones": [
-     "SS-01"
+     "SS-01",
+     "SS-07"
     ],
-    "what": "the guard hut at Gate 1"
+    "what": "the guard hut at Gate 1; SS-07 the gateman's hut stand-in at Chhota Phatak"
    },
    {
     "kind": "veg_tree_neem",
@@ -4597,17 +6029,20 @@
     "zones": [
      "SS-01",
      "SS-02",
-     "SS-03"
+     "SS-03",
+     "SS-07",
+     "RL-03"
     ],
-    "what": "neem over the AIIMS wall, the haat walks and Lane D"
+    "what": "neem over the AIIMS wall, the haat walks and Lane D; SS-07 trees along the gali and in the courts; RL-03 shade trees in the car park"
    },
    {
     "kind": "veg_tree_peepal",
     "source": "code_model",
     "zones": [
-     "SS-01"
+     "SS-01",
+     "SS-07"
     ],
-    "what": "a peepal on the AIIMS footway"
+    "what": "a peepal on the AIIMS footway; SS-07 trees on the service lane"
    },
    {
     "kind": "veg_tree_jamun",
@@ -4622,9 +6057,10 @@
     "source": "owner_upload",
     "zones": [
      "SS-01",
-     "SS-02"
+     "SS-02",
+     "SS-07"
     ],
-    "what": "the auto ranks at Gate 1, the Seva hospital and the haat gate"
+    "what": "the auto ranks at Gate 1, the Seva hospital and the haat gate; SS-07 autos at the north corner"
    },
    {
     "kind": "parked_erick",
@@ -4640,34 +6076,40 @@
     "source": "owner_upload",
     "zones": [
      "SS-02",
-     "SS-03"
+     "SS-03",
+     "SS-07",
+     "RL-03"
     ],
-    "what": "scooters at the market fronts and on Lane D"
+    "what": "scooters at the market fronts and on Lane D; SS-07 scooters on the service lane; RL-03 scooters at the doors"
    },
    {
     "kind": "kit_flex",
     "source": "code_model",
     "zones": [
-     "SS-01"
+     "SS-01",
+     "RL-03"
     ],
-    "what": "the green and white chemist and lodge flex boards"
+    "what": "the green and white chemist and lodge flex boards; RL-03 flex boards of repair shops (C2)"
    },
    {
     "kind": "kit_glow",
     "source": "code_model",
     "zones": [
-     "SS-01"
+     "SS-01",
+     "RL-03"
     ],
-    "what": "chemist glow boxes"
+    "what": "chemist glow boxes; RL-03 lit acrylic boutique boards"
    },
    {
     "kind": "kit_board",
     "source": "code_model",
     "zones": [
      "SS-02",
-     "SS-03"
+     "SS-03",
+     "SS-07",
+     "RL-03"
     ],
-    "what": "painted shop name boards"
+    "what": "painted shop name boards; SS-07 the corner shop board; RL-03 painted wooden boards of the old shops (C1)"
    },
    {
     "kind": "kit_goods_rack",
@@ -4682,9 +6124,10 @@
     "kind": "kit_notice",
     "source": "code_model",
     "zones": [
-     "SS-01"
+     "SS-01",
+     "SS-07"
     ],
-    "what": "hospital direction boards and notices"
+    "what": "hospital direction boards and notices; SS-07 the blue municipal plates and the resident notice board"
    },
    {
     "kind": "plot_cart_tea",
@@ -4725,6 +6168,89 @@
      "SS-03"
     ],
     "what": "a dog asleep at the steps (nalini_nagar_market.md C2)"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "owner_upload",
+    "zones": [
+     "SS-07",
+     "RL-03"
+    ],
+    "what": "SS-07 cars along the kerb; RL-03 the car park jam"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "owner_upload",
+    "zones": [
+     "SS-07",
+     "RL-03"
+    ],
+    "what": "SS-07 cars along the kerb; RL-03 the car park jam"
+   },
+   {
+    "kind": "parked_suv",
+    "source": "owner_upload",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "RL-03 the car park jam"
+   },
+   {
+    "kind": "parked_taxi",
+    "source": "owner_upload",
+    "zones": [
+     "SS-07"
+    ],
+    "what": "SS-07 a taxi at the kerb (C6)"
+   },
+   {
+    "kind": "veg_tree_rain_tree",
+    "source": "code_model",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "RL-03 the big shade tree at the lane mouth (C6)"
+   },
+   {
+    "kind": "kit_ac",
+    "source": "code_model",
+    "zones": [
+     "SS-07",
+     "RL-03"
+    ],
+    "what": "SS-07 air conditioners in the flat windows; RL-03 air conditioners on the upper fronts"
+   },
+   {
+    "kind": "kit_stack",
+    "source": "code_model",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "RL-03 boards stacked up the facades (C5)"
+   },
+   {
+    "kind": "kit_upboards",
+    "source": "code_model",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "RL-03 upper floor boards"
+   },
+   {
+    "kind": "kit_awning",
+    "source": "code_model",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "RL-03 awnings over the doors and the cafe"
+   },
+   {
+    "kind": "kit_arcade",
+    "source": "code_parametric",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "RL-03 the covered walks of the U"
    }
   ],
   "polish": [
@@ -4763,6 +6289,51 @@
      "SS-02"
     ],
     "what": "the roof over the Fauji Market lanes (a tin or concrete cover on posts over a 3 to 6 m lane); until then stall_tarp"
+   },
+   {
+    "kind": "kerb_paint_stripes",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "SS-07"
+    ],
+    "what": "the kerb painted in black and yellow bands along Rangrez Gali (rangrez_gali.md C1, C2, C4): a paint parameter of road_kerb; until then road_kerb plain"
+   },
+   {
+    "kind": "animal_monkey",
+    "source": "code_model",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "SS-07"
+    ],
+    "what": "small monkeys on the window sills and the court walls (rangrez_gali.md C3); until then none (animal_pigeon on the sills)"
+   },
+   {
+    "kind": "cafe_bistro_set",
+    "source": "code_model",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "cafe tables with two to four chairs and a menu stand on the paving at the hub door; until then plot_bench"
+   },
+   {
+    "kind": "veg_creeper_wall",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "creepers over a shop front and its air conditioner (nawab_market.md C1); until then veg_bush_bougainvillea"
+   },
+   {
+    "kind": "valet_stand",
+    "source": "code_model",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-03"
+    ],
+    "what": "a valet podium with a key board and an umbrella at the car park mouth (nawab_market.md C7); until then plot_stand_sign and traffic_cone"
    }
   ],
   "trades_new": [
@@ -4828,8 +6399,17 @@
     "zones": [
      "SS-03"
     ]
+   },
+   {
+    "trade": "records",
+    "area": "nawab_market",
+    "card": "tex_room_nawab_market_records_net",
+    "night": "tex_room_nawab_market_records_night",
+    "zones": [
+     "RL-03"
+    ]
    }
   ],
-  "_trades": "New trades of part 1: SS-01 photocopy, lab and lodge (area aiims_gates), SS-02 craft, food_counter and provisions (area fauji_haat), SS-03 trinkets (area nalini_nagar_market). Each has a card tex_room_<area>_<trade>_net and _night, registered by the B14 props round; the rest use the library cards (chemist, cloth, shoes, tailor, dryfruit, tea_stall) and the PD-02 eatery card."
+  "_trades": "New trades of part 1: SS-01 photocopy, lab and lodge (area aiims_gates), SS-02 craft, food_counter and provisions (area fauji_haat), SS-03 trinkets (area nalini_nagar_market). Each has a card tex_room_<area>_<trade>_net and _night, registered by the B14 props round; the rest use the library cards (chemist, cloth, shoes, tailor, dryfruit, tea_stall) and the PD-02 eatery card. Part 2: RL-03 records (area nawab_market) is the one new trade; SS-07 uses the batch provisions card and the library tea_stall card; RL-03 uses cards planned by other batches (cp_inner_circle cafe, chandni_chowk_galis boutique and bakery, ito flowers, paharganj_station laundry) and the library bookshop and chemist cards."
  }
 }
