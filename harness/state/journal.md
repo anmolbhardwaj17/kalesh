@@ -1443,3 +1443,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 20:05 [P2-322] skipped: Superseded by plan P2-697 (owner 2026-11-28: 'i feel we should make main character frm this only, this seems much better than tripo'): the leads are rebuilt on MakeHuman bodies in P2-721 to P2-723, so the Tripo look diagnosis is not needed.
 - 2026-11-28 20:05 [P2-291] skipped: Superseded by plan P2-697: the 20 Nov Tripo lead models retire (P2-723); the gait limits (walk and sprint slide under 5 percent, rate 0.9 to 1.15) are acceptance lines of P2-721, P2-722 and P2-723 on the new bodies.
 - 2026-11-28 20:05 [P3-010] deps now: P3-004, P2-289, P2-724
+- 2026-11-28 20:05 [P2-375] deps now: P2-374, P2-724

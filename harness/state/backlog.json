@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:35:22.239Z",
+  "updated": "2026-11-28T14:35:25.604Z",
   "phases": [
     {
       "id": "P0",
@@ -17605,7 +17605,8 @@
         "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
       ],
       "deps": [
-        "P2-374"
+        "P2-374",
+        "P2-724"
       ],
       "agent": "orchestrator",
       "priority": 1,
