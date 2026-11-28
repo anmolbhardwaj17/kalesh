@@ -30,6 +30,7 @@ const STALE_S := 30.0
 const AHEAD_M := 750.0
 ## module_library.gd TEX_DIR
 const TEX_DIR := "res://world/kits/textures/"
+const BootPreload := preload("res://core/boot_preload.gd")
 
 ## the grace in use (GRACE_S; tests set 0)
 var grace_s := GRACE_S
@@ -40,6 +41,10 @@ var _lib_ref: WeakRef
 var common: PackedStringArray
 ## kit -> "loading" | "in"
 var state := {}
+## (P2-698) False in a headless run (BootPreload.threads_make_resources): the loader's threads would make the kit's
+## textures while the main thread makes its own, and the dummy renderer's texture RID owner is not thread safe. Then
+## `tick` loads a wanted kit at once on the main thread.
+var threaded: bool = BootPreload.threads_make_resources()
 ## kit -> the msec it was last wanted
 var last_want := {}
 ## the counters of info()
@@ -232,10 +237,13 @@ func _tick() -> void:
 	for kit: String in w:
 		last_want[kit] = now
 		if not state.has(kit):
+			loads += 1
+			if not threaded:
+				_bind_now(kit)  # (P2-698) headless: loaded here, on the main thread
+				continue
 			for p: String in paths(kit):
 				ResourceLoader.load_threaded_request(p, "", false, ResourceLoader.CACHE_MODE_REUSE)
 			state[kit] = "loading"
-			loads += 1
 	for kit: String in state.keys():
 		if state[kit] == "loading":
 			var done := true

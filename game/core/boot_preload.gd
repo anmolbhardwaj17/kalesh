@@ -7,8 +7,9 @@
 ## (P2-518) The parked vehicle models (VehicleSet.warm, 0.4 s on the main thread in the plot dressing's setup before) load
 ## on a Thread of their own from the same moment, and `pending` waits for it with frames running: a load that needs a
 ## renderer flush finishes on the next frame and never hangs the boot (P2-216; test_worker_safety.gd proves the warm
-## runs with the main thread spinning). The plot dressing's own warm then reads the cache. (P2-695) Not headless: there
-## the warm stays on the main thread (threads_make_resources). Static, main thread only.
+## runs with the main thread spinning). The plot dressing's own warm then reads the cache. (P2-695, P2-698) Not headless:
+## there the warm stays on the main thread and the files load on it in `start` (threads_make_resources). Static, main
+## thread only.
 extends RefCounted
 
 const PropKinds := preload("res://world/props/prop_kinds.gd")
@@ -59,8 +60,21 @@ static func start(dir: String) -> int:
 	_t0 = Time.get_ticks_msec()
 	_ms = -1
 	_warm_ms = -1
-	for p: String in _paths:
-		ResourceLoader.load_threaded_request(p)
+	var n := _paths.size()
+	if threads_make_resources():
+		for p: String in _paths:
+			ResourceLoader.load_threaded_request(p)
+	else:
+		# (P2-698) headless the files load here, on the main thread: the loader's threads make the models' meshes and
+		# the images' textures, and the dummy renderer's RID owners are not thread safe (test_boot_preload.gd broke a
+		# main thread texture about 1 run in 4 while the threaded loads ran)
+		for p: String in _paths:
+			var r := ResourceLoader.load(p)
+			if r != null:
+				_held.append(r)
+		_files = _held.size()
+		_ms = Time.get_ticks_msec() - _t0
+		_paths = PackedStringArray()
 	if not "--vehicle-models=off" in OS.get_cmdline_user_args() and not _off("parked") and threads_make_resources():
 		var vs: GDScript = load("res://vehicles/vehicle_set.gd")
 		_warm = Thread.new()
@@ -68,7 +82,7 @@ static func start(dir: String) -> int:
 			var t := Time.get_ticks_msec()
 			vs.warm("parked")
 			return Time.get_ticks_msec() - t, Thread.PRIORITY_NORMAL)
-	return _paths.size()
+	return n
 
 
 ## True while a started load still runs (and WAIT_MS has not passed). Never blocks: call it once a frame. When all are
@@ -100,6 +114,9 @@ static func pending() -> bool:
 ## parked warm makes each model's atlas ImageTexture and its meshes while the main thread makes its own (a texture
 ## made at the same moment came back broken: 'Parameter "t" is null' in texture_2d_initialize, about 1 headless city
 ## boot in 10). Headless, the plot dressing warms them on the main thread (plot_dress.gd). Windowed renderers are safe.
+## (P2-698) Headless the preload's files load on the main thread too (start), the crowd's bodies are not prefetched
+## (crowd_bodies.gd), the kit residency loads a kit on its tick (kit_residency.gd), and the far rings' worker reads only
+## the arrays while the main thread makes the mesh (far_ring.gd).
 static func threads_make_resources() -> bool:
 	return DisplayServer.get_name() != "headless"
 

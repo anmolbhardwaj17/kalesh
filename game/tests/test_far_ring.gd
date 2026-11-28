@@ -5,8 +5,13 @@ extends RefCounted
 
 const FarRing := preload("res://world/systems/far_ring.gd")
 const RingPlan := preload("res://world/streaming/ring_plan.gd")
+const Check := preload("res://tests/check.gd")
+## (P2-698) Far cells the threads test reads at once, and the meshes the main thread makes each frame meanwhile.
+const READS := 96
+const MAIN_PER_FRAME := 300
 
 var t
+var tree: SceneTree
 
 
 ## One quad 2 m by 3 m at y 1 facing up, from origin (250, 210, -500), coloured (200, 100, 50).
@@ -54,7 +59,8 @@ func test_kfl1_reads_back() -> void:
 	t.ok(r.origin == Vector3(250, 210, -500) and int(r.tris) == 2, "origin and triangle count (%s, %d)" % [r.origin, r.tris])
 	t.ok(mesh.get_surface_count() == 1 and mesh.surface_get_array_index_len(0) == 6, "one surface of 6 indices")
 	var aabb := mesh.get_aabb()
-	t.ok(aabb.position.is_equal_approx(Vector3(0, 1, 0)) and aabb.size.is_equal_approx(Vector3(2, 0, 3)), "the quad's box is 2 m by 3 m at y 1 (%s)" % aabb)
+	# (P2-698: the engine pads a flat box's height to 0.00001 m, so it is compared within a millimetre)
+	t.ok(aabb.position.is_equal_approx(Vector3(0, 1, 0)) and aabb.size.distance_to(Vector3(2, 0, 3)) < 0.001, "the quad's box is 2 m by 3 m at y 1 (%s)" % aabb)
 	var arrays := mesh.surface_get_arrays(0)
 	var col: PackedByteArray = arrays[Mesh.ARRAY_CUSTOM0]
 	t.ok(col.size() == 16 and col[0] == 200 and col[1] == 100 and col[2] == 50, "the colour rides in CUSTOM0 as bytes")
@@ -75,3 +81,53 @@ func test_edge_and_rings() -> void:
 	# the shells ring reaches past the edge where the skyline takes over, so every point inside the edge has its shell
 	t.ok(FarRing.EDGE_M + 50.0 <= float(RingPlan.RINGS[RingPlan.RING_SHELLS].radius), "the shells ring (%d m) covers the edge (%d m)" % [RingPlan.RINGS[RingPlan.RING_SHELLS].radius, FarRing.EDGE_M])
 	t.ok(FarRing.EDGE_M > float(RingPlan.RINGS[RingPlan.RING_FULL].radius) + 125.0, "the edge lies past the full ring and its hysteresis")
+
+
+## (P2-698) Headless (the dummy renderer, servers/rendering/dummy) the far rings make no mesh on a worker. Its mesh RID
+## owner is not thread safe: a mesh made on a worker while another thread makes one comes back as a RID that no longer
+## resolves ('Attempting to initialize the wrong RID', 'Parameter "m" is null' in mesh_add_surface), and the node that
+## draws it logs 'unimplemented base type'. The city's style=none scenarios (auto_top, scooter_top) boot the far rings
+## headless: 10 such errors about 1 parallel quick in 10. Headless the worker reads the file and its arrays, and the
+## main thread makes the mesh (far_ring.gd _collect); windowed the worker still makes it (the real renderer is safe).
+func test_headless_far_meshes_stay_on_the_main_thread() -> void:
+	var path := Check.tmp_dir("far_ring_threads") + "cell.kfl"
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_buffer(_quad_bytes())
+	f.close()
+	var ring: Node3D = FarRing.new()
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3.ZERO, Vector3.RIGHT, Vector3.UP])
+	var made: Array[ArrayMesh] = []
+	# the boot's case: the shells' reads run on the pool while the main thread makes the city's meshes
+	for i in READS:
+		ring._load(RingPlan.RING_SHELLS, Vector2i(i, 0), path)
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 20000:
+		for i in MAIN_PER_FRAME:
+			var m := ArrayMesh.new()
+			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			made.append(m)
+		var busy := false
+		for k: Variant in ring._jobs:
+			busy = busy or not WorkerThreadPool.is_task_completed(ring._jobs[k])
+		if not busy:
+			break
+		await tree.process_frame
+	for k: Variant in ring._jobs:
+		WorkerThreadPool.wait_for_task_completion(ring._jobs[k])
+	ring._jobs.clear()
+	var results: Array = ring._ready_list
+	var off_main := results.filter(func(r: Dictionary) -> bool: return r.mesh != null).size()
+	t.ok(results.size() == READS, "every far read finished (%d of %d)" % [results.size(), READS])
+	t.ok(off_main == 0, "headless, no far mesh was made on a worker (%d of %d were)" % [off_main, results.size()])
+	# the main thread makes them from the worker's arrays, as _collect does
+	var far: Array[ArrayMesh] = []
+	for r: Dictionary in results:
+		far.append(r.mesh if r.mesh != null else FarRing.mesh_of(r.get("arrays", [])))
+	var broken := 0
+	for m: ArrayMesh in made + far:
+		if m == null or RenderingServer.mesh_get_surface_count(m.get_rid()) != 1:
+			broken += 1
+	t.ok(broken == 0, "every mesh made while the far reads ran resolves in the renderer (%d of %d broken)" % [broken, made.size() + far.size()])
+	ring.free()

@@ -21,7 +21,15 @@ var tree: SceneTree
 ## city scene and the look set up). Every texture the main thread made must still resolve in the renderer.
 func test_main_thread_textures_stay_whole_while_the_preload_runs() -> void:
 	VehicleSet.VehicleModels.clear()
-	BootPreload.start(TEST_TILES)
+	var paths := BootPreload.paths_for(TEST_TILES)
+	var n := BootPreload.start(TEST_TILES)
+	# (P2-698) headless the files load on the main thread in start: no request reaches the loader's threads, whose
+	# models and images made meshes and textures while the main thread made its own (a broken texture 1 run in 4)
+	var threaded := 0
+	for p: String in paths:
+		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			threaded += 1
+	t.ok(threaded == 0 and n == paths.size(), "headless, none of the %d preload files went to the loader's threads (%d did)" % [n, threaded])
 	var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)

@@ -10,6 +10,7 @@
 extends Node3D
 
 const Looks := preload("res://characters/crowd/crowd_looks.gd")
+const BootPreload := preload("res://core/boot_preload.gd")
 const SHADER := preload("res://characters/crowd/crowd_body.gdshader")
 const DATA := "res://data/people/bodies.json"
 ## Metres of hysteresis at a detail level's line, and how many people are checked for their level each tick.
@@ -58,7 +59,11 @@ var _cone_cos := -2.0
 
 ## (P2-517) Starts loading every built body on the engine's loader threads (at the world's start), so the first zone
 ## that wakes takes them ready: loading them on the wake's tick took about 60 ms in one frame as a car came into PD-01.
+## (P2-698) Not headless: the loader's threads would make the bodies' meshes off the main thread (BootPreload
+## threads_make_resources); there `_built` loads a body when its zone wakes.
 static func prefetch() -> void:
+	if not BootPreload.threads_make_resources():
+		return
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA)) if FileAccess.file_exists(DATA) else null
 	if not (data is Dictionary):
 		return
