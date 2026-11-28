@@ -81,6 +81,7 @@ const SUITES := [
 	"res://tests/test_grey.gd",
 	"res://tests/test_cine_path.gd",
 	"res://tests/test_cine_shot.gd",
+	"res://tests/test_cine_framing.gd",
 	"res://tests/test_materials.gd",
 	"res://tests/test_props.gd",
 	"res://tests/test_dressing.gd",
