@@ -1,0 +1,62 @@
+{
+  "_doc": "Body suv_rangeela (P2-569): the Maroota Rangeela, parody of the Range Rover Sport (second generation, L494, the 2018 facelift, 3.0 V6 diesel, 8-speed automatic, permanent four wheel drive), the owner's own downloaded car. No real brand mark anywhere: the maker's word on the bonnet lip and the tailgate and the two model badges are erased and the Maroota mark covers the tailgate's. The file has no interior: the glass is dark privacy glass and the cabin is a stand-in to build (FOLLOW-UP). The imported body (pack, needs) is written by the body intake (node tools/vehicles/build.mjs --body suv_rangeela, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "suv_rangeela",
+  "name": "Maroota Rangeela",
+  "make": "Maroota",
+  "model": "Rangeela",
+  "draw": "import",
+  "real_car": "Range Rover Sport L494 (2018 facelift, 3.0 TDV6 258 PS diesel, 8-speed automatic, four wheel drive)",
+  "sheet": {
+    "_doc": "Dimension sheet (P2-569), the L494 Range Rover Sport. Every number names its page and the date it was read; a number no page gave is marked proxy with where it came from. The en.wikipedia page's L494 part came back only as a summary (not quoted): the numbers are from the de.wikipedia infobox and its Technische Daten table.",
+    "length_m": {"value": 4.879, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (Range Rover Sport II infobox \"Länge 4850–4879 mm\"; the upper figure, the facelift car; the file measures 4.87 m)", "read": "2026-11-28"},
+    "width_m": {"value": 1.983, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (infobox \"Breite 1983 mm\", without mirrors; the file measures 2.17 m with them)", "read": "2026-11-28"},
+    "height_m": {"value": 1.803, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (infobox \"Höhe 1780–1803 mm\"; the file measures 1.81 m)", "read": "2026-11-28"},
+    "wheelbase_m": {"value": 2.923, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (infobox \"Radstand 2923 mm\")", "read": "2026-11-28"},
+    "track_front_m": {"value": 1.69, "proxy": true, "source": "not on en or de.wikipedia; 1,690 mm is the commonly printed L494 front track (no page read); the file is measured", "read": "2026-11-28"},
+    "track_rear_m": {"value": 1.685, "proxy": true, "source": "not on en or de.wikipedia; 1,685 mm is the commonly printed L494 rear track (no page read)", "read": "2026-11-28"},
+    "ground_clearance_m": {"value": 0.213, "proxy": true, "source": "not on either page for the L494 (en gives 172 and 227 mm only for the first generation); 213 mm, the commonly printed air suspension standard height, as a stand-in", "read": "2026-11-28"},
+    "tyre": {"value": "275/45 R21", "radius_m": 0.39, "width_m": 0.275, "rim": "21 in alloy (the file's five split spoke wheel)", "proxy": true, "source": "not quoted on either page for the normal models (the en.wikipedia summary names 275/45 R21 for the SVR); radius = (533.4 + 2 x 123.75) / 2 mm; the file's wheel measures 0.412 m and is fitted to it (wheels.fit)", "read": "2026-11-28"},
+    "kerb_mass_kg": {"value": 2115, "proxy": true, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (infobox \"Leergewicht 2083–2471 kg\", no figure per engine); 2,115 kg is the commonly printed TDV6 figure inside that range (no page read)", "read": "2026-11-28"},
+    "power_kw": {"value": 190, "rpm": 4000, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (Technische Daten, TDV6: \"190 kW (258 PS) bei 4000/min\")", "read": "2026-11-28"},
+    "torque_nm": {"value": 600, "rpm": 2000, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (Technische Daten, TDV6: \"600 Nm bei 2000/min\"; the table's merged cells leave the column a likely match)", "read": "2026-11-28"},
+    "gearbox": {"value": "8-speed automatic, permanent four wheel drive", "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (\"8-Gang-Automatikgetriebe\", \"Allradantrieb\")", "read": "2026-11-28"},
+    "gear_ratios": {"value": null, "source": "not on en or de.wikipedia", "read": "2026-11-28", "proxy": {"ratios": [4.71, 3.14, 2.11, 1.67, 1.29, 1.0, 0.84, 0.67], "reverse": 3.3, "final": 3.73, "source": "the ZF 8HP70's commonly printed ratios and the TDV6 L494's commonly printed final drive (no page read)"}},
+    "zero_100_s": {"value": 7.6, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (Technische Daten, the diesel row \"8,3 s, 7,9 s, 7,6 s, 7,2 s\"; 7.6 s the likely TDV6 cell of merged cells)", "read": "2026-11-28"},
+    "top_speed_kmh": {"value": 209, "source": "https://de.wikipedia.org/wiki/Range_Rover_Sport (Technische Daten, \"209 km/h\", merged diesel cells)", "read": "2026-11-28"},
+    "braking_m": {"value": null, "source": "not found on en or de.wikipedia", "read": "2026-11-28"}
+  },
+  "licence": {
+    "_doc": "The raw file: the owner's own download (assets_inbox/vehicles_raw/owner_2026-11-27/Range_Rover_Sports_2018__.Blend_/Range_Rover_Sports_2018__.Blend_.zip, main checkout, gitignored), converted by P2-566 to range_rover_sports_2018_blend.glb; its tyre and carbon maps come in Texture/Texture.zip (TexturesCom maps). The .blend names no author or licence; the game uses only its shape, every brand mark removed.",
+    "raw_file": "assets_inbox/vehicles_raw/owner_2026-11-27/Range_Rover_Sports_2018__.Blend_/range_rover_sports_2018_blend.glb",
+    "verdict": "the owner's file for the owner's game; author and licence to confirm before any public build"
+  },
+  "pack": "suv_rangeela",
+  "needs": {
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body suv_rangeela (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table. The dimension sheet with its sources is the sheet block; the code body's traced needs are in git history.",
+    "wheelbase_m": 2.943,
+    "track_front_m": 1.688,
+    "track_rear_m": 1.688,
+    "sill_clearance_m": 0.315,
+    "mass_kg": 1355,
+    "mass_centre": {
+      "height_m": 0.68,
+      "behind_front_axle_m": 1.4
+    },
+    "box_m": [1.964, 1.496, 4.879],
+    "drag_area_m2": 1.246,
+    "arch_radius_m": 0.427,
+    "arch_centre_up_m": 0.058,
+    "tyre_radius_m": 0.39,
+    "tyre_width_m": 0.275,
+    "front_overhang_m": 0.87,
+    "rear_overhang_m": 1.065,
+    "exhaust_exit_m": [-0.46, 0.5, 0.02]
+  },
+  "pack_source": {
+    "kind": "import",
+    "map": "suv_rangeela",
+    "file": "public/assets/vehicles/packs/suv_rangeela.glb",
+    "licence": "not stated: the owner downloaded the file (2026-11-27) and the .blend names no author or licence; to confirm before a public build",
+    "credit": "Vehicle model \"owner_2026-11-27/Range_Rover_Sports_2018__.Blend_/range_rover_sports_2018_blend.glb\" by unknown, changed: split into parts, simplified, repainted, badges and names removed"
+  }
+}

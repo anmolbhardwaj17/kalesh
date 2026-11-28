@@ -305,6 +305,13 @@
       "licence": "not stated: the owner downloaded the file (2026-11-27) and the .blend names no author or licence; to confirm before a public build",
       "source": "",
       "since": "P2-335"
+    },
+    {
+      "id": "body_suv_rangeela",
+      "text": "Vehicle model \"owner_2026-11-27/Range_Rover_Sports_2018__.Blend_/range_rover_sports_2018_blend.glb\" by unknown, changed: split into parts, simplified, repainted, badges and names removed; in game as the body suv_rangeela",
+      "licence": "not stated: the owner downloaded the file (2026-11-27) and the .blend names no author or licence; to confirm before a public build",
+      "source": "",
+      "since": "P2-335"
     }
   ]
 }
