@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T03:56:34.989Z",
+  "updated": "2026-11-28T04:00:42.027Z",
   "phases": [
     {
       "id": "P0",
@@ -21100,13 +21100,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-26T22:07:31.284Z",
       "type": "tooling",
       "lane": "reel",
-      "started": "2026-11-28T02:57:14.100Z"
+      "started": "2026-11-28T02:57:14.100Z",
+      "done": "2026-11-28T04:00:42.012Z",
+      "summary": "Reel scout with numbers (round 1): game/cine/framing.gd measures the subject's screen box from its level-0 silhouette (height percent, margins, horizon tilt), moving agents in view and whether ground past the streamed tiles shows; reel.mjs scout writes stills at every key in 9:16 and 16:9, scout.json and a sheet; reel.mjs lint refuses a plan with no scout or a stale one. India Gate hook k0 13.6 percent and gate k0 20.8 (audit 13 and 20); movers 14 and 22 with life on, 0 off at pd01_market_fp_n; world_edge true past the tiles, false in the corridor; 6 keys in both shapes 26 s. Checked (orchestrator, merged with main): scout and cleanup tests 13 passed, a wrong flag exits 1, full Godot suite 560 passed. Left: end-key heights off the audit (28.8 vs 21), first 9:16 still missing near props, zones.json tiles not on the bent map (round 2).",
+      "commit": "1a57ad027"
     },
     {
       "id": "P2-490",
