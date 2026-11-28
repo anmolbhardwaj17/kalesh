@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:35:15.003Z",
+  "updated": "2026-11-28T14:35:18.743Z",
   "phases": [
     {
       "id": "P0",
@@ -14087,7 +14087,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Plan P2-697: crowd models come from the owner's MakeHuman bodies (P2-700 to P2-720); the crowd cards of this task are not needed. Police and thugs wear the P2-718 uniforms and the shared wardrobe."
+      ],
       "created": "2026-11-19T22:45:37.232Z",
       "model": "sonnet",
       "type": "art",
