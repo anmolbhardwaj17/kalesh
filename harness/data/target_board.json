@@ -12034,10 +12034,8 @@
    "zones": [
     "GG-01"
    ],
-   "areas": [
-    "cyber_adda"
-   ],
-   "note": "Own target of GG-01 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-in, the open-air food and bar court of DLF Cyber Hub between the glass towers of Cyber City, Gurugram. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-01 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-in, the open-air food and bar court of DLF Cyber Hub between the glass towers of Cyber City, Gurugram. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-602: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json gg01 until the fronts task draws cyber_adda.)",
    "lights": {
     "day": {
      "frames": [
@@ -12243,10 +12241,8 @@
    "zones": [
     "GG-02"
    ],
-   "areas": [
-    "cyber_city_towers"
-   ],
-   "note": "Own target of GG-02 (P2-592). Real place: the Cyber City office estate in Gurugram, with Rapid Metro on a viaduct beside it. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-02 (P2-592). Real place: the Cyber City office estate in Gurugram, with Rapid Metro on a viaduct beside it. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-602: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json gg02 until the fronts task draws cyber_city_towers.)",
    "lights": {
     "day": {
      "frames": [
@@ -12390,7 +12386,57 @@
      "wanted": "A dated 2019 or later dusk photo of the towers with lit windows."
     },
     "night": {
-     "open": "No free dated night photo of Cyber City found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "gg02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "Lit towers against the dark from above: the bar for the estate at night and the crown on the skyline.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "acc54efaee272c6bb51d1871bf1132cb43d3f75981ea66aff80c7596df9f0db7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night with street lights and headlights: the bar for the wide road at night.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "gg02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/GG-01/night_p3_dlf-cyberhub-gurgaon_157ff108.jpg",
+       "title": "DLF CyberHub Gurgaon.jpg",
+       "date": "2026-10-02",
+       "author": "ADARSH23456789",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:DLF_CyberHub_Gurgaon.jpg",
+       "why": "STAND-IN for the light only (P2-602): the towers of the same estate at night above the GG-01 court (2026-10-02), grid-lit windows and a lit screen; take the tower light, not the court.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "157ff108b9f0b36ee5c3ff27039eac6242f37e382d3d4eb82bfab11da83857de",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the Cyber City towers from the road, with lit windows and crowns (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -12402,10 +12448,8 @@
    "zones": [
     "GG-03"
    ],
-   "areas": [
-    "jhatpat_gali"
-   ],
-   "note": "Own target of GG-03 (P2-592). Invented place (block sheet nameKind invented), photographed at stand-ins: its real model is the service lane and roadside strip behind the towers where delivery riders wait, on the Old Delhi Gurgaon Road (a 2018 street series). Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-03 (P2-592). Invented place (block sheet nameKind invented), photographed at stand-ins: its real model is the service lane and roadside strip behind the towers where delivery riders wait, on the Old Delhi Gurgaon Road (a 2018 street series). Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-602: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json gg03 until the fronts task draws jhatpat_gali.)",
    "lights": {
     "day": {
      "frames": [
@@ -12496,10 +12540,110 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of a rider lane found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "gg03_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/16c_simmet-alley-stalls_gta.jpg",
+       "game": "GTA V",
+       "shot": "16c",
+       "why": "Stalls in an alley with small lights: the bar for the carts and kiosks as the lights come on.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "022f9ab081336051f38f2c5c94dbb385db0dca676937603ab1789470fca27c74",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg03_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "Dusk light on a street: the bar for the colour of the evening rush.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "gg03_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-02/dusk_p1_lane-vegetable-cart.jpg",
+       "title": "Door to door vegetable seller, Shahdara, Delhi.jpg",
+       "date": "2023-04-15",
+       "author": "Whispyhistory",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Door_to_door_vegetable_seller,_Shahdara,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-602): a Delhi house lane with a cart at dusk (2023, Shahdara), the haze and the first lights; take the light, not the houses.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "b6709c096322249068c8e552ce37f07436a2d2731311346d176cab7f6894258a",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of delivery riders waiting in a Gurugram service lane (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free dated night photo of a rider lane found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "gg03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: dark walls, a few warm windows and pools of light: the bar for the lane behind the towers.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A narrow lane lit by strips and signs: the bar for the lit kiosks and shop boards at 1.7 m.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-01/night_p2_sweet-shop-front.jpg",
+       "title": "Manohar Bikaneri Krishna Nagar Delhi IMG 20200102 192235 01.jpg",
+       "date": "2020-01-02",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Manohar_Bikaneri_Krishna_Nagar_Delhi_IMG_20200102_192235_01.jpg",
+       "why": "STAND-IN for the light only (P2-602): a lit shop front in east Delhi at night (2020), bare tubes and a glowing board; take the shop light, not the trade.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "72a9b46a028c796ac56bac040db66ebb15edd240abc2009304e6062d49a4d2f6",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of a Gurugram delivery rider lane or dark kitchen row (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },

@@ -1,5 +1,5 @@
 {
- "_doc": "Blueprint of the drawn area jantar_mantar (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks, clear rings or restyle yet (the first CP-06 area task of plan_B5.json adds the restyle and rebakes), so the bake changes nothing. It holds the zone study place of Jantar Mantar and the protest road (P2-595 cp06), which the bake ignores. The batch delta of B5 is in janpath.json b5_delta.",
+ "_doc": "Blueprint of the drawn area jantar_mantar (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks, clear rings or restyle yet (the first CP-06 area task of plan_B5.json adds the restyle and rebakes), so the bake changes nothing. It holds the zone study place of Jantar Mantar and the protest road (P2-595 cp06), which the bake ignores. The batch delta of B5 is in janpath.json b5_delta. It also holds the B22 zone sheets of Cyber City (P2-602: places gg01, gg02, gg03 and the batch delta b22_delta), which have no drawn area yet (Gurugram lies far outside the pilot outline); each moves to its own blueprint (cyber_adda, cyber_city_towers, jhatpat_gali) in its fronts task (plan_B22.json). The bake ignores them.",
  "area": "jantar_mantar",
  "evidence": "jantar_mantar.md (current photos C1 to C16) and jantar_mantar_layout.md; the zone place below names its own photos",
  "blocks": [],
@@ -320,5 +320,1205 @@
    }
   ],
   "uses": "M12 (the cop's desk), M33 (the promotion at police HQ), M54 (the records basement), M56 (the protest at Jantar Mantar, Cop and Fixer); chain 11 ends here; protest and pickpocket calls"
+ },
+ "gg01": {
+  "_doc": "The GG-01 zone study (P2-602): Cyber Adda, an invented court of bars and restaurants between glass towers, photographed at its real stand-in, the open-air food and bar court of DLF Cyber Hub, Gurugram (cyber_adda.md C1 to C5). The court sits on the named path Cyber Adda (f1117762899, 75 m, on foot and scooter only) with the open-air stage (the anchor) and the bar with a terrace (the hub of M13) on it (GG.json places). Tiles -28_25 and -27_25 (x -7 to -6.5, y -6.5 to -6.25), not in the pilot set: the frame bake has roads and ground, no buildings. Kept in jantar_mantar.json (the smallest drawn blueprint that draws nothing) until B22-GG01-F draws cyber_adda. Confidence: medium (strong night frames 2019 and 2026; the day frame is 2013, form only).",
+  "zone": "GG-01",
+  "task": "P2-602",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/cyber_adda_layout_study.md (Plan [1] to [5]), cyber_adda.md (C1 to C5); the block sheet row GG-01; GG.json places and namedPaths; the GG-01 target frames (gg01_cyber_adda)",
+  "corridor": {
+   "x": [-7, -6.5],
+   "y": [-6.5, -6.25],
+   "lengthM": 1400,
+   "_note": "the court is in the east tile -27_25 (the walk from [-6.669, -6.333] to [-6.737, -6.302]); DLF Tower 10th Road runs north-south through it; the west tile -28_25 is office plots on the Underpass road under the Rapid Metro loop, NH-48 beyond the west edge"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "cyber_adda_walk": "f1117762899 (3.5 m, foot and scooter) from DLF Tower 10th Road at [-6.669, -6.333] north-west to [-6.737, -6.302], and f1088091729 to [-6.725, -6.274]",
+   "tower_10th_road": "f570896655 and f151988136 (3.5 m, real name DLF Tower 10th Road) from [-6.605, -6.218] south to the plot booms at [-6.706, -6.493] and [-6.717, -6.488]",
+   "west_streets": "R0735 Underpass (6.8 m), R0498 and R0909 (5 m) between NH-48 and the loop"
+  },
+  "section": {
+   "_doc": "Every walkable street of GG-01 inside its zone tiles (final_network.json, level 0, open to walkers; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: the photos and the area sheet; in_box_m: centre line metres in the zone tiles; tile: zone tiles it crosses; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "cyber_adda_walk",
+     "pieces": ["f1117762899.0", "f1088091729.0"],
+     "name": "the Cyber Adda walk (named path f1117762899, the inner lane of the court, GG.json namedPaths) and its north link f1088091729: stone paving, on foot and scooter only",
+     "access": {"car": false, "auto": false, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "walkway": [6, 12],
+      "canopy_height": [5, 6],
+      "veranda": [2, 3]
+     },
+     "photo": "gg01_night_p1 (2019-11-18, the court walkway by night, C2)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "bar and restaurant fronts 6 to 9 m wide, railed verandas 2 to 3 m out, LED edged boards, planters with trimmed shrubs, the curved steel and fabric canopy with lantern strings overhead (C2, C3, C4)"
+      }
+     ],
+     "width_m": 3.5,
+     "in_box_m": 107,
+     "tile": ["-27_25"]
+    },
+    {
+     "lane": "tower_10th_road",
+     "pieces": ["f570896655.0", "f570896655.1", "f570896655.2", "f570896655.3", "f570896655.4", "f570896655.5", "f570896655.6", "f1555015542.0", "f151988136.0", "f151988136.1", "f151988136.2", "f151988136.3", "f151988136.4", "f126197338.0", "f126197338.1", "f126197341.0", "f126197341.1", "f704791020.0", "f704791021.0", "f1081735661.0", "f661543647.0"],
+     "name": "DLF Tower 10th Road (real name in the map data) and its service loops round the court: 3.5 m two way lanes between tower plots, booms at the plot gates (GG.json closures)",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [3.5, 7],
+      "footway": [1.5, 3],
+      "forecourt": [10, 25]
+     },
+     "photo": "gg01_day_p1 (2013-10-21, the tower forecourt at the gate, C1; old: form only)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "glass towers 40 to 55 m 10 m back behind planters and forecourts, the surface car park with sedans, the guard booth and barricade at the court gate (C1)"
+      }
+     ],
+     "width_m": 3.5,
+     "in_box_m": 708,
+     "tile": ["-27_25"]
+    },
+    {
+     "lane": "west_streets",
+     "pieces": ["R0498", "R0735", "R0909", "R1254", "f151988173.0", "f151988173.1", "f570896655.10", "f1057517453.0", "f661348987.0", "f483037290.0"],
+     "name": "the west streets: the Underpass road R0735 (6.8 m one way), the tertiary R0498 and link R0909 (5 m one way) under the Rapid Metro loop, and the office plot lanes (3.5 m) off them",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [3.5, 7],
+      "footway": [1.5, 2.5]
+     },
+     "photo": "wanted (online search): a dated photo of the service roads by NH-48 at Cyber City",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "office plot walls and gates, the viaduct piers of the loop (confidence low: no photo of these streets)"
+      }
+     ],
+     "width_m": [3.5, 6.8],
+     "in_box_m": 778,
+     "tile": ["-28_25"]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "S1",
+    "side": "centre",
+    "x": [-6.735, -6.715],
+    "y": [-6.31, -6.292],
+    "what": "the anchor: the open-air stage on the court floor, 1 m up, a steel frame and a fabric roof over it, rows of seating in front, a lit backdrop panel (GG.json place [-6.725, -6.3])",
+    "buildings": "open_air_stage (B22 delta)",
+    "frontage": "the court floor",
+    "trades": [],
+    "evidence": "block sheet GG-01 anchor; layout study Plan [1]; C2, C3"
+   },
+   {
+    "id": "B1",
+    "side": "south",
+    "x": [-6.705, -6.675],
+    "y": [-6.338, -6.325],
+    "what": "the bar row on the south side of the walk: two storey bar and restaurant fronts 6 to 9 m wide in brick or dark panels, railed verandas, LED edged boards, the bar with a terrace (the hub of M13, GG.json place [-6.69, -6.33]) with a lit upper deck",
+    "buildings": "kit_glass_tower plinth with two storey bar fronts, 8 to 12 m",
+    "frontage": "verandas 2 to 3 m on the walk",
+    "trades": ["bar", "restaurant"],
+    "evidence": "gg01_night_p3 (2026-10-03, C4), gg01_night_p1 (2019-11-18, C2)"
+   },
+   {
+    "id": "B2",
+    "side": "north",
+    "x": [-6.735, -6.68],
+    "y": [-6.32, -6.3],
+    "what": "the north row: restaurants, a cafe, a food court with counters and shared seating, planters along the walk",
+    "buildings": "two storey fronts under the tower base",
+    "frontage": "planters and benches",
+    "trades": ["restaurant", "cafe", "eatery"],
+    "evidence": "gg01_night_p1 (2019-11-18, C2), gg01_night_p2 (2026-10-02, C3)"
+   },
+   {
+    "id": "T1",
+    "side": "both",
+    "x": [-6.75, -6.65],
+    "y": [-6.36, -6.27],
+    "what": "the glass towers round the court: 10 to 14 floors (40 to 55 m) with metal fins, set 10 m back behind planters; a lit screen billboard on one face",
+    "buildings": "kit_glass_tower, 40 to 55 m",
+    "frontage": "forecourt paving and planters",
+    "trades": [],
+    "evidence": "gg01_day_p1 (2013-10-21, C1, old: form only), gg01_night_p2 (2026-10-02, C3)"
+   },
+   {
+    "id": "G1",
+    "side": "east",
+    "x": [-6.672, -6.655],
+    "y": [-6.36, -6.335],
+    "what": "the court gate on DLF Tower 10th Road: the totem sign, the juice and snack cart, the guard booth, the folding barricade, the surface car park and the cab bay",
+    "buildings": "none (car park)",
+    "frontage": "the gate",
+    "trades": [],
+    "evidence": "gg01_day_p1 (2013-10-21, C1)"
+   },
+   {
+    "id": "R1",
+    "side": "south",
+    "x": [-6.7, -6.66],
+    "y": [-6.42, -6.37],
+    "what": "the terrace cafe raised in planting: a black steel pergola, a two level dark box cafe with a lit upper deck, palms and uplights",
+    "buildings": "two levels, 7 m",
+    "frontage": "a raised walk with picket fences",
+    "trades": ["cafe"],
+    "evidence": "gg01_dusk_p1 (2019-04-18, C5)"
+   },
+   {
+    "id": "W1",
+    "side": "both",
+    "x": [-7, -6.88],
+    "y": [-6.5, -6.28],
+    "what": "the west tile: office plots behind walls and booms on the Underpass road and the link streets, the Rapid Metro loop overhead",
+    "buildings": "office blocks 6 to 12 floors (backdrop)",
+    "frontage": "plot walls, gates",
+    "trades": [],
+    "evidence": "general knowledge (confidence low)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of GG-01: the open-air stage in the court, seen down the walk. Built in B22-GG01-A from open_air_stage and court_canopy_lanterns.",
+   "stage": {
+    "note": "GG.json places: Cyber Adda, the open-air stage in the court",
+    "at": [-6.725, -6.3],
+    "world": [-6103.4, 6767.2]
+   },
+   "bar_hub": {
+    "note": "GG.json places: the bar with a terrace (hub), on the south side of the walk",
+    "at": [-6.69, -6.33],
+    "world": [-6068.4, 6797.2]
+   },
+   "court_gate": {
+    "note": "the east mouth of the Cyber Adda walk on DLF Tower 10th Road",
+    "at": [-6.669, -6.333],
+    "world": [-6047.4, 6800.2]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "stage_down_walk",
+    "what": "the stage from gg01_walkway and gg01_stage",
+    "band": "the Cyber Adda walk within 60 m of [-6.725, -6.3]",
+    "rule": "no canopy post, kiosk or planter over 1.5 m on the walk axis in front of the stage"
+   }
+  ],
+  "wires": {
+   "_doc": "no overhead cables in the court; lantern and bulb strings across the walk at 4 to 5 m; cables only on the west streets"
+  },
+  "parking": {
+   "_doc": "the surface car park at the court gate with rows of sedans and a few scooters; valet bays at the bar row; the cab bay at the gate; no vehicle inside the court (scooters may pass on the walk by the signed access)"
+  },
+  "signage": {
+   "scripts": "English mostly, some Hindi",
+   "mix": "the layout study mix: 55 percent LED and lit boards, 25 percent blade signs, 10 percent menu stands, 10 percent notices; names from game/data/names/cyber_adda.json; no real brand"
+  },
+  "trades": {
+   "_doc": "The shop trades of GG-01, each with its room net card. New trades are named tex_room_<future area>_<trade>_net and _night after the area the fronts task draws (cyber_adda), not after jantar_mantar, so no rename is needed; registered by the B22 props round.",
+   "rows": [
+    {
+     "trade": "bar",
+     "card": "tex_room_cyber_adda_bar_net",
+     "night": "tex_room_cyber_adda_bar_night",
+     "new": true,
+     "what": "a bar: a long back-lit counter with bottles, high stools, a screen, warm low light; NEW",
+     "plots": ["B1"]
+    },
+    {
+     "trade": "restaurant",
+     "card": "tex_room_cyber_adda_restaurant_net",
+     "night": "tex_room_cyber_adda_restaurant_night",
+     "new": true,
+     "what": "a restaurant: tables with chairs, pendant lamps, a brick or panel wall, a pass to the kitchen; NEW",
+     "plots": ["B1", "B2"]
+    },
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "what": "a cafe (the B4 card)",
+     "plots": ["B2", "R1"]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "food court counters",
+     "plots": ["B2"]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b22_delta",
+   "props": ["open_air_stage", "court_canopy_lanterns", "kit_glass_tower"],
+   "shared": ["veg_palm", "led_string_facade", "sharbat_cart"],
+   "library": ["parked_scooter", "parked_sedan", "parked_taxi", "plot_guard_hut", "plot_booth", "plot_gate", "veg_bush_hedge", "kit_glow", "kit_blade"],
+   "polish": ["tower_totem_sign"]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both edges of the Cyber Adda walk (ring gg01_court) and of DLF Tower 10th Road and the west streets (ring gg01_road), and once at the places.",
+   "props": {
+    "court": {
+     "_doc": "per 100 m of the Cyber Adda walk",
+     "court_canopy_lanterns": [1, 1],
+     "_court_canopy_lanterns": "one continuous canopy run per 100 m of walk",
+     "led_string_facade": [4, 10],
+     "veg_planter_sapling": [6, 14],
+     "plot_bench": [4, 10],
+     "kit_glow": [8, 16],
+     "kit_blade": [2, 6],
+     "dustbin_street": [1, 3],
+     "lamp_street_pole": [0, 2]
+    },
+    "road": {
+     "_doc": "per 100 m of DLF Tower 10th Road and the west streets",
+     "parked_sedan": [4, 12],
+     "parked_taxi": [0, 3],
+     "parked_scooter": [2, 8],
+     "lamp_street_pole": [2, 4],
+     "veg_bush_hedge": [4, 12],
+     "plot_guard_hut": [0, 2],
+     "plot_gate": [0, 2],
+     "veg_palm": [0, 3]
+    },
+    "once": {
+     "gg01_stage": {
+      "open_air_stage": [1, 1],
+      "plot_bench": [6, 12],
+      "led_string_facade": [2, 4]
+     },
+     "gg01_court_gate": {
+      "sharbat_cart": [1, 1],
+      "plot_booth": [1, 1],
+      "plot_barricade": [1, 2],
+      "tower_totem_sign": [1, 1],
+      "parked_taxi": [1, 4]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json GG-01 rows",
+    "day": "STAND-IN day_p1 (2013-10-21, the forecourt by day, form only): office crowds at lunch, quiet court",
+    "dusk": "dusk_p1 (2019-04-18, the terrace cafe at dusk): the court filling",
+    "night": "night_p1 (2019-11-18), night_p2 (2026-10-02), night_p3 (2026-10-03): a strolling crowd until late, guards at the bar doors, riders and cabs at the gate",
+    "vehicles": "no car in the court; scooters may pass; cabs and riders at the gate"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json GG-01",
+   "names": ["gg01_top", "gg01_stage", "gg01_walkway", "gg01_bar_row", "gg01_court_gate", "gg01_tower_road", "gg01_cab_bay", "gg01_viaduct_west"]
+  },
+  "landmarks": {
+   "rapid_metro_loop": {
+    "what": "the Rapid Metro loop (GG.json footLayers GG-L1, 10 m up) over the west tile from [-6.96, -6.324] to [-7, -6.43]",
+    "owner": "P7-009 (Metro viaducts)",
+    "edge": true
+   }
+  },
+  "uses": {
+   "missions": ["M13"],
+   "also": "Chain 6. Late night fares (Act 2 stand: Cyber Adda at night). Chain 5 Reel Pinky."
+  }
+ },
+ "gg02": {
+  "_doc": "The GG-02 zone study (P2-602): the Cyber City office estate (real place) and Tower 9, the tower with the blue crown (invented crown on a real estate; the heist tower of M21 and M24) at [-6.61, -6.205] south of the Cyber City road, its basement ramp and tanker bay gate on the road at [-6.578, -6.19], the rooftop bar and parking ramps (M13) at [-6.6, -6.235], the Cyber City Rapid Metro gate at [-6.744, -6.072] (GG.json). Tiles -27_24, -26_24, -26_25, -26_23: an L inside box_km [-6.75, -6.25, -6.5, -5.75], whose hull also holds -27_23 (outside the zone) and -27_25 (GG-01), so every view and in-box length counts the zone tiles only. Not in the pilot set. Kept in jantar_mantar.json until B22-GG02-F draws cyber_city_towers. Confidence: medium (2019 and 2022 day frames; dusk 2015 form only; no night photo: a labelled stand-in).",
+  "zone": "GG-02",
+  "task": "P2-602",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/cyber_city_towers_layout_study.md (Plan [1] to [5]), cyber_city_towers.md (C1 to C6); the block sheet row GG-02; GG.json places, gates, metroGates and interchanges; the GG-02 target frames (gg02_cyber_city_towers)",
+  "corridor": {
+   "x": [-6.75, -6.25],
+   "y": [-6.5, -5.75],
+   "lengthM": 2600,
+   "_note": "the Cyber City road bends from the Rapid Metro gate corner [-6.72, -6.084] south-east to [-6.407, -6.324] and on south; the service roads R0755 and R0744 run beside it; Jhatpat Gali leaves at the bend [-6.395, -6.318]"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "cyber_city_road": "R0487, R0488, R0489 (20.4 m one way, secondary, game name Cyber City road)",
+   "service_roads": "R0755, R0741 to R0745, R0753, R1727, R1731 (5 m one way) and the ramps R0164, R0636, R0740, R1453",
+   "underpass": "R0733 (6.8 m) at ground level; R0734 and R0638 at level -1 (the underpass, not in the section)"
+  },
+  "section": {
+   "_doc": "Every walkable street of GG-02 inside its zone tiles (final_network.json, level 0, open to walkers; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: the photos and the area sheet; in_box_m: centre line metres in the zone tiles; tile: zone tiles it crosses; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "cyber_city_road",
+     "pieces": ["R0487", "R0488", "R0489"],
+     "name": "the Cyber City road (game name; real Sector Road to Sector 56): one 20.4 m one way carriageway in the signed map, the eight lane divided road of the photos",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [14, 21],
+      "median": [2, 4],
+      "footway": [2, 4],
+      "forecourt": [15, 25]
+     },
+     "photo": "gg02_day_p1 (2019-09-13, the estate road from a footbridge, C1)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "glass towers 60 to 150 m standing 15 to 25 m back behind forecourts and hedges, guard booths, a red billboard on a pole, painted bays (C1, C4)"
+      }
+     ],
+     "width_m": 20.4,
+     "in_box_m": 583,
+     "tile": ["-26_25", "-27_24"]
+    },
+    {
+     "lane": "service_roads",
+     "pieces": ["R0755", "R0741", "R0742", "R0743", "R0744", "R0745", "R0753", "R1727", "R1731", "R0164", "R0636", "R0740", "R1453"],
+     "name": "the service roads and ramps beside the Cyber City road (5 m one way): the tower backs, the ramp to the Rapid Metro gate and the slips",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [5, 7],
+      "footway": [1.5, 3]
+     },
+     "photo": "gg02_day_p2 (2022-03-04, a service lane below the Metro walkway, C3)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "podium walls, basement ramps and booms, scooters at booths, delivery bikes (C3, C4)"
+      }
+     ],
+     "width_m": 5,
+     "in_box_m": 1470,
+     "tile": ["-26_23", "-26_24", "-26_25", "-27_24"]
+    },
+    {
+     "lane": "underpass_road",
+     "pieces": ["R0733"],
+     "name": "the Underpass road at ground level before it dips under the interchange (R0733, 6.8 m one way; R0734 beyond is level -1 and left out)",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [6.5, 7.5]
+     },
+     "photo": "gg02_day_p4 (2015-12-28, the station box, a flyover wall and a concrete barrier, C5; old: form only)",
+     "rows": [
+      {"part": "both edges", "photos": "concrete barriers and a flyover wall, raw earth, the viaduct (C5)"}
+     ],
+     "width_m": 6.8,
+     "in_box_m": 38,
+     "tile": ["-26_23", "-27_24"]
+    },
+    {
+     "lane": "tower_lanes",
+     "pieces": ["f704796241.0", "f1381915172.0", "f151988136.0", "f570896655.0", "f661543647.0", "f1390866730.0"],
+     "name": "tower plot lanes (3.5 m) and the end of National Media Centre Road (6 m, tile -26_23)",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [3.5, 6]
+     },
+     "photo": "gg02_day_p3 (2022-03-24, a blue glass tower at the kerb, C4)",
+     "rows": [
+      {"part": "both edges", "photos": "hedges, guard booths, solar lamp poles, bays (C4)"}
+     ],
+     "width_m": [3.5, 6],
+     "in_box_m": 261,
+     "tile": ["-26_23", "-27_24"]
+    },
+    {
+     "lane": "jhatpat_west_end",
+     "pieces": ["GG-J1"],
+     "name": "the west end of Jhatpat Gali (GG-J1, drawn street of the signed map) from the bend of the Cyber City road to the GG-03 tile",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [4, 6]
+     },
+     "photo": "gg03_day_p1 (2018-11-11, a shop row by a service road, C1 of GG-03; old: clutter only)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "tower plot walls on the south, the first shops and bikes toward GG-03"
+      }
+     ],
+     "width_m": 5.5,
+     "in_box_m": 167,
+     "tile": ["-26_24", "-26_25"]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "T9",
+    "side": "south",
+    "x": [-6.625, -6.595],
+    "y": [-6.22, -6.19],
+    "what": "the anchor, Tower 9: a blue glass tower of about 30 floors (120 m) with a lit blue crown, a podium of 12 m with the cafeteria, the basement ramp and tanker bay gate on the Cyber City road, the counting room, control room and vault below (M21, M24, set pieces on the interior kit)",
+    "buildings": "kit_glass_tower, 120 m, blue crown",
+    "frontage": "forecourt 15 to 25 m behind a hedge, guard booth",
+    "trades": ["office_lobby", "cafe"],
+    "evidence": "block sheet GG-02 anchor; gg02_day_p3 (2022-03-24, C4); gg02_day_p2 (2022-03-04, C3)"
+   },
+   {
+    "id": "T10",
+    "side": "south",
+    "x": [-6.61, -6.59],
+    "y": [-6.245, -6.225],
+    "what": "the tower with the rooftop bar (M13): a glass tower with a lit roof canopy and its parking ramps on five levels",
+    "buildings": "kit_glass_tower with rooftop_bar_canopy, 80 m",
+    "frontage": "the ramp mouth on the service road",
+    "trades": ["office_lobby"],
+    "evidence": "block sheet GG-02 interiors; layout study Kiosks"
+   },
+   {
+    "id": "N1",
+    "side": "north",
+    "x": [-6.72, -6.55],
+    "y": [-6.17, -6.1],
+    "what": "the north towers on the road: angled tops, a drum shaped blue tower, podiums with a bank and ATM lobby and a cafe",
+    "buildings": "kit_glass_tower, 60 to 150 m",
+    "frontage": "forecourts and hedges, bays",
+    "trades": ["office_lobby", "bank", "cafe"],
+    "evidence": "gg02_day_p1 (2019-09-13, C1), gg02_day_p2 (2022-03-04, C3)"
+   },
+   {
+    "id": "S2",
+    "side": "south",
+    "x": [-6.55, -6.4],
+    "y": [-6.32, -6.22],
+    "what": "the south towers along the bend: golden sandstone and blue glass faces, forecourts, a bare lawn by the road",
+    "buildings": "kit_glass_tower, 60 to 100 m",
+    "frontage": "forecourts",
+    "trades": ["office_lobby"],
+    "evidence": "gg02_dusk_p1 (2015-12-14, C2, old: form only)"
+   },
+   {
+    "id": "M1",
+    "side": "west",
+    "x": [-6.75, -6.72],
+    "y": [-6.09, -6.05],
+    "what": "the Cyber City Rapid Metro gate: the station box on piers with a curved roof edge and a bilingual name board, the stair, the viaduct beside it (the station itself is P7-009 work)",
+    "buildings": "station box (edge item)",
+    "frontage": "concrete barriers and raw earth",
+    "trades": [],
+    "evidence": "gg02_day_p4 (2015-12-28, C5, old: form only)"
+   },
+   {
+    "id": "E1",
+    "side": "north",
+    "x": [-6.5, -6.25],
+    "y": [-6, -5.75],
+    "what": "tile -26_23: the low flats behind the estate seen from the towers (brick, water tanks, dishes) and the end of National Media Centre Road",
+    "buildings": "flats 4 floors (backdrop)",
+    "frontage": "walls",
+    "trades": [],
+    "evidence": "gg02_day_p5 (2017-06-15, C6, old: scale only)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of GG-02: Tower 9, the one with the blue crown, seen from the Cyber City road. Built in B22-GG02-A from kit_glass_tower with the crown.",
+   "tower9": {
+    "note": "GG.json places: Tower 9, the one with the blue crown",
+    "at": [-6.61, -6.205],
+    "world": [-5988.4, 6672.2]
+   },
+   "tower9_ramp": {
+    "note": "GG.json gates: Tower 9 basement ramp and tanker bay, on the Cyber City road (M21, M24)",
+    "at": [-6.578, -6.19],
+    "world": [-5956.4, 6657.2]
+   },
+   "rooftop_bar": {
+    "note": "GG.json places: rooftop bar and parking ramps (M13)",
+    "at": [-6.6, -6.235],
+    "world": [-5978.4, 6702.2]
+   },
+   "metro_gate": {
+    "note": "GG.json metroGates: Cyber City (Rapid Metro), not built",
+    "at": [-6.744, -6.072],
+    "world": [-6122.4, 6539.2]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "tower9_from_road",
+    "what": "Tower 9 and its blue crown from gg02_tower9 and gg02_cyber_city_road",
+    "band": "the Cyber City road from [-6.5, -6.255] to [-6.63, -6.158]",
+    "rule": "no billboard or gantry over the crown line; the crown is the brightest object on the skyline at 22:00"
+   }
+  ],
+  "wires": {"_doc": "no overhead cables on the estate; lamp poles and billboards on poles only"},
+  "parking": {
+   "_doc": "tower basement ramps, rows of bays at the kerb, scooters at the booths, delivery bikes on the service roads; no parking on the Cyber City road itself"
+  },
+  "signage": {
+   "scripts": "English and Hindi (Metro boards)",
+   "mix": "the layout study mix: 40 percent tower names, 30 percent billboards, 20 percent gate and ramp notices, 10 percent Metro boards; names from game/data/names/cyber_city_towers.json; no real brand"
+  },
+  "trades": {
+   "_doc": "The ground floor trades of GG-02 (office towers: few shops), each with its room net card; new cards named after the future area cyber_city_towers.",
+   "rows": [
+    {
+     "trade": "office_lobby",
+     "card": "tex_room_cyber_city_towers_office_lobby_net",
+     "night": "tex_room_cyber_city_towers_office_lobby_night",
+     "new": true,
+     "what": "a tower lobby behind glass: a reception desk, turnstiles, a guard, a stone floor, a big name wall; NEW",
+     "plots": ["T9", "T10", "N1", "S2"]
+    },
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "what": "the podium cafeteria (the B4 card)",
+     "plots": ["T9", "N1"]
+    },
+    {
+     "trade": "bank",
+     "card": "tex_room_chandni_chowk_main_bank_net",
+     "what": "a bank branch and ATM lobby (the PD-02 card)",
+     "plots": ["N1"]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b22_delta",
+   "props": ["kit_glass_tower", "parked_delivery_scooter", "jersey_barrier"],
+   "shared": ["rooftop_bar_canopy", "metro_stair_head", "sign_gantry"],
+   "library": ["parked_scooter", "parked_sedan", "plot_guard_hut", "plot_booth", "plot_gate", "veg_bush_hedge"],
+   "polish": ["solar_lamp_pole"]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both footways of the Cyber City road (ring gg02_road) and of the service roads (ring gg02_service), and once at the places.",
+   "props": {
+    "road": {
+     "_doc": "per 100 m of the Cyber City road footways",
+     "lamp_street_pole": [2, 4],
+     "veg_bush_hedge": [6, 16],
+     "veg_median_shrub": [6, 16],
+     "billboard_scaffold": [0, 1],
+     "plot_guard_hut": [0, 2],
+     "road_sign": [1, 3],
+     "solar_lamp_pole": [0, 2]
+    },
+    "service": {
+     "_doc": "per 100 m of the service roads",
+     "parked_scooter": [4, 12],
+     "parked_delivery_scooter": [2, 8],
+     "parked_sedan": [2, 8],
+     "plot_booth": [0, 2],
+     "plot_gate": [0, 2],
+     "jersey_barrier": [0, 6],
+     "lamp_street_pole": [1, 3]
+    },
+    "once": {
+     "gg02_tower9": {
+      "kit_glass_tower": [1, 1],
+      "plot_booth": [1, 1],
+      "plot_barricade": [1, 2],
+      "veg_bush_hedge": [4, 10]
+     },
+     "gg02_metro_gate": {
+      "metro_stair_head": [1, 1],
+      "jersey_barrier": [2, 6],
+      "sign_gantry": [0, 1]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json GG-02 rows",
+    "day": "day_p1 (2019-09-13), day_p3 (2022-03-24): a wide empty road, guards at the booths, few walkers",
+    "dusk": "STAND-IN dusk_p1 (2015-12-14, form and light only): the evening exit of office crowds",
+    "night": "STAND-IN gg01 night_p2 (2026-10-02, towers lit above the court): lit windows, an empty road, guards",
+    "vehicles": "cars and cabs, buses in the morning, delivery bikes on the service roads"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json GG-02",
+   "names": ["gg02_top", "gg02_tower9", "gg02_ramp", "gg02_cyber_city_road", "gg02_metro_gate", "gg02_service_lane", "gg02_rooftop_bar", "gg02_jhatpat_mouth"]
+  },
+  "landmarks": {
+   "cyber_city_interchange": {
+    "what": "the Cyber City junction (GG.json interchanges, centre [-6.76, -6.08], r 0.5 km): NH-48 flies over at +7 m for 1 km, the Cyber City road, the service roads and an underpass at -6 m (R0734, R0638) under it; centre 10 m west of the box",
+    "owner": "B22-GG02-E (the batch edge task) on the signed map: the flyover deck and the underpass walls, no road moved",
+    "edge": true
+   },
+   "rapid_metro_viaduct": {
+    "what": "the Rapid Metro loop GG-L1 past the north-west corner [-6.702, -6.02] to [-6.748, -6.077] and the Cyber City station box at the gate",
+    "owner": "P7-009 (Metro viaducts); the station box with B22-GG02-E",
+    "edge": true
+   }
+  },
+  "uses": {
+   "missions": ["M12", "M13", "M21", "M23", "M24"],
+   "also": "M12 the courier pursuit ends here; M13 rooftop bar and ramps; M21 and M24 the Tower 9 basement and tanker bay; M23 the tanker"
+  }
+ },
+ "gg03": {
+  "_doc": "The GG-03 zone study (P2-602): Jhatpat Gali, an invented service lane behind the towers where the delivery riders wait (dark kitchens, a tea stall, phone chargers on a pole), photographed at stand-ins on the Old Delhi Gurgaon Road (2018) and a roadside tea stand (2010). The drawn street GG-J1 (5.5 m) leaves the Cyber City road at its bend and meets the real pair of service lanes that takes the name; the bike park and tea stall are at [-6.12, -6.11] (GG.json places). Tile -25_24 (x -6.25 to -6, y -6.25 to -6), not in the pilot set. The Rapid Metro viaduct (GG-L1, 10 m up) crosses the east side of the box. Kept in jantar_mantar.json until B22-GG03-F draws jhatpat_gali. Confidence: medium for the form, low for the light (no dated dusk or night photo: labelled stand-ins).",
+  "zone": "GG-03",
+  "task": "P2-602",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/jhatpat_gali_layout_study.md (Plan [1] to [5]), jhatpat_gali.md (C1 to C6); the block sheet row GG-03; GG.json drawn GG-J1 and places; the GG-03 target frames (gg03_jhatpat_gali)",
+  "corridor": {
+   "x": [-6.25, -6],
+   "y": [-6.25, -6],
+   "lengthM": 700,
+   "_note": "GG-J1 enters the box at [-6.25, -6.243] and runs north-east to the fork [-6.136, -6.148]; the pair runs north-east to [-6.034, -5.954] past the box edge"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "jhatpat_gali": "GG-J1 (5.5 m, drawn street) [-6.395, -6.318] to [-6.136, -6.148]",
+   "pair": "f225093528, f690710075, f799735255, f799735257 (3.5 m, map name Jhatpat Gali)",
+   "mall_lane": "GG-M2 (5 m) from Mall Mile to [-6.221, -6.216]"
+  },
+  "section": {
+   "_doc": "Every walkable street of GG-03 inside its zone tiles (final_network.json, level 0, open to walkers; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: the photos and the area sheet; in_box_m: centre line metres in the zone tiles; tile: zone tiles it crosses; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "jhatpat_gali",
+     "pieces": ["GG-J1"],
+     "name": "Jhatpat Gali (GG-J1, 5.5 m, drawn in the signed map: the service lane behind the towers, shortcut 10 round the Cyber City junction)",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [4, 6],
+      "spill": [1, 2]
+     },
+     "photo": "gg03_day_p1 (2018-11-11, battery and parts shops behind jersey barriers, C1; old: clutter only)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "shops on the lane edge, carts and tyre stacks 1 to 2 m into the road, jersey barriers with posters, bikes in rows (C1, C2, C4)"
+      }
+     ],
+     "width_m": 5.5,
+     "in_box_m": 148,
+     "tile": ["-25_24"]
+    },
+    {
+     "lane": "jhatpat_pair",
+     "pieces": ["f225093528.0", "f690710075.0", "f799735255.0", "f799735257.0", "f799735257.1"],
+     "name": "the real pair of service lanes that takes the name Jhatpat Gali (3.5 m each) to the turning head of Moulsari Road",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [3, 4],
+      "spill": [1, 2]
+     },
+     "photo": "gg03_day_p2 (2018-11-11, a shuttered corner with a tyre stack under a tree, C2; old)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "battery, tyre and parts shops 8 to 14 m tall, dark kitchen windows, the tea stall at the fork, the viaduct over the north-east end (C2, C6)"
+      }
+     ],
+     "width_m": 3.5,
+     "in_box_m": 339,
+     "tile": ["-25_24"]
+    },
+    {
+     "lane": "mall_lane_end",
+     "pieces": ["GG-M2"],
+     "name": "the north end of the lane to Mall Mile (GG-M2, 5 m) where it meets Jhatpat Gali",
+     "access": {"car": true, "auto": true, "scooter": true, "foot": true},
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [4, 5]
+     },
+     "photo": "wanted (online search): a dated photo of a Gurugram service lane by a mall",
+     "rows": [
+      {"part": "both edges", "photos": "not photographed (confidence low)"}
+     ],
+     "width_m": 5,
+     "in_box_m": 35,
+     "tile": ["-25_24"]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "K1",
+    "side": "north",
+    "x": [-6.13, -6.11],
+    "y": [-6.12, -6.1],
+    "what": "the anchor: fifty parked delivery bikes in four rows on bare ground at the fork, top boxes in invented brand colours, riders on the seats, the phone charger pole (GG.json place [-6.12, -6.11])",
+    "buildings": "none (open ground)",
+    "frontage": "dust ground",
+    "trades": [],
+    "evidence": "block sheet GG-03 anchor; layout study Plan [1]; C1, C4"
+   },
+   {
+    "id": "K2",
+    "side": "north",
+    "x": [-6.13, -6.118],
+    "y": [-6.1, -6.088],
+    "what": "the tea stall with seats (the block sheet interior) under the one tree: a stove on a brick base, benches, glasses and cups, a tarp",
+    "buildings": "a shed 2.5 m",
+    "frontage": "benches on the ground",
+    "trades": ["tea_stall"],
+    "evidence": "gg03_day_p6 (2010-10-23, C6, old: form only)"
+   },
+   {
+    "id": "R1",
+    "side": "both",
+    "x": [-6.13, -6.04],
+    "y": [-6.1, -5.96],
+    "what": "the shop row on the pair: battery, tyre and parts shops of 8 to 14 m with stacked flex boards over small shutters, tyre stacks, a generator in a steel skip, phone repair",
+    "buildings": "shop blocks 2 to 3 floors",
+    "frontage": "on the lane edge, goods 1 to 2 m into the road",
+    "trades": ["battery", "tyre", "hardware", "phones"],
+    "evidence": "gg03_day_p1 (2018-11-11, C1), gg03_day_p2 (2018-11-11, C2)"
+   },
+   {
+    "id": "D1",
+    "side": "south",
+    "x": [-6.2, -6.14],
+    "y": [-6.2, -6.15],
+    "what": "the dark kitchens on Jhatpat Gali: a row of shuttered units with hatch windows and order screens, exhaust ducts, riders queuing; a dhaba at the corner",
+    "buildings": "single storey sheds 4 m against the tower plot wall",
+    "frontage": "hatch windows",
+    "trades": ["dark_kitchen", "dhaba"],
+    "evidence": "block sheet GG-03 purpose; C5 (the cooking cart, form)"
+   },
+   {
+    "id": "C1",
+    "side": "south",
+    "x": [-6.15, -6.13],
+    "y": [-6.16, -6.14],
+    "what": "the cart corner at the bend: the fruit handcart, a pan and snack kiosk on a cart base with sachet strings, a cooking cart",
+    "buildings": "none",
+    "frontage": "dust ground",
+    "trades": [],
+    "evidence": "gg03_day_p3 (2018-11-11, C3), C4, C5"
+   },
+   {
+    "id": "W1",
+    "side": "south",
+    "x": [-6.25, -6.17],
+    "y": [-6.25, -6.18],
+    "what": "the tower plot wall 60 m behind the lane: a blank wall with jersey barriers and posters at its foot",
+    "buildings": "wall 3 m, towers behind (GG-02)",
+    "frontage": "jersey barriers",
+    "trades": [],
+    "evidence": "gg03_day_p1 (2018-11-11, C1)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of GG-03: fifty parked delivery bikes, with the tea stall beside them. Built in B22-GG03-A from parked_delivery_scooter.",
+   "bike_park": {
+    "note": "GG.json places: Jhatpat Gali, the tea stall and fifty parked delivery bikes",
+    "at": [-6.12, -6.11],
+    "world": [-5498.4, 6577.2]
+   },
+   "tea_stall": {
+    "note": "the zone sheet places the tea stall 16 m north of the bike park at the fork of the pair (invented spot, beside f799735257)",
+    "at": [-6.124, -6.094],
+    "world": [-5502.4, 6561.2]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "bikes_from_lane",
+    "what": "the bike park from gg03_bike_park",
+    "band": "GG-J1 within 50 m of [-6.12, -6.11]",
+    "rule": "no parked truck or kiosk over 2 m between the lane and the bike rows"
+   }
+  ],
+  "wires": {
+   "_doc": "cable bundles on poles along the pair at 5 m, the phone charger pole with dangling leads, wires to the kiosks"
+  },
+  "parking": {"_doc": "delivery bikes everywhere, the fifty at the fork; a few autos; no car parks"},
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 40 percent flex, 25 percent painted, 20 percent flyers and notices, 15 percent menu boards; names from game/data/names/jhatpat_gali.json; delivery colours invented"
+  },
+  "trades": {
+   "_doc": "The shop trades of GG-03, each with its room net card; new cards named after the future area jhatpat_gali.",
+   "rows": [
+    {
+     "trade": "battery",
+     "card": "tex_room_jhatpat_gali_battery_net",
+     "night": "tex_room_jhatpat_gali_battery_night",
+     "new": true,
+     "what": "a battery shop: car and inverter batteries on the floor and racks, a charging bench with clips and meters; NEW",
+     "plots": ["R1"]
+    },
+    {
+     "trade": "tyre",
+     "card": "tex_room_jhatpat_gali_tyre_net",
+     "night": "tex_room_jhatpat_gali_tyre_night",
+     "new": true,
+     "what": "a tyre and puncture shop: tyres hung on the walls and stacked, a compressor, tubes; NEW",
+     "plots": ["R1"]
+    },
+    {
+     "trade": "dark_kitchen",
+     "card": "tex_room_jhatpat_gali_dark_kitchen_net",
+     "night": "tex_room_jhatpat_gali_dark_kitchen_night",
+     "new": true,
+     "what": "a dark kitchen: steel counters and burners behind a hatch, bagged orders on a shelf, an order screen; NEW",
+     "plots": ["D1"]
+    },
+    {
+     "trade": "hardware",
+     "card": "tex_room_hardware_net",
+     "what": "auto parts and tools",
+     "plots": ["R1"]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "phone repair and chargers",
+     "plots": ["R1"]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "the tea counter",
+     "plots": ["K2"]
+    },
+    {
+     "trade": "dhaba",
+     "card": "tex_room_gb_road_ajmeri_gate_dhaba_net",
+     "what": "a dhaba for riders (the ST-01 card)",
+     "plots": ["D1"]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b22_delta",
+   "props": ["parked_delivery_scooter", "phone_charger_pole", "jersey_barrier"],
+   "shared": ["dhaba_bench_set"],
+   "library": ["parked_scooter", "kit_flex", "kit_shutpaint", "plot_generator", "veg_tree_neem"],
+   "polish": ["tyre_stack", "pan_kiosk_box"]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both edges of Jhatpat Gali and the pair (ring gg03_gali), and once at the places.",
+   "props": {
+    "gali": {
+     "_doc": "per 100 m of Jhatpat Gali and the pair",
+     "parked_delivery_scooter": [8, 24],
+     "parked_scooter": [2, 8],
+     "parked_moto": [2, 6],
+     "jersey_barrier": [2, 8],
+     "kit_flex": [6, 14],
+     "kit_shutpaint": [2, 6],
+     "kit_cables": [2, 6],
+     "electric_pole": [1, 3],
+     "handcart": [0, 2],
+     "stall_tarp": [0, 2],
+     "tyre_stack": [0, 3],
+     "plot_generator": [0, 1],
+     "pan_kiosk_box": [0, 1]
+    },
+    "once": {
+     "gg03_bike_park": {
+      "parked_delivery_scooter": [40, 60],
+      "phone_charger_pole": [1, 2],
+      "parked_moto": [2, 6]
+     },
+     "gg03_tea_stall": {
+      "tea_stall": [1, 1],
+      "dhaba_bench_set": [2, 4],
+      "veg_tree_neem": [1, 1]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json GG-03 rows",
+    "day": "day_p1 to day_p5 (2018-11-11, old: clutter and life only): riders resting, carts, autos",
+    "dusk": "STAND-IN JP-02 dusk_p1 (2023-04-15, an east Delhi lane at dusk): the evening rush of orders",
+    "night": "STAND-IN JP-01 night_p2 (2020-01-02, a lit shop front): riders on the seats until 02:00, fast riders at night",
+    "vehicles": "delivery scooters arriving and leaving, an auto, a handcart, the odd truck"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json GG-03",
+   "names": ["gg03_top", "gg03_bike_park", "gg03_tea_stall", "gg03_gali_west", "gg03_shop_row", "gg03_cart_corner", "gg03_viaduct", "gg03_tower_wall"]
+  },
+  "landmarks": {
+   "rapid_metro_viaduct": {
+    "what": "the Rapid Metro loop GG-L1, 10 m up, over the east side of the box from [-6.112, -6.224] to [-6.013, -6.016]",
+    "owner": "P7-009 (Metro viaducts)",
+    "edge": true
+   }
+  },
+  "uses": {
+   "missions": [],
+   "also": "Chain 6 Jhatpat riders. Delivery jobs. Shortcut 10 round the Cyber City junction."
+  }
+ },
+ "b22_delta": {
+  "_doc": "The one delta list of batch B22 for GG-01, GG-02 and GG-03 (P2-602). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B22 props round with one critic batch (plan_B22.json B22-PROPS). shared: kinds already planned by another delta; nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not. polish: the rest, rows for the golden polish batch P2-308. trades_new: the new room net cards. Every photo is found online (the owner takes none, 2026-11-28); a missing one is a labelled stand-in with a wanted (online search) line. The bake ignores this object (no zone field). Edge items the batch owns: the Cyber City interchange and its underpasses (GG-02, gg02.landmarks, B22-GG02-E) and the Rapid Metro viaduct and Cyber City station (P7-009).",
+  "batch": "B22",
+  "task": "P2-602",
+  "zones": ["GG-01", "GG-02", "GG-03"],
+  "props": [
+   {
+    "kind": "open_air_stage",
+    "source": "code_parametric",
+    "zones": ["GG-01"],
+    "what": "an open-air stage about 8 by 5 m and 1 m up: a steel truss frame with a fabric or sheet roof, a lit backdrop panel, steps at one side, speaker stacks, rows of seating in front; from data (width, depth, height, seats)",
+    "photos": "STAND-IN: no photo of the stage; gg01_night_p1 (2019-11-18, the court walkway) and gg01_night_p2 (2026-10-02) for the court; wanted (online search): a dated photo of the Cyber Hub amphitheatre stage",
+    "for": "B22-GG01-A",
+    "new": true
+   },
+   {
+    "kind": "court_canopy_lanterns",
+    "source": "code_parametric",
+    "zones": ["GG-01"],
+    "what": "a curved steel and fabric canopy over a walkway on slim posts, 5 to 6 m high, with strings of orange paper lanterns and warm bulbs hung under it and downlights in the posts; from data (span, length, curve, lantern spacing)",
+    "photos": "gg01_night_p1 (2019-11-18, C2), gg01_night_p2 (2026-10-02, C3)",
+    "for": "B22-GG01-A",
+    "new": true
+   },
+   {
+    "kind": "kit_glass_tower",
+    "source": "code_parametric",
+    "zones": ["GG-01", "GG-02"],
+    "what": "a glass office tower from data (footprint, floors at 4 m, band pattern, fins, top form: flat, angled, drum or crown, a lit crown colour): blue and clear glass bands, metal fins, a 12 m podium with a lobby, a basement ramp; Tower 9 is one instance with the blue crown",
+    "photos": "gg02_day_p1 (2019-09-13, C1), gg02_day_p2 (2022-03-04, C3), gg02_day_p3 (2022-03-24, C4)",
+    "for": "B22-GG02-F",
+    "new": true
+   },
+   {
+    "kind": "parked_delivery_scooter",
+    "source": "code_model",
+    "zones": ["GG-02", "GG-03"],
+    "what": "a delivery scooter or motorbike on its stand with a square top box in invented brand colours, a phone mount, a rain cover on the seat, sometimes a rider sitting",
+    "photos": "gg03_day_p1 (2018-11-11, scooters in motion, C1); wanted (online search): a dated photo of delivery riders waiting in Gurugram",
+    "for": "B22-GG03-A",
+    "new": true
+   },
+   {
+    "kind": "phone_charger_pole",
+    "source": "code_parametric",
+    "zones": ["GG-03"],
+    "what": "a pole with a board of sockets and power strips, phone leads dangling, a tarp over it, a meter box; from data (sockets, height)",
+    "photos": "STAND-IN: no photo; the block sheet purpose (phone chargers on a pole); wanted (online search): a dated photo of a roadside phone charging point in India",
+    "for": "B22-GG03-A",
+    "new": true
+   },
+   {
+    "kind": "jersey_barrier",
+    "source": "code_parametric",
+    "zones": ["GG-02", "GG-03"],
+    "what": "a concrete jersey barrier 1 m high in 2 to 3 m pieces, grey with dust, posters pasted on the side, some painted in yellow and black bands; from data (run length, posters)",
+    "photos": "gg03_day_p1 (2018-11-11, C1), gg02_day_p4 (2015-12-28, C5)",
+    "for": "B22-GG03-D",
+    "new": true
+   }
+  ],
+  "shared": [
+   {
+    "kind": "veg_palm",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": ["GG-01"],
+    "what": "palms in the terrace garden and at the court gate"
+   },
+   {
+    "kind": "led_string_facade",
+    "planned": "b24_delta (paharganj_station.json)",
+    "zones": ["GG-01"],
+    "what": "bulb strings on poles and across the walk"
+   },
+   {
+    "kind": "rooftop_bar_canopy",
+    "planned": "b4_delta (cp_inner_circle.json)",
+    "zones": ["GG-02"],
+    "what": "the rooftop bar of M13 on the tower roof"
+   },
+   {
+    "kind": "metro_stair_head",
+    "planned": "pd07.delta (chandni_chowk_galis.json)",
+    "zones": ["GG-02"],
+    "what": "the stair at the Cyber City Rapid Metro gate"
+   },
+   {
+    "kind": "sign_gantry",
+    "planned": "b6_delta (ito.json)",
+    "zones": ["GG-02"],
+    "what": "a direction gantry at the interchange"
+   },
+   {
+    "kind": "sharbat_cart",
+    "planned": "b2_delta (chandni_chowk_galis.json)",
+    "zones": ["GG-01"],
+    "what": "the juice and snack cart at the court gate"
+   },
+   {
+    "kind": "dhaba_bench_set",
+    "planned": "b2_delta (chandni_chowk_galis.json)",
+    "zones": ["GG-03"],
+    "what": "the benches of the tea stall"
+   }
+  ],
+  "library": [
+   {
+    "kind": "parked_scooter",
+    "source": "owner_upload",
+    "zones": ["GG-01", "GG-02", "GG-03"],
+    "what": "scooters at the booths and in the lanes"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "owner_upload",
+    "zones": ["GG-01", "GG-02"],
+    "what": "sedans in the car park and the bays"
+   },
+   {
+    "kind": "parked_taxi",
+    "source": "owner_upload",
+    "zones": ["GG-01"],
+    "what": "cabs at the pickup bay"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": ["GG-01", "GG-02"],
+    "what": "guard huts at the plot gates"
+   },
+   {
+    "kind": "plot_booth",
+    "source": "code_model",
+    "zones": ["GG-01", "GG-02"],
+    "what": "the white guard booths"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": ["GG-01", "GG-02"],
+    "what": "the booms at the plot gates"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": ["GG-01", "GG-02"],
+    "what": "trimmed hedges at the forecourts and the median"
+   },
+   {
+    "kind": "kit_glow",
+    "source": "code_model",
+    "zones": ["GG-01"],
+    "what": "LED edged and lit boards over the verandas"
+   },
+   {
+    "kind": "kit_blade",
+    "source": "code_model",
+    "zones": ["GG-01"],
+    "what": "hanging blade signs"
+   },
+   {
+    "kind": "kit_flex",
+    "source": "code_model",
+    "zones": ["GG-03"],
+    "what": "stacked flex boards over the shutters"
+   },
+   {
+    "kind": "kit_shutpaint",
+    "source": "code_model",
+    "zones": ["GG-03"],
+    "what": "painted names on the shutters"
+   },
+   {
+    "kind": "plot_generator",
+    "source": "code_model",
+    "zones": ["GG-03"],
+    "what": "the generator in a steel skip"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": ["GG-03"],
+    "what": "the one tree over the tea stall"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "tower_totem_sign",
+    "source": "code_model",
+    "zones": ["GG-01"],
+    "what": "the tall totem sign at the court gate (invented colours)",
+    "row": "P2-308"
+   },
+   {
+    "kind": "solar_lamp_pole",
+    "source": "code_model",
+    "zones": ["GG-02"],
+    "what": "a lamp pole with a solar panel at the kerb (C4)",
+    "row": "P2-308"
+   },
+   {
+    "kind": "tyre_stack",
+    "source": "code_parametric",
+    "zones": ["GG-03"],
+    "what": "stacks of used tyres at the tyre shop and under the tree (C2)",
+    "row": "P2-308"
+   },
+   {
+    "kind": "pan_kiosk_box",
+    "source": "code_model",
+    "zones": ["GG-03"],
+    "what": "a green box kiosk on a cart base with a tin awning and sachet strings (C4)",
+    "row": "P2-308"
+   }
+  ],
+  "trades_new": [
+   {
+    "zone": "GG-01",
+    "area": "cyber_adda",
+    "trade": "bar",
+    "card": "tex_room_cyber_adda_bar_net",
+    "night": "tex_room_cyber_adda_bar_night"
+   },
+   {
+    "zone": "GG-01",
+    "area": "cyber_adda",
+    "trade": "restaurant",
+    "card": "tex_room_cyber_adda_restaurant_net",
+    "night": "tex_room_cyber_adda_restaurant_night"
+   },
+   {
+    "zone": "GG-02",
+    "area": "cyber_city_towers",
+    "trade": "office_lobby",
+    "card": "tex_room_cyber_city_towers_office_lobby_net",
+    "night": "tex_room_cyber_city_towers_office_lobby_night"
+   },
+   {
+    "zone": "GG-03",
+    "area": "jhatpat_gali",
+    "trade": "battery",
+    "card": "tex_room_jhatpat_gali_battery_net",
+    "night": "tex_room_jhatpat_gali_battery_night"
+   },
+   {
+    "zone": "GG-03",
+    "area": "jhatpat_gali",
+    "trade": "tyre",
+    "card": "tex_room_jhatpat_gali_tyre_net",
+    "night": "tex_room_jhatpat_gali_tyre_night"
+   },
+   {
+    "zone": "GG-03",
+    "area": "jhatpat_gali",
+    "trade": "dark_kitchen",
+    "card": "tex_room_jhatpat_gali_dark_kitchen_net",
+    "night": "tex_room_jhatpat_gali_dark_kitchen_night"
+   }
+  ]
  }
 }
