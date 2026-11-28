@@ -127,6 +127,8 @@ static func build(lm: Dictionary) -> Dictionary:
 			# (P2-441) its floods' fittings [lens, aim, kind] and the washed faces [a, b] (landmark frame, flood_light.gd)
 			out["fittings"] = m.get_meta("fittings", [])
 			out["litFaces"] = m.get_meta("lit_faces", [])
+			# (P2-661) the piers that hold a fit wash's light back (flood_light.gd note_occluder)
+			out["occluders"] = m.get_meta("occluders", [])
 			out.topM = m.top
 	out["ms"] = (Time.get_ticks_usec() - t0) / 1000.0
 	return out

@@ -9,6 +9,7 @@ extends RefCounted
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const F := preload("res://world/landmarks/recipes/red_fort_facade.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 
 ## (P2-422: the fort's one stone, a shade lighter as the hall's inner face was; it was its own brighter orange)
 const INSIDE := F.RED_LIGHT
@@ -67,6 +68,9 @@ static func build(m: KitMesh, b: Dictionary, front_deg: float, lod: int) -> Dict
 	m.use(m.part, "matte")
 	var pl := Geometry2D.offset_polygon(p, 1.8, Geometry2D.JOIN_MITER)
 	m.prism(pl[0] if pl.size() == 1 else p, y0 - 0.8, y, F.RED_LIGHT.darkened(0.04), F.RED_LIGHT, false)
+	# (P2-661) the plinth's lip holds the lawn floods' light off the hall's floor and back wall
+	if lod == 0:
+		FloodLight.note_edge(m, pl[0] if pl.size() == 1 else p, y)
 	F.solids(m, p, y0 - 0.8, y)
 	# the other rectangles of the footprint (an annexe behind) stand as solid red blocks to the roof
 	for q: Dictionary in rs:
@@ -136,7 +140,16 @@ static func build(m: KitMesh, b: Dictionary, front_deg: float, lod: int) -> Dict
 		for cx: float in [1.6, width - 1.6]:
 			Parts.chhatri(m, Vector3(cx, y + h + 1.0, 1.6), 1.6, 5.0, maxi(lod, 1), F.RED, F.RED_LIGHT, 6, true)
 	m.pop()
-	return {"a": corner, "b": corner + along * width, "len": width, "o": out}
+	return {"a": corner, "b": corner + along * width, "len": width, "o": out, "ring": _box_ring(corner, along, out, width, depth)}
+
+
+## (P2-661) The hall's box in the landmark's frame as a ring of [x, z] (the hall stands on its footprint's whole box;
+## its floods go round this box, not round the footprint, whose notches put them inside the hall).
+static func _box_ring(corner: Vector2, along: Vector2, out: Vector2, width: float, depth: float) -> Array:
+	var out_ring: Array = []
+	for q: Vector2 in [corner, corner + along * width, corner + along * width - out * depth, corner - out * depth]:
+		out_ring.append([q.x, q.y])
+	return out_ring
 
 
 static func _rect(x0: float, z0: float, x1: float, z1: float) -> PackedVector2Array:
@@ -146,6 +159,9 @@ static func _rect(x0: float, z0: float, x1: float, z1: float) -> PackedVector2Ar
 ## A pier (a square shaft with a base and a capital band), centred at c on the floor, `w` wide, `h` tall.
 static func _pier(m: KitMesh, c: Vector3, w: float, h: float, lod: int) -> void:
 	m.box(c + Vector3(0, h * 0.5, 0), Vector3(w, h, w), F.RED, 0.0, false, true)
+	# (P2-661) the pier holds back the light of the floods on the lawn from the bays and the back wall behind it
+	if lod == 0:
+		FloodLight.note_occluder(m, m.xf * c, w * 0.6, (m.xf * (c + Vector3(0, h, 0))).y)
 	if lod == 0:
 		m.box(c + Vector3(0, 0.3, 0), Vector3(w + 0.24, 0.6, w + 0.24), F.RED_LIGHT, 0.0, false, false)
 		m.box(c + Vector3(0, 4.35, 0), Vector3(w + 0.2, 0.3, w + 0.2), F.RED_LIGHT, 0.0, false, false)

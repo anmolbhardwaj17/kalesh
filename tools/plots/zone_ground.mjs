@@ -7,6 +7,8 @@
 // A mission set zone (reach S) whose box holds only set pieces names them in its record: `walk_status: ["set"]` adds
 // that status to the walkable ones for that zone only (ROAD_RULES.md: inside a mission set the paths are set pieces,
 // walked in its mission; P2-600 PD-S1). Only 'set' may be added; closed and backdrop never count.
+// A drive view (camera below DRIVE_EYE_M, 1.4 m in a car: the hero strips, P2-603) stands on walkable or drivable ground:
+// a piece open to cars at level 0 counts too (NH-48 is foot false). Eye views at 1.7 m keep the walkable rule.
 //
 // usage: node tools/plots/zone_ground.mjs --zone <id> [--json]
 //   --zone <id>   a zone of harness/data/zone_views.json (PD-01, PD-02, ...)
@@ -27,6 +29,8 @@ export const REACH_M = 6;
 export const WALK_STATUS = ['open', 'drive'];
 /** Statuses a zone record may add with walk_status (a mission set's own paths). */
 export const ZONE_EXTRA_STATUS = ['set'];
+/** A view whose camera is below this height (m) is a drive view: drivable pieces count as its ground (P2-603). */
+export const DRIVE_EYE_M = 1.5;
 
 export const USAGE = `usage: node tools/plots/zone_ground.mjs --zone <id> [--json]
   --zone <id>   a zone of harness/data/zone_views.json (PD-01, PD-02, ...)
@@ -60,15 +64,17 @@ export function segDistM(p, a, b) {
 
 /** A piece a walker may stand on: ground level, open to walkers, not closed and not a backdrop. */
 export const walkable = (pc, statuses = WALK_STATUS) => pc && pc.level === 0 && statuses.includes(pc.status) && !!pc.access?.foot && Array.isArray(pc.pts) && pc.pts.length > 1;
+/** A piece a car may stand on: ground level, open or drive, open to cars (a drive view's ground, P2-603). */
+export const drivable = (pc, statuses = WALK_STATUS) => pc && pc.level === 0 && statuses.includes(pc.status) && !!pc.access?.car && Array.isArray(pc.pts) && pc.pts.length > 1;
 
 /**
  * The ground under one point (game km): {cls, ok, piece, name, pattern, dM, halfM} with cls 'on <pattern>' (inside the
  * half width), 'beside <pattern>' (footway, at most reach m past the edge) or 'off the walkable map'.
  */
-export function groundOf(km, pieces, { reach = REACH_M, statuses = WALK_STATUS } = {}) {
+export function groundOf(km, pieces, { reach = REACH_M, statuses = WALK_STATUS, drive = false } = {}) {
   let best = null;
   for (const pc of pieces) {
-    if (!walkable(pc, statuses)) continue;
+    if (!walkable(pc, statuses) && !(drive && drivable(pc, statuses))) continue;
     const half = (Number(pc.widthM) || 0) / 2;
     let d = Infinity;
     for (let i = 1; i < pc.pts.length; i++) d = Math.min(d, segDistM(km, pc.pts[i - 1], pc.pts[i]));
@@ -96,8 +102,9 @@ export function zoneGround(zone, pieces, { offset, reach = REACH_M } = {}) {
     const km = worldToKm(x, z, offset);
     const inBox = km[0] >= b[0] && km[0] <= b[1] && km[1] >= b[2] && km[1] <= b[3];
     const top = heading === -1;
-    const ground = groundOf(km, near, { reach, statuses });
-    return { name, top, heightM: h, km, inBox, ground, ok: inBox && (top || ground.ok) };
+    const drive = !top && h < DRIVE_EYE_M;
+    const ground = groundOf(km, near, { reach, statuses, drive });
+    return { name, top, drive, heightM: h, km, inBox, ground, ok: inBox && (top || ground.ok) };
   });
 }
 
@@ -105,7 +112,7 @@ export function zoneGround(zone, pieces, { offset, reach = REACH_M } = {}) {
 export function rowLine(r) {
   const g = r.ground;
   const where = g.piece ? `${g.cls}: ${g.piece}${g.name ? ` (${g.name})` : ''}, ${g.dM} m from its centre line, half width ${g.halfM} m` : g.cls;
-  return `${r.name.padEnd(26)} km ${r.km.map((v) => v.toFixed(4)).join(', ')}  ${r.top ? `top view at ${r.heightM} m, ground below ` : `eye ${r.heightM} m, `}${where}; ${r.inBox ? 'inside box_km' : 'OUTSIDE box_km'}: ${r.ok ? 'ok' : 'BAD'}`;
+  return `${r.name.padEnd(26)} km ${r.km.map((v) => v.toFixed(4)).join(', ')}  ${r.top ? `top view at ${r.heightM} m, ground below ` : `${r.drive ? 'drive' : 'eye'} ${r.heightM} m, `}${where}; ${r.inBox ? 'inside box_km' : 'OUTSIDE box_km'}: ${r.ok ? 'ok' : 'BAD'}`;
 }
 
 function main(argv) {
