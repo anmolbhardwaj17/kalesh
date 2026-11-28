@@ -3,7 +3,7 @@
 ## of crowd people into any scene for look checks; they never move the player. A child of the debug server, made on
 ## first use.
 ##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear}
-##          | survey {rect: [x0, z0, x1, z1], step}
+##          | survey {rect: [x0, z0, x1, z1], step} | lineup {at, bodies, spacing, count, dir, clear, solo, view} (P2-700, mh_lineup.gd)
 ##   audio  info | events {reset}
 extends Node
 
@@ -12,10 +12,12 @@ const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const Scan := preload("res://ai/people_scan.gd")
 const DrawnSurface := preload("res://debug/drawn_surface.gd")
 const Walk := preload("res://ai/people_walk.gd")
+const Lineup := preload("res://debug/mh_lineup.gd")
 ## Survey letters of the drawn ground by tile material; anything else is '.'.
 const SURVEY_MATS := {"footpath": "f", "road": "r", "kerb": "k", "ground": "g", "plot": "p", "chowk": "c", "forecourt": "o", "walkway": "a", "pad": "d", "building": "B", "median": "m"}
 
 var _sheet: Node3D = null
+var _lineup: Node3D = null
 
 
 func hook(method: String, a: Array) -> Dictionary:
@@ -23,6 +25,8 @@ func hook(method: String, a: Array) -> Dictionary:
 	var o: Dictionary = a[1] if a.size() > 1 and a[1] is Dictionary else {}
 	if method == "people" and cmd == "sheet":
 		return {"ok": true, "result": _make_sheet(o)}
+	if method == "people" and cmd == "lineup":
+		return _make_lineup(o)
 	var city := get_tree().get_first_node_in_group("world_stream")
 	if city == null or not city.booted:
 		return {"ok": false, "error": "%s: no streamed city ready in this scene" % method}
@@ -207,6 +211,30 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	bodies.relevel(cam.global_position if cam != null else at)
 	SimClock.sim_tick.connect(_tick_sheet)
 	return {"people": out, "info": bodies.info()}
+
+
+## (P2-700) The owner's raw MakeHuman bodies in a row beside 2 m poles (mh_lineup.gd); `clear` removes the row.
+func _make_lineup(o: Dictionary) -> Dictionary:
+	if o.has("solo"):
+		if _lineup == null or not is_instance_valid(_lineup):
+			return {"ok": false, "error": "people('lineup', {solo}): no lineup built"}
+		return {"ok": true, "result": _lineup.solo(str(o.solo), str(o.get("view", "front")))}
+	if _lineup != null and is_instance_valid(_lineup):
+		_lineup.get_parent().remove_child(_lineup)
+		_lineup.free()
+	_lineup = null
+	if bool(o.get("clear", false)):
+		return {"ok": true, "result": {"cleared": true}}
+	var row := Lineup.new()
+	row.name = "MhLineup"
+	get_tree().current_scene.add_child(row)
+	var r: Dictionary = row.build(o)
+	if r.has("error"):
+		row.get_parent().remove_child(row)
+		row.free()
+		return {"ok": false, "error": str(r.error)}
+	_lineup = row
+	return {"ok": true, "result": r}
 
 
 func _tick_sheet(dt: float) -> void:
