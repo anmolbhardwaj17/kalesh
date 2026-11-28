@@ -1312,3 +1312,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 07:27 [P2-670] added: Crowd bodies past the mannequin: real knees, elbows and chest, cloth with wear, saris and head coverings (type look)
 - 2026-11-28 07:27 [P2-671] added: Walker still 0.16 to 0.19 m off the ground at the Sis Ganj gate step after P2-659 (type bug)
 - 2026-11-28 07:27 [P2-672] added: Fresh PD-02 look proof reference with people on (type tooling)
+- 2026-11-28 07:28 [P2-671] start (attempt 1): Walker still 0.16 to 0.19 m off the ground at the Sis Ganj gate step after P2-659
