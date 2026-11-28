@@ -1100,3 +1100,4 @@
 {"id":"mmx0npgbr","ts":"2026-11-28T17:00:49.273Z","reply":"Listed in the terminal: P2-699, then P2-700 to P2-708.","tasks":[],"triage":{"kind":"answer"}}
 {"id":"mmx0nt4jd","ts":"2026-11-28T17:03:40.603Z","reply":"Goal prompt written in the terminal. Scope: P2-725 finishes, then P2-700 to P2-708 and P2-721 to P2-724 only.","tasks":[],"triage":{"kind":"direction","replan":"RP-143"},"noPromise":"scope only"}
 {"id":"mmx0nvj5w","ts":"2026-11-28T17:05:32.834Z","reply":"Added P2-712 (garment authoring path, beards) and P2-719 (head accessories) to the flow. Order: P2-700..P2-708, P2-712, P2-719, P2-721..P2-724.","tasks":[],"triage":{"kind":"direction","replan":"RP-144"},"noPromise":"order only"}
+{"id":"mmx0plrjf","ts":"2026-11-28T17:53:56.937Z","reply":"They are fresh shots from the builder's final regression run (verify --quick), not the flyover work. Those core checks use fixed old test scenes on purpose.","tasks":[],"triage":{"kind":"answer"}}
