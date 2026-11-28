@@ -196,12 +196,16 @@ static func plane_hit(origin: Vector3, dir: Vector3, plane_y: float, reach: floa
 
 ## The edge verdict of ground points (null: sky): {worldEdge, edgeRays, blockout, blockoutRays, blockoutZones,
 ## groundRays}. A point is past the world edge when its tile is not in the baked tile set (`has_tile`) or not
-## streamed in (`is_live`); in a blockout zone when its tile id is a key of `blockout` (tile id: zone id).
-static func edge_verdict(points: Array, has_tile: Callable, is_live: Callable, blockout: Dictionary) -> Dictionary:
+## streamed in (`is_live`). It is in a blockout zone when `blockout` is a Dictionary and its tile id is a key (tile id:
+## zone id), or when `blockout` is an Array of regions (regions_of, P2-682: the zone map's block rings on the baked
+## world) and a region holds it.
+static func edge_verdict(points: Array, has_tile: Callable, is_live: Callable, blockout: Variant) -> Dictionary:
 	var edge := 0
 	var block := 0
 	var ground := 0
 	var zones := {}
+	var tiles: Dictionary = blockout if blockout is Dictionary else {}
+	var regions: Array = blockout if blockout is Array else []
 	for p: Variant in points:
 		if not (p is Vector3):
 			continue
@@ -210,11 +214,49 @@ static func edge_verdict(points: Array, has_tile: Callable, is_live: Callable, b
 		if not bool(has_tile.call(key)) or not bool(is_live.call(key)):
 			edge += 1
 			continue
-		var tid := WorldFrame.tile_id(key)
-		if blockout.has(tid):
+		var zone := ""
+		if not regions.is_empty():
+			zone = zone_at(regions, p.x, p.z)
+		else:
+			zone = str(tiles.get(WorldFrame.tile_id(key), ""))
+		if zone != "":
 			block += 1
-			zones[str(blockout[tid])] = true
+			zones[zone] = true
 	return {"worldEdge": edge > 0, "edgeRays": edge, "blockout": block > 0, "blockoutRays": block, "blockoutZones": zones.keys(), "groundRays": ground}
+
+
+## Regions from their JSON form [{zone, box [x0, z0, x1, z1], rings [[[x, z], ...], ...]}] (harness/cine/scout.mjs
+## blockoutRegions, world metres): [{zone, box Rect2, rings [PackedVector2Array]}].
+static func regions_of(raw: Array) -> Array:
+	var out := []
+	for r: Variant in raw:
+		if not (r is Dictionary) or not ((r as Dictionary).get("box") is Array):
+			continue
+		var b: Array = r.box
+		var rings := []
+		for ring: Variant in r.get("rings", []):
+			var pts := PackedVector2Array()
+			for q: Variant in ring:
+				pts.append(Vector2(float(q[0]), float(q[1])))
+			if pts.size() >= 3:
+				rings.append(pts)
+		out.append({"zone": str(r.get("zone", "")), "box": Rect2(float(b[0]), float(b[1]), float(b[2]) - float(b[0]), float(b[3]) - float(b[1])), "rings": rings})
+	return out
+
+
+## The zone of the first region holding world point (x, z) (even-odd over its rings, so a hole ring is a hole), or "".
+static func zone_at(regions: Array, x: float, z: float) -> String:
+	var p := Vector2(x, z)
+	for r: Dictionary in regions:
+		if not (r.box as Rect2).grow(0.01).has_point(p):
+			continue
+		var inside := false
+		for ring: PackedVector2Array in r.rings:
+			if Geometry2D.is_point_in_polygon(p, ring):
+				inside = not inside
+		if inside:
+			return str(r.zone)
+	return ""
 
 
 ## The ground points of the frame rays in the running world: the first collider hit, else the level plane of the
@@ -268,6 +310,41 @@ static func movers(cam_node: Camera3D, city: Node, reach_v := 120.0, reach_p := 
 		out.walking = int(pv.get("walking", 0))
 	out.movers = int(out.rolling) + int(out.walking)
 	return out
+
+
+## How far two frames of one pose differ (P2-682, the scout's settle check): both scaled to `w` px wide, {meanDiff
+## (mean absolute difference of the RGB channels, 0 to 255), changedPct (pixels whose largest channel moved over
+## `step`)}. Box-averaged to 24 px wide the leaf sway of the trees and their shadows fades (pd01_market_fp_n, 9:16:
+## 0.2 to 2 % over three runs, 16:9 0) while a still taken before the near props were banded in reads 17 %. Sizes that
+## differ compare at the first one's shape.
+static func image_diff(a: Image, b: Image, w := 24, step := 32) -> Dictionary:
+	if a == null or b == null or a.is_empty() or b.is_empty():
+		return {"meanDiff": -1.0, "changedPct": -1.0}
+	var h := maxi(1, int(round(w * float(a.get_height()) / float(a.get_width()))))
+	var ia := a.duplicate() as Image
+	var ib := b.duplicate() as Image
+	for im: Image in [ia, ib]:
+		if im.is_compressed():
+			im.decompress()
+		im.convert(Image.FORMAT_RGB8)
+		# box-average down by halves first (a plain bilinear resize from 1080 px samples a few pixels and aliases)
+		while im.get_width() >= w * 2 and im.get_height() >= h * 2:
+			im.shrink_x2()
+		im.resize(w, h, Image.INTERPOLATE_BILINEAR)
+	var da := ia.get_data()
+	var db := ib.get_data()
+	var total := 0
+	var changed := 0
+	for i in range(0, da.size(), 3):
+		var m := 0
+		for c in 3:
+			var d := absi(int(da[i + c]) - int(db[i + c]))
+			total += d
+			m = maxi(m, d)
+		if m > step:
+			changed += 1
+	var px := da.size() / 3
+	return {"meanDiff": snappedf(total / float(da.size()), 0.01), "changedPct": snappedf(changed * 100.0 / px, 0.01)}
 
 
 static func _pct(v: float, of: float) -> float:

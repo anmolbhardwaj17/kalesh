@@ -1,11 +1,12 @@
 {
   "date": "fixture-scout-pd01",
-  "idea": "P2-489 fixture: the golden fixed view pd01_market_fp_n (harness/data/zone_views.json, eye 1.7 m, north along the market side) as one scout key, for the movers count with life on and off",
+  "idea": "P2-489 fixture: the golden fixed view pd01_market_fp_n (harness/data/zone_views.json, eye 1.7 m, north along the market side) as one scout key, for the movers count with life on and off; P2-682: its subject is the place (no node), and the settle check of the first still",
   "shots": [
     {
       "id": "pd01_market_fp_n",
       "time_of_day": 15,
       "duration_s": 2,
+      "subject": { "kind": "place", "id": "PD-01" },
       "ground_rel": true,
       "stage": [1306.5, -4187.8],
       "traffic": null,
