@@ -186,6 +186,7 @@ func setup(dir: String, build_landmarks := true) -> bool:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
 	if build_landmarks and not "beacons" in off.split(","):  # the red lamps on tall structures (P2-442)
 		beacons = Beacons.attach(self, index.landmarks, index.infra_skyline if infra != null else [], str(index.composite_hash))
+	load("res://world/infra/power_lines.gd").city(self, beacons, index, build_landmarks, off)  # HV lines, masts (P2-658)
 	_lane_systems(dir)
 	if not "far" in off.split(","):
 		# (P2-554) the composite city's own far meshes cover the whole map (npm run farlod:city); the pilot's otherwise
@@ -499,6 +500,7 @@ func info() -> Dictionary:
 	out["dressing"] = dressing.info() if dressing != null else {"tiles": 0, "props": 0, "life": 0, "nodes": 0}
 	out["studs"] = studs.info() if studs != null else null
 	out["beacons"] = beacons.info() if beacons != null else null
+	out["power"] = (get_node("PowerLines") as Node).call("info") if has_node("PowerLines") else null  # (P2-658)
 	out["colliderTriangles"] = int(colliders.triangles)
 	out["colliderChunks"] = int(colliders.chunks)
 	out["lanes"] = lanes.pieces.size()
