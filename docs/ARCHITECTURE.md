@@ -38,7 +38,7 @@ Game (`game/`), planned folders (P marks the phase that first needs it, after th
 | `story/` | `cutscene_player.gd` (data-file cutscenes on the sim clock, seek, skip to the declared end state), `dialogue_player.gd` (line queues per channel, interrupt and pickup, ducking), `subtitles.gd` (Hinglish and English tracks) | CS2, DG1, SB1, SK1 |
 | `missions/` | `mission_runner.gd`, one script per mission, anchors by block id and world metres | GAME "Mission system" |
 | `ui/` | HUD, minimap and map screen (north up), subtitles view, menus. Built (P2-045): `gps.gd`, the route line: a route for the mode the player moves in now (`lane_router.gd`), routed again on a mode change, 20 m off the line or every 5 s, drawn as the road ribbon stand-in (marigold chevrons 8 to 200 m ahead) while a target is set | HUD.md |
-| `audio/` | Bus layout, area ambience beds, vehicle and horn players. Built (P2-162): `ambience.gd` (beds by place and light, one-shots), `placeholder/` | TECH "Audio" |
+| `audio/` | Bus layout, area ambience beds, vehicle and horn players. Built (P2-162): `ambience.gd` (beds by place and light, one-shots), `placeholder/`, `audio_drain.gd` (P2-691: stops every player and waits for the AudioServer to free the playbacks before the debug `quit`) | TECH "Audio" |
 | `render/` | The signed look (as built), plus wear and tint read from MultiMesh custom data in the city | TECH "Render pipeline" |
 | `data/` | `vehicles/`, `cutscenes/<id>.json`, `dialogue/`, `translations/` (CSV) | |
 | `world/tiles/` | Baked tiles and `index.json` (gitignored, written by the bake); `world/tiles.hash` is the committed bake hash the full set must carry, and `world/test_tiles/` the committed test block (9 tiles, 9.8 MB, `--tiles=test`) | T1 |

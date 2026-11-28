@@ -12,7 +12,8 @@
 // Logger, game/debug/debug_logger.gd) or a console.error in a script. Shots are the debug server's shot(path): the
 // window's viewport as a PNG. Headless runs (scenario `headless: true`) have no shots and no perf.
 // Env: HARNESS_GODOT_ARGS adds engine args (for example "--rendering-driver vulkan" for GPU times on macOS);
-// HARNESS_QUERY adds game args the way it adds page params ("a=1&b" becomes "--a=1 --b").
+// HARNESS_QUERY adds game args the way it adds page params ("a=1&b" becomes "--a=1 --b"); HARNESS_GODOT_LOG=<file> keeps
+// every engine line in that file.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -132,7 +133,11 @@ function newPage(browser, headless, width, height) {
     waitForTimeout: (ms) => sleep(ms),
     close: () => closePage(page),
   };
+  // HARNESS_GODOT_LOG=<file> appends every engine line to that file (P2-691): with HARNESS_GODOT_ARGS=--verbose it names
+  // the resources a quit-time "N resources still in use at exit" line counts, which the 400 line tail drops.
+  const keep = process.env.HARNESS_GODOT_LOG || '';
   const onLog = (line) => {
+    if (keep) { try { fs.appendFileSync(keep, `${line}\n`); } catch { /* best effort */ } }
     log.lines.push(line);
     if (log.lines.length > 400) log.lines.splice(0, log.lines.length - 400);
     logLine(log, line);
