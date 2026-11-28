@@ -370,3 +370,56 @@ func test_crowd_bodies_are_built_and_a_new_model_drops_in() -> void:
 		if r.ok:
 			t.ok((r.meshes as Array).size() == 3 and (r.bones as Image).get_height() == int(r.clips.walk_a.frames) + int(r.clips.idle_a.frames) + 2, "with its three levels and both clips")
 			t.ok(float(r.clips.walk_a.speed) > 1.0, "and its walk's own speed is measured (%.2f m/s)" % r.clips.walk_a.speed)
+
+
+## P2-650: the stand-in bodies carry the near detail (a long top's skirt, bun, braid, nose, ears) as skinned parts of
+## body region 7 on the near and middle levels only; the far level stays cheap; the looks say who wears which.
+func test_crowd_parts_on_near_levels_only() -> void:
+	var data := _json("res://data/people/bodies.json")
+	var looks := Looks.data()
+	for b: Dictionary in data.bodies:
+		if str(b.get("paint", "look")) != "look":
+			continue
+		var scene := (load(str(b.scene)) as PackedScene).instantiate()
+		var sex := str(b.sex)
+		var eye := float(((looks.hairline as Dictionary)[sex] as Dictionary).eye)
+		var r := Bake.bake(scene, {"idle_a": data.clips.idle_a}, data.lods, false, {"parts": true, "sex": sex, "eye": eye})
+		scene.free()
+		t.ok(bool(r.ok), "%s bakes with its parts" % b.id)
+		if not r.ok:
+			continue
+		var parts: Dictionary = r.parts
+		t.ok(int(parts.get("skirt", 0)) > 200 and int(parts.get("nose", 0)) >= 8, "%s: a skirt and a nose (%s)" % [b.id, str(parts)])
+		t.ok((sex == "f") == parts.has("braid") and (sex == "f") == parts.has("bun") and (sex == "m") == parts.has("ears"), "%s: hair parts on the woman, ears on the man" % b.id)
+		var by_level := []
+		for m: ArrayMesh in r.meshes:
+			var arr := m.surface_get_arrays(0)
+			var bw: PackedByteArray = arr[Mesh.ARRAY_CUSTOM2]
+			var rest: PackedFloat32Array = arr[Mesh.ARRAY_CUSTOM0]
+			var n := 0
+			var codes_ok := true
+			for v in bw.size() / 4:
+				if roundi(float(bw[v * 4 + 3]) * 8.0 / 255.0) == 7:
+					n += 1
+					var code := floori(rest[v * 4 + 3] + 0.001)
+					codes_ok = codes_ok and code >= 1 and code <= 6
+			by_level.append(n)
+			t.ok(codes_ok, "%s: every part vertex carries a part code 1 to 6" % b.id)
+		t.ok(int(by_level[0]) > int(by_level[1]) and int(by_level[1]) > 0 and int(by_level[2]) == 0, "%s: parts on the near level, fewer on the middle, none far (%s)" % [b.id, str(by_level)])
+		var tris: PackedInt32Array = r.lod_tris
+		t.ok(tris[0] <= 9500 and tris[2] <= 1200, "%s: the near level stays under 9,500 triangles with its parts, the far under 1,200 (%s)" % [b.id, str(tris)])
+	# who wears which: a long top has a hem under 0.83 m (the skirt shows), a woman's long hair a bun or a braid
+	var rnd := PackedFloat32Array()
+	rnd.resize(16)
+	var seen_do := {}
+	for l: Dictionary in looks.looks:
+		for k in 40:
+			for i in 16:
+				rnd[i] = fposmod(float(k) * 0.6180339 + float(i) * 0.137, 1.0)
+			var p := Looks.draw(looks, l, rnd)
+			var l9: Color = (p.texels as PackedColorArray)[9]
+			t.ok(l9.b >= 0.0 and l9.b <= 2.0 and l9.a > 0.0 and l9.a < 0.03, "look %s: the legs' cut and the hair's thickness are in range" % l.id)
+			if str(l.sex) == "m":
+				t.ok(l9.g == 0.0, "look %s: a man's hair is never a bun or a braid" % l.id)
+			seen_do[int(l9.g)] = true
+	t.ok(seen_do.has(1) and seen_do.has(2), "women's looks draw buns and braids (%s)" % str(seen_do.keys()))
