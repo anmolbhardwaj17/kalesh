@@ -1464,3 +1464,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 22:30 replan RP-142 from note mmx0nokls: applied: Pause kept; only P2-725 runs, then pause again
 - 2026-11-28 22:30 mentor message mmx0nokls handled (triage direction): Ok: only P2-725, the flyover deck lamps, runs now with its verifier. Then everything stays paused.
 - 2026-11-28 22:30 [P2-725] start (attempt 1): Flyover deck lamps stand in opposite pairs and over-light the deck: cars look blown out (owner 2026-11-28)
+- 2026-11-28 22:30 mentor message mmx0npgbr handled (triage answer): Listed in the terminal: P2-699, then P2-700 to P2-708.
