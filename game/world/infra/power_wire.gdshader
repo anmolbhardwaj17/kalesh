@@ -20,8 +20,10 @@ void vertex() {
 	vec3 side = cross(tg, to_eye / d);
 	float sl = length(side);
 	side = sl > 1e-4 ? side / sl : vec3(0.0, 1.0, 0.0);
-	// the size of one pixel at this distance (m)
-	float px = 2.0 * d / (PROJECTION_MATRIX[1][1] * VIEWPORT_SIZE.y);
+	// the size of one pixel at this distance (m). (P2-678) abs(): the projection's [1][1] is negative on this renderer
+	// (its Y flip), which made px negative, so the ribbon fell back to the real radius (1.4 cm, under a pixel past about
+	// 20 m) and broke into dashes where a flat stretch happened to sit on a pixel row
+	float px = 2.0 * d / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);
 	float r = UV.y;
 	float w = max(r, px * min_px * 0.5);
 	v_alpha = max(r / w, min_alpha);
