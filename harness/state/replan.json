@@ -1811,6 +1811,18 @@
         "by": "orchestrator",
         "note": "P2-727 added: CMU mocap against the current clips on the MakeHuman body, runs right after P2-701, owner picks per motion"
       }
+    },
+    {
+      "id": "RP-147",
+      "msg": "mmx0uzxqr",
+      "text": "also ihhope u keep taking screenshots of these things test models and all we are making for later history and memories",
+      "at": "2026-11-28T20:24:55.481Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T20:24:55.481Z",
+        "by": "orchestrator",
+        "note": "Progress shots extended: every MakeHuman, motion and test model task keeps 1 or 2 shots in progress/"
+      }
     }
   ]
 }
