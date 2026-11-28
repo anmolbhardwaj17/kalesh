@@ -1799,6 +1799,18 @@
         "by": "orchestrator",
         "note": "Pause after P2-725; MakeHuman goal prompt saved in harness/state/goal_prompts/"
       }
+    },
+    {
+      "id": "RP-146",
+      "msg": "mmx0uxaax",
+      "text": "bro if we know these work best for make human then we should use these na then, becasue 100% current mixomo ones I have pleaysed is not fun and looks robotic",
+      "at": "2026-11-28T20:23:02.020Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T20:23:02.020Z",
+        "by": "orchestrator",
+        "note": "P2-727 added: CMU mocap against the current clips on the MakeHuman body, runs right after P2-701, owner picks per motion"
+      }
     }
   ]
 }
