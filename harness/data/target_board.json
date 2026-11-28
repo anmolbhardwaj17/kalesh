@@ -8121,10 +8121,8 @@
    "zones": [
     "RL-03"
    ],
-   "areas": [
-    "nawab_market"
-   ],
-   "note": "Own target of RL-03 (P2-588). Invented place, photographed at its real stand-in, Khan Market. Two photos are from 2016 and are marked old on the area sheet. No free night photo found.",
+   "areas": [],
+   "note": "Own target of RL-03 (P2-588). Invented place, photographed at its real stand-in, Khan Market. Two photos are from 2016 and are marked old on the area sheet. No free night photo found. The study: india_gate_kartavya_path.json place rl03 (P2-609); areas empty so the holding area lends it no frames and it lends the RL entries none. Night carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -8267,7 +8265,57 @@
      ]
     },
     "night": {
-     "open": "A labelled stand-in until a dated online photo is found (searched Commons 2026-11-28; the owner takes no photos). The dusk frames show the lit signs."
+     "wanted": "A dated night photo of Khan Market after dark (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "rl03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A shopping street at night with lit signs: the bar for the lit boutique glass and the stacked boards.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rl03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "A shop front at night: the bar for the lit cafe front and the fairy lights.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rl03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/night_p1_market-cloth-rack.jpg",
+       "title": "Cloth Stall at Sarojini Nagar Market, Delhi.jpg",
+       "date": "2024-10-17",
+       "author": "Dev Jadiya",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Cloth_Stall_at_Sarojini_Nagar_Market,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-609): a lit clothes stall at Sarojini Nagar Market at 18:59 (2024), 3 km south-west in the next market belt; here the boutique fronts lit behind glass, the boards lit up the facades, the cafe full until 23:00 and the car park still jammed.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "179f398fdfeb8f7fae9c015fe3266e87dc8df9b63db9f65d7c1cfcecae2c3979",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     }
    }
   },
@@ -9124,10 +9172,8 @@
    "zones": [
     "SS-01"
    ],
-   "areas": [
-    "aiims_gates"
-   ],
-   "note": "Own target of SS-01 (P2-589). The hospital pavement is not in any free photo; the road, the blocks, the Metro hall and the night campus are. Patients, families and staff are not subjects. Safdarjung Hospital (owner pick) is the stand-in for the invented Seva hospital block.",
+   "areas": [],
+   "note": "Own target of SS-01 (P2-589). The hospital pavement is not in any free photo; the road, the blocks, the Metro hall and the night campus are. Patients, families and staff are not subjects. Safdarjung Hospital (owner pick) is the stand-in for the invented Seva hospital block. The study: india_gate_kartavya_path.json place ss01 (P2-608); areas empty so the holding area lends it no frames and it lends the RL entries none. Dusk carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -9218,7 +9264,57 @@
      ]
     },
     "dusk": {
-     "open": "No free dusk photo of the AIIMS road or gate found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The night photo shows the lit campus."
+     "wanted": "A dated dusk photo of the AIIMS road, Gate 1 or the pavement on Aurobindo Marg (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "ss01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for the light on the hospital wall and the blocks.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A lane with pools of light: the bar for the tapris and the gate lamps coming on.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-02/dusk_p1_haat-arch-dusk.jpg",
+       "title": "Dilli Haat - INA.jpg",
+       "date": "2026-06-14",
+       "author": "JyotiPN",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Dilli_Haat_-_INA.jpg",
+       "why": "STAND-IN for the light only (P2-608): the Dilli Haat INA arch at 19:05 (2026), 600 m north on Aurobindo Marg in the same South spine belt; here the sky goes pink over the AIIMS wall, the gate and tapri lamps come on and the mats fill again.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "2c7e9317e8d688ded6ebcd58712d2ab3c5c29d4e4e6c77fa6b7c2ad7a57e1d3b",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     },
     "night": {
      "frames": [
@@ -9283,10 +9379,8 @@
    "zones": [
     "SS-02"
    ],
-   "areas": [
-    "fauji_haat"
-   ],
-   "note": "Own target of SS-02 (P2-589). Invented place photographed at its real stand-in, Dilli Haat INA. The covered market lanes have no free photo.",
+   "areas": [],
+   "note": "Own target of SS-02 (P2-589). Invented place photographed at its real stand-in, Dilli Haat INA. The covered market lanes have no free photo. The study: india_gate_kartavya_path.json place ss02 (P2-608); areas empty so the holding area lends it no frames and it lends the RL entries none. Night carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -9447,7 +9541,57 @@
      ]
     },
     "night": {
-     "open": "No free night photo of the haat or the market found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The dusk frames show the lit stalls."
+     "wanted": "A dated night photo of Dilli Haat INA or INA Market after dark (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "ss02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A shopping street at night with lit signs: the bar for the lit stall names and food counters.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "A shop front at night: the bar for the lit market fronts.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/night_p1_market-cloth-rack.jpg",
+       "title": "Cloth Stall at Sarojini Nagar Market, Delhi.jpg",
+       "date": "2024-10-17",
+       "author": "Dev Jadiya",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Cloth_Stall_at_Sarojini_Nagar_Market,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-608): a lit clothes stall at Sarojini Nagar Market at 18:59 (2024), 1 km west in the same South spine belt; here the stall bulbs and the food counters are lit under the trees until the haat shuts at 22:00 and the Fauji Market shutters are down.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "179f398fdfeb8f7fae9c015fe3266e87dc8df9b63db9f65d7c1cfcecae2c3979",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     }
    }
   },
@@ -9459,10 +9603,8 @@
    "zones": [
     "SS-03"
    ],
-   "areas": [
-    "nalini_nagar_market"
-   ],
-   "note": "Own target of SS-03 (P2-589). Invented place photographed at its real stand-in, Sarojini Nagar Market. Brand boards in the night photo are not copied. Safdarjung Tomb (owner pick) is 559 m away and is on the area sheet only.",
+   "areas": [],
+   "note": "Own target of SS-03 (P2-589). Invented place photographed at its real stand-in, Sarojini Nagar Market. Brand boards in the night photo are not copied. Safdarjung Tomb (owner pick) is 559 m away and is on the area sheet only. The study: india_gate_kartavya_path.json place ss03 (P2-608); areas empty so the holding area lends it no frames and it lends the RL entries none. Dusk carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -9535,7 +9677,57 @@
      ]
     },
     "dusk": {
-     "open": "No free dusk photo of the market found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The night photos show the lit stalls."
+     "wanted": "A dated dusk photo of Sarojini Nagar Market (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "ss03_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A shopping street at dusk with lit signs: the bar for the stalls lighting up.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for the light on the colony blocks.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss03_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-02/dusk_p2_haat-stalls-dusk.jpg",
+       "title": "New normal days in Aadi Mahotsav-Dilli haat INA during COVID-19 pandemic in Delhi IMG 20210214 175427 01.jpg",
+       "date": "2021-02-14",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_normal_days_in_Aadi_Mahotsav-Dilli_haat_INA_during_COVID-19_pandemic_in_Delhi_IMG_20210214_175427_01.jpg",
+       "why": "STAND-IN for the light only (P2-608): the Dilli Haat walk under bunting at 17:54 (2021), 1 km east in the same South spine belt; here the stall bulbs come on under the tarpaulins and the banyan goes dark against the sky.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "be0c18f7a6e7407d79778b060d51fd342a4d3fa56c067c0fc7924d8727983e3c",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     },
     "night": {
      "frames": [
@@ -10129,10 +10321,8 @@
    "zones": [
     "SS-07"
    ],
-   "areas": [
-    "rangrez_gali"
-   ],
-   "note": "Own target of SS-07 (P2-589). Invented place photographed at its real stand-in, the Lodhi Art District. The painted walls in the game are our own art, never copies of the real murals.",
+   "areas": [],
+   "note": "Own target of SS-07 (P2-589). Invented place photographed at its real stand-in, the Lodhi Art District. The painted walls in the game are our own art, never copies of the real murals. The study: india_gate_kartavya_path.json place ss07 (P2-609); areas empty so the holding area lends it no frames and it lends the RL entries none. Night carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -10276,7 +10466,57 @@
      "wanted": "A dated dusk photo of the mural block road with the lamps on; a labelled stand-in until a dated online photo is found."
     },
     "night": {
-     "open": "No free night photo of the mural flats found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "wanted": "A dated night photo of the Lodhi Colony mural blocks or the colony roads after dark (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "ss07_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A dark night street with a few lamps: the bar for the quiet colony road at night.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c44a9bd48d807f8a96e4e09d4dfc535ab532810458200ddead1ba0826084bbd6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night with pools of light: the bar for the service lane and the lit flat windows.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-H1/night_p1_path-wet-night.jpg",
+       "title": "PXL 20231127 142319433 India Gate at Night Kartavya Path, New Delhi, Delhi 110001 07.jpg",
+       "date": "2023-11-27",
+       "author": "Sourabh.biswas003",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:PXL_20231127_142319433_India_Gate_at_Night_Kartavya_Path,_New_Delhi,_Delhi_110001_07.jpg",
+       "why": "STAND-IN for the light only (P2-609): Kartavya Path wet at night (2023), lamp pools on dark asphalt, 3 km north in the same Lutyens and Lodhi belt; here the colony road under its lamps, the painted walls dark between the pools of light, a few lit flat windows and nobody about.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3897ecd0f133b31879a18bce99e72485e3678b19d29c6817cca244ba9f92e278",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     }
    }
   },

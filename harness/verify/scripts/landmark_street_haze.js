@@ -12,7 +12,14 @@
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
-const RB = { id: 'rashtrapati_bhavan', pos: [-2277.3, 234, 306.4], h: 55, dir: [1, 0], axisZ: 445, eye: 1.7, fov: 24, halfW: 2.2 };
+// (P2-677) the camera stands on Kartavya Path's own axis, which runs about 3 degrees off east-west and points at the
+// silhouette (its middle line measured with city('surface'): z 421 at x -150, 385 at x -800, 361 at x -1300). The
+// P2-106 camera took the axis as z 445 east-west; once the whole map streamed there (P2-468) that put it 14 to 30 m
+// north of the road in the lawn's tree rows, whose canopies at 150 to 500 m covered the box (city('materials') ids:
+// 1072 of 1424 box pixels foliage) and the test read trees, not the monument. Down the avenue the tree rows frame
+// the silhouette's middle block, about one height wide on screen: the box is that wide (halfW 1.0; it was 2.2, half
+// of it the tree rows and the bright haze between them).
+const RB = { id: 'rashtrapati_bhavan', pos: [-2277.3, 234, 306.4], h: 55, dir: [0.99855, 0.0538], eye: 1.7, fov: 24, halfW: 1.0 };
 const VIEWS = P.views || [
   { m: RB, d: 2300, light: 'golden', floor: 0.08 },
   { m: RB, d: 2600, light: 'golden', floor: 0.08 },

@@ -43,3 +43,7 @@ Input for the zone sheet of SS-07 (batch B14 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `rangrez_gali_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `rangrez_gali_layout_study.md`, not `rangrez_gali_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-609, 2026-11-28)
+
+Checked against final_network.json, SS.json and the OSM extract. The woman three storeys tall [1] is at [-0.385, -3.06] on the west side of the signed street Rangrez Gali (SS-D1, 9 m, invented: no map road behind it), facing east; the lace [2], pink [3], faces and birds [4] and bird tree [5] walls are plots S1, E1, E2 and T1 of place ss07. The service lane SS-D2 loops round the west blocks. Chhota Phatak: the gateman's hut [-0.37, -3.225] is in the box, the crossing [-0.36, -3.256] 6 m south of it. The real Lodhi Art District (OSM node/10823999060 and its artwork nodes) lands 30 to 440 m north-west of the box after the layout warp; the signed street wins and the walls carry our own art. The study lives in india_gate_kartavya_path.json place ss07 (P2-609) until this area is drawn; keep this file named _layout_study.md until then.
