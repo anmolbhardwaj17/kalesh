@@ -6079,10 +6079,8 @@
    "zones": [
     "KG-02"
    ],
-   "areas": [
-    "kashmere_gate_purza_bazaar"
-   ],
-   "note": "Own target of KG-02 (P2-586). The gate photos are 2018 to 2024; the only free street photos of Lothian Road and Nicholson Road are from 2012. St James' Church stands at the zone's edge (area sheet). No free dusk or night street photo of the market found.",
+   "areas": [],
+   "note": "Own target of KG-02 (P2-586). The gate photos are 2018 to 2024; the only free street photos of Lothian Road and Nicholson Road are from 2012. St James' Church stands at the zone's edge (area sheet). No free dusk or night street photo of the market found. The study: chandni_chowk_galis.json place kg02 (P2-606); areas empty so the holding area lends it no frames. Dusk and night carry labelled stand-ins until an online search finds dated photos.",
    "lights": {
     "day": {
      "frames": [
@@ -6173,10 +6171,110 @@
      ]
     },
     "dusk": {
-     "open": "No free dusk photo of Kashmere Gate or Lothian Road found on Commons (searched 2026-11-28: Kashmere Gate Delhi, Lothian Road Delhi, Nicholson Road Delhi, Kashmiri Gate market, Kashmere Gate night). Requested through the Board page notice of P2-586."
+     "frames": [
+      {
+       "id": "kg02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "A dense street at dusk, small lights and signs coming on: the bar for the market at closing time.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "kg02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street in the last light: the bar for the dusk grade on the gate brick and the boards.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "kg02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-04/dusk_p1_lane-wires-dusk.jpg",
+       "title": "Chandni Chowk Area.jpg",
+       "date": "2025-04-03",
+       "author": "Pecha tenzin",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+       "why": "STAND-IN for the light only (P2-606): an old city lane at 17:43 (2025), 2 km south; the parts market closes at this hour, shutters half down, the gate lawn grey.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c9da9c82c1bf024c903ab4e76e34cfa3228c34c9199e644f9141a93353219e5b",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of Lothian Road or the gate at Kashmere Gate (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free night street photo of the parts market or the gate found (same searches). Requested through the Board page notice of P2-586."
+     "frames": [
+      {
+       "id": "kg02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit street at night: the bar for the few lit fronts and lamp pools of a shut market.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "kg02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A night street: lamp reflections and haze, the bar for the ground light on Lothian Road.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-11/night_p1_old-delhi-night-bazaar.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "STAND-IN for the light only (P2-606): an Old Delhi bazaar at night (2023); here the parts market is shut and dark, a few chemist and mobile glow boxes, the gate floodlit from its lawn.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "181a74211cc49cc7ab6a3f8326820307773b3551db4127322351f855cad23cb6",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the floodlit Kashmere Gate or Lothian Road (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -6188,10 +6286,8 @@
    "zones": [
     "KG-03"
    ],
-   "areas": [
-    "kashti_ghat"
-   ],
-   "note": "Own target of KG-03 (P2-586). Kashti Ghat is invented; its photos are of the Yamuna ghats in Delhi by the ISBT and Yamuna Bazaar, its real stand-in. The cremation ghat beside it (Nigambodh) is quiet ground: no frame of it.",
+   "areas": [],
+   "note": "Own target of KG-03 (P2-586). Kashti Ghat is invented; its photos are of the Yamuna ghats in Delhi by the ISBT and Yamuna Bazaar, its real stand-in. The cremation ghat beside it (Nigambodh) is quiet ground: no frame of it. The study: chandni_chowk_galis.json place kg03 (P2-606); areas empty so the holding area lends it no frames. Night carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -6335,7 +6431,57 @@
      "wanted": "A second dusk photo of the Yamuna at the ghats by the ISBT; none free on Commons (searched 2026-11-28: Yamuna Delhi sunset, Yamuna ghat Delhi). The dawn photos (2018) carry the boats and gulls."
     },
     "night": {
-     "open": "No free night photo of the Yamuna ghats in Delhi found; boats do not run after sunset. Requested through the Board page notice of P2-586."
+     "frames": [
+      {
+       "id": "kg03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lit street at night: the bar for the few lamps on the lanes behind the ghat.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "kg03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "Reflections and haze at night: the bar for lamp light on the water.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "kg03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-01/night_p1_red-fort-wall-night.jpg",
+       "title": "DSC02639 (2).jpg",
+       "date": "2023-05-08",
+       "author": "Arjunfotografer",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:DSC02639_(2).jpg",
+       "why": "STAND-IN for the light only (P2-606): the fort wall at night (2023) on the old river bank 1.5 km south: warm lamps, a black sky; the ghat itself is dark and empty, no boats out.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "37eac4a1e25fb1c81e8a71b25e848743f3b492cb51637759b409036176aeec8d",
+        "inbox": "mmwmdrqpn"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the Yamuna ghats by the ISBT (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
