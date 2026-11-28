@@ -1335,3 +1335,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 08:27 [P2-489] start (attempt 1): Scout with numbers: subject size, margins, movers and world edge at every key, in both shapes
 - 2026-11-28 08:54 [P2-677] added: Far landmarks vanish in the street view at 2.3 to 2.6 km (landmark_street_haze fails) (type bug)
 - 2026-11-28 08:54 [P2-678] added: Yamuna bank ground detail and HV conductors that break into dashes at range (type look)
+- 2026-11-28 08:54 [P2-679] added: E-rickshaw wear and close finish at 1.5 to 3 m (critic 6.0) (type vehicle)
