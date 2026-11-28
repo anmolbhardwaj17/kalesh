@@ -1,0 +1,66 @@
+{
+  "_doc": "Critic report (P2-260, recorded by node harness/bin/reality.mjs critic; do not edit). The scores of a verifier or critic, recorded as scorer critic in harness/data/reality_scores.json.",
+  "role": "verifier",
+  "task": "P2-650",
+  "commit": "a64eb22dd",
+  "sha": "a64eb22dd03444190c2a37a644316aa1651c83dd",
+  "date": "2026-11-28",
+  "hash": "b1fd3b63bfd6dac5",
+  "from": "harness/reports/critic/P2-650.md",
+  "imported": "2026-11-28T06:38:12.451Z",
+  "recorded": [
+    "crowd_man_a",
+    "crowd_woman_a"
+  ],
+  "skipped": [],
+  "objects": [
+    {
+      "id": "crowd_man_a",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5.5,
+        "wear": 4.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "face with brow and nose, white hair, collar and waistcoat fold read as a man; the skirt below the waist is still one smooth tube (people_close_line_s_day",
+        "size": "about 1.7 m beside the shutters",
+        "material": "cream cloth with a sheen and stripe, skin one flat brown",
+        "wear": "no crease, dust or stain on the kurta at 2 m",
+        "detail": "face, hair and a ruffled collar now show; hands are blocks",
+        "mounting": "feet on the paving with a shadow",
+        "light": "sun and shade fall on the body correctly",
+        "game": "reads as a person with a face"
+      },
+      "note": "better than the faceless P2-670 start; still a mannequin below the chest, owner P2-670"
+    },
+    {
+      "id": "crowd_woman_a",
+      "scores": {
+        "shape": 6,
+        "size": 7,
+        "material": 5.5,
+        "wear": 4.5,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 6.5
+      },
+      "why": {
+        "shape": "bun, face and sleeves read; the dress hangs as a smooth bell with no waist or fold (people_close_line_s_day",
+        "size": "about 1.6 m",
+        "material": "flat pink with a plastic sheen",
+        "wear": "no wear, no dust",
+        "detail": "face and bun painted, no dupatta, bangles only a hint",
+        "mounting": "standing on the paving",
+        "light": "right",
+        "game": "reads as a person"
+      },
+      "note": "owner P2-670"
+    }
+  ]
+}

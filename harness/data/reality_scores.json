@@ -843,10 +843,18 @@
     },
     {
       "id": "parked_erick",
-      "task": "P2-069",
-      "date": "2026-11-15",
-      "by": "builder (P2-069 first sweep, self score)",
-      "commit": "3c43106",
+      "task": "P2-679",
+      "date": "2026-11-28",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-679 a64eb22",
+      "commit": "a64eb22",
+      "source": {
+        "report": "harness/data/critic/P2-679/2026-11-28.json",
+        "role": "verifier",
+        "task": "P2-679",
+        "commit": "a64eb22"
+      },
       "sheet": "harness/reports/reality/parked_erick.jpg",
       "refs": [
         "harness/design/reference/reality/parked_erick/00.jpg",
@@ -854,24 +862,50 @@
         "harness/design/reference/reality/parked_erick/04.jpg"
       ],
       "scores": {
-        "shape": 3,
-        "size": 6,
-        "material": 4,
-        "wear": 2,
-        "detail": 2,
-        "mounting": 6,
-        "light": 5,
-        "game": 3
+        "shape": 7,
+        "size": 7,
+        "material": 6,
+        "wear": 6,
+        "detail": 6.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 7
       },
-      "average": 3.88,
+      "why": {
+        "shape": "green canopy on poles, rounded cowl, padded bench with back, louvred battery box and rear rail read as the real e-rickshaw (parked_erick_front34_r, rear34_l",
+        "size": "canopy and body in scale with the autos and kerb bollards beside it",
+        "material": "paint is still smooth plastic with only a stripe and sticker; bench padding reads as brown slabs with no stitching (parked_erick_front34_r",
+        "wear": "low mud band and arch grime are there but faint, no visible dent, rust or scratch at 2 m; still cleaner than the real ranks (parked_erick_rear34_l",
+        "detail": "battery box with warning sign, tail lamps, plate strip, louvres show; wheels are plain discs with no tread or bolts at 2 m",
+        "mounting": "wheels touch the paving, shadow falls right",
+        "light": "sun shadow is correct, lamps and indicators have no glow by day",
+        "game": "reads at a glance as an e-rickshaw at 10 m (parked_erick_side10"
+      },
+      "average": 6.69,
+      "meets": false,
       "pass": false,
-      "notes": "Stand-in e-rickshaw: a blue box with a canopy. Real e-rickshaws: open bench seats front and back, steel frame, coloured canopy with side flaps, three wheels, battery box, route stickers.",
+      "notes": "one step better than P2-648 (blue slab, black grid bench), still a half level under the neighbouring autos at 2 m",
       "status": "redo",
-      "round": 1,
-      "history": [],
-      "scorer": "builder",
-      "verified": false,
-      "meets": false
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-15",
+          "scorer": "builder",
+          "by": "builder (P2-069 first sweep, self score)",
+          "average": 3.88,
+          "pass": false,
+          "scores": {
+            "shape": 3,
+            "size": 6,
+            "material": 4,
+            "wear": 2,
+            "detail": 2,
+            "mounting": 6,
+            "light": 5,
+            "game": 3
+          }
+        }
+      ]
     },
     {
       "id": "wall_compound",
@@ -5122,65 +5156,133 @@
     },
     {
       "id": "crowd_man_a",
-      "task": "P2-162",
-      "date": "2026-11-20",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "656c4c1b",
+      "task": "P2-650",
+      "date": "2026-11-28",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-650 a64eb22",
+      "commit": "a64eb22",
+      "source": {
+        "report": "harness/data/critic/P2-650/2026-11-28.json",
+        "role": "verifier",
+        "task": "P2-650",
+        "commit": "a64eb22"
+      },
       "sheet": "harness/reports/reality/crowd_man_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_man_a/06.jpg",
         "harness/design/reference/reality/crowd_man_a/08.jpg"
       ],
       "scores": {
-        "shape": 5,
-        "size": 8,
-        "material": 4,
-        "wear": 5,
-        "detail": 5,
-        "mounting": 8,
-        "light": 6,
-        "game": 4
+        "shape": 6,
+        "size": 7,
+        "material": 5.5,
+        "wear": 4.5,
+        "detail": 6,
+        "mounting": 7,
+        "light": 7,
+        "game": 6.5
       },
-      "average": 5.63,
+      "why": {
+        "shape": "face with brow and nose, white hair, collar and waistcoat fold read as a man; the skirt below the waist is still one smooth tube (people_close_line_s_day",
+        "size": "about 1.7 m beside the shutters",
+        "material": "cream cloth with a sheen and stripe, skin one flat brown",
+        "wear": "no crease, dust or stain on the kurta at 2 m",
+        "detail": "face, hair and a ruffled collar now show; hands are blocks",
+        "mounting": "feet on the paving with a shadow",
+        "light": "sun and shade fall on the body correctly",
+        "game": "reads as a person with a face"
+      },
+      "average": 6.19,
       "meets": false,
       "pass": false,
-      "notes": "Stand-in: the library mannequin in painted clothes, tailored in the shader (slimmer limbs, cloth edges). Against the two dated Delhi street photos: dress kinds and colours are in range (checked and plain half sleeve shirts, dark trousers, sandals), heights 1.6 to 1.8 m, feet on the ground everywhere (people check 0). Below the bar: the athlete's build and ball joints show under the paint, cloth has no folds or volume, hands and face are simple, no headcloth or bag. Replaced by the owner's crowd models through bodies.json.",
+      "notes": "better than the faceless P2-670 start; still a mannequin below the chest, owner P2-670",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.63,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 8,
+            "material": 4,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 8,
+            "light": 6,
+            "game": 4
+          }
+        }
+      ]
     },
     {
       "id": "crowd_woman_a",
-      "task": "P2-162",
-      "date": "2026-11-20",
-      "scorer": "builder",
-      "verified": false,
-      "by": "builder",
-      "commit": "656c4c1b",
+      "task": "P2-650",
+      "date": "2026-11-28",
+      "scorer": "critic",
+      "verified": true,
+      "by": "verifier P2-650 a64eb22",
+      "commit": "a64eb22",
+      "source": {
+        "report": "harness/data/critic/P2-650/2026-11-28.json",
+        "role": "verifier",
+        "task": "P2-650",
+        "commit": "a64eb22"
+      },
       "sheet": "harness/reports/reality/crowd_woman_a.jpg",
       "refs": [
         "harness/design/reference/reality/crowd_woman_a/01.jpg",
         "harness/design/reference/reality/crowd_woman_a/05.jpg"
       ],
       "scores": {
-        "shape": 5,
-        "size": 8,
-        "material": 4,
-        "wear": 5,
-        "detail": 5,
-        "mounting": 8,
-        "light": 6,
-        "game": 4
+        "shape": 6,
+        "size": 7,
+        "material": 5.5,
+        "wear": 4.5,
+        "detail": 5.5,
+        "mounting": 7,
+        "light": 7,
+        "game": 6.5
       },
-      "average": 5.63,
+      "why": {
+        "shape": "bun, face and sleeves read; the dress hangs as a smooth bell with no waist or fold (people_close_line_s_day",
+        "size": "about 1.6 m",
+        "material": "flat pink with a plastic sheen",
+        "wear": "no wear, no dust",
+        "detail": "face and bun painted, no dupatta, bangles only a hint",
+        "mounting": "standing on the paving",
+        "light": "right",
+        "game": "reads as a person"
+      },
+      "average": 6.13,
       "meets": false,
       "pass": false,
-      "notes": "Stand-in: the library's female mannequin in painted clothes (kurti with leggings, kurta set with a dupatta, top and jeans, shirt and trousers). Against the two dated Chandni Chowk photos: colours and kinds of dress in range, heights 1.5 to 1.68 m. Below the bar: a painted dupatta and kurta have no drape, no sari can be painted on a mannequin so none is shown, long hair is paint on the back, simple face.",
+      "notes": "owner P2-670",
       "status": "redo",
-      "round": 1,
-      "history": []
+      "round": 2,
+      "history": [
+        {
+          "date": "2026-11-20",
+          "scorer": "builder",
+          "by": "builder",
+          "average": 5.63,
+          "pass": false,
+          "scores": {
+            "shape": 5,
+            "size": 8,
+            "material": 4,
+            "wear": 5,
+            "detail": 5,
+            "mounting": 8,
+            "light": 6,
+            "game": 4
+          }
+        }
+      ]
     },
     {
       "id": "animal_pigeon",
