@@ -15,6 +15,7 @@ const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Parts := preload("res://world/landmarks/parts.gd")
 const Fill := preload("res://world/landmarks/parts_fill.gd")
 const Fountain := preload("res://world/landmarks/recipes/gurudwara_fountain.gd")
+const FloodLight := preload("res://world/landmarks/flood_light.gd")
 
 ## The white marble of the front (round 2, the orchestrator's read of round 1: "a long flat beige brick wall, like a fort
 ## wall, not the white marble face of Sis Ganj Sahib"; dusk_p1: a white stone face a shade warm, the owner's
@@ -75,6 +76,12 @@ const OPEN_W := 4.4
 ## The Nishan Sahib's mast on the roof terrace behind the kiosk (m back from the front, its height over the roof).
 const MAST_BACK := 14.0
 const MAST_H := 14.0
+## (P2-661) The front's night wash from its own fittings (lib_surface fit wash): small floods on the ground storey's
+## chhajja, one a bay clear of the gateway, aimed up the marble at FLOOD_AT m with a wide beam (FLOOD_EDGE_DEG); the
+## wash on the stone's surfaces (white marble takes about a third of the fort's sandstone wash).
+const FLOOD_AT := 12.0
+const FLOOD := {"matte": 0.13, "far": 0.2, "fit": 1.0}
+const FLOOD_EDGE_DEG := 55.0
 
 
 static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dictionary:
@@ -101,7 +108,7 @@ static func build(m: KitMesh, kit: Dictionary, _lm: Dictionary, lod: int) -> Dic
 		_front_face(m, front, lod)
 		dome_top = _roof(m, front, lod)
 		top = maxf(top, dome_top)
-	var out := {"heightM": dome_top, "heightPart": "the khanda finial over the gold dome of the corner kiosk"}
+	var out := {"heightM": dome_top, "heightPart": "the khanda finial over the gold dome of the corner kiosk", "flood": {"gurudwara": FLOOD}}
 	# the fountain chowk before the front, in the median (blueprint pd02 plot K2)
 	if kit.get("gurudwara") is Dictionary and (kit.gurudwara as Dictionary).has("fountain"):
 		Fountain.build(m, kit.gurudwara, lod)
@@ -214,6 +221,8 @@ static func _front_face(m: KitMesh, f: Dictionary, lod: int) -> void:
 			m.pop()
 			if lod == 0:
 				m.box(Vector3(x, y - 0.08, 0.12), Vector3(1.8, 0.12, 0.24), TRIM.darkened(0.05), 0.0, false, false)
+		if lod == 0 and absf(x - gate_x) > GATE_W * 0.5 + 1.0:
+			_chhajja_flood(m, x)
 		if lod == 0:
 			# the square jaali vent under the eave, 14 m up: a frame and its dark screen as two layers on the face
 			m.quad(Vector3(x - 0.58, VENT_Y - 0.1, 0.02), Vector3(x + 0.58, VENT_Y - 0.1, 0.02), Vector3(x + 0.58, VENT_Y + 1.0, 0.02), Vector3(x - 0.58, VENT_Y + 1.0, 0.02), TRIM)
@@ -529,3 +538,21 @@ static func _colliders(m: KitMesh, ring: PackedVector2Array) -> void:
 
 static func _h(x: float) -> float:
 	return fposmod(sin(x * 12.9898) * 43758.5453, 1.0)
+
+
+## (P2-661) A flood on the ground storey's chhajja at `x` of the front (its frame): a dark housing on a short bracket
+## at the chhajja's outer third, its lens turned up the face at FLOOD_AT; its glare noted, no ground spill (it stands
+## over the forecourt 6 m up).
+static func _chhajja_flood(m: KitMesh, x: float) -> void:
+	var keep := m.mat
+	var foot := Vector3(x, CHHAJJA_Y + 0.05, 0.6)
+	var aim := (Vector3(x, FLOOD_AT, 0.0) - (foot + Vector3(0, 0.2, 0))).normalized()
+	m.use("gurudwara", "metal")
+	m.box(foot + Vector3(0, 0.05, 0), Vector3(0.22, 0.1, 0.22), Color("#3b3a37"), 0.0, false, false)
+	m.push(Transform3D(Basis.looking_at(aim, Vector3.UP), foot + Vector3(0, 0.2, 0)))
+	m.box(Vector3(0, 0, 0.05), Vector3(0.32, 0.22, 0.16), Color("#3b3a37"), 0.0, false, false)
+	m.use("gurudwara", "glow")
+	m.quad(Vector3(0.13, -0.08, -0.035), Vector3(-0.13, -0.08, -0.035), Vector3(-0.13, 0.08, -0.035), Vector3(0.13, 0.08, -0.035), Color("#fff0d0"))
+	FloodLight.note_fitting(m, m.xf * Vector3(0, 0, -0.035), (m.xf.basis * Vector3(0, 0, -1)).normalized(), 0, 0.6, 0.0, 1.0, 1.0, FLOOD_EDGE_DEG)
+	m.pop()
+	m.use("gurudwara", keep)

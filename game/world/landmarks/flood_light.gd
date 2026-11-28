@@ -60,10 +60,22 @@ static var _spill_tex: ImageTexture = null
 ## plaza's nine overlapping decals cost +0.56 ms), so the group's first housing carries the group's count, the rest 0.
 ## `reach` scales the spill's box and pool (P2-440 round 2: a flood on a moat's bed lit the grass bank 6 m off cream,
 ## "no visible lamp"; a moat flood throws a pool about half as far, on the bed only).
-static func note_fitting(m: Object, lens: Vector3, aim: Vector3, kind := 0, to_face := 2.0, spill := 1.0, reach := 1.0) -> void:
+## (P2-661) `throw` the fitting's strength in a fit wash (1 a wide flood; a narrow spot aimed high at a spire's top
+## throws more light into a small cone) and `edge_deg` its beam's edge off its axis (0: FIT_EDGE_DEG).
+static func note_fitting(m: Object, lens: Vector3, aim: Vector3, kind := 0, to_face := 2.0, spill := 1.0, reach := 1.0, throw := 1.0, edge_deg := 0.0) -> void:
 	if not m.has_meta("fittings"):
 		m.set_meta("fittings", [])
-	(m.get_meta("fittings") as Array).append([lens, aim, kind, to_face, spill, reach])
+	(m.get_meta("fittings") as Array).append([lens, aim, kind, to_face, spill, reach, throw, edge_deg])
+
+
+## (P2-661, P2-655's 3 m view in the Diwan-i-Aam: the lamps outside threw half-moons on the back wall through solid
+## piers) Notes an upright solid that stands between a fit wash's lamps and the stone behind it (a pier, a column): its
+## foot's middle `c` in the landmark's frame (m.xf of the recipe's local point), its radius `r` (m, about 0.6 of a
+## square pier's side) and its top `top` (m, the landmark's frame). Each lamp's shadow map (shadow_map) holds them.
+static func note_occluder(m: Object, c: Vector3, r: float, top: float) -> void:
+	if not m.has_meta("occluders"):
+		m.set_meta("occluders", [])
+	(m.get_meta("occluders") as Array).append([c, r, top])
 
 
 ## Notes a face the floods wash (a to b along its foot, the landmark's frame; meta "lit_faces"): the probe lists each
@@ -104,13 +116,17 @@ const FIT_MAX := 64
 
 ## Writes the library options of a floodlit part's stone (`flood`, and `flood_lamps` for a recipe with `fit`): `box` the
 ## part mesh's box, `verts` its stone's vertices, `fittings` the landmark's (note_fitting), all in the landmark's frame.
-static func flood_opts(opts: Dictionary, strength: float, box: AABB, fl: Variant, fittings: Array, verts := PackedVector3Array()) -> void:
+static func flood_opts(opts: Dictionary, strength: float, box: AABB, fl: Variant, fittings: Array, verts := PackedVector3Array(), occluders := []) -> void:
 	var d: Dictionary = fl if fl is Dictionary else {}
 	opts["flood"] = [strength, snappedf(box.position.y, 0.01), snappedf(box.end.y, 0.01), float(d.get("out", 0.0))]
 	if float(d.get("fit", 0.0)) > 0.0:
 		var lamps := lamps_for(fittings, box, verts)
 		if not lamps.is_empty():
 			opts["flood_lamps"] = lamps
+			# (P2-661) the piers between a lamp and the stone behind them hold its light back (lib_surface flood_shadow)
+			var sm := shadow_map(lamps, occluders)
+			if sm != null:
+				opts["flood_shadow"] = sm
 
 
 ## The uplights (aim not turned down) within FIT_REACH_M of the part (its stone's vertices `verts`, a sample of them, or
@@ -132,15 +148,89 @@ static func lamps_for(fittings: Array, box: AABB, verts := PackedVector3Array())
 				best = minf(best, lens.distance_squared_to(verts[k]))
 			d = sqrt(best)
 		if d <= FIT_REACH_M:
-			near.append([d, lens + aim * 0.25, aim])
+			var deg := float(f[7]) if f.size() > 7 and float(f[7]) > 0.0 else FIT_EDGE_DEG
+			near.append([d, lens + aim * 0.25, aim, float(f[6]) if f.size() > 6 else 1.0, cos(deg_to_rad(deg))])
 	near.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
 	var out: Array = []
-	var edge := cos(deg_to_rad(FIT_EDGE_DEG))
 	for n: Array in near.slice(0, FIT_MAX):
 		var p: Vector3 = n[1]
 		var a: Vector3 = n[2]
-		out.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), 1.0, snappedf(a.x, 0.001), snappedf(a.y, 0.001), snappedf(a.z, 0.001), snappedf(edge, 0.001)])
+		out.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), snappedf(float(n[3]), 0.01), snappedf(a.x, 0.001), snappedf(a.y, 0.001), snappedf(a.z, 0.001), snappedf(float(n[4]), 0.001)])
 	return out
+
+
+## (P2-661) The bins of a lamp's shadow map round its foot (lib_surface flood_shadow: one row a lamp, SHADOW_BINS
+## across the full turn) and the reach of an occluder past which it casts none (m; the wash is gone by 32 m).
+const SHADOW_BINS := 512
+const SHADOW_REACH_M := 32.0
+## A bin with no occluder: its distance (m) and top.
+const SHADOW_NONE := 10000.0
+
+
+## A fit wash's shadow map: per lamp (a row, the order of `lamps`, lamps_for) and per bearing round it in the ground
+## plane (a column; the bearing atan2(dz, dx) from -PI to PI), two occluders: the nearest (R its front's distance in m,
+## G the slope of the line from the lamp over its top, rise over run) and the one whose top stands highest over the
+## lamp's view (B, A the same; a pier behind a low plinth's edge). The stone past an occluder at that bearing whose
+## slope from the lamp is under the occluder's is in its shadow. Null when no occluder stands within reach of any lamp.
+static func shadow_map(lamps: Array, occluders: Array) -> ImageTexture:
+	if lamps.is_empty() or occluders.is_empty():
+		return null
+	var img := Image.create(SHADOW_BINS, lamps.size(), false, Image.FORMAT_RGBAH)
+	img.fill(Color(SHADOW_NONE, -SHADOW_NONE, SHADOW_NONE, -SHADOW_NONE))
+	var any := false
+	for i in lamps.size():
+		var lp := Vector2(float(lamps[i][0]), float(lamps[i][2]))
+		var ly := float(lamps[i][1])
+		for o: Array in occluders:
+			var c := Vector2((o[0] as Vector3).x, (o[0] as Vector3).z)
+			var r := float(o[1])
+			var dv := c - lp
+			var d := dv.length()
+			if d > SHADOW_REACH_M or d < r + 0.05:
+				continue
+			var front := d - r
+			var slope := (float(o[2]) - ly) / maxf(front, 0.05)
+			if slope <= -1.0:
+				continue
+			var ang := atan2(dv.y, dv.x)
+			var half := asin(clampf(r / d, 0.0, 1.0))
+			var k0 := floori(((ang - half) / TAU + 0.5) * SHADOW_BINS)
+			var k1 := floori(((ang + half) / TAU + 0.5) * SHADOW_BINS)
+			for k in range(k0, k1 + 1):
+				var kk := posmod(k, SHADOW_BINS)
+				var px := img.get_pixel(kk, i)
+				if px.r > front:
+					px.r = front
+					px.g = slope
+				if slope > px.a:
+					px.b = front
+					px.a = slope
+				img.set_pixel(kk, i, px)
+				any = true
+	return ImageTexture.create_from_image(img) if any else null
+
+
+## (P2-661) The occluders along a plinth's edge (`ring` its outline in the landmark's frame, `top` its top): discs
+## `step` m apart, each set in from the edge by its radius so its front is the edge. The floods on the ground below
+## a raised hall light its piers' heads, not the floor and the back wall behind the plinth's lip.
+static func note_edge(m: Object, ring: PackedVector2Array, top: float, step := 0.5, r := 0.5) -> void:
+	if ring.size() < 3:
+		return
+	var turn := 1.0 if Geometry2D.is_polygon_clockwise(ring) else -1.0
+	for k in ring.size():
+		var a := ring[k]
+		var b := ring[(k + 1) % ring.size()]
+		var len := a.distance_to(b)
+		if len < 0.5:
+			continue
+		var d := (b - a) / len
+		var inn := -Vector2(-d.y, d.x) * turn
+		if Geometry2D.is_point_in_polygon((a + b) * 0.5 + inn * 0.3, ring) == false:
+			inn = -inn
+		var n := maxi(1, ceili(len / step))
+		for q in n + 1:
+			var p := a + d * (len * q / n) + inn * r
+			note_occluder(m, Vector3(p.x, top, p.y), r, top)
 
 
 ## A washed part's far level (landmark_haze.gdshader): the haze's wash (0.3 of the stone a unit) scaled to about level

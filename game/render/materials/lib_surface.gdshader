@@ -111,6 +111,11 @@ uniform float flood_out = 0.0;
 uniform int flood_n = 0;
 uniform vec4 flood_lamp[64];
 uniform vec4 flood_aim[64];
+// (P2-661) each lamp's shadow map (flood_light.gd shadow_map): a row a lamp, 512 bearings round its foot; RG the nearest
+// occluder's front (m) and the slope over its top from the lamp, BA the steepest one's; the stone past an occluder whose
+// slope from the lamp is under its top's is in its shadow.
+uniform sampler2D flood_shadow : filter_nearest, repeat_disable;
+uniform float flood_shadow_on = 0.0;
 // (P2-430) a niche lit by a lamp inside it at night (the Lahori Gate's arches, night photo C17 2023-05-08): its stone
 // lit warm, this many times its albedo, gone by day.
 uniform float lamplit = 0.0;
@@ -898,7 +903,24 @@ void fragment() {
 			float ndl = max(dot(nl, l), 0.0);
 			float cone = smoothstep(flood_aim[i].w, mix(flood_aim[i].w, 1.0, 0.45), dot(-l, flood_aim[i].xyz));
 			float win = 1.0 - d2 / 1024.0;
-			lit += flood_lamp[i].w * ndl * cone * 36.0 / (36.0 + d2) * win * win;
+			float vis = 1.0;
+			if (flood_shadow_on > 0.5 && ndl * cone > 0.0) {
+				// the two bins either side of the bearing, each lit or held back by its occluders, blended (a soft edge);
+				// an occluder holds back the stone past its front whose slope from the lamp is under its top's
+				vec2 dh = v_l.xz - flood_lamp[i].xz;
+				float dist = length(dh);
+				float sl = (v_l.y - flood_lamp[i].y) / max(dist, 0.01);
+				float u = (atan(dh.y, dh.x) / 6.2831853 + 0.5) * 512.0 - 0.5;
+				float u0 = floor(u);
+				vec4 o0 = texelFetch(flood_shadow, ivec2(int(mod(u0, 512.0)), i), 0);
+				vec4 o1 = texelFetch(flood_shadow, ivec2(int(mod(u0 + 1.0, 512.0)), i), 0);
+				float s0 = max(smoothstep(o0.x + 0.1, o0.x + 0.5, dist) * (1.0 - smoothstep(o0.y - 0.04, o0.y + 0.04, sl)),
+					smoothstep(o0.z + 0.1, o0.z + 0.5, dist) * (1.0 - smoothstep(o0.w - 0.04, o0.w + 0.04, sl)));
+				float s1 = max(smoothstep(o1.x + 0.1, o1.x + 0.5, dist) * (1.0 - smoothstep(o1.y - 0.04, o1.y + 0.04, sl)),
+					smoothstep(o1.z + 0.1, o1.z + 0.5, dist) * (1.0 - smoothstep(o1.w - 0.04, o1.w + 0.04, sl)));
+				vis = 1.0 - mix(s0, s1, u - u0);
+			}
+			lit += flood_lamp[i].w * ndl * cone * 36.0 / (36.0 + d2) * win * win * vis;
 		}
 		// (overlapping beams add up, but a face never takes more than about two lamps' full light: no blown slab)
 		lit = 2.0 * lit / (1.0 + lit);
