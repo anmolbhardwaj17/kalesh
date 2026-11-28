@@ -160,21 +160,39 @@ static func flicker(t: float, id: int) -> float:
 ## The pool a decal draws (P2-075): a soft falloff, brightest in the middle, white in the emission (the decal's modulate
 ## carries the colour). Stretched to the pool's size by the Decal.
 static func pool_texture(n: int) -> ImageTexture:
-	# x runs along the road (the decal's X), y across it. P2-663 (owner 2026-11-28, from 94 m: "oval glowing blobs on
-	# the road under each lamp"): the footprint of a lamp's cone, not a smear: the light of a head about 8 m up falls off
-	# as the cube of the cosine from straight under it (the core is not hot), over the road, the kerb, the walk and the
-	# verge alike, and stops at the optic's cut-off in a soft but defined edge (from 0.72 to 0.97 of the radius).
+	# x runs along the road (the decal's X), y across it, +y toward the road (the decal's Z, the head's out). P2-663
+	# (owner 2026-11-28, from 94 m: "oval glowing blobs on the road under each lamp"): the footprint of a lamp's cone:
+	# the light of a head about 8 m up falls off as the cube of the cosine from straight under it, and stops at the
+	# optic's cut-off in a soft but defined edge. P2-669 (the same view straight down: still discs): shaped by the optic
+	# and the ground under it. A street optic throws along the road in two lobes (a batwing), so the footprint is a
+	# rounded oblong along the carriageway, not an ellipse; its house-side shield cuts the light behind the pole, so the
+	# walk and the verge behind the kerb line (KERB_Y, the pole's foot) take under half, with a thin shade line at the
+	# kerb's face; and its edge wavers a little where the road's camber and the kerb break it.
 	var img := Image.create(n, n, true, Image.FORMAT_RGBA8)
 	for y in n:
 		for x in n:
 			var p := Vector2((x + 0.5) / n - 0.5, (y + 0.5) / n - 0.5) * 2.0
 			var r := p.length()
 			var cone := pow(1.0 / (1.0 + 3.0 * r * r), 1.5)
-			var edge := smoothstep(0.97, 0.72, r)
-			var a := clampf(cone * edge, 0.0, 1.0)
+			var wing := 1.0 + 0.28 * exp(-pow((absf(p.x) - 0.4) / 0.24, 2.0))
+			var house := lerpf(HOUSE_SIDE, 1.0, smoothstep(KERB_Y - 0.05, KERB_Y + 0.04, p.y))
+			var kerb := 1.0 - 0.3 * exp(-pow((p.y - KERB_Y) / 0.025, 2.0))
+			# a rounded oblong (a superellipse, longer along the road) with a wavering rim
+			var re := pow(pow(absf(p.x), 3.0) + pow(absf(p.y) * 1.08, 3.0), 1.0 / 3.0)
+			var ang := atan2(p.y, p.x)
+			re += 0.03 * sin(ang * 5.0 + 0.7) + 0.02 * sin(ang * 11.0 + 2.1)
+			var edge := smoothstep(0.95, 0.7, re)
+			var a := clampf(cone * wing * house * kerb * edge, 0.0, 1.0)
 			img.set_pixel(x, y, Color(a, a, a, a))
 	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
+
+
+## (P2-669) Where the kerb line falls across a pole's pool (its foot stands about 4 m behind the pool's centre, which
+## sits where the aim meets the road, in a 16 m wide pool) and the share of light the optic's house-side shield lets
+## fall behind it.
+const KERB_Y := -0.52
+const HOUSE_SIDE := 0.42
 
 
 ## (P2-663) A pool decal is light on the ground seen from the street; from high up a full strength emission decal reads
@@ -187,6 +205,42 @@ const HIGH_GAIN := 0.55
 
 static func high_fade(over_ground: float) -> float:
 	return lerpf(1.0, HIGH_GAIN, smoothstep(HIGH_FROM, HIGH_TO, over_ground))
+
+
+## (P2-669, owner 2026-11-28 from 73 m over Fatehpuri: the galis between the blocks black) A gali bulb's spill seen from
+## a height: the bulb, the shop fronts and the doorways under it light the gali floor and the foot of both walls. From
+## SPILL_FROM to SPILL_TO metres of camera height its decal rises to SPILL_GAIN (the opposite of a pole's high_fade:
+## from up there a gali is seen only by the light on its walls).
+const SPILL_FROM := 10.0
+const SPILL_TO := 45.0
+const SPILL_GAIN := 4.5
+
+
+## (the spill's box height, metres, and how its light fades up the walls: Decal.upper_fade)
+const SPILL_H := 30.0
+const SPILL_FADE := 2.0
+
+
+static func spill_gain(over_ground: float) -> float:
+	return lerpf(1.0, SPILL_GAIN, smoothstep(SPILL_FROM, SPILL_TO, over_ground))
+
+
+## (P2-669) The spill of a gali bulb (its decal, street_lamps.gd): x along the gali, y across it. Across, it holds to
+## the walls (the decal box spans the gali, its walls inside it, and the decal's normal fade is off so the walls take
+## it) and fades only near the box's side; along, it falls off from under the bulb and is gone by 0.97 of the half
+## length, so neighbouring bulbs leave darker stretches between them.
+static func spill_texture(n: int) -> ImageTexture:
+	var img := Image.create(n, n, true, Image.FORMAT_RGBA8)
+	for y in n:
+		for x in n:
+			var p := Vector2((x + 0.5) / n - 0.5, (y + 0.5) / n - 0.5) * 2.0
+			var along := pow(1.0 / (1.0 + 4.0 * p.x * p.x), 1.5) * smoothstep(0.97, 0.66, absf(p.x))
+			# (-y: behind the bulb's own wall, about 0.54 of the half width: nothing there, the house's roof)
+			var across := smoothstep(0.98, 0.78, absf(p.y)) * (1.0 - 0.25 * absf(p.y)) * smoothstep(-0.66, -0.5, p.y)
+			var a := clampf(along * across, 0.0, 1.0)
+			img.set_pixel(x, y, Color(a, a, a, a))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
 
 
 ## (P2-430) The visual layer the trees draw on (vegetation.gd TREE_LAYER): the lamps' lights and pool decals leave it
@@ -286,6 +340,20 @@ static func place_pool(dc: Decal, h: Vector3, a: Vector3, pool: Vector3, col: Co
 	dc.modulate = col
 	dc.emission_energy = energy
 	dc.visible = true
+
+
+## (P2-669) A decal set for a head's kind and the camera now: a pole's pool keeps its normal fade (steep faces take
+## little), a gali bulb's spill none (its walls take it to their foot, fading up the box); gone by `far` metres.
+static func set_pool_kind(dc: Decal, tex: Texture2D, spill: bool, far: float) -> void:
+	if dc.texture_emission != tex:
+		dc.texture_emission = tex
+	dc.normal_fade = 0.0 if spill else 0.25
+	dc.upper_fade = SPILL_FADE if spill else 0.25
+	dc.distance_fade_begin = far - 70.0
+	if spill:
+		# up the gali's walls: its box from SPILL_H / 2 under the ground to SPILL_H / 2 over it, fading up
+		dc.position.y -= 2.0
+		dc.size.y = SPILL_H
 
 
 ## A MultiMeshInstance3D child of `parent` named `n` for the rig's lamp parts (street_lamps.gd), marked as dressing.

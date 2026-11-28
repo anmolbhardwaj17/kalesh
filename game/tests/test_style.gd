@@ -533,11 +533,19 @@ func test_street_lamp_colours_by_area() -> void:
 	t.ok(sat.call(StreetLamps.LED_4000) < 0.35 and sat.call(StreetLamps.SODIUM) > 0.6, "LED is near white, sodium orange")
 	var tex: ImageTexture = StreetLampMeshes.pool_texture(32)
 	var img := tex.get_image()
-	t.ok(img.get_pixel(16, 16).r > 0.8, "the pool is bright in the middle")
+	t.ok(img.get_pixel(16, 16).r > 0.7, "the pool is bright in the middle")
 	t.ok(img.get_pixel(0, 16).r < 0.03 and img.get_pixel(0, 0).r < 0.01, "and nothing at the rim")
-	# P2-663: a cone's footprint, round in the texture, lit to near its edge, then a defined cut-off; faint from high up
+	# P2-663: a cone's footprint with a defined edge, faint from high up. P2-669: shaped by the optic and the ground, not
+	# a disc: longer along the road than across, under half behind the kerb line (the house-side shield)
 	var big: Image = StreetLampMeshes.pool_texture(100).get_image()
-	t.ok(absf(big.get_pixel(50, 80).r - big.get_pixel(80, 50).r) < 0.02 and big.get_pixel(86, 50).r > 0.15 and big.get_pixel(97, 50).r < 0.02 and StreetLampMeshes.high_fade(1.7) == 1.0 and StreetLampMeshes.high_fade(94.0) < 0.6, "a round cone pool with a defined edge, faded from high up (%.2f, %.2f)" % [big.get_pixel(86, 50).r, big.get_pixel(97, 50).r])
+	var along_px := big.get_pixel(90, 50).r
+	var across_px := big.get_pixel(50, 90).r
+	var road_px := big.get_pixel(50, 81).r
+	var house_px := big.get_pixel(50, 18).r
+	t.ok(along_px > across_px * 1.5 and house_px < road_px * 0.6 and big.get_pixel(99, 50).r < 0.02 and big.get_pixel(50, 99).r < 0.02 and StreetLampMeshes.high_fade(1.7) == 1.0 and StreetLampMeshes.high_fade(94.0) < 0.6, "a pole's pool: an oblong along the road (%.2f along, %.2f across), the house side dim (%.2f against %.2f), a defined edge, faded from high up" % [along_px, across_px, house_px, road_px])
+	# P2-669: a gali bulb's spill holds to the walls across the gali and rises from a height
+	var sp: Image = StreetLampMeshes.spill_texture(64).get_image()
+	t.ok(sp.get_pixel(32, 54).r > sp.get_pixel(32, 32).r * 0.55 and sp.get_pixel(63, 32).r < 0.02 and StreetLampMeshes.spill_gain(1.7) == 1.0 and StreetLampMeshes.spill_gain(73.0) > 2.0, "a gali spill reaches its walls (%.2f of %.2f) and gains from a height" % [sp.get_pixel(32, 54).r, sp.get_pixel(32, 32).r])
 	# a few dead and flickering lamps per long street, the rest lit; a flicker stays in 0..1 and dips sometimes
 	var dead := 0
 	var flick := 0

@@ -672,6 +672,17 @@ void fragment() {
 				float wfw = max(length(vec2(s_dkx.x, s_dky.x)) / 0.36, length(vec2(s_dkx.y, s_dky.y)) / 0.48);
 				float wb = hash12(tint.rg * 97.0 + tint.b * 13.0);
 				emit = lit_window(wh, wb, hash12(vec2(floor(k_uv.y) * 1.73, wb * 31.0) + 2.9), 1.0, wq, wfw);
+				if (kit_night > 0.001 && emit.r + emit.g + emit.b <= 0.0) {
+					// (P2-669, from P2-664: unlit far windows read as flat black squares) an unlit pane keeps a little of
+					// the night sky dome and the city's glow in its glass, more at a glancing look and on its upper part,
+					// a draw per window for the curtain or the dust behind it
+					vec3 gvd = normalize(wpos - CAMERA_POSITION_WORLD);
+					vec3 grv = reflect(gvd, wnrm);
+					float gfr = 0.25 + 0.6 * pow(1.0 - clamp(dot(-gvd, wnrm), 0.0, 1.0), 3.0);
+					vec3 gsky = mix(kit_sky_low, kit_sky_high, clamp(grv.y * 1.6, 0.0, 1.0));
+					// (kept under a faint cap: brighter, a dark pane read as a lit cool window)
+					emit = min(gsky * gfr * (1.0 - 0.45 * clamp(wq.y, 0.0, 1.0)) * (0.55 + 0.9 * fract(wh * 53.1)) * 3.5, vec3(0.022, 0.024, 0.03)) * kit_night;
+				}
 				if (kit_rooms_on > 0.5 && kit_night < 0.65 && length(VERTEX) < 140.0) {
 					// (P2-056 attempt 2) by day a lived-in room behind the far pane, a home or an office, about one in
 					// eight dark, in the street's light with the street mirrored in the glass, as the modules' windows
