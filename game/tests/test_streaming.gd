@@ -359,15 +359,19 @@ func test_build_and_dispose_on_the_test_block() -> void:
 	t.ok(not city.ground_at(mid.x, mid.z).hit, "and so are their colliders")
 	# everything out: only the core is left under the city, no chunk, no lane, and the engine's objects are back
 	core.unload_all()
-	# the core, the landmarks system (game/world/systems/landmarks.gd, not tile bound) and the P2-045 lane readers
-	# (access watch, traffic, route line) stay, and so do the people and the ambient sound (P2-162, world/life_systems.gd)
-	# and the road studs' draw node (P2-640, render/road_stud_draw.gd), which keeps no tile and draws nothing (P2-656)
+	# the core, the landmarks (not tile bound), the P2-045 lane readers (access, traffic, route line), the people and the
+	# ambient sound (P2-162) and the road studs' draw node (P2-640), which keeps no tile and draws nothing (P2-656), stay
 	var kept := city.get_child_count() == 8 and city.get_node_or_null("Landmarks") != null
 	for n: String in ["Access", "Traffic", "Gps", "People", "Ambience", "RoadStuds"]:
 		kept = kept and city.get_node_or_null(n) != null
 	var studs: Dictionary = city.studs.info()
 	t.ok(int(studs.tiles) == 0 and int(studs.drawn) == 0 and city.studs.mm.instance_count == 0, "the studs keep no tile and draw none (%s)" % [studs.tiles])
 	t.ok(kept and int(city.colliders.chunks) == 0 and (city.lanes.pieces as Dictionary).is_empty() and (city.lanes._grid as Dictionary).is_empty() and int(city.ground_roads.live) == 0 and int(city.buildings.live) == 0, "dispose frees every node, body, lane and lane grid cell (%d children)" % city.get_child_count())
+	var rz: RefCounted = city.buildings.lib.residency  # (P2-687) its district kits stay GRACE_S, they go with the city
+	var held: PackedStringArray = rz.resident() if rz != null else PackedStringArray()
+	tree.root.remove_child(city)
+	var left: Dictionary = rz.info() if rz != null else {"resident": [], "loading": [], "tiles": 0, "near": []}
+	t.ok(rz == null or (held.size() > 1 and left.resident == rz.common and (left.loading as Array).is_empty() and int(left.tiles) == 0 and (left.near as Array).is_empty()), "the city leaves the scene: its district kits are freed (%s, then %s), no want is kept (%d)" % [held, left.resident, int(left.tiles)])
 	var objects1 := Performance.get_monitor(Performance.OBJECT_COUNT)
 	t.ok(absf(objects1 - objects0) <= 0.02 * objects0, "the engine object count is back within 2 percent (%d before, %d after)" % [int(objects0), int(objects1)])
 	city.free()
