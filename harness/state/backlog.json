@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:11:33.144Z",
+  "updated": "2026-11-28T00:11:36.793Z",
   "phases": [
     {
       "id": "P0",
@@ -20711,7 +20711,8 @@
         "From P2-597: harness/state/plan_B4.json holds B4's 17 tasks (B4-CP01-F is the existing P2-111: widen it).",
         "From P2-598: harness/state/plan_B6.json holds B6's 15 tasks.",
         "plan_B7.json ready (P2-599): 14 tasks; B7-IT04-F adds the Purana Qila tile to the bake set first; anchors stand just outside the IT-03 and IT-04 boxes at their real OSM spots",
-        "plan_B3.json ready (P2-600): 16 tasks; B3-PDS1-F adds tiles 3_-19 and 3_-20 to the PD-S1 set for M65 (orchestrator call, no owner question)"
+        "plan_B3.json ready (P2-600): 16 tasks; B3-PDS1-F adds tiles 3_-19 and 3_-20 to the PD-S1 set for M65 (orchestrator call, no owner question)",
+        "plan_B12.json ready (P2-601): 19 tasks; B12-JP01-F decides how areas.geojson takes an area on the warped east bank."
       ],
       "created": "2026-11-26T16:46:11.376Z",
       "type": "planner"
