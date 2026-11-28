@@ -1274,3 +1274,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:54 [P2-662] added: Power and telecom left over: wire dashes at range, rooftop antenna masts, substations, 66 and 132 kV lines (type map)
 - 2026-11-28 05:54 [P2-662] tagged: lane map, look auto
 - 2026-11-28 05:55 [P2-656] done: Bisect named PR #388 (P2-640 road studs): its lasting RoadStuds child kept the last studs in its MultiMesh and glint until a camera frame, which headless runs never have. Dropping the last tile now empties both (road_stud_glint clear()); test_streaming counts the draw as a kept child with 0 tiles and 0 instances; a new road stud test fails before (155, 1080 left) and passes after. Checked (orchestrator, merged with main and P2-658): test_streaming, test_road_studs, test_module_size 27/27. Builder: full test:godot 544 passed, 0 failed. PR #403.
+- 2026-11-28 05:58 [P2-650] start (attempt 1): Crowd bodies are faceless and blocky at 1.5 to 3 m
