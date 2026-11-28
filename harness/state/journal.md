@@ -1492,3 +1492,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 01:54 mentor message mmx0uz9aj handled (triage answer): Yes, the builder downloads what it needs itself. Other free sources listed in the terminal; P2-727 now also tries 100STYLE walks and checks every licence for a sold game.
 - 2026-11-29 01:54 replan RP-147 from note mmx0uzxqr: applied: Progress shots extended: every MakeHuman, motion and test model task keeps 1 or 2 shots in progress/
 - 2026-11-29 01:54 mentor message mmx0uzxqr handled (triage direction): Yes. Every character and test model task now keeps one or two shots in the progress album, starting with the 17 body lineup and the first body's poses.
+- 2026-11-29 01:56 [P2-727] edited: desc+, accept+

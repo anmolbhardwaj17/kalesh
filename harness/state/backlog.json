@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T20:24:27.153Z",
+  "updated": "2026-11-28T20:26:23.612Z",
   "phases": [
     {
       "id": "P0",
@@ -27602,7 +27602,7 @@
       "id": "P2-727",
       "phase": "P2",
       "title": "Motion test: CMU mocap against the current clips on the MakeHuman body, side by side for the owner",
-      "desc": "Owner 2026-11-29: 'current mixomo ones I have played is not fun and looks robotic', wants motion that works best for MakeHuman. Take the cgspeed BVH conversion of the CMU Graphics Lab motion database (check and record its licence: game use allowed, raw data not resold). Pick about 10 everyday motions a Delhi street needs: two walks (normal, relaxed), idle standing with weight shift, look around, jog, sit down and sit, talk with hand gestures, wave or hail, carry. Cut each to a clean loop or one-shot, retarget onto mh_male through the P2-701 bone map and palm aims (headless Blender or Godot), and render a side-by-side comparison video and sheet against the current clip for the same action (same body, camera and speed). Measure foot slide and natural speed for each. Also name why the current playback reads robotic beyond the clips themselves (blend times, speed scaling, no idle variation, no head or upper body life), with numbers. Post a dashboard notice with the video so the owner picks per motion; never wait for the answer: the crowd tasks continue.",
+      "desc": "Owner 2026-11-29: 'current mixomo ones I have played is not fun and looks robotic', wants motion that works best for MakeHuman. Take the cgspeed BVH conversion of the CMU Graphics Lab motion database (check and record its licence: game use allowed, raw data not resold). Pick about 10 everyday motions a Delhi street needs: two walks (normal, relaxed), idle standing with weight shift, look around, jog, sit down and sit, talk with hand gestures, wave or hail, carry. Cut each to a clean loop or one-shot, retarget onto mh_male through the P2-701 bone map and palm aims (headless Blender or Godot), and render a side-by-side comparison video and sheet against the current clip for the same action (same body, camera and speed). Measure foot slide and natural speed for each. Also name why the current playback reads robotic beyond the clips themselves (blend times, speed scaling, no idle variation, no head or upper body life), with numbers. Post a dashboard notice with the video so the owner picks per motion; never wait for the answer: the crowd tasks continue.  Owner 2026-11-29: 'we should use from a single place so they are consistent ... people will figure out that its mixed and weird'. So the test compares whole libraries, not single clips: the owner picks ONE library for the crowd and the leads. For each candidate library (current UAL plus Mixamo, CMU, 100STYLE, any other with a fitting licence) show the same set of actions, note how many performers it has and which of the game's needed actions it covers (walk, idle, jog, run, sit, talk, hail, carry, fight, enter and exit a vehicle), and how a gap would be filled. Inside one library prefer clips from one performer or a few with matching timing.",
       "accept": [
         "Licence of the CMU data and the cgspeed conversion checked and written to decisions.md and mh_licences or credits",
         "About 10 CMU motions cut, looped and retargeted onto mh_male: foot slide under 5 percent and natural speed printed for each",
@@ -27611,7 +27611,9 @@
         "Dashboard notice posted with the video and a one-line question per motion; the result goes to a decisions.md line",
         "typecheck and npm test green, 0 console errors",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+        "The video and sheet compare whole libraries on the same action set; a coverage table per library lists the needed actions it has, its performers, and the gaps",
+        "The notice asks the owner to pick one library, not per motion"
       ],
       "deps": [
         "P2-701"
