@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:35:25.604Z",
+  "updated": "2026-11-28T14:35:32.283Z",
   "phases": [
     {
       "id": "P0",
@@ -26797,7 +26797,8 @@
       ],
       "created": "2026-11-28T14:33:16.799Z",
       "model": "opus",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 10
     },
     {
       "id": "P2-701",
@@ -26826,7 +26827,8 @@
       ],
       "created": "2026-11-28T14:33:16.800Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 20
     },
     {
       "id": "P2-702",
@@ -26855,7 +26857,8 @@
       ],
       "created": "2026-11-28T14:33:16.800Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 30
     },
     {
       "id": "P2-703",
@@ -26884,7 +26887,8 @@
       ],
       "created": "2026-11-28T14:33:16.800Z",
       "model": "opus",
-      "type": "tooling"
+      "type": "tooling",
+      "order": 40
     },
     {
       "id": "P2-704",
@@ -26913,7 +26917,8 @@
       ],
       "created": "2026-11-28T14:33:16.800Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 50
     },
     {
       "id": "P2-705",
@@ -26942,7 +26947,8 @@
       ],
       "created": "2026-11-28T14:33:16.801Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 60
     },
     {
       "id": "P2-706",
@@ -26971,7 +26977,8 @@
       ],
       "created": "2026-11-28T14:33:16.801Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 70
     },
     {
       "id": "P2-707",
@@ -27000,7 +27007,8 @@
       ],
       "created": "2026-11-28T14:33:16.801Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 80
     },
     {
       "id": "P2-708",
@@ -27028,7 +27036,8 @@
       ],
       "created": "2026-11-28T14:33:16.801Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 90
     },
     {
       "id": "P2-709",
@@ -27058,7 +27067,8 @@
       ],
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 100
     },
     {
       "id": "P2-710",
@@ -27087,7 +27097,8 @@
       ],
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 110
     },
     {
       "id": "P2-711",
@@ -27115,7 +27126,8 @@
       ],
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 120
     },
     {
       "id": "P2-712",
@@ -27144,7 +27156,8 @@
       ],
       "created": "2026-11-28T14:33:16.802Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 130
     },
     {
       "id": "P2-713",
@@ -27173,7 +27186,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 140
     },
     {
       "id": "P2-714",
@@ -27202,7 +27216,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 150
     },
     {
       "id": "P2-715",
@@ -27231,7 +27246,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 160
     },
     {
       "id": "P2-716",
@@ -27260,7 +27276,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 170
     },
     {
       "id": "P2-717",
@@ -27289,7 +27306,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 180
     },
     {
       "id": "P2-718",
@@ -27318,7 +27336,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 190
     },
     {
       "id": "P2-719",
@@ -27347,7 +27366,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 200
     },
     {
       "id": "P2-720",
@@ -27376,7 +27396,8 @@
       ],
       "created": "2026-11-28T14:33:16.803Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 210
     },
     {
       "id": "P2-721",
@@ -27405,7 +27426,8 @@
       ],
       "created": "2026-11-28T14:33:16.804Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 220
     },
     {
       "id": "P2-722",
@@ -27434,7 +27456,8 @@
       ],
       "created": "2026-11-28T14:33:16.804Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 230
     },
     {
       "id": "P2-723",
@@ -27463,7 +27486,8 @@
       ],
       "created": "2026-11-28T14:33:16.804Z",
       "model": "opus",
-      "type": "look"
+      "type": "look",
+      "order": 240
     },
     {
       "id": "P2-724",
@@ -27491,7 +27515,8 @@
       ],
       "created": "2026-11-28T14:33:16.804Z",
       "model": "opus",
-      "type": "system"
+      "type": "system",
+      "order": 250
     }
   ]
 }

@@ -1444,3 +1444,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 20:05 [P2-291] skipped: Superseded by plan P2-697: the 20 Nov Tripo lead models retire (P2-723); the gait limits (walk and sprint slide under 5 percent, rate 0.9 to 1.15) are acceptance lines of P2-721, P2-722 and P2-723 on the new bodies.
 - 2026-11-28 20:05 [P3-010] deps now: P3-004, P2-289, P2-724
 - 2026-11-28 20:05 [P2-375] deps now: P2-374, P2-724
+- 2026-11-28 20:05 order set: P2-700, P2-701, P2-702, P2-703, P2-704, P2-705, P2-706, P2-707, P2-708, P2-709, P2-710, P2-711, P2-712, P2-713, P2-714, P2-715, P2-716, P2-717, P2-718, P2-719, P2-720, P2-721, P2-722, P2-723, P2-724
