@@ -1399,3 +1399,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 12:07 [P2-693] added: Round the imported car cabin steering wheel rim (about 12 facets in the cockpit view) (type vehicle)
 - 2026-11-28 12:07 [P2-694] added: Light the near left ITO ramp at the owner's view (type look)
 - 2026-11-28 12:08 [P2-693] tagged: lane cars, look auto
+- 2026-11-28 12:08 [P2-690] done: Checkpoint on a64eb22dd (Sonnet verifier, quiet machine): quick 18 of 19 (platform_fit exit-time resource leak, passes alone: P2-691); typecheck and npm test green. Perf quiet: perf_baseline p95 8.7 ms 942 calls, stream_200 8.3 ms, stream_140 6.4 ms, all inside budget; city_lod_140 and far_ring_cost find no far ring (P2-692). Shots: Sis Ganj steps, Diwan-i-Aam at 3 m, deck lamps, wires, old city heights, far Red Fort pass; faceted cabin wheel rim (P2-693); near left ITO ramp dim (P2-694). Critic recorded: parked_erick 6.69, crowd 6.19 and 6.13 (P2-684, P2-670).

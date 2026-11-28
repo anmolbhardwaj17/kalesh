@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T06:38:34.407Z",
+  "updated": "2026-11-28T06:38:37.774Z",
   "phases": [
     {
       "id": "P0",
@@ -26511,12 +26511,15 @@
       "agent": "verifier",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T06:08:11.959Z",
       "type": "audit",
-      "started": "2026-11-28T06:08:20.983Z"
+      "started": "2026-11-28T06:08:20.983Z",
+      "done": "2026-11-28T06:38:37.759Z",
+      "summary": "Checkpoint on a64eb22dd (Sonnet verifier, quiet machine): quick 18 of 19 (platform_fit exit-time resource leak, passes alone: P2-691); typecheck and npm test green. Perf quiet: perf_baseline p95 8.7 ms 942 calls, stream_200 8.3 ms, stream_140 6.4 ms, all inside budget; city_lod_140 and far_ring_cost find no far ring (P2-692). Shots: Sis Ganj steps, Diwan-i-Aam at 3 m, deck lamps, wires, old city heights, far Red Fort pass; faceted cabin wheel rim (P2-693); near left ITO ramp dim (P2-694). Critic recorded: parked_erick 6.69, crowd 6.19 and 6.13 (P2-684, P2-670).",
+      "commit": "3eab7a0b9"
     },
     {
       "id": "P2-691",
