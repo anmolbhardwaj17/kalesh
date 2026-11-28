@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T12:38:46.480Z",
+  "updated": "2026-11-28T12:40:07.028Z",
   "phases": [
     {
       "id": "P0",
@@ -26630,6 +26630,28 @@
       "notes": [],
       "created": "2026-11-28T06:37:59.641Z",
       "type": "look"
+    },
+    {
+      "id": "P2-695",
+      "phase": "P2",
+      "title": "platform_fit flake: 'Parameter \"t\" is null' in the headless texture_2d_initialize (1 run in 10)",
+      "desc": "From the P2-691 verifier on df0d4a35b: flakecheck platform_fit --runs 5 --jobs 2 gave 4 of 5; run 5 had 1 console error 'Parameter \"t\" is null' at texture_2d_initialize (servers/rendering/dummy/storage/texture_storage.h:85). A second flakecheck gave 5 of 5. Not the audio leak P2-691 fixed. Find which texture is created null during boot or teardown (HARNESS_GODOT_LOG keeps every engine line).",
+      "accept": [
+        "The null texture is named and its creation fixed",
+        "flakecheck platform_fit 5 of 5 with 0 console errors, twice in a row",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T12:40:07.027Z",
+      "type": "bug"
     }
   ]
 }
