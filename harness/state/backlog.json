@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T02:54:16.084Z",
+  "updated": "2026-11-28T02:54:40.872Z",
   "phases": [
     {
       "id": "P0",
@@ -26043,6 +26043,29 @@
       "created": "2026-11-28T02:18:18.931Z",
       "type": "audit",
       "started": "2026-11-28T02:18:26.225Z"
+    },
+    {
+      "id": "P2-675",
+      "phase": "P2",
+      "title": "Landmark night light round 3: spire colour, string lights, fort wall pool gaps, gurudwara sawtooth",
+      "desc": "From P2-661: Lal Mandir spires read saturated orange beside the 2023-09-22 photos (red stone, warm white light) and lack the string lights on pillars and spire ribs; spire top spots read as egg-shaped bright patches on the lower spires; fort wall floods every 30 m leave dark gaps (go to 15 m, spill on every other); the gurudwara's fans leave dark sawtooth triangles under the upper storey and its jaali glow reads weak; ln_guru_15m shot pose sits under the forecourt. Photos in harness/design/reference/night/.",
+      "accept": [
+        "Spire night shots beside the 2023 photos read red stone under warm white light with string lights (sheet read)",
+        "Fort wall at 40 m shows no dark gap wider than one pool (shot read)",
+        "Gurudwara front at night has no sawtooth shadow under the upper storey; landmark and golden light tests green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-675, then --compare P2-675; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T02:54:40.871Z",
+      "type": "look"
     }
   ]
 }
