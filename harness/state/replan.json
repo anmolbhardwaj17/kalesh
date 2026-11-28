@@ -1727,6 +1727,18 @@
         "by": "orchestrator",
         "note": "Pause after P2-698; P2-725 deferred to later"
       }
+    },
+    {
+      "id": "RP-140",
+      "msg": "mmx0nmskk",
+      "text": "Resume the paused build: P2-699, then P2-700 to P2-724 (MakeHuman crowd and leads), then P2-375, then P2-694, P2-688, P2-692, P2-684, P2-613, P2-685, P2-647, P2-642, P2-621, P2-689, P2-683, P2-675, P2-672, P2-574, P2-668, P2-491, then the prep zone batches. One builder at a time with a verifier. ...",
+      "at": "2026-11-28T16:58:49.296Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T16:58:49.296Z",
+        "by": "orchestrator",
+        "note": "Pause lifted; queue order P2-699, P2-700..P2-724, P2-375, then the owner's list; P2-725 on request"
+      }
     }
   ]
 }
