@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T03:49:55.636Z",
+  "updated": "2026-11-28T03:50:44.575Z",
   "phases": [
     {
       "id": "P0",
@@ -24255,13 +24255,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.563Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-28T02:56:23.650Z"
+      "started": "2026-11-28T02:56:23.650Z",
+      "done": "2026-11-28T03:50:44.557Z",
+      "summary": "B11 zone sheets: places kg02 and kg03 held in chandni_chowk_galis.json (no drawn area yet), the Kashmere Gate anchor at its OSM footprint (way/464312292) not the photo geotag; 10 facts; zone_views with 8 and 7 eye views plus top views (zone_ground 9/9 and 8/8 ok); 51 board views; a delta list of 6 kinds with sources; 3 new trade cards; draft plan_B11.json with 11 tasks; St James' Church only on the owner's pick, Nigambodh Ghat quiet ground. Study gate blueprint MISSING by design. Checked (orchestrator, merged with main): zone_study_b11, zonemap, studygate, targetboard, zone_study 204 passed.",
+      "commit": "1a57ad027"
     },
     {
       "id": "P2-607",
