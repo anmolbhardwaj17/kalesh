@@ -1,0 +1,890 @@
+{
+ "area": "qutub_complex",
+ "note": "Invented sign names and notices for the Qutub complex forecourt (HM-03): ticket and queue boards, tourist guides, souvenir and water stalls, parking and shuttle signs, a Metro walk board. All invented; no real stall, trust or agency (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Qutub Ticket Counter"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Qutub Entry Gate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Qutub Audio Guide Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Qutub Cloak Room"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Ticket Counter"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Entry Gate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Audio Guide Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Cloak Room"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Ticket Counter",
+    "deva": "विज़िटर टिकट काउंटर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Entry Gate",
+    "deva": "विज़िटर प्रवेश गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Audio Guide Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Cloak Room",
+    "deva": "विज़िटर क्लॉक रूम"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Tower Ticket Counter"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Tower Entry Gate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Tower Audio Guide Desk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Tower Cloak Room"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tourist Guide Booth"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tourist Guide Association",
+    "deva": "टूरिस्ट गाइड संघ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tourist Information Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Guide Booth"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Guide Association"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Information Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tower Guide Booth"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tower Guide Association"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tower Information Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Delhi Guide Booth"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Delhi Guide Association"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Delhi Information Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Minar Souvenir Shop"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Minar Handicraft Stall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Minar Postcard Stand"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Delhi Souvenir Shop"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Delhi Handicraft Stall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Delhi Postcard Stand"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Heritage Souvenir Shop"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Heritage Handicraft Stall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Heritage Postcard Stand"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Mela Souvenir Shop",
+    "deva": "मेला स्मृति चिन्ह शॉप"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Mela Handicraft Stall",
+    "deva": "मेला हस्तशिल्प स्टॉल"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Mela Postcard Stand"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Iron Pillar Souvenir Shop"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Iron Pillar Handicraft Stall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Iron Pillar Postcard Stand"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Water Point",
+    "deva": "प्याऊ पानी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Pyau",
+    "deva": "प्याऊ प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Shanti Water Point",
+    "deva": "शांति पानी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Shanti Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Shanti Pyau",
+    "deva": "शांति प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Minar Water Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Minar Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Minar Pyau"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Visitor Water Point",
+    "deva": "विज़िटर पानी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Visitor Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Visitor Pyau",
+    "deva": "विज़िटर प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Minar Chai Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Minar Momo Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Minar Snack Corner"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Minar Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Tower Chai Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Tower Momo Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Tower Snack Corner"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Tower Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Delhi Chai Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Delhi Momo Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Delhi Snack Corner"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Delhi Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Mehrauli Chai Stall",
+    "deva": "महरौली चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Mehrauli Momo Point",
+    "deva": "महरौली मोमो पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Mehrauli Snack Corner"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food",
+   "text": {
+    "latn": "Mehrauli Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Qutub Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Qutub Cycle Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Qutub Auto Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Qutub Taxi Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Parking",
+    "deva": "विज़िटर पार्किंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Cycle Stand",
+    "deva": "विज़िटर साइकिल स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Auto Stand",
+    "deva": "विज़िटर ऑटो स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Taxi Stand",
+    "deva": "विज़िटर टैक्सी स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Tower Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Tower Cycle Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Tower Auto Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Tower Taxi Stand"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Parking",
+    "deva": "बस पार्किंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Cycle Stand",
+    "deva": "बस साइकिल स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Auto Stand",
+    "deva": "बस ऑटो स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Bus Taxi Stand",
+    "deva": "बस टैक्सी स्टैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Metro Shuttle Stop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Metro Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Metro E Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Qutub Shuttle Stop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Qutub Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Qutub E Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Tourist Shuttle Stop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Tourist Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Tourist E Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Visitor Shuttle Stop"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Visitor Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shuttle",
+   "text": {
+    "latn": "Visitor E Rickshaw Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Visitor Shoe Stand",
+    "deva": "विज़िटर जूता स्टैंड"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Visitor Locker Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Garden Shoe Stand",
+    "deva": "बाग जूता स्टैंड"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Garden Locker Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Tower Shoe Stand"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Tower Locker Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Minar Photo Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Minar Instant Photo"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Minar Photo Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Delhi Photo Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Delhi Instant Photo"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Delhi Photo Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Heritage Photo Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Heritage Instant Photo"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Heritage Photo Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Queue for Tickets Here",
+    "deva": "टिकट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Monument Open Sunrise to Sunset"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Climbing on the Walls"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Tower Not Open to Visitors"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Iron Pillar This Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep to the Marked Path"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Metro Gate Walk Five Minutes"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Please Do Not Touch the Carvings"
+   },
+   "weight": 1
+  }
+ ]
+}

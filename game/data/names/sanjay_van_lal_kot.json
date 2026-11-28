@@ -1,0 +1,730 @@
+{
+ "area": "sanjay_van_lal_kot",
+ "note": "Invented sign names and notices for the Sanjay Van edge and the Lal Kot walls (HM-06): forest department boards, a gate and guard hut, a few edge dhabas, no shops inside. All invented; no real department or scheme (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Sanjay Van Entry Gate",
+    "deva": "संजय वन प्रवेश गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Sanjay Van Guard Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Sanjay Van Forest Office",
+    "deva": "संजय वन वन कार्यालय"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Sanjay Van Watch Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Ridge Entry Gate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Ridge Guard Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Ridge Forest Office"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Ridge Watch Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Forest Entry Gate",
+    "deva": "वन प्रवेश गेट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Forest Guard Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Forest Forest Office",
+    "deva": "वन वन कार्यालय"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Forest Watch Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Lal Kot Entry Gate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Lal Kot Guard Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Lal Kot Forest Office"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest",
+   "text": {
+    "latn": "Lal Kot Watch Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Forest Rules Board",
+    "deva": "वन नियम बोर्ड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Forest Visitor Rules",
+    "deva": "वन विज़िटर नियम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Forest Warning Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Ridge Rules Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Ridge Visitor Rules"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Ridge Warning Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Lal Kot Rules Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Lal Kot Visitor Rules"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Lal Kot Warning Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Sanjay Van Rules Board",
+    "deva": "संजय वन नियम बोर्ड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Sanjay Van Visitor Rules",
+    "deva": "संजय वन विज़िटर नियम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rules",
+   "text": {
+    "latn": "Sanjay Van Warning Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Gate Chai Tapri",
+    "deva": "गेट चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Gate Tea Corner",
+    "deva": "गेट चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Gate Dhaba",
+    "deva": "गेट ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Ridge Chai Tapri"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Ridge Tea Corner"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Ridge Dhaba"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mehrauli Chai Tapri",
+    "deva": "महरौली चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mehrauli Tea Corner",
+    "deva": "महरौली चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mehrauli Dhaba",
+    "deva": "महरौली ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Forest Chai Tapri",
+    "deva": "वन चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Forest Tea Corner",
+    "deva": "वन चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Forest Dhaba",
+    "deva": "वन ढाबा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Water Point",
+    "deva": "प्याऊ पानी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Cold Water Stall"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Forest Water Point",
+    "deva": "वन पानी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Forest Cold Water Stall"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Ridge Water Point"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Ridge Cold Water Stall"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Gate Water Point",
+    "deva": "गेट पानी पॉइंट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Gate Cold Water Stall"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Forest Parking",
+    "deva": "वन पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Forest Cycle Stand",
+    "deva": "वन साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ridge Parking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ridge Cycle Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Parking",
+    "deva": "विज़िटर पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Cycle Stand",
+    "deva": "विज़िटर साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Lal Kot Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Lal Kot Path Marker"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Lal Kot Map Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Ridge Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Ridge Path Marker"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Ridge Map Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Wall Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Wall Path Marker"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Wall Map Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Forest Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Forest Path Marker"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail",
+   "text": {
+    "latn": "Forest Map Board",
+    "deva": "वन नक्शा बोर्ड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Lal Kot Protected Monument"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Lal Kot Heritage Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Lal Kot Information Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Wall Protected Monument"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Wall Heritage Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Wall Information Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Ruins Protected Monument"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Ruins Heritage Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Ruins Information Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Old Fort Protected Monument"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Old Fort Heritage Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage",
+   "text": {
+    "latn": "Old Fort Information Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Gate General Store",
+    "deva": "गेट जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Gate Kirana",
+    "deva": "गेट किराना"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Mehrauli General Store",
+    "deva": "महरौली जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Mehrauli Kirana",
+    "deva": "महरौली किराना"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Forest General Store",
+    "deva": "वन जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Forest Kirana",
+    "deva": "वन किराना"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Forest Guard Hut"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Forest Security Office",
+    "deva": "वन सिक्योरिटी कार्यालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Night Guard Hut"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Night Security Office"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Ridge Guard Hut"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Ridge Security Office"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Forest Closed After Dark",
+    "deva": "वन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Entry After Sunset"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Light Fires"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Leopard Area Keep to the Road"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Litter"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Wall Is Protected Do Not Climb"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Camping"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Stay on the Path"
+   },
+   "weight": 1
+  }
+ ]
+}

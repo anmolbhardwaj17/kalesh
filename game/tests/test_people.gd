@@ -237,6 +237,15 @@ func test_zone_and_sound_files_are_sound() -> void:
 	# last walkers are never drawn (P2-461: 260 alive of 263 wanted on a 260 pool). Measured cost at dusk: P2-461 report.
 	t.ok(day >= 150 and day <= 250, "the golden street asks for a dense crowd by day (%d, want 150 to 250)" % day)
 	t.ok(dusk >= day and dusk + spots_dusk <= People.CAPACITY, "the golden street asks for a crowd the bodies can hold (%d by day, %d at dusk with %d spots, pool %d)" % [day, dusk, spots_dusk, People.CAPACITY])
+	# P2-649: every zone's dusk peak with its spots fits the pool (PD-02 with the near crowd of the fountain chowk asks
+	# for about 340 at dusk; the 300 pool capped it)
+	for zid: String in zones.zones:
+		var zd: Dictionary = zones.zones[zid]
+		var zdusk := 0
+		for d: Dictionary in (zd.paths as Array) + (zd.stands as Array):
+			zdusk += int(Spots.counts(d, float(zd.get("night_share", 0.1))).dusk)
+		zdusk += (zd.get("spots", []) as Array).size()
+		t.ok(zdusk <= People.CAPACITY, "zone %s asks for %d at dusk, the pool holds %d" % [zid, zdusk, People.CAPACITY])
 	var amb := _json("res://data/audio/ambience.json")
 	t.ok(not amb.is_empty() and Ambience.validate(amb).is_empty(), "ambience.json validates: %s" % str(Ambience.validate(amb)))
 	# every placeholder file is in the repo, is free to use and has its credit line

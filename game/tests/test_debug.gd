@@ -65,6 +65,10 @@ func test_city_scene_and_spawn_arg() -> void:
 	t.ok(SpawnPinsScript.vehicle_tune("scooter") == SpawnPinsScript.VEHICLES.scooter, "--vehicle=scooter: the scooter tune")
 	t.ok(PlaySceneScript.start_tune({"tiles": "test", "spawn": "", "vehicle": "auto"}) == SpawnPinsScript.VEHICLES.auto, "--vehicle=auto wins on the test block")
 	t.ok(PlaySceneScript.start_tune({"tiles": "test", "spawn": "", "vehicle": "tank"}) == "", "an unknown --vehicle keeps the old start")
+	var sultan := "res://data/vehicles/platform/cars/sedan_sultan.json"
+	t.ok(PlaySceneScript.start_tune({"tiles": "test", "spawn": "", "vehicle": "", "verify": false}) == sultan, "normal play starts in the owner's main car, the Sultan (P2-568)")
+	t.ok(PlaySceneScript.start_tune({"tiles": "test", "spawn": "", "vehicle": "", "verify": true}) == "", "a harness run (--verify) keeps the old start")
+	t.ok(PlaySceneScript.start_tune({"tiles": "test", "spawn": "", "vehicle": "auto", "verify": false}) == SpawnPinsScript.VEHICLES.auto, "--vehicle wins over the main car")
 	# P2-420: the owner's play option --vehicle=suv_mule (a platform car id) in the city and on the course
 	var mule := "res://data/vehicles/platform/cars/suv_mule.json"
 	var mv := GameArgs.parse(PackedStringArray(["--vehicle=suv_mule", "--scene=course"]))

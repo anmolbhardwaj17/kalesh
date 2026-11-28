@@ -58,7 +58,7 @@ describe('playcopy: the platform mule play option (P2-420)', () => {
     expect(PLAY_CHOICES.filter((c) => c.button)).toEqual([]);
     expect(choiceArgs('suv')).toBe(null);
     expect(choiceArgs('nope')).toBe(null);
-    expect(playArgs([]).game).toEqual(['--spawn=chandni_bollards_nsm', '--lead=meera', '--vehicle=hatch_balloono']);
+    expect(playArgs([]).game).toEqual(['--spawn=chandni_bollards_nsm', '--lead=meera', '--vehicle=sedan_sultan']);
     // a run that names a lead, start, vehicle or scene keeps its own vehicle
     expect(playArgs(['--lead=bittu', '--spawn=cp_auto_stand']).game).toEqual(['--lead=bittu', '--spawn=cp_auto_stand']);
     expect(playArgs(['--vehicle=suv_mule']).game).toEqual(['--vehicle=suv_mule', '--spawn=chandni_bollards_nsm', '--lead=meera']);

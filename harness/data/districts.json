@@ -1212,7 +1212,7 @@
         "prop_recipe": "Hedges, gates, guard huts, white walls, police barricades, chain bollards and lantern lamp posts on the vista. No shop boards, no hoardings, no wires, no stands.",
         "target_frames": [
           "RL.day.01",
-          "RL.evening.01",
+          "RL.evening.02",
           "RL.night.01"
         ]
       },

@@ -273,7 +273,7 @@
     },
     {
      "id": "fronts_n",
-     "what": "the north shop-front walk, past the open shops (plots N2 to N4); it ends at x 0.322 short of the tree on the walk at x 0.33 (a walker stood in its trunk, P2-373)",
+     "what": "the north shop-front walk, past the open shops (plots N2 to N4); it ends at x 0.322 short of the tree on the walk at x 0.33 (a walker stood in its trunk, P2-373); across the H.C. Sen Marg mouth it steps in to 5.6 m out, clear of the pd02_hcsen_mouth eye (P2-649)",
      "pts_km": [
       [
        0.09,
@@ -294,6 +294,22 @@
       [
        0.2447,
        4.8156
+      ],
+      [
+       0.258,
+       4.8149
+      ],
+      [
+       0.2605,
+       4.8136
+      ],
+      [
+       0.268,
+       4.8131
+      ],
+      [
+       0.2705,
+       4.8142
       ],
       [
        0.2833,
@@ -403,8 +419,8 @@
        4.8096
       ]
      ],
-     "half": 1,
-     "n": 5,
+     "half": 1.5,
+     "n": 9,
      "night": 1,
      "tags": [
       "shopper",
@@ -460,6 +476,52 @@
     }
    ],
    "stands": [
+    {
+     "id": "shops_n_mouth",
+     "what": "shoppers at the north fronts just west of the H.C. Sen Marg mouth, facing the shops (P2-649)",
+     "ring_km": [
+      [
+       0.248,
+       4.8143
+      ],
+      [
+       0.2605,
+       4.8136
+      ],
+      [
+       0.2605,
+       4.8159
+      ],
+      [
+       0.248,
+       4.8166
+      ]
+     ],
+     "n": 6,
+     "dusk": 7,
+     "night": 0,
+     "groups": [
+      1,
+      2,
+      2,
+      3
+     ],
+     "poses": {
+      "idle": 3,
+      "phone": 2,
+      "wait": 1
+     },
+     "face_km": [
+      0.254,
+      4.83
+     ],
+     "tags": [
+      "shopper",
+      "vendor",
+      "porter"
+     ],
+     "female_share": 0.42
+    },
     {
      "id": "shops_n_e",
      "what": "shoppers and shopkeepers at the north fronts opposite the gurudwara (plot N2)",
@@ -779,31 +841,42 @@
     },
     {
      "id": "hcsen_mouth",
-     "what": "people at the H.C. Sen Marg mouth onto the fountain chowk (plot N3)",
+     "what": "people at the H.C. Sen Marg mouth onto the fountain chowk (plot N3): out of the gali, stopping to find a rickshaw or their way (P2-649: owner photo 01 shows a wall of people here). The ring keeps clear of the gali mouth's own walk east of x 0.2615 past the side line, where people come and go",
      "ring_km": [
       [
-       0.25,
-       4.8119
+       0.246,
+       4.8122
       ],
       [
-       0.282,
-       4.8102
+       0.27,
+       4.8108
       ],
       [
-       0.282,
-       4.8143
+       0.27,
+       4.8126
       ],
       [
-       0.25,
-       4.816
+       0.2615,
+       4.8131
+      ],
+      [
+       0.2615,
+       4.8154
+      ],
+      [
+       0.246,
+       4.8163
       ]
      ],
-     "n": 9,
+     "n": 16,
      "night": 1,
      "groups": [
       1,
       2,
-      3
+      2,
+      3,
+      3,
+      4
      ],
      "poses": {
       "idle": 2,
@@ -819,7 +892,59 @@
       "tourist",
       "student",
       "porter"
-     ]
+     ],
+     "dusk": 19
+    },
+    {
+     "id": "chowk_n_fountain",
+     "what": "people on the north walk opposite the fountain, west of the H.C. Sen Marg mouth: waiting to cross at the fountain chowk, hailing the cycle rickshaws of the inner lane, a family stopped together (P2-649: owner photo 01, the near 20 m of the Chowk). The outer side of the outer lane and the side line only, 2.4 m or more out of the piece's centre line: the rickshaws ride the inner lane and the outer lane's middle, and the fountain chowk's zebra (x 0.2555 to 0.26) keeps only its kerb end, where people wait to cross",
+     "ring_km": [
+      [
+       0.244,
+       4.8113
+      ],
+      [
+       0.2625,
+       4.8103
+      ],
+      [
+       0.2625,
+       4.8127
+      ],
+      [
+       0.244,
+       4.8137
+      ]
+     ],
+     "n": 18,
+     "dusk": 22,
+     "night": 1,
+     "groups": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+     ],
+     "poses": {
+      "idle": 3,
+      "wait": 3,
+      "hail": 2,
+      "phone": 2
+     },
+     "face_km": [
+      0.252,
+      4.799
+     ],
+     "tags": [
+      "shopper",
+      "tourist",
+      "student",
+      "porter"
+     ],
+     "female_share": 0.42
     },
     {
      "id": "night_tea_w",
