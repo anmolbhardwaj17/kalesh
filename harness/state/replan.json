@@ -1583,6 +1583,54 @@
         "by": "orchestrator",
         "note": "P2-652 now also limits lane-line studs to expressways, flyovers and NH; ordinary arterials get edge and median studs only"
       }
+    },
+    {
+      "id": "RP-128",
+      "msg": "mmwzmhhut",
+      "text": "can u make mercedes 560 sel as a main car in play latest build",
+      "at": "2026-11-27T23:38:52.765Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:38:52.765Z",
+        "by": "orchestrator",
+        "note": "P2-568 also makes the W126 the default player car with no --vehicle arg; play copy refreshed on merge"
+      }
+    },
+    {
+      "id": "RP-129",
+      "msg": "mmwzmim0i",
+      "text": "also these tall building have this beacon red dot on their top some tall buildings or monuments which blink , do we have plan to add them",
+      "at": "2026-11-27T23:39:52.678Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:39:52.678Z",
+        "by": "orchestrator",
+        "note": "P2-442 widened to every tall structure"
+      }
+    },
+    {
+      "id": "RP-130",
+      "msg": "mmwzn0v4w",
+      "text": "bro adding this red beacons on all buildings top will maps it look off, we should ahve a limit of it like on certain buildings or monuments, skyscrapers or something like that becasue what i see is too much (screenshot of a night skyline with red dots on every tower)",
+      "at": "2026-11-27T23:53:55.981Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:53:55.981Z",
+        "by": "orchestrator",
+        "note": "P2-442 limited to tall standouts, masts, chimneys and named spires; 1 to 2 lamps per building; far beacons fade"
+      }
+    },
+    {
+      "id": "RP-131",
+      "msg": "mmwzn8ejg",
+      "text": "also we dont have those big power lines and all in game or comuncaion towers? (two photos: high-voltage lattice pylons with sagging lines, red and white telecom lattice towers with dishes)",
+      "at": "2026-11-27T23:59:50.956Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-27T23:59:50.956Z",
+        "by": "orchestrator",
+        "note": "Added P2-658, map lane, priority 2, started now"
+      }
     }
   ]
 }

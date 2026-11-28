@@ -1,5 +1,5 @@
 ## The road studs' night glint (P2-640 round 3): a stud is under a pixel past about 15 m, so what a driver sees of it
-## at night is a point of light. One small MultiMesh of round quads on a plain unshaded additive StandardMaterial3D
+## at night is a point of light. One small MultiMesh of round quads on a plain unshaded alpha-mixed StandardMaterial3D
 ## (one draw call, no custom shader), one quad a lit stud within GLINT_M of the eye. The CPU works out each glint
 ## every STEP frames: the quad turned to the camera and sized to a few pixels at its distance, its colour the
 ## stud's reflector (or LED) times its strength; a dark stud is left out of the visible count.
@@ -32,6 +32,12 @@ const RETRO_GAIN := 3.0
 const LED_GAIN := 2.2
 const LED_DAY := 0.15
 const MIN_LIT := 0.04
+## the most any channel of a glint may reach (linear, before the filmic tonemap): a coloured glint driven past 1 clips
+## its main channel and its weaker ones catch up, so amber and red wash toward white and bloom (glow threshold 1.0);
+## the glint is drawn at its lens colour with its brightest channel at GLINT_CAP and its strength as the alpha, so the
+## hue and the saturation hold (owner 2026-11-28, P2-652). Strength past 1 shows as size.
+const GLINT_CAP := 0.92
+const ALPHA_FULL := 0.6
 const BLINK_HZ := 0.95
 const BLINK_ON := 0.55
 
@@ -63,7 +69,9 @@ func _ready() -> void:
 	mat.resource_name = "road_stud_glint"
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	# a mix, not an add (P2-652): an added glint over a lit warm road or a yellow kerb turned red to orange and amber to
+	# pale yellow; mixed, its core is the lens colour whatever lies under it, and a weak glint is a faint one (alpha)
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
 	mat.vertex_color_use_as_albedo = true
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.albedo_texture = _dot()
@@ -193,10 +201,11 @@ func _step(cam: Camera3D) -> void:
 		_buf[q + 9] = b.y.z
 		_buf[q + 10] = b.z.z
 		_buf[q + 11] = at.z
-		_buf[q + 12] = c.r * s
-		_buf[q + 13] = c.g * s
-		_buf[q + 14] = c.b * s
-		_buf[q + 15] = 1.0
+		var tc := tint(c, s)
+		_buf[q + 12] = tc.r
+		_buf[q + 13] = tc.g
+		_buf[q + 14] = tc.b
+		_buf[q + 15] = tc.a
 		k += 1
 	lit = k
 	if mm.instance_count < k or mm.instance_count > k * 4 + 256:
@@ -246,6 +255,24 @@ func debug() -> Dictionary:
 		"aabb": str(inst.get_aabb()), "layers": inst.layers, "lamps": str(lamps.slice(0, 4)), "near": _near_dbg()}
 
 
+## The glints drawn now as seen by `cam` (P2-652, the colour check): [screen x, screen y (viewport pixels), metres from
+## the eye, r, g, b (the quad's linear colour)] of each glint in front of the camera.
+func listed(cam: Camera3D) -> Array:
+	var out := []
+	if cam == null:
+		return out
+	for i in mm.visible_instance_count:
+		var xf := mm.get_instance_transform(i)
+		var p := xf.origin
+		if cam.is_position_behind(p):
+			continue
+		var sp := cam.unproject_position(p)
+		var c := mm.get_instance_color(i)
+		out.append([snappedf(sp.x, 0.1), snappedf(sp.y, 0.1), snappedf(p.distance_to(cam.global_position), 0.1),
+			snappedf(c.r, 0.001), snappedf(c.g, 0.001), snappedf(c.b, 0.001)])
+	return out
+
+
 func _near_dbg() -> Array:
 	var out := []
 	var cam := get_viewport().get_camera_3d()
@@ -282,10 +309,21 @@ static func _retro(p: Vector3, ax: Vector3, eye: Vector3, lp: Array) -> float:
 	return ret
 
 
-## Prism plastic over a mirror backing: white, amber yellow, red (IRC:35 5.4).
+## A glint's colour: the lens colour `c` with its brightest channel at GLINT_CAP (the hue and saturation of amber and
+## red survive the tonemap) and the strength `s` as its alpha, 0..1 (pure: the unit tests call it).
+static func tint(c: Color, s: float) -> Color:
+	var m := maxf(c.r, maxf(c.g, c.b))
+	var k := GLINT_CAP / maxf(m, 1e-4)
+	# the alpha rises fast (full from ALPHA_FULL): a mid-strength glint over a lamp-lit warm kerb must still read as its
+	# own colour, not a blend that turns red to orange
+	return Color(c.r * k, c.g * k, c.b * k, sqrt(clampf(s / ALPHA_FULL, 0.0, 1.0)))
+
+
+## Prism plastic over a mirror backing: white, amber yellow, red (IRC:35 5.4). Amber sits at a linear hue of about 16
+## degrees (about 40 on the screen after the filmic tonemap and the sRGB curve) and red near 1, so neither reads white, lemon or pink.
 static func _refl(k: int) -> Color:
-	return [Color(0.86, 0.87, 0.84), Color(1.0, 0.58, 0.06), Color(0.9, 0.06, 0.04)][clampi(k, 0, 2)]
+	return [Color(0.86, 0.87, 0.84), Color(1.0, 0.27, 0.0), Color(0.95, 0.03, 0.02)][clampi(k, 0, 2)]
 
 
 static func _led(k: int) -> Color:
-	return [Color(0.9, 0.95, 1.0), Color(1.0, 0.55, 0.05), Color(1.0, 0.05, 0.02)][clampi(k, 0, 2)]
+	return [Color(0.9, 0.95, 1.0), Color(1.0, 0.27, 0.0), Color(1.0, 0.03, 0.02)][clampi(k, 0, 2)]

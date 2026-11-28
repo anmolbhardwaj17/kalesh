@@ -1,0 +1,1097 @@
+{
+ "area": "talaab_wali_gali",
+ "note": "Invented sign names for Talaab Wali Gali (HM-01), a village lane of bars, boutiques and rooftop lounges four floors high (stand-in: the Hauz Khas Village lanes). All invented; no real bar, brand or chain (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Talaab Bar",
+    "deva": "तालाब बार"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Talaab Lounge",
+    "deva": "तालाब लाउंज"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Talaab Taproom"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Lane Bar",
+    "deva": "गली बार"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Lane Lounge",
+    "deva": "गली लाउंज"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Lane Taproom"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Rooftop Bar",
+    "deva": "रूफटॉप बार"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Rooftop Lounge",
+    "deva": "रूफटॉप लाउंज"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Rooftop Taproom"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Fairy Lights Bar",
+    "deva": "फेयरी लाइट्स बार"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Fairy Lights Lounge",
+    "deva": "फेयरी लाइट्स लाउंज"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Fairy Lights Taproom"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Moonlit Bar"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Moonlit Lounge"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Moonlit Taproom"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Terrace Bar"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Terrace Lounge"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Terrace Taproom"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Basement Bar"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Basement Lounge"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Basement Taproom"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Chai Cafe",
+    "deva": "चाय कैफे"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Chai Corner",
+    "deva": "चाय कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Chai Kitchen",
+    "deva": "चाय किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Lane Cafe",
+    "deva": "गली कैफे"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Lane Corner",
+    "deva": "गली कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Lane Kitchen",
+    "deva": "गली किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Talaab Cafe",
+    "deva": "तालाब कैफे"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Talaab Corner",
+    "deva": "तालाब कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Talaab Kitchen",
+    "deva": "तालाब किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Rooftop Cafe",
+    "deva": "रूफटॉप कैफे"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Rooftop Corner",
+    "deva": "रूफटॉप कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Rooftop Kitchen",
+    "deva": "रूफटॉप किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Little Cafe"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Little Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Little Kitchen"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Slow Cafe"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Slow Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cafe",
+   "text": {
+    "latn": "Slow Kitchen"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Design Boutique",
+    "deva": "डिज़ाइन बुटीक"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Design Studio",
+    "deva": "डिज़ाइन स्टूडियो"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Design House",
+    "deva": "डिज़ाइन हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Rang Boutique",
+    "deva": "रंग बुटीक"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Rang Studio",
+    "deva": "रंग स्टूडियो"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Rang House",
+    "deva": "रंग हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Kala Boutique",
+    "deva": "कला बुटीक"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Kala Studio",
+    "deva": "कला स्टूडियो"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Kala House",
+    "deva": "कला हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Silk Boutique",
+    "deva": "रेशम बुटीक"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Silk Studio",
+    "deva": "रेशम स्टूडियो"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Silk House",
+    "deva": "रेशम हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Block Print Boutique",
+    "deva": "ब्लॉक प्रिंट बुटीक"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Block Print Studio",
+    "deva": "ब्लॉक प्रिंट स्टूडियो"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Block Print House",
+    "deva": "ब्लॉक प्रिंट हाउस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Neel Boutique"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Neel Studio"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "boutique",
+   "text": {
+    "latn": "Neel House"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Lane Gallery",
+    "deva": "गली गैलरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Lane Art Studio",
+    "deva": "गली आर्ट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Lane Print Studio",
+    "deva": "गली प्रिंट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Talaab Gallery",
+    "deva": "तालाब गैलरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Talaab Art Studio",
+    "deva": "तालाब आर्ट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Talaab Print Studio",
+    "deva": "तालाब प्रिंट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Village Gallery",
+    "deva": "विलेज गैलरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Village Art Studio",
+    "deva": "विलेज आर्ट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Village Print Studio",
+    "deva": "विलेज प्रिंट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Rang Gallery",
+    "deva": "रंग गैलरी"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Rang Art Studio",
+    "deva": "रंग आर्ट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gallery",
+   "text": {
+    "latn": "Rang Print Studio",
+    "deva": "रंग प्रिंट स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Smoke Hookah Lounge"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Smoke Hookah Bar"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Lane Hookah Lounge",
+    "deva": "गली हुक्का लाउंज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Lane Hookah Bar",
+    "deva": "गली हुक्का बार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Rooftop Hookah Lounge",
+    "deva": "रूफटॉप हुक्का लाउंज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Rooftop Hookah Bar",
+    "deva": "रूफटॉप हुक्का बार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Talaab Hookah Lounge",
+    "deva": "तालाब हुक्का लाउंज"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hookah",
+   "text": {
+    "latn": "Talaab Hookah Bar",
+    "deva": "तालाब हुक्का बार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Ink Tattoo Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Ink Tattoo House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Lane Tattoo Studio",
+    "deva": "गली टैटू स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Lane Tattoo House",
+    "deva": "गली टैटू हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Rang Tattoo Studio",
+    "deva": "रंग टैटू स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Rang Tattoo House",
+    "deva": "रंग टैटू हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Talaab Tattoo Studio",
+    "deva": "तालाब टैटू स्टूडियो"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tattoo",
+   "text": {
+    "latn": "Talaab Tattoo House",
+    "deva": "तालाब टैटू हाउस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Mela Gifts",
+    "deva": "मेला उपहार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Mela Gift Corner",
+    "deva": "मेला गिफ्ट कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Mela Handicraft",
+    "deva": "मेला हस्तशिल्प"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Kriti Gifts",
+    "deva": "कृति उपहार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Kriti Gift Corner",
+    "deva": "कृति गिफ्ट कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Kriti Handicraft",
+    "deva": "कृति हस्तशिल्प"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Village Gifts",
+    "deva": "विलेज उपहार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Village Gift Corner",
+    "deva": "विलेज गिफ्ट कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Village Handicraft",
+    "deva": "विलेज हस्तशिल्प"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Lane Gifts",
+    "deva": "गली उपहार"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Lane Gift Corner",
+    "deva": "गली गिफ्ट कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gifts",
+   "text": {
+    "latn": "Lane Handicraft",
+    "deva": "गली हस्तशिल्प"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Shanti PG for Girls"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Shanti PG for Boys"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Shanti Rooms to Let"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Talaab PG for Girls"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Talaab PG for Boys"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Talaab Rooms to Let"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Village PG for Girls"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Village PG for Boys"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Village Rooms to Let"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Sunrise PG for Girls"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Sunrise PG for Boys"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "pg",
+   "text": {
+    "latn": "Sunrise Rooms to Let"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Pheri Chai Tapri",
+    "deva": "फेरी चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Pheri Tea Corner",
+    "deva": "फेरी चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Pheri Chai Stall",
+    "deva": "फेरी चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Talaab Chai Tapri",
+    "deva": "तालाब चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Talaab Tea Corner",
+    "deva": "तालाब चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Talaab Chai Stall",
+    "deva": "तालाब चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Lane Chai Tapri",
+    "deva": "गली चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Lane Tea Corner",
+    "deva": "गली चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Lane Chai Stall",
+    "deva": "गली चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mitti Chai Tapri",
+    "deva": "मिट्टी चाय टपरी"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mitti Tea Corner",
+    "deva": "मिट्टी चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mitti Chai Stall",
+    "deva": "मिट्टी चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dentist",
+   "text": {
+    "latn": "Smile Dental Clinic"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dentist",
+   "text": {
+    "latn": "Smile Dental Care"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dentist",
+   "text": {
+    "latn": "Village Dental Clinic"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dentist",
+   "text": {
+    "latn": "Village Dental Care"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dentist",
+   "text": {
+    "latn": "Talaab Dental Clinic"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "dentist",
+   "text": {
+    "latn": "Talaab Dental Care"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Village Kirana",
+    "deva": "विलेज किराना"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Village General Store",
+    "deva": "विलेज जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Village Provision Store",
+    "deva": "विलेज प्रोविज़न स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Talaab Kirana",
+    "deva": "तालाब किराना"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Talaab General Store",
+    "deva": "तालाब जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Talaab Provision Store",
+    "deva": "तालाब प्रोविज़न स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Lane Kirana",
+    "deva": "गली किराना"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Lane General Store",
+    "deva": "गली जनरल स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "kirana",
+   "text": {
+    "latn": "Lane Provision Store",
+    "deva": "गली प्रोविज़न स्टोर"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Rooms to Let Third Floor"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Rooftop Open from Six"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Live Music Tonight"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Parking Lane Two Metres"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Please Keep Quiet After Ten"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Stairs to the Terrace"
+   },
+   "weight": 1
+  }
+ ]
+}

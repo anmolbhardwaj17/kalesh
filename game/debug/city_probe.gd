@@ -120,7 +120,25 @@ func hook(a: Array) -> Dictionary:
 				res["cam"] = [str(cam.global_position), cam.name, cam.cull_mask] if cam != null else null
 			if o.get("at") is Array:
 				res["near"] = sd.call("near", float(o.at[0]), float(o.at[1]), float(o.get("r", 60.0)))
+			if o.get("glints", false):
+				# the glints drawn now on the screen (P2-652): [px x, px y, metres, r, g, b] for the colour sampling
+				res["glintList"] = (sd.get("glint") as Object).call("listed", get_viewport().get_camera_3d())
 			return {"ok": true, "result": res}
+		"beacons":
+			# the aviation lamps (P2-442): {force: -1 the clock, 0 all off, 1 all on}, the sites within r of `at` [x, z],
+			# `listed` the lamps drawn now on the screen [px x, px y, metres, size m]
+			var bc: Node = city.get("beacons")
+			if bc == null:
+				return {"ok": false, "error": "city: the beacons are off (--style-off=beacons or no landmarks)"}
+			if o.has("force"):
+				bc.set("force", int(o.force))
+			var br: Dictionary = bc.call("info")
+			br["t"] = float(SimClock.t)
+			if o.get("at") is Array:
+				br["near"] = bc.call("near", float(o.at[0]), float(o.at[1]), float(o.get("r", 300.0)))
+			if o.get("listed", false):
+				br["listed"] = bc.call("listed", get_viewport().get_camera_3d())
+			return {"ok": true, "result": br}
 		"landmarks":
 			# the landmark file of the tile folder and the LOD plan from a point (the camera when none is given)
 			var eye := Vector3.ZERO

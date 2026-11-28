@@ -1,0 +1,908 @@
+{
+ "area": "shehnai_farms",
+ "note": "Invented sign names for Shehnai Farms (HM-07), a wedding venue on a farmhouse belt: banquet gate boards, decor, tent house, band, catering, sweets and a horse and carriage stand. All invented; no real venue or caterer (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Shehnai Farms",
+    "deva": "शहनाई फार्म्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Shehnai Lawn",
+    "deva": "शहनाई लॉन"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Shehnai Banquet"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Shehnai Garden",
+    "deva": "शहनाई बाग"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Rang Mahal Farms"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Rang Mahal Lawn"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Rang Mahal Banquet"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Rang Mahal Garden"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Moti Farms"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Moti Lawn"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Moti Banquet"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Moti Garden"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Sapna Farms"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Sapna Lawn"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Sapna Banquet"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Sapna Garden"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Tarang Farms"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Tarang Lawn"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Tarang Banquet"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Tarang Garden"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Gulab Farms",
+    "deva": "गुलाब फार्म्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Gulab Lawn",
+    "deva": "गुलाब लॉन"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Gulab Banquet"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "venue",
+   "text": {
+    "latn": "Gulab Garden",
+    "deva": "गुलाब बाग"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shubh Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shubh Flower Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shubh Light and Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shubh Tent House"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Mehndi Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Mehndi Flower Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Mehndi Light and Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Mehndi Tent House"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Pushp Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Pushp Flower Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Pushp Light and Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Pushp Tent House"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shehnai Decor",
+    "deva": "शहनाई डेकोर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shehnai Flower Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shehnai Light and Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Shehnai Tent House",
+    "deva": "शहनाई टेंट हाउस"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Sajawat Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Sajawat Flower Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Sajawat Light and Decor"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "decor",
+   "text": {
+    "latn": "Sajawat Tent House"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Shehnai Band",
+    "deva": "शहनाई बैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Shehnai Brass Band",
+    "deva": "शहनाई पीतल बैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Shehnai Band and Ghodi"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Royal Band"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Royal Brass Band"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Royal Band and Ghodi"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Baraat Band",
+    "deva": "बारात बैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Baraat Brass Band",
+    "deva": "बारात पीतल बैंड"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Baraat Band and Ghodi"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Sur Taal Band"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Sur Taal Brass Band"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Sur Taal Band and Ghodi"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Dhol Band"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Dhol Brass Band"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "band",
+   "text": {
+    "latn": "Dhol Band and Ghodi"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Shubh Catering"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Shubh Caterers"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Shubh Halwai"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Annapurna Catering",
+    "deva": "अन्नपूर्णा केटरिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Annapurna Caterers"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Annapurna Halwai",
+    "deva": "अन्नपूर्णा हलवाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Rasoi Catering",
+    "deva": "रसोई केटरिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Rasoi Caterers"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Rasoi Halwai",
+    "deva": "रसोई हलवाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Shehnai Catering",
+    "deva": "शहनाई केटरिंग"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Shehnai Caterers"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Shehnai Halwai",
+    "deva": "शहनाई हलवाई"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Swad Catering"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Swad Caterers"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "catering",
+   "text": {
+    "latn": "Swad Halwai"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shubh Sweets"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shubh Mithai Ghar"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Shubh Halwai Corner"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai Sweets",
+    "deva": "मिठाई मिठाई"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai Mithai Ghar",
+    "deva": "मिठाई मिठाई घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Mithai Halwai Corner",
+    "deva": "मिठाई हलवाई कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Raj Sweets"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Raj Mithai Ghar"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Raj Halwai Corner"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gulab Sweets",
+    "deva": "गुलाब मिठाई"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gulab Mithai Ghar",
+    "deva": "गुलाब मिठाई घर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "sweets",
+   "text": {
+    "latn": "Gulab Halwai Corner",
+    "deva": "गुलाब हलवाई कॉर्नर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Baraat Ghodi Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Baraat Horse and Carriage"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Baraat Baraat Stand",
+    "deva": "बारात बारात स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Shubh Ghodi Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Shubh Horse and Carriage"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Shubh Baraat Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Shehnai Ghodi Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Shehnai Horse and Carriage"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ghodi",
+   "text": {
+    "latn": "Shehnai Baraat Stand",
+    "deva": "शहनाई बारात स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tent",
+   "text": {
+    "latn": "Shubh Tent and Light"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tent",
+   "text": {
+    "latn": "Sajawat Tent and Light"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tent",
+   "text": {
+    "latn": "Mehta Tent House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tent",
+   "text": {
+    "latn": "Mehta Tent and Light"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Shubh Photo and Video"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Shubh Wedding Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Shubh Album House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Yaadein Photo and Video"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Yaadein Wedding Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Yaadein Album House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Pyaar Photo and Video"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Pyaar Wedding Studio"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "photo",
+   "text": {
+    "latn": "Pyaar Album House"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Shehnai Parking",
+    "deva": "शहनाई पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Shehnai Valet Parking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Shehnai Car Park"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Banquet Parking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Banquet Valet Parking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Banquet Car Park"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Guest Parking",
+    "deva": "गेस्ट पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Guest Valet Parking"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Guest Car Park"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Wedding Today Welcome"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Baraat Entry This Gate",
+    "deva": "बारात"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Guest Parking Left"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Bride Side Right"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Entry Without Card"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Dinner from Nine"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Mehndi Stage This Way"
+   },
+   "weight": 1
+  }
+ ]
+}

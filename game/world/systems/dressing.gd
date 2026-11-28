@@ -39,8 +39,12 @@ const REBAND_M := 2.0
 const HYST_M := 2.0
 const TILES_PER_TICK := 2
 ## Real lights at night: at most MAX_LIGHTS heads within LIGHT_M of the camera, chosen again every RELIGHT_S seconds.
-const MAX_LIGHTS := 6
-const LIGHT_M := 45.0
+## P2-374: 16 heads to 60 m, the ones ahead of the camera first (a head behind it more than BEHIND_M away waits for the
+## free slots): on the Chowk the heritage posts stand 12 to 15 m apart on both fronts, and 6 heads (3 posts) left the
+## lanterns from 20 m on glowing over dark paving (no pool under a lit globe; pool over midway 0.35 at 28 m).
+const MAX_LIGHTS := 16
+const LIGHT_M := 60.0
+const BEHIND_M := 12.0
 const RELIGHT_S := 0.5
 const WARM := Color(1.0, 0.82, 0.62)
 
@@ -63,7 +67,7 @@ var props := 0
 var life := 0
 var nodes := 0
 var bodies := 0
-var _heads := {}  # tile key -> [[world head position, range, energy]]
+var _heads := {}  # tile key -> [[world head position, range, energy, colour (the kind's LIGHT color, else WARM)]]
 var _pool: Array[OmniLight3D] = []
 var _night := -1.0
 var _next_light := 0.0
@@ -137,7 +141,7 @@ func prepare(tile: Dictionary) -> Variant:
 		if lights_of.has(k):
 			var spec: Dictionary = lights_of[k].spec
 			for local: Vector3 in lights_of[k].at:
-				part.heads.append([tile.origin + xf * (local + Vector3(0, -0.12, 0)), float(spec.get("range", 9.0)), float(spec.get("energy", 2.0))])
+				part.heads.append([tile.origin + xf * (local + Vector3(0, -0.12, 0)), float(spec.get("range", 9.0)), float(spec.get("energy", 2.0)), spec.get("color", WARM)])
 		part.props += 1
 	for k: String in by:
 		var kd: Dictionary = kinds[k]
@@ -473,11 +477,14 @@ func _place_lights(night: float) -> void:
 	var heads := []
 	if night > 0.05 and cam != null:
 		var c := cam.global_position
+		var fwd := -cam.global_transform.basis.z
 		for key: Vector2i in _heads:
 			for hd: Array in _heads[key]:
-				var d := (hd[0] as Vector3).distance_to(c)
+				var to := (hd[0] as Vector3) - c
+				var d := to.length()
 				if d <= LIGHT_M:
-					heads.append([d, hd])
+					var behind := d > BEHIND_M and to.dot(fwd) < 0.0
+					heads.append([d + (LIGHT_M if behind else 0.0), hd])
 		heads.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
 	for i in _pool.size():
 		var l := _pool[i]
@@ -486,6 +493,7 @@ func _place_lights(night: float) -> void:
 			l.global_position = hd[0]
 			l.omni_range = float(hd[1])
 			l.light_energy = float(hd[2]) * night
+			l.light_color = hd[3] if hd.size() > 3 else WARM
 			l.visible = true
 		else:
 			l.visible = false

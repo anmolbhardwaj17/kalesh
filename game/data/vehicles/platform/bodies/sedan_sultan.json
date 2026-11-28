@@ -1,0 +1,62 @@
+{
+  "_doc": "Body sedan_sultan (P2-568): the Maroota Sultan, parody of the Mercedes-Benz 560 SEL (W126 long wheelbase, 1985 to 1991, M117 5.6 V8, 4-speed automatic), the owner's own downloaded car. No real brand mark anywhere: the standing star, the boot star and the model letters are erased and the Maroota mark covers them. The file is the US car (US bumpers and plate cards) with the steering wheel on the left; it is kept left hand drive as drawn. The imported body (pack, needs) is written by the body intake (node tools/vehicles/build.mjs --body sedan_sultan, which keeps these hand-made keys). Units: metres, kilograms, kW, Nm.",
+  "id": "sedan_sultan",
+  "name": "Maroota Sultan",
+  "make": "Maroota",
+  "model": "Sultan",
+  "draw": "import",
+  "real_car": "Mercedes-Benz 560 SEL (W126 long wheelbase, 1985 to 1991 body, M117 5.6 V8, 4-speed automatic)",
+  "sheet": {
+    "_doc": "Dimension sheet (P2-568), the 560 SEL (W126.039). Every number names its page and the date it was read; a number no page gave is marked proxy with where it came from.",
+    "length_m": {"value": 5.16, "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W126 (infobox \"LWB Saloon: 5,135–5,160 mm\", the European car); the US car's bumpers are bigger (https://de.wikipedia.org/wiki/Mercedes-Benz_Baureihe_126, Exportmodelle für Nordamerika: \"die Stoßfänger voluminöser ausgeführt\"), the file is that car and measures 5.278 m", "read": "2026-11-28"},
+    "width_m": {"value": 1.82, "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W126 (infobox \"Saloon: 1,820 mm\"); de.wikipedia gives 1820 to 1828 mm", "read": "2026-11-28"},
+    "height_m": {"value": 1.441, "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W126 (infobox \"LWB Saloon: 1,441 mm\")", "read": "2026-11-28"},
+    "wheelbase_m": {"value": 3.075, "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W126 (infobox \"LWB Saloon: 3,075 mm\"); de.wikipedia (Fahrwerk) says the 500 and 560 lose 5 mm to the anti-squat links (3.070 m)", "read": "2026-11-28"},
+    "track_front_m": {"value": 1.555, "proxy": true, "source": "not on en or de.wikipedia; 1,555 mm is the commonly printed W126 front track (no page read); the file measures 1.549 m", "read": "2026-11-28"},
+    "track_rear_m": {"value": 1.527, "proxy": true, "source": "not on en or de.wikipedia; 1,527 mm is the commonly printed W126 rear track (no page read); the file measures 1.566 m", "read": "2026-11-28"},
+    "ground_clearance_m": {"value": 0.15, "proxy": true, "source": "not found on either page; a stand-in for the fit range (the intake measures the floor between the axles)", "read": "2026-11-28"},
+    "tyre": {"value": "215/65 R15", "radius_m": 0.330, "width_m": 0.215, "rim": "15 in alloy", "source": "https://de.wikipedia.org/wiki/Mercedes-Benz_Baureihe_126 (table: \"215/65 VR 15\", from 09.1987 \"215/65 ZR 15\"; alloy wheels standard on the 5.5 litre cars). Radius = (381 + 2 x 139.75) / 2 mm", "read": "2026-11-28"},
+    "kerb_mass_kg": {"value": 1830, "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W126 (technical data, 560 SEL W126.039, \"Curb Weight [kg]\" 1830)", "read": "2026-11-28"},
+    "power_kw": {"value": 205, "rpm": 5200, "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W126 (560 SEL, \"205 kW (279 PS; 275 bhp) CAT\", 09/1987 to 10/1991); de.wikipedia \"279 PS (205 kW)\" at 5,200/min", "read": "2026-11-28"},
+    "torque_nm": {"value": 430, "rpm": 3750, "source": "https://de.wikipedia.org/wiki/Mercedes-Benz_Baureihe_126 (from 09.1987, KAT: \"430 Nm\" at \"3.750/min\")", "read": "2026-11-28"},
+    "gearbox": {"value": "4-speed automatic, rear-wheel drive", "source": "https://de.wikipedia.org/wiki/Mercedes-Benz_Baureihe_126 (\"4-Stufen-Automatikgetriebe\")", "read": "2026-11-28"},
+    "gear_ratios": {"value": null, "source": "not on en or de.wikipedia", "read": "2026-11-28", "proxy": {"ratios": [3.68, 2.41, 1.44, 1.0], "reverse": 5.14, "final": 2.65, "source": "the 722.3 four-speed's commonly printed ratios (no page read); final 2.6471 (45:17) from the de.wikipedia Achsantrieb row by column position, which the page's merged cells leave uncertain"}},
+    "zero_100_s": {"value": 7.2, "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_W126 (560 SEL CAT 279 PS: 7.2 s); de.wikipedia agrees (\"7,2 s\" KAT)", "read": "2026-11-28"},
+    "top_speed_kmh": {"value": 240, "source": "https://de.wikipedia.org/wiki/Mercedes-Benz_Baureihe_126 (from 09.1987 KAT \"240 km/h\"); en.wikipedia 242", "read": "2026-11-28"},
+    "braking_m": {"value": null, "source": "not found on en or de.wikipedia", "read": "2026-11-28"}
+  },
+  "licence": {
+    "_doc": "The raw file: the owner's own download (assets_inbox/vehicles_raw/owner_2026-11-27/Mercedes_Benz_560_SEL.blend.zip, main checkout, gitignored), converted by P2-566 to mercedes_benz_560_sel.glb. The .blend names no author or licence; the game uses only its shape, every brand mark removed.",
+    "raw_file": "assets_inbox/vehicles_raw/owner_2026-11-27/Mercedes_Benz_560_SEL.blend/mercedes_benz_560_sel.glb",
+    "verdict": "the owner's file for the owner's game; author and licence to confirm before any public build"
+  },
+  "needs": {
+    "_doc": "The chassis fit's numbers, measured from the imported file by node tools/vehicles/build.mjs --body sedan_sultan (P2-335), which rewrites this block: wheelbase and tracks from the file's wheel centres, sill_clearance_m the lowest point of the file's body between the axles inboard of the wheels, box_m the body without mirrors (width, top less the clearance, length), arch_radius_m the smallest circle fitted round the file's arches, arch_centre_up_m their median lift over the wheel centre, the tyre from the file's own wheel, drag area 0.45 times the frontal area drawn from the front. Mass and its centre from the parts map or the kind table. The dimension sheet with its sources is the sheet block; the code body's traced needs are in git history.",
+    "wheelbase_m": 3.075,
+    "track_front_m": 1.549,
+    "track_rear_m": 1.566,
+    "sill_clearance_m": 0.203,
+    "mass_kg": 1270,
+    "mass_centre": {
+      "height_m": 0.58,
+      "behind_front_axle_m": 1.45
+    },
+    "box_m": [1.833, 1.24, 5.278],
+    "drag_area_m2": 0.921,
+    "arch_radius_m": 0.397,
+    "arch_centre_up_m": 0.065,
+    "tyre_radius_m": 0.333,
+    "tyre_width_m": 0.198,
+    "front_overhang_m": 0.955,
+    "rear_overhang_m": 1.248,
+    "exhaust_exit_m": [-0.511, 0.307, 0.02]
+  },
+  "pack": "sedan_sultan",
+  "pack_source": {
+    "kind": "import",
+    "map": "sedan_sultan",
+    "file": "public/assets/vehicles/packs/sedan_sultan.glb",
+    "licence": "not stated: the owner downloaded the file (2026-11-27) and the .blend names no author or licence; to confirm before a public build",
+    "credit": "Vehicle model \"owner_2026-11-27/Mercedes_Benz_560_SEL.blend/mercedes_benz_560_sel.glb\" by unknown, changed: split into parts, simplified, repainted, badges and names removed"
+  }
+}
