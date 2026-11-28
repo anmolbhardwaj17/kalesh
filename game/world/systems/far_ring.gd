@@ -6,8 +6,8 @@
 ##            start before), drawn past `edge_m`; with it the ground skirt past the map's edge (P2-554, its own
 ##            cells, drawn at every distance) and the horizon floor (far_floor.gdshader: the land on into the haze).
 ## The meshes are written by tools/bake/lod/build.ts into <tile folder>/lod/ (KFL1 files). The core says which cells
-## come and go (register_ring, ring_enter, ring_exit); this file reads a file on a worker, makes its mesh there and
-## adds the node on the main thread, at most ATTACH_PER_FRAME a frame. The hand-over between the rings and the
+## come and go (register_ring, ring_enter, ring_exit); this file reads a file on a worker, makes its mesh there (headless
+## on the main thread, P2-698) and adds the node on the main thread, at most ATTACH_PER_FRAME a frame. The hand-over between the rings and the
 ## fade of a shell under its full tile are in game/world/lod/far_lod.gdshader. It draws the map, never moves it.
 ## `--style-off=far` leaves it out (the cost A/B).
 extends Node3D
@@ -17,6 +17,7 @@ const WorldFrame := preload("res://geo/world_frame.gd")
 const SHADER := preload("res://world/lod/far_lod.gdshader")
 const FLOOR_SHADER := preload("res://world/lod/far_floor.gdshader")
 const GroundClass := preload("res://world/plots/ground_class.gd")
+const BootPreload := preload("res://core/boot_preload.gd")
 ## (P2-554) The composite city's far meshes (npm run farlod:city), keyed by its compositeHash.
 const CITY_DIR := "res://world/tiles_city/"
 ## (P2-554) The skyline and the skirt load within this many metres of the focus (and EDGE_PAST_SKY_M past the edge).
@@ -59,6 +60,11 @@ var _rect := {}
 var meta := {}
 var edge_m := EDGE_M
 var _jobs := {}
+## (P2-698) False in a headless run (BootPreload.threads_make_resources): the dummy renderer's mesh RID owner is not
+## thread safe, and a far mesh made on a worker while another thread made one came back broken ('Attempting to
+## initialize the wrong RID', 'Parameter "m" is null' in mesh_add_surface; auto_top and scooter_top about 1 parallel
+## quick in 10). Then the worker reads the file and its arrays and `_collect` makes the mesh on the main thread.
+var worker_meshes := BootPreload.threads_make_resources()
 var _ready_list: Array = []
 var _mutex := Mutex.new()
 var _tris := {"shells": 0, "sky": 0, "skirt": 0}
@@ -208,15 +214,16 @@ func _load(ring: int, cell: Vector2i, path: String) -> void:
 	_jobs[key] = WorkerThreadPool.add_task(_read.bind(ring, cell, path))
 
 
-## Worker: reads a KFL1 file and makes its mesh.
+## Worker: reads a KFL1 file and makes its mesh (headless only its arrays: `worker_meshes`).
 func _read(ring: int, cell: Vector2i, path: String) -> void:
 	var out := {"ring": ring, "cell": cell, "mesh": null, "error": ""}
 	var bytes := FileAccess.get_file_as_bytes(path)
-	var m := read_kfl1(bytes)
+	var m := read_kfl1(bytes, worker_meshes)
 	if m.has("error"):
 		out.error = "%s: %s" % [path, m.error]
 	else:
 		out.mesh = m.mesh
+		out.arrays = m.get("arrays", [])
 		out.origin = m.origin
 		out.tris = m.tris
 		out.bytes = bytes.size()
@@ -226,7 +233,8 @@ func _read(ring: int, cell: Vector2i, path: String) -> void:
 
 
 ## A KFL1 far mesh (tools/bake/lod/farlod.ts encodeKFL1) as {mesh: ArrayMesh, origin: Vector3, tris} or {error}.
-static func read_kfl1(bytes: PackedByteArray) -> Dictionary:
+## `make_mesh` false leaves `mesh` null and gives the surface's `arrays` instead (mesh_of makes it, main thread).
+static func read_kfl1(bytes: PackedByteArray, make_mesh := true) -> Dictionary:
 	if bytes.size() < 28 or bytes.slice(0, 4).get_string_from_ascii() != "KFL1":
 		return {"error": "not a KFL1 far mesh"}
 	if bytes.decode_u32(4) != 1:
@@ -248,9 +256,16 @@ static func read_kfl1(bytes: PackedByteArray) -> Dictionary:
 	arrays[Mesh.ARRAY_CUSTOM0] = bytes.slice(o, o + v * 4)
 	o += v * 4
 	arrays[Mesh.ARRAY_INDEX] = bytes.slice(o, o + t * 12).to_int32_array()
+	if not make_mesh:
+		return {"mesh": null, "arrays": arrays, "origin": origin, "tris": t}
+	return {"mesh": mesh_of(arrays), "origin": origin, "tris": t}
+
+
+## The far mesh of a KFL1 surface's arrays (read_kfl1): its colour rides in CUSTOM0 as RGBA8 bytes.
+static func mesh_of(arrays: Array) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
-	return {"mesh": mesh, "origin": origin, "tris": t}
+	return mesh
 
 
 func _process(delta: float) -> void:
@@ -324,8 +339,12 @@ func _collect() -> void:
 			continue
 		var is_sky: bool = r.ring == RingPlan.RING_SKYLINE
 		var is_skirt: bool = int(r.ring) == RING_SKIRT
-		if (is_sky and not sky.has(r.cell)) or (is_skirt and not skirt.has(r.cell)) or (not is_sky and not is_skirt and not shells.has(r.cell)) or r.mesh == null:
+		if (is_sky and not sky.has(r.cell)) or (is_skirt and not skirt.has(r.cell)) or (not is_sky and not is_skirt and not shells.has(r.cell)):
 			continue  # the cell left while it was read
+		if r.mesh == null and not (r.arrays as Array).is_empty():
+			r.mesh = mesh_of(r.arrays)  # (P2-698) headless: made here, on the main thread
+		if r.mesh == null:
+			continue
 		var mi := MeshInstance3D.new()
 		mi.mesh = r.mesh
 		mi.material_override = sky_mat if is_sky else (skirt_mat if is_skirt else shells_mat)
