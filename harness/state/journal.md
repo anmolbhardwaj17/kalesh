@@ -1398,3 +1398,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 12:07 [P2-692] added: Far ring missing in the whole-map world: city_lod_140 and far_ring_cost fail (type bug)
 - 2026-11-28 12:07 [P2-693] added: Round the imported car cabin steering wheel rim (about 12 facets in the cockpit view) (type vehicle)
 - 2026-11-28 12:07 [P2-694] added: Light the near left ITO ramp at the owner's view (type look)
+- 2026-11-28 12:08 [P2-693] tagged: lane cars, look auto
