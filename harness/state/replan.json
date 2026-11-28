@@ -1691,6 +1691,18 @@
         "by": "orchestrator",
         "note": "P2-697 plan now covers face rigs for all NPCs and leads built on MakeHuman bodies"
       }
+    },
+    {
+      "id": "RP-137",
+      "msg": "mmx0ethri",
+      "text": "bro it has poses and all as well man, so many thigns are these i feel also u said just suit and suppata, bro delhi has changed not, people do wear saree and dupatta but doesnt mean they dont wear crop top tshirts etc or mini skirts or dresses as wll, depending on area",
+      "at": "2026-11-28T12:52:05.121Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:52:05.121Z",
+        "by": "orchestrator",
+        "note": "P2-697 looks rules mix Indian and Western wear by area"
+      }
     }
   ]
 }

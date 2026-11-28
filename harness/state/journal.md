@@ -1427,3 +1427,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 18:14 replan RP-136 from note mmx0ejz2k: applied: P2-697 plan now covers face rigs for all NPCs and leads built on MakeHuman bodies
 - 2026-11-28 18:14 mentor message mmx0ejz2k handled (triage direction): Agreed on both: every body gets a face rig (expressions near the camera only), and the leads move onto MakeHuman bodies with their own faces.
 - 2026-11-28 18:22 [P2-697] edited: desc+
+- 2026-11-28 18:22 replan RP-137 from note mmx0ethri: applied: P2-697 looks rules mix Indian and Western wear by area
+- 2026-11-28 18:22 mentor message mmx0ethri handled (triage direction): You are right. The looks plan now mixes Indian and Western wear by area: crop tops, t-shirts, jeans, dresses and skirts too, more in Hauz Khas, CP, colleges and Gurugram. Download the shirts, pants and shoes packs as well.
