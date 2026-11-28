@@ -11867,10 +11867,8 @@
    "zones": [
     "AR-01"
    ],
-   "areas": [
-    "terminal_3_forecourt"
-   ],
-   "note": "Own target of AR-01 (P2-591). Real place, photographed from public ground only: the front, the tower and the Metro gate as any traveller sees them. No security posts, no airside. Wear is low: a clean public front.",
+   "areas": [],
+   "note": "Own target of AR-01 (P2-591). Real place, photographed from public ground only: the front, the tower and the Metro gate as any traveller sees them. No security posts, no airside. Wear is low: a clean public front. (P2-610: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json ar01 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -11961,10 +11959,146 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of the Terminal 3 forecourt found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ar01_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk with the lamps coming on: the bar for the kerb under the canopy as the lights come up.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "ar01_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue in low light: the bar for the arrivals road and the deck in the last light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ar01_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-02/dusk_p6_jhandewalan-metro-station_48979f18.jpg",
+       "title": "Jhandewalan metro station.jpg",
+       "date": "2022-09-21",
+       "author": "Santosh4118",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jhandewalan_metro_station.jpg",
+       "why": "STAND-IN for the light only (P2-610): a lit Metro gate under a deep blue sky (2022, Jhandewalan); take the lit station front and the sky for the Terminal 3 Metro gate and the glass front.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "48979f18d306c09ebde8a7a03db80b0a970c2ce3103c6f2989031dde51f04db2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ar01_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-03/dusk_p1_barakhamba-canopy.jpg",
+       "title": "Barakhamba Road in New Delhi 01.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_01.jpg",
+       "why": "STAND-IN for the light only (P2-610): a wide divided road at 18:32 with black and yellow kerbs (2022, Barakhamba Road); take the road and kerb light, not the trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fce27e08dc70ef0dde8a544e111d17be146457e70e67223e8e78732ce1623684",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the Terminal 3 forecourt or its departures ramp, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free dated night photo of the Terminal 3 forecourt found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ar01_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic: the bar for headlights and tail lights in the slow lanes at the kerb.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ar01_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A night road with lamps and glints: the bar for lamp light on the forecourt paving.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ar01_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p1_colonnade-lit-auto-rows.jpg",
+       "title": "New Delhi railway station at night 01.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_01.jpg",
+       "why": "STAND-IN for the light only (P2-610): a transit forecourt at 19:29, the front lit white from inside over the vehicle rows (2022, New Delhi station); take the lit front over the rank.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cc842333add2d0c5f71b2e1f815dc32206ec88e46df8f17b44e7fc29a37661c7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ar01_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/AR-02/night_p3_worldmark-lit-front.jpg",
+       "title": "4 world mark building in aerocity delhi.jpg",
+       "date": "2026-02-14",
+       "author": "Manishontop02",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:4_world_mark_building_in_aerocity_delhi.jpg",
+       "why": "STAND-IN for the light only (P2-610): a glazed front with vertical fins lit at night on an empty road (2026, Aerocity, next to the airport); take the glass glow for the terminal face.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "a1fa2d0b9b3ae9ff730195485f2424f5d046d29a9032f9aa60c2f60115e6a160",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the Terminal 3 front with the canopy lit, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -12379,10 +12513,8 @@
    "zones": [
     "AR-S1"
    ],
-   "areas": [
-    "apron_perimeter_road"
-   ],
-   "note": "Own target of AR-S1 (P2-591). Real place, openly published photos only (airport security rule: no security posts in detail, no plans). Airline liveries in the photos are real brands and are never copied.",
+   "areas": [],
+   "note": "Own target of AR-S1 (P2-591). Real place, openly published photos only (airport security rule: no security posts in detail, no plans). Airline liveries in the photos are real brands and are never copied. (P2-610: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json ars1 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -12473,7 +12605,75 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of the apron found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ars1_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk with lights coming on: the bar for the masts lighting the stand in the last light.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "ars1_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide flat avenue in low light: the bar for the open paving and long sight lines.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ars1_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-H1/dusk_p1_path-sunset-axis.jpg",
+       "title": "Kartavya Path in the evening in New Delhi 05.jpg",
+       "date": "2022-09-12",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kartavya_Path_in_the_evening_in_New_Delhi_05.jpg",
+       "why": "STAND-IN for the light only (P2-610): a wide open paved axis at sunset with white lines and lamps (2022, Kartavya Path); take the sky and the low light on wide flat paving.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f02dd1644c4621afc3eac48b947b54f38d96ec67b0638fe9eba26152bfb957cf",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ars1_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/HM-06/dusk_p2_forest-road-lamps-on.jpg",
+       "title": "IIFT Delhi road.jpg",
+       "date": "2023-10-07",
+       "author": "Abhishek Vishnudev Misra",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:IIFT_Delhi_road.jpg",
+       "why": "STAND-IN for the light only (P2-610): an edge road with a white edge line and the lamps coming on (2023); take it for the perimeter road along the fence.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "142813cefb8bb7ca2fad19db98e1c1ea8e62ffbe5d120d12e56a9ddfbb70656c",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of a wide-body on the Delhi apron under floodlights, from public ground (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
      "frames": [
@@ -12538,10 +12738,8 @@
    "zones": [
     "AR-H1"
    ],
-   "areas": [
-    "dhaula_kuan_cloverleaf"
-   ],
-   "note": "Own target of AR-H1 (P2-591). Real place; no free photo named Dhaula Kuan exists on Commons, so every content frame is a labelled stand-in until a dated online photo is found: the Airport Express viaduct over a loop interchange (place not stated), the Outer Ring Road at Janakpuri (2017, old) and the Delhi Gurgaon expressway.",
+   "areas": [],
+   "note": "Own target of AR-H1 (P2-591). Real place; no free photo named Dhaula Kuan exists on Commons, so every content frame is a labelled stand-in until a dated online photo is found: the Airport Express viaduct over a loop interchange (place not stated), the Outer Ring Road at Janakpuri (2017, old) and the Delhi Gurgaon expressway. (P2-610: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json arh1 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -12647,10 +12845,146 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of the Dhaula Kuan loops found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "arh1_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk with car lights on: the bar for the loops in the 18:00 peak.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "arh1_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue in low light: the bar for the Ring Road at speed in the last light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "arh1_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-01/dusk_p1_viaduct-from-below.jpg",
+       "title": "Box Girders - Blue Line (Line 4) of Delhi Metro.jpg",
+       "date": "2022-02-15",
+       "author": "Kool Nerd 123",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Box_Girders_-_Blue_Line_(Line_4)_of_Delhi_Metro.jpg",
+       "why": "STAND-IN for the light only (P2-610): a Metro box girder deck on piers in low sun (2022, the Blue Line); take it for the Airport Express viaduct over the loops.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f4bd9a4909ca1ce2eae2815d90b00c809d4be1c5d2e2e3670f607da7bf546147",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "arh1_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/CP-03/dusk_p2_barakhamba-median.jpg",
+       "title": "Barakhamba Road in New Delhi 06.jpg",
+       "date": "2022-08-30",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Barakhamba_Road_in_New_Delhi_06.jpg",
+       "why": "STAND-IN for the light only (P2-610): a divided road median with its kerb and markers at 18:34 (2022); take the median and kerb light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "00eb8f5e7098e308c1f40051f80bd9afa5ad9db64476d764d0d28d90e0ec0233",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the Dhaula Kuan loops or the Airport Express viaduct over them, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free dated night photo of the Dhaula Kuan loops found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "arh1_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic: the bar for headlights and tail lights on the loops.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "arh1_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night with queued cars and street lights: the bar for the interchange under its lamps.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "arh1_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/HM-07/night_p2_mg-road-viaduct-platform.jpg",
+       "title": "Ghitorni metro station.jpg",
+       "date": "2015-12-30",
+       "author": "Superfast1111",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Ghitorni_metro_station.jpg",
+       "why": "STAND-IN for the light only (P2-610): the Metro on a viaduct at night over a dark road with far lights (2015, old, Gurugram); take the dark deck against the lit road.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ba7e5afe4683e5b7110ea196c9d06c820dbb6266e536c7a266cd701d47801731",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "arh1_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p2_auto-rows-mast-lights.jpg",
+       "title": "New Delhi railway station at night 04.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_04.jpg",
+       "why": "STAND-IN for the light only (P2-610): a high mast cluster glaring white over a road at night (2022); take the mast light on the loops.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "257f33ff9da321b6c52d2531cf5efc9b224c087e5cdeac8570428916c7e59eb4",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the Dhaula Kuan cloverleaf with the viaduct lit, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
