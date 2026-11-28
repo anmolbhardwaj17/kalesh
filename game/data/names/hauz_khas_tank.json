@@ -1,0 +1,810 @@
+{
+ "area": "hauz_khas_tank",
+ "note": "Invented sign names and notices for the Hauz Khas tank and madrasa ruins (HM-02): a small ticket gate, snack kiosks, a deer park board, a tourist guide stall and heritage notices. All invented; no real shop, trust or department (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Talaab Chai Kiosk",
+    "deva": "तालाब चाय कियोस्क"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Talaab Juice Corner",
+    "deva": "तालाब जूस कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Talaab Snack Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Talaab Momo Point",
+    "deva": "तालाब मोमो पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Deer Park Chai Kiosk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Deer Park Juice Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Deer Park Snack Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Deer Park Momo Point"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Ruins Chai Kiosk",
+    "deva": "खंडहर चाय कियोस्क"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Ruins Juice Corner",
+    "deva": "खंडहर जूस कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Ruins Snack Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Ruins Momo Point",
+    "deva": "खंडहर मोमो पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Garden Chai Kiosk",
+    "deva": "बाग चाय कियोस्क"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Garden Juice Corner",
+    "deva": "बाग जूस कॉर्नर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Garden Snack Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Garden Momo Point",
+    "deva": "बाग मोमो पॉइंट"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Lake View Chai Kiosk"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Lake View Juice Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Lake View Snack Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "kiosk",
+   "text": {
+    "latn": "Lake View Momo Point"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Nimbu Soda Stall",
+    "deva": "नींबू सोडा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Nimbu Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Nimbu Pyau",
+    "deva": "नींबू प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fruit Soda Stall",
+    "deva": "फल सोडा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fruit Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fruit Pyau",
+    "deva": "फल प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fresh Soda Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fresh Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fresh Pyau"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Garden Soda Stall",
+    "deva": "बाग सोडा स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Garden Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Garden Pyau",
+    "deva": "बाग प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Matka Kulfi Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Matka Ice Cream Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Malai Kulfi Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Malai Ice Cream Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Garden Kulfi Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Garden Ice Cream Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Tank Kulfi Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "kulfi",
+   "text": {
+    "latn": "Tank Ice Cream Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Ruins Souvenir Stall",
+    "deva": "खंडहर स्मृति चिन्ह स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Ruins Handicraft Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Ruins Postcard Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Talaab Souvenir Stall",
+    "deva": "तालाब स्मृति चिन्ह स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Talaab Handicraft Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Talaab Postcard Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Delhi Souvenir Stall"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Delhi Handicraft Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Delhi Postcard Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Mela Souvenir Stall",
+    "deva": "मेला स्मृति चिन्ह स्टॉल"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Mela Handicraft Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Mela Postcard Stand"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tourist Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tourist Guide Association",
+    "deva": "टूरिस्ट गाइड संघ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Tourist Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Guide Association"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Ruins Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Ruins Guide Association",
+    "deva": "खंडहर गाइड संघ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Ruins Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Talaab Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Talaab Guide Association",
+    "deva": "तालाब गाइड संघ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Talaab Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Garden Parking",
+    "deva": "बाग पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Garden Cycle Stand",
+    "deva": "बाग साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Garden Auto Stand",
+    "deva": "बाग ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ruins Parking",
+    "deva": "खंडहर पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ruins Cycle Stand",
+    "deva": "खंडहर साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ruins Auto Stand",
+    "deva": "खंडहर ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Parking",
+    "deva": "विज़िटर पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Cycle Stand",
+    "deva": "विज़िटर साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Auto Stand",
+    "deva": "विज़िटर ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Talaab Parking",
+    "deva": "तालाब पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Talaab Cycle Stand",
+    "deva": "तालाब साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Talaab Auto Stand",
+    "deva": "तालाब ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Garden Bakery",
+    "deva": "बाग बेकरी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Garden Cafe",
+    "deva": "बाग कैफे"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Lake Bakery"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Lake Cafe"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Talaab Bakery",
+    "deva": "तालाब बेकरी"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "bakery",
+   "text": {
+    "latn": "Talaab Cafe",
+    "deva": "तालाब कैफे"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ruins Ticket Counter",
+    "deva": "खंडहर टिकट काउंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ruins Entry Gate",
+    "deva": "खंडहर प्रवेश गेट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ruins Cloak Room",
+    "deva": "खंडहर क्लॉक रूम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Ticket Counter"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Entry Gate"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Cloak Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Ticket Counter",
+    "deva": "विज़िटर टिकट काउंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Entry Gate",
+    "deva": "विज़िटर प्रवेश गेट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Cloak Room",
+    "deva": "विज़िटर क्लॉक रूम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Talaab Ticket Counter",
+    "deva": "तालाब टिकट काउंटर"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Talaab Entry Gate",
+    "deva": "तालाब प्रवेश गेट"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Talaab Cloak Room",
+    "deva": "तालाब क्लॉक रूम"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Garden Shoe Stand",
+    "deva": "बाग जूता स्टैंड"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Garden Locker Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Visitor Shoe Stand",
+    "deva": "विज़िटर जूता स्टैंड"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Visitor Locker Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Ruins Shoe Stand",
+    "deva": "खंडहर जूता स्टैंड"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "shoe",
+   "text": {
+    "latn": "Ruins Locker Room"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Deer Park Do Not Feed",
+    "deva": "हिरण पार्क"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Monument Open Sunrise to Sunset"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Climb the Walls"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Lake View This Way"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Swimming"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep the Ruins Clean"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Dogs Not Allowed"
+   },
+   "weight": 1
+  }
+ ]
+}

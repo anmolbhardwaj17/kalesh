@@ -1,0 +1,791 @@
+{
+ "area": "mehrauli_archaeological_park",
+ "note": "Invented sign names and notices for the Mehrauli Archaeological Park (HM-05): a ticket gate, a guard hut, path boards, a few tea and water carts at the edge, heritage notices. All invented; no real shop, trust or department (P2-590).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Park Ticket Counter",
+    "deva": "पार्क टिकट काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Park Entry Gate",
+    "deva": "पार्क प्रवेश गेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Park Cloak Room",
+    "deva": "पार्क क्लॉक रूम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Ticket Counter"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Entry Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Monument Cloak Room"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Ticket Counter",
+    "deva": "विज़िटर टिकट काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Entry Gate",
+    "deva": "विज़िटर प्रवेश गेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Visitor Cloak Room",
+    "deva": "विज़िटर क्लॉक रूम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ruins Ticket Counter",
+    "deva": "खंडहर टिकट काउंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ruins Entry Gate",
+    "deva": "खंडहर प्रवेश गेट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ticket",
+   "text": {
+    "latn": "Ruins Cloak Room",
+    "deva": "खंडहर क्लॉक रूम"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Guide Association"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Heritage Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Ruins Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Ruins Guide Association",
+    "deva": "खंडहर गाइड संघ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Ruins Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Park Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Park Guide Association",
+    "deva": "पार्क गाइड संघ"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Park Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Delhi Guide Booth"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Delhi Guide Association"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guide",
+   "text": {
+    "latn": "Delhi Information Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Park Chai Stall",
+    "deva": "पार्क चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Park Tea Corner",
+    "deva": "पार्क चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Park Snack Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Ruins Chai Stall",
+    "deva": "खंडहर चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Ruins Tea Corner",
+    "deva": "खंडहर चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Ruins Snack Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Gate Chai Stall",
+    "deva": "गेट चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Gate Tea Corner",
+    "deva": "गेट चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Gate Snack Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mehrauli Chai Stall",
+    "deva": "महरौली चाय स्टॉल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mehrauli Tea Corner",
+    "deva": "महरौली चाय कॉर्नर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "chai",
+   "text": {
+    "latn": "Mehrauli Snack Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Water Point",
+    "deva": "प्याऊ पानी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Pyau Pyau",
+    "deva": "प्याऊ प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Park Water Point",
+    "deva": "पार्क पानी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Park Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Park Pyau",
+    "deva": "पार्क प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Visitor Water Point",
+    "deva": "विज़िटर पानी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Visitor Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Visitor Pyau",
+    "deva": "विज़िटर प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Ruins Water Point",
+    "deva": "खंडहर पानी पॉइंट"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Ruins Cold Water Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water",
+   "text": {
+    "latn": "Ruins Pyau",
+    "deva": "खंडहर प्याऊ"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Park Parking",
+    "deva": "पार्क पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Park Cycle Stand",
+    "deva": "पार्क साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Park Auto Stand",
+    "deva": "पार्क ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Parking",
+    "deva": "विज़िटर पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Cycle Stand",
+    "deva": "विज़िटर साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitor Auto Stand",
+    "deva": "विज़िटर ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ruins Parking",
+    "deva": "खंडहर पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ruins Cycle Stand",
+    "deva": "खंडहर साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Ruins Auto Stand",
+    "deva": "खंडहर ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Mehrauli Parking",
+    "deva": "महरौली पार्किंग"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Mehrauli Cycle Stand",
+    "deva": "महरौली साइकिल स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Mehrauli Auto Stand",
+    "deva": "महरौली ऑटो स्टैंड"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Park Guard Hut"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Park Security Office",
+    "deva": "पार्क सिक्योरिटी कार्यालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Park Watch Post"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Ruins Guard Hut"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Ruins Security Office",
+    "deva": "खंडहर सिक्योरिटी कार्यालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Ruins Watch Post"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Night Guard Hut"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Night Security Office"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Night Watch Post"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Garden Guard Hut"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Garden Security Office",
+    "deva": "बाग सिक्योरिटी कार्यालय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "guard",
+   "text": {
+    "latn": "Garden Watch Post"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Stepwell Path"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Stepwell Walk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Stepwell Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Tomb Path"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Tomb Walk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Tomb Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Ruins Path"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Ruins Walk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Ruins Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Park Path"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Park Walk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "path",
+   "text": {
+    "latn": "Park Trail Board"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Ruins Postcard Stand"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Ruins Souvenir Cart"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Park Postcard Stand"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Park Souvenir Cart"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Heritage Postcard Stand"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "souvenir",
+   "text": {
+    "latn": "Heritage Souvenir Cart"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Nimbu Soda Stall",
+    "deva": "नींबू सोडा स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Nimbu Juice Cart"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fresh Soda Stall"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Fresh Juice Cart"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Park Soda Stall",
+    "deva": "पार्क सोडा स्टॉल"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "juice",
+   "text": {
+    "latn": "Park Juice Cart"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Monument Open Sunrise to Sunset",
+    "deva": "स्मारक"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Stepwell This Way"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Climb the Walls"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Park Closed After Dark"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Keep to the Marked Path"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "No Fires Dry Scrub"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Protected Monument"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Do Not Enter the Stepwell Steps Are Slippery"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "notice",
+   "text": {
+    "latn": "Dogs Not Allowed"
+   },
+   "weight": 1
+  }
+ ]
+}

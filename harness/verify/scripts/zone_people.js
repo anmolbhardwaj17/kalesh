@@ -10,7 +10,8 @@
 // and the sound (audio('events') over the run: horns and vendor calls a minute, the longest silence). A row the zone
 // does not list is not checked.
 // Params: zone (required), shots (true: a shot per view, people_<view without the zone prefix>_<light>), only ([views]),
-// samples (5), strict (false: the numbers are printed and only the hard rules fail; true: every range fails the script).
+// samples (5), strict (false: the numbers are printed and only the hard rules fail; true: every range fails the script),
+// nearM (20) and nearMin ({view: least people within nearM in every sample}, P2-649), eyeRoom (0.5 m: a head is about 0.2 m round, so the eye stays outside every body).
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -27,6 +28,10 @@ const RANGES = R10.ranges || {};
 const within = (v, r) => v >= (r[0] === null ? -Infinity : r[0]) && v <= (r[1] === null ? Infinity : r[1]);
 const want = (r) => (r[1] === null ? `${r[0]} or more` : r[0] === null ? `${r[1]} or less` : `${r[0]} to ${r[1]}`);
 const samples = P.samples || 5;
+// P2-649: the near band of each view (the side by side with the dated photo reads the first 20 m), nearMin ({view: n})
+// fails a view whose thinnest sample has fewer, and in those views nobody may come within EYE_ROOM of the eye (on the ground plane)
+const NEAR_M = P.nearM || 20;
+const EYE_ROOM = P.eyeRoom || 0.5;
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
 const hour = D.state().time ? D.state().time.hour : 15;
@@ -58,18 +63,32 @@ for (const [name, x, z, heading, h, cls] of VIEWS) {
   await S.waitSim(1.5);
   const counts = [];
   const walking = [];
+  const nears = [];
+  let nearLast = null;
+  let closestCam = Infinity;
   let last = null;
   for (let i = 0; i < samples; i++) {
     last = await D.people('view', { reach: 80 });
     counts.push(last.count);
     walking.push(last.walking);
+    // P2-649: the near band (NEAR_M, 20 m): the people the camera sees by the same rule within it, and every person's
+    // distance to the eye, walkers that came close after the view was chosen too (none may stand in the lens)
+    nearLast = await D.people('view', { reach: NEAR_M });
+    nears.push(nearLast.count);
+    const all = await D.people('info', { list: true });
+    for (const p of all.people || []) closestCam = Math.min(closestCam, Math.hypot(p.pos[0] - x, p.pos[2] - z));
     await S.waitSim(1);
   }
   const check = await D.people('check');
   const v = { class: cls, inView: median(counts), walking: median(walking), samples: counts, standing: last.standing, sitting: last.sitting, hidden: last.hidden, beyond80: last.far,
-    inLane: check.inLane, inGeometry: check.inGeometry, offGround: check.offGround, overlaps: check.overlaps, closest: check.closest };
+    inLane: check.inLane, inGeometry: check.inGeometry, offGround: check.offGround, overlaps: check.overlaps, closest: check.closest,
+    near: median(nears), nearMin: Math.min(...nears), nearSamples: nears, nearByStand: nearLast.byStand, nearByPath: nearLast.byPath, closestToEye: Math.round(closestCam * 100) / 100 };
   out.views[name] = v;
   S.log(`PEOPLE ${name} (${cls}, ${light}): in view ${v.inView} (walking ${v.walking}, standing ${v.standing}, sitting ${v.sitting}; hidden ${v.hidden}, beyond 80 m ${v.beyond80}); in lanes ${v.inLane}, inside geometry ${v.inGeometry}, off the ground ${v.offGround}, overlaps ${v.overlaps}, closest pair ${v.closest} m`);
+  S.log(`PEOPLE ${name} near ${NEAR_M} m: median ${v.near}, least ${v.nearMin} (${nears.join(' ')}); by stand ${JSON.stringify(v.nearByStand)}, by path ${JSON.stringify(v.nearByPath)}; closest person to the eye ${v.closestToEye} m`);
+  const nearWant = (P.nearMin || {})[name];
+  if (nearWant !== undefined && v.nearMin < nearWant) problems.push(`${name}: ${v.nearMin} people within ${NEAR_M} m at the thinnest, want ${nearWant} or more`);
+  if (nearWant !== undefined && v.closestToEye < EYE_ROOM) problems.push(`${name}: a person ${v.closestToEye} m from the eye, want ${EYE_ROOM} m or more (a body in the lens)`);
   if (check.inLane > 0 || check.inGeometry > 0 || check.offGround > 0 || check.overlaps > 0) problems.push(`${name}: ${check.inLane} people in a live lane, ${check.inGeometry} inside geometry, ${check.offGround} off the ground, ${check.overlaps} inside each other: ${JSON.stringify(check.bad).slice(0, 500)}`);
   const r = (RANGES[light] || {})[cls];
   if (r) {
