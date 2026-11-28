@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { geoToWorld } from '../geo/projection.ts';
 import { loadWarp } from '../bake/frame/warp.ts';
-import { BEACON_ALONE_M, PYLONS, feet, kindForKv, lowPoint, pickBeacons, roofPole, telecomKind, thinLine, voltageKv, yawAt } from './power.ts';
+import { BEACON_ALONE_M, KEEP_OFF, PYLON_CLEAR_M, PYLONS, feet, squareGrid, kindForKv, lowPoint, pickBeacons, roofPole, telecomKind, thinLine, voltageKv, yawAt } from './power.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
@@ -80,5 +80,16 @@ describe('power (P2-658)', () => {
       expect(a[0]).toBe(b[0]);
       expect(Math.hypot(b[1] - a[1], b[3] - a[3])).toBeLessThan(900);
     }
+  });
+
+  it('samples a leg square and its clear ring edge to edge (P2-665)', () => {
+    const g = squareGrid(100, -50, 0.4, 6, 1.5);
+    expect(g.length).toBe(81);
+    const far = Math.max(...g.map(([x, z]) => Math.hypot(x - 100, z + 50)));
+    expect(far).toBeCloseTo(6 * Math.SQRT2, 6);
+    // no sample more than a step from the next: a footpath strip 1.5 m wide cannot slip between them
+    expect(squareGrid(0, 0, 0, 6 + PYLON_CLEAR_M, 1).length).toBe(17 * 17);
+    for (const m of ['road', 'footpath', 'kerb', 'underside', 'railbed', 'building']) expect(KEEP_OFF.has(m)).toBe(true);
+    for (const m of ['ground', 'lawn', 'bed', 'plot']) expect(KEEP_OFF.has(m)).toBe(false);
   });
 });

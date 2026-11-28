@@ -16,7 +16,7 @@ import { planesOf, validate } from './map.mjs';
 import { hingeOf, slideOf } from './measure.mjs';
 import { emitterOf, lampRoles } from './lamps.mjs';
 import { driverMark, recolour } from './intake.mjs';
-import { fitWheels, nearWheel } from './wheel.mjs';
+import { fitWheels, nearWheel, rimPieces } from './wheel.mjs';
 import * as THREE from 'three';
 
 const corner = (x, y, z) => [x, y, z, 0, 0, 1, 0.5, 0.5, 0.5, 0, 0, 0].slice(0, CORNER);
@@ -458,6 +458,45 @@ describe('recolour and the hub node (P2-450)', () => {
     const near = nearWheel(p, { centre: [5, 0, 0], r: 0.3 });
     expect([...near.idx]).toEqual([3, 4, 5]);
     expect(p.idx.length).toBe(6);
+  });
+  it('reclasses the rim pieces of a one material wheel as metal and paints the big dark ones (P2-667)', () => {
+    // a wheel about the x axis at y 0.4: a tyre piece out at 0.39 m, a black spoke piece inside 0.3 m (600 triangles
+    // fanned round one point) and a small bright nut piece
+    const pos = [];
+    const col = [];
+    const idx = [];
+    const vert = (y, z, c) => {
+      pos.push(0, 0.4 + y, z);
+      col.push(c, c, c, 1);
+      return pos.length / 3 - 1;
+    };
+    const t0 = vert(0.39, 0, 0);
+    idx.push(t0, vert(0.36, 0.1, 0), vert(0.3, 0.2, 0));
+    const hub = vert(0, 0, 0.01);
+    let prev = vert(0.28, 0, 0.01);
+    for (let k = 1; k <= 600; k++) {
+      const a = (k / 600) * Math.PI * 2;
+      const v = k === 600 ? prev - 599 : vert(0.28 * Math.cos(a), 0.28 * Math.sin(a), 0.01);
+      idx.push(hub, prev, v);
+      prev = v;
+    }
+    idx.push(vert(0.05, 0.05, 0.8), vert(0.06, 0.05, 0.8), vert(0.05, 0.06, 0.8));
+    const p = { label: 'FL Wheel|Plane|Tyre', mname: 'Tyre', cls: 'tyre', pos: Float32Array.from(pos), nrm: new Float32Array(pos.length), col: Float32Array.from(col), idx: Uint32Array.from(idx) };
+    const out = rimPieces([p], { centre: [0, 0.4, 0], r: 0.39 }, { materials: '^Tyre$', r_max: 0.8, rgb: [0.4, 0.41, 0.43] });
+    expect(out.length).toBe(2);
+    const [tyre, rim] = out;
+    expect(tyre.cls).toBe('tyre');
+    expect(tyre.idx.length).toBe(3);
+    expect(rim.cls).toBe('metal');
+    expect(rim.idx.length).toBe(601 * 3);
+    // the spokes take the colour, the bright nut keeps its own, the tyre's colours are untouched
+    expect(rim.col[(hub + 1) * 4]).toBeCloseTo(0.4);
+    expect(rim.col[(pos.length / 3 - 1) * 4]).toBeCloseTo(0.8);
+    expect(tyre.col[0]).toBe(0);
+    expect(p.col[(hub + 1) * 4]).toBeCloseTo(0.01);
+    // no map key, or another material: the parts as they were
+    expect(rimPieces([p], { centre: [0, 0.4, 0], r: 0.39 }, undefined)[0]).toBe(p);
+    expect(rimPieces([p], { centre: [0, 0.4, 0], r: 0.39 }, { materials: '^Rim$' })[0]).toBe(p);
   });
   it('keeps a cabin face only the driver sees (P2-630: stripHidden eyes)', () => {
     // a closed box (no ray from outside gets in) round a small panel facing +z, like a gauge face behind the seats
