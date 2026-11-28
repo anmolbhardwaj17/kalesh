@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T18:10:53.061Z",
+  "updated": "2026-11-28T19:15:53.634Z",
   "phases": [
     {
       "id": "P0",
@@ -27547,7 +27547,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "doing",
+      "status": "done",
       "attempts": 2,
       "notes": [
         "Owner 2026-11-28: do this later, not now. Queued, not started.",
@@ -27562,7 +27562,10 @@
           "approach": "Keep the stagger and decal fix; probe the whole pole column and footprint sideways for any structure above (rail bed, pier, deck) and drop or hang the lamp, gated by clearance.mjs at 0",
           "at": "2026-11-28T18:10:53.061Z"
         }
-      ]
+      ],
+      "done": "2026-11-28T19:15:53.616Z",
+      "summary": "Flyover deck lamps stand on a world grid so the two sides and twin decks stagger (0 pairs at the owner's views); deck pool decal box stops 0.6 m over the road so cars keep their paint (car boot luma deck 0.031/0.035 vs lit ground 0.044, was 0.48); poles probe foot, column, arm and head against neighbour tiles, piers and portal beams (clearance POLE UNDER ANOTHER DECK 0, Loha Pul poles hang as fittings). New tests fail on the old code. Verifier PASS on 3637d6743: p2725, p2665, p2673 ok, 0 console errors, quick 18/19 with one known load flake (enter_exit_vehicle, P2-699) passing alone.",
+      "commit": "3637d6743"
     }
   ]
 }
