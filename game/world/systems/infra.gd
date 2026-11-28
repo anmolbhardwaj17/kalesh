@@ -11,6 +11,7 @@ const InfraKit := preload("res://world/infra/infra_kit.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const RailKit := preload("res://world/infra/kit_rail.gd")
+const RoadKit := preload("res://world/infra/kit_road.gd")
 const Baked := preload("res://world/baked/baked_libs.gd")
 const MURAL_SHADER := preload("res://world/infra/tunnel_mural.gdshader")
 const MURAL_INSIDE_SHADER := preload("res://world/infra/tunnel_mural_inside.gdshader")
@@ -71,6 +72,7 @@ var stores := {}
 var lazy := {}
 var _lazy_recs: Variant = null
 var _lazy_mutex := Mutex.new()
+var _deck_lamps := {}
 
 
 func _init(parent: Node3D, tile_records: Dictionary, folder := "", tile_stores := {}, mouth_records := {}, lazy_set := {}) -> void:
@@ -203,6 +205,22 @@ func prepare(tile: Dictionary) -> Variant:
 			mesh.surface_set_material(mesh.get_surface_count() - 1, (_group_mats[g] as Dictionary).get(k, materials.get(k, materials["matte"])))
 		meshes.append({"group": g, "level": row[1], "mesh": mesh})
 	return {"meshes": meshes, "triangles": int(built.triangles), "nodes": [], "labels": built.labels}
+
+
+## (P2-673) The deck kit lamps of a tile (kit_road.gd lamps_of over its edges, with what lies over its decks), worked
+## out once a tile: the street lamp rig (street_lamp_place.gd _decks) lights their heads. Main thread.
+func deck_lamps(tid: String) -> Array:
+	if _deck_lamps.has(tid):
+		return _deck_lamps[tid]
+	var recs: Dictionary = records.get(tid, {})
+	if recs.is_empty() and not lazy.is_empty() and str(stores.get(tid, "")) == str(lazy.folder):
+		recs = lazy_records().get(tid, {})
+	var out := []
+	var ov := RoadKit.overs(recs)
+	for e: Dictionary in recs.get("edges", []):
+		out.append_array(RoadKit.lamps_of(e, ov))
+	_deck_lamps[tid] = out
+	return out
 
 
 ## (P2-468) The lazy set's records by tile id, read once (any thread; the first caller reads, the others wait).

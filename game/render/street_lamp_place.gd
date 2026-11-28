@@ -5,6 +5,7 @@
 extends RefCounted
 
 const Meshes := preload("res://render/street_lamp_meshes.gd")
+const WorldFrame := preload("res://geo/world_frame.gd")
 ## Old Delhi (Shahjahanabad, from Kashmere Gate to Delhi Gate, Chandni Chowk, Jama Masjid, Daryaganj) and Paharganj:
 ## [lat min, lat max, lon min, lon max].
 const OLD_CITY := [[28.6455, 28.668, 77.2155, 77.2455], [28.639, 28.648, 77.205, 77.2175]]
@@ -73,7 +74,7 @@ static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, bo
 ## through them until `budget_usec` is used (0: all) and answers true when every piece is done, finish() places the
 ## zones' fixed lamps and answers place()'s dictionary. `zones` may be passed in (fixed_zones() reads a file).
 static func begin(stream: Node, c: Vector3, boxes: Array, stats: Dictionary, zones: Variant = null) -> Dictionary:
-	for k in ["lamps", "wall", "inLane", "junction", "ground", "deck", "blocked", "near", "street", "sparse", "zone", "masts", "fixed"]:
+	for k in ["lamps", "wall", "inLane", "junction", "ground", "deck", "blocked", "near", "street", "sparse", "zone", "masts", "fixed", "decks"]:
 		stats[k] = 0
 	return {"stream": stream, "c": c, "boxes": boxes, "stats": stats, "zones": zones if zones is Array else fixed_zones(stream),
 		"ids": stream.lanes.near(c.x, c.z, RADIUS), "i": 0, "feet": [], "walls": [], "taken": {}}
@@ -156,11 +157,32 @@ static func finish(job: Dictionary, space: PhysicsDirectSpaceState3D) -> Diction
 	var feet: Array = job.feet
 	var stats: Dictionary = job.stats
 	var masts: Array = []
+	_decks(job.stream, job.c, feet, stats)
 	var lattice := feet.size()
 	fixed(job.stream, space, job.c, job.zones, feet, masts, stats)
 	stats.lamps = feet.size()
 	stats.wall = (job.walls as Array).size()
 	return {"feet": feet, "walls": job.walls, "masts": masts, "fixedFrom": lattice}
+
+
+## (P2-673) The deck kit's lamps on the live tiles round `c` (the stream's infra system, kit_road.gd lamps_of) join
+## `feet` as [road, out, head, energy share]: the kit draws their poles and soffit fittings, the rig lights their heads.
+static func _decks(stream: Node, c: Vector3, feet: Array, stats: Dictionary) -> void:
+	var inf: Variant = stream.get("infra")
+	var core: Variant = stream.get("core")
+	if inf == null or core == null or not (inf as Object).has_method("deck_lamps"):
+		return
+	var k0 := WorldFrame.tile_of(c.x - RADIUS, c.z - RADIUS)
+	var k1 := WorldFrame.tile_of(c.x + RADIUS, c.z + RADIUS)
+	for tx in range(k0.x, k1.x + 1):
+		for tz in range(k0.y, k1.y + 1):
+			if not core.is_live(Vector2i(tx, tz)):
+				continue
+			for l: Array in inf.deck_lamps(WorldFrame.tile_id(Vector2i(tx, tz))):
+				var head: Vector3 = l[3]
+				if Vector2(head.x - c.x, head.z - c.z).length() <= RADIUS:
+					feet.append([l[0], l[2], head, l[4]])
+					stats.decks += 1
 
 
 ## The fixed lamp zones in world metres: [{rect: Rect2 (x, z), slide, lamps: [{kind, at: Vector3, side}]}]; empty
