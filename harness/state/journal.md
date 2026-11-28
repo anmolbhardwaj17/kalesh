@@ -1449,3 +1449,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 20:06 mentor message mmx0f68qk handled (triage answer): Got all 17 bodies with faces and 29 packs; checked and copied into the project. The crowd and lead plan is written as 25 tasks (P2-700 to P2-724) that run one at a time after the current fix.
 - 2026-11-28 20:07 [P2-725] added from note mmx0ikxq7 (triage broken): Flyover deck lamps stand in opposite pairs and over-light the deck: cars look blown out (owner 2026-11-28)
 - 2026-11-28 20:07 mentor message mmx0ikxq7 handled (triage broken): Filed as a priority 1 fix (P2-725): flyover deck lamps stand in opposite pairs and over-light the deck, so cars blow out. It runs right after the current fix. Your screenshots did not reach my disk, so the builder works from the ITO and Loha Pul flyover views.
+- 2026-11-28 20:07 [P2-725] edited: desc+, accept+

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:37:20.320Z",
+  "updated": "2026-11-28T14:37:33.477Z",
   "phases": [
     {
       "id": "P0",
@@ -27525,11 +27525,14 @@
       "id": "P2-725",
       "phase": "P2",
       "title": "Flyover deck lamps stand in opposite pairs and over-light the deck: cars look blown out (owner 2026-11-28)",
-      "desc": "From owner note mmx0ikxq7 (2026-11-28): \"bro in these flyovers street lights are parallel to each pther and light becomes too bright that car looks weird [3 screenshots]\".",
+      "desc": "From owner note mmx0ikxq7 (2026-11-28): \"bro in these flyovers street lights are parallel to each pther and light becomes too bright that car looks weird [3 screenshots]\".  Owner screenshot harness/reports/owner/2026-11-28_flyover_paired_lamps.png (night, Sultan from behind on a flyover deck): poles stand in exact opposite pairs on both deck edges at every station and twin-arm masts in the median, so the deck is lit evenly and hot; the car's paint and glass read washed-out beige, the rear of the car near white. Real Delhi flyovers stagger poles or use a median twin-arm mast only, and car paint should keep its colour and shine under lamps. Re-shoot this view at the same camera. Likely from P2-673/P2-681 deck_gain and the deck heads added beside the median masts; check the car paint's response to many near lights (rig lights cast no shadow).",
       "accept": [
         "The fault of owner note mmx0ikxq7 (2026-11-28) is reproduced first (a test or scenario fails on the old build), then the same check passes, with its number",
         "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
-        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "The owner's view re-shot at the same camera: poles staggered or median-only as on real flyovers, no paired poles at one station (shot read)",
+        "The car keeps its paint colour and specular under the deck lamps: rear luma no higher than on a lit ground road (printed)",
+        "Flyover deck pool contrast and the ITO ramp views still pass (p2665, p2673 scripts), 0 console errors"
       ],
       "deps": [],
       "agent": "builder",
