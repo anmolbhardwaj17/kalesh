@@ -1489,3 +1489,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 01:52 [P2-727] added: Motion test: CMU mocap against the current clips on the MakeHuman body, side by side for the owner (type system)
 - 2026-11-29 01:53 replan RP-146 from note mmx0uxaax: applied: P2-727 added: CMU mocap against the current clips on the MakeHuman body, runs right after P2-701, owner picks per motion
 - 2026-11-29 01:53 mentor message mmx0uxaax handled (triage direction): Agreed to test it properly: P2-727 runs right after P2-701. About 10 CMU motions go on the new body, side by side with the current clips in a video, and it names why the current ones feel robotic. You pick per motion from the dashboard.
+- 2026-11-29 01:54 mentor message mmx0uz9aj handled (triage answer): Yes, the builder downloads what it needs itself. Other free sources listed in the terminal; P2-727 now also tries 100STYLE walks and checks every licence for a sold game.
