@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { parseCli, groundOf, segDistM, zoneGround, zoneStatuses, walkable, NETWORK_FILE } from './zone_ground.mjs';
+import { parseCli, groundOf, segDistM, zoneGround, zoneStatuses, walkable, drivable, DRIVE_EYE_M, NETWORK_FILE } from './zone_ground.mjs';
 import { loadZone, tileOffset } from './zone_views.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
@@ -41,6 +41,20 @@ describe('zone_ground.mjs', () => {
     expect(rows[0]).toMatchObject({ ok: true, ground: { piece: 's', cls: 'on gali (set piece)' } });
     expect(zoneStatuses({ walk_status: ['set', 'closed', 'backdrop'] })).toEqual(['open', 'drive', 'set']);
     expect(zoneStatuses({})).toEqual(['open', 'drive']);
+  });
+
+  it('a drive view (camera below 1.5 m, in a car) counts drivable foot-false pieces as ground; an eye view at 1.7 m does not (P2-603 hero strips)', () => {
+    const road = piece('nh', [[0, 0], [1, 0]], { pattern: 'main road', widthM: 13.6, status: 'drive', access: { car: true, foot: false } });
+    expect(walkable(road)).toBe(false);
+    expect(drivable(road)).toBe(true);
+    expect(drivable(piece('g', [[0, 0], [1, 0]], { access: { foot: true } }))).toBe(false);
+    expect(drivable({ ...road, status: 'backdrop' })).toBe(false);
+    expect(DRIVE_EYE_M).toBe(1.5);
+    expect(groundOf([0.5, 0.002], [road]).ok).toBe(false);
+    expect(groundOf([0.5, 0.002], [road], { drive: true })).toMatchObject({ cls: 'on main road', ok: true, piece: 'nh' });
+    const zone = { box_km: [0, 1, -1, 1], views: [['d_car', 500, -2, 90, 1.4], ['d_eye', 500, -2, 90, 1.7]] };
+    const rows = zoneGround(zone, [road], { offset: [0, 0] });
+    expect(rows.map((r) => [r.name, r.drive, r.ok])).toEqual([['d_car', true, true], ['d_eye', false, false]]);
   });
 
   it('checks every view of a zone: the top view by box_km only, an eye view by box_km and ground', () => {

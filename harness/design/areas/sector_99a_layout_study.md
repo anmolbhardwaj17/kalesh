@@ -43,3 +43,7 @@ Input for the zone sheet of GG-H1 (batch B23 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `sector_99a_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `sector_99a_layout_study.md`, not `sector_99a_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-603, 2026-11-28)
+
+Checked against final_network.json and GG.json: MG Road is H008 (13.6 m, 580 m in the tiles) under the Yellow Line viaduct (GG-L2, 9 m up); the drawn sector road Sector 99A is GG-S1 (12 m, 318 m) and the dirt track GG-S2 (5 m, 380 m) loops west of it to the tanker yard; Jacaranda Marg (R1602 to R1604) touches the north-west corner. The crane [1] is at the GG.json place [-7.07, -6.94] and the tanker yard gate [4] at [-7.19, -6.99]. The Rapid Metro loop (GG-L1, 10 m up) also crosses the north-east corner, not named in the study: the P7-009 edge item covers it. A hero strip: 4 drive views at 1.4 m and a top view, no walk density. The zone sheet is the place `ggh1` of `harness/data/blueprints/jantar_mantar.json`, its facts `ggh1_*` in `jantar_mantar_layout_facts.json` and its views in `harness/data/zone_views.json` GG-H1. This file keeps its `_layout_study.md` name until B23-GGH1-F draws sector_99a.

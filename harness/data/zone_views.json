@@ -3999,5 +3999,344 @@
     }
    }
   }
+ },
+ "GG-04": {
+  "_note": "Mall Mile (P2-603, block sheet: malls on a main road; anchor the Metro station bridging the road; interior one mall atrium, ground floor). box_km: the GG-04 tiles -26_26 and -25_26 (x -6.5 to -6, y -6.75 to -6.5), not in the pilot set. MG Road H003 and the mall lane GG-M1 under the Yellow Line viaduct (GG-L2). Kept in area jantar_mantar until B23-GG04-F draws mall_mile. The study: jantar_mantar.json place gg04. Check: node tools/plots/zone_ground.mjs --zone GG-04.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -6.5,
+   -6,
+   -6.75,
+   -6.5
+  ],
+  "views": [
+   [
+    "gg04_top",
+    -5598.4,
+    7107.2,
+    -1,
+    320
+   ],
+   [
+    "gg04_station",
+    -5593.4,
+    7167.2,
+    57,
+    1.7
+   ],
+   [
+    "gg04_auto_queue",
+    -5583.4,
+    7135.7,
+    83,
+    1.7
+   ],
+   [
+    "gg04_mall_atrium",
+    -5478.4,
+    7122.7,
+    289,
+    1.7
+   ],
+   [
+    "gg04_mall_row",
+    -5468.4,
+    7153.7,
+    261,
+    1.7
+   ],
+   [
+    "gg04_mg_drive",
+    -5798.4,
+    7185.7,
+    83,
+    1.4
+   ],
+   [
+    "gg04_viaduct_lot",
+    -5643.4,
+    7145.7,
+    257,
+    1.7
+   ],
+   [
+    "gg04_metro_gate",
+    -5547.4,
+    7052.2,
+    174,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-04 rings yet: the GG-04 dressing task draws gg04_mall along both edges of the mall lane GG-M1 and gg04_road along MG Road and the lane GG-M2. Lengths from final_network.json in the zone tiles.",
+   "gg04_mall": {
+    "group": "mall",
+    "m": 305
+   },
+   "gg04_road": {
+    "group": "road",
+    "m": 666
+   }
+  },
+  "places": [
+   "gg04_station",
+   "gg04_auto_stand",
+   "gg04_atrium"
+  ],
+  "report": {
+   "blueprint": "gg04",
+   "file": "harness/reports/zones/GG-04_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-04 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint gg04 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "gg04_station": "road",
+     "gg04_auto_queue": "mall",
+     "gg04_mall_atrium": "mall",
+     "gg04_mall_row": "road",
+     "gg04_mg_drive": "road",
+     "gg04_viaduct_lot": "mall",
+     "gg04_metro_gate": "mall"
+    },
+    "_ranges": "[min, max] people in view: people walking on the road edge and at the stair, shoppers at the doors, auto drivers (mall_mile_layout_study.md, mall_mile.md C1, C2); day gg04_day_p1 (2019-08-23), gg04_day_p2 (2019-11-14); night gg04_night_p1 (2017, the lit court); dusk STAND-IN",
+    "ranges": {
+     "day": {
+      "mall": [
+       4,
+       20,
+       1
+      ],
+      "road": [
+       2,
+       12,
+       0
+      ]
+     },
+     "dusk": {
+      "mall": [
+       6,
+       25,
+       2
+      ],
+      "road": [
+       2,
+       14,
+       0
+      ]
+     },
+     "night": {
+      "mall": [
+       3,
+       18,
+       1
+      ],
+      "road": [
+       1,
+       8,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GG-H1": {
+  "_note": "Sector 99A (P2-603, block sheet: unfinished sectors; anchor a tower crane lit at night; interior the tanker yard). Reach H, a drive-through hero strip: 4 drive views at 1.4 m in a car and a top view, judged at driving speed; no walk density. box_km: the GG-H1 tiles -29_28, -29_27, -28_28, -28_27 (x -7.25 to -6.75, y -7.25 to -6.75), not in the pilot set. Kept in area jantar_mantar until B23-GGH1-F draws sector_99a. The study: jantar_mantar.json place ggh1. Check: node tools/plots/zone_ground.mjs --zone GG-H1.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -7.25,
+   -6.75,
+   -7.25,
+   -6.75
+  ],
+  "views": [
+   [
+    "ggh1_top",
+    -6378.4,
+    7467.2,
+    -1,
+    320
+   ],
+   [
+    "ggh1_mg_drive",
+    -6176.9,
+    7406.7,
+    239,
+    1.4
+   ],
+   [
+    "ggh1_sector_entry",
+    -6393.4,
+    7527.2,
+    335,
+    1.4
+   ],
+   [
+    "ggh1_crane_road",
+    -6508.4,
+    7343.2,
+    137,
+    1.4
+   ],
+   [
+    "ggh1_tanker_yard",
+    -6528.4,
+    7402.2,
+    216,
+    1.4
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-H1 ring yet: the GG-H1 dressing task draws ggh1_road along both edges of MG Road, Sector 99A, the dirt track and Jacaranda Marg in the box. Length from final_network.json in the zone tiles.",
+   "ggh1_road": {
+    "group": "road",
+    "m": 1420
+   }
+  },
+  "places": [
+   "ggh1_crane",
+   "ggh1_tanker_yard"
+  ],
+  "report": {
+   "blueprint": "ggh1",
+   "file": "harness/reports/zones/GG-H1_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-H1 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone, judged at driving speed; every number from its own photos (blueprint ggh1 per100m.life names the evidence)",
+   "row10": {
+    "views": {
+     "ggh1_mg_drive": "road",
+     "ggh1_sector_entry": "road",
+     "ggh1_crane_road": "road",
+     "ggh1_tanker_yard": "road"
+    },
+    "_ranges": "[min, max] people in view: a few workers on the verge by day, none by night (sector_99a.md Vendors and street life; ggh1_day_p1, ggh1_day_p3); dusk and night STAND-IN",
+    "ranges": {
+     "day": {
+      "road": [
+       0,
+       6,
+       0
+      ]
+     },
+     "dusk": {
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "night": {
+      "road": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GG-H2": {
+  "_note": "Border Naka (P2-603, block sheet: state border post; anchor the toll gantry; no interior). Reach H, a drive-through hero strip: 4 drive views at 1.4 m in a car and a top view, judged at driving speed; no walk density (NH-48 is foot false). box_km: the GG-H2 tile -25_20 (x -6.25 to -6, y -5.25 to -5), not in the pilot set. Kept in area jantar_mantar until B23-GGH2-F draws border_naka. The study: jantar_mantar.json place ggh2. Check: node tools/plots/zone_ground.mjs --zone GG-H2.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -6.25,
+   -6,
+   -5.25,
+   -5
+  ],
+  "views": [
+   [
+    "ggh2_top",
+    -5543.4,
+    5597.2,
+    -1,
+    320
+   ],
+   [
+    "ggh2_approach_north",
+    -5525.9,
+    5487.2,
+    190,
+    1.4
+   ],
+   [
+    "ggh2_liquor_row",
+    -5539.9,
+    5637.2,
+    148,
+    1.4
+   ],
+   [
+    "ggh2_police_post",
+    -5573.9,
+    5692.2,
+    18,
+    1.4
+   ],
+   [
+    "ggh2_exit_north",
+    -5555.4,
+    5517.2,
+    1,
+    1.4
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-H2 ring yet: the GG-H2 dressing task draws ggh2_road along both carriageways of NH-48 in the tile. Length from final_network.json.",
+   "ggh2_road": {
+    "group": "road",
+    "m": 507
+   }
+  },
+  "places": [
+   "ggh2_toll_plaza",
+   "ggh2_police_post",
+   "ggh2_liquor_row"
+  ],
+  "report": {
+   "blueprint": "ggh2",
+   "file": "harness/reports/zones/GG-H2_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-H2 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone, judged at driving speed; every number from its own photos (blueprint ggh2 per100m.life names the evidence)",
+   "row10": {
+    "views": {
+     "ggh2_approach_north": "road",
+     "ggh2_liquor_row": "road",
+     "ggh2_police_post": "road",
+     "ggh2_exit_north": "road"
+    },
+    "_ranges": "[min, max] people in view: police at the barricade, booth staff, truck drivers waiting, buyers at the liquor row (border_naka.md Vendors and street life; ggh2_day_p2); dusk and night STAND-IN",
+    "ranges": {
+     "day": {
+      "road": [
+       1,
+       8,
+       0
+      ]
+     },
+     "dusk": {
+      "road": [
+       1,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "road": [
+       0,
+       8,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }
