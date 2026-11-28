@@ -236,3 +236,13 @@ func probe(space: PhysicsDirectSpaceState3D, lanes: RefCounted, x: float, z: flo
 	if lane != "":
 		return {"ok": false, "y": y, "why": "lane " + lane}
 	return {"ok": true, "y": y, "why": ""}
+
+
+## (P2-659) The ground at (x, z) between heights `top` and `bottom` (NAN when the ray meets nothing): street props are
+## not ground, as in probe().
+func ground(space: PhysicsDirectSpaceState3D, x: float, z: float, top: float, bottom: float) -> float:
+	var ray := PhysicsRayQueryParameters3D.create(Vector3(x, top, z), Vector3(x, bottom, z), 1)
+	if props != null:
+		ray.exclude = props.body_rids()
+	var hit := space.intersect_ray(ray)
+	return float(hit.position.y) if not hit.is_empty() else NAN

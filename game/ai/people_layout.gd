@@ -154,7 +154,7 @@ static func grid_row(pp: Node, space: PhysicsDirectSpaceState3D, pi: int, i: int
 			var w: Vector3 = pp.walk.point(pi, s, pp.walk.lat_of(pi, j))
 			var pr: Dictionary = pp.scan.probe(space, pp.city.lanes, w.x, w.z, y, 0.25, pp.GRID_ROOM)
 			var found := str(pr.why) != "no ground" and str(pr.why) != "step"
-			pp.walk.set_cell(pi, i, j, bool(pr.ok), float(pr.y) if found else y)
+			pp.walk.set_cell(pi, i, j, bool(pr.ok), float(pr.y) if found else y, 1 if found else 0)
 			if found:
 				y = float(pr.y)
 			if side == 0:
@@ -185,3 +185,61 @@ static func grid_row(pp: Node, space: PhysicsDirectSpaceState3D, pi: int, i: int
 					pp._edges.append([pi, i, j])
 					pp._edges.append([pi, int(e[1]), int(e[2])])
 					break
+
+
+## (P2-659) The step edges of row `i` of a path's walk grid, once the row is filled: across the row, and along to each
+## row next to it that is filled already (rows come in any order; a pair is looked at once, by the later of its rows).
+static func grid_steps(pp: Node, space: PhysicsDirectSpaceState3D, pi: int, i: int) -> void:
+	var p: Dictionary = pp.walk.paths[pi]
+	var nl := int(p.nl)
+	var ns := int(p.ns)
+	var done: PackedByteArray = p.get("rows_done", PackedByteArray())
+	if done.size() != ns:
+		done.resize(ns)
+		done.fill(0)
+	done[i] = 1
+	p["rows_done"] = done
+	for j in nl:
+		if j + 1 < nl:
+			_step_edge(pp, space, pi, i, j, i, j + 1)
+		for i2: int in [i - 1, i + 1]:
+			if i2 >= 0 and i2 < ns and done[i2] == 1:
+				_step_edge(pp, space, pi, mini(i, i2), j, mini(i, i2) + 1, j)
+
+
+## The step between two cells next to each other (the ground of both known, their ground more than STEP_TOL apart), found by halving
+## the gap between their middles with ground rays; kept only when the ground is each cell's own 8 cm either side of
+## it (a slope is no step: the walker follows the straight line between the cells there).
+static func _step_edge(pp: Node, space: PhysicsDirectSpaceState3D, pi: int, ia: int, ja: int, ib: int, jb: int) -> void:
+	var walk: RefCounted = pp.walk
+	var p: Dictionary = walk.paths[pi]
+	var nl := int(p.nl)
+	var ka := ia * nl + ja
+	var kb := ib * nl + jb
+	var ys: PackedFloat32Array = p.ys
+	if not walk.ground_known(pi, ka) or not walk.ground_known(pi, kb) or absf(ys[kb] - ys[ka]) <= Walk.STEP_TOL:
+		return
+	var ya := ys[ka]
+	var yb := ys[kb]
+	var a: Vector3 = walk.point(pi, minf(float(ia) * Walk.GRID_S, float(p.len)), walk.lat_of(pi, ja))
+	var b: Vector3 = walk.point(pi, minf(float(ib) * Walk.GRID_S, float(p.len)), walk.lat_of(pi, jb))
+	var top := maxf(ya, yb) + 0.6
+	var bottom := minf(ya, yb) - 0.6
+	var lo := 0.0
+	var hi := 1.0
+	for n in 6:
+		var t := (lo + hi) * 0.5
+		var y: float = pp.scan.ground(space, lerpf(a.x, b.x, t), lerpf(a.z, b.z, t), top, bottom)
+		if is_nan(y):
+			return
+		if absf(y - ya) <= absf(y - yb):
+			lo = t
+		else:
+			hi = t
+	var m := 0.08 / maxf(Vector2(b.x - a.x, b.z - a.z).length(), 0.01)
+	for q: Array in [[lo - m, ya], [hi + m, yb]]:
+		var t := clampf(float(q[0]), 0.0, 1.0)
+		var y: float = pp.scan.ground(space, lerpf(a.x, b.x, t), lerpf(a.z, b.z, t), top, bottom)
+		if is_nan(y) or absf(y - float(q[1])) > Walk.STEP_TOL:
+			return
+	walk.set_edge(pi, ka, ib != ia, (lo + hi) * 0.5)

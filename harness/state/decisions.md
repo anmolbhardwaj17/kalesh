@@ -841,3 +841,6 @@ Red beacons only on buildings 60 m or more that are the tallest within 500 m (a 
 
 ## 2026-11-28 Power lines and telecom towers (P2-658)
 Pylons and masts are placed at run time from a small committed data file (game/data/power_telecom.json, from the OSM extract through the warp onto the composite tiles), not baked. A pylon or mast gets a beacon only when its top is 45 m or more and no lamp site lies within 500 m (the owner limit, buildings included).
+
+## 2026-11-28 PD-02 e-rickshaw stands (P2-659)
+The PD-02 ends for e-rickshaw stands are the east end (bollard line bar_2) and the H.C. Sen Marg motor mouth; the west edge has no motor road or bollard line (the Fatehpuri stand belongs to PD-03).
