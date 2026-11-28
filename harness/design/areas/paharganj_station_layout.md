@@ -44,3 +44,7 @@ Matched: the bent Main Bazar line, 4 to 6 storey fronts with stacked and vertica
 ## Checkable facts (P2-147)
 
 The checkable facts of this study, with the owner corrections, are in `paharganj_station_layout_facts.json` (format: `LAYOUT_SUMMARY.md` "Checkable facts"). The zone-fit check loads them; area and landmark tasks of its zones start only when the study, its facts, a blueprint and target frames exist (`node harness/bin/studygate.mjs status`).
+
+## Zone sheet check (P2-604, 2026-11-28)
+
+The zone sheets of ST-03 (Musafir Bazaar) and ST-05 (Gali Imli Wali) are the places `st03` and `st05` of `harness/data/blueprints/paharganj_station.json` (no blocks yet), their facts `st03_*` and `st05_*` in `paharganj_station_layout_facts.json`, their views in `harness/data/zone_views.json`. Checked against final_network.json and a point test of areas.geojson: Main Bazar [1] is the 6.6 m chain w267447262 (car false); the drawn area paharganj_station covers only its station end (x east of about -1.15), so the ST-03 fronts task widens the area; the west tile -7_-13 of ST-03 is not in the pilot set. Imperial Cinema is OSM node/974361599 at game km [-1.821, 3.132], 71 m west of the ST-03 box (an edge item). Sheila Cinema [11] is OSM way/351385942 at [-1.226, 3.533], inside ST-04 (batch B25), 33 m north of ST-05. The named lane Gali Imli Wali bends at [-1.243, 3.319]; the tamarind anchor stands there. ST-04 keeps the shared area for its own study.
