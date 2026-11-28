@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:23:57.916Z",
+  "updated": "2026-11-28T00:24:01.466Z",
   "phases": [
     {
       "id": "P0",
@@ -25670,6 +25670,31 @@
       "notes": [],
       "created": "2026-11-28T00:17:40.832Z",
       "type": "look"
+    },
+    {
+      "id": "P2-662",
+      "phase": "P2",
+      "title": "Power and telecom left over: wire dashes at range, rooftop antenna masts, substations, 66 and 132 kV lines",
+      "desc": "From P2-658: HV conductors break into dashes 60 to 100 m off (root-cause the ribbon side vector in power_wire.gdshader); rooftop telecom poles give 0 because pilot roofs come from the kit buildings, not the shells (read kit roof heights); substations where lines end (end towers carry bare strings); 66 and 132 kV lines (none landed from OSM: check tags). Pillar: The city opens up.",
+      "accept": [
+        "A wire at 60 to 120 m reads as one continuous line in a day shot (shot read)",
+        "Rooftop masts placed on mid-rise roofs by area, standing on the roof (count and support check printed)",
+        "Each line end meets a substation yard (shot of one read)",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [
+        "P2-658"
+      ],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "fix",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T00:24:01.465Z",
+      "type": "map"
     }
   ]
 }
