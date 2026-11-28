@@ -1329,3 +1329,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 08:24 [P2-675] added: Landmark night light round 3: spire colour, string lights, fort wall pool gaps, gurudwara sawtooth (type look)
 - 2026-11-28 08:25 [P2-676] added: Passes after the P2-657 rebake: plots, vegetation, libs and layers on bake 172f1d2be3b014 (type map)
 - 2026-11-28 08:25 [P2-676] tagged: lane map, look auto
+- 2026-11-28 08:25 [P2-676] start (attempt 1): Passes after the P2-657 rebake: plots, vegetation, libs and layers on bake 172f1d2be3b014
