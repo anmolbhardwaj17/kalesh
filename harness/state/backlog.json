@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T01:57:46.969Z",
+  "updated": "2026-11-28T01:57:50.171Z",
   "phases": [
     {
       "id": "P0",
@@ -25950,6 +25950,27 @@
       "notes": [],
       "created": "2026-11-28T01:57:46.968Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-672",
+      "phase": "P2",
+      "title": "Fresh PD-02 look proof reference with people on",
+      "desc": "From P2-650: lookproof --compare against P2-370_pd02 fails 6 of 7 views because the reference predates the gurudwara landmark and lookproof runs with people off. Shoot a fresh reference on main and approve it; decide whether area sets should run with people.",
+      "accept": [
+        "A new PD-02 reference set on main, approved, and a compare of main against it passes",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 3,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T01:57:50.171Z",
+      "type": "tooling"
     }
   ]
 }
