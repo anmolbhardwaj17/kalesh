@@ -1,5 +1,5 @@
 {
-  "_doc": "Crowd looks (P2-162; game/characters/crowd/crowd_looks.gd reads this, crowd_body.gdshader paints it). Present-day Delhi everyday dress on the stand-in mannequins (decisions.md 2026-11-20): shirts and trousers, T-shirts and jeans, kurtas, kurtis with leggings, kurta sets with a dupatta. Respect rule: every look is drawn with the same care, nobody is a costume or a type; no dress here marks a faith or a community. A look is a recipe: each person draws one value from every list, so one look gives many people. Fields: sex (m, f: which bodies wear it), weight (share among the looks its spot allows), ages (adult, young, elder: elder draws grey hair and the slower walks), tags (roles a spot may ask for: shopper, office, porter, driver, vendor, guard, tourist, student), top and top2 (cloth colours; top2 is the pattern's second colour), pattern (0 plain, 1 fine stripes, 2 checks, 3 small print), collar (0 none, 1 a shirt's placket and collar, 2 a round neck that shows the throat), sleeve (where the sleeve ends along the arm, 0 shoulder to 1 wrist), hem (m in the rest pose: 1.0 tucked at the waist, 0.93 a shirt worn out, 0.75 a kurti, 0.6 a long kurta), bottom, denim (1: worn denim on the bottom), shoes, footwear (0 shoes, 1 sandals), scarf (0 none, 1 a checked gamchha on the left shoulder, 2 a dupatta over both shoulders, 3 a stole round the neck), scarfCol and accent, hairLong (m in the rest pose where long hair ends down the back, 0 short), face (0 clean, 1 a moustache, 2 a short beard), height (m, the range a person is scaled to) and build (the width range, 1 the model's own). Skin tones are the palette's five (STYLE_BIBLE.md); cloth colours stay near the cloth palette, washed and sun faded rather than new. Owner models (bodies.json paint albedo) wear their own texture and take only height and build from a look.",
+  "_doc": "Crowd looks (P2-162; game/characters/crowd/crowd_looks.gd reads this, crowd_body.gdshader paints it). Present-day Delhi everyday dress on the stand-in mannequins (decisions.md 2026-11-20): shirts and trousers, T-shirts and jeans, kurtas, kurtis with leggings, kurta sets with a dupatta. Respect rule: every look is drawn with the same care, nobody is a costume or a type; no dress here marks a faith or a community. A look is a recipe: each person draws one value from every list, so one look gives many people. Fields: sex (m, f: which bodies wear it), weight (share among the looks its spot allows), ages (adult, young, elder: elder draws grey hair and the slower walks), tags (roles a spot may ask for: shopper, office, porter, driver, vendor, guard, tourist, student), top and top2 (cloth colours; top2 is the pattern's second colour), pattern (0 plain, 1 fine stripes, 2 checks, 3 small print), collar (0 none, 1 a shirt's placket and collar, 2 a round neck that shows the throat), sleeve (where the sleeve ends along the arm, 0 shoulder to 1 wrist), hem (m in the rest pose: 1.0 tucked at the waist, 0.93 a shirt worn out, 0.75 a kurti, 0.6 a long kurta), bottom, denim (1: worn denim on the bottom), shoes, footwear (0 shoes, 1 sandals), scarf (0 none, 1 a checked gamchha on the left shoulder, 2 a dupatta over both shoulders, 3 a stole round the neck), scarfCol and accent, hairLong (m in the rest pose where long hair ends down the back, 0 short), hairDo (P2-650: how long hair is worn, 0 loose, 1 a bun at the nape, 2 a braid down the back), legs (P2-650: the bottom's cut, 0 fitted leggings, 1 straight trousers or jeans, 2 a loose salwar or pyjama gathered at the ankle), face (0 clean, 1 a moustache, 2 a short beard), height (m, the range a person is scaled to) and build (the width range, 1 the model's own). Skin tones are the palette's five (STYLE_BIBLE.md); cloth colours stay near the cloth palette, washed and sun faded rather than new. Owner models (bodies.json paint albedo) wear their own texture and take only height and build from a look.",
   "version": 1,
   "skin": [
     "#8d5a3b",
@@ -122,7 +122,8 @@
       "build": [
         0.94,
         1.1
-      ]
+      ],
+      "legs": 1
     },
     {
       "id": "shirt_office",
@@ -185,7 +186,8 @@
       "build": [
         0.94,
         1.08
-      ]
+      ],
+      "legs": 1
     },
     {
       "id": "tee_jeans",
@@ -256,7 +258,8 @@
       "build": [
         0.92,
         1.04
-      ]
+      ],
+      "legs": 1
     },
     {
       "id": "kurta",
@@ -317,7 +320,8 @@
       "build": [
         0.96,
         1.12
-      ]
+      ],
+      "legs": 2
     },
     {
       "id": "porter",
@@ -385,7 +389,8 @@
       "build": [
         0.92,
         1.02
-      ]
+      ],
+      "legs": 2
     },
     {
       "id": "auto_driver",
@@ -444,7 +449,8 @@
       "build": [
         0.94,
         1.1
-      ]
+      ],
+      "legs": 1
     },
     {
       "id": "guard",
@@ -496,7 +502,8 @@
       "build": [
         0.96,
         1.08
-      ]
+      ],
+      "legs": 1
     },
     {
       "id": "kurti_leggings",
@@ -588,6 +595,13 @@
       "build": [
         0.92,
         1.08
+      ],
+      "legs": 0,
+      "hairDo": [
+        2,
+        2,
+        1,
+        0
       ]
     },
     {
@@ -669,6 +683,13 @@
       "build": [
         0.96,
         1.14
+      ],
+      "legs": 2,
+      "hairDo": [
+        1,
+        2,
+        1,
+        2
       ]
     },
     {
@@ -755,6 +776,13 @@
       "build": [
         0.9,
         1.04
+      ],
+      "legs": 1,
+      "hairDo": [
+        0,
+        2,
+        1,
+        0
       ]
     },
     {
@@ -816,6 +844,12 @@
       "build": [
         0.92,
         1.06
+      ],
+      "legs": 1,
+      "hairDo": [
+        1,
+        2,
+        1
       ]
     }
   ]

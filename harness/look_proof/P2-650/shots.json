@@ -1,0 +1,49 @@
+{
+  "views": {
+    "pd02_dome_from_east": {
+      "file": "pd02_dome_from_east.png",
+      "at": "2026-11-28T01:29:42.426Z",
+      "query": "debug=1&verify=1&time=15",
+      "error": null
+    },
+    "pd02_fountain_e": {
+      "file": "pd02_fountain_e.png",
+      "at": "2026-11-28T01:29:55.184Z",
+      "query": "debug=1&verify=1&time=15",
+      "error": null
+    },
+    "pd02_gurudwara_front": {
+      "file": "pd02_gurudwara_front.png",
+      "at": "2026-11-28T01:30:08.762Z",
+      "query": "debug=1&verify=1&time=15",
+      "error": null
+    },
+    "pd02_hcsen_mouth": {
+      "file": "pd02_hcsen_mouth.png",
+      "at": "2026-11-28T01:30:21.919Z",
+      "query": "debug=1&verify=1&time=15",
+      "error": null
+    },
+    "pd02_walk_n_east": {
+      "file": "pd02_walk_n_east.png",
+      "at": "2026-11-28T01:30:35.520Z",
+      "query": "debug=1&verify=1&time=15",
+      "error": null
+    },
+    "pd02_west_fronts": {
+      "file": "pd02_west_fronts.png",
+      "at": "2026-11-28T01:30:48.924Z",
+      "query": "debug=1&verify=1&time=15",
+      "error": null
+    },
+    "pd02_dariba_mouth": {
+      "file": "pd02_dariba_mouth.png",
+      "at": "2026-11-28T01:31:02.028Z",
+      "query": "debug=1&verify=1&time=15",
+      "error": null
+    }
+  },
+  "commit": "4e5c72932",
+  "gl": "Godot 4.7.2.stable Apple M2 Pro (Apple8) (metal, forward_plus)",
+  "at": "2026-11-28T01:31:02.555Z"
+}

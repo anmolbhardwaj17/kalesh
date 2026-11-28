@@ -1,0 +1,431 @@
+{
+ "area": "border_naka",
+ "note": "Invented sign names for Border Naka (GG-H2): a state border post with a toll gantry, a police post, liquor shops and a barricade on a drive through strip. All invented parody names; no real shop, brand or company (P2-592).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Toll Plaza"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Cash Lane"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Tag Lane"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Lane 1 Heavy Vehicles"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Lane 6 Light Vehicles"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Fee Rupees 85"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Pay Toll Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Do Not Stop Beyond Line"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Exempt Vehicles Lane"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Monthly Pass Lane"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Please Keep Change Ready"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "toll",
+   "text": {
+    "latn": "Weigh Bridge"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Welcome To Haryana"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Delhi Border"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "State Border Check Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Entry Tax Counter"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Gurugram 8 km"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Delhi 12 km"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Speed Limit 60"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Haryana State Limit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "border_sign",
+   "text": {
+    "latn": "Excise Check Post"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Traffic Police Post"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Checking In Progress"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Stop Here For Inspection"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Police Help Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Barricade Keep Left"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Inspection Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Challan Counter"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "authority",
+   "text": {
+    "latn": "Traffic Control Booth"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Border Wines"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Wine and Beer Shop"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Haryana Spirits Corner"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Cheers Wines"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Dry Day Closed"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Cold Beer Available"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Open Till 11 PM"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Naka Wines"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Royal Brew Shop"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "liquor_shop",
+   "text": {
+    "latn": "Whisky and More"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Highway Dhaba Open 24 Hours"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Truckers Tea Stall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Punjabi Tadka Dhaba"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Parantha Point"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Naka Chai"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dhaba",
+   "text": {
+    "latn": "Chole Bhature Naka"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Accident Prone Zone"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Slow Down Barricades"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Lane Merge Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Sharp Turn"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Trucks Entering From Left"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Overtaking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Heavy Traffic Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Sector 80 Plots Open Booking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Used Trucks Bought Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Tyre Retreading Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Drive Safe Reach Home"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ev_charge",
+   "text": {
+    "latn": "Fuel Station 24 Hours"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "ev_charge",
+   "text": {
+    "latn": "Air Fill Free"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ev_charge",
+   "text": {
+    "latn": "Tow Van Help"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ev_charge",
+   "text": {
+    "latn": "Ambulance Passage Keep Clear"
+   },
+   "weight": 3
+  }
+ ]
+}

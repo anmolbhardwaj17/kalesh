@@ -7564,6 +7564,32 @@
         "fit": "pending",
         "fitNote": "scene check: gate plinth and fountain base at 2 and 15 m, check the pale vein streaks do not stamp"
       }
+    },
+    {
+      "id": "tex_crowd_face_atlas",
+      "kind": "texture",
+      "intent": "P2-650: front faces for the crowd stand-in bodies, projected flat onto the mannequin's face at 1.5 to 3 m. A 4 by 4 grid of 16 everyday present-day Delhi adult faces (men and women, young to elder, the five skin tones of the style bible), front view, neutral relaxed expression, even soft light, no hair above the brow line, no jewellery, no marks of a faith or a community. Each cell: eyes on one fixed line at 45 percent from the top, the nose centre on the cell's middle, the mouth at 68 percent. The procedural painted face in crowd_body.gdshader stays until it arrives.",
+      "prompt": "A 4 by 4 grid texture sheet, 1024 by 1024 pixels, of 16 front-view faces of ordinary adults from Delhi, India today, stylised realistic game texture in the style of a modern open-world game, varied ages from 20 to 70, men and women, skin tones from light wheatish to deep brown, natural relaxed expressions, each face filling its square cell edge to edge from the hairline to the chin, eyes on the same horizontal line in every cell at 45 percent from the top of the cell, mouth at 68 percent, flat even lighting with no shadows, no hair above the forehead, no glasses, no jewellery, no religious marks, plain skin colour outside the face, no text, no borders between cells",
+      "generate": "square 1024x1024",
+      "target": {
+        "w": 1024,
+        "h": 1024,
+        "tileable": true,
+        "normalMap": true,
+        "alpha": false,
+        "out": "textures/tex_crowd_face_atlas.webp"
+      },
+      "placeholder": {
+        "color": "#a86b45",
+        "pattern": "noise",
+        "scale": 1
+      },
+      "used_by": [
+        "game/characters/crowd/crowd_body.gdshader"
+      ],
+      "priority": 2,
+      "batch": "B-people crowd",
+      "created": "2026-11-28T00:49:32.721Z"
     }
   ]
 }
