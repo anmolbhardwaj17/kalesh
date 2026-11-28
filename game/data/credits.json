@@ -312,6 +312,22 @@
       "licence": "not stated: the owner downloaded the file (2026-11-27) and the .blend names no author or licence; to confirm before a public build",
       "source": "",
       "since": "P2-335"
+    },
+    {
+      "id": "mh_base",
+      "text": "Human base mesh, body shapes and face units: MakeHuman (makehumancommunity.org); the bodies were made by the owner with MPFB 2 and are changed by this project (fitted clothes, hair, skin)",
+      "licence": "CC0 1.0 Universal (the MakeHuman base mesh and targets; the program itself is AGPL and is not part of the game)",
+      "source": "https://static.makehumancommunity.org/makehuman/faq/what_license_does_makehuman_use.html",
+      "since": "P2-700",
+      "note": "files: assets_inbox/characters_raw/makehuman_2026-11-28/*.fbx (gitignored), checked in game/data/people/mh_bodies.json; the face units are the faceunits01 pack by Mika Suominen (CC0)."
+    },
+    {
+      "id": "mpfb",
+      "text": "Characters made with MPFB 2, the MakeHuman plugin for Blender, by the MakeHuman Community",
+      "licence": "GPL-3.0 (the plugin, not shipped; what it outputs from the CC0 MakeHuman assets is CC0)",
+      "source": "https://github.com/makehumancommunity/mpfb2",
+      "since": "P2-700",
+      "note": "MPFB 2.0.18 in Blender 5.0.1, rig game_engine (manifest.json); the CC-BY pack items the game uses get their own lines (game/data/people/mh_licences.json)."
     }
   ]
 }
