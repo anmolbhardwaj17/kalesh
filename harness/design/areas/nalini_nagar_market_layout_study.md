@@ -42,3 +42,7 @@ Input for the zone sheet of SS-03 (batch B14 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `nalini_nagar_market_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `nalini_nagar_market_layout_study.md`, not `nalini_nagar_market_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-608, 2026-11-28)
+
+Checked against final_network.json, SS.json and the OSM extract. The bazaar street (f253134131.0 and .1, 6 m, no cars 9 am to 9 pm) runs north to south at x -2.69 on the west side of the real market block (OSM way/287240064); the banyan [1] is at [-2.7, -3.18] on it; the gate arch stands at its north mouth on Cross Road Number 1. Lane D (x -2.49) is the pavement edge [4] on the east side. The Metro gate [5] is 60 m south of the box at [-2.411, -3.31]; the Nalini Nagar halt sits at the north-west corner [-2.75, -3.0] and the Safdarjung halt 150 m north. Safdarjung Tomb (owner pick) is outside these streets. The study lives in india_gate_kartavya_path.json place ss03 (P2-608) until this area is drawn; keep this file named _layout_study.md until then.

@@ -43,3 +43,7 @@ Input for the zone sheet of RL-03 (batch in `harness/design/ZONE_BATCHES.md`). A
 ## Checkable facts
 
 Not written yet. The zone sheet writes `nawab_market_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `nawab_market_layout_study.md`, not `nawab_market_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-609, 2026-11-28)
+
+Checked against final_network.json, RL.json and the OSM extract (true scale here). The middle lane [1] is the signed Nawab Market (f112102217.0 and .1, on foot) from [-0.284, -1.378] to [-0.363, -1.314], inside the real Khan Market footprint (OSM way/80442501, centre [-0.305, -1.404]); the anchor is at [-0.323, -1.346]. The arms [2] are the service loops f1449309510.x (east) and f139069649.0 (west, the back lane [5]). The cafe hub [3] is at the north end [-0.356, -1.322]. The car park mouth [4] is at [-0.26, -1.43] (RL.json gates). The Metro gate [6] is 67 m north of the box at [-0.033, -1.183]. The study lives in india_gate_kartavya_path.json place rl03 (P2-609) until this area is drawn; keep this file named _layout_study.md until then.

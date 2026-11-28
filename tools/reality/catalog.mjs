@@ -257,6 +257,8 @@ export function buildCatalog(root, { tiles = path.join(root, 'game', 'world', 't
     const s = read(slm);
     add({ id: 'lamp_street_pole', name: 'Street lamp pole (road)', kind: 'street_light', defs: [{ file: rel(root, slm), line: funcLine(s, 'pole'), symbol: 'pole, head' }, { file: 'game/render/street_lamps.gd', line: 1, symbol: 'StreetLamps' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'placed round the camera along every lit road class (street_lamp_place.gd)' } });
     add({ id: 'lamp_wall_bracket', name: 'Wall bracket lamp (galis, car-free streets)', kind: 'street_light', defs: [{ file: rel(root, slm), line: funcLine(s, 'bracket'), symbol: 'bracket' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'galis and car-free streets' } });
+    // P2-681: the deck kit's lamps (a pole on the barrier, or a soffit fitting hung from the deck over it), lit by the rig
+    add({ id: 'lamp_deck', name: 'Deck lamp: barrier pole or soffit fitting (flyovers, bridges)', kind: 'street_light', defs: [{ file: 'game/world/infra/kit_road.gd', line: 1, symbol: '_lamps, lamps_of' }, { file: 'game/render/street_lamp_place.gd', line: 1, symbol: '_decks' }], usage: { count: null, areas: {}, tiles: 0, runtime: 'every 36 m on deck and ramp barriers (kit_road.gd LAMP_EVERY_M); hung under a deck over it' } });
   }
 
   // ---- road furniture drawn by the tile mesh (bollards, kerbs, medians)
