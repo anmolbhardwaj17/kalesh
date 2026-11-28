@@ -10528,10 +10528,8 @@
    "zones": [
     "HM-01"
    ],
-   "areas": [
-    "talaab_wali_gali"
-   ],
-   "note": "Own target of HM-01 (P2-590). Invented place photographed at its real stand-in, the Hauz Khas Village lanes. Only one street photo is from 2019 or later; three of four are old (2009 to 2014): form, light and goods only. No people are subjects.",
+   "areas": [],
+   "note": "Own target of HM-01 (P2-590). Invented place photographed at its real stand-in, the Hauz Khas Village lanes. Only one street photo is from 2019 or later; three of four are old (2009 to 2014): form, light and goods only. No people are subjects. (P2-612: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json hm01 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -10652,6 +10650,24 @@
         "sha256": "e974e2f96a7145a07d75e5b543ca3c8bcad48ac87526916b984663967fd220fa",
         "inbox": "mmwzcw9lj"
        }
+      },
+      {
+       "id": "hm01_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-05/dusk_p1_lane-string-lights.jpg",
+       "title": "Pahar Ganj (44801740951).jpg",
+       "date": "2015-11-07",
+       "author": "juggadery",
+       "lic": "CC BY 2.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Pahar_Ganj_(44801740951).jpg",
+       "why": "STAND-IN for the light and the strings (P2-612): a Paharganj lane at dusk with string lights over it, an LED board and hanging clothes (2015, old: form only); take the strings across a narrow lane and the first lights, not the trades.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "98e9d0f9eeea7756e080f280fe2d481dbe9fe639380591e86017d826973aa2cc",
+        "inbox": "mmwzcw9lj"
+       }
       }
      ],
      "wanted": "A dated dusk photo of the lane with the lamps and fairy lights on (2019 or later); a labelled stand-in until a dated online photo is found."
@@ -10719,10 +10735,8 @@
    "zones": [
     "HM-02"
    ],
-   "areas": [
-    "hauz_khas_tank"
-   ],
-   "note": "Own target of HM-02 (P2-590). Monuments photographed from public lawns. Dusk has one old photo (2013) and one from 2024. No free night photo found: a labelled stand-in until a dated online photo is found.",
+   "areas": [],
+   "note": "Own target of HM-02 (P2-590). Monuments photographed from public lawns. Dusk has one old photo (2013) and one from 2024. No free night photo found: a labelled stand-in until a dated online photo is found. (P2-612: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json hm02 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -10883,7 +10897,75 @@
      ]
     },
     "night": {
-     "open": "No free dated night photo of the tank or the ruins found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found. The dusk frames show the dark water and the low sun."
+     "frames": [
+      {
+       "id": "hm02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "23",
+       "why": "A city at night: the bar for dark masses (the ruins and the trees) against the sky over the water.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "842612e8764e797b9dbbea417e6a62c0161a6e4416f02b93ee3e5d483b826086",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/18_under-freeway_gta.jpg",
+       "game": "GTA V",
+       "shot": "18",
+       "why": "A dark underpass: the bar for depth and the dark at the end of a view, as in the open ruin halls at night.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bf7fe37c27839270cd8d091b8a080bc8ac21a530ea75f6e48ceb84d0e81fee21",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/HM-03/night_p1_arch-lit-yellow.jpg",
+       "title": "Arch Gateway at the Qutub Minar Complex, Delhi.jpg",
+       "date": "2026-03-15",
+       "author": "Hk31122002",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Arch_Gateway_at_the_Qutub_Minar_Complex,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-612): a ruin arch lit yellow against a black sky at the Qutub complex (2026), 1.5 km south in the same district; at the tank the ruins stay dark and only the lamp posts on the bank are lit: take the stone under warm light and the black sky.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "80709413c09bda8961e20259bcb229b664c4c0aaa455b75543432518e585ee38",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm02_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/RL-S2/night_p1_tomb-chhatri-and-pool.jpg",
+       "title": "Delhi Golf Club picture of pool and monument.JPG",
+       "date": "2012-09-30",
+       "author": "Vedant Puri",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_Golf_Club_picture_of_pool_and_monument.JPG",
+       "why": "STAND-IN for the light only (P2-612): a sandstone chhatri beside lit water at night (2012, old, the Delhi Golf Club); take the dark water with a reflection and the dome against the sky, not the pool lights.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "ef08e91e52185bd7ff4000b61f306fab58bf9d444537372af1906af53d1e8f8e",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the Hauz Khas tank or the madrasa ruins, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -11174,10 +11256,8 @@
    "zones": [
     "HM-04"
    ],
-   "areas": [
-    "phoolwalon_ki_gali"
-   ],
-   "note": "Own target of HM-04 (P2-590). Invented place photographed at its real stand-in, the Mehrauli bus stand and lanes. All three day photos are old (2009 to 2015): form, layout and goods only. No free dusk or night photo found.",
+   "areas": [],
+   "note": "Own target of HM-04 (P2-590). Invented place photographed at its real stand-in, the Mehrauli bus stand and lanes. All three day photos are old (2009 to 2015): form, layout and goods only. No free dusk or night photo found. (P2-612: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/india_gate_kartavya_path.json hm04 until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -11268,10 +11348,146 @@
      ]
     },
     "dusk": {
-     "open": "No free dusk photo of the Mehrauli street or bus stand found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "hm04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for the light on low fronts as the stalls light up.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/16c_simmet-alley-stalls_gta.jpg",
+       "game": "GTA V",
+       "shot": "16c",
+       "why": "Stalls in an alley: the bar for hanging goods and small lights at the flower row.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "022f9ab081336051f38f2c5c94dbb385db0dca676937603ab1789470fca27c74",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-02/dusk_p1_lane-vegetable-cart.jpg",
+       "title": "Door to door vegetable seller, Shahdara, Delhi.jpg",
+       "date": "2023-04-15",
+       "author": "Whispyhistory",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Door_to_door_vegetable_seller,_Shahdara,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-612): a Delhi house lane with a vegetable cart at dusk (2023, Shahdara); take the haze, the lane light and the cart for the flower row, not the houses.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b6709c096322249068c8e552ce37f07436a2d2731311346d176cab7f6894258a",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm04_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-05/dusk_p3_tomb-blue-hour-lit.jpg",
+       "title": "Humayun's Tomb dome lit up in the evening.jpg",
+       "date": "2018-09-25",
+       "author": "Adil Ansar",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Humayun's_Tomb_dome_lit_up_in_the_evening.jpg",
+       "why": "STAND-IN for the light only (P2-612): a Mughal tomb dome at blue hour (2018, old, Humayun's Tomb); take the dome against the deep blue sky for the tomb on the mound at the street end.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "54fbdb4fe649fc709ba45642c6677f0958b5b17e74383e28cd354c6d7c42defe",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the Mehrauli bus stand or the bazaar street, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free night photo of the Mehrauli street or bus stand found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "hm04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A narrow lane at night lit by strips and signs: the bar for the bazaar street after dark.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "Shop fronts at night at street level: the bar for the stand and the stalls lit.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "hm04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-03/night_p2_tooti-chowk-stall.jpg",
+       "title": "Diwali market at Pahar ganj Delhi 01.jpg",
+       "date": "2024-10-28",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Diwali_market_at_Pahar_ganj_Delhi_01.jpg",
+       "why": "STAND-IN for the light only (P2-612): a market stall heaped with garlands and trinkets under bare bulbs (2024, Paharganj); take the bulbs over the heaped goods for the flower stalls and the stand, not the trades.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fed176c8fe9f2f420f21624034fc837fc0db7b550417516fb209d1b229294de1",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "hm04_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/night_p1_market-cloth-rack.jpg",
+       "title": "Cloth Stall at Sarojini Nagar Market, Delhi.jpg",
+       "date": "2024-10-17",
+       "author": "Dev Jadiya",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Cloth_Stall_at_Sarojini_Nagar_Market,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-612): a lit clothes stall at Sarojini Nagar at 18:59 (2024); take the shop light spilling on the footway for the bazaar fronts.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "179f398fdfeb8f7fae9c015fe3266e87dc8df9b63db9f65d7c1cfcecae2c3979",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the Mehrauli bazaar street or the bus stand, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },

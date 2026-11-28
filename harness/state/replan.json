@@ -1631,6 +1631,42 @@
         "by": "orchestrator",
         "note": "Added P2-658, map lane, priority 2, started now"
       }
+    },
+    {
+      "id": "RP-132",
+      "msg": "mmx0d7i20",
+      "text": "bro one run one buidler now, rest all in queue only other taks can wait and come in order to one builer and verofoer flow",
+      "at": "2026-11-28T12:07:27.037Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:07:27.037Z",
+        "by": "orchestrator",
+        "note": "Mode ONE BUILDER AT A TIME PLUS ONE VERIFIER on in CLAUDE.md and decisions.md; three builders paused"
+      }
+    },
+    {
+      "id": "RP-133",
+      "msg": "mmx0d9fci",
+      "text": "ok follow this order u sugegsted then",
+      "at": "2026-11-28T12:08:25.367Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:08:25.367Z",
+        "by": "orchestrator",
+        "note": "Queue order recorded: P2-691, P2-375, P2-694, P2-688, P2-692, P2-684, P2-613, P2-685, P2-670, P2-647, P2-642, P2-621, P2-689, P2-683, P2-675, P2-672, P2-574, P2-668, P2-491, prep batches"
+      }
+    },
+    {
+      "id": "RP-134",
+      "msg": "mmx0dd4y8",
+      "text": "bro we dont need these taks, i'LL give u characters man with rig later on plan is later for that, my plan was to give u a plain body , and we can put customer clothes and all on them and change theri hair size weight height a little bit, so i can give u plain male, female or kid, what do u say?",
+      "at": "2026-11-28T12:11:21.841Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:11:21.841Z",
+        "by": "orchestrator",
+        "note": "P2-670 skipped; crowd body work waits for the owner's rigged base bodies"
+      }
     }
   ]
 }

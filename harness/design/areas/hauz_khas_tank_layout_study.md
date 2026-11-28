@@ -43,3 +43,7 @@ Input for the zone sheet of HM-02 (batch B16 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `hauz_khas_tank_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `hauz_khas_tank_layout_study.md`, not `hauz_khas_tank_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-612, 2026-11-28)
+
+Checked against final_network.json and HM.json: no road enters the box. The only piece is the madrasa terrace walk HM-F1 (3 m, foot only), 32 m of it in the box; the tank walk HM-L1 (footLayers, on the map data way 88213147) runs round the water and is named in `walk_layers`, as RL-04 names its garden walk. The tomb dome (the anchor) is at the HM.json place [-2.487, -4.657], 13 m east of the box at the corner of the madrasa L, in tile -10_18: it stays at its signed point and the views look at it from inside the box. The Deer Park (owner pick, only if the area has room) has room: it is the drawn zone Z-DEER north and east of the tank (belt HM-02 to Z-DEER, 300 m), seen from hm02_deer_park_edge. The zone sheet is the place `hm02` of `harness/data/blueprints/india_gate_kartavya_path.json`, its facts `hm02_*` in `india_gate_kartavya_path_layout_facts.json` and its views in `harness/data/zone_views.json` HM-02 (7 eye views and a top view). This file keeps its `_layout_study.md` name until B16-HM02-F draws hauz_khas_tank.
