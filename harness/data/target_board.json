@@ -5035,7 +5035,7 @@
     "ST-02"
    ],
    "areas": [],
-   "note": "Own target of ST-02 (P2-585). Respect rule (GAME.md): the frames show the street and its hardware trade from public ground only; nothing of the upper floors' life is shown or named. Photos are from the Ajmeri Gate end (2015, the newest free ones found). No free dusk or night photo of GB Road exists on Commons.",
+   "note": "Own target of ST-02 (P2-585). Respect rule (GAME.md): the frames show the street and its hardware trade from public ground only; nothing of the upper floors' life is shown or named. Photos are from the Ajmeri Gate end (2015, the newest free ones found). No free dusk or night photo of GB Road exists on Commons. (P2-604: dusk and night carry labelled stand-ins from the old city with wanted lines; the respect rule holds for them too: shutters, lamps and the road, nothing of the upper floors.)",
    "lights": {
     "day": {
      "frames": [
@@ -5126,10 +5126,110 @@
      ]
     },
     "dusk": {
-     "open": "No free dusk photo of GB Road found on Commons (searched 2026-11-28: GB Road, Shraddhanand Marg, Ajmeri Gate road). Requested through the Board page notice of P2-585."
+     "frames": [
+      {
+       "id": "st02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "Dusk light on a street: the bar for the evening colour on old fronts as the shutters come down.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "Dusk with the first lights on: the bar for a few lit boards against the last light.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-03/dusk_p2_chowk-lane-wires-dusk.jpg",
+       "title": "Chandni Chowk Area.jpg",
+       "date": "2025-04-03",
+       "author": "Pecha tenzin",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Chandni_Chowk_Area.jpg",
+       "why": "STAND-IN for the light only (P2-604): a Chandni Chowk lane at 17:43 (2025), boards, shutters and the cable tangle at dusk; take the light and the wires, not the crowd or the trades.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "c9da9c82c1bf024c903ab4e76e34cfa3228c34c9199e644f9141a93353219e5b",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of GB Road (Swami Shraddhanand Marg) at street level, the hardware fronts only (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free night photo of GB Road found; the respect rule also keeps night frames of this road to the hardware fronts with shutters down. Requested through the Board page notice of P2-585."
+     "frames": [
+      {
+       "id": "st02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-street_gta.jpg",
+       "game": "GTA V",
+       "shot": "24",
+       "why": "A night street: the bar for street lamp pools on a road of closed fronts.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "0339840d67ebfc1faecb50de834eabbe32bd30baed7bb82885773b0f82a68912",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A dark lane at night: the bar for a few warm sources and deep shadow.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/PD-04/night_p1_old-delhi-night-bazaar.jpg",
+       "title": "Old Delhi, a night time view during Ramadan.jpg",
+       "date": "2023-08-15",
+       "author": "ThePoeticFrame",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:Old_Delhi,_a_night_time_view_during_Ramadan.jpg",
+       "why": "STAND-IN for the light only (P2-604): an Old Delhi bazaar at night (2023); GB Road at night is darker, shutters down, lamps and parked cars only; nothing of the upper floors is shown.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "181a74211cc49cc7ab6a3f8326820307773b3551db4127322351f855cad23cb6",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of GB Road with the hardware shutters down, from public ground (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -5141,10 +5241,8 @@
    "zones": [
     "ST-03"
    ],
-   "areas": [
-    "paharganj_station"
-   ],
-   "note": "Own target of ST-03 (P2-585). Musafir Bazaar is invented; its photos are of Paharganj Main Bazar, its real stand-in (MAP_DESIGN.md). Imperial Cinema (owner pick) is placed on this street.",
+   "areas": [],
+   "note": "Own target of ST-03 (P2-585). Musafir Bazaar is invented; its photos are of Paharganj Main Bazar, its real stand-in (MAP_DESIGN.md). Imperial Cinema (owner pick) is placed on this street. (P2-604: areas left empty, a one-zone entry, so ST-04 and ST-05 no longer read these frames through the shared area paharganj_station; the zone sheet is the place st03 of harness/data/blueprints/paharganj_station.json. Imperial Cinema stands 71 m west of the box, an edge item.)",
    "lights": {
     "day": {
      "frames": [
@@ -5557,7 +5655,7 @@
     "ST-05"
    ],
    "areas": [],
-   "note": "Own target of ST-05 (P2-585). Gali Imli Wali is invented; its photos are of the Paharganj back lanes (Chuna Mandi and the lanes off Main Bazar), its real stand-in (MAP_DESIGN.md). The tamarind tree at the bend is the zone's anchor and has no photo.",
+   "note": "Own target of ST-05 (P2-585). Gali Imli Wali is invented; its photos are of the Paharganj back lanes (Chuna Mandi and the lanes off Main Bazar), its real stand-in (MAP_DESIGN.md). The tamarind tree at the bend is the zone's anchor and has no photo. (P2-604: night carries a labelled stand-in from Paharganj with a wanted line; the zone sheet is the place st05 of harness/data/blueprints/paharganj_station.json.)",
    "lights": {
     "day": {
      "frames": [
@@ -5701,7 +5799,57 @@
      ]
     },
     "night": {
-     "open": "No free night photo of a Paharganj back lane found (2026-11-28). Requested through the Board page notice of P2-585."
+     "frames": [
+      {
+       "id": "st05_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: the bar for a dim lane with a few warm doors.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A lit alley at night: the bar for coloured light on worn walls.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "st05_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-03/night_p2_tooti-chowk-stall.jpg",
+       "title": "Diwali market at Pahar ganj Delhi 01.jpg",
+       "date": "2024-10-28",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Diwali_market_at_Pahar_ganj_Delhi_01.jpg",
+       "why": "STAND-IN for the light only (P2-604): a Paharganj stall under bare bulbs at night (2024), 300 m from the lanes; the lanes are dimmer, a bulb at each turn and lit doors.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "fed176c8fe9f2f420f21624034fc837fc0db7b550417516fb209d1b229294de1",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of a Paharganj back lane (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },

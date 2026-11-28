@@ -3085,5 +3085,491 @@
     }
    }
   }
+ },
+ "ST-02": {
+  "_note": "GB Road (P2-604, block sheet: hardware and pump shops below, the story above; respect rule: people shown with dignity, no activity here on purpose; anchor a long row of barred balconies over pipe and motor shops). box_km: the hull of the ST-02 tiles -3_-16, -3_-17, -4_-17 (x -1 to -0.5, y 3.75 to 4.25); its fourth tile -4_-16 belongs to no block and holds no view. The study: gb_road_ajmeri_gate.json place st02. Every eye view stands on walkable ground of final_network.json: node tools/plots/zone_ground.mjs --zone ST-02.",
+  "area": "gb_road_ajmeri_gate",
+  "box_km": [
+   -1,
+   -0.5,
+   3.75,
+   4.25
+  ],
+  "views": [
+   [
+    "st02_top",
+    -98.4,
+    -3532.8,
+    -1,
+    320
+   ],
+   [
+    "st02_balcony_row",
+    -101.2,
+    -3498.5,
+    330,
+    1.7
+   ],
+   [
+    "st02_hardware_fronts",
+    -173.6,
+    -3613.2,
+    15,
+    1.7
+   ],
+   [
+    "st02_ajmeri_end",
+    19.4,
+    -3305.2,
+    328,
+    1.7
+   ],
+   [
+    "st02_north_end",
+    -267.6,
+    -3731.2,
+    148,
+    1.7
+   ],
+   [
+    "st02_auto_south",
+    -221.4,
+    -3681.8,
+    148,
+    1.4
+   ],
+   [
+    "st02_gali_mouth",
+    -130.4,
+    -3578.8,
+    107,
+    1.7
+   ],
+   [
+    "st02_back_lane",
+    -80.4,
+    -3499.3,
+    329,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No ST-02 rings yet: the ST-02 dressing task draws st02_road along both outer edges of the GB Road pair and st02_lanes along the back lane and galis. Lengths: centre line metres in the zone tiles (final_network.json).",
+   "st02_road": {
+    "group": "road",
+    "m": 1164
+   },
+   "st02_lanes": {
+    "group": "lane",
+    "m": 2687
+   }
+  },
+  "places": [
+   "st02_balcony_row",
+   "st02_gali_mouth"
+  ],
+  "report": {
+   "blueprint": "st02",
+   "file": "harness/reports/zones/ST-02_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the ST-02 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint st02 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "inside": {
+     "ring": "st02_lanes",
+     "deny": [
+      "car",
+      "bus",
+      "truck"
+     ],
+     "_note": "the back lane and galis are car false (final_network.json); GB Road itself takes all traffic"
+    }
+   },
+   "row10": {
+    "views": {
+     "st02_balcony_row": "footpath",
+     "st02_hardware_fronts": "footpath",
+     "st02_ajmeri_end": "footpath",
+     "st02_north_end": "footpath",
+     "st02_auto_south": "road",
+     "st02_gali_mouth": "lane",
+     "st02_back_lane": "lane"
+    },
+    "_ranges": "[min, max] people in view, and the least walking: day the loaders and shop men of st02_day_p1, p2 (2015); dusk and night from the stand-ins (shutters down, few people); respect rule: no one placed at the upper floors",
+    "ranges": {
+     "day": {
+      "footpath": [
+       6,
+       30,
+       2
+      ],
+      "road": [
+       2,
+       12,
+       0
+      ],
+      "lane": [
+       2,
+       12,
+       1
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       4,
+       20,
+       1
+      ],
+      "road": [
+       2,
+       10,
+       0
+      ],
+      "lane": [
+       2,
+       10,
+       1
+      ]
+     },
+     "night": {
+      "footpath": [
+       0,
+       8,
+       0
+      ],
+      "road": [
+       0,
+       6,
+       0
+      ],
+      "lane": [
+       0,
+       6,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "ST-03": {
+  "_note": "Musafir Bazaar (P2-604, block sheet: backpackers, touts, neon, money changers, Danny's working street; anchor the neon tangle and the bazaar's gate arch). box_km: the ST-03 tiles -7_-13, -6_-13, -5_-13 (a full row); -7_-13 is not in the pilot set (st03_west_end stands there and shows frame ground until P2-579). The study: paharganj_station.json place st03. Check: node tools/plots/zone_ground.mjs --zone ST-03.",
+  "area": "paharganj_station",
+  "box_km": [
+   -1.75,
+   -1,
+   3,
+   3.25
+  ],
+  "views": [
+   [
+    "st03_top",
+    -728.4,
+    -2672.8,
+    -1,
+    320
+   ],
+   [
+    "st03_gate_arch",
+    -447.8,
+    -2732.8,
+    280,
+    1.7
+   ],
+   [
+    "st03_neon_tangle",
+    -688.4,
+    -2702.2,
+    262,
+    1.7
+   ],
+   [
+    "st03_hotel_front",
+    -635.9,
+    -2714.3,
+    190,
+    1.7
+   ],
+   [
+    "st03_rooftop_look",
+    -738.4,
+    -2689.3,
+    355,
+    1.7
+   ],
+   [
+    "st03_erick_west",
+    -558.4,
+    -2725.6,
+    260,
+    1.4
+   ],
+   [
+    "st03_south_lane",
+    -532.4,
+    -2661.8,
+    36,
+    1.7
+   ],
+   [
+    "st03_west_end",
+    -1118.4,
+    -2620.8,
+    290,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No ST-03 rings yet: the ST-03 dressing task draws st03_bazaar along both rows of the bazaar and st03_lanes along the lanes and galis.",
+   "st03_bazaar": {
+    "group": "bazaar",
+    "m": 689
+   },
+   "st03_lanes": {
+    "group": "lane",
+    "m": 3861
+   }
+  },
+  "places": [
+   "st03_gate_arch",
+   "st03_hotel_front"
+  ],
+  "report": {
+   "blueprint": "st03",
+   "file": "harness/reports/zones/ST-03_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the ST-03 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint st03 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "no_car": {
+     "ring": "st03_bazaar",
+     "deny": [
+      "car",
+      "bus",
+      "truck"
+     ],
+     "_note": "Musafir Bazaar w267447262 is car false"
+    }
+   },
+   "row10": {
+    "views": {
+     "st03_gate_arch": "road",
+     "st03_neon_tangle": "bazaar",
+     "st03_hotel_front": "bazaar",
+     "st03_rooftop_look": "bazaar",
+     "st03_erick_west": "bazaar",
+     "st03_south_lane": "lane",
+     "st03_west_end": "bazaar"
+    },
+    "_ranges": "[min, max] people in view: day paharganj_station.md C3, C4 and st03_day_p2; dusk st03_dusk_p1 (2019-03-15); night st03_night_p1 (2017-10-18) and st03_night_p2 (2024-10-28): busiest at night",
+    "ranges": {
+     "day": {
+      "bazaar": [
+       10,
+       50,
+       4
+      ],
+      "road": [
+       6,
+       30,
+       2
+      ],
+      "lane": [
+       2,
+       12,
+       1
+      ]
+     },
+     "dusk": {
+      "bazaar": [
+       20,
+       70,
+       8
+      ],
+      "road": [
+       8,
+       35,
+       3
+      ],
+      "lane": [
+       3,
+       15,
+       1
+      ]
+     },
+     "night": {
+      "bazaar": [
+       20,
+       80,
+       8
+      ],
+      "road": [
+       6,
+       30,
+       2
+      ],
+      "lane": [
+       2,
+       12,
+       1
+      ]
+     }
+    }
+   }
+  }
+ },
+ "ST-05": {
+  "_note": "Gali Imli Wali (P2-604, block sheet: back lanes joining the bazaar, the hotels and the station; Danny lives here; scooter shortcuts; anchor the tamarind tree at the lane bend). box_km: the ST-05 tiles -6_-14, -5_-14 (a full rectangle, both in the pilot set). The study: paharganj_station.json place st05. Check: node tools/plots/zone_ground.mjs --zone ST-05.",
+  "area": "paharganj_station",
+  "box_km": [
+   -1.5,
+   -1,
+   3.25,
+   3.5
+  ],
+  "views": [
+   [
+    "st05_top",
+    -628.4,
+    -2912.8,
+    -1,
+    320
+   ],
+   [
+    "st05_tamarind_bend",
+    -624.9,
+    -2834.8,
+    6,
+    1.7
+   ],
+   [
+    "st05_tamarind_close",
+    -617.4,
+    -2850.9,
+    328,
+    1.7
+   ],
+   [
+    "st05_danny_door",
+    -596.4,
+    -2848.3,
+    190,
+    1.7
+   ],
+   [
+    "st05_west_gali",
+    -758.4,
+    -2888.1,
+    106,
+    1.7
+   ],
+   [
+    "st05_scooter_cut",
+    -534.4,
+    -2923.8,
+    188,
+    1.4
+   ],
+   [
+    "st05_flyover_lane",
+    -421.6,
+    -2857.8,
+    350,
+    1.7
+   ],
+   [
+    "st05_bazaar_link",
+    -634.9,
+    -2787.8,
+    170,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No ST-05 rings yet: the ST-05 dressing task draws st05_lane along Gali Imli Wali and the lanes and st05_gali along the galis.",
+   "st05_lane": {
+    "group": "lane",
+    "m": 524
+   },
+   "st05_gali": {
+    "group": "gali",
+    "m": 2548
+   }
+  },
+  "places": [
+   "st05_tamarind",
+   "st05_danny_door"
+  ],
+  "report": {
+   "blueprint": "st05",
+   "file": "harness/reports/zones/ST-05_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the ST-05 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint st05 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "no_car": {
+     "ring": "st05_lane",
+     "deny": [
+      "car",
+      "bus",
+      "truck"
+     ],
+     "_note": "every lane and gali of ST-05 is car false"
+    }
+   },
+   "row10": {
+    "views": {
+     "st05_tamarind_bend": "lane",
+     "st05_tamarind_close": "lane",
+     "st05_danny_door": "lane",
+     "st05_west_gali": "gali",
+     "st05_scooter_cut": "gali",
+     "st05_flyover_lane": "gali",
+     "st05_bazaar_link": "lane"
+    },
+    "_ranges": "[min, max] people in view: day st05_day_p1, p3 (residents, porters, children); dusk st05_dusk_p1 (2015-11-07); night the stand-in st05_night_p1: dim lanes, a few people at doors",
+    "ranges": {
+     "day": {
+      "lane": [
+       3,
+       15,
+       1
+      ],
+      "gali": [
+       1,
+       8,
+       0
+      ]
+     },
+     "dusk": {
+      "lane": [
+       4,
+       18,
+       1
+      ],
+      "gali": [
+       1,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "lane": [
+       1,
+       8,
+       0
+      ],
+      "gali": [
+       0,
+       5,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }
