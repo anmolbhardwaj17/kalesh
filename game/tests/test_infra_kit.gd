@@ -292,7 +292,7 @@ func test_the_tunnel_grids_answer_like_a_full_search() -> void:
 ## deck over stands too low over the road (a ramp merging under a deck) it is left out. The rig's head sits under the
 ## kit's housing.
 func test_a_deck_lamp_under_another_deck_hangs_from_it() -> void:
-	const Road := preload("res://world/infra/kit_road.gd")
+	const Road := preload("res://world/infra/deck_lamps.gd")
 	var edge := []
 	var rail := []
 	for k in 8:
@@ -316,7 +316,8 @@ func test_a_deck_lamp_under_another_deck_hangs_from_it() -> void:
 	t.ok(float(h0[4]) < 1.0 and float(h0[4]) >= 0.45, "a lower head shines less (share %.2f)" % float(h0[4]))
 	var m := KitMesh.new()
 	var m2 := KitMesh.new()
-	Road.edge(m, m2, e, ov)
+	const RoadKit := preload("res://world/infra/kit_road.gd")
+	RoadKit.edge(m, m2, e, ov)
 	t.ok(int(m.triangles) > 0, "the kit draws the fittings (%d triangles)" % int(m.triangles))
 	# a deck over only 3 m over the road: no lamp at all
 	var low := []
@@ -324,3 +325,101 @@ func test_a_deck_lamp_under_another_deck_hangs_from_it() -> void:
 		low.append_array([100.0 + k * 20.0, 213.0, 53.0, 205.0, 2])
 	var none := Road.lamps_of(e, Road.overs({"tracks": [{"v": "RBR-U1", "b": 1, "p": low}]}))
 	t.ok(none.is_empty(), "under a deck 3 m over the road no lamp stands or hangs (%d)" % none.size())
+
+
+## P2-725 (owner 2026-11-28: "street lights are parallel to each other"): the two sides of a deck stand staggered half
+## a spacing apart, whichever way an edge's points run, and the facing sides of twin decks too.
+func test_deck_lamps_on_the_two_sides_stand_staggered() -> void:
+	const Road := preload("res://world/infra/deck_lamps.gd")
+	var west := []
+	var east := []
+	var east_back := []
+	for k in 12:
+		var z := -1000.0 - k * 20.0
+		# a deck running north (-z), 11 m wide: its west edge faces west, its east edge east
+		west.append_array([2315.0, 214.0, z, 214.9, 212.0, -1.0, 0.0])
+		east.append_array([2326.0, 214.0, z, 214.9, 212.0, 1.0, 0.0])
+	for k in 12:
+		east_back.append_array([2326.0, 214.0, -1220.0 + k * 20.0, 214.9, 212.0, 1.0, 0.0])
+	var w: Array = _lamp_zs(west)
+	var e: Array = _lamp_zs(east)
+	t.ok(w.size() >= 5 and e.size() >= 5, "lamps on both sides (%d, %d)" % [w.size(), e.size()])
+	var worst := INF
+	for a: float in w:
+		for b: float in e:
+			worst = minf(worst, absf(a - b))
+	t.ok(absf(worst - Road.LAMP_EVERY_M * Road.STAGGER) < 0.05, "no pair across: the nearest east lamp %.2f m along from a west one (want %.1f)" % [worst, Road.LAMP_EVERY_M * Road.STAGGER])
+	t.ok(_lamp_zs(east_back) == e, "an edge whose points run the other way keeps the same stations (%s, %s)" % [str(_lamp_zs(east_back)), str(e)])
+	# the twin deck east of it shares the median barrier: its west edge (facing west at 2326) on the other grid
+	var twin_west := []
+	for k in 12:
+		twin_west.append_array([2326.0, 214.0, -1000.0 - k * 20.0, 214.9, 212.0, -1.0, 0.0])
+	t.ok(_lamp_zs(twin_west) == w, "the facing sides of twin decks stand staggered too")
+	var gaps := []
+	var even := true
+	for i in range(1, w.size()):
+		gaps.append(snappedf(float(w[i]) - float(w[i - 1]), 0.01))
+		even = even and absf(float(gaps[-1]) - Road.LAMP_EVERY_M) < 0.05
+	t.ok(even, "one side's lamps LAMP_EVERY_M apart (%s)" % str(gaps))
+
+
+## The z of each deck kit lamp's pole foot of one edge's points, sorted (P2-725).
+static func _lamp_zs(p: Array) -> Array:
+	const Road := preload("res://world/infra/deck_lamps.gd")
+	var out := []
+	for l: Array in Road.lamps_of({"v": "FLY-T1", "k": "d", "p": p}, []):
+		out.append(snappedf((l[1] as Vector3).z, 0.01))
+	out.sort()
+	return out
+
+
+## P2-725 round 2 (verifier: Loha Pul poles up through the rail bed at 2717.9, -5249.7): the bake cuts a rail bridge's
+## track at the tile's side, so the strip of the tile holding the pole ends 4 m short of it while the bed it carries runs
+## on over the pole from the next tile. With the next tile's strips (infra.gd with_near: ov_near) the pole hangs under
+## the bed; with its own tile's strips alone (the round 1 lamps) it stood through it.
+func test_a_rail_bed_cut_at_the_tile_side_still_stands_over_the_pole() -> void:
+	const Road := preload("res://world/infra/deck_lamps.gd")
+	const Infra := preload("res://world/systems/infra.gd")
+	var edge := []
+	for k in 20:
+		# the road deck's north edge at y 210 (barrier 0.9 m), outward -z, from x 205 east: a station at x 216
+		edge.append_array([205.0 + k * 5.0, 210.0, 50.0, 210.9, 208.6, 0.0, -1.0])
+	var e := {"v": "FLY-T1", "k": "d", "p": edge}
+	# the rail bridge 7.5 m over the road, its track 1.9 m in from the pole's foot: this tile's piece from x 220, the
+	# next tile's piece west of it to x 220
+	var own := {"v": "RBR-U1", "b": 1, "p": [220.0, 217.5, 52.0, 205.0, 2, 260.0, 217.5, 52.0, 205.0, 2, 300.0, 217.5, 52.0, 205.0, 2]}
+	var next := {"v": "RBR-U1", "b": 1, "p": [140.0, 217.5, 52.0, 205.0, 2, 180.0, 217.5, 52.0, 205.0, 2, 220.0, 217.5, 52.0, 205.0, 2]}
+	var at216 := func(ls: Array) -> Array:
+		for l: Array in ls:
+			if absf((l[1] as Vector3).x - 216.0) < 0.5:
+				return l
+		return []
+	var alone: Array = at216.call(Road.lamps_of(e, Road.overs({"tracks": [own]})))
+	t.ok(not alone.is_empty() and not bool(alone[5]), "the tile's own strip alone misses the bed beside the pole at x 216 (the round 1 fault)")
+	var host := Node3D.new()
+	var infra: Infra = Infra.new(host, {"0_0": {"edges": [e], "tracks": [own]}, "-1_0": {"tracks": [next]}, "1_1": {"tracks": [{"v": "RBR-U1", "b": 1,
+		"p": [900.0, 217.5, 900.0, 205.0, 2, 940.0, 217.5, 900.0, 205.0, 2]}]}})
+	var recs := infra.with_near("0_0", {"edges": [e], "tracks": [own]})
+	var near: Array = recs.get("ov_near", [])
+	t.ok(near.size() == 1, "with_near brings the next tile's strip by the edges, not its farther one nor the far tile's (%d)" % near.size())
+	var l: Array = at216.call(Road.lamps_of(e, Road.overs(recs)))
+	t.ok(not l.is_empty() and bool(l[5]) and (l[3] as Vector3).y < 217.5 - Road.RAIL_BED, "with them the lamp at x 216 hangs under the bed (%s)" % str(l))
+	t.ok(infra.with_near("-1_0", {"tracks": [next]}).get("ov_near") == null, "a tile with no edges takes no strips (its key stays)")
+	infra = null
+	host.free()
+
+
+## P2-725 round 2: a pier of another deck beside the pole (its column 0.9 m out from the pole's foot, so a probe straight
+## over the foot misses it) leaves the lamp out; a deck high over it would hang one instead.
+func test_a_pier_beside_a_deck_pole_leaves_it_out() -> void:
+	const Road := preload("res://world/infra/deck_lamps.gd")
+	var edge := []
+	for k in 20:
+		edge.append_array([205.0 + k * 5.0, 210.0, 50.0, 210.9, 208.6, 0.0, -1.0])
+	var e := {"v": "FLY-T1", "k": "d", "p": edge}
+	var pier := {"v": "FLY-B1", "x": 216.0, "z": 49.22, "y0": 200.0, "y1": 224.0, "dx": 1.0, "dz": 0.0, "w": 1.0, "d": 10.0, "s": "round"}
+	var poles := func(ls: Array) -> Array:
+		return ls.filter(func(l: Array) -> bool: return absf((l[1] as Vector3).x - 216.0) < 0.5)
+	t.ok((poles.call(Road.lamps_of(e, [])) as Array).size() == 1, "an open deck stands a pole at x 216")
+	t.ok(is_nan(Road.under(Vector3(216.0, 210.9, 50.12), Road.overs({"piers": [pier]}), 0.4, 10.0).x), "a probe straight over the foot misses the pier 0.9 m out")
+	t.ok((poles.call(Road.lamps_of(e, Road.overs({"piers": [pier]}))) as Array).is_empty(), "the pier beside it leaves the lamp out (the column's footprint meets it)")

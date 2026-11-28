@@ -66,10 +66,15 @@ const POLE_RANGE := 22.0
 ## (P2-681) A lit deck head keeps DECK_NEAR times the rig's near decal (street_lamps.gd NEAR_DECAL): its short light
 ## leaves the deck between its lamps (36 m apart, 11 m up) dark, and the decal box (8 m tall, 2 m under the road) does
 ## not reach the ground under the deck;
-const DECK_NEAR := 2.0
-## (P2-681) and its pool decal runs DECK_ALONG times the rig's POOL_ALONG along the deck: 36 m, its lamp spacing
-## (LAMP_EVERY_M), so the deck reads lit end to end with the pools still brighter under the heads.
-const DECK_ALONG := 1.5
+const DECK_NEAR := 0.5
+## (P2-681) and its pool decal runs DECK_ALONG times the rig's POOL_ALONG along the deck (P2-725: 24 m; the two sides'
+## lamps stand staggered, a pool every 18 m along the deck, with darker gaps between them).
+const DECK_ALONG := 1.0
+## (P2-725, owner 2026-11-28: the Sultan on the ITO deck read washed-out beige, its rear near white) A deck head's pool
+## decal box reaches DECK_DECAL_TOP over its road (else 6 m: the emission lit a car's paint flat and pale; a car under a
+## deck lamp takes the real light only). With DECK_NEAR 0.5 (was 2.0) and DECK_ALONG 1.0 (was 1.5) the deck keeps
+## darker gaps between its pools.
+const DECK_DECAL_TOP := 0.6
 ## A zone's twin-arm mast (MAST_LIGHTS) is this tall, its arms this long.
 const MAST_H := 9.3
 const MAST_ARM := 1.75
