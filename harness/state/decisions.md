@@ -939,3 +939,6 @@ The round 1 stagger put two Loha Pul deck poles up through the rail bed: the bed
 
 ## 2026-11-29 Motion: test CMU mocap against the current clips before switching
 Owner: "if we know these work best for make human then we should use these na then, becasue 100% current mixomo ones I have pleaysed is not fun and looks robotic". Decision: P2-727 runs right after P2-701, before P2-702. About 10 CMU motions (cgspeed BVH) go on the MakeHuman body, side by side with the current clips, with the causes of the robotic feel measured. The owner picks per motion; the crowd tasks do not wait. Why: the robotic feel can come from playback (blends, speed scaling, no idle life) as much as from the source clips, and swapping the whole library is only worth it where the new motion looks clearly better.
+
+## 2026-11-29 Motion: one library for everyone
+Owner: "we should use from a single place so they are consistent not different for each because i have concern people will figure out that its mixed and weird". Decision: P2-727 compares whole libraries (current UAL plus Mixamo, CMU, 100STYLE and others with a fitting licence) on one action set with a coverage table, and the owner picks one library for the crowd and the leads. No per-motion mixing; a gap is filled only from the same library or with a clip shown to match it.
