@@ -1,0 +1,15 @@
+{
+  "date": "fixture-scout-pd01",
+  "idea": "P2-489 fixture: the golden fixed view pd01_market_fp_n (harness/data/zone_views.json, eye 1.7 m, north along the market side) as one scout key, for the movers count with life on and off",
+  "shots": [
+    {
+      "id": "pd01_market_fp_n",
+      "time_of_day": 15,
+      "duration_s": 2,
+      "ground_rel": true,
+      "stage": [1306.5, -4187.8],
+      "traffic": null,
+      "keys": [{ "t": 0, "pos": [1306.5, 1.7, -4187.8], "look": [1313.4, 0.5, -4227.2], "fov": 60 }]
+    }
+  ]
+}

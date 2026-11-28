@@ -23,6 +23,7 @@ const MARKER := Color(1.0, 0.0, 1.0)
 const LOAD_LIMIT_S := 150.0
 const STABLE_FRAMES := 20
 const ReelStill := preload("res://debug/reel_still.gd")
+const ReelScout := preload("res://debug/reel_scout.gd")
 
 var phase := "idle"
 var shot: Dictionary = {}
@@ -73,7 +74,12 @@ func hook(a: Array) -> Dictionary:
 			return play()
 		"status":
 			return _ok({"phase": phase, "frame": _i, "frames": _frames, "result": result})
-	return _fail("reel(cmd): unknown cmd %s (stage, play, status)" % cmd)
+		"scout":
+			# P2-489: stills and framing numbers at the camera keys of the staged shot (reel_scout.gd)
+			if phase != "staged" or ReelStill.is_still(shot):
+				return _fail("reel('scout'): stage a game shot first (phase %s)" % phase)
+			return await ReelScout.new().run(self, o)
+	return _fail("reel(cmd): unknown cmd %s (stage, play, status, scout)" % cmd)
 
 
 # ---------------------------------------------------------------- staging
@@ -168,12 +174,28 @@ func _stage_world() -> Dictionary:
 		if Time.get_ticks_msec() - t0 > LOAD_LIMIT_S * 1000.0:
 			return _fail("reel('stage'): the world round shot %s never settled (queues %s)" % [shot.get("id", "?"), city.core.info().queue])
 		await get_tree().process_frame
+	if bool(shot.get("ground_rel", false)):
+		_ground_keys()
 	if shot.get("matte") is Dictionary:
 		_matte = ReelMatte.new()
 		_matte.start(shot.matte, _cine, get_tree())
 	phase = "staged"
 	return _ok({"stage": [_stage_pt.x, _stage_pt.y, _stage_pt.z], "frames": _frames, "footageS": _tau_total,
 		"loadMs": Time.get_ticks_msec() - t0, "tiles": city.core.live_ids().size()})
+
+
+## A shot with `ground_rel` true (P2-489: a fixed board view, eye 1.7 m over the street) gives each key's pos and
+## look heights over the ground under them: the loaded world's colliders lift them once the world is in.
+func _ground_keys() -> void:
+	var space := get_viewport().world_3d.direct_space_state
+	for k: Dictionary in _keys:
+		for f: String in ["pos", "look"]:
+			var p: Vector3 = k[f]
+			var hit := _ray(space, Vector3(p.x, 3000.0, p.z), Vector3(p.x, -500.0, p.z))
+			if not hit.is_empty():
+				k[f] = Vector3(p.x, (hit.position as Vector3).y + p.y, p.z)
+	_make_camera()
+	_cine.apply(0.0, 0.0)
 
 
 func _world_settled(city: Node) -> bool:
