@@ -832,3 +832,6 @@ White lane and centre line studs only on motorway, trunk (NH) and decks; primary
 
 ## 2026-11-28 Aviation beacons only on standouts (P2-442)
 Red beacons only on buildings 60 m or more that are the tallest within 500 m (a twin within 0.5 m of its height kept), 1 or 2 lamps each, plus the Lal Mandir spire tips and the Signature Bridge pylon; slow 0.5 Hz blink per site, off by day, far lamps fade and shrink. One MultiMesh at run time, no rebake. Why: owner note 2026-11-28 ("too much"): the first cut had 210 sites and 2,320 lamps, now 18 sites and 39 lamps.
+
+## 2026-11-28 Power lines and telecom towers (P2-658)
+Pylons and masts are placed at run time from a small committed data file (game/data/power_telecom.json, from the OSM extract through the warp onto the composite tiles), not baked. A pylon or mast gets a beacon only when its top is 45 m or more and no lamp site lies within 500 m (the owner limit, buildings included).
