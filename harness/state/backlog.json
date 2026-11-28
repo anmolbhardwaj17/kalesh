@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T05:59:42.673Z",
+  "updated": "2026-11-28T06:06:49.254Z",
   "phases": [
     {
       "id": "P0",
@@ -11009,7 +11009,7 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "P2-577: block_sheet.json 'uses' text disagrees with milestones.json blocks on 17 blocks (table in harness/design/ZONE_BATCHES.md); milestones.json is the checked list, fix the sheet text when blocks become checked data.",
@@ -11019,7 +11019,10 @@
       "model": "sonnet",
       "order": 380,
       "type": "map",
-      "started": "2026-11-28T04:56:51.861Z"
+      "started": "2026-11-28T04:56:51.861Z",
+      "done": "2026-11-28T06:06:49.238Z",
+      "summary": "Map design data as checked data: harness/bin/mapdata.mjs export rebuilds harness/data/map/ (blocks, districts, district zones and belts, hydro, beats, landmarks and sightlines, schedules, manifest) from harness/design/map, byte-identical on a second run; check reports drift and the rules (walkable block without purpose, anchor, schedule or use; a tile claimed twice; tiles outside the edge; M11 pairs and M12 districts listed); 82 blocks, 12 districts, 9 flood points and the Loha Pul danger mark, 15 schedule types, 44 beats, 10 sightlines; zones.json now reads blocks.json. Design text fixed: 17 block uses now match milestones.json, the RL closure leads into RL-S3. Also size rows for lamp_deck and lm_sunehri_masjid (intake.test was red on main). Checked (orchestrator, merged with main): mapdata check 0 drift, full vitest 264 files 3079 tests passed, typecheck ok. Listed: RG The Ridge has 2 uses (M12).",
+      "commit": "0c2e903fa"
     },
     {
       "id": "P2-211",
