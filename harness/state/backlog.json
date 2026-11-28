@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T06:46:31.056Z",
+  "updated": "2026-11-28T12:01:46.831Z",
   "phases": [
     {
       "id": "P0",
@@ -24439,13 +24439,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.566Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-28T06:39:17.916Z"
+      "started": "2026-11-28T06:39:17.916Z",
+      "done": "2026-11-28T12:01:46.814Z",
+      "summary": "B16 zone sheets: places hm01 (Talaab Wali Gali, fairy lights over a 2 m lane), hm02 (Hauz Khas tank and madrasa, Firoz Shah's tomb 13 m outside its box at its signed point) and hm04 (Phoolwalon ki Gali, the tomb on the mound) held in the drawn Lutyens area, study gate READY; 12 facts; zone_ground 9/9, 8/8, 9/9 ok (HM-02 on the terrace and tank walks); 78 board views; delta of 6 kinds (fairy light span, madrasa arcade kit, Firoz Shah tomb, deer herd, Adham Khan tomb, flower garland stall); the owner's Deer Park pick placed in Z-DEER; 3 new room cards; plan_B16.json with 18 tasks. Checked (orchestrator, merged with main): zone_study_b16, b20, zonemap, studygate, targetboard 83 passed. Stand-ins: HM-01 dusk, HM-02 night, HM-04 dusk and night.",
+      "commit": "03c0d1056"
     },
     {
       "id": "P2-613",
