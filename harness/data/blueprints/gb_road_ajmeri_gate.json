@@ -1,5 +1,5 @@
 {
- "_doc": "Blueprint of the drawn area gb_road_ajmeri_gate (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (P2-382, the first ST-01 area task, draws them and adds the restyle, then rebakes), so the bake changes nothing. It holds the zone study place of the Ajmeri Gate forecourt (P2-368 st01), which the bake ignores. GB Road itself (ST-02) gets its own place when its study runs.",
+ "_doc": "Blueprint of the drawn area gb_road_ajmeri_gate (format _format.json, tools/bake/areas/blueprints.ts). The bake reads `area`, `evidence`, `clear` and `blocks`; it has no blocks yet (P2-382, the first ST-01 area task, draws them and adds the restyle, then rebakes), so the bake changes nothing. It holds the zone study place of the Ajmeri Gate forecourt (P2-368 st01), which the bake ignores. GB Road itself (ST-02) is the place st02 (P2-604), also ignored by the bake; the B24 batch delta b24_delta lives in paharganj_station.json.",
  "area": "gb_road_ajmeri_gate",
  "evidence": "gb_road_ajmeri_gate.md (current photos C1 to C17, sources 1 to 30) and gb_road_ajmeri_gate_layout.md; the owner photos ajmeri_gate/01 to 03 (OWNER_PHOTOS.md); the zone place below names its own photos",
  "blocks": [],
@@ -144,5 +144,608 @@
   },
   "views": {"record": "harness/data/zone_views.json ST-01: 7 eye views (6 at 1.7 m, st01_auto_dropoff at 1.4 m in an auto entering the drop-off) and 1 top view at 320 m, each on walkable ground of final_network.json (node tools/plots/zone_ground.mjs --zone ST-01)", "board": "harness/data/benchmark.json views st01_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone ST-01", "target": "harness/data/target_board.json st01_transit_forecourt (its own frames: harness/design/target/ST-01/ and the owner's ajmeri_gate photos)"},
   "uses": "M01 (step 4: the drop-off at the Ajmeri Gate forecourt before 6:10; step 5: the second passenger hails here), M07 (the three lives first meet: Danny finds Bittu at the stand, Meera arrives in a patrol car, the stand-off in the forecourt, Danny slips away through the station crowd), M08 (the elder at the auto stand, out through the galis), M51 (Station district, act 4); station fares; chain 13"
+ },
+ "st02": {
+  "_doc": "The ST-02 zone study (P2-604): GB Road (Swami Shraddhanand Marg) from the Ajmeri Gate end north-west to the bend, the one way pair with its planted median, the old rows of three to five storeys with barred balconies over hardware, pipe, pump and motor shops (the anchor), and the back lanes and galis of the old city side to the east. Tiles -3_-16, -3_-17 and -4_-17 (box_km [-1, -0.5, 3.75, 4.25] is their hull; the fourth tile of the hull, -4_-16, belongs to no block and holds no view). Respect rule (GAME.md, block sheet ST-02): the street and its hardware trade from public ground only; nothing of the upper floors' life is shown, named or lit; no sign, room or person marks them; people shown with dignity. The mission rooms (the M15 stairs and two floors, the M16 office) are built with their missions on the interior kit (P3-014), not here. Same keys as st01 (format note `_places` in _format.json); the bake ignores this place. Its own target: dated photos of this road (harness/design/target/ST-02/, target board entry st02_gb_road); dusk and night carry labelled stand-ins.",
+  "zone": "ST-02",
+  "task": "P2-604",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/gb_road_ajmeri_gate_layout.md (Plan [2][3], Blocks and floors, Setbacks and frontages, Parking, Signage), gb_road_ajmeri_gate.md (GB Road zone photos, P2-585), the block sheet row ST-02, the ST-02 target frames (st02_gb_road)",
+  "corridor": {
+   "x": [
+    -0.93,
+    -0.57
+   ],
+   "y": [
+    3.75,
+    4.25
+   ],
+   "lengthM": 1164,
+   "_note": "GB Road crosses the zone from the Ajmeri Gate end [-0.6, 3.75] north-west to [-0.92, 4.25]; lengthM: both carriageways of the pair in the zone tiles (final_network.json)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked: never moved; a difference goes into the fronts, the median or the shop platforms, never the road).",
+   "gb_road": "w44141522.2 to .7 (6.6 m, one way south-east) and w744248532.3 to .5 (6.6 m, one way north-west; .4 repeats in three stretches), about 7 to 9 m apart, from [-0.57, 3.70] north-west to [-0.93, 4.28]",
+   "back_lane": "Fasil Road, w169826205.0 to .8 (3.4 to 6 m, autos and scooters, no cars), 20 to 60 m east of the pair from [-0.54, 3.72] to [-0.90, 4.29]",
+   "galis": "w169826228.4 (2.9 m) from GB Road at [-0.75, 4.047] east, w169826207.0 and w169826195 (1.8 to 2.5 m), w1078796842.0 (1.8 m) and the Gali Shahtara pieces w169826217"
+  },
+  "section": {
+   "_doc": "Every walkable street of ST-02 in its zone tiles (final_network.json, level 0, open or drive; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: what the photos and the layout study show; in_box_m: centre line metres in the zone tiles; tile: zone tiles; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "gb_road",
+     "pieces": [
+      "w44141522.2",
+      "w44141522.3",
+      "w44141522.4",
+      "w44141522.5",
+      "w44141522.6",
+      "w44141522.7",
+      "w744248532.3",
+      "w744248532.4",
+      "w744248532.5"
+     ],
+     "name": "GB Road (Swami Shraddhanand Marg), the one way pair: w44141522 south-east bound and w744248532 north-west bound, 6.6 m each, about 7 to 9 m apart with the planted median between",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1164,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       6,
+       7
+      ],
+      "median": [
+       1,
+       2.5
+      ],
+      "footway": [
+       0,
+       1.5
+      ],
+      "shop_platform": [
+       0.5,
+       1.5
+      ]
+     },
+     "tile": [
+      "-3_-16",
+      "-4_-17"
+     ],
+     "photo": "st02_day_p1 (2015-11-06), st02_day_p2 (2015-11-06): the newest free photos of the road itself; no newer one found (online search)",
+     "rows": [
+      {
+       "part": "east row",
+       "photos": "three and four storey fronts with deep balconies, iron grilles and carved brackets at first and second floor over hardware, pipe, pump and motor shops; flex boards stacked two high (st02_day_p1, st02_day_p2)"
+      },
+      {
+       "part": "west row",
+       "photos": "the same row, the curved yellow corner block with lattice and arcade near Ajmeri Gate (st02_day_p3, 2015-11-09); the rail yard behind"
+      },
+      {
+       "part": "median",
+       "photos": "a planted median with a few trees and a low railing (layout study Setbacks and frontages)"
+      }
+     ]
+    },
+    {
+     "lane": "back_lanes",
+     "pieces": [
+      "w1076827637.0",
+      "w1076827639.0",
+      "w1076827640.0",
+      "w1076827641.0",
+      "w1458703997.0",
+      "w169826205.0",
+      "w169826205.1",
+      "w169826205.2",
+      "w169826205.3",
+      "w169826205.5",
+      "w169826205.7",
+      "w169826205.8",
+      "w169826222.0",
+      "w169826228.5",
+      "w798631998.0"
+     ],
+     "name": "the back lanes of the old city side east of GB Road (Fasil Road, w169826205 and its links, 3.1 to 6 m, no cars; the 4.5 m stub w1458703997 at the north bend)",
+     "width_m": [
+      3.1,
+      6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 757,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3,
+       6
+      ],
+      "clear_way": [
+       2,
+       4
+      ]
+     },
+     "tile": [
+      "-3_-16",
+      "-3_-17",
+      "-4_-17"
+     ],
+     "photo": "wanted (online search): a dated photo of the lanes behind GB Road; until then st05_day_p3 (2014-02-24, a Paharganj lodge lane) stands in for the build",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "the backs and side doors of the GB Road houses, stairs, handcarts and scooters, cables at 4 to 6 m (layout study Blocks and floors; confidence medium)"
+      }
+     ]
+    },
+    {
+     "lane": "galis",
+     "pieces": [
+      "w1076769469.0",
+      "w1076769470.0",
+      "w1076797980.0",
+      "w1078796842.0",
+      "w1078796843.0",
+      "w169826195.0",
+      "w169826195.1",
+      "w169826205.4",
+      "w169826205.6",
+      "w169826207.0",
+      "w169826216.0",
+      "w169826217.0",
+      "w169826217.1",
+      "w169826217.2",
+      "w169826222.1",
+      "w169826228.1",
+      "w169826228.2",
+      "w169826228.3",
+      "w169826228.4",
+      "w169826230.0",
+      "w798631999.0",
+      "w936391941.2",
+      "w993539120.0",
+      "w993539120.1"
+     ],
+     "name": "the galis of the old city side (1.8 to 3.5 m, scooters and walkers)",
+     "width_m": [
+      1.8,
+      3.5
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1930,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       1.8,
+       3.5
+      ]
+     },
+     "tile": [
+      "-3_-16",
+      "-3_-17",
+      "-4_-17"
+     ],
+     "photo": "wanted (online search): a dated photo of a gali off GB Road; until then st05_day_p1 (2007-10-04, a Paharganj gali) stands in",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "plastered house walls, stair doors, cable bundles, a bulb at each turn"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "E1",
+    "side": "east",
+    "x": [
+     -0.735,
+     -0.66
+    ],
+    "y": [
+     3.86,
+     3.98
+    ],
+    "what": "the anchor row: three and four storey fronts with deep barred balconies at first and second floor (iron grilles, carved stone brackets, green and blue paint) over pipe, pump and motor shops",
+    "buildings": "old shop houses, 3 to 4 floors, 4 to 7 m plots, kit_balcony_barred (B24 delta) at floors 1 and 2",
+    "frontage": "a 0.5 to 1.5 m shop platform with pumps, motors and pipe bundles, the footway broken",
+    "trades": [
+     "hardware",
+     "pumps",
+     "sanitary"
+    ],
+    "evidence": "st02_day_p1, st02_day_p2 (2015-11-06); layout study Blocks and floors"
+   },
+   {
+    "id": "E2",
+    "side": "east",
+    "x": [
+     -0.87,
+     -0.74
+    ],
+    "y": [
+     3.98,
+     4.19
+    ],
+    "what": "the east row north of the gali: hardware and machinery shops, flex boards two high, a tea counter at the gali mouth",
+    "buildings": "old shop houses, 3 to 5 floors",
+    "frontage": "shop platforms, handcarts and tempos loading",
+    "trades": [
+     "hardware",
+     "pumps",
+     "tea_stall"
+    ],
+    "evidence": "st02_day_p2; layout study Signage (60 percent flex, 25 percent painted, 15 percent acrylic boxes)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     -0.75,
+     -0.6
+    ],
+    "y": [
+     3.76,
+     3.98
+    ],
+    "what": "the west row: the same old fronts, the curved yellow corner block with lattice and arcade near the Ajmeri Gate end, the rail yard behind",
+    "buildings": "old shop houses, 3 to 4 floors; the corner block with an arcade",
+    "frontage": "a thin colonnade of white pillars in places, shop platforms",
+    "trades": [
+     "hardware",
+     "sanitary",
+     "dhaba"
+    ],
+    "evidence": "st02_day_p3 (2015-11-09); layout study Blocks and floors"
+   },
+   {
+    "id": "W2",
+    "side": "west",
+    "x": [
+     -0.93,
+     -0.79
+    ],
+    "y": [
+     3.98,
+     4.25
+    ],
+    "what": "the west row to the north bend: machinery and bearing shops, a chemist",
+    "buildings": "old shop houses, 3 to 4 floors",
+    "frontage": "shop platforms, cars parked nose to tail at night",
+    "trades": [
+     "hardware",
+     "chemist"
+    ],
+    "evidence": "layout study Parking (cars at night) and Blocks and floors; confidence medium"
+   },
+   {
+    "id": "M1",
+    "side": "centre",
+    "x": [
+     -0.9,
+     -0.58
+    ],
+    "y": [
+     3.75,
+     4.25
+    ],
+    "what": "the planted median between the pair: a low kerb, shrubs and a few trees, a railing in stretches",
+    "buildings": "none",
+    "frontage": "none",
+    "trades": [],
+    "evidence": "fact planted_median; layout study Setbacks and frontages"
+   },
+   {
+    "id": "L1",
+    "side": "east",
+    "x": [
+     -0.72,
+     -0.54
+    ],
+    "y": [
+     3.72,
+     4.25
+    ],
+    "what": "the back lane and galis of the old city side: house backs, stair doors, handcarts and scooters; the mission houses of M15 and M16 open from here and from the row (their rooms are mission sets)",
+    "buildings": "old houses, 3 to 4 floors",
+    "frontage": "doors on the lane, no shops but a kirana at a corner",
+    "trades": [
+     "kirana"
+    ],
+    "evidence": "layout study Plan [7]; block sheet ST-02 interiors; confidence medium"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of ST-02: a long row of barred balconies over pipe and motor shops, seen from the east footway (st02_balcony_row) and from an auto (st02_auto_south).",
+   "balcony_row": {
+    "plot": "E1",
+    "at": [
+     -0.7,
+     3.92
+    ],
+    "world": [
+     -78.4,
+     -3452.8
+    ],
+    "note": "the middle of the anchor row: 120 m of continuous balconies at floors 1 and 2 on the east side between y 3.86 and 3.98, every front barred, no gap wider than one plot; the shops below open"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "row_from_footway",
+    "what": "the balcony row from st02_balcony_row and st02_ajmeri_end",
+    "band": "the east row between y 3.86 and 3.98",
+    "rule": "no tree crown in the median over 4 m in front of the row and no hoarding across the facades above the first floor"
+   }
+  ],
+  "wires": {
+   "what": "a thick band of black cables across the facades at first floor (fact cable_band), bundles across the galis at 4 to 6 m",
+   "rule": "the band stays under the balconies so the anchor reads"
+  },
+  "parking": {
+   "what": "by day two-wheelers and handcarts at the shops, tempos loading on the kerb side; at night cars nose to tail along one side (layout study Parking)",
+   "evidence": "layout study Parking; st02_day_p2"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 60 percent printed flex of the machinery shops (blue and white, yellow and red, product pictures, company names, phone numbers) stacked two high over the shutters, 25 percent painted boards, 15 percent acrylic boxes; upper floors carry no boards (respect rule); names invented, no brand"
+  },
+  "trades": {
+   "_doc": "The shop trades of ST-02, each with its room net card (tex_room_<trade>_net and _night, harness/requests/assets.json; game/world/kits/room_nets.gd). The kit is hardware (interior_rooms.gd TRADES.hardware). New trades are named tex_room_gb_road_ajmeri_gate_<trade>_net and _night (registered by the B24 props round).",
+   "kit": "hardware",
+   "rows": [
+    {
+     "trade": "hardware",
+     "card": "tex_room_hardware_net",
+     "what": "hardware and machinery: tools, bearings, fittings on racks",
+     "plots": [
+      "E1",
+      "E2",
+      "W1",
+      "W2"
+     ]
+    },
+    {
+     "trade": "pumps",
+     "card": "tex_room_gb_road_ajmeri_gate_pumps_net",
+     "night": "tex_room_gb_road_ajmeri_gate_pumps_night",
+     "new": true,
+     "what": "water pumps and electric motors stacked on the floor and the platform, blue and green casings, cartons; NEW",
+     "plots": [
+      "E1",
+      "E2"
+     ]
+    },
+    {
+     "trade": "sanitary",
+     "card": "tex_room_gb_road_ajmeri_gate_sanitary_net",
+     "night": "tex_room_gb_road_ajmeri_gate_sanitary_night",
+     "new": true,
+     "what": "pipes and sanitary fittings: PVC and GI pipe bundles in racks to the ceiling, taps and valves on boards; NEW",
+     "plots": [
+      "E1",
+      "W1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter at the gali mouth",
+     "plots": [
+      "E2"
+     ]
+    },
+    {
+     "trade": "dhaba",
+     "card": "tex_room_gb_road_ajmeri_gate_dhaba_net",
+     "what": "an eating house for the porters and loaders (the ST-01 card)",
+     "plots": [
+      "W1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "W2"
+     ]
+    },
+    {
+     "trade": "kirana",
+     "card": "tex_room_laxmi_nagar_back_lanes_kirana_net",
+     "what": "a corner grocer in the back lane (the B12 card)",
+     "plots": [
+      "L1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b24_delta",
+   "props": [
+    "kit_balcony_barred",
+    "pump_motor_display"
+   ],
+   "shared": [],
+   "library": [
+    "kit_goods_pipes",
+    "kit_goods_drums",
+    "kit_goods_cartons",
+    "kit_upflex",
+    "kit_balcony",
+    "parked_scooter",
+    "parked_hatch",
+    "veg_tree_neem"
+   ],
+   "polish": [
+    "median_railing_low"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of GB Road (ring st02_road, both carriageways of the pair and their footways) and of the back lane and galis (ring st02_lanes), and once at the places.",
+   "props": {
+    "road": {
+     "_doc": "per 100 m of GB Road",
+     "pump_motor_display": [
+      3,
+      8
+     ],
+     "_pump_motor_display": "pumps and motors on the platforms (st02_day_p2)",
+     "kit_goods_pipes": [
+      3,
+      8
+     ],
+     "kit_goods_drums": [
+      1,
+      4
+     ],
+     "kit_goods_cartons": [
+      2,
+      6
+     ],
+     "handcart": [
+      2,
+      5
+     ],
+     "parked_scooter": [
+      4,
+      12
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "parked_hatch": [
+      0,
+      4
+     ],
+     "_parked_hatch": "cars at night along one side (layout study Parking)",
+     "kit_cables": [
+      4,
+      8
+     ],
+     "kit_upflex": [
+      6,
+      14
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ],
+     "veg_median_shrub": [
+      6,
+      14
+     ]
+    },
+    "lane": {
+     "_doc": "per 100 m of the back lane and galis",
+     "parked_scooter": [
+      4,
+      12
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      4,
+      10
+     ],
+     "lamp_wall_bracket": [
+      1,
+      3
+     ],
+     "electric_pole": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "st02_balcony_row": {
+      "kit_balcony_barred": [
+       16,
+       30
+      ],
+      "pump_motor_display": [
+       4,
+       10
+      ],
+      "tea_stall": [
+       0,
+       1
+      ]
+     },
+     "st02_gali_mouth": {
+      "tea_stall": [
+       1,
+       1
+      ],
+      "handcart": [
+       1,
+       3
+      ],
+      "parked_scooter": [
+       2,
+       6
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json ST-02 rows",
+    "day": "st02_day_p1, p2 (2015-11-06): loaders, shop men on the platforms, handcarts and tempos, a few shoppers; respect rule: people shown with dignity, no one at the upper floors",
+    "dusk": "STAND-IN pd03_chowk_west_dusk_p2 (2025-04-03): shutters coming down, loaders leaving",
+    "night": "STAND-IN pd04_spice_katra_night_p1 (2023-08-15): shutters down, street lamps, cars parked; few people on the road and none placed at the upper floors",
+    "vehicles": "tempos, autos, rickshaws, scooters and a few cars on the pair (layout study Vehicles and crowd)"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json ST-02",
+   "names": [
+    "st02_top",
+    "st02_balcony_row",
+    "st02_hardware_fronts",
+    "st02_ajmeri_end",
+    "st02_north_end",
+    "st02_auto_south",
+    "st02_gali_mouth",
+    "st02_back_lane"
+   ]
+  },
+  "landmarks": {
+   "_doc": "Edge items: Ajmeri Gate and the station forecourt are ST-01 (P2-382 to P2-388), seen from st02_ajmeri_end. No owner landmark pick stands in ST-02."
+  },
+  "uses": {
+   "missions": [
+    "M15",
+    "M16",
+    "M17"
+   ],
+   "life": "chain 11; cop rescue calls only (block sheet); M15 and M16 rooms are mission sets on the interior kit (P3-014)"
+  }
  }
 }
