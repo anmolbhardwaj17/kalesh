@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T06:06:49.254Z",
+  "updated": "2026-11-28T06:08:11.960Z",
   "phases": [
     {
       "id": "P0",
@@ -26490,6 +26490,29 @@
       "notes": [],
       "created": "2026-11-28T05:46:50.749Z",
       "type": "look"
+    },
+    {
+      "id": "P2-690",
+      "phase": "P2",
+      "title": "Checkpoint on main after PRs 409 to 439: verify --quick and shots of the visible merges",
+      "desc": "FAST BUILD checkpoint after P2-650 crowd faces, P2-657 old city heights, P2-661 landmark light 2, P2-665/673/681 flyover lamps, P2-669 city night 2, P2-671 Sis Ganj steps, P2-677 far landmarks, P2-678 wires, P2-679 e-rickshaw wear, P2-680 cabin, P2-687 streaming. Snapshot in .worktrees/verify.",
+      "accept": [
+        "verify --quick run once on the snapshot, failures listed with reasons (reruns once alone)",
+        "Shots of the visible merges read, at most 8, each answered against OWNER_EYE.md",
+        "Critic scores recorded with reality.mjs critic (parked_erick, the Rangeela cabin if a kind exists); every finding written as a fix task line",
+        "Perf: the named perf scenario (perf_budgets.json) stays inside its signed budget on a quiet machine, with the load printed",
+        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
+        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+      ],
+      "deps": [],
+      "agent": "verifier",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T06:08:11.959Z",
+      "type": "audit"
     }
   ]
 }
