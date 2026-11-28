@@ -218,6 +218,10 @@ static func _vent(g: Geo, c: Vector3, size: Vector2, upright: bool, full: bool) 
 			g.box(Vector3(c.x - w * 0.5, vy - 0.0015, c.z + 0.004), Vector3(c.x + w * 0.5, vy + 0.0015, c.z + 0.012))
 
 
+## The rim section's crease (degrees): over the hexagon's 60, so its six faces shade as one round tube.
+const RIM_CREASE := 65.0
+
+
 ## The steering wheel on its column: rim, hub, spokes with switch pads, column shroud and stalks. tube: the rim's
 ## section radius (seat_pose.gd puts the hands on it).
 static func wheel(g: Geo, wheel: Dictionary, sides: int, full := true) -> void:
@@ -237,7 +241,9 @@ static func wheel(g: Geo, wheel: Dictionary, sides: int, full := true) -> void:
 		ring.append(wc + d * R)
 		us.append(d)
 		vs.append(n)
-	Sweep.sweep(g, ring, us, vs, Sweep.circle(tube, 6), true)
+	# the rim's section: six points with smooth normals (crease 65 over the hexagon's 60 degree corners), so the rim
+	# reads round in the cockpit view, not as six flat bands (P2-693)
+	Sweep.sweep(g, ring, us, vs, Sweep.circle(tube, 6), true, RIM_CREASE)
 	var wb := Basis(x_w, up_w, n)
 	# the hub: the airbag pad, its plain boss
 	g.cbox_in(wb, wc - n * 0.02 - up_w * 0.006, Vector3(0.15, 0.115, 0.045), 0.026, 2.0)
