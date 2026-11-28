@@ -1382,3 +1382,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 10:26 [P2-680] start (attempt 1): Imported car cabin past the blockout: dash binnacle, vents, wheel hub and spokes, roof lining
 - 2026-11-28 10:26 [P2-210] start (attempt 1): Map data in the pipeline: blocks, tiers, district zones, flood points, beats and schedules as checked data
 - 2026-11-28 10:26 [P2-490] start (attempt 1): Motion-blurred plates at 30 fps, with the game's own sound as a stem
+- 2026-11-28 10:26 [P2-610] start (attempt 1): Batch zone sheets B21 (Terminal 3 and the apron): AR-01, AR-S1, AR-H1: blueprint places, fixed views and one delta list
