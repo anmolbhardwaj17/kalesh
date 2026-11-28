@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T04:53:15.236Z",
+  "updated": "2026-11-28T04:55:25.660Z",
   "phases": [
     {
       "id": "P0",
@@ -26154,12 +26154,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T03:24:47.705Z",
       "type": "bug",
-      "started": "2026-11-28T04:01:22.101Z"
+      "started": "2026-11-28T04:01:22.101Z",
+      "done": "2026-11-28T04:55:25.645Z",
+      "summary": "Far landmarks show again: HAZE_CAP 0.7 to 0.35 and lift 1.1 to 0.35 (tuned when fog_disabled dropped the landmark FOG; P2-655 made the real fog draw, so the stone matched the haze); the Rashtrapati Bhavan street views stand on the real Kartavya Path axis (about 3 degrees off east-west; the old spot is in the lawn's tree rows now the whole map streams). Before: landmark_street_haze FAIL (RB 0.010, 0.021, 0.004; Red Fort 0.000); after OK (RB 0.153, 0.122, 0.125; Red Fort 0.103), every view darker than its sky at golden hour. Checked (orchestrator, merged with main): landmark_street_haze and landmark_heroes 2/2 ok, 0 console errors; test_landmarks green; Red Fort 2.5 km golden shot read. Left: hard sky versus fog horizon band from the far ring, and the fort hazes less than the city round it (follow-up).",
+      "commit": "72b0d2412"
     },
     {
       "id": "P2-678",
