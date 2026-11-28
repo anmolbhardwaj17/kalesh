@@ -1,0 +1,474 @@
+{
+ "_doc": "Draft plan of batch B12 (JP-01, JP-02, JP-03, JP-04, Laxmi Nagar) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-601 for the planner to add two batches ahead. Studies: harness/data/blueprints/ito.json places jp01, jp02, jp03, jp04 and the batch delta b12_delta. They sit in ito.json because none of the four zones has a drawn area: harness/data/areas/areas.geojson holds only the pilot centre (clipped to its outline, real lon/lat, no warp), the east bank is warped about 950 m west (warp.json), and a blueprint whose area is not drawn throws in the bake. So all four zones stay at blueprint MISSING in studygate until their fronts task draws the area (the first area beyond the pilot outline: B12-JP01-F decides with the P2-579 composite whether the area system takes a warped lon/lat ring or a ring in game km, and records it), moves its place into its own blueprint and adds the restyle: B12-JP01-F (laxmi_nagar_vikas_marg), B12-JP02-F (laxmi_nagar_back_lanes, shared with JP-04), B12-JP03-F (topper_gali), B12-JP04-F. None of the four zones is in the pilot set: every fronts task waits for P2-579 (buildings and plots beyond the pilot) and P2-213 (the bake reads the final road map). Target frames: JP-03 dusk and JP-04 dusk and night carry labelled stand-ins from the JP-02 lanes with wanted lines (online search only; the owner takes no photos). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life, then lights for the batch and one gate. Edge items: the Laxmi Nagar station (P7-011) and the Blue Line viaduct (P7-009) are deps of the JP-01 anchor and dressing; the Vikas Marg bridge decks are checked in B12-GATE only; the M40 den is P11-008. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json JP-01 to JP-04; board views jp01_ to jp04_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B12",
+ "task": "P2-601",
+ "made": "2026-11-28",
+ "zones": [
+  "JP-01",
+  "JP-02",
+  "JP-03",
+  "JP-04"
+ ],
+ "estimate_h": {
+  "props": [
+   2,
+   3
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    3,
+    4
+   ],
+   "anchor": [
+    1.5,
+    3
+   ],
+   "dressing": [
+    1.5,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.5
+   ]
+  },
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B3 and B7 plans (ZONE_BATCHES.md B12 row: 36.3 to 60.2 h); B12-JP01-F carries the first area beyond the pilot outline (the warp question), the others reuse its way"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-PROPS",
+   "type": "prop",
+   "title": "B12 delta props round: the pier poster wrap, the water tank tower, the toppers' wall, the bicycle hill, the godown heap and the loaded kabadi cycle, one critic batch",
+   "desc": "Batch B12 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/ito.json b12_delta.props by their what lines and photos: pier_poster_wrap (code_parametric, on the P7-009 pier), lm_water_tank_tower (code_model), topper_photo_wall (code_parametric, invented faces), scrap_bicycle_hill (code_parametric), scrap_godown_heap (code_parametric), kabadi_cycle_loaded (code_model). Register the five new room net cards of b12_delta.trades_new (coaching, gym, kirana, scrap, study_library: net and night) and the poster and topper art cards with assets.mjs, procedural placeholders until art arrives. No placement here. Faces and names invented; no brand. Wanted photos named in b12_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read, with the fixed view it is judged in later named per kind (pier_poster_wrap jp01_pillar54, lm_water_tank_tower jp02_tank_mouth, topper_photo_wall jp03_toppers_wall, scrap_bicycle_hill jp04_bicycle_hill, scrap_godown_heap jp04_godown_row, kabadi_cycle_loaded jp04_gali_mouth); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The new room net cards and art cards are registered requests (assets.mjs list prints them) with procedural placeholders; tests green, 0 console errors"
+   ],
+   "deps": [
+    "P2-601"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP01-F",
+   "zone": "JP-01",
+   "type": "area",
+   "title": "JP-01 fronts and ground: the shop rows of Vikas Marg with boards to the fourth floor, the lanes behind, the drawn area laxmi_nagar_vikas_marg",
+   "desc": "Fronts and ground of JP-01 from harness/data/blueprints/ito.json jp01 (plots, section lanes, signage, trades). First: draw the area laxmi_nagar_vikas_marg in harness/data/areas/areas.geojson; the zone lies outside the pilot outline on the warped east bank, so the area system must take an area beyond the outline and warp its lon/lat ring (tools/bake/frame/warp.ts realToGame) or draw it in game km (decide with the P2-579 composite; record it in decisions.md). Then move the place jp01 from ito.json into harness/data/blueprints/laxmi_nagar_vikas_marg.json with its facts (jp01_*) into laxmi_nagar_vikas_marg_layout_facts.json (zones JP-01), rename laxmi_nagar_vikas_marg_layout_study.md to laxmi_nagar_vikas_marg_layout.md, add the area profile (harness/data/areas/profiles, archetype mixed_midrise) and game/data/names/laxmi_nagar_vikas_marg.json if missing, point zone_views.json JP-01, its board views and its target board entry at the new area, and add the restyle so the blueprint draws (studygate then counts JP-01 blueprint ok). Merge main first; bake once at the end. Shop blocks of four and five storeys on 5 to 8 m plots at zero setback (fact jp01_boards_four_floors), kit_upflex stacked to the fourth floor, no place of worship on the frontage (fact jp01_no_worship_front). The viaduct and the station are P7-009 and P7-011: leave their footprints clear in the median.",
+   "accept": [
+    "studygate status JP-01 prints blueprint ok for laxmi_nagar_vikas_marg (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views jp01_footbridge, jp01_market_east, jp01_coaching_lane, jp01_cr_road shot in day and night (zone_views.js zone=JP-01) and read against the target frames of the zone",
+    "zone_ground --zone JP-01 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B12-PROPS",
+    "P2-579",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP01-A",
+   "zone": "JP-01",
+   "type": "landmark",
+   "title": "JP-01 anchor: Metro pillar 54 with its wall of posters on the Blue Line viaduct, the station front over the market",
+   "desc": "The block sheet anchor of JP-01 from ito.json jp01 anchors and plots P1, T1, M1: pier_poster_wrap (B12-PROPS) on the P7-009 pier at [3.6, 1.79], the stencil 54 on its cap; the street front of the built station (P7-011) and its stair mouths at [3.754, 1.879]; sightlines station_down_the_road and pillar_54.",
+   "accept": [
+    "From jp01_pillar54 the poster wrap reads to 4 m with the number 54 on the cap in day, dusk and night (shots read); sightline pillar_54 holds",
+    "From jp01_footbridge and jp01_station_under the station box sits over the road on its piers with the stair landings on both footways (shots read against jp01_day_p2 and jp01_day_p3)",
+    "Close views at 1.5 and 3 m of the pier wrap and 10 m of the stair head read; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP01-F",
+    "P7-009"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP01-D",
+   "zone": "JP-01",
+   "type": "area",
+   "title": "JP-01 dressing: the home stand, stalls and scooters on the market footpaths, the lanes behind",
+   "desc": "Dressing of JP-01 by ito.json jp01 per100m (rings jp01_road and jp01_lanes, once groups jp01_pillar54, jp01_station, jp01_home_stand): autos and e-rickshaws queued at the home stand, stalls (book_trestle_stall, sharbat_cart, stall_tarp), nose-in scooters, cables and roof tanks in the lanes. The station front needs P7-011.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone JP-01 prints every per100m row of jp01 inside its range (output pasted)",
+    "Fixed views jp01_home_stand and jp01_market_east shot at 15 and 19 and read: the queue on the kerb (fact jp01_home_stand), stalls without blocking the stair landings",
+    "Fixed view jp01_cr_road shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP01-A",
+    "B12-PROPS",
+    "P7-011"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP01-L",
+   "zone": "JP-01",
+   "type": "area",
+   "title": "JP-01 life: Vikas Marg traffic under the viaduct, the evening market crowd, fares at the home stand",
+   "desc": "Life of JP-01: a traffic zone with life.home for JP-01 in game/data/traffic/zones.json (buses, cars, autos and e-rickshaws on the Vikas Marg pair, cycle rickshaws in the lanes), people by zone_views.json JP-01 rows.row10 (the densest crowd of the district from 17:00 to 22:00), drivers calling fares at the home stand (M11, M28).",
+   "accept": [
+    "zone_life.js zone=JP-01 prints the row7 checks green (output pasted)",
+    "zone_people.js zone=JP-01 prints people in view inside row10 for day, dusk and night at jp01_market_east and jp01_home_stand",
+    "Fixed views jp01_footbridge and jp01_station_under shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP01-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP02-F",
+   "zone": "JP-02",
+   "type": "area",
+   "title": "JP-02 fronts and ground: the house lanes of Kiran Mohalla, Bittu's home, the real lanes to Vikas Marg, the drawn area laxmi_nagar_back_lanes",
+   "desc": "Fronts and ground of JP-02 from harness/data/blueprints/ito.json jp02 (plots, section lanes, signage, trades). First: draw the area laxmi_nagar_back_lanes in harness/data/areas/areas.geojson; the zone lies outside the pilot outline on the warped east bank, so the area system must take an area beyond the outline and warp its lon/lat ring (tools/bake/frame/warp.ts realToGame) or draw it in game km (decide with the P2-579 composite; record it in decisions.md). Then move the place jp02 from ito.json into harness/data/blueprints/laxmi_nagar_back_lanes.json with its facts (jp02_*) into laxmi_nagar_back_lanes_layout_facts.json (zones JP-02), rename laxmi_nagar_back_lanes_layout_study.md to laxmi_nagar_back_lanes_layout.md, add the area profile (harness/data/areas/profiles, archetype mixed_midrise) and game/data/names/laxmi_nagar_back_lanes.json if missing, point zone_views.json JP-02, its board views and its target board entry at the new area, and add the restyle so the blueprint draws (studygate then counts JP-02 blueprint ok). Merge main first; bake once at the end. Houses of four and five storeys one lane apart (fact jp02_house_lanes), roof water tanks on every second roof, Bittu's home on JP-K3 with its gate and door (fact jp02_bittu_home). This task draws laxmi_nagar_back_lanes for both JP-02 and JP-04.",
+   "accept": [
+    "studygate status JP-02 prints blueprint ok for laxmi_nagar_back_lanes (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views jp02_mohalla_road, jp02_bittu_home, jp02_cricket_gali, jp02_back_lane, jp02_festival_lane shot in day and night (zone_views.js zone=JP-02) and read against the target frames of the zone",
+    "zone_ground --zone JP-02 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B12-PROPS",
+    "P2-579",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP02-A",
+   "zone": "JP-02",
+   "type": "landmark",
+   "title": "JP-02 anchor: the water tank tower at the lane mouth over the roofs",
+   "desc": "The block sheet anchor of JP-02: lm_water_tank_tower (B12-PROPS) at [3.63, 1.55], 11 m off the mouth lane, a low wall and gate at its foot; sightline tank_over_roofs (no roof over 17 m in the band).",
+   "accept": [
+    "From jp02_tank_mouth, jp02_tank_north and jp02_mohalla_road the tank top shows above the roofs in day, dusk and night (shots read); sightline tank_over_roofs holds",
+    "The tower stands at the JP.json point (placement report or a point test pasted)",
+    "Close views at 1.5 and 3 m of its foot and 10 m of the frame read; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP02-D",
+   "zone": "JP-02",
+   "type": "area",
+   "title": "JP-02 dressing: scooters at every door, cables, roof tanks, the kirana and milk booth at the mouth, the chowk",
+   "desc": "Dressing of JP-02 by ito.json jp02 per100m (rings jp02_mohalla and jp02_lanes, once groups jp02_tank, jp02_chowk, jp02_mouth); no car in the galis (fact jp02_no_car_galis); festival bunting only on festival nights.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone JP-02 prints every per100m row of jp02 inside its range (output pasted)",
+    "Fixed views jp02_cricket_gali and jp02_back_lane shot at 15 and read: scooters at the doors, cables across, no parked car in a gali",
+    "Fixed view jp02_tank_mouth shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP02-A",
+    "B12-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP02-L",
+   "zone": "JP-02",
+   "type": "area",
+   "title": "JP-02 life: children and carts by day, gali cricket at dusk, quiet nights, Bittu's home as the hub",
+   "desc": "Life of JP-02: a traffic zone with life.home for JP-02 (scooters and motorbikes, cars only on JP-K0), people by zone_views.json JP-02 rows.row10, gali cricket in the chowk at dusk, the hub door of Bittu's home (M11, M28, M34).",
+   "accept": [
+    "zone_life.js zone=JP-02 prints the row7 no_car check green on ring jp02_mohalla (output pasted)",
+    "zone_people.js zone=JP-02 prints people in view inside row10 for day, dusk and night at jp02_mohalla_road and jp02_cricket_gali",
+    "Fixed views jp02_bittu_home and jp02_festival_lane shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP03-F",
+   "zone": "JP-03",
+   "type": "area",
+   "title": "JP-03 fronts and ground: the coaching blocks of Topper Gali and Mother Dairy Road, one classroom, the drawn area topper_gali",
+   "desc": "Fronts and ground of JP-03 from harness/data/blueprints/ito.json jp03 (plots, section lanes, signage, trades). First: draw the area topper_gali in harness/data/areas/areas.geojson; the zone lies outside the pilot outline on the warped east bank, so the area system must take an area beyond the outline and warp its lon/lat ring (tools/bake/frame/warp.ts realToGame) or draw it in game km (decide with the P2-579 composite; record it in decisions.md). Then move the place jp03 from ito.json into harness/data/blueprints/topper_gali.json with its facts (jp03_*) into topper_gali_layout_facts.json (zones JP-03), rename topper_gali_layout_study.md to topper_gali_layout.md, add the area profile (harness/data/areas/profiles, archetype mixed_midrise) and game/data/names/topper_gali.json if missing, point zone_views.json JP-03, its board views and its target board entry at the new area, and add the restyle so the blueprint draws (studygate then counts JP-03 blueprint ok). Merge main first; bake once at the end. Four storey coaching blocks with hoardings over whole floors and shops below (fact jp03_coaching_blocks); the classroom (plot K1) as one interior room upstairs by the wall.",
+   "accept": [
+    "studygate status JP-03 prints blueprint ok for topper_gali (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views jp03_gali_mouth, jp03_gali_inner, jp03_mother_dairy, jp03_lane_west shot in day and night (zone_views.js zone=JP-03) and read against the target frames of the zone",
+    "zone_ground --zone JP-03 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B12-PROPS",
+    "P2-579",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP03-A",
+   "zone": "JP-03",
+   "type": "landmark",
+   "title": "JP-03 anchor: the wall of toppers' photographs on Mother Dairy Road",
+   "desc": "The block sheet anchor of JP-03: topper_photo_wall (B12-PROPS) at [3.82, 1.66], 15 m east of Mother Dairy Road, floodlit at night (fact jp03_toppers_wall); faces invented; sightline wall_from_road.",
+   "accept": [
+    "From jp03_toppers_wall and jp03_mother_dairy the wall reads in day, dusk and night (shots read); sightline wall_from_road holds",
+    "Close views at 1.5 and 3 m of the sheets read: invented faces, rank numbers, no real person",
+    "Self-scores with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP03-D",
+   "zone": "JP-03",
+   "type": "area",
+   "title": "JP-03 dressing: book stalls, photocopy fronts, scooters both sides, hoardings and notices in the gali",
+   "desc": "Dressing of JP-03 by ito.json jp03 per100m (rings jp03_road and jp03_gali, once groups jp03_wall and jp03_gali_mouth): book_trestle_stall at the wall and the mouth, kit_upflex and kit_notice in the gali, rickshaws at the mouth, no car in the gali (fact jp03_two_wheelers_only).",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone JP-03 prints every per100m row of jp03 inside its range (output pasted)",
+    "Fixed views jp03_gali_mouth and jp03_gali_inner shot at 15 and read",
+    "Fixed view jp03_mother_dairy_south shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP03-A",
+    "B12-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP03-L",
+   "zone": "JP-03",
+   "type": "area",
+   "title": "JP-03 life: student waves at class change, coaching crowd fares, quiet after 22:00",
+   "desc": "Life of JP-03: a traffic zone with life.home for JP-03 (Mother Dairy Road traffic, two-wheelers only in the gali), people by zone_views.json JP-03 rows.row10 in waves at class change (morning and evening), coaching crowd fares (chain 8 Neetu's exam).",
+   "accept": [
+    "zone_life.js zone=JP-03 prints the row7 no_car check green on ring jp03_gali (output pasted)",
+    "zone_people.js zone=JP-03 prints people in view inside row10 for day, dusk and night at jp03_gali_mouth and jp03_toppers_wall",
+    "Fixed views jp03_gali_inner and jp03_mother_dairy shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP04-F",
+   "zone": "JP-04",
+   "type": "area",
+   "title": "JP-04 fronts and ground: the godowns of Gali Kabadi Wali, the scrap yard wall, the back lanes of the den, the drawn area laxmi_nagar_back_lanes",
+   "desc": "Fronts and ground of JP-04 from harness/data/blueprints/ito.json jp04 (plots, section lanes, signage, trades). First: draw the area laxmi_nagar_back_lanes in harness/data/areas/areas.geojson; the zone lies outside the pilot outline on the warped east bank, so the area system must take an area beyond the outline and warp its lon/lat ring (tools/bake/frame/warp.ts realToGame) or draw it in game km (decide with the P2-579 composite; record it in decisions.md). Then move the place jp04 from ito.json into harness/data/blueprints/laxmi_nagar_back_lanes.json with its facts (jp04_*) into laxmi_nagar_back_lanes_layout_facts.json (zones JP-04), rename laxmi_nagar_back_lanes_layout_study.md to laxmi_nagar_back_lanes_layout.md, add the area profile (harness/data/areas/profiles, archetype mixed_midrise) and game/data/names/laxmi_nagar_back_lanes.json if missing, point zone_views.json JP-04, its board views and its target board entry at the new area, and add the restyle so the blueprint draws (studygate then counts JP-04 blueprint ok). Merge main first; bake once at the end. Godowns and houses of two and three storeys with shutters and yards (fact jp04_godowns), earth and rubble lane edges, the yard wall at most 2.2 m. The area laxmi_nagar_back_lanes is drawn by B12-JP02-F; this task adds the JP-04 part (or its own area if the two zones split). The den of M40 is P11-008: leave its block clear.",
+   "accept": [
+    "studygate status JP-04 prints blueprint ok for laxmi_nagar_back_lanes (output pasted); the bake runs clean and the parcels log names the restyled plots",
+    "Fixed views jp04_gali_mouth, jp04_godown_row, jp04_gali_north, jp04_den_lane shot in day and night (zone_views.js zone=JP-04) and read against the target frames of the zone",
+    "zone_ground --zone JP-04 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B12-PROPS",
+    "P2-579",
+    "P2-213",
+    "B12-JP02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP04-A",
+   "zone": "JP-04",
+   "type": "landmark",
+   "title": "JP-04 anchor: the scrap yard's hill of bicycles over the yard wall",
+   "desc": "The block sheet anchor of JP-04: scrap_bicycle_hill (B12-PROPS) in the walled yard at [3.86, 2.13], 8 m off the lane, a tin shed, the weighing scale and sacks along the wall (fact jp04_bicycle_hill); sightline hill_over_wall.",
+   "accept": [
+    "From jp04_bicycle_hill the top of the heap shows over the wall in day, dusk and night (shots read); sightline hill_over_wall holds",
+    "The heap stands at the JP.json point (placement report or a point test pasted)",
+    "Close views at 1.5 and 3 m of the heap and the gate read against jp04_day_p1; self-scores with reality.mjs score --by builder (unverified)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP04-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP04-D",
+   "zone": "JP-04",
+   "type": "area",
+   "title": "JP-04 dressing: godown heaps, sacks, loaded kabadi cycles and handcarts on the scrap lane",
+   "desc": "Dressing of JP-04 by ito.json jp04 per100m (rings jp04_gali and jp04_lanes, once groups jp04_bicycle_hill and jp04_mouth): scrap_godown_heap at the shutters, kit_goods_sacks, kabadi_cycle_loaded and handcarts, wear 0.85 on the scrap lane.",
+   "accept": [
+    "node tools/plots/zone_report.mjs --zone JP-04 prints every per100m row of jp04 inside its range (output pasted)",
+    "Fixed views jp04_godown_row and jp04_gali_mouth shot at 15 and read: heaps at the shutters, the lane still passable",
+    "Fixed view jp04_vikas_mouth shot at 15 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP04-A",
+    "B12-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-JP04-L",
+   "zone": "JP-04",
+   "type": "area",
+   "title": "JP-04 life: sorters and kabadi walas by day, an empty lane at night",
+   "desc": "Life of JP-04: a traffic zone with life.home for JP-04 (handcarts, loading rickshaws, scooters in the lane; Vikas Marg traffic in the east), people by zone_views.json JP-04 rows.row10 (sorters by day, empty at night, fact jp04_kabadi_life); the fixer East Delhi deals and the M40 den approach stay with their mission tasks.",
+   "accept": [
+    "zone_life.js zone=JP-04 prints the row7 checks green on ring jp04_gali (output pasted)",
+    "zone_people.js zone=JP-04 prints people in view inside row10 for day, dusk and night at jp04_godown_row and jp04_bicycle_hill",
+    "Fixed views jp04_den_lane and jp04_vikas_marg shot at 19 and 22 and read; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP04-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-LIGHTS",
+   "type": "area",
+   "title": "B12 lights by the hour: the lit market under the viaduct, the station, the floodlit toppers' wall, dark scrap lanes",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): glow boxes and lit boards to the fourth floor on Vikas Marg from 18:00, the station box and the pier cap fittings, the toppers' wall floodlights, wall bracket lamps and door lights in Kiran Mohalla, bare bulbs in the godown doors and dark stretches in the scrap lane. JP-03 dusk and JP-04 dusk and night are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views jp01_footbridge, jp01_market_east, jp02_mohalla_road, jp03_toppers_wall, jp03_gali_mouth and jp04_godown_row shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, no dark scene except the scrap lane stretches by design",
+    "The top views jp01_top, jp02_top, jp03_top and jp04_top shot at 22:00 and read: the lit market and station, the dim lanes",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B12-JP01-L",
+    "B12-JP02-L",
+    "B12-JP03-L",
+    "B12-JP04-L",
+    "B12-JP01-A",
+    "B12-JP02-A",
+    "B12-JP03-A",
+    "B12-JP04-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B12",
+   "ref": "B12-GATE",
+   "type": "audit",
+   "title": "B12 zone gate: JP-01, JP-02, JP-03 and JP-04, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here only: the Vikas Marg bridge decks (pilot structure from ITO) on the drive in, the Blue Line viaduct (P7-009) and the built station (P7-011) over the market. The stand-ins (JP-03 dusk, JP-04 dusk and night, the JP-04 scrap frames from outside Delhi, the poster and topper art placeholders) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (JP-01: jp01_top, jp01_pillar54, jp01_footbridge, jp01_home_stand, jp01_station_under, jp01_market_east, jp01_coaching_lane, jp01_cr_road; JP-02: jp02_top, jp02_tank_mouth, jp02_tank_north, jp02_mohalla_road, jp02_bittu_home, jp02_cricket_gali, jp02_back_lane, jp02_festival_lane; JP-03: jp03_top, jp03_toppers_wall, jp03_gali_mouth, jp03_gali_inner, jp03_mother_dairy, jp03_mother_dairy_south, jp03_lane_west; JP-04: jp04_top, jp04_bicycle_hill, jp04_gali_mouth, jp04_godown_row, jp04_vikas_mouth, jp04_gali_north, jp04_den_lane, jp04_vikas_marg) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for JP-01 to JP-04",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final JP-01, JP-02, JP-03, JP-04 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B12-LIGHTS"
+   ]
+  }
+ ]
+}

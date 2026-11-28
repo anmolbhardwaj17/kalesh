@@ -48,3 +48,7 @@ Input for the zone sheets of JP-02 and JP-04 (P2-601, batch B12). Area sheet: `l
 ## Checkable facts
 
 Not written yet. The zone sheets (P2-601, batch B12) write `laxmi_nagar_back_lanes_layout_facts.json` (or one per zone) and add the drawn areas to `harness/data/areas/areas.geojson`. This file is named `laxmi_nagar_back_lanes_layout_study.md`, not `laxmi_nagar_back_lanes_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-601, 2026-11-28)
+
+Checked against the signed network. Mismatch 2 is out of date: the eight drawn pieces of Kiran Mohalla are in final_network.json (JP-K0 6 m from the mouth [3.64, 1.544] to [3.29, 1.435], JP-K1 to JP-K6 4 m at x 3.33 to 3.58, JP-K7 3.5 m at y 1.34); only the frame bake lacks them until P2-213. The tank [2] stands 11 m off the mouth lane f421290413; Bittu's home [3] is on JP-K3. Gali Kabadi Wali [4] is f421282342.20 to .23 (the north end of C R Road), f330176692 and f421426447, 6 m; the bicycle hill [5] is 8 m off f330176692.0. The zone sheets are the places `jp02` and `jp04` of `harness/data/blueprints/ito.json` (held there until the fronts tasks draw the area), their facts `jp02_*` and `jp04_*` in `ito_layout_facts.json` and their views in `harness/data/zone_views.json` JP-02 and JP-04. This file keeps its `_layout_study.md` name until B12-JP02-F draws laxmi_nagar_back_lanes.

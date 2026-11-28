@@ -6442,10 +6442,8 @@
    "zones": [
     "JP-01"
    ],
-   "areas": [
-    "laxmi_nagar_vikas_marg"
-   ],
-   "note": "Own target of JP-01 (P2-587). Day frames are 2017 and 2024 photos of the real place; the night market frame is from the same 2024 set (no geotag); the sweet shop front is a Krishna Nagar stand-in. No free dusk photo of Vikas Marg found.",
+   "areas": [],
+   "note": "Own target of JP-01 (P2-587). Day frames are 2017 and 2024 photos of the real place; the night market frame is from the same 2024 set (no geotag); the sweet shop front is a Krishna Nagar stand-in. No free dusk photo of Vikas Marg found. (P2-601: areas left empty, a one-zone entry, so no zone reads another's frames through a shared or undrawn area; the zone sheet lives in harness/data/blueprints/ito.json until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -6668,10 +6666,8 @@
    "zones": [
     "JP-02"
    ],
-   "areas": [
-    "laxmi_nagar_back_lanes"
-   ],
-   "note": "Own target of JP-02 (P2-587). Kiran Mohalla is invented; the night lane frame is a real Laxmi Nagar lane whose geotag lands inside JP-02; the other frames are east Delhi stand-ins (3rd Pusta, Shahdara, I.P. Extension, Karawal Nagar). No free photo of the water tank tower kind found.",
+   "areas": [],
+   "note": "Own target of JP-02 (P2-587). Kiran Mohalla is invented; the night lane frame is a real Laxmi Nagar lane whose geotag lands inside JP-02; the other frames are east Delhi stand-ins (3rd Pusta, Shahdara, I.P. Extension, Karawal Nagar). No free photo of the water tank tower kind found. (P2-601: areas left empty, a one-zone entry, so no zone reads another's frames through a shared or undrawn area; the zone sheet lives in harness/data/blueprints/ito.json until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -6876,10 +6872,8 @@
    "zones": [
     "JP-03"
    ],
-   "areas": [
-    "topper_gali"
-   ],
-   "note": "Own target of JP-03 (P2-587). Topper Gali is invented; its photos are Laxmi Nagar frames from 2024 near the station, and Old Rajinder Nagar (2015) as the hoarding stand-in. No free dusk photo found.",
+   "areas": [],
+   "note": "Own target of JP-03 (P2-587). Topper Gali is invented; its photos are Laxmi Nagar frames from 2024 near the station, and Old Rajinder Nagar (2015) as the hoarding stand-in. No free dusk photo found. (P2-601: areas left empty, a one-zone entry, so no zone reads another's frames through a shared or undrawn area; the zone sheet lives in harness/data/blueprints/ito.json until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -6952,7 +6946,57 @@
      ]
     },
     "dusk": {
-     "open": "No free dusk photo of a Laxmi Nagar coaching street found on Commons (searched 2026-11-28: Laxmi Nagar, coaching centre Delhi, coaching institute hoardings, Mukherjee Nagar coaching). A labelled stand-in until a dated online photo is found (owner takes no photos, 2026-11-28)."
+     "frames": [
+      {
+       "id": "jp03_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "Dusk light on a street: the bar for the colour of the evening as the class change starts.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "jp03_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "Dusk with the first lights on: the bar for the coaching boards lighting up.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "jp03_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-02/dusk_p1_lane-vegetable-cart.jpg",
+       "title": "Door to door vegetable seller, Shahdara, Delhi.jpg",
+       "date": "2023-04-15",
+       "author": "Whispyhistory",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Door_to_door_vegetable_seller,_Shahdara,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-601): an east Delhi house lane at dusk (2023, Shahdara), the same build and haze as the coaching lanes; take the light and the lane, not the trades.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "b6709c096322249068c8e552ce37f07436a2d2731311346d176cab7f6894258a",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of a Laxmi Nagar or Mukherjee Nagar coaching street (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
      "frames": [
@@ -7034,10 +7078,8 @@
    "zones": [
     "JP-04"
    ],
-   "areas": [
-    "laxmi_nagar_back_lanes"
-   ],
-   "note": "Own target of JP-04 (P2-587). Gali Kabadi Wali is invented; the scrap shop and kabadi cycle are stand-ins from elsewhere in India; the dusty road and refuse are Shakarpur 2024. No free photo of a Delhi scrap yard with bicycles, and no dusk or night photo, found.",
+   "areas": [],
+   "note": "Own target of JP-04 (P2-587). Gali Kabadi Wali is invented; the scrap shop and kabadi cycle are stand-ins from elsewhere in India; the dusty road and refuse are Shakarpur 2024. No free photo of a Delhi scrap yard with bicycles, and no dusk or night photo, found. (P2-601: areas left empty, a one-zone entry, so no zone reads another's frames through a shared or undrawn area; the zone sheet lives in harness/data/blueprints/ito.json until the fronts task draws the area.)",
    "lights": {
     "day": {
      "frames": [
@@ -7128,10 +7170,110 @@
      ]
     },
     "dusk": {
-     "open": "No free dusk photo of a Delhi scrap lane found on Commons (searched 2026-11-28: kabadi Delhi, kabadiwala, scrap dealer Delhi, scrap market Delhi, scrap shop India). A labelled stand-in until a dated online photo is found (owner takes no photos, 2026-11-28)."
+     "frames": [
+      {
+       "id": "jp04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "Dusk light on a street: the bar for the colour of the evening over the godowns.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "jp04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "Dusk with the first lights on: the bar for the bare bulbs in the godown doors.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "jp04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-02/dusk_p1_lane-vegetable-cart.jpg",
+       "title": "Door to door vegetable seller, Shahdara, Delhi.jpg",
+       "date": "2023-04-15",
+       "author": "Whispyhistory",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Door_to_door_vegetable_seller,_Shahdara,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-601): an east Delhi house lane at dusk (2023, Shahdara), the build of the back lanes round the scrap lane; take the light and the lane, not the trades.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "b6709c096322249068c8e552ce37f07436a2d2731311346d176cab7f6894258a",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of a Delhi scrap lane (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free night photo of a Delhi scrap lane found (same searches). A labelled stand-in until a dated online photo is found (owner takes no photos, 2026-11-28)."
+     "frames": [
+      {
+       "id": "jp04_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: the bar for the dark between pools of light in the scrap lane.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "jp04_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A lived-in street at night: the bar for the few lit doors.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "jp04_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-02/night_p1_lane-puja-gate.jpg",
+       "title": "Delhi-80.jpg",
+       "date": "2024-10-12",
+       "author": "Immanuelle",
+       "lic": "CC BY 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi-80.jpg",
+       "why": "STAND-IN for the light only (P2-601): a real Laxmi Nagar lane at night (2024), 300 m from the scrap lane; the scrap lane is darker and empty, without the festival gate.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "9129b10a4f387653f97ded7cfa353efd2ee80da080e39da870b99cc531b171b5",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of a Delhi scrap lane (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
