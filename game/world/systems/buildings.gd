@@ -68,6 +68,8 @@ func _init(parent: Node3D, stand_ins: Dictionary) -> void:
 	Library.lazy = false
 	if lib.residency != null and parent != null:
 		parent.tree_exiting.connect(lib.residency.finish)
+		# (P2-687) the district kits go with the city (the library outlives it); its tiles went when its core left
+		parent.tree_exiting.connect(lib.residency.release)
 	materials = stand_ins.duplicate()
 	materials["building"] = lib.shell_material
 	if lib.rooms != null:

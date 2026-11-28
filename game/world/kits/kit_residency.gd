@@ -15,6 +15,8 @@
 ##   frees a kit no held tile has wanted for GRACE_S seconds (unbind_kit drops the last reference; the engine frees it).
 ## - `ensure(kits)` (main thread, buildings.gd attach) binds any kit the tile needs that is still loading, at once: a tile
 ##   never draws without its textures. It is the rare case (a teleport, the boot); `info().syncLoads` counts it.
+## - `release()` (main thread, the city leaves the scene) frees every kit but the common ones at once and forgets every
+##   want and the margin ring: the library outlives the city (P2-687).
 ## - The common library stays: COMMON kits (the shells' layers) and the kit noise are never freed.
 ## `--style-off=residency` keeps every kit loaded from boot (the A/B and the fallback).
 extends RefCounted
@@ -138,6 +140,33 @@ func finish() -> void:
 		WorkerThreadPool.wait_for_group_task_completion(_scan_task)
 		_scan_task = -1
 		_scan_jobs = []
+
+
+## Main thread: the city leaves the scene (its tree_exiting, buildings.gd; its core disposed its tiles before). Every kit but the
+## common ones is freed now, not GRACE_S later: the library is static and outlives the city, so without this the last
+## district's textures (three a kit) stayed bound until a next city ticked, and a want of a tile read but never attached
+## (a cancelled read, a bad tile) and the margin ring went over to the next city (P2-687: test_streaming's object count
+## after dispose was 15 textures over, and a stale want's threaded load made it vary from run to run).
+func release() -> void:
+	_mutex.lock()
+	_wants.clear()
+	_want_t.clear()
+	_attached.clear()
+	_mutex.unlock()
+	_near = {}
+	var lib: RefCounted = _lib_ref.get_ref()
+	for kit: String in state.keys():
+		if common.has(kit):
+			continue
+		if state[kit] == "loading":
+			# collect the threaded loads, or the loader keeps them (and their textures) for a get that never comes
+			for p: String in paths(kit):
+				if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+					ResourceLoader.load_threaded_get(p)
+		elif lib != null:
+			lib.unbind_kit(kit)
+		state.erase(kit)
+		frees += 1
 
 
 ## True once the district map is read.

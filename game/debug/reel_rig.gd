@@ -17,6 +17,8 @@ const CineCamera := preload("res://cine/cine_camera.gd")
 const CineLook := preload("res://cine/cine_look.gd")
 const ReelMatte := preload("res://debug/reel_matte.gd")
 const WorldFrame := preload("res://geo/world_frame.gd")
+## The default render rate. A motion blur plate (P2-490, harness/cine/plates.mjs) stages with {fps: 240}: Movie Maker
+## writes 240 frames a second and the sim steps once per frame (SimClock.set_rate), so moving cars and people blur too.
 const FPS := 60.0
 ## Marker frames bracket the shot in the movie file: harness/cine/plates.mjs finds them by colour and keeps the frames between.
 const MARKER := Color(1.0, 0.0, 1.0)
@@ -45,6 +47,8 @@ var _min_clear := INF
 var _hour_keys := false
 var _quality: Dictionary = {}
 var _stage_pt := Vector3.ZERO
+## The render rate of the staged shot (stage {fps}, default FPS).
+var _fps := FPS
 
 
 ## True while a shot is staged or playing: the rig draws every frame itself, last in the frame (ReelDrawer), and the
@@ -102,10 +106,15 @@ func stage(o: Dictionary) -> Dictionary:
 	_set_screen(size)
 	_hide_overlays()
 	_make_marker(size)
-	_frames = maxi(1, int(round(float(shot.get("duration_s", 2.0)) * FPS)))
+	_fps = clampf(float(o.get("fps", FPS)), 1.0, 960.0)
+	# the game's sound as a stem (P2-490): a harness run mutes Master (--verify), but under Movie Maker the audio goes
+	# only into the movie file (dummy driver), so the bus is opened for the recording and never reaches the speakers
+	if bool(o.get("sound", false)) and OS.has_feature("movie"):
+		AudioServer.set_bus_mute(0, false)
+	_frames = maxi(1, int(round(float(shot.get("duration_s", 2.0)) * _fps)))
 	_spec = Shot.spec(shot)
 	_speed = _spec.speed # a cut_in "ramp" with no speed keys ramps into the shot: fast, settling to real time
-	_tau_total = CamPath.footage_time(_speed, _frames, FPS)
+	_tau_total = CamPath.footage_time(_speed, _frames, _fps)
 	if ReelStill.is_still(shot):
 		return await _stage_still(size)
 	return await _stage_world()
@@ -258,6 +267,7 @@ func _process(_delta: float) -> void:
 		"marker_in":
 			_hide_overlays() # anything added to the hud group since staging
 			_show_marker(true)
+			_clock().set_rate(_fps) # one sim tick per rendered frame (60 for a plain plate)
 			if _clock().paused:
 				_clock().hold({"release": true})
 			_frame_pose()
@@ -266,7 +276,7 @@ func _process(_delta: float) -> void:
 			_show_marker(false)
 			_frame_pose()
 			_i += 1
-			_tau += CamPath.speed_at(_speed, _i / FPS) / FPS
+			_tau += CamPath.speed_at(_speed, _i / _fps) / _fps
 			if _i >= _frames:
 				phase = "marker_out"
 		"marker_out":
@@ -276,8 +286,9 @@ func _process(_delta: float) -> void:
 			_show_marker(false)
 			if not _speed.is_empty():
 				_clock().set_scale(1.0)
+			_clock().set_rate(60.0)
 			result = {"id": shot.get("id", ""), "frames": _frames, "inside": _inside, "insideCount": _inside.size(),
-				"minClearM": _min_clear if _min_clear < INF else -1.0, "footageS": _tau_total,
+				"minClearM": _min_clear if _min_clear < INF else -1.0, "footageS": _tau_total, "fps": _fps,
 				"processFrame": Engine.get_process_frames()}
 			phase = "done"
 			drawing = false
@@ -289,10 +300,10 @@ func _process(_delta: float) -> void:
 
 func _frame_pose() -> void:
 	if not _speed.is_empty():
-		_clock().set_scale(CamPath.speed_at(_speed, _i / FPS))
+		_clock().set_scale(CamPath.speed_at(_speed, _i / _fps))
 	var u := _tau / maxf(_tau_total, 1e-6)
 	if ReelStill.is_still(shot):
-		_still.apply(clampf(u, 0.0, 1.0), _i / FPS)
+		_still.apply(clampf(u, 0.0, 1.0), _i / _fps)
 		return
 	_cine.apply(u, u * _tau_total) # the camera at shot time u (0..1 of the footage time)
 	if phase == "playing":
@@ -332,7 +343,7 @@ func _check_geometry(frame: int) -> void:
 	if why == "":
 		why = _inside_vehicle(pos)
 	if why != "" and _inside.size() < 40:
-		_inside.append({"frame": frame, "t": snappedf(frame / FPS, 0.001), "why": why, "pos": [pos.x, pos.y, pos.z]})
+		_inside.append({"frame": frame, "t": snappedf(frame / _fps, 0.001), "why": why, "pos": [pos.x, pos.y, pos.z]})
 
 
 ## Traffic bodies have no colliders: a camera that overtakes a scooter would film its insides. "vehicle" when the

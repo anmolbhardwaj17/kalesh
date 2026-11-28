@@ -1,0 +1,137 @@
+{
+  "date": "fixture-blur",
+  "idea": "P2-490 fixture: a fast pan (90 degrees in 2 s, level, linear) and a static camera at the PD-01 market view, with traffic, for the motion blur check of harness/cine/blurcheck.mjs (reel.mjs blurcheck)",
+  "shots": [
+    {
+      "id": "pan",
+      "time_of_day": 15,
+      "duration_s": 2,
+      "subject": {
+        "kind": "place",
+        "id": "PD-01"
+      },
+      "ease": "linear",
+      "keys": [
+        {
+          "t": 0.0,
+          "pos": [
+            1306.5,
+            1.7,
+            -4187.8
+          ],
+          "look": [
+            1278.22,
+            1.7,
+            -4216.08
+          ],
+          "fov": 60
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            1306.5,
+            1.7,
+            -4187.8
+          ],
+          "look": [
+            1291.19,
+            1.7,
+            -4224.76
+          ],
+          "fov": 60
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            1306.5,
+            1.7,
+            -4187.8
+          ],
+          "look": [
+            1306.5,
+            1.7,
+            -4227.8
+          ],
+          "fov": 60
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            1306.5,
+            1.7,
+            -4187.8
+          ],
+          "look": [
+            1321.81,
+            1.7,
+            -4224.76
+          ],
+          "fov": 60
+        },
+        {
+          "t": 2.0,
+          "pos": [
+            1306.5,
+            1.7,
+            -4187.8
+          ],
+          "look": [
+            1334.78,
+            1.7,
+            -4216.08
+          ],
+          "fov": 60
+        }
+      ],
+      "ground_rel": true,
+      "stage": [
+        1306.5,
+        -4187.8
+      ]
+    },
+    {
+      "id": "still",
+      "time_of_day": 15,
+      "duration_s": 2,
+      "subject": {
+        "kind": "place",
+        "id": "PD-01"
+      },
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            1306.5,
+            1.7,
+            -4187.8
+          ],
+          "look": [
+            1291.19,
+            1.7,
+            -4224.76
+          ],
+          "fov": 60
+        },
+        {
+          "t": 2,
+          "pos": [
+            1306.5,
+            1.7,
+            -4187.8
+          ],
+          "look": [
+            1291.19,
+            1.7,
+            -4224.76
+          ],
+          "fov": 60
+        }
+      ],
+      "ground_rel": true,
+      "stage": [
+        1306.5,
+        -4187.8
+      ]
+    }
+  ]
+}

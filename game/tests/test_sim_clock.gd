@@ -80,6 +80,32 @@ func test_replay_same_end_at_any_time_scale_and_after_a_hold() -> void:
 		t.ok(bool(r.serverStopped), "%s: the physics server was stopped while held" % pair[0])
 
 
+func test_render_rate_steps_ticks_of_one_over_the_rate() -> void:
+	# P2-490: the reel plate render runs the sim at its render rate (240 ticks of 1/240 s), and puts 60 back after
+	var c: Node = load("res://core/sim_clock.gd").new()
+	var dts: Array = []
+	c.sim_tick.connect(func(dt: float) -> void: dts.append(dt))
+	c.run_frames(30)
+	t.near(c.t, 0.5, 1e-12, "rate 60: 30 ticks are 0.5 s (%.9f)" % c.t)
+	c.set_rate(240.0)
+	c.run_frames(240)
+	t.near(c.t, 1.5, 1e-9, "rate 240: 240 more ticks are 1 s more (%.9f)" % c.t)
+	t.near(float(dts[-1]), 1.0 / 240.0, 1e-12, "a tick at rate 240 steps 1/240 s (%.6f)" % dts[-1])
+	c.hold({"at": 1.6})
+	c.run_frames(100)
+	t.near(c.t, 1.6, 1e-9, "a hold at rate 240 stops on its 1/240 s boundary (%.9f)" % c.t)
+	c.hold({"release": true})
+	c.set_rate(60.0)
+	c.run_frames(6)
+	t.near(c.t, 1.7, 1e-9, "back at rate 60 the time counts on from where it was (%.9f)" % c.t)
+	t.near(float(dts[-1]), 1.0 / 60.0, 1e-12, "and a tick is 1/60 s again")
+	var r: Dictionary = c.c1_rates(1.0, 240.0)
+	t.ok(int(r.ticksPerSecond) == 240 and float(r.timeScale) == 1.0, "c1_rates at rate 240: 240 physics frames a second at engine scale 1 (%s)" % r)
+	var r4: Dictionary = c.c1_rates(4.0, 240.0)
+	t.near(float(r4.step), 1.0 / 240.0, 1e-12, "a speed ramp at rate 240 keeps a 1/240 s step (%s)" % r4)
+	c.free()
+
+
 # ------------------------------------------------------------------ replay helpers
 
 ## One run of the input script at time scale `s`. hold_mode "" runs straight through, "tick" holds with {at} (the

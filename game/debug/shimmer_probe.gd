@@ -260,7 +260,7 @@ static func fading_in(gi: GeometryInstance3D, eye: Vector3) -> bool:
 	if gi.visibility_range_fade_mode != GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF or gi.visibility_range_begin <= 0.0:
 		return false
 	var d := (gi.global_transform * gi.get_aabb()).get_center().distance_to(eye)
-	# (measured in 4.7, game/world/systems/landmarks.gd _set_range: a level fades in from begin to begin + margin)
+	# (measured in 4.7, game/world/landmarks/landmark_model.gd set_range: a level fades in from begin to begin + margin)
 	return d >= gi.visibility_range_begin and d < gi.visibility_range_begin + gi.visibility_range_begin_margin
 
 

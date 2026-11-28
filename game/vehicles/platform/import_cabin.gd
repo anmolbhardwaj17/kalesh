@@ -7,13 +7,16 @@
 ## under the rear glass, the cards from the floor to the belt. The parts' class is 4 (interior), their mounts fixed (the
 ## cards `in` their doors), no hull; the pack's seat, steering wheel and eye mounts become the tub's, so the cockpit view
 ## sits at the seated figure's eye. Built in a frame centred on the body's length (interior.gd's frame: its tunnel and
-## console are placed in it). No class_name: loaded by path.
+## console are placed in it). P2-680: with the full cockpit detail (spec `cabin_detail`) and the roof lining, the part
+## `interior_roof` (body/parts/cabin_roof.gd) under the pack's roof part, the visors hung under it. No class_name: loaded
+## by path.
 extends RefCounted
 
 const BodyPack := preload("res://vehicles/platform/body_pack.gd")
 const Geo := preload("res://vehicles/platform/pack_geo.gd")
 const Interior := preload("res://vehicles/platform/body/parts/interior.gd")
 const Sweep := preload("res://vehicles/platform/body/parts/sweep.gd")
+const Roof := preload("res://vehicles/platform/body/parts/cabin_roof.gd")
 
 const DOORS := ["door_fl", "door_fr", "door_rl", "door_rr"]
 ## The tub's damage block (as mule_suv.gd DAMAGE "interior": it never breaks off).
@@ -42,11 +45,29 @@ static func add(pack: Dictionary) -> Array[String]:
 		return out
 	var cz := float(spec.cz)
 	var order: Array = pack.order
+	# the roof lining under the pack's roof (P2-680); the visors hang under it, one before each front seat
+	var sc := lining_scan(pack, spec)
+	if not sc.is_empty():
+		var V: Dictionary = spec.visors
+		var sx := absf(float(spec.seats.front_x)) - 0.05
+		V["x"] = sx
+		V["y"] = minf(Roof.y_at(sc, sx, float(V.z) + cz), Roof.y_at(sc, -sx, float(V.z) + cz)) - 0.022
+		V["col"] = Roof.COL_LINING
 	var r := Interior.build(spec, order.size() + 1, Vector3(0.0, 0.0, cz))
 	_add(pack, "interior", r.levels, {"kind": "fixed"}, DAMAGE)
 	out.append("interior")
 	for k: String in r.mounts:
 		mounts[k] = r.mounts[k]
+	if not sc.is_empty():
+		var door_z := {}
+		for d: String in DOORS:
+			if parts.has(d):
+				var ab := BodyPack.part_aabb(parts[d])
+				door_z[d] = [ab.position.z, ab.end.z]
+		var sd: Vector3 = mounts.seat_driver.pos
+		var dome := (float(spec.seats.front_z) + float(spec.seats.rear_z)) * 0.5 + cz + 0.15
+		_add(pack, "interior_roof", Roof.levels(sc, order.size() + 1, 1.0 if sd.x >= 0.0 else -1.0, door_z, dome), {"kind": "fixed"}, DAMAGE)
+		out.append("interior_roof")
 	var cd: Dictionary = spec.door_cards
 	var ylo := float(cd.y[0])
 	var yhi := float(cd.y[1])
@@ -129,7 +150,30 @@ static func spec_of(pack: Dictionary) -> Dictionary:
 		"shelf": {"z": [shelf_z0, shelf_z1], "y": belt - 0.1, "x": wi - 0.04},
 		"visors": {"y": scr.end.y - 0.035, "z": scr.end.z + 0.06 - cz},
 		"door_cards": {"in_m": 0.07, "y": [floor_y + 0.08, belt - 0.03]},
+		# the cockpit view's detail (P2-680: stitches, dial rings and ticks, vanes, knobs, stalks, visor fittings)
+		"cabin_detail": true,
 	}
+
+
+## The roof lining's scan (cabin_roof.gd): out to the front doors' window frames, from the windscreen's top edge to the
+## tailgate's (or the rear glass's) front, over the belt. {} when the pack has no roof part.
+static func lining_scan(pack: Dictionary, spec: Dictionary) -> Dictionary:
+	var parts: Dictionary = pack.parts
+	var scr := BodyPack.part_aabb(parts.glass_screen)
+	var back := INF
+	for id: String in ["tailgate", "glass_rear"]:
+		if parts.has(id):
+			back = minf(back, BodyPack.part_aabb(parts[id]).position.z)
+	if not is_finite(back):
+		back = float(spec.cz) + float((spec.shelf.z as Array)[1])
+	var xh := float(spec.floor.x) + 0.02
+	var belt := float(pack.get("belt_y", float(spec.seats.hip_y) + 0.5))
+	# never under the front door glass's top edge (at the A pillars the roof's skin runs down past the side windows)
+	var gt := -INF
+	for id: String in ["glass_door_fl", "glass_door_fr"]:
+		if parts.has(id):
+			gt = maxf(gt, BodyPack.part_aabb(parts[id]).end.y - 0.02)
+	return Roof.scan(pack, xh, [scr.end.z + 0.02, back - 0.02], belt + 0.15, gt)
 
 
 static func _add(pack: Dictionary, id: String, levels: Array, mount: Dictionary, damage: Dictionary) -> void:

@@ -1,0 +1,335 @@
+{
+ "_doc": "Draft plan of batch B20 (AR-02 Udaan City hotel block, AR-03 Mehmaanpur) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-611 for the planner to add two batches ahead. Studies: harness/data/blueprints/india_gate_kartavya_path.json places ar02, ar03 and the batch delta b20_delta, held there like B8, B14 and B21 (decisions.md 2026-11-28, P2-607, P2-608, P2-610): neither zone has a drawn area and the prep lane may not draw one (a bake input); a place adds nothing to the bake, so studygate prints READY. Each fronts task draws its area with the B12-JP01-F area call and moves its place: B20-AR02-F (udaan_city_hotel_block), B20-AR03-F (mehmaanpur). Neither is in the pilot set: every fronts task waits for P2-580 (buildings and plots beyond the pilot) and P2-213 (the bake reads the final road map). Edge items: the Udaan City Metro gate (B20-AR02-E, with the Metro layer P7-009), the Mehmaanpur flyover and the Shiv Murti (B20-AR03-E, with the NH-48 roads P8-003 and the stand-in mass P2-558). Target frames: AR-02 dusk carries labelled stand-ins with a wanted line; every AR-03 content frame is a labelled stand-in (no free Mahipalpur photo on Commons; online search only, the owner takes no photos). Order: the props round first (it needs only the studies), then per zone fronts, anchor, dressing, life and the edge task, then lights for the batch and one gate. Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json AR-02, AR-03; board views ar02_, ar03_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B20",
+ "task": "P2-611",
+ "made": "2026-11-28",
+ "zones": [
+  "AR-02",
+  "AR-03"
+ ],
+ "estimate_h": {
+  "props": [
+   3,
+   4.5
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    2.5,
+    4
+   ],
+   "anchor": [
+    2,
+    3.5
+   ],
+   "dressing": [
+    1,
+    2
+   ],
+   "life": [
+    1,
+    2
+   ]
+  },
+  "edge": [
+   1.5,
+   2.5
+  ],
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2,
+   3
+  ],
+  "_note": "from the PD-02 pace and the B21 plan; ZONE_BATCHES.md row 20 gives 20.9 to 34.5 h for the batch; the neon board set and the porch carry most of their anchors; the Shiv Murti is a far landmark seen from 300 m and NH-48, so its model stays at the far tier"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-PROPS",
+   "type": "prop",
+   "title": "B20 delta props round: the hotel porch with its fountain, the LED edge lines, the street food cart, the neon hotel board set, the dhaba shed and the Shiv Murti, one critic batch",
+   "desc": "Batch B20 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/india_gate_kartavya_path.json b20_delta.props by their what lines and photos: hotel_porch_fountain, kit_led_edge_lines, dhaba_shed (code_parametric), cart_street_food, kit_neon_hotel_board, lm_shiv_murti (code_model). Register the two new room net cards of b20_delta.trades_new (hotel_lobby of udaan_city_hotel_block, dhaba of mehmaanpur: net and night) with assets.mjs, procedural placeholders until art arrives. No placement here. No real hotel or brand name copied (names from game/data/names/udaan_city_hotel_block.json and mehmaanpur.json). The Shiv Murti is a place of worship: no worshipper on the model, read from public ground only. Wanted photos named in b20_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage in day and night light and read (hotel_porch_fountain and lm_shiv_murti also at 10 m), with the fixed view it is judged in later named per kind (hotel_porch_fountain ar02_porch_fountain, kit_led_edge_lines ar02_night_pavement, cart_street_food ar02_night_pavement, kit_neon_hotel_board ar03_neon_wall, dhaba_shed ar03_dhaba_yard, lm_shiv_murti ar03_south_end); self-scores with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "The two new room net cards are registered requests (assets.mjs list prints them) with procedural placeholders; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-611"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR02-F",
+   "zone": "AR-02",
+   "type": "area",
+   "title": "AR-02 fronts and ground: the glass hotel blocks set back behind their plazas on the one way pair, the drawn area udaan_city_hotel_block",
+   "desc": "Fronts and ground from harness/data/blueprints/india_gate_kartavya_path.json ar02 (plots H1, H2, O1, S1, W1, V1, the section lanes). First: draw the area udaan_city_hotel_block (the B12-JP01-F area call), move the place ar02 out of india_gate_kartavya_path.json into harness/data/blueprints/udaan_city_hotel_block.json with its facts (ar02_*), rename udaan_city_hotel_block_layout_study.md to udaan_city_hotel_block_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. Glass blocks of 5 to 12 floors with kit_glass_tower, kit_roof_letters and kit_led_edge_lines, 20 to 40 m back behind plazas (fact ar02_set_back); the planted median of the pair (fact ar02_one_way_pair); the white cantonment wall at the north-east seam, no hotel past it (fact ar02_cantonment_seam); the site hoarding on S1.",
+   "accept": [
+    "studygate status AR-02 prints blueprint ok for udaan_city_hotel_block (output pasted); the bake runs clean",
+    "Fixed views ar02_avenue_east, ar02_avenue_west, ar02_night_pavement and ar02_top shot in day and read against the target frames of the zone; close views at 1.5 and 3 m of a plaza edge read",
+    "zone_ground --zone AR-02 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B20-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR02-A",
+   "zone": "AR-02",
+   "type": "landmark",
+   "title": "AR-02 anchor: the hotel porch with the fountain, the M36 lobby front and the service stairs",
+   "desc": "The anchor of harness/data/blueprints/india_gate_kartavya_path.json ar02: the porch of the hotel on plot H1 with its canopy, paved drive and fountain (hotel_porch_fountain, fact ar02_porch_fountain) at the AR.json place [-5.66, -3.175], palms and the red bed, the gate booth; the lobby seen through the doors (tex_room_udaan_city_hotel_block_hotel_lobby_net); the plain service stairs on the west side of H1 (kit_stair, [-5.7, -3.16]) for M36. Sightline porch_over_drive kept clear.",
+   "accept": [
+    "Fixed views ar02_porch_fountain and ar02_service_stairs shot in day and night and read: the fountain jets and the canopy over the drive, the lobby lit behind the glass, the stairs at the block side",
+    "Close views of the porch and the fountain basin at 1.5, 3 and 10 m read; no floating part, no z-fighting, the jets animate",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B20-AR02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR02-D",
+   "zone": "AR-02",
+   "type": "area",
+   "title": "AR-02 dressing: palms, hedges and lamps on the avenue, the boom gate, the service side and the night food carts by the counts",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json ar02.per100m (ring ar02_avenue, once groups ar02_porch, ar02_boom_gate, ar02_service_stairs, ar02_food_carts). The food carts stand only at night (cart_street_food, handcart, plot_cart_tea), on the pavement of O1; the boom and the guard hut at [-5.53, -3.215].",
+   "accept": [
+    "zone_report --zone AR-02 counts inside the ar02 ranges for the ring and every once group (output pasted)",
+    "Fixed views ar02_boom_gate and ar02_avenue_east shot in day and read: the gate, the hedges and palms by the counts, no parked line on the carriageway",
+    "Fixed view ar02_night_pavement shot at 22:00 and read: the carts on the pavement, none by day at 15:00; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B20-AR02-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR02-L",
+   "zone": "AR-02",
+   "type": "area",
+   "title": "AR-02 life: cabs at the porches, crew with trolley bags, the night crowd at the carts",
+   "desc": "Life by zone_views.json AR-02 rows: add the traffic zone in game/data/traffic/zones.json and life.home (cabs at the porches, a few cars, M36 traffic on the gate road; doormen, crew and travellers at the porches; the crowd at the food carts at night).",
+   "accept": [
+    "zone_people.js AR-02: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "zone_life.js AR-02 runs green; fixed views ar02_night_pavement and ar02_porch_fountain shot at 22:00 and read",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B20-AR02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR02-E",
+   "zone": "AR-02",
+   "type": "area",
+   "title": "AR-02 edge: the Udaan City Airport Express gate and the gate road from the junction to the boom",
+   "desc": "The edge item B20 owns for AR-02 (ZONE_BATCHES.md stations): the Udaan City Metro gate (AR.json metroGates [-5.766, -3.404], 155 m south-west of the box, built false) as an enterable station gate with its white canopy over glass on a paved forecourt (udaan_city_hotel_block.md C5, form only), and the gate road R0756 dressed from the junction under the flyover to the boom (the M36 route m36-udaan), on the signed map (no road moved).",
+   "accept": [
+    "Fixed view ar02_metro_road shot in day and night and read: the canopy and the forecourt at the end of the road, no seam at the box edge",
+    "The gate shot at 3 and 10 m in day and night and read; fixed view ar02_boom_gate shot in day and read with the road dressed to the boom",
+    "Tests and the zone scenarios green, 0 console errors; no road moved (final_network.json unchanged)"
+   ],
+   "deps": [
+    "B20-AR02-F",
+    "P7-009"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR03-F",
+   "zone": "AR-03",
+   "type": "area",
+   "title": "AR-03 fronts and ground: the narrow hotel fronts on Mehmaanpur, the hotel backs on the colony lanes, the drawn area mehmaanpur",
+   "desc": "Fronts and ground from harness/data/blueprints/india_gate_kartavya_path.json ar03 (plots N1, N2, T1, B1, S1, F1, the section lanes). First: draw the area mehmaanpur (the B12-JP01-F area call), move the place ar03 out of india_gate_kartavya_path.json into harness/data/blueprints/mehmaanpur.json with its facts (ar03_*), rename mehmaanpur_layout_study.md to mehmaanpur_layout.md, point zone_views.json, its board views and its target board entry at the new area. Merge main first; bake once at the end. Concrete frame fronts of 4 to 6 floors on plots of 6 to 10 m with no setback (fact ar03_no_setback), plaster, tile, tanks and hoardings on top, kit_upboards on the fronts; wires over the strip and the lanes only; the dhaba yard left open on bare ground (D1); neon thins to plain shops within 80 m at the south end (S1).",
+   "accept": [
+    "studygate status AR-03 prints blueprint ok for mehmaanpur (output pasted); the bake runs clean",
+    "Fixed views ar03_strip_north, ar03_travel_agents, ar03_back_lane and ar03_top shot in day and read against the target frames of the zone (every content frame a stand-in); close views at 1.5 and 3 m of a hotel front read",
+    "zone_ground --zone AR-03 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed fronts with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B20-PROPS",
+    "P2-580",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR03-A",
+   "zone": "AR-03",
+   "type": "landmark",
+   "title": "AR-03 anchor: the wall of neon hotel names and the dhaba hub",
+   "desc": "The anchor of harness/data/blueprints/india_gate_kartavya_path.json ar03: the wall of neon hotel names on plot N1 at [-5.355, -3.71] (kit_neon_hotel_board on every front, led_string_facade, kit_glow, fact ar03_neon_wall), boards on both sides of the strip; and the hub: the dhaba shed on plot D1 at [-5.3, -3.765] (dhaba_shed, dhaba_bench_set, tandoor_kebab_grill, fact ar03_dhaba_hub) with tex_room_mehmaanpur_dhaba_net. Sightline neon_wall_down_strip kept clear.",
+   "accept": [
+    "Fixed views ar03_neon_wall and ar03_strip_north shot in day and night and read: the boards stacked floor over floor, the roof neon on at night without blown-out glow",
+    "Fixed view ar03_dhaba_yard shot in day and night and read; close views of a board stack and the dhaba counter at 1.5 and 3 m read, no floating part, no z-fighting",
+    "Tests and the zone scenarios green, 0 console errors; self-scores with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B20-AR03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR03-D",
+   "zone": "AR-03",
+   "type": "area",
+   "title": "AR-03 dressing: vans and scooters at the kerb, wires, tea stalls, the travel agents' boards and the junction under the deck by the counts",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json ar03.per100m (rings ar03_strip and ar03_lanes, once groups ar03_neon_wall, ar03_dhaba, ar03_travel_agents, ar03_flyover_under).",
+   "accept": [
+    "zone_report --zone AR-03 counts inside the ar03 ranges for both rings and every once group (output pasted)",
+    "Fixed views ar03_travel_agents and ar03_flyover_under shot in day and read: the boards, the vans nose to tail, barriers and cabs under the deck by the counts",
+    "Fixed view ar03_back_lane shot in day and read: scooters and vans in the lane, the booms at the AR.json closures; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B20-AR03-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR03-L",
+   "zone": "AR-03",
+   "type": "area",
+   "title": "AR-03 life: cabs, shuttles and scooters on the strip, travellers with bags in the road, riders at the dhaba at night",
+   "desc": "Life by zone_views.json AR-03 rows: add the traffic zone in game/data/traffic/zones.json and life.home (autos, scooters and shuttles on the strip, no cars on AR-M1; cabs at the junction; travellers with trolley bags walking in the road; delivery riders at the dhaba, most from 22:00; M21 starts at the dhaba).",
+   "accept": [
+    "zone_people.js AR-03: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "zone_life.js AR-03 runs green; fixed views ar03_neon_wall and ar03_dhaba_yard shot at 22:00 and read",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B20-AR03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-AR03-E",
+   "zone": "AR-03",
+   "type": "area",
+   "title": "AR-03 edge: the Mehmaanpur flyover underside over the junction and the Shiv Murti beside NH-48",
+   "desc": "The edge items B20 owns for AR-03 (ZONE_BATCHES.md structures and landmarks): the Mehmaanpur flyover (AR.json interchanges [-5.44, -3.63], 400 m, +8 m; the deck and piers from the flyover kits) dressed underneath with barriers, lamps and the painted edge (fact ar03_flyover_deck); and the Shiv Murti at [-5.62, -4.29], 314 m south-west of the box (lm_shiv_murti in place of the P2-558 stand-in mass) on its plinth in a walled yard by NH-48. Respect rule: public ground only, no worshipper a subject.",
+   "accept": [
+    "Fixed views ar03_flyover_under and ar03_slip_ramp shot in day and night and read: the deck 8 m up on its piers, barriers and lamps, no seam at the ramp foot; the clearance check deck over the junction passes",
+    "Fixed view ar03_south_end shot in day and night and read: the statue over the roofs; the statue shot at 10 m from NH-48 and read",
+    "Tests and the zone scenarios green, 0 console errors; no road moved (final_network.json unchanged)"
+   ],
+   "deps": [
+    "B20-AR03-F",
+    "P8-003",
+    "P2-558"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-LIGHTS",
+   "type": "area",
+   "title": "B20 lights by the hour: the lit glass blocks and their LED lines, the porch and the fountain, the night carts, the neon wall and the dhaba",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): in AR-02 the blocks lit from inside with warm LED edge lines and lit roof marks, the porch canopy and the fountain lit from below, bulbs on the food carts, the white lamp heads of the avenue; in AR-03 the roof neon and the stacked boards flickering on at dusk, string lights, sodium lamps on the strip, the tube light of the dhaba, the flyover lamps overhead. AR-02 dusk and every AR-03 light are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views ar02_porch_fountain, ar02_night_pavement, ar03_neon_wall and ar03_dhaba_yard shot at 19:00 and 22:00 and read: lamps and neon on, no blown-out glow, the porch and the neon wall the brightest places of their zones",
+    "The top views ar02_top and ar03_top shot at 22:00 and read: the lit blocks and their edge lines, the neon strip under the dark flyover",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B20-AR02-L",
+    "B20-AR03-L",
+    "B20-AR02-A",
+    "B20-AR03-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B20",
+   "ref": "B20-GATE",
+   "type": "audit",
+   "title": "B20 zone gate: AR-02 and AR-03, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here: the Udaan City Metro gate (B20-AR02-E), the Mehmaanpur flyover and the Shiv Murti (B20-AR03-E). The stand-ins (AR-02 dusk, every AR-03 light) are shown to the owner. A zone that fails goes to a second round alone. With B20 every place of Act 2 is at the bar (ZONE_BATCHES.md).",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (AR-02: ar02_top, ar02_porch_fountain, ar02_avenue_east, ar02_avenue_west, ar02_boom_gate, ar02_night_pavement, ar02_service_stairs, ar02_metro_road; AR-03: ar03_top, ar03_neon_wall, ar03_strip_north, ar03_dhaba_yard, ar03_travel_agents, ar03_flyover_under, ar03_back_lane, ar03_slip_ramp, ar03_south_end) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_life.js and zone_people.js for AR-02 and AR-03",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final AR-02, AR-03 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B20-LIGHTS",
+    "B20-AR02-E",
+    "B20-AR03-E"
+   ]
+  }
+ ]
+}

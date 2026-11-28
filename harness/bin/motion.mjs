@@ -21,15 +21,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 function opt(args, k, d = null) { const i = args.indexOf(k); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; }
 function log(...a) { console.log('motion:', ...a); }
 
-/** The plate files of an edit: <plate id> -> {file, mattes, frames}, from the plates.json of the main and build renders. */
+/** The plate files of an edit: <plate id> -> {file, mattes, frames, fps, audio (the game sound stem, P2-490)}, from the plates.json of the main and build renders. */
 export function plateFilesOf(raw, dir, { landscape = false, date = path.basename(dir) } = {}) {
   const out = {};
   for (const [pid, p] of Object.entries(raw.plates || {})) {
     const pj = path.join(workDir(dir, { landscape, build: p.build }), 'plates.json');
     if (!fs.existsSync(pj)) throw new Error(`plate ${pid}: no ${path.relative(ROOT, pj)} (run reel.mjs plates ${date}${landscape ? ' --landscape' : ''}${p.build ? ` --build ${p.build}` : ''})`);
-    const s = JSON.parse(fs.readFileSync(pj, 'utf8')).shots.find((x) => x.id === p.shot);
+    const pl = JSON.parse(fs.readFileSync(pj, 'utf8'));
+    const s = pl.shots.find((x) => x.id === p.shot);
     if (!s) throw new Error(`plate ${pid}: no shot ${p.shot} in ${path.relative(ROOT, pj)}`);
-    out[pid] = { file: path.join(ROOT, s.clip), mattes: Object.fromEntries(s.mattes.map((m) => [m.id, path.join(ROOT, m.clip)])), frames: s.frames };
+    out[pid] = { file: path.join(ROOT, s.clip), mattes: Object.fromEntries(s.mattes.map((m) => [m.id, path.join(ROOT, m.clip)])), frames: s.frames, fps: pl.fps || 60, audio: s.audio ? path.join(ROOT, s.audio) : null };
   }
   return out;
 }
@@ -43,7 +44,7 @@ async function main(argv) {
   const editFile = opt(args, '--edit') ? path.resolve(opt(args, '--edit')) : path.join(dir, 'edit.json');
   const raw = JSON.parse(fs.readFileSync(editFile, 'utf8'));
   const plateFiles = plateFilesOf(raw, dir, { landscape, date });
-  const v = validateEdit(raw, Object.keys(plateFiles), Object.fromEntries(Object.entries(plateFiles).map(([id, p]) => [id, p.frames / 60])));
+  const v = validateEdit(raw, Object.keys(plateFiles), Object.fromEntries(Object.entries(plateFiles).map(([id, p]) => [id, p.frames / p.fps])));
   for (const wn of v.warnings) log(`warning: ${wn}`);
   if (v.errors.length) { log(`FAIL edit.json:\n  ${v.errors.join('\n  ')}`); return 1; }
   const edit = resolveEdit(raw);
