@@ -120,7 +120,7 @@ func spawn(path: int, s: float, dir: float, speed: float, side: float) -> int:
 	w_held[i] = 0
 	w_rate[i] = 1
 	var at0 := point(path, s, lat)
-	at0.y = ground_y(path, s, lat)
+	at0.y = height_at(path, s, lat, at0.x, at0.z)
 	w_true[i] = at0
 	w_pos[i] = at0
 	w_head[i] = heading(path, s, dir)
@@ -443,11 +443,18 @@ func _move(i: int, dt: float) -> void:
 	# (P2-659) on the ground where the drawn point stands, a step taken where its edge is: the height of the walk grid
 	# between cells (ground_y), at the frame's point moved by how far the drawn point is off it. It used to follow the
 	# nearer cell's height at 1.2 m/s, which held a walker 0.19 m over the paving at the Sis Ganj gate step
+	# (P2-671) and on a stair finer than the grid, the ground ray's height there (height_at)
 	var off := Vector2(flat.x - now.x, flat.y - now.z)
 	var y := now.y
+	var ds := s
+	var dl := lat
 	if off.length_squared() > 1e-4:
 		var d := tangent(path, s)
-		y = ground_y(path, s + off.dot(d), lat + off.dot(Vector2(d.y, -d.x)))
+		ds = s + off.dot(d)
+		dl = lat + off.dot(Vector2(d.y, -d.x))
+		y = ground_y(path, ds, dl)
+	if ground_ray.is_valid() and stepped(path, ds, dl):
+		y = height_at(path, ds, dl, flat.x, flat.y)
 	var next := Vector3(flat.x, y, flat.y)
 	var step_v := Vector2(next.x - w_pos[i].x, next.z - w_pos[i].z)
 	if step_v.length() > 0.25 * dt:

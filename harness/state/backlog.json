@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T03:25:21.330Z",
+  "updated": "2026-11-28T03:45:26.643Z",
   "phases": [
     {
       "id": "P0",
@@ -25906,7 +25906,9 @@
       "kind": "fix",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "P2-671 found cross_w measures 0.002 m on free cells in the sweep; different cause. Also from P2-671: fronts_n near x 819, z -4350.5 the walker ground is 232.9 to 233.26 while the plot is 222.34: a path may run over a roof; look by eye."
+      ],
       "created": "2026-11-28T01:27:35.489Z",
       "type": "bug"
     },
@@ -25977,12 +25979,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T01:57:46.968Z",
       "type": "bug",
-      "started": "2026-11-28T01:58:02.607Z"
+      "started": "2026-11-28T01:58:02.607Z",
+      "done": "2026-11-28T03:45:09.624Z",
+      "summary": "Sis Ganj gate is a stair flight (0.40 m treads) finer than the 0.5 m walk grid: find_edge now samples between cells and marks rough pairs, and height_at casts one ground ray at the walker's point only near steps or rough ground. Before: zone_pd02_gate_steps FAIL worst 0.172 m; after OK worst 0 m, PD-02 sweep worst 0.024 m; walk_ground worst 0.013 m over 80 checks. Also unblocks main: tools/beacons/build.ts cast for @types/node 26.6.6, tileset.test (sedan_sultan default) and shimmer.test (31 coverage views). Checked (orchestrator, merged with main, new tiles): zone_pd02_gate_steps and zone_pd02_crowd_near 2/2 ok, typecheck ok, the two vitest files 54 passed, full Godot suite 550 passed. Builder: crowd_near flakecheck 3/3.",
+      "commit": "5b6adf728"
     },
     {
       "id": "P2-672",
