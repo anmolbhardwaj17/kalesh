@@ -221,6 +221,8 @@ export interface ProfileStats {
   classes: { drawn: number[]; profile: number[] };
   /** Draws held down by a footprint too small to carry them. */
   capped: number;
+  /** (P2-657) Draws in a zone whose floor cap is under the profile's p90: not in `drawn` nor the check. */
+  zoneHeld: number;
   p10: number;
   p50: number;
   p90: number;
@@ -305,7 +307,7 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
     const stray = zones?.strayKey(p.centre.x, p.centre.z);
     const own = zones?.zoneAt(p.centre.x, p.centre.z);
     const home = (stray ? views.get(stray) : undefined) ?? (own ? views.get(`rule:${own.archetype}`) : undefined);
-    const d = draftParcel(p, sampler.weightsAt(p.centre.x, p.centre.z, true), views, home && home.mix.length ? home : fallbackView, allowAt(p.centre.x, p.centre.z));
+    const d = draftParcel(p, sampler.weightsAt(p.centre.x, p.centre.z, true), views, home && home.mix.length ? home : fallbackView, allowAt(p.centre.x, p.centre.z), own?.maxFloors ?? null);
     drafts.push(d);
     const id = tileId(p.tx, p.tz);
     let g = draftsBy.get(id);
@@ -496,7 +498,7 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
   let tagged = 0;
   let tagMax = 0;
   let tagOver = 0;
-  const per = new Map<string, { shells: number; free: number[]; all: number[]; capped: number; types: Map<string, number> }>();
+  const per = new Map<string, { shells: number; free: number[]; all: number[]; capped: number; zoneHeld: number; types: Map<string, number> }>();
   for (const p of parcels) {
     const sh = shellOf.get(p.id);
     if (!sh) continue;
@@ -512,10 +514,11 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
       if (diff > 1) tagOver++;
     }
     let s = per.get(bp.profile);
-    if (!s) per.set(bp.profile, (s = { shells: 0, free: [], all: [], capped: 0, types: new Map() }));
+    if (!s) per.set(bp.profile, (s = { shells: 0, free: [], all: [], capped: 0, zoneHeld: 0, types: new Map() }));
     s.shells++;
     s.types.set(bp.type, (s.types.get(bp.type) ?? 0) + 1);
-    if (bp.from === 'profile') {
+    if (bp.from === 'profile' && bp.zoneHeld) s.zoneHeld++;
+    else if (bp.from === 'profile') {
       const view = views.get(bp.profile) as ProfileView;
       s.all.push(bp.floors);
       if (bp.capped) s.capped++;
@@ -524,7 +527,7 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
   }
   const profiles: ProfileStats[] = [];
   for (const key of [...per.keys()].sort()) {
-    const s = per.get(key) as { shells: number; free: number[]; all: number[]; capped: number; types: Map<string, number> };
+    const s = per.get(key) as { shells: number; free: number[]; all: number[]; capped: number; zoneHeld: number; types: Map<string, number> };
     const view = views.get(key) as ProfileView;
     const hist = (list: readonly number[]): number[] => {
       const h: number[] = [];
@@ -557,7 +560,7 @@ export function generateCity(plan: ParcelPlan, ground: (x: number, z: number) =>
     let entropy = 0;
     for (const n of s.types.values()) entropy -= (n / s.shells) * Math.log2(n / s.shells);
     profiles.push({
-      key, shells: s.shells, free: s.free.length, distance: dist(s.free), drawn: s.all.length, histogram: hist(s.all), distanceAll: dist(s.all), classDiff: r3(classDiff), classes, capped: s.capped, p10: q(0.1), p50: q(0.5), p90: q(0.9),
+      key, shells: s.shells, free: s.free.length, distance: dist(s.free), drawn: s.all.length, histogram: hist(s.all), distanceAll: dist(s.all), classDiff: r3(classDiff), classes, capped: s.capped, zoneHeld: s.zoneHeld, p10: q(0.1), p50: q(0.5), p90: q(0.9),
       types, topType: types[0]?.[0] ?? '', topShare: types[0]?.[1] ?? 0, mixTop: view.mix.reduce((m, [, w]) => Math.max(m, w), 0), entropyBits: Math.round(entropy * 100) / 100,
     });
   }

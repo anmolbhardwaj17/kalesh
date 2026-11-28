@@ -3571,5 +3571,772 @@
     }
    }
   }
+ },
+ "GG-01": {
+  "_note": "Cyber Adda (P2-602, block sheet: glass towers, food court; anchor the open-air stage in the court). box_km: the GG-01 tiles -28_25 and -27_25 (x -7 to -6.5, y -6.5 to -6.25), not in the pilot set. The court is the Cyber Adda walk in the east tile; the west tile is the Underpass road and office plots under the Rapid Metro loop. Kept in area jantar_mantar until B22-GG01-F draws cyber_adda. The study: jantar_mantar.json place gg01. Check: node tools/plots/zone_ground.mjs --zone GG-01.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -7,
+   -6.5,
+   -6.5,
+   -6.25
+  ],
+  "views": [
+   [
+    "gg01_top",
+    -6118.4,
+    6842.2,
+    -1,
+    320
+   ],
+   [
+    "gg01_stage",
+    -6078.4,
+    6786.1,
+    307,
+    1.7
+   ],
+   [
+    "gg01_walkway",
+    -6051.4,
+    6798.4,
+    295,
+    1.7
+   ],
+   [
+    "gg01_bar_row",
+    -6083.4,
+    6783.8,
+    132,
+    1.7
+   ],
+   [
+    "gg01_court_gate",
+    -6043.2,
+    6819.2,
+    348,
+    1.7
+   ],
+   [
+    "gg01_tower_road",
+    -6078.4,
+    6922.4,
+    23,
+    1.7
+   ],
+   [
+    "gg01_cab_bay",
+    -6073.2,
+    6737.2,
+    175,
+    1.4
+   ],
+   [
+    "gg01_viaduct_west",
+    -6308.4,
+    6779.2,
+    233,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-01 rings yet: the GG-01 dressing task draws gg01_court along both edges of the Cyber Adda walk and gg01_road along DLF Tower 10th Road and the west streets. Lengths from final_network.json in the zone tiles.",
+   "gg01_court": {
+    "group": "court",
+    "m": 107
+   },
+   "gg01_road": {
+    "group": "road",
+    "m": 1486
+   }
+  },
+  "places": [
+   "gg01_stage",
+   "gg01_court_gate"
+  ],
+  "report": {
+   "blueprint": "gg01",
+   "file": "harness/reports/zones/GG-01_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-01 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint gg01 per100m.life names the evidence), none from the golden Chowk",
+   "row7": {
+    "no_car": {
+     "ring": "gg01_court",
+     "deny": [
+      "car"
+     ],
+     "_note": "the Cyber Adda walk f1117762899 is 3.5 m, access car false (foot and scooter)"
+    }
+   },
+   "row10": {
+    "views": {
+     "gg01_stage": "court",
+     "gg01_walkway": "court",
+     "gg01_bar_row": "court",
+     "gg01_court_gate": "road",
+     "gg01_tower_road": "road",
+     "gg01_cab_bay": "road",
+     "gg01_viaduct_west": "road"
+    },
+    "_ranges": "[min, max] people in view: office crowds at lunch, the court full from 19:00 to past midnight, guards at the bar doors (cyber_adda_layout_study.md, cyber_adda.md); night gg01_night_p1 (2019-11-18), gg01_night_p2 (2026-10-02); day STAND-IN gg01_day_p1 (2013)",
+    "ranges": {
+     "day": {
+      "court": [
+       4,
+       25,
+       1
+      ],
+      "road": [
+       1,
+       8,
+       0
+      ]
+     },
+     "dusk": {
+      "court": [
+       10,
+       40,
+       3
+      ],
+      "road": [
+       2,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "court": [
+       15,
+       60,
+       5
+      ],
+      "road": [
+       2,
+       12,
+       1
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GG-02": {
+  "_note": "Cyber City towers and Tower 9 (P2-602, block sheet: glass towers; anchor Tower 9, the one with the blue crown). box_km [-6.75, -6.25, -6.5, -5.75] is the hull of the GG-02 tiles -27_24, -26_24, -26_25, -26_23 (an L): its corners -27_23 and -27_25 are not GG-02 (-27_25 is GG-01), so every view stands in a GG-02 tile. Not in the pilot set. Kept in area jantar_mantar until B22-GG02-F draws cyber_city_towers. The study: jantar_mantar.json place gg02. Check: node tools/plots/zone_ground.mjs --zone GG-02.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -6.75,
+   -6.25,
+   -6.5,
+   -5.75
+  ],
+  "views": [
+   [
+    "gg02_top",
+    -5928.4,
+    6647.2,
+    -1,
+    320
+   ],
+   [
+    "gg02_tower9",
+    -6008.4,
+    6625.2,
+    157,
+    1.7
+   ],
+   [
+    "gg02_ramp",
+    -5948.4,
+    6710.4,
+    351,
+    1.7
+   ],
+   [
+    "gg02_cyber_city_road",
+    -5878.4,
+    6722.6,
+    306,
+    1.4
+   ],
+   [
+    "gg02_metro_gate",
+    -6123.4,
+    6566.2,
+    2,
+    1.7
+   ],
+   [
+    "gg02_service_lane",
+    -6014.4,
+    6663.2,
+    306,
+    1.7
+   ],
+   [
+    "gg02_rooftop_bar",
+    -5983.4,
+    6685.2,
+    164,
+    1.7
+   ],
+   [
+    "gg02_jhatpat_mouth",
+    -5773.4,
+    6783.2,
+    79,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-02 rings yet: the GG-02 dressing task draws gg02_road along both footways of the Cyber City road and gg02_service along the service roads. Lengths from final_network.json in the zone tiles.",
+   "gg02_road": {
+    "group": "road",
+    "m": 583
+   },
+   "gg02_service": {
+    "group": "service",
+    "m": 1731
+   }
+  },
+  "places": [
+   "gg02_tower9",
+   "gg02_metro_gate"
+  ],
+  "report": {
+   "blueprint": "gg02",
+   "file": "harness/reports/zones/GG-02_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-02 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint gg02 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "gg02_tower9": "footpath",
+     "gg02_ramp": "service",
+     "gg02_cyber_city_road": "road",
+     "gg02_metro_gate": "footpath",
+     "gg02_service_lane": "service",
+     "gg02_rooftop_bar": "service",
+     "gg02_jhatpat_mouth": "service"
+    },
+    "_ranges": "[min, max] people in view: office crowds at 9:00 and 18:00, an empty estate at night with guards (cyber_city_towers_layout_study.md); day gg02_day_p1 (2019-09-13), gg02_day_p3 (2022-03-24); dusk and night STAND-IN",
+    "ranges": {
+     "day": {
+      "footpath": [
+       2,
+       15,
+       1
+      ],
+      "service": [
+       1,
+       8,
+       1
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "dusk": {
+      "footpath": [
+       4,
+       25,
+       2
+      ],
+      "service": [
+       2,
+       10,
+       1
+      ],
+      "road": [
+       0,
+       6,
+       0
+      ]
+     },
+     "night": {
+      "footpath": [
+       0,
+       6,
+       1
+      ],
+      "service": [
+       0,
+       5,
+       1
+      ],
+      "road": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GG-03": {
+  "_note": "Jhatpat Gali (P2-602, block sheet: service lane behind towers; anchor fifty parked delivery bikes). box_km: the GG-03 tile -25_24 (x -6.25 to -6, y -6.25 to -6), not in the pilot set. The drawn street GG-J1 and the real pair of service lanes that takes the name; the Rapid Metro viaduct crosses the east side. Kept in area jantar_mantar until B22-GG03-F draws jhatpat_gali. The study: jantar_mantar.json place gg03. Check: node tools/plots/zone_ground.mjs --zone GG-03.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -6.25,
+   -6,
+   -6.25,
+   -6
+  ],
+  "views": [
+   [
+    "gg03_top",
+    -5503.4,
+    6592.2,
+    -1,
+    320
+   ],
+   [
+    "gg03_bike_park",
+    -5528.4,
+    6624.4,
+    32,
+    1.7
+   ],
+   [
+    "gg03_tea_stall",
+    -5496.4,
+    6542.2,
+    198,
+    1.7
+   ],
+   [
+    "gg03_gali_west",
+    -5578.4,
+    6664.2,
+    48,
+    1.7
+   ],
+   [
+    "gg03_shop_row",
+    -5477.8,
+    6527.2,
+    212,
+    1.7
+   ],
+   [
+    "gg03_cart_corner",
+    -5506.7,
+    6602.2,
+    230,
+    1.7
+   ],
+   [
+    "gg03_viaduct",
+    -5463.3,
+    6487.2,
+    143,
+    1.7
+   ],
+   [
+    "gg03_tower_wall",
+    -5568.4,
+    6655.2,
+    228,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-03 rings yet: the GG-03 dressing task draws gg03_gali along both edges of Jhatpat Gali and the pair. Lengths from final_network.json in the zone tile.",
+   "gg03_gali": {
+    "group": "gali",
+    "m": 487
+   }
+  },
+  "places": [
+   "gg03_bike_park",
+   "gg03_tea_stall"
+  ],
+  "report": {
+   "blueprint": "gg03",
+   "file": "harness/reports/zones/GG-03_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-03 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint gg03 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "gg03_bike_park": "gali",
+     "gg03_tea_stall": "gali",
+     "gg03_gali_west": "gali",
+     "gg03_shop_row": "gali",
+     "gg03_cart_corner": "gali",
+     "gg03_viaduct": "gali",
+     "gg03_tower_wall": "gali"
+    },
+    "_ranges": "[min, max] people in view: riders waiting all day and most of the night, peaks at lunch and dinner orders (jhatpat_gali_layout_study.md, the block sheet purpose); day gg03_day_p1 to p5 (2018-11-11, old); dusk and night STAND-IN",
+    "ranges": {
+     "day": {
+      "gali": [
+       4,
+       20,
+       1
+      ]
+     },
+     "dusk": {
+      "gali": [
+       8,
+       30,
+       2
+      ]
+     },
+     "night": {
+      "gali": [
+       6,
+       25,
+       1
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GG-04": {
+  "_note": "Mall Mile (P2-603, block sheet: malls on a main road; anchor the Metro station bridging the road; interior one mall atrium, ground floor). box_km: the GG-04 tiles -26_26 and -25_26 (x -6.5 to -6, y -6.75 to -6.5), not in the pilot set. MG Road H003 and the mall lane GG-M1 under the Yellow Line viaduct (GG-L2). Kept in area jantar_mantar until B23-GG04-F draws mall_mile. The study: jantar_mantar.json place gg04. Check: node tools/plots/zone_ground.mjs --zone GG-04.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -6.5,
+   -6,
+   -6.75,
+   -6.5
+  ],
+  "views": [
+   [
+    "gg04_top",
+    -5598.4,
+    7107.2,
+    -1,
+    320
+   ],
+   [
+    "gg04_station",
+    -5593.4,
+    7167.2,
+    57,
+    1.7
+   ],
+   [
+    "gg04_auto_queue",
+    -5583.4,
+    7135.7,
+    83,
+    1.7
+   ],
+   [
+    "gg04_mall_atrium",
+    -5478.4,
+    7122.7,
+    289,
+    1.7
+   ],
+   [
+    "gg04_mall_row",
+    -5468.4,
+    7153.7,
+    261,
+    1.7
+   ],
+   [
+    "gg04_mg_drive",
+    -5798.4,
+    7185.7,
+    83,
+    1.4
+   ],
+   [
+    "gg04_viaduct_lot",
+    -5643.4,
+    7145.7,
+    257,
+    1.7
+   ],
+   [
+    "gg04_metro_gate",
+    -5547.4,
+    7052.2,
+    174,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-04 rings yet: the GG-04 dressing task draws gg04_mall along both edges of the mall lane GG-M1 and gg04_road along MG Road and the lane GG-M2. Lengths from final_network.json in the zone tiles.",
+   "gg04_mall": {
+    "group": "mall",
+    "m": 305
+   },
+   "gg04_road": {
+    "group": "road",
+    "m": 666
+   }
+  },
+  "places": [
+   "gg04_station",
+   "gg04_auto_stand",
+   "gg04_atrium"
+  ],
+  "report": {
+   "blueprint": "gg04",
+   "file": "harness/reports/zones/GG-04_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-04 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint gg04 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "gg04_station": "road",
+     "gg04_auto_queue": "mall",
+     "gg04_mall_atrium": "mall",
+     "gg04_mall_row": "road",
+     "gg04_mg_drive": "road",
+     "gg04_viaduct_lot": "mall",
+     "gg04_metro_gate": "mall"
+    },
+    "_ranges": "[min, max] people in view: people walking on the road edge and at the stair, shoppers at the doors, auto drivers (mall_mile_layout_study.md, mall_mile.md C1, C2); day gg04_day_p1 (2019-08-23), gg04_day_p2 (2019-11-14); night gg04_night_p1 (2017, the lit court); dusk STAND-IN",
+    "ranges": {
+     "day": {
+      "mall": [
+       4,
+       20,
+       1
+      ],
+      "road": [
+       2,
+       12,
+       0
+      ]
+     },
+     "dusk": {
+      "mall": [
+       6,
+       25,
+       2
+      ],
+      "road": [
+       2,
+       14,
+       0
+      ]
+     },
+     "night": {
+      "mall": [
+       3,
+       18,
+       1
+      ],
+      "road": [
+       1,
+       8,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GG-H1": {
+  "_note": "Sector 99A (P2-603, block sheet: unfinished sectors; anchor a tower crane lit at night; interior the tanker yard). Reach H, a drive-through hero strip: 4 drive views at 1.4 m in a car and a top view, judged at driving speed; no walk density. box_km: the GG-H1 tiles -29_28, -29_27, -28_28, -28_27 (x -7.25 to -6.75, y -7.25 to -6.75), not in the pilot set. Kept in area jantar_mantar until B23-GGH1-F draws sector_99a. The study: jantar_mantar.json place ggh1. Check: node tools/plots/zone_ground.mjs --zone GG-H1.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -7.25,
+   -6.75,
+   -7.25,
+   -6.75
+  ],
+  "views": [
+   [
+    "ggh1_top",
+    -6378.4,
+    7467.2,
+    -1,
+    320
+   ],
+   [
+    "ggh1_mg_drive",
+    -6176.9,
+    7406.7,
+    239,
+    1.4
+   ],
+   [
+    "ggh1_sector_entry",
+    -6393.4,
+    7527.2,
+    335,
+    1.4
+   ],
+   [
+    "ggh1_crane_road",
+    -6508.4,
+    7343.2,
+    137,
+    1.4
+   ],
+   [
+    "ggh1_tanker_yard",
+    -6528.4,
+    7402.2,
+    216,
+    1.4
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-H1 ring yet: the GG-H1 dressing task draws ggh1_road along both edges of MG Road, Sector 99A, the dirt track and Jacaranda Marg in the box. Length from final_network.json in the zone tiles.",
+   "ggh1_road": {
+    "group": "road",
+    "m": 1420
+   }
+  },
+  "places": [
+   "ggh1_crane",
+   "ggh1_tanker_yard"
+  ],
+  "report": {
+   "blueprint": "ggh1",
+   "file": "harness/reports/zones/GG-H1_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-H1 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone, judged at driving speed; every number from its own photos (blueprint ggh1 per100m.life names the evidence)",
+   "row10": {
+    "views": {
+     "ggh1_mg_drive": "road",
+     "ggh1_sector_entry": "road",
+     "ggh1_crane_road": "road",
+     "ggh1_tanker_yard": "road"
+    },
+    "_ranges": "[min, max] people in view: a few workers on the verge by day, none by night (sector_99a.md Vendors and street life; ggh1_day_p1, ggh1_day_p3); dusk and night STAND-IN",
+    "ranges": {
+     "day": {
+      "road": [
+       0,
+       6,
+       0
+      ]
+     },
+     "dusk": {
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "night": {
+      "road": [
+       0,
+       2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GG-H2": {
+  "_note": "Border Naka (P2-603, block sheet: state border post; anchor the toll gantry; no interior). Reach H, a drive-through hero strip: 4 drive views at 1.4 m in a car and a top view, judged at driving speed; no walk density (NH-48 is foot false). box_km: the GG-H2 tile -25_20 (x -6.25 to -6, y -5.25 to -5), not in the pilot set. Kept in area jantar_mantar until B23-GGH2-F draws border_naka. The study: jantar_mantar.json place ggh2. Check: node tools/plots/zone_ground.mjs --zone GG-H2.",
+  "area": "jantar_mantar",
+  "box_km": [
+   -6.25,
+   -6,
+   -5.25,
+   -5
+  ],
+  "views": [
+   [
+    "ggh2_top",
+    -5543.4,
+    5597.2,
+    -1,
+    320
+   ],
+   [
+    "ggh2_approach_north",
+    -5525.9,
+    5487.2,
+    190,
+    1.4
+   ],
+   [
+    "ggh2_liquor_row",
+    -5539.9,
+    5637.2,
+    148,
+    1.4
+   ],
+   [
+    "ggh2_police_post",
+    -5573.9,
+    5692.2,
+    18,
+    1.4
+   ],
+   [
+    "ggh2_exit_north",
+    -5555.4,
+    5517.2,
+    1,
+    1.4
+   ]
+  ],
+  "rings": {
+   "_note": "No GG-H2 ring yet: the GG-H2 dressing task draws ggh2_road along both carriageways of NH-48 in the tile. Length from final_network.json.",
+   "ggh2_road": {
+    "group": "road",
+    "m": 507
+   }
+  },
+  "places": [
+   "ggh2_toll_plaza",
+   "ggh2_police_post",
+   "ggh2_liquor_row"
+  ],
+  "report": {
+   "blueprint": "ggh2",
+   "file": "harness/reports/zones/GG-H2_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the GG-H2 life task adds it and life.home); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone, judged at driving speed; every number from its own photos (blueprint ggh2 per100m.life names the evidence)",
+   "row10": {
+    "views": {
+     "ggh2_approach_north": "road",
+     "ggh2_liquor_row": "road",
+     "ggh2_police_post": "road",
+     "ggh2_exit_north": "road"
+    },
+    "_ranges": "[min, max] people in view: police at the barricade, booth staff, truck drivers waiting, buyers at the liquor row (border_naka.md Vendors and street life; ggh2_day_p2); dusk and night STAND-IN",
+    "ranges": {
+     "day": {
+      "road": [
+       1,
+       8,
+       0
+      ]
+     },
+     "dusk": {
+      "road": [
+       1,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "road": [
+       0,
+       8,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }

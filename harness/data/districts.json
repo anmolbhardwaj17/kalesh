@@ -540,6 +540,7 @@
         "id": "old_city_bazaar",
         "name": "Old city bazaar",
         "archetype": "old_city_bazaar",
+        "max_floors": 6,
         "kits": [
           "bazaar",
           "hardware",
@@ -576,6 +577,7 @@
         "id": "old_city_lanes",
         "name": "Old city lanes",
         "archetype": "old_city_dense",
+        "max_floors": 6,
         "kits": [
           "gali",
           "bazaar",
@@ -607,6 +609,7 @@
         "id": "basti",
         "name": "Basti",
         "archetype": "old_city_dense",
+        "max_floors": 5,
         "kits": [
           "gali",
           "bazaar",
@@ -639,6 +642,7 @@
         "id": "urban_village",
         "name": "Urban village",
         "archetype": "old_city_dense",
+        "max_floors": 6,
         "kits": [
           "gali",
           "bazaar",
@@ -855,6 +859,7 @@
         "id": "mixed_midrise",
         "name": "Mixed mid-rise",
         "archetype": "mixed_midrise",
+        "max_floors": 10,
         "kits": [
           "gali",
           "office",
@@ -1115,6 +1120,7 @@
     "districts": {
       "PD": {
         "name": "Purani Dilli",
+        "max_floors": 6,
         "building_set": [
           "commercial_midrise",
           "institutional_offices",

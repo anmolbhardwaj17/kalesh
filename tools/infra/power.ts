@@ -93,6 +93,29 @@ export function feet(x: number, z: number, yaw: number, base: number): P2[] {
   return [[-h, -h], [h, -h], [h, h], [-h, h]].map(([u, v]) => [x + (u as number) * c + (v as number) * s, z - (u as number) * s + (v as number) * c] as P2);
 }
 
+/** (P2-665, owner 2026-11-28: a pylon leg at the edge of the footpath by the ITO bridge) A tower keeps this far (m) past
+ *  its leg square clear of KEEP_OFF: no road, footway, kerb, median, deck, ramp, rail bed, platform or building within
+ *  it, nor over it. Its leg square itself stands on bare ground or lawn only (power.mjs SOFT). */
+export const PYLON_CLEAR_M = 2;
+export const KEEP_OFF = new Set(['road', 'footpath', 'kerb', 'median', 'marking', 'gore', 'walkway', 'barrier', 'fob', 'underside', 'pier',
+  'fascia', 'abutment', 'retaining', 'joint', 'railbed', 'platform', 'chowk', 'parking', 'bollard', 'planter', 'building', 'landmark',
+  'landmark_red', 'ceiling']);
+
+/** Points every `step` m or less over the square of half side `half` round (x, z) turned by yaw, edges and corners
+ *  included: the samples of a leg square and of its clear ring. */
+export function squareGrid(x: number, z: number, yaw: number, half: number, step: number): P2[] {
+  const n = Math.max(1, Math.ceil((2 * half) / step));
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const out: P2[] = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
+    const u = -half + (2 * half * i) / n;
+    const v = -half + (2 * half * j) / n;
+    out.push([x + u * c + v * s, z - u * s + v * c]);
+  }
+  return out;
+}
+
 /** A stable 0..1 hash of a point. */
 export function hash01(x: number, z: number, salt = 0): number {
   const s = Math.sin(x * 12.9898 + z * 78.233 + salt * 37.719) * 43758.5453;

@@ -12034,10 +12034,8 @@
    "zones": [
     "GG-01"
    ],
-   "areas": [
-    "cyber_adda"
-   ],
-   "note": "Own target of GG-01 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-in, the open-air food and bar court of DLF Cyber Hub between the glass towers of Cyber City, Gurugram. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-01 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-in, the open-air food and bar court of DLF Cyber Hub between the glass towers of Cyber City, Gurugram. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-602: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json gg01 until the fronts task draws cyber_adda.)",
    "lights": {
     "day": {
      "frames": [
@@ -12243,10 +12241,8 @@
    "zones": [
     "GG-02"
    ],
-   "areas": [
-    "cyber_city_towers"
-   ],
-   "note": "Own target of GG-02 (P2-592). Real place: the Cyber City office estate in Gurugram, with Rapid Metro on a viaduct beside it. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-02 (P2-592). Real place: the Cyber City office estate in Gurugram, with Rapid Metro on a viaduct beside it. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-602: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json gg02 until the fronts task draws cyber_city_towers.)",
    "lights": {
     "day": {
      "frames": [
@@ -12390,7 +12386,57 @@
      "wanted": "A dated 2019 or later dusk photo of the towers with lit windows."
     },
     "night": {
-     "open": "No free dated night photo of Cyber City found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "gg02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "Lit towers against the dark from above: the bar for the estate at night and the crown on the skyline.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "acc54efaee272c6bb51d1871bf1132cb43d3f75981ea66aff80c7596df9f0db7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night with street lights and headlights: the bar for the wide road at night.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "gg02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/GG-01/night_p3_dlf-cyberhub-gurgaon_157ff108.jpg",
+       "title": "DLF CyberHub Gurgaon.jpg",
+       "date": "2026-10-02",
+       "author": "ADARSH23456789",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:DLF_CyberHub_Gurgaon.jpg",
+       "why": "STAND-IN for the light only (P2-602): the towers of the same estate at night above the GG-01 court (2026-10-02), grid-lit windows and a lit screen; take the tower light, not the court.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "157ff108b9f0b36ee5c3ff27039eac6242f37e382d3d4eb82bfab11da83857de",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the Cyber City towers from the road, with lit windows and crowns (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -12402,10 +12448,8 @@
    "zones": [
     "GG-03"
    ],
-   "areas": [
-    "jhatpat_gali"
-   ],
-   "note": "Own target of GG-03 (P2-592). Invented place (block sheet nameKind invented), photographed at stand-ins: its real model is the service lane and roadside strip behind the towers where delivery riders wait, on the Old Delhi Gurgaon Road (a 2018 street series). Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-03 (P2-592). Invented place (block sheet nameKind invented), photographed at stand-ins: its real model is the service lane and roadside strip behind the towers where delivery riders wait, on the Old Delhi Gurgaon Road (a 2018 street series). Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-602: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json gg03 until the fronts task draws jhatpat_gali.)",
    "lights": {
     "day": {
      "frames": [
@@ -12496,10 +12540,110 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of a rider lane found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "gg03_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/16c_simmet-alley-stalls_gta.jpg",
+       "game": "GTA V",
+       "shot": "16c",
+       "why": "Stalls in an alley with small lights: the bar for the carts and kiosks as the lights come on.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "022f9ab081336051f38f2c5c94dbb385db0dca676937603ab1789470fca27c74",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg03_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "Dusk light on a street: the bar for the colour of the evening rush.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "gg03_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-02/dusk_p1_lane-vegetable-cart.jpg",
+       "title": "Door to door vegetable seller, Shahdara, Delhi.jpg",
+       "date": "2023-04-15",
+       "author": "Whispyhistory",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Door_to_door_vegetable_seller,_Shahdara,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-602): a Delhi house lane with a cart at dusk (2023, Shahdara), the haze and the first lights; take the light, not the houses.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "b6709c096322249068c8e552ce37f07436a2d2731311346d176cab7f6894258a",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of delivery riders waiting in a Gurugram service lane (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free dated night photo of a rider lane found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "gg03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night: dark walls, a few warm windows and pools of light: the bar for the lane behind the towers.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_neon-alley-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "17",
+       "why": "A narrow lane lit by strips and signs: the bar for the lit kiosks and shop boards at 1.7 m.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "72027eca90670b24121129d7176a5ee9445ce59b87593597716048b63aa6ba25",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/JP-01/night_p2_sweet-shop-front.jpg",
+       "title": "Manohar Bikaneri Krishna Nagar Delhi IMG 20200102 192235 01.jpg",
+       "date": "2020-01-02",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Manohar_Bikaneri_Krishna_Nagar_Delhi_IMG_20200102_192235_01.jpg",
+       "why": "STAND-IN for the light only (P2-602): a lit shop front in east Delhi at night (2020), bare tubes and a glowing board; take the shop light, not the trade.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "72a9b46a028c796ac56bac040db66ebb15edd240abc2009304e6062d49a4d2f6",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of a Gurugram delivery rider lane or dark kitchen row (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -12511,10 +12655,8 @@
    "zones": [
     "GG-04"
    ],
-   "areas": [
-    "mall_mile"
-   ],
-   "note": "Own target of GG-04 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-in: the mall road of Gurugram (MG Road and Sikanderpur) under the Yellow Line viaduct, with malls in a row. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-04 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-in: the mall road of Gurugram (MG Road and Sikanderpur) under the Yellow Line viaduct, with malls in a row. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-603: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json gg04 until the fronts task draws mall_mile.)",
    "lights": {
     "day": {
      "frames": [
@@ -12605,7 +12747,75 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of the mall road found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "gg04_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk from street level: the bar for the mall row and the road as the lights come on.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "gg04_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue in low light: the bar for MG Road and the long view under the viaduct.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg04_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/GG-04/dusk_p3_vatika-business-centre-mg-ro_e5899c9e.jpg",
+       "title": "Vatika Business Centre, MG Road, Gurgaon.jpg",
+       "date": "2014-02-28",
+       "author": "Slyronit",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Vatika_Business_Centre,_MG_Road,_Gurgaon.jpg",
+       "why": "MG Road itself in grey evening light (2014, old: form only): the width, the glass blocks and no footpath; the light is the evening haze before the lamps.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "e5899c9e3b9ffc73eb47bfe1a1f01652f0ea3e7c9b1425ebab039d26d6eba77b",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "gg04_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/JP-01/dusk_p1_viaduct-from-below.jpg",
+       "title": "Box Girders - Blue Line (Line 4) of Delhi Metro.jpg",
+       "date": "2022-02-15",
+       "author": "Kool Nerd 123",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Box_Girders_-_Blue_Line_(Line_4)_of_Delhi_Metro.jpg",
+       "why": "STAND-IN for the light only (P2-603): a Metro box girder deck on piers in low sun (2022, the Blue Line); take the light on the viaduct, not the place.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "f4bd9a4909ca1ce2eae2815d90b00c809d4be1c5d2e2e3670f607da7bf546147",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of a Gurugram mall road under the Yellow Line viaduct, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
      "frames": [
@@ -12670,10 +12880,8 @@
    "zones": [
     "GG-H1"
    ],
-   "areas": [
-    "sector_99a"
-   ],
-   "note": "Own target of GG-H1 (P2-592). Invented place (block sheet nameKind invented), photographed at stand-ins: its real model is the half built sectors along the Dwarka Expressway. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-H1 (P2-592). Invented place (block sheet nameKind invented), photographed at stand-ins: its real model is the half built sectors along the Dwarka Expressway. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-603: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json ggh1 until the fronts task draws sector_99a.)",
    "lights": {
     "day": {
      "frames": [
@@ -12764,10 +12972,146 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of a half built sector found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ggh1_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue in low light: the bar for the long empty road at dusk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh1_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk: the bar for the colour of the sky over bare frames.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "ggh1_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/HM-06/dusk_p2_forest-road-lamps-on.jpg",
+       "title": "IIFT Delhi road.jpg",
+       "date": "2023-10-07",
+       "author": "Abhishek Vishnudev Misra",
+       "lic": "CC0",
+       "source": "https://commons.wikimedia.org/wiki/File:IIFT_Delhi_road.jpg",
+       "why": "STAND-IN for the light only (P2-603): an edge road with a white edge line and the lamps coming on (2023, south Delhi); take the light on an empty road, not the trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "142813cefb8bb7ca2fad19db98e1c1ea8e62ffbe5d120d12e56a9ddfbb70656c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh1_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/GG-02/dusk_p2_dlf-cyber-city-with-rapid-me_0d5edf16.jpg",
+       "title": "DLF Cyber City with Rapid Metro, Gurgaon.jpg",
+       "date": "2015-12-14",
+       "author": "Slyronit",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:DLF_Cyber_City_with_Rapid_Metro,_Gurgaon.jpg",
+       "why": "STAND-IN for the light only (P2-603): low evening sun on a viaduct and a glass tower in Gurugram (2015, old); take the sun on concrete, not the finished tower.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "0d5edf161039d4f7fabd2dfb157aaf52beb1e29d99a862f73a1b5791abd11284",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of a half built Gurugram sector with frames and a crane, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free dated night photo of a lit crane found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ggh1_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/18_under-freeway_gta.jpg",
+       "game": "GTA V",
+       "shot": "18",
+       "why": "A dark road under a structure: the bar for the dark between pools of light under the viaduct.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "bf7fe37c27839270cd8d091b8a080bc8ac21a530ea75f6e48ceb84d0e81fee21",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh1_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic: the bar for headlights and tail lights of the tankers at speed.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh1_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/HM-07/night_p2_mg-road-viaduct-platform.jpg",
+       "title": "Ghitorni metro station.jpg",
+       "date": "2015-12-30",
+       "author": "Superfast1111",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Ghitorni_metro_station.jpg",
+       "why": "STAND-IN for the light only (P2-603): the Metro on the MG Road viaduct at night with the dark road and far lights (2015, old); take the dark road and the lit deck.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "ba7e5afe4683e5b7110ea196c9d06c820dbb6266e536c7a266cd701d47801731",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh1_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p2_auto-rows-mast-lights.jpg",
+       "title": "New Delhi railway station at night 04.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_04.jpg",
+       "why": "STAND-IN for the light only (P2-603): a high mast cluster glaring white over a road at night (2022, New Delhi station); take the site masts, not the station.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "257f33ff9da321b6c52d2531cf5efc9b224c087e5cdeac8570428916c7e59eb4",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of a tower crane lit at a Gurugram building site, red lights on the jib (online search; none free on Commons, searched 2026-11-28)."
     }
    }
   },
@@ -12779,10 +13123,8 @@
    "zones": [
     "GG-H2"
    ],
-   "areas": [
-    "border_naka"
-   ],
-   "note": "Own target of GG-H2 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-ins: the Delhi Gurgaon border, the toll plaza and the tax collection point. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "areas": [],
+   "note": "Own target of GG-H2 (P2-592). Invented place (block sheet nameKind invented), photographed at its real stand-ins: the Delhi Gurgaon border, the toll plaza and the tax collection point. Photographed at its stand-in where invented. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words. (P2-603: areas left empty, a one-zone entry, so no zone reads another's frames through an undrawn area; the zone sheet lives in harness/data/blueprints/jantar_mantar.json ggh2 until the fronts task draws border_naka.)",
    "lights": {
     "day": {
      "frames": [
@@ -12873,10 +13215,693 @@
      ]
     },
     "dusk": {
-     "open": "No free dated dusk photo of the border post found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ggh2_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A street at dusk with car lights on: the bar for the queue at the booths as the lamps come on.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "ggh2_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue in low light: the bar for the six lanes and the long view.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh2_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/AR-03/dusk_p1_evening-hotel-street.jpg",
+       "title": "Evening at paharganj.jpg",
+       "date": "2019-03-15",
+       "author": "Kushared",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Evening_at_paharganj.jpg",
+       "why": "STAND-IN for the light only (P2-603): a wide hotel and bazaar street at sunset with lamps just lit (2019, Paharganj); take the lit boards of the liquor row, not the street.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "fca757cd212ef7aa4d5dff306c7ed902df9f06fb0fcfb7131740ac8727eebf90",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh2_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/ST-04/dusk_p1_hotel-neon-wide-road.jpg",
+       "title": "Arya Nagar, Paharganj, New Delhi, Delhi 110055, India - panoramio.jpg",
+       "date": "2015-11-07",
+       "author": "::::=UT=::::",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Arya_Nagar,_Paharganj,_New_Delhi,_Delhi_110055,_India_-_panoramio.jpg",
+       "why": "STAND-IN for the light only (P2-603): neon boards on both sides of a wide road at dusk (2015, old); take the glow on dust and the road.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "4af35d2ffb4dba3c78a16a27c0a283e249bb6bea65f144a9eae8b3d4cd168160",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the Delhi Gurgaon toll plaza or a border post on NH-48, 2019 or later (online search; none free on Commons, searched 2026-11-28)."
     },
     "night": {
-     "open": "No free dated night photo of the border post found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "frames": [
+      {
+       "id": "ggh2_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Night traffic: the bar for headlights and tail lights in the queue at the gantry.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh2_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night with queued cars and street lights: the bar for the plaza under its masts.",
+       "signed": {
+        "words": "That's why it's better you do it.",
+        "date": "2026-11-18",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwmdrqpn"
+       }
+      },
+      {
+       "id": "ggh2_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/ST-01/night_p2_auto-rows-mast-lights.jpg",
+       "title": "New Delhi railway station at night 04.jpg",
+       "date": "2022-09-15",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:New_Delhi_railway_station_at_night_04.jpg",
+       "why": "STAND-IN for the light only (P2-603): a high mast cluster glaring white over a road at night (2022); take the plaza masts.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "257f33ff9da321b6c52d2531cf5efc9b224c087e5cdeac8570428916c7e59eb4",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ggh2_night_p2",
+       "kind": "photo",
+       "file": "harness/design/target/AR-03/night_p1_lit-facades-one.jpg",
+       "title": "Diwali market at Pahar ganj Delhi 02.jpg",
+       "date": "2024-10-28",
+       "author": "Goutam1962",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Diwali_market_at_Pahar_ganj_Delhi_02.jpg",
+       "why": "STAND-IN for the light only (P2-603): a top edged in coloured neon tubes at night (2024, Paharganj); take the liquor shop glow, not the crowd.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "2d9bb69795b8732107e9b458bd65fe9b90c22b511f8fec97860a5c4e66af466e",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of a toll plaza on NH-48 with its canopy lit (online search; none free on Commons, searched 2026-11-28)."
+    }
+   }
+  },
+  {
+   "id": "rg_ridge_ruins",
+   "district": "RG",
+   "name": "The Ridge ruins",
+   "street": "A ruin in thorn forest: a rubble stone lodge or theatre on red rock, reached by a dirt track off the forest road, keekar overhead, a forest gate with a notice board, no lights at all",
+   "zones": [
+    "RG-01",
+    "RG-03",
+    "RG-04"
+   ],
+   "areas": [
+    "ridge_ruins"
+   ],
+   "note": "Own target of RG-01 Malcha Mahal, RG-03 Purani Rangshala and RG-04 Bhuli Bhatiyari ka Mahal, one street type (P2-593). RG-03 is invented (block sheet nameKind invented) and is photographed at its real stand-ins: the stepped Pir Ghaib baoli on the Northern Ridge for the stone tiers in the trees, and two public amphitheatres for the bowl. Forest at night is the look that matters most here (M31, M44). Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "rgru_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/34_stone-wall-path_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "34",
+       "why": "A long stone wall beside a path: the bar for rubble courses, joints and wear on the ruins.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "01db3b39071d46f8df16974142a45decc0654878f8f35bd5f8d9a0a58b256d17",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A wild green edge with hedges and trees: the bar for scrub and canopy craft at the ruin edge.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "6d3499ed03b9203f324f9a8628aa3dc78461cd85074df8420363f90797d9dee6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-04/day_p1_the-entry-of-bhuli-bhatyari-ma_a4feb553.jpg",
+       "title": "The entry of Bhuli Bhatyari Mahal.jpg",
+       "date": "2016-04-24",
+       "author": "Abhishekhanna",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:The_entry_of_Bhuli_Bhatyari_Mahal.jpg",
+       "why": "The anchor of RG-04: the arched gate tower with its board in thorn trees: content frame (2016)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "a4feb553ba7bdd135cb1bf265fa0945a30f1c8074c68f70de79ac4b533bd3e8e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/RG-03/day_p1_pir-ghaib-s-baoli-in-delhi-04_88d74fc2.jpg",
+       "title": "Pir Ghaib's Baoli in Delhi 04.jpg",
+       "date": "2018-10-07",
+       "author": "Indrajit Das",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Pir_Ghaib%27s_Baoli_in_Delhi_04.jpg",
+       "why": "Stone tiers under trees, the stand-in for the Rangshala seats: content frame (2018)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "88d74fc2f1d5d6b35b412b06858a82a4645400d1862644f07339845aa55267cc",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/RG-01/day_p5_malcha-forest-in-delhi-01_9927ccda.jpg",
+       "title": "Malcha forest in Delhi 01.jpg",
+       "date": "2019-08-25",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Malcha_forest_in_Delhi_01.jpg",
+       "why": "A forest gate with a notice board on the track in: content frame (2019)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "9927ccdad82106783b675714eacc5548d67adf39834071e2659087f4ceb6077e",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated 2019 or later day photo of Bhuli Bhatiyari ka Mahal and of Malcha Mahal from its track."
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "rgru_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_mission-dolores-park_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "13",
+       "why": "A park edge in low light: the bar for the dusk canopy over the ruins.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "bc30568d1985e199e61ba1b212e1d1436610973756d1a296281c904bd7ed5c56",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/15_golden-gate-park-lake_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "15",
+       "why": "Trees in soft low light: the bar for long shadows and warm stone at dusk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "993811b559193fcdad796b4bb81544af8d30508ad6605ea99c2864f19ece575e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-01/dusk_p1_malcha-mahal_9a34c6f8.jpg",
+       "title": "Malcha Mahal.jpg",
+       "date": "2024-03-12",
+       "author": "कृष्ण कान्त शर्मा",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Malcha_Mahal.jpg",
+       "why": "Malcha Mahal in low warm sun: the lodge form and its light: content frame (2024)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "9a34c6f826b927a9f2e98da78d0727d812a56b3d63c8749f6be8d0ebeccf66cd",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_dusk_p2",
+       "kind": "photo",
+       "file": "harness/design/target/RG-03/dusk_p5_activities-at-amphitheatre-reg_5a1b6425.jpg",
+       "title": "Activities at Amphitheatre region of Central Park by the people of new normal days during COVID-19 pandemic in Delhi IMG 20210411 180124 BURST8.jpg",
+       "date": "2021-04-11",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Activities_at_Amphitheatre_region_of_Central_Park_by_the_people_of_new_normal_days_during_COVID-19_pandemic_in_Delhi_IMG_20210411_180124_BURST8.jpg",
+       "why": "Curved stone tiers under an orange sky, the stand-in for the theatre bowl at dusk: content frame (2021)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "5a1b642527fde45cb47f0ab4e04de904f2f466a1ac6e9307af07c90c01d44eb8",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "rgru_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A dark back lane with one or two lamps: the bar for near total dark that still reads.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "23",
+       "why": "A city at night: the bar for dark tree masses against a glowing sky.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "842612e8764e797b9dbbea417e6a62c0161a6e4416f02b93ee3e5d483b826086",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgru_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-01/night_p2_malcha-mahal_7a924804.jpg",
+       "title": "Malcha mahal.jpg",
+       "date": "2017-06-22",
+       "author": "Jeet baisoya",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Malcha_mahal.jpg",
+       "why": "The Malcha Mahal door in thorn scrub at night under a flash: content frame (2017)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "7a924804c25529e6033409d3718d5b59b1024ea264e0c5978b11574233832c0b",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night or fog photo of any Ridge ruin from public ground; none is on Commons (searched 2026-11-28)."
+    }
+   }
+  },
+  {
+   "id": "rg02_hanuman_murti_block",
+   "district": "RG",
+   "name": "The Hanuman statue block",
+   "street": "An edge landmark street: a giant statue standing over the Metro viaduct, a busy road under a flyover, flower and offering stalls at its feet, a Metro gate and forecourt",
+   "zones": [
+    "RG-02"
+   ],
+   "areas": [
+    "hanuman_murti_block"
+   ],
+   "note": "Own target of RG-02 (P2-593). Real place, photographed from public ground only (GAME.md respect rule): the statue from the road and the Metro, never the inside of the temple. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "rg02_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/18_under-freeway_gta.jpg",
+       "game": "GTA V",
+       "shot": "18",
+       "why": "A road under a raised deck: the bar for the Metro viaduct over the street.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "bf7fe37c27839270cd8d091b8a080bc8ac21a530ea75f6e48ceb84d0e81fee21",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/12_city-hall-overview_gta.jpg",
+       "game": "GTA V",
+       "shot": "12",
+       "why": "A big landmark over its street: the bar for the statue as the read of the block.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "7c04c20143e2a5dcf7aecc8894c590769002e9d4778dc228ce9f2ae4dbe9541a",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-02/day_p1_108-ft-sidhdh-hanuman-mandir_7945e8b0.jpg",
+       "title": "108 ft Sidhdh Hanuman Mandir.jpg",
+       "date": "2019-09-26",
+       "author": "Trupalp26",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:108_ft_Sidhdh_Hanuman_Mandir.jpg",
+       "why": "The statue chest and crown behind the Metro viaduct: content frame (2019)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "7945e8b0dac134c04c2f958866c9690bb5837f7c6556439a9c3528aac0b27046",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/RG-02/day_p2_20191203-hanuman-statue-in-new_3f1eae43.jpg",
+       "title": "20191203 Hanuman Statue in New Delhi 1058 6512 DxO.jpg",
+       "date": "2019-12-03",
+       "author": "Jakub Hałun",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:20191203_Hanuman_Statue_in_New_Delhi_1058_6512_DxO.jpg",
+       "why": "The statue head over the road with the flyover and traffic: content frame (2019)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "3f1eae433410bedea44d7ea23a84ea6b93e88e7eb2c2c3f83c3f045f667e3dfe",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/RG-02/day_p4_nov-d-ll-most-metra_d64f8534.jpg",
+       "title": "Nové Díllí, most metra.jpg",
+       "date": "2016-08-04",
+       "author": "Aktron",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Nov%C3%A9_D%C3%ADll%C3%AD,_most_metra.jpg",
+       "why": "The Metro viaduct over the road nearby with shop boards: content frame (2016)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "d64f853419f844ba42dc4cfd14397dc5770237718d4d1beab7aab3638fa4bd8e",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "frames": [
+      {
+       "id": "rg02_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "Fronts and cars in dusk light: the bar for the road at dusk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_chinatown-dusk_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "02",
+       "why": "Lights coming on over a street: the bar for stalls and boards lit at dusk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "551022bcdcd3fe621e736ce9c48c85171c9d9b2a5f8b30fa3e9670549d660446",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-02/dusk_p6_jhandewalan-metro-station_48979f18.jpg",
+       "title": "Jhandewalan metro station.jpg",
+       "date": "2022-09-21",
+       "author": "Santosh4118",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Jhandewalan_metro_station.jpg",
+       "why": "A lit Metro gate under a deep blue sky, the next station as a stand-in: content frame (2022)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "48979f18d306c09ebde8a7a03db80b0a970c2ce3103c6f2989031dde51f04db2",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated dusk photo of the statue with its lights on from the road."
+    },
+    "night": {
+     "frames": [
+      {
+       "id": "rg02_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-traffic_gta.jpg",
+       "game": "GTA V",
+       "shot": "32",
+       "why": "Traffic at night: the bar for head and tail lights under the viaduct.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "b90d7174cdc73bde21db4fd428bdeb3697bfeaf9e70f2d335f62c9e2eaa4eb6e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/32_night-junction-traffic_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "32",
+       "why": "A junction at night: the bar for lit boards and road glow.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "31e19c3585ff572d8b5d6269f8a70a4ada5b2ef43a3bb351fd5ce66db9edc61c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rg02_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-02/night_p7_river-of-lights_80bdc997.jpg",
+       "title": "River of lights.JPG",
+       "date": "2012-11-08",
+       "author": "Nitish Bokolia",
+       "lic": "CC BY-SA 3.0",
+       "source": "https://commons.wikimedia.org/wiki/File:River_of_lights.JPG",
+       "why": "Karol Bagh market at night under bulb strings: content frame for the warm night light (2012)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "80bdc99726d68fff61b83856bdeb83fea002ba23aa72b26f8f7b00d722738ca2",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ],
+     "wanted": "A dated night photo of the lit statue over the Metro; none is on Commons (searched 2026-11-28)."
+    }
+   }
+  },
+  {
+   "id": "rgh1_upper_ridge_road",
+   "district": "RG",
+   "name": "Upper Ridge Road: the crest lookout",
+   "street": "A two lane forest road with no street lights: worn patched asphalt, red earth shoulders, keekar closing over the road, monkeys on the tarmac, a rock lay-by at the crest with the city below",
+   "zones": [
+    "RG-H1"
+   ],
+   "areas": [
+    "upper_ridge_road"
+   ],
+   "note": "Own target of RG-H1 (P2-593), a drive through hero strip judged at speed. Real road; the photos are of the same Central Ridge forest roads (the Malcha forest roads) and one Northern Ridge road. Old photos (before 2019) give form only. Entries unsigned: the orchestrator signs them on the owner's standing words.",
+   "lights": {
+    "day": {
+     "frames": [
+      {
+       "id": "rgh1_day_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_dorset-drive-avenue_gta.jpg",
+       "game": "GTA V",
+       "shot": "09",
+       "why": "A road under trees: the bar for the canopy over the forest road.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "fcd3cbf8fcc323087b2249c04b4c22fa4216bc23d7c272b93158b0d149197bc5",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgh1_day_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/22_city-above_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "22",
+       "why": "A city seen from above: the bar for the view from the crest lay-by.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "7e0c6be4f388bd8327b3553be633519d75244c13f34b9ab989011304683a3be7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgh1_day_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RG-H1/day_p1_malcha-forest-new-delhi-01_a639a80a.jpg",
+       "title": "Malcha forest, New Delhi 01.jpg",
+       "date": "2019-07-25",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Malcha_forest,_New_Delhi_01.jpg",
+       "why": "The forest road with red earth shoulders and a dead lamp pole: content frame (2019)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "a639a80a890fb9f6489d413e856ace557f991b708ebfb36709e88df55593ca15",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgh1_day_p2",
+       "kind": "photo",
+       "file": "harness/design/target/RG-H1/day_p4_malcha-forest-in-delhi-02_f1831ab1.jpg",
+       "title": "Malcha forest in Delhi 02.jpg",
+       "date": "2019-08-25",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Malcha_forest_in_Delhi_02.jpg",
+       "why": "Monkeys on the forest road under a tunnel of trunks: content frame (2019)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "f1831ab19bfbe9a3cba2425dc799dbed45d7ecdfa7391df7559eaea09847d254",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rgh1_day_p3",
+       "kind": "photo",
+       "file": "harness/design/target/RG-H1/day_p7_delhi-aerial-photo-04-2016-img_7a0449bf.jpg",
+       "title": "Delhi aerial photo 04-2016 img20.jpg",
+       "date": "2016-08-04",
+       "author": "Sumita Roy Dutta",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Delhi_aerial_photo_04-2016_img20.jpg",
+       "why": "The city from above beside a green belt, what the crest sees: content frame (2016)",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-28",
+        "by": "orchestrator",
+        "sha256": "7a0449bf48746a9b941f5826a5dc630f71148005ea9bbd2bb8b6091ed3e4711b",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
+    },
+    "dusk": {
+     "open": "No free dated dusk photo of a Ridge forest road found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+    },
+    "night": {
+     "open": "No free dated night photo of the Ridge road found (searched Commons 2026-11-28). The road has no street lights, so the night target is headlights only; a labelled stand-in until a dated online photo is found."
     }
    }
   }
