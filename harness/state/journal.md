@@ -1334,3 +1334,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 08:26 [P2-606] start (attempt 1): Batch zone sheets B11 (Purza Bazaar and the ghat): KG-02, KG-03: blueprint places, fixed views and one delta list
 - 2026-11-28 08:27 [P2-489] start (attempt 1): Scout with numbers: subject size, margins, movers and world edge at every key, in both shapes
 - 2026-11-28 08:54 [P2-677] added: Far landmarks vanish in the street view at 2.3 to 2.6 km (landmark_street_haze fails) (type bug)
+- 2026-11-28 08:54 [P2-678] added: Yamuna bank ground detail and HV conductors that break into dashes at range (type look)
