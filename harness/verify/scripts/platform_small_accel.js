@@ -9,7 +9,7 @@
 //    1 percent (the old tunes check: the Bichhoo on ladder_suv).
 // Then two shots with real inputs (D.input; staged with teleport as the other platform shots are): the launch with the
 // front (or rear) wheels pulling, and the car at speed on the straight; each logs the engine readout and wheel forces.
-// params: {car (build sheet id), tag (shot suffix), axle ('front' | 'rear', the driven axle), want0100 (s), tol, same}
+// params: {car (build sheet id), tag (shot suffix), axle ('front' | 'rear' | 'all', the driven axle; 'all' four wheel drive, P2-569), want0100 (s), tol, same}
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -40,12 +40,12 @@ if (P.want0100) {
 if (AXLE) {
   const w = e.wheelDriveN || [];
   const lw = e.launchWheelDriveN || [];
-  const [on, off] = AXLE === 'front' ? [[0, 1], [2, 3]] : [[2, 3], [0, 1]];
+  const [on, off] = AXLE === 'all' ? [[0, 1, 2, 3], []] : AXLE === 'front' ? [[0, 1], [2, 3]] : [[2, 3], [0, 1]];
   if (w.length !== 4 || lw.length !== 4) problems.push(`no drive force per wheel (${JSON.stringify(w)})`);
   else {
     for (const i of off) if (w[i] !== 0 || lw[i] !== 0) problems.push(`wheel ${i} (not on the ${AXLE} axle) got ${w[i]} N drive (launch ${lw[i]} N)`);
     for (const i of on) if (!(w[i] > 100 && lw[i] > 100)) problems.push(`driven wheel ${i} got only ${w[i]} N (launch ${lw[i]} N)`);
-    sum.drivenShare = +((w[on[0]] + w[on[1]]) / Math.max(1, w.reduce((a, b) => a + Math.abs(b), 0))).toFixed(4);
+    sum.drivenShare = +(on.reduce((a, i) => a + w[i], 0) / Math.max(1, w.reduce((a, b) => a + Math.abs(b), 0))).toFixed(4);
   }
 }
 if (P.same) {
@@ -91,7 +91,7 @@ try {
   const l = await shotAt(`${TAG}_launch`, -4.5, 1.0, 1.0, 0.5);
   sum.shotLaunch = { kmh: l.kmh, rpm: l.rpm, wheelDriveN: l.wheelDriveN };
   if (AXLE && Array.isArray(l.wheelDriveN)) {
-    const off = AXLE === 'front' ? [2, 3] : [0, 1];
+    const off = AXLE === 'all' ? [] : AXLE === 'front' ? [2, 3] : [0, 1];
     if (off.some((i) => l.wheelDriveN[i] !== 0)) problems.push(`the launch shot reads drive on the ${AXLE === 'front' ? 'rear' : 'front'} wheels (${JSON.stringify(l.wheelDriveN)})`);
   }
   await S.until(() => D.state().player.speed * 3.6 > 80, { sim: 40, label: 'up to 80 km/h' });

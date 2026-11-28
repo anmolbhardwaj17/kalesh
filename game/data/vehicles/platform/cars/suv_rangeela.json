@@ -1,0 +1,17 @@
+{
+  "_doc": "Build sheet suv_rangeela (P2-569): the Maroota Rangeela, the owner's own car, parody of the Range Rover Sport (L494, 2018), its body the imported model pack suv_rangeela (tools/vehicles/bodies/suv_rangeela.parts.json through the body intake, public/assets/vehicles/packs/suv_rangeela.glb) with the file's own wheels, on the suv_awd chassis with the 3.0 V6 diesel and the 8-speed automatic (tdv6_258). extra_mass_kg is the driver. zero_100_s is the sheet's 7.6 s (de.wikipedia, the likely TDV6 cell) that suv_rangeela_accel holds it to within 15 percent; brake_100_m is a named stand-in (no page read gave the L494's stop): the chassis figure 38 m. Not in traffic yet. The car bay: vehicle('use', {id: 'suv_rangeela'}); the street: --vehicle=suv_rangeela.",
+  "id": "suv_rangeela",
+  "name": "Maroota Rangeela",
+  "chassis": "suv_awd",
+  "body": "suv_rangeela",
+  "engine": "tdv6_258",
+  "extra_mass_kg": 75,
+  "paints": "suv",
+  "_paints": "A colour of the suv list of game/data/vehicles/vehicle_set.json by the car's seed (car_paint.gd), as the Bichhoo.",
+  "wear": 0.1,
+  "camera_view": "wide",
+  "rim": "alloy_6",
+  "zero_100_s": 7.6,
+  "brake_100_m": 38,
+  "_brake_100_m": "stand-in: the suv_awd chassis figure; no public source read gives the L494's 100 to 0"
+}
