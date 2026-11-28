@@ -3,7 +3,7 @@
 // harness/cine (plates.mjs, scout.mjs). It never cuts, titles or mixes a reel: motion.mjs is the one path to a cut.
 //
 //   node harness/bin/reel.mjs plates <date> [--landscape] [--only <id,id>] [--keep] [--dry] [--storyboard <file>] [--build <sha>]
-//   node harness/bin/reel.mjs scout <date> [--shape vertical|landscape|both] [--only <id,id>] [--life on|off] [--storyboard <file>] [--out <dir>]
+//   node harness/bin/reel.mjs scout <date> [--shape vertical|landscape|both] [--only <id,id>] [--life on|off] [--edit <file>] [--warm <frames>] [--storyboard <file>] [--out <dir>]
 //   node harness/bin/reel.mjs lint <date> [--storyboard <file>] [--out <dir>]
 //
 // plates: renders every shot of harness/reports/reels/<date>/storyboard.json in the running game through Movie Maker
@@ -15,9 +15,12 @@
 // scout: stands the camera at every key of every game shot (both shapes by default) and writes into scout/ (--out):
 //   a still per key and shape, scout.json (subject height and margins, horizon tilt, movers in view, world edge and
 //   blockout zones in view; the plan's camera hash) and scout_sheet.jpg with the numbers under each still. A shot's
-//   `subject` {kind, id} names what it films (default: the nearest landmark); `ground_rel` true reads key heights over
-//   the ground. --life on wakes traffic and people before the first key; off keeps them out.
-// lint: gate G1's scout check: refuses the plan when it has no scout or its scout is older than its last camera edit.
+//   `subject` {kind landmark|building|vehicle|person|place, id} names what it films; `ground_rel` true reads key
+//   heights over the ground. --life on wakes traffic and people before the first key; off keeps them out. --edit (default
+//   the reel's edit.json when there is one) adds the first and last frame the cut shows of each shot (keys in, out).
+//   Each still waits for the prop bands; the first of each shape warms up --warm frames (30) and is checked against a
+//   recheck (settle diff). Blockout zones are the zone map's block rings placed on the baked world (tile index offset).
+// lint: gate G1's scout check: refuses the plan when it has no scout, a stale one, or a game shot with no subject.
 //
 // Fails clearly when a shot's camera is inside geometry or its world does not load. Holds the heavy lock throughout.
 import fs from 'node:fs';
@@ -29,13 +32,13 @@ import * as SCOUT from '../cine/scout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const COMMANDS = ['plates', 'scout', 'lint'];
-const VALUE_FLAGS = ['--only', '--storyboard', '--build', '--shape', '--life', '--out'];
-const FLAGS = { plates: ['--landscape', '--only', '--keep', '--dry', '--storyboard', '--build'], scout: ['--shape', '--only', '--life', '--storyboard', '--out', '--dry'], lint: ['--storyboard', '--out'] };
+const VALUE_FLAGS = ['--only', '--storyboard', '--build', '--shape', '--life', '--out', '--edit', '--warm'];
+const FLAGS = { plates: ['--landscape', '--only', '--keep', '--dry', '--storyboard', '--build'], scout: ['--shape', '--only', '--life', '--edit', '--warm', '--storyboard', '--out', '--dry'], lint: ['--storyboard', '--out'] };
 
 function opt(args, k, d = null) { const i = args.indexOf(k); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; }
 function log(...a) { console.log('reel:', ...a); }
 function fail(msg) { console.log(`reel: FAIL ${msg}`); process.exit(1); }
-function help() { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 22).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); }
+function help() { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 26).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); }
 
 async function main(argv) {
   const args = argv.slice(2);
@@ -49,6 +52,7 @@ async function main(argv) {
   for (const f of VALUE_FLAGS) if (args.includes(f) && FLAGS[cmd].includes(f) && !opt(args, f)) { help(); fail(`${cmd}: ${f} needs a value`); }
   if (opt(args, '--shape') && !['vertical', 'landscape', 'both'].includes(opt(args, '--shape'))) { help(); fail(`scout: --shape is vertical, landscape or both (got ${opt(args, '--shape')})`); }
   if (opt(args, '--life') && !['on', 'off'].includes(opt(args, '--life'))) { help(); fail(`scout: --life is on or off (got ${opt(args, '--life')})`); }
+  if (opt(args, '--warm') && !/^\d+$/.test(opt(args, '--warm'))) { help(); fail(`scout: --warm is a number of frames (got ${opt(args, '--warm')})`); }
   if (!date) fail(`${cmd} needs a reel date (the folder under harness/reports/reels/)`);
   const landscape = args.includes('--landscape');
   const dir = path.join(ROOT, 'harness', 'reports', 'reels', date);
@@ -64,7 +68,7 @@ async function main(argv) {
   if (v.errors.length) fail(`storyboard:\n  ${v.errors.join('\n  ')}`);
   const scoutDir = opt(args, '--out') ? path.resolve(opt(args, '--out')) : path.join(dir, 'scout');
   if (cmd === 'lint') return lint(sb, scoutDir);
-  if (cmd === 'scout') return scout(args, sb, scoutDir, zoneData);
+  if (cmd === 'scout') return scout(args, sb, scoutDir, zoneData, dir);
   const frames = plateFrames(sb);
   log(`${cmd}: ${sb.shots.length} shots, ${(frames.reduce((a, f) => a + f.frames, 0) / FPS).toFixed(2)} s of plates, ${landscape ? '1920x1080' : '1080x1920'}`);
   for (const f of frames) log(`  ${f.id}: ${f.frames} frames`);
@@ -92,14 +96,27 @@ function lint(sb, scoutDir) {
   return 0;
 }
 
-async function scout(args, sb, outDir, zoneData) {
+function readJSON(f) { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } }
+
+async function scout(args, sb, outDir, zoneData, dir) {
   const shape = opt(args, '--shape', 'both');
   const life = opt(args, '--life');
   const only = opt(args, '--only') ? new Set(opt(args, '--only').split(',')) : null;
-  const groups = SCOUT.scoutKeys(sb, only);
-  log(`scout: ${groups.reduce((a, g) => a + g.keys.length, 0)} keys in ${groups.length} shots, ${shape === 'both' ? '9:16 and 16:9' : shape}${life ? `, life ${life}` : ''}`);
+  const editFile = opt(args, '--edit') ? path.resolve(opt(args, '--edit')) : path.join(dir, 'edit.json');
+  const edit = fs.existsSync(editFile) ? readJSON(editFile) : null;
+  if (opt(args, '--edit') && !edit) fail(`scout: no edit at ${path.relative(ROOT, editFile)} (or it does not parse)`);
+  if (edit) log(`scout: the cut's frames from ${path.relative(ROOT, editFile)}: ${Object.entries(SCOUT.cutSpans(sb, edit)).map(([s, v]) => `${s} ${v[0].in}-${v[0].out} s`).join(', ')}`);
+  const groups = SCOUT.scoutKeys(sb, only, edit);
+  const unnamed = sb.shots.filter((s) => groups.some((g) => g.shot === s.id) && !s.subject?.id).map((s) => s.id);
+  if (unnamed.length) log(`scout: WARN ${unnamed.join(', ')} name no subject: the nearest landmark stands in, and reel.mjs lint refuses the plan`);
+  // the blockout zones on the baked world grid (P2-682): the zone map's block rings placed by the tile index offset
+  const zoneMap = readJSON(path.join(ROOT, 'harness', 'data', 'areas', 'zone_map.json'));
+  const offset = readJSON(path.join(ROOT, 'game', 'world', 'tiles', 'index.json'))?.offset || [0, 0];
+  const regions = SCOUT.blockoutRegions(zoneData, { zoneMap, offset });
+  log(`scout: ${groups.reduce((a, g) => a + g.keys.length, 0)} keys in ${groups.length} shots, ${shape === 'both' ? '9:16 and 16:9' : shape}${life ? `, life ${life}` : ''}; ${regions.length} blockout regions (zone map, offset ${offset.join(', ')})`);
   if (args.includes('--dry')) return 0;
-  const r = await SCOUT.runScout({ sb, outDir, shapes: shape === 'both' ? ['vertical', 'landscape'] : [shape], only, life, zones: zoneData, log });
+  const warmFrames = opt(args, '--warm') !== null ? Number(opt(args, '--warm')) : 30;
+  const r = await SCOUT.runScout({ sb, outDir, shapes: shape === 'both' ? ['vertical', 'landscape'] : [shape], only, life, zones: zoneData, zoneMap, offset, edit, warmFrames, log });
   log(`scout: ${r.scout.stills.length} stills, ${path.relative(ROOT, r.file)} and ${path.relative(ROOT, r.sheet)} in ${r.wallS.toFixed(0)} s`);
   return 0;
 }
