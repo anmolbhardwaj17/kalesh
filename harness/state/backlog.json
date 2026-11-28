@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:34:24.660Z",
+  "updated": "2026-11-28T00:35:42.588Z",
   "phases": [
     {
       "id": "P0",
@@ -25758,6 +25758,29 @@
       "created": "2026-11-28T00:32:27.045Z",
       "type": "look",
       "started": "2026-11-28T00:34:20.823Z"
+    },
+    {
+      "id": "P2-665",
+      "phase": "P2",
+      "title": "Street lamp poles stand through flyover decks; an HV pylon stands at the road edge (Yamuna bank at the ITO bridge)",
+      "desc": "Owner 2026-11-28 (mmwzoil4n, screenshot harness/reports/owner/2026-11-28_lamps_through_flyover.png, 6 m up at the Yamuna bank by the ITO bridge at night): lamp poles placed for the road below rise up through the flyover deck and stand out of it; a high-voltage pylon (P2-658) stands with a leg at the edge of the footpath beside the ramp. Fix placement everywhere, not only here: a street lamp under a deck must fit under it (a deck-mounted or wall bracket lamp, or none) and never pierce a deck, ramp, railing or roof; lamps on a deck stand on the deck at its kerb; pylons and masts keep clear of roads, footpaths and decks (move along the line within its span or drop). Add a check that counts lamp poles and pylons whose body meets a deck or a road surface above or beside them. Pillar: The city opens up.",
+      "accept": [
+        "A placement check over the whole map prints poles through decks and pylons on roads: 0 after the fix (before count printed)",
+        "The owner's view re-shot at the same pose: no pole stands through the flyover, no pylon leg on the footpath (shot read)",
+        "The PD-01 and PD-02 lamp views keep their pool contrast (numbers printed), 0 console errors",
+        "The data or bake change is repeatable: the pipeline run twice gives the same output hash (tiles.hash or the report hash is printed twice)",
+        "maphealth and the bake gates report no new problem against the last report (the two summaries are pasted)",
+        "One coordinate system: a known place lands at its projected position, north is up and -Z, nothing is mirrored (coordinate test green)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T00:35:42.586Z",
+      "type": "map"
     }
   ]
 }
