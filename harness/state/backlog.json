@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T19:15:57.281Z",
+  "updated": "2026-11-28T19:16:00.533Z",
   "phases": [
     {
       "id": "P0",
@@ -15324,7 +15324,8 @@
         "From P2-667 (polish rows): import cabin dashboard needs gauges, vents, trim; Rangeela tailgate lower shut line is a straight box cut; a dark disc where the right rear badge was.",
         "From P2-674 (polish): road stud at 1.5 m is a plain grey box (p2640_india_gate_close_night); main road very dark from 73 m up at night (p2674_windows_73m).",
         "From P2-680 (polish): grain on the cabin dash pad and roof lining, lit gauge faces, a cabin wear recipe; code-car cockpit cams (test saloon, mule) changed look with the shared dash and seat lean fix, not reshot.",
-        "From P2-690 (polish): Diwan-i-Aam floor very dark at 3 m at night (ln_diwan_3m_night)."
+        "From P2-690 (polish): Diwan-i-Aam floor very dark at 3 m at night (ln_diwan_3m_night).",
+        "From P2-725: loha_deck pool contrast 0.78 (want 2) on a pair 72 m away; deck pole at -522,-4501 (FLY-T1) against a city building wall (clearance 'building 4.4 m over its foot')"
       ],
       "created": "2026-11-21T16:13:59.557Z",
       "model": "opus",
