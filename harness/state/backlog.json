@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T20:43:08.090Z",
+  "updated": "2026-11-28T21:37:26.361Z",
   "phases": [
     {
       "id": "P0",
@@ -27634,6 +27634,29 @@
       "created": "2026-11-28T20:22:51.817Z",
       "type": "system",
       "started": "2026-11-28T20:43:08.090Z"
+    },
+    {
+      "id": "P2-728",
+      "phase": "P2",
+      "title": "foot_feel, foot_anim and lead_anim fail on main: find the merge that broke them and fix",
+      "desc": "Found by the P2-727 builder: verify --quick on unchanged main 46cb9d05d (in .worktrees/verify) fails foot_feel (footJerkM 0.1717), foot_anim and lead_anim (planted foot 5.39 percent, sprint rate 1.16), the same numbers with and without the P2-727 work. P2-701 changed lead_retarget.gd (hand_aims) and crowd_bake.gd; check that merge first, then P2-700, P2-725 (bisect with the three scenarios). Something that worked is broken: fix it without undoing the owner's hand fix.",
+      "accept": [
+        "The merge that broke each scenario is named (bisect printed)",
+        "foot_feel, foot_anim and lead_anim pass on main, numbers printed against their limits",
+        "The P2-701 palm test still passes (owner's hand fix kept)",
+        "typecheck, npm test and verify --quick are green",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T21:37:26.360Z",
+      "type": "bug"
     }
   ]
 }
