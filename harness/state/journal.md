@@ -1351,3 +1351,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 09:30 [P2-682] added: Reel scout round 2: warm-up before the first still, end-key heights, zones.json on the bent map, named subjects (type reel)
 - 2026-11-28 09:30 [P2-682] tagged: lane reel, look auto
 - 2026-11-28 09:31 [P2-678] tagged: lane map, look auto
+- 2026-11-28 09:31 [P2-681] tagged: lane main, look auto
