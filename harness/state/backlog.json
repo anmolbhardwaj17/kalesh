@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:53:51.214Z",
+  "updated": "2026-11-28T14:57:19.986Z",
   "phases": [
     {
       "id": "P0",
@@ -26770,7 +26770,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "From P2-698's quick: ledger_views failed once with 'tiles attached: not true after 30 s' (windowed), passed alone: give it the P2-696 S.tilesReady wait in this task."
+      ],
       "created": "2026-11-28T14:25:17.194Z",
       "type": "bug"
     },
