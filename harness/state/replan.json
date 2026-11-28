@@ -1667,6 +1667,18 @@
         "by": "orchestrator",
         "note": "P2-670 skipped; crowd body work waits for the owner's rigged base bodies"
       }
+    },
+    {
+      "id": "RP-135",
+      "msg": "mmx0ehwxn",
+      "text": "ok so u will add those customer looks and all?",
+      "at": "2026-11-28T12:43:04.212Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:43:04.212Z",
+        "by": "orchestrator",
+        "note": "Added the crowd-on-MakeHuman-bodies planning task; starts when the owner's bodies are in"
+      }
     }
   ]
 }

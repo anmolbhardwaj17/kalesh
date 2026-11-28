@@ -1421,3 +1421,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 18:10 [P2-696] added: material_audit flake: mv_doors_gali tiles not attached after 30 s of sim (type bug)
 - 2026-11-28 18:10 [P2-695] start (attempt 1): platform_fit flake: 'Parameter "t" is null' in the headless texture_2d_initialize (1 run in 10)
 - 2026-11-28 18:13 [P2-697] added: Plan the crowd on the owner's MakeHuman bodies: skin, eyes, hair, beards, clothes, accessories, who wears what (type planner)
+- 2026-11-28 18:13 replan RP-135 from note mmx0ehwxn: applied: Added the crowd-on-MakeHuman-bodies planning task; starts when the owner's bodies are in
+- 2026-11-28 18:13 mentor message mmx0ehwxn handled (triage direction): Yes. Skin tone, eyes, hair, beards, clothes, accessories and the who-wears-what rules are all planned as tasks on your bodies; they start when you say bodies done.
