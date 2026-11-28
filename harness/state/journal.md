@@ -1288,3 +1288,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 06:03 [P2-664] edited: accept+
 - 2026-11-28 06:03 mentor message mmwzog4yl handled (triage known): Agreed: flat striped panels in candy pink, green and yellow, lit like signs, on an office tower. Offices get blinds and tinted glass; homes get muted cloth curtains with folds and gaps. Added to the city-lights fix (P2-664).
 - 2026-11-28 06:04 [P2-664] start (attempt 1): City at night reads fake: every window the same yellow square, roofs glow, streets dark
+- 2026-11-28 06:04 [P2-663] start (attempt 1): Street lamp pools read as fake oval blobs from above
