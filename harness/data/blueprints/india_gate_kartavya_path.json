@@ -6411,5 +6411,4140 @@
    }
   ],
   "_trades": "New trades of part 1: SS-01 photocopy, lab and lodge (area aiims_gates), SS-02 craft, food_counter and provisions (area fauji_haat), SS-03 trinkets (area nalini_nagar_market). Each has a card tex_room_<area>_<trade>_net and _night, registered by the B14 props round; the rest use the library cards (chemist, cloth, shoes, tailor, dryfruit, tea_stall) and the PD-02 eatery card. Part 2: RL-03 records (area nawab_market) is the one new trade; SS-07 uses the batch provisions card and the library tea_stall card; RL-03 uses cards planned by other batches (cp_inner_circle cafe, chandni_chowk_galis boutique and bakery, ito flowers, paharganj_station laundry) and the library bookshop and chemist cards."
+ },
+ "ar01": {
+  "_doc": "The AR-01 zone study (P2-610, batch B21): Terminal 3 forecourt, a real place (block sheet nameKind real) photographed from public ground only. Reach A. The box holds the landside of Terminal 3 in the designed airport (AR.json shapes: landside, walled off from the airside; edgeStretches The airport wall: the airport is designed, not copied, owner 2026-11-16): the departures deck R0491 and its ramp at level 1 over the one way Arrivals road R0502 and its kerb lanes, the car park loops east of it, the south loop at the police post, the terminal front and the control tower on its lawn west of the deck (AR.json places: the departures hall front, 9 m up, the hub, at [-7.3, -3.31]; the landmark Terminal 3 and the control tower at [-7.43, -3.36]; the police post at [-7.2, -3.47]). Edge items: the Terminal 3 Metro gate (Airport Express, AR.json metroGates [-7.199, -3.184]) stands 66 m north of the box at the Arrivals road and is seen from ar01_metro_approach; the crash gate to the apron by the terminal [-7.5, -3.2] is AR-S1. Tiles -30_13 and -29_13 (box_km [-7.5, -7, -3.5, -3.25]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the AR-01 fronts task draws terminal_3_forecourt and moves it. The bake ignores this place. Security rule (P2-591): no security post in detail, no plan of the building, no airside from this zone; airline and brand names never copied.",
+  "zone": "AR-01",
+  "task": "P2-610",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/terminal_3_forecourt_layout_study.md (Plan [1] the departures ramp, [2] the arrivals rank, [3] the Metro gate, [4] the control tower, [5] the big hands wall; P2-591); terminal_3_forecourt.md (photos C1 to C5); the block sheet row AR-01; target board ar01_terminal_3_forecourt; AR.json places, interchanges (The Terminal 3 forecourt), metroGates, shapes",
+  "corridor": {
+   "x": [
+    -7.5,
+    -7
+   ],
+   "y": [
+    -3.5,
+    -3.25
+   ],
+   "lengthM": 2414,
+   "_note": "walkable length at ground level inside the box: the Arrivals road and the forecourt roads (kerb lanes, car park loops, the south loop); the deck at level 1 and the service roads at level -1 are not counted"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "arrivals": "Arrivals road R0502 from [-6.807, -3.535] north-west to [-7.288, -3.149] (6.8 m, one way, open), under the departures deck",
+   "deck": "the departures deck R0491 [-7.183, -3.445] to [-7.392, -3.151] and the Departures ramp f188128802.0 from [-6.81, -3.548] (level 1, 6.8 and 7 m, one way, open): the hall front (hub) at [-7.3, -3.31], 9 m up",
+   "kerb_lanes": "the pickup and taxi lanes f168099463.0 and f168099462.1 to .3 beside the arrivals road (3.5 m, open)",
+   "car_park": "the car park loops f235103621.4 to .11 and f1182837174.0 to .183.0 east of the arrivals road (3.5 m, open)",
+   "south_loop": "the south loop f1182771439.0, f168861269.0 to f168861276.1, f1182771438.0 to .447.0 at the police post (3.5 m, open)",
+   "under": "the service roads f461791842.0 and f1182837170.0 to .173.0 at level -1"
+  },
+  "section": {
+   "_doc": "Every lane of AR-01 inside its box.",
+   "lanes": [
+    {
+     "lane": "arrivals",
+     "pieces": [
+      "R0502"
+     ],
+     "name": "Arrivals road, the one way lower road under the departures deck (open)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 384,
+     "tile": [
+      "-29_13",
+      "-30_13"
+     ],
+     "photo": "ar01 day_p1 (2023-06-16, the front, the canopy and the kerb)",
+     "rows": [
+      {
+       "part": "west (terminal)",
+       "photos": "the glass and metal front 25 to 40 m back, the truss canopy over the pickup lane, palms and clipped hedges at the kerb"
+      },
+      {
+       "part": "east",
+       "photos": "the car park edge, lamp poles, cab and hotel boards"
+      }
+     ]
+    },
+    {
+     "lane": "kerb_lanes",
+     "pieces": [
+      "f168099463.0",
+      "f168099462.3",
+      "f168099462.2",
+      "f168099462.1",
+      "f1182771442.0",
+      "f1126647453.0"
+     ],
+     "name": "the pickup and taxi rank lanes beside the arrivals road under the deck (forecourt roads, open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 695,
+     "tile": [
+      "-29_13",
+      "-30_13"
+     ],
+     "photo": "ar01 day_p1 (2023-06-16, cars at the kerb under the canopy)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "bay lines, the taxi booth and rank, porters and trolleys, bollards at the kerb"
+      }
+     ]
+    },
+    {
+     "lane": "car_park_loops",
+     "pieces": [
+      "f235103621.4",
+      "f235103621.5",
+      "f235103621.6",
+      "f235103621.7",
+      "f235103621.8",
+      "f235103621.9",
+      "f235103621.10",
+      "f235103621.11",
+      "f726127688.0",
+      "f1182837174.0",
+      "f1182837175.0",
+      "f1182837176.0",
+      "f1182837180.0",
+      "f1182837181.0",
+      "f1182837182.0",
+      "f1182837183.0"
+     ],
+     "name": "the car park loops and the multi level car park ramps east of the arrivals road (forecourt roads, open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 724,
+     "tile": [
+      "-29_13"
+     ],
+     "photo": "wanted (online search): a dated photo of the Terminal 3 car park and its approach",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the four floor car park face, booths, hedges, parked cars"
+      }
+     ]
+    },
+    {
+     "lane": "south_loop",
+     "pieces": [
+      "f1182771439.0",
+      "f168861276.0",
+      "f168861276.1",
+      "f168861270.1",
+      "f168861269.0",
+      "f168861269.1",
+      "f168861275.0",
+      "f168861271.0",
+      "f1182771438.0",
+      "f1182771444.0",
+      "f1182771445.0",
+      "f1182771446.0",
+      "f1182771446.1",
+      "f1182771446.4",
+      "f1182771446.5",
+      "f1182771447.0"
+     ],
+     "name": "the south loop of forecourt roads at the police post and the ramp foot (open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 611,
+     "tile": [
+      "-29_13",
+      "-30_13"
+     ],
+     "photo": "ar01 day_p2 (2026-03-15, the lawn roundabout and the tower beyond)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "lawns, the police post, a billboard, lamp poles"
+      }
+     ]
+    },
+    {
+     "lane": "departures_deck",
+     "pieces": [
+      "R0491",
+      "f188128802.0"
+     ],
+     "name": "the departures deck and its ramp at level 1, 9 m up at the hall front (forecourt road and ramp, open)",
+     "width_m": [
+      6.8,
+      7
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 1,
+     "status": "open",
+     "in_box_m": 444,
+     "tile": [
+      "-29_13",
+      "-30_13"
+     ],
+     "photo": "ar01 day_p1 (2023-06-16, the canopy over the drop-off)",
+     "rows": [
+      {
+       "part": "west (terminal)",
+       "photos": "the drop-off kerb under the canopy, trolleys, the glass doors"
+      },
+      {
+       "part": "east",
+       "photos": "the deck parapet, lamp poles, the view down to the arrivals road"
+      }
+     ]
+    },
+    {
+     "lane": "under",
+     "pieces": [
+      "f461791842.0",
+      "f1182837170.0",
+      "f1182837171.0",
+      "f1182837172.0",
+      "f1182837173.0"
+     ],
+     "name": "the service roads below the forecourt at level -1 (open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": -1,
+     "status": "open",
+     "in_box_m": 644,
+     "tile": [
+      "-29_13",
+      "-30_13"
+     ],
+     "photo": "none: below ground",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "concrete walls, tube lights"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "T1",
+    "side": "west (terminal)",
+    "x": [
+     -7.36,
+     -7.27
+    ],
+    "y": [
+     -3.44,
+     -3.25
+    ],
+    "what": "the terminal front (the hub): the departures hall face behind the deck",
+    "buildings": "one long glass and grey metal mass 20 to 25 m high (3 to 4 floors) with a sloped roof edge and the name Terminal 3 in English and Hindi on the face; the truss canopy reaches over the drop-off kerb of the deck",
+    "frontage": "the deck kerb with trolley bays and glass doors above; the arrivals kerb below with palms and clipped hedges",
+    "trades": [
+     "departures_hall"
+    ],
+    "evidence": "AR.json places (hall front [-7.3, -3.31]); layout study [1]; terminal_3_forecourt.md C1 (2023-06-16)"
+   },
+   {
+    "id": "H1",
+    "side": "west (terminal)",
+    "x": [
+     -7.31,
+     -7.27
+    ],
+    "y": [
+     -3.44,
+     -3.4
+    ],
+    "what": "the south end wall of the terminal with the big hands (the second anchor)",
+    "buildings": "a blank end wall 20 m high with a row of large hand gesture sculptures in bronze tone (our own design, never a copy of the real artwork)",
+    "frontage": "a lawn strip and a planter edge to the south loop",
+    "trades": [],
+    "evidence": "block sheet anchor; layout study [5]; terminal_3_forecourt.md C5 (2016, hall materials only)"
+   },
+   {
+    "id": "C1",
+    "side": "west",
+    "x": [
+     -7.5,
+     -7.37
+    ],
+    "y": [
+     -3.42,
+     -3.3
+    ],
+    "what": "the control tower on its clipped lawn and roundabout (the anchor)",
+    "buildings": "the tower about 100 m: a beige and ochre diamond lattice shaft with a green glazed cab, a forest of masts beside it; low red brown office blocks of 2 to 3 floors",
+    "frontage": "a trimmed lawn with a roundabout at its foot, a billboard, a high mast",
+    "trades": [],
+    "evidence": "AR.json places (Terminal 3 and the control tower [-7.43, -3.36]); layout study [4]; terminal_3_forecourt.md C3 (2026-03-15)"
+   },
+   {
+    "id": "R1",
+    "side": "east of the deck",
+    "x": [
+     -7.3,
+     -7.18
+    ],
+    "y": [
+     -3.44,
+     -3.25
+    ],
+    "what": "the arrivals rank and the pickup lanes under the deck",
+    "buildings": "none: the deck overhead on round piers, the canopy edge",
+    "frontage": "bay lines, the prepaid taxi booth, the black and yellow rank, porters, trolleys, bollards at the kerb",
+    "trades": [
+     "taxi_booth",
+     "courier"
+    ],
+    "evidence": "layout study [2]; Parking; Kiosks"
+   },
+   {
+    "id": "P1",
+    "side": "east",
+    "x": [
+     -7.16,
+     -7
+    ],
+    "y": [
+     -3.44,
+     -3.28
+    ],
+    "what": "the multi level car park and its loops",
+    "buildings": "a four floor car park with open decks and ramps, 12 to 14 m high, 60 m from the terminal face; booth at the entry",
+    "frontage": "hedges and lawns at the loops, tea kiosks and a food kiosk at the car park edge",
+    "trades": [
+     "tea_stall",
+     "eatery"
+    ],
+    "evidence": "layout study Blocks and floors, Setbacks, Kiosks"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [
+     -7.26,
+     -7.06
+    ],
+    "y": [
+     -3.5,
+     -3.45
+    ],
+    "what": "the police post and the south loop at the ramp foot",
+    "buildings": "a one floor police post with a blue board and barricades; lawns",
+    "frontage": "water barriers, a billboard, lamp poles",
+    "trades": [],
+    "evidence": "AR.json places (Police post at the terminal [-7.2, -3.47]); layout study Vehicles and crowd"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of AR-01: the control tower and the big hands on the wall; the departures hall front is the hub.",
+   "control_tower": {
+    "plot": "C1",
+    "at": [
+     -7.43,
+     -3.36
+    ],
+    "world": [
+     -6808.4,
+     3827.2
+    ],
+    "note": "the control tower at the AR.json landmark Terminal 3 and the control tower; views ar01_tower_lawn, ar01_ramp_foot, ar01_top"
+   },
+   "hands_wall": {
+    "plot": "H1",
+    "at": [
+     -7.29,
+     -3.42
+    ],
+    "world": [
+     -6668.4,
+     3887.2
+    ],
+    "note": "the big hands on the south end wall of the terminal; views ar01_tower_lawn, ar01_police_post"
+   },
+   "hall_front": {
+    "plot": "T1",
+    "at": [
+     -7.3,
+     -3.31
+    ],
+    "world": [
+     -6678.4,
+     3777.2
+    ],
+    "note": "the departures hall front, 9 m up on the deck (the hub, AR.json places); views ar01_terminal_front, ar01_arrivals_kerb"
+   },
+   "police_post": {
+    "plot": "S1",
+    "at": [
+     -7.2,
+     -3.47
+    ],
+    "world": [
+     -6578.4,
+     3937.2
+    ],
+    "note": "the police post at the terminal (AR.json places); view ar01_police_post"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "tower_over_lawn",
+    "what": "the control tower from ar01_tower_lawn and ar01_ramp_foot",
+    "band": "bearing 280 to 310 from the south loop over plot C1",
+    "rule": "the lattice shaft and the cab read over the lawn; no hoarding or mast cluster in front of the cab"
+   },
+   {
+    "id": "front_under_deck",
+    "what": "the glass front and its name band from ar01_terminal_front and ar01_arrivals_kerb",
+    "band": "the kerb lanes under the deck",
+    "rule": "the deck piers frame the front; no stall, booth or parked bus in front of the doors"
+   },
+   {
+    "id": "security",
+    "what": "the whole zone",
+    "band": "every view",
+    "rule": "no security post in detail, no plan of the building, no view through to the airside; no airline or brand name copied (names from game/data/names/terminal_3_forecourt.json)"
+   }
+  ],
+  "wires": {
+   "what": "none overhead: lamp poles on the deck and the roads, masts by the tower",
+   "rule": "no wire span anywhere in the zone"
+  },
+  "parking": {
+   "what": "pickup bays only at the kerb; the taxi rank in its marked lane; the car park behind; no street parking",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 40 percent wayfinding (blue and white boards, yellow and orange Metro signs), 20 percent transport, 20 percent hotel and cab boards, 20 percent shops and food; billboards at the roundabout; names from game/data/names/terminal_3_forecourt.json"
+  },
+  "trades": {
+   "_doc": "The trades of AR-01, each with its room net card. New trades are named after the future area: tex_room_terminal_3_forecourt_<trade>_net and _night.",
+   "rows": [
+    {
+     "trade": "departures_hall",
+     "card": "tex_room_terminal_3_forecourt_departures_hall_net",
+     "night": "tex_room_terminal_3_forecourt_departures_hall_night",
+     "new": true,
+     "what": "the hall seen through the glass front: white sloped columns with light strips, red check-in desks, bilingual overhead signs (C4); NEW, the hub",
+     "plots": [
+      "T1"
+     ]
+    },
+    {
+     "trade": "taxi_booth",
+     "card": "tex_room_terminal_3_forecourt_taxi_booth_net",
+     "night": "tex_room_terminal_3_forecourt_taxi_booth_night",
+     "new": true,
+     "what": "the prepaid taxi booth: a counter window, a fare board, a queue rail; NEW",
+     "plots": [
+      "R1"
+     ]
+    },
+    {
+     "trade": "courier",
+     "card": "tex_room_terminal_3_forecourt_courier_net",
+     "night": "tex_room_terminal_3_forecourt_courier_night",
+     "new": true,
+     "what": "a courier and luggage wrap desk: shelves of parcels, a scale, a plastic wrap roll; NEW",
+     "plots": [
+      "R1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "tea kiosks at the car park edge",
+     "plots": [
+      "P1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a food kiosk at the car park edge (the PD-02 card)",
+     "plots": [
+      "P1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b21_delta",
+   "props": [
+    "lm_atc_tower",
+    "kit_terminal_front",
+    "mudra_hands_wall"
+   ],
+   "shared": [
+    "lamp_high_mast",
+    "veg_palm",
+    "porter_trolley",
+    "luggage_pile"
+   ],
+   "library": [
+    "parked_taxi",
+    "parked_sedan",
+    "parked_hatch",
+    "plot_booth",
+    "wall_hedge",
+    "veg_bush_hedge"
+   ],
+   "polish": [
+    "wayfinding_pillar",
+    "taxi_rank_marks"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the Arrivals road and the kerb lanes (ring ar01_forecourt) and of the car park loops (ring ar01_car_park), and once at the places. From terminal_3_forecourt.md C1 to C3 and the layout study.",
+   "props": {
+    "forecourt": {
+     "_doc": "per 100 m of both sides of the Arrivals road and the kerb lanes under the deck",
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "road_bollard": [
+      6,
+      14
+     ],
+     "traffic_cone": [
+      2,
+      8
+     ],
+     "road_sign": [
+      1,
+      3
+     ],
+     "sign_post": [
+      1,
+      2
+     ],
+     "veg_palm": [
+      2,
+      5
+     ],
+     "wall_hedge": [
+      1,
+      2
+     ],
+     "parked_taxi": [
+      4,
+      12
+     ],
+     "porter_trolley": [
+      1,
+      4
+     ],
+     "luggage_pile": [
+      0,
+      3
+     ],
+     "dustbin_street": [
+      1,
+      2
+     ],
+     "plot_bench": [
+      0,
+      2
+     ]
+    },
+    "car_park": {
+     "_doc": "per 100 m of the car park loops, both sides",
+     "lamp_street_pole": [
+      2,
+      3
+     ],
+     "parked_sedan": [
+      6,
+      14
+     ],
+     "parked_hatch": [
+      4,
+      10
+     ],
+     "veg_bush_hedge": [
+      1,
+      3
+     ],
+     "billboard_scaffold": [
+      0,
+      1
+     ],
+     "sign_post": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "ar01_tower_lawn": {
+      "lm_atc_tower": [
+       1,
+       1
+      ],
+      "lamp_high_mast": [
+       1,
+       2
+      ],
+      "billboard_scaffold": [
+       1,
+       2
+      ],
+      "veg_bush_hedge": [
+       2,
+       6
+      ],
+      "_note": "the control tower on its lawn and roundabout, masts and a billboard (C3)"
+     },
+     "ar01_hall_front": {
+      "kit_terminal_front": [
+       1,
+       1
+      ],
+      "mudra_hands_wall": [
+       1,
+       1
+      ],
+      "veg_palm": [
+       3,
+       8
+      ],
+      "plot_bench": [
+       2,
+       6
+      ],
+      "_note": "the glass front with its canopy, the hands on the end wall, palms and benches at the kerb (C1)"
+     },
+     "ar01_taxi_rank": {
+      "plot_booth": [
+       1,
+       1
+      ],
+      "parked_taxi": [
+       6,
+       12
+      ],
+      "plot_stand_sign": [
+       1,
+       2
+      ],
+      "_note": "the prepaid taxi booth and the rank lane"
+     },
+     "ar01_police_post": {
+      "police_booth": [
+       1,
+       1
+      ],
+      "plot_barricade": [
+       2,
+       4
+      ],
+      "barricade_water_red": [
+       1,
+       3
+      ],
+      "_note": "the police post and its barricades at the south loop"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json AR-01 rows",
+    "day": "terminal_3_forecourt.md C1 (2023-06-16: a few cars at the kerb under the canopy, light mid morning); the layout study: light mid morning, heavier at noon",
+    "dusk": "STAND-IN (P2-610): no dated dusk photo of the forecourt; the evening fare rush builds (layout study Vehicles and crowd)",
+    "night": "STAND-IN (P2-610): no dated night photo; the layout study: heavy at night and before dawn with fare rushes, taxis and buses in slow lanes",
+    "vehicles": "taxis, cabs, buses and cars in slow lanes; the Metro carries a second flow; no street parking"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json AR-01: 7 eye views and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone AR-01)",
+   "board": "harness/data/benchmark.json views ar01_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone AR-01",
+   "target": "harness/data/target_board.json ar01_terminal_3_forecourt (zone AR-01)",
+   "names": [
+    "ar01_top",
+    "ar01_arrivals_kerb",
+    "ar01_terminal_front",
+    "ar01_tower_lawn",
+    "ar01_police_post",
+    "ar01_ramp_foot",
+    "ar01_car_park_loop",
+    "ar01_metro_approach"
+   ]
+  },
+  "landmarks": {
+   "t3_metro_gate": "edge item (station, enterable gate): the Terminal 3 Metro gate (Airport Express, AR.json metroGates [-7.199, -3.184], built false) 66 m north of the box on the Arrivals road; seen from ar01_metro_approach; its granite pillar and signs from terminal_3_forecourt.md C2 (2026-04-03); built with the station kits (the AR-01 fronts task places its gate box)",
+   "crash_gate_terminal": "AR-S1 item: the crash gate to the apron by the terminal [-7.5, -3.2], 50 m north-west of the box; the M38 door, built by the AR-S1 tasks",
+   "airport_wall": "the airport wall (AR.json edgeStretches The airport wall): the airport is designed, not copied (owner 2026-11-16); the landside shape [-5.95, -3.46] to [-7.55, -3.6] holds this zone; P8-008 builds the wall and the Terminal 3 roads"
+  },
+  "uses": "M35 and M38. Airport fare rush (the auto driver). The stamp. Schedule transit."
+ },
+ "ars1": {
+  "_doc": "The AR-S1 zone study (P2-610, batch B21): the apron and the perimeter road, a real place (block sheet nameKind real) built as the designed airport (AR.json: the airport is designed, not copied, owner 2026-11-16). Reach S, a mission set: this batch builds the outside and the approach only (the landside fence road, the crash gates M38 opens, the service lanes and the apron edge seen from them) with 4 eye views and a top view; the aircraft stairs, the baggage tug and the chase are built with M38. The box (AR.json shapes: the apron (set AR-S1), [-8, -3.25] to [-7.25, -2.75]) is open paving west of x -7.5; its pieces are set service lanes (status set, foot only) inside the fence, the crash gate arms (set) and the airside road AR-G1 (set, no access), plus the landside Arrivals road and forecourt roads open at its south-east corner. Crash gates (final_network.json closures, a boom and a guard post each, opening in M38) at [-7.336, -3.091], [-7.363, -3.097] and [-7.439, -3.128]. Tiles -32_12 to -30_11 (box_km [-8, -7.25, -3.25, -2.75]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the AR-S1 fronts task draws apron_perimeter_road and moves it. The bake ignores this place. Security rule (P2-591): openly published photos only, no security post in detail, no plans; airline liveries never copied.",
+  "zone": "AR-S1",
+  "task": "P2-610",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/apron_perimeter_road_layout_study.md (Plan [1] the stand, [2] the service lane, [3] the apron edge, [4] the runway edge, [5] the perimeter road; P2-591); apron_perimeter_road.md (photos C1 to C6); the block sheet row AR-S1; target board ars1_apron_perimeter_road; AR.json shapes, gates, closures, zones Z-AIR, edgeStretches",
+  "corridor": {
+   "x": [
+    -8,
+    -7.25
+   ],
+   "y": [
+    -3.25,
+    -2.75
+   ],
+   "lengthM": 2809,
+   "_note": "length at ground level inside the box: the landside roads (open) and the set lanes inside the fence (walked in M38 only); the airside road AR-G1 and the backdrop stubs are not counted"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "landside": "Arrivals road R0502 and R1733 at the south-east corner (6.8 m, open) and the forecourt roads f168099462.3, f168099463.0, f744276446.0 (3.5 m, open)",
+   "gate_road": "the road to the crash gates f461791855.0, .1 and f1182649965.0 (6 m, open)",
+   "gate_arms": "f735028992.0, f1182649963.0, f1182649964.0 through the crash gates (6 m, set)",
+   "perimeter": "the airside service lanes and the perimeter road inside the fence, f1182815854.0 [-7.386, -3.069] to [-7.439, -3.128], f461791850.0 [-7.523, -2.846] to [-7.469, -2.937] and the rest (3.5 m, set, foot only on the map)",
+   "airside_road": "AR-G1 from the crash gate by the terminal [-7.5, -3.2] south-west (7 m, set, no access in free roam)"
+  },
+  "section": {
+   "_doc": "Every lane of AR-S1 inside its box. The open apron paving west of x -7.5 is not a road piece: it is the set ground of M38 (P8-008 draws it).",
+   "lanes": [
+    {
+     "lane": "landside_arrivals",
+     "pieces": [
+      "R0502",
+      "R1733"
+     ],
+     "name": "Arrivals road, the landside edge of the box (open)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 169,
+     "tile": [
+      "-30_12"
+     ],
+     "photo": "ars1 day_p3 (2024-04-06, the apron edge from the public side, form only)",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "the airside fence, a grass verge, the crash gate booms"
+      }
+     ]
+    },
+    {
+     "lane": "landside_forecourt",
+     "pieces": [
+      "f168099462.3",
+      "f168099463.0",
+      "f744276446.0"
+     ],
+     "name": "the pickup lanes of the forecourt that run into the box (forecourt roads, open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 340,
+     "tile": [
+      "-30_12"
+     ],
+     "photo": "ar01 day_p1 (2023-06-16, the kerb)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the forecourt kerb and the fence beyond"
+      }
+     ]
+    },
+    {
+     "lane": "crash_gate_road",
+     "pieces": [
+      "f461791855.0",
+      "f461791855.1",
+      "f1182649965.0"
+     ],
+     "name": "the road to the crash gates (forecourt road, open): the approach of M38",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 146,
+     "tile": [
+      "-30_12"
+     ],
+     "photo": "ars1 C6 (2018-06-28, the airport edge strip, old: form only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the green barricade, the guard posts and booms at the gates, the fence"
+      }
+     ]
+    },
+    {
+     "lane": "gate_arms",
+     "pieces": [
+      "f735028992.0",
+      "f1182649963.0",
+      "f1182649964.0"
+     ],
+     "name": "the arms through the crash gates (colony road, set: shut until M38)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "level": 0,
+     "status": "set",
+     "in_box_m": 131,
+     "tile": [
+      "-30_12"
+     ],
+     "photo": "ars1 C6 (2018-06-28, form only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a boom and a guard post at each gate, the fence either side"
+      }
+     ]
+    },
+    {
+     "lane": "service_lanes",
+     "pieces": [
+      "f1182815854.0",
+      "f696535743.2",
+      "f461791850.0",
+      "f226565132.4",
+      "f226565131.1",
+      "f704430684.0",
+      "f903117036.0",
+      "f226565132.2",
+      "f972513965.0",
+      "f461791853.1",
+      "f1182652263.0",
+      "f704430688.2",
+      "f1182652260.0",
+      "f1182652259.1",
+      "f461791856.6",
+      "f461791845.0",
+      "f461791852.1",
+      "f461791851.2",
+      "f226565132.0",
+      "f226565137.1",
+      "f1182652262.0",
+      "f461791852.0",
+      "f1182652261.0",
+      "f696535743.0",
+      "f226565146.1",
+      "f226565146.0",
+      "f461791853.0",
+      "f461791854.0",
+      "f461791856.0",
+      "f226565132.3",
+      "f461791851.1",
+      "f461791856.7",
+      "f226565137.2",
+      "f461791846.0",
+      "f461791851.0",
+      "f461791854.1",
+      "f226565131.0",
+      "f1386979355.0",
+      "f1386979356.0",
+      "f461791856.4",
+      "f735028989.0",
+      "f1182652259.0",
+      "f696535743.1",
+      "f226565132.1",
+      "f461791856.5"
+     ],
+     "name": "the airside service lanes and the perimeter road inside the fence (service lanes, set: foot only in the map, opened in M38)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "level": 0,
+     "status": "set",
+     "in_box_m": 2023,
+     "tile": [
+      "-30_11",
+      "-30_12",
+      "-31_11",
+      "-31_12"
+     ],
+     "photo": "ars1 day_p1 (2026-03-16, worn paving, a chevron block, cones), day_p3 (2024-04-06, edge marker poles and the grass strip)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "asphalt with an edge line, marker poles, the grass strip, sheds 6 to 15 m"
+      }
+     ]
+    },
+    {
+     "lane": "airside_road",
+     "pieces": [
+      "AR-G1"
+     ],
+     "name": "the airside road from the crash gate by the terminal to the apron (set, no access in free roam)",
+     "width_m": 7,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "set",
+     "in_box_m": 79,
+     "tile": [
+      "-31_12"
+     ],
+     "photo": "none: airside",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the apron paving edge"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f461791844.0",
+      "f461791856.3",
+      "f461791843.0",
+      "f226565146.2",
+      "f461791856.2",
+      "f461791845.1",
+      "f461791856.1",
+      "f461791840.0"
+     ],
+     "name": "service stubs shut at their mouths (backdrop)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "backdrop",
+     "in_box_m": 503,
+     "tile": [
+      "-30_11",
+      "-30_12",
+      "-31_12"
+     ],
+     "photo": "none: backdrop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "fence and sheds"
+      }
+     ]
+    },
+    {
+     "lane": "under",
+     "pieces": [
+      "f461791842.0"
+     ],
+     "name": "the service road below the forecourt (level -1, open)",
+     "width_m": 3.5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": -1,
+     "status": "open",
+     "in_box_m": 132,
+     "tile": [
+      "-30_12"
+     ],
+     "photo": "none: below ground",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "concrete walls"
+      }
+     ]
+    },
+    {
+     "lane": "decks",
+     "pieces": [
+      "R0491",
+      "R0503"
+     ],
+     "name": "the departures deck and its exit loop over the box corner (level 1, open)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 1,
+     "status": "open",
+     "in_box_m": 287,
+     "tile": [
+      "-30_12"
+     ],
+     "photo": "ar01 day_p1 (2023-06-16, form only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the deck parapet"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "A1",
+    "side": "west",
+    "x": [
+     -8,
+     -7.5
+    ],
+    "y": [
+     -3.2,
+     -2.8
+    ],
+    "what": "the apron: open paving with stands, the wide-body under floodlights (the anchor)",
+    "buildings": "none: worn grey concrete slabs with yellow lines and chevron blocks; floodlight masts 25 to 30 m; one wide-body at its stand, 60 m long and 17 m to the tail",
+    "frontage": "stand boxes painted on the paving, stairs and tugs at the stands, edge marker poles",
+    "trades": [],
+    "evidence": "AR.json shapes (the apron); layout study [1], [2]; apron_perimeter_road.md C2, C4"
+   },
+   {
+    "id": "E1",
+    "side": "north",
+    "x": [
+     -8,
+     -7.25
+    ],
+    "y": [
+     -2.8,
+     -2.75
+    ],
+    "what": "the taxiway edge along the north of the box toward the runways",
+    "buildings": "none: a grass strip with taxiway edge lights (blue) and marker poles; the runway edge light rows 200 m north (runway 10/28) as backdrop",
+    "frontage": "the M38 chase line",
+    "trades": [],
+    "evidence": "AR.json shapes (runway 10/28); layout study [4]; apron_perimeter_road.md C3, C5"
+   },
+   {
+    "id": "F1",
+    "side": "east (landside)",
+    "x": [
+     -7.5,
+     -7.25
+    ],
+    "y": [
+     -3.25,
+     -2.85
+    ],
+    "what": "the fence line, the service lanes and the sheds inside it",
+    "buildings": "long low sheds 6 to 15 m high, 50 m from the paving edge; the airside fence 15 to 20 m back from the perimeter road",
+    "frontage": "a green barricade, a dry grass verge, the perimeter road with its edge line",
+    "trades": [],
+    "evidence": "layout study [3], [5], Setbacks; apron_perimeter_road.md C6 (2018, form only)"
+   },
+   {
+    "id": "G1",
+    "side": "south-east (landside)",
+    "x": [
+     -7.45,
+     -7.3
+    ],
+    "y": [
+     -3.15,
+     -3.08
+    ],
+    "what": "the crash gates of M38",
+    "buildings": "three booms with guard posts (no detail of the security post)",
+    "frontage": "the gate road, water barriers, a lamp pole",
+    "trades": [],
+    "evidence": "final_network.json closures; AR.json gates (Crash gate to the apron, by the terminal); block sheet uses M38"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of AR-S1: a parked wide-body under floodlights; the crash gates are the approach M38 opens.",
+   "widebody_stand": {
+    "plot": "A1",
+    "at": [
+     -7.62,
+     -3.02
+    ],
+    "world": [
+     -6998.4,
+     3487.2
+    ],
+    "note": "the wide-body at its stand under floodlights, in the open apron 130 m west of the service lanes; views ars1_service_lane, ars1_apron_edge, ars1_top"
+   },
+   "crash_gates": {
+    "plot": "G1",
+    "at": [
+     -7.363,
+     -3.097
+    ],
+    "world": [
+     -6741.4,
+     3564.2
+    ],
+    "note": "the middle crash gate of the three (final_network.json closures); views ars1_crash_gate, ars1_fence_road"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "widebody_under_masts",
+    "what": "the wide-body and its floodlights from ars1_service_lane and ars1_apron_edge",
+    "band": "bearing 235 to 275 from the service lanes over plot A1",
+    "rule": "the tail and the masts read over the fence line; no shed between the lanes and the stand"
+   },
+   {
+    "id": "security",
+    "what": "the whole set",
+    "band": "every view",
+    "rule": "no security post in detail, no plan; the aircraft carries a plain livery of our own, never a real airline"
+   }
+  ],
+  "wires": {
+   "what": "none: floodlight masts and lamp poles only",
+   "rule": "no wire span"
+  },
+  "parking": {
+   "what": "aircraft at stands with a painted box each; tugs, trolleys and fuel trucks on painted service lanes; no public parking",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "English with Hindi on notices",
+   "mix": "the layout study mix: 40 percent stand marks, 30 percent vehicle numbers, 20 percent service lane words, 10 percent notices; names from game/data/names/apron_perimeter_road.json (vehicle and stand marks only)"
+  },
+  "trades": {
+   "_doc": "No trade: the apron has no public front (layout study Kiosks).",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b21_delta",
+   "props": [
+    "aircraft_widebody",
+    "apron_service_set",
+    "apron_edge_lights"
+   ],
+   "shared": [
+    "lamp_high_mast"
+   ],
+   "library": [
+    "plot_gate",
+    "plot_guard_hut",
+    "wall_site_mesh"
+   ],
+   "polish": [
+    "apron_paving_marks",
+    "fence_razor_top"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the perimeter road and the service lanes (ring ars1_perimeter) and once at the places. From apron_perimeter_road.md C1 to C6 and the layout study.",
+   "props": {
+    "perimeter": {
+     "_doc": "per 100 m of the perimeter road and the service lanes inside the fence",
+     "wall_site_mesh": [
+      1,
+      2
+     ],
+     "apron_edge_lights": [
+      4,
+      10
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "plot_barricade": [
+      0,
+      2
+     ],
+     "traffic_cone": [
+      1,
+      4
+     ],
+     "road_sign": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "ars1_stand": {
+      "aircraft_widebody": [
+       1,
+       1
+      ],
+      "apron_service_set": [
+       2,
+       4
+      ],
+      "lamp_high_mast": [
+       2,
+       4
+      ],
+      "traffic_cone": [
+       4,
+       10
+      ],
+      "_note": "the wide-body at its stand with stairs, a tug and a trolley train, cones, floodlight masts (C2, C4)"
+     },
+     "ars1_crash_gates": {
+      "plot_gate": [
+       3,
+       3
+      ],
+      "plot_guard_hut": [
+       3,
+       3
+      ],
+      "barricade_water_red": [
+       2,
+       6
+      ],
+      "_note": "the three crash gates, a boom and a guard post each (final_network.json closures)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json AR-S1 rows",
+    "day": "apron_perimeter_road.md C2 (2026-08-18: ground crew in yellow vests at the stand), C4 (2023-04-27: one worker in view on the whole apron)",
+    "dusk": "STAND-IN (P2-610): no dated dusk photo of the apron; crews as by day",
+    "night": "apron_perimeter_road.md C5 (2026-04-27: no one in view, rows of lights); the stand works through the night under the masts",
+    "vehicles": "no public; a tug now and then, aircraft moving slowly; M38 sets its own pursuit vehicles"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json AR-S1: 4 eye views of the outside and the approach and 1 top view at 320 m, each on walkable ground or the set lanes (walk_status set; node tools/plots/zone_ground.mjs --zone AR-S1)",
+   "board": "harness/data/benchmark.json views ars1_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone AR-S1",
+   "target": "harness/data/target_board.json ars1_apron_perimeter_road (zone AR-S1)",
+   "names": [
+    "ars1_top",
+    "ars1_crash_gate",
+    "ars1_fence_road",
+    "ars1_service_lane",
+    "ars1_apron_edge"
+   ]
+  },
+  "landmarks": {
+   "runways": "backdrop: runway 10/28 (AR.json shapes, [-6.3, -2.9] to [-8.9, -2.2], 60 m wide) passes 200 m north of the box with its edge light rows; runway 09/27 beyond; P8-008 draws them",
+   "t3_metro_gate": "edge item of AR-01: the Terminal 3 Metro gate [-7.199, -3.184] stands 51 m east of the box (AR-01 owns it)"
+  },
+  "uses": "M38 Runway (the merged peak, all three lives): the chase on the apron. Schedule set."
+ },
+ "arh1": {
+  "_doc": "The AR-H1 zone study (P2-610, batch B21): Dhaula Kuan cloverleaf, a real place (block sheet nameKind real). Reach H, a drive-through hero strip: 4 drive views at 1.4 m in a car and a top view, judged at driving speed, no walk density. The box holds the cloverleaf on three levels (AR.json interchanges Dhaula Kuan [-4.38, -1.32]): the ground loops and slips (ramps, drive), the Ring Road both ways, NH-48 at the south-west corner, Sardar Patel Marg to the north-east and Upper Ridge Road to the north at level 0; the Dhaula Kuan Flyover decks at level 1; and the Airport Express viaduct (AR.json footLayers AR-L1, level 2, 12 m) on top, crossing the box from [-4.235, -1.003] to [-4.437, -1.472] over the west loop at about [-4.337, -1.34] (the anchor). The cloverleaf time trial starts at [-4.42, -1.42] (AR.json places). Edge items B21 owns: the Dhaula Kuan Airport Express gate (AR.json metroGates [-4.732, -1.653], 278 m from the box) and the M37 barricade on the south arm [-4.6, -1.62] (182 m). Tiles -18_5, -18_4, -17_5, -17_4 (box_km [-4.5, -4, -1.5, -1]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the AR-H1 fronts task draws dhaula_kuan_cloverleaf and moves it. The bake ignores this place. No dated free photo of Dhaula Kuan exists on Commons (searched 2026-11-28): every content frame is a labelled stand-in.",
+  "zone": "AR-H1",
+  "task": "P2-610",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/dhaula_kuan_cloverleaf_layout_study.md (Plan [1] the viaduct crossing, [2] the loop ramp, [3] the main carriageway, [4] the sign gantry, [5] the service road; P2-591); dhaula_kuan_cloverleaf.md (photos C1 to C4, all stand-ins); the block sheet row AR-H1; target board arh1_dhaula_kuan_cloverleaf; AR.json interchanges, footLayers AR-L1, places, gates, metroGates",
+  "corridor": {
+   "x": [
+    -4.5,
+    -4
+   ],
+   "y": [
+    -1.5,
+    -1
+   ],
+   "lengthM": 3669,
+   "_note": "drivable length at ground level inside the box (a hero strip is judged from a car); the decks at level 1 and the service lanes are not counted"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "ring_road": "Ring Road R0412, R0528 (north-west bound) and R0424, R1968, R0527, R0413 through the middle of the cloverleaf, [-4.105, -1.731] to [-4.43, -1.176] (10.2 m, drive)",
+   "nh48": "NH-48 R0770 (20.4 m) and R0611 (10.2 m) at the south-west corner, toward the airport (drive)",
+   "flyover": "Dhaula Kuan Flyover R0433 and R0198 at level 1 from [-4.157, -1.318] to [-4.356, -1.416], its ground approaches R0936, R0771, R0419, R0420 and R1829 to R1832 (5 to 6.8 m, drive)",
+   "loops": "the four loops and their slips, 5 m ramps (R0439 west loop, R0590 south loop, R0425 and R0991, R0992 east loops, R0935 north loop), drive",
+   "arms": "Sardar Patel Marg R0194, R1869 north-east; Upper Ridge Road R0437, R0438, R1575 north (6.8 m, drive)",
+   "metro": "the Airport Express viaduct AR-L1 (level 2, 12 m) [-4.235, -1.003] to [-4.437, -1.472]"
+  },
+  "section": {
+   "_doc": "Every lane of AR-H1 inside its box.",
+   "lanes": [
+    {
+     "lane": "ring_road",
+     "pieces": [
+      "R0424",
+      "R1968",
+      "R0527",
+      "R0413",
+      "R0412",
+      "R0528"
+     ],
+     "name": "Ring Road, both carriageways through the cloverleaf (main road, drive)",
+     "width_m": 10.2,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 710,
+     "tile": [
+      "-17_5",
+      "-18_4",
+      "-18_5"
+     ],
+     "photo": "arh1 day_p3 (2017-03-30, a wide divided carriageway with a planted median, old: form only, stand-in)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a concrete median with shrubs, lamp poles, the sign gantry far ahead, hoardings on the slopes"
+      }
+     ]
+    },
+    {
+     "lane": "nh48",
+     "pieces": [
+      "R0770",
+      "R0611"
+     ],
+     "name": "NH-48 at the south-west corner (main road, drive)",
+     "width_m": [
+      10.2,
+      20.4
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 224,
+     "tile": [
+      "-18_5"
+     ],
+     "photo": "arh1 day_p3 (2017-03-30, stand-in)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a wide divided road, crash barriers, the time trial start line"
+      }
+     ]
+    },
+    {
+     "lane": "flyover_ground",
+     "pieces": [
+      "R0420",
+      "R0419",
+      "R0936",
+      "R0771",
+      "R1830",
+      "R1831",
+      "R1829",
+      "R1832"
+     ],
+     "name": "the Dhaula Kuan Flyover approaches at ground level (main road, drive)",
+     "width_m": [
+      5,
+      6.8
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 291,
+     "tile": [
+      "-17_4",
+      "-17_5",
+      "-18_5"
+     ],
+     "photo": "arh1 day_p1 (2019-08-14, a viaduct over a multi lane road, stand-in)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the approach walls rising to the deck, crash barriers, lamp poles"
+      }
+     ]
+    },
+    {
+     "lane": "sp_marg",
+     "pieces": [
+      "R0194",
+      "R1869"
+     ],
+     "name": "Sardar Patel Marg, the north-east arm (main road, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 125,
+     "tile": [
+      "-17_4"
+     ],
+     "photo": "wanted (online search): a dated photo of Sardar Patel Marg at Dhaula Kuan",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "trees on both sides, lamp poles, the flyover ahead"
+      }
+     ]
+    },
+    {
+     "lane": "ridge_road",
+     "pieces": [
+      "R0437",
+      "R0438",
+      "R1575",
+      "R0443",
+      "R0977",
+      "U007"
+     ],
+     "name": "Upper Ridge Road, the north arm through the ridge forest (forest road, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 150,
+     "tile": [
+      "-17_4",
+      "-18_4"
+     ],
+     "photo": "wanted (online search): a dated photo of Upper Ridge Road at Dhaula Kuan",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "ridge scrub and trees, a kerb, lamp poles"
+      }
+     ]
+    },
+    {
+     "lane": "loops",
+     "pieces": [
+      "R0425",
+      "R0434",
+      "R0439",
+      "R0590",
+      "R0591",
+      "R0913",
+      "R0423",
+      "R0935",
+      "R0976",
+      "R0993",
+      "R0992",
+      "R0978",
+      "R0988",
+      "R1833",
+      "R0987",
+      "R0984",
+      "R0432",
+      "R0979",
+      "R1074",
+      "R0440",
+      "R0991",
+      "R0996",
+      "R0986",
+      "R0982",
+      "R0435",
+      "R1411",
+      "R0980",
+      "R0981",
+      "R0985",
+      "R0417",
+      "R0589"
+     ],
+     "name": "the loop and slip ramps of the cloverleaf (ramps, drive)",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 2155,
+     "tile": [
+      "-17_4",
+      "-17_5",
+      "-18_4",
+      "-18_5"
+     ],
+     "photo": "arh1 day_p2 (2019-05-14, a viaduct over loop ramps with painted kerbs and a green inner slope, stand-in)",
+     "rows": [
+      {
+       "part": "outer",
+       "photos": "black and white painted kerbs, a crash barrier, lamp poles"
+      },
+      {
+       "part": "inner",
+       "photos": "planted slopes and a park inside the loop, hoardings"
+      }
+     ]
+    },
+    {
+     "lane": "uturn",
+     "pieces": [
+      "MX014"
+     ],
+     "name": "the U-turn gap on the Ring Road (drive)",
+     "width_m": 15,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 14,
+     "tile": [
+      "-18_5"
+     ],
+     "photo": "none: a gap in the median",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "median ends with striped bollards"
+      }
+     ]
+    },
+    {
+     "lane": "service_road",
+     "pieces": [
+      "f1183334510.1",
+      "f1183334511.0",
+      "f141594699.0"
+     ],
+     "name": "the service lanes at the south-west corner and the colony road west of the loops (open)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 85,
+     "tile": [
+      "-18_5"
+     ],
+     "photo": "wanted (online search): a dated photo of the Dhaula Kuan service road and bus stop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a bus shelter, tea hawkers at the lights, a worn slab, shop boards"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f1322455042.0",
+      "f1322455044.0"
+     ],
+     "name": "service stubs shut at their mouths (backdrop)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "backdrop",
+     "in_box_m": 47,
+     "tile": [
+      "-18_5"
+     ],
+     "photo": "none: backdrop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "walls and sheds"
+      }
+     ]
+    },
+    {
+     "lane": "decks",
+     "pieces": [
+      "R0433",
+      "R0198",
+      "R0422",
+      "R0421",
+      "R1133",
+      "R0199",
+      "R1568",
+      "R0416",
+      "R0429",
+      "R0441",
+      "R0444"
+     ],
+     "name": "the flyover decks and ramps at level 1 (main road and ramps, drive)",
+     "width_m": [
+      5,
+      6.8
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 1,
+     "status": "drive",
+     "in_box_m": 818,
+     "tile": [
+      "-17_4",
+      "-17_5",
+      "-18_4",
+      "-18_5"
+     ],
+     "photo": "arh1 day_p2 (2019-05-14, stand-in)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "concrete parapets, lamp poles on the deck, the Metro above"
+      }
+     ]
+    }
+   ],
+   "foot_layers": [
+    {
+     "layer": "AR-L1",
+     "name": "Airport Express viaduct",
+     "kind": "viaduct",
+     "level": 2,
+     "in_box_m": 514,
+     "tile": [
+      "-18_4",
+      "-18_5",
+      "-17_4"
+     ],
+     "photo": "arh1 day_p2 (2019-05-14, a viaduct on piers over loop ramps, stand-in)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a box girder with a blue grey side panel on round piers 8 to 10 m apart, a parapet 1.5 m over the deck"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "V1",
+    "side": "middle",
+    "x": [
+     -4.4,
+     -4.3
+    ],
+    "y": [
+     -1.4,
+     -1.3
+    ],
+    "what": "the viaduct crossing the west loop and the flyover (the anchor)",
+    "buildings": "the Airport Express box girder on piers at 12 m over the loop ramp and the flyover deck at 6 to 9 m",
+    "frontage": "painted piers, the planted inner slope of the loop",
+    "trades": [],
+    "evidence": "AR.json footLayers AR-L1; layout study [1]; dhaula_kuan_cloverleaf.md C1, C2 (stand-ins)"
+   },
+   {
+    "id": "L1",
+    "side": "inside the loops",
+    "x": [
+     -4.45,
+     -4.05
+    ],
+    "y": [
+     -1.48,
+     -1.05
+    ],
+    "what": "the planted slopes and parks inside the four loops",
+    "buildings": "none: planted slopes, shrubs, a few trees, hoardings on the slopes",
+    "frontage": "black and white painted kerbs, a crash barrier on the outer edge",
+    "trades": [],
+    "evidence": "layout study [2], Open space and trees; C2"
+   },
+   {
+    "id": "G1",
+    "side": "over the Ring Road",
+    "x": [
+     -4.3,
+     -4.2
+    ],
+    "y": [
+     -1.45,
+     -1.38
+    ],
+    "what": "the blue sign gantry over the Ring Road northbound",
+    "buildings": "a steel gantry 6 m clear over the lanes with blue and green boards",
+    "frontage": "lane arrows, a speed board",
+    "trades": [],
+    "evidence": "layout study [4]; C3 (2017, stand-in)"
+   },
+   {
+    "id": "S1",
+    "side": "south-west",
+    "x": [
+     -4.45,
+     -4.36
+    ],
+    "y": [
+     -1.5,
+     -1.46
+    ],
+    "what": "the service road with the bus stop and tea hawkers",
+    "buildings": "sheds and offices 30 to 60 m back behind the slopes",
+    "frontage": "a bus shelter, a worn slab, tea hawkers at the lights",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "layout study [5], Kiosks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of AR-H1: the Metro viaduct crossing the loops; the time trial start is its race point.",
+   "viaduct_crossing": {
+    "plot": "V1",
+    "at": [
+     -4.337,
+     -1.34
+    ],
+    "world": [
+     -3715.4,
+     1807.2
+    ],
+    "note": "the Airport Express viaduct over the west loop and the flyover (AR-L1 point); views arh1_loop_west, arh1_ring_road_north, arh1_top"
+   },
+   "start_line": {
+    "plot": "S1",
+    "at": [
+     -4.42,
+     -1.42
+    ],
+    "world": [
+     -3798.4,
+     1887.2
+    ],
+    "note": "the cloverleaf time trial start line (AR.json places) on the flyover approach from NH-48; view arh1_start_line"
+   },
+   "sign_gantry": {
+    "plot": "G1",
+    "at": [
+     -4.25,
+     -1.415
+    ],
+    "world": [
+     -3628.4,
+     1882.2
+    ],
+    "note": "the blue sign gantry over the Ring Road northbound; view arh1_ring_road_north"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "viaduct_over_loops",
+    "what": "the viaduct crossing from arh1_loop_west and arh1_ring_road_north",
+    "band": "the west loop and the Ring Road 100 m either side of V1",
+    "rule": "the box girder reads against the sky over the loop; no hoarding above 8 m in front of it"
+   },
+   {
+    "id": "speed",
+    "what": "every drive view",
+    "band": "the carriageway 150 m ahead",
+    "rule": "nothing within 20 m of the ramps but lamps, barriers and kerbs; dressing reads at 60 km/h"
+   }
+  ],
+  "wires": {
+   "what": "none over the roads: lamp poles on the ramps and the decks",
+   "rule": "no wire span over a carriageway"
+  },
+  "parking": {
+   "what": "none; bus stops on the service road; shoulders are not for parking",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 40 percent road signs (blue and green gantries, speed and lane boards), 30 percent hoardings on the slopes, 20 percent shop boards on the service road, 10 percent notices; names from game/data/names/dhaula_kuan_cloverleaf.json"
+  },
+  "trades": {
+   "_doc": "The trades of AR-H1: only the tea hawkers on the service road.",
+   "rows": [
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "tea hawkers at the lights on the service road",
+     "plots": [
+      "S1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b21_delta",
+   "props": [],
+   "shared": [
+    "sign_gantry",
+    "crash_barrier_wbeam",
+    "jersey_barrier"
+   ],
+   "library": [
+    "veg_bush_bougainvillea",
+    "veg_tree_neem"
+   ],
+   "polish": [
+    "kerb_paint_striped"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the loop ramps (ring arh1_loops) and of the main carriageways (ring arh1_main), and once at the places. A hero strip: road class dressing that reads at driving speed, no walk density. From dhaula_kuan_cloverleaf.md C1 to C3 (stand-ins) and the layout study.",
+   "props": {
+    "loops": {
+     "_doc": "per 100 m of a loop or slip ramp",
+     "crash_barrier_wbeam": [
+      6,
+      10
+     ],
+     "bollard_striped": [
+      2,
+      6
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "veg_bush_bougainvillea": [
+      2,
+      6
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ]
+    },
+    "main": {
+     "_doc": "per 100 m of the Ring Road, NH-48 and the arms, both carriageways",
+     "jersey_barrier": [
+      6,
+      10
+     ],
+     "veg_median_shrub": [
+      4,
+      10
+     ],
+     "lamp_street_pole": [
+      3,
+      5
+     ],
+     "road_sign": [
+      1,
+      2
+     ],
+     "billboard_scaffold": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "arh1_viaduct_crossing": {
+      "veg_bush_bougainvillea": [
+       4,
+       10
+      ],
+      "billboard_scaffold": [
+       1,
+       2
+      ],
+      "lamp_street_pole": [
+       2,
+       4
+      ],
+      "_note": "the inner slope of the west loop under the viaduct crossing: planting and hoardings (C2); the piers and the box girder are drawn by the viaduct kits"
+     },
+     "arh1_start_line": {
+      "sign_gantry": [
+       1,
+       1
+      ],
+      "road_sign": [
+       1,
+       2
+      ],
+      "crash_barrier_wbeam": [
+       4,
+       8
+      ],
+      "_note": "the time trial start on the flyover approach: a gantry with the start boards, barriers"
+     },
+     "arh1_service_road": {
+      "bus_stop": [
+       1,
+       1
+      ],
+      "tea_stall": [
+       1,
+       2
+      ],
+      "plot_bench": [
+       0,
+       2
+      ],
+      "_note": "the bus shelter and tea hawkers on the service road (layout study [5])"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json AR-H1 rows (driving speed)",
+    "day": "dhaula_kuan_cloverleaf.md C1, C3 (stand-ins: autos, a bus, cars and scooters on the lanes); the layout study: fast traffic at all hours, thick at 09:00 and 18:00, very few walkers",
+    "dusk": "STAND-IN (P2-610): no dated dusk photo; the 18:00 peak",
+    "night": "STAND-IN (P2-610): no dated night photo; fast thin traffic, trucks on NH-48",
+    "vehicles": "cars, autos, buses, trucks on NH-48; the M37 barricade stops it on the south arm"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json AR-H1: 4 drive views at 1.4 m in a car and 1 top view at 320 m, each on drivable ground (node tools/plots/zone_ground.mjs --zone AR-H1)",
+   "board": "harness/data/benchmark.json views arh1_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone AR-H1",
+   "target": "harness/data/target_board.json arh1_dhaula_kuan_cloverleaf (zone AR-H1)",
+   "names": [
+    "arh1_top",
+    "arh1_start_line",
+    "arh1_ring_road_north",
+    "arh1_loop_west",
+    "arh1_sp_marg_in"
+   ]
+  },
+  "landmarks": {
+   "dhaula_kuan_gate": "edge item B21 owns (station, enterable gate): the Dhaula Kuan Airport Express gate (AR.json metroGates [-4.732, -1.653], built false; AR.json landmark Dhaula Kuan [-4.72, -1.67]) on NH-48, 278 m south-west of the box; built by B21-ARH1-E",
+   "m37_barricade": "edge item: the M37 barricade on the south arm of the loops (AR.json gates [-4.6, -1.62]), 182 m south-west of the box on NH-48; the M37 task places it, B21-ARH1-E checks its approach",
+   "interchange": "the Dhaula Kuan interchange (ZONE_BATCHES.md structures: Dhaula Kuan Flyover, Flyover, Dhaula Kuan Flyover Ramp) is this zone; the decks come with the flyover kits (infra_fly_*), P8-003 drives them"
+  },
+  "uses": "M20, M35, M37. The cloverleaf time trial. Schedule highway."
+ },
+ "b21_delta": {
+  "_doc": "The one delta list of batch B21 (ZONE_BATCHES.md row 16, P2-610). props: kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B21 props round with one critic batch (plan_B21.json B21-PROPS). shared: kinds already planned by another delta (st01.delta in gb_road_ajmeri_gate.json, pd02.delta in chandni_chowk_main.json, b6_delta in ito.json, b22_delta and b23_delta in jantar_mantar.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B21",
+  "task": "P2-610",
+  "zones": [
+   "AR-01",
+   "AR-S1",
+   "AR-H1"
+  ],
+  "props": [
+   {
+    "kind": "lm_atc_tower",
+    "source": "code_model",
+    "new": true,
+    "photos": "ar01 day_p2 (terminal_3_forecourt.md C3, 2026-03-15, the lattice shaft, the glazed cab and the masts)",
+    "for": "B21-AR01-A",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the Terminal 3 control tower: a shaft about 90 m of a beige and ochre diamond lattice round a concrete core, a green glazed cab of two floors with a sloped glass band and a flat roof, antenna masts on top; a forest of masts beside it on the lawn; red obstruction lights that light at night; close detail at 1.5, 3 and 10 m for the foot and the lattice"
+   },
+   {
+    "kind": "kit_terminal_front",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ar01 day_p1 (terminal_3_forecourt.md C1, 2023-06-16, the long grey metal and glass face, the sloped roof edge, the truss canopy over the drop-off), C4 (2019, the hall light and sign colours through the glass)",
+    "for": "B21-AR01-F, B21-AR01-A",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "a terminal front from parameters: a long glass curtain wall 20 to 25 m high in grey metal mullions with a sloped roof edge, a steel truss canopy reaching over the drop-off kerb on round columns, a name band (Terminal 3 in English and Hindi, our own lettering), glass doors with numbered gate boards, the hall seen through the glass (tex_room_terminal_3_forecourt_departures_hall_net); parameters length, height, canopy depth, door count"
+   },
+   {
+    "kind": "mudra_hands_wall",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "wanted (online search): a dated free photo of the hand gesture sculptures at Terminal 3; terminal_3_forecourt.md C5 (2016, a bronze group in the hall: the material only)",
+    "for": "B21-AR01-A",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the big hands on the wall from parameters: a row of 5 to 9 large hand gesture sculptures 3 to 4 m tall in bronze and copper tones mounted on a blank end wall over a stone plinth band, each a different gesture of our own design (never a copy of the real artwork), lit from below at night; parameters count, size, spacing, finish"
+   },
+   {
+    "kind": "aircraft_widebody",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ars1 day_p2 (apron_perimeter_road.md C2, 2026-08-18, a wide-body at its stand with stairs and a tug), C4 (2023-04-27, the scale of the apron and two wide-bodies)",
+    "for": "B21-ARS1-A",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "a parked twin aisle airliner about 60 m long, 60 m span and 17 m to the tail, in a plain livery of our own (white body, a coloured tail of a game airline from game/data/names/apron_perimeter_road.json, never a real brand); doors, wheels, engines with intake covers, beacon and nav lights that light at night; static on its stand (M38 moves its own)"
+   },
+   {
+    "kind": "apron_service_set",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ars1 day_p2 (C2, 2026-08-18, a tug, a baggage trolley, crew, cones), day_p1 (C1, 2026-03-16, boarding stairs and a chevron block)",
+    "for": "B21-ARS1-D",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "the ground vehicles of a stand from parameters: a baggage tug with a train of 2 to 4 covered trolleys, an aircraft stair truck, wheel chocks, a ground power unit; yellow and white with small blue numbers; the aircraft stairs and the tug the block sheet names; parameters set, count, wear"
+   },
+   {
+    "kind": "apron_edge_lights",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ars1 day_p3 (C3, 2024-04-06, orange and white marker poles along the paving edge), night_p1 (C5, 2026-04-27, rows of white runway edge lights and blue taxiway lights)",
+    "for": "B21-ARS1-F, B21-ARS1-D",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "the edge lights of the apron and taxiways from parameters: short frangible marker poles in orange and white bands, inset and elevated edge lights (blue for taxiways, white for runways) in rows at 30 to 60 m, stand number boards; lit at dusk and night; parameters colour, spacing, row length"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "lamp_high_mast",
+    "planned": "st01.delta (gb_road_ajmeri_gate.json)",
+    "zones": [
+     "AR-01",
+     "AR-S1"
+    ],
+    "what": "the floodlight masts with several heads over the stand (the AR-S1 anchor) and by the tower lawn"
+   },
+   {
+    "kind": "veg_palm",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the palms at the kerb under the canopy (terminal_3_forecourt.md C1)"
+   },
+   {
+    "kind": "porter_trolley",
+    "planned": "st01.delta (gb_road_ajmeri_gate.json)",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the luggage trolleys at the kerb and the rank"
+   },
+   {
+    "kind": "luggage_pile",
+    "planned": "st01.delta (gb_road_ajmeri_gate.json)",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "bags at the pickup kerb"
+   },
+   {
+    "kind": "sign_gantry",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "AR-H1"
+    ],
+    "what": "the blue sign gantry over the Ring Road and the start gantry (dhaula_kuan_cloverleaf.md C3)"
+   },
+   {
+    "kind": "crash_barrier_wbeam",
+    "planned": "jantar_mantar.json b23_delta",
+    "zones": [
+     "AR-H1"
+    ],
+    "what": "the crash barrier on the outer edge of every loop (C2)"
+   },
+   {
+    "kind": "jersey_barrier",
+    "planned": "jantar_mantar.json b22_delta",
+    "zones": [
+     "AR-H1"
+    ],
+    "what": "the concrete median of the Ring Road and NH-48"
+   }
+  ],
+  "library": [
+   {
+    "kind": "parked_taxi",
+    "source": "owner_upload",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the black and yellow taxis and cabs in the rank lane"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "owner_upload",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "cars in the car park loops"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "owner_upload",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "cars in the car park loops"
+   },
+   {
+    "kind": "plot_booth",
+    "source": "code_model",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the prepaid taxi booth and the car park entry booth"
+   },
+   {
+    "kind": "plot_stand_sign",
+    "source": "code_model",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the rank sign at the taxi lane"
+   },
+   {
+    "kind": "wall_hedge",
+    "source": "code_parametric",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "the clipped hedges at the kerb (C1)"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "hedges on the tower lawn and the car park loops (C3)"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "the boom of each crash gate (a gate stands in until the boom kit; P2-308 row)"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "the guard post at each crash gate, no detail"
+   },
+   {
+    "kind": "wall_site_mesh",
+    "source": "code_parametric",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "the airside fence along the perimeter road (C6)"
+   },
+   {
+    "kind": "veg_bush_bougainvillea",
+    "source": "code_model",
+    "zones": [
+     "AR-H1"
+    ],
+    "what": "planting on the inner slopes of the loops (C2)"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "AR-H1"
+    ],
+    "what": "a few trees inside the loops and along the arms"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "wayfinding_pillar",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "a granite clad pillar with bilingual blue, yellow and orange signs (terminal_3_forecourt.md C2); until then sign_post stands in"
+   },
+   {
+    "kind": "taxi_rank_marks",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-01"
+    ],
+    "what": "bay lines, a hatched rank lane and painted words at the kerb; until then road markings stand in"
+   },
+   {
+    "kind": "apron_paving_marks",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "yellow stand lines, chevron blocks, stand numbers and oil stains on the apron slabs (C1, C2); until then the plain apron paving of P8-008"
+   },
+   {
+    "kind": "fence_razor_top",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-S1"
+    ],
+    "what": "a coil of wire on top of the airside fence; until then wall_site_mesh alone"
+   },
+   {
+    "kind": "kerb_paint_striped",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-H1"
+    ],
+    "what": "black and white painted kerbs on the loops (dhaula_kuan_cloverleaf.md C2); until then road_kerb plain with bollard_striped at the noses"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "departures_hall",
+    "area": "terminal_3_forecourt",
+    "card": "tex_room_terminal_3_forecourt_departures_hall_net",
+    "night": "tex_room_terminal_3_forecourt_departures_hall_night",
+    "zones": [
+     "AR-01"
+    ]
+   },
+   {
+    "trade": "taxi_booth",
+    "area": "terminal_3_forecourt",
+    "card": "tex_room_terminal_3_forecourt_taxi_booth_net",
+    "night": "tex_room_terminal_3_forecourt_taxi_booth_night",
+    "zones": [
+     "AR-01"
+    ]
+   },
+   {
+    "trade": "courier",
+    "area": "terminal_3_forecourt",
+    "card": "tex_room_terminal_3_forecourt_courier_net",
+    "night": "tex_room_terminal_3_forecourt_courier_night",
+    "zones": [
+     "AR-01"
+    ]
+   }
+  ],
+  "_trades": "Every trade of the batch has a card: the three new ones above (registered by B21-PROPS through assets.mjs, procedural placeholders until art arrives) and tea_stall and eatery from PD-02. AR-S1 has no trade."
+ },
+ "ar02": {
+  "_doc": "The AR-02 zone study (P2-611, batch B20): Udaan City hotel block, an invented place (block sheet nameKind invented) photographed at its real stand-in, Aerocity, from the road and the plaza only. Reach A, hotel towers. The box holds the one way pair of Udaan City (AR.json drawn street, the frame map data pieces f313541237.0 east and f313541235.1 west, 7 m each, 13 m apart), the hotel plots north of it inside the zone ring (AR.json zones AR-02, the cantonment wall at the north-east seam, belt AR-02 to Z-CANTT) and the east mouth at the boom gate (AR.json gates: Udaan City, the boom gate on the avenue [-5.53, -3.215]). Anchor: the hotel porch with a fountain (AR.json places [-5.66, -3.175], 5 m from Udaan City); interiors: the lobby, one room and the service stairs of M36 (AR.json places Service stairs [-5.7, -3.16]). Edge item: the Udaan City Metro gate (Airport Express, AR.json metroGates [-5.766, -3.404], built false) 155 m south-west of the box, seen from ar02_metro_road. Tile -23_12 (box_km [-5.75, -5.5, -3.25, -3]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the AR-02 fronts task (B20-AR02-F) draws udaan_city_hotel_block and moves it. The bake ignores this place. Respect rule: no guest, staff or room is a subject; real hotel and brand names never copied (names from game/data/names/udaan_city_hotel_block.json).",
+  "zone": "AR-02",
+  "task": "P2-611",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/udaan_city_hotel_block_layout_study.md (Plan [1] the hotel porch, [2] the glass lobby, [3] the service stairs, [4] the night pavement, [5] the Metro forecourt; P2-591); udaan_city_hotel_block.md (photos C1 to C5); the block sheet row AR-02; target board ar02_udaan_city_hotel_block; AR.json drawn, gates, metroGates, places, zones, belts",
+  "corridor": {
+   "x": [
+    -5.75,
+    -5.5
+   ],
+   "y": [
+    -3.25,
+    -3
+   ],
+   "lengthM": 532,
+   "_note": "walkable length at ground level inside the box: both carriageways of the avenue, the east mouth and the gate road; the box holds no other road"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "avenue": "Udaan City, the one way pair: f313541237.0 east from [-5.781, -3.139] to [-5.513, -3.208] and f313541235.1 west from [-5.517, -3.225] to [-5.782, -3.154] (7 m each, open), 13 m apart with a planted median",
+   "mouth": "Udaan City road R0639 to R0641 and R0757 at the boom gate [-5.53, -3.215] (5 and 10.2 m, open)",
+   "gate_road": "Udaan City road R0756 and R0642 south from the gate to the junction under the Mehmaanpur flyover (drive)"
+  },
+  "section": {
+   "_doc": "Every lane of AR-02 inside its box (every final_network.json piece with a point in box_km is in one lane).",
+   "lanes": [
+    {
+     "lane": "avenue",
+     "pieces": [
+      "f313541237.0",
+      "f313541237.1",
+      "f313541235.1"
+     ],
+     "name": "Udaan City, the one way pair of the hotel avenue: the north carriageway east, the south carriageway west, 13 m apart (open)",
+     "width_m": 7,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 466,
+     "tile": [
+      "-23_12"
+     ],
+     "photo": "ar02 night_p3 (2026-02-14, the wide empty road with white dashes and a light stone kerb)",
+     "rows": [
+      {
+       "part": "north (hotels)",
+       "photos": "plazas and porch drives, hedges, palms, glass blocks 20 to 40 m back (C1, C2)"
+      },
+      {
+       "part": "south (verge)",
+       "photos": "a hedge and lawn strip, lamp posts, open plots behind"
+      }
+     ]
+    },
+    {
+     "lane": "avenue_mouth",
+     "pieces": [
+      "R0639",
+      "R0640",
+      "R0641",
+      "R0757"
+     ],
+     "name": "Udaan City road at the boom gate, the east mouth of the avenue (open)",
+     "width_m": [
+      5,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 50,
+     "tile": [
+      "-23_12"
+     ],
+     "photo": "wanted (online search): a dated photo of a hotel district boom gate at Aerocity",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the boom, the guard hut, hoardings at the corner site"
+      }
+     ]
+    },
+    {
+     "lane": "gate_road",
+     "pieces": [
+      "R0642",
+      "R0756"
+     ],
+     "name": "Udaan City road south from the boom gate to the junction under the flyover (drive)",
+     "width_m": [
+      5,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 41,
+     "tile": [
+      "-23_12"
+     ],
+     "photo": "ar02 day_p2 (2012-03-03, the open paved ground and the Metro canopy: form only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "kerbs, lamp posts, open plots, the Metro gate in the distance"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "H1",
+    "side": "north",
+    "x": [
+     -5.7,
+     -5.62
+    ],
+    "y": [
+     -3.165,
+     -3.08
+    ],
+    "what": "the porch hotel (the anchor and the M36 hotel): the porch with a canopy and the fountain on a paved drive, the lobby, the service stairs on its west side",
+    "buildings": "a glass and metal block of 8 to 10 floors (30 to 38 m) with grid glazing, solid fins and warm LED edge lines, a lit mark on the roof (our own name), set 25 to 35 m back",
+    "frontage": "the paved drive loop with the porch canopy reaching 8 m toward the road, the fountain basin with white jets, a red flower bed, palms and clipped hedges, a gate booth at the drive mouth",
+    "trades": [
+     "hotel_lobby"
+    ],
+    "evidence": "AR.json places (The hotel porch with a fountain [-5.66, -3.175], Service stairs [-5.7, -3.16]); layout study [1] to [3]; udaan_city_hotel_block.md C1 (2026-02-14), C2"
+   },
+   {
+    "id": "H2",
+    "side": "north-west",
+    "x": [
+     -5.75,
+     -5.7
+    ],
+    "y": [
+     -3.15,
+     -3.06
+    ],
+    "what": "the west hotel",
+    "buildings": "a glass block of 6 to 8 floors with a timber coloured fin screen and a lit roof mark, 20 to 30 m back",
+    "frontage": "a plaza with beds and a low wall, a cafe at the ground floor corner",
+    "trades": [
+     "hotel_lobby",
+     "cafe"
+    ],
+    "evidence": "layout study Blocks and floors; C4 (2026-02-14)"
+   },
+   {
+    "id": "O1",
+    "side": "north-east",
+    "x": [
+     -5.62,
+     -5.55
+    ],
+    "y": [
+     -3.19,
+     -3.1
+    ],
+    "what": "the office and hotel block over the night pavement",
+    "buildings": "a five floor glass and metal block with grid windows lit white and LED lines on the roof edge",
+    "frontage": "a wide slab pavement where the food carts and the night crowd gather (C3), bare trees, a lamp post",
+    "trades": [
+     "office_lobby",
+     "eatery"
+    ],
+    "evidence": "layout study [4]; C2, C3 (2026-02-14)"
+   },
+   {
+    "id": "S1",
+    "side": "east",
+    "x": [
+     -5.55,
+     -5.5
+    ],
+    "y": [
+     -3.21,
+     -3.12
+    ],
+    "what": "the building site at the corner by the boom gate",
+    "buildings": "a half built frame behind a hoarding, a site hut",
+    "frontage": "a sheet hoarding with printed boards, parked trucks at the kerb (C2)",
+    "trades": [],
+    "evidence": "layout study Signage (hoardings at sites); C2"
+   },
+   {
+    "id": "G1",
+    "side": "east",
+    "x": [
+     -5.54,
+     -5.515
+    ],
+    "y": [
+     -3.23,
+     -3.205
+    ],
+    "what": "the Udaan City boom gate (the way in of M36)",
+    "buildings": "a guard hut, no detail",
+    "frontage": "a boom across the mouth, bollards, a district name board",
+    "trades": [],
+    "evidence": "AR.json gates (Udaan City: the boom gate on the avenue [-5.53, -3.215]); AR.json routes m36-udaan"
+   },
+   {
+    "id": "W1",
+    "side": "north-east",
+    "x": [
+     -5.7,
+     -5.5
+    ],
+    "y": [
+     -3.125,
+     -3
+    ],
+    "what": "the cantonment seam: the white wall and army land behind it (backdrop)",
+    "buildings": "none on the zone side: a white wall 2.5 m with a coping, trees over it",
+    "frontage": "the back of the hotel plots",
+    "trades": [],
+    "evidence": "AR.json belts AR-02 to Z-CANTT (seam: the white wall of the cantonment)"
+   },
+   {
+    "id": "V1",
+    "side": "south",
+    "x": [
+     -5.75,
+     -5.52
+    ],
+    "y": [
+     -3.25,
+     -3.19
+    ],
+    "what": "the south verge of the avenue",
+    "buildings": "none: open building plots behind a hedge (edge blending: glass gives way to hoardings and bare plots within 100 m)",
+    "frontage": "a hedge and lawn strip, lamp posts, bare trees",
+    "trades": [],
+    "evidence": "udaan_city_hotel_block.md Edge blending; C4"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of AR-02: the hotel porch with a fountain; the service stairs and the boom gate are the M36 places.",
+   "porch_fountain": {
+    "plot": "H1",
+    "at": [
+     -5.66,
+     -3.175
+    ],
+    "world": [
+     -5038.4,
+     3642.2
+    ],
+    "note": "the porch drive mouth at the AR.json place, 5 m from Udaan City; the canopy and the fountain 15 to 30 m north on plot H1; views ar02_porch_fountain, ar02_top"
+   },
+   "service_stairs": {
+    "plot": "H1",
+    "at": [
+     -5.7,
+     -3.16
+    ],
+    "world": [
+     -5078.4,
+     3627.2
+    ],
+    "note": "the foot of the plain concrete service stairs on the west side of H1 (M36), 1 m from Udaan City; view ar02_service_stairs"
+   },
+   "boom_gate": {
+    "plot": "G1",
+    "at": [
+     -5.53,
+     -3.215
+    ],
+    "world": [
+     -4908.4,
+     3682.2
+    ],
+    "note": "the Udaan City boom gate on the avenue (AR.json gates); views ar02_boom_gate, ar02_avenue_west"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "porch_over_drive",
+    "what": "the porch canopy and the fountain from ar02_porch_fountain",
+    "band": "bearing 340 to 10 across the avenue over plot H1",
+    "rule": "the fountain and the canopy read over the drive; no parked cab, hoarding or cart in front of the fountain"
+   },
+   {
+    "id": "avenue_open",
+    "what": "the wide empty avenue from ar02_avenue_east and ar02_avenue_west",
+    "band": "the carriageways",
+    "rule": "no stall or parked line on the carriageway; the glass blocks stand back behind their plazas; almost no wires"
+   },
+   {
+    "id": "respect",
+    "what": "the whole zone",
+    "band": "every view",
+    "rule": "no guest, staff or room is a subject; no real hotel or brand name copied (names from game/data/names/udaan_city_hotel_block.json)"
+   }
+  ],
+  "wires": {
+   "what": "almost none: lamp posts with white heads, LED lines on the facades",
+   "rule": "no wire span over the avenue"
+  },
+  "parking": {
+   "what": "cabs under each porch and in the drive bay, a few cars at the kerb, trucks at the building site; no scooters parked solid",
+   "evidence": "layout study Parking; C2"
+  },
+  "signage": {
+   "scripts": "English, with Hindi on wayfinding",
+   "mix": "the layout study mix: 50 percent hotel names, 15 percent restaurants, 15 percent offices and services, 20 percent wayfinding and notices; lit roof marks and entrance boards; hoardings at the site; names from game/data/names/udaan_city_hotel_block.json"
+  },
+  "trades": {
+   "_doc": "The trades of AR-02, each with its room net card. New trades are named after the future area: tex_room_udaan_city_hotel_block_<trade>_net and _night.",
+   "rows": [
+    {
+     "trade": "hotel_lobby",
+     "card": "tex_room_udaan_city_hotel_block_hotel_lobby_net",
+     "night": "tex_room_udaan_city_hotel_block_hotel_lobby_night",
+     "new": true,
+     "what": "a glass hotel lobby seen through the doors: stone floor, a long reception desk, a chandelier, sofas and a bell desk (the M36 lobby); NEW",
+     "plots": [
+      "H1",
+      "H2"
+     ]
+    },
+    {
+     "trade": "cafe",
+     "card": "tex_room_cp_inner_circle_cafe_net",
+     "what": "a hotel cafe at the ground floor corner (the CP card)",
+     "plots": [
+      "H2"
+     ]
+    },
+    {
+     "trade": "office_lobby",
+     "card": "tex_room_cyber_city_towers_office_lobby_net",
+     "what": "an office lobby with turnstiles (the GG-02 card)",
+     "plots": [
+      "O1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "the food carts on the night pavement (the PD-02 card)",
+     "plots": [
+      "O1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b20_delta",
+   "props": [
+    "hotel_porch_fountain",
+    "kit_led_edge_lines",
+    "cart_street_food"
+   ],
+   "shared": [
+    "kit_glass_tower",
+    "kit_roof_letters",
+    "veg_palm"
+   ],
+   "library": [
+    "veg_tree_neem",
+    "veg_bush_marigold",
+    "wall_hedge",
+    "wall_site_sheet",
+    "parked_taxi",
+    "parked_sedan",
+    "plot_booth",
+    "plot_gate",
+    "plot_guard_hut",
+    "kit_stair",
+    "plot_bins",
+    "plot_cart_tea"
+   ],
+   "polish": [
+    "paver_drive_pattern"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the avenue (ring ar02_avenue) and once at the places. From udaan_city_hotel_block.md C1 to C4 and the layout study.",
+   "props": {
+    "avenue": {
+     "_doc": "per 100 m of both sides of the one way pair",
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "road_bollard": [
+      2,
+      6
+     ],
+     "sign_post": [
+      1,
+      2
+     ],
+     "veg_palm": [
+      2,
+      6
+     ],
+     "veg_tree_neem": [
+      1,
+      3
+     ],
+     "wall_hedge": [
+      2,
+      4
+     ],
+     "dustbin_street": [
+      1,
+      2
+     ],
+     "parked_taxi": [
+      0,
+      3
+     ],
+     "parked_sedan": [
+      0,
+      3
+     ],
+     "billboard_scaffold": [
+      0,
+      1
+     ],
+     "wall_site_sheet": [
+      0,
+      2
+     ]
+    },
+    "once": {
+     "ar02_porch": {
+      "hotel_porch_fountain": [
+       1,
+       1
+      ],
+      "veg_palm": [
+       2,
+       6
+      ],
+      "veg_bush_marigold": [
+       4,
+       10
+      ],
+      "plot_booth": [
+       1,
+       1
+      ],
+      "parked_taxi": [
+       1,
+       3
+      ],
+      "_note": "the porch with its canopy, the fountain and the red bed, palms, the gate booth, cabs in the bay (C1)"
+     },
+     "ar02_boom_gate": {
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "plot_barricade": [
+       1,
+       2
+      ],
+      "road_sign": [
+       1,
+       1
+      ],
+      "_note": "the boom gate of the hotel district (M36)"
+     },
+     "ar02_service_stairs": {
+      "kit_stair": [
+       1,
+       1
+      ],
+      "electric_box": [
+       1,
+       2
+      ],
+      "plot_bins": [
+       1,
+       2
+      ],
+      "_note": "the service stairs on the west side of H1 (M36)"
+     },
+     "ar02_food_carts": {
+      "cart_street_food": [
+       2,
+       5
+      ],
+      "handcart": [
+       1,
+       3
+      ],
+      "plot_cart_tea": [
+       0,
+       2
+      ],
+      "dustbin_street": [
+       1,
+       2
+      ],
+      "_note": "the night carts and the crowd on the pavement of O1 (C3); out by day"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json AR-02 rows",
+    "day": "udaan_city_hotel_block.md C1 (2026-02-14: an empty plaza by day); the layout study: calm by day, few vehicles",
+    "dusk": "STAND-IN (P2-611): no dated dusk photo of Aerocity; crew and travellers begin to arrive (layout study Vehicles and crowd)",
+    "night": "C3 (2026-02-14: a dense crowd round the carts on the pavement), C4 (walkers crossing an empty road)",
+    "vehicles": "cabs at the porches, a few cars, trucks at the site; the gate road carries M36"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json AR-02: 7 eye views and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone AR-02)",
+   "board": "harness/data/benchmark.json views ar02_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone AR-02",
+   "target": "harness/data/target_board.json ar02_udaan_city_hotel_block (zone AR-02)",
+   "names": [
+    "ar02_top",
+    "ar02_porch_fountain",
+    "ar02_avenue_east",
+    "ar02_avenue_west",
+    "ar02_boom_gate",
+    "ar02_night_pavement",
+    "ar02_service_stairs",
+    "ar02_metro_road"
+   ]
+  },
+  "landmarks": {
+   "udaan_city_metro_gate": "edge item (station, enterable gate): the Udaan City Metro gate (Airport Express, AR.json metroGates [-5.766, -3.404], built false), 155 m south-west of the box by the gate road; seen from ar02_metro_road; its white canopy over glass from udaan_city_hotel_block.md C5 (2012, form only); built with the station kits by B20-AR02-E",
+   "cantonment_wall": "the white wall of the cantonment at the north-east seam (AR.json belts AR-02 to Z-CANTT): backdrop, no gate on this side"
+  },
+  "uses": "M36 (the trap in the hotel: lobby, one room, the service stairs). Fixer smuggling jobs. Schedule hotel."
+ },
+ "ar03": {
+  "_doc": "The AR-03 zone study (P2-611, batch B20): Mehmaanpur, an invented place (block sheet nameKind invented) after the budget hotel strip of Mahipalpur on NH-48, photographed at stand-ins only (no free Mahipalpur photo on Commons). Reach A, hotel_strip, budget neon. The box holds the drawn hotel strip Mehmaanpur AR-M1 (9 m bazaar street, autos, scooters and walkers, no cars) from the airport road junction south to the travel agents, the dhaba lane AR-M2 to the dhaba, the colony lanes behind the strip, the airport road junction and the Mehmaanpur flyover (NH-48 R0236b, R0608b and R2076: the deck at level 1, +8 m, the ramps at level 0; AR.json interchanges The Mehmaanpur flyover [-5.44, -3.63]). Anchor: the wall of neon hotel names (AR.json places [-5.355, -3.71]); interior: the dhaba (hub, AR.json places [-5.3, -3.765], M21 start). Edge items: the Mehmaanpur flyover (in the box) and the Shiv Murti (AR.json places landmark [-5.62, -4.29], 314 m south-west of the box; P2-558 stands a mass in first), seen from ar03_south_end. Tiles -22_15 and -22_14 (box_km [-5.5, -5.25, -4, -3.5]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until the AR-03 fronts task (B20-AR03-F) draws mehmaanpur and moves it. The bake ignores this place. Respect rule: no guest, rider or staff is a subject; real hotel names on the stand-in boards never copied (names from game/data/names/mehmaanpur.json); the Shiv Murti only from public ground, no worshipper a subject.",
+  "zone": "AR-03",
+  "task": "P2-611",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/mehmaanpur_layout_study.md (Plan [1] the wall of neon hotel names, [2] the dhaba, [3] the travel agent row, [4] the flyover underside, [5] the shuttle bay; P2-591); mehmaanpur.md (photos C1 to C6, every one a stand-in); the block sheet row AR-03; target board ar03_mehmaanpur; AR.json drawn (AR-M1, AR-M2), interchanges, closures, places, zones, belts, routes m21-sonu",
+  "corridor": {
+   "x": [
+    -5.5,
+    -5.25
+   ],
+   "y": [
+    -4,
+    -3.5
+   ],
+   "lengthM": 1640,
+   "_note": "walkable length at ground level inside the box: the strip, the dhaba lane, the colony lanes, the junction arms, the link roads and the slips; the flyover (no walkers) and the backdrop lane are not counted"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "strip": "Mehmaanpur AR-M1 from the junction at [-5.357, -3.632] south to [-5.362, -3.75], then south-west to [-5.465, -3.945] (9 m, open, no cars)",
+   "dhaba_lane": "AR-M2 from [-5.362, -3.75] east to the dhaba yard [-5.3, -3.762] (4 m, open)",
+   "flyover": "NH-48 on the Mehmaanpur flyover: R0608b and R0236b decks at level 1 from about [-5.378, -3.522] to [-5.472, -3.675], R2076 the other deck, ramps at level 0 (13.6 m, foot false)",
+   "junction": "Abdul Gaffar Khan Marg R1040, R1419, R1421, R1886 and the arms R1879, R1891, R1752 under the deck (6.8 to 10.2 m, open)"
+  },
+  "section": {
+   "_doc": "Every lane of AR-03 inside its box (every final_network.json piece with a point in box_km is in one lane).",
+   "lanes": [
+    {
+     "lane": "strip",
+     "pieces": [
+      "AR-M1"
+     ],
+     "name": "Mehmaanpur, the hotel strip (bazaar street, autos, scooters and walkers, no cars; open)",
+     "width_m": 9,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 340,
+     "tile": [
+      "-22_14",
+      "-22_15"
+     ],
+     "photo": "ar03 day_p1 (2020-03-21, STAND-IN: the Paharganj hotel boards)",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "narrow hotel fronts with stacked boards, stair mouths, travel desks (C1)"
+      },
+      {
+       "part": "east",
+       "photos": "hotel fronts backing into the village lanes, tea stalls, scooters parked solid (C2)"
+      }
+     ]
+    },
+    {
+     "lane": "dhaba_lane",
+     "pieces": [
+      "AR-M2"
+     ],
+     "name": "the lane to the dhaba where the delivery riders eat (the hub; open)",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 63,
+     "tile": [
+      "-22_15"
+     ],
+     "photo": "ar03 day_p2 (2016-09-12, STAND-IN: a highway eatery shed, old: form only)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "bare ground, the dhaba shed, bikes in the dust (C5)"
+      }
+     ]
+    },
+    {
+     "lane": "colony_lanes",
+     "pieces": [
+      "f421427438.0",
+      "f421428962.1",
+      "f758582436.1",
+      "f758582436.2",
+      "f1184375493.0",
+      "f1184375493.1",
+      "f1184375494.0",
+      "f1184375494.1",
+      "f1185206302.0",
+      "f1427893494.0",
+      "f1427893494.1"
+     ],
+     "name": "the colony lanes behind the strip and at the north edge (open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 423,
+     "tile": [
+      "-22_14",
+      "-22_15"
+     ],
+     "photo": "wanted (online search): a dated photo of a Mahipalpur back lane",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "plain hotel backs, tanks, vans, scooters, wires"
+      }
+     ]
+    },
+    {
+     "lane": "shut_lane",
+     "pieces": [
+      "f1076090782.0"
+     ],
+     "name": "the lane past the boom into hotel plots and service yards (backdrop, AR.json closures)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "level": 0,
+     "status": "backdrop",
+     "in_box_m": 46,
+     "tile": [
+      "-22_15"
+     ],
+     "photo": "none: backdrop behind a boom",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a boom and a guard hut at the mouth"
+      }
+     ]
+    },
+    {
+     "lane": "flyover",
+     "pieces": [
+      "R0236b",
+      "R0608b",
+      "R2076"
+     ],
+     "name": "NH-48 on the Mehmaanpur flyover: the deck at level 1 (+8 m) over the junction and its ramps at level 0 (open to cars, no walkers)",
+     "width_m": 13.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": false
+     },
+     "level": [
+      0,
+      1
+     ],
+     "status": "open",
+     "in_box_m": 533,
+     "tile": [
+      "-22_14",
+      "-22_15"
+     ],
+     "photo": "ar03 day_p3 (2020-07-01, STAND-IN: the NH-48 flyover road at Behror)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a steel crash barrier and a concrete rail, a painted edge line, lamps (C6)"
+      }
+     ]
+    },
+    {
+     "lane": "junction",
+     "pieces": [
+      "R0726",
+      "R1039",
+      "R1040",
+      "R1053",
+      "R1075",
+      "R1419",
+      "R1420",
+      "R1421",
+      "R1422",
+      "R1485",
+      "R1752",
+      "R1879",
+      "R1880",
+      "R1881",
+      "R1882",
+      "R1883",
+      "R1886",
+      "R1887",
+      "R1888",
+      "R1889",
+      "R1890",
+      "R1891"
+     ],
+     "name": "the airport road junction under the flyover: Abdul Gaffar Khan Marg and its one way arms (open)",
+     "width_m": [
+      6.8,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 738,
+     "tile": [
+      "-22_14"
+     ],
+     "photo": "ar03 day_p3 (2020-07-01, STAND-IN: coarse asphalt and the edge line)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "piers, barriers, lamps, cabs parked under the deck"
+      }
+     ]
+    },
+    {
+     "lane": "link_ramps",
+     "pieces": [
+      "R0586",
+      "R0587",
+      "R1775",
+      "R1873"
+     ],
+     "name": "the link roads of the junction and Udaan City road at the box edge (open)",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "open",
+     "in_box_m": 272,
+     "tile": [
+      "-22_14"
+     ],
+     "photo": "wanted (online search): a dated photo of the Mahipalpur junction",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "kerbs, verges, lamp posts"
+      }
+     ]
+    },
+    {
+     "lane": "slips",
+     "pieces": [
+      "SX10",
+      "SX11",
+      "SX12",
+      "SX13",
+      "JN006",
+      "AR-U1"
+     ],
+     "name": "the slips off and onto NH-48 beside the ramps and the drawn Udaan City road (drive)",
+     "width_m": [
+      5,
+      7
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 295,
+     "tile": [
+      "-22_14",
+      "-22_15"
+     ],
+     "photo": "ar03 day_p3 (2020-07-01, STAND-IN: the barrier and the edge line)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the ramp wall, crash barriers, a painted edge"
+      }
+     ]
+    },
+    {
+     "lane": "main_roads",
+     "pieces": [
+      "H001",
+      "H012"
+     ],
+     "name": "the Airport road west of the junction and Nelson Mandela Marg on the east edge (drive)",
+     "width_m": [
+      13.6,
+      20.4
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "level": 0,
+     "status": "drive",
+     "in_box_m": 228,
+     "tile": [
+      "-22_14",
+      "-22_15"
+     ],
+     "photo": "none: drive past at the box edge",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "medians, lamp rows"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "N1",
+    "side": "west",
+    "x": [
+     -5.375,
+     -5.357
+    ],
+    "y": [
+     -3.735,
+     -3.64
+    ],
+    "what": "the wall of neon hotel names (the anchor): eight to twelve narrow hotel fronts on the strip",
+    "buildings": "concrete frame hotels of 4 to 6 floors (12 to 20 m) on plots of 6 to 10 m, plaster and tile, boards stacked on every floor, neon tubes on every roof edge, tanks and hoardings on top",
+    "frontage": "no setback: fronts on the kerb, stair mouths to the rooms, a travel desk and a SIM shop at street level, shuttle vans nose to tail at the kerb",
+    "trades": [
+     "hotel",
+     "travel",
+     "phones",
+     "eatery"
+    ],
+    "evidence": "AR.json places (Mehmaanpur: the wall of neon hotel names [-5.355, -3.71]); layout study [1], [5]; mehmaanpur.md C1 (2020), C3 (2024) stand-ins"
+   },
+   {
+    "id": "N2",
+    "side": "east",
+    "x": [
+     -5.35,
+     -5.335
+    ],
+    "y": [
+     -3.73,
+     -3.64
+    ],
+    "what": "the east fronts of the strip, backing into the village lanes",
+    "buildings": "hotel and guest house fronts of 4 to 5 floors, narrow, boards and neon, wires",
+    "frontage": "tea stalls, a money changer, scooters parked solid on the slab",
+    "trades": [
+     "hotel",
+     "money_change",
+     "tea_stall"
+    ],
+    "evidence": "layout study Setbacks, Kiosks; C2 (2019) stand-in"
+   },
+   {
+    "id": "D1",
+    "side": "east",
+    "x": [
+     -5.32,
+     -5.29
+    ],
+    "y": [
+     -3.78,
+     -3.75
+    ],
+    "what": "the dhaba where the delivery riders eat (the hub of M21)",
+    "buildings": "a shed with a thin tin roof on steel posts, 6 m back on bare ground, a cooking counter with the tandoor",
+    "frontage": "plastic tables and charpais under a neem, delivery scooters in the dust, a tea counter",
+    "trades": [
+     "dhaba",
+     "tea_stall"
+    ],
+    "evidence": "AR.json places (The dhaba where the delivery riders eat [-5.3, -3.765]); AR.json drawn AR-M2 (ends: the dhaba yard, charpais, a tandoor, delivery bikes); layout study [2]; C5 (2016) stand-in"
+   },
+   {
+    "id": "T1",
+    "side": "west",
+    "x": [
+     -5.42,
+     -5.37
+    ],
+    "y": [
+     -3.86,
+     -3.76
+    ],
+    "what": "the travel agents and money changers on the south-west leg of the strip",
+    "buildings": "three and four floor fronts with small desks at street level",
+    "frontage": "route and fare boards, forex and SIM signs, cabs nose to tail",
+    "trades": [
+     "travel",
+     "money_change",
+     "courier",
+     "phones"
+    ],
+    "evidence": "AR.json places (Travel agents and money changers [-5.38, -3.8]); layout study [3]"
+   },
+   {
+    "id": "F1",
+    "side": "west",
+    "x": [
+     -5.47,
+     -5.4
+    ],
+    "y": [
+     -3.7,
+     -3.55
+    ],
+    "what": "the Mehmaanpur flyover and the junction under it",
+    "buildings": "none: the deck 8 m up on round piers, the ramps behind walls",
+    "frontage": "crash barriers, lamps, a verge, cabs parked under the deck, taxi drivers asleep in their cabs",
+    "trades": [],
+    "evidence": "AR.json interchanges (The Mehmaanpur flyover [-5.44, -3.63]); layout study [4]; C6 (2020) stand-in"
+   },
+   {
+    "id": "B1",
+    "side": "west",
+    "x": [
+     -5.47,
+     -5.42
+    ],
+    "y": [
+     -3.8,
+     -3.7
+    ],
+    "what": "hotel backs between the colony lanes and the flyover ramp",
+    "buildings": "plain plaster backs of 4 to 5 floors, tanks, a few boards to the lane",
+    "frontage": "vans and scooters in the lane, the two booms of the AR.json closures at [-5.479, -3.768] and [-5.482, -3.773]",
+    "trades": [
+     "hotel"
+    ],
+    "evidence": "AR.json closures; layout study Blocks and floors"
+   },
+   {
+    "id": "S1",
+    "side": "south",
+    "x": [
+     -5.47,
+     -5.4
+    ],
+    "y": [
+     -3.98,
+     -3.86
+    ],
+    "what": "the south end where the neon thins",
+    "buildings": "plain shops and flats of 3 to 4 floors",
+    "frontage": "a family restaurant, a phone shop, wires",
+    "trades": [
+     "eatery",
+     "phones"
+    ],
+    "evidence": "mehmaanpur.md Edge blending (neon thins within 80 m); AR.json belts AR-03 to Z-MAH"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of AR-03: the wall of neon hotel names; the dhaba is the hub; the flyover is the edge structure the batch owns.",
+   "neon_wall": {
+    "plot": "N1",
+    "at": [
+     -5.355,
+     -3.71
+    ],
+    "world": [
+     -4733.4,
+     4177.2
+    ],
+    "note": "the wall of neon hotel names (AR.json places), 1 m from Mehmaanpur; views ar03_neon_wall, ar03_strip_north"
+   },
+   "dhaba": {
+    "plot": "D1",
+    "at": [
+     -5.3,
+     -3.765
+    ],
+    "world": [
+     -4678.4,
+     4232.2
+    ],
+    "note": "the dhaba where the delivery riders eat (the hub, M21 start; AR.json places); view ar03_dhaba_yard"
+   },
+   "travel_agents": {
+    "plot": "T1",
+    "at": [
+     -5.38,
+     -3.8
+    ],
+    "world": [
+     -4758.4,
+     4267.2
+    ],
+    "note": "travel agents and money changers (AR.json places); view ar03_travel_agents"
+   },
+   "flyover": {
+    "plot": "F1",
+    "at": [
+     -5.44,
+     -3.63
+    ],
+    "world": [
+     -4818.4,
+     4097.2
+    ],
+    "note": "the Mehmaanpur flyover over the airport road junction (AR.json interchanges); views ar03_flyover_under, ar03_slip_ramp"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "neon_wall_down_strip",
+    "what": "the wall of names from ar03_neon_wall and ar03_strip_north",
+    "band": "the strip, bearings 170 to 200 and 340 to 10",
+    "rule": "the stacked boards read floor over floor on both sides; no hoarding or tarp across the strip hides the roof neon"
+   },
+   {
+    "id": "deck_over_junction",
+    "what": "the flyover deck from ar03_flyover_under and ar03_slip_ramp",
+    "band": "west of the strip",
+    "rule": "the deck and its piers read 8 m up; nothing parked or built on the ramp walls"
+   },
+   {
+    "id": "respect",
+    "what": "the whole zone and the Shiv Murti",
+    "band": "every view",
+    "rule": "no guest, rider or worshipper a subject; real hotel names never copied (names from game/data/names/mehmaanpur.json)"
+   }
+  ],
+  "wires": {
+   "what": "a tangle of wires over the strip and the lanes on wall brackets and poles (C2)",
+   "rule": "wires over the strip and the colony lanes only, never across the flyover or the junction"
+  },
+  "parking": {
+   "what": "cabs and airport shuttles nose to tail at the kerb, scooters parked solid in front of each hotel, trucks on the NH-48 shoulder; no car park",
+   "evidence": "layout study Parking; C2"
+  },
+  "signage": {
+   "scripts": "English with Hindi; painted Hindi menu boards",
+   "mix": "the layout study mix: 50 percent hotels, 15 percent travel and taxi, 15 percent food, 20 percent shops and services; neon tubes and flex, bracket menu boards, route and fare boards; names from game/data/names/mehmaanpur.json"
+  },
+  "trades": {
+   "_doc": "The trades of AR-03, each with its room net card. New trades are named after the future area: tex_room_mehmaanpur_<trade>_net and _night.",
+   "rows": [
+    {
+     "trade": "dhaba",
+     "card": "tex_room_mehmaanpur_dhaba_net",
+     "night": "tex_room_mehmaanpur_dhaba_night",
+     "new": true,
+     "what": "the rider dhaba seen from the yard: a cooking counter with the tandoor and big pots, steel plates, a fridge with bottles, plastic chairs (the hub); NEW",
+     "plots": [
+      "D1"
+     ]
+    },
+    {
+     "trade": "hotel",
+     "card": "tex_room_hotel_net",
+     "what": "a budget hotel reception at the stair foot (the shared hotel card)",
+     "plots": [
+      "N1",
+      "N2",
+      "B1"
+     ]
+    },
+    {
+     "trade": "travel",
+     "card": "tex_room_paharganj_station_travel_net",
+     "what": "a travel desk with route boards (the ST-03 card)",
+     "plots": [
+      "N1",
+      "T1"
+     ]
+    },
+    {
+     "trade": "money_change",
+     "card": "tex_room_paharganj_station_money_change_net",
+     "what": "a forex counter (the ST-03 card)",
+     "plots": [
+      "N2",
+      "T1"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "a SIM and phone shop",
+     "plots": [
+      "N1",
+      "T1",
+      "S1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "tea stalls on the strip and at the dhaba",
+     "plots": [
+      "N2",
+      "D1"
+     ]
+    },
+    {
+     "trade": "courier",
+     "card": "tex_room_terminal_3_forecourt_courier_net",
+     "what": "a courier and luggage desk (the AR-01 card)",
+     "plots": [
+      "T1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "family restaurants (the PD-02 card)",
+     "plots": [
+      "N1",
+      "S1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b20_delta",
+   "props": [
+    "kit_neon_hotel_board",
+    "dhaba_shed",
+    "lm_shiv_murti"
+   ],
+   "shared": [
+    "led_string_facade",
+    "dhaba_bench_set",
+    "tandoor_kebab_grill",
+    "parked_delivery_scooter",
+    "crash_barrier_wbeam",
+    "jersey_barrier",
+    "luggage_pile"
+   ],
+   "library": [
+    "parked_van",
+    "parked_taxi",
+    "parked_scooter",
+    "parked_hatch",
+    "kit_upboards",
+    "kit_glow",
+    "kit_board",
+    "plot_stand_sign",
+    "veg_tree_neem",
+    "veg_tree_babul",
+    "animal_street_dog"
+   ],
+   "polish": [
+    "speed_breaker_paint",
+    "charpai_rope",
+    "route_fare_board"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the strip (ring ar03_strip) and of the colony lanes (ring ar03_lanes), and once at the places. From the stand-in photos mehmaanpur.md C1 to C6 and the layout study.",
+   "props": {
+    "strip": {
+     "_doc": "per 100 m of both sides of Mehmaanpur",
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "electric_pole": [
+      2,
+      4
+     ],
+     "kit_cables": [
+      1,
+      3
+     ],
+     "parked_van": [
+      3,
+      8
+     ],
+     "parked_taxi": [
+      2,
+      6
+     ],
+     "parked_scooter": [
+      6,
+      16
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "tea_stall": [
+      1,
+      2
+     ],
+     "stall_tarp": [
+      0,
+      2
+     ],
+     "handcart": [
+      0,
+      2
+     ],
+     "luggage_pile": [
+      0,
+      3
+     ],
+     "sign_post": [
+      1,
+      2
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ]
+    },
+    "lanes": {
+     "_doc": "per 100 m of the colony lanes, both sides",
+     "electric_pole": [
+      2,
+      3
+     ],
+     "kit_cables": [
+      1,
+      2
+     ],
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "parked_hatch": [
+      1,
+      4
+     ],
+     "parked_van": [
+      0,
+      2
+     ],
+     "veg_tree_babul": [
+      0,
+      1
+     ],
+     "animal_street_dog": [
+      0,
+      2
+     ]
+    },
+    "once": {
+     "ar03_neon_wall": {
+      "kit_neon_hotel_board": [
+       5,
+       8
+      ],
+      "led_string_facade": [
+       2,
+       5
+      ],
+      "kit_upboards": [
+       3,
+       6
+      ],
+      "kit_glow": [
+       2,
+       4
+      ],
+      "_note": "the wall of names: stacked boards, roof neon and string lights on the fronts of N1 (C1, C3 stand-ins)"
+     },
+     "ar03_dhaba": {
+      "dhaba_shed": [
+       1,
+       1
+      ],
+      "dhaba_bench_set": [
+       3,
+       6
+      ],
+      "tandoor_kebab_grill": [
+       1,
+       1
+      ],
+      "parked_delivery_scooter": [
+       4,
+       10
+      ],
+      "veg_tree_neem": [
+       1,
+       2
+      ],
+      "veg_tree_babul": [
+       0,
+       1
+      ],
+      "_note": "the dhaba yard at the end of AR-M2 (C5 stand-in; AR.json drawn AR-M2 ends)"
+     },
+     "ar03_travel_agents": {
+      "kit_board": [
+       3,
+       6
+      ],
+      "plot_stand_sign": [
+       2,
+       4
+      ],
+      "parked_taxi": [
+       2,
+       5
+      ],
+      "_note": "route and fare boards and the cabs of the agents"
+     },
+     "ar03_flyover_under": {
+      "crash_barrier_wbeam": [
+       2,
+       4
+      ],
+      "jersey_barrier": [
+       1,
+       3
+      ],
+      "lamp_street_pole": [
+       2,
+       3
+      ],
+      "parked_taxi": [
+       2,
+       6
+      ],
+      "billboard_scaffold": [
+       0,
+       1
+      ],
+      "_note": "under the deck at the junction: barriers, lamps, cabs parked (C6 stand-in)"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json AR-03 rows (every photo a stand-in)",
+    "day": "STAND-IN: mehmaanpur.md C1 (2020-03-21, Paharganj in lockdown: empty) and C5 (2016, a highway eatery: a few riders); the layout study: busy all day with arrivals and departures",
+    "dusk": "STAND-IN: C2 (2019-03-15, a hotel and bazaar street at sunset with a crowd and e-rickshaws)",
+    "night": "STAND-IN: C3, C4 (2024-10-28, the Diwali market: brighter and busier than a normal night); the layout study: busy all night, riders at the dhaba from 22:00",
+    "vehicles": "cabs, shuttle vans and scooters in slow lanes on the strip and the junction, fast traffic on the deck above"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json AR-03: 8 eye views and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone AR-03)",
+   "board": "harness/data/benchmark.json views ar03_<view>_<day|dusk|night> (27) at hours 15, 19 and 22, each with zone AR-03",
+   "target": "harness/data/target_board.json ar03_mehmaanpur (zone AR-03)",
+   "names": [
+    "ar03_top",
+    "ar03_neon_wall",
+    "ar03_strip_north",
+    "ar03_dhaba_yard",
+    "ar03_travel_agents",
+    "ar03_flyover_under",
+    "ar03_back_lane",
+    "ar03_slip_ramp",
+    "ar03_south_end"
+   ]
+  },
+  "landmarks": {
+   "mehmaanpur_flyover": "edge structure in the box (ZONE_BATCHES.md structures: B20 AR-03 and P8-003): NH-48 on the Mehmaanpur flyover, 400 m, +8 m over the airport road junction (AR.json interchanges [-5.44, -3.63]); the deck and piers come from the flyover kits; B20-AR03-E dresses its underside; seen from ar03_flyover_under and ar03_slip_ramp",
+   "shiv_murti": "edge item (landmark, 314 m south-west of the box): the Shiv Murti at [-5.62, -4.29] (AR.json places, reached by NH-48 at 193 m); P2-558 stands a stand-in mass first, B20-AR03-E builds lm_shiv_murti; seen from ar03_south_end; a place of worship: public ground only, no worshipper a subject",
+   "closures": "the booms at [-5.479, -3.768], [-5.482, -3.773] and [-5.446, -3.851] (AR.json closures): hotel plots and service yards behind, backdrop"
+  },
+  "uses": "M21 start (the dhaba, Sonu's run to NH-48: AR.json routes m21-sonu). Fixer place. Chain 6. Schedule hotel."
+ },
+ "b20_delta": {
+  "_doc": "The one delta list of batch B20 (ZONE_BATCHES.md row 17, P2-611). props: kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B20 props round with one critic batch (plan_B20.json B20-PROPS). shared: kinds already planned by another delta (pd02.delta in chandni_chowk_main.json, st01.delta in gb_road_ajmeri_gate.json, b2_delta in chandni_chowk_galis.json, b6_delta in ito.json, b22_delta and b23_delta in jantar_mantar.json, b24_delta in paharganj_station.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B20",
+  "task": "P2-611",
+  "zones": [
+   "AR-02",
+   "AR-03"
+  ],
+  "props": [
+   {
+    "kind": "hotel_porch_fountain",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ar02 day_p1 (udaan_city_hotel_block.md C1, 2026-02-14, a row of white fountain jets in front of a red flower bed and a brick edge, palms)",
+    "for": "B20-AR02-A",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "a hotel porch from parameters: a flat canopy of steel and glass 8 to 12 m deep on two to four slim columns over a paved drive loop, the fountain basin in a stone kerb on the island with a row of white jets, a red flower bed and palms, a gate booth at the mouth and a lit name band of our own; parameters canopy depth, drive radius, jet count; the jets animate, lit from below at night; close detail at 1.5, 3 and 10 m"
+   },
+   {
+    "kind": "kit_led_edge_lines",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ar02 night_p1 and night_p2 (C2, C3, 2026-02-14, warm LED lines along the floor edges and the roof line of a glass block)",
+    "for": "B20-AR02-F, B20-LIGHTS",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "LED edge lines for a glass block from parameters: thin warm white or amber strips along the floor slabs, corners and the roof line, off by day (a thin metal channel), on at dusk and night without blooming the glass; parameters colour, floors lit, corner only or full"
+   },
+   {
+    "kind": "cart_street_food",
+    "source": "code_model",
+    "new": true,
+    "photos": "ar02 night_p2 (C3, 2026-02-14, hand carts of vegetables and street food under a lamp on the pavement)",
+    "for": "B20-AR02-D",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "a street food cart: a steel topped hand cart on bicycle wheels with a glass case, a gas ring and a wok or tawa, a bulb on a pole, steel plates and a plastic stool; variants chaat, momos, eggs; out at night only"
+   },
+   {
+    "kind": "kit_neon_hotel_board",
+    "source": "code_model",
+    "new": true,
+    "photos": "ar03 day_p1 (mehmaanpur.md C1, 2020-03-21, STAND-IN: narrow boards one over the other on a Paharganj hotel), night_p1 (C3, 2024-10-28, STAND-IN: a building top edged in neon tubes)",
+    "for": "B20-AR03-A",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the budget hotel board set: a vertical name board down the front, a box board per floor, a neon tube outline round the roof edge and the name, a painted Hindi menu board on a bracket; names of our own from game/data/names/mehmaanpur.json; tubes in red, blue, green and pink that flicker on at dusk; variants by width (6 to 10 m fronts)"
+   },
+   {
+    "kind": "dhaba_shed",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "ar03 day_p2 (C5, 2016-09-12, STAND-IN, old: a thin roof on posts, bikes in the dust, plastic tables under a tree)",
+    "for": "B20-AR03-A",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the roadside dhaba from parameters: a thin tin roof on steel posts over a concrete floor, a cooking counter with big pots and a tandoor recess, a tube light and a bulb string, a painted name board in Hindi, a water drum and a cooler; parameters bays, depth; the M21 hub, seen from the yard"
+   },
+   {
+    "kind": "lm_shiv_murti",
+    "source": "code_model",
+    "new": true,
+    "photos": "wanted (online search): a dated free photo of the Shiv Murti on NH-48 near Mahipalpur; none on Commons (searched 2026-11-28); the P2-558 stand-in mass first",
+    "for": "B20-AR03-E",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the large seated Shiva statue on its plinth by NH-48, in grey blue tones with a trident and a snake, on a stepped base in a walled yard; seen from the strip end and NH-48; respect rule: public ground only, no worshipper a subject; close detail at 10 m and from the road only"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "kit_glass_tower",
+    "planned": "jantar_mantar.json b22_delta",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the glass hotel and office blocks of 5 to 12 floors (C2, C4)"
+   },
+   {
+    "kind": "kit_roof_letters",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the lit marks on each hotel roof, our own names (C4)"
+   },
+   {
+    "kind": "veg_palm",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the palms of the plazas and the porch (C1)"
+   },
+   {
+    "kind": "led_string_facade",
+    "planned": "paharganj_station.json b24_delta",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "string lights on the hotel fronts at night (C3, C4 stand-ins)"
+   },
+   {
+    "kind": "dhaba_bench_set",
+    "planned": "chandni_chowk_galis.json b2_delta",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the tables, benches and plastic chairs of the dhaba yard (C5)"
+   },
+   {
+    "kind": "tandoor_kebab_grill",
+    "planned": "chandni_chowk_galis.json b2_delta",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the tandoor at the dhaba counter"
+   },
+   {
+    "kind": "parked_delivery_scooter",
+    "planned": "jantar_mantar.json b22_delta",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the delivery riders' scooters with boxes in the dhaba yard"
+   },
+   {
+    "kind": "crash_barrier_wbeam",
+    "planned": "jantar_mantar.json b23_delta",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the steel crash barrier on the ramps and the deck (C6)"
+   },
+   {
+    "kind": "jersey_barrier",
+    "planned": "jantar_mantar.json b22_delta",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the concrete barriers at the junction under the deck"
+   },
+   {
+    "kind": "luggage_pile",
+    "planned": "st01.delta (gb_road_ajmeri_gate.json)",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "travellers' bags at the hotel doors and the vans"
+   }
+  ],
+  "library": [
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "AR-02",
+     "AR-03"
+    ],
+    "what": "bare winter trees on the avenue (C3, C4) and the neem at the dhaba (C5)"
+   },
+   {
+    "kind": "veg_bush_marigold",
+    "source": "code_model",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the red and yellow flower bed at the fountain (C1)"
+   },
+   {
+    "kind": "wall_hedge",
+    "source": "code_parametric",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the clipped hedges of the plazas and the verge"
+   },
+   {
+    "kind": "wall_site_sheet",
+    "source": "code_parametric",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the sheet hoarding round the building site (C2)"
+   },
+   {
+    "kind": "parked_taxi",
+    "source": "owner_upload",
+    "zones": [
+     "AR-02",
+     "AR-03"
+    ],
+    "what": "cabs at the porches and at the strip kerb"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "owner_upload",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "a few cars at the avenue kerb"
+   },
+   {
+    "kind": "plot_booth",
+    "source": "code_model",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the gate booth at the porch drive"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the boom of the Udaan City gate (a gate stands in until a boom kit)"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the guard hut at the boom gate, no detail"
+   },
+   {
+    "kind": "kit_stair",
+    "source": "code_parametric",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the plain concrete service stairs of M36"
+   },
+   {
+    "kind": "plot_bins",
+    "source": "code_model",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the bins at the service side"
+   },
+   {
+    "kind": "plot_cart_tea",
+    "source": "code_model",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "a tea cart among the night carts"
+   },
+   {
+    "kind": "parked_van",
+    "source": "owner_upload",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the airport shuttles and hotel vans nose to tail (layout study [5])"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "owner_upload",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "scooters parked solid in front of each hotel"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "owner_upload",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "cars in the colony lanes"
+   },
+   {
+    "kind": "kit_upboards",
+    "source": "code_model",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "boards stacked up the fronts beside the neon set (C1)"
+   },
+   {
+    "kind": "kit_glow",
+    "source": "code_model",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "lit box signs at street level"
+   },
+   {
+    "kind": "kit_board",
+    "source": "code_model",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "the route and fare boards of the travel agents (route_fare_board stands here until its P2-308 row)"
+   },
+   {
+    "kind": "plot_stand_sign",
+    "source": "code_model",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "standing boards of the agents and the forex counters"
+   },
+   {
+    "kind": "veg_tree_babul",
+    "source": "code_model",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "a kikar by the dhaba and in the lanes (mehmaanpur.md Trees)"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "dogs in the lanes and at the dhaba"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "paver_drive_pattern",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-02"
+    ],
+    "what": "the paving stone pattern of the porch drives (layout study Road surface); until then a plain paver ground"
+   },
+   {
+    "kind": "speed_breaker_paint",
+    "source": "code_parametric",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "speed breakers painted black and white on the strip and the service road; until then road markings"
+   },
+   {
+    "kind": "charpai_rope",
+    "source": "code_model",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "rope charpais in the dhaba yard (AR.json drawn AR-M2 ends); until then dhaba_bench_set alone"
+   },
+   {
+    "kind": "route_fare_board",
+    "source": "code_model",
+    "row": "P2-308",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "AR-03"
+    ],
+    "what": "painted route and fare boards of the travel agents (Jaipur, Agra, Manali, Chandigarh); until then kit_board"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "hotel_lobby",
+    "area": "udaan_city_hotel_block",
+    "card": "tex_room_udaan_city_hotel_block_hotel_lobby_net",
+    "night": "tex_room_udaan_city_hotel_block_hotel_lobby_night",
+    "zones": [
+     "AR-02"
+    ]
+   },
+   {
+    "trade": "dhaba",
+    "area": "mehmaanpur",
+    "card": "tex_room_mehmaanpur_dhaba_net",
+    "night": "tex_room_mehmaanpur_dhaba_night",
+    "zones": [
+     "AR-03"
+    ]
+   }
+  ],
+  "_trades": "Every trade of the batch has a card: the two new ones above (registered by B20-PROPS through assets.mjs, procedural placeholders until art arrives) and cafe (CP), office_lobby (GG-02), eatery and tea_stall (PD-02), phones, hotel, travel and money_change (ST-03), courier (AR-01) from other batches."
  }
 }
