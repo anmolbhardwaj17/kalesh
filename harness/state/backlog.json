@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:35:42.588Z",
+  "updated": "2026-11-28T00:35:46.657Z",
   "phases": [
     {
       "id": "P0",
@@ -25781,6 +25781,26 @@
       "notes": [],
       "created": "2026-11-28T00:35:42.586Z",
       "type": "map"
+    },
+    {
+      "id": "P2-666",
+      "phase": "P2",
+      "title": "Street lamp poles stand through flyover decks",
+      "desc": "From owner note mmwzoil4n (2026-11-28): \"also in some places i see street lamps coming out of flyover like here (screenshot at the Yamuna bank at the ITO bridge at night, harness/reports/owner/2026-11-28_lamps_through_flyover.png)\".",
+      "accept": [
+        "The fault of owner note mmwzoil4n (2026-11-28) is reproduced first (a test or scenario fails on the old build), then the same check passes, with its number",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T00:35:46.656Z",
+      "type": "bug"
     }
   ]
 }

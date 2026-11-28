@@ -1290,3 +1290,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 06:04 [P2-664] start (attempt 1): City at night reads fake: every window the same yellow square, roofs glow, streets dark
 - 2026-11-28 06:04 [P2-663] start (attempt 1): Street lamp pools read as fake oval blobs from above
 - 2026-11-28 06:05 [P2-665] added: Street lamp poles stand through flyover decks; an HV pylon stands at the road edge (Yamuna bank at the ITO bridge) (type map)
+- 2026-11-28 06:05 [P2-666] added from note mmwzoil4n (triage broken): Street lamp poles stand through flyover decks
+- 2026-11-28 06:05 mentor message mmwzoil4n handled (triage broken): Right: lamp poles meant for the road below stand straight up through the flyover deck, and a pylon leg sits on the footpath. Priority 1 fix added (P2-665): no pole or pylon through a deck or on a road anywhere on the map, with a check that counts them.
