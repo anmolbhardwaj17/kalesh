@@ -12,7 +12,9 @@
 // - pylons and ground masts (game/data/power_telecom.json towers and telecom), sampled every metre: the leg square on
 //   bare ground or lawn only, and its clear ring PYLON_CLEAR_M wide with no road, footway, kerb, deck, rail bed or
 //   building on it or over it (power.ts KEEP_OFF); a sample that fails counts the tower as on a road.
-// Prints the counts and the worst sites; exits 1 when either count is over 0.
+// - deck kit lamps (P2-673): the deck kit's poles (kit_road.gd lamps_of) under another deck; one there hangs as a soffit
+//   fitting or is left out. `--rule old` places every pole as before P2-673.
+// Prints the counts and the worst sites; exits 1 when any count is over 0.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -256,17 +258,65 @@ for (const pi of order) {
   }
 }
 
-// ---- the deck kit's own lamps (game/world/infra/kit_road.gd _lamps: a 9.5 m pole on the barrier every 36 m, its arm
-// 2.2 m in over the carriageway) under another deck: from the infra records of the set each tile streams
+// ---- the deck kit's own lamps (game/world/infra/kit_road.gd lamps_of: a 9.5 m pole on the barrier every 36 m, its arm
+// 2.2 m in over the carriageway; P2-673: one whose column or arm meets another deck of the tile's records (overs) hangs
+// as a soffit fitting under that deck when it stands HANG_MIN over the road, else is left out) under another deck:
+// from the infra records of the set each tile streams. Only the poles are checked against the drawn meshes.
 const KIT_EVERY = 36;
 const KIT_H = 9.5;
 const KIT_ARM = 2.2;
-const deckLamps = { placed: 0, throughDeck: 0, byMat: {}, worst: [] };
+const HANG_MIN = 4.6;
+// kit_road.gd (keep in step): SLAB, RAIL_HALF, RAIL_BED, METRO_DEPTH
+const SLAB = 0.85;
+const RAIL_HALF = 2.6;
+const RAIL_BED = 1.15;
+const METRO_DEPTH = 2.2;
+/** kit_road.gd overs: plan strips [ax, az, bx, bz, half width, underside y at a, at b, solid face over it, depth] over the decks of a tile. */
+export function overs(recs) {
+  const out = [];
+  for (const s of recs.soffits ?? []) {
+    const p = s.p;
+    for (let i = 0; i + 11 < p.length; i += 6) {
+      const wa = Math.hypot(p[i + 3] - p[i], p[i + 5] - p[i + 2]);
+      const wb = Math.hypot(p[i + 9] - p[i + 6], p[i + 11] - p[i + 8]);
+      out.push([(p[i] + p[i + 3]) / 2, (p[i + 2] + p[i + 5]) / 2, (p[i + 6] + p[i + 9]) / 2, (p[i + 8] + p[i + 11]) / 2, Math.max(wa, wb) / 2, Math.min(p[i + 1], p[i + 4]), Math.min(p[i + 7], p[i + 10]), SLAB, SLAB + 0.5]);
+    }
+  }
+  for (const t of recs.tracks ?? []) {
+    if (!t.b) continue;
+    const p = t.p;
+    for (let i = 0; i + 9 < p.length; i += 5) if (p[i + 4] === 2 || p[i + 9] === 2) out.push([p[i], p[i + 2], p[i + 5], p[i + 7], RAIL_HALF, p[i + 1] - RAIL_BED, p[i + 6] - RAIL_BED, RAIL_BED - 0.12, RAIL_BED + 0.3]);
+  }
+  for (const m of recs.metro ?? []) {
+    const p = m.p;
+    for (let i = 0; i + 7 < p.length; i += 4) out.push([p[i], p[i + 2], p[i + 4], p[i + 6], m.twin ? 4.6 : 2.8, p[i + 1] - METRO_DEPTH, p[i + 5] - METRO_DEPTH, 0.3, METRO_DEPTH + 0.5]);
+  }
+  for (const f of recs.fobs ?? []) {
+    const p = f.p;
+    for (let i = 0; i + 3 < p.length; i += 2) out.push([p[i], p[i + 1], p[i + 2], p[i + 3], f.w / 2, f.h - 1, f.h - 1, 0.3, 1.2]);
+  }
+  return out;
+}
+/** kit_road.gd under: the lowest underside y of `ov` over (x, z) between `from` and `to` over y, or NaN. */
+export function under(x, y, z, ov, from, to) {
+  let best = NaN;
+  for (const [ax, az, bx, bz, h, ya, yb, , depth] of ov) {
+    const dx = bx - ax; const dz = bz - az;
+    const l2 = dx * dx + dz * dz;
+    const f = l2 > 1e-6 ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)) : 0;
+    if (Math.hypot(ax + dx * f - x, az + dz * f - z) > h + 0.3) continue;
+    const u = ya + (yb - ya) * f;
+    if (u + depth - y > from && u - y < to && !(best <= u)) best = u;
+  }
+  return best;
+}
+const deckLamps = { placed: 0, hung: 0, leftOut: 0, throughDeck: 0, byMat: {}, worst: [] };
 for (const [file, sets] of [['tiles/infra.json', new Set(['pilot', 'rim'])], ['tiles_frame/infra.json', new Set(['frame', 'framerim'])]]) {
   if (!fs.existsSync(path.join(WORLD, file))) continue;
   const infra = readJson(path.join(WORLD, file));
   for (const [id, recs] of Object.entries(infra.tiles ?? {})) {
     if (!sets.has(rows.get(id)?.set)) continue;
+    const ov = rule === 'new' ? overs(recs) : [];
     for (const e of recs.edges ?? []) {
       const v = String(e.v);
       if (v.startsWith('FOB') || v === 'BRI-MIN') continue;
@@ -282,19 +332,28 @@ for (const [file, sets] of [['tiles/infra.json', new Set(['pilot', 'rim'])], ['t
           const h = Math.max(0.05, a[3] - a[1]) + (Math.max(0.05, b[3] - b[1]) - Math.max(0.05, a[3] - a[1])) * f;
           if (h > 0.6) {
             const o = [a[5], a[6]];
-            const foot = [a[0] + (b[0] - a[0]) * f - o[0] * 0.12, a[1] + (b[1] - a[1]) * f + h, a[2] + (b[2] - a[2]) * f - o[1] * 0.12];
-            deckLamps.placed++;
-            let hit = null;
-            for (const [x, z, from] of [[foot[0], foot[2], 0.4], [foot[0] - o[0] * KIT_ARM, foot[2] - o[1] * KIT_ARM, KIT_H - 1.5]]) {
-              for (const s2 of at(x, z, 'drawn')) {
-                const dy = s2.y - foot[1];
-                if (dy > from && dy < KIT_H + 0.5 && (!hit || dy < hit.dy)) hit = { dy, mat: s2.mat };
+            const road = a[1] + (b[1] - a[1]) * f;
+            const foot = [a[0] + (b[0] - a[0]) * f - o[0] * 0.12, road + h, a[2] + (b[2] - a[2]) * f - o[1] * 0.12];
+            let u = under(foot[0], foot[1], foot[2], ov, 0.4, KIT_H + 0.5);
+            for (const k of [0.5, 1]) if (Number.isNaN(u)) u = under(foot[0] - o[0] * KIT_ARM * k, foot[1], foot[2] - o[1] * KIT_ARM * k, ov, KIT_H - 1.5, KIT_H + 0.5);
+            if (!Number.isNaN(u)) {
+              let uh = NaN;
+              for (const k of [1.14, 0.5, 0]) if (Number.isNaN(uh)) uh = under(foot[0] - o[0] * (KIT_ARM + 0.3) * k, road, foot[2] - o[1] * (KIT_ARM + 0.3) * k, ov, 0.4, 40);
+              if (!Number.isNaN(uh) && uh - road >= HANG_MIN) deckLamps.hung++; else deckLamps.leftOut++;
+            } else {
+              deckLamps.placed++;
+              let hit = null;
+              for (const [x, z, from] of [[foot[0], foot[2], 0.4], [foot[0] - o[0] * KIT_ARM, foot[2] - o[1] * KIT_ARM, KIT_H - 1.5]]) {
+                for (const s2 of at(x, z, 'drawn')) {
+                  const dy = s2.y - foot[1];
+                  if (dy > from && dy < KIT_H + 0.5 && (!hit || dy < hit.dy)) hit = { dy, mat: s2.mat };
+                }
               }
-            }
-            if (hit) {
-              deckLamps.throughDeck++;
-              deckLamps.byMat[hit.mat] = (deckLamps.byMat[hit.mat] ?? 0) + 1;
-              if (deckLamps.worst.length < 8) deckLamps.worst.push({ at: foot.map((c) => Math.round(c * 10) / 10), over: Math.round(hit.dy * 10) / 10, mat: hit.mat, v });
+              if (hit) {
+                deckLamps.throughDeck++;
+                deckLamps.byMat[hit.mat] = (deckLamps.byMat[hit.mat] ?? 0) + 1;
+                if (deckLamps.worst.length < 8) deckLamps.worst.push({ at: foot.map((c) => Math.round(c * 10) / 10), over: Math.round(hit.dy * 10) / 10, mat: hit.mat, v });
+              }
             }
           }
           next += KIT_EVERY;
@@ -330,9 +389,9 @@ const res = { compositeHash: city.compositeHash, powerHash: power.compositeHash,
 if (jsonOut) { fs.mkdirSync(path.dirname(jsonOut), { recursive: true }); fs.writeFileSync(jsonOut, JSON.stringify(res, null, 1)); }
 console.log(`clearance (rule ${rule}): lamp poles ${lamps.placed} placed of ${lamps.candidates} kerb points, ${lamps.leftOverhead} left out under a deck; THROUGH A DECK ${lamps.throughDeck} ${JSON.stringify(lamps.byMat)}`);
 for (const w of lamps.worst) console.log(`  pole at ${w.at.join(', ')} (${w.cls}): ${w.mat} ${w.over} m over its foot`);
-console.log(`clearance: deck kit lamps ${deckLamps.placed}; UNDER ANOTHER DECK ${deckLamps.throughDeck} ${JSON.stringify(deckLamps.byMat)}`);
+console.log(`clearance: deck kit lamp poles ${deckLamps.placed}, soffit fittings ${deckLamps.hung}, left out ${deckLamps.leftOut}; POLE UNDER ANOTHER DECK ${deckLamps.throughDeck} ${JSON.stringify(deckLamps.byMat)}`);
 for (const w of deckLamps.worst) console.log(`  ${w.v} lamp at ${w.at.join(', ')}: ${w.mat} ${w.over} m over its foot`);
 console.log(`clearance: pylons and masts ${pylons.towers}; ON A ROAD, FOOTWAY OR DECK (legs + ${PYLON_CLEAR_M} m) ${pylons.onRoad} ${JSON.stringify(pylons.byMat)}`);
 for (const w of pylons.worst) console.log(`  ${w.kind} at ${w.at.join(', ')}: ${w.mat} ${w.fromCentreM} m from its centre`);
 console.log(`clearance: ${res.seconds} s`);
-process.exit(lamps.throughDeck || pylons.onRoad ? 1 : 0);
+process.exit(lamps.throughDeck || deckLamps.throughDeck || pylons.onRoad ? 1 : 0);

@@ -4,6 +4,7 @@
 extends RefCounted
 
 const InfraKit := preload("res://world/infra/infra_kit.gd")
+const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 
 var t
 var tree: SceneTree
@@ -284,3 +285,42 @@ func test_the_tunnel_grids_answer_like_a_full_search() -> void:
 		if full[0] >= 0:
 			lit += 1
 	t.ok(agree == 400 and lit > 100, "the strip lines picked by the grid match the full search at %d of 400 points (%d lit)" % [agree, lit])
+
+
+## P2-673: a deck lamp stands on its barrier where nothing lies over it; under another deck (a rail bridge over the road
+## deck, the Loha Pul) it hangs from that deck's underside over the carriageway, its rod up to the solid face; where the
+## deck over stands too low over the road (a ramp merging under a deck) it is left out. The rig's head sits under the
+## kit's housing.
+func test_a_deck_lamp_under_another_deck_hangs_from_it() -> void:
+	const Road := preload("res://world/infra/kit_road.gd")
+	var edge := []
+	var rail := []
+	for k in 8:
+		var x := 100.0 + k * 20.0
+		# the road deck's north edge at y 210 (barrier 0.9 m), outward -z; the carriageway to its south (+z)
+		edge.append_array([x, 210.0, 50.0, 210.9, 208.6, 0.0, -1.0])
+		# a rail bridge 7.5 m over the road, its track 3 m in from the edge (over the carriageway)
+		rail.append_array([x, 217.5, 53.0, 205.0, 2])
+	var e := {"v": "FLY-T1", "k": "d", "p": edge}
+	var open := Road.lamps_of(e, [])
+	t.ok(open.size() >= 3 and open.all(func(l: Array) -> bool: return not bool(l[5])), "an open deck: poles on the barrier (%d)" % open.size())
+	var l0: Array = open[0]
+	t.ok(absf((l0[3] as Vector3).y - (210.9 + Road.LAMP_H + 0.3 - Road.HEAD_DROP)) < 0.01 and absf((l0[3] as Vector3).z - (50.12 + Road.LAMP_ARM + 0.3)) < 0.01, "the rig's head under the pole's housing over the carriageway (%s)" % str(l0[3]))
+	var ov := Road.overs({"tracks": [{"v": "RBR-U1", "b": 1, "p": rail}]})
+	var hung := Road.lamps_of(e, ov)
+	t.ok(hung.size() == open.size() and hung.all(func(l: Array) -> bool: return bool(l[5])), "under the rail bridge every lamp hangs (%d of %d)" % [hung.filter(func(l: Array) -> bool: return bool(l[5])).size(), open.size()])
+	var h0: Array = hung[0]
+	var head: Vector3 = h0[3]
+	t.ok(head.y < 217.5 - Road.RAIL_BED - 0.3 and head.y > 210.0 + Road.HANG_MIN - 1.0, "the fitting hangs under the girders (head %.2f, girders' feet %.2f)" % [head.y, 217.5 - Road.RAIL_BED])
+	t.ok(absf(float(h0[6]) - (217.5 - 0.12)) < 0.01, "its rod reaches the deck plate (%.2f)" % float(h0[6]))
+	t.ok(float(h0[4]) < 1.0 and float(h0[4]) >= 0.45, "a lower head shines less (share %.2f)" % float(h0[4]))
+	var m := KitMesh.new()
+	var m2 := KitMesh.new()
+	Road.edge(m, m2, e, ov)
+	t.ok(int(m.triangles) > 0, "the kit draws the fittings (%d triangles)" % int(m.triangles))
+	# a deck over only 3 m over the road: no lamp at all
+	var low := []
+	for k in 8:
+		low.append_array([100.0 + k * 20.0, 213.0, 53.0, 205.0, 2])
+	var none := Road.lamps_of(e, Road.overs({"tracks": [{"v": "RBR-U1", "b": 1, "p": low}]}))
+	t.ok(none.is_empty(), "under a deck 3 m over the road no lamp stands or hangs (%d)" % none.size())

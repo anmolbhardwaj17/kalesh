@@ -48,8 +48,10 @@ static func build(recs: Dictionary, origin: Vector3) -> Dictionary:
 			out[g][level].across = true
 			out[g][level].seams = g != "tunnel"
 	var road: Dictionary = out.road
+	# what lies over the decks, so a deck lamp under another deck hangs from it (P2-673, kit_road.gd lamps_of)
+	var ov := Road.overs(recs)
 	for e: Dictionary in recs.get("edges", []):
-		Road.edge(road.base, road.near, e)
+		Road.edge(road.base, road.near, e, ov)
 	for s: Dictionary in recs.get("soffits", []):
 		Road.soffit(road.base, road.near, s)
 	for f: Dictionary in recs.get("faces", []):

@@ -55,7 +55,8 @@ static func set_ab(rig: Node, o: Dictionary) -> Dictionary:
 
 ## The pools of the lit pole and mast heads within 120 m of the camera: per head its position, the point under its aim
 ## on the ground (world metres), 1 when a zone's blueprint placed it, 1 when it has a real light now and 1 when the
-## camera sees the pool point (seen()), [[hx, hy, hz], [px, py, pz], fixed, lit, seen].
+## camera sees the pool point (seen()), and 1 for a deck kit lamp (P2-673): [[hx, hy, hz], [px, py, pz], fixed, lit,
+## seen, deck].
 static func pools(rig: Node) -> Array:
 	var out: Array = []
 	var cam := rig.get_viewport().get_camera_3d() if rig.is_inside_tree() else null
@@ -66,6 +67,10 @@ static func pools(rig: Node) -> Array:
 	var e: Array[float] = rig.get("_head_e")
 	var fixed: Array[int] = rig.get("_fixed")
 	var light_of: Dictionary = rig.get("_light_of")
+	# (P2-673) the deck kit's heads: placed just before the zones' fixed poles (street_lamp_place.gd finish, _decks)
+	var st: Dictionary = rig.get("stats")
+	var d1 := int(st.get("lamps", 0)) - (int(st.get("fixed", 0)) - int(st.get("masts", 0)))
+	var d0 := d1 - int(st.get("decks", 0))
 	for i in heads.size():
 		if rng[i] > 0.0 or e[i] <= 0.0 or (cam != null and heads[i].distance_to(cam.global_position) > 120.0):
 			continue
@@ -74,7 +79,7 @@ static func pools(rig: Node) -> Array:
 		var drop := maxf(h.y - pool[i].z, 0.5)
 		var p := Vector3(h.x, pool[i].z, h.z) + Vector3(a.x, 0.0, a.z) * (drop / maxf(-a.y, 0.2))
 		out.append([[snappedf(h.x, 0.01), snappedf(h.y, 0.01), snappedf(h.z, 0.01)], [snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01)],
-			1 if i in fixed else 0, 1 if light_of.has(i) else 0, 1 if seen(rig, p) else 0])
+			1 if i in fixed else 0, 1 if light_of.has(i) else 0, 1 if seen(rig, p) else 0, 1 if i >= d0 and i < d1 else 0])
 	return out
 
 

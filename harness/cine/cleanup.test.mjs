@@ -42,13 +42,13 @@ describe('reel engine cleanup', () => {
     }
     expect(hits).toEqual([]);
   });
-  it('reel.mjs --help lists only plates and scout', () => {
+  it('reel.mjs --help lists only plates, scout and lint', () => {
     const r = spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'reel.mjs'), '--help'], { encoding: 'utf8' });
     expect(r.status).toBe(0);
     const commands = [...r.stdout.matchAll(/node harness\/bin\/reel\.mjs (\S+)/g)].map((m) => m[1]);
-    expect(commands).toEqual(['plates', 'scout']);
+    expect(commands).toEqual(['plates', 'scout', 'lint']);
     const bad = spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'reel.mjs'), 'assemble', 'x'], { encoding: 'utf8' });
     expect(bad.status).toBe(1);
-    expect(bad.stdout).toMatch(/makes plates and scout only/);
+    expect(bad.stdout).toMatch(/makes plates, scout and lint only/);
   });
 });
