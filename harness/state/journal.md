@@ -1495,3 +1495,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 01:56 [P2-727] edited: desc+, accept+
 - 2026-11-29 01:56 replan RP-148 from note mmx0v1tpu: applied: P2-727 changed: compare whole libraries, owner picks one library for crowd and leads; no per-motion mixing
 - 2026-11-29 01:56 mentor message mmx0v1tpu handled (triage direction): Agreed: one library for everyone. P2-727 now compares whole libraries on the same actions, with what each covers and its gaps, and you pick one.
+- 2026-11-29 01:57 mentor message mmx0v31ua handled (triage answer): Noted.
