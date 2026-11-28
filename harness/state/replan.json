@@ -1775,6 +1775,18 @@
         "by": "orchestrator",
         "note": "Scope set by the owner: P2-700..P2-708 then P2-721..P2-724; P2-709..P2-720 and the rest of the queue wait"
       }
+    },
+    {
+      "id": "RP-144",
+      "msg": "mmx0nvj5w",
+      "text": "bro if this dependncy is the case then add those dependncy taks as well in flow but only the necesay ones, others can come later",
+      "at": "2026-11-28T17:05:32.832Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T17:05:32.832Z",
+        "by": "orchestrator",
+        "note": "Deps rewired: P2-712 after P2-708, P2-719 after P2-712, P2-721 after P2-719"
+      }
     }
   ]
 }
