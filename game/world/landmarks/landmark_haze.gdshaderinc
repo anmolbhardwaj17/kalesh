@@ -33,8 +33,10 @@ uniform float saturation = 1.0;
 // the air between the eye and the stone adds sky light to every face, the shaded ones most, so distant stone turns
 // lighter and flatter toward the sky, never darker than its near self. `lift` is that sky light at full distance,
 // growing from `lift_from` to `lift_to` metres (no change at the 180 to 250 m switch from level 0), and the colour
-// loses saturation the same way.
-uniform float lift = 1.1;
+// loses saturation the same way. (P2-677) 0.35, was 1.1: the lift was set while the street pass drew no fog at all
+// (fog_disabled dropped FOG until P2-655), so it stood in for the whole aerial perspective; with the fog drawing, 1.1
+// on top lifted far stone to the haze's own brightness and the monument vanished into it.
+uniform float lift = 0.35;
 uniform float lift_from = 260.0;
 uniform float lift_to = 1400.0;
 // a floodlit landmark (India Gate, the canopy, Jama Masjid, Rashtrapati Bhavan) stays lit at night on its far levels
