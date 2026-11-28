@@ -1313,3 +1313,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 07:27 [P2-671] added: Walker still 0.16 to 0.19 m off the ground at the Sis Ganj gate step after P2-659 (type bug)
 - 2026-11-28 07:27 [P2-672] added: Fresh PD-02 look proof reference with people on (type tooling)
 - 2026-11-28 07:28 [P2-671] start (attempt 1): Walker still 0.16 to 0.19 m off the ground at the Sis Ganj gate step after P2-659
+- 2026-11-28 07:29 [P2-593] done: Ridge references: area sheets and layout studies for RG-01 to RG-H1 (ruins share one sheet), three names files, 33 dated Commons photos (6, 7, 6, 6, 7 per zone), three board rows signed under the owner's standing words; open lights labelled. Checked (orchestrator, merged with main): zonemap, names, targetboard, studygate tests 339 passed; targetboard check ok (74 entries, 695 frames).

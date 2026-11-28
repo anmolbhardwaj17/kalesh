@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T01:58:02.607Z",
+  "updated": "2026-11-28T01:59:52.048Z",
   "phases": [
     {
       "id": "P0",
@@ -23871,7 +23871,7 @@
       "agent": "art-director",
       "priority": 3,
       "kind": "art",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From P2-637: every new area sheet with photos in current_photos.json needs game/data/names/<area>.json (60 or more invented sign names, 8 or more kinds; names.test.mjs) in the same task, or main goes red."
@@ -23879,7 +23879,10 @@
       "created": "2026-11-27T14:55:29.558Z",
       "type": "art",
       "lane": "prep",
-      "started": "2026-11-28T01:38:53.576Z"
+      "started": "2026-11-28T01:38:53.576Z",
+      "done": "2026-11-28T01:59:52.031Z",
+      "summary": "Ridge references: area sheets and layout studies for RG-01 to RG-H1 (ruins share one sheet), three names files, 33 dated Commons photos (6, 7, 6, 6, 7 per zone), three board rows signed under the owner's standing words; open lights labelled. Checked (orchestrator, merged with main): zonemap, names, targetboard, studygate tests 339 passed; targetboard check ok (74 entries, 695 frames).",
+      "commit": "f0f184030"
     },
     {
       "id": "P2-594",
