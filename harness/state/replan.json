@@ -1703,6 +1703,18 @@
         "by": "orchestrator",
         "note": "P2-697 looks rules mix Indian and Western wear by area"
       }
+    },
+    {
+      "id": "RP-138",
+      "msg": "mmx0imog4",
+      "text": "this is last task then we stop ok",
+      "at": "2026-11-28T14:38:42.258Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T14:38:42.258Z",
+        "by": "orchestrator",
+        "note": "Stop after P2-725: no new task starts after it (P2-699, P2-700 onward wait for the owner)"
+      }
     }
   ]
 }

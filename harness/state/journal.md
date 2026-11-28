@@ -1451,3 +1451,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 20:07 mentor message mmx0ikxq7 handled (triage broken): Filed as a priority 1 fix (P2-725): flyover deck lamps stand in opposite pairs and over-light the deck, so cars blow out. It runs right after the current fix. Your screenshots did not reach my disk, so the builder works from the ITO and Loha Pul flyover views.
 - 2026-11-28 20:07 [P2-725] edited: desc+, accept+
 - 2026-11-28 20:07 [P2-725] edited: desc+
+- 2026-11-28 20:08 replan RP-138 from note mmx0imog4: applied: Stop after P2-725: no new task starts after it (P2-699, P2-700 onward wait for the owner)
+- 2026-11-28 20:08 mentor message mmx0imog4 handled (triage direction): Ok: P2-698 (already running) finishes, then P2-725 the flyover lamps with its verifier, then everything stops. Nothing else starts until you say.
