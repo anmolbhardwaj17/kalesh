@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T02:55:28.488Z",
+  "updated": "2026-11-28T02:56:00.417Z",
   "phases": [
     {
       "id": "P0",
@@ -24172,13 +24172,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.562Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-28T02:17:05.509Z"
+      "started": "2026-11-28T02:17:05.509Z",
+      "done": "2026-11-28T02:56:00.391Z",
+      "summary": "B23 Gurugram edge zone sheets: places gg04, ggh1, ggh2 held in jantar_mantar.json like B22; 12 facts; zone_views with 7 eye views for GG-04 and 4 drive views at 1.4 m for the hero strips (zone_ground now lets a view below 1.5 m stand on any road open to cars, since NH-48 is foot false); 54 board views at 15, 19, 22; delta list of 6 code kinds; 5 new room cards; draft plan_B23.json with 16 tasks. Study gate blueprint MISSING by design. Checked (orchestrator, merged with main): zone_study_b23, zone_ground, zone_study_b22, zonemap, studygate, targetboard 94 passed; plan parses.",
+      "commit": "f0f184030"
     },
     {
       "id": "P2-604",
