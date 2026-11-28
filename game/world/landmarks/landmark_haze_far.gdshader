@@ -4,7 +4,7 @@
 // shadow. render_priority 1 (landmarks.gd): the heat shimmer pass repaints the whole screen from a copy taken before
 // the transparent pass, so a blended shape drawn before it vanishes.
 shader_type spatial;
-render_mode fog_disabled, blend_mix, depth_draw_always, cull_back, diffuse_burley, specular_disabled;
+render_mode blend_mix, depth_draw_always, cull_back, diffuse_burley, specular_disabled;
 
 #define STREET
 #define FAR_FADE
