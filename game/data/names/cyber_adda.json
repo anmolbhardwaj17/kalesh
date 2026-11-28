@@ -1,0 +1,501 @@
+{
+ "area": "cyber_adda",
+ "note": "Invented sign names for Cyber Adda (GG-01): a court of bars, brew pubs and restaurants between glass towers, an open air stage, a food court and late cafes. All invented parody names; no real brand, mall or company (P2-592).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Tap Room 9"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Hopscotch Taps"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "The Lazy Bhatti"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Mug and Mutiny"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Last Round Lounge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Rooftop Rani"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "The Glass Pint"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Pitcher Politics"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Jugaad Jukebox"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Cork and Chaos"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Gin and Gridlock"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar",
+   "text": {
+    "latn": "Pour Decisions"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Tandoor Tangent"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Biryani Bytes"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "The Curry Cartel"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Dhaba Deluxe"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Naan Sense"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Kebab Kingdom Co"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Thali Theory"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Masala Mainframe"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Chaat Circuit"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Paratha Protocol"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Butter Bandwidth"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Sizzler Syndicate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Lassi Lab"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Wrap Rush"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Momo Merge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Dosa Dock"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Roll Room"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Chai Charge"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Kulfi Kiosk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Combo Counter"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Rice Bowl Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Chowmein Chowk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "food_court_stall",
+   "text": {
+    "latn": "Waffle Wagon"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "late_cafe",
+   "text": {
+    "latn": "Midnight Mocha"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "late_cafe",
+   "text": {
+    "latn": "Deadline Cafe"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "late_cafe",
+   "text": {
+    "latn": "Third Shift Chai"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "late_cafe",
+   "text": {
+    "latn": "Cold Brew Cubicle"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "late_cafe",
+   "text": {
+    "latn": "Overtime Espresso"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "late_cafe",
+   "text": {
+    "latn": "Snooze Button Cafe"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stage_board",
+   "text": {
+    "latn": "Open Mic Tonight"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stage_board",
+   "text": {
+    "latn": "Live Band Friday"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "stage_board",
+   "text": {
+    "latn": "Stand Up Saturday"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stage_board",
+   "text": {
+    "latn": "Quiz Night Thursday"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "stage_board",
+   "text": {
+    "latn": "Happy Hour Till 8"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "directions",
+   "text": {
+    "latn": "Food Court This Way"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directions",
+   "text": {
+    "latn": "Stage"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directions",
+   "text": {
+    "latn": "Parking Ramp B"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directions",
+   "text": {
+    "latn": "Metro Walk 8 Min"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directions",
+   "text": {
+    "latn": "Taxi and Auto Pickup"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "directions",
+   "text": {
+    "latn": "Towers 4 to 7"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Glass Tower Offices To Lease"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Corporate Meal Plans"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Night Shift Cab Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Conference Hall Bookings"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Valet Here"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Visitors Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Basement Parking Level 2"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "parking",
+   "text": {
+    "latn": "Two Wheeler Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "signboard",
+   "text": {
+    "latn": "Court Closes 1 AM"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "signboard",
+   "text": {
+    "latn": "Reserved For Guests"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "signboard",
+   "text": {
+    "latn": "Smoking Area"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "signboard",
+   "text": {
+    "latn": "Wash Rooms"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "signboard",
+   "text": {
+    "latn": "Lift To Terrace"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "signboard",
+   "text": {
+    "latn": "Cab Pickup Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ride_board",
+   "text": {
+    "latn": "Cab Waiting Zone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ride_board",
+   "text": {
+    "latn": "Auto Rank Late Night"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ride_board",
+   "text": {
+    "latn": "Pickup Gate 2"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ride_board",
+   "text": {
+    "latn": "Ladies Safe Drop Desk"
+   },
+   "weight": 2
+  }
+ ]
+}

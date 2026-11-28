@@ -35,6 +35,23 @@ const FIXED_PATH := "res://data/street_lamps_fixed.json"
 const FREE_R := 0.45
 const FREE_FROM := 0.35
 const FREE_TO := 3.2
+## (P2-665, owner 2026-11-28: poles of the road below stood up through a flyover deck at the ITO bridge) A pole stands
+## only where nothing solid lies over it: the rig's pole is POLE_H tall with an ARM out over the road (street_lamps.gd
+## draws them from these); its column (the foot and four points COLUMN_R round it) is clear from CLEAR_FROM over the
+## foot to CLEAR_TOP over its top, and its arm and head from ARM_BAND under its top to CLEAR_TOP over it. A ray down
+## from CLEAR_RAY over the top finds a deck or a roof whatever way its collider faces (an upward ray misses a deck
+## whose collider is only its top). A pole under a deck is left out (stats.deck): the deck's own kit carries its lamps.
+## tools/infra/clearance.mjs counts the poles through a deck over the whole map with the same numbers.
+const POLE_H := 8.5
+const ARM := 1.8
+const COLUMN_R := 0.3
+const CLEAR_FROM := 0.4
+const CLEAR_TOP := 0.6
+const CLEAR_RAY := 2.5
+const ARM_BAND := 1.5
+## A zone's twin-arm mast (MAST_LIGHTS) is this tall, its arms this long.
+const MAST_H := 9.3
+const MAST_ARM := 1.75
 ## The car roads that get lamps (OSM classes; service roads, galis and paths get theirs from the area kits).
 const CLASSES := ["motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street",
 	"motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]
@@ -56,7 +73,7 @@ static func place(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, bo
 ## through them until `budget_usec` is used (0: all) and answers true when every piece is done, finish() places the
 ## zones' fixed lamps and answers place()'s dictionary. `zones` may be passed in (fixed_zones() reads a file).
 static func begin(stream: Node, c: Vector3, boxes: Array, stats: Dictionary, zones: Variant = null) -> Dictionary:
-	for k in ["lamps", "wall", "inLane", "junction", "ground", "blocked", "near", "street", "sparse", "zone", "masts", "fixed"]:
+	for k in ["lamps", "wall", "inLane", "junction", "ground", "deck", "blocked", "near", "street", "sparse", "zone", "masts", "fixed"]:
 		stats[k] = 0
 	return {"stream": stream, "c": c, "boxes": boxes, "stats": stats, "zones": zones if zones is Array else fixed_zones(stream),
 		"ids": stream.lanes.near(c.x, c.z, RADIUS), "i": 0, "feet": [], "walls": [], "taken": {}}
@@ -120,6 +137,10 @@ static func advance(job: Dictionary, space: PhysicsDirectSpaceState3D, budget_us
 			var g: Dictionary = stream.ground_at(q.x, q.z, q.y + 6.0, true)
 			if not g.hit or absf(float(g.y) - q.y) > 0.6:
 				stats.ground += 1
+				continue
+			# nothing over the pole, its arm or its head (a flyover deck, a ramp, a railing, a roof)
+			if not overhead_free(space, Vector3(q.x, float(g.y), q.z), s[1] as Vector3, POLE_H, ARM):
+				stats.deck += 1
 				continue
 			var lane_at: Vector3 = q + (s[1] as Vector3) * (float(p.width) * 0.5 + 1.3)
 			var ray := PhysicsRayQueryParameters3D.create(lane_at + Vector3.UP * 1.5, q - (s[1] as Vector3) * 0.4 + Vector3.UP * 1.5, 1)
@@ -203,6 +224,12 @@ static func fixed(stream: Node, space: PhysicsDirectSpaceState3D, c: Vector3, zo
 				var kerb: bool = l.kind == "mast" and bool(l.get("kerb", false))
 				var spot := _snap(stream, at, "pole" if kerb else str(l.kind), str(l.side), s) if is_nan(float(l.get("arms", NAN))) else _stand(stream, at, float(l.arms), s)
 				if spot.is_empty() or not is_free(space, spot.foot):
+					continue
+				# (P2-665) nothing over the pole or the mast and its arms
+				var tall := MAST_H if l.kind == "mast" else POLE_H
+				var reach := MAST_ARM if l.kind == "mast" else ARM
+				if not overhead_free(space, spot.foot, spot.out, tall, reach) or (l.kind == "mast" and not overhead_free(space, spot.foot, spot.out2, tall, reach)):
+					stats.deck += 1
 					continue
 				if kerb:
 					spot.out2 = -(spot.out as Vector3)
@@ -300,6 +327,24 @@ static func is_free(space: PhysicsDirectSpaceState3D, foot: Vector3) -> bool:
 	q.collision_mask = 1
 	q.transform = Transform3D(Basis(), foot + Vector3.UP * (FREE_FROM + FREE_TO) * 0.5)
 	return space.intersect_shape(q, 1).is_empty()
+
+
+## (P2-665) True when no world collider (layer 1) meets a lamp of height `h` standing at `foot` with its arm `arm` metres
+## out along `out`: its column from CLEAR_FROM to h + CLEAR_TOP, its arm and head from h - ARM_BAND to h + CLEAR_TOP.
+static func overhead_free(space: PhysicsDirectSpaceState3D, foot: Vector3, out: Vector3, h: float, arm: float) -> bool:
+	var side := Vector3.UP.cross(out)
+	var probes: Array = []
+	for d: Vector3 in [Vector3.ZERO, out * COLUMN_R, -out * COLUMN_R, side * COLUMN_R, -side * COLUMN_R]:
+		probes.append([foot + d, CLEAR_FROM])
+	for k: float in [0.5, 1.0, 1.15]:
+		probes.append([foot + out * arm * k, h - ARM_BAND])
+	for pr: Array in probes:
+		var p: Vector3 = pr[0]
+		var ray := PhysicsRayQueryParameters3D.create(Vector3(p.x, foot.y + h + CLEAR_TOP + CLEAR_RAY, p.z), Vector3(p.x, foot.y + float(pr[1]), p.z), 1)
+		ray.hit_back_faces = true
+		if not space.intersect_ray(ray).is_empty():
+			return false
+	return true
 
 
 ## Galis and car-free streets (no pole fits): a bulb on a bracket on the nearest wall every WALL_SPACING metres,

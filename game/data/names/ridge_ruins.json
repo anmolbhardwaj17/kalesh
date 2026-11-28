@@ -1,0 +1,495 @@
+{
+ "area": "ridge_ruins",
+ "note": "Invented sign names for the Ridge ruins (RG-01 Malcha Mahal, RG-03 Purani Rangshala, RG-04 Bhuli Bhatiyari ka Mahal): forest gates, monument boards, forest notices and the odd tea stall at a gate. Few signs: a board at each ruin, nothing else. All invented; no real department logo, brand or person (P2-593).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Ridge Forest Gate No. 3",
+    "deva": "रिज वन द्वार 3"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Ridge Forest Gate No. 7"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Gate Closed After Sunset"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Forest Range Office"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Beat Guard Post"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Watch Tower 2"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Entry By Pass Only"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_gate",
+   "text": {
+    "latn": "Gate Timings 6 AM to 6 PM"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Malcha Mahal",
+    "deva": "मालचा महल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Bhuli Bhatiyari ka Mahal",
+    "deva": "भूली भटियारी का महल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Purani Rangshala",
+    "deva": "पुरानी रंगशाला"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Hunting Lodge, 14th Century"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Protected Monument"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Open Air Theatre, Disused"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Ruins Ahead 200 m"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "monument_board",
+   "text": {
+    "latn": "Lodge Court"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Entry After Sunset",
+    "deva": "सूर्यास्त के बाद प्रवेश वर्जित"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Do Not Climb The Walls"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Unsafe Structure Keep Away"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Beware Of Monkeys"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Do Not Feed The Animals"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Snakes In This Area"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Loose Stones"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Steep Drop"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Fire Risk No Smoking"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Trespassers Will Be Fined"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Reserved Forest",
+    "deva": "आरक्षित वन"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Ridge Is The Lung Of The City"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Do Not Cut Trees"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "No Dumping Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Plastic Free Zone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "No Picnics"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Keep To The Track"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Bird Census Sunday"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "Trail A Red"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "Trail B Blue"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "To The Lodge"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "To The Theatre"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "To The Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "Nature Walk Start"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "Viewpoint 600 m"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "trail_marker",
+   "text": {
+    "latn": "Track Ends Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Ridge Tea Point",
+    "deva": "रिज चाय"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Peepal Chai Corner"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Lal Patthar Tea Stall"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Fog Chai"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Kulhad Wala"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Jungle Snacks"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Pakode Fresh Hot"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "R + S Forever"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Bunty Was Here 2019"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Class Of 98"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Ghost Hunters Team 4"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Do Not Look Back"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Who Lives Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Help"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Monu Loves Pinki"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Patrol Point",
+    "deva": "गश्त बिंदु"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "CCTV Under Watch"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Police Help 112"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Night Patrol Route"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Forest Guard On Duty"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "security",
+   "text": {
+    "latn": "Lost And Found At Range Office"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "heritage_plaque",
+   "text": {
+    "latn": "Built By A Sultan For The Hunt"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "heritage_plaque",
+   "text": {
+    "latn": "Restoration Pending"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "heritage_plaque",
+   "text": {
+    "latn": "Stone From This Ridge"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "heritage_plaque",
+   "text": {
+    "latn": "Conservation Area Boundary"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "heritage_plaque",
+   "text": {
+    "latn": "Heritage Walk Stop 4"
+   },
+   "weight": 2
+  }
+ ]
+}

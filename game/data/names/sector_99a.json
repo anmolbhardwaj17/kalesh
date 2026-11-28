@@ -1,0 +1,445 @@
+{
+ "area": "sector_99a",
+ "note": "Invented sign names for Sector 99A (GG-H1): half built towers behind hoardings, a tanker yard, dirt roads and site notices on a drive through strip. All invented parody names; no real developer, project or company (P2-592).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Skyview Heights Phase 2"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Green Valley Towers Coming Soon"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Orchid Greens Sector 99A"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Royal Residency Possession 2029"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Golden Gate Homes"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Prime Meadows Plots"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Silverline Residences"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Harmony Homes Booking Open"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Lotus Lawns Villas"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Sunnyside Floors"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Maple Meadows Phase 1"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "site_board",
+   "text": {
+    "latn": "Crest Court Possession Soon"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Book Now Pay Later"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Zero Brokerage Plots"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "2 and 3 BHK From 60 Lakh"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Site Office This Way"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Ready To Move Flats"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Dream Home Starts Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Plots With Approved Layout"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Invest Today Own Tomorrow"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Sector 99A Launch Offer"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Finance Approved Instantly"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Danger Men At Work"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Heavy Vehicles Turning"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Deep Excavation No Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Wear Helmet On Site"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Crane Operation Zone"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Slow Dust Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Road Closed Diversion"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Excavator Reversing"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Wet Concrete Keep Off"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tanker_yard",
+   "text": {
+    "latn": "Sharma Water Tankers"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "tanker_yard",
+   "text": {
+    "latn": "Paani Supply 24 Hours"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tanker_yard",
+   "text": {
+    "latn": "Tanker Parking Only"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tanker_yard",
+   "text": {
+    "latn": "Filling Point"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tanker_yard",
+   "text": {
+    "latn": "Borewell Services"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tanker_yard",
+   "text": {
+    "latn": "Bharat Tanker Works"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Sector 99A"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Sector 99 Chowk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Dwarka Expressway 4 km"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Dead End"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Kacha Road Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Turn Left For Site Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Plot 41 To 60"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Main Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Labour Canteen"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Cement and Sariya Depot"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Bricks Sand Gravel"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Dhaba Truck Stop"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Puncture Repair"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Chai Sutta Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Mixer Truck Wash"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Cable Wire Depot"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "labour",
+   "text": {
+    "latn": "Labour Camp Entry"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "labour",
+   "text": {
+    "latn": "Site Safety Induction Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "labour",
+   "text": {
+    "latn": "Material Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "labour",
+   "text": {
+    "latn": "Contractor Office"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "labour",
+   "text": {
+    "latn": "Wash Area Workers"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "labour",
+   "text": {
+    "latn": "Tea Shed Labour"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water_board",
+   "text": {
+    "latn": "Water Supply Only For Site"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water_board",
+   "text": {
+    "latn": "Drinking Water Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "water_board",
+   "text": {
+    "latn": "Overhead Tank Filling"
+   },
+   "weight": 3
+  }
+ ]
+}

@@ -7,6 +7,7 @@
 extends SceneTree
 
 const Bake := preload("res://characters/crowd/crowd_bake.gd")
+const Looks := preload("res://characters/crowd/crowd_looks.gd")
 const DATA := "res://data/people/bodies.json"
 
 var _ran := false
@@ -42,7 +43,12 @@ func _build() -> String:
 			return "body %s: no scene %s" % [id, b.scene]
 		var t0 := Time.get_ticks_msec()
 		var scene := ps.instantiate()
-		var r := Bake.bake(scene, data.clips, data.lods, bool(b.get("retarget", false)))
+		# P2-650: a body painted from looks gets the near detail (crowd_parts.gd) at the looks' eye line
+		var opts := {}
+		if str(b.get("paint", "look")) == "look":
+			var hl: Dictionary = (Looks.data().get("hairline", {}) as Dictionary).get(str(b.get("sex", "m")), {})
+			opts = {"parts": true, "sex": str(b.get("sex", "m")), "eye": float(hl.get("eye", 1.69))}
+		var r := Bake.bake(scene, data.clips, data.lods, bool(b.get("retarget", false)), opts)
 		scene.free()
 		if not r.ok:
 			return "body %s: %s" % [id, r.error]
@@ -59,6 +65,7 @@ func _build() -> String:
 		var img: Image = r.bones
 		print("body %s: %d vertices, levels %s triangles, %d binds, bone image %d x %d, height %.3f m, %d ms" % [id, r.vertices,
 			str(r.lod_tris), r.binds, img.get_width(), img.get_height(), r.rest_height, Time.get_ticks_msec() - t0])
+		print("body %s: parts %s" % [id, str(r.get("parts", {}))])
 		for c: String in r.clips:
 			var k: Dictionary = r.clips[c]
 			print("clip %s/%s: %s rows %d+%d, %.2f s, ground %.3f, speed %.2f, seat %.2f" % [id, c, k.kind, k.row, k.frames, k.len, k.ground, k.speed, k.seat])

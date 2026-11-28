@@ -1,0 +1,438 @@
+{
+ "area": "cyber_city_towers",
+ "note": "Invented sign names for the Cyber City towers and Tower 9 (GG-02): tower name boards on podiums, a Metro gate, lobby and gate notices, ramps and hoardings. All invented parody names; no real tower, company or brand (P2-592).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Tower 9"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Tower 5 Crestline"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Orbit Square"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Vertex Plaza"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Atlas House"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Meridian Park One"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Zenith Court"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Northgate Tower"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Apex Landing"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Helix Business Centre"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Corona Tower"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Bluecrown Tower"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Silverleaf Tower"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tower_name",
+   "text": {
+    "latn": "Quadrant One"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Visitors Report To Gate 3"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "No Entry Without Pass"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Vehicle Checking In Progress"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Delivery Gate Round Back"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Contractors Entry Only"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Smoking Zone Ahead"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Photography Not Allowed"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Mask Check Desk"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Authorised Vehicles Only"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "gate_notice",
+   "text": {
+    "latn": "Pedestrian Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Rapid Metro Cyber City"
+   },
+   "weight": 6
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Towers Station"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Entry to Platform"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Smart Card Recharge"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Lift to Platform"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Station Control Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ramp_sign",
+   "text": {
+    "latn": "Level 1 Ramp Up"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ramp_sign",
+   "text": {
+    "latn": "Basement 2 Down"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ramp_sign",
+   "text": {
+    "latn": "Height Limit 2.1 m"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ramp_sign",
+   "text": {
+    "latn": "Slow 10"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ramp_sign",
+   "text": {
+    "latn": "Exit via Gate B"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ramp_sign",
+   "text": {
+    "latn": "Reserved Parking Tower 9"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Work Where Skylines Meet"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Offices From Rupee 90 A Foot"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Cloud Cab Rides To Work"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Co Working Day Passes"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Free Wifi Every Floor"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hoarding",
+   "text": {
+    "latn": "Your Next Address Is Up"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service_board",
+   "text": {
+    "latn": "Cafeteria Level 1"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_board",
+   "text": {
+    "latn": "Tower Control Room Staff Only"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_board",
+   "text": {
+    "latn": "Tanker Bay"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_board",
+   "text": {
+    "latn": "Loading Dock 4"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_board",
+   "text": {
+    "latn": "Fire Assembly Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_board",
+   "text": {
+    "latn": "Security Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "landmark_board",
+   "text": {
+    "latn": "Tower 9 Business Hub"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "landmark_board",
+   "text": {
+    "latn": "Cyber City Estate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "landmark_board",
+   "text": {
+    "latn": "Cyber City Rapid Metro Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafeteria",
+   "text": {
+    "latn": "Tower Food Court"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafeteria",
+   "text": {
+    "latn": "Tea and Snacks Counter"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafeteria",
+   "text": {
+    "latn": "Juice Bar Lobby"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cafeteria",
+   "text": {
+    "latn": "Sandwich Station"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directory",
+   "text": {
+    "latn": "Floors 1 to 12 Reception"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directory",
+   "text": {
+    "latn": "Floors 13 to 24 Lifts"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directory",
+   "text": {
+    "latn": "Basement Lifts This Way"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directory",
+   "text": {
+    "latn": "Tenant Directory"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directory",
+   "text": {
+    "latn": "Lift Lobby B"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "directory",
+   "text": {
+    "latn": "Conference Level 3"
+   },
+   "weight": 3
+  }
+ ]
+}
