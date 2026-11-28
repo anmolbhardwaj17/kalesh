@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:57:19.986Z",
+  "updated": "2026-11-28T15:16:27.992Z",
   "phases": [
     {
       "id": "P0",
@@ -26742,14 +26742,17 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "From the P2-696 verifier: scooter_top also showed 8 dummy mesh errors ('Attempting to initialize the wrong RID', 'Parameter mem is null', 'mesh_set_blend_shape_* m is null') in a parallel quick, clean alone: same headless mesh class; cover it in this task (flakecheck scooter_top too)."
       ],
       "created": "2026-11-28T14:01:47.934Z",
       "type": "bug",
-      "started": "2026-11-28T14:25:20.458Z"
+      "started": "2026-11-28T14:25:20.458Z",
+      "done": "2026-11-28T15:16:27.977Z",
+      "summary": "Headless runs make no renderer resource off the main thread: the far ring meshes (far_ring.gd _read -> read_kfl1 -> ArrayMesh on WorkerThreadPool) were the source, not the landmarks; headless the worker returns arrays and _collect makes the mesh on the main thread (mesh_of). The same switch (BootPreload.threads_make_resources) now covers the boot preload's threaded loads, the crowd body prefetch and the kit residency; windowed play keeps all its threads. New test test_headless_far_meshes_stay_on_the_main_thread failed 3 of 3 on the old code, passes after. Verifier PASS on b4aff5c5c: flakecheck auto_top and scooter_top 5/5 twice with 0 console errors, Godot suite 570 passed, quick 19/19 with 0 console errors, perf_baseline p95 8.3 ms at load 3.5. Also carries the P2-697 crowd plan files.",
+      "commit": "3fc43c2c7"
     },
     {
       "id": "P2-699",
