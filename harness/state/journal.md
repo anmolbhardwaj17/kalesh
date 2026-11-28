@@ -1500,3 +1500,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 02:13 [P2-727] start (attempt 1): Motion test: CMU mocap against the current clips on the MakeHuman body, side by side for the owner
 - 2026-11-29 03:06 mentor message mmx0xk4xt handled (triage answer): Status in the terminal: P2-727 motion comparison about 35 min into its 90.
 - 2026-11-29 03:07 [P2-728] added: foot_feel, foot_anim and lead_anim fail on main: find the merge that broke them and fix (type bug)
+- 2026-11-29 03:07 [P2-729] added: Motion test round 2: a fair CMU and 100STYLE column (hands, walk cuts, sit) before the owner picks a library (type system)
