@@ -27,6 +27,13 @@ static var _cache := {}
 static var _mutex := Mutex.new()
 
 
+## Drops the built models (tests: a cold build on a thread, test_worker_safety.gd).
+static func clear() -> void:
+	_mutex.lock()
+	_cache.clear()
+	_mutex.unlock()
+
+
 static func is_proc(id: String) -> bool:
 	return id in IDS
 
@@ -267,23 +274,39 @@ static func _assemble(id: String, meta: Dictionary, big: Geo.Sink, small: Geo.Si
 		if pass_i == 0:
 			big_body_idx = (body[Mesh.ARRAY_INDEX] as PackedInt32Array).size()
 			big_glass_idx = (glass[Mesh.ARRAY_INDEX] as PackedInt32Array).size()
-	var mesh := ArrayMesh.new()
 	# a mesh LOD must hold fewer indices than its base (the engine refuses one that does not)
 	var bi: PackedInt32Array = body[Mesh.ARRAY_INDEX]
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, body, [], {LOD_KEY: bi.slice(0, big_body_idx)} if big_body_idx < bi.size() else {})
-	mesh.surface_set_name(0, "veh_body")
 	var gi: PackedInt32Array = glass[Mesh.ARRAY_INDEX]
-	if gi.size() > 0:
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, glass, [], {LOD_KEY: gi.slice(0, big_glass_idx)} if big_glass_idx >= 3 and big_glass_idx < gi.size() else {})
-		mesh.surface_set_name(1, "veh_glass")
 	# one surface versions (glass as dark body) for the parked bands
 	var one := _empty()
 	_concat(one, body, -1)
 	_concat(one, glass, 2)
-	var single := ArrayMesh.new()
-	single.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, one)
-	single.surface_set_name(0, "veh_body")
-	return {"id": id, "meta": meta, "atlas": null, "traffic": mesh, "parked": mesh, "body": mesh, "mid": single, "far1": single, "wheels": []}
+	var src := {"body": body, "glass": glass, "one": one,
+		"body_lod": {LOD_KEY: bi.slice(0, big_body_idx)} if big_body_idx < bi.size() else {},
+		"glass_lod": {LOD_KEY: gi.slice(0, big_glass_idx)} if big_glass_idx >= 3 and big_glass_idx < gi.size() else {}}
+	var m := {"id": id, "meta": meta, "atlas": null, "wheels": [], "src": src}
+	var mesh := copy(m, "traffic")
+	var single := copy(m, "mid")
+	m.merge({"traffic": mesh, "parked": mesh, "body": mesh, "mid": single, "far1": single})
+	return m
+
+
+## A fresh mesh of a procedural model from the arrays it keeps (P2-653): "traffic" (body and glass, the reduced LOD) or
+## "mid" (one surface). The parked bands take these instead of ArrayMesh.duplicate(), which reads the surfaces back from
+## the renderer and so waits on the main thread when the boot warms the parked models on a thread of its own.
+static func copy(m: Dictionary, which: String) -> ArrayMesh:
+	var src: Dictionary = m.src
+	var mesh := ArrayMesh.new()
+	if which == "mid":
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, src.one)
+		mesh.surface_set_name(0, "veh_body")
+		return mesh
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, src.body, [], src.body_lod)
+	mesh.surface_set_name(0, "veh_body")
+	if (src.glass[Mesh.ARRAY_INDEX] as PackedInt32Array).size() > 0:
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, src.glass, [], src.glass_lod)
+		mesh.surface_set_name(1, "veh_glass")
+	return mesh
 
 
 static func _empty() -> Array:

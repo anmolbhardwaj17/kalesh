@@ -458,16 +458,18 @@ static func parked_bands(m: Dictionary) -> Dictionary:
 	if hit != null:
 		return hit
 	var pm := parked_material(m)
-	var near := (m.parked as ArrayMesh).duplicate() as ArrayMesh
+	# a procedural model builds fresh copies from its arrays (a duplicate() reads back from the renderer, P2-653)
+	var proc := m.has("src")
+	var near := VehicleProc.copy(m, "traffic") if proc else (m.parked as ArrayMesh).duplicate() as ArrayMesh
 	for s in near.get_surface_count():
 		near.surface_set_material(s, glass() if near.surface_get_name(s) == "veh_glass" else pm)
 	# close: the traffic mesh (LOD0, its mesh LODs below) on a per-instance material that keeps the atlas
 	var cm := parked_material(m, true)
-	var close := (m.traffic as ArrayMesh).duplicate() as ArrayMesh
+	var close := VehicleProc.copy(m, "traffic") if proc else (m.traffic as ArrayMesh).duplicate() as ArrayMesh
 	for s in close.get_surface_count():
 		close.surface_set_material(s, glass() if close.surface_get_name(s) == "veh_glass" else cm)
-	var mid := (m.mid as ArrayMesh).duplicate() as ArrayMesh
-	var far := (m.far1 as ArrayMesh).duplicate() as ArrayMesh
+	var mid := VehicleProc.copy(m, "mid") if proc else (m.mid as ArrayMesh).duplicate() as ArrayMesh
+	var far := VehicleProc.copy(m, "mid") if proc else (m.far1 as ArrayMesh).duplicate() as ArrayMesh
 	for x: ArrayMesh in [mid, far]:
 		for s in x.get_surface_count():
 			x.surface_set_material(s, glass() if x.surface_get_name(s) == "veh_glass" else pm)
