@@ -121,6 +121,15 @@ func set_studs(buf: PackedFloat32Array, floats: int, eye: Vector3, reach: float)
 	inst.custom_aabb = AABB(eye - Vector3(reach, 400.0, reach), Vector3(reach * 2.0, 800.0, reach * 2.0))
 
 
+## No stud left (the draw's last tile went): drop the studs and the glint buffer (P2-656).
+func clear() -> void:
+	studs = PackedFloat32Array()
+	lit = 0
+	if mm != null:
+		mm.visible_instance_count = 0
+		mm.instance_count = 0
+
+
 func step(cam: Camera3D) -> void:
 	_frame += 1
 	if _frame % STEP != 0:

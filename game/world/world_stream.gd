@@ -43,6 +43,7 @@ const RingPlan := preload("res://world/streaming/ring_plan.gd")
 const FarRing := preload("res://world/systems/far_ring.gd")
 const RoadStuds := preload("res://world/systems/road_studs.gd")
 const StudDraw := preload("res://render/road_stud_draw.gd")
+const Beacons := preload("res://render/beacons.gd")
 ## The kit landmarks within this distance of the start are built before the game says ready (no hero pops in).
 const LANDMARK_READY_M := 1800.0
 const TileReader := preload("res://world/streaming/tile_reader.gd")
@@ -72,6 +73,7 @@ var vegetation: RefCounted = null
 var dressing: RefCounted = null
 ## The road studs (P2-640, game/render/road_stud_draw.gd); null with --style-off=studs.
 var studs: Node3D = null
+var beacons: Node3D = null  ## the aviation lamps (P2-442, render/beacons.gd); null with --style-off=beacons
 var buildings: RefCounted = null
 ## The parts kit landmarks and the far silhouettes (game/world/systems/landmarks.gd, P2-007).
 var landmarks: Node3D = null
@@ -182,6 +184,9 @@ func setup(dir: String, build_landmarks := true) -> bool:
 	add_child(landmarks)
 	if infra != null and build_landmarks:
 		Infra.skyline(self, index.infra_skyline, landmarks.haze)
+	if build_landmarks and not "beacons" in off.split(","):  # the red lamps on tall structures (P2-442)
+		beacons = Beacons.attach(self, index.landmarks, index.infra_skyline if infra != null else [], str(index.composite_hash))
+	load("res://world/infra/power_lines.gd").city(self, beacons, index, build_landmarks, off)  # HV lines, masts (P2-658)
 	_lane_systems(dir)
 	if not "far" in off.split(","):
 		# (P2-554) the composite city's own far meshes cover the whole map (npm run farlod:city); the pilot's otherwise
@@ -494,6 +499,8 @@ func info() -> Dictionary:
 	out["vegetation"] = vegetation.info() if vegetation != null else {"tiles": 0, "trees": 0, "plants": 0, "nodes": 0, "bakeHash": ""}
 	out["dressing"] = dressing.info() if dressing != null else {"tiles": 0, "props": 0, "life": 0, "nodes": 0}
 	out["studs"] = studs.info() if studs != null else null
+	out["beacons"] = beacons.info() if beacons != null else null
+	out["power"] = (get_node("PowerLines") as Node).call("info") if has_node("PowerLines") else null  # (P2-658)
 	out["colliderTriangles"] = int(colliders.triangles)
 	out["colliderChunks"] = int(colliders.chunks)
 	out["lanes"] = lanes.pieces.size()

@@ -823,6 +823,8 @@ The traffic e-rickshaw is a procedural model (proc_veh_erickshaw) like the bus, 
 ## 2026-11-28 South spine references (P2-589)
 Seven area sheets, one per zone, because the seven zones have different street types. Photos with people as the subject (a medical camp, shrine worshippers, a qawwali performance) were left out under the GAME.md respect rule. Lights with no free dated photo stay open with a labelled stand-in line, never an owner photo request.
 
+## 2026-11-28 PD-02 crowd range (P2-649)
+PD-02 chowk view range 30 to 100 by day, 29 to 120 at dusk (was 70 and 84): the dated photo shows a wall of people in the first 20 m. People pool CAPACITY 380 (PD-02 asks about 340 at dusk).
 ## 2026-11-28 Hauz Khas and Mehrauli references (P2-590)
 Where no recent free photo exists, old Commons photos are labelled stand-ins (the HM-07 baraat photos are Pushkar 2008 and Odisha 2018, not Delhi); no photo requests, per the owner (he takes no photos).
 ## 2026-11-28 The Maroota Sultan, the owner car (P2-568)
@@ -832,3 +834,12 @@ White lane and centre line studs only on motorway, trunk (NH) and decks; primary
 
 ## 2026-11-28 Airport road references (P2-591)
 Five area sheets (terminal_3_forecourt, udaan_city_hotel_block, mehmaanpur, apron_perimeter_road, dhaula_kuan_cloverleaf). AR-03 and AR-H1 content is stand-in only: Commons has no photo of Mahipalpur or Dhaula Kuan. A dated online photo replaces a stand-in when one is found (the owner takes no photos).
+## 2026-11-28 Landmark night haze and fitting light (P2-655)
+The street haze ceiling (0.7) lifts to 1 at night so far landmarks fade like the city (owner mmwzmluvo); fog_disabled is removed from the street haze shaders because it disabled their FOG, so by day far heroes now take the 0.7 ceiling as designed. Floodlit landmark stone is lit from the fittings each recipe draws (fit: face turn, distance, cone), on for the Lal Mandir spires and the fort palace and barracks.
+## 2026-11-28 B12 zone sheets held in ito.json; areas beyond the pilot wait for their fronts task (P2-601)
+The Laxmi Nagar zone sheets (JP-01 to JP-04) are places `jp01` to `jp04` of `harness/data/blueprints/ito.json` with their facts in `ito_layout_facts.json` and zone_views area `ito`, not new drawn areas. Why: `areas.geojson` holds only the pilot centre (clipped to its outline, real lon/lat with no warp) and the east bank is warped about 950 m west, so a drawn area there needs an area system decision (warped lon/lat ring or a ring in game km) that belongs with the bake and the P2-579 composite, not with a light prep task; and a blueprint whose area is not drawn throws in the bake. B12-JP01-F (plan_B12.json) makes that call and moves the places. The JP target board entries keep `areas: []` (one-zone entries), and the open dusk and night lights of JP-03 and JP-04 carry labelled stand-ins from the JP-02 lanes with wanted lines. New room cards are named after the future areas (tex_room_laxmi_nagar_vikas_marg_coaching_net), so no rename is needed later.
+## 2026-11-28 Aviation beacons only on standouts (P2-442)
+Red beacons only on buildings 60 m or more that are the tallest within 500 m (a twin within 0.5 m of its height kept), 1 or 2 lamps each, plus the Lal Mandir spire tips and the Signature Bridge pylon; slow 0.5 Hz blink per site, off by day, far lamps fade and shrink. One MultiMesh at run time, no rebake. Why: owner note 2026-11-28 ("too much"): the first cut had 210 sites and 2,320 lamps, now 18 sites and 39 lamps.
+
+## 2026-11-28 Power lines and telecom towers (P2-658)
+Pylons and masts are placed at run time from a small committed data file (game/data/power_telecom.json, from the OSM extract through the warp onto the composite tiles), not baked. A pylon or mast gets a beacon only when its top is 45 m or more and no lamp site lies within 500 m (the owner limit, buildings included).

@@ -4529,5 +4529,3111 @@
     ]
    }
   ]
+ },
+ "jp01": {
+  "_doc": "The JP-01 zone study (P2-601): the Laxmi Nagar market on Vikas Marg under the Blue Line viaduct, the built Laxmi Nagar station over the road, the auto and e-rickshaw home stand under it, the anchor Metro pillar 54 with its wall of posters, the shop blocks with boards to the fourth floor and the lanes behind. Tiles 13_-8, 14_-8, 15_-8 (x 3.25 to 4.0, y 1.75 to 2.0), none in the pilot set: the frame bake has the roads and the ground, no buildings, so the plots are drawn from the map data and checked again when the composite carries real buildings (P2-579). The east bank is warped: Laxmi Nagar keeps its true scale about 950 m west of its real place (warp.json, tools/bake/frame/warp.ts realToGame); every real point here is projected with tools/geo/projection.ts and then warped. The place sits in ito.json because no drawn area covers JP-01: harness/data/areas/areas.geojson holds only the pilot centre (clipped to its outline, no warp), and a blueprint whose area is not drawn throws in the bake. B12-JP01-F draws laxmi_nagar_vikas_marg, moves this place into its own blueprint and facts file and renames laxmi_nagar_vikas_marg_layout_study.md to _layout.md. Confidence: high for the road, the viaduct and the shop blocks (2017 and 2024 photos on the spot); medium for the night market; low for the pillar poster wall (no free photo; the number 54 is the game's own).",
+  "zone": "JP-01",
+  "task": "P2-601",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/laxmi_nagar_vikas_marg_layout_study.md (Plan [1] to [7]), laxmi_nagar_vikas_marg.md (C1 to C8, 2015 to 2024); the block sheet row JP-01; harness/design/map/roads/districts/JP.json (metroGates, places); the JP-01 target frames (harness/data/target_board.json jp01_vikas_marg_market)",
+  "corridor": {
+   "x": [
+    3.25,
+    4
+   ],
+   "y": [
+    1.75,
+    2
+   ],
+   "lengthM": 1250,
+   "_note": "Vikas Marg crosses the box south-west to north-east from the Mother Dairy Road fork [3.66, 1.82] to the box edge [3.95, 2.0]; the market is the 350 m from the fork to [3.9, 1.99]; the west half of the box is house lanes behind the market (C R Road, Gali Number 9) up to Pushta Road on the bund"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "vikas_marg": "Vikas Marg, the one way pair R0673 (north-west, north-east bound) and R1609 (south-east, south-west bound), 10.2 m each, about 20 m apart centre to centre with the viaduct over the median, from the fork [3.669, 1.822] to [3.926, 2.018]",
+   "fork": "the Mother Dairy Road fork at [3.66 to 3.72, 1.75 to 1.82]: R1932, R1933, R1350 (Vikas Marg west), R1560, R1702, R0339 (Mother Dairy Road), the ramps R2015 and R1631, the link R1098 named Topper Gali in the network",
+   "cr_road": "C R Road f421282342.0 to .19, a 6 m lane from [3.333, 1.819] north-east to [3.789, 2.024], where it becomes Gali Kabadi Wali (JP-04)",
+   "gurudwara_street": "Gurudwara Street f690918792, a 6 m lane from Vikas Marg at [3.735, 1.843] south-east to the Topper Gali end [3.835, 1.73]"
+  },
+  "section": {
+   "_doc": "Every walkable street of JP-01 inside its box (final_network.json, level 0, open to walkers; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: the photos and the area sheet; in_box_m: centre line metres in the box; tile: game tiles in the box; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "vikas_marg",
+     "pieces": [
+      "R0673",
+      "R0939",
+      "R1350",
+      "R1609",
+      "R1610",
+      "R1932",
+      "R1933"
+     ],
+     "name": "Vikas Marg, the one way pair under the Blue Line viaduct (north-west carriageway R0673 north-east bound, south-east carriageway R1609 south-west bound) and its west pieces at the Mother Dairy Road fork",
+     "width_m": 10.2,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 817,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       9,
+       11
+      ],
+      "median": [
+       4,
+       8
+      ],
+      "footway": [
+       2,
+       3
+      ],
+      "clear_way": [
+       0.5,
+       1.5
+      ]
+     },
+     "tile": [
+      "14_-8",
+      "15_-8"
+     ],
+     "photo": "jp01_day_p1 (2024-10-13, from the footbridge); jp01_day_p3 (2017-02-20, under the viaduct)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "four and five storey shop blocks at zero setback, shop steps on a 2 to 3 m footpath taken by stalls and nose-in scooters (C1)"
+      },
+      {
+       "part": "median",
+       "photos": "round viaduct piers with flared caps in a raised median with a steel railing (C1, C3)"
+      }
+     ]
+    },
+    {
+     "lane": "mother_dairy_fork",
+     "pieces": [
+      "R0339",
+      "R1098",
+      "R1558",
+      "R1559",
+      "R1560",
+      "R1701",
+      "R1702",
+      "R1914"
+     ],
+     "name": "the Mother Dairy Road fork and the Topper Gali link at the south-west end of the market",
+     "width_m": [
+      6.8,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 179,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       6,
+       10
+      ],
+      "footway": [
+       1.5,
+       2.5
+      ],
+      "clear_way": [
+       0.5,
+       1.5
+      ]
+     },
+     "tile": [
+      "14_-8"
+     ],
+     "photo": "wanted (online search): a dated photo of the Mother Dairy Road fork off Vikas Marg",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed: shop blocks as on Vikas Marg (confidence medium)"
+      }
+     ]
+    },
+    {
+     "lane": "vikas_ramps",
+     "pieces": [
+      "R1631",
+      "R2015"
+     ],
+     "name": "the slip ramps by the fork",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 130,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       4.5,
+       5.5
+      ]
+     },
+     "tile": [
+      "14_-8"
+     ],
+     "photo": "wanted (online search): a dated photo of the slip ramps at the Laxmi Nagar fork",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed: kerbs and a railing"
+      }
+     ]
+    },
+    {
+     "lane": "pushta_road",
+     "pieces": [
+      "H002"
+     ],
+     "name": "Pushta Road on the bund at the west edge",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 135,
+     "status": "drive, open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       6,
+       8
+      ],
+      "footway": [
+       0,
+       1.5
+      ]
+     },
+     "tile": [
+      "13_-8"
+     ],
+     "photo": "wanted (online search): a dated photo of Pushta Road at Laxmi Nagar",
+     "rows": [
+      {
+       "part": "east edge",
+       "photos": "not photographed: the backs of the lane houses below the bund (confidence low)"
+      }
+     ]
+    },
+    {
+     "lane": "market_lanes",
+     "pieces": [
+      "f330176683.1",
+      "f330176683.2",
+      "f330176683.3",
+      "f330176683.4",
+      "f330176683.5",
+      "f330176683.6",
+      "f330176683.7",
+      "f330176683.8",
+      "f330176683.9",
+      "f330176683.10",
+      "f421282342.0",
+      "f421282342.1",
+      "f421282342.2",
+      "f421282342.3",
+      "f421282342.4",
+      "f421282342.5",
+      "f421282342.6",
+      "f421282342.7",
+      "f421282342.8",
+      "f421282342.9",
+      "f421282342.10",
+      "f421282342.11",
+      "f421282342.12",
+      "f421282342.13",
+      "f421282342.14",
+      "f421282342.15",
+      "f421290414.1",
+      "f421290420.0",
+      "f421290431.1",
+      "f421290431.2",
+      "f421290431.3",
+      "f421290431.4",
+      "f421290434.0",
+      "f421290434.1",
+      "f421290434.2",
+      "f421290434.3",
+      "f421290434.4",
+      "f421290434.5",
+      "f421290434.6",
+      "f421431558.0",
+      "f421431558.1",
+      "f421431932.0",
+      "f661698256.0",
+      "f661698256.1",
+      "f690917548.0",
+      "f690917549.2",
+      "f690917549.3",
+      "f690917551.0",
+      "f690917551.1",
+      "f690917551.2",
+      "f690918053.1",
+      "f690918054.0",
+      "f690918056.0",
+      "f690918056.1",
+      "f690918056.2",
+      "f690918790.0",
+      "f690918792.1",
+      "f691886471.0",
+      "f691886471.1",
+      "f691886471.2",
+      "f691886471.3",
+      "f691886471.4",
+      "f705388397.0",
+      "f705388397.1",
+      "f705388397.2",
+      "f706296825.4",
+      "f706296825.5",
+      "f706296825.6",
+      "f706296825.7",
+      "f706296825.8",
+      "f706296825.9",
+      "f706296825.10",
+      "f706296825.11",
+      "f706296825.12",
+      "f706296825.13",
+      "f706612691.0",
+      "f706612691.1",
+      "f706612691.2",
+      "f706612691.3",
+      "f706612691.4",
+      "f706612691.5",
+      "f706612691.6",
+      "f706958408.0",
+      "f718280016.0",
+      "f718280016.1",
+      "f718280016.2",
+      "f718280017.0",
+      "f718280018.0",
+      "f718280019.0",
+      "f721563476.1",
+      "f827127842.0",
+      "f827127842.1",
+      "f827127843.0",
+      "f827127843.1",
+      "f827127843.2",
+      "f827127843.3",
+      "f827127843.4",
+      "f994845117.0",
+      "f994845122.0",
+      "f994845123.0",
+      "f994845123.1",
+      "f994845123.2",
+      "f994845124.0",
+      "f994845124.1",
+      "f994845125.0",
+      "f994845126.0",
+      "f1071588111.0",
+      "f1071588111.1",
+      "f1071588112.1",
+      "f1071588112.2",
+      "f1077879615.0",
+      "f1157924600.0",
+      "f1195610558.0",
+      "f1207059932.0",
+      "f1214513205.0",
+      "f1263480137.0",
+      "f1263480142.0",
+      "f1263480142.1",
+      "f1282771157.0",
+      "f1282771157.1",
+      "f1282771157.2",
+      "f1282771158.0",
+      "f1282771158.1",
+      "f1282771166.0",
+      "f1282771166.1",
+      "f1282771166.2",
+      "f1282771167.0",
+      "f1282771167.1",
+      "f1282771168.0",
+      "f1282771185.0",
+      "f1282771185.1",
+      "f1284317101.0",
+      "f1284468522.0",
+      "f1284468522.1",
+      "f1284468523.0",
+      "f1284468528.0",
+      "f1374690469.0",
+      "f1374690470.0",
+      "f1432472294.1",
+      "f1432472807.0",
+      "f1432472807.1",
+      "f1432472808.0",
+      "f1432472809.0",
+      "f1432472810.0",
+      "f1432472810.1",
+      "f1432473983.0",
+      "f1453523310.0",
+      "f1453523311.0",
+      "f1453523313.0",
+      "f1453523314.0",
+      "f1453523314.1"
+     ],
+     "name": "the 6 m house and shop lanes behind the market (C R Road, Street Number 6, Gali Number 9, Gurudwara Street, Vikas Lane and their unnamed neighbours)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 6684,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       4,
+       6
+      ],
+      "footway": [
+       0,
+       0.5
+      ],
+      "clear_way": [
+       2.5,
+       4
+      ]
+     },
+     "tile": [
+      "13_-8",
+      "14_-8",
+      "15_-8"
+     ],
+     "photo": "jp02_night_p1 (2024-10-12, a Laxmi Nagar lane at night, stands in for the market lanes)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "four and five storey houses with shops below, steel gates, cables across (C1 of the back lanes sheet)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "N1",
+    "side": "north-west",
+    "x": [
+     3.69,
+     3.91
+    ],
+    "y": [
+     1.84,
+     2
+    ],
+    "what": "the north-west shop row of the market: four and five storey blocks on 5 to 8 m plots at zero setback, glass and aluminium fronts and shutters on the ground floor, flex and acrylic boards on every floor up to the fourth, coaching hoardings biggest, AC units and cables",
+    "buildings": "shop blocks, 4 to 5 floors, 14 to 18 m",
+    "frontage": "shop steps on a 2 to 3 m paver footpath taken by stalls and nose-in scooters",
+    "trades": [
+     "coaching",
+     "phones",
+     "cloth",
+     "sweet",
+     "gym",
+     "eatery"
+    ],
+    "evidence": "jp01_day_p1 (2024-10-13), jp01_night_p1 (2024-10-12), C1, C4"
+   },
+   {
+    "id": "S1",
+    "side": "south-east",
+    "x": [
+     3.7,
+     3.9
+    ],
+    "y": [
+     1.82,
+     1.98
+    ],
+    "what": "the south-east shop row: the same blocks, the station stair landings and the coaching belt turning into Gurudwara Street and Topper Gali",
+    "buildings": "shop blocks, 4 to 5 floors",
+    "frontage": "shop steps, the station stairs fenced with steel railings",
+    "trades": [
+     "coaching",
+     "photocopy",
+     "bookshop",
+     "chemist",
+     "shoes",
+     "bank"
+    ],
+    "evidence": "jp01_day_p2 (2024-10-13), jp03_day_p1 (2024-10-13, the exam book stall by the station)"
+   },
+   {
+    "id": "M1",
+    "side": "median",
+    "x": [
+     3.66,
+     3.93
+    ],
+    "y": [
+     1.82,
+     2
+    ],
+    "what": "the Blue Line viaduct over the median: a concrete box girder deck 10 to 12 m up on single round piers with flared caps about every 25 to 30 m, the pier skins plastered with posters; the road in its shade",
+    "buildings": "the viaduct (P7-009, library infra_met_vb1_piers and infra_met_vb1_metro)",
+    "frontage": "the raised median and its steel railing",
+    "trades": [],
+    "evidence": "jp01_day_p3 (2017-02-20), jp01_dusk_p1 (2022-02-15, a Blue Line girder, stands in), C2, C3"
+   },
+   {
+    "id": "T1",
+    "side": "median",
+    "x": [
+     3.73,
+     3.78
+    ],
+    "y": [
+     1.86,
+     1.9
+    ],
+    "what": "Laxmi Nagar station over the road (JP.json metroGates [3.754, 1.879]): the blue panelled station box about 20 m high on orange and yellow pier caps, the curved steel platform roof, stairs down to both footways, the blue steel footbridge west of it",
+    "buildings": "the built station (P7-011), its stair heads (metro_stair_head, planned by pd07.delta)",
+    "frontage": "stair landings on both footways",
+    "trades": [],
+    "evidence": "jp01_day_p2 (2024-10-13), C5, C6 (the platform)"
+   },
+   {
+    "id": "H1",
+    "side": "north-west",
+    "x": [
+     3.67,
+     3.71
+    ],
+    "y": [
+     1.84,
+     1.88
+    ],
+    "what": "the home stand under the viaduct west of the station (JP.json places [3.68, 1.87]): a queue of autos and e-rickshaws on the kerb, drivers calling fares, a tea stall",
+    "buildings": "none (the stand is on the kerb)",
+    "frontage": "the kerb and the shop steps",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "jp01_day_p3 (2017-02-20, a row of autos under the viaduct), C3"
+   },
+   {
+    "id": "P1",
+    "side": "north-west",
+    "x": [
+     3.58,
+     3.62
+    ],
+    "y": [
+     1.77,
+     1.81
+    ],
+    "what": "the anchor, Metro pillar 54 (JP.json gates [3.6, 1.79], 12 m north-west of the R1932 centre line): a viaduct pier wrapped to 4 m in layers of posters (coaching, rooms for rent, tuition, lost phones), the number 54 stencilled on the cap, a tea stall and parked scooters at its foot",
+    "buildings": "a viaduct pier with pier_poster_wrap (B12 delta)",
+    "frontage": "the median and the footpath",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "block sheet JP-01 anchor; general knowledge (no free photo of the pier poster wall); confidence low"
+   },
+   {
+    "id": "L1",
+    "side": "west",
+    "x": [
+     3.25,
+     3.66
+    ],
+    "y": [
+     1.75,
+     2
+    ],
+    "what": "the lanes behind the market (C R Road, Gali Number 9, Street Number 6, Vikas Lane): four and five storey houses with small shops below, steel gates, cables across, scooters at every door",
+    "buildings": "houses, 4 to 5 floors, 13 to 17 m",
+    "frontage": "house steps and ramps on 6 m lanes",
+    "trades": [
+     "kirana",
+     "tailor"
+    ],
+    "evidence": "jp02_night_p1 (2024-10-12, a Laxmi Nagar lane), laxmi_nagar_back_lanes.md C1 to C3"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of JP-01: Metro pillar 54 with its wall of posters. The pier is a real pier of the Blue Line viaduct on the design point; its number is the game's own (no free photo of the pier numbers). Built in B12-JP01-A on the P7-009 pier.",
+   "pillar_54": {
+    "note": "JP.json gates point; a pier of the viaduct over R1932, 12 m off its centre line; poster wrap to 4 m, stencil 54",
+    "at": [
+     3.6,
+     1.79
+    ],
+    "world": [
+     4221.6,
+     -1322.8
+    ]
+   },
+   "station": {
+    "note": "Laxmi Nagar Metro, Blue Line (JP.json metroGates); the real station point warps to [3.729, 1.883], 25 m from the design gate",
+    "at": [
+     3.754,
+     1.879
+    ],
+    "world": [
+     4375.6,
+     -1411.8
+    ]
+   },
+   "home_stand": {
+    "note": "the auto and e-rickshaw home stand (JP.json places)",
+    "at": [
+     3.68,
+     1.87
+    ],
+    "world": [
+     4301.6,
+     -1402.8
+    ]
+   },
+   "footbridge": {
+    "note": "the blue steel footbridge west of the station; C1 and C2 were taken from it (warped geotags x 3.665 to 3.68, y 1.817 to 1.826)",
+    "at": [
+     3.672,
+     1.822
+    ],
+    "world": [
+     4293.6,
+     -1354.8
+    ]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "station_down_the_road",
+    "what": "the blue station box over the road from jp01_footbridge and jp01_market_east",
+    "band": "the median and both carriageways x 3.67 to 3.9",
+    "rule": "no gantry or hoarding across the road under the deck; street trees only on the footpaths, crowns under 8 m"
+   },
+   {
+    "id": "pillar_54",
+    "what": "the poster wrap of pillar 54 from jp01_pillar54",
+    "band": "the footpath and the median within 15 m of [3.6, 1.79]",
+    "rule": "no parked vehicle or stall taller than 1.5 m between the view and the pier"
+   }
+  ],
+  "wires": {
+   "_doc": "cable bundles across the lanes at 5 to 7 m and along the shop fronts (kit_cables); none across Vikas Marg (the viaduct)"
+  },
+  "parking": {
+   "_doc": "autos and e-rickshaws queue at the home stand (H1) and under the station; scooters and cars nose in along the shops (C1); no lot"
+  },
+  "signage": {
+   "scripts": "Hindi and English; coaching hoardings in English",
+   "mix": "the layout study mix: 40 percent flex boards on the upper floors, 35 percent acrylic and glow boxes on the ground floor, 15 percent coaching hoardings, 10 percent notices; names from game/data/names/laxmi_nagar_vikas_marg.json, brand-free; teachers' and toppers' faces invented"
+  },
+  "trades": {
+   "_doc": "The shop trades of JP-01, each with its room net card. New trades are named tex_room_<future area>_<trade>_net and _night after the area the fronts task draws (laxmi_nagar_vikas_marg), not after ito, so no rename is needed; registered by the B12 props round.",
+   "rows": [
+    {
+     "trade": "coaching",
+     "card": "tex_room_laxmi_nagar_vikas_marg_coaching_net",
+     "night": "tex_room_laxmi_nagar_vikas_marg_coaching_night",
+     "new": true,
+     "what": "a coaching centre reception: a counter, toppers' photos in frames, brochures, a bench of waiting students; NEW",
+     "plots": [
+      "N1",
+      "S1"
+     ]
+    },
+    {
+     "trade": "gym",
+     "card": "tex_room_laxmi_nagar_vikas_marg_gym_net",
+     "night": "tex_room_laxmi_nagar_vikas_marg_gym_night",
+     "new": true,
+     "what": "an upstairs gym seen from the road: racks of weights, mirrors, posters; NEW",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "phones and covers",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "cloth",
+     "card": "tex_room_cloth_net",
+     "what": "clothes",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "a sweet shop (C8 stands in)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a snack eatery (the PD-02 card)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "photocopy",
+     "card": "tex_room_ito_photocopy_net",
+     "what": "photocopy and print (the B6 card)",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "exam guides",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "shoes",
+     "card": "tex_room_shoes_net",
+     "what": "shoes",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "bank",
+     "card": "tex_room_chandni_chowk_main_bank_net",
+     "what": "a bank branch (the PD-02 card)",
+     "plots": [
+      "S1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "H1",
+      "P1"
+     ]
+    },
+    {
+     "trade": "kirana",
+     "card": "tex_room_laxmi_nagar_back_lanes_kirana_net",
+     "what": "a kirana store (the JP-02 card)",
+     "plots": [
+      "L1"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "a tailor",
+     "plots": [
+      "L1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b12_delta",
+   "props": [
+    "pier_poster_wrap"
+   ],
+   "shared": [
+    "book_trestle_stall",
+    "sharbat_cart",
+    "metro_stair_head"
+   ],
+   "library": [
+    "parked_scooter",
+    "parked_auto",
+    "parked_erick",
+    "parked_hatch",
+    "veg_tree_neem",
+    "lamp_wall_bracket",
+    "kit_tank",
+    "kit_upflex",
+    "infra_met_vb1_piers"
+   ],
+   "polish": []
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both footways of Vikas Marg (ring jp01_road) and of the lanes behind the market (ring jp01_lanes), and once at the places. No golden Chowk number carries over.",
+   "props": {
+    "road": {
+     "_doc": "per 100 m of the Vikas Marg footways (both carriageways, both sides)",
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "parked_auto": [
+      2,
+      8
+     ],
+     "parked_erick": [
+      2,
+      8
+     ],
+     "parked_hatch": [
+      1,
+      4
+     ],
+     "infra_met_vb1_piers": [
+      3,
+      4
+     ],
+     "_infra_met_vb1_piers": "the viaduct piers in the median, one every 25 to 30 m (P7-009 places them; counted here)",
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "electric_pole": [
+      0,
+      2
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ],
+     "tea_stall": [
+      0,
+      2
+     ],
+     "stall_tarp": [
+      1,
+      4
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "sharbat_cart": [
+      0,
+      1
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "kit_cables": [
+      2,
+      6
+     ],
+     "kit_upflex": [
+      6,
+      16
+     ],
+     "_kit_upflex": "boards stacked to the fourth floor (C1, C4)"
+    },
+    "lanes": {
+     "_doc": "per 100 m of the 6 m lanes behind the market",
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "parked_moto": [
+      1,
+      4
+     ],
+     "parked_hatch": [
+      0,
+      2
+     ],
+     "kit_cables": [
+      3,
+      8
+     ],
+     "lamp_wall_bracket": [
+      1,
+      3
+     ],
+     "electric_pole": [
+      1,
+      2
+     ],
+     "handcart": [
+      0,
+      2
+     ],
+     "kit_tank": [
+      3,
+      6
+     ]
+    },
+    "once": {
+     "jp01_pillar54": {
+      "pier_poster_wrap": [
+       1,
+       1
+      ],
+      "tea_stall": [
+       1,
+       1
+      ],
+      "parked_scooter": [
+       3,
+       8
+      ]
+     },
+     "jp01_station": {
+      "metro_stair_head": [
+       2,
+       4
+      ],
+      "book_trestle_stall": [
+       1,
+       3
+      ],
+      "_book_trestle_stall": "the exam book stalls by the station (jp03_day_p1)",
+      "stall_tarp": [
+       2,
+       4
+      ]
+     },
+     "jp01_home_stand": {
+      "parked_auto": [
+       6,
+       14
+      ],
+      "parked_erick": [
+       4,
+       10
+      ],
+      "tea_stall": [
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json JP-01 rows",
+    "day": "jp01 day_p1 (2024-10-13, from the footbridge), day_p3 (2017-02-20, under the viaduct): steady traffic, autos and e-rickshaws at the station, shoppers and students",
+    "dusk": "STAND-IN dusk_p1 (2022-02-15, a Blue Line girder in low sun); the evening market from night_p1",
+    "night": "night_p1 (2024-10-12 20:17, the densest crowd of the district under lit boards); after 23:00 shutters down, autos waiting",
+    "vehicles": "buses, cars, autos and e-rickshaws on Vikas Marg; cycle rickshaws in the lanes"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json JP-01",
+   "names": [
+    "jp01_top",
+    "jp01_pillar54",
+    "jp01_footbridge",
+    "jp01_home_stand",
+    "jp01_station_under",
+    "jp01_market_east",
+    "jp01_coaching_lane",
+    "jp01_cr_road"
+   ]
+  },
+  "landmarks": {
+   "laxmi_nagar_station": "edge item the batch owns: the fully built Laxmi Nagar station over the market (P7-011, the kit for every raised station); B12 dresses its street front and the stair mouths in the JP-01 views",
+   "blue_line_viaduct": "edge item the batch owns: the Blue Line viaduct over the market (P7-009, the Metro layer: viaducts, numbered pillars, station shells and gates); pillar 54 is one of its piers",
+   "vikas_marg_bridge": "edge item the batch owns: the Vikas Marg bridge decks over the Yamuna (pilot structure, from ITO), about 1 km west of the box past Pushta Road; checked only in B12-GATE from the drive in"
+  },
+  "uses": {
+   "missions": [
+    "M11",
+    "M28",
+    "M39",
+    "M47"
+   ],
+   "life": "home stand fares, the Metro race (block sheet)"
+  }
+ },
+ "jp02": {
+  "_doc": "The JP-02 zone study (P2-601): Kiran Mohalla, the invented house lanes south of Vikas Marg (eight drawn pieces JP-K0 to JP-K7 in final_network.json: a 6 m mohalla road, six 4 m galis and a back lane, hung on the real lanes with no new mouth on the main road, 2C_NOTES.md), Bittu's home (the hub of the driver life), the water tank tower at the lane mouth (the anchor), and the real Laxmi Nagar lanes between it and Vikas Marg. Tiles 13_-6, 13_-7, 14_-6, 14_-7 (x 3.25 to 3.75, y 1.25 to 1.75), none in the pilot set: plots drawn from the map data, checked again with real buildings (P2-579). Warped like JP-01 (realToGame). Kept in ito.json until B12-JP02-F draws laxmi_nagar_back_lanes (shared with JP-04). Confidence: medium for the house lanes (one geotagged 2024 night frame in the box plus east Delhi stand-ins of the same build); low for the water tank tower (no photo).",
+  "zone": "JP-02",
+  "task": "P2-601",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/laxmi_nagar_back_lanes_layout_study.md (Plan [1] to [3]), laxmi_nagar_back_lanes.md (C1 to C5); the block sheet row JP-02; JP.json gates and places; harness/design/map/roads/districts/2C_NOTES.md; the JP-02 target frames (jp02_kiran_mohalla)",
+  "corridor": {
+   "x": [
+    3.25,
+    3.75
+   ],
+   "y": [
+    1.25,
+    1.75
+   ],
+   "lengthM": 1750,
+   "_note": "Kiran Mohalla road JP-K0 runs west from the tank mouth [3.64, 1.544] to [3.29, 1.435]; the six galis run north-south off it at x 3.33 to 3.58; the back lane JP-K7 closes them at y 1.34; the real lanes and Vikas Marg fill the north strip y 1.6 to 1.75"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked; the JP-K pieces are the drawn add patch of the map).",
+   "kiran_mohalla": "JP-K0, 6 m, from the mouth at [3.64, 1.544] by the tank to [3.29, 1.435]",
+   "galis": "JP-K1 x 3.33, JP-K2 x 3.38, JP-K3 x 3.43 (Bittu's home), JP-K4 x 3.48, JP-K5 x 3.53, JP-K6 x 3.58; 4 m each",
+   "back_lane": "JP-K7, 3.5 m, along y 1.335 to 1.348",
+   "mouth_lane": "f421290413, the 6 m lane from the mohalla mouth north to [3.654, 1.585], past the tank"
+  },
+  "section": {
+   "_doc": "Every walkable street of JP-02 inside its box (final_network.json, level 0, open to walkers; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: the photos and the area sheet; in_box_m: centre line metres in the box; tile: game tiles in the box; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "vikas_marg",
+     "pieces": [
+      "R0479",
+      "R0480",
+      "R0554",
+      "R0675",
+      "R1058",
+      "R1402",
+      "R1726",
+      "R1931",
+      "R1933"
+     ],
+     "name": "Vikas Marg along the north edge of the box (the one way pair west of the fork)",
+     "width_m": [
+      6.8,
+      13.6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 780,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       6.5,
+       14
+      ],
+      "median": [
+       3,
+       6
+      ],
+      "footway": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "13_-7",
+      "14_-7"
+     ],
+     "photo": "wanted (online search): a dated photo of Vikas Marg between Pushta Road and the Laxmi Nagar fork",
+     "rows": [
+      {
+       "part": "south edge",
+       "photos": "not photographed: shop blocks with their backs to the mohalla (confidence medium)"
+      }
+     ]
+    },
+    {
+     "lane": "mother_dairy_edge",
+     "pieces": [
+      "R0339",
+      "R0346",
+      "R1560"
+     ],
+     "name": "Mother Dairy Road at the north-east corner of the box",
+     "width_m": [
+      6.8,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 87,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       6.5,
+       10.5
+      ],
+      "footway": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "14_-7"
+     ],
+     "photo": "wanted (online search): a dated photo of Mother Dairy Road at Laxmi Nagar",
+     "rows": [
+      {
+       "part": "west edge",
+       "photos": "not photographed"
+      }
+     ]
+    },
+    {
+     "lane": "ramp",
+     "pieces": [
+      "R1903"
+     ],
+     "name": "the ramp R1903 at the fork",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 17,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       4.5,
+       5.5
+      ]
+     },
+     "tile": [
+      "14_-7"
+     ],
+     "photo": "wanted (online search): a dated photo of the Laxmi Nagar fork ramp",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed"
+      }
+     ]
+    },
+    {
+     "lane": "kiran_mohalla_road",
+     "pieces": [
+      "JP-K0"
+     ],
+     "name": "Kiran Mohalla, the 6 m mohalla road (drawn piece JP-K0, invented on the depot rectangle, 2C_NOTES.md)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 380,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       4,
+       6
+      ],
+      "clear_way": [
+       3,
+       5
+      ]
+     },
+     "tile": [
+      "13_-6",
+      "14_-6",
+      "14_-7"
+     ],
+     "photo": "jp02_day_p1 (2024-10-07, an east Delhi lane market, stands in)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "four and five storey houses with kirana shops below at the mouth, steel gates, scooters at every door (C1, C3)"
+      }
+     ]
+    },
+    {
+     "lane": "kiran_galis",
+     "pieces": [
+      "JP-K1",
+      "JP-K2",
+      "JP-K3",
+      "JP-K4",
+      "JP-K5",
+      "JP-K6"
+     ],
+     "name": "the six 4 m galis of Kiran Mohalla (drawn pieces JP-K1 to JP-K6)",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1123,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3,
+       4
+      ],
+      "clear_way": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "13_-6",
+      "13_-7",
+      "14_-6"
+     ],
+     "photo": "jp02_dusk_p1 (2023-04-15, a Shahdara house lane at dusk, stands in)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "three to five storey houses, steel gates, grilles, balconies with clothes lines, roof water tanks (C2)"
+      }
+     ]
+    },
+    {
+     "lane": "kiran_back_lane",
+     "pieces": [
+      "JP-K7"
+     ],
+     "name": "the back lane of Kiran Mohalla (drawn piece JP-K7)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 250,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3,
+       3.5
+      ]
+     },
+     "tile": [
+      "13_-6",
+      "14_-6"
+     ],
+     "photo": "jp02_day_p2 (2016-04-13, unplastered brick houses, stands in)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "house backs, raw brick, water pipes up the walls (C5)"
+      }
+     ]
+    },
+    {
+     "lane": "real_lanes",
+     "pieces": [
+      "f421290413.0",
+      "f421290413.1",
+      "f421290431.0",
+      "f661698258.0",
+      "f661698258.1",
+      "f705388397.2",
+      "f706612691.0",
+      "f706624521.0",
+      "f706624522.0",
+      "f706624522.1",
+      "f706624523.0",
+      "f706624523.1",
+      "f706624523.2",
+      "f706624523.3",
+      "f706624524.0",
+      "f706624524.1",
+      "f706624525.0",
+      "f706624525.1",
+      "f706624525.2",
+      "f706624525.3",
+      "f706624525.4",
+      "f706624525.5",
+      "f719630945.0",
+      "f719630945.1",
+      "f719630945.2",
+      "f994845118.0",
+      "f994845119.0",
+      "f994853475.0",
+      "f1071588112.0",
+      "f1071816709.0",
+      "f1071816710.0",
+      "f1172385495.0",
+      "f1210905329.0",
+      "f1214514227.0",
+      "f1238237029.0",
+      "f1238237029.1",
+      "f1238237030.0",
+      "f1238237030.1",
+      "f1263480140.0",
+      "f1282771164.0",
+      "f1282771164.1",
+      "f1282771166.3",
+      "f1282771173.0",
+      "f1282771173.1",
+      "f1282771173.2",
+      "f1282771173.3",
+      "f1282771175.0",
+      "f1282771181.0",
+      "f1432474208.0",
+      "f1432474208.1",
+      "f1563156004.0",
+      "f1563156005.0",
+      "f1563156006.0"
+     ],
+     "name": "the real Laxmi Nagar lanes between the mohalla and Vikas Marg (6 m and 3.5 m, unnamed)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1996,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3,
+       6
+      ],
+      "clear_way": [
+       2,
+       4
+      ]
+     },
+     "tile": [
+      "13_-7",
+      "14_-7",
+      "15_-7"
+     ],
+     "photo": "jp02_night_p1 (2024-10-12, a real Laxmi Nagar lane on a festival night, geotag inside the box)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "plastered house fronts, scooters nose in, a cloth festival gate (C1)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "K1",
+    "side": "both",
+    "x": [
+     3.29,
+     3.64
+    ],
+    "y": [
+     1.42,
+     1.56
+    ],
+    "what": "the mohalla road front: four and five storey houses on 5 to 8 m plots, kirana and milk shops at the mouth, tuition and room-for-rent boards, steel gates, balconies with clothes lines, roof water tanks and dish antennas",
+    "buildings": "houses, 4 to 5 floors, 13 to 17 m",
+    "frontage": "house steps and scooter ramps on the lane, drain covers",
+    "trades": [
+     "kirana",
+     "tailor",
+     "chemist",
+     "sweet"
+    ],
+    "evidence": "jp02_day_p1 (2024-10-07), C2, C3"
+   },
+   {
+    "id": "G1",
+    "side": "both",
+    "x": [
+     3.32,
+     3.59
+    ],
+    "y": [
+     1.33,
+     1.6
+    ],
+    "what": "the six galis: houses one lane apart, plastered pink, cream and pale green or bare brick, steel gates, grilles, cables across, potted tulsi on the steps",
+    "buildings": "houses, 3 to 5 floors",
+    "frontage": "steps and gates on 4 m galis",
+    "trades": [],
+    "evidence": "jp02_dusk_p1 (2023-04-15), jp02_day_p2 (2016-04-13), C2, C5"
+   },
+   {
+    "id": "B1",
+    "side": "east",
+    "x": [
+     3.425,
+     3.445
+    ],
+    "y": [
+     1.46,
+     1.48
+    ],
+    "what": "Bittu's home, the hub (JP.json places [3.43, 1.47]): a four storey house on the gali JP-K3, a steel gate, the auto parked at the door, a ground floor room on the lane",
+    "buildings": "one house, 4 floors",
+    "frontage": "a steel gate and two steps",
+    "trades": [],
+    "evidence": "block sheet JP-02 interiors; GAME.md (the driver life); stand-in C2"
+   },
+   {
+    "id": "W1",
+    "side": "east",
+    "x": [
+     3.62,
+     3.645
+    ],
+    "y": [
+     1.54,
+     1.56
+    ],
+    "what": "the anchor, the water tank tower at the lane mouth (JP.json gates [3.63, 1.55], 11 m from the lane): a concrete overhead tank about 20 m high on a frame of columns and braces, a ladder, weather streaks, a painted name band",
+    "buildings": "lm_water_tank_tower (B12 delta)",
+    "frontage": "a low wall and a gate at its foot",
+    "trades": [],
+    "evidence": "block sheet JP-02 anchor; general knowledge (no free photo); confidence low"
+   },
+   {
+    "id": "C1",
+    "side": "both",
+    "x": [
+     3.37,
+     3.39
+    ],
+    "y": [
+     1.44,
+     1.46
+    ],
+    "what": "the small chowk where JP-K2 meets the mohalla road: the gali cricket pitch by day, a festival gate and bulbs on a festival night, a bonfire place at Holi",
+    "buildings": "none",
+    "frontage": "house steps",
+    "trades": [],
+    "quiet": true,
+    "evidence": "jp02_night_p1 (2024-10-12, the cloth festival gate), jp02_night_p2 (2020-03-09, a colony bonfire, stands in)"
+   },
+   {
+    "id": "R1",
+    "side": "both",
+    "x": [
+     3.3,
+     3.75
+    ],
+    "y": [
+     1.6,
+     1.75
+    ],
+    "what": "the real lanes south of Vikas Marg: plastered house fronts with shops at the corners, a cloth festival gate across the lane at night",
+    "buildings": "houses, 4 to 5 floors",
+    "frontage": "steps on 3.5 to 6 m lanes",
+    "trades": [
+     "kirana",
+     "tea_stall"
+    ],
+    "evidence": "jp02_night_p1 (2024-10-12, geotag warps inside the box)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of JP-02: the water tank tower at the lane mouth, seen from the mouth and from the mohalla road. Built in B12-JP02-A from the delta kind lm_water_tank_tower.",
+   "water_tank_tower": {
+    "note": "JP.json gates point, 11 m from f421290413",
+    "at": [
+     3.63,
+     1.55
+    ],
+    "world": [
+     4251.6,
+     -1082.8
+    ]
+   },
+   "bittu_home": {
+    "note": "JP.json places, on JP-K3 one metre off its line",
+    "at": [
+     3.43,
+     1.47
+    ],
+    "world": [
+     4051.6,
+     -1002.8
+    ]
+   },
+   "festival_lane": {
+    "note": "the warped geotag of the real Laxmi Nagar lane photo C1 (jp02_night_p1)",
+    "at": [
+     3.417,
+     1.697
+    ],
+    "world": [
+     4038.6,
+     -1229.8
+    ]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "tank_over_roofs",
+    "what": "the tank top above the roofs from jp02_tank_mouth and jp02_mohalla_road",
+    "band": "the mouth and the east end of JP-K0, x 3.5 to 3.64",
+    "rule": "no house over 17 m and no hoarding on the roofs in the band; the tank tops out about 20 m"
+   }
+  ],
+  "wires": {
+   "_doc": "cable bundles across every gali at 4 to 6 m (kit_cables), water pipes up the walls"
+  },
+  "parking": {
+   "_doc": "scooters and motorbikes nose in at every door; a few cars squeezed in on JP-K0 only (the galis carry no car in the network: access auto, scooter, foot)"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 35 percent house plates and painted notices, 30 percent small shop boards, 20 percent posters (rooms, tuition); names from game/data/names/laxmi_nagar_back_lanes.json"
+  },
+  "trades": {
+   "_doc": "The shop trades of JP-02, each with its room net card. New trades are named tex_room_<future area>_<trade>_net and _night after the area the fronts task draws (laxmi_nagar_back_lanes), not after ito, so no rename is needed; registered by the B12 props round.",
+   "rows": [
+    {
+     "trade": "kirana",
+     "card": "tex_room_laxmi_nagar_back_lanes_kirana_net",
+     "night": "tex_room_laxmi_nagar_back_lanes_kirana_night",
+     "new": true,
+     "what": "a kirana store: shelves to the ceiling, sacks of rice and atta, biscuit packets on strings, a fridge, a counter with a scale; NEW",
+     "plots": [
+      "K1",
+      "R1"
+     ]
+    },
+    {
+     "trade": "tailor",
+     "card": "tex_room_tailor_net",
+     "what": "a tailor",
+     "plots": [
+      "K1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "K1"
+     ]
+    },
+    {
+     "trade": "sweet",
+     "card": "tex_room_sweet_net",
+     "what": "a sweet shop",
+     "plots": [
+      "K1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "R1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b12_delta",
+   "props": [
+    "lm_water_tank_tower"
+   ],
+   "shared": [
+    "bunting_festoon"
+   ],
+   "library": [
+    "parked_scooter",
+    "parked_hatch",
+    "lamp_wall_bracket",
+    "kit_tank",
+    "kit_goods_sacks",
+    "kit_notice",
+    "wall_compound"
+   ],
+   "polish": [
+    "gali_cricket_set",
+    "milk_booth"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Kiran Mohalla road and its galis (ring jp02_mohalla) and of the real lanes (ring jp02_lanes), and once at the places.",
+   "props": {
+    "mohalla": {
+     "_doc": "per 100 m of JP-K0 to JP-K7, both sides",
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "parked_moto": [
+      1,
+      4
+     ],
+     "parked_hatch": [
+      0,
+      2
+     ],
+     "_parked_hatch": "on JP-K0 only (the galis carry no car)",
+     "kit_cables": [
+      4,
+      10
+     ],
+     "kit_tank": [
+      4,
+      8
+     ],
+     "_kit_tank": "black roof water tanks on every second roof (C3)",
+     "lamp_wall_bracket": [
+      1,
+      3
+     ],
+     "electric_pole": [
+      1,
+      2
+     ],
+     "handcart": [
+      0,
+      2
+     ],
+     "kit_notice": [
+      2,
+      6
+     ]
+    },
+    "lanes": {
+     "_doc": "per 100 m of the real lanes south of Vikas Marg",
+     "parked_scooter": [
+      5,
+      12
+     ],
+     "parked_moto": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      3,
+      8
+     ],
+     "kit_tank": [
+      3,
+      6
+     ],
+     "lamp_wall_bracket": [
+      1,
+      3
+     ],
+     "electric_pole": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "jp02_tank": {
+      "lm_water_tank_tower": [
+       1,
+       1
+      ],
+      "wall_compound": [
+       1,
+       1
+      ]
+     },
+     "jp02_chowk": {
+      "gali_cricket_set": [
+       0,
+       1
+      ],
+      "bunting_festoon": [
+       0,
+       4
+      ],
+      "_bunting_festoon": "festival nights only (jp02_night_p1)",
+      "plot_bench": [
+       0,
+       2
+      ]
+     },
+     "jp02_mouth": {
+      "milk_booth": [
+       1,
+       1
+      ],
+      "kit_goods_sacks": [
+       1,
+       3
+      ],
+      "tea_stall": [
+       0,
+       1
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json JP-02 rows",
+    "day": "STAND-IN day_p1 (2024-10-07, 3rd Pusta), day_p2 (2016-04-13, Karawal Nagar): carts, children, women on steps",
+    "dusk": "STAND-IN dusk_p1 (2023-04-15, a Shahdara lane with a vegetable cart): cricket and families out",
+    "night": "night_p1 (2024-10-12, a real Laxmi Nagar lane on a festival night); ordinary nights quiet, lane gates shut",
+    "vehicles": "scooters and motorbikes; cars only on JP-K0; carts"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json JP-02",
+   "names": [
+    "jp02_top",
+    "jp02_tank_mouth",
+    "jp02_tank_north",
+    "jp02_mohalla_road",
+    "jp02_bittu_home",
+    "jp02_cricket_gali",
+    "jp02_back_lane",
+    "jp02_festival_lane"
+   ]
+  },
+  "landmarks": {},
+  "uses": {
+   "missions": [
+    "M11",
+    "M28",
+    "M34"
+   ],
+   "life": "chain 2 ends here; gali cricket (block sheet)"
+  }
+ },
+ "jp03": {
+  "_doc": "The JP-03 zone study (P2-601): Topper Gali, the coaching street on the Mother Dairy Road side of the market: four storey coaching blocks with classes upstairs and photocopy, book and stationery shops below, the wall of toppers' photographs (the anchor) 15 m off Mother Dairy Road, one classroom (the block sheet interior). Tiles 15_-7 (x 3.75 to 4.0, y 1.5 to 1.75), not in the pilot set. The named lane Topper Gali (f1172385496, 3.5 m) sits on the north edge of the box (study mismatch 3 confirmed against final_network.json: 38 m of it in the box, the rest of the coaching belt runs north into JP-01 by Gurudwara Street); most of the box is Mother Dairy Road. Warped like JP-01. Kept in ito.json until B12-JP03-F draws topper_gali. Confidence: medium (2024 photos of the coaching belt by the station and a 2015 Old Rajinder Nagar stand-in); low for the wall itself.",
+  "zone": "JP-03",
+  "task": "P2-601",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/topper_gali_layout_study.md (Plan [1] to [5]), topper_gali.md (C1 to C4); the block sheet row JP-03; JP.json places; the JP-03 target frames (jp03_topper_gali)",
+  "corridor": {
+   "x": [
+    3.75,
+    4
+   ],
+   "y": [
+    1.5,
+    1.75
+   ],
+   "lengthM": 900,
+   "_note": "Mother Dairy Road crosses the box from the north-west corner [3.75, 1.72] to the south-east [3.98, 1.5]; Topper Gali and the coaching lanes sit in the north-west corner"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "mother_dairy_road": "R0339 and R0340 (10.2 m, south-east bound) and R0346 and R0345 (6.8 m, north-west bound), about 8 m apart",
+   "topper_gali": "f1172385496, 3.5 m, from Mother Dairy Road at [3.753, 1.719] north-east to [3.784, 1.741]",
+   "coaching_lanes": "f994845128, f994845129, f1453524522 and the Gurudwara Street end f690918792.0 in the north-west corner; f1071816710 on the west edge"
+  },
+  "section": {
+   "_doc": "Every walkable street of JP-03 inside its box (final_network.json, level 0, open to walkers; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: the photos and the area sheet; in_box_m: centre line metres in the box; tile: game tiles in the box; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "mother_dairy_road",
+     "pieces": [
+      "R0339",
+      "R0340",
+      "R0345",
+      "R0346"
+     ],
+     "name": "Mother Dairy Road, the one way pair through the zone (R0339 and R0340 south-east bound 10.2 m, R0345 and R0346 north-west bound 6.8 m)",
+     "width_m": [
+      6.8,
+      10.2
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 639,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       6.5,
+       10.5
+      ],
+      "median": [
+       1,
+       3
+      ],
+      "footway": [
+       1.5,
+       2.5
+      ],
+      "clear_way": [
+       0.5,
+       1.5
+      ]
+     },
+     "tile": [
+      "15_-7"
+     ],
+     "photo": "jp03_day_p1 (2024-10-13, an exam book stall by the station, stands in for the road front)",
+     "rows": [
+      {
+       "part": "east edge",
+       "photos": "four storey coaching blocks, the wall of toppers 15 m off the road (JP.json places), photocopy and book shops below (C2, C4)"
+      },
+      {
+       "part": "west edge",
+       "photos": "not photographed: coaching and PG blocks (confidence medium)"
+      }
+     ]
+    },
+    {
+     "lane": "topper_gali",
+     "pieces": [
+      "f1172385495.0",
+      "f1172385496.0"
+     ],
+     "name": "Topper Gali, the named 3.5 m lane at the north edge and its stub (f1172385496, f1172385495)",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 52,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       3,
+       3.5
+      ],
+      "clear_way": [
+       1.5,
+       2.5
+      ]
+     },
+     "tile": [
+      "15_-7"
+     ],
+     "photo": "jp03_night_p1 (2024-10-14, a Laxmi Nagar lane with PG and coaching boards on every floor)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "coaching flex hoardings over whole floors, stair doors to the classes, PG and library boards (C1, C3)"
+      }
+     ]
+    },
+    {
+     "lane": "coaching_lanes",
+     "pieces": [
+      "f690918792.0",
+      "f994845128.0",
+      "f994845128.1",
+      "f994845129.0",
+      "f994845129.1",
+      "f994845129.2",
+      "f1071816710.0",
+      "f1453524522.0"
+     ],
+     "name": "the 6 m lanes of the coaching blocks (Gurudwara Street end and its unnamed neighbours)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 259,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       4,
+       6
+      ],
+      "clear_way": [
+       2,
+       4
+      ]
+     },
+     "tile": [
+      "15_-7"
+     ],
+     "photo": "jp03_day_p2 (2015-11-15, a corner block under coaching hoardings, Old Rajinder Nagar stands in)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "four storey blocks, balconies with grilles, scooters on both sides (C2, C4)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "W1",
+    "side": "east",
+    "x": [
+     3.812,
+     3.83
+    ],
+    "y": [
+     1.65,
+     1.67
+    ],
+    "what": "the anchor, the wall of toppers' photographs (JP.json places [3.82, 1.66]): a three storey blind wall and a coaching block front covered in flex sheets of toppers' faces with rank numbers and the year, teachers' faces bigger, floodlit at night",
+    "buildings": "a coaching block with topper_photo_wall (B12 delta) over kit_upflex",
+    "frontage": "a 2 m footpath with an exam book stall",
+    "trades": [
+     "coaching",
+     "photocopy"
+    ],
+    "evidence": "jp03_day_p2 (2015-11-15, stands in), jp03_night_p2 (2024-10-12, a coaching banner under floodlights), block sheet JP-03 anchor"
+   },
+   {
+    "id": "C1",
+    "side": "both",
+    "x": [
+     3.75,
+     3.84
+    ],
+    "y": [
+     1.7,
+     1.75
+    ],
+    "what": "the coaching blocks on Topper Gali and the lanes: four storeys, 5 to 7 m plots, balconies with grilles, classes upstairs behind hoardings, photocopy, book, stationery and tiffin shops below, PG and library doors",
+    "buildings": "coaching blocks, 4 floors, 13 to 15 m",
+    "frontage": "shop steps and stair doors on the lane",
+    "trades": [
+     "coaching",
+     "photocopy",
+     "bookshop",
+     "stationery",
+     "study_library",
+     "eatery"
+    ],
+    "evidence": "jp03_night_p1 (2024-10-14), jp03_day_p1 (2024-10-13), C2, C4"
+   },
+   {
+    "id": "R1",
+    "side": "both",
+    "x": [
+     3.78,
+     3.99
+    ],
+    "y": [
+     1.5,
+     1.68
+    ],
+    "what": "the Mother Dairy Road fronts: coaching and PG blocks of four storeys, tea and snack stalls, scooters on both sides",
+    "buildings": "blocks, 4 floors",
+    "frontage": "a 1.5 to 2.5 m footpath",
+    "trades": [
+     "tea_stall",
+     "eatery",
+     "chemist"
+    ],
+    "evidence": "general knowledge; stand-in C2 (confidence medium)"
+   },
+   {
+    "id": "K1",
+    "side": "east",
+    "x": [
+     3.8,
+     3.82
+    ],
+    "y": [
+     1.66,
+     1.68
+    ],
+    "what": "one classroom (the block sheet interior) upstairs in the coaching block by the wall: rows of benches, a whiteboard, a fan, a projector, the stair door on the road",
+    "buildings": "the first floor of the W1 block",
+    "frontage": "a stair door",
+    "trades": [
+     "coaching"
+    ],
+    "evidence": "block sheet JP-03 interiors; C2"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of JP-03: the wall of toppers' photographs, seen from Mother Dairy Road and the gali mouth. Built in B12-JP03-A from topper_photo_wall; faces invented, never real people.",
+   "toppers_wall": {
+    "note": "JP.json places point, 15 m east of the R0339 centre line",
+    "at": [
+     3.82,
+     1.66
+    ],
+    "world": [
+     4441.6,
+     -1192.8
+    ]
+   },
+   "topper_gali_name": {
+    "note": "JP.json places: the name of the path at the north edge of the box",
+    "at": [
+     3.784,
+     1.741
+    ],
+    "world": [
+     4405.6,
+     -1273.8
+    ]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "wall_from_road",
+    "what": "the toppers' wall from jp03_toppers_wall and jp03_mother_dairy",
+    "band": "the east footpath of Mother Dairy Road within 40 m of [3.82, 1.66]",
+    "rule": "no tree crown or parked tempo over 2 m in front of the wall"
+   }
+  ],
+  "wires": {
+   "_doc": "cable bundles across the gali at 5 m and along the block fronts"
+  },
+  "parking": {
+   "_doc": "scooters and motorbikes on both sides of the lanes and Mother Dairy Road; rickshaws at the gali mouth; no cars in the gali (3.5 m)"
+  },
+  "signage": {
+   "scripts": "English and Hindi",
+   "mix": "the layout study mix: 45 percent coaching hoardings and banners, 30 percent small shop boards, 25 percent notices and wall writing; names from game/data/names/topper_gali.json; faces invented"
+  },
+  "trades": {
+   "_doc": "The shop trades of JP-03, each with its room net card. New trades are named tex_room_<future area>_<trade>_net and _night after the area the fronts task draws (topper_gali), not after ito, so no rename is needed; registered by the B12 props round.",
+   "rows": [
+    {
+     "trade": "coaching",
+     "card": "tex_room_laxmi_nagar_vikas_marg_coaching_net",
+     "what": "a coaching reception (the JP-01 card)",
+     "plots": [
+      "W1",
+      "C1",
+      "K1"
+     ]
+    },
+    {
+     "trade": "study_library",
+     "card": "tex_room_topper_gali_study_library_net",
+     "night": "tex_room_topper_gali_study_library_night",
+     "new": true,
+     "what": "a self-study library: rows of cubicles with lamps, a sign-in desk, lockers; NEW",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "photocopy",
+     "card": "tex_room_ito_photocopy_net",
+     "what": "photocopy and print",
+     "plots": [
+      "W1",
+      "C1"
+     ]
+    },
+    {
+     "trade": "bookshop",
+     "card": "tex_room_bookshop_net",
+     "what": "exam guides and notes",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "stationery",
+     "card": "tex_room_chandni_chowk_galis_stationery_net",
+     "what": "a stationer (the B3 card)",
+     "plots": [
+      "C1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a tiffin and snack eatery",
+     "plots": [
+      "C1",
+      "R1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "R1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist",
+     "plots": [
+      "R1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b12_delta",
+   "props": [
+    "topper_photo_wall"
+   ],
+   "shared": [
+    "book_trestle_stall"
+   ],
+   "library": [
+    "parked_scooter",
+    "parked_cycle_rick",
+    "veg_tree_neem",
+    "lamp_wall_bracket",
+    "kit_upflex",
+    "kit_notice"
+   ],
+   "polish": []
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both footways of Mother Dairy Road (ring jp03_road) and of Topper Gali and the coaching lanes (ring jp03_gali), and once at the places.",
+   "props": {
+    "road": {
+     "_doc": "per 100 m of the Mother Dairy Road footways",
+     "parked_scooter": [
+      6,
+      16
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "kit_cables": [
+      2,
+      6
+     ],
+     "tea_stall": [
+      0,
+      2
+     ],
+     "book_trestle_stall": [
+      0,
+      2
+     ],
+     "stall_tarp": [
+      0,
+      2
+     ],
+     "kit_upflex": [
+      4,
+      12
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ]
+    },
+    "gali": {
+     "_doc": "per 100 m of Topper Gali and the coaching lanes",
+     "parked_scooter": [
+      8,
+      18
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "kit_cables": [
+      4,
+      10
+     ],
+     "kit_upflex": [
+      8,
+      20
+     ],
+     "_kit_upflex": "coaching flex hoardings over whole floors (C1, C3)",
+     "lamp_wall_bracket": [
+      1,
+      3
+     ],
+     "kit_notice": [
+      3,
+      8
+     ]
+    },
+    "once": {
+     "jp03_wall": {
+      "topper_photo_wall": [
+       1,
+       1
+      ],
+      "book_trestle_stall": [
+       1,
+       1
+      ],
+      "lamp_street_pole": [
+       1,
+       2
+      ]
+     },
+     "jp03_gali_mouth": {
+      "book_trestle_stall": [
+       1,
+       3
+      ],
+      "tea_stall": [
+       1,
+       1
+      ],
+      "parked_cycle_rick": [
+       1,
+       4
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json JP-03 rows",
+    "day": "day_p1 (2024-10-13, the exam book stall by the station), STAND-IN day_p2 (2015-11-15): students in waves at class change, quiet at midday",
+    "dusk": "STAND-IN dusk_p1 (2023-04-15, a Shahdara lane at dusk, P2-601): the evening class change",
+    "night": "night_p1 (2024-10-14), night_p2 (2024-10-12): lit boards, students until 22:00, then quiet",
+    "vehicles": "two-wheelers only in the gali; Mother Dairy Road traffic"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json JP-03",
+   "names": [
+    "jp03_top",
+    "jp03_toppers_wall",
+    "jp03_gali_mouth",
+    "jp03_gali_inner",
+    "jp03_mother_dairy",
+    "jp03_mother_dairy_south",
+    "jp03_lane_west"
+   ]
+  },
+  "landmarks": {},
+  "uses": {
+   "missions": [],
+   "life": "chain 8 Neetu's exam; coaching crowd fares (block sheet)"
+  }
+ },
+ "jp04": {
+  "_doc": "The JP-04 zone study (P2-601): Gali Kabadi Wali, the scrap lane north of the market: the named path on the real lanes (f421282342.20 to .23, f330176692, f421426447), two and three storey godowns with shutters and open yards, the scrap yard's hill of bicycles (the anchor) 8 m off the lane, the den of M40 in a back lane (stairs, three floors, a roof; placed by P11-008). Tiles 15_-9, 16_-9 (x 3.75 to 4.25, y 2.0 to 2.25), not in the pilot set. Warped like JP-01. Kept in ito.json until B12-JP04-F draws its part of laxmi_nagar_back_lanes. Confidence: low for the scrap yard and the bicycle hill (stand-ins from outside Delhi: no free photo of a Delhi scrap yard found); medium for the lanes.",
+  "zone": "JP-04",
+  "task": "P2-601",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/laxmi_nagar_back_lanes_layout_study.md (Plan [4] to [6]), laxmi_nagar_back_lanes.md (C6 to C10); the block sheet row JP-04; JP.json places; the JP-04 target frames (jp04_gali_kabadi_wali)",
+  "corridor": {
+   "x": [
+    3.75,
+    4.25
+   ],
+   "y": [
+    2,
+    2.25
+   ],
+   "lengthM": 1400,
+   "_note": "Gali Kabadi Wali runs from the C R Road end [3.789, 2.024] north-east to [3.89, 2.088], then north-west to [3.844, 2.18] and on to [3.907, 2.219]; Vikas Marg crosses the east part of the box"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "gali_kabadi_wali": "f421282342.20 to .23 (6 m) from [3.789, 2.024] to [3.89, 2.088]; f330176692.0 (6 m) north-west to [3.844, 2.18]; f330176692.1 and .2 south-east to Vikas Marg at [3.926, 2.018]; f421426447 north",
+   "vikas_marg": "R0674 and R0292, 10.2 m each, from [4.009, 2.08] to the box edge [4.25, 2.22]"
+  },
+  "section": {
+   "_doc": "Every walkable street of JP-04 inside its box (final_network.json, level 0, open to walkers; backdrop pieces left out). width_m: signed (a range over the pieces); photos_m: the photos and the area sheet; in_box_m: centre line metres in the box; tile: game tiles in the box; photo: a dated frame or a wanted line (online search).",
+   "lanes": [
+    {
+     "lane": "vikas_marg",
+     "pieces": [
+      "R0292",
+      "R0673",
+      "R0674",
+      "R1609"
+     ],
+     "name": "Vikas Marg in the east part of the box (the pair north-east of the market)",
+     "width_m": 10.2,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 799,
+     "status": "open",
+     "oneway": true,
+     "photos_m": {
+      "carriageway": [
+       9,
+       11
+      ],
+      "median": [
+       4,
+       8
+      ],
+      "footway": [
+       2,
+       3
+      ]
+     },
+     "tile": [
+      "15_-9",
+      "16_-9"
+     ],
+     "photo": "jp04_day_p3 (2024-10-13, a dusty Shakarpur service road, stands in)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "not photographed here: shop blocks giving way to colony flats (confidence low)"
+      }
+     ]
+    },
+    {
+     "lane": "uturn",
+     "pieces": [
+      "MX012"
+     ],
+     "name": "the u-turn gap MX012 on Vikas Marg",
+     "width_m": 15,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 13,
+     "status": "drive",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       12,
+       15
+      ]
+     },
+     "tile": [
+      "16_-9"
+     ],
+     "photo": "wanted (online search): a dated photo of the Vikas Marg u-turn north of Laxmi Nagar",
+     "rows": [
+      {
+       "part": "median",
+       "photos": "not photographed"
+      }
+     ]
+    },
+    {
+     "lane": "gali_kabadi_wali",
+     "pieces": [
+      "f330176692.0",
+      "f330176692.1",
+      "f330176692.2",
+      "f421282342.16",
+      "f421282342.17",
+      "f421282342.18",
+      "f421282342.19",
+      "f421282342.20",
+      "f421282342.21",
+      "f421282342.22",
+      "f421282342.23",
+      "f421426447.0",
+      "f421426447.1",
+      "f421426447.2",
+      "f421426447.3",
+      "f421426447.4",
+      "f421426447.5",
+      "f421426447.6",
+      "f421426447.7",
+      "f731876824.0",
+      "f731876824.1",
+      "f731876824.2",
+      "f731876824.3"
+     ],
+     "name": "Gali Kabadi Wali, the scrap lane (the named path f421282342.20 to .23, f330176692, f421426447 and the Vijay Chowk Road link f731876824)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 701,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       4,
+       6
+      ],
+      "clear_way": [
+       1.5,
+       3
+      ]
+     },
+     "tile": [
+      "15_-9",
+      "16_-9"
+     ],
+     "photo": "jp04_day_p1 (2017-11-24, inside a scrap shop, stands in); jp04_day_p2 (2012-04-11, a loaded kabadi cycle, stands in)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "two and three storey godowns with shutters, sacks and metal heaps on the lane, handcarts, the bicycle hill 8 m off the lane (C6, C7)"
+      }
+     ]
+    },
+    {
+     "lane": "back_lanes",
+     "pieces": [
+      "f330176683.0",
+      "f421282370.9",
+      "f421426433.1",
+      "f421426433.2",
+      "f421431560.0",
+      "f706296825.0",
+      "f706296825.1",
+      "f706296825.2",
+      "f706296825.3",
+      "f706296826.0",
+      "f706296826.1",
+      "f706958406.0",
+      "f706958407.0",
+      "f706958410.0",
+      "f706958410.1",
+      "f707631692.0",
+      "f827127845.1",
+      "f827127845.2",
+      "f827127848.0",
+      "f827127848.1",
+      "f1073822887.2",
+      "f1077879619.0",
+      "f1077879619.1",
+      "f1105105917.0",
+      "f1125184850.0",
+      "f1187231843.0",
+      "f1210921927.0",
+      "f1210921928.0",
+      "f1210921928.1",
+      "f1432472294.0",
+      "f1432472295.0",
+      "f1432472296.0",
+      "f1432472297.0",
+      "f1432472608.0",
+      "f1432472608.1",
+      "f1432472608.2",
+      "f1454091853.0"
+     ],
+     "name": "the 6 m back lanes round the scrap lane (Gali Number 1, Gali Number 3, Street Number 2 and their unnamed neighbours)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1628,
+     "status": "open",
+     "oneway": false,
+     "photos_m": {
+      "carriageway": [
+       4,
+       6
+      ],
+      "clear_way": [
+       2,
+       4
+      ]
+     },
+     "tile": [
+      "15_-9"
+     ],
+     "photo": "jp02_dusk_p1 (2023-04-15, a Shahdara house lane, stands in)",
+     "rows": [
+      {
+       "part": "both edges",
+       "photos": "houses of two to four storeys, steel gates, the den block of M40 in one of them (P11-008)"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "Y1",
+    "side": "west",
+    "x": [
+     3.845,
+     3.872
+    ],
+    "y": [
+     2.118,
+     2.142
+    ],
+    "what": "the anchor, the scrap yard's hill of bicycles (JP.json places [3.86, 2.13], 8 m off f330176692.0): a walled yard with a heap 3 to 4 m high of bicycle frames, wheels and rims, a weighing scale on a tripod, sacks along the wall, a tin shed",
+    "buildings": "a one floor tin shed; scrap_bicycle_hill (B12 delta)",
+    "frontage": "a brick wall with a sliding gate",
+    "trades": [
+     "scrap"
+    ],
+    "evidence": "jp04_day_p1 (2017-11-24, stands in), block sheet JP-04 anchor; confidence low"
+   },
+   {
+    "id": "G1",
+    "side": "both",
+    "x": [
+     3.79,
+     3.93
+    ],
+    "y": [
+     2.02,
+     2.2
+    ],
+    "what": "the godown row: two and three storey godowns and houses, ground floor shutters open on heaps of metal, paper, plastic and sacks, sorters on the ground, loaded kabadi cycles and handcarts on the lane, rate boards painted on the walls",
+    "buildings": "godowns and houses, 2 to 3 floors",
+    "frontage": "shutters and yards on a 6 m earth and rubble lane",
+    "trades": [
+     "scrap",
+     "kirana",
+     "tea_stall",
+     "hardware"
+    ],
+    "evidence": "jp04_day_p1 (2017), jp04_day_p2 (2012), jp04_day_p3 (2024-10-13), C6 to C8"
+   },
+   {
+    "id": "D1",
+    "side": "both",
+    "x": [
+     3.78,
+     3.85
+    ],
+    "y": [
+     2.03,
+     2.15
+    ],
+    "what": "the back lanes behind the godowns (Street Number 2, Gali Number 1): houses of two to four storeys; the den of M40 (stairs, three floors, a roof) stands in one of them, placed by P11-008",
+    "buildings": "houses, 2 to 4 floors",
+    "frontage": "steps and gates",
+    "trades": [],
+    "evidence": "block sheet JP-04 interiors; stand-in C2"
+   },
+   {
+    "id": "V1",
+    "side": "both",
+    "x": [
+     4,
+     4.25
+    ],
+    "y": [
+     2.06,
+     2.25
+    ],
+    "what": "the Vikas Marg fronts north-east of the market: shop blocks giving way to colony flats, dust and broken verges",
+    "buildings": "blocks, 3 to 5 floors",
+    "frontage": "a broken footpath",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "jp04_day_p3 (2024-10-13, Shakarpur, stands in); confidence low"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of JP-04: the scrap yard's hill of bicycles, seen from the lane over the yard wall. Built in B12-JP04-A from scrap_bicycle_hill.",
+   "bicycle_hill": {
+    "note": "JP.json places point, 8 m from f330176692.0",
+    "at": [
+     3.86,
+     2.13
+    ],
+    "world": [
+     4481.6,
+     -1662.8
+    ]
+   },
+   "gali_name": {
+    "note": "JP.json places: the name of the path",
+    "at": [
+     3.89,
+     2.088
+    ],
+    "world": [
+     4511.6,
+     -1620.8
+    ]
+   }
+  },
+  "sightlines": [
+   {
+    "id": "hill_over_wall",
+    "what": "the top of the bicycle hill over the yard wall from jp04_bicycle_hill",
+    "band": "the lane f330176692.0 within 30 m of [3.86, 2.13]",
+    "rule": "the yard wall at most 2.2 m; no shed or tree between the lane and the heap"
+   }
+  ],
+  "wires": {
+   "_doc": "cable bundles across the lanes, a transformer on a pole at the scrap lane bend"
+  },
+  "parking": {
+   "_doc": "handcarts, loading rickshaws and tempos at the godowns; scooters at the houses"
+  },
+  "signage": {
+   "scripts": "Hindi",
+   "mix": "the layout study mix: 15 percent scrap trade boards (rates painted on walls), the rest house plates, small shop boards and posters; names from game/data/names/laxmi_nagar_back_lanes.json"
+  },
+  "trades": {
+   "_doc": "The shop trades of JP-04, each with its room net card. New trades are named tex_room_<future area>_<trade>_net and _night after the area the fronts task draws (laxmi_nagar_back_lanes), not after ito, so no rename is needed; registered by the B12 props round.",
+   "rows": [
+    {
+     "trade": "scrap",
+     "card": "tex_room_laxmi_nagar_back_lanes_scrap_net",
+     "night": "tex_room_laxmi_nagar_back_lanes_scrap_night",
+     "new": true,
+     "what": "a scrap godown: heaps of metal, paper bales and plastic sacks to the ceiling, racks of parts, a beam scale, a bare bulb; NEW",
+     "plots": [
+      "Y1",
+      "G1"
+     ]
+    },
+    {
+     "trade": "kirana",
+     "card": "tex_room_laxmi_nagar_back_lanes_kirana_net",
+     "what": "a kirana store (the JP-02 card)",
+     "plots": [
+      "G1"
+     ]
+    },
+    {
+     "trade": "hardware",
+     "card": "tex_room_hardware_net",
+     "what": "hardware and cycle parts",
+     "plots": [
+      "G1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "G1",
+      "V1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b12_delta",
+   "props": [
+    "scrap_bicycle_hill",
+    "scrap_godown_heap",
+    "kabadi_cycle_loaded"
+   ],
+   "shared": [],
+   "library": [
+    "parked_scooter",
+    "lamp_wall_bracket",
+    "kit_tank",
+    "kit_goods_sacks",
+    "plot_gate",
+    "wall_compound"
+   ],
+   "polish": [
+    "scrap_weighing_scale"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of Gali Kabadi Wali (ring jp04_gali) and of the back lanes (ring jp04_lanes), and once at the places.",
+   "props": {
+    "gali": {
+     "_doc": "per 100 m of the scrap lane, both sides",
+     "kit_goods_sacks": [
+      4,
+      10
+     ],
+     "scrap_godown_heap": [
+      2,
+      6
+     ],
+     "kabadi_cycle_loaded": [
+      1,
+      3
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "parked_moto": [
+      0,
+      2
+     ],
+     "kit_cables": [
+      3,
+      8
+     ],
+     "lamp_wall_bracket": [
+      1,
+      2
+     ],
+     "electric_pole": [
+      1,
+      2
+     ],
+     "scrap_weighing_scale": [
+      0,
+      2
+     ]
+    },
+    "lanes": {
+     "_doc": "per 100 m of the back lanes",
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "parked_moto": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      3,
+      8
+     ],
+     "kit_tank": [
+      3,
+      6
+     ],
+     "lamp_wall_bracket": [
+      1,
+      3
+     ],
+     "electric_pole": [
+      1,
+      2
+     ]
+    },
+    "once": {
+     "jp04_bicycle_hill": {
+      "scrap_bicycle_hill": [
+       1,
+       1
+      ],
+      "scrap_weighing_scale": [
+       1,
+       1
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "wall_compound": [
+       1,
+       1
+      ]
+     },
+     "jp04_mouth": {
+      "tea_stall": [
+       1,
+       1
+      ],
+      "handcart": [
+       1,
+       3
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json JP-04 rows",
+    "day": "STAND-IN day_p1 (2017, a scrap shop), day_p2 (2012, a kabadi cycle), day_p3 (2024-10-13, Shakarpur): sorters, kabadi cycles, tempos",
+    "dusk": "STAND-IN dusk_p1 (2023-04-15, a Shahdara house lane, P2-601)",
+    "night": "STAND-IN night_p1 (2024-10-12, a Laxmi Nagar lane at night, P2-601): empty, dogs",
+    "vehicles": "handcarts, loading rickshaws, tempos; Vikas Marg traffic in the east"
+   }
+  },
+  "views": {
+   "_doc": "harness/data/zone_views.json JP-04",
+   "names": [
+    "jp04_top",
+    "jp04_bicycle_hill",
+    "jp04_gali_mouth",
+    "jp04_godown_row",
+    "jp04_vikas_mouth",
+    "jp04_gali_north",
+    "jp04_den_lane",
+    "jp04_vikas_marg"
+   ]
+  },
+  "landmarks": {},
+  "uses": {
+   "missions": [
+    "M40"
+   ],
+   "life": "fixer East Delhi deals (block sheet); the M40 den (P11-008)"
+  }
+ },
+ "b12_delta": {
+  "_doc": "The one delta list of batch B12 for JP-01, JP-02, JP-03 and JP-04 (P2-601). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B12 props round with one critic batch (plan_B12.json B12-PROPS). shared: kinds already planned by another delta (b3_delta, b2_delta, pd07.delta, pd02.delta); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not. polish: the rest, rows for the golden polish batch P2-308. trades_new: the new room net cards. Every photo is found online (the owner takes none, 2026-11-28); a missing one is a labelled stand-in with a wanted (online search) line. The bake ignores this object (no zone field). Edge items the batch owns: the Laxmi Nagar station (P7-011), the Blue Line viaduct over the market (P7-009), the Vikas Marg bridge decks (pilot structure from ITO): see jp01.landmarks.",
+  "batch": "B12",
+  "task": "P2-601",
+  "zones": [
+   "JP-01",
+   "JP-02",
+   "JP-03",
+   "JP-04"
+  ],
+  "props": [
+   {
+    "kind": "pier_poster_wrap",
+    "source": "code_parametric",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "layers of paper posters pasted round a round viaduct pier to about 4 m (coaching, tuition, rooms for rent, lost phones), torn and over-pasted, a stencilled pier number on the cap; from data (pier radius, height, layers, the number); poster art from a set of art cards (registered with assets.mjs, procedural placeholder: blocks of colour and type)",
+    "photos": "STAND-IN: no dated photo of the Laxmi Nagar pier posters; jp01_day_p3 (2017-02-20, the piers under the viaduct); wanted (online search): a dated photo of posters on a Delhi Metro pier",
+    "for": "B12-JP01-A",
+    "new": true
+   },
+   {
+    "kind": "lm_water_tank_tower",
+    "source": "code_model",
+    "zones": [
+     "JP-02"
+    ],
+    "what": "a concrete overhead water tank about 20 m high: a round or polygonal tank on a frame of 6 to 8 columns with ring braces, a ladder and a railed top, weather streaks and a painted name band",
+    "photos": "STAND-IN: no free photo of the tower; wanted (online search): a dated Commons photo of a Delhi colony overhead water tank",
+    "for": "B12-JP02-A",
+    "new": true
+   },
+   {
+    "kind": "topper_photo_wall",
+    "source": "code_parametric",
+    "zones": [
+     "JP-03"
+    ],
+    "what": "a wall of flex sheets of toppers' faces in grids with rank numbers, names and the year, teachers' faces bigger at the top, two floodlights on arms; from data (rows, columns, sheet size); faces invented (art cards registered with assets.mjs, procedural placeholder: flat portraits and numbers)",
+    "photos": "jp03_night_p2 (2024-10-12, a coaching banner with teachers' photos), jp03_day_p2 (2015-11-15, stands in)",
+    "for": "B12-JP03-A",
+    "new": true
+   },
+   {
+    "kind": "scrap_bicycle_hill",
+    "source": "code_parametric",
+    "zones": [
+     "JP-04"
+    ],
+    "what": "a heap 3 to 4 m high of bicycle frames, wheels, rims and handlebars, rust and faded paint, a few whole cycles leaning at the foot; from data (footprint, height, seed) out of a small set of part meshes",
+    "photos": "STAND-IN: jp04_day_p1 (2017-11-24, a scrap shop of unstated place); wanted (online search): a dated photo of a scrap bicycle heap in India",
+    "for": "B12-JP04-A",
+    "new": true
+   },
+   {
+    "kind": "scrap_godown_heap",
+    "source": "code_parametric",
+    "zones": [
+     "JP-04"
+    ],
+    "what": "a godown front heap: metal scrap, paper bales, plastic sacks and racks of parts spilling out of a shutter onto the lane; from data (width, depth, mix)",
+    "photos": "jp04_day_p1 (2017-11-24, racks and heaps of metal parts, stands in), C6",
+    "for": "B12-JP04-D",
+    "new": true
+   },
+   {
+    "kind": "kabadi_cycle_loaded",
+    "source": "code_model",
+    "zones": [
+     "JP-04"
+    ],
+    "what": "a black roadster bicycle loaded with sacks, tubs, cardboard and paper tied on a carrier and the handlebar, parked on its stand or pushed by a kabadi wala",
+    "photos": "jp04_day_p2 (2012-04-11, Kolkata, stands in), C7",
+    "for": "B12-JP04-D",
+    "new": true
+   }
+  ],
+  "shared": [
+   {
+    "kind": "book_trestle_stall",
+    "planned": "b3_delta (chandni_chowk_galis.json)",
+    "zones": [
+     "JP-01",
+     "JP-03"
+    ],
+    "what": "the exam book stalls by the station and at the gali mouth"
+   },
+   {
+    "kind": "sharbat_cart",
+    "planned": "b2_delta (chandni_chowk_galis.json)",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "the juice cart on the market footpath"
+   },
+   {
+    "kind": "metro_stair_head",
+    "planned": "pd07.delta (chandni_chowk_galis.json)",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "the station stair heads on both footways (the station itself is P7-011)"
+   },
+   {
+    "kind": "bunting_festoon",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "JP-02"
+    ],
+    "what": "bulbs and bunting on festival nights in the chowk"
+   }
+  ],
+  "library": [
+   {
+    "kind": "parked_scooter",
+    "source": "code_model",
+    "zones": [
+     "JP-01",
+     "JP-02",
+     "JP-03",
+     "JP-04"
+    ],
+    "what": "scooters at every door"
+   },
+   {
+    "kind": "parked_auto",
+    "source": "code_model",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "the home stand queue"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "the home stand queue"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "code_model",
+    "zones": [
+     "JP-01",
+     "JP-02"
+    ],
+    "what": "cars nosed in at the shops"
+   },
+   {
+    "kind": "parked_cycle_rick",
+    "source": "code_model",
+    "zones": [
+     "JP-03"
+    ],
+    "what": "rickshaws at the gali mouth"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "JP-01",
+     "JP-03"
+    ],
+    "what": "street trees on the footpaths"
+   },
+   {
+    "kind": "lamp_wall_bracket",
+    "source": "code_model",
+    "zones": [
+     "JP-01",
+     "JP-02",
+     "JP-03",
+     "JP-04"
+    ],
+    "what": "lamps on the house walls in the lanes"
+   },
+   {
+    "kind": "kit_tank",
+    "source": "code_model",
+    "zones": [
+     "JP-01",
+     "JP-02",
+     "JP-04"
+    ],
+    "what": "the black roof water tanks"
+   },
+   {
+    "kind": "kit_goods_sacks",
+    "source": "code_model",
+    "zones": [
+     "JP-02",
+     "JP-04"
+    ],
+    "what": "sacks at the kirana and the godowns"
+   },
+   {
+    "kind": "kit_upflex",
+    "source": "code_model",
+    "zones": [
+     "JP-01",
+     "JP-03"
+    ],
+    "what": "the boards and coaching hoardings stacked up the blocks"
+   },
+   {
+    "kind": "kit_notice",
+    "source": "code_model",
+    "zones": [
+     "JP-02",
+     "JP-03"
+    ],
+    "what": "tuition and room-for-rent notices"
+   },
+   {
+    "kind": "infra_met_vb1_piers",
+    "source": "code_parametric",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "the Blue Line piers in the median (placed by P7-009)"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "JP-04"
+    ],
+    "what": "the scrap yard gate"
+   },
+   {
+    "kind": "wall_compound",
+    "source": "code_model",
+    "zones": [
+     "JP-02",
+     "JP-04"
+    ],
+    "what": "the walls round the tank and the yard"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "gali_cricket_set",
+    "source": "code_model",
+    "zones": [
+     "JP-02"
+    ],
+    "what": "stumps chalked on a wall or a crate wicket, a bat, a taped tennis ball (life prop)"
+   },
+   {
+    "kind": "milk_booth",
+    "source": "code_model",
+    "zones": [
+     "JP-02"
+    ],
+    "what": "a small steel milk booth with a token window at the mohalla mouth (brand-free)"
+   },
+   {
+    "kind": "scrap_weighing_scale",
+    "source": "code_model",
+    "zones": [
+     "JP-04"
+    ],
+    "what": "a beam scale on a tripod with iron weights"
+   },
+   {
+    "kind": "festival_cloth_gate",
+    "source": "code_parametric",
+    "zones": [
+     "JP-02"
+    ],
+    "what": "a cloth and board festival gate across a lane with bulbs (jp02_night_p1); festival nights only"
+   },
+   {
+    "kind": "momo_steamer_cart",
+    "source": "code_model",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "a momo cart with a stacked aluminium steamer (C1 stalls)"
+   },
+   {
+    "kind": "phone_cover_stall",
+    "source": "code_parametric",
+    "zones": [
+     "JP-01"
+    ],
+    "what": "a pavement stall of phone covers on a pegboard (C1 stalls)"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "coaching",
+    "area": "laxmi_nagar_vikas_marg",
+    "zone": "JP-01",
+    "card": "tex_room_laxmi_nagar_vikas_marg_coaching_net",
+    "night": "tex_room_laxmi_nagar_vikas_marg_coaching_night",
+    "what": "a coaching centre reception: a counter, toppers' photos in frames, brochures, a bench of waiting students; NEW"
+   },
+   {
+    "trade": "gym",
+    "area": "laxmi_nagar_vikas_marg",
+    "zone": "JP-01",
+    "card": "tex_room_laxmi_nagar_vikas_marg_gym_net",
+    "night": "tex_room_laxmi_nagar_vikas_marg_gym_night",
+    "what": "an upstairs gym seen from the road: racks of weights, mirrors, posters; NEW"
+   },
+   {
+    "trade": "kirana",
+    "area": "laxmi_nagar_back_lanes",
+    "zone": "JP-02",
+    "card": "tex_room_laxmi_nagar_back_lanes_kirana_net",
+    "night": "tex_room_laxmi_nagar_back_lanes_kirana_night",
+    "what": "a kirana store: shelves to the ceiling, sacks of rice and atta, biscuit packets on strings, a fridge, a counter with a scale; NEW"
+   },
+   {
+    "trade": "study_library",
+    "area": "topper_gali",
+    "zone": "JP-03",
+    "card": "tex_room_topper_gali_study_library_net",
+    "night": "tex_room_topper_gali_study_library_night",
+    "what": "a self-study library: rows of cubicles with lamps, a sign-in desk, lockers; NEW"
+   },
+   {
+    "trade": "scrap",
+    "area": "laxmi_nagar_back_lanes",
+    "zone": "JP-04",
+    "card": "tex_room_laxmi_nagar_back_lanes_scrap_net",
+    "night": "tex_room_laxmi_nagar_back_lanes_scrap_night",
+    "what": "a scrap godown: heaps of metal, paper bales and plastic sacks to the ceiling, racks of parts, a beam scale, a bare bulb; NEW"
+   }
+  ]
  }
 }

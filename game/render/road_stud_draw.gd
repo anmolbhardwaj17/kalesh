@@ -66,9 +66,15 @@ func add_tile(key: Vector2i, part: Dictionary) -> void:
 	_dirty = true
 
 
+## The last tile gone (dispose, unload_all) empties the draw at once: no camera may come to rebuild it (P2-656).
 func drop_tile(key: Vector2i) -> void:
-	if tiles.erase(key):
-		_dirty = true
+	if not tiles.erase(key):
+		return
+	_dirty = true
+	if tiles.is_empty() and mm != null:
+		_shown = 0
+		mm.instance_count = 0
+		glint.clear()
 
 
 func _process(_delta: float) -> void:
