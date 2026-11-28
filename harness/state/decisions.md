@@ -825,3 +825,6 @@ Seven area sheets, one per zone, because the seven zones have different street t
 
 ## 2026-11-28 Studs: white lane studs only on fast roads, glints keep their colour (P2-652)
 White lane and centre line studs only on motorway, trunk (NH) and decks; primary and secondary roads keep only the red left edge and amber median edge rows; undivided city centre lines get none. Glints are drawn mixed at the lens colour with the brightest channel capped, so red stays red and amber stays amber. Why: owner notes mmwzl8pob and mmwzlcp66.
+
+## 2026-11-28 Landmark night haze and fitting light (P2-655)
+The street haze ceiling (0.7) lifts to 1 at night so far landmarks fade like the city (owner mmwzmluvo); fog_disabled is removed from the street haze shaders because it disabled their FOG, so by day far heroes now take the 0.7 ceiling as designed. Floodlit landmark stone is lit from the fittings each recipe draws (fit: face turn, distance, cone), on for the Lal Mandir spires and the fort palace and barracks.

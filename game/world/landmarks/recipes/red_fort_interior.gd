@@ -45,8 +45,8 @@ const PART_NEW_M := 70.0
 const STONE_WAS := 0.134
 static var STONE_UP: float = STONE_WAS / _lum(F.RED)
 static var FLOOD := {
-	"palace": {"matte": 1.1 * STONE_UP, "marble": 0.34, "plaster": 0.08, "far": 0.45},
-	"barrack": {"matte": 0.5 * STONE_UP, "plaster": 0.22, "far": 0.3},
+	"palace": {"matte": 1.1 * STONE_UP, "marble": 0.34, "plaster": 0.08, "far": 0.45, "fit": 1.0},
+	"barrack": {"matte": 0.5 * STONE_UP, "plaster": 0.22, "far": 0.3, "fit": 1.0},
 }
 
 

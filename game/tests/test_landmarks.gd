@@ -130,8 +130,10 @@ func test_landmark_haze_shader_matches() -> void:
 		t.ok(c.find(HAZE_INC) >= 0, "every skyline shader is the one body")
 	# (P2-312 round 2) the street keeps its own fog in the fog light colour: the engine's fog toward the low sun is near
 	# white and washed the street heroes out; the air passes take the engine's fog
+	# (P2-655) and never with fog_disabled: in Godot 4.7 it drops the shader's own FOG too, so the street passes drew no
+	# haze at all (far landmarks crisp and lit over a hazed city at night, owner 2026-11-28)
 	for c: String in [street, street_far]:
-		t.ok(c.find("#define STREET") >= 0 and c.find("fog_disabled") >= 0, "the street passes draw their own fog")
+		t.ok(c.find("#define STREET") >= 0 and c.find("fog_disabled") < 0, "the street passes draw their own fog (FOG), not disabled")
 	for c: String in [air, air_far]:
 		t.ok(c.find("#define AIR") >= 0 and c.find("fog_disabled") < 0, "the air passes take the engine's own fog (colour, aerial perspective, sun scatter)")
 		t.ok(c.find("blend_mix") >= 0 and c.find("depth_draw_always") >= 0, "the air passes blend over the street ones, with depth writes")
@@ -197,3 +199,41 @@ func test_landmark_haze_density_is_the_drawing_cameras() -> void:
 	t.near(Haze.camera_density(cam, world), 0.0, 1e-9, "fog off: no haze")
 	t.near(Haze.camera_density(null, null), 0.0, 1e-9, "no camera and no world: no haze")
 	cam.free()
+
+
+## P2-655 (owner 2026-11-28: from the Red Fort at night the far temple and Jama Masjid stayed crisp): the street ceiling
+## lets go at night, so a far landmark takes the city's fog; by day it keeps the hero over the haze.
+func test_landmark_haze_no_ceiling_at_night() -> void:
+	var day := Color(0.86, 0.77, 0.62)
+	var night := Color(0.16, 0.16, 0.19)
+	t.near(Haze.night_of(day), 0.0, 1e-6, "the day's fog light colour is day")
+	t.near(Haze.night_of(night), 1.0, 1e-6, "the night preset's fog colour (light_night.tres) is night")
+	t.near(Haze.night_cap(0.7, day), 0.7, 1e-6, "day: the ceiling holds")
+	t.near(Haze.night_cap(0.7, night), 1.0, 1e-6, "night: no ceiling")
+	var d := 0.0034
+	for m: float in [1000.0, 2000.0, 3000.0]:
+		t.near(Haze.landmark_fog(m, 77.0, d, Haze.night_cap(0.7, night)), Haze.scene_fog(m, d), 1e-6, "night, %d m: the city's fog" % int(m))
+
+
+## P2-655: a part's wash comes from the uplights near its stone: lamps turned down, and lamps of another building in the
+## same box, are left out; nearest first.
+func test_flood_lamps_for_a_part() -> void:
+	var FL: GDScript = load("res://world/landmarks/flood_light.gd")
+	var box := AABB(Vector3(0, 0, 0), Vector3(100, 10, 20))
+	var verts := PackedVector3Array([Vector3(0, 0, 0), Vector3(10, 8, 0), Vector3(10, 0, 0)])
+	var fittings := [
+		[Vector3(5, 0.4, -4), Vector3(0, 0.7, 0.7)],
+		[Vector3(90, 0.4, -4), Vector3(0, 0.7, 0.7)],
+		[Vector3(8, 3.0, -1), Vector3(0, -0.9, 0.3)],
+		[Vector3(2, 0.4, -2), Vector3(0, 0.7, 0.7)],
+	]
+	var lamps: Array = FL.lamps_for(fittings, box, verts)
+	t.ok(lamps.size() == 2, "two uplights by the stone (the far building's and the downlight left out): %d" % lamps.size())
+	t.near(float(lamps[0][0]), 2.0, 0.01, "nearest first")
+	t.ok(float(lamps[0][1]) > 0.4, "the light's point a hand out of the lens along its aim")
+	t.near(float(lamps[0][7]), cos(deg_to_rad(FL.FIT_EDGE_DEG)), 0.001, "the beam's edge")
+	var opts := {}
+	FL.flood_opts(opts, 0.8, box, {"matte": 0.8, "far": 0.5}, fittings, verts)
+	t.ok(not opts.has("flood_lamps"), "without fit: the even wash")
+	FL.flood_opts(opts, 0.8, box, {"matte": 0.8, "far": 0.5, "fit": 1.0}, fittings, verts)
+	t.ok((opts.get("flood_lamps", []) as Array).size() == 2, "with fit: the part's lamps")
