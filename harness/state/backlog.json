@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T13:30:24.821Z",
+  "updated": "2026-11-28T14:01:47.935Z",
   "phases": [
     {
       "id": "P0",
@@ -26706,6 +26706,28 @@
       ],
       "created": "2026-11-28T12:43:00.800Z",
       "type": "planner"
+    },
+    {
+      "id": "P2-698",
+      "phase": "P2",
+      "title": "auto_top flake: 10 headless mesh RID errors (landmark builds on worker threads)",
+      "desc": "From P2-696's quick: auto_top failed once with 10 dummy-renderer RID errors (headless mesh_storage), passed alone with 0. Likely the same cause as P2-695 for meshes: landmarks.gd _build_on_worker makes meshes on workers while the city makes meshes on the main thread, and Godot 4.7.2's headless mesh owner is not thread safe. P2-695's builder flagged this as its follow-up.",
+      "accept": [
+        "The mesh made off the main thread is named and the headless build moved to the main thread (windowed unchanged)",
+        "flakecheck auto_top 5 of 5 with 0 console errors, twice",
+        "Full Godot suite and verify --quick green",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T14:01:47.934Z",
+      "type": "bug"
     }
   ]
 }
