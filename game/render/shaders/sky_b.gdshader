@@ -24,6 +24,11 @@ uniform vec3 cloud_shade : source_color = vec3(0.62, 0.62, 0.64);
 uniform float city_glow = 0.0;
 // linear (no source_color hint): the glow's colour on the clouds
 uniform vec3 city_glow_color = vec3(1.0, 0.55, 0.3);
+// (P2-664, owner 2026-11-28 "no warm sky glow over the city from street lighting") linear: the dome of the city's light
+// low over the skyline at night (its strength city_glow times dome_gain), a dull warm neutral of LED and sodium mixed,
+// left out of the radiance map so the ambient light of the streets keeps its cool night grey
+uniform vec3 dome_color = vec3(0.62, 0.5, 0.38);
+uniform float dome_gain = 0.15;
 uniform vec2 cloud_offset = vec2(0.0);
 
 float h12(vec2 p) {
@@ -70,6 +75,10 @@ void sky() {
 	float g = clamp(sun_ang / radians(max(glow_deg, 0.1)), 0.0, 1.0);
 	float halo = pow(1.0 - g, 1.0 / max(glow_curve, 0.01)) * glow_amount + exp(-sun_ang * 9.0) * 0.35 * glow_amount;
 	col += sun_col * sun_e * 0.35 * halo * step(-0.05, d.y);
+	if (city_glow > 0.001 && !AT_CUBEMAP_PASS) {
+		float day0 = clamp(sun_up * 4.0 + 0.3, 0.0, 1.0) * clamp(sun_e, 0.0, 1.0);
+		col += dome_color * city_glow * dome_gain * exp(-max(d.y, 0.0) * 8.0) * smoothstep(-0.04, 0.01, d.y) * (1.0 - day0);
+	}
 	// clouds: a flat layer over the city, seen through the haze near the horizon
 	if (cloud_cover > 0.001 && d.y > 0.0) {
 		vec2 uv = d.xz / (d.y + 0.06) * 0.55 + cloud_offset;
