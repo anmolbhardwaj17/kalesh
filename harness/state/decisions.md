@@ -841,3 +841,4 @@ Red beacons only on buildings 60 m or more that are the tallest within 500 m (a 
 
 ## 2026-11-28 Power lines and telecom towers (P2-658)
 Pylons and masts are placed at run time from a small committed data file (game/data/power_telecom.json, from the OSM extract through the warp onto the composite tiles), not baked. A pylon or mast gets a beacon only when its top is 45 m or more and no lamp site lies within 500 m (the owner limit, buildings included).
+- 2026-11-28, P2-650: near detail for the crowd is skinned parts on the library mannequins plus a painted face, not a new base mesh. No free human with a face is in the repo and the owner's crowd cards are still waiting. The near level ends at 8 m to hold the people GPU line.
