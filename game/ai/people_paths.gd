@@ -12,6 +12,12 @@ const GRID_L := 0.3
 ## the line between the two cells' heights where there is none (a slope), never on the nearer cell's height alone
 ## (the 0.5 m cell split by the Sis Ganj gate step held a walker 0.19 m over the paving).
 const STEP_TOL := 0.02
+## (P2-671) An edge mark: the ground between two cells is neither a slope nor one step (two risers of a stair finer than
+## the cells, a lip between cells of one height). The grid alone cannot follow it, so a walker there asks ground_ray.
+const ROUGH := -2.0
+## (P2-671) A ground ray's answer is taken within this of the grid's height (m): farther is something else under the
+## walker (a bench top, a cart's floor), not the ground the grid was made on.
+const RAY_TOL := 0.4
 
 ## Each path: {id, pts: PackedVector3Array, cum: PackedFloat32Array, len, half, ns, nl, free: PackedByteArray,
 ## occ: PackedByteArray, ys: PackedFloat32Array, ends: [[{path, end}], [{path, end}]] (joins at s 0 and at len),
@@ -34,6 +40,10 @@ var _el: Array[PackedFloat32Array] = []
 # 1 where a cell's height is the ground the world gave (a blocked cell has one too: a bollard or a parked cart stands
 # on ground), 0 where the world gave none and the height is a guess (no ground, a top too high to be ground)
 var _gk: Array[PackedByteArray] = []
+## (P2-671) The ground under a world point near height y: (x, z, y) -> float (NAN for none). Set by the owner
+## (game/ai/people.gd: a ray, street props not ground); a walker on a quad of cells with a step edge or rough ground
+## stands where it says, since cells 0.5 m apart cannot hold a stair's 0.40 m treads. Unset: the grid alone.
+var ground_ray := Callable()
 
 ## A path from its centre line. The grid starts all free and flat at the line's own heights; the owner fills it with
 ## set_cell(). `half` is the walkable half width.
@@ -223,6 +233,74 @@ static func _pair(ys: PackedFloat32Array, fr: PackedByteArray, a: int, b: int, f
 	if e >= 0.0:
 		return ys[a] if f < e else ys[b]
 	return lerpf(ys[a], ys[b], f)
+
+
+## (P2-671) The height a walker stands at on (s, lat) of a path, at world (x, z): the grid's (ground_y), or where
+## the four cells round the point have a step edge or rough ground between them, the ground ray's at (x, z). The Sis
+## Ganj gate stairs (0.40 m treads, 0.163 m risers) put two risers between some 0.5 m cells and a row of cells on a
+## riser; the grid alone held walkers 0.16 to 0.19 m off the steps there.
+func height_at(path: int, s: float, lat: float, x: float, z: float) -> float:
+	var y := ground_y(path, s, lat)
+	if not ground_ray.is_valid() or not stepped(path, s, lat):
+		return y
+	var g: float = ground_ray.call(x, z, y)
+	return g if not is_nan(g) and absf(g - y) <= RAY_TOL else y
+
+
+## (P2-671) Whether the four cells round (s, lat) have a step edge or rough ground between any two of them.
+func stepped(path: int, s: float, lat: float) -> bool:
+	var nl := _nl[path]
+	var es := _es[path]
+	var i0 := clampi(floori(s / GRID_S), 0, _ns[path] - 2)
+	var k := i0 * nl
+	if nl == 1:
+		return es[k] != -1.0
+	var j0 := clampi(floori(lat / GRID_L + float(nl - 1) * 0.5), 0, nl - 2)
+	k += j0
+	var el := _el[path]
+	return es[k] != -1.0 or es[k + 1] != -1.0 or el[k] != -1.0 or el[k + nl] != -1.0
+
+
+## (P2-671; the step finder of P2-659, pure) What lies between two cells next to each other whose ground is ya and yb,
+## `span` metres apart, asked of `ground` (fraction 0..1 of the way -> the height there, NAN for none): the fraction
+## where one step is, -1 for none (level ground, or a slope the grid follows in a straight line), or ROUGH. One step is
+## kept only when the ground is each cell's own on its side, 8 cm from the edge and at every fifth of the way.
+static func find_edge(ya: float, yb: float, span: float, ground: Callable) -> float:
+	if absf(yb - ya) <= STEP_TOL:
+		# one height at both cells: a lip or a dip between them shows at the middle
+		var ym: float = ground.call(0.5)
+		return ROUGH if not is_nan(ym) and absf(ym - (ya + yb) * 0.5) > STEP_TOL else -1.0
+	var straight := true
+	for t: float in [0.25, 0.5, 0.75]:
+		var y: float = ground.call(t)
+		if is_nan(y):
+			return -1.0
+		if absf(y - lerpf(ya, yb, t)) > STEP_TOL:
+			straight = false
+	if straight:
+		return -1.0
+	var lo := 0.0
+	var hi := 1.0
+	for n in 6:
+		var t := (lo + hi) * 0.5
+		var y: float = ground.call(t)
+		if is_nan(y):
+			return ROUGH
+		if absf(y - ya) <= absf(y - yb):
+			lo = t
+		else:
+			hi = t
+	var edge := (lo + hi) * 0.5
+	var m := 0.08 / maxf(span, 0.01)
+	var checks: Array = [[lo - m, ya], [hi + m, yb]]
+	for t: float in [0.1, 0.3, 0.5, 0.7, 0.9]:
+		if absf(t - edge) > m:
+			checks.append([t, ya if t < edge else yb])
+	for q: Array in checks:
+		var y: float = ground.call(clampf(float(q[0]), 0.0, 1.0))
+		if is_nan(y) or absf(y - float(q[1])) > STEP_TOL:
+			return ROUGH
+	return edge
 
 
 ## (P2-659) The four cells round (s, lat) for a check's report: index, height, ground known, free, step edges.
