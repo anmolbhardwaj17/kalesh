@@ -1098,3 +1098,4 @@
 {"id":"mmx0noapv","ts":"2026-11-28T16:59:55.215Z","reply":"Paused. I stopped the P2-699 builder a few minutes in. Its branch is kept, and nothing else starts until you say.","tasks":[],"triage":{"kind":"direction","replan":"RP-141"},"noPromise":"pause only"}
 {"id":"mmx0nokls","ts":"2026-11-28T17:00:08.161Z","reply":"Ok: only P2-725, the flyover deck lamps, runs now with its verifier. Then everything stays paused.","tasks":[],"triage":{"kind":"direction","replan":"RP-142"},"noPromise":"one task only"}
 {"id":"mmx0npgbr","ts":"2026-11-28T17:00:49.273Z","reply":"Listed in the terminal: P2-699, then P2-700 to P2-708.","tasks":[],"triage":{"kind":"answer"}}
+{"id":"mmx0nt4jd","ts":"2026-11-28T17:03:40.603Z","reply":"Goal prompt written in the terminal. Scope: P2-725 finishes, then P2-700 to P2-708 and P2-721 to P2-724 only.","tasks":[],"triage":{"kind":"direction","replan":"RP-143"},"noPromise":"scope only"}
