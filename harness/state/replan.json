@@ -1631,6 +1631,18 @@
         "by": "orchestrator",
         "note": "Added P2-658, map lane, priority 2, started now"
       }
+    },
+    {
+      "id": "RP-132",
+      "msg": "mmx0d7i20",
+      "text": "bro one run one buidler now, rest all in queue only other taks can wait and come in order to one builer and verofoer flow",
+      "at": "2026-11-28T12:07:27.037Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:07:27.037Z",
+        "by": "orchestrator",
+        "note": "Mode ONE BUILDER AT A TIME PLUS ONE VERIFIER on in CLAUDE.md and decisions.md; three builders paused"
+      }
     }
   ]
 }
