@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T13:01:37.764Z",
+  "updated": "2026-11-28T13:27:41.769Z",
   "phases": [
     {
       "id": "P0",
@@ -26647,12 +26647,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T12:40:07.027Z",
       "type": "bug",
-      "started": "2026-11-28T12:40:30.197Z"
+      "started": "2026-11-28T12:40:30.197Z",
+      "done": "2026-11-28T13:27:41.751Z",
+      "summary": "platform_fit flake: the parked vehicle atlas ImageTexture (VehicleModels.load_file) was built on BootPreload's Thread while the city made textures on the main thread; Godot 4.7.2's headless texture owner is not thread safe, so a texture made at the same moment logged 'Parameter \"t\" is null'. boot_preload.gd keeps the parked warm on the main thread when headless; windowed play keeps its thread. New test_boot_preload failed 4 of 4 before (parked thread ran; 1 of 24000 and 2 of 25200 textures broken in two runs), passes after. Verifier PASS on a56cb9676: flakecheck platform_fit 5/5 twice with 0 console errors, full Godot suite 566 passed, verify --quick 19/19 with 0 console errors, perf baseline p95 8.8 ms on a quiet machine.",
+      "commit": "92fc319f6"
     },
     {
       "id": "P2-696",
