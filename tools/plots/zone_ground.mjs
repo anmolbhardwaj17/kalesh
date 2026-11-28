@@ -7,6 +7,9 @@
 // A mission set zone (reach S) whose box holds only set pieces names them in its record: `walk_status: ["set"]` adds
 // that status to the walkable ones for that zone only (ROAD_RULES.md: inside a mission set the paths are set pieces,
 // walked in its mission; P2-600 PD-S1). Only 'set' may be added; closed and backdrop never count.
+// A zone whose walk is a foot layer of the signed map (final_network.json footLayers: a garden walk, a track; drawn as a
+// design line the bake fits to the paths) names it in `walk_layers: ["RL-L5"]`: that layer counts as a walkable piece of
+// LAYER_WIDTH_M for that zone only, at its own level (P2-607 RL-04, Lodhi Garden is on foot inside its walls).
 // A drive view (camera below DRIVE_EYE_M, 1.4 m in a car: the hero strips, P2-603) stands on walkable or drivable ground:
 // a piece open to cars at level 0 counts too (NH-48 is foot false). Eye views at 1.7 m keep the walkable rule.
 //
@@ -29,6 +32,16 @@ export const REACH_M = 6;
 export const WALK_STATUS = ['open', 'drive'];
 /** Statuses a zone record may add with walk_status (a mission set's own paths). */
 export const ZONE_EXTRA_STATUS = ['set'];
+/** The width (m) a named foot layer counts with (a garden walk or track; footLayers carry no width). */
+export const LAYER_WIDTH_M = 3;
+/** The foot layers a zone record names in walk_layers as walkable pieces: {id, name, pattern 'foot layer', status open, foot only}. */
+export function layerPieces(zone, footLayers) {
+  const want = Array.isArray(zone?.walk_layers) ? zone.walk_layers : [];
+  return (footLayers || []).filter((l) => want.includes(l?.id) && Array.isArray(l.pts) && l.pts.length > 1).map((l) => ({
+    id: l.id, name: l.name || '', pattern: 'foot layer', kind: l.kind, widthM: LAYER_WIDTH_M, level: Number(l.level) || 0, status: 'open',
+    access: { car: false, auto: false, scooter: false, foot: true }, pts: l.pts,
+  }));
+}
 /** A view whose camera is below this height (m) is a drive view: drivable pieces count as its ground (P2-603). */
 export const DRIVE_EYE_M = 1.5;
 
@@ -122,7 +135,7 @@ function main(argv) {
   if (!z.ok) { console.log(z.reason); return 1; }
   let net;
   try { net = JSON.parse(fs.readFileSync(path.join(ROOT, NETWORK_FILE), 'utf8')); } catch (e) { console.log(`${NETWORK_FILE}: ${String(e.message || e).split('\n')[0]}`); return 1; }
-  const rows = zoneGround(z.zone, net.pieces || [], { offset: tileOffset(ROOT) });
+  const rows = zoneGround(z.zone, [...(net.pieces || []), ...layerPieces(z.zone, net.footLayers)], { offset: tileOffset(ROOT) });
   if (a.json) console.log(JSON.stringify(rows, null, 1));
   else {
     const st = zoneStatuses(z.zone);
