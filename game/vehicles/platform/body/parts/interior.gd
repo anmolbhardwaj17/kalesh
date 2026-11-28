@@ -6,12 +6,16 @@
 ## a box each for the floor, dash, seats and headrests and a six sided wheel), levels 2 and 3 empty (past 60 m nothing
 ## shows through the glass). Built from the body file's `fittings.interior` (loft frame z, moved by `off` to pack
 ## space). Answers {levels, mounts: {seat_*, steering_wheel, eye_driver}, wheel: {c, r, n, tube}, tris: [per level]}.
+## P2-680: the dashboard and wheel of level 0 are cabin_dash.gd's; the spec key `cabin_detail` (an imported pack's code
+## cabin, the cockpit view) adds their small detail and the visors' rods, clips and mirror covers. The backrests lean
+## back (+z) as seat_pose.gd's torso.
 ## No class_name: loaded by path.
 extends RefCounted
 
 const Geo := preload("res://vehicles/platform/pack_geo.gd")
 const Sweep := preload("res://vehicles/platform/body/parts/sweep.gd")
 const Pose := preload("res://vehicles/platform/body/parts/seat_pose.gd")
+const Dash := preload("res://vehicles/platform/body/parts/cabin_dash.gd")
 
 const CLS := 4
 const COL_DASH := Color(0.13, 0.13, 0.14)
@@ -23,6 +27,8 @@ const COL_SHELF := Color(0.16, 0.16, 0.17)
 const COL_WHEEL := Color(0.05, 0.05, 0.055)
 const COL_METAL := Color(0.5, 0.5, 0.52)
 const COL_CARD := Color(0.22, 0.21, 0.2)
+## The roof lining and the visors (a light warm grey cloth).
+const COL_LINING := Color(0.6, 0.57, 0.51)
 const TUBE := 0.016
 
 
@@ -71,7 +77,8 @@ static func _seat(g: Geo, x: float, w: float, z: float, ct: float, back: float, 
 	# the cushion: its top at ct, from z - 0.2 (the front) to z + 0.28
 	g.cbox_in(Basis(Vector3.RIGHT, deg_to_rad(6.0)), Vector3(x, ct - 0.07, z + 0.03), Vector3(w, 0.14, 0.5), r, 0.6)
 	# the backrest from its foot just behind the hip
-	var b := Basis(Vector3.RIGHT, -deg_to_rad(back))
+	# leaning back (+z, as seat_pose.gd's torso; P2-680: -back leaned it forward, the headrest before the eye)
+	var b := Basis(Vector3.RIGHT, deg_to_rad(back))
 	var foot := Vector3(x, ct - 0.02, z + 0.24)
 	var up := b * Vector3.UP
 	g.cbox_in(b, foot + up * 0.32 + b * Vector3(0, 0, 0.05), Vector3(w, 0.64, 0.11), r, 0.6)
@@ -99,52 +106,14 @@ static func _full(g: Geo, spec: Dictionary, off: Vector3, wheel: Dictionary, fz:
 	g.set_paint(COL_FLOOR, CLS, 0.6)
 	g.cbox_in(Basis.IDENTITY, Vector3(0.0, fy - 0.01, (float(fzr[0]) + float(fzr[1])) * 0.5 + off.z), Vector3(float(fl.x) * 2.0, 0.02, float(fzr[1]) - float(fzr[0])), 0.0)
 	g.cbox_in(Basis.IDENTITY, Vector3(0.0, fy + 0.05, (float(fzr[0]) + 1.0) * 0.5 + off.z), Vector3(0.22, 0.1, 1.0 - float(fzr[0])), 0.03, 0.6)
-	# the dashboard: the main body, its top, the binnacle over the wheel, vents, the centre stack and console
+	# the dashboard (padded and stitched top, binnacle, vents, centre screen and stack, console) and the steering wheel
+	# (rim, hub, spokes with switch pads, column and stalks): cabin_dash.gd (P2-680). The spec's `wheel.sides` (P2-667:
+	# an imported pack's cabin takes 24, at the cockpit view's 0.5 m twelve read as a polygon; a code pack's keeps 12)
+	var full := bool(spec.get("cabin_detail", false))
+	Dash.dash(g, spec, off, wheel, fz, full)
+	Dash.wheel(g, wheel, int((spec.wheel as Dictionary).get("sides", 12)), full)
 	var D: Dictionary = spec.dash
-	var dz: Array = D.z
-	var dy: Array = D.y
-	var dx := float(D.x)
-	var z0 := float(dz[0]) + off.z
-	var z1 := float(dz[1]) + off.z
-	g.set_paint(COL_DASH, CLS, 0.75)
-	g.cbox_in(Basis.IDENTITY, Vector3(0.0, (float(dy[0]) + float(dy[1]) - 0.06) * 0.5, (z0 + z1) * 0.5), Vector3(dx * 2.0, float(dy[1]) - float(dy[0]) - 0.06, z1 - z0), 0.03, 0.5)
-	g.set_paint(COL_DASH_TOP, CLS, 0.7)
-	g.cbox_in(Basis(Vector3.RIGHT, deg_to_rad(-8.0)), Vector3(0.0, float(dy[1]) - 0.035, (z0 + z1) * 0.5 - 0.02), Vector3(dx * 2.0 - 0.04, 0.06, z1 - z0 + 0.04), 0.025, 0.5)
-	var wc: Vector3 = wheel.c
-	g.cbox_in(Basis(Vector3.RIGHT, deg_to_rad(-12.0)), Vector3(wc.x, float(dy[1]) + 0.02, z1 - 0.06), Vector3(0.34, 0.07, 0.16), 0.03, 0.5)
-	g.set_paint(Color(0.03, 0.03, 0.035), CLS, 0.5)
-	for vx: float in [-0.62, -0.1, 0.1, 0.62]:
-		g.cbox_in(Basis.IDENTITY, Vector3(vx, float(dy[1]) - 0.11, z1 + 0.003), Vector3(0.1, 0.045, 0.012), 0.004, 0.5)
-	g.set_paint(COL_DASH, CLS, 0.7)
-	g.cbox_in(Basis(Vector3.RIGHT, deg_to_rad(-15.0)), Vector3(0.0, (fy + float(dy[1])) * 0.5 - 0.06, z1 + 0.06), Vector3(0.24, float(dy[1]) - fy - 0.2, 0.14), 0.02, 0.5)
-	g.cbox_in(Basis.IDENTITY, Vector3(0.0, fy + 0.17, (z1 + fz) * 0.5 + 0.2), Vector3(0.2, 0.08, fz - z1), 0.02, 0.5)
-	# the steering wheel: rim, three spokes, hub, column
-	var n: Vector3 = wheel.n
-	var up_w := (Vector3.UP - n * Vector3.UP.dot(n)).normalized()
-	var x_w := up_w.cross(n).normalized()
-	var R := float(wheel.r)
-	g.set_paint(COL_WHEEL, CLS, 0.8)
-	var ring := []
-	var us := []
-	var vs := []
-	# the spec's `wheel.sides` (P2-667: an imported pack's cabin takes 24, at the cockpit view's 0.5 m twelve read as a
-	# polygon; a code pack's budget keeps 12)
-	var sides := int((spec.wheel as Dictionary).get("sides", 12))
-	for k in sides:
-		var a := TAU * k / float(sides)
-		var d := up_w * cos(a) + x_w * sin(a)
-		ring.append(wc + d * R)
-		us.append(d)
-		vs.append(n)
-	Sweep.sweep(g, ring, us, vs, Sweep.circle(TUBE, 6), true)
-	for a: float in [PI * 0.5, -PI * 0.5, PI]:
-		var d := up_w * cos(a) + x_w * sin(a)
-		var sp := [wc + d * 0.045 - n * 0.02, wc + d * (R - 0.01)]
-		var side := d.cross(n).normalized()
-		Sweep.sweep(g, sp, [side, side], [n, n], Sweep.rrect(0.04, 0.014, 0.005, 1))
-	g.cbox_in(Basis(x_w, up_w, n), wc - n * 0.025, Vector3(0.11, 0.09, 0.05), 0.015, 0.5)
-	g.set_paint(COL_DASH, CLS, 0.6)
-	Sweep.sweep(g, [wc - n * 0.04, wc - n * 0.26], [x_w, x_w], [up_w, up_w], Sweep.circle(0.03, 6))
+	var z1 := float((D.z as Array)[1]) + off.z
 	# pedals, the gear lever and the handbrake
 	g.set_paint(COL_METAL, CLS, 0.7)
 	var pz := float(spec.get("pedal_z", -0.82)) + off.z
@@ -165,16 +134,32 @@ static func _full(g: Geo, spec: Dictionary, off: Vector3, wheel: Dictionary, fz:
 	var pzr: Array = P.z
 	g.set_paint(COL_SHELF, CLS, 0.7)
 	g.cbox_in(Basis.IDENTITY, Vector3(0.0, float(P.y), (float(pzr[0]) + float(pzr[1])) * 0.5 + off.z), Vector3(float(P.x) * 2.0, 0.02, float(pzr[1]) - float(pzr[0])), 0.006, 0.6)
-	# sun visors and the rear view mirror under the roof's front edge
+	# sun visors and the rear view mirror under the roof's front edge: each visor a padded board on its hinge rod, the
+	# vanity mirror's cover on its face, a clip at its inner end (P2-680); the spec may give the visors' x and colour
 	var V: Dictionary = spec.get("visors", {})
 	if not V.is_empty():
 		var vy := float(V.y)
 		var vz := float(V.z) + off.z
-		g.set_paint(COL_SEAT, CLS, 0.8)
-		for vx: float in [-0.3, 0.3]:
-			g.cbox_in(Basis(Vector3.RIGHT, deg_to_rad(-12.0)), Vector3(vx, vy, vz), Vector3(0.38, 0.015, 0.16), 0.005, 0.6)
+		var vb := Basis(Vector3.RIGHT, deg_to_rad(-12.0))
+		var vcol: Color = V.get("col", COL_LINING)
+		var vxs: float = float(V.get("x", 0.3))
+		for s: float in [-1.0, 1.0]:
+			var vc := Vector3(s * vxs, vy, vz)
+			g.set_paint(vcol, CLS, 0.8)
+			g.cbox_in(vb, vc, Vector3(0.36, 0.02, 0.16), 0.008, 0.6)
+			if not full:
+				continue
+			g.set_paint(vcol.darkened(0.25), CLS, 0.7)
+			g.cbox_in(vb, vc + vb * Vector3(0.0, -0.011, 0.01), Vector3(0.2, 0.004, 0.09), 0.0)
+			# the hinge rod along the visor's front edge to its outer mount, and the clip at the inner end
+			g.set_paint(COL_WHEEL, CLS, 0.7)
+			var re := vc + vb * Vector3(0.0, 0.006, -0.075)
+			Sweep.sweep(g, [re - Vector3(s * 0.17, 0, 0), re + Vector3(s * 0.21, 0, 0)], [Vector3.UP, Vector3.UP], [Vector3.BACK, Vector3.BACK], Sweep.circle(0.006, 5))
+			g.cbox_in(Basis.IDENTITY, re + Vector3(s * 0.215, 0.008, 0.0), Vector3(0.03, 0.016, 0.03), 0.0)
+			g.cbox_in(Basis.IDENTITY, vc + Vector3(-s * 0.19, 0.012, -0.07), Vector3(0.022, 0.018, 0.02), 0.0)
 		g.set_paint(COL_WHEEL, CLS, 0.8)
 		g.cbox_in(Basis(Vector3.RIGHT, deg_to_rad(-10.0)), Vector3(0.0, vy - 0.03, vz - 0.03), Vector3(0.22, 0.06, 0.03), 0.01, 0.6)
+		g.cbox_in(Basis.IDENTITY, Vector3(0.0, vy + 0.0, vz - 0.04), Vector3(0.025, 0.04, 0.025), 0.0)
 
 
 static func _traffic(g: Geo, spec: Dictionary, off: Vector3, wheel: Dictionary, fz: float, rz: float, fx: float, rx: float,
