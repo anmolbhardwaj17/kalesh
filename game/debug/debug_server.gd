@@ -146,6 +146,7 @@ func _handle(c: DebugPeer, msg: Dictionary) -> void:
 	if method == "quit" and out.ok and not _quitting:
 		_quitting = true
 		await _frame_signal()
+		await preload("res://audio/audio_drain.gd").drain(get_tree())  # P2-691: no audio playback left at exit
 		get_tree().quit(0)
 
 

@@ -92,6 +92,7 @@ const SUITES := [
 	"res://tests/test_placement_layers.gd",
 	"res://tests/test_road_studs.gd",
 	"res://tests/test_test_dirs.gd",
+	"res://tests/test_audio_drain.gd",
 ]
 
 
