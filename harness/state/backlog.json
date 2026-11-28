@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:21:47.594Z",
+  "updated": "2026-11-28T14:24:47.055Z",
   "phases": [
     {
       "id": "P0",
@@ -26676,12 +26676,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T12:40:10.317Z",
       "type": "bug",
-      "started": "2026-11-28T13:29:04.103Z"
+      "started": "2026-11-28T13:29:04.103Z",
+      "done": "2026-11-28T14:24:47.040Z",
+      "summary": "material_audit flake at mv_doors_gali was a slow attach after a slow boot, not a missing tile: teleport tile reads are low priority pool work and queue behind the 17 landmark builds at boot. material_views.js waits for world.landmarks.pending to reach 0 before its first teleport and uses S.tilesReady (sim.js: waits while streaming moves, up to 150 s; fails after 60 s with nothing streamed). Repro scenario material_audit_busy (allOnly) holds the low priority threads 75 s: before the old 30 s wait fails with the flake's exact queue; after 'in after 45.98 s of sim'. Verifier PASS on 96c2fa53a: flakecheck material_audit 5/5 with 0 console errors, perf_baseline p95 8.5 ms at load 3.5, quick 19/19 with 0 console errors on its second run (first run: enter_exit_vehicle load timeout and scooter_top mesh RID errors, both clean alone: P2-698, P2-699).",
+      "commit": "8dde123f4"
     },
     {
       "id": "P2-697",
