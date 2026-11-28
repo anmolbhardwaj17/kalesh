@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:02:52.348Z",
+  "updated": "2026-11-28T00:11:33.144Z",
   "phases": [
     {
       "id": "P0",
@@ -24099,13 +24099,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.562Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-27T23:54:25.904Z"
+      "started": "2026-11-27T23:54:25.904Z",
+      "done": "2026-11-28T00:11:33.127Z",
+      "summary": "B12 Laxmi Nagar sheets: places jp01 to jp04 and b12_delta (6 new kinds with sources: pier poster wrap, water tank tower, topper photo wall, scrap bicycle hill, scrap godown heap, loaded kabadi cycle) held in ito.json (Laxmi Nagar is warped; B12-JP01-F draws its area); 41 facts; zone views 7 to 8 per zone on ground; 93 board views; plan_B12.json 19 tasks. Also fixes main red: districts.json RL.evening.01 to RL.evening.02 (P2-588 rows). Checked (orchestrator, merged with main): zonemap.test 27/27, zone_study 136/136, names.test 216/216, targetboard ok 60 entries, 576 frames. Blueprint MISSING by design. PR #400.",
+      "commit": "46a23fefb"
     },
     {
       "id": "P2-602",
