@@ -3,7 +3,7 @@
   "generated": "2026-11-28",
   "bakeHash": "05208bcffb9a98",
   "tiles": 389,
-  "count": 264,
+  "count": 265,
   "kinds": {
     "street_prop": 45,
     "plot_edge": 14,
@@ -13,7 +13,7 @@
     "kit_piece": 12,
     "goods": 5,
     "infra": 76,
-    "street_light": 3,
+    "street_light": 4,
     "road_furniture": 6,
     "vegetation": 17,
     "landmark": 20,
@@ -7207,6 +7207,34 @@
         "areas": {},
         "tiles": 0,
         "runtime": "galis and car-free streets"
+      },
+      "visibility": 20000,
+      "sweep": false,
+      "refs": []
+    },
+    {
+      "status": "present",
+      "variants": [],
+      "id": "lamp_deck",
+      "name": "Deck lamp: barrier pole or soffit fitting (flyovers, bridges)",
+      "kind": "street_light",
+      "defs": [
+        {
+          "file": "game/world/infra/kit_road.gd",
+          "line": 1,
+          "symbol": "_lamps, lamps_of"
+        },
+        {
+          "file": "game/render/street_lamp_place.gd",
+          "line": 1,
+          "symbol": "_decks"
+        }
+      ],
+      "usage": {
+        "count": null,
+        "areas": {},
+        "tiles": 0,
+        "runtime": "every 36 m on deck and ramp barriers (kit_road.gd LAMP_EVERY_M); hung under a deck over it"
       },
       "visibility": 20000,
       "sweep": false,
