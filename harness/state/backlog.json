@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T04:24:44.477Z",
+  "updated": "2026-11-28T04:25:11.052Z",
   "phases": [
     {
       "id": "P0",
@@ -26242,13 +26242,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T03:56:34.988Z",
       "type": "look",
       "lane": "main",
-      "started": "2026-11-28T04:01:36.070Z"
+      "started": "2026-11-28T04:01:36.070Z",
+      "done": "2026-11-28T04:25:11.031Z",
+      "summary": "Flyover night round 2: deck heads light by fill or deck with deck_gain, both ITO ramps lit end to end (far-left ramp band 0.019 to 0.052, nearest deck pool 0.052 to 0.119); rig poles beside a deck side left out (side_free) so no deck side is washed; lamp_deck catalog row. Checked (orchestrator, merged with main): full Godot suite 560 passed, clearance 0/0/0; ITO ramp night shot read. Not run: rule answers, lookproof, walk shots; left items in P2-683. PR #425.",
+      "commit": "c766b1b3e"
     },
     {
       "id": "P2-682",
