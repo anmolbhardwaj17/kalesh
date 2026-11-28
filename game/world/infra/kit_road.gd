@@ -29,6 +29,9 @@ const YELLOW := Color("#f2c230")
 ## Height of the T style kerb wall as a share of the barrier height (0.5 of 0.9 m).
 const KERB_SHARE := 0.55
 const LAMP_EVERY_M := 36.0
+## (P2-725) stations(): a side's grid STAGGER of a spacing on; MIN_GAP of a spacing from the edge's last lamp.
+const STAGGER := 0.5
+const MIN_GAP := 0.6
 ## The deck lamp: its pole on the barrier, its arm in over the carriageway, its lens under the housing (P2-673: the
 ## street lamp rig lights it there).
 const LAMP_H := 9.5
@@ -272,41 +275,71 @@ static func lamps_of(e: Dictionary, ov: Array) -> Array:
 	if style(v) == "steel" or v == "BRI-MIN":
 		return out
 	var pts := K.points(e.p, 7)
-	var walk := 0.0
-	var next := LAMP_EVERY_M * 0.4
-	for i in pts.size() - 1:
+	for st: Vector2 in stations(pts):
+		var i := int(st.x)
+		var f := st.y
 		var qa: Array = pts[i]
 		var qb: Array = pts[i + 1]
 		var a := Vector3(float(qa[0]), float(qa[1]), float(qa[2]))
 		var b := Vector3(float(qb[0]), float(qb[1]), float(qb[2]))
-		var len := Vector2(b.x - a.x, b.z - a.z).length()
-		while next < walk + len:
-			var f := (next - walk) / maxf(len, 1e-4)
-			var h := lerpf(maxf(0.05, float(qa[3]) - float(qa[1])), maxf(0.05, float(qb[3]) - float(qb[1])), f)
-			if h > 0.6:
-				var o := Vector3(float(qa[5]), 0.0, float(qa[6]))
-				var road := a.lerp(b, f)
-				var foot := road - o * 0.12 + Vector3.UP * h
-				var tip := foot - o * LAMP_ARM
-				var u := under(foot, ov, 0.4, LAMP_H + 0.5)
-				for k: float in [0.5, 1.0]:
-					if is_nan(u.x):
-						u = under(foot - o * LAMP_ARM * k, ov, LAMP_H - 1.5, LAMP_H + 0.5)
+		var h := lerpf(maxf(0.05, float(qa[3]) - float(qa[1])), maxf(0.05, float(qb[3]) - float(qb[1])), f)
+		if h > 0.6:
+			var o := Vector3(float(qa[5]), 0.0, float(qa[6]))
+			var road := a.lerp(b, f)
+			var foot := road - o * 0.12 + Vector3.UP * h
+			var tip := foot - o * LAMP_ARM
+			var u := under(foot, ov, 0.4, LAMP_H + 0.5)
+			for k: float in [0.5, 1.0]:
 				if is_nan(u.x):
-					out.append([road, foot, -o, tip - o * 0.3 + Vector3.UP * (LAMP_H + 0.3 - HEAD_DROP), 1.0, false, NAN])
-				else:
-					# the underside where the head hangs: over the carriageway where the arm's head was, else nearer the
-					# barrier (a deck over narrower than the one under: the rail deck of the Loha Pul)
-					var at := Vector3.ZERO
-					var uh := Vector2(NAN, 0.0)
-					for k: float in [1.14, 0.5, 0.0]:
-						if is_nan(uh.x):
-							at = Vector3(foot.x, road.y, foot.z) - o * (LAMP_ARM + 0.3) * k
-							uh = under(at, ov, 0.4, 40.0)
-					if not is_nan(uh.x) and uh.x - road.y >= HANG_MIN:
-						var y := uh.x - 0.45
-						out.append([road, foot, -o, Vector3(at.x, y - HEAD_DROP, at.z), clampf((y - road.y) / (LAMP_H + h), 0.45, 1.0), true, uh.x + uh.y])
-			next += LAMP_EVERY_M
+					u = under(foot - o * LAMP_ARM * k, ov, LAMP_H - 1.5, LAMP_H + 0.5)
+			if is_nan(u.x):
+				out.append([road, foot, -o, tip - o * 0.3 + Vector3.UP * (LAMP_H + 0.3 - HEAD_DROP), 1.0, false, NAN])
+			else:
+				# the underside where the head hangs: over the carriageway where the arm's head was, else nearer the
+				# barrier (a deck over narrower than the one under: the rail deck of the Loha Pul)
+				var at := Vector3.ZERO
+				var uh := Vector2(NAN, 0.0)
+				for k: float in [1.14, 0.5, 0.0]:
+					if is_nan(uh.x):
+						at = Vector3(foot.x, road.y, foot.z) - o * (LAMP_ARM + 0.3) * k
+						uh = under(at, ov, 0.4, 40.0)
+				if not is_nan(uh.x) and uh.x - road.y >= HANG_MIN:
+					var y := uh.x - 0.45
+					out.append([road, foot, -o, Vector3(at.x, y - HEAD_DROP, at.z), clampf((y - road.y) / (LAMP_H + h), 0.45, 1.0), true, uh.x + uh.y])
+	return out
+
+
+## (P2-725, owner: poles in pairs across a flyover) One edge's lamp stations [segment, share]: where it crosses a world
+## grid of x (east-west runs) or z every LAMP_EVERY_M, STAGGER on for a face looking south or west, so a deck's sides
+## and twin decks' facing sides stagger however points run or tiles cut (not the chord: drifts far out). Pure; clearance.mjs mirrors it.
+static func stations(pts: Array) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	if pts.size() < 2:
+		return out
+	var a0: Array = pts[0]
+	var a1: Array = pts[pts.size() - 1]
+	var zrun := absf(float(a1[2]) - float(a0[2])) > absf(float(a1[0]) - float(a0[0]))
+	var ax := 2 if zrun else 0
+	var phase := LAMP_EVERY_M * (STAGGER if (-float(a0[5]) if zrun else float(a0[6])) > 0.0 else 0.0)
+	var walk := 0.0
+	var last := -INF
+	for i in pts.size() - 1:
+		var qa: Array = pts[i]
+		var qb: Array = pts[i + 1]
+		var ga := float(qa[ax])
+		var gb := float(qb[ax])
+		var len := Vector2(float(qb[0]) - float(qa[0]), float(qb[2]) - float(qa[2])).length()
+		if absf(gb - ga) > 1e-5:
+			var fs: Array[float] = []
+			var k := ceili((minf(ga, gb) - phase) / LAMP_EVERY_M)
+			while phase + k * LAMP_EVERY_M < maxf(ga, gb):
+				fs.append((phase + k * LAMP_EVERY_M - ga) / (gb - ga))
+				k += 1
+			fs.sort()
+			for f: float in fs:
+				if walk + f * len - last >= LAMP_EVERY_M * MIN_GAP:
+					out.append(Vector2(i, f))
+					last = walk + f * len
 		walk += len
 	return out
 

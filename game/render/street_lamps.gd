@@ -549,3 +549,9 @@ func _decal(k: int, i: int, f: float, far := DECAL_M) -> void:
 	Meshes.place_pool(_decals[k], _heads[i], _aim[i], pool, _col[i],
 		float(tune.decalE) * night * f * (1.0 if not wall else 0.7) * (OLD_GAIN if _old[i] else 1.0))
 	Meshes.set_pool_kind(_decals[k], _spill_tex if wall else _pool_tex, wall, far)
+	if _cap.has(i):
+		# (P2-725, owner 2026-11-28: the car on a flyover deck read washed-out beige) a deck head's pool lies on its deck
+		# only: its box tops out Place.DECK_DECAL_TOP over the road, so the emission never lands on a car's body there
+		var d := _decals[k]
+		d.position.y = pool.z + (Place.DECK_DECAL_TOP - 2.0) * 0.5
+		d.size.y = Place.DECK_DECAL_TOP + 2.0

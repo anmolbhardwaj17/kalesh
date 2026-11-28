@@ -310,6 +310,34 @@ export function under(x, y, z, ov, from, to) {
   }
   return best;
 }
+/**
+ * kit_road.gd stations (P2-725): the lamp stations of one edge's points [x, y, z, top, foot, out x, out z] as
+ * [segment index, share along it], on a world grid of x (a run within 45 degrees of east and west) or z, the grid of
+ * the side facing south or west half a spacing on; at least 0.6 of a spacing apart along the edge.
+ */
+export function stations(q) {
+  const out = [];
+  if (q.length < 2) return out;
+  const zrun = Math.abs(q[q.length - 1][2] - q[0][2]) > Math.abs(q[q.length - 1][0] - q[0][0]);
+  const ax = zrun ? 2 : 0;
+  const phase = KIT_EVERY * ((zrun ? -q[0][5] : q[0][6]) > 0 ? 0.5 : 0);
+  let walk = 0;
+  let last = -Infinity;
+  for (let i = 0; i + 1 < q.length; i++) {
+    const a = q[i]; const b = q[i + 1];
+    const ga = a[ax];
+    const gb = b[ax];
+    const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    if (Math.abs(gb - ga) > 1e-5) {
+      const fs = [];
+      for (let k = Math.ceil((Math.min(ga, gb) - phase) / KIT_EVERY); phase + k * KIT_EVERY < Math.max(ga, gb); k++) fs.push((phase + k * KIT_EVERY - ga) / (gb - ga));
+      fs.sort((x, y) => x - y);
+      for (const f of fs) if (walk + f * len - last >= KIT_EVERY * 0.6) { out.push([i, f]); last = walk + f * len; }
+    }
+    walk += len;
+  }
+  return out;
+}
 const deckLamps = { placed: 0, hung: 0, leftOut: 0, throughDeck: 0, byMat: {}, worst: [] };
 for (const [file, sets] of [['tiles/infra.json', new Set(['pilot', 'rim'])], ['tiles_frame/infra.json', new Set(['frame', 'framerim'])]]) {
   if (!fs.existsSync(path.join(WORLD, file))) continue;
@@ -322,13 +350,9 @@ for (const [file, sets] of [['tiles/infra.json', new Set(['pilot', 'rim'])], ['t
       if (v.startsWith('FOB') || v === 'BRI-MIN') continue;
       const q = [];
       for (let i = 0; i + 6 < e.p.length; i += 7) q.push(e.p.slice(i, i + 7));
-      let walk = 0;
-      let next = KIT_EVERY * 0.4;
-      for (let i = 0; i + 1 < q.length; i++) {
+      for (const [i, f] of stations(q)) {
         const a = q[i]; const b = q[i + 1];
-        const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
-        while (next < walk + len) {
-          const f = (next - walk) / Math.max(len, 1e-4);
+        {
           const h = Math.max(0.05, a[3] - a[1]) + (Math.max(0.05, b[3] - b[1]) - Math.max(0.05, a[3] - a[1])) * f;
           if (h > 0.6) {
             const o = [a[5], a[6]];
@@ -356,9 +380,7 @@ for (const [file, sets] of [['tiles/infra.json', new Set(['pilot', 'rim'])], ['t
               }
             }
           }
-          next += KIT_EVERY;
         }
-        walk += len;
       }
     }
   }

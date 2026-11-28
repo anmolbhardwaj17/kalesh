@@ -324,3 +324,49 @@ func test_a_deck_lamp_under_another_deck_hangs_from_it() -> void:
 		low.append_array([100.0 + k * 20.0, 213.0, 53.0, 205.0, 2])
 	var none := Road.lamps_of(e, Road.overs({"tracks": [{"v": "RBR-U1", "b": 1, "p": low}]}))
 	t.ok(none.is_empty(), "under a deck 3 m over the road no lamp stands or hangs (%d)" % none.size())
+
+
+## P2-725 (owner 2026-11-28: "street lights are parallel to each other"): the two sides of a deck stand staggered half
+## a spacing apart, whichever way an edge's points run, and the facing sides of twin decks too.
+func test_deck_lamps_on_the_two_sides_stand_staggered() -> void:
+	const Road := preload("res://world/infra/kit_road.gd")
+	var west := []
+	var east := []
+	var east_back := []
+	for k in 12:
+		var z := -1000.0 - k * 20.0
+		# a deck running north (-z), 11 m wide: its west edge faces west, its east edge east
+		west.append_array([2315.0, 214.0, z, 214.9, 212.0, -1.0, 0.0])
+		east.append_array([2326.0, 214.0, z, 214.9, 212.0, 1.0, 0.0])
+	for k in 12:
+		east_back.append_array([2326.0, 214.0, -1220.0 + k * 20.0, 214.9, 212.0, 1.0, 0.0])
+	var w: Array = _lamp_zs(west)
+	var e: Array = _lamp_zs(east)
+	t.ok(w.size() >= 5 and e.size() >= 5, "lamps on both sides (%d, %d)" % [w.size(), e.size()])
+	var worst := INF
+	for a: float in w:
+		for b: float in e:
+			worst = minf(worst, absf(a - b))
+	t.ok(absf(worst - Road.LAMP_EVERY_M * Road.STAGGER) < 0.05, "no pair across: the nearest east lamp %.2f m along from a west one (want %.1f)" % [worst, Road.LAMP_EVERY_M * Road.STAGGER])
+	t.ok(_lamp_zs(east_back) == e, "an edge whose points run the other way keeps the same stations (%s, %s)" % [str(_lamp_zs(east_back)), str(e)])
+	# the twin deck east of it shares the median barrier: its west edge (facing west at 2326) on the other grid
+	var twin_west := []
+	for k in 12:
+		twin_west.append_array([2326.0, 214.0, -1000.0 - k * 20.0, 214.9, 212.0, -1.0, 0.0])
+	t.ok(_lamp_zs(twin_west) == w, "the facing sides of twin decks stand staggered too")
+	var gaps := []
+	var even := true
+	for i in range(1, w.size()):
+		gaps.append(snappedf(float(w[i]) - float(w[i - 1]), 0.01))
+		even = even and absf(float(gaps[-1]) - Road.LAMP_EVERY_M) < 0.05
+	t.ok(even, "one side's lamps LAMP_EVERY_M apart (%s)" % str(gaps))
+
+
+## The z of each deck kit lamp's pole foot of one edge's points, sorted (P2-725).
+static func _lamp_zs(p: Array) -> Array:
+	const Road := preload("res://world/infra/kit_road.gd")
+	var out := []
+	for l: Array in Road.lamps_of({"v": "FLY-T1", "k": "d", "p": p}, []):
+		out.append(snappedf((l[1] as Vector3).z, 0.01))
+	out.sort()
+	return out
