@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:01:49.073Z",
+  "updated": "2026-11-28T00:02:19.430Z",
   "phases": [
     {
       "id": "P0",
@@ -25605,6 +25605,29 @@
       "attempts": 0,
       "notes": [],
       "created": "2026-11-28T00:01:45.650Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-660",
+      "phase": "P2",
+      "title": "Play button still opens the Baleno: the launcher passes --vehicle=hatch_balloono over the new default",
+      "desc": "Owner 2026-11-28: 'bro also i dont see that mercedes as my car in game'. P2-568 made the Sultan the game's default, but playcopy.mjs PLAY_START passes --vehicle=hatch_balloono and --vehicle wins. The plain Play now passes --vehicle=sedan_sultan; the Baleno stays a choice. Pillar: The city opens up.",
+      "accept": [
+        "playcopy.test passes with the plain Play args ending --vehicle=sedan_sultan",
+        "npm run play's printed args name sedan_sultan",
+        "The play copy holds sedan_sultan.glb",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "orchestrator",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T00:02:19.429Z",
       "type": "bug"
     }
   ]
