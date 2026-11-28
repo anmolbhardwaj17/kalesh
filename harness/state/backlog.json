@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T18:10:43.461Z",
+  "updated": "2026-11-28T18:10:53.061Z",
   "phases": [
     {
       "id": "P0",
@@ -27547,15 +27547,22 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
-      "attempts": 1,
+      "status": "doing",
+      "attempts": 2,
       "notes": [
         "Owner 2026-11-28: do this later, not now. Queued, not started.",
         "attempt 1 failed: Loha Pul deck poles at 2717.9,-5249.7 and 2700.1,-5248.8 go through the rail bed (clearance 2 railbed, 0 before); pier at 1738,3534 same class; under() probes miss sideways decks"
       ],
       "created": "2026-11-28T14:37:20.319Z",
       "type": "bug",
-      "started": "2026-11-28T17:00:12.608Z"
+      "started": "2026-11-28T18:10:53.061Z",
+      "approaches": [
+        {
+          "attempt": 2,
+          "approach": "Keep the stagger and decal fix; probe the whole pole column and footprint sideways for any structure above (rail bed, pier, deck) and drop or hang the lamp, gated by clearance.mjs at 0",
+          "at": "2026-11-28T18:10:53.061Z"
+        }
+      ]
     }
   ]
 }
