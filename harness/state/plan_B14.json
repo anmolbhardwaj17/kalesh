@@ -1,0 +1,558 @@
+{
+ "_doc": "Draft plan of batch B14 (SS-01 AIIMS gates and the Seva hospital, SS-02 Fauji Market and Rajdhani Haat, SS-03 Nalini Nagar Market, SS-07 Rangrez Gali, RL-03 Nawab Market) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-609 (part 2; part 1 P2-608) for the planner to add two batches ahead. Studies: harness/data/blueprints/india_gate_kartavya_path.json places ss01, ss02, ss03, ss07, rl03 and the batch delta b14_delta, held there (no drawn area for any of the five; the places add nothing to the bake, so studygate prints READY) until the fronts tasks draw aiims_gates, fauji_haat, nalini_nagar_market, rangrez_gali and nawab_market and move them. Pilot set: none of the five is in it, so the fronts tasks wait for P2-581 (beyond the pilot) and P2-213. All five zones are reach A: fronts, anchor, dressing, life each; SS-01 to SS-03 also serve P7-003 (South spine for Act 2). Interiors (Seva hospital lobby, ward and billing office; the haat food court; the Nawab Market cafe) come with their missions (M20, M43, M48, M19, M26), not here. Target frames: SS-01 dusk, SS-02 night, SS-03 dusk, SS-07 night and RL-03 night carry labelled stand-ins with wanted lines (online search only). Owner picks: Safdarjung Hospital's east gate in B14-SS01-A, INA market as the Fauji Market lanes in B14-SS02-F, Lodhi Colony street art in B14-SS07-A, Nawab Market like Khan Market in B14-RL03-A; Safdarjung Tomb is outside our streets (ss03.landmarks). Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json SS-01, SS-02, SS-03, SS-07, RL-03; board views ss01_ to ss07_ and rl03_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B14",
+ "task": "P2-609",
+ "made": "2026-11-28",
+ "zones": [
+  "SS-01",
+  "SS-02",
+  "SS-03",
+  "SS-07",
+  "RL-03"
+ ],
+ "estimate_h": {
+  "props": [
+   3,
+   4.5
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    2.5,
+    3.5
+   ],
+   "anchor": [
+    1.5,
+    3.25
+   ],
+   "dressing": [
+    1.5,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.5
+   ]
+  },
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   3,
+   4
+  ],
+  "_note": "from the PD-02 pace and the B6, B8, B11 and B24 plans; the props round carries six kinds plus eight room cards and the mural art ids; the SS-01 anchor (Gate 1, the Safdarjung gate, the Seva canopy) and the SS-07 anchor (six painted walls) sit at the top of the anchor range",
+  "total": [
+   43,
+   69.75
+  ]
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-PROPS",
+   "type": "prop",
+   "title": "B14 delta props round: hospital front, waiting mats, haat stall, banyan, clothes rail, painted end wall, eight room cards, one critic batch",
+   "desc": "Batch B14 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/india_gate_kartavya_path.json b14_delta.props by their what lines and photos: kit_hospital_front, pavement_wait_mats, haat_stall_thatch (with the thatched gate variant), veg_tree_banyan (clothes on hangers option), garment_rack_rail and mural_end_wall (art by id tex_mural_<name>, registered with assets.mjs as owner art requests; a procedural flat colour placeholder until the art arrives; our own art, never a copy of a real mural). The eight new room cards of b14_delta.trades_new, net and night (photocopy, lab, lodge for aiims_gates; craft, food_counter, provisions for fauji_haat; trinkets for nalini_nagar_market; records for nawab_market), registered with assets.mjs. Shared kinds come from their own deltas (bunting_festoon pd02, bazaar_gate_arch and led_string_facade b24, dhaba_bench_set, pavement_goods_mat and sharbat_cart b2, jewellery_display_board b5, book_trestle_stall b3, parked_delivery_scooter b22). No placement here. Wanted photos named in b14_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model or build file each; node harness/bin/asset_library.mjs lists them (output pasted); the eight room cards and the tex_mural_ art ids are registered (assets.mjs list output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage (and kit_hospital_front, veg_tree_banyan and mural_end_wall at 10 m) in day and night light and read, with the fixed view it is judged in later named per kind (kit_hospital_front ss01_seva_lobby, pavement_wait_mats ss01_pavement, haat_stall_thatch ss02_haat_gate, veg_tree_banyan ss03_banyan, garment_rack_rail ss03_clothes_lane, mural_end_wall ss07_woman_mural); self-scores of the changed pieces with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-609"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS01-F",
+   "zone": "SS-01",
+   "type": "area",
+   "title": "SS-01 fronts and ground: the AIIMS wall on Aurobindo Marg, the west kerb chemists row, the Seva hospital block, the drawn area aiims_gates",
+   "desc": "Ground and edges of SS-01 from harness/data/blueprints/india_gate_kartavya_path.json ss01 (plots, section, sightlines). First: draw the area aiims_gates in harness/data/areas/areas.geojson, move the place ss01 into harness/data/blueprints/aiims_gates.json with its facts (ss01_*) into aiims_gates_layout_facts.json (zones SS-01), rename aiims_gates_layout_study.md to aiims_gates_layout.md, point zone_views.json SS-01, its board views and the target board entry at the new area. Merge main first; bake once at the end on the composite. Then the cream AIIMS boundary wall (wall_compound) with Gate 1 at [-1.628, -3.82], the campus blocks behind it, the two and three storey chemists and lodges row on the west kerb service lanes, the Seva hospital block (kit_hospital_front, 5 storeys) on the colony road at [-1.3, -3.78], the Safdarjung blocks west of the box. Facts measured here: ss01_gate1_on_kerb.",
+   "accept": [
+    "studygate status SS-01 prints blueprint ok for aiims_gates (output pasted); the bake runs clean; fact ss01_gate1_on_kerb measured and its check set",
+    "Fixed views ss01_gate1, ss01_chemists, ss01_seva_lobby, ss01_flyover shot in day and night (zone_views.js zone=SS-01) and read against the target frames of the zone",
+    "zone_ground --zone SS-01 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS01-A",
+   "zone": "SS-01",
+   "type": "landmark",
+   "title": "SS-01 anchor: Gate 1 and the pavement of waiting families; the Safdarjung Hospital east gate (owner pick)",
+   "desc": "Anchor of SS-01 from harness/data/blueprints/india_gate_kartavya_path.json ss01.anchors and sightlines: Gate 1: the iron gate and guard hut in the plaster wall, the yellow kerb line and cone row, the waiting pavement 60 m either side (pavement_wait_mats in clusters, no faces: respect rule); the Safdarjung Hospital east gate at OSM node/5595955621 [-1.718, -4.026] with the glass block and honeycomb canopy behind (kit_hospital_front); the Seva hospital canopy and ambulance bay. Facts measured here: ss01_waiting_pavement, ss01_safdarjung_opposite.",
+   "accept": [
+    "Fixed views ss01_gate1, ss01_pavement, ss01_safdarjung_gate shot in day, dusk and night and read; the anchor reads as in the zone's target frames; close views at 1.5 to 3 m and 10 m of the anchor read (no floating parts, no seams)",
+    "Facts ss01_waiting_pavement, ss01_safdarjung_opposite measured (placement report harness/reports/zones/SS-01_placement.json) and their checks set; the sightlines of ss01 open (output pasted)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-SS01-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS01-D",
+   "zone": "SS-01",
+   "type": "area",
+   "title": "SS-01 dressing: the waiting pavement, tapris, chemist flex and glow boxes, hospital boards by the counts",
+   "desc": "Dressing of SS-01 by ss01.per100m (rings ss01_pavement and ss01_west_kerb, once groups ss01_gate1, ss01_seva_lobby, ss01_night_shelter): pavement_wait_mats, plot_cart_tea, kit_flex, kit_glow, kit_notice, traffic_cone rows, trees over the wall; the langar van and the shelter porta cabins are P2-308 rows (plot_cart_tea and plot_site_hut stand in). Every kind outside set PD-01 is on b14_delta.",
+   "accept": [
+    "zone_report --zone SS-01 counts inside the per100m ranges of ss01 for both rings and every once group (output pasted)",
+    "Fixed views ss01_pavement, ss01_chemists, ss01_metro_gate shot in day and read: the counts look as in the zone's photos, nothing floating or through a body, no stall or car on a lane its facts keep clear",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS01-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS01-L",
+   "zone": "SS-01",
+   "type": "area",
+   "title": "SS-01 life: the waiting families seated, guards at the gates, ambulances in bursts on the kerb lane, the foot subway walk",
+   "desc": "Life of SS-01 by zone_views.json SS-01 rows (row10 ranges): a traffic zone with the waiting families as seated walkers along the wall (no crowd of faces), guards and autos at Gate 1 and the Seva door, ambulances (traffic_ambulance) in bursts on the kerb lane, walkers through the foot subway SS-L1 (fact ss01_subway_from_gate).",
+   "accept": [
+    "zone_people.js and zone_life.js for SS-01 green: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views ss01_gate1, ss01_pavement, ss01_seva_lobby shot at 15:00 and 19:00 and read: people where the photos have them, none through a wall, stall or car",
+    "A walk through the subway SS-L1 between its stair heads (fact ss01_subway_from_gate) by real inputs, log pasted",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS01-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS02-F",
+   "zone": "SS-02",
+   "type": "area",
+   "title": "SS-02 fronts and ground: the haat wall and stall rows, the Fauji Market two storey block and covered lanes, the drawn area fauji_haat",
+   "desc": "Ground and edges of SS-02 from harness/data/blueprints/india_gate_kartavya_path.json ss02 (plots, section, sightlines). First: draw the area fauji_haat in harness/data/areas/areas.geojson, move the place ss02 into harness/data/blueprints/fauji_haat.json with its facts (ss02_*) into fauji_haat_layout_facts.json (zones SS-02), rename fauji_haat_layout_study.md to fauji_haat_layout.md, point zone_views.json SS-02, its board views and the target board entry at the new area. Merge main first; bake once at the end on the composite. Then the woven painted haat wall on the front lane, the one storey stall rows of the craft lanes (haat_stall_thatch), the Fauji Market block of two storeys with 3 to 4 m plots and its lane roof (stall_tarp until kit_covered_market_roof), the gate at [-1.46, -3.36]; the Barapullah deck and ramps stay as they are (level 1). Facts measured here: ss02_fauji_market_at.",
+   "accept": [
+    "studygate status SS-02 prints blueprint ok for fauji_haat (output pasted); the bake runs clean; fact ss02_fauji_market_at measured and its check set",
+    "Fixed views ss02_haat_walk, ss02_fauji_lanes, ss02_market_back, ss02_aurobindo shot in day and night (zone_views.js zone=SS-02) and read against the target frames of the zone",
+    "zone_ground --zone SS-02 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS02-A",
+   "zone": "SS-02",
+   "type": "landmark",
+   "title": "SS-02 anchor: the thatched gate of Rajdhani Haat and the food court seats (hub)",
+   "desc": "Anchor of SS-02 from harness/data/blueprints/india_gate_kartavya_path.json ss02.anchors and sightlines: the thatched gate (haat_stall_thatch gate variant, 6 m, banners) at [-1.7, -3.34] with the court in front and the red name arch (bazaar_gate_arch); the food court seats (the hub) at [-1.5, -3.4]: benches and tables under a roof with counters on three sides (dhaba_bench_set). Facts measured here: ss02_haat_gate_at, ss02_food_court_hub.",
+   "accept": [
+    "Fixed views ss02_haat_gate, ss02_food_court, ss02_top shot in day, dusk and night and read; the anchor reads as in the zone's target frames; close views at 1.5 to 3 m and 10 m of the anchor read (no floating parts, no seams)",
+    "Facts ss02_haat_gate_at, ss02_food_court_hub measured (placement report harness/reports/zones/SS-02_placement.json) and their checks set; the sightlines of ss02 open (output pasted)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-SS02-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS02-D",
+   "zone": "SS-02",
+   "type": "area",
+   "title": "SS-02 dressing: craft stalls, bunting, hung goods, market sacks and cartons by the counts",
+   "desc": "Dressing of SS-02 by ss02.per100m (rings ss02_haat and ss02_market, once groups ss02_haat_gate and ss02_food_court): haat_stall_thatch rows, bunting_festoon, kit_goods_rack (craft_goods_hung is a P2-308 row), kit_goods_sacks and kit_goods_cartons at the market fronts, trees. Every kind outside set PD-01 is on b14_delta.",
+   "accept": [
+    "zone_report --zone SS-02 counts inside the per100m ranges of ss02 for both rings and every once group (output pasted)",
+    "Fixed views ss02_craft_lane, ss02_haat_walk, ss02_fauji_lanes shot in day and read: the counts look as in the zone's photos, nothing floating or through a body, no stall or car on a lane its facts keep clear",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS02-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS02-L",
+   "zone": "SS-02",
+   "type": "area",
+   "title": "SS-02 life: families walking the haat, shoppers in the covered lanes, no cars inside",
+   "desc": "Life of SS-02 by zone_views.json SS-02 rows (row10 ranges): walkers in the haat and market lanes, thicker at dusk; autos and the car park at the gate; no car on the haat or market lanes (fact ss02_no_cars_inside).",
+   "accept": [
+    "zone_people.js and zone_life.js for SS-02 green: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views ss02_haat_gate, ss02_craft_lane, ss02_fauji_lanes shot at 15:00 and 19:00 and read: people where the photos have them, none through a wall, stall or car",
+    "No car spawned on the haat or Fauji Market lanes over a 120 s run (log pasted)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS02-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS03-F",
+   "zone": "SS-03",
+   "type": "area",
+   "title": "SS-03 fronts and ground: the colony market blocks of 2 and 3 storeys, Lane D fronts, the halt corner, the drawn area nalini_nagar_market",
+   "desc": "Ground and edges of SS-03 from harness/data/blueprints/india_gate_kartavya_path.json ss03 (plots, section, sightlines). First: draw the area nalini_nagar_market in harness/data/areas/areas.geojson, move the place ss03 into harness/data/blueprints/nalini_nagar_market.json with its facts (ss03_*) into nalini_nagar_market_layout_facts.json (zones SS-03), rename nalini_nagar_market_layout_study.md to nalini_nagar_market_layout.md, point zone_views.json SS-03, its board views and the target board entry at the new area. Merge main first; bake once at the end on the composite. Then the market and colony blocks of 2 to 3 storeys with 3 to 5 m shop plots and painted shutters on the bazaar street and Lane D, the government quarters east of Lane D, the halt board at the north-west corner. Facts measured here: ss03_low_blocks, ss03_halt_corner.",
+   "accept": [
+    "studygate status SS-03 prints blueprint ok for nalini_nagar_market (output pasted); the bake runs clean; fact ss03_low_blocks measured and its check set",
+    "Fixed views ss03_market_mouth, ss03_lane_d, ss03_cross_road, ss03_halt_corner shot in day and night (zone_views.js zone=SS-03) and read against the target frames of the zone",
+    "zone_ground --zone SS-03 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS03-A",
+   "zone": "SS-03",
+   "type": "landmark",
+   "title": "SS-03 anchor: the banyan in the middle with clothes hanging from it, and the yellow gate arch",
+   "desc": "Anchor of SS-03 from harness/data/blueprints/india_gate_kartavya_path.json ss03.anchors and sightlines: veg_tree_banyan at [-2.7, -3.18] with clothes on hangers from its lower branches, its round platform, the tea kiosk and juice carts round it; the yellow gate arch (bazaar_gate_arch) at the north mouth. Facts measured here: ss03_banyan_at.",
+   "accept": [
+    "Fixed views ss03_banyan, ss03_west_link, ss03_market_mouth shot in day, dusk and night and read; the anchor reads as in the zone's target frames; close views at 1.5 to 3 m and 10 m of the anchor read (no floating parts, no seams)",
+    "Facts ss03_banyan_at measured (placement report harness/reports/zones/SS-03_placement.json) and their checks set; the sightlines of ss03 open (output pasted)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-SS03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS03-D",
+   "zone": "SS-03",
+   "type": "area",
+   "title": "SS-03 dressing: clothes rails, tarpaulin stalls, trinket racks, the pavement sellers by the counts",
+   "desc": "Dressing of SS-03 by ss03.per100m (rings ss03_bazaar and ss03_lane_d, once groups ss03_banyan and ss03_market_mouth): garment_rack_rail and stall_tarp on both footways leaving a 3 to 5 m lane (fact ss03_stall_lane_width), jewellery_display_board, kit_board, led_string_facade and pavement_goods_mat on Lane D, scooters. Every kind outside set PD-01 is on b14_delta.",
+   "accept": [
+    "zone_report --zone SS-03 counts inside the per100m ranges of ss03 for both rings and every once group (output pasted)",
+    "Fixed views ss03_clothes_lane, ss03_banyan, ss03_lane_d shot in day and read: the counts look as in the zone's photos, nothing floating or through a body, no stall or car on a lane its facts keep clear",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS03-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS03-L",
+   "zone": "SS-03",
+   "type": "area",
+   "title": "SS-03 life: the packed shopping crowd and haggling at the stalls, handcarts, no cars by day",
+   "desc": "Life of SS-03 by zone_views.json SS-03 rows (row10 ranges): a dense crowd on the bazaar street from midday to 21:00 with haggling at the stalls, handcarts, no car on the bazaar street from 9 am to 9 pm, scooters and e-rickshaws on the colony roads.",
+   "accept": [
+    "zone_people.js and zone_life.js for SS-03 green: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views ss03_clothes_lane, ss03_market_mouth, ss03_west_link shot at 15:00 and 19:00 and read: people where the photos have them, none through a wall, stall or car",
+    "No car on the bazaar street between 09:00 and 21:00 game time over a 120 s run (log pasted)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS07-F",
+   "zone": "SS-07",
+   "type": "area",
+   "title": "SS-07 fronts and ground: the three storey flat blocks with central arches, grass strips and painted kerbs, the drawn area rangrez_gali",
+   "desc": "Ground and edges of SS-07 from harness/data/blueprints/india_gate_kartavya_path.json ss07 (plots, section, sightlines). First: draw the area rangrez_gali in harness/data/areas/areas.geojson, move the place ss07 into harness/data/blueprints/rangrez_gali.json with its facts (ss07_*) into rangrez_gali_layout_facts.json (zones SS-07), rename rangrez_gali_layout_study.md to rangrez_gali_layout.md, point zone_views.json SS-07, its board views and the target board entry at the new area. Merge main first; bake once at the end on the composite. Then the government flat blocks of three storeys (8 to 9 m, 20 to 40 m long, central arches 3 m wide, balconies, air conditioners) set 6 to 10 m back behind a grass strip and the kerb, no boundary wall, plain plaster east of x -0.3 and behind the service lane (building set government_quarters); the end walls on the gali left as mural_end_wall slots. Facts measured here: ss07_three_storeys.",
+   "accept": [
+    "studygate status SS-07 prints blueprint ok for rangrez_gali (output pasted); the bake runs clean; fact ss07_three_storeys measured and its check set",
+    "Fixed views ss07_north_mouth, ss07_lace_arch, ss07_back_lane, ss07_crossing_drive shot in day and night (zone_views.js zone=SS-07) and read against the target frames of the zone",
+    "zone_ground --zone SS-07 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS07-A",
+   "zone": "SS-07",
+   "type": "landmark",
+   "title": "SS-07 anchor: the woman three storeys tall, the five painted walls of the photos, the gateman's hut of Chhota Phatak",
+   "desc": "Anchor of SS-07 from harness/data/blueprints/india_gate_kartavya_path.json ss07.anchors and sightlines: mural_end_wall at [-0.385, -3.06] on block M1 with tex_mural_woman (our own art); the lace block S1, the pink silhouette block E1, the orange faces and teal birds blocks E2 and the bird round a tree T1, each with its own art id; the gateman's hut at [-0.37, -3.225] (plot_guard_hut until the P11-009 crossing kit); owner pick Lodhi Colony street art. Facts measured here: ss07_woman_mural_at, ss07_crossing_south.",
+   "accept": [
+    "Fixed views ss07_woman_mural, ss07_lace_arch, ss07_pink_block, ss07_bird_tree shot in day, dusk and night and read; the anchor reads as in the zone's target frames; close views at 1.5 to 3 m and 10 m of the anchor read (no floating parts, no seams)",
+    "Facts ss07_woman_mural_at, ss07_crossing_south measured (placement report harness/reports/zones/SS-07_placement.json) and their checks set; the sightlines of ss07 open (output pasted)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-SS07-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS07-D",
+   "zone": "SS-07",
+   "type": "area",
+   "title": "SS-07 dressing: cars along the kerb, trees, lamps, municipal plates and notices, iron gates in the arches by the counts",
+   "desc": "Dressing of SS-07 by ss07.per100m (rings ss07_gali and ss07_lane, once groups ss07_woman_mural, ss07_north_mouth and ss07_gateman_hut): mural_end_wall on the remaining block ends, parked cars, lamp poles, neem and peepal, kit_ac, kit_notice, plot_gate in the arches, the corner shop and tea stall at the north mouth; no stall or cart on the gali (fact ss07_no_shops_on_gali); the striped kerb and the monkeys are P2-308 rows. Every kind outside set PD-01 is on b14_delta.",
+   "accept": [
+    "zone_report --zone SS-07 counts inside the per100m ranges of ss07 for both rings and every once group (output pasted)",
+    "Fixed views ss07_north_mouth, ss07_woman_mural, ss07_back_lane shot in day and read: the counts look as in the zone's photos, nothing floating or through a body, no stall or car on a lane its facts keep clear",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS07-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-SS07-L",
+   "zone": "SS-07",
+   "type": "area",
+   "title": "SS-07 life: a quiet residents' street, a few photographers at the walls, cars and autos passing; the M43 chase clear",
+   "desc": "Life of SS-07 by zone_views.json SS-07 rows (row10 ranges): residents and a few people photographing the walls by day, a few walkers at dusk, near empty at night; cars along the kerb, an auto or taxi passing, a delivery scooter; the M43 chase line from Chhota Phatak up the gali stays clear (no parked car across it).",
+   "accept": [
+    "zone_people.js and zone_life.js for SS-07 green: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views ss07_woman_mural, ss07_lace_arch, ss07_crossing_drive shot at 15:00 and 19:00 and read: people where the photos have them, none through a wall, stall or car",
+    "An auto driven by real inputs from ss07_crossing_drive north through the box without a stop (the M43 line), log pasted",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS07-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-RL03-F",
+   "zone": "RL-03",
+   "type": "area",
+   "title": "RL-03 fronts and ground: the two storey U of shop blocks with covered walks, the paved lanes, the car park, the drawn area nawab_market",
+   "desc": "Ground and edges of RL-03 from harness/data/blueprints/india_gate_kartavya_path.json rl03 (plots, section, sightlines). First: draw the area nawab_market in harness/data/areas/areas.geojson, move the place rl03 into harness/data/blueprints/nawab_market.json with its facts (rl03_*) into nawab_market_layout_facts.json (zones RL-03), rename nawab_market_layout_study.md to nawab_market_layout.md, point zone_views.json RL-03, its board views and the target board entry at the new area. Merge main first; bake once at the end on the composite. Then the two storey blocks (8 to 9 m, plots 3 to 5 m, glass below, plaster above, roof tanks) round the middle lane and its arms with covered walks (kit_arcade) and paver blocks wall to wall, the car park as open asphalt at the court edge, the bungalow hedges round it (building set government_colony_market); true scale here (OSM way/80442501). Facts measured here: rl03_two_storeys.",
+   "accept": [
+    "studygate status RL-03 prints blueprint ok for nawab_market (output pasted); the bake runs clean; fact rl03_two_storeys measured and its check set",
+    "Fixed views rl03_middle_lane, rl03_east_arm, rl03_back_lane, rl03_bharti_marg shot in day and night (zone_views.js zone=RL-03) and read against the target frames of the zone",
+    "zone_ground --zone RL-03 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-RL03-A",
+   "zone": "RL-03",
+   "type": "landmark",
+   "title": "RL-03 anchor: the middle lane of the U with its stacked boards and lit glass, and the cafe with seats (hub)",
+   "desc": "Anchor of RL-03 from harness/data/blueprints/india_gate_kartavya_path.json rl03.anchors and sightlines: the middle lane fronts at [-0.323, -1.346]: lit glass boutiques, boards stacked up the facades (kit_stack, kit_upboards, kit_glow), the old book shop with its painted board; the cafe at the north end [-0.356, -1.322] with tables under an awning (plot_bench until cafe_bistro_set); owner pick Nawab Market like Khan Market; no real shop names (game/data/names/nawab_market.json). Facts measured here: rl03_cafe_hub_at, rl03_middle_lane_on_foot.",
+   "accept": [
+    "Fixed views rl03_middle_lane, rl03_cafe_hub, rl03_top shot in day, dusk and night and read; the anchor reads as in the zone's target frames; close views at 1.5 to 3 m and 10 m of the anchor read (no floating parts, no seams)",
+    "Facts rl03_cafe_hub_at, rl03_middle_lane_on_foot measured (placement report harness/reports/zones/RL-03_placement.json) and their checks set; the sightlines of rl03 open (output pasted)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B14-RL03-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-RL03-D",
+   "zone": "RL-03",
+   "type": "area",
+   "title": "RL-03 dressing: the jammed car park, planters, boards, air conditioners and cables by the counts",
+   "desc": "Dressing of RL-03 by rl03.per100m (rings rl03_lane and rl03_court, once groups rl03_cafe_hub, rl03_book_shop, rl03_car_park_mouth): planters, kit_ac, kit_awning, led_string_facade, parked cars nose to tail, cones at the mouth (valet_stand is a P2-308 row), shade trees; no cart or hawker in the lanes (fact rl03_car_park_jammed). Every kind outside set PD-01 is on b14_delta.",
+   "accept": [
+    "zone_report --zone RL-03 counts inside the per100m ranges of rl03 for both rings and every once group (output pasted)",
+    "Fixed views rl03_car_park, rl03_east_arm, rl03_back_lane shot in day and read: the counts look as in the zone's photos, nothing floating or through a body, no stall or car on a lane its facts keep clear",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-RL03-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-RL03-L",
+   "zone": "RL-03",
+   "type": "area",
+   "title": "RL-03 life: slow shoppers and cafe sitters, drivers waiting by the cars, no car in the middle lane",
+   "desc": "Life of RL-03 by zone_views.json RL-03 rows (row10 ranges): shoppers, cafe sitters and shop staff in the lanes, peak late afternoon to evening, drivers waiting in the car park, delivery scooters at the doors; no car in the middle lane (fact rl03_middle_lane_on_foot).",
+   "accept": [
+    "zone_people.js and zone_life.js for RL-03 green: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views rl03_middle_lane, rl03_cafe_hub, rl03_car_park shot at 15:00 and 19:00 and read: people where the photos have them, none through a wall, stall or car",
+    "No car spawned on the market lanes over a 120 s run (log pasted)",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-RL03-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-LIGHTS",
+   "type": "area",
+   "title": "B14 lights by the hour: lit hospital gates and wards, the haat till 22:00, stall bulbs and fairy lights, a dark mural colony, the lit Nawab Market glass",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): SS-01 the gate and tapri lamps, lit ward windows and the Seva canopy, the waiting pavement in lamp pools all night; SS-02 the haat stalls and food counters lit until 22:00, the Fauji Market shutters down after dark; SS-03 stall bulbs and fairy lights until 21:00, then the stalls fold; SS-07 a quiet colony with lamp pools under trees, the murals dark between them, a few lit windows; RL-03 the boutique glass and stacked boards lit, the cafe the brightest place, the car park under one lamp. Stand-in lights (SS-01 dusk, SS-02 night, SS-03 dusk, SS-07 night, RL-03 night) are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views ss01_gate1, ss01_pavement, ss02_haat_gate, ss02_food_court, ss03_banyan, ss03_lane_d, ss07_woman_mural, ss07_back_lane, rl03_middle_lane and rl03_cafe_hub shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, the brightest place of each zone as its blueprint says",
+    "The top views ss01_top, ss02_top, ss03_top, ss07_top and rl03_top shot at 22:00 and read: the lit gates and market streets, the dark colony",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B14-SS01-L",
+    "B14-SS02-L",
+    "B14-SS03-L",
+    "B14-SS07-L",
+    "B14-RL03-L"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B14",
+   "ref": "B14-GATE",
+   "type": "audit",
+   "title": "B14 zone gate: SS-01, SS-02, SS-03, SS-07 and RL-03, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here only: the AIIMS flyover and the INA and Barapullah west end (map structures, P8-003), the Nalini Nagar, Safdarjung and Lodhi Colony halts (ring railway kits), Chhota Phatak (P11-009), the Nawab Market Metro gate (67 m north of RL-03), the Zakir Hussain Marg junction; Safdarjung Tomb (owner watch list, outside our streets, the first South spine task). Owner picks shown: Safdarjung Hospital (SS-01), INA market (SS-02), Lodhi Colony street art (SS-07), Nawab Market like Khan Market (RL-03). The stand-ins are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (SS-01: ss01_top, ss01_gate1, ss01_pavement, ss01_chemists, ss01_metro_gate, ss01_safdarjung_gate, ss01_flyover, ss01_seva_lobby; SS-02: ss02_top, ss02_haat_gate, ss02_craft_lane, ss02_haat_walk, ss02_food_court, ss02_fauji_lanes, ss02_aurobindo, ss02_market_back; SS-03: ss03_top, ss03_banyan, ss03_clothes_lane, ss03_market_mouth, ss03_cross_road, ss03_west_link, ss03_lane_d, ss03_halt_corner; SS-07: ss07_top, ss07_woman_mural, ss07_north_mouth, ss07_lace_arch, ss07_pink_block, ss07_bird_tree, ss07_back_lane, ss07_crossing_drive; RL-03: rl03_top, rl03_middle_lane, rl03_cafe_hub, rl03_east_arm, rl03_car_park, rl03_back_lane, rl03_bharti_marg, rl03_metro_walk) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js, zone_people.js and zone_life.js for the five zones; the respect rules hold (the waiting pavement without a crowd of faces, our own mural art, invented shop names only)",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final SS-01, SS-02, SS-03, SS-07, RL-03 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B14-LIGHTS"
+   ]
+  }
+ ]
+}

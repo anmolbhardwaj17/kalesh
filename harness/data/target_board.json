@@ -8121,10 +8121,8 @@
    "zones": [
     "RL-03"
    ],
-   "areas": [
-    "nawab_market"
-   ],
-   "note": "Own target of RL-03 (P2-588). Invented place, photographed at its real stand-in, Khan Market. Two photos are from 2016 and are marked old on the area sheet. No free night photo found.",
+   "areas": [],
+   "note": "Own target of RL-03 (P2-588). Invented place, photographed at its real stand-in, Khan Market. Two photos are from 2016 and are marked old on the area sheet. No free night photo found. The study: india_gate_kartavya_path.json place rl03 (P2-609); areas empty so the holding area lends it no frames and it lends the RL entries none. Night carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -8267,7 +8265,57 @@
      ]
     },
     "night": {
-     "open": "A labelled stand-in until a dated online photo is found (searched Commons 2026-11-28; the owner takes no photos). The dusk frames show the lit signs."
+     "wanted": "A dated night photo of Khan Market after dark (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "rl03_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_castro-street-night_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "03",
+       "why": "A shopping street at night with lit signs: the bar for the lit boutique glass and the stacked boards.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "604ee4fdf25755ec2619f6abc720cbff736ea5c4529eae04fdd8cff649fcd80c",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rl03_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/03_little-seoul-shopfront-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "03",
+       "why": "A shop front at night: the bar for the lit cafe front and the fairy lights.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "e5d5912260c8db15cd9bca114bb184a89715fea3c0b47ebbfd345aaacd71f09d",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rl03_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/SS-03/night_p1_market-cloth-rack.jpg",
+       "title": "Cloth Stall at Sarojini Nagar Market, Delhi.jpg",
+       "date": "2024-10-17",
+       "author": "Dev Jadiya",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Cloth_Stall_at_Sarojini_Nagar_Market,_Delhi.jpg",
+       "why": "STAND-IN for the light only (P2-609): a lit clothes stall at Sarojini Nagar Market at 18:59 (2024), 3 km south-west in the next market belt; here the boutique fronts lit behind glass, the boards lit up the facades, the cafe full until 23:00 and the car park still jammed.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "179f398fdfeb8f7fae9c015fe3266e87dc8df9b63db9f65d7c1cfcecae2c3979",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     }
    }
   },
@@ -10273,10 +10321,8 @@
    "zones": [
     "SS-07"
    ],
-   "areas": [
-    "rangrez_gali"
-   ],
-   "note": "Own target of SS-07 (P2-589). Invented place photographed at its real stand-in, the Lodhi Art District. The painted walls in the game are our own art, never copies of the real murals.",
+   "areas": [],
+   "note": "Own target of SS-07 (P2-589). Invented place photographed at its real stand-in, the Lodhi Art District. The painted walls in the game are our own art, never copies of the real murals. The study: india_gate_kartavya_path.json place ss07 (P2-609); areas empty so the holding area lends it no frames and it lends the RL entries none. Night carries a labelled stand-in until an online search finds a dated photo.",
    "lights": {
     "day": {
      "frames": [
@@ -10420,7 +10466,57 @@
      "wanted": "A dated dusk photo of the mural block road with the lamps on; a labelled stand-in until a dated online photo is found."
     },
     "night": {
-     "open": "No free night photo of the mural flats found (searched Commons 2026-11-28); a labelled stand-in until a dated online photo is found."
+     "wanted": "A dated night photo of the Lodhi Colony mural blocks or the colony roads after dark (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "ss07_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A dark night street with a few lamps: the bar for the quiet colony road at night.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c44a9bd48d807f8a96e4e09d4dfc535ab532810458200ddead1ba0826084bbd6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/17_back-lane-night_gta.jpg",
+       "game": "GTA V",
+       "shot": "17",
+       "why": "A back lane at night with pools of light: the bar for the service lane and the lit flat windows.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "fb2ac76515e5f719e3559a4978d17ddffd08273272e1928ef987f94b0e6ac6aa",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "ss07_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-H1/night_p1_path-wet-night.jpg",
+       "title": "PXL 20231127 142319433 India Gate at Night Kartavya Path, New Delhi, Delhi 110001 07.jpg",
+       "date": "2023-11-27",
+       "author": "Sourabh.biswas003",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:PXL_20231127_142319433_India_Gate_at_Night_Kartavya_Path,_New_Delhi,_Delhi_110001_07.jpg",
+       "why": "STAND-IN for the light only (P2-609): Kartavya Path wet at night (2023), lamp pools on dark asphalt, 3 km north in the same Lutyens and Lodhi belt; here the colony road under its lamps, the painted walls dark between the pools of light, a few lit flat windows and nobody about.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3897ecd0f133b31879a18bce99e72485e3678b19d29c6817cca244ba9f92e278",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     }
    }
   },
