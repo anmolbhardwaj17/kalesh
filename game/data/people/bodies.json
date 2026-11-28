@@ -1,5 +1,5 @@
 {
-  "_doc": "Crowd bodies (P2-162, the seed of the P3 crowd; game/characters/crowd/). A body is a skinned humanoid model (Godot's SkeletonProfileHumanoid bone names, the same profile as the leads) that tools/characters/crowd_build.mjs bakes into game/characters/rig/crowd/<id>.res: its mesh at three detail levels and every clip of `clips` as a texture of bone matrices, so one draw call animates every person of that body (crowd_body.gdshader). A new character model drops in as a row of `bodies`: `scene` (a built model with %GeneralSkeleton and one skinned mesh), `paint` (`look`: clothes painted from the rest pose by the looks of looks.json, the stand-in mannequins; `albedo`: the model's own texture, an owner model), `sex` (m, f: which looks may wear it) and `retarget` (true for a model that keeps another rest than the mannequin's: its limbs are aimed like a lead's). `tailor` (stand-in mannequins only): arm, chestDepth, waist and leg (shares that slim the library's athlete in the rest pose) and cloth ([top, bottom] metres a clothed part stands out). Then run the build; nothing else changes. `clips`: id -> src (`ual:<clip>` rig/ual_clips.res, `loco:<clip>` rig/loco_clips.res, `mx:<clip>` the Mixamo library by name), kind (walk, stand, sit, squat), fps (keys a second in the texture; the shader blends between keys), from and to (seconds, a cut of a long clip; the cut's end is faded into its start so it loops), tags (who may play it: looks and spots ask by tag). The build measures and stores per clip: the ground height, a walk's own speed and a sit's seat height. `lods`: triangles of each detail level and the camera distance it is drawn to (m).",
+  "_doc": "Crowd bodies (P2-162, the seed of the P3 crowd; game/characters/crowd/). A body is a skinned humanoid model (Godot's SkeletonProfileHumanoid bone names, the same profile as the leads) that tools/characters/crowd_build.mjs bakes into game/characters/rig/crowd/<id>.res: its mesh at three detail levels and every clip of `clips` as a texture of bone matrices, so one draw call animates every person of that body (crowd_body.gdshader). A new character model drops in as a row of `bodies`: `scene` (a built model with %GeneralSkeleton and one skinned mesh), `paint` (`look`: clothes painted from the rest pose by the looks of looks.json, the stand-in mannequins; `albedo`: the model's own texture, an owner model), `sex` (m, f: which looks may wear it) and `retarget` (true for a model that keeps another rest than the mannequin's: its limbs are aimed like a lead's). `tailor` (stand-in mannequins only): arm, chestDepth, waist and leg (shares that slim the library's athlete in the rest pose) and cloth ([top, bottom] metres a clothed part stands out). Then run the build; nothing else changes. `clips`: id -> src (`ual:<clip>` rig/ual_clips.res, `loco:<clip>` rig/loco_clips.res, `mx:<clip>` the Mixamo library by name), kind (walk, stand, sit, squat), fps (keys a second in the texture; the shader blends between keys), from and to (seconds, a cut of a long clip; the cut's end is faded into its start so it loops), tags (who may play it: looks and spots ask by tag). The build measures and stores per clip: the ground height, a walk's own speed and a sit's seat height. `lods`: triangles of each detail level and the camera distance it is drawn to (m). P2-701 (plan P2-697 step 2, the owner's MakeHuman bodies): `src` names the body's FBX in the gitignored MakeHuman delivery (assets_inbox/characters_raw/makehuman_2026-11-28/); crowd_build.mjs copies it into the gitignored game/characters/mh_src/ with an import setting that renames its 53 game_engine bones to the profile through rig/mh_bone_map.tres (scene res://characters/mh_src/<file>). `weight` (default 1): the body's share when the street draws a body for a person; 0 keeps it off the street (only the sheet and the lineup show it). `aimHands` true: the hands are laid as the mannequin's (finger direction and palm), not only the forearm aimed. `parts` false: no P2-650 near parts (the MakeHuman head has its own nose and ears). A row's own `clips` are merged over the shared table for that body only; its own `lods` are ceilings of triangles per level.",
   "version": 1,
   "out": "res://characters/rig/crowd/",
   "lods": [
@@ -50,6 +50,50 @@
           0.005
         ]
       }
+    },
+    {
+      "id": "mh_male",
+      "src": "male.fbx",
+      "scene": "res://characters/mh_src/male.fbx",
+      "paint": "look",
+      "sex": "m",
+      "standIn": false,
+      "retarget": true,
+      "weight": 0,
+      "parts": false,
+      "lods": [
+        {
+          "tris": 26756,
+          "to": 8
+        },
+        {
+          "tris": 3500,
+          "to": 40
+        },
+        {
+          "tris": 1000,
+          "to": 135
+        }
+      ],
+      "clips": {
+        "jog": {
+          "src": "loco:Jog_K",
+          "kind": "walk",
+          "fps": 30,
+          "tags": [
+            "jog"
+          ]
+        },
+        "squat": {
+          "src": "loco:Crouch_Idle_K",
+          "kind": "squat",
+          "fps": 12,
+          "tags": [
+            "squat"
+          ]
+        }
+      },
+      "aimHands": true
     }
   ],
   "clips": {

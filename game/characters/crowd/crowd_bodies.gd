@@ -34,6 +34,9 @@ var body_ids: Array[String] = []
 var capacity := 0
 var count := 0
 var error := ""
+## (P2-701) Load every body of bodies.json, also those with `weight` 0 that the street never draws (the people sheet
+## and the MakeHuman lineup set it before setup).
+var all_bodies := false
 var time := 0.0
 
 var _look_img: Image
@@ -68,9 +71,17 @@ static func prefetch() -> void:
 	if not (data is Dictionary):
 		return
 	for b: Dictionary in data.get("bodies", []):
+		if not on_street(b):
+			continue
 		var path := str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res"
 		if ResourceLoader.exists(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			ResourceLoader.load_threaded_request(path)
+
+
+## (P2-701) A row of bodies.json the street may draw: its `weight` (default 1) is over 0. A body with weight 0 (a
+## MakeHuman body still being brought in) is built and shown only by the sheet and the lineup.
+static func on_street(row: Dictionary) -> bool:
+	return float(row.get("weight", 1.0)) > 0.0
 
 
 ## Takes the prefetched bodies nobody used (no zone woke): a threaded load left open at exit leaks its resource.
@@ -117,6 +128,8 @@ func setup_begin(max_people: int, bounds: AABB) -> bool:
 	_look_tex = ImageTexture.create_from_image(_look_img)
 	_pending.clear()
 	for b: Dictionary in data.get("bodies", []):
+		if not all_bodies and not on_street(b):
+			continue
 		_pending.append(str(data.get("out", "res://characters/rig/crowd/")) + str(b.id) + ".res")
 	for i in capacity:
 		_body.append("")
@@ -350,6 +363,26 @@ func _write(id: int) -> void:
 
 
 ## Each sim tick: the clock of the shader and the detail level of a few people by their distance to `cam`.
+## (P2-701) Draws every person of `body` in one plain mid grey (the colour of the raw MakeHuman lineup), not painted
+## from looks: the MakeHuman lineup shows the body and its poses before its clothes exist (plan P2-697 step 4).
+func plain_grey(body: String) -> void:
+	if not bodies.has(body):
+		return
+	var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.5, 0.5, 0.52))
+	var mat: ShaderMaterial = bodies[body].material
+	mat.set_shader_parameter("albedo_tex", ImageTexture.create_from_image(img))
+	mat.set_shader_parameter("paint_albedo", 1.0)
+
+
+## (P2-701) Sends the looks of people added since the last tick to the GPU now (a sheet made while the sim is held:
+## no tick runs, and the look texture stayed empty, so every person drew black).
+func flush_looks() -> void:
+	if _look_dirty:
+		_look_tex.update(_look_img)
+		_look_dirty = false
+
+
 func tick(dt: float, cam: Vector3, camera: Camera3D = null) -> void:
 	_view(camera)
 	time += dt
@@ -485,5 +518,6 @@ func info() -> Dictionary:
 			if n > 0:
 				draws += 1
 				tris += n * int((b.lod_tris as PackedInt32Array)[l])
-		per[id] = {"levels": counts, "standIn": b.stand_in, "paint": b.paint, "clips": (b.clip_ids as Array).size()}
+		per[id] = {"levels": counts, "standIn": b.stand_in, "paint": b.paint, "clips": (b.clip_ids as Array).size(),
+			"lodTris": Array(b.lod_tris as PackedInt32Array), "restHeight": float(b.rest_height), "lodTo": (b.levels as Array).map(func(l: Dictionary) -> float: return float(l.to))}
 	return {"people": count, "capacity": capacity, "bodies": per, "draws": draws, "triangles": tris, "error": error}

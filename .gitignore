@@ -52,6 +52,7 @@ game/world/tiles_city/
 game/characters/ual_src/
 # the owner's lead models while tools/characters/lead_build.mjs imports them (removed after the build)
 game/characters/lead_src/
+game/characters/mh_src/
 harness/design/reference/owner/**/*.jp*g
 harness/design/reference/owner/**/*.webp
 harness/design/reference/owner/**/*.avif
