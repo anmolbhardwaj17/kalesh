@@ -1,6 +1,6 @@
 {
   "_doc": "Zone states (P2-138) and the district zones (P2-121: `districtZones`, the building zones of harness/data/areas/zone_map.json, each with its building set of the district bible; sync copies them from the zone map). One row per block of the final map: blockout or final. Written only by node harness/bin/zones.mjs (sync, final, blockout); final needs a passing judge report from a judge whose last exam passed. report: the judge report that made it final; exam: the date of that passing exam; date: when it became final.",
-  "source": "harness/design/map/block_sheet.json",
+  "source": "harness/data/map/blocks.json",
   "zones": [
     {
       "id": "PD-01",

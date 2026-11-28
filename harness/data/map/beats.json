@@ -1,0 +1,357 @@
+{
+  "_doc": "P2-210. The corridor beats of the drive-through roads (tools/design_geo.mjs BEATS): what the player sees at that point of a class B road.",
+  "beats": [
+    {
+      "road": "Ring Road south arc",
+      "at": [-2,-3.75],
+      "m": [-2000,3750],
+      "tile": "-8_15",
+      "block": null,
+      "what": "AIIMS flyover and loops"
+    },
+    {
+      "road": "Ring Road south arc",
+      "at": [-2.5,-3.3],
+      "m": [-2500,3300],
+      "tile": "-10_13",
+      "block": null,
+      "what": "Nalini Nagar Market turn and foot bridge"
+    },
+    {
+      "road": "Ring Road south arc",
+      "at": [-3.1,-2.8],
+      "m": [-3100,2800],
+      "tile": "-13_11",
+      "block": null,
+      "what": "Office towers with hanging banners"
+    },
+    {
+      "road": "Ring Road south arc",
+      "at": [-3.5,-2.52],
+      "m": [-3500,2520],
+      "tile": "-14_10",
+      "block": null,
+      "what": "Moti Bagh flyover, gurudwara on the skyline"
+    },
+    {
+      "road": "Ring Road south arc",
+      "at": [-4.2,-2],
+      "m": [-4200,2000],
+      "tile": "-17_8",
+      "block": null,
+      "what": "Cantonment wall and the Metro viaduct joining"
+    },
+    {
+      "road": "NH-48",
+      "at": [-4.95,-2.4],
+      "m": [-4950,2400],
+      "tile": "-20_9",
+      "block": null,
+      "what": "Dhaula Kuan loops and the Airport Express overhead"
+    },
+    {
+      "road": "NH-48",
+      "at": [-5.44,-3.77],
+      "m": [-5440,3770],
+      "tile": "-22_15",
+      "block": "AR-03",
+      "what": "Mehmaanpur hotel strip and flyover"
+    },
+    {
+      "road": "NH-48",
+      "at": [-5.62,-4.29],
+      "m": [-5620,4290],
+      "tile": "-23_17",
+      "block": null,
+      "what": "The giant Shiv Murti beside the road"
+    },
+    {
+      "road": "NH-48",
+      "at": [-5.85,-5],
+      "m": [-5850,5000],
+      "tile": "-24_20",
+      "block": null,
+      "what": "First sight of the towers, hoardings both sides"
+    },
+    {
+      "road": "NH-48",
+      "at": [-6.02,-5.49],
+      "m": [-6020,5490],
+      "tile": "-25_21",
+      "block": null,
+      "what": "Border Naka: police post, toll gantry, liquor shops"
+    },
+    {
+      "road": "Airport road",
+      "at": [-6.2,-3.53],
+      "m": [-6200,3530],
+      "tile": "-25_14",
+      "block": null,
+      "what": "Udaan City hotels"
+    },
+    {
+      "road": "Airport road",
+      "at": [-7,-3.4],
+      "m": [-7000,3400],
+      "tile": "-28_13",
+      "block": null,
+      "what": "Departures ramp and the control tower"
+    },
+    {
+      "road": "MG Road",
+      "at": [-3.2,-6.15],
+      "m": [-3200,6150],
+      "tile": "-13_24",
+      "block": "HM-04",
+      "what": "Andheria crossing, the Metro viaduct joins the road"
+    },
+    {
+      "road": "MG Road",
+      "at": [-4.09,-6.24],
+      "m": [-4090,6240],
+      "tile": "-17_24",
+      "block": "HM-07",
+      "what": "Shehnai Farms wedding venue"
+    },
+    {
+      "road": "MG Road",
+      "at": [-4.6,-6.33],
+      "m": [-4600,6330],
+      "tile": "-19_25",
+      "block": null,
+      "what": "Farmhouse gates, the dark stretch (M32)"
+    },
+    {
+      "road": "MG Road",
+      "at": [-5.2,-6.47],
+      "m": [-5200,6470],
+      "tile": "-21_25",
+      "block": null,
+      "what": "State border: liquor shops and a police post"
+    },
+    {
+      "road": "MG Road",
+      "at": [-5.75,-6.65],
+      "m": [-5750,6650],
+      "tile": "-23_26",
+      "block": null,
+      "what": "Mall Mile begins"
+    },
+    {
+      "road": "Aurobindo Marg",
+      "at": [-1.7,-3],
+      "m": [-1700,3000],
+      "tile": "-7_12",
+      "block": null,
+      "what": "Safdarjung flyover and the airfield wall"
+    },
+    {
+      "road": "Aurobindo Marg",
+      "at": [-1.5,-4.4],
+      "m": [-1500,4400],
+      "tile": "-6_17",
+      "block": null,
+      "what": "Green Park shops"
+    },
+    {
+      "road": "Aurobindo Marg",
+      "at": [-2,-5.3],
+      "m": [-2000,5300],
+      "tile": "-8_21",
+      "block": null,
+      "what": "IIT wall, Qutub Minar ahead"
+    },
+    {
+      "road": "Barapullah",
+      "at": [1.9,-2.9],
+      "m": [1900,2900],
+      "tile": "7_11",
+      "block": null,
+      "what": "Humayun's dome on the left"
+    },
+    {
+      "road": "Barapullah",
+      "at": [0.43,-3.14],
+      "m": [430,3140],
+      "tile": "1_12",
+      "block": null,
+      "what": "The stadium and the only mid ramp"
+    },
+    {
+      "road": "Barapullah",
+      "at": [-0.9,-3.31],
+      "m": [-900,3310],
+      "tile": "-4_13",
+      "block": null,
+      "what": "Over the nallah and the rail line"
+    },
+    {
+      "road": "Sardar Patel Marg",
+      "at": [-3.75,-0.67],
+      "m": [-3750,670],
+      "tile": "-15_2",
+      "block": null,
+      "what": "Bistdari turn into the forest (Malcha Mahal)"
+    },
+    {
+      "road": "Sardar Patel Marg",
+      "at": [-4.25,-1.1],
+      "m": [-4250,1100],
+      "tile": "-17_4",
+      "block": "AR-H1",
+      "what": "Ridge forest both sides, monkeys, fog at night"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-4.1,-0.75],
+      "m": [-4100,750],
+      "tile": "-17_3",
+      "block": null,
+      "what": "Buddha Jayanti Park gate (quiet ground)"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-4.2,-0.35],
+      "m": [-4200,350],
+      "tile": "-17_1",
+      "block": null,
+      "what": "Two bends between rock outcrops"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-3.85,0.6],
+      "m": [-3850,-600],
+      "tile": "-16_-3",
+      "block": "RG-H1",
+      "what": "Crest lookout: the dome and the towers through the trees"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-3.7,1],
+      "m": [-3700,-1000],
+      "tile": "-15_-4",
+      "block": null,
+      "what": "Polo ground fence, nilgai on the road"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-3.6,1.4],
+      "m": [-3600,-1400],
+      "tile": "-15_-6",
+      "block": "RG-03",
+      "what": "Purani Rangshala and the Mandir Marg turn"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-3.3,1.95],
+      "m": [-3300,-1950],
+      "tile": "-14_-8",
+      "block": null,
+      "what": "Forest gate and a watchman's hut"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-3.05,2.45],
+      "m": [-3050,-2450],
+      "tile": "-13_-10",
+      "block": null,
+      "what": "Old water reservoir on the hill"
+    },
+    {
+      "road": "Upper Ridge Road",
+      "at": [-2.7,3.05],
+      "m": [-2700,-3050],
+      "tile": "-11_-13",
+      "block": "RG-04",
+      "what": "Bhuli Bhatiyari ka Mahal, then the statue above the trees"
+    },
+    {
+      "road": "Mother Teresa Crescent",
+      "at": [-3.45,0.3],
+      "m": [-3450,-300],
+      "tile": "-14_-2",
+      "block": null,
+      "what": "The estate wall on one side, forest on the other"
+    },
+    {
+      "road": "Talkatora Road",
+      "at": [-3,1.55],
+      "m": [-3000,-1550],
+      "tile": "-12_-7",
+      "block": null,
+      "what": "Talkatora garden and stadium dome"
+    },
+    {
+      "road": "Pushta Road",
+      "at": [3.55,3.2],
+      "m": [3550,-3200],
+      "tile": "14_-13",
+      "block": null,
+      "what": "Bund road above the floodplain farms"
+    },
+    {
+      "road": "Pushta Road",
+      "at": [3.3,-0.3],
+      "m": [3300,300],
+      "tile": "13_1",
+      "block": null,
+      "what": "Akshardham on the skyline"
+    },
+    {
+      "road": "Vikas Marg",
+      "at": [2.99,1.7],
+      "m": [2990,-1700],
+      "tile": "11_-7",
+      "block": null,
+      "what": "Bridge crest: the whole river both ways"
+    },
+    {
+      "road": "Ring Road",
+      "at": [2.35,-1.5],
+      "m": [2350,1500],
+      "tile": "9_6",
+      "block": null,
+      "what": "Nizamuddin bridge loops"
+    },
+    {
+      "road": "Ring Road",
+      "at": [0.3,5.95],
+      "m": [300,-5950],
+      "tile": "1_-24",
+      "block": null,
+      "what": "ISBT flyover and the old city wall"
+    },
+    {
+      "road": "Mathura Road",
+      "at": [1.2,-1.2],
+      "m": [1200,1200],
+      "tile": "4_4",
+      "block": null,
+      "what": "The zoo wall and Sundar Nagar gates"
+    },
+    {
+      "road": "Lodhi Road",
+      "at": [0.2,-2.33],
+      "m": [200,2330],
+      "tile": "0_9",
+      "block": null,
+      "what": "Institutional row, the tomb dome ahead"
+    },
+    {
+      "road": "Akbar Road",
+      "at": [-1.05,-0.65],
+      "m": [-1050,650],
+      "tile": "-5_2",
+      "block": null,
+      "what": "Roundabouts and tree tunnels"
+    },
+    {
+      "road": "Safdarjung Road",
+      "at": [-2.1,-2],
+      "m": [-2100,2000],
+      "tile": "-9_8",
+      "block": null,
+      "what": "The racecourse wall"
+    }
+  ]
+}

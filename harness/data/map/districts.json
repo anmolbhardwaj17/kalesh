@@ -1,0 +1,176 @@
+{
+  "_doc": "P2-210. The 12 districts (tools/design_geo.mjs DISTRICTS) and the tier table. act: when its dense blocks open. uses: the missions that play in its blocks (milestones.json), the count the M12 check lists below three.",
+  "tiers": {
+    "walkable": {
+      "reach": "A",
+      "name": "Dense walkable",
+      "text": "Every street open, on foot and by vehicle. Props, people, shops, interiors."
+    },
+    "set": {
+      "reach": "S",
+      "name": "Mission set",
+      "text": "Closed in free roam (walls, gates, guards). Opens inside its mission."
+    },
+    "strip": {
+      "reach": "H",
+      "name": "Drive-through hero strip",
+      "text": "Finished frontage for driving speed, with one named beat."
+    },
+    "B": {
+      "reach": "B",
+      "name": "Drive-through",
+      "text": "Main and named roads only. Side lanes closed the Delhi way."
+    },
+    "C": {
+      "reach": "C",
+      "name": "Backdrop",
+      "text": "Not reachable. Shells, trees, lights at night."
+    }
+  },
+  "districts": [
+    {
+      "id": "PD",
+      "name": "Purani Dilli",
+      "act": 1,
+      "label": [0.2,3.45],
+      "purpose": "The fixer's home ground. On foot, roofs, crowds. The story starts and ends here.",
+      "day": "Jammed bazaars, porters, handcarts, the Chowk as a walking street.",
+      "night": "Shutters down by ten. Food lanes at Jama Masjid peak after midnight. Trucks unload at the spice market.",
+      "blocks": ["PD-01","PD-02","PD-03","PD-04","PD-05","PD-06","PD-07","PD-08","PD-09","PD-10","PD-11","PD-S1"],
+      "walkable": 11,
+      "uses": ["M01","M04","M05","M06","M08","M09","M10","M12","M14","M17","M42","M55","M57","M58","M63","M64","M65","M66","M67"]
+    },
+    {
+      "id": "ST",
+      "name": "Station",
+      "act": 1,
+      "label": [-1.55,2.78],
+      "purpose": "Arrivals. Fares. Backpacker hotels. GB Road. The first meeting of the three.",
+      "day": "Porters, taxis, touts, hardware trade.",
+      "night": "Neon hotel signs, night trains, people asleep on the forecourt.",
+      "blocks": ["ST-01","ST-02","ST-03","ST-04","ST-05","ST-06"],
+      "walkable": 6,
+      "uses": ["M01","M07","M08","M15","M16","M17","M41","M50","M51"]
+    },
+    {
+      "id": "CP",
+      "name": "Connaught Place",
+      "act": 1,
+      "label": [-0.75,1.08],
+      "purpose": "The driver's main stand. The chase track. Protests at Jantar Mantar. Police HQ.",
+      "day": "Office crowds, shoppers, autos queuing at the Metro exits.",
+      "night": "Lit colonnades until eleven, then guards, dogs and empty circles to race.",
+      "blocks": ["CP-01","CP-02","CP-03","CP-04","CP-05","CP-06","CP-07"],
+      "walkable": 7,
+      "uses": ["M01","M02","M12","M25","M33","M54","M55","M56","M62"]
+    },
+    {
+      "id": "IT",
+      "name": "ITO and the riverfront",
+      "act": 1,
+      "label": [1.35,0.72],
+      "purpose": "The cop's home. Flyover pursuits, the tunnel, press row, the courts.",
+      "day": "Full offices, lawyers, hawkers, jammed crossing.",
+      "night": "Empty offices, newspaper vans at dawn, fast empty flyovers.",
+      "blocks": ["IT-01","IT-02","IT-03","IT-04","IT-05","IT-S1"],
+      "walkable": 5,
+      "uses": ["M03","M09","M25","M29","M45","M46","M53"]
+    },
+    {
+      "id": "RL",
+      "name": "Raisina and Lutyens",
+      "act": 1,
+      "label": [-1.75,-1.9],
+      "purpose": "Power. India Gate, Kartavya Path, the avenues. Fast clean roads and the Act 5 chase.",
+      "day": "Convoys, tourists on the lawns, ice cream carts.",
+      "night": "Lit monuments, family crowds till late, then police posts and fog in winter.",
+      "blocks": ["RL-01","RL-02","RL-03","RL-04","RL-S1","RL-S2","RL-S3","RL-H1"],
+      "walkable": 4,
+      "uses": ["M19","M22","M26","M35","M59","M60","M61"]
+    },
+    {
+      "id": "KG",
+      "name": "Kashmere Gate",
+      "act": 2,
+      "label": [-0.75,6.4],
+      "purpose": "Buses in, trains out, the river. The rail yard and the ghat.",
+      "day": "Bus arrivals, parts market, students.",
+      "night": "Night buses, touts, boats tied up, the yard dark.",
+      "blocks": ["KG-01","KG-02","KG-03","KG-04","KG-S1"],
+      "walkable": 4,
+      "uses": ["M17","M18","M49","M52"]
+    },
+    {
+      "id": "JP",
+      "name": "Jamna paar",
+      "act": 2,
+      "label": [3.75,3.35],
+      "purpose": "Bittu's home. The river as the class line. The basti and exile in Act 4.",
+      "day": "Coaching crowds, market carts, farmers on the floodplain.",
+      "night": "Colony gates shut, the viaduct lit, the riverside dark: the fixer's hour.",
+      "blocks": ["JP-01","JP-02","JP-03","JP-04","JP-05","JP-H1","JP-H2"],
+      "walkable": 5,
+      "uses": ["M11","M28","M34","M39","M40","M46","M47","M50","M52"]
+    },
+    {
+      "id": "SS",
+      "name": "South spine",
+      "act": 2,
+      "label": [0.9,-3.3],
+      "purpose": "Hospitals and waiting. Nizamuddin. The fast road south and west.",
+      "day": "OPD queues, market crowds, ambulances.",
+      "night": "Families asleep outside AIIMS, qawwali at the dargah, the Barapullah empty and fast.",
+      "blocks": ["SS-01","SS-02","SS-03","SS-04","SS-05","SS-06","SS-07"],
+      "walkable": 7,
+      "uses": ["M20","M26","M29","M30","M43","M48"]
+    },
+    {
+      "id": "HM",
+      "name": "Hauz Khas and Mehrauli",
+      "act": 3,
+      "label": [-3.55,-4.75],
+      "purpose": "Ruins, water, forest and nightlife. The rich at play.",
+      "day": "Tourists at Qutub, cafes, village lanes.",
+      "night": "Bars full, the lake dark, the forest and the old walls empty.",
+      "blocks": ["HM-01","HM-02","HM-03","HM-04","HM-05","HM-06","HM-07","HM-S1"],
+      "walkable": 7,
+      "uses": ["M26","M27","M32","M33"]
+    },
+    {
+      "id": "AR",
+      "name": "Airport road",
+      "act": 2,
+      "label": [-7.1,-2.2],
+      "purpose": "The way out of the city. Dhaula Kuan, NH-48, hotels, smuggling, the runway.",
+      "day": "Trucks, cabs, flight crews.",
+      "night": "Neon hotel strip, red-eye fares, the empty expressway.",
+      "blocks": ["AR-01","AR-02","AR-03","AR-S1","AR-H1"],
+      "walkable": 3,
+      "uses": ["M20","M21","M35","M36","M37","M38"]
+    },
+    {
+      "id": "GG",
+      "name": "Gurugram",
+      "act": 2,
+      "label": [-6.6,-7.15],
+      "purpose": "New money. Glass. The heist.",
+      "day": "Office shuttles, delivery riders, lunch crowds.",
+      "night": "Bars peak, towers lit, 2 am biryani runs, tankers.",
+      "blocks": ["GG-01","GG-02","GG-03","GG-04","GG-H1","GG-H2"],
+      "walkable": 4,
+      "uses": ["M12","M13","M20","M21","M23","M24"]
+    },
+    {
+      "id": "RG",
+      "name": "The Ridge",
+      "act": 3,
+      "label": [-3,2.25],
+      "purpose": "The dark edge of the city. A 5 km forest road over the crest, Malcha Mahal, two ruins, the giant statue.",
+      "day": "Monkeys, joggers, embassy cars.",
+      "night": "No street lights on the forest road. Fog. The ghost fares.",
+      "blocks": ["RG-01","RG-03","RG-04","RG-H1","RG-02"],
+      "walkable": 4,
+      "uses": ["M31","M44"]
+    }
+  ]
+}

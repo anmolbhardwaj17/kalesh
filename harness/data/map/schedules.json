@@ -1,0 +1,187 @@
+{
+  "_doc": "P2-210. The 15 schedule types of STAGE2_DISTRICTS.md with their four slots (dawn, day, evening, late night), the two extra states and the weekday rule. Every walkable block and strip carries one type id as `schedule`; a set carries `set` (it runs on its mission). blocks: how many blocks use the type.",
+  "slots": ["dawn","day","evening","lateNight"],
+  "types": [
+    {
+      "id": "retail",
+      "name": "Retail market",
+      "slots": {
+        "dawn": "Shutters down, sweepers, chai",
+        "day": "Full crowd",
+        "evening": "Peak crowd, lights",
+        "lateNight": "Shutters down, sleepers, dogs"
+      },
+      "blocks": 17
+    },
+    {
+      "id": "wholesale",
+      "name": "Wholesale",
+      "slots": {
+        "dawn": "Porters loading",
+        "day": "Carts and jams",
+        "evening": "Thinning",
+        "lateNight": "Trucks unloading"
+      },
+      "blocks": 3
+    },
+    {
+      "id": "food",
+      "name": "Food lanes",
+      "slots": {
+        "dawn": "Quiet",
+        "day": "Steady",
+        "evening": "Busy",
+        "lateNight": "The busiest hour"
+      },
+      "blocks": 3
+    },
+    {
+      "id": "office",
+      "name": "Offices",
+      "slots": {
+        "dawn": "Newspaper vans, hawkers",
+        "day": "Full",
+        "evening": "Rush out, jammed roads",
+        "lateNight": "Empty, guards, one chai stall"
+      },
+      "blocks": 5
+    },
+    {
+      "id": "transit",
+      "name": "Transit",
+      "slots": {
+        "dawn": "Arrival rush",
+        "day": "Steady",
+        "evening": "Steady",
+        "lateNight": "Night trains, touts, sleepers"
+      },
+      "blocks": 5
+    },
+    {
+      "id": "lutyens",
+      "name": "Lutyens",
+      "slots": {
+        "dawn": "Walkers, sweepers, peacocks",
+        "day": "Convoys, tourists",
+        "evening": "Family crowds, lit monuments",
+        "lateNight": "Police posts, fog in winter"
+      },
+      "blocks": 4
+    },
+    {
+      "id": "nightlife",
+      "name": "Nightlife",
+      "slots": {
+        "dawn": "Cleaning up",
+        "day": "Quiet",
+        "evening": "Filling",
+        "lateNight": "Peak, then drunk fares"
+      },
+      "blocks": 4
+    },
+    {
+      "id": "resi",
+      "name": "Residential lanes",
+      "slots": {
+        "dawn": "Milk, school buses",
+        "day": "Coaching crowds, hawkers",
+        "evening": "Vegetable carts, cricket",
+        "lateNight": "Gates shut, one dog"
+      },
+      "blocks": 7
+    },
+    {
+      "id": "river",
+      "name": "Riverside",
+      "slots": {
+        "dawn": "Fog, boats, birds",
+        "day": "Farmers",
+        "evening": "Smoke, kites",
+        "lateNight": "Dark"
+      },
+      "blocks": 3
+    },
+    {
+      "id": "heritage",
+      "name": "Heritage",
+      "slots": {
+        "dawn": "Empty, golden light",
+        "day": "Tourists, guides",
+        "evening": "Lit up, hawkers at the gate",
+        "lateNight": "Closed, one guard, bats"
+      },
+      "blocks": 9
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "slots": {
+        "dawn": "Queue forms at four",
+        "day": "Crowd at the gates",
+        "evening": "Visitors, food carts",
+        "lateNight": "Families asleep on the pavement"
+      },
+      "blocks": 1
+    },
+    {
+      "id": "basti",
+      "name": "Basti",
+      "slots": {
+        "dawn": "Water queue, cooking fires",
+        "day": "Adults at work, children, goats",
+        "evening": "Everyone home, music",
+        "lateNight": "Dark, a few bulbs"
+      },
+      "blocks": 2
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "slots": {
+        "dawn": "Mist, peacocks",
+        "day": "Monkeys, heat",
+        "evening": "Long shadows, jackals",
+        "lateNight": "No light at all"
+      },
+      "blocks": 5
+    },
+    {
+      "id": "highway",
+      "name": "Highway",
+      "slots": {
+        "dawn": "Trucks leaving",
+        "day": "Fast steady traffic",
+        "evening": "Jam at the border",
+        "lateNight": "Empty: racing hour"
+      },
+      "blocks": 3
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel strip",
+      "slots": {
+        "dawn": "Airport cabs",
+        "day": "Quiet",
+        "evening": "Check-ins, neon on",
+        "lateNight": "Neon, touts, late fares"
+      },
+      "blocks": 3
+    }
+  ],
+  "setKey": "set",
+  "sets": 8,
+  "states": [
+    {
+      "id": "electionNight",
+      "name": "Election night",
+      "act": 5,
+      "text": "Act 5: barricades, flags, crowds, sealed avenues"
+    },
+    {
+      "id": "monsoon",
+      "name": "Monsoon",
+      "text": "flagged low spots flood"
+    }
+  ],
+  "weekday": "One day of the week matters: the book market and the flea market exist only on Sunday."
+}

@@ -36,7 +36,7 @@
    "anchor": "The fountain chowk and the gold dome of the gurudwara (quiet ground)",
    "schedule": "retail",
    "interiors": "Shopfronts. Roshni Mahal roof studio (M57). Chandni Chowk Metro gate.",
-   "uses": "M04, M06, M57. Rickshaw and porter fares. Kite fights on the roofs.",
+   "uses": "M04, M06, M57, M67. Rickshaw and porter fares. Kite fights on the roofs.",
    "state": "blockout"
   },
   {
@@ -54,7 +54,7 @@
    "anchor": "Town Hall and the mosque gate closing the street",
    "schedule": "retail",
    "interiors": "Shopfronts. The witness's shop (M05).",
-   "uses": "M05, M06, M63 (overhead). Chain 2.",
+   "uses": "M05, M06, M63 (overhead), M67. Chain 2.",
    "state": "blockout"
   },
   {
@@ -72,7 +72,7 @@
    "anchor": "Katra Girdhari: a three-storey courtyard market with the best roof in the old city",
    "schedule": "wholesale",
    "interiors": "Spice godown shopfronts. Katra Girdhari courtyard, stairs and roof.",
-   "uses": "M63 start. Chain 7 Kabootarbaaz. Activity: collect the debt. Rooftop view stamp.",
+   "uses": "M17, M63 start. Chain 7 Kabootarbaaz. Activity: collect the debt. Rooftop view stamp.",
    "state": "blockout"
   },
   {
@@ -148,7 +148,7 @@
    "anchor": "Three domes, two minarets, the long steps",
    "schedule": "heritage",
    "interiors": "None.",
-   "uses": "M05. First sight. Stamp. Photo spot down to the Red Fort.",
+   "uses": "No mission. First sight. Stamp. Photo spot down to the Red Fort.",
    "state": "blockout"
   },
   {
@@ -184,7 +184,7 @@
    "anchor": "The east steps seen from the road, with the stalls spilling down",
    "schedule": "retail",
    "interiors": "Jama Masjid Metro gate. Stall shopfronts.",
-   "uses": "M01 pickup, M10 route. Fixer jobs (stolen goods). Sunday-only market.",
+   "uses": "M01 pickup, M05, M10 route. Fixer jobs (stolen goods). Sunday-only market.",
    "state": "blockout"
   },
   {
@@ -202,7 +202,7 @@
    "anchor": "Delhi Gate in the road, and the cinema's hand-painted hoarding",
    "schedule": "retail",
    "interiors": "Cinema lobby. Ira Bose's office (M12, M55). Shopfronts.",
-   "uses": "M12, M14, M55. Missing page 1. Sunday book hunt.",
+   "uses": "M09, M10, M12, M14, M55. Missing page 1. Sunday book hunt.",
    "state": "blockout"
   },
   {
@@ -240,7 +240,7 @@
    "anchor": "The station clock, and Ajmeri Gate standing in the road",
    "schedule": "transit",
    "interiors": "Station concourse (hub). The long foot bridge over every platform, with stairs down to platforms 1 and 16, where trains stop. New Delhi Metro gate. A chai stall with seats.",
-   "uses": "M01, M07, M08, M51. Station fares. Chain 13.",
+   "uses": "M01, M07, M08. Station fares. Chain 13.",
    "state": "blockout"
   },
   {
@@ -278,7 +278,7 @@
    "anchor": "The neon tangle and the bazaar's gate arch",
    "schedule": "nightlife",
    "interiors": "Shopfronts. One rooftop cafe (roof access). One hotel lobby.",
-   "uses": "M41, M50, M51. Fixer jobs: hotel contacts.",
+   "uses": "M50, M51. Fixer jobs: hotel contacts.",
    "state": "blockout"
   },
   {
@@ -369,7 +369,7 @@
    "anchor": "The marquee of Rajmahal Cinema",
    "schedule": "retail",
    "interiors": "Cinema lobby front. Two foot subways.",
-   "uses": "M02 route, M55. Fares.",
+   "uses": "No mission. Fares.",
    "state": "blockout"
   },
   {
@@ -423,7 +423,7 @@
    "anchor": "The stand's neem tree and its tea stall",
    "schedule": "retail",
    "interiors": "A chai stall with seats (hub). Stall shopfronts.",
-   "uses": "M02, M08, M25. Chain 1. Stand fares and rival autos. Free drive start.",
+   "uses": "M01, M25. Chain 1. Stand fares and rival autos. Free drive start.",
    "state": "blockout"
   },
   {
@@ -441,7 +441,7 @@
    "anchor": "The red instruments and the banners tied to the railings",
    "schedule": "office",
    "interiors": "Police HQ lobby, evidence room, records basement (M33, M54).",
-   "uses": "M33, M54, M56. Chain 11 ends here. Protest and pickpocket calls.",
+   "uses": "M12, M33, M54, M56. Chain 11 ends here. Protest and pickpocket calls.",
    "state": "blockout"
   },
   {
@@ -478,7 +478,7 @@
    "anchor": "The skywalk and Vikas Minar behind it",
    "schedule": "office",
    "interiors": "Thana Indraprastha: desk, lock-up, yard (hub). ITO Metro gate.",
-   "uses": "M03, M09, M25, M53. Crash and barricade calls. Flyover sprint.",
+   "uses": "M03, M25, M45, M53. Crash and barricade calls. Flyover sprint.",
    "state": "blockout"
   },
   {
@@ -533,7 +533,7 @@
    "anchor": "The fort gate above the water",
    "schedule": "heritage",
    "interiors": "None.",
-   "uses": "Chain 15 Chidiyaghar. M46 nearby. Stamp.",
+   "uses": "Chain 15 Chidiyaghar. No mission. Stamp.",
    "state": "blockout"
   },
   {
@@ -627,7 +627,7 @@
    "anchor": "The middle lane of the U-shaped market",
    "schedule": "retail",
    "interiors": "One cafe with seats (hub). Shopfronts.",
-   "uses": "M26 (opening scene). Fixer jobs: rich clients. Cafe fares.",
+   "uses": "M19, M26 (opening scene). Fixer jobs: rich clients. Cafe fares.",
    "state": "blockout"
   },
   {
@@ -831,7 +831,7 @@
    "anchor": "Metro pillar 54 with its wall of posters",
    "schedule": "resi",
    "interiors": "Laxmi Nagar Metro, fully built: an elevated platform over the market. Shopfronts.",
-   "uses": "M11, M39, M47. Home stand fares. Metro race.",
+   "uses": "M11, M28, M39, M47. Home stand fares. Metro race.",
    "state": "blockout"
   },
   {
@@ -1350,7 +1350,7 @@
    "anchor": "Tower 9: the one with the blue crown",
    "schedule": "office",
    "interiors": "Rooftop bar and parking ramps (M13). Tower 9 basement, tanker bay, counting room, control room, vault (M21, M24). Cyber City Rapid Metro gate.",
-   "uses": "M12, M13, M21, M24.",
+   "uses": "M12, M13, M21, M23, M24.",
    "state": "blockout"
   },
   {
@@ -1490,7 +1490,7 @@
    "anchor": "The rock lay-by at the crest",
    "schedule": "forest",
    "interiors": "None.",
-   "uses": "Ridge night run (a time trial in the dark). The fixer's quiet line from Paharganj to the airport road. Cop night pursuit. Photo spot.",
+   "uses": "M44. Ridge night run (a time trial in the dark). The fixer's quiet line from Paharganj to the airport road. Cop night pursuit. Photo spot.",
    "state": "blockout"
   },
   {
