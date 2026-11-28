@@ -4,7 +4,8 @@
 // changes level does not pop.
 //   mesh      CUSTOM0 rest position (m, +Z front, +X the model's left) and the arm share (0 shoulder, 1 wrist),
 //             CUSTOM1 four bind indices / 255, CUSTOM2 three weights and the body region / 8 (0 head, 1 torso,
-//             2 hips, 3 arm, 4 hand, 5 leg, 6 foot)
+//             2 hips, 3 arm, 4 hand, 5 leg, 6 foot, 7 a part of crowd_parts.gd: CUSTOM0.w is its code plus its share
+//             along the part times 0.9: 1 skirt, 6 its inside, 2 bun, 3 braid, 4 nose, 5 ears; P2-650)
 //   instance  INSTANCE_CUSTOM (clip now, its phase offset, its cycles a second, the look row)
 //             COLOR           (clip before, its phase offset, its cycles a second, the sim second the change began)
 //   pose      phase = fract(offset + people_t * rate); row = clip start + phase * clip frames; the linear filter
@@ -44,6 +45,19 @@ uniform float rim_gain = 0.25;
 varying float region;
 varying vec4 rest;
 varying flat float look_row;
+
+// P2-650: the parts' rest numbers (crowd_parts.gd SKIRT_TOP, SKIRT_LOW, the braid's lowest rest height)
+const float SKIRT_TOP = 0.99;
+const float SKIRT_LOW = 0.48;
+const float BRAID_LOW = 1.2;
+
+float part_code(float w) {
+	return floor(w + 0.001);
+}
+
+float part_share(float w) {
+	return clamp((w - floor(w + 0.001)) / 0.9, 0.0, 1.0);
+}
 
 void pose_rows(float clip, float offset, float rate, vec4 bi, out float v) {
 	int c = clamp(int(clip + 0.5), 0, MAX_CLIPS - 1);
@@ -97,14 +111,44 @@ void vertex() {
 		r2 = mix(q2, r2, k);
 	}
 	vec3 v0 = VERTEX;
+	bool hidden = false;
 	if (paint_albedo < 0.5) {
 		int row = int(look_row + 0.5);
 		float sleeve = texelFetch(look_tex, ivec2(0, row), 0).a;
 		float hem = texelFetch(look_tex, ivec2(1, row), 0).a;
-		float belly = texelFetch(look_tex, ivec2(9, row), 0).r;
+		vec4 l9 = texelFetch(look_tex, ivec2(9, row), 0);
+		float belly = l9.r;
 		float y = rest.y;
 		bool clothed = false;
-		if (abs(region - 3.0) < 0.5) {
+		if (region > 6.5) {
+			// a part (P2-650): a long top's skirt cut to the look's hem, a bun or a braid when the look wears one
+			float code = part_code(rest.w);
+			float t = part_share(rest.w);
+			if (code == 1.0 || code == 6.0) {
+				hidden = hem > 0.83;
+				float hm = max(hem, SKIRT_LOW);
+				float len = (SKIRT_TOP - hm) / (SKIRT_TOP - SKIRT_LOW);
+				v0.y = mix(SKIRT_TOP, hm, t);
+				// a short hem flares less: the ring comes in toward the body's axis
+				float k = 1.0 - 0.16 * t * (1.0 - len);
+				v0.x *= k;
+				v0.z = -0.005 + (v0.z + 0.005) * k;
+				// a heavier build's belly carries the top of the skirt forward
+				v0.z += belly * 0.03 * (1.0 - t) * smoothstep(-0.02, 0.06, v0.z);
+				v0.x *= 1.0 + belly * 0.08 * (1.0 - t);
+			} else if (code == 2.0) {
+				hidden = abs(l9.g - 1.0) > 0.5;
+			} else if (code == 3.0) {
+				hidden = abs(l9.g - 2.0) > 0.5;
+				float eye = texelFetch(look_tex, ivec2(8, row), 0).g;
+				float end = clamp(texelFetch(look_tex, ivec2(7, row), 0).a, BRAID_LOW, 1.46);
+				v0.y = mix(eye - 0.07, end, t) - (t > 0.999 ? 0.02 : 0.0);
+			}
+		} else if (region < 0.5) {
+			// hair stands off the scalp above the hairline (look texel 9 alpha: its thickness), easing in over 2 cm
+			float line = mix(texelFetch(look_tex, ivec2(3, row), 0).a, texelFetch(look_tex, ivec2(2, row), 0).a, smoothstep(-0.03, 0.07, rest.z));
+			v0 += NORMAL * l9.a * smoothstep(line, line + 0.02, y);
+		} else if (abs(region - 3.0) < 0.5) {
 			float ka = 1.0 - (1.0 - tailor_a.x) * smoothstep(-0.02, 0.05, rest.w) * (1.0 - smoothstep(0.85, 1.0, rest.w));
 			v0.y = rest_axes.x + (v0.y - rest_axes.x) * ka;
 			v0.z = rest_axes.y + (v0.z - rest_axes.y) * ka;
@@ -127,12 +171,22 @@ void vertex() {
 		}
 		if (clothed) {
 			// the top over the bottom: its hem stands a little further out than the trousers under it
-			float push = (y > hem || abs(region - 3.0) < 0.5) ? tailor_b.x : tailor_b.y;
+			bool top = y > hem || abs(region - 3.0) < 0.5;
+			float push = top ? tailor_b.x : tailor_b.y;
+			// the legs' cut (look texel 9 blue): 0 fitted, 1 straight trousers, 2 a loose salwar or pyjama gathered
+			// at the ankle (P2-650: the mannequin's legs read as tights)
+			if (!top && abs(region - 5.0) < 0.5) {
+				push += l9.b > 1.5 ? 0.03 * smoothstep(0.14, 0.4, y) : (l9.b > 0.5 ? 0.011 * smoothstep(0.12, 0.2, y) : 0.0);
+			}
 			v0 += NORMAL * push;
 		}
 	}
 	vec4 p = vec4(v0, 1.0);
 	VERTEX = vec3(dot(r0, p), dot(r1, p), dot(r2, p));
+	if (hidden) {
+		// a part the look does not wear: every vertex on one point, nothing is drawn
+		VERTEX = vec3(0.0, 1.0, 0.0);
+	}
 	NORMAL = normalize(vec3(dot(r0.xyz, NORMAL), dot(r1.xyz, NORMAL), dot(r2.xyz, NORMAL)));
 }
 
@@ -195,8 +249,31 @@ void fragment() {
 		if (l_misc.b > 0.5 && p.y < hem) {
 			bottom = mix(bottom, bottom * 1.25 + 0.03, smoothstep(0.35, 0.75, p.y) * (1.0 - smoothstep(0.75, 0.95, p.y)) * step(0.0, p.z) * 0.6);
 		}
+		// cloth is never flat (P2-650): soft folds that run down from the chest, the waist and the knee
+		float fold = 0.5 + 0.5 * sin(atan(p.x, p.z + 0.005) * 9.0 + p.y * 7.0 + sin(p.y * 31.0 + p.x * 40.0) * 0.8);
+		float fold_k = 0.09 * fold * fold;
 		c = top;
-		if (is_region(0.0)) {
+		bool skirt_on = hem < 0.83;
+		if (region > 6.5) {
+			// the parts of crowd_parts.gd
+			float code = part_code(rest.w);
+			float t = part_share(rest.w);
+			if (code == 1.0 || code == 6.0) {
+				c = top * (1.0 - fold_k * (0.6 + 1.2 * t));
+				if (t > 0.94) c *= 0.86;
+				if (code == 6.0) c = top * 0.5;
+				rough = 0.9;
+			} else if (code == 2.0 || code == 3.0) {
+				c = hair * (0.85 + 0.3 * step(0.5, fract(p.y * 55.0 + p.x * 30.0)));
+				rough = 0.7;
+			} else if (code == 4.0) {
+				c = skin * mix(1.0, 0.62, smoothstep(0.85, 1.0, t)) * (1.0 - 0.12 * smoothstep(0.6, 0.0, t));
+				rough = 0.6;
+			} else {
+				c = skin * mix(0.94, 0.78, t);
+				rough = 0.62;
+			}
+		} else if (is_region(0.0)) {
 			// head and neck: hair above a hairline that drops from the brow to the nape
 			float line = mix(l_top2.a, l_top.a, smoothstep(-0.03, 0.07, p.z));
 			c = skin;
@@ -206,17 +283,38 @@ void fragment() {
 				rough = 0.7;
 			}
 			// long hair: down the neck at the back
-			if (l_accent.a > 0.5 && p.z < -0.02 && p.y > l_accent.a) {
+			if (look(9).g < 0.5 && l_accent.a > 0.5 && p.z < -0.02 && p.y > l_accent.a) {
 				c = hair;
 				rough = 0.7;
 			}
-			if (p.z > 0.075) {
-				// a simple face: brows, eyes (dark, no whites), the line of the mouth; nothing cartoon sized
-				float ex = ax - 0.033;
-				if ((ex * ex) / (0.012 * 0.012) + pow(p.y - eye_y, 2.0) / (0.0055 * 0.0055) < 1.0) { c = vec3(0.13, 0.09, 0.07); rough = 0.3; }
-				if (abs(p.y - (eye_y + 0.022 - 0.08 * max(ax - 0.03, 0.0))) < 0.0035 && ax > 0.012 && ax < 0.052) c = hair;
-				if (abs(p.y - (eye_y - 0.075)) < 0.0025 && ax < 0.021) c = skin * 0.62;
-				if (l_misc.r > 0.5 && p.y > eye_y - 0.068 && p.y < eye_y - 0.055 && ax < 0.03) c = hair;
+			if (p.z > 0.06) {
+				// the painted face stands in until the requested tex_crowd_face_atlas arrives (assets.mjs)
+				// a face (P2-650): soft sockets, eyes with their whites and a dark iris under the lid line, arched brows,
+				// lips a shade deeper than the skin; real sizes (an eye 2.5 cm wide), nothing cartoon sized
+				float ex = ax - 0.032;
+				float ey = p.y - eye_y;
+				float sock = 1.0 - smoothstep(0.35, 1.0, (ex * ex) / (0.021 * 0.021) + (ey - 0.003) * (ey - 0.003) / (0.014 * 0.014));
+				c *= 1.0 - 0.16 * sock;
+				float lid = 0.0058 * sqrt(max(0.0, 1.0 - (ex * ex) / (0.0125 * 0.0125)));
+				if ((ex * ex) / (0.0125 * 0.0125) + (ey * ey) / (0.0058 * 0.0058) < 1.0) {
+					c = vec3(0.52, 0.47, 0.42);
+					if (length(vec2(ex + 0.0008, ey + 0.0005)) < 0.0052) c = vec3(0.05, 0.03, 0.02);
+					if (ey > lid - 0.0016) c = vec3(0.035, 0.025, 0.02);
+					rough = 0.25;
+				} else if (abs(ey - lid) < 0.0012 && abs(ex) < 0.0135) {
+					c = vec3(0.04, 0.03, 0.025);
+				}
+				float bx = (ax - 0.034) / 0.022;
+				float by = eye_y + 0.018 + 0.005 * (1.0 - bx * bx) - 0.004 * max(ax - 0.05, 0.0) / 0.01;
+				if (abs(p.y - by) < 0.0038 * (1.0 - 0.5 * max(bx, 0.0)) && ax > 0.011 && ax < 0.056) c = mix(c, hair * 0.7, 0.9);
+				float my = eye_y - 0.077;
+				float lip = (p.y - my) / 0.0085;
+				if (abs(lip) < 1.0 && ax < 0.023 * (1.0 - 0.45 * lip * lip)) {
+					c = skin * vec3(0.74, 0.55, 0.53);
+					if (abs(p.y - my) < 0.0011) c = skin * 0.42;
+					rough = 0.45;
+				}
+				if (l_misc.r > 0.5 && p.y > eye_y - 0.069 && p.y < eye_y - 0.058 && ax < 0.03 - (p.y - eye_y + 0.069) * 0.4) c = hair;
 			}
 			// a short beard: the jaw and chin under the mouth line
 			if (l_misc.r > 1.5 && p.z > 0.0 && p.y < eye_y - 0.062 && p.y > eye_y - 0.135 && !(ax < 0.022 && p.y > eye_y - 0.085)) {
@@ -247,6 +345,10 @@ void fragment() {
 			// torso, hips and legs (the hips' sides follow the thigh bones): the top above its hem, the bottom below
 			c = p.y > hem ? top : bottom;
 			if (p.y > hem && p.y < hem + 0.012) c = top * 0.8;
+			// under a long top's skirt the legs wear the bottom (they show at the slits as a person walks)
+			if (skirt_on && is_region(5.0) && p.y < SKIRT_TOP - 0.06) c = bottom;
+			c *= 1.0 - fold_k * (is_region(5.0) ? 0.7 : 1.0);
+			if (is_region(5.0) && abs(p.y - 0.52) < 0.05) c *= 1.0 - 0.07 * step(0.5, fract(p.y * 60.0 + p.x * 20.0));
 			bool trunk = is_region(1.0) || is_region(2.0);
 			if (trunk && l_misc.a > 0.5 && p.y > hem) {
 				// a shirt: the placket down the front with its buttons, the collar's two points
@@ -261,7 +363,9 @@ void fragment() {
 			}
 		}
 		// long hair down the upper back
-		if (l_accent.a > 0.5 && is_region(1.0) && p.z < -0.03 && p.y > l_accent.a && ax < 0.085 - (1.5 - p.y) * 0.08) {
+		// loose long hair only (a bun or a braid is its own part, P2-650): its end rounded, not a cut block
+		float hair_do = look(9).g;
+		if (hair_do < 0.5 && l_accent.a > 0.5 && is_region(1.0) && p.z < -0.03 && p.y > l_accent.a + ax * ax * 9.0 && ax < 0.085 - (1.5 - p.y) * 0.08) {
 			c = hair;
 			rough = 0.7;
 		}

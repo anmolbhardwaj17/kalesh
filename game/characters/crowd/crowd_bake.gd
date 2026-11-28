@@ -17,6 +17,7 @@ extends RefCounted
 
 const Mixamo := preload("res://characters/mixamo.gd")
 const Retarget := preload("res://characters/tools/lead_retarget.gd")
+const Parts := preload("res://characters/crowd/crowd_parts.gd")
 const P := "%GeneralSkeleton:"
 const UAL := "res://characters/rig/ual_clips.res"
 const LOCO := "res://characters/rig/loco_clips.res"
@@ -30,7 +31,9 @@ const REGIONS := {"head": 0, "torso": 1, "hips": 2, "arm": 3, "hand": 4, "leg": 
 ## The body of `scene` (an instantiated model) baked with `clips` (bodies.json `clips`) and `lods`
 ## ([{tris, to}]). Answers {ok, error, meshes: [ArrayMesh], bones: Image, clips: {}, binds, rest_height, lod_tris,
 ## lod_to}. `retarget`: the model keeps its own rest (a lead, an owner model): its limbs are aimed at the clips' source.
-static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false) -> Dictionary:
+## `opts` (P2-650, stand-in bodies painted from looks): {parts: true, eye, sex} smooths the mannequin's cloth normals and
+## adds the near detail of crowd_parts.gd (a long top's skirt, bun, braid, nose, ears).
+static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false, opts := {}) -> Dictionary:
 	var sk := _skeleton(scene)
 	if sk == null:
 		return {"ok": false, "error": "no Skeleton3D named GeneralSkeleton in the model"}
@@ -120,7 +123,12 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false)
 	var meshes: Array[ArrayMesh] = []
 	var lod_tris := PackedInt32Array()
 	var lod_to := PackedFloat32Array()
+	var parts := {}
+	if bool(opts.get("parts", false)):
+		_smooth_cloth(merged)
 	var levels := _lods(merged, lods)
+	if bool(opts.get("parts", false)):
+		parts = Parts.add(merged, levels, sk, bind_bone, opts).parts
 	for i in levels.size():
 		meshes.append(_mesh(merged, levels[i]))
 		lod_tris.append((levels[i] as PackedInt32Array).size() / 3)
@@ -135,7 +143,48 @@ static func bake(scene: Node, clips: Dictionary, lods: Array, retarget := false)
 		axes = [arm.origin.y, arm.origin.z, absf((root_xf * sk.get_bone_global_rest(ul)).origin.x), -0.02]
 	return {"ok": true, "error": "", "meshes": meshes, "bones": img, "clips": table, "binds": binds, "axes": axes,
 		"rest_height": snappedf(float(merged.top) - float(merged.bottom), 0.001), "lod_tris": lod_tris, "lod_to": lod_to,
-		"vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty()}
+		"vertices": (merged.pos as PackedVector3Array).size(), "has_uv": not (merged.uv as PackedVector2Array).is_empty(), "parts": parts}
+
+
+## P2-650: the library mannequin is cut into hard shells at the joints and carved into plates on the chest and back,
+## which read through painted cloth as armour. Each clothed vertex (torso, hips, arms, legs) takes the mean normal of
+## every clothed vertex within SMOOTH_M, so cloth shades as one soft surface; the head, hands and feet keep theirs.
+const SMOOTH_M := 0.022
+
+
+static func _smooth_cloth(merged: Dictionary) -> void:
+	var pos: PackedVector3Array = merged.pos
+	var nrm: PackedVector3Array = merged.nrm
+	var bw: PackedByteArray = merged.bw
+	var cells := {}
+	var cloth := PackedInt32Array()
+	for v in pos.size():
+		var r := roundi(float(bw[v * 4 + 3]) * 8.0 / 255.0)
+		if r in [REGIONS.torso, REGIONS.hips, REGIONS.arm, REGIONS.leg]:
+			cloth.append(v)
+			var key := Vector3i((pos[v] / SMOOTH_M).floor())
+			if not cells.has(key):
+				cells[key] = PackedInt32Array()
+			var list: PackedInt32Array = cells[key]
+			list.append(v)
+			cells[key] = list
+	var out := nrm.duplicate()
+	for v in cloth:
+		var key := Vector3i((pos[v] / SMOOTH_M).floor())
+		var sum := Vector3.ZERO
+		for dx in [-1, 0, 1]:
+			for dy in [-1, 0, 1]:
+				for dz in [-1, 0, 1]:
+					var list: Variant = cells.get(key + Vector3i(dx, dy, dz))
+					if list == null:
+						continue
+					for u: int in list:
+						var d := pos[u].distance_to(pos[v])
+						if d < SMOOTH_M and nrm[u].dot(nrm[v]) > -0.2:
+							sum += nrm[u] * (1.0 - d / SMOOTH_M)
+		if sum.length() > 1e-5:
+			out[v] = sum.normalized()
+	merged.nrm = out
 
 
 static func _skeleton(scene: Node) -> Skeleton3D:

@@ -535,6 +535,9 @@ func test_street_lamp_colours_by_area() -> void:
 	var img := tex.get_image()
 	t.ok(img.get_pixel(16, 16).r > 0.8, "the pool is bright in the middle")
 	t.ok(img.get_pixel(0, 16).r < 0.03 and img.get_pixel(0, 0).r < 0.01, "and nothing at the rim")
+	# P2-663: a cone's footprint, round in the texture, lit to near its edge, then a defined cut-off; faint from high up
+	var big: Image = StreetLampMeshes.pool_texture(100).get_image()
+	t.ok(absf(big.get_pixel(50, 80).r - big.get_pixel(80, 50).r) < 0.02 and big.get_pixel(86, 50).r > 0.15 and big.get_pixel(97, 50).r < 0.02 and StreetLampMeshes.high_fade(1.7) == 1.0 and StreetLampMeshes.high_fade(94.0) < 0.6, "a round cone pool with a defined edge, faded from high up (%.2f, %.2f)" % [big.get_pixel(86, 50).r, big.get_pixel(97, 50).r])
 	# a few dead and flickering lamps per long street, the rest lit; a flicker stays in 0..1 and dips sometimes
 	var dead := 0
 	var flick := 0

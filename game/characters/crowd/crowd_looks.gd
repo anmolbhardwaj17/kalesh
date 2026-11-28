@@ -116,6 +116,10 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 	var footwear := float(_pick(look.get("footwear", 0), rnd[10]))
 	var face := float(_pick(look.get("face", 0), rnd[11])) if sex == "m" else 0.0
 	var long_hair := float(_pick(look.get("hairLong", 0), rnd[12]))
+	# P2-650: a bun, a braid or loose (hairDo); an elder woman wears a bun when her look allows one
+	var hair_do := float(_pick(look.get("hairDo", 0), fposmod(rnd[12] * 7.13 + rnd[1] * 3.7, 1.0))) if sex == "f" and long_hair > 0.5 else 0.0
+	if sex == "f" and age == "elder" and (look.get("hairDo", []) is Array) and (look.get("hairDo", []) as Array).has(1):
+		hair_do = 1.0
 	# a kurta set's bottom often matches its top; a dupatta never has the top's own colour
 	if scarf_kind > 1.5 and scarf.is_equal_approx(top):
 		scarf = scarf.lerp(Color.html("#f0e6d2").srgb_to_linear(), 0.6)
@@ -130,8 +134,10 @@ static func draw(d: Dictionary, look: Dictionary, rnd: PackedFloat32Array) -> Di
 		Color(scarf.r, scarf.g, scarf.b, scarf_kind),
 		Color(accent.r, accent.g, accent.b, long_hair),
 		Color(face, float(hl.get("eye", 1.69)), float(look.get("denim", 0)), float(look.get("collar", 0))),
-		# the heavier half of the builds carries a belly (0 none to 1)
-		Color(clampf((build - 1.0) * 6.0, 0.0, 1.0) * (0.6 if sex == "f" else 1.0), 0.0, 0.0, 0.0),
+		# the heavier half of the builds carries a belly (0 none to 1); P2-650: how long hair is worn (0 loose,
+		# 1 a bun, 2 a braid), the legs' cut (0 fitted, 1 straight, 2 a loose salwar or pyjama), the hair's thickness (m)
+		Color(clampf((build - 1.0) * 6.0, 0.0, 1.0) * (0.6 if sex == "f" else 1.0), hair_do, float(look.get("legs", 1)),
+			0.014 if sex == "f" else (0.005 if age == "elder" else 0.008)),
 	]
 	var h := _range(look.get("height"), rnd[0] * 0.37 + rnd[5] * 0.63, 1.68)
 	if age == "elder":

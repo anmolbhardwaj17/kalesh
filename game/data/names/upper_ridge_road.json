@@ -1,0 +1,442 @@
+{
+ "area": "upper_ridge_road",
+ "note": "Invented sign names for the Upper Ridge Road and its crest lookout (RG-H1): road signs on a dark two lane forest road, forest notices, a lay-by board and the odd parked tea cart. No street lights. All invented; no real brand, party or person (P2-593).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Upper Ridge Road",
+    "deva": "अपर रिज रोड"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Speed Limit 40"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Sharp Curve Ahead"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Narrow Road"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "No Overtaking"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Dip Ahead"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Slow Down Forest Area"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Hairpin Bend"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "road_sign",
+   "text": {
+    "latn": "Road Narrows At Crest"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Airport Road 6 km"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Paharganj 5 km"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Karol Bagh 3 km"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Dhaula Kuan 4 km"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Mandir Marg Turn"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "Talkatora Turn"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "direction",
+   "text": {
+    "latn": "To Malcha Lodge Track"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lookout",
+   "text": {
+    "latn": "Crest Viewpoint",
+    "deva": "शिखर दृश्य स्थल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lookout",
+   "text": {
+    "latn": "Lay By Parking 5 Minutes"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lookout",
+   "text": {
+    "latn": "Do Not Stand On The Rock Edge"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lookout",
+   "text": {
+    "latn": "Photo Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lookout",
+   "text": {
+    "latn": "Highest Point Of The Ridge"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Street Lights For 5 km",
+    "deva": "आगे 5 किमी रोशनी नहीं"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Animals Crossing"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Watch For Peacocks"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Fog Drive Slow"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Use Low Beam"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Falling Rocks"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "No Stopping At Night"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Reserved Forest Both Sides"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "No Littering Fine Rs 5000"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "No Horn Silence Zone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Plant A Tree Not A Bottle"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Forest Fire Call 101"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Ridge Walk Every Sunday"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Nursery Of The Forest Range"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Seed Ball Drive"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forest_notice",
+   "text": {
+    "latn": "Native Trees Only Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "police",
+   "text": {
+    "latn": "Police Checkpoint",
+    "deva": "पुलिस जांच"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "police",
+   "text": {
+    "latn": "Drunk Driving Check"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "police",
+   "text": {
+    "latn": "Night Patrol Area"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "police",
+   "text": {
+    "latn": "Barricade Ahead"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "police",
+   "text": {
+    "latn": "PCR Point 9"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Crest Chai"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Raat Ki Chai"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Bhutta Garam"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Maggu Tea Cart"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Shikanji Thanda"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Lookout Snacks"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Maggu Ki Coffee"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "tea_cart",
+   "text": {
+    "latn": "Garam Anda"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "km_stone",
+   "text": {
+    "latn": "URR 0"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "km_stone",
+   "text": {
+    "latn": "URR 1"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "km_stone",
+   "text": {
+    "latn": "URR 2"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "km_stone",
+   "text": {
+    "latn": "URR 3"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "km_stone",
+   "text": {
+    "latn": "URR 4"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "km_stone",
+   "text": {
+    "latn": "URR 5"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Night Riders"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Race You To The Top"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Ghost Fare Was Real"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Fog Is Home"
+   },
+   "weight": 1
+  },
+  {
+   "kind": "graffiti",
+   "text": {
+    "latn": "Slow Is Fast"
+   },
+   "weight": 1
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "_doc": "Parts map of the Maroota Rangeela (P2-569): the owner's Range Rover Sport 2018 file (L494, downloaded 2026-11-27, converted by P2-566 from Range_Rover_Sports_2018__.Blend_.zip) into the pack suv_rangeela on the suv_awd chassis. Frame: the fitted file (metres, front -Z, x right, y up from the tyres' contact, centred on the file's box), as node tools/vehicles/build.mjs --body suv_rangeela --view draws it. The file faces +X (rot [0, 90, 0]); the whole body is ONE node (Body, mesh Plane.009) cut by material and by piece regions: every door, the bonnet, the tailgate and the bumpers are their own welded pieces except the rear shell (one Car Paint piece holds the tailgate's lower skin, the rear corners and the bumper top: split boxes). The wheels are FL/FR/BL/BR Wheel (one Tyre material for tyre and rim: rim pieces reclassed metal by size), the front calipers FL/FR Brake (the rear ones are in Body). The file has no interior (no seats, dashboard or steering wheel): the glass is the privacy tint of the real car's rear and the cabin a stand-in (FOLLOW-UP). Settings of the player level and budgets from the Sultan and the Balloono.",
+  "_doc": "Parts map of the Maroota Rangeela (P2-569): the owner's Range Rover Sport 2018 file (L494, downloaded 2026-11-27, converted by P2-566 from Range_Rover_Sports_2018__.Blend_.zip) into the pack suv_rangeela on the suv_awd chassis. Frame: the fitted file (metres, front -Z, x right, y up from the tyres' contact, centred on the file's box), as node tools/vehicles/build.mjs --body suv_rangeela --view draws it. The file faces +X (rot [0, 90, 0]); the whole body is ONE node (Body, mesh Plane.009) cut by material and by piece regions: every door, the bonnet, the tailgate and the bumpers are their own welded pieces except the rear shell (one Car Paint piece holds the tailgate's lower skin, the rear corners and the bumper top: split boxes). The wheels are FL/FR/BL/BR Wheel (one Tyre material for tyre and rim: rim pieces reclassed metal by size), the front calipers FL/FR Brake (the rear ones are in Body). The file has no interior (no seats, dashboard or steering wheel): the cabin is the code tub (P2-667, pack_import.gd and interior.gd, sized from the seat mounts, the windscreen and the doors) and the glass a lighter tint (0.5) so it reads. Settings of the player level and budgets from the Sultan and the Balloono.",
   "id": "suv_rangeela",
   "source": {
     "file": "owner_2026-11-27/Range_Rover_Sports_2018__.Blend_/range_rover_sports_2018_blend.glb",
@@ -156,6 +156,12 @@
       "l": "^FL (Wheel|Brake)\\|"
     },
     "caliper_nodes": "^(FL|FR) Brake\\|",
+    "rim": {
+      "materials": "^Tyre$",
+      "r_max": 0.8,
+      "rgb": [0.36, 0.37, 0.39],
+      "_why": "P2-667: the file draws tyre and rim in its one Tyre material, so the rims shaded as rubber. Every Tyre piece inside 0.8 of the tyre radius (the five split spokes and barrel to 0.30 m, the disc, nuts and cap; the tyre's bead reaches 0.255 to 0.39 m in one piece) is metal, and the spokes (2,777 triangles, painted black in the file) take a mid alloy grey."
+    },
     "_doc": "The file's front right and front left wheels (21 in five split spoke alloy) drawn on the platform's wheel nodes; the front calipers are their own nodes (FL Brake, FR Brake), taken with their wheel as the caliper."
   },
   "flange": "cut",
@@ -967,31 +973,11 @@
     }
   },
   "mounts": {
-    "seat_driver": [
-      0.4,
-      0.62,
-      -0.1
-    ],
-    "seat_front": [
-      -0.4,
-      0.62,
-      -0.1
-    ],
-    "seat_rear_l": [
-      -0.42,
-      0.66,
-      0.8
-    ],
-    "seat_rear_c": [
-      0,
-      0.66,
-      0.8
-    ],
-    "seat_rear_r": [
-      0.42,
-      0.66,
-      0.8
-    ],
+    "seat_driver": [0.4, 0.78, 0.02],
+    "seat_front": [-0.4, 0.78, 0.02],
+    "seat_rear_l": [-0.42, 0.78, 0.95],
+    "seat_rear_c": [0, 0.78, 0.95],
+    "seat_rear_r": [0.42, 0.78, 0.95],
     "exhaust": [
       -0.46,
       0.5,
@@ -1012,7 +998,7 @@
       0.41,
       1.37
     ],
-    "_doc": "Right hand drive as sold in India (the file has no cabin to say); seats at the real car's hip height (a stand-in, no cushions in the file); frames at the file axles."
+    "_doc": "Right hand drive as sold in India (the file has no cabin to say); frames at the file axles. P2-667: the hip points of the code cabin (pack_import.gd builds interior.gd's tub from them, the file has none): the front hips 0.78 m up (an SUV's command seat: the eye about 1.43 m, 0.18 m over the belt) and 0.35 m ahead of the B pillar (the front door's rear edge), the rear bench 0.93 m behind, inside the rear door (the tub's mounts replace these in the game)."
   },
   "budget": {
     "_doc": "As the Balloono and the Sultan.",
@@ -1031,12 +1017,7 @@
     ],
     "caliper": 400
   },
-  "glass_tint": [
-    0.02,
-    0.025,
-    0.03,
-    0.82
-  ],
+  "glass_tint": [0.02, 0.025, 0.03, 0.5],
   "lamp_mask": true,
   "roles": {
     "Tail Light": 3,

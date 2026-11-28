@@ -1,0 +1,438 @@
+{
+ "area": "jhatpat_gali",
+ "note": "Invented sign names for Jhatpat Gali (GG-03): a service lane behind the towers with dark kitchens, a tea stall, phone charger poles and delivery bike parking. All invented parody names; no real app, brand or company (P2-592).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Jhatpat Biryani Box"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Pizza Pronto Kitchen"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Rolls Express Cloud"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Fatafat Thali"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Momo Mission"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Burger Bolt"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Khaana Kitchen 24"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Sizzle Cloud Kitchen"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Parcel Paratha"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Dosa Drone"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Curry Courier"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Hot Box Rasoi"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Tikka Tub Cloud"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "dark_kitchen",
+   "text": {
+    "latn": "Hunger Hub 24"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Sharma Chai Corner"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Cutting Chai 10 Rupees"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Rider Tea Point"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Bhaiya Ki Chai"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Adrak Chai Adda"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Noodles and Chai"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "tea_stall",
+   "text": {
+    "latn": "Nukkad Chai"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "charger",
+   "text": {
+    "latn": "Phone Charging 10"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "charger",
+   "text": {
+    "latn": "Power Bank Rent"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "charger",
+   "text": {
+    "latn": "Charge Here Riders Only"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "charger",
+   "text": {
+    "latn": "Mobile Repair Quick"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "charger",
+   "text": {
+    "latn": "Helmet and Rain Cover Sale"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Delivery Riders Park Here"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Pickup Point Number 3"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "No Parking Tow Away"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Order Ready Counter"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Rider Rest Area"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Bike Wash 30"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Helmet Locker 5"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Order Status Screen"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "rider_board",
+   "text": {
+    "latn": "Number Plate Check"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Dustbin Use Karo"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Wrong Side Challan"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Gate Closes 11 PM"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Danger Open Drain"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Narrow Lane Go Slow"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Cables Overhead"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Two Wheelers Only Beyond Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Mind The Step"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "warning",
+   "text": {
+    "latn": "Tea Stall Closes 3 AM"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Tyre Puncture 24 Hours"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Gupta Tiffin Service"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Quick Cycle Repair"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Uniform Stitching Here"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Laundry Same Day"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_shop",
+   "text": {
+    "latn": "Water Can Supply"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ad_banner",
+   "text": {
+    "latn": "Earn Per Delivery Join Today"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ad_banner",
+   "text": {
+    "latn": "Free Helmet On Joining"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "ad_banner",
+   "text": {
+    "latn": "Rider Insurance Offer"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "ad_banner",
+   "text": {
+    "latn": "Fuel Card Cashback"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cab_stand",
+   "text": {
+    "latn": "Cab Drivers Waiting Spot"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cab_stand",
+   "text": {
+    "latn": "Auto Stand Tower Side"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "cab_stand",
+   "text": {
+    "latn": "Driver Rest Bench"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "laundry",
+   "text": {
+    "latn": "Press and Wash"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "laundry",
+   "text": {
+    "latn": "Suit Dry Clean"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "laundry",
+   "text": {
+    "latn": "Dhobi Ghat Express"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "laundry",
+   "text": {
+    "latn": "Saree Fall Pico"
+   },
+   "weight": 3
+  }
+ ]
+}
