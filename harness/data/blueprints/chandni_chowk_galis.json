@@ -6575,5 +6575,1801 @@
    }
   ],
   "_trades": "Every trade of pd08, pd11 and pds1 has a card: the new four above (with _night), the rest existing or planned cards (bookshop, cloth, phones, tea_stall, chemist, tailor, jeweller in room_nets.gd; eatery and hotel planned by PD-02 and ST-01; attar by b2_delta)."
+ },
+ "kg02": {
+  "_doc": "The KG-02 zone study (P2-606, batch B11): Kashmere Gate and Purza Bazaar. Kashmiri Gate (OSM way/464312292, historic=city_gate, centre [-0.041, 5.947]; its ASI lawn way/265818322, [-0.08 to -0.006, 5.929 to 6.022]) stands in its lawn north of the Lothian Road and Nicholson Road junction, the DTC Kashmere Gate depot (way/464312288) west of it, the Metro station (node/268381477, [-0.117, 6.046]) 100 m north in KG-01. Lothian Road runs south from the gate as two one way carriageways through the motor parts market (Purza Bazaar: purza is a spare part) past St James' Church (OSM way/87354076, compound [0.078 to 0.241, 5.786 to 5.93], an owner candidate inside the box, not an edge). Nicholson Road runs west along the old city wall. The map is true scale here (tools/geo/projection.ts lands OSM nodes on the signed pieces to the metre, checked on Lothian Road node 458640743 and Nicholson Road node 943749362). Tiles -1_-24 and 0_-24 (box_km [-0.25, 0.25, 5.75, 6]), both outside the pilot set (game/world/tiles/index.json rows z -21 to 4): the frame bake has roads and ground, no buildings, so the plots below are drawn from the map data and checked again when the composite carries real buildings (P2-579). No drawn area: this place is kept in chandni_chowk_galis.json (old_city_bazaar, like PD-11) until the KG-02 fronts task (plan_B11.json B11-KG02-F) draws kashmere_gate_purza_bazaar in areas.geojson and moves it. The bake ignores this place. Target frames: target board kg02_purza_bazaar. Positions in game km.",
+  "zone": "KG-02",
+  "task": "P2-606",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/kashmere_gate_purza_bazaar_layout_study.md (Plan [1] gate, [2] city wall, [3] Nicholson Road, [4] Lothian Road, [5] market lanes, [6] St James, [7] Metro gate, [8] colonial fronts; P2-586); kashmere_gate_purza_bazaar.md (photos C1 to C10); the block sheet row KG-02; target board kg02_purza_bazaar; harness/design/map/roads/districts/KG.json (gates, metroGates, places, streetEnds); OSM way/464312292 (the gate), way/265818322 (its lawn), way/464312288 (DTC depot), way/87354076 (St James), node/268381477 (Metro), way/48532704 (IGDTUW, the old college campus)",
+  "corridor": {
+   "x": [
+    -0.25,
+    0.25
+   ],
+   "y": [
+    5.75,
+    6
+   ],
+   "lengthM": 2355,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "lothian": "Lothian Road (6.6 m, one way pair): f77617169.0 to .3 (the west carriageway, northbound) and f77619344.0 to .2 (the east, southbound) from [0.128, 5.768] north to the gate at [-0.004, 5.978] and on to the ISBT [-0.024, 6.03]",
+   "nicholson": "Nicholson Road f80940695.0 to .2 (6.6 m) from the Lothian junction [0.011, 5.909] west to [-0.183, 5.868] and on to Mori Gate",
+   "purza": "Purza Bazaar f48532702.1 to .3 (6 m) from [-0.195, 6.018] south-west to [-0.289, 5.949]",
+   "chandhok": "Chandhok Marg f48532699.2, .3 (6 m) from [0.044, 5.724] north to [0.024, 5.882]"
+  },
+  "section": {
+   "_doc": "Every lane of KG-02 inside its box.",
+   "lanes": [
+    {
+     "lane": "lothian",
+     "pieces": [
+      "f77617169.0",
+      "f77617169.1",
+      "f77617169.2",
+      "f77617169.3",
+      "f77619344.0",
+      "f77619344.1",
+      "f77619344.2",
+      "f1125152471.0",
+      "f1472553264.1"
+     ],
+     "name": "Lothian Road (both carriageways, one way each, from the gate south to the box edge)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 591,
+     "tile": [
+      "-1_-24",
+      "0_-24"
+     ],
+     "photo": "kg02 day_p2 (2012-12-08, Lothian Road, the parts market)",
+     "rows": [
+      {
+       "part": "west",
+       "photos": "three and four storey parts blocks over a deep arcade, stacked trade boards, cars and scooters nose in"
+      },
+      {
+       "part": "median",
+       "photos": "the two one way carriageways split round a strip of shop blocks between the gate and Chandhok Marg"
+      },
+      {
+       "part": "east",
+       "photos": "parts blocks, then the church compound wall and gate south of Chandhok Marg"
+      }
+     ],
+     "photos_m": {
+      "arcade": [
+       2.5,
+       3.5
+      ],
+      "nose_in_parking": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "lane": "nicholson",
+     "pieces": [
+      "f80940695.0",
+      "f80940695.1",
+      "f80940695.2"
+     ],
+     "name": "Nicholson Road (from the gate west along the city wall)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 265,
+     "tile": [
+      "-1_-24",
+      "0_-24"
+     ],
+     "photo": "kg02 day_p3 (2012-12-08, Nicholson Road between the wall and the shop houses)",
+     "rows": [
+      {
+       "part": "north",
+       "photos": "the brick city wall and the DTC depot wall behind it, no footpath"
+      },
+      {
+       "part": "south",
+       "photos": "worn plaster shop houses with yellow boards and blue doors, shop steps on the road edge"
+      }
+     ]
+    },
+    {
+     "lane": "purza_bazaar",
+     "pieces": [
+      "f48532702.1",
+      "f48532702.2",
+      "f48532702.3"
+     ],
+     "name": "Purza Bazaar (the named street at the north-west corner, map data: Gokhale Road)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 80,
+     "tile": [
+      "-1_-24"
+     ],
+     "photo": "wanted (online search): a dated photo of a Kashmere Gate parts lane",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "parts godowns and counters, tyres and axles on the walk (layout study [5], general knowledge)"
+      }
+     ]
+    },
+    {
+     "lane": "chandhok",
+     "pieces": [
+      "f48532699.2",
+      "f48532699.3"
+     ],
+     "name": "Chandhok Marg (the lane between the Lothian Road carriageways south to the box edge)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 134,
+     "tile": [
+      "0_-24"
+     ],
+     "photo": "kg02 day_p2 (2012-12-08, the kind)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the backs and sides of the parts blocks, tempos loading, handcarts"
+      }
+     ]
+    },
+    {
+     "lane": "market_lanes",
+     "pieces": [
+      "f423601522.0",
+      "f170062833.0",
+      "f170062833.1",
+      "f423601511.1",
+      "f423601511.2",
+      "f423608343.0",
+      "f423608343.1",
+      "f423608343.2",
+      "f103850012.0",
+      "f423601504.0",
+      "f423601504.1",
+      "f1474367589.0",
+      "f423608338.0"
+     ],
+     "name": "the market lanes: between Nicholson Road and the college compounds, round the church compound and to the ISBT edge",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 1007,
+     "tile": [
+      "-1_-24",
+      "0_-24"
+     ],
+     "photo": "wanted (online search): a dated photo of a lane of the Kashmere Gate parts market",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "godowns with roller shutters, parts counters, workshops on the walk, oil drums, tempos (layout study [5], general knowledge); round the church the compound wall"
+      }
+     ]
+    },
+    {
+     "lane": "galis",
+     "pieces": [
+      "f103850010.0",
+      "f1076240165.0",
+      "f1125128433.0",
+      "f464312285.0",
+      "f464312286.0",
+      "f464312286.1",
+      "f658051316.0"
+     ],
+     "name": "the galis behind the gate and the depot",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 278,
+     "tile": [
+      "-1_-24",
+      "0_-24"
+     ],
+     "photo": "wanted (online search): a dated photo of a Kashmere Gate back gali",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "house doors, small workshops, cables"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop_mouths",
+     "pieces": [
+      "f170062833.2",
+      "f423601511.0",
+      "f1207924264.0"
+     ],
+     "name": "three lane stubs at the south edge, backdrop (shut at their mouths)",
+     "width_m": [
+      3.5,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "in_box_m": 74,
+     "tile": [
+      "-1_-24",
+      "0_-24"
+     ],
+     "photo": "none needed: shut at the mouth (KG.json closures)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a parked tempo or a compound gate at the mouth"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "north",
+    "x": [
+     -0.08,
+     -0.006
+    ],
+    "y": [
+     5.929,
+     6
+    ],
+    "what": "the gate in its ASI lawn (the anchor)",
+    "buildings": "lm_kashmere_gate: a double gateway of thin red Lakhori brick with buff sandstone dressings, two tall pointed arches side by side, small niches above, a crenellated parapet, about 12 m high, the 1857 cannon scars round both arches; OSM footprint way/464312292 (about 20 by 17 m on the map), a stub of the city wall on its west side",
+    "frontage": "the lawn with paved paths, the low iron fence (wall_railing), stone plaques, an ASI board, neem and peepal",
+    "trades": [],
+    "evidence": "kg02 day_p1 (2024-10-06); area sheet C1 to C4; OSM way/464312292, way/265818322"
+   },
+   {
+    "id": "D1",
+    "side": "north-west",
+    "x": [
+     -0.187,
+     -0.051
+    ],
+    "y": [
+     5.908,
+     6
+    ],
+    "what": "the DTC Kashmere Gate depot behind the city wall",
+    "buildings": "a walled bus depot: low sheds, parked buses seen over the wall, the city wall forming its south side on Nicholson Road",
+    "frontage": "a gate on the depot side, the brick wall on Nicholson Road; no shop",
+    "trades": [],
+    "evidence": "OSM way/464312288 (DTC Kashmere Gate Bus Station); kg02 day_p3 (the wall)"
+   },
+   {
+    "id": "L1",
+    "side": "west",
+    "x": [
+     -0.02,
+     0.06
+    ],
+    "y": [
+     5.83,
+     5.91
+    ],
+    "what": "the parts blocks between the Lothian Road carriageways (Purza Bazaar proper)",
+    "buildings": "three and four storey plastered brick shop blocks, plots 4 to 6 m wide, a deep arcade about 3 m on the ground floor, tin awnings, grey and blue shutters",
+    "frontage": "parts counters (auto_parts_display: tyres in stacks, axles and leaf springs on the pillars), stacked painted and flex trade boards two and three deep, a tea corner",
+    "trades": [
+     "auto_parts",
+     "tyres",
+     "tea_stall"
+    ],
+    "evidence": "kg02 day_p2 (2012-12-08); area sheet C6"
+   },
+   {
+    "id": "L2",
+    "side": "east",
+    "x": [
+     0.06,
+     0.14
+    ],
+    "y": [
+     5.76,
+     5.86
+    ],
+    "what": "the east side of Lothian Road south of Chandhok Marg",
+    "buildings": "three storey parts blocks with arcades, then the church compound wall",
+    "frontage": "parts dealers, a workshop on the walk, a chemist, a mobile shop",
+    "trades": [
+     "auto_parts",
+     "motor_workshop",
+     "chemist",
+     "phones"
+    ],
+    "evidence": "kg02 day_p2 (the kind); layout study [4]"
+   },
+   {
+    "id": "N1",
+    "side": "south",
+    "x": [
+     -0.183,
+     0
+    ],
+    "y": [
+     5.84,
+     5.9
+    ],
+    "what": "the south side of Nicholson Road and the market lanes behind it",
+    "buildings": "worn two and three storey shop houses, godowns with roller shutters, workshops",
+    "frontage": "yellow and white painted boards, blue doors, shop steps on the road edge, oil drums, handcarts",
+    "trades": [
+     "auto_parts",
+     "motor_workshop",
+     "eatery"
+    ],
+    "evidence": "kg02 day_p3 (2012-12-08); area sheet C7"
+   },
+   {
+    "id": "C1",
+    "side": "east",
+    "x": [
+     0.078,
+     0.241
+    ],
+    "y": [
+     5.786,
+     5.93
+    ],
+    "what": "St James' Church compound (owner candidate)",
+    "buildings": "until the owner picks it: the compound wall with its gate, palms and old trees over it, the dome seen above; if picked, lm_st_james_church (a cross plan church of 1836, porticoes on three sides, a central dome with lantern and cross, red and white as in 2024)",
+    "frontage": "a walled compound with a drive gate on Lothian Road; no shop",
+    "trades": [],
+    "evidence": "OSM way/87354076 (Saint James' Anglican Church); area sheet C9 (2024-10-06), C10 (2018)"
+   },
+   {
+    "id": "P1",
+    "side": "north-west",
+    "x": [
+     -0.25,
+     -0.18
+    ],
+    "y": [
+     5.94,
+     6
+    ],
+    "what": "Purza Bazaar lane fronts",
+    "buildings": "two and three storey godowns and counters",
+    "frontage": "parts counters, tyres on the walk, a tea stall",
+    "trades": [
+     "auto_parts",
+     "tyres",
+     "tea_stall"
+    ],
+    "evidence": "KG.json places (Purza Bazaar on Gokhale Road); general knowledge; wanted (online search): a dated photo"
+   },
+   {
+    "id": "S1",
+    "side": "south-east",
+    "x": [
+     0.136,
+     0.25
+    ],
+    "y": [
+     5.75,
+     5.85
+    ],
+    "what": "the edge of the old college campus (IGDTUW, the St Stephen's College building of 1891)",
+    "buildings": "a compound wall with trees; the college block is outside the box (OSM way/48532704)",
+    "frontage": "a wall and a gate; no shop",
+    "trades": [],
+    "evidence": "OSM way/48532704"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of KG-02: the double-arched gate; the market and the Metro gate are its two other places.",
+   "kashmere_gate": {
+    "plot": "G1",
+    "at": [
+     -0.041,
+     5.947
+    ],
+    "world": [
+     580.6,
+     -5479.8
+    ],
+    "note": "Kashmiri Gate at its OSM footprint centre (way/464312292); 19 m from the KG.json gate pin [-0.05, 5.93] and 65 m from the grey fly landmark pin (study mismatch 4: the landmark pin moves to here). The arches face north and south; views kg02_gate_south, kg02_gate_lothian, kg02_wall_west"
+   },
+   "parts_market": {
+    "plot": "L1",
+    "at": [
+     0.032,
+     5.872
+    ],
+    "world": [
+     653.6,
+     -5404.8
+    ],
+    "note": "the parts blocks between the carriageways; view kg02_lothian_arcade"
+   },
+   "metro_gate": {
+    "plot": "G1",
+    "at": [
+     -0.09,
+     5.995
+    ],
+    "world": [
+     531.6,
+     -5527.8
+    ],
+    "note": "the street entrance of Kashmere Gate Metro on the gate side (block sheet interior); the station itself is node/268381477 at [-0.117, 6.046] in KG-01; view kg02_metro_gali"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "gate_from_south",
+    "what": "the gate and both arches from kg02_gate_south",
+    "band": "the lawn y 5.9 to 5.96",
+    "rule": "no tree crown, hoarding or parked bus between the Nicholson Road kerb and the arches; the plaques readable at 10 m"
+   },
+   {
+    "id": "gate_from_lothian",
+    "what": "the gate from Lothian Road at kg02_gate_lothian",
+    "band": "x -0.04 to 0",
+    "rule": "no flex or gantry over the road between the junction and the gate"
+   },
+   {
+    "id": "church_dome",
+    "what": "the church dome over its wall from kg02_church_wall",
+    "band": "the compound y 5.83 to 5.89",
+    "rule": "no shop block taller than the compound wall in front of the dome"
+   }
+  ],
+  "wires": {
+   "what": "cable bundles in loops over Lothian Road and Nicholson Road (C6, C7) and thick in the lanes; none over the gate lawn",
+   "rule": "none under 5 m across Lothian Road; none across the lawn"
+  },
+  "parking": {
+   "what": "cars and scooters nose in along the arcades both sides of Lothian Road (C6); tempos and handcarts loading at the shops; autos and e-rickshaws at the Metro gate; no lot",
+   "evidence": "area sheet C6, C7; layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English, some Punjabi; brand-free trade boards (tyres, bearings, springs)",
+   "mix": "the layout study mix: 50 percent painted and flex trade boards stacked over the arcades, 30 percent small painted boards and wall writing, 20 percent notices; glow boxes only at a few chemists and mobile shops"
+  },
+  "trades": {
+   "_doc": "The shop trades of KG-02, each with its room net card. New trades are named after the future area: tex_room_kashmere_gate_purza_bazaar_<trade>_net and _night (registered by the B11 props round; no rename when the fronts task draws the area).",
+   "rows": [
+    {
+     "trade": "auto_parts",
+     "card": "tex_room_kashmere_gate_purza_bazaar_auto_parts_net",
+     "night": "tex_room_kashmere_gate_purza_bazaar_auto_parts_night",
+     "new": true,
+     "what": "a parts counter: steel racks of boxed bearings and filters to the ceiling, a glass counter, a calendar, a man with a ledger; NEW",
+     "plots": [
+      "L1",
+      "L2",
+      "N1",
+      "P1"
+     ]
+    },
+    {
+     "trade": "tyres",
+     "card": "tex_room_kashmere_gate_purza_bazaar_tyres_net",
+     "night": "tex_room_kashmere_gate_purza_bazaar_tyres_night",
+     "new": true,
+     "what": "a tyre shop: tyres in stacks and hung on the walls, a compressor, a bench; NEW",
+     "plots": [
+      "L1",
+      "P1"
+     ]
+    },
+    {
+     "trade": "motor_workshop",
+     "card": "tex_room_kashmere_gate_purza_bazaar_motor_workshop_net",
+     "night": "tex_room_kashmere_gate_purza_bazaar_motor_workshop_night",
+     "new": true,
+     "what": "a narrow motor workshop: a car half inside, tools on a pegboard, oil on the floor, a lathe at the back; NEW",
+     "plots": [
+      "L2",
+      "N1"
+     ]
+    },
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter",
+     "plots": [
+      "L1",
+      "P1"
+     ]
+    },
+    {
+     "trade": "eatery",
+     "card": "tex_room_eatery_net",
+     "what": "a chhole bhature eatery (the PD-02 card)",
+     "plots": [
+      "N1"
+     ]
+    },
+    {
+     "trade": "chemist",
+     "card": "tex_room_chemist_net",
+     "what": "a chemist with a glow box",
+     "plots": [
+      "L2"
+     ]
+    },
+    {
+     "trade": "phones",
+     "card": "tex_room_phones_net",
+     "what": "a mobile shop with a glow box",
+     "plots": [
+      "L2"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b11_delta",
+   "props": [
+    "lm_kashmere_gate",
+    "auto_parts_display"
+   ],
+   "shared": [
+    "wall_rubble_bastion",
+    "asi_board",
+    "metro_stair_head"
+   ],
+   "library": [
+    "parked_auto",
+    "parked_erick",
+    "parked_cycle_rick",
+    "parked_scooter",
+    "parked_hatch",
+    "parked_sedan",
+    "veg_tree_neem",
+    "veg_tree_peepal",
+    "kit_arcade",
+    "kit_colonnade",
+    "kit_goods_drums",
+    "kit_goods_cartons",
+    "kit_stack",
+    "kit_shutpaint",
+    "kit_awning",
+    "entrance_steps",
+    "animal_street_dog"
+   ],
+   "polish": [
+    "parked_tempo_loading",
+    "lm_st_james_church"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both footways of Lothian Road and Nicholson Road (ring kg02_road) and of the market lanes, Purza Bazaar and the galis (ring kg02_lane), and once at the places. Read from kg02 day_p2 and day_p3 (2012) and the layout study; no golden Chowk number carries over.",
+   "props": {
+    "road": {
+     "_doc": "per 100 m of the footways of Lothian Road and Nicholson Road",
+     "parked_hatch": [
+      3,
+      8
+     ],
+     "parked_sedan": [
+      1,
+      4
+     ],
+     "parked_scooter": [
+      6,
+      14
+     ],
+     "parked_moto": [
+      2,
+      6
+     ],
+     "parked_cycle_rick": [
+      0,
+      2
+     ],
+     "auto_parts_display": [
+      4,
+      10
+     ],
+     "kit_goods_drums": [
+      1,
+      4
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      3,
+      8
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "electric_pole": [
+      1,
+      3
+     ],
+     "tea_stall": [
+      0,
+      1
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "_note": "weekday by day; the shutters come down by 20:00 and on Sunday the market is shut (counts drop to the parked rows)"
+    },
+    "lane": {
+     "_doc": "per 100 m of the market lanes, Purza Bazaar and the galis",
+     "parked_scooter": [
+      4,
+      10
+     ],
+     "auto_parts_display": [
+      2,
+      8
+     ],
+     "kit_goods_drums": [
+      2,
+      6
+     ],
+     "kit_goods_cartons": [
+      2,
+      6
+     ],
+     "handcart": [
+      1,
+      3
+     ],
+     "kit_cables": [
+      4,
+      10
+     ],
+     "lamp_wall_bracket": [
+      2,
+      4
+     ],
+     "tea_stall": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "kg02_gate": {
+      "lm_kashmere_gate": [
+       1,
+       1
+      ],
+      "wall_rubble_bastion": [
+       1,
+       2
+      ],
+      "wall_railing": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "veg_tree_neem": [
+       2,
+       5
+      ],
+      "veg_tree_peepal": [
+       1,
+       2
+      ],
+      "plot_bench": [
+       0,
+       3
+      ],
+      "_note": "the gate, its lawn, the wall stub"
+     },
+     "kg02_metro_gate": {
+      "metro_stair_head": [
+       1,
+       1
+      ],
+      "parked_auto": [
+       2,
+       6
+      ],
+      "parked_erick": [
+       2,
+       6
+      ],
+      "tea_stall": [
+       0,
+       1
+      ]
+     },
+     "kg02_parts_corner": {
+      "auto_parts_display": [
+       2,
+       4
+      ],
+      "kit_goods_drums": [
+       2,
+       4
+      ],
+      "handcart": [
+       1,
+       2
+      ],
+      "parked_scooter": [
+       4,
+       10
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json KG-02 rows",
+    "day": "kg02 day_p2, day_p3 (2012): traders, mechanics, porters with handcarts, cars nosing in; the gate lawn quiet with a few visitors (day_p1, 2024)",
+    "dusk": "STAND-IN dusk_p1 (2025-04-03, a Chandni Chowk lane): the market closing, shutters half down",
+    "night": "STAND-IN night_p1 (2023-08-15, an old city night bazaar): here the market is shut and dark, the gate floodlit, only Metro crowds",
+    "vehicles": "cars, tempos, scooters and handcarts on Lothian Road; buses at the depot gate; autos and e-rickshaws at the Metro",
+    "sunday": "the market shut; the lawn and the Metro only"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json KG-02: 8 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone KG-02)",
+   "board": "harness/data/benchmark.json views kg02_<view>_<day|dusk|night> (27) at hours 15, 19 and 22, each with zone KG-02",
+   "target": "harness/data/target_board.json kg02_purza_bazaar (zone KG-02)",
+   "names": [
+    "kg02_top",
+    "kg02_gate_south",
+    "kg02_gate_lothian",
+    "kg02_lothian_arcade",
+    "kg02_nicholson_wall",
+    "kg02_market_lane",
+    "kg02_church_wall",
+    "kg02_purza_lane",
+    "kg02_metro_gali"
+   ]
+  },
+  "landmarks": {
+   "kashmere_gate": "anchor (LANDMARKS_STATUS.md row 6, Missing): Kashmiri Gate, OSM way/464312292, at [-0.041, 5.947]: a new landmark recipe lm_kashmere_gate (b11_delta) at its real spot",
+   "st_james_church": "owner candidate (he asked; DEFERRED.md \"Further landmarks\"): Saint James' Anglican Church, OSM way/87354076, compound [0.078 to 0.241, 5.786 to 5.93], centre [0.16, 5.858], inside the box 200 m south-east of the gate, not beside it. Not built until the owner picks it: the compound wall, the gate and the trees stand for it (plot C1); lm_st_james_church is a polish row (b11_delta.polish) that the fronts task builds only on his pick",
+   "lothian_cemetery": "candidate, outside our streets: Lothian Cemetery (OSM way/265824672, Q22807267, centre [0.673, 5.377]), 570 m south-east of the box in KG-04 and KG-S1 ground; a walled Christian cemetery of 1808, quiet ground under the respect rule; not in this batch"
+  },
+  "uses": "Fixer parts jobs (block sheet uses); a stamp at the gate; M18 starts at the ISBT and runs down Lothian Road to the ghat (KG.json route m18-ghat); the Kashmere Gate Metro interchange"
+ },
+ "kg03": {
+  "_doc": "The KG-03 zone study (P2-606, batch B11): Kashti Ghat, invented, a Yamuna ghat on the west bank between the ISBT and Yamuna Bazaar (its real stand-in: the ghats by the ISBT, target board kg03_kashti_ghat). The signed map has its ghat road KG-A1 (KG.json added, invented, 4 m) from the lane w1123238054.0 at [1.092, 5.535] to a stone platform 44 by 18 m at [1.058, 5.566], the dead end. The river: the coarse frame water outline (harness/design/map/roads/frame_layers.json water, 8 points) runs from [0.956, 5.698] to [1.113, 5.593], 53 m north-east of the platform centre; the steps go down from the platform's north-east edge to the water and the boat row lies on the bank at their foot. Ring Road and the Hanuman Mandir flyover cross the south-west corner; the KG-S1 yard is south of the box. Quiet ground: Nigambodh Ghat (the real cremation ghat, Wikipedia 28.66465 N 77.23692 E, projected [0.731, 5.736]) is 19 m west of the box at its north-west corner, beyond a wall; no view, plot, prop or life of ours enters it and no view looks into it (respect rule). Tiles 3_-23 and 4_-23 (box_km [0.75, 1.25, 5.5, 5.75]), both outside the pilot set (index.json rows z -21 to 4; ZONE_BATCHES.md said only KG-02). No drawn area: kept in chandni_chowk_galis.json until the KG-03 fronts task (plan_B11.json B11-KG03-F) draws kashti_ghat and moves it. The bake ignores this place. Positions in game km.",
+  "zone": "KG-03",
+  "task": "P2-606",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/kashti_ghat_layout_study.md (Plan [1] bund road, [2] steps, [3] boat row, [4] shed, [5] water, [6] floodplain, [7] quiet ground; P2-586); kashti_ghat.md (photos C1 to C8); the block sheet row KG-03; target board kg03_kashti_ghat; KG.json added KG-A1 and conflictsWithTheBake \"Kashti Ghat (KG-A1)\"; frame_layers.json water; Wikipedia Nigambodh Ghat coordinates (28.66465 N, 77.23692 E)",
+  "corridor": {
+   "x": [
+    0.75,
+    1.25
+   ],
+   "y": [
+    5.5,
+    5.75
+   ],
+   "lengthM": 1521,
+   "_note": "walkable length inside the box, by lane: see section (in_box_m)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "ghat_road": "KG-A1 (4 m) from [1.091, 5.538] to the court at [1.08, 5.566]",
+   "river_lane": "w77617167.0 and .1 (6 m) from [0.966, 5.627] and [0.96, 5.48] to the ghat mouth [1.092, 5.535]",
+   "bund": "the lanes f77617167.1, f77617164.0, w1067871256.1 and .2, w77617164.0 (3 to 6 m) on the bund west of the ghat",
+   "ring_road": "Ring Road (10.5 to 14 m) and the Hanuman Mandir flyover over the south-west corner"
+  },
+  "section": {
+   "_doc": "Every lane of KG-03 inside its box.",
+   "lanes": [
+    {
+     "lane": "ghat_road",
+     "pieces": [
+      "KG-A1"
+     ],
+     "name": "Kashti Ghat road (KG-A1, invented, ROAD_RULES section 11: ends at its court)",
+     "width_m": 4,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 30,
+     "tile": [
+      "4_-23"
+     ],
+     "photo": "kg03 day_p1 (2014-06-28, the boat row); kg03 day_p2 (2018-01-27, a boat at a concrete step)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a 4 m ghat road down from the lane to a stone platform 44 by 18 m (KG.json court [1.058, 5.566]); the steps and the boat row on its river side"
+      }
+     ],
+     "court": {
+      "at": [
+       1.058,
+       5.566
+      ],
+      "size_m": [
+       44,
+       18
+      ]
+     }
+    },
+    {
+     "lane": "river_lane",
+     "pieces": [
+      "w77617167.0",
+      "w77617167.1"
+     ],
+     "name": "the lane along the bank from the flyover foot to the ghat mouth",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 239,
+     "tile": [
+      "3_-23",
+      "4_-23"
+     ],
+     "photo": "kg03 day_p3 (2020-03-08, the river by the ISBT, the kind)",
+     "rows": [
+      {
+       "part": "river side",
+       "photos": "river grass and tamarisk to the water, scooters and cycles parked"
+      },
+      {
+       "part": "land side",
+       "photos": "a few low sheds and nursery plots, the Ring Road embankment"
+      }
+     ]
+    },
+    {
+     "lane": "bund_lanes",
+     "pieces": [
+      "f77617167.1",
+      "f77617164.0",
+      "f77617164.1",
+      "f1067871256.0",
+      "w1067871256.1",
+      "w1067871256.2",
+      "w77617164.0",
+      "w77617164.1",
+      "w77617157.0"
+     ],
+     "name": "the lanes on the bund west of the ghat to the court gates",
+     "width_m": [
+      3,
+      6
+     ],
+     "access": {
+      "car": false,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 518,
+     "tile": [
+      "3_-23"
+     ],
+     "photo": "wanted (online search): a dated photo of the Yamuna bund lanes by the ISBT",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "low walls, yards with a tree or a hand pump at the court gates (KG.json streetEnds), river grass on the open side"
+      }
+     ]
+    },
+    {
+     "lane": "gali",
+     "pieces": [
+      "w1185495113.0"
+     ],
+     "name": "the gali at the west edge",
+     "width_m": 3.5,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 90,
+     "tile": [
+      "3_-23"
+     ],
+     "photo": "wanted (online search)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "yard walls, a court gate"
+      }
+     ]
+    },
+    {
+     "lane": "under_ring_road",
+     "pieces": [
+      "w1123238054.0",
+      "w175800331.1"
+     ],
+     "name": "the lane and street under the Ring Road deck (level -1)",
+     "width_m": [
+      6,
+      6.6
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 178,
+     "tile": [
+      "4_-23"
+     ],
+     "photo": "wanted (online search): a dated photo under the Hanuman Mandir flyover",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the deck overhead, piers, parked tempos, a tea stall"
+      }
+     ]
+    },
+    {
+     "lane": "ring_road",
+     "pieces": [
+      "w1313200457.0",
+      "w77617172.2",
+      "w77617232.1",
+      "w1324343886.0",
+      "w1287276618.1"
+     ],
+     "name": "Ring Road at the south edge (drive)",
+     "width_m": [
+      6.6,
+      14
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 257,
+     "tile": [
+      "3_-23",
+      "4_-23"
+     ],
+     "photo": "none: a drive road seen from the ghat side",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the embankment, crash barrier, lamp poles"
+      }
+     ]
+    },
+    {
+     "lane": "flyover",
+     "pieces": [
+      "w175800219.0",
+      "w175800227.0"
+     ],
+     "name": "the Hanuman Mandir flyover deck (level 1, drive)",
+     "width_m": [
+      6.6,
+      14
+     ],
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 95,
+     "tile": [
+      "3_-23"
+     ],
+     "photo": "none: a deck seen over the south edge",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the deck edge and its lamps over the box edge"
+      }
+     ]
+    },
+    {
+     "lane": "yard_streets",
+     "pieces": [
+      "w292171525.0",
+      "w77617193.0"
+     ],
+     "name": "the KG-S1 yard streets at the south-east corner (drive)",
+     "width_m": 6.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 114,
+     "tile": [
+      "4_-23"
+     ],
+     "photo": "none: KG-S1 ground",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the yard wall"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f77617167.0"
+     ],
+     "name": "the lane stub at the north-west corner, backdrop toward the cremation ghat (quiet ground)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "in_box_m": 78,
+     "tile": [
+      "3_-23"
+     ],
+     "photo": "none: shut at its mouth; quiet ground beyond (respect rule)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a wall and a shut gate"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "river",
+    "x": [
+     1.036,
+     1.08
+    ],
+    "y": [
+     5.557,
+     5.575
+    ],
+    "what": "the ghat platform (the court of KG-A1)",
+    "buildings": "a stone platform 44 by 18 m, a low parapet on the river side broken by the head of the steps",
+    "frontage": "a tea stall under a tarp and a bird feed seller at the top of the steps, cycles and scooters parked",
+    "trades": [
+     "tea_stall"
+    ],
+    "evidence": "KG.json KG-A1 court; kg03 day_p2 (2018-01-27); layout study [2]"
+   },
+   {
+    "id": "B1",
+    "side": "river",
+    "x": [
+     1.055,
+     1.095
+    ],
+    "y": [
+     5.575,
+     5.605
+    ],
+    "what": "the steps and the boat row (the anchor)",
+    "buildings": "ghat steps about 30 m wide down to the water (stone_step_flight, concrete), 10 to 15 painted wooden boats pulled up nose to the bank in a row (boat_river_painted)",
+    "frontage": "boats, oars, a rope line, gulls on the water in winter",
+    "trades": [],
+    "evidence": "kg03 day_p1 (2014-06-28, the boat row); day_p2 (2018-01-27, gulls and a moored boat); layout study [2], [3]"
+   },
+   {
+    "id": "S1",
+    "side": "river",
+    "x": [
+     1.084,
+     1.096
+    ],
+    "y": [
+     5.564,
+     5.576
+    ],
+    "what": "the boatman's shed (the block sheet interior)",
+    "buildings": "a one storey shed of tin and bamboo about 2.5 m high (boat_shed_tin), oars and life rings on its wall, a painted boat ride board",
+    "frontage": "the shed door to the boats",
+    "trades": [],
+    "evidence": "block sheet KG-03 interiors; layout study [4]; STAND-IN form from general knowledge; wanted (online search): a dated photo of a boatman's shed on the Yamuna in Delhi"
+   },
+   {
+    "id": "R1",
+    "side": "north",
+    "x": [
+     0.9,
+     1.25
+    ],
+    "y": [
+     5.6,
+     5.75
+    ],
+    "what": "the water and the floodplain",
+    "buildings": "none: the river about 150 m wide (kashti_ghat.md C1), river grass and tamarisk on the bank, sand bars at low water",
+    "frontage": "the bank",
+    "trades": [],
+    "evidence": "frame_layers.json water; kg03 day_p3 (2020-03-08); layout study [5], [6]"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     0.75,
+     0.9
+    ],
+    "y": [
+     5.55,
+     5.7
+    ],
+    "what": "the bund and its yards",
+    "buildings": "one storey sheds and yard walls at the court gates (KG.json streetEnds), nursery plots",
+    "frontage": "yard gates, a hand pump, a tree",
+    "trades": [],
+    "evidence": "KG.json streetEnds (haveliDoor at [0.812, 5.62], [0.786, 5.576], [0.799, 5.619]); layout study [1]"
+   },
+   {
+    "id": "Q1",
+    "side": "north-west",
+    "x": [
+     0.75,
+     0.8
+    ],
+    "y": [
+     5.7,
+     5.75
+    ],
+    "what": "quiet ground: the wall toward Nigambodh Ghat",
+    "buildings": "a plain high wall and a shut gate; nothing behind it is built or shown by this zone",
+    "frontage": "the wall only",
+    "trades": [],
+    "evidence": "block sheet KG-03 purpose; layout study [7]; GAME.md respect rule"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of KG-03: a row of painted boats; the platform and the shed are its places.",
+   "boat_row": {
+    "plot": "B1",
+    "at": [
+     1.075,
+     5.59
+    ],
+    "world": [
+     1696.6,
+     -5122.8
+    ],
+    "note": "the painted boats pulled up at the foot of the steps on the north-east side of the platform; views kg03_boat_row, kg03_steps_top"
+   },
+   "platform": {
+    "plot": "G1",
+    "at": [
+     1.058,
+     5.566
+    ],
+    "world": [
+     1679.6,
+     -5098.8
+    ],
+    "note": "the KG-A1 court; M18 ends here (escape by boat), M52 lands here"
+   },
+   "shed": {
+    "plot": "S1",
+    "at": [
+     1.09,
+     5.57
+    ],
+    "world": [
+     1711.6,
+     -5102.8
+    ],
+    "note": "the boatman's shed on the bank strip east of the ghat road end, beside the boat row; view kg03_shed"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "boats_from_ghat_road",
+    "what": "the boat row and the water from kg03_ghat_road",
+    "band": "the platform y 5.557 to 5.6",
+    "rule": "no shed, tarp or tree between the road end and the boats; the far bank haze visible"
+   },
+   {
+    "id": "river_from_lane",
+    "what": "the open river from kg03_river_lane",
+    "band": "north-east of the lane",
+    "rule": "river grass below eye height; no building on the river side"
+   },
+   {
+    "id": "quiet_ground",
+    "what": "Nigambodh Ghat",
+    "band": "west of x 0.75 north of y 5.7",
+    "rule": "no view frames it, no light points at it, no life walks to it"
+   }
+  ],
+  "wires": {
+   "what": "a few on poles along the lanes; none over the platform or the water",
+   "rule": "none on the river side of the lanes"
+  },
+  "parking": {
+   "what": "boats on the bank; cycles and scooters on the platform edge at the top of the steps; tempos under the Ring Road deck",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 50 percent boat names and numbers painted on the hulls, 30 percent river notices (danger, deep water, no bathing: kit_notice), 20 percent small stall boards; names from game/data/names/kashti_ghat.json"
+  },
+  "trades": {
+   "_doc": "KG-03 has no shopfronts: the tea stall at the top of the steps and the shed (an interior of its own, not a room net).",
+   "rows": [
+    {
+     "trade": "tea_stall",
+     "card": "tex_room_tea_stall_net",
+     "what": "a tea counter under a tarp",
+     "plots": [
+      "G1"
+     ]
+    }
+   ]
+  },
+  "delta": {
+   "batch": "b11_delta",
+   "props": [
+    "boat_river_painted",
+    "boat_shed_tin",
+    "animal_gull_flock",
+    "veg_river_grass"
+   ],
+   "shared": [
+    "stone_step_flight"
+   ],
+   "library": [
+    "veg_tree_neem",
+    "veg_tree_peepal",
+    "veg_tree_babul",
+    "parked_scooter",
+    "kit_notice",
+    "animal_street_dog",
+    "parked_cycle_rick"
+   ],
+   "polish": [
+    "life_ring_post",
+    "bird_feed_seller"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the river lane and the bund lanes (ring kg03_lane) and of the ghat road (ring kg03_ghat), and once at the places. From kg03 day_p1 to day_p3 and the layout study.",
+   "props": {
+    "lane": {
+     "_doc": "per 100 m of the river lane and the bund lanes",
+     "veg_river_grass": [
+      6,
+      20
+     ],
+     "veg_tree_babul": [
+      0,
+      2
+     ],
+     "veg_tree_neem": [
+      0,
+      2
+     ],
+     "parked_scooter": [
+      0,
+      3
+     ],
+     "electric_pole": [
+      1,
+      2
+     ],
+     "lamp_street_pole": [
+      0,
+      2
+     ],
+     "kit_notice": [
+      0,
+      1
+     ],
+     "animal_street_dog": [
+      0,
+      2
+     ]
+    },
+    "ghat": {
+     "_doc": "per 100 m of the ghat road",
+     "parked_scooter": [
+      2,
+      6
+     ],
+     "kit_notice": [
+      1,
+      2
+     ],
+     "lamp_street_pole": [
+      1,
+      2
+     ],
+     "veg_tree_peepal": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "kg03_boat_row": {
+      "boat_river_painted": [
+       10,
+       15
+      ],
+      "animal_gull_flock": [
+       0,
+       3
+      ],
+      "_note": "gulls November to March, at dawn and day; no boats move at night"
+     },
+     "kg03_steps": {
+      "stone_step_flight": [
+       1,
+       1
+      ],
+      "kit_notice": [
+       1,
+       2
+      ],
+      "veg_tree_peepal": [
+       1,
+       1
+      ],
+      "veg_tree_neem": [
+       0,
+       1
+      ]
+     },
+     "kg03_shed": {
+      "boat_shed_tin": [
+       1,
+       1
+      ],
+      "tea_stall": [
+       1,
+       1
+      ],
+      "stall_tarp": [
+       1,
+       2
+      ],
+      "plot_bench": [
+       1,
+       2
+      ]
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json KG-03 rows",
+    "day": "kg03 day_p1 to day_p3 (2014 to 2020): boatmen, a few visitors, anglers, children; few people",
+    "dusk": "kg03 dusk_p1 (2006): the sun low over the river grass; a few people at the steps",
+    "night": "STAND-IN night_p1 (PD-01 fort wall at night, 2023, the old river bank 1.5 km south): here dark and empty, no boats (schedule river)",
+    "vehicles": "scooters and cycles to the platform, autos to the ghat mouth; cars as far as the last gate (KG.json access)",
+    "dawn": "the boat ride at dawn (block sheet uses): fog, gulls, two or three boats out"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json KG-03: 7 eye views at 1.7 m and 1 top view at 320 m, each on walkable ground (node tools/plots/zone_ground.mjs --zone KG-03)",
+   "board": "harness/data/benchmark.json views kg03_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone KG-03",
+   "target": "harness/data/target_board.json kg03_kashti_ghat (zone KG-03)",
+   "names": [
+    "kg03_top",
+    "kg03_boat_row",
+    "kg03_ghat_road",
+    "kg03_steps_top",
+    "kg03_shed",
+    "kg03_river_lane",
+    "kg03_flyover_edge",
+    "kg03_bund_lane"
+   ]
+  },
+  "landmarks": {
+   "nigambodh_ghat": "candidate edge item, quiet ground (block sheet: \"the cremation ghat beside it is quiet ground\"): Nigambodh Ghat, not in the OSM extract by name; Wikipedia 28.66465 N, 77.23692 E projects to [0.731, 5.736], 19 m west of the box at its north-west corner. Built only as its outer wall and shut gate (plot Q1); never entered, lit, framed or used in a mission (respect rule). The owner may pick it as a landmark later (DEFERRED.md \"Further landmarks\")",
+   "lothian_cemetery": "candidate, outside our streets: Lothian Cemetery (OSM way/265824672, [0.673, 5.377]), 125 m south-west of the box beyond Ring Road, in KG-S1 and KG-04 ground; the KG-02 sheet carries the same row",
+   "hanuman_mandir_flyover": "structure, signed and built by the map (KG.json interchanges): the Ring Road deck over the south-west corner, seen from kg03_flyover_edge"
+  },
+  "uses": "M18 (escape by the ghat road from the ISBT to Kashti Ghat, KG.json route m18-ghat), M52 (the landing), chains 2 and 12, the boat ride at dawn"
+ },
+ "b11_delta": {
+  "_doc": "The one delta list of batch B11 for KG-02 and KG-03 (P2-606). props: at most 6 kinds the plots want that the library lacks (node harness/bin/asset_library.mjs, harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B11 props round with one critic batch (plan_B11.json B11-PROPS). shared: kinds already planned by another delta (b3_delta, b6_delta, b7_delta in ito.json, pd07.delta); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308 or for an owner pick. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B11",
+  "task": "P2-606",
+  "zones": [
+   "KG-02",
+   "KG-03"
+  ],
+  "props": [
+   {
+    "kind": "lm_kashmere_gate",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "KG-02"
+    ],
+    "what": "Kashmiri Gate (1835, rebuilt face of the Mughal gate): a double gateway of thin red Lakhori brick with buff sandstone dressings, two tall pointed arches side by side about 7 m high, small arched niches above, a crenellated parapet, about 12 m high and 25 to 30 m wide, the 1857 cannon scars round both arches (broken brick, not dirt: keep), plaques on the city face; at its OSM footprint way/464312292",
+    "photos": "kg02 day_p1 (2024-10-06, the city face); area sheet C2 (2020-12-15, the cannon scars), C3 (2018-09-29, one arch close), C4 (2012-12-08, the back)",
+    "for": "B11-KG02-A"
+   },
+   {
+    "kind": "auto_parts_display",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "KG-02"
+    ],
+    "what": "the parts shopfront goods from data: tyres in stacks of 4 to 10, axles and leaf springs leaning on the arcade pillars, shock absorbers and fan belts hung from a bar, cartons of bearings; parameters stack count, lean items, hang bar on or off",
+    "photos": "kg02 day_p2 (2012-12-08, Lothian Road); area sheet \"Typical clutter and wear\"; wanted (online search): a dated close photo of a Kashmere Gate parts shopfront",
+    "for": "B11-KG02-D"
+   },
+   {
+    "kind": "boat_river_painted",
+    "source": "code_model",
+    "new": true,
+    "zones": [
+     "KG-03"
+    ],
+    "what": "a Yamuna rowing boat of planks, 6 to 8 m, a high pointed bow, painted in bands (blue, green, red, white) with a number and a name, two oars, pulled up nose to the bank; the static hull shares its model with the fisherman's boat of P11-007 (drivable later)",
+    "photos": "kg03 day_p1 (2014-06-28, the painted boats in a row); day_p2 (2018-01-27, a moored boat)",
+    "for": "B11-KG03-A"
+   },
+   {
+    "kind": "boat_shed_tin",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "KG-03"
+    ],
+    "what": "the boatman's shed: bamboo posts, corrugated tin walls and roof about 2.5 m high, 4 by 3 m, a door to the boats, oars and life rings on the wall, a hand-painted boat ride board; parameters size, tin colour, board on or off",
+    "photos": "STAND-IN: no dated photo yet; wanted (online search): a dated photo of a boatman's shed at a Delhi Yamuna ghat",
+    "for": "B11-KG03-A"
+   },
+   {
+    "kind": "animal_gull_flock",
+    "source": "cc0_library",
+    "new": true,
+    "zones": [
+     "KG-03"
+    ],
+    "what": "a flock of 20 to 80 black-headed gulls (winter visitors): sitting on the water, circling, diving to feed; instanced birds with three loops (float, fly, dive); seasonal (November to March)",
+    "photos": "kg03 day_p2 (2018-01-27, gulls over the water); area sheet kashti_ghat.md C2, C3, C5, C7",
+    "for": "B11-KG03-L"
+   },
+   {
+    "kind": "veg_river_grass",
+    "source": "code_parametric",
+    "new": true,
+    "zones": [
+     "KG-03"
+    ],
+    "what": "river grass (kans, Saccharum spontaneum) clumps 1.2 to 2.5 m with white plumes in autumn, and tamarisk shrubs, scattered on the bank and the sand bars; cards on a clump base, density from data",
+    "photos": "kg03 day_p2 (2018-01-27, river grass); dusk_p1 (2006-10-06, river grass against the sun)",
+    "for": "B11-KG03-D"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "wall_rubble_bastion",
+    "planned": "ito.json b7_delta",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "the city wall stub west of the gate and along Nicholson Road, with a Lakhori brick face (a material of the same kind)"
+   },
+   {
+    "kind": "asi_board",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "the ASI board at the gate lawn"
+   },
+   {
+    "kind": "metro_stair_head",
+    "planned": "pd07.delta (chandni_chowk_galis.json)",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "the Kashmere Gate Metro street entrance on the gate side"
+   },
+   {
+    "kind": "stone_step_flight",
+    "planned": "b3_delta (chandni_chowk_galis.json)",
+    "zones": [
+     "KG-03"
+    ],
+    "what": "the ghat steps, 30 m wide, in concrete with a low parapet (a material of the same parametric kind)"
+   }
+  ],
+  "library": [
+   {
+    "kind": "parked_auto",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "autos at the Metro gate"
+   },
+   {
+    "kind": "parked_erick",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "e-rickshaws at the Metro gate"
+   },
+   {
+    "kind": "parked_cycle_rick",
+    "source": "code_model",
+    "zones": [
+     "KG-02",
+     "KG-03"
+    ],
+    "what": "rickshaws on Lothian Road (C6), one at the ghat mouth"
+   },
+   {
+    "kind": "parked_scooter",
+    "source": "code_model",
+    "zones": [
+     "KG-02",
+     "KG-03"
+    ],
+    "what": "scooters nose in at the arcades; at the top of the steps"
+   },
+   {
+    "kind": "parked_hatch",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "cars nose in on Lothian Road"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "cars nose in on Lothian Road"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "KG-02",
+     "KG-03"
+    ],
+    "what": "lawn trees round the gate; one by the steps"
+   },
+   {
+    "kind": "veg_tree_peepal",
+    "source": "code_model",
+    "zones": [
+     "KG-02",
+     "KG-03"
+    ],
+    "what": "the old peepal of the lawn; one by the steps"
+   },
+   {
+    "kind": "veg_tree_babul",
+    "source": "code_model",
+    "zones": [
+     "KG-03"
+    ],
+    "what": "thorn trees on the bund"
+   },
+   {
+    "kind": "kit_arcade",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "the arcaded ground floors of Lothian Road"
+   },
+   {
+    "kind": "kit_colonnade",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "the colonial stone fronts near the gate (C8)"
+   },
+   {
+    "kind": "kit_goods_drums",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "oil drums at the workshops"
+   },
+   {
+    "kind": "kit_goods_cartons",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "cartons of parts on the walk"
+   },
+   {
+    "kind": "kit_stack",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "trade boards stacked two and three deep"
+   },
+   {
+    "kind": "kit_shutpaint",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "grey and blue painted shutters"
+   },
+   {
+    "kind": "kit_awning",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "tin awnings over the arcades"
+   },
+   {
+    "kind": "kit_notice",
+    "source": "code_model",
+    "zones": [
+     "KG-03"
+    ],
+    "what": "river warning notices (danger, deep water, no bathing)"
+   },
+   {
+    "kind": "entrance_steps",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "shop steps on Nicholson Road"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "KG-02",
+     "KG-03"
+    ],
+    "what": "dogs on the lawn edge and the bund"
+   },
+   {
+    "kind": "lamp_wall_bracket",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "bracket lamps in the lanes"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "parked_tempo_loading",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "a three-wheel goods tempo with its tail down, loaded with tyres and cartons (C6); until then parked_auto and handcart carry the loading",
+    "for": "P2-308 polish batch (or the vehicle lane)"
+   },
+   {
+    "kind": "lm_st_james_church",
+    "source": "code_model",
+    "zones": [
+     "KG-02"
+    ],
+    "what": "Saint James' Church (1836, OSM way/87354076): cross plan, columned porticoes on three sides, a central dome with lantern and cross, red and white as in 2024; built only if the owner picks it (he asked; candidate)",
+    "for": "owner pick (DEFERRED.md \"Further landmarks\"); until then plot C1 shows the compound wall, gate and trees"
+   },
+   {
+    "kind": "life_ring_post",
+    "source": "code_parametric",
+    "zones": [
+     "KG-03"
+    ],
+    "what": "a post with a life ring and a rope at the head of the steps",
+    "for": "P2-308 polish batch"
+   },
+   {
+    "kind": "bird_feed_seller",
+    "source": "code_model",
+    "zones": [
+     "KG-03"
+    ],
+    "what": "a seller with a basket of gull feed (namkeen) at the top of the steps in winter",
+    "for": "P2-308 polish batch (life)"
+   }
+  ],
+  "trades_new": [
+   {
+    "trade": "auto_parts",
+    "area": "kashmere_gate_purza_bazaar",
+    "card": "tex_room_kashmere_gate_purza_bazaar_auto_parts_net",
+    "night": "tex_room_kashmere_gate_purza_bazaar_auto_parts_night",
+    "zones": [
+     "KG-02"
+    ]
+   },
+   {
+    "trade": "tyres",
+    "area": "kashmere_gate_purza_bazaar",
+    "card": "tex_room_kashmere_gate_purza_bazaar_tyres_net",
+    "night": "tex_room_kashmere_gate_purza_bazaar_tyres_night",
+    "zones": [
+     "KG-02"
+    ]
+   },
+   {
+    "trade": "motor_workshop",
+    "area": "kashmere_gate_purza_bazaar",
+    "card": "tex_room_kashmere_gate_purza_bazaar_motor_workshop_net",
+    "night": "tex_room_kashmere_gate_purza_bazaar_motor_workshop_night",
+    "zones": [
+     "KG-02"
+    ]
+   }
+  ],
+  "_trades": "Every trade of kg02 and kg03 has a card: the new three above (with _night, named after the future area kashmere_gate_purza_bazaar so no rename is needed), the rest existing or planned cards (tea_stall, chemist, phones in room_nets.gd; eatery planned by PD-02). KG-03 has no shopfront trade beyond the tea stall; the boatman's shed is an interior of its own (block sheet), not a room net."
  }
 }
