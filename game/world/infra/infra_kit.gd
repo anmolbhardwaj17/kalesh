@@ -13,6 +13,7 @@ extends RefCounted
 
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const Road := preload("res://world/infra/kit_road.gd")
+const DeckLamps := preload("res://world/infra/deck_lamps.gd")
 const Rail := preload("res://world/infra/kit_rail.gd")
 const Elevated := preload("res://world/infra/kit_elevated.gd")
 const Tunnel := preload("res://world/infra/kit_tunnel.gd")
@@ -48,8 +49,8 @@ static func build(recs: Dictionary, origin: Vector3) -> Dictionary:
 			out[g][level].across = true
 			out[g][level].seams = g != "tunnel"
 	var road: Dictionary = out.road
-	# what lies over the decks, so a deck lamp under another deck hangs from it (P2-673, kit_road.gd lamps_of)
-	var ov := Road.overs(recs)
+	# what lies over the decks, so a deck lamp under another deck hangs from it (P2-673, deck_lamps.gd lamps_of)
+	var ov := DeckLamps.overs(recs)
 	for e: Dictionary in recs.get("edges", []):
 		Road.edge(road.base, road.near, e, ov)
 	for s: Dictionary in recs.get("soffits", []):

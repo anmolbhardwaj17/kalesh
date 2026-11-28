@@ -107,7 +107,7 @@ func run(o: Dictionary) -> String:
 			if recs.is_empty() or not index.tiles.has(key) or not (wanted(o.only, "infra", tid) or wanted(o.only, infra.store, tid)):
 				continue
 			var origin: Vector3 = index.tiles[key].origin
-			if not Baked.has(infra.store, tid, infra.cache_key(recs, origin)):
+			if not Baked.has(infra.store, tid, infra.cache_key(infra.with_near(tid, recs), origin)):
 				todo.append([tid, recs, origin])
 		stale.append_array(todo.map(func(t: Array) -> String: return infra.store + "/" + str(t[0])))
 		if not o.check:
@@ -165,7 +165,7 @@ func _composite(o: Dictionary, stale: Array) -> void:
 			continue
 		var origin: Vector3 = index.tiles[key].origin
 		per[lib] = int(per.get(lib, 0))
-		if not Baked.has(lib, tid, infra.cache_key(recs, origin)):
+		if not Baked.has(lib, tid, infra.cache_key(infra.with_near(tid, recs), origin)):
 			todo.append([tid, recs, origin])
 			per[lib] = int(per[lib]) + 1
 			stale.append(lib + "/" + tid)

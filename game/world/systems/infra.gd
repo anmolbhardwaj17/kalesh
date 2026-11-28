@@ -11,7 +11,7 @@ const InfraKit := preload("res://world/infra/infra_kit.gd")
 const Kit := preload("res://scenes/standin/kit.gd")
 const KitMesh := preload("res://world/landmarks/kit_mesh.gd")
 const RailKit := preload("res://world/infra/kit_rail.gd")
-const RoadKit := preload("res://world/infra/kit_road.gd")
+const DeckLamps := preload("res://world/infra/deck_lamps.gd")
 const Baked := preload("res://world/baked/baked_libs.gd")
 const MURAL_SHADER := preload("res://world/infra/tunnel_mural.gdshader")
 const MURAL_INSIDE_SHADER := preload("res://world/infra/tunnel_mural_inside.gdshader")
@@ -76,6 +76,9 @@ var _deck_lamps := {}
 var _deck_faces := {}
 ## (P2-681) the plan cell of deck_faces (m)
 const FACE_CELL := 16.0
+## (P2-725) with_near: how far past its half width a neighbour's strip may lie from a tile's edges' plan box (m): the
+## lamp's arm and head (2.5 m) and the probes' margin.
+const NEAR_M := 4.0
 
 
 func _init(parent: Node3D, tile_records: Dictionary, folder := "", tile_stores := {}, mouth_records := {}, lazy_set := {}) -> void:
@@ -210,18 +213,18 @@ func prepare(tile: Dictionary) -> Variant:
 	return {"meshes": meshes, "triangles": int(built.triangles), "nodes": [], "labels": built.labels}
 
 
-## (P2-673) The deck kit lamps of a tile (kit_road.gd lamps_of over its edges, with what lies over its decks, and
+## (P2-673) The deck kit lamps of a tile (deck_lamps.gd lamps_of over its edges, with what lies over its decks, and
 ## P2-681 whether the edge is a ramp's fill), worked
 ## out once a tile: the street lamp rig (street_lamp_place.gd _decks) lights their heads. Main thread.
 func deck_lamps(tid: String) -> Array:
 	if _deck_lamps.has(tid):
 		return _deck_lamps[tid]
-	var recs := _recs_of(tid)
+	var recs := with_near(tid, _recs_of(tid))
 	var out := []
-	var ov := RoadKit.overs(recs)
+	var ov := DeckLamps.overs(recs)
 	for e: Dictionary in recs.get("edges", []):
 		# (P2-681) and 1 on a ramp's fill (k "f": nothing under its road for the rig's light to reach)
-		for l: Array in RoadKit.lamps_of(e, ov):
+		for l: Array in DeckLamps.lamps_of(e, ov):
 			l.append(str(e.get("k", "d")) == "f")
 			out.append(l)
 	_deck_lamps[tid] = out
@@ -250,6 +253,42 @@ func deck_faces(tid: String) -> Dictionary:
 	return _deck_faces[tid]
 
 
+## (P2-725) A tile's records with "ov_near": the strips over the decks (deck_lamps.gd overs) of the 8 tiles round it
+## that come within NEAR_M of its edges' plan box, so a pole by the tile's side sees a rail bed or a deck the bake cut
+## into the next tile (the Loha Pul). The records unchanged when none does (its baked key stays). Any thread.
+func with_near(tid: String, recs: Dictionary) -> Dictionary:
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	for e: Dictionary in recs.get("edges", []):
+		var p: Array = e.p
+		for i in range(0, p.size() - 6, 7):
+			lo = Vector2(minf(lo.x, float(p[i])), minf(lo.y, float(p[i + 2])))
+			hi = Vector2(maxf(hi.x, float(p[i])), maxf(hi.y, float(p[i + 2])))
+	if lo.x > hi.x:
+		return recs
+	var tx := int(tid.get_slice("_", 0))
+	var tz := int(tid.get_slice("_", 1))
+	var near := []
+	for dz in [-1, 0, 1]:
+		for dx in [-1, 0, 1]:
+			if dx == 0 and dz == 0:
+				continue
+			var other := _recs_of("%d_%d" % [tx + dx, tz + dz])
+			if other.is_empty():
+				continue
+			# (the stored records never carry ov_near: only this function adds it, to a copy)
+			for s: Array in DeckLamps.overs(other):
+				var r := float(s[4]) + NEAR_M
+				if minf(float(s[0]), float(s[2])) - r <= hi.x and maxf(float(s[0]), float(s[2])) + r >= lo.x \
+						and minf(float(s[1]), float(s[3])) - r <= hi.y and maxf(float(s[1]), float(s[3])) + r >= lo.y:
+					near.append(s)
+	if near.is_empty():
+		return recs
+	var out := recs.duplicate()
+	out["ov_near"] = near
+	return out
+
+
 func _recs_of(tid: String) -> Dictionary:
 	var recs: Dictionary = records.get(tid, {})
 	if recs.is_empty() and not lazy.is_empty() and str(stores.get(tid, "")) == str(lazy.folder):
@@ -270,9 +309,11 @@ func lazy_records() -> Dictionary:
 
 ## (P2-509) The kits' surfaces of a tile from the baked store while the kit code, the records, the tunnel mouths and
 ## the origin are unchanged (baked_libs.gd); built here and written back otherwise. Any thread (the offline step too).
+## (P2-725) The records carry their neighbours' strips (with_near) before the key, so a change next door rebuilds the tile.
 func baked(tid: String, recs: Dictionary, origin: Vector3) -> Dictionary:
 	var lib: String = store_of(stores[tid]) if stores.has(tid) else store
-	return Baked.cached(lib, tid, cache_key(recs, origin), func() -> Dictionary: return surfaces(recs, origin))
+	var r := with_near(tid, recs)
+	return Baked.cached(lib, tid, cache_key(r, origin), func() -> Dictionary: return surfaces(r, origin))
 
 
 ## The baked store's library for a tile folder: "infra_<folder name>" ("infra_tiles" for the pilot), "infra" for none.

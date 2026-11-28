@@ -12,7 +12,7 @@
 // - pylons and ground masts (game/data/power_telecom.json towers and telecom), sampled every metre: the leg square on
 //   bare ground or lawn only, and its clear ring PYLON_CLEAR_M wide with no road, footway, kerb, deck, rail bed or
 //   building on it or over it (power.ts KEEP_OFF); a sample that fails counts the tower as on a road.
-// - deck kit lamps (P2-673): the deck kit's poles (kit_road.gd lamps_of) under another deck; one there hangs as a soffit
+// - deck kit lamps (P2-673): the deck kit's poles (deck_lamps.gd lamps_of) under another deck; one there hangs as a soffit
 //   fitting or is left out. `--rule old` places every pole as before P2-673.
 // Prints the counts and the worst sites; exits 1 when any count is over 0.
 import fs from 'node:fs';
@@ -258,7 +258,7 @@ for (const pi of order) {
   }
 }
 
-// ---- the deck kit's own lamps (game/world/infra/kit_road.gd lamps_of: a 9.5 m pole on the barrier every 36 m, its arm
+// ---- the deck kit's own lamps (game/world/infra/deck_lamps.gd lamps_of: a 9.5 m pole on the barrier every 36 m, its arm
 // 2.2 m in over the carriageway; P2-673: one whose column or arm meets another deck of the tile's records (overs) hangs
 // as a soffit fitting under that deck when it stands HANG_MIN over the road, else is left out) under another deck:
 // from the infra records of the set each tile streams. Only the poles are checked against the drawn meshes.
@@ -266,12 +266,17 @@ const KIT_EVERY = 36;
 const KIT_H = 9.5;
 const KIT_ARM = 2.2;
 const HANG_MIN = 4.6;
-// kit_road.gd (keep in step): SLAB, RAIL_HALF, RAIL_BED, METRO_DEPTH
+// deck_lamps.gd (keep in step): SLAB, RAIL_HALF, RAIL_BED, METRO_DEPTH
 const SLAB = 0.85;
 const RAIL_HALF = 2.6;
 const RAIL_BED = 1.15;
 const METRO_DEPTH = 2.2;
-/** kit_road.gd overs: plan strips [ax, az, bx, bz, half width, underside y at a, at b, solid face over it, depth] over the decks of a tile. */
+// deck_lamps.gd TRUSS_HALF, COLUMN_R and infra.gd NEAR_M (P2-725)
+const TRUSS_HALF = 3.6;
+const KIT_COLUMN_R = 0.3;
+const NEAR_M = 4;
+const POLE_SKIN = 0.2;
+/** deck_lamps.gd overs: plan strips [ax, az, bx, bz, half width, underside y at a, at b, solid face over it, depth] over the decks of a tile. */
 export function overs(recs) {
   const out = [];
   for (const s of recs.soffits ?? []) {
@@ -285,7 +290,8 @@ export function overs(recs) {
   for (const t of recs.tracks ?? []) {
     if (!t.b) continue;
     const p = t.p;
-    for (let i = 0; i + 9 < p.length; i += 5) if (p[i + 4] === 2 || p[i + 9] === 2) out.push([p[i], p[i + 2], p[i + 5], p[i + 7], RAIL_HALF, p[i + 1] - RAIL_BED, p[i + 6] - RAIL_BED, RAIL_BED - 0.12, RAIL_BED + 0.3]);
+    const truss = t.v === 'RBR-Y1';
+    for (let i = 0; i + 9 < p.length; i += 5) if (p[i + 4] === 2 || p[i + 9] === 2) out.push([p[i], p[i + 2], p[i + 5], p[i + 7], truss ? TRUSS_HALF : RAIL_HALF, p[i + 1] - RAIL_BED, p[i + 6] - RAIL_BED, RAIL_BED - 0.12, RAIL_BED + (truss ? 8.7 : 0.3)]);
   }
   for (const m of recs.metro ?? []) {
     const p = m.p;
@@ -295,9 +301,75 @@ export function overs(recs) {
     const p = f.p;
     for (let i = 0; i + 3 < p.length; i += 2) out.push([p[i], p[i + 1], p[i + 2], p[i + 3], f.w / 2, f.h - 1, f.h - 1, 0.3, 1.2]);
   }
+  out.push(...pierStrips(recs));
+  for (const b of recs.beams ?? []) {
+    const r = b.r ?? [];
+    if (r.length < 8) continue;
+    out.push([(r[0] + r[6]) / 2, (r[1] + r[7]) / 2, (r[2] + r[4]) / 2, (r[3] + r[5]) / 2, Math.max(Math.hypot(r[0] - r[6], r[1] - r[7]), Math.hypot(r[2] - r[4], r[3] - r[5])) / 2, b.y0, b.y0, b.y1 - b.y0, b.y1 - b.y0]);
+  }
+  out.push(...(recs.ov_near ?? []));
   return out;
 }
-/** kit_road.gd under: the lowest underside y of `ov` over (x, z) between `from` and `to` over y, or NaN. */
+/** deck_lamps.gd pier_strips (P2-725): each pier's column as a strip from its foot (y0) up to its top (y1). */
+export function pierStrips(recs) {
+  const out = [];
+  for (const p of recs.piers ?? []) {
+    let c = [p.x, p.z];
+    const l = Math.hypot(p.dx, p.dz) || 1;
+    const nn = [-p.dz / l, p.dx / l];
+    let reach = 0;
+    let half = 0.6;
+    if (p.s === 'portal') {
+      const r = p.ring ?? [];
+      if (r.length >= 6) {
+        const n = Math.floor(r.length / 2);
+        c = [0, 0];
+        for (let k = 0; k < n; k++) { c[0] += r[k * 2] / n; c[1] += r[k * 2 + 1] / n; }
+        half = 0;
+        for (let k = 0; k < n; k++) half = Math.max(half, Math.hypot(r[k * 2] - c[0], r[k * 2 + 1] - c[1]));
+      }
+    } else if (p.s === 'twin') { reach = p.w / 2 - 0.6; half = 0.8; }
+    else if (p.s === 'single') reach = Math.min(p.w / 2, 1.1);
+    else if (p.s === 'round') half = 0.5;
+    else reach = Math.max(0, Math.max(0.6, p.w / 2) - 0.5);
+    out.push([c[0] - nn[0] * reach, c[1] - nn[1] * reach, c[0] + nn[0] * reach, c[1] + nn[1] * reach, half, p.y0, p.y0, 0, p.y1 - p.y0]);
+  }
+  return out;
+}
+/** infra.gd with_near (P2-725): `recs` plus ov_near, the strips of the 8 tiles round `id` (from `recsOf`) within NEAR_M of its edges' box. */
+export function withNear(id, recs, recsOf) {
+  let lo = [Infinity, Infinity]; let hi = [-Infinity, -Infinity];
+  for (const e of recs.edges ?? []) for (let i = 0; i + 6 < e.p.length; i += 7) {
+    lo = [Math.min(lo[0], e.p[i]), Math.min(lo[1], e.p[i + 2])]; hi = [Math.max(hi[0], e.p[i]), Math.max(hi[1], e.p[i + 2])];
+  }
+  if (lo[0] > hi[0]) return recs;
+  const [tx, tz] = id.split('_').map(Number);
+  const near = [];
+  for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
+    if (!dx && !dz) continue;
+    const other = recsOf(`${tx + dx}_${tz + dz}`);
+    if (!other) continue;
+    for (const s of overs(other)) {
+      const r = s[4] + NEAR_M;
+      if (Math.min(s[0], s[2]) - r <= hi[0] && Math.max(s[0], s[2]) + r >= lo[0] && Math.min(s[1], s[3]) - r <= hi[1] && Math.max(s[1], s[3]) + r >= lo[1]) near.push(s);
+    }
+  }
+  return near.length ? { ...recs, ov_near: near } : recs;
+}
+/** deck_lamps.gd blocked (P2-725): the underside a deck pole at `foot` (arm in along -o) meets: its column round the foot, its arm and head. */
+export function blocked(foot, o, ov) {
+  const side = [-o[1], o[0]];
+  for (const [dx, dz] of [[0, 0], [o[0] * KIT_COLUMN_R, o[1] * KIT_COLUMN_R], [-o[0] * KIT_COLUMN_R, -o[1] * KIT_COLUMN_R], [side[0] * KIT_COLUMN_R, side[1] * KIT_COLUMN_R], [-side[0] * KIT_COLUMN_R, -side[1] * KIT_COLUMN_R]]) {
+    const u = under(foot[0] + dx, foot[1], foot[2] + dz, ov, 0.4, KIT_H + 0.5);
+    if (!Number.isNaN(u)) return u;
+  }
+  for (const k of [0.5, 1, (KIT_ARM + 0.3) / KIT_ARM]) {
+    const u = under(foot[0] - o[0] * KIT_ARM * k, foot[1], foot[2] - o[1] * KIT_ARM * k, ov, KIT_H - 1.5, KIT_H + 0.5);
+    if (!Number.isNaN(u)) return u;
+  }
+  return NaN;
+}
+/** deck_lamps.gd under: the lowest underside y of `ov` over (x, z) between `from` and `to` over y, or NaN. */
 export function under(x, y, z, ov, from, to) {
   let best = NaN;
   for (const [ax, az, bx, bz, h, ya, yb, , depth] of ov) {
@@ -311,7 +383,7 @@ export function under(x, y, z, ov, from, to) {
   return best;
 }
 /**
- * kit_road.gd stations (P2-725): the lamp stations of one edge's points [x, y, z, top, foot, out x, out z] as
+ * deck_lamps.gd stations (P2-725): the lamp stations of one edge's points [x, y, z, top, foot, out x, out z] as
  * [segment index, share along it], on a world grid of x (a run within 45 degrees of east and west) or z, the grid of
  * the side facing south or west half a spacing on; at least 0.6 of a spacing apart along the edge.
  */
@@ -338,13 +410,17 @@ export function stations(q) {
   }
   return out;
 }
-const deckLamps = { placed: 0, hung: 0, leftOut: 0, throughDeck: 0, byMat: {}, worst: [] };
+const deckLamps = { placed: 0, hung: 0, leftOut: 0, throughDeck: 0, byMat: {}, worst: [], building: [] };
+// every streamed tile's records, from the file of its set (the game's infra.gd _recs_of), for the neighbours' strips
+const tileRecs = new Map();
 for (const [file, sets] of [['tiles/infra.json', new Set(['pilot', 'rim'])], ['tiles_frame/infra.json', new Set(['frame', 'framerim'])]]) {
   if (!fs.existsSync(path.join(WORLD, file))) continue;
-  const infra = readJson(path.join(WORLD, file));
-  for (const [id, recs] of Object.entries(infra.tiles ?? {})) {
-    if (!sets.has(rows.get(id)?.set)) continue;
-    const ov = rule === 'new' ? overs(recs) : [];
+  for (const [id, recs] of Object.entries(readJson(path.join(WORLD, file)).tiles ?? {})) if (sets.has(rows.get(id)?.set)) tileRecs.set(id, recs);
+}
+const near = argv.includes('--near') ? argv[argv.indexOf('--near') + 1].split(',').map(Number) : null;
+{
+  for (const [id, recs] of tileRecs) {
+    const ov = rule === 'new' ? overs(withNear(id, recs, (n) => tileRecs.get(n))) : [];
     for (const e of recs.edges ?? []) {
       const v = String(e.v);
       if (v.startsWith('FOB') || v === 'BRI-MIN') continue;
@@ -358,22 +434,33 @@ for (const [file, sets] of [['tiles/infra.json', new Set(['pilot', 'rim'])], ['t
             const o = [a[5], a[6]];
             const road = a[1] + (b[1] - a[1]) * f;
             const foot = [a[0] + (b[0] - a[0]) * f - o[0] * 0.12, road + h, a[2] + (b[2] - a[2]) * f - o[1] * 0.12];
-            let u = under(foot[0], foot[1], foot[2], ov, 0.4, KIT_H + 0.5);
-            for (const k of [0.5, 1]) if (Number.isNaN(u)) u = under(foot[0] - o[0] * KIT_ARM * k, foot[1], foot[2] - o[1] * KIT_ARM * k, ov, KIT_H - 1.5, KIT_H + 0.5);
+            const u = blocked(foot, o, ov);
+            const show = near && Math.hypot(foot[0] - near[0], foot[2] - near[1]) < (near[2] ?? 20);
             if (!Number.isNaN(u)) {
               let uh = NaN;
               for (const k of [1.14, 0.5, 0]) if (Number.isNaN(uh)) uh = under(foot[0] - o[0] * (KIT_ARM + 0.3) * k, road, foot[2] - o[1] * (KIT_ARM + 0.3) * k, ov, 0.4, 40);
               if (!Number.isNaN(uh) && uh - road >= HANG_MIN) deckLamps.hung++; else deckLamps.leftOut++;
+              if (show) console.log(`  near: ${v} ${id} lamp at ${foot.map((c) => c.toFixed(1)).join(', ')} ${!Number.isNaN(uh) && uh - road >= HANG_MIN ? 'hung' : 'left out'} (blocked at ${u.toFixed(2)})`);
             } else {
               deckLamps.placed++;
               let hit = null;
-              for (const [x, z, from] of [[foot[0], foot[2], 0.4], [foot[0] - o[0] * KIT_ARM, foot[2] - o[1] * KIT_ARM, KIT_H - 1.5]]) {
+              const side = [-o[1], o[0]];
+              // the drawn mesh round the pole: its column (the foot from 0.4 m, and POLE_SKIN round it, the 0.1 m pole and
+              // 0.1 m clear, from 1.5 m: over the barrier it stands on), the arm, its end and the head from 1.5 m under the top
+              const col = [[0, 0], [o[0], o[1]], [-o[0], -o[1]], side, [-side[0], -side[1]]].map(([dx, dz]) => [foot[0] + dx * POLE_SKIN, foot[2] + dz * POLE_SKIN, dx || dz ? 1.5 : 0.4]);
+              const arm = [0.5, 1, (KIT_ARM + 0.3) / KIT_ARM].map((k) => [foot[0] - o[0] * KIT_ARM * k, foot[2] - o[1] * KIT_ARM * k, KIT_H - 1.5]);
+              if (show) console.log(`  near: ${v} ${id} lamp at ${foot.map((c) => c.toFixed(1)).join(', ')} pole`);
+              for (const [x, z, from] of [...col, ...arm]) {
                 for (const s2 of at(x, z, 'drawn')) {
                   const dy = s2.y - foot[1];
-                  if (dy > from && dy < KIT_H + 0.5 && (!hit || dy < hit.dy)) hit = { dy, mat: s2.mat };
+                  if (dy > from && dy < KIT_H + 0.5 && (!hit || dy < hit.dy)) hit = { dy, mat: s2.mat, x, z };
                 }
               }
-              if (hit) {
+              if (show && hit) console.log(`    meets ${hit.mat} ${hit.dy.toFixed(2)} m over its foot at ${hit.x.toFixed(2)}, ${hit.z.toFixed(2)}`);
+              if (hit && hit.mat === 'building') {
+                // (P2-725) a city building's wall at the barrier: the city's plot, not a deck; reported, not counted
+                deckLamps.building.push({ at: foot.map((c) => Math.round(c * 10) / 10), over: Math.round(hit.dy * 10) / 10, v });
+              } else if (hit) {
                 deckLamps.throughDeck++;
                 deckLamps.byMat[hit.mat] = (deckLamps.byMat[hit.mat] ?? 0) + 1;
                 if (deckLamps.worst.length < 8) deckLamps.worst.push({ at: foot.map((c) => Math.round(c * 10) / 10), over: Math.round(hit.dy * 10) / 10, mat: hit.mat, v });
@@ -413,6 +500,8 @@ console.log(`clearance (rule ${rule}): lamp poles ${lamps.placed} placed of ${la
 for (const w of lamps.worst) console.log(`  pole at ${w.at.join(', ')} (${w.cls}): ${w.mat} ${w.over} m over its foot`);
 console.log(`clearance: deck kit lamp poles ${deckLamps.placed}, soffit fittings ${deckLamps.hung}, left out ${deckLamps.leftOut}; POLE UNDER ANOTHER DECK ${deckLamps.throughDeck} ${JSON.stringify(deckLamps.byMat)}`);
 for (const w of deckLamps.worst) console.log(`  ${w.v} lamp at ${w.at.join(', ')}: ${w.mat} ${w.over} m over its foot`);
+console.log(`clearance: deck kit lamp poles against a city building (its plot at the barrier, not counted above) ${deckLamps.building.length}`);
+for (const w of deckLamps.building.slice(0, 8)) console.log(`  ${w.v} lamp at ${w.at.join(', ')}: building ${w.over} m over its foot`);
 console.log(`clearance: pylons and masts ${pylons.towers}; ON A ROAD, FOOTWAY OR DECK (legs + ${PYLON_CLEAR_M} m) ${pylons.onRoad} ${JSON.stringify(pylons.byMat)}`);
 for (const w of pylons.worst) console.log(`  ${w.kind} at ${w.at.join(', ')}: ${w.mat} ${w.fromCentreM} m from its centre`);
 console.log(`clearance: ${res.seconds} s`);

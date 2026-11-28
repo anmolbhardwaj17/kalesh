@@ -136,9 +136,9 @@ func test_stored_infra_surfaces_equal_the_built_ones() -> void:
 	var key := Vector2i(int(tid.get_slice("_", 0)), int(tid.get_slice("_", 1)))
 	var origin: Vector3 = index.tiles[key].origin
 	var stored := infra.baked(tid, index.infra[tid], origin)
-	var fresh := infra.surfaces(index.infra[tid], origin)
+	var fresh := infra.surfaces(infra.with_near(tid, index.infra[tid]), origin)
 	t.ok(var_to_bytes(stored) == var_to_bytes(fresh), "tile %s: stored infra surfaces equal the built ones (%d rows)" % [tid, (fresh.rows as Array).size()])
-	t.ok(infra.store == "infra_tiles" and Baked.has(infra.store, tid, infra.cache_key(index.infra[tid], origin)), "and stored under the tile's key in the pilot's library (%s)" % infra.store)
+	t.ok(infra.store == "infra_tiles" and Baked.has(infra.store, tid, infra.cache_key(infra.with_near(tid, index.infra[tid]), origin)), "and stored under the tile's key in the pilot's library (%s)" % infra.store)
 	infra = null
 	host.free()
 	Baked.set_enabled(-1)

@@ -1336,18 +1336,12 @@
     },
     {
       "id": "lamp_street_pole",
-      "task": "P2-430",
-      "date": "2026-11-26",
-      "scorer": "critic",
-      "verified": true,
-      "by": "verifier P2-430 82c6ab7",
-      "commit": "82c6ab7",
-      "source": {
-        "report": "harness/data/critic/P2-430/2026-11-26_2.json",
-        "role": "verifier",
-        "task": "P2-430",
-        "commit": "82c6ab7"
-      },
+      "task": "P2-725",
+      "date": "2026-11-28",
+      "scorer": "builder",
+      "verified": false,
+      "by": "builder",
+      "commit": "a3efe286e",
       "sheet": "harness/reports/reality/lamp_street_pole.jpg",
       "refs": [
         "harness/design/reference/owner/netaji_subhash_marg/01_streetview_2025-10_160.jpg",
@@ -1359,29 +1353,18 @@
         "shape": 7,
         "size": 7,
         "material": 6.5,
-        "wear": 6.5,
-        "detail": 7,
-        "mounting": 7.5,
+        "wear": 5.5,
+        "detail": 6.5,
+        "mounting": 7,
         "light": 7.5,
-        "game": 7
+        "game": 6.5
       },
-      "view": "road",
-      "why": {
-        "shape": "tapered tubular mast, two swept arms with flat LED heads, reads as the twin-arm Delhi road mast of owner photo 01 (2025-10); arms still a little short and straight (mast_street_head_2m_day, mast_corridor_2m_south_day",
-        "size": "about 10 m mast, heads over the carriageway and the footpath (mast_street_front_day, mast_corridor_10m_night",
-        "material": "grey painted steel with a faint grain and a tarnished tone, no galvanised sheen (mast_street_foot_2m_day",
-        "wear": "round 2 adds rust and grime climbing from the foot, a rust-stained collar and rust at the flange (mast_street_foot_2m_day, mast_corridor_2m_south_day); the heads' undersides are still one clean grey, no bird stains or water streaks (mast_street_head_side_day",
-        "detail": "door plate with its label, bolted foot flange with nuts, collar band, head fins, spigot and two LED modules (mast_corridor_2m_south_day, mast_street_foot_2m_day); no number tag seen at 2 m",
-        "mounting": "bolted flange on the paving, collar, cast shadow that meets the foot (mast_street_foot_2m_day",
-        "light": "warm white LED lens glow, pool round the foot, no light on the head top, shaft catches a warm edge (mast_corridor_2m_up_night, pd01_stand_nc_night",
-        "game": "reads as a Delhi road mast at play range and at 2 m (mast_corridor_2m_south_day, pd01_south_drive_nc_night"
-      },
-      "average": 7,
+      "average": 6.69,
       "meets": false,
       "pass": false,
-      "notes": "Average 7.06. Round 1 was 6.69. No line under 6. Next: bird stains and streaks under the heads, a number tag, an arm with more sweep",
+      "notes": "P2-725 r2: no deck pole through a rail bed, pier or beam (clearance 0); Loha Pul poles hang as soffit fittings (p2673_vq_pole_a/b)",
       "status": "redo",
-      "round": 3,
+      "round": 4,
       "history": [
         {
           "date": "2026-11-15",
@@ -1447,6 +1430,23 @@
             "wear": 5.5,
             "detail": 6,
             "mounting": 7,
+            "light": 7.5,
+            "game": 7
+          }
+        },
+        {
+          "date": "2026-11-26",
+          "scorer": "critic",
+          "by": "verifier P2-430 82c6ab7",
+          "average": 7,
+          "pass": false,
+          "scores": {
+            "shape": 7,
+            "size": 7,
+            "material": 6.5,
+            "wear": 6.5,
+            "detail": 7,
+            "mounting": 7.5,
             "light": 7.5,
             "game": 7
           }
