@@ -52,6 +52,47 @@
       await frames(1);
     }
   }
+  /** Waits until the streamed city around the focus is in: world.ready, no tile read running and no attach job left
+   * (P2-696). Tiles attach in steps under a cap per RENDER frame (1 ms, attach_queue.gd) while the sim catches up to 8
+   * ticks a frame, so a loaded machine (few frames per sim second) drains the queue in more sim seconds than a quiet
+   * one, and the tile reads are low priority pool tasks that queue behind other low priority work (the boot's landmark
+   * builds held them for over 60 s on a loaded machine): a fixed 30 s sim budget fails on load with nothing wrong. This
+   * one gives the queue `sim` seconds, then waits on while the streaming still moves (a read, an attach, a queue count),
+   * up to `maxSim`, and fails only when nothing moved for `stallSim` seconds (a tile that never attaches) or past
+   * `maxSim`. Logs {sim, frames, start queue}. A wall cap only catches a sim that stopped. Answers {sim, frames, extended}. */
+  async function tilesReady(label, { sim = 30, maxSim = 150, stallSim = 60 } = {}) {
+    const c0 = clock();
+    const w = () => (D.state().world || {});
+    const sig = (s) => { const q = s.queue || {}; const t = s.totals || {}; return `${s.ready}|${q.attach}|${q.reading}|${q.waiting}|${q.dispose}|${t.read}|${t.live}|${t.gone}`; };
+    const q0 = { ...(w().queue || {}) };
+    let n = 0;
+    let last = sig(w());
+    let movedT = c0.t;
+    let simT = c0.t;
+    let simW = performance.now();
+    for (;;) {
+      const s = w();
+      const q = s.queue || {};
+      const t = clock();
+      if (s.ready && q.attach === 0 && q.reading === 0) {
+        const r = { sim: +(t.t - c0.t).toFixed(2), frames: n, extended: t.t - c0.t > sim };
+        log(`${label}: in after ${r.sim} s of sim, ${n} frames (queue at the start ${JSON.stringify(q0)})`);
+        autoMark(label);
+        return r;
+      }
+      const now = sig(s);
+      if (now !== last) { last = now; movedT = t.t; }
+      const el = t.t - c0.t;
+      if (el > sim && (t.t - movedT > stallSim || el > maxSim)) {
+        const why = t.t - movedT > stallSim ? `nothing streamed for ${(t.t - movedT).toFixed(1)} s` : `still streaming past ${maxSim} s`;
+        throw new Error(`${label}: tiles not in after ${el.toFixed(1)} s of sim and ${n} frames, ${why} (ready ${s.ready}, queue ${JSON.stringify(q)}, at the start ${JSON.stringify(q0)}, burst ${s.burst}, bad ${s.bad}, errors ${JSON.stringify(s.errors || []).slice(0, 200)})`);
+      }
+      if (t.t !== simT) { simT = t.t; simW = performance.now(); }
+      else if (performance.now() - simW > 15000) throw new Error(`${label}: the sim stood still for 15 s of wall time (paused ${t.paused})`);
+      await frames(1);
+      n += 1;
+    }
+  }
   /** Lets `sec` seconds of sim pass. */
   async function waitSim(sec) { const t0 = clock().t; return until(() => clock().t >= t0 + sec - 1e-9, { sim: sec + 1, label: `wait ${sec} s of sim` }); }
   /** Holds an input action for `sec` seconds of sim, then releases it. */
@@ -227,5 +268,5 @@
   /** Standard script result. */
   const ok = (summary) => ({ ok: true, log: logLines.slice(-40), summary });
   const failed = (reason, summary) => ({ ok: false, reason: String(reason), log: logLines.slice(-40), summary });
-  return { D, clock, frames, progress, log, until, waitSim, press, shot, ok, failed, drive, walk, pathOf, project, pointAt, wrapPi };
+  return { D, clock, frames, progress, log, until, tilesReady, waitSim, press, shot, ok, failed, drive, walk, pathOf, project, pointAt, wrapPi };
 })()

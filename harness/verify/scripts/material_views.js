@@ -26,7 +26,15 @@ async function view(name, opts = {}) {
   };
   for (const p of r.problems) (p.debt ? audit.debt : audit.problems).push({ view: name, ...p });
 }
-const ready = (label) => S.until(() => D.state().world.ready && D.state().world.queue.attach === 0 && D.state().world.queue.reading === 0, { sim: 30, label });
+// the streamed city around the view is in (P2-696: S.tilesReady waits on while the streaming still moves, so a loaded
+// machine that attaches fewer steps per sim second no longer fails a view; a tile that never attaches still does).
+// P.busy {ms} (scenario material_audit_busy) holds the game's low priority pool threads from the first teleport until
+// its tiles are in (stream('busy'), game/debug/pool_hog.gd), as the boot's landmark builds held them on the loaded
+// machine where this view failed: the teleport's tile reads must not queue behind that work.
+let hog = false;
+const ready = async (label) => {
+  try { out.waits = out.waits || {}; out.waits[label] = await S.tilesReady(label); } finally { if (hog) { hog = false; await D.stream('busy', { ms: 0 }); } }
+};
 const dir = (deg) => [Math.sin((deg * Math.PI) / 180), -Math.cos((deg * Math.PI) / 180)];
 const geo = async (p) => { const r = (await D.city('geo', { places: [{ id: 'p', lat: p.lat, lon: p.lon }] }))[0]; return [r.x, r.z]; };
 async function stage(x, z, f, back) {
@@ -45,6 +53,24 @@ async function find(x, z, f, maxM, test) {
   return hit ? { x: hit.x, z: hit.z, y: hit.drawnY, material: hit.material } : null;
 }
 await S.until(() => D.state().world && D.state().world.ready, { sim: 30, label: 'the city ring is attached' });
+// (P2-696) the boot's landmark builds run on the pool's low priority threads, where a teleport's tile reads queue behind
+// them: on a loaded machine (a 34 s boot) mv_doors_gali's reads waited over 60 s (4 reading, 10 waiting). Teleport once
+// they are done (world.landmarks.pending 0), waiting on while the count still falls.
+{
+  const lm = () => (D.state().world.landmarks || {});
+  let left = lm().pending;
+  let movedT = S.clock().t;
+  const t0 = S.clock().t;
+  await S.until(() => {
+    const p = lm().pending;
+    if (!p) return true;
+    if (p !== left) { left = p; movedT = S.clock().t; }
+    if (S.clock().t - movedT > 60) throw new Error(`the boot's landmark builds stood still at ${p} for 60 s of sim`);
+    return false;
+  }, { sim: 150, label: "the boot's landmark builds" });
+  out.landmarkWait = { sim: +(S.clock().t - t0).toFixed(2), built: lm().built, kit: lm().kit };
+  S.log('landmark builds done', out.landmarkWait);
+}
 
 // a wall view the way city_kit_shots.js frames one: [name, origin x, y, z, wall normal x, z, out, back, look, eye]
 async function wallView(name, x, y, z, nx, nz, o, back, look, h = 1.7, opts = {}) {
@@ -58,6 +84,7 @@ async function wallView(name, x, y, z, nx, nz, o, back, look, h = 1.7, opts = {}
 }
 
 // 1. doors in a gali off Chandni Chowk, 1.5 m off the wall, and the same wall square on from 2.2 m
+if (P.busy) { hog = true; out.busy = await D.stream('busy', P.busy); S.log('pool held', out.busy); }
 await wallView('mv_doors_gali', 87.8, 225.8, -4276.4, 1.0, 0.08, 1.5, 3, 14);
 // the audit proves it can fail before it is trusted to pass (step 2, criterion 2): with its own fixture in the frame (a
 // flat colour box and a library surface with no wear layer, game/debug/material_probe.gd _fixture) it must name both
