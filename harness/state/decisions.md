@@ -820,3 +820,6 @@ RL-S1 (Gymkhana) and RL-S3 (Amaltas Lane bungalow) share one area sheet and name
 The traffic e-rickshaw is a procedural model (proc_veh_erickshaw) like the bus, truck and loader, because no owner model exists; picked, painted and worn by the vehicle set, its stand-in kept for --vehicle-models=off; the asset id model_veh_erickshaw still replaces it when delivered.
 ## 2026-11-28 South spine references (P2-589)
 Seven area sheets, one per zone, because the seven zones have different street types. Photos with people as the subject (a medical camp, shrine worshippers, a qawwali performance) were left out under the GAME.md respect rule. Lights with no free dated photo stay open with a labelled stand-in line, never an owner photo request.
+
+## 2026-11-28 PD-02 crowd range (P2-649)
+PD-02 chowk view range 30 to 100 by day, 29 to 120 at dusk (was 70 and 84): the dated photo shows a wall of people in the first 20 m. People pool CAPACITY 380 (PD-02 asks about 340 at dusk).

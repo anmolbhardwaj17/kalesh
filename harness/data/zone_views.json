@@ -189,14 +189,14 @@
      "pd02_west_fronts": "chowk",
      "pd02_dariba_mouth": "across"
     },
-    "_ranges": "[min, max] people in view, and the least walking. P2-373 (task acceptance): day 30 to 70, dusk 1.2 times the day within 20 percent (29 to 84: 1.2 x 30 less 20 percent is 28.8), night 3 to 12 (22 h, after the Chowk shuts at 21 h; owner photo 02 shows a crowd after rain earlier in the evening, decisions.md 2026-11-28). Was the golden Chowk's 40 to 90 by day (P2-366). across: pd02_gurudwara_front and pd02_dariba_mouth look over the median to the far fronts, 25 to 30 m of street in the frame, so their range is their own (4 to 40 by day, 4 to 48 at dusk, 0 to 10 at night: 4 to 25 measured; decisions.md 2026-11-28)",
+    "_ranges": "[min, max] people in view, and the least walking. P2-373 (task acceptance): day 30 to 70, dusk 1.2 times the day within 20 percent (29 to 84: 1.2 x 30 less 20 percent is 28.8), night 3 to 12 (22 h, after the Chowk shuts at 21 h; owner photo 02 shows a crowd after rain earlier in the evening, decisions.md 2026-11-28). Was the golden Chowk's 40 to 90 by day (P2-366). across: pd02_gurudwara_front and pd02_dariba_mouth look over the median to the far fronts, 25 to 30 m of street in the frame, so their range is their own (4 to 40 by day, 4 to 48 at dusk, 0 to 10 at night: 4 to 25 measured; decisions.md 2026-11-28). P2-649: the chowk maximum is 100 by day and 120 at dusk: the near crowd of the fountain chowk (owner photo 01, a wall of people in the first 20 m) puts 50 to 75 in pd02_hcsen_mouth by day; the old 70 was a count of the thin street, not of the photo",
     "ranges": {
      "day": {
-      "chowk": [30, 70, 8],
+      "chowk": [30, 100, 8],
       "across": [4, 40, 2]
      },
      "dusk": {
-      "chowk": [29, 84, 9],
+      "chowk": [29, 120, 9],
       "across": [4, 48, 2]
      },
      "night": {
