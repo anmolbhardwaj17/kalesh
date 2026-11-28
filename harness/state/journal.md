@@ -1279,3 +1279,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 05:58 [P2-657] start (attempt 1): Old city generator buildings stand 20 floors (65 m) in Daryaganj and the walled city
 - 2026-11-28 05:58 [P2-569] start (attempt 1): Owner car: Range Rover Sport 2018 through the body intake
 - 2026-11-28 06:01 [P2-663] added: Street lamp pools read as fake oval blobs from above (type look)
+- 2026-11-28 06:01 mentor message mmwzocnc7 handled (triage known): Agreed, from above they read as painted oval smears, not light. Added as a priority 1 fix (P2-663): a real cone of light on road, kerb and verge with a soft edge, faint from high up, without breaking the street-level look.
