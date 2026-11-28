@@ -1473,3 +1473,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 22:35 replan RP-144 from note mmx0nvj5w: applied: Deps rewired: P2-712 after P2-708, P2-719 after P2-712, P2-721 after P2-719
 - 2026-11-28 22:35 mentor message mmx0nvj5w handled (triage direction): Added P2-712 (garment authoring path, beards) and P2-719 (head accessories) to the flow. Order: P2-700..P2-708, P2-712, P2-719, P2-721..P2-724.
 - 2026-11-28 23:23 mentor message mmx0plrjf handled (triage answer): They are fresh shots from the builder's final regression run (verify --quick), not the flyover work. Those core checks use fixed old test scenes on purpose.
+- 2026-11-28 23:40 [P2-725] failed attempt 1: Loha Pul deck poles at 2717.9,-5249.7 and 2700.1,-5248.8 go through the rail bed (clearance 2 railbed, 0 before); pier at 1738,3534 same class; under() probes miss sideways decks
