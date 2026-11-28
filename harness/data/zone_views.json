@@ -6242,5 +6242,340 @@
     }
    }
   }
+ },
+ "AR-02": {
+  "_note": "Udaan City hotel block (P2-611, block sheet: hotel towers; anchor a hotel porch with a fountain; interiors the lobby, one room and the service stairs of M36; schedule hotel; missions M36; fixer smuggling jobs). Reach A: 7 eye views and 1 top view. box_km: the AR-02 tile -23_12 (x -5.75 to -5.5, y -3.25 to -3), not in the pilot set. The only roads in the box are the one way pair of Udaan City, its east mouth at the boom gate and the gate road south; the hotel plots stand north of the pair, the cantonment wall at the north-east seam. The Udaan City Metro gate is 155 m south-west of the box (seen from ar02_metro_road). No drawn area: kept in india_gate_kartavya_path until the AR-02 fronts task draws udaan_city_hotel_block. The study: harness/data/blueprints/india_gate_kartavya_path.json place ar02. Check: node tools/plots/zone_ground.mjs --zone AR-02.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -5.75,
+   -5.5,
+   -3.25,
+   -3
+  ],
+  "views": [
+   [
+    "ar02_top",
+    -5003.4,
+    3592.2,
+    -1,
+    320
+   ],
+   [
+    "ar02_porch_fountain",
+    -5038.4,
+    3650.8,
+    355,
+    1.7
+   ],
+   [
+    "ar02_avenue_east",
+    -5116.4,
+    3615.2,
+    105,
+    1.7
+   ],
+   [
+    "ar02_avenue_west",
+    -4938.4,
+    3678.6,
+    290,
+    1.7
+   ],
+   [
+    "ar02_boom_gate",
+    -4898.9,
+    3711.2,
+    345,
+    1.7
+   ],
+   [
+    "ar02_night_pavement",
+    -4998.4,
+    3642.4,
+    285,
+    1.7
+   ],
+   [
+    "ar02_service_stairs",
+    -5088.4,
+    3638,
+    20,
+    1.7
+   ],
+   [
+    "ar02_metro_road",
+    -4897.4,
+    3703.2,
+    236,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No AR-02 ring yet: the AR-02 dressing task draws ar02_avenue along both carriageways of Udaan City. Length from final_network.json inside the box.",
+   "ar02_avenue": {
+    "group": "avenue",
+    "m": 465
+   }
+  },
+  "places": [
+   "ar02_porch",
+   "ar02_boom_gate",
+   "ar02_service_stairs",
+   "ar02_food_carts"
+  ],
+  "report": {
+   "blueprint": "ar02",
+   "file": "harness/reports/zones/AR-02_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the AR-02 life task adds it: cabs at the porches, a few cars, crew and travellers with trolley bags at night, the crowd at the food carts); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint ar02 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "ar02_porch_fountain": "porch",
+     "ar02_avenue_east": "avenue",
+     "ar02_avenue_west": "avenue",
+     "ar02_boom_gate": "avenue",
+     "ar02_night_pavement": "pavement",
+     "ar02_service_stairs": "porch",
+     "ar02_metro_road": "avenue"
+    },
+    "_ranges": "[min, max] people in view: doormen, guests and crew at the porches; the wide avenue nearly empty by day (C1, C4); the night crowd at the carts on the pavement (C3 2026); dusk STAND-IN",
+    "ranges": {
+     "day": {
+      "porch": [
+       1,
+       6,
+       0
+      ],
+      "avenue": [
+       0,
+       4,
+       0
+      ],
+      "pavement": [
+       0,
+       5,
+       0
+      ]
+     },
+     "dusk": {
+      "porch": [
+       2,
+       8,
+       0
+      ],
+      "avenue": [
+       0,
+       5,
+       0
+      ],
+      "pavement": [
+       2,
+       10,
+       0
+      ]
+     },
+     "night": {
+      "porch": [
+       2,
+       8,
+       0
+      ],
+      "avenue": [
+       0,
+       6,
+       0
+      ],
+      "pavement": [
+       8,
+       30,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "AR-03": {
+  "_note": "Mehmaanpur (P2-611, block sheet: hotel_strip, budget neon; anchor the wall of neon hotel names; interior the dhaba (hub); schedule hotel; missions M21 start; fixer place; chain 6). Reach A: 8 eye views and 1 top view. box_km: the AR-03 tiles -22_15 and -22_14 (x -5.5 to -5.25, y -4 to -3.5), not in the pilot set. The strip Mehmaanpur AR-M1 (no cars), the dhaba lane AR-M2, the colony lanes, the airport road junction under the Mehmaanpur flyover (NH-48 at level 1, foot false) and its slips. Edge items: the flyover (in the box) and the Shiv Murti 314 m south-west (seen from ar03_south_end). Every content frame is a labelled stand-in (no free Mahipalpur photo). No drawn area: kept in india_gate_kartavya_path until the AR-03 fronts task draws mehmaanpur. The study: harness/data/blueprints/india_gate_kartavya_path.json place ar03. Check: node tools/plots/zone_ground.mjs --zone AR-03.",
+  "area": "india_gate_kartavya_path",
+  "box_km": [
+   -5.5,
+   -5.25,
+   -4,
+   -3.5
+  ],
+  "views": [
+   [
+    "ar03_top",
+    -4753.4,
+    4217.2,
+    -1,
+    320
+   ],
+   [
+    "ar03_neon_wall",
+    -4729.6,
+    4147.2,
+    190,
+    1.7
+   ],
+   [
+    "ar03_strip_north",
+    -4738.1,
+    4205.2,
+    355,
+    1.7
+   ],
+   [
+    "ar03_dhaba_yard",
+    -4708.4,
+    4224.2,
+    100,
+    1.7
+   ],
+   [
+    "ar03_travel_agents",
+    -4763.4,
+    4267.2,
+    210,
+    1.7
+   ],
+   [
+    "ar03_flyover_under",
+    -4773.4,
+    4098.5,
+    265,
+    1.7
+   ],
+   [
+    "ar03_back_lane",
+    -4823.4,
+    4229.1,
+    70,
+    1.7
+   ],
+   [
+    "ar03_slip_ramp",
+    -4843.4,
+    4216.2,
+    20,
+    1.7
+   ],
+   [
+    "ar03_south_end",
+    -4818.4,
+    4367.2,
+    205,
+    1.7
+   ]
+  ],
+  "rings": {
+   "_note": "No AR-03 ring yet: the AR-03 dressing task draws ar03_strip along Mehmaanpur and ar03_lanes along the colony lanes. Lengths from final_network.json inside the box.",
+   "ar03_strip": {
+    "group": "strip",
+    "m": 340
+   },
+   "ar03_lanes": {
+    "group": "lanes",
+    "m": 423
+   }
+  },
+  "places": [
+   "ar03_neon_wall",
+   "ar03_dhaba",
+   "ar03_travel_agents",
+   "ar03_flyover_under"
+  ],
+  "report": {
+   "blueprint": "ar03",
+   "file": "harness/reports/zones/AR-03_placement.json"
+  },
+  "_life": "no life record yet: the zone has no traffic zone in game/data/traffic/zones.json (the AR-03 life task adds it: cabs, shuttle vans and scooters in slow lanes, travellers with trolley bags walking in the road, riders at the dhaba from 22:00); zone_life.js refuses the zone until then",
+  "rows": {
+   "_doc": "GOLDEN_STREET.md section 6 rows for the zone; every number from its own photos (blueprint ar03 per100m.life names the evidence), none from the golden Chowk",
+   "row10": {
+    "views": {
+     "ar03_neon_wall": "strip",
+     "ar03_strip_north": "strip",
+     "ar03_dhaba_yard": "dhaba",
+     "ar03_travel_agents": "strip",
+     "ar03_flyover_under": "road",
+     "ar03_back_lane": "lane",
+     "ar03_slip_ramp": "road",
+     "ar03_south_end": "lane"
+    },
+    "_ranges": "[min, max] people in view: touts, porters and travellers on the strip, busy all night; riders at the dhaba, most from 22:00; a few walkers on the lanes and the junction (the layout study; every photo a stand-in, C2 2019 dusk crowd, C3 and C4 2024 Diwali night brighter than normal)",
+    "ranges": {
+     "day": {
+      "strip": [
+       5,
+       20,
+       0
+      ],
+      "dhaba": [
+       2,
+       10,
+       0
+      ],
+      "lane": [
+       1,
+       6,
+       0
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     },
+     "dusk": {
+      "strip": [
+       8,
+       28,
+       0
+      ],
+      "dhaba": [
+       3,
+       12,
+       0
+      ],
+      "lane": [
+       1,
+       8,
+       0
+      ],
+      "road": [
+       0,
+       5,
+       0
+      ]
+     },
+     "night": {
+      "strip": [
+       8,
+       30,
+       0
+      ],
+      "dhaba": [
+       6,
+       20,
+       0
+      ],
+      "lane": [
+       0,
+       6,
+       0
+      ],
+      "road": [
+       0,
+       4,
+       0
+      ]
+     }
+    }
+   }
+  }
  }
 }
