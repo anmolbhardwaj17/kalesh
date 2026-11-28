@@ -1374,3 +1374,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 10:14 [P2-686] added: Main red: asset library behind the reality catalog (traffic_erick, lm_sunehri_masjid, lamp_deck) (type bug)
 - 2026-11-28 10:14 [P2-686] start (attempt 1): Main red: asset library behind the reality catalog (traffic_erick, lm_sunehri_masjid, lamp_deck)
 - 2026-11-28 10:14 [P2-686] done: asset_library.mjs sync after P2-653, P2-681 and the Sunehri Masjid added catalog kinds: 266 kinds, catalog 265 covered. Checked (orchestrator): asset_library.test and asset_plan.test 41 passed (3 failed before).
+- 2026-11-28 10:22 [P2-687] added: test_streaming flaky on main: engine object count after dispose 2 to 3 percent over (2 of 3 runs) (type bug)
