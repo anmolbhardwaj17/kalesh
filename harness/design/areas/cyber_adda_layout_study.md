@@ -43,3 +43,7 @@ Input for the zone sheet of GG-01 (batch B22 in `harness/design/ZONE_BATCHES.md`
 ## Checkable facts
 
 Not written yet. The zone sheet writes `cyber_adda_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `cyber_adda_layout_study.md`, not `cyber_adda_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-602, 2026-11-28)
+
+Checked against final_network.json and GG.json: the court is the named path Cyber Adda (f1117762899, 3.5 m, foot and scooter only, 107 m with its north link f1088091729 in the zone), with the stage [1] at [-6.725, -6.3] and the bar with a terrace (hub) at [-6.69, -6.33] on it (GG.json places). The tower gate [4] is the east mouth on DLF Tower 10th Road (f570896655, the real name in the map data) at [-6.669, -6.333]. The west tile -28_25 is office plots on the Underpass road (R0735) under the Rapid Metro loop, not court. The terrace [5] is placed as plot R1 south of the walk (confidence low: the photo C5 has no place). The zone sheet is the place `gg01` of `harness/data/blueprints/jantar_mantar.json` (held there: no drawn area beyond the pilot outline), its facts `gg01_*` in `jantar_mantar_layout_facts.json` and its views in `harness/data/zone_views.json` GG-01. This file keeps its `_layout_study.md` name until B22-GG01-F draws cyber_adda.
