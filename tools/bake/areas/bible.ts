@@ -53,6 +53,7 @@ export function checkBible(bible: Bible, blocks: readonly BlockRow[], designType
     }
     if (!s.name || !s.plot_pattern || !s.planting?.note || !s.props?.note || !/^#[0-9a-f]{6}$/i.test(s.colour ?? '')) out.push(`set ${s.id}: needs a name, a plot pattern, planting and prop notes and a colour`);
     for (const sp of s.planting?.species ?? []) if (!species.includes(sp)) out.push(`set ${s.id}: tree species ${sp} is not in the vegetation model`);
+    if (s.max_floors !== undefined && !(Number.isInteger(s.max_floors) && s.max_floors >= 1 && s.max_floors <= 60)) out.push(`set ${s.id}: max_floors must be a whole number from 1 to 60`);
   }
   const districtIds = new Set([...blocks.map((b) => b.district), ...designTypes.map((t) => t[0])]);
   for (const d of [...districtIds].sort()) {
@@ -66,6 +67,7 @@ export function checkBible(bible: Bible, blocks: readonly BlockRow[], designType
       if (Array.isArray(v) ? !v.length || v.some((x) => typeof x !== 'string' || !x) : typeof v !== 'string' || v.length < 3) out.push(`district ${d}: ${f} is empty`);
     }
     for (const s of row.building_set ?? []) if (!sets.has(s)) out.push(`district ${d}: building set ${s} is not a set of the bible`);
+    if (row.max_floors !== undefined && !(Number.isInteger(row.max_floors) && row.max_floors >= 1 && row.max_floors <= 60)) out.push(`district ${d}: max_floors must be a whole number from 1 to 60`);
     for (const t of row.target_frames ?? []) {
       if (!new RegExp(`^${d}\\.(dawn|day|evening|night)\\.[0-9]{2}$`).test(t)) out.push(`district ${d}: target frame id ${t} is not <district>.<light>.<nn>`);
       // the board fills district by district (P2-143): a district with no row on it yet keeps its planned slots
