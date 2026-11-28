@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T00:32:27.046Z",
+  "updated": "2026-11-28T00:33:29.865Z",
   "phases": [
     {
       "id": "P0",
@@ -24180,13 +24180,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.563Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-28T00:11:45.476Z"
+      "started": "2026-11-28T00:11:45.476Z",
+      "done": "2026-11-28T00:33:29.785Z",
+      "summary": "B24 Paharganj sheets: place st02 in gb_road_ajmeri_gate.json and st03, st05 with b24_delta (6 new kinds: barred balcony kit, pump display, bazaar gate arch, LED facade strings, tamarind tree, cow) in a new paharganj_station blueprint; facts; zone views 8 per zone on ground; 72 board views; plan_B24.json 16 tasks; GB Road shown as its hardware trade only. Sheila Cinema moved to B25 (ST-04). Also fixes the AR target slot red from P2-591. Checked (orchestrator, merged with main): zone_study_b24 17/17, zone_study 136/136, zonemap 27/27, targetboard ok. Blueprint MISSING by design. PR #405.",
+      "commit": "f2fc5cba8"
     },
     {
       "id": "P2-605",
