@@ -1,0 +1,261 @@
+{
+ "source": {
+  "motion_scale": 0.841755,
+  "offsets": {
+   "Hips": [
+    -1.659408,
+    0.841755,
+    0.007467
+   ],
+   "LeftUpperLeg": [
+    0.058972,
+    -0.075412,
+    -0.093569
+   ],
+   "LeftLowerLeg": [
+    -0.014567,
+    0.344574,
+    0.054135
+   ],
+   "LeftFoot": [
+    -0.145011,
+    0.362395,
+    -0.00533
+   ],
+   "LeftToes": [
+    -0.099329,
+    0.005032,
+    -0.024456
+   ],
+   "RightUpperLeg": [
+    0.055271,
+    -0.079748,
+    0.080369
+   ],
+   "RightLowerLeg": [
+    -0.135456,
+    0.319008,
+    -0.023322
+   ],
+   "RightFoot": [
+    -0.196943,
+    0.333848,
+    0.003594
+   ],
+   "RightToes": [
+    -0.093542,
+    0.022859,
+    -0.050245
+   ],
+   "Spine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Chest": [
+    -0.017533,
+    0.111071,
+    -0.010108
+   ],
+   "UpperChest": [
+    0.013995,
+    0.113783,
+    -0.008994
+   ],
+   "Neck": [
+    0.00283,
+    0.080504,
+    -0.00877
+   ],
+   "Head": [
+    0.02234,
+    0.078203,
+    0.006851
+   ],
+   "LeftShoulder": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "LeftUpperArm": [
+    -0.128537,
+    -0.016813,
+    0.075832
+   ],
+   "LeftLowerArm": [
+    0.011744,
+    -0.036803,
+    0.282674
+   ],
+   "LeftHand": [
+    0.181732,
+    0.059289,
+    0.008604
+   ],
+   "RightShoulder": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "RightUpperArm": [
+    -0.109047,
+    0.006643,
+    0.108734
+   ],
+   "RightLowerArm": [
+    0.036246,
+    0.074326,
+    0.273969
+   ],
+   "RightHand": [
+    -0.167451,
+    -0.059549,
+    0.004239
+   ]
+  }
+ },
+ "count": 10,
+ "clips": [
+  {
+   "from": 1.9,
+   "loop": true,
+   "speedHips": 1.278,
+   "turnDeg": -87.9,
+   "cost": 10.2,
+   "length": 1.133,
+   "id": "walk",
+   "bvh": "143_32",
+   "mode": "walk",
+   "performer": "143",
+   "what": "Walk",
+   "motionScale": 0.841755
+  },
+  {
+   "from": 4.367,
+   "loop": true,
+   "speedHips": 0.831,
+   "turnDeg": 90.0,
+   "cost": 13.115,
+   "length": 1.5,
+   "id": "walk_relaxed",
+   "bvh": "142_13",
+   "mode": "walk",
+   "performer": "142",
+   "what": "Stylized walks: Relaxed",
+   "motionScale": 0.937461
+  },
+  {
+   "from": 0.0,
+   "loop": true,
+   "speedHips": 0.0,
+   "turnDeg": 2.7,
+   "cost": 0.0,
+   "length": 5.917,
+   "id": "idle",
+   "bvh": "141_20",
+   "mode": "stand",
+   "performer": "141",
+   "what": "Waiting",
+   "motionScale": 0.898673
+  },
+  {
+   "from": 0.0,
+   "loop": true,
+   "speedHips": 0.0,
+   "turnDeg": 7.3,
+   "cost": 0.0,
+   "length": 8.708,
+   "id": "look",
+   "bvh": "77_01",
+   "mode": "stand",
+   "performer": "77",
+   "what": "looking around",
+   "motionScale": 0.951313
+  },
+  {
+   "from": 0.567,
+   "loop": true,
+   "speedHips": 3.506,
+   "turnDeg": -89.0,
+   "cost": 38.833,
+   "length": 0.7,
+   "id": "jog",
+   "bvh": "143_01",
+   "mode": "walk",
+   "performer": "143",
+   "what": "Run (a short run at an easy pace)",
+   "motionScale": 0.864824
+  },
+  {
+   "from": 2.75,
+   "loop": true,
+   "speedHips": 0.0,
+   "turnDeg": -1.1,
+   "cost": 0.0,
+   "length": 2.167,
+   "id": "sit",
+   "bvh": "143_18",
+   "mode": "sit",
+   "performer": "143",
+   "what": "Sit Down And Get Up",
+   "motionScale": 0.875232
+  },
+  {
+   "from": 0.0,
+   "loop": true,
+   "speedHips": 0.0,
+   "turnDeg": 17.1,
+   "cost": 0.0,
+   "length": 16.908,
+   "id": "talk",
+   "bvh": "18_08",
+   "mode": "stand",
+   "performer": "18",
+   "what": "conversation, explain with hand gestures",
+   "motionScale": 1.018521
+  },
+  {
+   "from": 0.0,
+   "loop": true,
+   "speedHips": 0.0,
+   "turnDeg": 4.1,
+   "cost": 0.0,
+   "length": 5.217,
+   "id": "wave",
+   "bvh": "143_25",
+   "mode": "stand",
+   "performer": "143",
+   "what": "Waving",
+   "motionScale": 0.875328
+  },
+  {
+   "from": 2.667,
+   "loop": true,
+   "speedHips": 0.771,
+   "turnDeg": 0.2,
+   "cost": 26.827,
+   "length": 1.6,
+   "id": "carry",
+   "bvh": "70_01",
+   "mode": "walk",
+   "performer": "70",
+   "what": "carry 5.5 lb suitcase",
+   "motionScale": 0.983186
+  },
+  {
+   "from": 0.0,
+   "loop": true,
+   "speedHips": 0.0,
+   "turnDeg": 2.4,
+   "cost": 0.0,
+   "length": 6.517,
+   "id": "fight",
+   "bvh": "143_23",
+   "mode": "stand",
+   "performer": "143",
+   "what": "Punching",
+   "motionScale": 0.863689
+  }
+ ],
+ "note": "P2-727 CMU motion test clips (tools/characters/motion/cmu_build.mjs). Raw BVH stay in assets_inbox/motion_libs (gitignored)."
+}

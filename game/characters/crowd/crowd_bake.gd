@@ -24,6 +24,8 @@ const Measure := preload("res://characters/crowd/crowd_measure.gd")
 const P := "%GeneralSkeleton:"
 const UAL := "res://characters/rig/ual_clips.res"
 const LOCO := "res://characters/rig/loco_clips.res"
+## P2-727: the CMU motion test library (cmu_clip.gd for_skeleton).
+const Cmu := preload("res://characters/tools/cmu_clip.gd")
 const MANNEQUIN := "res://characters/rig/mannequin_m.scn"
 ## Seconds of a cut's end that fade into the pose before its start, so the cut loops.
 const CUT_FADE_S := 0.5
@@ -261,7 +263,7 @@ static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool, hands 
 		var src := str((clips[id] as Dictionary).get("src", ""))
 		var parts := src.split(":")
 		if parts.size() != 2:
-			return {"error": "clip %s: src must be ual:<clip>, loco:<clip> or mx:<clip>" % id}
+			return {"error": "clip %s: src must be ual:<clip>, loco:<clip>, mx:<clip> or cmu:<clip>" % id}
 		var key := parts[0]
 		var name := parts[1]
 		if key == "mx":
@@ -280,6 +282,9 @@ static func _clips_for(sk: Skeleton3D, clips: Dictionary, retarget: bool, hands 
 					libs[key] = lib
 				else:
 					libs[key] = Mixamo.for_skeleton(lib, sk) if lib != null else null
+		elif key == "cmu":
+			if not libs.has(key):
+				libs[key] = Cmu.for_skeleton(sk, hand_q)
 		elif not libs.has(key):
 			var path := UAL if key == "ual" else LOCO
 			var lib: AnimationLibrary = load(path) if key in ["ual", "loco"] and ResourceLoader.exists(path) else null

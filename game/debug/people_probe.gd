@@ -4,7 +4,7 @@
 ## first use.
 ##   people info | view {reach} | check | sheet {at, n, cols, spacing, clips, sex, tags, looks, seed, heading, clear,
 ##          body, phase, stools, plain} (P2-701: one body for all, a fixed clip phase 0..1, a stool under each sitter,
-##          that body in plain mid grey)
+##          that body in plain mid grey; P2-727: an empty clip id leaves its slot empty)
 ##          | survey {rect: [x0, z0, x1, z1], step} | lineup {at, bodies, spacing, count, dir, clear, solo, view} (P2-700, mh_lineup.gd)
 ##   audio  info | events {reset}
 extends Node
@@ -188,6 +188,9 @@ func _make_sheet(o: Dictionary) -> Dictionary:
 	var want: Array = o.get("looks", [])
 	var out := []
 	for i in n:
+		# (P2-727) an empty clip id leaves its slot empty (a library with no clip for the action)
+		if str(clips[i % clips.size()]) == "":
+			continue
 		var sex := str(sexes[i % sexes.size()])
 		var body: String = bodies.bodies_of(sex)[0] if bodies.bodies_of(sex).size() > 0 else ""
 		# (P2-701) one body for the whole sheet (a MakeHuman body that the street does not draw yet)

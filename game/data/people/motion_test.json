@@ -1,0 +1,284 @@
+{
+ "_doc": "P2-727 motion test: whole motion libraries compared on the same action set on the MakeHuman body mh_male (owner 2026-11-29: one library for the crowd and the leads). `actions`: the game's needed actions in the order the comparison shows them. `libraries`: per library its licence verdict (decisions.md 2026-11-29), performers, the clip it gives each action (the crowd clip id of bodies.json, null for a gap) and how a gap is filled. `picks`: the CMU clips (cgspeed BVH, assets_inbox/motion_libs/cmu_cgspeed, gitignored) that tools/characters/motion/cmu_build.mjs converts with headless Blender (cmu_bvh_blender.py: T-pose rest, Mixamo names) and game/characters/tools/build_cmu.gd cleans into game/characters/rig/cmu/cmu.res: `bvh` the trial, `cut` [from, to] seconds of motion exported, `fps` the capture's true rate (60 for subjects 141 and 143, captured at 60 Hz though the conversion writes 120), `mode` walk (one gait cycle found inside the cut whose `period` seconds lie in the range, its travel turned to +Z), sit (the longest seated span) or stand (the cut as it is, faced to +Z, centred on its first hips place). A crowd row clip `cmu:<id>` plays it (crowd_bake.gd, the limbs aimed at the CMU skeleton's directions like a Mixamo clip).",
+ "actions": [
+  "walk",
+  "walk_relaxed",
+  "idle",
+  "look",
+  "jog",
+  "sit",
+  "talk",
+  "wave",
+  "carry",
+  "fight"
+ ],
+ "picks": [
+  {
+   "id": "walk",
+   "bvh": "143_32",
+   "fps": 60,
+   "cut": [
+    0.3,
+    6.2
+   ],
+   "mode": "walk",
+   "period": [
+    0.9,
+    1.5
+   ],
+   "performer": "143",
+   "what": "Walk"
+  },
+  {
+   "id": "walk_relaxed",
+   "bvh": "142_13",
+   "cut": [
+    2,
+    14
+   ],
+   "mode": "walk",
+   "period": [
+    0.9,
+    1.7
+   ],
+   "performer": "142",
+   "what": "Stylized walks: Relaxed"
+  },
+  {
+   "id": "idle",
+   "bvh": "141_20",
+   "fps": 60,
+   "cut": [
+    0.3,
+    6.2
+   ],
+   "mode": "stand",
+   "performer": "141",
+   "what": "Waiting"
+  },
+  {
+   "id": "look",
+   "bvh": "77_01",
+   "cut": [
+    0.3,
+    9
+   ],
+   "mode": "stand",
+   "performer": "77",
+   "what": "looking around"
+  },
+  {
+   "id": "jog",
+   "bvh": "143_01",
+   "fps": 60,
+   "cut": [
+    0.05,
+    1.62
+   ],
+   "mode": "walk",
+   "period": [
+    0.5,
+    0.95
+   ],
+   "performer": "143",
+   "what": "Run (a short run at an easy pace)"
+  },
+  {
+   "id": "sit",
+   "bvh": "143_18",
+   "fps": 60,
+   "cut": [
+    0.2,
+    6.9
+   ],
+   "mode": "sit",
+   "performer": "143",
+   "what": "Sit Down And Get Up"
+  },
+  {
+   "id": "talk",
+   "bvh": "18_08",
+   "cut": [
+    0.3,
+    17.2
+   ],
+   "mode": "stand",
+   "performer": "18",
+   "what": "conversation, explain with hand gestures"
+  },
+  {
+   "id": "wave",
+   "bvh": "143_25",
+   "fps": 60,
+   "cut": [
+    0.2,
+    5.4
+   ],
+   "mode": "stand",
+   "performer": "143",
+   "what": "Waving"
+  },
+  {
+   "id": "carry",
+   "bvh": "70_01",
+   "cut": [
+    0.3,
+    5.9
+   ],
+   "mode": "walk",
+   "period": [
+    0.9,
+    1.6
+   ],
+   "performer": "70",
+   "what": "carry 5.5 lb suitcase"
+  },
+  {
+   "id": "fight",
+   "bvh": "143_23",
+   "fps": 60,
+   "cut": [
+    0.2,
+    6.7
+   ],
+   "mode": "stand",
+   "performer": "143",
+   "what": "Punching"
+  }
+ ],
+ "libraries": [
+  {
+   "id": "ual",
+   "name": "Quaternius Universal Animation Library 1 and 2 (current)",
+   "licence": "CC0 1.0: any use, no credit needed",
+   "verdict": "allowed",
+   "performers": "keyframed by one artist (no capture)",
+   "clips": {
+    "walk": "walk_a",
+    "walk_relaxed": "ual_walk",
+    "idle": "ual_idle",
+    "look": "",
+    "jog": "jog",
+    "sit": "sit_b",
+    "talk": "",
+    "wave": "",
+    "carry": "",
+    "fight": ""
+   },
+   "has": [
+    "walk",
+    "idle",
+    "jog",
+    "run",
+    "sit",
+    "enter and exit a vehicle (Sitting_Enter, Sitting_Exit, Driving)"
+   ],
+   "gaps": [
+    "talk",
+    "hail",
+    "carry",
+    "fight (not imported)"
+   ],
+   "fill": "gaps from another library: the mix the owner called weird"
+  },
+  {
+   "id": "mixamo",
+   "name": "Adobe Mixamo (current, the owner's downloads)",
+   "licence": "Adobe terms: royalty free in games, the raw files not shared",
+   "verdict": "allowed (no raw redistribution)",
+   "performers": "many unnamed actors, timing differs clip to clip",
+   "clips": {
+    "walk": "walk_b",
+    "walk_relaxed": "walk_c",
+    "idle": "idle_a",
+    "look": "mx_look",
+    "jog": "mx_jog",
+    "sit": "sit_a",
+    "talk": "talk_a",
+    "wave": "wave",
+    "carry": "mx_carry",
+    "fight": "mx_punch"
+   },
+   "has": [
+    "walk",
+    "idle",
+    "jog",
+    "run",
+    "sit",
+    "talk",
+    "hail",
+    "fight",
+    "enter and exit a vehicle"
+   ],
+   "gaps": [
+    "carry while walking (only a carrying turn)"
+   ],
+   "fill": "carry: an upper body layer over a walk (anim_layers.gd)"
+  },
+  {
+   "id": "cmu",
+   "name": "CMU Graphics Lab Motion Capture Database, cgspeed BVH (test)",
+   "licence": "free for research and commercial projects; the data itself not resold, even converted; cgspeed adds nothing",
+   "verdict": "allowed (no raw resale; credit line)",
+   "performers": "144 subjects; the picks use 6 (143 for walk, jog, sit, wave, fight)",
+   "clips": {
+    "walk": "cmu_walk",
+    "walk_relaxed": "cmu_walk_relaxed",
+    "idle": "cmu_idle",
+    "look": "cmu_look",
+    "jog": "cmu_jog",
+    "sit": "cmu_sit",
+    "talk": "cmu_talk",
+    "wave": "cmu_wave",
+    "carry": "cmu_carry",
+    "fight": "cmu_fight"
+   },
+   "has": [
+    "walk",
+    "idle",
+    "jog",
+    "run",
+    "sit",
+    "talk",
+    "hail",
+    "carry",
+    "fight"
+   ],
+   "gaps": [
+    "enter and exit a vehicle",
+    "finger motion (none captured)"
+   ],
+   "fill": "vehicle: Mixamo or UAL seat clips, or a hand-keyed clip on the same body"
+  }
+ ],
+ "others": [
+  {
+   "id": "100style",
+   "name": "100STYLE (Ian Mason, 2022)",
+   "licence": "CC BY 4.0",
+   "verdict": "allowed with credit",
+   "note": "locomotion only (100 walk and run styles, one performer): no idle, sit, talk, hail or carry; not converted in this run"
+  },
+  {
+   "id": "rokoko",
+   "name": "Rokoko Motion Library free clips",
+   "licence": "Rokoko account terms",
+   "verdict": "not checked to the end in this run",
+   "note": "needs an account download; a follow-up"
+  },
+  {
+   "id": "actorcore",
+   "name": "Reallusion ActorCore free motions",
+   "licence": "Reallusion content licence",
+   "verdict": "not checked to the end in this run",
+   "note": "needs an account download; a follow-up"
+  },
+  {
+   "id": "excluded",
+   "name": "Bandai Namco motion dataset, Ubisoft LAFAN1, AMASS, Unreal Game Animation Sample",
+   "licence": "non-commercial or engine-locked",
+   "verdict": "not allowed (owner rule)",
+   "note": "never used"
+  }
+ ]
+}

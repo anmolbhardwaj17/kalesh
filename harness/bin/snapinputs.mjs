@@ -18,6 +18,9 @@ export const SNAPSHOT_INPUTS = [
   // P2-509: the baked libraries (tools/libs/bake.mjs). Safe to share: an entry is read only under its sources' key, so
   // a snapshot whose code differs builds what changed and writes it on its own side of the clone.
   { dir: path.join('game', 'world', 'baked', 'lib'), kind: 'noPictures' },
+  // P2-727: the built FBX copies of the owner's MakeHuman bodies (tools/characters/crowd_build.mjs, gitignored); without
+  // them test:godot in a snapshot fails on 'Resource file not found ... male.fbx' (P2-701 verifier)
+  { dir: path.join('game', 'characters', 'mh_src'), kind: 'noPictures' },
 ];
 const PICTURE = /\.(png|jpe?g|webp|svg|gif|mp4|webm)$/i;
 
