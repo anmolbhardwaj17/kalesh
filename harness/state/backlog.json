@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:35:08.124Z",
+  "updated": "2026-11-28T14:35:11.523Z",
   "phases": [
     {
       "id": "P0",
@@ -5620,7 +5620,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Bittu's model will come from the grinning sheet (owner's choice 2026-11-14): the face rig must close the mouth from the open grin as its rest shape (jaw and lip shapes built from the open pose)."
+        "Bittu's model will come from the grinning sheet (owner's choice 2026-11-14): the face rig must close the mouth from the open grin as its rest shape (jaw and lip shapes built from the open pose).",
+        "Plan P2-697: the leads now carry the 52 MakeHuman face units as blend shapes (P2-721 to P2-723) and P2-724 drives blinks, gaze and expressions. The ingest step that adds a face to any delivered model is no longer needed; this task drives the mouth from voice and dialogue on top of P2-724."
       ],
       "created": "2026-11-14T09:41:34.350Z",
       "model": "opus",
