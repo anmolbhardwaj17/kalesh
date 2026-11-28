@@ -1,0 +1,438 @@
+{
+ "area": "apron_perimeter_road",
+ "note": "Invented marks for the apron and the perimeter road (AR-S1): stand numbers, lane words, vehicle numbers and a few service signs, seen from public ground. All invented; no real airline, handler or brand; no security detail (P2-591).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 11"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 12"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 13"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 14"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 21"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 22"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 23"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 31"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 32"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "stand_mark",
+   "text": {
+    "latn": "Stand 33"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Stop Aircraft Movement"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Give Way"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Walk Lane"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Vehicle Lane"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Tug Lane"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Fuel Lane"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Hold Here"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "lane_word",
+   "text": {
+    "latn": "Speed 15"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Tug 04"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Tug 07"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Tug 12"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Bus 03"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Bus 09"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Belt Loader 02"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Stair Truck 05"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Stair Truck 08"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Catering 06"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "vehicle_number",
+   "text": {
+    "latn": "Fuel Bowser 02"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "handler",
+   "text": {
+    "latn": "Sarus Ground Care"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "handler",
+   "text": {
+    "latn": "Chakor Handling"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "handler",
+   "text": {
+    "latn": "Koel Cargo Handling"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "handler",
+   "text": {
+    "latn": "Maina Ramp Services"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "handler",
+   "text": {
+    "latn": "Baaz Fuel Services"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "livery",
+   "text": {
+    "latn": "Sarus Air"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "livery",
+   "text": {
+    "latn": "Chakor Air"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "livery",
+   "text": {
+    "latn": "Koel Jet"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "livery",
+   "text": {
+    "latn": "Maina Air"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "livery",
+   "text": {
+    "latn": "Baaz Airways"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service_sign",
+   "text": {
+    "latn": "Ramp Office"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service_sign",
+   "text": {
+    "latn": "Crew Room"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service_sign",
+   "text": {
+    "latn": "Equipment Store"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service_sign",
+   "text": {
+    "latn": "Ground Power Unit"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service_sign",
+   "text": {
+    "latn": "Chocks Here"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service_sign",
+   "text": {
+    "latn": "Cargo Shed 2"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "perimeter",
+   "text": {
+    "latn": "Perimeter Road"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "perimeter",
+   "text": {
+    "latn": "Service Road 3"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "perimeter",
+   "text": {
+    "latn": "No Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "perimeter",
+   "text": {
+    "latn": "Authorised Vehicles Only"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "perimeter",
+   "text": {
+    "latn": "Road Ends"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "perimeter",
+   "text": {
+    "latn": "Lights On"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "floodlight",
+   "text": {
+    "latn": "Mast 04"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "floodlight",
+   "text": {
+    "latn": "Mast 05"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "floodlight",
+   "text": {
+    "latn": "Mast 06"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "floodlight",
+   "text": {
+    "latn": "Mast 11"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "floodlight",
+   "text": {
+    "latn": "Mast 12"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cargo",
+   "text": {
+    "latn": "Cargo Gate 1"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cargo",
+   "text": {
+    "latn": "Cargo Gate 2"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cargo",
+   "text": {
+    "latn": "Cold Store"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cargo",
+   "text": {
+    "latn": "Mail Shed"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cargo",
+   "text": {
+    "latn": "Cargo Gate 3"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "cargo",
+   "text": {
+    "latn": "Dangerous Goods Shed"
+   },
+   "weight": 2
+  }
+ ]
+}

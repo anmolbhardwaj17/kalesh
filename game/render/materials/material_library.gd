@@ -22,6 +22,8 @@ const SURFACE := preload("res://render/materials/lib_surface.gdshader")
 const AssetImages := preload("res://core/asset_images.gd")
 ## The side (px) an owner's surface image is held at (`image`): a 2048 px slab seen at 3 m needs no more than its mip 1.
 const IMAGE_PX := 1024
+## (P2-655) the most fittings one flood material reads (lib_surface.gdshader flood_lamp[64]).
+const FLOOD_LAMPS_MAX := 64
 const NOISE := "res://world/kits/textures/kit_noise.png"
 ## Metadata on a material: its library id.
 const META := "lib_id"
@@ -148,6 +150,19 @@ static func surface(id: String, opts := {}) -> ShaderMaterial:
 	# a lamp inside it at night (`lamplit`: strength)
 	m.set_shader_parameter("flood_out", float(fl[3]) if fl is Array and (fl as Array).size() > 3 else 0.0)
 	m.set_shader_parameter("lamplit", float(opts.get("lamplit", 0.0)))
+	# (P2-655) the wash from the part's own fittings (`flood_lamps`: [[x, y, z, strength, ax, ay, az, cos edge]] in the
+	# mesh's frame, flood_light.gd lamps_for); none: the even wash
+	var fls: Array = opts.get("flood_lamps", [])
+	m.set_shader_parameter("flood_n", mini(fls.size(), FLOOD_LAMPS_MAX))
+	if not fls.is_empty():
+		var lp := PackedVector4Array()
+		var la := PackedVector4Array()
+		for i in FLOOD_LAMPS_MAX:
+			var f: Array = fls[i] if i < fls.size() else [0, 0, 0, 0, 0, 1, 0, 1]
+			lp.append(Vector4(float(f[0]), float(f[1]), float(f[2]), float(f[3])))
+			la.append(Vector4(float(f[4]), float(f[5]), float(f[6]), float(f[7])))
+		m.set_shader_parameter("flood_lamp", lp)
+		m.set_shader_parameter("flood_aim", la)
 	# the day's bounce off the sunlit ground in front of a monument's face (`bounce`, P2-422)
 	m.set_shader_parameter("bounce", float(opts.get("bounce", 0.0)))
 	# (P2-371 round 2) an owner's surface image by asset id (`image`: [id, metres a repeat, strength]; lib_surface

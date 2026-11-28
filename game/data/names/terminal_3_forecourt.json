@@ -1,0 +1,503 @@
+{
+ "area": "terminal_3_forecourt",
+ "note": "Invented sign names for the Terminal 3 forecourt (AR-01): departures ramp, arrivals rank, taxi and cab lanes, car parks, the Metro gate. Stand-in photographed: Terminal 3 of Indira Gandhi International Airport. All invented parody names; no real airline, hotel chain or brand (P2-591).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Sarus Air",
+    "deva": "सारस एयर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Sarus Wings",
+    "deva": "सारस विंग्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Chakor Air",
+    "deva": "चकोर एयर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Chakor Wings",
+    "deva": "चकोर विंग्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Koel Air",
+    "deva": "कोयल एयर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Koel Wings",
+    "deva": "कोयल विंग्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Maina Air",
+    "deva": "मैना एयर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Maina Wings",
+    "deva": "मैना विंग्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Bulbul Air",
+    "deva": "बुलबुल एयर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Bulbul Wings",
+    "deva": "बुलबुल विंग्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Baaz Air",
+    "deva": "बाज़ एयर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Baaz Wings",
+    "deva": "बाज़ विंग्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "airline_counter",
+   "text": {
+    "latn": "Sheesham Air",
+    "deva": "शीशम एयर"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "taxi_rank",
+   "text": {
+    "latn": "Prepaid Taxi Rank",
+    "deva": "प्रीपेड टैक्सी स्टैंड"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "taxi_rank",
+   "text": {
+    "latn": "Black and Yellow Taxi Stand",
+    "deva": "काली पीली टैक्सी स्टैंड"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "taxi_rank",
+   "text": {
+    "latn": "City Taxi Rank"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "taxi_rank",
+   "text": {
+    "latn": "Airport Taxi Booth",
+    "deva": "एयरपोर्ट टैक्सी बूथ"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "taxi_rank",
+   "text": {
+    "latn": "Taxi Bay 4"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "taxi_rank",
+   "text": {
+    "latn": "Pickup Lane Taxi"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "cab_company",
+   "text": {
+    "latn": "Safar Cabs",
+    "deva": "सफ़र कैब"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cab_company",
+   "text": {
+    "latn": "Rahi Rides",
+    "deva": "राही राइड्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cab_company",
+   "text": {
+    "latn": "Sawari Cabs",
+    "deva": "सवारी कैब"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cab_company",
+   "text": {
+    "latn": "Pahiya Cabs",
+    "deva": "पहिया कैब"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cab_company",
+   "text": {
+    "latn": "Manzil Cabs",
+    "deva": "मंज़िल कैब"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "cab_company",
+   "text": {
+    "latn": "Raftaar Rides",
+    "deva": "रफ़्तार राइड्स"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "car_park",
+   "text": {
+    "latn": "Short Stay Parking"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "car_park",
+   "text": {
+    "latn": "Long Stay Parking"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "car_park",
+   "text": {
+    "latn": "Multi Level Car Park A"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "car_park",
+   "text": {
+    "latn": "Multi Level Car Park B"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "car_park",
+   "text": {
+    "latn": "Valet Parking"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "car_park",
+   "text": {
+    "latn": "Pickup Waiting Area"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Departures",
+    "deva": "प्रस्थान"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Arrivals",
+    "deva": "आगमन"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Check In Hall 2"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Way to Metro",
+    "deva": "मेट्रो"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Gate 4"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Gate 5"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Lifts to Level 3"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Porter Point",
+    "deva": "पोर्टर"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Information"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Lost and Found"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "lounge_cafe",
+   "text": {
+    "latn": "Sukoon Lounge",
+    "deva": "सुकून लाउंज"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lounge_cafe",
+   "text": {
+    "latn": "Udaan Cafe",
+    "deva": "उड़ान कैफ़े"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lounge_cafe",
+   "text": {
+    "latn": "Chai Point Stop",
+    "deva": "चाय पॉइंट स्टॉप"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lounge_cafe",
+   "text": {
+    "latn": "Aaram Lounge",
+    "deva": "आराम लाउंज"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lounge_cafe",
+   "text": {
+    "latn": "Rasta Cafe",
+    "deva": "रास्ता कैफ़े"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "lounge_cafe",
+   "text": {
+    "latn": "Pehla Pyala",
+    "deva": "पहला प्याला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "forex_courier",
+   "text": {
+    "latn": "Rupee Exchange Counter"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "forex_courier",
+   "text": {
+    "latn": "Safe Hands Courier"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "forex_courier",
+   "text": {
+    "latn": "Dak Express Courier",
+    "deva": "डाक एक्सप्रेस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "forex_courier",
+   "text": {
+    "latn": "Paisa Forex"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "forex_courier",
+   "text": {
+    "latn": "Tez Parcel Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "hotel_shuttle",
+   "text": {
+    "latn": "Hotel Shuttle Stop"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hotel_shuttle",
+   "text": {
+    "latn": "Udaan City Shuttle",
+    "deva": "उड़ान सिटी शटल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hotel_shuttle",
+   "text": {
+    "latn": "Mehmaan Shuttle",
+    "deva": "मेहमान शटल"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hotel_shuttle",
+   "text": {
+    "latn": "Aerotel Free Shuttle"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "hotel_shuttle",
+   "text": {
+    "latn": "Sleep Pod Shuttle"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro_gate",
+   "text": {
+    "latn": "Airport Metro",
+    "deva": "एयरपोर्ट मेट्रो"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "metro_gate",
+   "text": {
+    "latn": "Metro Station Entry",
+    "deva": "मेट्रो स्टेशन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "metro_gate",
+   "text": {
+    "latn": "Express Line Gate"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "metro_gate",
+   "text": {
+    "latn": "Metro Smart Card Point"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "car_rental",
+   "text": {
+    "latn": "Chalo Car Rental"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "car_rental",
+   "text": {
+    "latn": "Self Drive Desk"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "car_rental",
+   "text": {
+    "latn": "Seedhi Sadak Rentals"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "car_rental",
+   "text": {
+    "latn": "Kilometre Rentals"
+   },
+   "weight": 2
+  }
+ ]
+}

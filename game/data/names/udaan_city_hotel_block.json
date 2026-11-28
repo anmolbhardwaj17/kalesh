@@ -1,0 +1,510 @@
+{
+ "area": "udaan_city_hotel_block",
+ "note": "Invented sign names for the Udaan City hotel block (AR-02): glass hotels on wide roads, porches with fountains, lobby shops, a Metro forecourt. Stand-in photographed: Aerocity. All invented parody names; no real hotel, chain or brand (P2-591).",
+ "scripts": {
+  "latn": "Latin (always present, fallback font)",
+  "deva": "Devanagari (optional)",
+  "arab": "Urdu Nastaliq (optional)"
+ },
+ "names": [
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Gulmohar Grand Hotel",
+    "deva": "गुलमोहर ग्रैंड होटल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Gulmohar Suites",
+    "deva": "गुलमोहर सुइट्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Amaltas Grand Hotel",
+    "deva": "अमलतास ग्रैंड होटल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Amaltas Suites",
+    "deva": "अमलतास सुइट्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Sheesham Grand Hotel",
+    "deva": "शीशम ग्रैंड होटल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Sheesham Suites",
+    "deva": "शीशम सुइट्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Neem Grand Hotel",
+    "deva": "नीम ग्रैंड होटल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Neem Suites",
+    "deva": "नीम सुइट्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Chinar Grand Hotel",
+    "deva": "चिनार ग्रैंड होटल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Chinar Suites",
+    "deva": "चिनार सुइट्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Kachnar Grand Hotel",
+    "deva": "कचनार ग्रैंड होटल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Kachnar Suites",
+    "deva": "कचनार सुइट्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Jamun Grand Hotel",
+    "deva": "जामुन ग्रैंड होटल"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Jamun Suites",
+    "deva": "जामुन सुइट्स"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Udaan Residency",
+    "deva": "उड़ान रेज़ीडेंसी"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "hotel",
+   "text": {
+    "latn": "Mehmaan Palace",
+    "deva": "मेहमान पैलेस"
+   },
+   "weight": 5
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Dastarkhwan Kitchen",
+    "deva": "दस्तरख्वान किचन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Tandoor Terrace",
+    "deva": "तंदूर टैरेस"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Zaika Table",
+    "deva": "ज़ायका टेबल"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Angithi Grill",
+    "deva": "अंगीठी ग्रिल"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Masala Lounge",
+    "deva": "मसाला लाउंज"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Rasoi Room",
+    "deva": "रसोई रूम"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "restaurant",
+   "text": {
+    "latn": "Thali Garden",
+    "deva": "थाली गार्डन"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "bar_lounge",
+   "text": {
+    "latn": "Sitaare Sky Bar",
+    "deva": "सितारे स्काई बार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar_lounge",
+   "text": {
+    "latn": "Raat Rani Lounge",
+    "deva": "रात रानी लाउंज"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar_lounge",
+   "text": {
+    "latn": "Chandni Bar",
+    "deva": "चांदनी बार"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar_lounge",
+   "text": {
+    "latn": "Jugnu Lounge",
+    "deva": "जुगनू लाउंज"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "bar_lounge",
+   "text": {
+    "latn": "Shaam Taproom"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Pragati Business Centre",
+    "deva": "प्रगति बिज़नेस सेंटर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Nirman Towers",
+    "deva": "निर्माण टावर्स"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Karobar Plaza",
+    "deva": "कारोबार प्लाज़ा"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Tej Tech Park"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Vyapar Square",
+    "deva": "व्यापार स्क्वायर"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "office",
+   "text": {
+    "latn": "Sangam Offices"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mark_roof",
+   "text": {
+    "latn": "GRAND UDAAN"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mark_roof",
+   "text": {
+    "latn": "SITAARA"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mark_roof",
+   "text": {
+    "latn": "MEHMAAN"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mark_roof",
+   "text": {
+    "latn": "GULMOHAR"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "mark_roof",
+   "text": {
+    "latn": "AMALTAS"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "spa_gym",
+   "text": {
+    "latn": "Sukoon Spa",
+    "deva": "सुकून स्पा"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "spa_gym",
+   "text": {
+    "latn": "Aarogya Wellness",
+    "deva": "आरोग्य वेलनेस"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "spa_gym",
+   "text": {
+    "latn": "Tez Fitness"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "spa_gym",
+   "text": {
+    "latn": "Shanti Salon",
+    "deva": "शांति सैलून"
+   },
+   "weight": 2
+  },
+  {
+   "kind": "service",
+   "text": {
+    "latn": "Concierge Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service",
+   "text": {
+    "latn": "Valet Parking"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service",
+   "text": {
+    "latn": "Bell Desk"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service",
+   "text": {
+    "latn": "Service Entrance"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service",
+   "text": {
+    "latn": "Goods Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service",
+   "text": {
+    "latn": "Staff Entry"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "service",
+   "text": {
+    "latn": "Laundry Gate"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Aerocity Metro",
+    "deva": "एयरोसिटी मेट्रो"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Metro Station"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Metro Smart Card Point"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "metro",
+   "text": {
+    "latn": "Express Line Entry"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "street_food",
+   "text": {
+    "latn": "Chaat Cart",
+    "deva": "चाट ठेला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "street_food",
+   "text": {
+    "latn": "Momo Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "street_food",
+   "text": {
+    "latn": "Tea and Noodle Stall"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "street_food",
+   "text": {
+    "latn": "Bhutta Cart",
+    "deva": "भुट्टा ठेला"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "street_food",
+   "text": {
+    "latn": "Juice Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "street_food",
+   "text": {
+    "latn": "Fruit Cart"
+   },
+   "weight": 3
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Hotel Drive"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Porch Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Taxi Pickup"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Event Hall"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Banquet Entry"
+   },
+   "weight": 4
+  },
+  {
+   "kind": "wayfinding",
+   "text": {
+    "latn": "Shuttle Stop"
+   },
+   "weight": 4
+  }
+ ]
+}

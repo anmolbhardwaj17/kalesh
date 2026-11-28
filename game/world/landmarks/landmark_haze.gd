@@ -74,3 +74,17 @@ static func fog_distance_scale(dist: float, height: float, density: float, cap: 
 static func camera_density(cam: Camera3D, world_env: Environment) -> float:
 	var env: Environment = cam.environment if cam != null and cam.environment != null else world_env
 	return env.fog_density if env != null and env.fog_enabled else 0.0
+
+
+## (P2-655, owner 2026-11-28: from the Red Fort at night "the far temple and Jama Masjid stay crisp and bright with no
+## night haze") The street ceiling for fog light colour `fog` (sRGB, as the Environment holds it): `cap` by day, gone
+## (1) at night, so a far landmark fades into the night haze like the blocks round it; the night as the shader reads it
+## from the same colour (landmark_haze.gdshaderinc `night`: its linear luminance from 0.25 down to 0.05).
+static func night_cap(cap: float, fog: Color) -> float:
+	return lerpf(cap, 1.0, night_of(fog))
+
+
+## The night (0 day, 1 night) of fog light colour `fog` (sRGB), as landmark_haze.gdshaderinc reads it.
+static func night_of(fog: Color) -> float:
+	var l := fog.srgb_to_linear()
+	return 1.0 - smoothstep(0.05, 0.25, 0.2126 * l.r + 0.7152 * l.g + 0.0722 * l.b)

@@ -103,6 +103,14 @@ uniform vec3 flood = vec3(0.0);
 // (P2-441) 1: only the faces that look away from the mesh's origin take the wash (the city wall's outer face, where its
 // floods stand; the owner: "some buildings are just lit up, you don't know where the light source is"), 0 every face.
 uniform float flood_out = 0.0;
+// (P2-655, owner 2026-11-28: the Lal Mandir's spires "one flat even orange", the Diwan-i-Aam's pillars "flat salmon,
+// every pillar lit the same") the wash from the part's own fittings: up to 64 floods (xyz the lens in the mesh's frame,
+// w its strength; aim xyz its beam's axis, w the cosine of its beam's edge). Each lights a face by its turn to the lamp,
+// its distance (inverse square past 6 m: half the near light 6 m off, a tenth 18 m off) and its cone, so faces turned away, tops under an
+// uplight and the far side of a colonnade go dark. 0 lamps: the even wash above (flood.y and z).
+uniform int flood_n = 0;
+uniform vec4 flood_lamp[64];
+uniform vec4 flood_aim[64];
 // (P2-430) a niche lit by a lamp inside it at night (the Lahori Gate's arches, night photo C17 2023-05-08): its stone
 // lit warm, this many times its albedo, gone by day.
 uniform float lamplit = 0.0;
@@ -875,7 +883,29 @@ void fragment() {
 	if (bounce > 0.0 && kit_night < 0.99) {
 		EMISSION = col * kit_room_day * bounce * 0.5 * (1.0 - smoothstep(0.5, 0.85, abs(v_n.y))) * (1.0 - kit_night);
 	}
-	if (flood.x > 0.0 && kit_night > 0.01) {
+	if (flood.x > 0.0 && kit_night > 0.01 && flood_n > 0) {
+		// (P2-655) real fittings: each lamp's light on this face (its turn to the lamp, inverse square past 6 m, the beam's
+		// cone, gone by 32 m)
+		vec3 nl = normalize(v_nl);
+		float lit = 0.0;
+		for (int i = 0; i < flood_n; i++) {
+			vec3 to = flood_lamp[i].xyz - v_l;
+			float d2 = max(dot(to, to), 1e-4);
+			if (d2 > 1024.0) {
+				continue;
+			}
+			vec3 l = to * inversesqrt(d2);
+			float ndl = max(dot(nl, l), 0.0);
+			float cone = smoothstep(flood_aim[i].w, mix(flood_aim[i].w, 1.0, 0.45), dot(-l, flood_aim[i].xyz));
+			float win = 1.0 - d2 / 1024.0;
+			lit += flood_lamp[i].w * ndl * cone * 36.0 / (36.0 + d2) * win * win;
+		}
+		// (overlapping beams add up, but a face never takes more than about two lamps' full light: no blown slab)
+		lit = 2.0 * lit / (1.0 + lit);
+		// a little unevenness in the stone's take (dust, a cleaner block), never a band
+		float swell = 0.85 + 0.3 * texture(lib_noise, v_w.xz * 0.013 + v_w.y * 0.02).r;
+		EMISSION += col * vec3(1.0, 0.78, 0.56) * flood.x * kit_night * lit * swell * 2.2;
+	} else if (flood.x > 0.0 && kit_night > 0.01) {
 		// strong over the lower part of the face, falling off toward the crest as a flood's light does from below (P2-430,
 		// the judge: "one flat salmon wash with no light from below"; photo C17: the warm wash strongest low down, the top
 		// dim); upright faces take it, tops and soffits little; a slow swell along the wall where neighbouring floods overlap

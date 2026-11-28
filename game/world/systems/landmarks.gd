@@ -58,11 +58,10 @@ var _mutex := Mutex.new()
 var _results := {}
 var _since := 0.0
 var _haze_since := 1e9
-## The skyline material of levels 1 and 2 (named so the style runner keeps it), and of the far level and the backdrop's
-## far landmarks (with a fade into what is behind them at full haze, P2-312).
+## The skyline material of levels 1 and 2 (named so the style runner keeps it), of the far levels (fading at full haze),
+## and their next passes (haze_air, haze_air_far: the engine's fog, blended over them high up and far off; P2-312).
 var haze: ShaderMaterial = null
 var haze_far: ShaderMaterial = null
-## Their next passes (P2-312): the engine's fog, blended over them high up and far off.
 var haze_air: ShaderMaterial = null
 var haze_air_far: ShaderMaterial = null
 var _world_env: Environment = null
@@ -258,7 +257,7 @@ func _attach(id: String) -> void:
 				for key: String in FLOOD_KEYS:
 					var st := float((fl as Dictionary).get(key if lod == 0 else "far", 0.0)) if fl is Dictionary else float(fl)
 					if st > 0.0:
-						_flood_part(mesh, keys.find(key), st, float((fl as Dictionary).get("out", 0.0)) if fl is Dictionary else 0.0)
+						_flood_part(mesh, keys.find(key), st, fl, r.get("fittings", []))
 			var mi := MeshInstance3D.new()
 			if lod == 0 and part in LIT:
 				mi.name = "Landmark_%s_%s" % [id, part]
@@ -297,7 +296,7 @@ func _attach(id: String) -> void:
 ## (P2-164) A floodlit part's stone at level 0 gets its own copy of the stand-in material, tagged with the ground floods'
 ## wash as a library option (`flood`: strength, and the part's foot and top in its own frame from its box), the library
 ## stone with the wash (material_library.gd surface, lib_surface `flood`). Surface `i` is the part's stone.
-func _flood_part(mesh: ArrayMesh, i: int, strength: float, out := 0.0) -> void:
+func _flood_part(mesh: ArrayMesh, i: int, strength: float, fl: Variant, fittings: Array) -> void:
 	if i < 0 or i >= mesh.get_surface_count():
 		return
 	var mt := mesh.surface_get_material(i)
@@ -307,7 +306,7 @@ func _flood_part(mesh: ArrayMesh, i: int, strength: float, out := 0.0) -> void:
 		return
 	var box := mesh.get_aabb()
 	var opts: Dictionary = (lib.opts_of(mt) as Dictionary).duplicate()
-	opts["flood"] = [strength, snappedf(box.position.y, 0.01), snappedf(box.end.y, 0.01), out]
+	FloodLight.flood_opts(opts, strength, box, fl, fittings, mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX])
 	mesh.surface_set_material(i, lib.tag(mt.duplicate(), id, opts))
 
 
@@ -430,7 +429,7 @@ func _far_silhouettes() -> void:
 		far_nodes.append(mi)
 
 
-## The skyline material follows the scene's fog (its colour and density change with the light and the clock).
+## The skyline material follows the scene's fog (colour, density; at night no ceiling, P2-655: landmark_haze.gd night_cap).
 func _follow_fog() -> void:
 	if not is_inside_tree():
 		return
@@ -447,6 +446,7 @@ func _follow_fog() -> void:
 	var c := env.fog_light_color * env.fog_light_energy
 	for m: ShaderMaterial in _haze_materials():
 		m.set_shader_parameter("fog_color", Color(c.r, c.g, c.b))
+		m.set_shader_parameter("cap", Haze.night_cap(HAZE_CAP, c))
 	_follow_density()
 
 

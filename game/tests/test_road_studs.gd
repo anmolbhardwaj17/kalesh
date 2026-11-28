@@ -223,6 +223,23 @@ func test_the_system_places_studs_on_a_real_tile() -> void:
 	t.ok(arterial == 0 or total > 0, "the test tiles' arterials get studs (%d studs, %d arterial lane pieces)" % [total, arterial])
 
 
+## P2-656: the draw node outlives the tiles (world_stream.gd keeps it); dropping its last tile empties the MultiMesh
+## and the glint at once, with no camera to rebuild it.
+func test_dropping_the_last_tile_empties_the_draw() -> void:
+	var draw: Node3D = Draw.new()
+	tree.root.add_child(draw)
+	var res := Place.place([_road(3, 300.0)], _lanes(3, 300.0, "trunk"), PackedVector3Array(), _grid(0.28, 0.9))
+	draw.add_tile(Vector2i(0, 0), res)
+	draw._rebuild(Vector3(5, 0, -150))
+	var shown: int = draw.mm.instance_count
+	var glints: int = (draw.glint.studs as PackedFloat32Array).size()
+	t.ok(shown > 0 and glints > 0, "a live tile is drawn (%d studs, %d glint floats)" % [shown, glints])
+	draw.drop_tile(Vector2i(0, 0))
+	t.ok(draw.mm.instance_count == 0 and int(draw.info().drawn) == 0 and (draw.glint.studs as PackedFloat32Array).is_empty() and draw.glint.mm.instance_count == 0,
+		"its drop leaves no stud in the MultiMesh or the glint (%d, %d)" % [draw.mm.instance_count, (draw.glint.studs as PackedFloat32Array).size()])
+	draw.free()
+
+
 func test_the_glint_lights_a_stud_in_a_beam_and_not_behind_it() -> void:
 	# a lamp at 0.7 m looking along +x, the eye 6.5 m behind it and 3 m up (the chase camera)
 	var lamps := [[Vector3(0, 0.7, 0), Vector3(1, 0, 0)]]
