@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T01:29:52.277Z",
+  "updated": "2026-11-28T01:29:56.043Z",
   "phases": [
     {
       "id": "P0",
@@ -25735,12 +25735,15 @@
       "agent": "builder",
       "priority": 1,
       "kind": "fix",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-28T00:31:05.172Z",
       "type": "look",
-      "started": "2026-11-28T00:34:24.660Z"
+      "started": "2026-11-28T00:34:24.660Z",
+      "done": "2026-11-28T01:29:56.025Z",
+      "summary": "Lamp pools are now wide cones (24 by 16 m) over road, kerb, walk and verge with an edge that fades from 0.72 to 0.97 of the radius, and dim to 0.55 above 70 m of camera height; eye-level pool contrast at PD-01 and PD-02 within 6 percent. Re-shot on Barakhamba Road from 94 m (the owner's exact spot was outside the streamed ring in that pose set). Checked with P2-664 (PR #408). Open (P2-669): straight down they still read as soft discs.",
+      "commit": "36eb7781c"
     },
     {
       "id": "P2-664",
