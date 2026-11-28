@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T02:18:26.225Z",
+  "updated": "2026-11-28T02:53:33.656Z",
   "phases": [
     {
       "id": "P0",
@@ -25594,7 +25594,7 @@
       "agent": "builder",
       "priority": 3,
       "kind": "fix",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Builder report: caps in the bible (Purani Dilli 6 floors, mixed_midrise 10), new bake 172f1d2be3b014, old city bodies over 25 m 2953 to 0, shots read. Layers pass was 102 of 389: orchestrator finishing it in .worktrees/map, then layers --set test, then merge."
@@ -25602,7 +25602,10 @@
       "created": "2026-11-27T23:59:03.129Z",
       "type": "map",
       "lane": "map",
-      "started": "2026-11-28T00:28:17.792Z"
+      "started": "2026-11-28T00:28:17.792Z",
+      "done": "2026-11-28T02:53:33.636Z",
+      "summary": "Old city heights capped per zone from the bible (max_floors): Purani Dilli and old city sets 6 floors, mixed_midrise 10; old_city_dense p90 9 to 6 from the zone map's OSM levels; OSM tags, blueprints and landmarks keep their heights. Rebake 172f1d2be3b014 (twice, same hash); old city bodies over 25 m 2953 to 0, rest of map unchanged; layers pass on all 389 tiles (0 left). Checked (orchestrator, merged with main, power lines regenerated on the new bake): area tests 101 passed, power and zonemap tests 35, clearance 0 poles through decks and 0 pylons on roads, full Godot suite 548 passed; Daryaganj shot read (4 to 6 floor roofs).",
+      "commit": "f0f184030"
     },
     {
       "id": "P2-658",
