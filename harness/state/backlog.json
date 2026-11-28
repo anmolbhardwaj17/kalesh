@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T01:30:37.034Z",
+  "updated": "2026-11-28T01:37:38.457Z",
   "phases": [
     {
       "id": "P0",
@@ -25577,7 +25577,9 @@
       "kind": "fix",
       "status": "doing",
       "attempts": 1,
-      "notes": [],
+      "notes": [
+        "Builder report: caps in the bible (Purani Dilli 6 floors, mixed_midrise 10), new bake 172f1d2be3b014, old city bodies over 25 m 2953 to 0, shots read. Layers pass was 102 of 389: orchestrator finishing it in .worktrees/map, then layers --set test, then merge."
+      ],
       "created": "2026-11-27T23:59:03.129Z",
       "type": "map",
       "lane": "map",
