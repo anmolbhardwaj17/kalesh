@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T20:19:03.450Z",
+  "updated": "2026-11-28T20:22:51.820Z",
   "phases": [
     {
       "id": "P0",
@@ -27597,6 +27597,33 @@
       "notes": [],
       "created": "2026-11-28T19:52:47.788Z",
       "type": "bug"
+    },
+    {
+      "id": "P2-727",
+      "phase": "P2",
+      "title": "Motion test: CMU mocap against the current clips on the MakeHuman body, side by side for the owner",
+      "desc": "Owner 2026-11-29: 'current mixomo ones I have played is not fun and looks robotic', wants motion that works best for MakeHuman. Take the cgspeed BVH conversion of the CMU Graphics Lab motion database (check and record its licence: game use allowed, raw data not resold). Pick about 10 everyday motions a Delhi street needs: two walks (normal, relaxed), idle standing with weight shift, look around, jog, sit down and sit, talk with hand gestures, wave or hail, carry. Cut each to a clean loop or one-shot, retarget onto mh_male through the P2-701 bone map and palm aims (headless Blender or Godot), and render a side-by-side comparison video and sheet against the current clip for the same action (same body, camera and speed). Measure foot slide and natural speed for each. Also name why the current playback reads robotic beyond the clips themselves (blend times, speed scaling, no idle variation, no head or upper body life), with numbers. Post a dashboard notice with the video so the owner picks per motion; never wait for the answer: the crowd tasks continue.",
+      "accept": [
+        "Licence of the CMU data and the cgspeed conversion checked and written to decisions.md and mh_licences or credits",
+        "About 10 CMU motions cut, looped and retargeted onto mh_male: foot slide under 5 percent and natural speed printed for each",
+        "Side-by-side video (harness/reports/characters/motion_compare.mp4) and sheet of CMU against the current clip for each action, read",
+        "A short list of why the current playback reads robotic, each cause with its number (blend time, speed scale, idle loop length)",
+        "Dashboard notice posted with the video and a one-line question per motion; the result goes to a decisions.md line",
+        "typecheck and npm test green, 0 console errors",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-701"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T20:22:51.817Z",
+      "type": "system"
     }
   ]
 }
