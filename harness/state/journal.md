@@ -1380,3 +1380,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 10:26 [P2-688] added: Hard horizon band where the far ring meets the sky; far landmark haze matching the city round it (type look)
 - 2026-11-28 10:26 [P2-687] start (attempt 1): test_streaming flaky on main: engine object count after dispose 2 to 3 percent over (2 of 3 runs)
 - 2026-11-28 10:26 [P2-680] start (attempt 1): Imported car cabin past the blockout: dash binnacle, vents, wheel hub and spokes, roof lining
+- 2026-11-28 10:26 [P2-210] start (attempt 1): Map data in the pipeline: blocks, tiers, district zones, flood points, beats and schedules as checked data
