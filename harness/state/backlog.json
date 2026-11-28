@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T20:22:51.820Z",
+  "updated": "2026-11-28T20:24:27.153Z",
   "phases": [
     {
       "id": "P0",
@@ -27621,7 +27621,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Owner 2026-11-29: fetch everything yourself, never ask the owner. Also try the 100STYLE locomotion set (walk styles) beside CMU if its licence allows a sold game; check Rokoko and ActorCore free motions the same way. Never use non-commercial sets (Bandai Namco motion dataset, Ubisoft LAFAN1, AMASS) or engine-locked ones (Unreal Game Animation Sample). Record each licence verdict."
+      ],
       "created": "2026-11-28T20:22:51.817Z",
       "type": "system"
     }
