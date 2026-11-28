@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T02:57:14.100Z",
+  "updated": "2026-11-28T03:24:47.706Z",
   "phases": [
     {
       "id": "P0",
@@ -26096,6 +26096,29 @@
       "type": "map",
       "lane": "map",
       "started": "2026-11-28T02:55:28.488Z"
+    },
+    {
+      "id": "P2-677",
+      "phase": "P2",
+      "title": "Far landmarks vanish in the street view at 2.3 to 2.6 km (landmark_street_haze fails)",
+      "desc": "From checkpoint P2-674 on feab4256d: landmark_street_haze fails. Rashtrapati Bhavan 2.3 km golden stands out 0.011 luma (floor 0.08), 2.6 km 0.022, 2.3 km afternoon 0.005 (floor 0.06); Red Fort 2.5 km golden 0.000 (floor 0.03) and paler than the sky; a hard straight horizon band in p2312_street_red_fort_2500_golden. Likely the P2-655 haze change (haze ceiling, fog on landmark shaders) or the far landmark mesh not drawn after P2-656. Shots in .worktrees/verify/harness/reports/shots/p2312_street_*.",
+      "accept": [
+        "landmark_street_haze passes",
+        "At 2.5 km the Red Fort reads as a hazy silhouette, not absent (shot read)",
+        "No hard sky-versus-fog horizon band in p2312_street_red_fort_2500_golden; landmark tests green",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [],
+      "created": "2026-11-28T03:24:47.705Z",
+      "type": "bug"
     }
   ]
 }
