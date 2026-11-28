@@ -102,23 +102,9 @@ const POLE_H := Place.POLE_H
 const ARM := Place.ARM
 const BRACKET := 0.7
 const JOB_USEC := 1200
-## (P2-669, owner 2026-11-28: lamp pools from above read as discs, the old city's galis black from 73 m) A camera high
-## over the ground (HIGH_FROM to HIGH_TO metres, eased as `_high`) sees the city round the point its view meets the
-## ground (`_focus`), not round itself: the rig places its lamps round that point, gives its real lights (HIGH_LIGHTS,
-## lit by albedo, so a pool shows the asphalt, kerb, walk and cars under it and not a disc) to the heads in view
-## nearest it within HIGH_LIGHT_R, and its decals (HIGH_DECALS, out to DECAL_HIGH_M) to the heads in view, nearest it
-## first. A lit pole keeps HIGH_NEAR of its near decal there. A gali bulb's decal is its spill (Meshes.spill_texture,
-## Meshes.spill_gain), SPILL_ALONG times longer from a height.
-const HIGH_FROM := 18.0
-const HIGH_TO := 45.0
-const HIGH_LIGHTS := 24
-const HIGH_LIGHT_R := 110.0
-const HIGH_DECALS := 128
-const DECAL_HIGH_M := 420.0
-const HIGH_NEAR := 0.3
-const SPILL_ALONG := 2.0
-## (the focus is never further ahead than FOCUS_MAX_M over the ground)
-const FOCUS_MAX_M := 300.0
+## (P2-669) the rig from a height: street_lamp_high.gd
+const High := preload("res://render/street_lamp_high.gd")
+const Heads := preload("res://render/street_lamp_heads.gd")
 const DECK_UNDER := Place.DECK_UNDER
 
 var night := 0.0
@@ -363,100 +349,10 @@ func _build_step(budget_usec: int) -> void:
 	Place.clear_crowns(_stream, _heads, _fixed)
 
 
+## (P2-669 split) Fills the rig's heads, poles, brackets and masts from a placement: street_lamp_heads.gd.
 func _fill(feet: Array, walls: Array, masts := [], fixed_from := -1) -> void:
-	_fixed.clear()
-	_reach.clear()
-	if fixed_from >= 0:
-		for i in range(fixed_from, feet.size()):
-			_fixed.append(i)
-	var pm := _poles.multimesh
-	var bm := _brackets.multimesh
-	var hm := _glow.multimesh
-	var om := _halos.multimesh
-	pm.instance_count = feet.size()
-	bm.instance_count = walls.size()
-	hm.instance_count = feet.size() + walls.size() + masts.size() * 2
-	om.instance_count = feet.size() + walls.size() + masts.size() * 2
-	if _masts != null:
-		_masts.multimesh.instance_count = masts.size()
-	mast_at = masts
-	_range_now.clear()
-	_cap.clear()
-	for a: Array in [_heads, _aim, _col, _head_e, _range, _pool, _old, _flicker]:
-		a.clear()
-	for k in ["led", "sodium", "bulb", "dead", "flicker"]:
-		stats[k] = 0
-	for i in feet.size():
-		var foot: Vector3 = feet[i][0]
-		var out: Vector3 = feet[i][1]
-		var b := Basis(Vector3.UP.cross(out), Vector3.UP, out)
-		var deck := (feet[i] as Array).size() > 2
-		pm.set_instance_transform(i, Transform3D(b.scaled(Vector3.ZERO) if deck else b, foot))
-		var head: Vector3 = feet[i][2] if deck else foot + out * ARM + Vector3.UP * (POLE_H - 0.15)
-		hm.set_instance_transform(i, Transform3D(b, head))
-		om.set_instance_transform(i, Transform3D(Basis(), head + Vector3.DOWN * 0.08))
-		# down and a little toward the road: the pool's centre about 2.5 m out from the head, POOL_ALONG by POOL_ACROSS
-		# (round 2: 18 by 10 read as a blob). P2-673: a deck kit lamp [road, out, head, gain], its pole the kit's, its
-		# light no further than DECK_UNDER under its deck (the rig's lights cast no shadow: it would light the ground below)
-		if deck:
-			_cap[i] = head.y - foot.y + (float(feet[i][4]) if feet[i].size() > 4 else DECK_UNDER)
-		_add_head(i, foot, head, (Vector3.DOWN + out * 0.3).normalized(), false, POLE_E * (float(feet[i][3]) if deck else 1.0), 0.0, Vector3(POOL_ALONG * (Place.DECK_ALONG if deck else 1.0), POOL_ACROSS, foot.y))
-	for j in walls.size():
-		var foot: Vector3 = walls[j][0]
-		var out: Vector3 = walls[j][1]
-		var b := Basis(Vector3.UP.cross(out), Vector3.UP, out)
-		bm.set_instance_transform(j, Transform3D(b, foot))
-		var i := feet.size() + j
-		var head := foot + out * BRACKET + Vector3.UP * 0.02
-		hm.set_instance_transform(i, Transform3D(b.scaled(Vector3(0.6, 1.0, 0.45)), head))
-		om.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(0.6, 0.6, 0.6)), head + Vector3.DOWN * 0.06))
-		_add_head(i, foot, head, (Vector3.DOWN + out * 0.45).normalized(), true, BULB_E, 10.0, Vector3(10.0, 7.0, foot.y - 4.2))
-	# the zones' twin-arm masts (P2-164): its own lenses glow (no rig lens), never dead or flickering
-	for m in masts.size():
-		var foot: Vector3 = masts[m][0]
-		var out: Vector3 = masts[m][1]
-		var b := Basis(out, Vector3.UP, out.cross(Vector3.UP))
-		_masts.multimesh.set_instance_transform(m, Transform3D(b, foot))
-		for a in 2:
-			var i := feet.size() + walls.size() + m * 2 + a
-			var head: Vector3 = foot + b * (Place.MAST_LIGHTS[a] as Vector3)
-			var arm: Vector3 = masts[m][1] if a == 0 else masts[m][2]
-			hm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), head))
-			om.set_instance_transform(i, Transform3D(Basis(), head + Vector3.DOWN * 0.1))
-			_fixed.append(i)
-			# its own tip, energy and reach (Place.fixed: [foot, out, out2, tip, gain, reach]; a crossing's mast, round 2)
-			var mo: Array = masts[m] if (masts[m] as Array).size() > 5 else [0, 0, 0, Place.MAST_TIP, 1.0, 0.0]
-			if float(mo[5]) > 0.0:
-				_reach[i] = float(mo[5])
-			_add_head(i, foot + arm, head, (Vector3.DOWN + arm * float(mo[3])).normalized(), false, POLE_E * float(mo[4]), 0.0, Vector3(POOL_ALONG, POOL_ACROSS, foot.y - Place.MEDIAN_UP), true)
+	Heads.fill(self, feet, walls, masts, fixed_from)
 	_pick()
-
-
-## One head: its colour by area with a slight per-lamp shift, and its state (Delhi streets keep a few dead lamps and
-## the odd flickering one: about 1 in 40 dead and 1 in 50 flickering, Meshes.lamp_state).
-func _add_head(i: int, foot: Vector3, head: Vector3, aim: Vector3, wall: bool, e: float, rng: float, pool: Vector3, sound := false) -> void:
-	var old := Place.old_at(_old_boxes, foot)
-	var col := lamp_colour(old, wall, Meshes.lamp_hash(foot))
-	if old:
-		e *= OLD_GAIN
-	stats[{SODIUM: "sodium", BULB: "bulb"}.get(col, "led")] += 1
-	col = col.lerp(Color.WHITE, (Meshes.lamp_hash(foot + Vector3(7.0, 0.0, 3.0)) - 0.5) * 0.12)
-	var st := Meshes.LIT if sound else Meshes.lamp_state(Meshes.lamp_hash(foot + Vector3(-5.0, 0.0, 11.0)))
-	if st == Meshes.DEAD:
-		stats.dead += 1
-		e = 0.0
-	elif st == Meshes.FLICKER:
-		stats.flicker += 1
-		_flicker.append(i)
-	_glow.multimesh.set_instance_color(i, col.srgb_to_linear() if e > 0.0 else Color(0, 0, 0))
-	_halos.multimesh.set_instance_color(i, col.srgb_to_linear() if e > 0.0 else Color(0, 0, 0))
-	_heads.append(head)
-	_aim.append(aim)
-	_col.append(col)
-	_head_e.append(e)
-	_range.append(rng)
-	_pool.append(pool)
-	_old.append(old)
 
 
 ## The colour of a lamp (sRGB) by area: street_lamp_meshes.gd lamp_colour. Pure.
@@ -488,7 +384,9 @@ func _pick() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam != null:
 		# (P2-669) the focus moves with the camera even while no lamp is placed (it says where they are placed next)
-		_view_ground(cam.global_position, -cam.global_transform.basis.z)
+		var hv: Array = High.view(_stream, cam.global_position, -cam.global_transform.basis.z, _high)
+		_high = hv[0]
+		_focus = hv[1]
 	if not on or cam == null:
 		for l in _lights:
 			l.visible = false
@@ -503,7 +401,7 @@ func _pick() -> void:
 	var c := cam.global_position
 	var fwd := -cam.global_transform.basis.z
 	var high := _high > 0.001
-	var far_m := lerpf(DECAL_M, DECAL_HIGH_M, _high)
+	var far_m := lerpf(DECAL_M, High.DECAL_HIGH_M, _high)
 	# the old city round the camera: less street glow and ambient fill (eased over about a second)
 	# (P2-164) not on a zone street (an arterial with its own lamp plan, the sky over a 40 m road)
 	var canyon := move_toward(_canyon, 1.0 if Place.old_at(_old_boxes, c) and not Place.in_zone(_zones, c) else 0.0, 0.2)
@@ -511,27 +409,13 @@ func _pick() -> void:
 		_canyon = canyon
 		_apply_fill()
 	var light_m := float(tune.lightM)
-	var order: Array = []
 	# (P2-669) from a height: only the heads whose pool is in view, nearest the focus first (`key`, the rank)
 	var key := {}
-	for i in _heads.size():
-		var d := _heads[i].distance_to(c)
-		if d > far_m:
-			continue
-		if high:
-			var pc := Vector3(_heads[i].x, _pool[i].z, _heads[i].z)
-			if d > 30.0 and not cam.is_position_in_frustum(pc) and not cam.is_position_in_frustum(_heads[i]):
-				continue
-			key[i] = lerpf(d, Vector2(pc.x - _focus.x, pc.z - _focus.z).length(), _high)
-		order.append([d, i])
-	if high:
-		order.sort_custom(func(a: Array, b: Array) -> bool: return float(key[a[1]]) < float(key[b[1]]))
-	else:
-		order.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var order: Array = High.order(_heads, _pool, c, cam, _focus, _high, far_m, key)
 	# the real light set: the nearest heads within LIGHT_M, less the ones well behind the camera
 	var cap: int = ab.lights
 	if high and cap == MAX_LIGHTS:
-		cap = roundi(lerpf(MAX_LIGHTS, HIGH_LIGHTS, _high))
+		cap = roundi(lerpf(MAX_LIGHTS, High.HIGH_LIGHTS, _high))
 	var lit: Array = []
 	var near := 0
 	var sheen := 0
@@ -548,7 +432,7 @@ func _pick() -> void:
 		var i: int = o[1]
 		if lit.size() >= cap:
 			continue
-		if d > light_m and not (high and _high > 0.5 and float(key[i]) <= HIGH_LIGHT_R):
+		if d > light_m and not (high and _high > 0.5 and float(key[i]) <= High.HIGH_LIGHT_R):
 			continue
 		if _head_e[i] <= 0.0:
 			continue
@@ -613,7 +497,7 @@ func _pick() -> void:
 	# the decals: every head past the lights' full band (crossfading in where a light fades out), nearest first
 	var used := 0
 	var spill := 0
-	var max_decals := roundi(lerpf(MAX_DECALS, HIGH_DECALS, _high))
+	var max_decals := roundi(lerpf(MAX_DECALS, High.HIGH_DECALS, _high))
 	if ab.decals:
 		for o: Array in order:
 			if used >= max_decals:
@@ -625,7 +509,7 @@ func _pick() -> void:
 			var f := 1.0
 			if taken.has(i):
 				# a lit pole keeps part of its decal (the long throw along the road); a lit bulb none
-				f = maxf(smoothstep(_r - FADE_M, _r, d), float(tune.nearDecal) * lerpf(1.0, HIGH_NEAR, _high) * (Place.FIXED_NEAR if i in _fixed else (Place.DECK_NEAR if _cap.has(i) else 1.0)) if _range[i] <= 0.0 else 0.0)
+				f = maxf(smoothstep(_r - FADE_M, _r, d), float(tune.nearDecal) * lerpf(1.0, High.HIGH_NEAR, _high) * (Place.FIXED_NEAR if i in _fixed else (Place.DECK_NEAR if _cap.has(i) else 1.0)) if _range[i] <= 0.0 else 0.0)
 				# (P2-669) while its light comes on from a height
 				f = maxf(f, 1.0 - float(ins.get(i, 1.0)))
 				if f <= 0.02:
@@ -661,25 +545,7 @@ func _decal(k: int, i: int, f: float, far := DECAL_M) -> void:
 	var wall := _range[i] > 0.0
 	var pool := _pool[i]
 	if wall:
-		pool.x *= lerpf(1.0, SPILL_ALONG, _high)
+		pool.x *= lerpf(1.0, High.SPILL_ALONG, _high)
 	Meshes.place_pool(_decals[k], _heads[i], _aim[i], pool, _col[i],
 		float(tune.decalE) * night * f * (1.0 if not wall else 0.7) * (OLD_GAIN if _old[i] else 1.0))
 	Meshes.set_pool_kind(_decals[k], _spill_tex if wall else _pool_tex, wall, far)
-
-
-## (P2-669) How high the camera is over the ground under it (eased into `_high`) and the point where its view meets the
-## ground (`_focus`, at most FOCUS_MAX_M ahead; the camera's own point at eye level).
-func _view_ground(c: Vector3, fwd: Vector3) -> void:
-	var gy := c.y - 1.7
-	if _stream != null and is_instance_valid(_stream) and _stream.has_method("ground_at"):
-		var g: Dictionary = _stream.ground_at(c.x, c.z, c.y, true)
-		if g.get("hit", false):
-			gy = float(g.y)
-	var want := smoothstep(HIGH_FROM, HIGH_TO, c.y - gy)
-	_high = want if absf(want - _high) > 0.5 else move_toward(_high, want, 0.25)
-	if fwd.y < -0.05:
-		var t := minf((c.y - gy) / -fwd.y, FOCUS_MAX_M / maxf(Vector2(fwd.x, fwd.z).length(), 0.05))
-		_focus = c + fwd * t
-	else:
-		var h := Vector3(fwd.x, 0.0, fwd.z).normalized()
-		_focus = Vector3(c.x, gy, c.z) + h * FOCUS_MAX_M * 0.5
