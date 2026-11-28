@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T04:56:59.098Z",
+  "updated": "2026-11-28T05:36:44.116Z",
   "phases": [
     {
       "id": "P0",
@@ -24375,13 +24375,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.565Z",
       "type": "tooling",
       "lane": "prep",
-      "started": "2026-11-28T04:56:59.098Z"
+      "started": "2026-11-28T04:56:59.098Z",
+      "done": "2026-11-28T05:16:41.418Z",
+      "summary": "B21 zone sheets: places ar01 (Terminal 3 forecourt), ars1 (the apron seen from its set lanes), arh1 (Dhaula Kuan cloverleaf, 4 drive views at 1.4 m) held in the drawn Lutyens area, study gate READY for all three; 13 facts; zone_ground 8/8, 5/5, 5/5 ok; 54 board views; delta of 6 kinds (ATC tower, terminal front kit, mudra hands wall, wide-body aircraft, apron service set, apron edge lights); 3 new room cards; plan_B21.json with 15 tasks. Checked (orchestrator, merged with main): zone_study_b21, b14b, zonemap, studygate, targetboard 83 passed. Stand-ins: every Dhaula Kuan content frame, the big hands photo wanted.",
+      "commit": "4d95bef14"
     },
     {
       "id": "P2-611",
@@ -24400,12 +24403,16 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "todo",
-      "attempts": 0,
+      "status": "done",
+      "attempts": 1,
       "notes": [],
       "created": "2026-11-27T14:55:29.565Z",
       "type": "tooling",
-      "lane": "prep"
+      "lane": "prep",
+      "started": "2026-11-28T05:17:04.669Z",
+      "done": "2026-11-28T05:36:44.101Z",
+      "summary": "B20 zone sheets: places ar02 (Udaan City hotel block, porch fountain anchor) and ar03 (Mehmaanpur, the neon wall of hotel names, the dhaba hub) held in the drawn Lutyens area, study gate READY; 8 facts; zone_ground 8/8 and 9/9 ok; 51 board views; delta of 6 kinds (porch fountain, LED edge lines, street food cart, neon hotel board kit, dhaba shed, Shiv Murti); hotel_lobby and dhaba room cards; plan_B20.json with 13 tasks; the Mehmaanpur flyover lane on two levels. Checked (orchestrator, merged with main): zone_study_b20, b21, zonemap, studygate, targetboard 83 passed. Stand-ins: AR-02 dusk, every AR-03 content frame.",
+      "commit": "4d95bef14"
     },
     {
       "id": "P2-612",
