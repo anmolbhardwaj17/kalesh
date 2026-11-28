@@ -98,8 +98,8 @@ const FILL_OLD := 0.8
 ## cone footprint over the road, kerb, walk and verge (Meshes.pool_texture), not the 30 by 9 m smear of round 3.
 const POOL_ALONG := 24.0
 const POOL_ACROSS := 16.0
-const POLE_H := 8.5
-const ARM := 1.8
+const POLE_H := Place.POLE_H
+const ARM := Place.ARM
 const BRACKET := 0.7
 const JOB_USEC := 1200
 
