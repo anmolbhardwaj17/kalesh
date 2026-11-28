@@ -1298,3 +1298,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 06:43 [P2-667] added: Imported cars with no interior get a cabin; the Rangeela rims read as metal (type vehicle)
 - 2026-11-28 06:43 [P2-667] tagged: lane cars, look auto
 - 2026-11-28 06:44 [P2-667] start (attempt 1): Imported cars with no interior get a cabin; the Rangeela rims read as metal
+- 2026-11-28 06:44 [P2-592] start (attempt 1): District reference, Gurugram: area sheets, layout studies and dated photos for GG-01, GG-02, GG-03, GG-04, GG-H1, GG-H2
