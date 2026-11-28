@@ -17,6 +17,9 @@
 ## - --lockstep sets Engine.max_physics_steps_per_frame to 1: a loaded machine runs the sim slower instead of
 ##   catching up in bursts.
 ## Cameras follow in their own _physics_process with a higher process_physics_priority, after every system stepped.
+## - set_rate(r) (P2-490, the reel plates only) runs r ticks per sim second of 1/r s each instead of 60, so the sim,
+##   traffic and physics step once per Movie Maker frame at 240 fps (the motion blur sub-frames). t keeps counting from
+##   where the rate changed; the game itself never leaves 60.
 extends Node
 
 signal sim_tick(dt: float)
@@ -29,10 +32,15 @@ const EPS := 1e-9
 ## signal, which comes earlier still).
 const PRIORITY := -1000
 
-## The fixed sim tick (kept as a var for readers that ask the clock).
+## The fixed sim tick (kept as a var for readers that ask the clock): 1 / rate.
 var tick := TICK
+## Ticks per sim second (60; the reel plate render sets its render rate with set_rate).
+var rate := 60.0
 var ticks := 0
 var t := 0.0
+## Where the rate last changed: t = _t0 + (ticks - _ticks0) * tick (both 0 at rate 60 from the start: t = ticks / 60).
+var _t0 := 0.0
+var _ticks0 := 0
 var scale := 1.0
 var paused := false
 ## Sim time to pause at, or null.
@@ -76,8 +84,11 @@ func physics_frame() -> int:
 		_server(false)
 		return 0
 	ticks += 1
-	t = ticks * TICK
-	sim_tick.emit(TICK)
+	if ticks <= _ticks0: # the tick count was reset (warm reset): count from zero again
+		_ticks0 = 0
+		_t0 = 0.0
+	t = _t0 + (ticks - _ticks0) * tick
+	sim_tick.emit(tick)
 	# A hold that lands on this tick boundary pauses now; this tick's physics step still runs after the scripts, and
 	# the server stops at the start of the next physics frame.
 	if not paused and _hold_reached():
@@ -126,28 +137,41 @@ func set_scale(n: float) -> void:
 	_apply_rates()
 
 
+## Ticks per sim second (P2-490): r ticks of 1/r s each, the physics step too. The reel rig sets its render rate for a
+## motion blur plate and puts 60 back after. Time already counted is kept.
+func set_rate(r: float) -> void:
+	r = maxf(1.0, r)
+	if r == rate:
+		return
+	_t0 = t
+	_ticks0 = ticks
+	rate = r
+	tick = 1.0 / r
+	_apply_rates()
+
+
 func state() -> Dictionary:
 	return {"t": t, "scale": scale, "paused": held()}
 
 
 ## The engine settings of a C1 time scale: whole physics frames per second, and the engine time scale that keeps the
-## step at exactly 1/60 s. Pure, unit tested (same numbers as the bench clock).
-static func c1_rates(s: float) -> Dictionary:
-	var tps := maxi(1, roundi(60.0 * s))
-	return {"ticksPerSecond": tps, "timeScale": tps / 60.0, "step": (1.0 / tps) * (tps / 60.0)}
+## step at exactly 1/base s (base 60; the reel render rate with set_rate). Pure, unit tested (same numbers as the bench clock).
+static func c1_rates(s: float, base: float = 60.0) -> Dictionary:
+	var tps := maxi(1, roundi(base * s))
+	return {"ticksPerSecond": tps, "timeScale": tps / base, "step": (1.0 / tps) * (tps / base)}
 
 
 func _apply_rates() -> void:
 	if not _owns_engine():
 		return
 	# Scale 0 is a freeze (no ticks, server stopped) at the rates of scale 1, so frames and cameras keep their pace.
-	var rates := c1_rates(scale if scale > 0.0 else 1.0)
+	var rates := c1_rates(scale if scale > 0.0 else 1.0, rate)
 	Engine.physics_ticks_per_second = int(rates.ticksPerSecond)
 	Engine.time_scale = float(rates.timeScale)
 
 
 func _hold_reached() -> bool:
-	return hold_at != null and (ticks + 1) * TICK > float(hold_at) + EPS
+	return hold_at != null and _t0 + (ticks + 1 - _ticks0) * tick > float(hold_at) + EPS
 
 
 func _pause_now() -> void:

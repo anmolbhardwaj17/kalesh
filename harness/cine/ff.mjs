@@ -42,3 +42,30 @@ export function frameCount(file) {
   const r = spawnSync(FFPROBE, ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', file], { encoding: 'utf8' });
   return Number(String(r.stdout).trim().replace(/,$/, '')) || 0;
 }
+
+/** The first audio stream of a media file: {sampleRate, channels, seconds} or null (P2-490: the Movie Maker sound). */
+export function probeAudio(file) {
+  const r = spawnSync(FFPROBE, ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate,channels,duration', '-of', 'json', file], { encoding: 'utf8' });
+  try {
+    const s = JSON.parse(r.stdout).streams?.[0];
+    return s ? { sampleRate: Number(s.sample_rate), channels: Number(s.channels), seconds: Number(s.duration) } : null;
+  } catch { return null; }
+}
+
+/** Seconds of a movie's first video stream (frame count over its rate, from ffprobe). */
+export function videoSeconds(file) {
+  const r = spawnSync(FFPROBE, ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets,r_frame_rate', '-of', 'json', file], { encoding: 'utf8' });
+  const s = JSON.parse(r.stdout).streams[0];
+  const [a, b] = String(s.r_frame_rate).split('/').map(Number);
+  return { frames: Number(s.nb_read_packets), fps: a / (b || 1), seconds: Number(s.nb_read_packets) / (a / (b || 1)) };
+}
+
+/** Every frame of a movie as grey pixels at w x h (raw, one Uint8Array a frame). */
+export function greyFrames(file, w, h) {
+  const r = spawnSync(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-i', file, '-vf', `scale=${w}:${h}:flags=area`, '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'],
+    { maxBuffer: 1024 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error(`ffmpeg could not read ${file}: ${String(r.stderr).slice(-500)}`);
+  const out = [];
+  for (let o = 0; o + w * h <= r.stdout.length; o += w * h) out.push(new Uint8Array(r.stdout.subarray(o, o + w * h)));
+  return out;
+}

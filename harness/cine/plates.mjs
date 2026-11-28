@@ -1,6 +1,10 @@
 // Plates of the offline production library (harness/cine, P2-488; moved out of harness/bin/reel.mjs, which is now a
-// thin CLI over this file). A plate is one storyboard shot rendered in the running game through Movie Maker at a fixed
-// 60 fps (parked and hidden window, the way godot.mjs `frame` runs): the reel rig (game/debug/reel_rig.gd, the debug
+// thin CLI over this file). A plate is one storyboard shot rendered in the running game through Movie Maker (parked
+// and hidden window, the way godot.mjs `frame` runs). P2-490: Movie Maker renders at 240 fps (8 sub-frames per
+// delivered frame, the sim and traffic stepping once per sub-frame, SimClock.set_rate) and harness/cine/blur.mjs blends
+// the first 4 of each 8 (a 180 degree shutter) into a 30 fps plate with real motion blur; the game's own sound of the
+// shot is kept as a stem <id>_plate_audio.wav (Movie Maker writes it with the frames). `blur: false` is the old 60 fps
+// path, for tests only. The reel rig (game/debug/reel_rig.gd, the debug
 // hook `reel`) stages the shot, waits until the world round it is loaded with the sim held, then plays the camera
 // path (the cine core, game/cine) between two magenta marker frames; only the frames between the markers are kept.
 // Still shots (`image`, kinds `image` and `draw`) render in Godot too. Per entry of a shot's `mattes`
@@ -17,7 +21,8 @@ import sharp from 'sharp';
 import { launchGame } from '../bin/godotclient.mjs';
 import { acquire } from '../bin/heavylock.mjs';
 import { FPS, validateStoryboard, plateFrames, shotGameArgs, findMarkers, isStill, shotPasses, injectReelHook, scoutFrames } from '../bin/reel_lib.mjs';
-import { ff, frameColours } from './ff.mjs';
+import { ff, frameColours, probeAudio } from './ff.mjs';
+import { shutterPlan, renderFrames, blendFilter, audioSlice } from './blur.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** Delivery sizes: vertical 1080x1920 (Reels, Shorts), landscape 1920x1080 (Twitter). */
@@ -79,19 +84,29 @@ export function prepareBuild(sha, dir, log = () => {}) {
   return dst;
 }
 
-/** Renders one shot to <work>/<id>.mp4 with exactly `frames` frames; returns its render notes. */
-export async function renderShot(shot, frames, { work, w, h, quality, projectDir = null, log = () => {} }) {
+/**
+ * Renders one shot to <work>/<id>.mp4 with exactly `frames` delivered frames; returns its render notes. `plan` (a
+ * blur.mjs shutterPlan) renders plan.sub sub-frames per delivered frame and blends them, and with `stem` keeps the
+ * game's sound of the shot as <work>/<id>_plate_audio.wav; plan null is the old 60 fps path (tests only).
+ */
+export async function renderShot(shot, frames, { work, w, h, quality, projectDir = null, plan = null, stem = false, log = () => {} }) {
   const avi = path.join(work, `${shot.id}.avi`);
   const clip = path.join(work, `${shot.id}.mp4`);
+  const wav = path.join(work, `${shot.id}_plate_audio.wav`);
   fs.rmSync(avi, { force: true });
   const t0 = Date.now();
+  const renderFps = plan ? plan.renderFps : FPS;
+  const outFps = plan ? plan.outFps : FPS;
+  const want = plan ? renderFrames(frames, plan) : frames;
   // the window itself stays small (a 1080x1920 window does not fit the displays); the rig renders the root viewport at w x h
   const winRes = w > h ? '960x540' : '540x960';
-  const s = { ...shot, duration_s: frames / FPS };
+  const s = { ...shot, duration_s: frames / outFps };
   if (s.image && !path.isAbsolute(s.image)) s.image = path.join(ROOT, s.image);
+  // a stem needs the game's sound: Movie Maker swaps in the dummy audio driver, so nothing reaches the speakers unmuted
+  const gameArgs = shotGameArgs(s).filter((a) => !(stem && a === '--mute'));
   const run = await launchGame({
-    resolution: winRes, quitAfter: 200000, extra: shotGameArgs(s), projectDir,
-    engineExtra: ['--write-movie', avi, '--fixed-fps', String(FPS)],
+    resolution: winRes, quitAfter: 200000, extra: gameArgs, projectDir,
+    engineExtra: ['--write-movie', avi, '--fixed-fps', String(renderFps)],
   });
   const c = run.client;
   let res;
@@ -100,7 +115,7 @@ export async function renderShot(shot, frames, { work, w, h, quality, projectDir
     // 0, so `ready` never turns true): wait for the scene instead; the rig draws every frame once staged
     const still = isStill(s);
     await c.waitSnapshot((sn) => sn.ready || (still && sn.state?.scene === 'scaffold'), { timeoutMs: 180000 });
-    const st = await c.callLong(600000, 'reel', 'stage', { shot: s, size: [w, h], quality });
+    const st = await c.callLong(600000, 'reel', 'stage', { shot: s, size: [w, h], quality, fps: renderFps, sound: stem });
     log(`  ${shot.id}: staged in ${st.loadMs} ms (${st.tiles ?? 0} tiles), ${st.frames} frames`);
     const endP = c.waitSnapshot((sn) => (sn.events || []).some((e) => e.type === 'reel:end'), { timeoutMs: 1800000 });
     await c.call('reel', 'play', {});
@@ -124,10 +139,19 @@ export async function renderShot(shot, frames, { work, w, h, quality, projectDir
   }
   const marks = findMarkers(frameColours(avi));
   if (marks.error) throw new Error(`shot ${shot.id}: ${marks.error}`);
-  if (marks.count !== frames) throw new Error(`shot ${shot.id}: ${marks.count} frames between the markers, want ${frames}`);
-  ff(['-i', avi, '-vf', `trim=start_frame=${marks.first}:end_frame=${marks.last + 1},setpts=PTS-STARTPTS,scale=${w}:${h}:flags=lanczos,fps=${FPS}`,
-    '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p', '-r', String(FPS), clip], `clip ${shot.id}`);
-  return { id: shot.id, frames, movieFrames: marks.runs.at(-1).end + 1, ms: Date.now() - t0, minClearM: res.minClearM, clip, avi };
+  if (marks.count !== want) throw new Error(`shot ${shot.id}: ${marks.count} frames between the markers, want ${want}`);
+  const trim = `trim=start_frame=${marks.first}:end_frame=${marks.last + 1},setpts=PTS-STARTPTS`;
+  const vf = plan ? `${trim},${blendFilter(plan)},scale=${w}:${h}:flags=lanczos` : `${trim},scale=${w}:${h}:flags=lanczos,fps=${FPS}`;
+  ff(['-i', avi, '-vf', vf, '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p', '-r', String(outFps), clip], `clip ${shot.id}`);
+  let audio = null;
+  if (stem) {
+    const a = probeAudio(avi);
+    if (!a) throw new Error(`shot ${shot.id}: the Movie Maker file has no audio track for the sound stem`);
+    const sl = audioSlice({ first: marks.first, count: marks.count, renderFps, sampleRate: a.sampleRate });
+    ff(['-i', avi, '-vn', '-af', `atrim=start_sample=${sl.startSample}:end_sample=${sl.endSample},asetpts=PTS-STARTPTS`, '-c:a', 'pcm_s16le', wav], `stem ${shot.id}`);
+    audio = wav;
+  }
+  return { id: shot.id, frames, renderFrames: want, movieFrames: marks.runs.at(-1).end + 1, ms: Date.now() - t0, minClearM: res.minClearM, clip, avi, audio };
 }
 
 /** The work folder of a reel's plates: work, work_landscape, plus _build_<sha> for an old build. */
@@ -137,17 +161,20 @@ export function workDir(dir, { landscape = false, build = null } = {}) {
 
 /**
  * Renders the plates of a storyboard: every shot (and its matte passes) into `work`, then work/plates.json
- * {date, size, fps, build, shots: [{id, frames, clip, mattes: [{id, clip}]}]} (paths relative to the repo).
+ * {date, size, fps, shutter, build, shots: [{id, frames, clip, audio, mattes: [{id, clip}]}]} (paths relative to the repo).
  * opts: sb (the storyboard object), work (folder), size [w, h] (default by `landscape`), only (Set of ids: other shots
  * keep an earlier clip when there is one), build (sha), keep (keep the Movie Maker .avi files), zones (for the
- * storyboard check), log. Returns {plates, platesFile, renders, wallS}.
+ * storyboard check), blur (default true: 30 fps motion blur plates with a sound stem; false: the old 60 fps path,
+ * tests only), shutter (blur.mjs shutterPlan options), log. Returns {plates, platesFile, renders, wallS}.
  */
-export async function renderPlates({ sb, work, date = sb?.date || null, landscape = false, size = null, only = null, build = null, keep = false, zones = null, log = () => {} }) {
+export async function renderPlates({ sb, work, date = sb?.date || null, landscape = false, size = null, only = null, build = null, keep = false, zones = null, blur = true, shutter = {}, log = () => {} }) {
+  const plan = blur ? shutterPlan(shutter) : null;
+  const outFps = plan ? plan.outFps : FPS;
   const v = validateStoryboard(sb, { zones });
   for (const wn of v.warnings) log(`warning: ${wn}`);
   if (v.errors.length) throw new Error(`storyboard:\n  ${v.errors.join('\n  ')}`);
   const [w, h] = size || (landscape ? SIZES.landscape : SIZES.vertical);
-  const frames = plateFrames(sb);
+  const frames = plateFrames(sb, outFps);
   fs.mkdirSync(work, { recursive: true });
   const projectDir = build ? prepareBuild(build, path.join(path.dirname(work), `build_${build}`), log) : null;
   const overrideFile = path.join(projectDir || path.join(ROOT, 'game'), 'override.cfg');
@@ -164,8 +191,8 @@ export async function renderPlates({ sb, work, date = sb?.date || null, landscap
       for (const pass of shotPasses(shot)) {
         if (pass.matte && only && !only.has(shot.id) && !only.has(pass.id) && fs.existsSync(path.join(work, `${pass.id}.mp4`))) continue;
         log(`rendering ${pass.id} (${isStill(shot) ? shot.kind || 'image' : pass.matte ? `matte ${pass.matte}` : 'game'}, ${n} frames)${build ? ` in build ${build}` : ''}`);
-        const r = await renderShot(pass.shot, n, { work, w, h, quality, projectDir, log });
-        log(`  ${pass.id}: ${(r.ms / 1000).toFixed(1)} s wall (${r.movieFrames} movie frames)`);
+        const r = await renderShot(pass.shot, n, { work, w, h, quality, projectDir, plan, stem: !!plan && !pass.matte, log });
+        log(`  ${pass.id}: ${(r.ms / 1000).toFixed(1)} s wall (${r.movieFrames} movie frames${plan ? `, ${r.renderFrames} sub-frames blended to ${n}` : ''})`);
         if (!keep) fs.rmSync(r.avi, { force: true });
         if (!pass.matte) renders.push(r);
       }
@@ -174,8 +201,9 @@ export async function renderPlates({ sb, work, date = sb?.date || null, landscap
     restoreOverride();
     release();
   }
-  const plates = { date, size: [w, h], fps: FPS, build: build || null, shots: sb.shots.map((s, i) => ({
-    id: s.id, frames: frames[i].frames, clip: path.relative(ROOT, path.join(work, `${s.id}.mp4`)),
+  const stemOf = (id) => { const f = path.join(work, `${id}_plate_audio.wav`); return plan && fs.existsSync(f) ? path.relative(ROOT, f) : null; };
+  const plates = { date, size: [w, h], fps: outFps, shutter: plan, build: build || null, shots: sb.shots.map((s, i) => ({
+    id: s.id, frames: frames[i].frames, clip: path.relative(ROOT, path.join(work, `${s.id}.mp4`)), audio: stemOf(s.id),
     mattes: shotPasses(s).filter((p) => p.matte).map((p) => ({ id: p.matte, clip: path.relative(ROOT, path.join(work, `${p.id}.mp4`)) })),
   })) };
   const platesFile = path.join(work, 'plates.json');
@@ -194,7 +222,7 @@ export async function scoutStills({ sb, plates, outDir }) {
   const stills = [];
   for (const [i, shot] of sb.shots.entries()) {
     const p = plates.shots[i];
-    for (const f of scoutFrames(shot, p.frames)) {
+    for (const f of scoutFrames(shot, p.frames, plates.fps || FPS)) {
       const file = path.join(outDir, `${shot.id}_${f.label}.jpg`);
       ff(['-i', path.join(ROOT, p.clip), '-vf', `select='eq(n,${f.frame})'`, '-frames:v', '1', '-q:v', '2', file], `scout ${shot.id} ${f.label}`);
       stills.push({ shot: shot.id, ...f, file });

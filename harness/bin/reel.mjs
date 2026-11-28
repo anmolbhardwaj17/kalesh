@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Plates, scouts and the plan lint of a reel (P2-107, P2-488, P2-489; harness/design/REELS.md). A thin CLI over
-// harness/cine (plates.mjs, scout.mjs). It never cuts, titles or mixes a reel: motion.mjs is the one path to a cut.
+// Plates, scouts and the plan lint of a reel (P2-107, P2-488, P2-489, P2-490; harness/design/REELS.md). A thin CLI over
+// harness/cine (plates.mjs, scout.mjs, blurcheck.mjs). It never cuts, titles or mixes a reel: motion.mjs is the one path to a cut.
 //
-//   node harness/bin/reel.mjs plates <date> [--landscape] [--only <id,id>] [--keep] [--dry] [--storyboard <file>] [--build <sha>]
+//   node harness/bin/reel.mjs plates <date> [--landscape] [--only <id,id>] [--keep] [--dry] [--storyboard <file>] [--build <sha>] [--no-blur]
 //   node harness/bin/reel.mjs scout <date> [--shape vertical|landscape|both] [--only <id,id>] [--life on|off] [--edit <file>] [--warm <frames>] [--storyboard <file>] [--out <dir>]
 //   node harness/bin/reel.mjs lint <date> [--storyboard <file>] [--out <dir>]
+//   node harness/bin/reel.mjs blurcheck [--size <w>x<h>] [--storyboard <file>] [--out <dir>]
 //
 // plates: renders every shot of harness/reports/reels/<date>/storyboard.json in the running game through Movie Maker
-//   (60 fps, 1080x1920, or 1920x1080 with --landscape) into work/ (work_landscape/): <id>.mp4, a holdout matte
-//   <id>__matte_<m>.mp4 per entry of a shot's `mattes`, and work/plates.json, which motion.mjs reads. --only re-renders
+//   (1080x1920, or 1920x1080 with --landscape) into work/ (work_landscape/): 30 fps motion blur plates (240 fps, the
+//   first 4 of each 8 sub-frames blended, the sim stepping every sub-frame) <id>.mp4 with the game's sound as a stem
+//   <id>_plate_audio.wav, a holdout matte <id>__matte_<m>.mp4 per entry of a shot's `mattes`, and work/plates.json,
+//   which motion.mjs reads. --no-blur is the old 60 fps path with no stem, for tests only. --only re-renders
 //   those shots and keeps the earlier clips of the others; --build <sha> renders the same storyboard in an old build
 //   (harness/reports/play/<sha>, kept by playcopy.mjs) for before shots on the identical camera path; --keep keeps the
 //   Movie Maker .avi files; --dry checks the storyboard and lists the plates.
@@ -21,6 +24,9 @@
 //   Each still waits for the prop bands; the first of each shape warms up --warm frames (30) and is checked against a
 //   recheck (settle diff). Blockout zones are the zone map's block rings placed on the baked world (tile index offset).
 // lint: gate G1's scout check: refuses the plan when it has no scout, a stale one, or a game shot with no subject.
+// blurcheck: renders harness/fixtures/reel/blur_storyboard.json (a 90 degree pan in 2 s and a static camera) as blur
+//   plates (default 540x960) and the pan on the 60 fps path, and prints the edge spread, repeated frames, render time
+//   and stem length against their limits (harness/reports/reels/blurcheck/blurcheck.json, or --out). Exit 1 on a FAIL.
 //
 // Fails clearly when a shot's camera is inside geometry or its world does not load. Holds the heavy lock throughout.
 import fs from 'node:fs';
@@ -29,16 +35,21 @@ import { fileURLToPath } from 'node:url';
 import { FPS, validateStoryboard, plateFrames } from './reel_lib.mjs';
 import { readZones, zoneStates, zoneCounts } from './zones.mjs';
 import * as SCOUT from '../cine/scout.mjs';
+import { SHUTTER } from '../cine/blur.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const COMMANDS = ['plates', 'scout', 'lint'];
-const VALUE_FLAGS = ['--only', '--storyboard', '--build', '--shape', '--life', '--out', '--edit', '--warm'];
-const FLAGS = { plates: ['--landscape', '--only', '--keep', '--dry', '--storyboard', '--build'], scout: ['--shape', '--only', '--life', '--edit', '--warm', '--storyboard', '--out', '--dry'], lint: ['--storyboard', '--out'] };
+const COMMANDS = ['plates', 'scout', 'lint', 'blurcheck'];
+const VALUE_FLAGS = ['--only', '--storyboard', '--build', '--shape', '--life', '--out', '--edit', '--warm', '--size'];
+const FLAGS = { plates: ['--landscape', '--only', '--keep', '--dry', '--storyboard', '--build', '--no-blur'], scout: ['--shape', '--only', '--life', '--edit', '--warm', '--storyboard', '--out', '--dry'], lint: ['--storyboard', '--out'], blurcheck: ['--size', '--storyboard', '--out'] };
 
 function opt(args, k, d = null) { const i = args.indexOf(k); return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d; }
 function log(...a) { console.log('reel:', ...a); }
 function fail(msg) { console.log(`reel: FAIL ${msg}`); process.exit(1); }
-function help() { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 26).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); }
+function help() {
+  const lines = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n');
+  const end = lines.findIndex((l, i) => i > 0 && !l.startsWith('//'));
+  console.log(lines.slice(1, end).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+}
 
 async function main(argv) {
   const args = argv.slice(2);
@@ -46,13 +57,15 @@ async function main(argv) {
   const [cmd, date] = words;
   if (args.includes('--help') || cmd === 'help') { help(); return 0; }
   if (!cmd) { help(); fail('no command'); }
-  if (!COMMANDS.includes(cmd)) { help(); fail(`unknown command ${cmd}: reel.mjs makes plates, scout and lint only (motion.mjs makes the cut)`); }
+  if (!COMMANDS.includes(cmd)) { help(); fail(`unknown command ${cmd}: reel.mjs makes plates, scout, lint and blurcheck only (motion.mjs makes the cut)`); }
   const bad = args.filter((a) => a.startsWith('--') && a !== '--help' && !FLAGS[cmd].includes(a));
   if (bad.length) { help(); fail(`${cmd}: unknown flag ${bad.join(', ')}`); }
   for (const f of VALUE_FLAGS) if (args.includes(f) && FLAGS[cmd].includes(f) && !opt(args, f)) { help(); fail(`${cmd}: ${f} needs a value`); }
   if (opt(args, '--shape') && !['vertical', 'landscape', 'both'].includes(opt(args, '--shape'))) { help(); fail(`scout: --shape is vertical, landscape or both (got ${opt(args, '--shape')})`); }
   if (opt(args, '--life') && !['on', 'off'].includes(opt(args, '--life'))) { help(); fail(`scout: --life is on or off (got ${opt(args, '--life')})`); }
   if (opt(args, '--warm') && !/^\d+$/.test(opt(args, '--warm'))) { help(); fail(`scout: --warm is a number of frames (got ${opt(args, '--warm')})`); }
+  if (opt(args, '--size') && !/^\d+x\d+$/.test(opt(args, '--size'))) { help(); fail(`blurcheck: --size is <w>x<h> (got ${opt(args, '--size')})`); }
+  if (cmd === 'blurcheck') return blurcheck(args);
   if (!date) fail(`${cmd} needs a reel date (the folder under harness/reports/reels/)`);
   const landscape = args.includes('--landscape');
   const dir = path.join(ROOT, 'harness', 'reports', 'reels', date);
@@ -69,15 +82,16 @@ async function main(argv) {
   const scoutDir = opt(args, '--out') ? path.resolve(opt(args, '--out')) : path.join(dir, 'scout');
   if (cmd === 'lint') return lint(sb, scoutDir);
   if (cmd === 'scout') return scout(args, sb, scoutDir, zoneData, dir);
-  const frames = plateFrames(sb);
-  log(`${cmd}: ${sb.shots.length} shots, ${(frames.reduce((a, f) => a + f.frames, 0) / FPS).toFixed(2)} s of plates, ${landscape ? '1920x1080' : '1080x1920'}`);
+  const outFps = args.includes('--no-blur') ? FPS : SHUTTER.outFps;
+  const frames = plateFrames(sb, outFps);
+  log(`${cmd}: ${sb.shots.length} shots, ${(frames.reduce((a, f) => a + f.frames, 0) / outFps).toFixed(2)} s of plates at ${outFps} fps${outFps === FPS ? ' (the old path, tests only)' : ` (motion blur from ${SHUTTER.renderFps} fps, sound stems)`}, ${landscape ? '1920x1080' : '1080x1920'}`);
   for (const f of frames) log(`  ${f.id}: ${f.frames} frames`);
   if (args.includes('--dry')) return 0;
 
   const { renderPlates, workDir } = await import('../cine/plates.mjs');
   const build = opt(args, '--build');
   const r = await renderPlates({
-    sb, date, landscape, build, keep: args.includes('--keep'), zones, log,
+    sb, date, landscape, build, keep: args.includes('--keep'), zones, log, blur: !args.includes('--no-blur'),
     work: workDir(dir, { landscape, build }),
     only: opt(args, '--only') ? new Set(opt(args, '--only').split(',')) : null,
   });
@@ -94,6 +108,22 @@ function lint(sb, scoutDir) {
   if (errs.length) { for (const e of errs) log(`REFUSED ${e}`); return 1; }
   log(`lint: ok (scout ${scout.at}, camera hash ${scout.cameraHash})`);
   return 0;
+}
+
+async function blurcheck(args) {
+  const { blurCheck, FIXTURE } = await import('../cine/blurcheck.mjs');
+  const sbFile = opt(args, '--storyboard') ? path.resolve(opt(args, '--storyboard')) : FIXTURE;
+  const sb = readJSON(sbFile);
+  if (!sb || (sb.shots || []).length < 2) fail(`blurcheck: ${path.relative(ROOT, sbFile)} needs a pan shot and a static shot`);
+  const v = validateStoryboard(sb);
+  if (v.errors.length) fail(`storyboard:\n  ${v.errors.join('\n  ')}`);
+  const size = (opt(args, '--size') || '540x960').split('x').map(Number);
+  const work = opt(args, '--out') ? path.resolve(opt(args, '--out')) : path.join(ROOT, 'harness', 'reports', 'reels', 'blurcheck');
+  log(`blurcheck: ${sb.shots.map((s) => s.id).join(' and ')} at ${size.join('x')} into ${path.relative(ROOT, work)}`);
+  const r = await blurCheck({ sb, work, size, log });
+  for (const l of r.lines) log(l);
+  log(`blurcheck: ${r.ok ? 'PASS' : 'FAIL'} (${path.relative(ROOT, path.join(work, 'blurcheck.json'))})`);
+  return r.ok ? 0 : 1;
 }
 
 function readJSON(f) { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } }
