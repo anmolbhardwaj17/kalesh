@@ -1469,3 +1469,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 22:33 mentor message mmx0nt4jd handled (triage direction): Goal prompt written in the terminal. Scope: P2-725 finishes, then P2-700 to P2-708 and P2-721 to P2-724 only.
 - 2026-11-28 22:35 [P2-712] deps now: P2-708
 - 2026-11-28 22:35 [P2-719] deps now: P2-712
+- 2026-11-28 22:35 [P2-721] deps now: P2-719
