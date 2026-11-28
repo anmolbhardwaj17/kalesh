@@ -205,6 +205,86 @@ func test_walkers_step_where_the_step_is() -> void:
 	t.ok(worst <= 0.01, "nobody is more than 1 cm off the ground in 40 s (worst %.3f m)" % worst)
 
 
+## P2-671: the Sis Ganj gate stairs in small: risers of 0.163 m every 0.40 m from s 10.0 (a row of cells right on the
+## first riser) to 11.6, the risers a little skewed across the strip (2 cm a metre), so some 0.5 m cell pairs hold two
+## risers and some cells sit on one.
+static func _stairs(x: float, s: float) -> float:
+	var t := s - 10.0 + x * 0.02
+	if t < 0.0:
+		return 0.0
+	return 0.163 * float(mini(5, floori(t / 0.4) + 1))
+
+
+func _fill_stairs(w: Walk) -> void:
+	var p: Dictionary = w.paths[0]
+	var nl := int(p.nl)
+	for i in int(p.ns):
+		for j in nl:
+			var at := w.point(0, minf(float(i) * Walk.GRID_S, float(p.len)), w.lat_of(0, j))
+			w.set_cell(0, i, j, true, _stairs(at.x, -at.z), 1)
+	# the wake's edge finder (people_layout.gd _step_edge) on every pair, with the stairs as its ground ray
+	for i in int(p.ns):
+		for j in nl:
+			var a := w.point(0, minf(float(i) * Walk.GRID_S, float(p.len)), w.lat_of(0, j))
+			var k := i * nl + j
+			for along: bool in [true, false]:
+				if (along and i + 1 >= int(p.ns)) or (not along and j + 1 >= nl):
+					continue
+				var b := w.point(0, minf(float(i + 1) * Walk.GRID_S, float(p.len)), w.lat_of(0, j)) if along else w.point(0, minf(float(i) * Walk.GRID_S, float(p.len)), w.lat_of(0, j + 1))
+				var kb := k + nl if along else k + 1
+				var ray := func(f: float) -> float: return _stairs(lerpf(a.x, b.x, f), -lerpf(a.z, b.z, f))
+				var e := Walk.find_edge(float(p.ys[k]), float(p.ys[kb]), Vector2(b.x - a.x, b.z - a.z).length(), ray)
+				if e != -1.0:
+					w.set_edge(0, k, along, e)
+
+
+func _stair_walk(w: Walk) -> Dictionary:
+	var made := 0
+	for k in 8:
+		if w.spawn(0, 8.0 + float(k) * 0.6, 1.0 if k % 2 == 0 else -1.0, 1.2, float(k % 4) / 3.0) >= 0:
+			made += 1
+	var worst := 0.0
+	for tick in 60 * 30:
+		w.step(1.0 / 60.0)
+		for i in w.arrived:
+			w.w_dir[i] = -w.w_dir[i]
+		for i in w.w_alive.size():
+			if w.w_alive[i] == 1:
+				worst = maxf(worst, absf(w.w_pos[i].y - _stairs(w.w_pos[i].x, -w.w_pos[i].z)))
+	return {"made": made, "worst": worst}
+
+
+func test_walkers_on_stairs_finer_than_the_grid() -> void:
+	# the edge finder: one riser, two risers, a slope, a lip between cells of one height, level ground
+	var one := Walk.find_edge(0.0, 0.163, 0.5, func(f: float) -> float: return 0.0 if f < 0.62 else 0.163)
+	t.ok(absf(one - 0.62) < 0.03, "one riser between two cells is an edge where it is (%.3f, want 0.62)" % one)
+	var two := Walk.find_edge(0.0, 0.326, 0.5, func(f: float) -> float: return 0.0 if f < 0.1 else (0.163 if f < 0.9 else 0.326))
+	t.ok(two == Walk.ROUGH, "two risers between two cells are rough ground, not one edge (%.2f)" % two)
+	var slope := Walk.find_edge(0.0, 0.05, 0.5, func(f: float) -> float: return f * 0.05)
+	t.ok(slope == -1.0, "a slope is followed in a straight line (%.2f)" % slope)
+	var lip := Walk.find_edge(0.0, 0.0, 0.5, func(f: float) -> float: return 0.12 if absf(f - 0.5) < 0.1 else 0.0)
+	t.ok(lip == Walk.ROUGH, "a lip between two cells of one height is rough ground (%.2f)" % lip)
+	var flat := Walk.find_edge(0.0, 0.01, 0.5, func(_f: float) -> float: return 0.0)
+	t.ok(flat == -1.0, "level ground has no edge (%.2f)" % flat)
+	# the grid alone (no ground ray: the walk before P2-671) misses risers finer than its cells
+	var grid := _strip(20.0, 1.2)
+	_fill_stairs(grid)
+	var before := _stair_walk(grid)
+	t.ok(float(before.worst) > 0.05, "the grid alone holds a walker %.3f m off the stairs (more than 5 cm: what P2-671 fixes)" % float(before.worst))
+	# with the ground ray where the grid has a step or rough ground, every walker stands on the stairs, every tick
+	var w := _strip(20.0, 1.2)
+	_fill_stairs(w)
+	var rays := [0]
+	w.ground_ray = func(x: float, z: float, _y: float) -> float:
+		rays[0] += 1
+		return _stairs(x, -z)
+	var after := _stair_walk(w)
+	t.ok(int(after.made) >= 6, "the walkers are made (%d)" % int(after.made))
+	t.ok(float(after.worst) <= 0.01, "nobody is more than 1 cm off the stairs in 30 s (worst %.3f m, %d rays)" % [float(after.worst), int(rays[0])])
+	var before_rays := int(rays[0])
+	t.ok(absf(w.height_at(0, 4.0, 0.3, 0.3, -4.0)) < 1e-4 and int(rays[0]) == before_rays and before_rays > 0, "level ground away from the stairs takes no ray (%d rays on the stairs)" % before_rays)
+
+
 func test_paths_join_at_ends_and_on_a_line() -> void:
 	var w := Walk.new()
 	var a := w.add_path("a", PackedVector3Array([Vector3(0, 0, 0), Vector3(0, 0, -20)]), 1.2)

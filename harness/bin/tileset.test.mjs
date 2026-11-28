@@ -163,7 +163,7 @@ describe('the frame tile set of the grey test (P2-206)', () => {
 
   it('sends --grey and the game args after the separator, and keeps the owner start (Meera in a car) only without --grey', () => {
     expect(playArgs(['--grey', '--quit-after', '600'])).toEqual({ engine: ['--quit-after', '600'], game: ['--grey'], grey: true });
-    expect(playArgs([])).toEqual({ engine: [], game: ['--spawn=chandni_bollards_nsm', '--lead=meera', '--vehicle=hatch_balloono'], grey: false });
+    expect(playArgs([])).toEqual({ engine: [], game: ['--spawn=chandni_bollards_nsm', '--lead=meera', '--vehicle=sedan_sultan'], grey: false });
     expect(playArgs(['--resolution', '1280x720', '--spawn=cp_inner_circle'])).toEqual({ engine: ['--resolution', '1280x720'], game: ['--spawn=cp_inner_circle', '--lead=meera'], grey: false });
     expect(playArgs(['--quit-after', '60', '--', '--grey', '--mute'])).toEqual({ engine: ['--quit-after', '60'], game: ['--grey', '--mute'], grey: true });
   });
