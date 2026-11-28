@@ -90,6 +90,59 @@ static func materials(kit: Dictionary, recipe_mats: Dictionary) -> void:
 		set["niche"] = lib.tag(mt.duplicate(), str(mt.get_meta(lib.META, "kit_stone")), opts)
 
 
+## (P2-655, owner 2026-11-28: the Lal Mandir's spires "one flat even orange", the Diwan-i-Aam's pillars "flat salmon,
+## every pillar lit the same") A part's wash from its own fittings: a recipe that sets `fit` in its flood
+## ({key: strength, far, fit: 1}) has its level 0 stone lit by each uplight in reach of the part (lib_surface
+## `flood_lamp`): by the face's turn to the lamp, its distance and the beam, so recesses, tops under an uplight and the
+## far side of a colonnade go dark. Without `fit`, or with no fitting in reach, the even wash up the face.
+## The reach of a fitting past the part's box (m; the shader's light is gone by 32 m), the beam's edge (degrees off
+## its axis) and the most fittings a part reads (material_library.gd FLOOD_LAMPS_MAX).
+const FIT_REACH_M := 24.0
+const FIT_EDGE_DEG := 42.0
+const FIT_MAX := 64
+
+
+## Writes the library options of a floodlit part's stone (`flood`, and `flood_lamps` for a recipe with `fit`): `box` the
+## part mesh's box, `verts` its stone's vertices, `fittings` the landmark's (note_fitting), all in the landmark's frame.
+static func flood_opts(opts: Dictionary, strength: float, box: AABB, fl: Variant, fittings: Array, verts := PackedVector3Array()) -> void:
+	var d: Dictionary = fl if fl is Dictionary else {}
+	opts["flood"] = [strength, snappedf(box.position.y, 0.01), snappedf(box.end.y, 0.01), float(d.get("out", 0.0))]
+	if float(d.get("fit", 0.0)) > 0.0:
+		var lamps := lamps_for(fittings, box, verts)
+		if not lamps.is_empty():
+			opts["flood_lamps"] = lamps
+
+
+## The uplights (aim not turned down) within FIT_REACH_M of the part (its stone's vertices `verts`, a sample of them, or
+## its `box` without), nearest first, at most FIT_MAX: each [x, y, z, strength, aim x, y, z, cos of the beam's edge],
+## the light's point a hand out of the lens. (A part of the fort's inside holds several buildings: its box holds the
+## lamps of all of them, so the vertices say which stone a lamp is near.)
+static func lamps_for(fittings: Array, box: AABB, verts := PackedVector3Array()) -> Array:
+	var near: Array = []
+	var step := maxi(1, verts.size() / 600)
+	for f: Array in fittings:
+		var lens: Vector3 = f[0]
+		var aim: Vector3 = (f[1] as Vector3).normalized()
+		if aim.y < -0.2:
+			continue
+		var d := lens.distance_to(lens.clamp(box.position, box.end))
+		if d <= FIT_REACH_M and not verts.is_empty():
+			var best := INF
+			for k in range(0, verts.size(), step):
+				best = minf(best, lens.distance_squared_to(verts[k]))
+			d = sqrt(best)
+		if d <= FIT_REACH_M:
+			near.append([d, lens + aim * 0.25, aim])
+	near.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var out: Array = []
+	var edge := cos(deg_to_rad(FIT_EDGE_DEG))
+	for n: Array in near.slice(0, FIT_MAX):
+		var p: Vector3 = n[1]
+		var a: Vector3 = n[2]
+		out.append([snappedf(p.x, 0.01), snappedf(p.y, 0.01), snappedf(p.z, 0.01), 1.0, snappedf(a.x, 0.001), snappedf(a.y, 0.001), snappedf(a.z, 0.001), snappedf(edge, 0.001)])
+	return out
+
+
 ## A washed part's far level (landmark_haze.gdshader): the haze's wash (0.3 of the stone a unit) scaled to about level
 ## 0's mean (`fl` the recipe's flood of the part: a strength or {far: strength}, times `gain`), falling off up the face
 ## from the foot to the top of the part's box (`base_y` the landmark's own height: the box is in its frame).

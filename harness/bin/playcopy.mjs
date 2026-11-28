@@ -93,12 +93,13 @@ export const GREY_COMMAND = 'npm run play -- --grey';
 /** Game (user) args that may be given before `--` on the play command line: they go after it. */
 /** The owner's Play button start (owner 2026-11-20: "it should open car, and meera in game"): Meera in a car on
  * Netaji Subhash Marg by the golden street. --lead is read by the game from P2-289 on; before that the game ignores it. */
-export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera', vehicle: 'hatch_balloono' };
+export const PLAY_START = { spawn: 'chandni_bollards_nsm', lead: 'meera', vehicle: 'sedan_sultan' };
 /** Play choices the owner can copy (P2-289): the lead (--lead=bittu|meera|danny), the start pin (--spawn=<pin>, game/data/
  * spawn_pins.json) and the vehicle (--vehicle=car|auto|scooter|patrol_car or a platform car id such as suv_mule, else the
  * pin's). Shown on the dashboard. */
 export const PLAY_CHOICES = [
-  { label: 'Meera in the Mahabali Bichhoo on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
+  { label: 'Meera in the Maroota Sultan (the Mercedes 560 SEL) on Netaji Subhash Marg (the Play button)', command: 'npm run play' },
+  { label: 'Meera in the Maroota Balloono (the Baleno) at the same start', command: 'npm run play -- --vehicle=hatch_balloono' },
   { label: 'Meera in the full-detail Scorpio N (raw import) at the same start', command: 'npm run play -- --vehicle=suv_n_raw' },
   { label: 'The platform test SUV (suv_mule) in the city', command: 'npm run play -- --vehicle=suv_mule' },
   { label: 'The full-detail Scorpio N on the test course', command: 'npm run play -- --scene=course --vehicle=suv_n_raw' },
@@ -135,7 +136,7 @@ export function playArgs(extra, defaultSpawn = PLAY_START.spawn, defaultLead = P
   const plain = !game.some((a) => /^--(lead|spawn|vehicle|scene)=/.test(a));
   if (!grey && !game.some((a) => a.startsWith('--spawn='))) game.push(`--spawn=${defaultSpawn}`);
   if (!grey && defaultLead && !game.some((a) => a.startsWith('--lead='))) game.push(`--lead=${defaultLead}`);
-  // owner 2026-11-27 (P2-484, then "put this Baleno car now in that"): the plain Play button opens the real game in the Baleno (hatch_balloono); the Bichhoo stays a choice;
+  // owner 2026-11-28 ("can u make mercedes 560 sel as a main car in play latest build"): the plain Play button opens the game in the Maroota Sultan (sedan_sultan); before that the Baleno (hatch_balloono, owner 2026-11-27), still a choice;
   // owner 2026-11-26 had it in the full-detail Scorpio N (suv_n_raw), still a choice; a run that
   // names a lead, start, vehicle or scene keeps its own vehicle
   if (!grey && plain && defaultVehicle) game.push(`--vehicle=${defaultVehicle}`);

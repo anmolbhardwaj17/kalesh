@@ -3,7 +3,8 @@
 //   landmark_haze_far.gdshader      STREET, FAR_FADE  the far level and the backdrop silhouettes, blended
 //   landmark_haze_air.gdshader      AIR               the next pass of landmark_haze, blended over it
 //   landmark_haze_air_far.gdshader  AIR, FAR_FADE     the next pass of landmark_haze_far, blended over it
-// STREET is the street haze of P2-106: its own fog (fog_disabled, FOG) in the mild fog_light_color with a ceiling
+// STREET is the street haze of P2-106: its own fog (FOG; never fog_disabled, which drops FOG too, P2-655) in the mild
+// fog_light_color with a ceiling
 // `cap`, so a hero stays a clear silhouette over the city from the street in every light, toward the low sun too.
 // AIR is the engine's own fog (its colour, aerial perspective and sun scatter are the city's exactly), the ceiling
 // letting go with the camera's height and with distance, and the far levels fading into what is behind them at full

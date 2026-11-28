@@ -37,7 +37,7 @@ const CHAMFER_M := 0.08
 ## (P2-433 round 2, the critic on round 1: "dusk and night the roof is a dark maroon square ... nothing on it is lit")
 ## The spires' night wash from the floods at their feet on the terrace (jain_temple_roof_fittings.gd): level 0's stone
 ## (lib_surface `flood`, strongest low and falling off up the spire) and the far levels' (landmark_haze.gdshader).
-const SPIRE_FLOOD := {"matte": 0.8, "far": 0.5}
+const SPIRE_FLOOD := {"matte": 0.8, "far": 0.5, "fit": 1.0}
 ## Jain flag: red, yellow, white, green and blue bands.
 const FLAG := [Color("#c8262b"), Color("#f2c230"), Color("#f2f0ea"), Color("#2f8a3a"), Color("#1f4fa0")]
 
