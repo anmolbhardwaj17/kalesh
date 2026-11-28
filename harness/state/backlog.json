@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T14:24:47.055Z",
+  "updated": "2026-11-28T14:57:19.986Z",
   "phases": [
     {
       "id": "P0",
@@ -4181,7 +4181,8 @@
       "attempts": 0,
       "notes": [
         "From the P2-041 verifier: the 180 degree turn holds a crouched, arms-wide pose for about 0.25 s (raise the pose, bring the arms in); add a stair and kerb strip so single-step foot misses (5 to 8 cm off an edge) can be judged by eye; foot_cost sits at the 0.05 ms limit under heavy load.",
-        "Watch Dogs 2 bar (FIDELITY_BAR.md row 15): lead bodies at the 3 m on-foot camera are in every on-foot frame; they need the same detail floor as the vehicles (P2-054)."
+        "Watch Dogs 2 bar (FIDELITY_BAR.md row 15): lead bodies at the 3 m on-foot camera are in every on-foot frame; they need the same detail floor as the vehicles (P2-054).",
+        "Plan P2-697: the lead bodies are rebuilt on MakeHuman bodies (P2-721 to P2-723); check which of these polish items still apply after that."
       ],
       "created": "2026-11-13T07:55:23.133Z",
       "type": "system"
@@ -5611,7 +5612,8 @@
       ],
       "deps": [
         "P3-004",
-        "P2-289"
+        "P2-289",
+        "P2-724"
       ],
       "agent": "builder",
       "priority": 4,
@@ -5619,7 +5621,8 @@
       "status": "todo",
       "attempts": 0,
       "notes": [
-        "Bittu's model will come from the grinning sheet (owner's choice 2026-11-14): the face rig must close the mouth from the open grin as its rest shape (jaw and lip shapes built from the open pose)."
+        "Bittu's model will come from the grinning sheet (owner's choice 2026-11-14): the face rig must close the mouth from the open grin as its rest shape (jaw and lip shapes built from the open pose).",
+        "Plan P2-697: the leads now carry the 52 MakeHuman face units as blend shapes (P2-721 to P2-723) and P2-724 drives blinks, gaze and expressions. The ingest step that adds a face to any delivered model is no longer needed; this task drives the mouth from voice and dialogue on top of P2-724."
       ],
       "created": "2026-11-14T09:41:34.350Z",
       "model": "opus",
@@ -14085,7 +14088,9 @@
       "kind": "art",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Plan P2-697: crowd models come from the owner's MakeHuman bodies (P2-700 to P2-720); the crowd cards of this task are not needed. Police and thugs wear the P2-718 uniforms and the shared wardrobe."
+      ],
       "created": "2026-11-19T22:45:37.232Z",
       "model": "sonnet",
       "type": "art",
@@ -14214,7 +14219,9 @@
       "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "Plan P2-697: the crowd set now comes from the owner's MakeHuman bodies (P2-700 to P2-720), not the turnaround cards; read decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies' before building the near skinned tier, and reuse mh_bone_map.tres and the body rows."
+      ],
       "created": "2026-11-19T22:45:37.233Z",
       "model": "opus",
       "type": "system",
@@ -14776,9 +14783,11 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Superseded by plan P2-697: the 20 Nov Tripo lead models retire (P2-723); the gait limits (walk and sprint slide under 5 percent, rate 0.9 to 1.15) are acceptance lines of P2-721, P2-722 and P2-723 on the new bodies."
+      ],
       "created": "2026-11-19T23:27:03.139Z",
       "type": "system"
     },
@@ -15797,9 +15806,11 @@
       "agent": "builder",
       "priority": 2,
       "kind": "bug",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 0,
-      "notes": [],
+      "notes": [
+        "skipped: Superseded by plan P2-697 (owner 2026-11-28: 'i feel we should make main character frm this only, this seems much better than tripo'): the leads are rebuilt on MakeHuman bodies in P2-721 to P2-723, so the Tripo look diagnosis is not needed."
+      ],
       "created": "2026-11-24T16:23:30.725Z",
       "type": "owner"
     },
@@ -17594,7 +17605,8 @@
         "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
       ],
       "deps": [
-        "P2-374"
+        "P2-374",
+        "P2-724"
       ],
       "agent": "orchestrator",
       "priority": 1,
@@ -26702,14 +26714,17 @@
       "agent": "builder",
       "priority": 2,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Owner delivered 2026-11-28: 17 FBX in assets_inbox/characters_raw/makehuman_2026-11-28/ (gitignored; copy of ~/Downloads/kalesh_bodies). All 17 share 13,380 verts and 26,756 tris (even kids and teens, so all blend), 53-bone game_engine rig, 52 face shape keys each; heights adult male 1.73, female 1.59, teen boy 1.49, teen girl 1.38, kids 1.20 to 1.29 m. manifest.json and packs_licences.json (29 packs, CC0 and CC-BY with authors for credits); pack zips in packs/. 26.7k tris is the near level: far levels needed."
       ],
       "created": "2026-11-28T12:43:00.800Z",
       "type": "planner",
-      "started": "2026-11-28T14:21:47.594Z"
+      "started": "2026-11-28T14:21:47.594Z",
+      "done": "2026-11-28T14:36:31.382Z",
+      "summary": "Plan written: 25 ordered builder tasks P2-700 to P2-724 (intake of the 17 MakeHuman bodies; first body and the 17-body crowd set with build-time blends; headless MPFB dress tool; skin tone and age shader; eyes, brows, lashes, teeth; hair; Western wear sets 1 and 2; looks rules by place, hour and season; the PD-01 and PD-02 crowd on the new bodies; people cost under 0.6 ms; face units near the player; beards; men's Indian wear; salwar kameez and kurti; the sari; winter wear; uniforms; head and hand accessories; Bittu, Meera and Danny rebuilt on MakeHuman bodies; lead faces), each waiting on the one before, after P2-698 and before P2-375. Skipped P2-322 and P2-291 (Tripo leads); P3-010 now on P2-724. Decisions entry and DEFERRED rows written (pallu cloth sim later, per-person morphs cut). Files ride with P2-698's merge.",
+      "commit": "246f78ed5"
     },
     {
       "id": "P2-698",
@@ -26727,10 +26742,810 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
+      "status": "doing",
+      "attempts": 1,
+      "notes": [
+        "From the P2-696 verifier: scooter_top also showed 8 dummy mesh errors ('Attempting to initialize the wrong RID', 'Parameter mem is null', 'mesh_set_blend_shape_* m is null') in a parallel quick, clean alone: same headless mesh class; cover it in this task (flakecheck scooter_top too)."
+      ],
+      "created": "2026-11-28T14:01:47.934Z",
+      "type": "bug",
+      "started": "2026-11-28T14:25:20.458Z"
+    },
+    {
+      "id": "P2-699",
+      "phase": "P2",
+      "title": "enter_exit_vehicle load timeout and a boot hang under parallel runs",
+      "desc": "From the P2-696 verifier: enter_exit_vehicle 'load timed out after 60000 ms' once in a parallel quick (loadMs 7.3 s, 82 s total), clean alone and in the next quick; and in a flakecheck one material_audit boot hung (main thread waiting on a condition variable at about frame 29, 8 tiles live), retried by the harness and passed (harness/reports/boot_hangs/material_audit_4-*.txt in .worktrees/verify). Find whether both are the same wait (a lock or a pool wait at boot).",
+      "accept": [
+        "The wait behind the hang is named from the boot hang sample",
+        "flakecheck enter_exit_vehicle 5 of 5 with --jobs 2, 0 console errors",
+        "No boot retry in 10 parallel boots (printed)",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "A scenario or test that fails before the fix and passes after it is named, and both outputs are in the report",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "feature",
       "status": "todo",
       "attempts": 0,
-      "notes": [],
-      "created": "2026-11-28T14:01:47.934Z",
+      "notes": [
+        "From P2-698's quick: ledger_views failed once with 'tiles attached: not true after 30 s' (windowed), passed alone: give it the P2-696 S.tilesReady wait in this task."
+      ],
+      "created": "2026-11-28T14:25:17.194Z",
+      "type": "bug"
+    },
+    {
+      "id": "P2-700",
+      "phase": "P2",
+      "title": "MakeHuman body intake: the 17 owner bodies checked against manifest.json",
+      "desc": "Plan P2-697 step 1 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). The owner delivered 17 rigged MakeHuman base bodies in assets_inbox/characters_raw/makehuman_2026-11-28/ (gitignored; never modify it): male, female, kid, kid_boy, kid_girl, teen_boy, teen_girl, male_ and female_ old, middle, heavy, thin, muscle. manifest.json lists per file the MPFB settings, vertex_count 13,380, triangle_count 26,756, height_m, bone_count 53 (bone_names, the game_engine rig) and 52 face shape keys (faceunits01 names); packs_licences.json lists 29 packs (CC0 or CC-BY with authors) whose zips are in packs/. Build tools/characters/mh_intake.mjs (Node; reads each FBX with Blender 5 at /opt/homebrew/bin/blender headless, or with Godot's FBX import) that checks every file against the manifest: bone names and parents, vertex and triangle counts, height, the 52 shape key names, metres scale, +Y up, the A-pose rest, and one shared topology (the triangle index list hashes the same in all 17, so bodies blend). It writes game/data/people/mh_bodies.json (committed: sha256 per file, counts, heights, topology hash; teen_boy 1.485 m, teen_girl 1.377 m and kid_girl 1.201 m flagged as short for their age), game/data/people/mh_licences.json (from packs_licences.json) and credit rows in game/data/credits.json for the MakeHuman base mesh (CC0) and MPFB. Then a new scenario crowd_lineup (course scene, input only, sim held, day light): bodies stand in a row beside a 2 m pole, shots lineup_<body>_front and _side at 3 m; params pick bodies, a count for a 60 person cost probe and a close distance; this task shows the 17 raw bodies in a plain grey body material (never a skin from the packs 'with genitals'). Pillar: The city opens up.",
+      "accept": [
+        "node tools/characters/mh_intake.mjs prints 17 of 17 pass: 53 bones in manifest order, 13,380 vertices, 26,756 triangles, 52 face shape keys, height within 0.01 m of height_m; one topology hash for all 17 (printed)",
+        "Unit tests (vitest) refuse 3 broken copies in a scratch dir (a renamed bone, a dropped vertex, a height 5 cm off) with the reason printed",
+        "mh_licences.json lists 29 packs and every CC-BY author of packs_licences.json (counts printed and equal); credits.json has the base mesh and MPFB rows",
+        "crowd_lineup sheet harness/reports/characters/mh_lineup.jpg shows the 17 bodies in a row, each height read against the 2 m pole within 2 cm of the manifest (sheet read)",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-698"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.799Z",
+      "model": "opus",
+      "type": "tooling",
+      "order": 10
+    },
+    {
+      "id": "P2-701",
+      "phase": "P2",
+      "title": "First MakeHuman body in the crowd: male.fbx plays the library clips through one bone map",
+      "desc": "Plan P2-697 step 2 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). The crowd is the P2-162 system: one MultiMesh per body row and level, skinned in game/characters/crowd/crowd_body.gdshader from a texture of bone matrices baked by tools/characters/crowd_build.mjs (game/characters/crowd/crowd_bake.gd) from rows of game/data/people/bodies.json; clips come from rig/ual_clips.res and rig/loco_clips.res on Godot's SkeletonProfileHumanoid and the Mixamo library. Map the 53 game_engine bones of the MakeHuman bodies (assets_inbox/characters_raw/makehuman_2026-11-28/manifest.json bone_names) to SkeletonProfileHumanoid in game/characters/rig/mh_bone_map.tres, so every clip plays unchanged on the new bodies and later on the leads. Add male.fbx as body row mh_male (sex m, paint look, standIn false, weight 0 in every look so the street does not show it yet), build it with crowd_build.mjs at three levels (near to 8 m, mid to 40 m, far to 135 m) and show it in crowd_lineup (P2-697 step 1) playing walk, jog, stand, sit, squat and a wave. Knowledge: characters-ai-combat.md lines on P2-162 and P2-650 (sRGB to linear for look textures, the collapse trick for hidden parts). Pillar: The city opens up.",
+      "accept": [
+        "Bone map: 53 of 53 game_engine bones named; every required SkeletonProfileHumanoid bone mapped, 0 missing (new test in game/tests, npm run test:godot green)",
+        "crowd_build.mjs builds mh_male and prints the triangles per level: near 26,756 or less, mid 3,500 or less, far 1,000 or less, and the clip rows",
+        "In crowd_lineup the walk slides under 5 percent at the planted ball of the foot, its own speed is printed, and both feet stand within 2 cm of the ground in stand (front and side shots at 3 m read)",
+        "A 6 pose sheet (walk, jog, stand, sit, squat, wave) is read: elbows, knees and spine bend the right way, no twisted wrist or collapsed shoulder",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-700"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.800Z",
+      "model": "opus",
+      "type": "system",
+      "order": 20
+    },
+    {
+      "id": "P2-702",
+      "phase": "P2",
+      "title": "The crowd body set: all 17 MakeHuman bodies plus build-time blends as crowd rows",
+      "desc": "Plan P2-697 step 3 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Builds on step 2 (mh_bone_map.tres, the mh_male row, crowd_lineup). Add the other 16 delivered bodies as rows of game/data/people/bodies.json and at least 6 in-between bodies blended at build time (for example male and female at weight 0.25 and 0.75, a middle-aged heavy man, a thin elder woman): a blend is a lerp of the vertex positions and of the bone rests of two delivered bodies, valid because all 17 share one topology and one skeleton (P2-697 step 1 hash). There are no run-time morph targets: a MultiMesh row has one skeleton rest. Give teens and kids a row scale to real Delhi heights (teen boys 1.50 to 1.70 m, teen girls 1.48 to 1.62 m, kids 1.20 to 1.40 m; the delivered teen_boy 1.485, teen_girl 1.377 and kid_girl 1.201 m are short). Bake the clips once per body and share them across that body's later outfit rows (rig/crowd/<body>_clips.res plus one mesh file per row), so the repo does not grow per outfit. All rows keep weight 0 in the looks until the swap (step 10). Pillar: The city opens up.",
+      "accept": [
+        "17 delivered and 6 or more blended bodies build; each prints near, mid and far triangles and its walk speed; the lineup sheet harness/reports/characters/mh_bodyset.jpg is read",
+        "Blend check: the 50/50 blend of male and male_heavy has its hand and foot bone heads within 1 cm of the mean of the two sources, and its walk slides under 5 percent",
+        "Every row walks with under 5 percent slide and stands within 2 cm of the ground in crowd_lineup; each row's height falls in its Delhi range (table printed)",
+        "game/characters/rig/crowd total size printed, 40 MB or less, with one clip file per body (no copies); npm run test:godot test_people green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-701"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.800Z",
+      "model": "opus",
+      "type": "system",
+      "order": 30
+    },
+    {
+      "id": "P2-703",
+      "phase": "P2",
+      "title": "Dress tool: MPFB fits one garment to every body in headless Blender",
+      "desc": "Plan P2-697 step 4 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). One garment must follow every body type (owner). Build tools/characters/mh_dress.mjs: it drives Blender 5 (/opt/homebrew/bin/blender, MPFB 2.0.18 installed as an extension) headless. It recreates each body from manifest.json settings with MPFB's HumanService (the calls the manifest's 'method' names) and checks the recreation against the delivered FBX; unzips a garment from assets_inbox/characters_raw/makehuman_2026-11-28/packs/<pack>.zip into a gitignored cache; fits it with ClothesService.fit_clothes_to_human and set_up_rigging on the game_engine rig; applies the garment's delete group so the skin under the cloth is removed; and exports body plus garment for crowd_build.mjs as one outfit row per body (clips shared from step 3). Start game/data/people/wardrobe.json: id, pack, asset, licence and author (from packs_licences.json), slot (top, bottom, feet, over, head, hand), body regions hidden, colour mask channels, the bodies it fits. First outfit: a CC0 T-shirt (shirts01 elvs_crude_t-shirt_male, joepal_crude_t-shirt_female), CC0 trousers (pants01 toigo_wool_pants or cortu_cargo_pants) and a shoe from shoes01 or shoes02. A CC-BY asset used gets its author in game/data/credits.json. Pillar: The city opens up.",
+      "accept": [
+        "The recreated body matches the delivered FBX on all 17: largest vertex gap 1 mm or less (printed per body)",
+        "One run fits tee, trousers and shoes to all 17 bodies and the step 3 blends (time printed); crowd_build makes one outfit row per body",
+        "Poke-through check (Godot test after skinning, walk, sit and squat at 10 frames each): 0 skin vertices more than 3 mm outside the garment in covered regions, worst gap per body printed",
+        "dress_close shots at 1.5 m, front and back, of male, female_heavy, teen_girl and male_old are read: no skin through cloth, hems at the waist and ankle",
+        "Unit tests (vitest) check wardrobe.json: every row has a licence and author, every CC-BY row is in credits.json; a row missing either is refused",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+      ],
+      "deps": [
+        "P2-702"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.800Z",
+      "model": "opus",
+      "type": "tooling",
+      "order": 40
+    },
+    {
+      "id": "P2-704",
+      "phase": "P2",
+      "title": "Skin shader on the new bodies: a tone dial with age, tan and blush layers",
+      "desc": "Plan P2-697 step 5 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). One skin include game/characters/skin.gdshaderinc, used by crowd_body.gdshader now and by the lead shader in steps 22 to 24. Base: a neutral skin detail map (albedo detail and normal) from the CC0 skins packs (skins01 cutoff3d_indian_female_skin or indian_female_enhanced, skins02 toigo light skin male; never a skin 'with genitals'), desaturated so the tone comes only from the dial. Tone dial 0 to 1 over a ramp of 8 measured Delhi skin tones from dated reference photos found online (the owner takes no photos). Layers: age (wrinkle normal strength and spots, from the body's age), tan (face, neck, forearms and hands darker by a tan value, a line at the sleeve), blush (cheeks, lips, ears). Per person values come from the look row (crowd_looks.gd). Respect rule: the full real range of tones, no lightening, no tone tied to a role or a class. Shot in crowd_lineup at 1.5 m under stylised B. Pillar: The city opens up.",
+      "accept": [
+        "Tone sheet: 8 tones on mh_male and mh_female at 1.5 m in day and dusk, read beside the dated photos; the cheek luma of each tone in the day shot is within 10 percent of its swatch (printed)",
+        "Age, tan and blush each read at 1.5 m: male_old at age 1 beside age 0, a tan line at a sleeve, blush on the cheeks (sheet read)",
+        "An independent critic or judge scores the skin 7.0 or more with no line under 6 (reality.mjs critic, by the verifier, never the builder)",
+        "Cost in the crowd_lineup 60 person probe: the people GPU rises 0.05 ms or less with the layers on (before and after printed with the load, perf_budgets people line)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-704, then --compare P2-704; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-703"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.800Z",
+      "model": "opus",
+      "type": "look",
+      "order": 50
+    },
+    {
+      "id": "P2-705",
+      "phase": "P2",
+      "title": "Eyes, brows, lashes and teeth on the new bodies, with an eye colour dial",
+      "desc": "Plan P2-697 step 6 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). The delivered bodies have no eyes, brows, lashes, teeth or tongue (manifest 'proxies: none'), and the packs hold brows (eyebrows01, CC0, 14 styles) and lashes (eyelashes01, CC0) but no eyes or teeth. Get eyes, teeth and tongue from the MakeHuman system assets (CC0, the official MakeHuman community download, pinned in data/SOURCES.json); if that fails, make procedural eyeballs at the eye socket centres from the base mesh's eye helper groups (MPFB keeps the helpers). Fit them with tools/characters/mh_dress.mjs (step 4) to every body. Eye colour dial by data: dark brown most, brown, hazel, rare grey-green. Levels: near carries lashes and teeth; mid paints the eyes; far adds no mesh. Pillar: The city opens up.",
+      "accept": [
+        "Face close shots at 0.8 m of male, female, kid_girl, male_old, female_middle and teen_boy are read beside dated photos: eyes sit in the sockets (no white gap, nothing through the lids), brows on the brow ridge, teeth hidden with the mouth shut",
+        "Eye colour sheet of 5 colours at 0.8 m read; the shares in the data print and sum to 1",
+        "Triangles added to the near level by the face parts printed, 1,500 or less; mid and far levels add 0",
+        "An independent critic or judge scores the face 7.0 or more with no line under 6 (verifier)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-705, then --compare P2-705; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-704"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.801Z",
+      "model": "opus",
+      "type": "look",
+      "order": 60
+    },
+    {
+      "id": "P2-706",
+      "phase": "P2",
+      "title": "Hair from the MakeHuman packs fitted to every body, with a colour dial",
+      "desc": "Plan P2-697 step 7 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Packs hair01 (CC0, 25 styles), hair02 and hair03 (CC-BY: Elvaerwyn, culturalibre, grinsegold, punkduck) in assets_inbox/characters_raw/makehuman_2026-11-28/packs/. Pick at least 8 styles Delhi wears today: men's short side parting, short crop, slicked back, thinning grey for elders; women's long single braid, low bun, ponytail, shoulder bob; kids' short and two plaits. Hair cards with alpha scissor under stylised B (no blended alpha). Colour dial by data: black most, dark brown, grey and white by age, henna red for some elders. Fit per body with mh_dress.mjs; each style is a hidden part of its body rows, picked per person in the look row (the P2-650 collapse trick). Every CC-BY style used gets its author in credits.json. Pillar: The city opens up.",
+      "accept": [
+        "8 or more styles fitted on every body they suit (table printed); a dress_close sheet at 1.5 m of 4 styles on 3 bodies is read: no scalp gap, no hair through the head or collar in the walk",
+        "Shots at 1.5 m and 8 m in day and dusk show no shimmer or sorting fault (shimmer check on the 8 m shot)",
+        "Colour sheet of 6 colours read; the grey share rises with age in the data (printed by age band)",
+        "Near level triangles per style printed, the heaviest 4,000 or less; the mid level uses a lighter shell; an independent critic or judge scores the hair 7.0 or more, no line under 6",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-706, then --compare P2-706; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-705"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.801Z",
+      "model": "opus",
+      "type": "look",
+      "order": 70
+    },
+    {
+      "id": "P2-707",
+      "phase": "P2",
+      "title": "Western everyday wear, set 1: shirts, tees, jeans, trousers, shorts and shoes",
+      "desc": "Plan P2-697 step 8 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Fitted with mh_dress.mjs (step 4) from the delivered packs: shirts01 namuhekam_male_polo_shirt and toigo_basic_tucked_t-shirt, shirts02 elvs_male_shirt_untucked_bd1 and elvs_male_shirt_tie_tucked1 (office), shirts03 elvs_male_logo_tshirt1 with the logo removed; pants01 cortu_cargo_pants and cortu_jeans_shorts, pants02 elvs_jeans_straight_leg, mindfront_male_trousers_1, punkduck_male_classic_jeans, pants03 elvs_male_trouser_short_1; shoes from shoes02 (culturalibre_sneakers, elvs_male_flip_flop_sandals1, dressupdoc_sandals1, mindfront monk strap shoes). Recolour masks on one or two cloth channels per garment so colour and pattern (plain, stripes, checks, small print) come from the look row as today. Outfit families: shirt and trousers, tee and jeans, polo and trousers, tee and shorts (men, teen and kid boys), tee and jeans (women too). No logo or real brand on any piece (STYLE_BIBLE). Rows in wardrobe.json with licence and author. Pillar: The city opens up.",
+      "accept": [
+        "12 or more garments fitted to every body they fit; the table of garment by body shows 0 skin vertices more than 3 mm outside the cloth in walk, sit and squat",
+        "dress_close shots at 1.5 m of the 4 outfit families on 3 bodies each are read beside dated Delhi street photos: folds, hems and fit read as real cloth",
+        "20 seeded people of one family show 8 or more distinct colour and pattern pairs (printed)",
+        "Dressed row triangles printed: near 14,000 or less, mid 3,500 or less, far 1,000 or less; an independent critic or judge scores the set 7.0 or more, no line under 6",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-707, then --compare P2-707; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-706"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.801Z",
+      "model": "opus",
+      "type": "look",
+      "order": 80
+    },
+    {
+      "id": "P2-708",
+      "phase": "P2",
+      "title": "Who wears what: the looks rules file by place, hour and season",
+      "desc": "Plan P2-697 step 9 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: 'people do wear saree and dupatta but doesnt mean they dont wear crop top tshirts etc or mini skirts or dresses as wll, depending on area'. Write version 2 of game/data/people/looks.json (read by game/characters/crowd/crowd_looks.gd): one draw per person picks the body row, skin tone, eye colour, hair style and colour, beard, outfit family and its colours, over layer and accessories, by area class (old city bazaar: PD-01 and PD-02; CP; Hauz Khas village and the colleges; Gurugram offices; railway station; residential colony), age band (kid, teen, adult, middle, elder), sex, hour (morning, afternoon, evening, night) and season (summer, monsoon, winter). Indian and Western wear mix by area: more Western in Hauz Khas, CP, the colleges and Gurugram. Items not built yet are listed with weight 0 and 'pending: <task id>' (steps 12 to 20), so each later wardrobe task only turns its weights on. Kids are drawn in a group with an adult. Respect rule (GAME.md): no garment, tone or head covering keyed to a role (vendor, thug, cop), a hostile kind or a faith label; head coverings and turbans at real shares in every area class. Only the old city area is judged on the street now; the other area classes are data until their zones get life (DEFERRED.md row). Pillar: The city opens up.",
+      "accept": [
+        "The validator finds 0 errors on the file; every row names a built item or a pending task; 5 broken cases are refused (unit tests in game/tests/test_people.gd, npm run test:godot green)",
+        "Shares of 1,000 seeded draws printed for old city afternoon, CP evening, Hauz Khas evening and Gurugram morning: the Western share rises from the old city to Gurugram, and no family is above 40 percent in any case",
+        "Season: winter draws give an over layer to 60 percent or more of adults, summer to 10 percent or less (printed)",
+        "Respect test: role tags and hostile kinds carry no garment, tone or head covering filter (test passes; the list of role tags is printed)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-707"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.801Z",
+      "model": "opus",
+      "type": "system",
+      "order": 90
+    },
+    {
+      "id": "P2-709",
+      "phase": "P2",
+      "title": "The street crowd on the new bodies: mannequins out of PD-01 and PD-02",
+      "desc": "Plan P2-697 step 10 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). NEW TO PLAY: walk the golden street among Delhi people on real bodies. Golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km: the fixed views of golden_pd01_people (day, dusk, night), plus PD-02 views of zone_pd02_people and zone_pd02_crowd_near (pd02_hcsen_mouth). Turn on the weights of the built rows in looks.json v2 (step 9) and take the stand-in mannequins man_a and woman_a (game/data/people/bodies.json standIn rows) off the street; keep their files until nothing reads them, then remove them. The owner complaint of P2-670 (skipped for this plan): ball-joint knees and elbows, a plated chest, painted cloth; checkpoint P2-674 critic crowd_man_a 5.75 and crowd_woman_a 5.75. The body pool (people.gd CAPACITY) must still hold the dusk peak plus spots (knowledge line P2-461). People GPU today in pd02_hcsen_mouth: 0.727 ms at load 9 (P2-650); the 0.6 ms budget is the next task. Pillar: The city opens up.",
+      "accept": [
+        "golden_pd01_people (day, dusk, night), zone_pd02_people and zone_pd02_crowd_near pass: 0 people in a live lane, inside geometry, off the ground or inside each other, 0 look-alike pairs side by side, nearMin 33 in pd02_hcsen_mouth kept",
+        "people_close shots at 1.5 to 3 m in PD-01 and PD-02 are read beside dated photos: 0 ball joints or plated chests, 6 or more clothing colours and 3 or more builds in a bazaar frame (STYLE_BIBLE Characters)",
+        "An independent critic or judge scores the successors of crowd_man_a and crowd_woman_a 7.0 or more with no line under 6 (were 5.75)",
+        "People GPU in zone_pd02_people_cost at pd02_hcsen_mouth 0.80 ms or less at the same load (0.727 before; both printed)",
+        "A play script walks on foot with real inputs from pd01_auto_stand north along the east footpath to the Chandni Chowk mouth; a shot every 20 m is read: every child walks beside an adult",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-709, then --compare P2-709; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-708"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.802Z",
+      "model": "opus",
+      "type": "look",
+      "order": 100
+    },
+    {
+      "id": "P2-710",
+      "phase": "P2",
+      "title": "People cost on the new bodies back inside the 0.6 ms budget",
+      "desc": "Plan P2-697 step 11 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). After the swap (step 10), bring the people GPU to the signed 0.6 ms (harness/verify/perf_budgets.json systems people) in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km: golden_pd01_people_cost, day and dusk) and in the four PD-02 views of zone_pd02_people_cost, the busiest being pd02_hcsen_mouth. Levers, in this order: the near level distance and its cap of people, triangle caps per level, shadows off on the far level (crowd_bodies.gd SHADOW), fewer body rows in the street mix (looks.json v2), a lighter hair shell on the mid level. Measure in a quiet window (perfwindow.mjs, no other game on the GPU), ballast method. Pillar: The city opens up.",
+      "accept": [
+        "zone_pd02_people_cost: people GPU 0.6 ms or less in all 4 views including pd02_hcsen_mouth, load printed",
+        "golden_pd01_people_cost day and dusk: people GPU 0.6 ms or less and the people sim tick p95 1,000 us or less",
+        "Draw calls of the people pass in pd02_hcsen_mouth printed, 250 or less with shadows",
+        "A 3 s walk strip across the 8 m and 40 m level lines is read: no visible pop (frames read), and golden_pd01_people stays green",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error",
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+      ],
+      "deps": [
+        "P2-709"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.802Z",
+      "model": "opus",
+      "type": "system",
+      "order": 110
+    },
+    {
+      "id": "P2-711",
+      "phase": "P2",
+      "title": "Face units on the crowd: blinks, smiles and talk for people near the player",
+      "desc": "Plan P2-697 step 12 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: 'why cant we ahve these face rigs as wellf or all npcs along with main characters'. Every delivered body carries the 52 face units of faceunits01 (CC0, ARKit style names) as shape keys. Pick 10 for the crowd: eyeBlinkLeft, eyeBlinkRight, jawOpen, mouthClose, mouthSmileLeft, mouthSmileRight, browInnerUp, browDownLeft, browDownRight, mouthFrownLeft (or the nearest names in the manifest's face_shape_keys). Bake their deltas for the face vertices of the near level into a texture per body row; crowd_body.gdshader adds them on the near level only; people.gd writes the weights into the look row only for people within 8 m: a blink every 2 to 6 s, a talk flap at talk spots, a smile now and then. Add debug.people_face(id, weights) under window.__game.debug and document it in docs/GAME_HOOKS.md. TECH.md 'Mouths and faces' said the crowd keeps the jaw only: update that line with the owner's words. Golden corridor view: zone_pd02_crowd_near and golden_pd01_people day. Pillar: The city opens up.",
+      "accept": [
+        "Face sheet at 0.8 m (neutral, blink, smile, jaw open, brows up) on male, female, kid_boy and male_old is read: lids close fully over the eyes, no tear at the lips",
+        "zone_pd02_crowd_near over 20 s: people within 8 m blink 3 to 30 times a minute (counted by the hook), people beyond 8 m have 0 face weight",
+        "Cost: people GPU in zone_pd02_people_cost rises 0.03 ms or less, CPU of the face writes 0.05 ms or less (printed with the load)",
+        "Unit tests cover the blink and talk scheduler (game/tests, npm run test:godot green)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-710"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.802Z",
+      "model": "opus",
+      "type": "system",
+      "order": 120
+    },
+    {
+      "id": "P2-712",
+      "phase": "P2",
+      "title": "Beards and moustaches made in Blender, with the hair colour dial",
+      "desc": "Plan P2-697 step 13 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). No beard pack came with the delivery. This task makes the authoring path that later steps reuse: mh_dress.mjs --author runs a Blender script that shapes a mesh over the base body and writes an MPFB garment with ClothesService.create_mhclo_from_clothes_matching, so the piece fits every body like a pack item. Pieces: thick moustache, trimmed moustache, short full beard, long full beard (elders, and with a turban in step 19), goatee, French cut; stubble as a layer of the skin shader (step 5). Hidden parts of the adult male rows, colour from the hair dial, grey with age. Turn their weights on in looks.json v2 (shares from dated Delhi street photos). Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
+      "accept": [
+        "5 pieces plus stubble on male, male_heavy, male_old and male_middle: face close shots at 0.8 m read beside dated photos, no gap at the skin, and jawOpen opens the mouth without tearing the beard",
+        "Moustache or beard on 40 to 70 percent of adult men in the old city draws (printed), matching the photo count given",
+        "Near triangles per piece printed, 1,500 or less; an independent critic or judge scores the pieces 7.0 or more, no line under 6",
+        "One golden_pd01_people day shot with beards in the mix is read; the scenario stays green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-712, then --compare P2-712; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-711"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.802Z",
+      "model": "opus",
+      "type": "look",
+      "order": 130
+    },
+    {
+      "id": "P2-713",
+      "phase": "P2",
+      "title": "Western everyday wear, set 2: tops, crop tops, dresses, skirts and mini skirts",
+      "desc": "Plan P2-697 step 14 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: Delhi people wear crop tops, t-shirts, mini skirts and dresses too, depending on the area. From the packs: shirts01 toigo_camisole_top and toigo_keyhole_tank_top, shirts02 punkduck_lace_up_blouse and punkduck_off-shoulder_long-sleeve_top, shirts03 punkduck_high_neck_crop_top, punkduck_sleeveless_crop_top and elvs_ruffle_sleeve_peasant_blouse_1; skirts01 frankyaye_mini_skirt_01, toigo_tiered_mini_skirt and toigo_tiered_skirt, skirts02 punkduck_jeans_skirt and elvs_gored_midi_skirt; pants02 punkduck_female_tight_jeans, pants03 punkduck_female_short_jeans; shoes02 dressupdoc_balletflat1 and elvs_flatshoe_plain1. Two dresses made with the step 13 authoring path (a midi day dress and a shirt dress). Fitted to the adult female rows and teen_girl; kid_girl gets a kid frock and leggings. Weights on in looks.json v2, more in the CP, Hauz Khas, college and Gurugram classes. No logos. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
+      "accept": [
+        "12 or more garments fitted to the bodies they fit; 0 skin vertices more than 3 mm outside the cloth in walk, sit and squat (table printed)",
+        "dress_close shots at 1.5 m of 5 outfits on 3 bodies each read beside dated Delhi street photos: skirts swing clear of the legs in the walk, hems and straps sit right",
+        "An independent critic or judge scores the set 7.0 or more, no line under 6; dressed rows stay near 14,000, mid 3,500, far 1,000 triangles or less",
+        "One golden_pd01_people day shot with the set in the mix is read; the scenario stays green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-713, then --compare P2-713; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-712"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 140
+    },
+    {
+      "id": "P2-714",
+      "phase": "P2",
+      "title": "Indian wear for men: kurta-pyjama, kurta over jeans, Nehru jacket",
+      "desc": "Plan P2-697 step 15 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Made with the step 13 authoring path (no pack has them): long kurta (knee length, side slits, a placket), short kurta, straight pyjama, churidar with gathers at the ankle, a Nehru jacket over the kurta. Fitted to the adult male rows, teen_boy and kid_boy. The slits must open in the stride with no leg through the cloth. Colours and prints from the look row (white, cream, pastel, small print). Weights on in looks.json v2 (more in the old city, at evening and on elders). Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
+      "accept": [
+        "5 pieces fitted to every male row, teen_boy and kid_boy; 0 skin or under garment vertices more than 3 mm outside the cloth in walk, sit and squat (printed)",
+        "dress_close front, side and back at 1.5 m and a walk strip are read beside dated Old Delhi photos: slits open in the stride, kurta hem at the knee, churidar gathers read",
+        "An independent critic or judge scores the set 7.0 or more, no line under 6",
+        "One golden_pd01_people day shot with kurtas in the mix is read; the scenario stays green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-714, then --compare P2-714; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-713"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 150
+    },
+    {
+      "id": "P2-715",
+      "phase": "P2",
+      "title": "Salwar kameez with dupatta, and kurti over leggings or jeans",
+      "desc": "Plan P2-697 step 16 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Made with the step 13 authoring path: kameez (knee length, side slits), loose salwar, churidar, palazzo, a dupatta worn over both shoulders, over one shoulder, or over the head for some (a head covering, drawn by looks.json v2 at real shares, never tied to a role), and a hip length kurti over leggings or over jeans. Dupatta movement is a vertex sway in the crowd shader weighted by a cloth mask (no cloth simulation: DEFERRED.md row 'Cloth simulation'). Fitted to the adult female rows, teen_girl and kid_girl. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
+      "accept": [
+        "All pieces fitted to the female rows they fit; the dupatta stays on the shoulders in walk and turn, 0 vertices more than 3 mm inside the chest or arms (printed)",
+        "Dupatta sway at walking speed is 2 to 6 cm at its ends (measured by the hook in crowd_lineup)",
+        "dress_close at 1.5 m and a walk strip are read beside dated Delhi photos; an independent critic or judge scores the set 7.0 or more, no line under 6",
+        "One golden_pd01_people day shot with the set in the mix is read; the scenario stays green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-715, then --compare P2-715; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-714"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 160
+    },
+    {
+      "id": "P2-716",
+      "phase": "P2",
+      "title": "The sari, built with care: pleats, pallu and blouse on every adult woman",
+      "desc": "Plan P2-697 step 17 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). The owner named the sari as its own careful build. Made with the step 13 authoring path: a short sleeve blouse, the petticoat line, the front pleats tucked at the waist, the drape round the hips, the pallu over the left shoulder falling down the back (the common nivi drape), the midriff gap as worn; for some elders the pallu over the head (drawn by looks.json v2 at real shares). The pleat panel is weighted between the thighs so the pleats split in the stride with no leg through. A contrasting border on the pallu and hem, prints from the look row. Sway as the dupatta (step 16). Fitted to female, female_heavy, female_thin, female_middle, female_old and female_muscle. Street check: golden_pd01_people day and dusk in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
+      "accept": [
+        "Fitted on the 6 adult female rows; 0 skin vertices more than 3 mm outside the cloth in walk, sit and squat; the pleats split at the stride (walk strip read)",
+        "dress_close front, side and back at 1.5 m read beside 3 dated Delhi photos: pleats, pallu, border and blouse read as a real sari",
+        "An independent critic or judge scores the sari 7.5 or more with no line under 6; dressed rows near 14,000 triangles or less",
+        "One golden_pd01_people day and one dusk shot with saris in the mix are read; the scenario stays green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-716, then --compare P2-716; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-715"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 170
+    },
+    {
+      "id": "P2-717",
+      "phase": "P2",
+      "title": "Winter wear over any outfit: sweaters, jackets, hoodies, shawls and mufflers",
+      "desc": "Plan P2-697 step 18 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). An over layer that fits over every outfit family. From the packs: shirts01 toigo_fisherman_sweater, shirts02 mindfront_knitted_sweater_01 and _02, mindfront_cardigan_long_open_front, janexx_old_female_sweater, elvs_hooded_sweat_jacket1. Made with the step 13 authoring path: a padded jacket, a short leather jacket, a shawl and a stole (women and elders), a muffler and a knitted monkey cap for elders. The over layer must clear the garment under it (fitted with an offset over the dressed body). Season comes from looks.json v2 (step 9); if the game has no season input, add a debug override --season=winter documented in docs/GAME_HOOKS.md. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) with the winter season. Pillar: The city opens up.",
+      "accept": [
+        "Over layers on 3 outfit families by 3 bodies: 0 under garment vertices more than 3 mm outside the over layer in walk, sit and squat (printed)",
+        "golden_pd01_people with the winter season: 60 percent or more of adults layered (counted), one shot read; the summer run shows 10 percent or less",
+        "Close shots at 1.5 m of the shawl, the muffler with the monkey cap and the padded jacket read beside dated Delhi winter photos; an independent critic or judge scores 7.0 or more, no line under 6",
+        "test_people green with the season override",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-717, then --compare P2-717; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-716"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 180
+    },
+    {
+      "id": "P2-718",
+      "phase": "P2",
+      "title": "Uniforms and school clothes: crowd police, guards, porters, pupils",
+      "desc": "Plan P2-697 step 19 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Made with the step 13 authoring path or from pack pieces recoloured: crowd police (khaki shirt and trousers, belt, a beret or peaked cap, the invented force badge; never a real unit, GAME.md respect rule), private guards (grey or navy with a cap), railway porters (red kurta with a brass arm badge, invented numbers), school uniforms (white shirt, grey or navy trousers, pinafore or skirt, a tie; plaits for girls). A uniform is drawn from a role tag in looks.json v2 (a cop at the corner, a guard at a bank door, a porter at the station): a job, not a costume. SI Meera Rana's own uniform is step 23. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
+      "accept": [
+        "4 uniforms fitted on their bodies (police and guard adults, porter men, pupils kid and teen rows); 0 skin vertices more than 3 mm outside the cloth in walk and sit",
+        "Close shots at 1.5 m read beside dated Delhi photos: no real insignia, badge or unit name anywhere (read and listed)",
+        "Role tags map to uniforms in looks.json v2 with shares printed; untagged draws give 0 uniforms in 1,000 draws",
+        "An independent critic or judge scores the set 7.0 or more, no line under 6",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-718, then --compare P2-718; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-717"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 190
+    },
+    {
+      "id": "P2-719",
+      "phase": "P2",
+      "title": "Head accessories on bones: glasses, caps, turbans, helmets and bindis",
+      "desc": "Plan P2-697 step 20 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Rigid to the head bone, carried as hidden parts of the body rows. From the packs: glasses01 (CC0) optical frames, glasses02 (CC-BY) elvs_ladies_sunglass1 and punkduck_sport-sunglasses; hats01 jujube_newsboy_cap, hats03 elvs_male_flat_cap1 and elvs_slouchy_beanie1; hats02 culturalibre_motorcycle_helmet (CC0) and hats04 the bicycle helmet for riders. Made with the step 13 authoring path: two turbans (a Sikh dastar in two wraps and colours, a pagri for elders) and a baseball cap without a logo. The bindi is a forehead decal in the skin shader (step 5), on some women by data. Hair under a turban, cap or helmet is hidden. Respect rule: turbans with a real wrap and the same care, at real shares, never on hostile kinds only. Street check: golden_pd01_people day in the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km). Pillar: The city opens up.",
+      "accept": [
+        "Each piece on male, female, kid_boy and male_old sits without a gap or poke-through at 0.8 m; over a walk cycle its offset from the head bone stays 0 mm (printed by the hook)",
+        "Under a turban, cap or helmet 0 hair vertices show outside it (printed)",
+        "Turban close shots at 0.8 m read beside dated Delhi photos; an independent critic or judge scores the set 7.0 or more, no line under 6",
+        "Shares in looks.json v2 printed; hostile kinds draw turbans at the same share as everyone (respect test passes)",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-719, then --compare P2-719; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-718"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 200
+    },
+    {
+      "id": "P2-720",
+      "phase": "P2",
+      "title": "Hand accessories on bones: watches, bangles, bags, phones",
+      "desc": "Plan P2-697 step 21 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Rigid to the hand, forearm or a shoulder bone, carried as hidden parts. From the packs: jewelry02 elvs_bangle_bracelet1 (CC-BY), jewelry01 toigo_pearl_earrings and ews_hoop_earrings (CC0); made with the step 13 authoring path: a wrist watch, sets of glass bangles, a nose pin, a shoulder bag, a school backpack, a cloth jhola, shopping bags held in the hand, a phone held to the ear or looked at (with the matching arm pose from the clip library or a pose layer). Shoppers in PD-02 carry bags by data. Street check: golden_pd01_people and zone_pd02_people day; golden corridor x 0.660 to 0.740 km, y 4.620 to 4.800 km. Pillar: The city opens up.",
+      "accept": [
+        "Held items stay in the hand over the walk cycle: palm gap 1 cm or less (printed by the hook); bags hang on the shoulder with 0 vertices more than 3 mm inside the body",
+        "30 percent or more of shoppers in zone_pd02_people carry a bag (counted); one shot read",
+        "Close shots at 1 m of the bangles, watch and phone read beside dated photos; an independent critic or judge scores the set 7.0 or more, no line under 6",
+        "zone_pd02_people and golden_pd01_people stay green",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-720, then --compare P2-720; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-719"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.803Z",
+      "model": "opus",
+      "type": "look",
+      "order": 210
+    },
+    {
+      "id": "P2-721",
+      "phase": "P2",
+      "title": "Bittu rebuilt on a MakeHuman body: own face, hair and clothes from the style bible",
+      "desc": "Plan P2-697 step 22 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: 'also i feel we should make main character frm this only, this seems much better than tripo'. The leads keep their fixed looks (STYLE_BIBLE.md 'Characters', GAME.md 'The three characters', STORY.md) and move onto the same bodies, so they share the skeleton and every clip. New lead path: game/data/people/leads.json holds a recipe per lead (base body and its MPFB macro values, face targets from MPFB's data/targets: nose, eyes, mouth, chin, cheeks, skin tone, hair, beard, garments); tools/characters/lead_build.mjs runs it in Blender (MPFB, through mh_dress.mjs) to a GLB with the 53 bone skeleton and the 52 face shape keys kept, then into game/characters/rig/lead_bittu.scn through mh_bone_map.tres, and rebuilds loco_bittu.res and clips_bittu.res with build_locomotion.gd. Bittu: 28, khaki uniform shirt with rolled sleeves, dark trousers, sandals, a gamchha over the shoulder, tired but alert, Auto green #46d67c on small accents only; skin from step 5. The Tripo model stays in public/assets until step 24. Folds in P2-291 (gait limits, skipped) and replaces P2-322 (skipped). Pillar: Three lives, one city.",
+      "accept": [
+        "lead_sheet shots of Bittu (front, side, back and three quarter at 3 m, head and chest at 0.95 m) read beside harness/design/reference/mood_three_characters.jpg: every item of the STYLE_BIBLE look present (ticked list)",
+        "lead_anim for Bittu: walk, jog and sprint slide under 5 percent, play rate 0.9 to 1.15, the pops test green",
+        "lead_street: Bittu out of the auto at chandni_chowk_east in day and dusk, shots read; the model has 52 face shape keys (printed)",
+        "Play level triangles printed, 30,000 or less; an independent critic or judge scores Bittu 7.0 or more, no line under 6",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-721, then --compare P2-721; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-720"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.804Z",
+      "model": "opus",
+      "type": "look",
+      "order": 220
+    },
+    {
+      "id": "P2-722",
+      "phase": "P2",
+      "title": "SI Meera Rana rebuilt on a MakeHuman body: own face, hair and uniform",
+      "desc": "Plan P2-697 step 23 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Uses the lead path of step 22 (game/data/people/leads.json recipe, tools/characters/lead_build.mjs). SI Meera Rana (STYLE_BIBLE.md 'Characters', GAME.md, STORY.md): khaki uniform, a plain belt and a service pistol in its holster, a braid or bun, a direct stare, Police blue #5aaeff on small accents; the invented force's badge, never a real unit. Her own face sculpt from MPFB face targets. The holster rides the hip bone; the pistol stays in it until combat code draws it. Pillar: Three lives, one city.",
+      "accept": [
+        "lead_sheet shots of Meera (front, side, back, three quarter at 3 m, head and chest at 0.95 m) read beside harness/design/reference/mood_three_characters.jpg: every item of her STYLE_BIBLE look present (ticked list)",
+        "lead_anim for Meera: walk, jog and sprint slide under 5 percent, play rate 0.9 to 1.15, the pops test green",
+        "lead_street with --lead=meera in day and dusk read; the holster stays on the hip over a sprint cycle (offset 0 mm from its bone, printed)",
+        "Play level triangles 30,000 or less; an independent critic or judge scores Meera 7.0 or more, no line under 6",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-722, then --compare P2-722; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-721"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.804Z",
+      "model": "opus",
+      "type": "look",
+      "order": 230
+    },
+    {
+      "id": "P2-723",
+      "phase": "P2",
+      "title": "Danny rebuilt on a MakeHuman body: own face, hair and clothes; Tripo leads retired",
+      "desc": "Plan P2-697 step 24 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Uses the lead path of step 22. Danny (Dhananjay; STYLE_BIBLE.md 'Characters', GAME.md, STORY.md): a flashy maroon jacket over a patterned shirt, a gold chain, sunglasses pushed up on the head, Rani pink #ff4f9a on small accents. His own face sculpt from MPFB face targets. Then retire the Tripo lead models from the game: --lead=bittu|meera|danny all load the MakeHuman scenes and nothing in game/ reads model_lead_*.glb (the files may stay in public/assets with a manifest note). Pillar: Three lives, one city.",
+      "accept": [
+        "lead_sheet shots of Danny (front, side, back, three quarter at 3 m, head and chest at 0.95 m) read beside harness/design/reference/mood_three_characters.jpg: every item of his STYLE_BIBLE look present (ticked list)",
+        "lead_anim for Danny: walk, jog and sprint slide under 5 percent (his old model failed at 6.24 and 8.12), play rate 0.9 to 1.15",
+        "lead_play_start with each of --lead=bittu, meera and danny loads the MakeHuman scene; grep finds 0 reads of model_lead_ in game/ (printed)",
+        "An independent critic or judge scores Danny 7.0 or more, no line under 6",
+        "The named shots are read against harness/design/OWNER_EYE.md, WORLD_LOGIC.md and REALITY_MATCH.md, and the report answers each rule that applies with pass or fail and its shot",
+        "The board views of the task pass the target frame comparison against the approved reference (lookproof --set P2-723, then --compare P2-723; the sheets are read)",
+        "Random walk shots of the changed zone pass the scripted checks (support, scale, flat colour, shimmer, clones)"
+      ],
+      "deps": [
+        "P2-722"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.804Z",
+      "model": "opus",
+      "type": "look",
+      "order": 240
+    },
+    {
+      "id": "P2-724",
+      "phase": "P2",
+      "title": "Lead faces: blinks, gaze and expressions on the three leads",
+      "desc": "Plan P2-697 step 25 of 25 (decisions.md 2026-11-28 'Crowd and leads on the owner's MakeHuman bodies'). Owner 2026-11-28: face rigs for the lead characters too, driven only near the view. The leads (steps 22 to 24) carry the 52 face units as blend shapes. game/characters/lead_face.gd drives idle blinks every 2 to 6 s, eye gaze toward a target, and named expressions (neutral, smile, frown, angry, surprised, talk flap) mixed from the face units; it writes blend shapes only when the lead is on screen and within 6 m of the view, else it holds them. Debug hook debug.lead_face(id, expression) under window.__game.debug, documented in docs/GAME_HOOKS.md. P3-010 later drives the mouth from voice and dialogue on top of this (its ingest of a face onto a model is no longer needed). Scenario: lead_sheet head close shots. Pillar: Three lives, one city.",
+      "accept": [
+        "A face sheet per lead at 0.8 m with the 6 expressions is read: lids close fully, no tear at the lips or eyes, each expression reads as named",
+        "Face animation costs 0.3 ms or less with the three leads on screen (TECH.md FC2 budget, printed with the load)",
+        "Beyond 6 m or off screen the hook counts 0 blend shape writes a second",
+        "Unit tests cover the blink scheduler and the expression mixer (game/tests, npm run test:godot green)",
+        "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
+        "Any new debug hook is under window.__game.debug and documented in docs/GAME_HOOKS.md; the game logs no console error"
+      ],
+      "deps": [
+        "P2-723"
+      ],
+      "agent": "builder",
+      "priority": 2,
+      "kind": "feature",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Step numbers of plan P2-697 map to ids: step n is P2-(699+n) (step 1 P2-700, step 4 dress tool P2-703, step 13 authoring path P2-712, step 22 lead path P2-721). Sources: assets_inbox/characters_raw/makehuman_2026-11-28/ (main checkout only, gitignored)."
+      ],
+      "created": "2026-11-28T14:33:16.804Z",
+      "model": "opus",
+      "type": "system",
+      "order": 250
+    },
+    {
+      "id": "P2-725",
+      "phase": "P2",
+      "title": "Flyover deck lamps stand in opposite pairs and over-light the deck: cars look blown out (owner 2026-11-28)",
+      "desc": "From owner note mmx0ikxq7 (2026-11-28): \"bro in these flyovers street lights are parallel to each pther and light becomes too bright that car looks weird [3 screenshots]\".  Owner screenshot harness/reports/owner/2026-11-28_flyover_paired_lamps.png (night, Sultan from behind on a flyover deck): poles stand in exact opposite pairs on both deck edges at every station and twin-arm masts in the median, so the deck is lit evenly and hot; the car's paint and glass read washed-out beige, the rear of the car near white. Real Delhi flyovers stagger poles or use a median twin-arm mast only, and car paint should keep its colour and shine under lamps. Re-shoot this view at the same camera. Likely from P2-673/P2-681 deck_gain and the deck heads added beside the median masts; check the car paint's response to many near lights (rig lights cast no shadow).  Second owner view harness/reports/owner/2026-11-28_flyover_paired_lamps_2.png: the same flyover further on; the car still reads flat grey-beige and over-lit at the rear, tall poles without heads stand on the left edge (poles with their head culled or left out), and the deck is lit with no darker gaps between poles.",
+      "accept": [
+        "The fault of owner note mmx0ikxq7 (2026-11-28) is reproduced first (a test or scenario fails on the old build), then the same check passes, with its number",
+        "typecheck, npm test and verify --quick are green (the commands and their summary lines are in the report)",
+        "If the bug was seen by eye, the original view is re-shot at the same camera and passes (kept as a permanent test view)",
+        "The owner's view re-shot at the same camera: poles staggered or median-only as on real flyovers, no paired poles at one station (shot read)",
+        "The car keeps its paint colour and specular under the deck lamps: rear luma no higher than on a lit ground road (printed)",
+        "Flyover deck pool contrast and the ITO ramp views still pass (p2665, p2673 scripts), 0 console errors"
+      ],
+      "deps": [],
+      "agent": "builder",
+      "priority": 1,
+      "kind": "bug",
+      "status": "todo",
+      "attempts": 0,
+      "notes": [
+        "Owner 2026-11-28: do this later, not now. Queued, not started."
+      ],
+      "created": "2026-11-28T14:37:20.319Z",
       "type": "bug"
     }
   ]
