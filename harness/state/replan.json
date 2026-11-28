@@ -1667,6 +1667,42 @@
         "by": "orchestrator",
         "note": "P2-670 skipped; crowd body work waits for the owner's rigged base bodies"
       }
+    },
+    {
+      "id": "RP-135",
+      "msg": "mmx0ehwxn",
+      "text": "ok so u will add those customer looks and all?",
+      "at": "2026-11-28T12:43:04.212Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:43:04.212Z",
+        "by": "orchestrator",
+        "note": "Added the crowd-on-MakeHuman-bodies planning task; starts when the owner's bodies are in"
+      }
+    },
+    {
+      "id": "RP-136",
+      "msg": "mmx0ejz2k",
+      "text": "why cant we ahve these face rigs as wellf or all npcs along with main characters, also i feel we should make main character frm this only, this seems much better than tripo",
+      "at": "2026-11-28T12:44:40.303Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:44:40.303Z",
+        "by": "orchestrator",
+        "note": "P2-697 plan now covers face rigs for all NPCs and leads built on MakeHuman bodies"
+      }
+    },
+    {
+      "id": "RP-137",
+      "msg": "mmx0ethri",
+      "text": "bro it has poses and all as well man, so many thigns are these i feel also u said just suit and suppata, bro delhi has changed not, people do wear saree and dupatta but doesnt mean they dont wear crop top tshirts etc or mini skirts or dresses as wll, depending on area",
+      "at": "2026-11-28T12:52:05.121Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T12:52:05.121Z",
+        "by": "orchestrator",
+        "note": "P2-697 looks rules mix Indian and Western wear by area"
+      }
     }
   ]
 }
