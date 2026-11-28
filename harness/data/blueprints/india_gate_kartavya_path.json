@@ -286,5 +286,1929 @@
    ],
    "evidence": "owner 2026-11-15 on the India Gate lawns: no commercial or residential building kits in the precinct; what stands there is administrative, a toilet or a guard room in a pale Lutyens or Central Vista style (low sandstone or buff plaster, flat roof, simple openings, no shop boards). Layout study india_gate_kartavya_path_layout.md 'Blocks and floors' and 'Setbacks': institutional buildings one to three storeys in lawns (Baroda House, Patiala House, NGMA, Bikaner House), the Lutyens bungalow zone beyond"
   }
- ]
+ ],
+ "rls1": {
+  "_doc": "The RL-S1 zone study (P2-607, batch B8): Rajdhani Gymkhana, invented (block sheet nameKind invented), a colonial club in a walled compound on Safdarjung Road, inspired by the Delhi Gymkhana Club, whose real compound (OSM way/80954566, leisure sports_centre, 518 by 460 m, centre [-2.423, -1.637]) fills the RL-S1 box west of the road. Reach S, a mission set: only the outside and the approach are studied here (the road side, the gate, the forecourt and the portico seen from the gate); the lounge, ballroom and lawn come with M19, M22 and M35 (P3-014 interior kit). The signed map: Safdarjung Road (R0658, R1751, 13.6 m, drive, open to walkers) along the east edge; RL.json gates 'Gymkhana gate on Safdarjung Road' [-2.3, -1.52] and places 'Rajdhani Gymkhana: the white portico' [-2.31, -1.54]. Tile -10_6 (box_km [-2.5, -2.25, -1.75, -1.5]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json (the one drawn Lutyens area) until the RL-S1 fronts task (plan_B8.json B8-RLS1-F) draws lutyens_compounds and moves it. The bake ignores this place (no blocks, clear or restyle in it). Respect: invented names only; the Gymkhana and Chelmsford Club names never on a sign. Positions in game km (true scale here: within 3 km of India Gate).",
+  "zone": "RL-S1",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/lutyens_compounds_layout_study.md (Plan [1] portico, [2] gate, [3] ballroom, lounge and lawn; P2-588); lutyens_compounds.md (photos C1 to C4); the block sheet row RL-S1; target board rls1_rajdhani_gymkhana; RL.json gates, places and zones RL-S1; OSM way/80954566 (frame.osm.pbf, projected with tools/geo/projection.ts)",
+  "corridor": {
+   "x": [
+    -2.5,
+    -2.25
+   ],
+   "y": [
+    -1.75,
+    -1.5
+   ],
+   "lengthM": 149,
+   "_note": "walkable length inside the box: Safdarjung Road only; the compound is the mission set"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "safdarjung_road": "R1751 [-2.241, -1.66] to [-2.278, -1.571] and R0658 on to [-2.309, -1.496] (13.6 m, two way), the club on its west side"
+  },
+  "section": {
+   "_doc": "Every lane of RL-S1 inside its box.",
+   "lanes": [
+    {
+     "lane": "safdarjung_road",
+     "pieces": [
+      "R0658",
+      "R1751"
+     ],
+     "name": "Safdarjung Road (real, main road, drive)",
+     "width_m": 13.6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 149,
+     "tile": [
+      "-10_6"
+     ],
+     "photo": "rls1 day_p2 (2022-08-22, a Lutyens club gate: red pillars, black fence, black and yellow kerb, the kind); lutyens_compounds.md C9 (2022-08-31, the hedge belt)",
+     "rows": [
+      {
+       "part": "west (club)",
+       "photos": "a 2 to 3 m hedge over a white wall, big neem and jamun trees, the gate with red pillars and a black iron gate, a guard hut, a grass verge"
+      },
+      {
+       "part": "east",
+       "photos": "compound hedges and walls of the next belt behind trees (backdrop), black and yellow kerb"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "west",
+    "x": [
+     -2.31,
+     -2.296
+    ],
+    "y": [
+     -1.53,
+     -1.512
+    ],
+    "what": "the gate (RL.json gate)",
+    "buildings": "two red brick gate pillars about 3 m with a lantern each, a black iron double gate and fence on a low brick base, a guard hut of white plaster",
+    "frontage": "the gate mouth with black and yellow kerb stones, a green name board with an invented club name",
+    "trades": [],
+    "evidence": "rls1 day_p2, day_p3 (2022-08-22, Chelmsford Club gate, stand-in); RL.json gates"
+   },
+   {
+    "id": "F1",
+    "side": "west",
+    "x": [
+     -2.33,
+     -2.3
+    ],
+    "y": [
+     -1.55,
+     -1.52
+    ],
+    "what": "the forecourt",
+    "buildings": "none: a wide asphalt forecourt with a round planted bed and a flagpole",
+    "frontage": "cars in rows, potted plants, drivers waiting at dusk",
+    "trades": [],
+    "evidence": "rls1 day_p1 (2017-12-02, the forecourt); layout study Parking"
+   },
+   {
+    "id": "C1",
+    "side": "west",
+    "x": [
+     -2.36,
+     -2.3
+    ],
+    "y": [
+     -1.58,
+     -1.54
+    ],
+    "what": "the club house and its white portico (the anchor)",
+    "buildings": "a long low white building, one storey about 5 to 6 m with a parapet, the portico on four columns about 7 m high in the middle of its east face (kit_club_portico); the lounge and ballroom inside are the mission set",
+    "frontage": "the portico steps, potted palms, the flagpole",
+    "trades": [],
+    "evidence": "rls1 day_p1 (2017-12-02, the Gymkhana portico, building unchanged); layout study Blocks and floors"
+   },
+   {
+    "id": "L1",
+    "side": "west",
+    "x": [
+     -2.5,
+     -2.36
+    ],
+    "y": [
+     -1.75,
+     -1.5
+    ],
+    "what": "the lawns and sports grounds behind (mission set)",
+    "buildings": "lawns, a colonnade court (rls1 day_p3 stand-in), tennis courts and service sheds; seen only from above here",
+    "frontage": "none from the road",
+    "trades": [],
+    "evidence": "OSM way/80954566; rls1 day_p3 (2022-06-03, Hyderabad House court, stand-in)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     -2.3,
+     -2.25
+    ],
+    "y": [
+     -1.66,
+     -1.53
+    ],
+    "what": "the compound edge on Safdarjung Road",
+    "buildings": "a white wall about 1.2 m under a clipped hedge 2 to 3 m high, big trees behind it",
+    "frontage": "a grass verge, no footpath on the club side for most of it",
+    "trades": [],
+    "evidence": "lutyens_compounds.md C9, C10 (2022-08-31); layout study Setbacks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-S1: the white portico; the gate is its approach.",
+   "portico": {
+    "plot": "C1",
+    "at": [
+     -2.31,
+     -1.54
+    ],
+    "world": [
+     -1688.4,
+     2007.2
+    ],
+    "note": "RL.json places 'Rajdhani Gymkhana: the white portico'; faces the gate across the forecourt; views rls1_portico (16 m), rls1_gate_front"
+   },
+   "gate": {
+    "plot": "G1",
+    "at": [
+     -2.3,
+     -1.52
+    ],
+    "world": [
+     -1678.4,
+     1987.2
+    ],
+    "note": "RL.json gates 'Gymkhana gate on Safdarjung Road'; views rls1_gate_front, rls1_approach"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "portico_from_gate",
+    "what": "the portico from rls1_gate_front and rls1_portico",
+    "band": "the forecourt x -2.31 to -2.296",
+    "rule": "no tree, car or kiosk between the gate and the portico columns; the flagpole beside, not in front"
+   },
+   {
+    "id": "hedge_road",
+    "what": "the hedge wall from rls1_wall_south and rls1_approach",
+    "band": "the west verge of Safdarjung Road",
+    "rule": "the hedge continuous but for the gate; no shop, stall or sign board on it"
+   }
+  ],
+  "wires": {
+   "what": "none overhead: Lutyens roads have buried cables",
+   "rule": "no wires in RL-S1"
+  },
+  "parking": {
+   "what": "cars in rows in the forecourt (6 to 20), drivers waiting at dusk; none on Safdarjung Road",
+   "evidence": "layout study Parking; rls1 day_p3 (stand-in)"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 35 percent name plates and numbers, 30 percent warning and guard boards, 20 percent club room boards, 15 percent lane notices; names from game/data/names/lutyens_compounds.json (invented, never Gymkhana or Chelmsford)"
+  },
+  "trades": {
+   "_doc": "RL-S1 has no shopfront and no stall trade on its public side (a closed compound or a walled garden): nothing needs a room net card. Interiors come with their missions.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "kit_club_portico",
+    "veg_topiary_clipped"
+   ],
+   "shared": [
+    "veg_palm"
+   ],
+   "library": [
+    "wall_hedge",
+    "wall_compound",
+    "kit_gate_pier",
+    "plot_gate",
+    "plot_guard_hut",
+    "plot_lamp_lantern",
+    "plot_sign_green",
+    "veg_tree_neem",
+    "veg_tree_jamun",
+    "parked_sedan",
+    "parked_suv"
+   ],
+   "polish": [
+    "flag_pole_club",
+    "boom_barrier"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the club side of Safdarjung Road (ring rls1_front) and once at the places. From rls1 day_p1 to day_p3, lutyens_compounds.md C9, C10 and the layout study.",
+   "props": {
+    "front": {
+     "_doc": "per 100 m of the club side of Safdarjung Road",
+     "wall_hedge": [
+      2,
+      4
+     ],
+     "wall_compound": [
+      1,
+      3
+     ],
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "veg_tree_jamun": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "plot_sign_green": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "rls1_gate": {
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "plot_lamp_lantern": [
+       2,
+       2
+      ],
+      "plot_sign_green": [
+       1,
+       1
+      ],
+      "boom_barrier": [
+       0,
+       1
+      ]
+     },
+     "rls1_forecourt": {
+      "kit_club_portico": [
+       1,
+       1
+      ],
+      "veg_palm": [
+       2,
+       6
+      ],
+      "veg_topiary_clipped": [
+       2,
+       6
+      ],
+      "flag_pole_club": [
+       1,
+       1
+      ],
+      "parked_sedan": [
+       6,
+       16
+      ],
+      "parked_suv": [
+       2,
+       6
+      ],
+      "_note": "the portico, its potted palms and clipped shrubs, the flagpole and the forecourt cars"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-S1 rows",
+    "day": "rls1 day_p1 to day_p3 (2017, 2022): almost empty, a guard, a gardener, a driver",
+    "dusk": "STAND-IN dusk_p1 (Kartavya Path, 2022): club evenings, cars arriving, drivers waiting (layout study)",
+    "night": "STAND-IN night_p1 (the lit Raisina blocks, 2019): gala nights (M22), the portico lit, drivers by the cars",
+    "vehicles": "cars only, through the gate; nothing parks on Safdarjung Road"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-S1: 4 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-S1)",
+   "board": "harness/data/benchmark.json views rls1_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone RL-S1",
+   "target": "harness/data/target_board.json rls1_rajdhani_gymkhana (zone RL-S1)",
+   "names": [
+    "rls1_top",
+    "rls1_gate_front",
+    "rls1_portico",
+    "rls1_wall_south",
+    "rls1_approach"
+   ]
+  },
+  "landmarks": {
+   "teen_murti_roundabout": "edge item, structure signed by the map (RL.json interchanges 'Teen Murti roundabout' [-2.178, -1.85], a roundabout with slips), 123 m south-east of the box corner on Safdarjung Road; seen down the road from rls1_approach, built by the map, nothing to add here",
+   "indira_gandhi_assassination_point": "outside our streets: an OSM memorial node at [-2.27, -1.353], 147 m north of the box, inside the real bungalow museum compound on Safdarjung Road (lutyens_compounds.md C5, C6 are that museum, the RL-S3 stand-in); not built, never shown as a place (respect rule)"
+  },
+  "uses": "M19 (arrive as Kabir's guest, RL.json route m19-club ends at the gate), M22 (the charity gala in the ballroom), M35; the M19 and M22 start"
+ },
+ "rls2": {
+  "_doc": "The RL-S2 zone study (P2-607, batch B8): Rajdhani Golf Club, invented, inspired by the Delhi Golf Club (OSM way/77339782, leisure golf_course, Q1923182). Reach S, a mission set: only the outside and the approach on Lala Lajpat Rai Path are studied here; the club veranda and the course (the seventh fairway and its tomb) come with M59. The anchor: a tomb on the seventh fairway, at the real unnamed tomb of the course OSM way/1394471611 (historic tomb, about 13 by 18 m) at [0.647, -1.972], inside the box. The signed map has no piece inside the block sheet box x 0.5 to 1.0 (the course is closed ground); the RL.json zone ring runs east to x 1.088 on Lala Lajpat Rai Path, where the gate (RL.json gates [1.083, -1.82]) and the veranda place ([1.075, -1.845]) stand, so the zone record box is widened east to x 1.1 (tile 4_7; decisions.md 2026-11-28). Tiles 2_7, 3_7 and 4_7, outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until B8-RLS2-F draws rajdhani_golf_club. The bake ignores this place.",
+  "zone": "RL-S2",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/rajdhani_golf_club_layout_study.md (Plan [1] gate, [2] veranda, [3] seventh fairway tomb, [4] fairways, [5] pool and monument; P2-588); rajdhani_golf_club.md (photos C1 to C5); the block sheet row RL-S2; target board rls2_rajdhani_golf_club; RL.json gates, places, zones RL-S2 and Z-GOLF; OSM way/1394471611 and way/77339782 (frame.osm.pbf, projected with tools/geo/projection.ts)",
+  "corridor": {
+   "x": [
+    0.5,
+    1.1
+   ],
+   "y": [
+    -2.0,
+    -1.75
+   ],
+   "lengthM": 227,
+   "_note": "drivable length on the course side of Lala Lajpat Rai Path in the widened box; the course is the mission set"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "lajpat_rai_west": "R0796, R0357, R0358 [1.061, -1.976] to [1.094, -1.751] (6.8 m one way north, the course side)",
+   "lajpat_rai_east": "R0576, R0011 [1.107, -1.778] to [1.072, -1.977] (6.8 m one way south)",
+   "ramps": "R0353, R0369, R0370, R1186, R0797 (5 m) to the Oberoi flyover and Lodhi Road",
+   "raised": "R0368, R0376 (level 2) over the south-east corner"
+  },
+  "section": {
+   "_doc": "Every lane of RL-S2 inside its widened box (none inside the block sheet box).",
+   "lanes": [
+    {
+     "lane": "lajpat_rai_west",
+     "pieces": [
+      "R0796",
+      "R0357",
+      "R0358"
+     ],
+     "name": "Lala Lajpat Rai Path, the course side (real, main road, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 228,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "wanted (online search): a dated photo of the Delhi Golf Club gate on Zakir Hussain Marg",
+     "rows": [
+      {
+       "part": "west (course)",
+       "photos": "a white course wall about 2 m with trees over it, the gate with pillars and a guard hut"
+      },
+      {
+       "part": "east",
+       "photos": "the median, the other carriageway"
+      }
+     ]
+    },
+    {
+     "lane": "lajpat_rai_east",
+     "pieces": [
+      "R0576",
+      "R0011"
+     ],
+     "name": "Lala Lajpat Rai Path, the far carriageway (drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 183,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "none: a drive road seen across the median",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the median trees, compound walls of the next belt"
+      }
+     ]
+    },
+    {
+     "lane": "ramps",
+     "pieces": [
+      "R0353",
+      "R0369",
+      "R0370",
+      "R1186",
+      "R0797"
+     ],
+     "name": "the ramps and slips of the Oberoi flyover and Lodhi Road (drive)",
+     "width_m": 5,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 189,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "none: slips seen from the road",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "kerbs, crash barrier, lamp poles"
+      }
+     ]
+    },
+    {
+     "lane": "raised",
+     "pieces": [
+      "R0368",
+      "R0376"
+     ],
+     "name": "Lala Lajpat Rai Path raised over Lodhi Road (level 2, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 47,
+     "tile": [
+      "4_7"
+     ],
+     "photo": "none: a deck over the south-east corner",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "the deck edge and its lamps"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "G1",
+    "side": "west",
+    "x": [
+     1.07,
+     1.083
+    ],
+    "y": [
+     -1.83,
+     -1.81
+    ],
+    "what": "the club gate (RL.json gate)",
+    "buildings": "two white gate pillars with lanterns, an iron gate, a guard hut, a name board with an invented club name",
+    "frontage": "the gate mouth on Lala Lajpat Rai Path",
+    "trades": [],
+    "evidence": "RL.json gates; layout study [1]; wanted (online search): a dated gate photo"
+   },
+   {
+    "id": "C1",
+    "side": "west",
+    "x": [
+     1.0,
+     1.07
+    ],
+    "y": [
+     -1.86,
+     -1.81
+    ],
+    "what": "the drive, lawn and the low club house with its veranda (mission set)",
+    "buildings": "a one storey white club house with a long veranda about 40 m or more in from the gate behind a drive and a lawn; the RL.json veranda place [1.075, -1.845] marks its gate side",
+    "frontage": "the drive with a car park beside the house, golf carts",
+    "trades": [],
+    "evidence": "rls2 day_p2 (2009-09-15, the club house across its lawn, old: form only); layout study Setbacks, Parking"
+   },
+   {
+    "id": "T1",
+    "side": "course",
+    "x": [
+     0.638,
+     0.656
+    ],
+    "y": [
+     -1.98,
+     -1.963
+    ],
+    "what": "the tomb on the seventh fairway (the anchor)",
+    "buildings": "a square Lodi era tomb of grey rubble about 13 by 18 m and 8 to 12 m to the top of its dome, a plinth, arched openings, at OSM way/1394471611 (kit_lodi_tomb, the square form)",
+    "frontage": "the fairway grass to its plinth, an ASI board, two or three neem trees",
+    "trades": [],
+    "evidence": "OSM way/1394471611 (historic tomb, frame.osm.pbf); rls2 night_p1 (2012-09-30, a protected monument by the club pool, old: form only); layout study [3]"
+   },
+   {
+    "id": "F1",
+    "side": "course",
+    "x": [
+     0.5,
+     1.0
+    ],
+    "y": [
+     -2.0,
+     -1.75
+    ],
+    "what": "fairways, greens, bunkers and tree belts (mission set)",
+    "buildings": "none: mown fairways, greens with flags, sand bunkers, a pond, tree belts of neem, jamun and arjun",
+    "frontage": "none from the road (seen over the wall and from above)",
+    "trades": [],
+    "evidence": "rls2 day_p1 (2022-03-25, the eighth hole), day_p3 (2010-01-13), rajdhani_golf_club.md C4 (2007, from a roof)"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     1.06,
+     1.09
+    ],
+    "y": [
+     -1.98,
+     -1.75
+    ],
+    "what": "the course wall on Lala Lajpat Rai Path",
+    "buildings": "a white plastered wall about 2 m, trees over it",
+    "frontage": "a grass verge and a narrow footpath",
+    "trades": [],
+    "evidence": "layout study; Z-GOLF 'golf course behind its wall' (RL.json zones)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-S2: a tomb on the seventh fairway; the gate is its approach.",
+   "fairway_tomb": {
+    "plot": "T1",
+    "at": [
+     0.647,
+     -1.972
+    ],
+    "world": [
+     1268.6,
+     2439.2
+    ],
+    "note": "OSM way/1394471611 (historic tomb, unnamed in OSM); inside the course, seen in M59 and from rls2_top; the hole numbering is ours (the seventh fairway)",
+    "osm": "way/1394471611"
+   },
+   "gate": {
+    "plot": "G1",
+    "at": [
+     1.083,
+     -1.82
+    ],
+    "world": [
+     1704.6,
+     2287.2
+    ],
+    "note": "RL.json gates 'Golf Club gate on Zakir Hussain Marg'; views rls2_gate, rls2_approach"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "drive_from_gate",
+    "what": "the drive and the club house from rls2_gate",
+    "band": "y -1.83 to -1.81 west of the gate",
+    "rule": "the drive open from the gate to the veranda; trees frame it, none in its middle"
+   },
+   {
+    "id": "tomb_on_fairway",
+    "what": "the tomb in open grass (M59, rls2_top)",
+    "band": "the fairway round [0.647, -1.972]",
+    "rule": "no building within 60 m of the tomb; trees only at the fairway edges"
+   }
+  ],
+  "wires": {
+   "what": "none overhead",
+   "rule": "no wires in RL-S2"
+  },
+  "parking": {
+   "what": "a club car park beside the house; golf carts on the paths; nothing on Lala Lajpat Rai Path",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 40 percent tee and course boards, 25 percent heritage boards (asi_board), 20 percent club house boards, 15 percent notices; names from game/data/names/rajdhani_golf_club.json"
+  },
+  "trades": {
+   "_doc": "RL-S2 has no shopfront and no stall trade on its public side (a closed compound or a walled garden): nothing needs a room net card. Interiors come with their missions.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "kit_lodi_tomb",
+    "golf_turf_set"
+   ],
+   "shared": [
+    "asi_board"
+   ],
+   "library": [
+    "wall_compound",
+    "kit_gate_pier",
+    "plot_gate",
+    "plot_guard_hut",
+    "plot_lamp_lantern",
+    "plot_sign_green",
+    "veg_tree_neem",
+    "veg_tree_jamun",
+    "veg_tree_arjun",
+    "parked_sedan"
+   ],
+   "polish": [
+    "golf_cart"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of the course side of Lala Lajpat Rai Path (ring rls2_front) and once at the places. From the layout study and rls2 day_p1 to day_p3.",
+   "props": {
+    "front": {
+     "_doc": "per 100 m of the course side of Lala Lajpat Rai Path",
+     "wall_compound": [
+      2,
+      4
+     ],
+     "veg_tree_neem": [
+      2,
+      5
+     ],
+     "veg_tree_arjun": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "plot_sign_green": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "rls2_gate": {
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "plot_lamp_lantern": [
+       2,
+       2
+      ],
+      "plot_sign_green": [
+       1,
+       1
+      ],
+      "parked_sedan": [
+       0,
+       3
+      ],
+      "golf_cart": [
+       0,
+       2
+      ]
+     },
+     "rls2_tomb": {
+      "kit_lodi_tomb": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "golf_turf_set": [
+       1,
+       1
+      ],
+      "veg_tree_neem": [
+       2,
+       4
+      ],
+      "veg_tree_jamun": [
+       0,
+       2
+      ],
+      "_note": "the tomb in open fairway grass, an ASI board at its plinth, trees at the fairway edge"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-S2 rows",
+    "day": "rls2 day_p1 (2022-03-25, a player and caddie on the eighth hole); morning rounds (layout study)",
+    "dusk": "STAND-IN dusk_p1 (the glazed dome tomb in Lodhi Garden, 2023): the last carts in, drivers at the gate",
+    "night": "rls2 night_p1 (2012, the monument by the pool, dark): only the M59 walk and a guard",
+    "vehicles": "cars through the gate to the car park; carts on the course paths"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-S2: 3 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-S2)",
+   "board": "harness/data/benchmark.json views rls2_<view>_<day|dusk|night> (12) at hours 15, 19 and 22, each with zone RL-S2",
+   "target": "harness/data/target_board.json rls2_rajdhani_golf_club (zone RL-S2)",
+   "names": [
+    "rls2_top",
+    "rls2_gate",
+    "rls2_approach",
+    "rls2_wall_north"
+   ]
+  },
+  "landmarks": {
+   "oberoi_flyover": "edge item, structure signed by the map (RL.json interchanges 'Oberoi flyover' [1.077, -1.467], Zakir Hussain Marg over Lodhi Road and the golf course corner, +7 m, true scale), 293 m north of the box; seen ahead from rls2_approach, built by the map, nothing to add here",
+   "lal_bangla": "candidate, outside our box: Lal Bangla Mausoleums (OSM way/1394167948, [0.857, -1.392]) on the course 358 m north of the box, in Z-GOLF; built with kit_lodi_tomb on the rough pass of the course ground if the owner picks it (DEFERRED.md \"Further landmarks\")",
+   "course_tomb_north": "candidate, outside our box: an unnamed tomb (OSM way/1141999791, [0.292, -1.977]) 208 m west of the box in Z-GOLF; the same kit"
+  },
+  "uses": "M59 (the golf club walk at night: the veranda and the course), its start"
+ },
+ "rls3": {
+  "_doc": "The RL-S3 zone study (P2-607, batch B8): the bungalow on Amaltas Lane, invented, a Lutyens bungalow behind a hedge on a lane that opens on Janpath at a guard hut. Reach S, a mission set: only the outside and the approach are studied here (Janpath, the guard hut, the lane, the bungalow behind its hedge and gate); the veranda, three rooms and staff quarters come with M60. The signed map: Janpath as two one way carriageways (R0212 north, R0224 south, 6.8 m each, drive); Amaltas Lane f80950060.0 (6 m, status set, foot only: a set piece) from the lane mouth [-1.126, -0.833] west to [-1.213, -0.843] and south-west out of the box; RL.json closures: 'a guard hut and a shut gate (it opens in its mission)' at [-1.126, -0.833] (its leadsInto says RL-S1, a slip: the lane is block RL-S3; listed for P2-210); RL.json gates 'Amaltas Lane: the guard hut at the lane mouth' [-1.118, -0.846]. Tile -5_3 (box_km [-1.25, -1.0, -1.0, -0.75]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until B8-RLS3-F draws lutyens_compounds and moves it. The bake ignores this place. Respect: an invented family house; no real resident, officer or owner appears.",
+  "zone": "RL-S3",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/lutyens_compounds_layout_study.md (Plan [4] guard hut, [5] white bungalow, [6] tree lane; P2-588); lutyens_compounds.md (photos C5 to C10); the block sheet row RL-S3; target board rls3_amaltas_lane_bungalow; RL.json gates, closures and zones RL-S3",
+  "corridor": {
+   "x": [
+    -1.25,
+    -1.0
+   ],
+   "y": [
+    -1.0,
+    -0.75
+   ],
+   "lengthM": 400,
+   "_note": "walkable length inside the box: Janpath (253 m) and the lane (147 m, a set piece)"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "janpath": "R0212 north and R0224 south, x -1.119 to -1.135 through the box (6.8 m each, one way)",
+   "amaltas_lane": "f80950060.0 [-1.126, -0.833] to [-1.225, -0.849] and on south-west to [-1.324, -0.996] (6 m, set)"
+  },
+  "section": {
+   "_doc": "Every lane of RL-S3 inside its box.",
+   "lanes": [
+    {
+     "lane": "janpath",
+     "pieces": [
+      "R0212",
+      "R0224"
+     ],
+     "name": "Janpath (real, main road, two one way carriageways, drive)",
+     "width_m": 6.8,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 502,
+     "tile": [
+      "-5_3"
+     ],
+     "photo": "rls3 day_p3 (2022-08-16, Janpath: wide black road, big trees, black and yellow kerb); lutyens_compounds.md C8 (2022-08-16, the paver footpath and railing)",
+     "rows": [
+      {
+       "part": "west (lane side)",
+       "photos": "hedges and compound walls behind big trees, the guard hut and the lane mouth, a grass verge"
+      },
+      {
+       "part": "east",
+       "photos": "paver footpath, black railing on a red base, a bus shelter, compound hedges behind"
+      }
+     ]
+    },
+    {
+     "lane": "amaltas_lane",
+     "pieces": [
+      "f80950060.0"
+     ],
+     "name": "Amaltas Lane (invented name, a set piece shut at its mouth; walked in M60)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": true
+     },
+     "in_box_m": 147,
+     "tile": [
+      "-5_3"
+     ],
+     "photo": "rls3 day_p2 (2022-08-31, Ashoka Road hedge belt, the kind); lutyens_compounds.md C10 (2022-08-31, trees over the road)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "amaltas and arjun crowns meeting over a quiet 6 m asphalt road, clipped hedges and white walls with creepers, grass verges, fallen leaves"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "H1",
+    "side": "west",
+    "x": [
+     -1.135,
+     -1.118
+    ],
+    "y": [
+     -0.85,
+     -0.83
+    ],
+    "what": "the guard hut and the shut gate at the lane mouth",
+    "buildings": "a white plaster guard hut about 2 by 2 m with a bulb and a stool, a black iron gate and a boom across the lane mouth",
+    "frontage": "a guard board, kerb stones black and yellow",
+    "trades": [],
+    "evidence": "RL.json gates and closures; layout study [4]"
+   },
+   {
+    "id": "B1",
+    "side": "north",
+    "x": [
+     -1.235,
+     -1.165
+    ],
+    "y": [
+     -0.837,
+     -0.775
+    ],
+    "what": "the white bungalow behind its hedge (the anchor)",
+    "buildings": "a single storey white plastered Lutyens bungalow 5 to 6 m high with a deep columned veranda, a flat roof with a parapet and two chimneys, staff quarters at the back; set 20 to 30 m behind a lawn (kit_bungalow_veranda)",
+    "frontage": "a clipped hedge 2 to 3 m over a white wall with creepers, two gate pillars with a lantern, an iron gate, topiary at the gate",
+    "trades": [],
+    "evidence": "rls3 day_p1 (2022-09-10, a Lutyens bungalow wall and topiary, stand-in); lutyens_compounds.md C6 (the room, for M60); layout study [5]"
+   },
+   {
+    "id": "N1",
+    "side": "south",
+    "x": [
+     -1.25,
+     -1.135
+    ],
+    "y": [
+     -1.0,
+     -0.85
+    ],
+    "what": "neighbour compounds south of the lane (backdrop)",
+    "buildings": "bungalows hidden behind hedges and walls, big trees",
+    "frontage": "hedges and shut gates",
+    "trades": [],
+    "evidence": "lutyens_compounds.md C9 (2022-08-31)"
+   },
+   {
+    "id": "N2",
+    "side": "east",
+    "x": [
+     -1.11,
+     -1.0
+    ],
+    "y": [
+     -1.0,
+     -0.75
+    ],
+    "what": "compounds east of Janpath (backdrop)",
+    "buildings": "bungalows and offices behind hedges and trees",
+    "frontage": "the Janpath footpath with its railing, a bus shelter",
+    "trades": [],
+    "evidence": "lutyens_compounds.md C7, C8 (2022-08-16)"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-S3: a white bungalow behind a hedge and a guard hut.",
+   "bungalow": {
+    "plot": "B1",
+    "at": [
+     -1.2,
+     -0.805
+    ],
+    "world": [
+     -578.4,
+     1272.2
+    ],
+    "note": "the house 30 m behind its gate on the north side of the lane at [-1.2, -0.837]; views rls3_bungalow_gate, rls3_lane_tunnel"
+   },
+   "guard_hut": {
+    "plot": "H1",
+    "at": [
+     -1.118,
+     -0.846
+    ],
+    "world": [
+     -496.4,
+     1313.2
+    ],
+    "note": "RL.json gates 'Amaltas Lane: the guard hut at the lane mouth'; views rls3_lane_mouth, rls3_janpath_south"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "lane_tunnel",
+    "what": "the tree tunnel from rls3_lane_tunnel",
+    "band": "the lane x -1.25 to -1.13",
+    "rule": "crowns meet over the road; no pole or wire in the middle of the view; the far end soft in shade"
+   },
+   {
+    "id": "bungalow_over_hedge",
+    "what": "the bungalow roof and veranda over the hedge from rls3_bungalow_gate",
+    "band": "B1",
+    "rule": "the hedge hides the ground floor but the gate shows the veranda; no tree in front of the gate"
+   }
+  ],
+  "wires": {
+   "what": "none overhead",
+   "rule": "no wires in RL-S3"
+  },
+  "parking": {
+   "what": "one or two cars inside the bungalow gate; none in the lane; M60 night: one parked car",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: name plates and house numbers on the gate pillars, warning and guard boards at the hut, lane notices; names from game/data/names/lutyens_compounds.json"
+  },
+  "trades": {
+   "_doc": "RL-S3 has no shopfront and no stall trade on its public side (a closed compound or a walled garden): nothing needs a room net card. Interiors come with their missions.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "kit_bungalow_veranda",
+    "veg_topiary_clipped"
+   ],
+   "shared": [],
+   "library": [
+    "wall_hedge",
+    "wall_compound",
+    "kit_gate_pier",
+    "plot_gate",
+    "plot_guard_hut",
+    "plot_gate_light",
+    "kit_notice",
+    "veg_tree_amaltas",
+    "veg_tree_arjun",
+    "veg_tree_jamun",
+    "veg_tree_neem",
+    "parked_sedan",
+    "plot_sign_green"
+   ],
+   "polish": [
+    "boom_barrier"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of Janpath (ring rls3_janpath) and of Amaltas Lane (ring rls3_lane), and once at the places. From rls3 day_p1 to day_p3, lutyens_compounds.md C7 to C10 and the layout study.",
+   "props": {
+    "janpath": {
+     "_doc": "per 100 m of both sides of Janpath",
+     "veg_tree_jamun": [
+      2,
+      4
+     ],
+     "veg_tree_neem": [
+      1,
+      3
+     ],
+     "wall_hedge": [
+      1,
+      3
+     ],
+     "lamp_street_pole": [
+      2,
+      4
+     ],
+     "wall_railing": [
+      1,
+      3
+     ],
+     "bus_stop": [
+      0,
+      1
+     ],
+     "plot_sign_green": [
+      0,
+      1
+     ]
+    },
+    "lane": {
+     "_doc": "per 100 m of both sides of Amaltas Lane",
+     "veg_tree_amaltas": [
+      3,
+      6
+     ],
+     "veg_tree_arjun": [
+      1,
+      3
+     ],
+     "wall_hedge": [
+      2,
+      4
+     ],
+     "wall_compound": [
+      1,
+      2
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "parked_sedan": [
+      0,
+      1
+     ]
+    },
+    "once": {
+     "rls3_guard": {
+      "plot_guard_hut": [
+       1,
+       1
+      ],
+      "plot_gate": [
+       1,
+       1
+      ],
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "kit_notice": [
+       1,
+       2
+      ],
+      "boom_barrier": [
+       0,
+       1
+      ]
+     },
+     "rls3_bungalow": {
+      "kit_bungalow_veranda": [
+       1,
+       1
+      ],
+      "veg_topiary_clipped": [
+       2,
+       6
+      ],
+      "kit_gate_pier": [
+       2,
+       2
+      ],
+      "plot_gate_light": [
+       1,
+       2
+      ],
+      "parked_sedan": [
+       1,
+       2
+      ],
+      "_note": "the house, the topiary at its gate, the lantern pillars and one or two cars inside"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-S3 rows",
+    "day": "rls3 day_p1 to day_p3 (2022): Janpath with a constable and a few walkers, the lane empty but for a gardener",
+    "dusk": "STAND-IN dusk_p1 (Kartavya Path in the evening, 2022)",
+    "night": "STAND-IN night_p1 (Kartavya Path wet at night, 2023): the M60 night, a guard and one parked car",
+    "vehicles": "Janpath traffic (cars, autos, buses); the lane: one car at most"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-S3: 4 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-S3)",
+   "board": "harness/data/benchmark.json views rls3_<view>_<day|dusk|night> (15) at hours 15, 19 and 22, each with zone RL-S3",
+   "target": "harness/data/target_board.json rls3_amaltas_lane_bungalow (zone RL-S3)",
+   "names": [
+    "rls3_top",
+    "rls3_lane_mouth",
+    "rls3_janpath_south",
+    "rls3_lane_tunnel",
+    "rls3_bungalow_gate"
+   ]
+  },
+  "landmarks": {},
+  "uses": "M60 (Amma: the driver collects her at the bungalow and drives to India Gate, RL-01), its start"
+ },
+ "rl04": {
+  "_doc": "The RL-04 zone study (P2-607, batch B8): Lodhi Garden corner, real (Lodhi Gardens, OSM way/80442502, Q2985076). Reach A. Owner pick (LANDMARKS_BY_DISTRICT.md 'Lodhi Garden and its tombs'): Bara Gumbad (OSM way/220693076, Q11914956, about 48 by 47 m with its mosque and guest hall, centre [-0.892, -2.199]) and Shish Gumbad (way/163779658, Q22077087, about 19 by 19 m, [-0.907, -2.121]) stand inside the box at their real spots; Sikandar Lodi's tomb (way/359512682, [-0.773, -1.839], 161 m north of the box) and Muhammad Shah Sayyid's tomb (way/243175581, [-1.091, -2.425], 175 m south) are in the garden outside it (listed under landmarks). The garden is on foot inside its walls (RL.json conflictsWithTheBake: a listed exception): the signed walk is the foot layer RL-L5 (from the corner gate [-1.2, -1.96] past the glazed dome and the big dome to Gate 1 on Lodhi Road, 410 m in the box; a design line the bake fits to the garden paths; where it crosses the Bara Gumbad footprint at [-0.88, -2.21] it goes round its plinth). The west wall stands on the colony road Amrita Shergil Lane (f738895057.1, open). Tiles -5_8 and -4_8 (box_km [-1.25, -0.75, -2.25, -2.0]), outside the pilot set. No drawn area: held in india_gate_kartavya_path.json until B8-RL04-F draws lodhi_garden_corner and moves it. The bake ignores this place. Respect: the Bara Gumbad mosque is shown as a building, no prayer is staged; the tombs are never climbed or damaged in play.",
+  "zone": "RL-04",
+  "task": "P2-607",
+  "made": "2026-11-28",
+  "study": "harness/design/areas/lodhi_garden_corner_layout_study.md (Plan [1] big dome and mosque, [2] glazed dome, [3] red wall, [4] lawns and palm walk, [5] Gate 1, [6] corner gate; P2-588); lodhi_garden_corner.md (photos C1 to C7); the block sheet row RL-04; target board rl04_lodhi_garden; RL.json footLayers RL-L5, gates and zones RL-04 and Z-LODHI; OSM ways 220693076, 163779658, 80442502 (frame.osm.pbf, projected with tools/geo/projection.ts)",
+  "corridor": {
+   "x": [
+    -1.25,
+    -0.75
+   ],
+   "y": [
+    -2.25,
+    -2.0
+   ],
+   "lengthM": 753,
+   "_note": "walkable length inside the box: the garden walk RL-L5 and the colony roads on the west wall"
+  },
+  "lines": {
+   "_doc": "Centre lines from final_network.json (signed and locked).",
+   "garden_walk": "footLayers RL-L5 [-1.2, -1.96] to [-1.06, -2.09] to [-0.93, -2.13] to [-0.88, -2.21] to [-0.93, -2.3] (on foot, a track)",
+   "wall_road": "Amrita Shergil Lane f738895057.1 [-1.23, -2.311] to [-1.108, -2.029] (6 m, open)",
+   "colony_links": "f28121486.1 and f1075051012.1 at the north-west corner (6 m, open)",
+   "backdrop": "colony lanes f28121486.0, f28121486.2, f264104068.0, f275449089.0 (shut at their mouths)"
+  },
+  "section": {
+   "_doc": "Every lane of RL-04 inside its box, and its foot layer.",
+   "lanes": [
+    {
+     "lane": "wall_road",
+     "pieces": [
+      "f738895057.1"
+     ],
+     "name": "Amrita Shergil Lane on the garden west wall (colony road, open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 305,
+     "tile": [
+      "-5_8"
+     ],
+     "photo": "rl04 night_p1 (2023-11-23, the long garden wall at dusk, the kind); wanted (online search): a dated day photo of the Lodhi Garden west wall on Amrita Shergil Marg",
+     "rows": [
+      {
+       "part": "east (garden)",
+       "photos": "a low wall with a railing, trees and hedges over it, the lawns behind"
+      },
+      {
+       "part": "west",
+       "photos": "bungalow hedges and walls of Amrita Shergil Marg"
+      }
+     ]
+    },
+    {
+     "lane": "colony_links",
+     "pieces": [
+      "f28121486.1",
+      "f1075051012.1"
+     ],
+     "name": "the colony road links at the north-west corner (open)",
+     "width_m": 6,
+     "access": {
+      "car": true,
+      "auto": true,
+      "scooter": true,
+      "foot": true
+     },
+     "in_box_m": 38,
+     "tile": [
+      "-5_8"
+     ],
+     "photo": "none: short links",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "hedges, the garden corner wall"
+      }
+     ]
+    },
+    {
+     "lane": "backdrop",
+     "pieces": [
+      "f28121486.0",
+      "f28121486.2",
+      "f264104068.0",
+      "f275449089.0"
+     ],
+     "name": "colony lanes shut at their mouths (backdrop)",
+     "width_m": 6,
+     "access": {
+      "car": false,
+      "auto": false,
+      "scooter": false,
+      "foot": false
+     },
+     "in_box_m": 327,
+     "tile": [
+      "-4_8",
+      "-5_8"
+     ],
+     "photo": "none: backdrop",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "hedges and shut gates"
+      }
+     ]
+    }
+   ],
+   "foot_layers": [
+    {
+     "layer": "RL-L5",
+     "name": "Garden walk past the tombs",
+     "kind": "track",
+     "width_m": 3,
+     "in_box_m": 410,
+     "tile": [
+      "-5_8",
+      "-4_8"
+     ],
+     "photo": "rl04 day_p1 (2019-11-17, the big dome across the lawn), day_p3 (2022-04-28, a paved path to the glazed dome)",
+     "rows": [
+      {
+       "part": "both",
+       "photos": "a paved path 2 to 3 m between mown lawns, clipped hedges and bushes, palms and shade trees, benches"
+      }
+     ]
+    }
+   ]
+  },
+  "plots": [
+   {
+    "id": "D1",
+    "side": "garden",
+    "x": [
+     -0.916,
+     -0.868
+    ],
+    "y": [
+     -2.223,
+     -2.175
+    ],
+    "what": "Bara Gumbad with its mosque and guest hall (the anchor)",
+    "buildings": "the big dome: a square gateway tomb of grey quartzite rubble with buff and red sandstone dressings, about 20 m to the top of its dome, a tall arched entrance on each face, small windows in two tiers; the mosque of five arches with three small domes and carved plaster, and the guest hall (mehman khana) on a raised court (lm_bara_gumbad)",
+    "frontage": "the raised court and its steps, the lawn round it, visitors on mats",
+    "trades": [],
+    "evidence": "OSM way/220693076; rl04 day_p1 (2019-11-17), day_p2 (2022-04-28, the facade), dusk_p2 (2025-10-11, the mosque arches)"
+   },
+   {
+    "id": "S1",
+    "side": "garden",
+    "x": [
+     -0.917,
+     -0.898
+    ],
+    "y": [
+     -2.131,
+     -2.111
+    ],
+    "what": "Shish Gumbad, the glazed dome tomb",
+    "buildings": "a square tomb about 19 m a side that reads as two storeys of arched niches, a dome with traces of blue glazed tiles, a band of blue tiles, on a low stepped base (kit_lodi_tomb, the square form with tiles)",
+    "frontage": "steps up to its door, a paved path, clipped bushes",
+    "trades": [],
+    "evidence": "OSM way/163779658; rl04 day_p3 (2022-04-28), dusk_p1 (2023-11-23)"
+   },
+   {
+    "id": "L1",
+    "side": "garden",
+    "x": [
+     -1.15,
+     -0.75
+    ],
+    "y": [
+     -2.25,
+     -2.0
+    ],
+    "what": "the lawns, the palm walk and the tree groves",
+    "buildings": "none: mown lawns, clipped hedges and shrubs, tall palms, neem, shade trees, benches on the walk",
+    "frontage": "the garden walk RL-L5",
+    "trades": [],
+    "evidence": "lodhi_garden_corner.md C4 (2019-02-12, palms and clipped hedges); rl04 day_p1"
+   },
+   {
+    "id": "W1",
+    "side": "west",
+    "x": [
+     -1.23,
+     -1.09
+    ],
+    "y": [
+     -2.31,
+     -2.0
+    ],
+    "what": "the garden west wall on Amrita Shergil Lane",
+    "buildings": "a low wall about 1.2 m with a black railing on it, trees over it; the battlemented red sandstone wall with arched niches belongs to the Sikandar Lodi enclosure (north, outside the box)",
+    "frontage": "a grass verge, a few parked cars",
+    "trades": [],
+    "evidence": "layout study [3]; rl04 night_p1 (2023-11-23, the enclosure wall, the kind)"
+   },
+   {
+    "id": "G1",
+    "side": "north-west",
+    "x": [
+     -1.21,
+     -1.13
+    ],
+    "y": [
+     -2.0,
+     -1.95
+    ],
+    "what": "the corner gate approach (the gate itself at [-1.2, -1.96] is 40 m north of the box)",
+    "buildings": "gate pillars, a board with the garden hours and rules, coconut water and snack carts outside",
+    "frontage": "the walk starts here",
+    "trades": [],
+    "evidence": "RL.json gates 'Lodhi Garden, corner gate'; layout study [6], Kiosks"
+   }
+  ],
+  "anchors": {
+   "_doc": "The block sheet anchor of RL-04: the big dome among the trees; the glazed dome is its second place.",
+   "big_dome": {
+    "plot": "D1",
+    "at": [
+     -0.892,
+     -2.199
+    ],
+    "world": [
+     -270.4,
+     2666.2
+    ],
+    "note": "Bara Gumbad at its OSM footprint centre (way/220693076, Q11914956); views rl04_big_dome, rl04_lawn_south, rl04_two_domes",
+    "osm": "way/220693076",
+    "wikidata": "Q11914956"
+   },
+   "glazed_dome": {
+    "plot": "S1",
+    "at": [
+     -0.907,
+     -2.121
+    ],
+    "world": [
+     -285.4,
+     2588.2
+    ],
+    "note": "Shish Gumbad at its OSM footprint centre (way/163779658, Q22077087); views rl04_glazed_dome, rl04_two_domes",
+    "osm": "way/163779658",
+    "wikidata": "Q22077087"
+   }
+  },
+  "sightlines": [
+   {
+    "id": "big_dome_across_lawn",
+    "what": "the big dome and the mosque from rl04_big_dome and rl04_lawn_south",
+    "band": "the lawn 20 to 60 m round D1",
+    "rule": "open lawn to the plinth; trees frame the dome, none in front of its entrance arch"
+   },
+   {
+    "id": "two_domes",
+    "what": "both domes over the trees from rl04_two_domes",
+    "band": "bearing 95 to 125 from [-1.06, -2.09]",
+    "rule": "both dome tops visible over the crowns; palms in front are allowed, a building is not"
+   },
+   {
+    "id": "respect",
+    "what": "the Bara Gumbad mosque",
+    "band": "D1",
+    "rule": "shown as a building; no prayer staged; no light show on it at night (the garden is dark)"
+   }
+  ],
+  "wires": {
+   "what": "none in the garden; a few on poles on the colony road",
+   "rule": "no wires over the lawns"
+  },
+  "parking": {
+   "what": "none inside; cars on the verge of Amrita Shergil Lane and at the gates",
+   "evidence": "layout study Parking"
+  },
+  "signage": {
+   "scripts": "Hindi and English",
+   "mix": "the layout study mix: 35 percent rules and gate boards, 30 percent plant labels, 25 percent heritage boards (asi_board), 10 percent bench plaques; names from game/data/names/lodhi_garden_corner.json"
+  },
+  "trades": {
+   "_doc": "RL-04 has no shopfront: the coconut water and snack carts stand outside the corner gate (north of the box) and the cafe and nursery at another gate; the carts are props (cart_coconut, plot_cart_icecream), not room nets.",
+   "rows": []
+  },
+  "delta": {
+   "batch": "b8_delta",
+   "props": [
+    "lm_bara_gumbad",
+    "kit_lodi_tomb",
+    "veg_topiary_clipped"
+   ],
+   "shared": [
+    "veg_palm",
+    "asi_board",
+    "wall_arcade_niches"
+   ],
+   "library": [
+    "veg_bush_hedge",
+    "veg_tree_neem",
+    "veg_tree_arjun",
+    "veg_bush_bougainvillea",
+    "wall_compound",
+    "kit_notice",
+    "parked_sedan",
+    "animal_street_dog",
+    "plot_cart_icecream"
+   ],
+   "polish": [
+    "lamp_mushroom_post",
+    "cart_coconut"
+   ]
+  },
+  "per100m": {
+   "_doc": "Prop counts per 100 m of both sides of the garden walk (ring rl04_walk) and of the garden side of the wall road (ring rl04_wall_road), and once at the places. From rl04 day_p1 to day_p3, lodhi_garden_corner.md C4 and the layout study.",
+   "props": {
+    "walk": {
+     "_doc": "per 100 m of both sides of the garden walk RL-L5",
+     "veg_palm": [
+      2,
+      6
+     ],
+     "veg_tree_neem": [
+      1,
+      4
+     ],
+     "veg_tree_arjun": [
+      0,
+      2
+     ],
+     "veg_bush_hedge": [
+      4,
+      10
+     ],
+     "veg_topiary_clipped": [
+      0,
+      4
+     ],
+     "veg_bush_bougainvillea": [
+      0,
+      2
+     ],
+     "plot_bench": [
+      1,
+      3
+     ],
+     "dustbin_street": [
+      0,
+      1
+     ],
+     "kit_notice": [
+      0,
+      1
+     ],
+     "lamp_mushroom_post": [
+      1,
+      3
+     ],
+     "animal_street_dog": [
+      0,
+      1
+     ]
+    },
+    "wall_road": {
+     "_doc": "per 100 m of Amrita Shergil Lane, the garden side",
+     "wall_compound": [
+      1,
+      3
+     ],
+     "wall_railing": [
+      1,
+      3
+     ],
+     "veg_tree_neem": [
+      2,
+      4
+     ],
+     "lamp_street_pole": [
+      1,
+      3
+     ],
+     "parked_sedan": [
+      0,
+      4
+     ]
+    },
+    "once": {
+     "rl04_big_dome": {
+      "lm_bara_gumbad": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "veg_palm": [
+       2,
+       4
+      ],
+      "plot_bench": [
+       1,
+       3
+      ],
+      "_note": "the big dome, mosque and guest hall on their court, the ASI board at the court steps"
+     },
+     "rl04_glazed_dome": {
+      "kit_lodi_tomb": [
+       1,
+       1
+      ],
+      "asi_board": [
+       1,
+       1
+      ],
+      "veg_topiary_clipped": [
+       2,
+       6
+      ],
+      "_note": "the glazed dome tomb, its board, clipped bushes on its path"
+     }
+    }
+   },
+   "life": {
+    "_doc": "life evidence for zone_views.json RL-04 rows",
+    "day": "rl04 day_p1 (2019-11-17 14:57: visitors on mats on the lawn), lodhi_garden_corner.md C4 (2019-02-12 13:55)",
+    "dusk": "rl04 dusk_p1, dusk_p2 (2023 17:37, 2025 17:53): the evening walkers",
+    "night": "rl04 night_p1 (2023-11-23 17:56, dark): the garden near empty, the gates shut at 20:00 (schedule lutyens)",
+    "vehicles": "none inside; cars on the wall road",
+    "dawn": "the morning walk 5 to 8 (layout study): joggers, yoga groups; a 6:10 mark"
+   }
+  },
+  "views": {
+   "record": "harness/data/zone_views.json RL-04: 7 eye views and 1 top view at 320 m, each on walkable or drivable ground (node tools/plots/zone_ground.mjs --zone RL-04)",
+   "board": "harness/data/benchmark.json views rl04_<view>_<day|dusk|night> (24) at hours 15, 19 and 22, each with zone RL-04",
+   "target": "harness/data/target_board.json rl04_lodhi_garden (zone RL-04)",
+   "names": [
+    "rl04_top",
+    "rl04_big_dome",
+    "rl04_glazed_dome",
+    "rl04_two_domes",
+    "rl04_corner_walk",
+    "rl04_lawn_south",
+    "rl04_wall_road",
+    "rl04_gate_lane"
+   ]
+  },
+  "landmarks": {
+   "sikandar_lodi_tomb": "owner pick (Lodhi Garden and its tombs), outside the box: the octagonal tomb of Sikandar Lodi in its battlemented walled enclosure (OSM way/359512682, Q21475086, [-0.773, -1.839]), 161 m north of the box in Z-LODHI; built from kit_lodi_tomb (the octagonal form) and wall_arcade_niches on the rough pass of the garden ground (P2-557 kind) or a later RL-04 widening; until then the Z-LODHI ground carries trees only",
+   "muhammad_shah_tomb": "owner pick (Lodhi Garden and its tombs), outside the box: the octagonal tomb of Muhammad Shah Sayyid (OSM way/243175581, Q11947897, [-1.091, -2.425]), 175 m south of the box near Gate 1; the same kit and pass",
+   "athpula": "candidate, outside the box: Athpula, the eight-pier bridge (OSM way/275400778, [-0.643, -1.821]) over the garden stream, 181 m north-east",
+   "edge_items": "Lutyens junction and Akbar Road (the RL roads north of the garden) and the Safdarjung Road roundabout (RL.json interchanges [-1.637, -2.339], a roundabout with slips) lie about 370 to 400 m from the box: structures signed by the map, nothing to add here"
+  },
+  "uses": "Stamp. Atmosphere. A 6:10 mark (block sheet). No mission; free roam on foot."
+ },
+ "b8_delta": {
+  "_doc": "The one delta list of batch B8 for RL-S1, RL-S2, RL-S3 and RL-04 (P2-607). props: at most 6 kinds the plots want that the library lacks (harness/data/asset_library.json kinds), each with its planned source; they go through intake in the B8 props round with one critic batch (plan_B8.json B8-PROPS). shared: kinds already planned by another delta (pd02.delta in chandni_chowk_main.json, b6_delta and b7_delta in ito.json); nothing new to make here. library: kinds the plots want that the library has but asset set PD-01 does not (nothing to make). polish: the rest, rows for the golden polish batch P2-308 or the vehicle lane. Every photo is found online (owner 2026-11-28); a missing one is a labelled stand-in. The bake ignores this object (no zone field).",
+  "batch": "B8",
+  "task": "P2-607",
+  "zones": [
+   "RL-S1",
+   "RL-S2",
+   "RL-S3",
+   "RL-04"
+  ],
+  "props": [
+   {
+    "kind": "lm_bara_gumbad",
+    "source": "code_model",
+    "new": true,
+    "photos": "rl04 day_p1 (2019-11-17, across the lawn), day_p2 (2022-04-28, the facade close), dusk_p2 (2025-10-11, the mosque arches)",
+    "for": "B8-RL04-A",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "Bara Gumbad (1490s): a square gateway tomb of grey quartzite rubble with buff and red sandstone bands, about 20 m to the top of a plain dome on a drum, a tall pointed arch with a smaller arch inside on each face, two tiers of small windows, carved plaster in the arch heads; the mosque beside it (five arches, three small domes, rich carved plaster, a raised court) and the guest hall opposite, all on one raised court; at its OSM footprint way/220693076"
+   },
+   {
+    "kind": "kit_lodi_tomb",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rl04 day_p3 (2022-04-28, Shish Gumbad), dusk_p1 (2023-11-23); rls2 night_p1 (2012-09-30, a tomb by the club pool, form only)",
+    "for": "B8-RL04-A, B8-RLS2-A",
+    "zones": [
+     "RL-04",
+     "RL-S2"
+    ],
+    "what": "a Lodi era tomb from parameters: plan square (13 to 20 m a side) or octagonal (an arcade round the chamber, Sikandar Lodi and Muhammad Shah), a stepped plinth, one or two tiers of pointed arched niches, a drum and dome, optional chhatris at the corners, optional blue glazed tile bands (Shish Gumbad); grey rubble with buff and red sandstone dressings; Shish Gumbad (way/163779658) and the golf course tomb (way/1394471611) first"
+   },
+   {
+    "kind": "kit_club_portico",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls1 day_p1 (2017-12-02, the Gymkhana portico, building unchanged); day_p3 (2022-06-03, a cream colonnade, stand-in)",
+    "for": "B8-RLS1-A",
+    "zones": [
+     "RL-S1"
+    ],
+    "what": "a white colonial club front: a long one storey block 5 to 6 m with a parapet and a portico on four (2 to 6) round columns about 7 m high with a flat entablature, steps, a cream and white plaster finish; parameters front length, column count, portico depth"
+   },
+   {
+    "kind": "kit_bungalow_veranda",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls3 day_p1 (2022-09-10, a Lutyens bungalow wall and forecourt, stand-in); lutyens_compounds.md C6 (2022-09-10, the rooms inside, for M60); wanted (online search): a dated photo of a Lutyens bungalow front behind its gate",
+    "for": "B8-RLS3-A",
+    "zones": [
+     "RL-S3"
+    ],
+    "what": "a single storey white plastered Lutyens bungalow 5 to 6 m high: a deep veranda on square or round columns across the front, tall windows with green shutters, a flat roof with a parapet and two chimneys, staff quarters as a low back wing; parameters width (25 to 45 m), veranda bays, chimneys"
+   },
+   {
+    "kind": "golf_turf_set",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls2 day_p1 (2022-03-25, the eighth hole fairway), day_p3 (2010-01-13, a flag in fog)",
+    "for": "B8-RLS2-F",
+    "zones": [
+     "RL-S2"
+    ],
+    "what": "golf ground from data: fairway mowing stripes, a close-mown green with a hole flag and pin, sand bunkers with raked edges, tee boxes with markers and a hole board; ground decals and low meshes over the terrain; parameters per hole"
+   },
+   {
+    "kind": "veg_topiary_clipped",
+    "source": "code_parametric",
+    "new": true,
+    "photos": "rls3 day_p1 (2022-09-10, the topiary and hedge word); rl04 day_p3 (2022-04-28, clipped bushes on the path)",
+    "for": "B8-RLS3-D, B8-RL04-D, B8-RLS1-D",
+    "zones": [
+     "RL-S1",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "clipped shrubs from parameters: balls, cones, low boxes and a hedge word (rls3 day_p1), murraya and duranta green, on a lawn or in a pot; parameters shape, size 0.5 to 2 m"
+   }
+  ],
+  "shared": [
+   {
+    "kind": "veg_palm",
+    "planned": "pd02.delta (chandni_chowk_main.json)",
+    "zones": [
+     "RL-04",
+     "RL-S1"
+    ],
+    "what": "the tall palms of the Lodhi Garden walk (lodhi_garden_corner.md C4) and the potted palms at the club portico"
+   },
+   {
+    "kind": "asi_board",
+    "planned": "ito.json b6_delta",
+    "zones": [
+     "RL-04",
+     "RL-S2"
+    ],
+    "what": "the ASI boards at Bara Gumbad, Shish Gumbad and the fairway tomb"
+   },
+   {
+    "kind": "wall_arcade_niches",
+    "planned": "ito.json b7_delta",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "the battlemented red sandstone enclosure wall with arched niches (Sikandar Lodi, rl04 night_p1), and the Bara Gumbad court plinth; a crenellated top parameter"
+   }
+  ],
+  "library": [
+   {
+    "kind": "wall_hedge",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S3"
+    ],
+    "what": "clipped hedges 2 to 3 m over the compound walls"
+   },
+   {
+    "kind": "wall_compound",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "white plastered compound walls, the course wall and the garden west wall"
+   },
+   {
+    "kind": "kit_gate_pier",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "red brick or white gate pillars"
+   },
+   {
+    "kind": "plot_gate",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "black iron gates"
+   },
+   {
+    "kind": "plot_guard_hut",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "guard huts at the gates and the lane mouth"
+   },
+   {
+    "kind": "plot_lamp_lantern",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2"
+    ],
+    "what": "lanterns on the gate pillars"
+   },
+   {
+    "kind": "plot_gate_light",
+    "source": "code_model",
+    "zones": [
+     "RL-S3"
+    ],
+    "what": "the lantern at the bungalow gate"
+   },
+   {
+    "kind": "plot_sign_green",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "green road and name boards (lutyens_compounds.md C8, C9)"
+   },
+   {
+    "kind": "kit_notice",
+    "source": "code_model",
+    "zones": [
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "guard and lane notices, garden rule boards and plant labels"
+   },
+   {
+    "kind": "veg_tree_neem",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "neem over the roads, the course edge and the lawns"
+   },
+   {
+    "kind": "veg_tree_jamun",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3"
+    ],
+    "what": "jamun on the Lutyens roads"
+   },
+   {
+    "kind": "veg_tree_arjun",
+    "source": "code_model",
+    "zones": [
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "arjun in the tree belts and the lane"
+   },
+   {
+    "kind": "veg_tree_amaltas",
+    "source": "code_model",
+    "zones": [
+     "RL-S3"
+    ],
+    "what": "amaltas over Amaltas Lane (yellow in May)"
+   },
+   {
+    "kind": "veg_bush_hedge",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "the clipped hedges of the garden walk"
+   },
+   {
+    "kind": "veg_bush_bougainvillea",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "bougainvillea at the garden beds"
+   },
+   {
+    "kind": "parked_sedan",
+    "source": "code_model",
+    "zones": [
+     "RL-S1",
+     "RL-S2",
+     "RL-S3",
+     "RL-04"
+    ],
+    "what": "club and bungalow cars, cars on the wall road"
+   },
+   {
+    "kind": "parked_suv",
+    "source": "code_model",
+    "zones": [
+     "RL-S1"
+    ],
+    "what": "members' cars in the club forecourt"
+   },
+   {
+    "kind": "animal_street_dog",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "a garden dog on the lawn"
+   },
+   {
+    "kind": "plot_cart_icecream",
+    "source": "code_model",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "the snack and ice cream carts at the garden gates"
+   }
+  ],
+  "polish": [
+   {
+    "kind": "flag_pole_club",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-S1"
+    ],
+    "what": "a white flagpole about 10 m with the national flag in the club forecourt (rls1 day_p1); until then none"
+   },
+   {
+    "kind": "boom_barrier",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-S1",
+     "RL-S3"
+    ],
+    "what": "a striped boom at the guard hut; until then plot_gate carries the closure"
+   },
+   {
+    "kind": "golf_cart",
+    "source": "code_model",
+    "for": "P2-308 polish batch (or the vehicle lane)",
+    "zones": [
+     "RL-S2"
+    ],
+    "what": "a white two seat golf cart at the club house and on the course paths"
+   },
+   {
+    "kind": "lamp_mushroom_post",
+    "source": "code_parametric",
+    "for": "P2-308 polish batch",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "short garden path lamps (also on b7_delta polish); cc_lamp_heritage stands in; the garden is dark after 20:00"
+   },
+   {
+    "kind": "cart_coconut",
+    "source": "code_model",
+    "for": "P2-308 polish batch (life)",
+    "zones": [
+     "RL-04"
+    ],
+    "what": "a green coconut water cart with a chopper at the garden gate; plot_cart_icecream stands in"
+   }
+  ],
+  "trades_new": [],
+  "_trades": "No zone of B8 has a shopfront trade: the club, the course and the bungalow are closed compounds and Lodhi Garden is a walled garden (its carts are props outside the gates). Nothing needs a new room net card; the interiors come with their missions (P3-014)."
+ }
 }

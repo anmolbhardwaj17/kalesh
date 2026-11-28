@@ -41,3 +41,7 @@ Input for the zone sheet of RL-S2 (batch in `harness/design/ZONE_BATCHES.md`). A
 ## Checkable facts
 
 Not written yet. The zone sheet writes `rajdhani_golf_club_layout_facts.json` and adds the drawn area to `harness/data/areas/areas.geojson`. This file is named `rajdhani_golf_club_layout_study.md`, not `rajdhani_golf_club_layout.md`, on purpose: the study gate counts every `*_layout.md` as a study that needs a facts file and a drawn area. Rename it when the zone sheet adds both.
+
+## Zone sheet check (P2-607, 2026-11-28)
+
+Checked against final_network.json, RL.json and the OSM extract. The block sheet box (x 0.5 to 1.0) holds no walkable or drivable piece; the gate [1] (RL.json [1.083, -1.82]) and the veranda place [2] ([1.075, -1.845]) stand on Lala Lajpat Rai Path (R0357, R0796, R0358, 6.8 m one way) at x 1.07 to 1.09, inside the RL.json zone ring, so the zone record box runs to x 1.1. The seventh fairway tomb [3] is the real unnamed tomb of the course, OSM way/1394471611 (about 13 by 18 m) at [0.647, -1.972], inside the box; Lal Bangla (way/1394167948) is 358 m north on the course. The club house stands 40 m or more in from the gate. The place is rls2 of india_gate_kartavya_path.json until B8-RLS2-F draws this area; facts rls2_*; fixed views zone_views.json RL-S2; plan harness/state/plan_B8.json.

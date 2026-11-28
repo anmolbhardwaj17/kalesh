@@ -8279,10 +8279,8 @@
    "zones": [
     "RL-04"
    ],
-   "areas": [
-    "lodhi_garden_corner"
-   ],
-   "note": "Own target of RL-04 (P2-588). Photographed from public ground; no prayer is shown. The night photo is one dark frame at 17:56 in November.",
+   "areas": [],
+   "note": "Own target of RL-04 (P2-588). Photographed from public ground; no prayer is shown. The night photo is one dark frame at 17:56 in November. The study: india_gate_kartavya_path.json place rl04 (P2-607); areas empty so the holding area lends it no frames.",
    "lights": {
     "day": {
      "frames": [
@@ -8505,10 +8503,8 @@
    "zones": [
     "RL-S1"
    ],
-   "areas": [
-    "lutyens_compounds"
-   ],
-   "note": "Own target of RL-S1 (P2-588). Invented place (inspired by Delhi Gymkhana). The Gymkhana photo is 2017 (building unchanged); the gate photos are the Chelmsford Club, a stand-in; the courtyard is Hyderabad House, a stand-in. No dusk or night photo found.",
+   "areas": [],
+   "note": "Own target of RL-S1 (P2-588). Invented place (inspired by Delhi Gymkhana). The Gymkhana photo is 2017 (building unchanged); the gate photos are the Chelmsford Club, a stand-in; the courtyard is Hyderabad House, a stand-in. No dusk or night photo found. The study: india_gate_kartavya_path.json place rls1 (P2-607); areas empty so the holding area lends it no frames and it lends RL-01 none. Dusk and night carry labelled stand-ins until an online search finds dated photos.",
    "lights": {
     "day": {
      "frames": [
@@ -8599,10 +8595,110 @@
      ]
     },
     "dusk": {
-     "open": "A labelled stand-in until a dated online photo is found (searched Commons 2026-11-28; the owner takes no photos). Club lamps at dusk are taken from the Kartavya Path lamps of RL-H1."
+     "wanted": "A dated dusk photo of the Delhi Gymkhana portico or a Lutyens club gate (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "rls1_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A long street at dusk with lamps: the bar for the lamp rows and the low sun.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls1_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue: the bar for the width and the rows of trees at dusk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls1_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-H1/dusk_p1_path-sunset-axis.jpg",
+       "title": "Kartavya Path in the evening in New Delhi 05.jpg",
+       "date": "2022-09-12",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kartavya_Path_in_the_evening_in_New_Delhi_05.jpg",
+       "why": "STAND-IN for the light only (P2-607): Kartavya Path at 17:30 (2022), 2.3 km north-east in the same Lutyens belt; here the club lamps and the portico lights come on over a quiet forecourt and the hedge goes dark first.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "f02dd1644c4621afc3eac48b947b54f38d96ec67b0638fe9eba26152bfb957cf",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     },
     "night": {
-     "open": "A labelled stand-in until a dated online photo is found (searched Commons 2026-11-28; the owner takes no photos). A lit gala front is taken from the lit blocks of RL-02."
+     "wanted": "A dated night photo of a lit Lutyens club front (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "rls1_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A lit night crossing: the bar for the lit road in front of the blocks.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c44a9bd48d807f8a96e4e09d4dfc535ab532810458200ddead1ba0826084bbd6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls1_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "A city at night from above: the bar for the lit Central Vista from the top.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "acc54efaee272c6bb51d1871bf1132cb43d3f75981ea66aff80c7596df9f0db7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls1_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-02/night_p1_north-south-block-lit.jpg",
+       "title": "Raisina Hills, Which Houses India's President.jpg",
+       "date": "2019-04-14",
+       "author": "Apurv013",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Raisina_Hills,_Which_Houses_India's_President.jpg",
+       "why": "STAND-IN for the light only (P2-607): the lit Raisina blocks at night (2019); here a gala night: the white portico floodlit warm, lanterns on the gate pillars, drivers by their cars, the road dark under the trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "097946608fb683edaae3c689f3179dd3cab712a55030a7d41b489b8df11f4db0",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     }
    }
   },
@@ -8614,10 +8710,8 @@
    "zones": [
     "RL-S3"
    ],
-   "areas": [
-    "lutyens_compounds"
-   ],
-   "note": "Own target of RL-S3 (P2-588). Invented place, photographed at Lutyens bungalow road stand-ins (Janpath, Ashoka Road, a bungalow museum on Safdarjung Road). The photos were taken at 16:31 to 17:44, bright daylight. No dusk or night photo found.",
+   "areas": [],
+   "note": "Own target of RL-S3 (P2-588). Invented place, photographed at Lutyens bungalow road stand-ins (Janpath, Ashoka Road, a bungalow museum on Safdarjung Road). The photos were taken at 16:31 to 17:44, bright daylight. No dusk or night photo found. The study: india_gate_kartavya_path.json place rls3 (P2-607); areas empty so the holding area lends it no frames and it lends RL-01 none. Dusk and night carry labelled stand-ins until an online search finds dated photos.",
    "lights": {
     "day": {
      "frames": [
@@ -8708,10 +8802,110 @@
      ]
     },
     "dusk": {
-     "open": "A labelled stand-in until a dated online photo is found (searched Commons 2026-11-28; the owner takes no photos). The evening lane is taken from the dusk frames of RL-H1 until then."
+     "wanted": "A dated dusk photo of a Lutyens bungalow lane (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "rls3_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/02_vinewood-street-dusk_gta.jpg",
+       "game": "GTA V",
+       "shot": "02",
+       "why": "A long street at dusk with lamps: the bar for the lamp rows and the low sun.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "cf3731edca077948b77b15c8c184f96a29431d2fa199dc04977b7cb1399adcb2",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls3_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/09_wide-avenue_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "09",
+       "why": "A wide avenue: the bar for the width and the rows of trees at dusk.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "af150f6d8cf14f458adc4615ef6a011b91e44a11c8780e30e6b52a4dd66cf502",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls3_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-H1/dusk_p2_path-name-board-bollards.jpg",
+       "title": "Kartavya Path in the evening in New Delhi 09.jpg",
+       "date": "2022-09-12",
+       "author": "Pinakpani",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Kartavya_Path_in_the_evening_in_New_Delhi_09.jpg",
+       "why": "STAND-IN for the light only (P2-607): Kartavya Path in the evening (2022), bollards and a road board in the Lutyens belt; here the lane under its trees goes dark before the sky, one lantern at the bungalow gate.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "79c49a31e268b0486696c6cb5ea69d2643e4a41215559490894fe946e088d260",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     },
     "night": {
-     "open": "A labelled stand-in until a dated online photo is found (searched Commons 2026-11-28; the owner takes no photos). Lane lamps under big trees: none found."
+     "wanted": "A dated night photo of a Lutyens bungalow lane with its lamps (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "rls3_night_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/24_wet-night-crossing_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "24",
+       "why": "A wet night road with reflections: the bar for the wet black carriageway.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "c44a9bd48d807f8a96e4e09d4dfc535ab532810458200ddead1ba0826084bbd6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls3_night_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/23_city-night-above_gta.jpg",
+       "game": "GTA V",
+       "shot": "23",
+       "why": "A city lit at night from above: the bar for the lit axis seen from the top.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "acc54efaee272c6bb51d1871bf1132cb43d3f75981ea66aff80c7596df9f0db7",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls3_night_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-H1/night_p1_path-wet-night.jpg",
+       "title": "PXL 20231127 142319433 India Gate at Night Kartavya Path, New Delhi, Delhi 110001 07.jpg",
+       "date": "2023-11-27",
+       "author": "Sourabh.biswas003",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:PXL_20231127_142319433_India_Gate_at_Night_Kartavya_Path,_New_Delhi,_Delhi_110001_07.jpg",
+       "why": "STAND-IN for the light only (P2-607): Kartavya Path wet at night (2023), lamp pools on dark asphalt; here a few lamps under big trees, the guard hut bulb, the bungalow veranda light, the M60 night.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "3897ecd0f133b31879a18bce99e72485e3678b19d29c6817cca244ba9f92e278",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     }
    }
   },
@@ -8723,10 +8917,8 @@
    "zones": [
     "RL-S2"
    ],
-   "areas": [
-    "rajdhani_golf_club"
-   ],
-   "note": "Own target of RL-S2 (P2-588). Invented place (inspired by the Delhi Golf Club). Four of the five photos are from 2007 to 2012 and are marked old; the course and the club house are unchanged in form.",
+   "areas": [],
+   "note": "Own target of RL-S2 (P2-588). Invented place (inspired by the Delhi Golf Club). Four of the five photos are from 2007 to 2012 and are marked old; the course and the club house are unchanged in form. The study: india_gate_kartavya_path.json place rls2 (P2-607); areas empty so the holding area lends it no frames and it lends RL-01 none. Dusk carries a labelled stand-in.",
    "lights": {
     "day": {
      "frames": [
@@ -8817,7 +9009,57 @@
      ]
     },
     "dusk": {
-     "open": "A labelled stand-in until a dated online photo is found (searched Commons 2026-11-28; the owner takes no photos). Nearest: the tomb at night."
+     "wanted": "A dated dusk photo of the Delhi Golf Club course or a tomb on it (online search; none free on Commons, searched 2026-11-28).",
+     "frames": [
+      {
+       "id": "rls2_dusk_g1",
+       "kind": "game",
+       "file": "harness/design/reference/games/13_cottage-park-edge_gta.jpg",
+       "game": "GTA V",
+       "shot": "13",
+       "why": "A park edge at low light: the bar for the lawn edge and trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6d3499ed03b9203f324f9a8628aa3dc78461cd85074df8420363f90797d9dee6",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls2_dusk_g2",
+       "kind": "game",
+       "file": "harness/design/reference/games/15_golden-gate-park-lake_wd2.jpg",
+       "game": "Watch Dogs 2",
+       "shot": "15",
+       "why": "A park with water in soft light: the bar for the dusk light on trees.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "993811b559193fcdad796b4bb81544af8d30508ad6605ea99c2864f19ece575e",
+        "inbox": "mmwzcw9lj"
+       }
+      },
+      {
+       "id": "rls2_dusk_p1",
+       "kind": "photo",
+       "file": "harness/design/target/RL-04/dusk_p1_tomb-door-dusk.jpg",
+       "title": "Shiish Gumbad.jpg",
+       "date": "2023-11-23",
+       "author": "Akashsingh2735",
+       "lic": "CC BY-SA 4.0",
+       "source": "https://commons.wikimedia.org/wiki/File:Shiish_Gumbad.jpg",
+       "why": "STAND-IN for the light only (P2-607): the glazed dome tomb in Lodhi Garden at 17:37 (2023), 1.8 km west, a Lodi tomb of the same kind as the one on the seventh fairway; here the fairway grass goes grey-green and the tree belts dark.",
+       "signed": {
+        "words": "bro i dont have to sign anything u mentioend in notice, u have photos and all right, then its approved",
+        "date": "2026-11-27",
+        "by": "orchestrator",
+        "sha256": "6f713f2272d721f1ed070aefd0564368c6bf0e4396f37b6ad25e2e6d538dbc43",
+        "inbox": "mmwzcw9lj"
+       }
+      }
+     ]
     },
     "night": {
      "frames": [

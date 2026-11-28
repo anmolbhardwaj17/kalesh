@@ -1,0 +1,409 @@
+{
+ "_doc": "Draft plan of batch B8 (RL-S1 Rajdhani Gymkhana, RL-S2 Rajdhani Golf Club, RL-S3 the bungalow on Amaltas Lane, RL-04 Lodhi Garden corner) by the recipe of harness/design/ZONE_BATCHES.md, written by the zone sheets P2-607 for the planner to add two batches ahead. Studies: harness/data/blueprints/india_gate_kartavya_path.json places rls1, rls2, rls3, rl04 and the batch delta b8_delta, held there (the one drawn Lutyens area; its blueprint draws the hexagon lawns, so studygate prints READY for all four, but the places add nothing to the bake) until the fronts tasks draw lutyens_compounds (RL-S1 and RL-S3, one area, B8-RLS1-F), rajdhani_golf_club (B8-RLS2-F) and lodhi_garden_corner (B8-RL04-F) and move them. Pilot set: none of the four is in it, so the fronts tasks wait for P2-581 (Lutyens beyond the pilot) and P2-213. Mission sets RL-S1, RL-S2, RL-S3: fronts, anchor, then dressing and life in one task each (like IT-S1 in B6); their interiors come with M19, M22, M35, M59 and M60 (P3-014). RL-04 is reach A: fronts, anchor, dressing, life. RL-S2: the zone record box is widened east to x 1.1 to hold the gate road (decisions.md 2026-11-28). RL-04: the garden walk is the foot layer RL-L5 (zone_views walk_layers, zone_ground.mjs). Target frames: RL-S1 and RL-S3 dusk and night and RL-S2 dusk carry labelled stand-ins with wanted lines (online search only). Owner pick Lodhi Garden and its tombs: Bara Gumbad and Shish Gumbad at their OSM spots in B8-RL04-A; Sikandar Lodi's and Muhammad Shah Sayyid's tombs are outside the box (rl04.landmarks). Fixes after the checkpoint are not planned here (FAST BUILD: one round). Fixed views: harness/data/zone_views.json RL-S1, RL-S2, RL-S3, RL-04; board views rls1_, rls2_, rls3_, rl04_<view>_<light> in harness/data/benchmark.json.",
+ "batch": "B8",
+ "task": "P2-607",
+ "made": "2026-11-28",
+ "zones": [
+  "RL-S1",
+  "RL-S2",
+  "RL-S3",
+  "RL-04"
+ ],
+ "estimate_h": {
+  "props": [
+   2.5,
+   3.5
+  ],
+  "per_zone": {
+   "fronts_with_new_area": [
+    2.5,
+    3.5
+   ],
+   "anchor": [
+    1.5,
+    3.25
+   ],
+   "dressing": [
+    1.5,
+    2.5
+   ],
+   "life": [
+    1.5,
+    2.5
+   ]
+  },
+  "set_zones": {
+   "fronts": [
+    1.5,
+    2.5
+   ],
+   "anchor": [
+    1.5,
+    3
+   ],
+   "dressing_and_life": [
+    1.5,
+    2.5
+   ]
+  },
+  "lights": [
+   1.5,
+   2.5
+  ],
+  "gate": [
+   2.5,
+   3.5
+  ],
+  "_note": "from the PD-02 pace and the B6, B11 and B24 plans; the RL-04 anchor is a signature landmark (Bara Gumbad with its mosque, about PD-02 Sis Ganj cost) plus a kit tomb; RL-S3 fronts reuse the lutyens_compounds area drawn by B8-RLS1-F"
+ },
+ "tasks": [
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-PROPS",
+   "type": "prop",
+   "title": "B8 delta props round: Bara Gumbad, the Lodi tomb kit, the club portico, the bungalow veranda, the golf turf set and clipped topiary, one critic batch",
+   "desc": "Batch B8 props round (ZONE_BATCHES.md recipe: one round of delta props through intake, scored in one critic batch). The six kinds of harness/data/blueprints/india_gate_kartavya_path.json b8_delta.props by their what lines and photos: lm_bara_gumbad (code_model, with its mosque and guest hall on one court, at OSM way/220693076), kit_lodi_tomb (code_parametric, square and octagonal, tiles on or off; Shish Gumbad and the golf course tomb first), kit_club_portico (code_parametric), kit_bungalow_veranda (code_parametric), golf_turf_set (code_parametric), veg_topiary_clipped (code_parametric). Shared kinds come from their own deltas (veg_palm from pd02.delta, asi_board from b6_delta, wall_arcade_niches with a crenellated top from b7_delta). No room net cards (b8_delta.trades_new is empty). No placement here. Wanted photos named in b8_delta: online search only, one Commons request every 8 to 10 s.",
+   "accept": [
+    "The six kinds are in harness/data/asset_library.json with their source and a model file each; node harness/bin/asset_library.mjs lists them (output pasted)",
+    "Each kind shot at 1.5 and 3 m on the prop stage (and lm_bara_gumbad and kit_lodi_tomb at 10 m) in day and night light and read, with the fixed view it is judged in later named per kind (lm_bara_gumbad rl04_big_dome, kit_lodi_tomb rl04_glazed_dome, kit_club_portico rls1_portico, kit_bungalow_veranda rls3_bungalow_gate, golf_turf_set rls2_top, veg_topiary_clipped rls3_bungalow_gate); self-scores of the changed pieces with reality.mjs score --by builder (unverified)",
+    "One critic batch scores the six (reality.mjs critic); a kind under 6 on any line gets one fix round, the rest go to P2-308 rows",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "P2-607"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RL04-F",
+   "zone": "RL-04",
+   "type": "area",
+   "title": "RL-04 fronts and ground: the garden lawns, walk and hedges, the west wall on Amrita Shergil Lane, the drawn area lodhi_garden_corner",
+   "desc": "Ground and edges of RL-04 from harness/data/blueprints/india_gate_kartavya_path.json rl04 (plots, section, foot layer RL-L5). First: draw the area lodhi_garden_corner in harness/data/areas/areas.geojson (true scale here, tools/geo/projection.ts), move the place rl04 into harness/data/blueprints/lodhi_garden_corner.json with its facts (rl04_*) into lodhi_garden_corner_layout_facts.json (zones RL-04), rename lodhi_garden_corner_layout_study.md to lodhi_garden_corner_layout.md, point zone_views.json RL-04, its board views and the rl04_lodhi_garden entry at the new area, and add the clear ring and restyle so the blueprint draws (no house inside the walls: fact rl04_no_other_buildings). Merge main first; bake once at the end on the composite. The walk RL-L5 fitted to the garden paths round the Bara Gumbad plinth; lawns, hedges, the low west wall with its railing.",
+   "accept": [
+    "studygate status RL-04 prints blueprint ok for lodhi_garden_corner (output pasted); the bake runs clean and its log names the cleared garden ring",
+    "Fixed views rl04_corner_walk, rl04_two_domes, rl04_wall_road and rl04_gate_lane shot in day and night (zone_views.js zone=RL-04) and read against the target frames of the zone",
+    "zone_ground --zone RL-04 prints every view ok after the move (output pasted); no road moved (final_network.json unchanged)",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B8-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RL04-A",
+   "zone": "RL-04",
+   "type": "landmark",
+   "title": "RL-04 anchor: Bara Gumbad with its mosque and guest hall, and Shish Gumbad, at their OSM footprints",
+   "desc": "The block sheet anchor of RL-04 and the owner pick Lodhi Garden and its tombs: lm_bara_gumbad at [-0.892, -2.199] (way/220693076) on its raised court, kit_lodi_tomb (square, blue tile band) as Shish Gumbad at [-0.907, -2.121] (way/163779658) on its stepped base, the ASI boards (asi_board). Sightlines big_dome_across_lawn and two_domes; the respect rule (the mosque shown, no prayer staged). Fact rl04_domes_at_osm. The two octagonal tombs outside the box (Sikandar Lodi, Muhammad Shah) are not built here (rl04.landmarks).",
+   "accept": [
+    "From rl04_big_dome, rl04_lawn_south, rl04_glazed_dome and rl04_two_domes both domes read in day, dusk and night (shots read); sightlines big_dome_across_lawn and two_domes hold",
+    "Close views at 1 to 3 m and 10 m of the Bara Gumbad arch and the Shish Gumbad tile band read: stone courses, no floating parts, each tomb on its plinth at ground level",
+    "self-scores of the changed pieces with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RL04-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RL04-D",
+   "zone": "RL-04",
+   "type": "area",
+   "title": "RL-04 dressing: palms, hedges, topiary, benches and boards on the garden walk; the wall road by the counts",
+   "desc": "Dressing of RL-04 by harness/data/blueprints/india_gate_kartavya_path.json rl04.per100m (rings rl04_walk and rl04_wall_road, once groups rl04_big_dome and rl04_glazed_dome): veg_palm, veg_bush_hedge, veg_topiary_clipped, plot_bench, kit_notice, the wall road railing and trees. Every kind outside set PD-01 is on b8_delta.",
+   "accept": [
+    "zone_report --zone RL-04 counts inside the per100m ranges of rl04 for both rings and both once groups (output pasted)",
+    "Fixed views rl04_corner_walk, rl04_two_domes and rl04_wall_road shot in day and read: palms and clipped hedges as in rl04 day_p1 and lodhi_garden_corner.md C4, nothing floating or through the walk",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RL04-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RL04-L",
+   "zone": "RL-04",
+   "type": "area",
+   "title": "RL-04 life: walkers, joggers and families on foot, the evening walk, an empty dark garden at night",
+   "desc": "Life of RL-04 by zone_views.json RL-04 rows (row10 ranges): a traffic zone with life.home for walkers on RL-L5 and the paths, mats on the lawn by day, the evening crowd at dusk, near empty at night (gates shut at 20:00); no vehicle inside the walls (fact rl04_on_foot); cars on the wall road.",
+   "accept": [
+    "zone_people.js and zone_life.js for RL-04 green: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views rl04_big_dome and rl04_corner_walk shot at 15:00 and 19:00 and read: people on the walk and the lawn, none through a hedge or a tomb",
+    "No vehicle inside the garden ring over a 120 s run (log pasted); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RL04-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS1-F",
+   "zone": "RL-S1",
+   "type": "area",
+   "title": "RL-S1 fronts and ground: the club hedge wall on Safdarjung Road, the gate, the forecourt, the drawn area lutyens_compounds",
+   "desc": "Fronts and ground of RL-S1 (a mission set: outside and approach only) from harness/data/blueprints/india_gate_kartavya_path.json rls1. First: draw the area lutyens_compounds (RL-S1 compound and the RL-S3 lane, two rings) in harness/data/areas/areas.geojson, move the places rls1 and rls3 into harness/data/blueprints/lutyens_compounds.json with their facts (rls1_*, rls3_*) into lutyens_compounds_layout_facts.json (zones RL-S1, RL-S3), rename lutyens_compounds_layout_study.md to lutyens_compounds_layout.md, point zone_views.json RL-S1 and RL-S3, their board views and the two board entries at the new area, and add the restyle so the blueprint draws. Merge main first; bake once at the end on the composite. The one storey club house (fact rls1_one_storey) as a block, the forecourt, the hedge wall (fact rls1_hedge_wall), the gate pillars and the guard hut.",
+   "accept": [
+    "studygate status RL-S1 and RL-S3 print blueprint ok for lutyens_compounds (output pasted); the bake runs clean",
+    "Fixed views rls1_gate_front, rls1_wall_south and rls1_approach shot in day and night (zone_views.js zone=RL-S1) and read against the target frames of the zone",
+    "zone_ground --zone RL-S1 and --zone RL-S3 print every view ok after the move (output pasted); no road moved",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B8-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS1-A",
+   "zone": "RL-S1",
+   "type": "landmark",
+   "title": "RL-S1 anchor: the white portico on four columns facing the gate",
+   "desc": "The block sheet anchor of RL-S1: kit_club_portico on the club house front at [-2.31, -1.54] (RL.json place), facing the gate at [-2.3, -1.52] across the forecourt; potted palms, the flagpole beside (polish flag_pole_club or none). Sightline portico_from_gate. Fact rls1_portico_at_gate. The lounge and ballroom stay closed (M19, M22 with P3-014).",
+   "accept": [
+    "From rls1_portico and rls1_gate_front the portico reads in day, dusk and night (shots read); sightline portico_from_gate holds",
+    "Close views at 1 to 3 m and 10 m of a column, the steps and the entablature read: no floating parts, the portico on the forecourt level",
+    "self-scores of the changed pieces with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RLS1-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS1-D",
+   "zone": "RL-S1",
+   "type": "area",
+   "title": "RL-S1 dressing and life: the gate, the hedge road and the forecourt cars by the counts; drivers and guards",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json rls1.per100m (ring rls1_front, once groups rls1_gate and rls1_forecourt) and life by zone_views.json RL-S1 rows: a guard at the hut, a gardener by day, cars arriving and drivers waiting at dusk; a mission set has no free-roam traffic zone (the road traffic of Safdarjung Road only).",
+   "accept": [
+    "zone_report --zone RL-S1 counts inside the rls1 ranges for rls1_front and both once groups (output pasted)",
+    "zone_people.js RL-S1: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views rls1_gate_front and rls1_wall_south shot in day and read: the hedge continuous but for the gate, no shop or stall; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RLS1-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS2-F",
+   "zone": "RL-S2",
+   "type": "area",
+   "title": "RL-S2 fronts and ground: the course wall and gate on Lala Lajpat Rai Path, the fairways and greens, the drawn area rajdhani_golf_club",
+   "desc": "Fronts and ground of RL-S2 (a mission set: outside and approach only; the course ground itself is drawn now for M59) from harness/data/blueprints/india_gate_kartavya_path.json rls2. First: draw the area rajdhani_golf_club (the RL.json RL-S2 ring, to x 1.088) in harness/data/areas/areas.geojson, move the place rls2 into harness/data/blueprints/rajdhani_golf_club.json with its facts (rls2_*) into rajdhani_golf_club_layout_facts.json, rename rajdhani_golf_club_layout_study.md to rajdhani_golf_club_layout.md, point zone_views.json RL-S2, its board views and the rls2_rajdhani_golf_club entry at the new area, and add the clear ring so the blueprint draws. Merge main first; bake once at the end on the composite. golf_turf_set over the fairways, the course wall (fact rls2_course_wall), the gate and guard hut, the club house set back 40 m (fact rls2_clubhouse_setback).",
+   "accept": [
+    "studygate status RL-S2 prints blueprint ok for rajdhani_golf_club (output pasted); the bake runs clean",
+    "Fixed views rls2_gate, rls2_approach, rls2_wall_north and rls2_top shot in day and night (zone_views.js zone=RL-S2) and read against the target frames of the zone",
+    "zone_ground --zone RL-S2 prints every view ok after the move (output pasted); no road moved",
+    "Tests and the zone scenarios green, 0 console errors; self-scores of the changed pieces with reality.mjs score --by builder (unverified)"
+   ],
+   "deps": [
+    "B8-PROPS",
+    "P2-581",
+    "P2-213"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS2-A",
+   "zone": "RL-S2",
+   "type": "landmark",
+   "title": "RL-S2 anchor: the tomb on the seventh fairway at its OSM footprint",
+   "desc": "The block sheet anchor of RL-S2: kit_lodi_tomb (square) at [0.647, -1.972] (OSM way/1394471611, about 13 by 18 m) in open fairway grass, an asi_board at its plinth, trees at the fairway edges; no building within 60 m (fact rls2_tomb_at_osm, sightline tomb_on_fairway). Seen in M59 and from rls2_top.",
+   "accept": [
+    "From rls2_top the tomb reads in open grass in day and night (shots read); a close set of 1 to 3 m and 10 m views of the tomb (not a fixed view: the course is the M59 set) read: plinth on the ground, no floating parts",
+    "The tomb stands at its footprint within 2 m (placement log pasted); sightline tomb_on_fairway holds",
+    "self-scores of the changed pieces with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RLS2-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS2-D",
+   "zone": "RL-S2",
+   "type": "area",
+   "title": "RL-S2 dressing and life: the course wall road, the gate and the tomb trees by the counts; guards, members and caddies",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json rls2.per100m (ring rls2_front, once groups rls2_gate and rls2_tomb) and life by zone_views.json RL-S2 rows; golf_cart is a polish row (P2-308).",
+   "accept": [
+    "zone_report --zone RL-S2 counts inside the rls2 ranges for rls2_front and both once groups (output pasted)",
+    "zone_people.js RL-S2: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed views rls2_gate and rls2_wall_north shot in day and read: wall, trees and gate as studied, no shop or stall; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RLS2-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS3-F",
+   "zone": "RL-S3",
+   "type": "area",
+   "title": "RL-S3 fronts and ground: Janpath hedges, the guard hut and shut gate at the lane mouth, Amaltas Lane and its compounds",
+   "desc": "Fronts and ground of RL-S3 (a mission set: outside and approach only) from harness/data/blueprints/india_gate_kartavya_path.json rls3 (moved into lutyens_compounds.json by B8-RLS1-F). The guard hut and gate at the closure [-1.126, -0.833] (fact rls3_guard_hut_mouth), the hedges and walls of the lane and Janpath, the bungalow plot B1 as a one storey block behind its lawn (fact rls3_bungalow_behind_hedge), the neighbour compounds as backdrop. RL.json closures names RL-S1 as the lane's mission set: a slip (the lane is block RL-S3), fixed with P2-210, not here (the map is locked). Bake once at the end.",
+   "accept": [
+    "studygate status RL-S3 prints blueprint ok (output pasted); the bake runs clean",
+    "Fixed views rls3_lane_mouth, rls3_janpath_south and rls3_lane_tunnel shot in day and night (zone_views.js zone=RL-S3) and read against the target frames of the zone",
+    "zone_ground --zone RL-S3 prints every view ok (output pasted); no road moved; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RLS1-F"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS3-A",
+   "zone": "RL-S3",
+   "type": "landmark",
+   "title": "RL-S3 anchor: the white bungalow behind its hedge, its gate and topiary",
+   "desc": "The block sheet anchor of RL-S3: kit_bungalow_veranda at [-1.2, -0.805], its gate on the lane at [-1.2, -0.837] with lantern pillars and veg_topiary_clipped, the hedge and white wall with creepers. Sightline bungalow_over_hedge. The veranda, three rooms and staff quarters stay closed (M60 with P3-014).",
+   "accept": [
+    "From rls3_bungalow_gate and rls3_lane_tunnel the bungalow and its gate read in day, dusk and night (shots read); sightline bungalow_over_hedge holds",
+    "Close views at 1 to 3 m and 10 m of the gate pillar, a veranda column and the hedge read: no floating parts, the house on its lawn level",
+    "self-scores of the changed pieces with reality.mjs score --by builder (unverified); Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RLS3-F",
+    "B8-PROPS"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-RLS3-D",
+   "zone": "RL-S3",
+   "type": "area",
+   "title": "RL-S3 dressing and life: the tree tunnel, hedges and lamps by the counts; the guard, a gardener, Janpath walkers",
+   "desc": "Dressing by harness/data/blueprints/india_gate_kartavya_path.json rls3.per100m (rings rls3_janpath and rls3_lane, once groups rls3_guard and rls3_bungalow; fact rls3_tree_tunnel) and life by zone_views.json RL-S3 rows (the M60 night: a guard and one parked car).",
+   "accept": [
+    "zone_report --zone RL-S3 counts inside the rls3 ranges for both rings and both once groups (output pasted)",
+    "zone_people.js RL-S3: people in view inside the row10 ranges in day, dusk and night (numbers pasted)",
+    "Fixed view rls3_lane_tunnel shot in day and read: crowns meet over the lane as in lutyens_compounds.md C10; Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RLS3-A"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "builder",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-LIGHTS",
+   "type": "area",
+   "title": "B8 lights by the hour: the lit club portico, lamps under the Lutyens trees, a dark course and a dark garden",
+   "desc": "Lights by the hour for the batch (one task, ZONE_BATCHES.md): RL-S1 the portico and gate lanterns lit warm, the hedge road dark under trees with lamp pools; RL-S2 the gate lit, the course dark; RL-S3 a few lamps under big trees, the guard hut bulb, the bungalow veranda light; RL-04 near dark after 20:00 with a few low path lamps and no floodlight on the tombs (fact rl04_dark_night). RL-S1 dusk and night, RL-S3 dusk and night and RL-S2 dusk are judged against labelled stand-in frames until an online search finds dated photos.",
+   "accept": [
+    "Fixed views rls1_portico, rls1_gate_front, rls2_gate, rls3_lane_mouth, rls3_bungalow_gate, rl04_big_dome and rl04_wall_road shot at 19:00 and 22:00 and read: lamps on, no blown-out glow, the portico the brightest place of RL-S1, the garden dark",
+    "The top views rls1_top, rls2_top, rls3_top and rl04_top shot at 22:00 and read: the lit club and gates, the dark course and garden",
+    "Tests and the zone scenarios green, 0 console errors"
+   ],
+   "deps": [
+    "B8-RL04-L",
+    "B8-RLS1-D",
+    "B8-RLS2-D",
+    "B8-RLS3-D"
+   ]
+  },
+  {
+   "phase": "P2",
+   "agent": "orchestrator",
+   "priority": 2,
+   "kind": "feature",
+   "model": "opus",
+   "batch": "B8",
+   "ref": "B8-GATE",
+   "type": "audit",
+   "title": "B8 zone gate: RL-S1, RL-S2, RL-S3 and RL-04, look-judge in three lights, measured cost, zones final, shown to the owner",
+   "desc": "One zone gate for the batch (ZONE_BATCHES.md): one look-judge run with a page per zone, one verifier that reads every task's shots and numbers, one cost row per zone in GOLDEN_STREET.md section 11, zones.mjs final per zone. Edge items checked here only: the Teen Murti roundabout from rls1_approach and the Oberoi flyover from rls2_approach (map structures); the Lutyens junction, Akbar Road and the Safdarjung Road roundabout near RL-04 (map structures, nothing added); Sikandar Lodi's and Muhammad Shah Sayyid's tombs (owner pick, outside the RL-04 box: built with the garden ground pass or listed). The stand-ins (RL-S1 and RL-S3 dusk and night, RL-S2 dusk) are shown to the owner. A zone that fails goes to a second round alone.",
+   "accept": [
+    "look-judge verdict per zone from judge.mjs packets of its fixed views (RL-S1: rls1_top, rls1_gate_front, rls1_portico, rls1_wall_south, rls1_approach; RL-S2: rls2_top, rls2_gate, rls2_approach, rls2_wall_north; RL-S3: rls3_top, rls3_lane_mouth, rls3_janpath_south, rls3_lane_tunnel, rls3_bungalow_gate; RL-04: rl04_top, rl04_big_dome, rl04_glazed_dome, rl04_two_domes, rl04_corner_walk, rl04_lawn_south, rl04_wall_road, rl04_gate_lane) in three lights; each zone at or above the bar, or its fix list",
+    "Verifier: verify --quick green on main plus zone_views.js and zone_people.js for the four zones and zone_life.js for RL-04; the respect rules hold (no prayer staged at the Bara Gumbad mosque, invented club names only)",
+    "Cost row per zone in GOLDEN_STREET.md section 11 (hours from the journal)",
+    "zones.mjs final RL-S1, RL-S2, RL-S3, RL-04 (or the failing zone named with its second round task)"
+   ],
+   "deps": [
+    "B8-LIGHTS"
+   ]
+  }
+ ]
+}
