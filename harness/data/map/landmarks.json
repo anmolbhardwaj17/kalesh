@@ -1,0 +1,457 @@
+{
+  "_doc": "P2-210. The landmarks of the design (kind hero, sig, sky, dark; compass = kept visible for wayfinding, STAGE1_OVERVIEW.md) and the ten designed sightlines. at/from/to are design km, m world metres.",
+  "landmarks": [
+    {
+      "name": "India Gate",
+      "kind": "hero",
+      "compass": true,
+      "at": [0,0],
+      "m": [0,0],
+      "tile": "0_0",
+      "block": "RL-01"
+    },
+    {
+      "name": "Rashtrapati Bhavan",
+      "kind": "hero",
+      "compass": true,
+      "at": [-2.92,0.16],
+      "m": [-2920,-160],
+      "tile": "-12_-1",
+      "block": null
+    },
+    {
+      "name": "Red Fort",
+      "kind": "hero",
+      "compass": true,
+      "at": [1.05,4.8],
+      "m": [1050,-4800],
+      "tile": "4_-20",
+      "block": "PD-S1"
+    },
+    {
+      "name": "Jama Masjid",
+      "kind": "hero",
+      "compass": true,
+      "at": [0.39,4.19],
+      "m": [390,-4190],
+      "tile": "1_-17",
+      "block": "PD-08"
+    },
+    {
+      "name": "CP Central Park flag",
+      "kind": "hero",
+      "compass": true,
+      "at": [-0.95,2.21],
+      "m": [-950,-2210],
+      "tile": "-4_-9",
+      "block": "CP-01"
+    },
+    {
+      "name": "Jantar Mantar",
+      "kind": "sig",
+      "compass": false,
+      "at": [-1.32,1.5],
+      "m": [-1320,-1500],
+      "tile": "-6_-6",
+      "block": "CP-06"
+    },
+    {
+      "name": "Agrasen ki Baoli",
+      "kind": "dark",
+      "compass": false,
+      "at": [-0.43,1.46],
+      "m": [-430,-1460],
+      "tile": "-2_-6",
+      "block": "CP-07"
+    },
+    {
+      "name": "Vikas Minar",
+      "kind": "sig",
+      "compass": true,
+      "at": [1.47,1.97],
+      "m": [1470,-1970],
+      "tile": "5_-8",
+      "block": "IT-01"
+    },
+    {
+      "name": "Khooni Darwaza",
+      "kind": "dark",
+      "compass": false,
+      "at": [1.15,2.55],
+      "m": [1150,-2550],
+      "tile": "4_-11",
+      "block": "IT-02"
+    },
+    {
+      "name": "Feroz Shah Kotla ruins",
+      "kind": "dark",
+      "compass": false,
+      "at": [1.52,2.48],
+      "m": [1520,-2480],
+      "tile": "6_-10",
+      "block": "IT-03"
+    },
+    {
+      "name": "Raj Ghat",
+      "kind": "sig",
+      "compass": false,
+      "at": [1.9,3.1],
+      "m": [1900,-3100],
+      "tile": "7_-13",
+      "block": "IT-05"
+    },
+    {
+      "name": "Purana Qila",
+      "kind": "sig",
+      "compass": false,
+      "at": [1.39,-0.37],
+      "m": [1390,370],
+      "tile": "5_1",
+      "block": null
+    },
+    {
+      "name": "Fatehpuri Masjid",
+      "kind": "sig",
+      "compass": false,
+      "at": [-0.62,4.86],
+      "m": [-620,-4860],
+      "tile": "-3_-20",
+      "block": "PD-04"
+    },
+    {
+      "name": "Kashmere Gate",
+      "kind": "sig",
+      "compass": false,
+      "at": [-0.05,5.93],
+      "m": [-50,-5930],
+      "tile": "-1_-24",
+      "block": "KG-02"
+    },
+    {
+      "name": "Old Delhi station",
+      "kind": "sig",
+      "compass": false,
+      "at": [-0.18,5.32],
+      "m": [-180,-5320],
+      "tile": "-1_-22",
+      "block": "KG-04"
+    },
+    {
+      "name": "New Delhi station",
+      "kind": "sig",
+      "compass": false,
+      "at": [-0.75,3.22],
+      "m": [-750,-3220],
+      "tile": "-3_-13",
+      "block": null
+    },
+    {
+      "name": "Civic Centre tower",
+      "kind": "sig",
+      "compass": true,
+      "at": [-0.28,3.02],
+      "m": [-280,-3020],
+      "tile": "-2_-13",
+      "block": null
+    },
+    {
+      "name": "Barakhamba towers",
+      "kind": "sig",
+      "compass": true,
+      "at": [-0.3,1.78],
+      "m": [-300,-1780],
+      "tile": "-2_-8",
+      "block": null
+    },
+    {
+      "name": "Safdarjung's Tomb",
+      "kind": "sig",
+      "compass": false,
+      "at": [-1.84,-2.62],
+      "m": [-1840,2620],
+      "tile": "-8_10",
+      "block": null
+    },
+    {
+      "name": "Lodhi tombs",
+      "kind": "sig",
+      "compass": false,
+      "at": [-0.97,-2.15],
+      "m": [-970,2150],
+      "tile": "-4_8",
+      "block": "RL-04"
+    },
+    {
+      "name": "Humayun's Tomb",
+      "kind": "hero",
+      "compass": true,
+      "at": [2.07,-2.17],
+      "m": [2070,2170],
+      "tile": "8_8",
+      "block": "SS-05"
+    },
+    {
+      "name": "Nizamuddin Dargah",
+      "kind": "sig",
+      "compass": false,
+      "at": [1.22,-2.38],
+      "m": [1220,2380],
+      "tile": "4_9",
+      "block": "SS-04"
+    },
+    {
+      "name": "AIIMS",
+      "kind": "sig",
+      "compass": false,
+      "at": [-1.48,-3.94],
+      "m": [-1480,3940],
+      "tile": "-6_15",
+      "block": "SS-01"
+    },
+    {
+      "name": "Hauz Khas madrasa and lake",
+      "kind": "sig",
+      "compass": false,
+      "at": [-2.67,-4.53],
+      "m": [-2670,4530],
+      "tile": "-11_18",
+      "block": "HM-02"
+    },
+    {
+      "name": "Qutub Minar",
+      "kind": "hero",
+      "compass": true,
+      "at": [-2.59,-5.91],
+      "m": [-2590,5910],
+      "tile": "-11_23",
+      "block": "HM-03"
+    },
+    {
+      "name": "Lal Kot walls",
+      "kind": "dark",
+      "compass": false,
+      "at": [-3.75,-5.3],
+      "m": [-3750,5300],
+      "tile": "-15_21",
+      "block": "HM-06"
+    },
+    {
+      "name": "Malcha Mahal",
+      "kind": "dark",
+      "compass": false,
+      "at": [-3.59,-0.32],
+      "m": [-3590,320],
+      "tile": "-15_1",
+      "block": "RG-01"
+    },
+    {
+      "name": "Hanuman statue",
+      "kind": "sig",
+      "compass": true,
+      "at": [-2.4,3.35],
+      "m": [-2400,-3350],
+      "tile": "-10_-14",
+      "block": "RG-02"
+    },
+    {
+      "name": "Dhaula Kuan",
+      "kind": "sig",
+      "compass": false,
+      "at": [-4.72,-1.67],
+      "m": [-4720,1670],
+      "tile": "-19_6",
+      "block": null
+    },
+    {
+      "name": "Shiv Murti",
+      "kind": "sig",
+      "compass": false,
+      "at": [-5.62,-4.29],
+      "m": [-5620,4290],
+      "tile": "-23_17",
+      "block": null
+    },
+    {
+      "name": "Terminal 3 and the control tower",
+      "kind": "sig",
+      "compass": true,
+      "at": [-7.43,-3.36],
+      "m": [-7430,3360],
+      "tile": "-30_13",
+      "block": "AR-01"
+    },
+    {
+      "name": "Cyber City towers",
+      "kind": "hero",
+      "compass": true,
+      "at": [-6.72,-6.14],
+      "m": [-6720,6140],
+      "tile": "-27_24",
+      "block": "GG-02"
+    },
+    {
+      "name": "Loha Pul",
+      "kind": "sig",
+      "compass": false,
+      "at": [1.9,5.56],
+      "m": [1900,-5560],
+      "tile": "7_-23",
+      "block": "JP-H1"
+    },
+    {
+      "name": "Akshardham",
+      "kind": "sig",
+      "compass": false,
+      "at": [4.17,-0.09],
+      "m": [4170,90],
+      "tile": "16_0",
+      "block": null
+    },
+    {
+      "name": "Lotus Temple (skyline)",
+      "kind": "sky",
+      "compass": false,
+      "at": [2.2,-3.95],
+      "m": [2200,3950],
+      "tile": "8_15",
+      "block": null
+    },
+    {
+      "name": "Chhatarpur temple spires (skyline)",
+      "kind": "sky",
+      "compass": false,
+      "at": [-3.9,-7.25],
+      "m": [-3900,7250],
+      "tile": "-16_29",
+      "block": null
+    },
+    {
+      "name": "Vasant Kunj malls",
+      "kind": "sig",
+      "compass": false,
+      "at": [-4.35,-4.55],
+      "m": [-4350,4550],
+      "tile": "-18_18",
+      "block": null
+    },
+    {
+      "name": "Purani Rangshala",
+      "kind": "dark",
+      "compass": false,
+      "at": [-3.62,1.38],
+      "m": [-3620,-1380],
+      "tile": "-15_-6",
+      "block": "RG-03"
+    },
+    {
+      "name": "Bhuli Bhatiyari ka Mahal",
+      "kind": "dark",
+      "compass": false,
+      "at": [-2.68,3.08],
+      "m": [-2680,-3080],
+      "tile": "-11_-13",
+      "block": "RG-04"
+    },
+    {
+      "name": "Signature Bridge (skyline)",
+      "kind": "sky",
+      "compass": false,
+      "at": [1.75,7],
+      "m": [1750,-7000],
+      "tile": "7_-28",
+      "block": null
+    },
+    {
+      "name": "Ghazipur landfill",
+      "kind": "dark",
+      "compass": false,
+      "at": [4.6,0.6],
+      "m": [4600,-600],
+      "tile": "18_-3",
+      "block": null
+    }
+  ],
+  "compass": ["India Gate","Rashtrapati Bhavan","Red Fort","Jama Masjid","CP Central Park flag","Vikas Minar","Civic Centre tower","Barakhamba towers","Humayun's Tomb","Qutub Minar","Hanuman statue","Terminal 3 and the control tower","Cyber City towers"],
+  "sightlines": [
+    {
+      "name": "Chandni Chowk ends on the Red Fort",
+      "from": [-0.6,4.84],
+      "to": [0.85,4.8],
+      "fromM": [-600,-4840],
+      "toM": [850,-4800],
+      "lengthKm": 1.451
+    },
+    {
+      "name": "Kartavya Path: Rashtrapati Bhavan to India Gate",
+      "from": [-2.75,0.16],
+      "to": [-0.1,0],
+      "fromM": [-2750,-160],
+      "toM": [-100,0],
+      "lengthKm": 2.655
+    },
+    {
+      "name": "Janpath points at the CP flag",
+      "from": [-1.03,0.9],
+      "to": [-0.96,2.05],
+      "fromM": [-1030,-900],
+      "toM": [-960,-2050],
+      "lengthKm": 1.152
+    },
+    {
+      "name": "Jama Masjid steps to the Red Fort",
+      "from": [0.5,4.3],
+      "to": [0.95,4.7],
+      "fromM": [500,-4300],
+      "toM": [950,-4700],
+      "lengthKm": 0.602
+    },
+    {
+      "name": "Lodhi Road ends on Safdarjung's Tomb",
+      "from": [1.4,-2.31],
+      "to": [-1.7,-2.6],
+      "fromM": [1400,2310],
+      "toM": [-1700,2600],
+      "lengthKm": 3.114
+    },
+    {
+      "name": "Aurobindo Marg ends on Qutub Minar",
+      "from": [-2,-5.3],
+      "to": [-2.55,-5.85],
+      "fromM": [-2000,5300],
+      "toM": [-2550,5850],
+      "lengthKm": 0.778
+    },
+    {
+      "name": "NH-48 runs at the Cyber City towers",
+      "from": [-4.8,-2],
+      "to": [-6.5,-5.9],
+      "fromM": [-4800,2000],
+      "toM": [-6500,5900],
+      "lengthKm": 4.254
+    },
+    {
+      "name": "Panchkuian Road ends on the Hanuman statue",
+      "from": [-2.1,2.95],
+      "to": [-2.4,3.3],
+      "fromM": [-2100,-2950],
+      "toM": [-2400,-3300],
+      "lengthKm": 0.461
+    },
+    {
+      "name": "The Vikas Marg bridge faces Vikas Minar",
+      "from": [3.1,1.72],
+      "to": [1.55,1.95],
+      "fromM": [3100,-1720],
+      "toM": [1550,-1950],
+      "lengthKm": 1.567
+    },
+    {
+      "name": "Barapullah looks at Humayun's dome",
+      "from": [1.9,-2.9],
+      "to": [2.05,-2.25],
+      "fromM": [1900,2900],
+      "toM": [2050,2250],
+      "lengthKm": 0.667
+    }
+  ]
+}

@@ -9,6 +9,7 @@
     "rimtiles": "node --max-old-space-size=8192 tools/bake/sources/rimtiles.ts && npm run farlod:city",
     "farlod:city": "node --max-old-space-size=8192 tools/bake/lod/build.ts game/world/tiles_city",
     "landmarks": "node tools/bake/landmarks/build.mjs",
+    "mapdata": "node harness/bin/mapdata.mjs export",
     "plots": "node harness/bin/passcache.mjs plots tools/plots/build.mjs",
     "vegetation": "node harness/bin/passcache.mjs vegetation tools/vegetation/build.mjs",
     "vegetation:frame": "node harness/bin/passcache.mjs vegetation_frame tools/vegetation/frame.mjs",

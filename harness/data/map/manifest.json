@@ -1,0 +1,39 @@
+{
+  "_doc": "P2-210. What the export read (sha256 of every source) and the counts. `node harness/bin/mapdata.mjs check` rebuilds everything and fails when a file here differs from the design.",
+  "counts": {
+    "blocks": 82,
+    "districts": 12,
+    "floodPoints": 9,
+    "dangerMarks": 1,
+    "beats": 44,
+    "landmarks": 41,
+    "compassLandmarks": 13,
+    "sightlines": 10,
+    "scheduleTypes": 15,
+    "slots": 4,
+    "zones": 171,
+    "belts": 283,
+    "tiles": 197
+  },
+  "sources": {
+    "harness/design/map/block_sheet.json": "bea803f292cd678b0f610077f35651d48b33a477ece3bf90c05e236301d742c0",
+    "harness/design/map/MAP_DESIGN.md": "ef2a9561dd2d8378705aed48d9dfc76c5289a7e96051f42b6ed1f4259f59fc9e",
+    "harness/design/map/STAGE2_DISTRICTS.md": "be7161cbf273ce5dc4b4dedb355fe834202ba9381a665c149b72642120ea20f2",
+    "harness/design/map/tools/design_geo.mjs": "2f3225d853f268dea8f3016d2e4e9dcc8d52a6b99a42bf793200f50e52a6f5d8",
+    "harness/design/map/tools/roads_edge_data.mjs": "cf1a89b1174eb50b297340f29360a9593cd11c777960417fbbda5357601406ab",
+    "harness/design/map/roads/edge.json": "56ec465156c38f181a1ebc25a3e232e41f79d82bbdbfe20fe2ac53bae436953d",
+    "harness/data/milestones.json": "72f4174ab74dd040bb5b8c02abb7a26b4a3c9fb70cc10581ce16e0326dfb4b25",
+    "harness/design/map/roads/districts/PD.json": "c77decf2f8335e1e62fecf2e00e0b910064b8604ee573967c6b758c38d8316cc",
+    "harness/design/map/roads/districts/ST.json": "42bfd90d4550eae9a478bedf749d834209dda6d2b415a9befd910c5d30db07ee",
+    "harness/design/map/roads/districts/CP.json": "55064e840259967a69a0f1b06bac541d29e425aa300ca3616d072036747392fb",
+    "harness/design/map/roads/districts/IT.json": "9ea4de863eb98542e83e391c2049fe7622545b63b87432e23f5cf4cbbee5d1a0",
+    "harness/design/map/roads/districts/RL.json": "ed679a7cb2a49df63227ecd7e81bab3045177c94a8bc6508dd1b4cad41c1d535",
+    "harness/design/map/roads/districts/KG.json": "e2cba87cf91d2ba9d41fee5e434a1b59a86447e62da72cb6edc68fdc5f205a9f",
+    "harness/design/map/roads/districts/JP.json": "9a1afc61dbf69f8714a0399b49681ebf93ffe39d3cf21bb26aa39e5332f81100",
+    "harness/design/map/roads/districts/SS.json": "14e388e097b096153131eadd988f8d11dd570cba1102688b64eee56b957ef3a8",
+    "harness/design/map/roads/districts/HM.json": "d3358c2bd4a33f7b26b2f2a4f881893e55f9607d6ad2b9cec3d250d11455ba7c",
+    "harness/design/map/roads/districts/AR.json": "250c27e3b1bc50112e05a3c4bc94792380e9e874eedd6e4be63bd019b655c535",
+    "harness/design/map/roads/districts/GG.json": "9d487775635c6cc92e32f7f804d06bca3c4431630d90672d152c9df0f3dc3833",
+    "harness/design/map/roads/districts/RG.json": "da51c9702469de02930c6817f01cd8db970478418113362b42f677ebf02e8e38"
+  }
+}

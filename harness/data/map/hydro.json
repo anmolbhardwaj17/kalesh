@@ -1,0 +1,216 @@
+{
+  "_doc": "P2-210. Hydrology of the design (tools/design_geo.mjs HYDRO). flood: the monsoon waterlogging points (nine), danger: the Loha Pul danger mark (the tenth place of STAGE1_OVERVIEW.md \"Where water collects\"). at is design km [x east, y north], m is world metres [x, -y] (north is -Z), block is the block whose tiles hold it, or null in the drive-through ground.",
+  "flood": [
+    {
+      "name": "Minto Bridge underpass",
+      "kind": "flood",
+      "at": [-0.69,2.62],
+      "m": [-690,-2620],
+      "tile": "-3_-11",
+      "block": null,
+      "note": "the famous one: floods to bus-roof height"
+    },
+    {
+      "name": "Tilak Bridge underpass",
+      "kind": "flood",
+      "at": [1.1,1.46],
+      "m": [1100,-1460],
+      "tile": "4_-6",
+      "block": null,
+      "note": "rail underpass on BSZ Marg"
+    },
+    {
+      "name": "ITO crossing",
+      "kind": "flood",
+      "at": [1.4,1.72],
+      "m": [1400,-1720],
+      "tile": "5_-7",
+      "block": "IT-01",
+      "note": "the low point of the centre, knee deep"
+    },
+    {
+      "name": "Pragati Maidan tunnel mouths",
+      "kind": "flood",
+      "at": [1.05,-0.02],
+      "m": [1050,20],
+      "tile": "4_0",
+      "block": null,
+      "note": "pumps fail: tunnel closed"
+    },
+    {
+      "name": "Laxmi Nagar lanes",
+      "kind": "flood",
+      "at": [3.5,1.45],
+      "m": [3500,-1450],
+      "tile": "14_-6",
+      "block": "JP-02",
+      "note": "below the river bund"
+    },
+    {
+      "name": "Bela basti",
+      "kind": "flood",
+      "at": [3.2,2.5],
+      "m": [3200,-2500],
+      "tile": "12_-10",
+      "block": "JP-05",
+      "note": "the river itself: boats between huts"
+    },
+    {
+      "name": "AIIMS subway",
+      "kind": "flood",
+      "at": [-1.62,-4.02],
+      "m": [-1620,4020],
+      "tile": "-7_16",
+      "block": "SS-01",
+      "note": "foot subway fills"
+    },
+    {
+      "name": "Dhaula Kuan underpass",
+      "kind": "flood",
+      "at": [-4.6,-1.8],
+      "m": [-4600,1800],
+      "tile": "-19_7",
+      "block": null,
+      "note": "loops close one by one"
+    },
+    {
+      "name": "Cyber City underpasses",
+      "kind": "flood",
+      "at": [-6.3,-5.85],
+      "m": [-6300,5850],
+      "tile": "-26_23",
+      "block": "GG-02",
+      "note": "the Gurugram jam"
+    }
+  ],
+  "danger": [
+    {
+      "name": "Loha Pul danger mark",
+      "kind": "danger",
+      "at": [1.75,5.47],
+      "m": [1750,-5470],
+      "tile": "7_-22",
+      "block": null,
+      "note": "trains stop when the river crosses 205.3 m"
+    }
+  ],
+  "water": [
+    {
+      "name": "Kashti Ghat",
+      "kind": "ghat",
+      "at": [1,5.65],
+      "m": [1000,-5650],
+      "tile": "4_-23",
+      "block": "KG-03",
+      "note": "boats, gulls in winter, the cremation ghat beside it is quiet ground"
+    },
+    {
+      "name": "Raj Ghat bank",
+      "kind": "ghat",
+      "at": [2.05,3.1],
+      "m": [2050,-3100],
+      "tile": "8_-13",
+      "block": null,
+      "note": "M52 landing"
+    },
+    {
+      "name": "ITO nallah",
+      "kind": "drain",
+      "at": [1.6,1.15],
+      "m": [1600,-1150],
+      "tile": "6_-5",
+      "block": null,
+      "note": "real drain from Tilak Bridge to the river, in the pilot bake"
+    },
+    {
+      "name": "Barapullah nallah",
+      "kind": "drain",
+      "at": [0.9,-3.05],
+      "m": [900,3050],
+      "tile": "3_12",
+      "block": null,
+      "note": "runs under the elevated road to the river"
+    },
+    {
+      "name": "Kushak nallah",
+      "kind": "drain",
+      "at": [-0.9,-2.9],
+      "m": [-900,2900],
+      "tile": "-4_11",
+      "block": null,
+      "note": "feeds the Barapullah, behind Lodhi Colony"
+    },
+    {
+      "name": "Kartavya Path canals",
+      "kind": "canal",
+      "at": [-1.2,0.07],
+      "m": [-1200,-70],
+      "tile": "-5_-1",
+      "block": "RL-H1",
+      "note": "two long basins either side of the lawns"
+    },
+    {
+      "name": "Agrasen ki Baoli",
+      "kind": "baoli",
+      "at": [-0.43,1.46],
+      "m": [-430,-1460],
+      "tile": "-2_-6",
+      "block": "CP-07",
+      "note": "108 steps down, 15 m deep"
+    },
+    {
+      "name": "Purana Qila lake",
+      "kind": "pond",
+      "at": [1.12,-0.22],
+      "m": [1120,220],
+      "tile": "4_0",
+      "block": null,
+      "note": "in the pilot bake"
+    },
+    {
+      "name": "Hauz Khas tank",
+      "kind": "pond",
+      "at": [-2.67,-4.53],
+      "m": [-2670,4530],
+      "tile": "-11_18",
+      "block": "HM-02",
+      "note": "the hauz itself"
+    },
+    {
+      "name": "Hauz-i-Shamsi",
+      "kind": "pond",
+      "at": [-3.22,-6.97],
+      "m": [-3220,6970],
+      "tile": "-13_27",
+      "block": null,
+      "note": "Mehrauli tank with the Jahaz Mahal"
+    },
+    {
+      "name": "Rajon ki Baoli",
+      "kind": "baoli",
+      "at": [-2.5,-6.55],
+      "m": [-2500,6550],
+      "tile": "-10_26",
+      "block": null,
+      "note": "stepwell in the Archaeological Park"
+    },
+    {
+      "name": "Nizamuddin baoli",
+      "kind": "baoli",
+      "at": [1.2,-2.42],
+      "m": [1200,2420],
+      "tile": "4_9",
+      "block": "SS-04",
+      "note": "at the dargah, quiet ground"
+    },
+    {
+      "name": "Red Fort moat",
+      "kind": "canal",
+      "at": [0.95,4.95],
+      "m": [950,-4950],
+      "tile": "3_-20",
+      "block": "PD-01",
+      "note": "dry moat, a ditch to cross"
+    }
+  ]
+}
