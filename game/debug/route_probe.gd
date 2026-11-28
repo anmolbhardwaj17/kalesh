@@ -40,7 +40,7 @@ func hook(method: String, a: Array) -> Dictionary:
 			"signals":
 				return {"ok": true, "result": city.traffic.signals.info()}
 			"life":
-				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")))}
+				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")), str(o.get("kind", "")))}
 			"view":
 				return {"ok": true, "result": LifeProbe.in_view(city, float(o.get("reach", 120.0)))}
 			"solid":
