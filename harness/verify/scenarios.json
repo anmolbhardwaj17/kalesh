@@ -1829,6 +1829,85 @@
       "_note": "P2-700. The owner's 17 MakeHuman bodies (assets_inbox/characters_raw/makehuman_2026-11-28, gitignored: the run needs the main checkout's delivery folder, which a worktree finds by itself) read at run time with Godot's own FBX import (people('lineup'), game/debug/mh_lineup.gd), raw and plain grey in their A-pose rest, standing in a row on the course pad, each beside a 2 m pole (10 cm bands, ticks every 5 cm) with a red bar at its manifest height. Input only, sim held, day light. Shots lineup_row and per body lineup_<body>_front and lineup_<body>_side at 3 m. Checks per body: drawn height within 2 cm of manifest.json height_m, feet within 2 cm of the ground, 53 bones, toes toward +Z. Params: bodies [ids], close (camera distance, 3), count (a cost probe: the bodies repeated in rows, perf with and without). `node tools/characters/mh_intake.mjs --sheet` draws harness/reports/characters/mh_lineup.jpg. P2-701: then the built crowd body mh_male (rig/crowd/mh_male.res, the MakeHuman male through rig/mh_bone_map.tres, weight 0 so the street does not draw it) through people('sheet', {body, phase, stools, plain}), plain mid grey, sim held: shots crowd_mh_male_poses_front and _poses_side (walk, jog, stand, sit on a stool, squat, wave), crowd_mh_male_stand_front and _stand_side and crowd_mh_male_walk_side at 3 m; checks the levels (26,756 / 3,500 / 1,000 triangles or less), walk_a slide under 5 percent at the planted ball (its own speed printed in the CROWD line) and both soles within 2 cm of the ground in the stand. Params crowdOnly, crowd, phase, plain."
     },
     {
+      "name": "motion_compare",
+      "query": "light=afternoon",
+      "viewport": [
+        960,
+        540
+      ],
+      "lockstep": true,
+      "steps": [
+        {
+          "script": "harness/verify/scripts/motion_compare.js",
+          "timeout": 900000,
+          "params": {
+            "test": {
+              "actions": [
+                "walk",
+                "walk_relaxed",
+                "idle",
+                "look",
+                "jog",
+                "sit",
+                "talk",
+                "wave",
+                "carry",
+                "fight"
+              ],
+              "libraries": [
+                {
+                  "id": "ual",
+                  "clips": {
+                    "walk": "walk_a",
+                    "walk_relaxed": "ual_walk",
+                    "idle": "ual_idle",
+                    "look": "",
+                    "jog": "jog",
+                    "sit": "sit_b",
+                    "talk": "",
+                    "wave": "",
+                    "carry": "",
+                    "fight": ""
+                  }
+                },
+                {
+                  "id": "mixamo",
+                  "clips": {
+                    "walk": "walk_b",
+                    "walk_relaxed": "walk_c",
+                    "idle": "idle_a",
+                    "look": "mx_look",
+                    "jog": "mx_jog",
+                    "sit": "sit_a",
+                    "talk": "talk_a",
+                    "wave": "wave",
+                    "carry": "mx_carry",
+                    "fight": "mx_punch"
+                  }
+                },
+                {
+                  "id": "cmu",
+                  "clips": {
+                    "walk": "cmu_walk",
+                    "walk_relaxed": "cmu_walk_relaxed",
+                    "idle": "cmu_idle",
+                    "look": "cmu_look",
+                    "jog": "cmu_jog",
+                    "sit": "cmu_sit",
+                    "talk": "cmu_talk",
+                    "wave": "cmu_wave",
+                    "carry": "cmu_carry",
+                    "fight": "cmu_fight"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "_note": "P2-727. The motion libraries side by side on the owner's MakeHuman body (rig/crowd/mh_male.res, plain grey): per action of game/data/people/motion_test.json one people('sheet') row, UAL (current), Mixamo (current) and CMU (test, cmu:<id> clips from tools/characters/motion/cmu_build.mjs), an empty slot for a gap, all from phase 0 at their own speed while the sim runs (lockstep), camera still in front. Shots motion_<action>_<frame> (3 s at 12 fps). Logs each walk's own speed and slide. params.test mirrors motion_test.json (checked by tools/characters/motion/cmu_build.test.mjs). `node harness/bin/motionsheet.mjs` makes harness/reports/characters/motion_compare.mp4 and motion_compare.jpg."
+    },
+    {
       "name": "lead_layers",
       "lockstep": true,
       "steps": [

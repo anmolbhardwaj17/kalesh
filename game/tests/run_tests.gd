@@ -38,6 +38,7 @@ const SUITES := [
 	"res://tests/test_mixamo.gd",
 	"res://tests/test_people.gd",
 	"res://tests/test_mh_bodies.gd",
+	"res://tests/test_cmu_clip.gd",
 	"res://tests/test_scene.gd",
 	"res://tests/test_debug.gd",
 	"res://tests/test_standin.gd",

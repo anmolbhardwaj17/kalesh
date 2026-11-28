@@ -314,6 +314,14 @@
       "since": "P2-335"
     },
     {
+      "id": "cmu_mocap",
+      "text": "Motion capture test clips: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), created with funding from NSF EIA-0196217; BVH conversion by Bruce Hahne (cgspeed, 2010)",
+      "licence": "CMU: free for use in research and commercial projects; the data may be used in a sold product but not resold as data, even converted. The cgspeed conversion adds no further limits (its READMEFIRST.txt, USAGE RIGHTS).",
+      "source": "http://mocap.cs.cmu.edu/faqs.php, https://sites.google.com/a/cgspeed.com/cgspeed/motion-capture/cmu-bvh-conversion (read from the mirror github.com/una-dinosauria/cmu-mocap)",
+      "since": "P2-727",
+      "note": "test only (game/characters/rig/cmu/cmu.res, played on the weight 0 body mh_male): the raw BVH stay in assets_inbox/motion_libs/cmu_cgspeed (gitignored) and are never shipped as data."
+    },
+    {
       "id": "mh_base",
       "text": "Human base mesh, body shapes and face units: MakeHuman (makehumancommunity.org); the bodies were made by the owner with MPFB 2 and are changed by this project (fitted clothes, hair, skin)",
       "licence": "CC0 1.0 Universal (the MakeHuman base mesh and targets; the program itself is AGPL and is not part of the game)",

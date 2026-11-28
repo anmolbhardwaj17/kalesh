@@ -29,6 +29,10 @@ beforeEach(() => {
   put(main, 'harness/reports/map/repairs.jsonl', '{}\n');
   put(main, 'harness/reports/map/graph_pilot.png', 'png');
   put(main, 'harness/reports/map/graph_pilot.svg', '<svg/>');
+  // P2-727: the built MakeHuman FBX copies (gitignored game/characters/mh_src/)
+  put(main, '.gitignore', fs.readFileSync(path.join(main, '.gitignore'), 'utf8') + 'game/characters/mh_src/\n');
+  put(main, 'game/characters/mh_src/male.fbx', 'fbx');
+  put(main, 'game/characters/mh_src/male.fbx.import', '[remap]\n');
   snap = path.join(main, '.worktrees', 'verify');
   git(main, 'worktree', 'add', '-q', '--detach', snap, 'HEAD');
 });
@@ -39,7 +43,9 @@ describe('provideInputs (P2-306)', () => {
     put(snap, 'harness/reports/map/old_left_over.json', '{}');
     put(snap, 'data/pilot_centre/stale.json', '{}');
     const out = provideInputs(snap, main);
-    expect(out.map((o) => o.path)).toEqual(['data/loose.bin', 'data/pilot_centre', 'data/ual', 'harness/reports/map', 'game/world/baked/lib']);
+    expect(out.map((o) => o.path)).toEqual(['data/loose.bin', 'data/pilot_centre', 'data/ual', 'harness/reports/map', 'game/world/baked/lib', 'game/characters/mh_src']);
+    // P2-727: test:godot in a snapshot loads the built MakeHuman body's FBX and its import setting
+    for (const f of ['game/characters/mh_src/male.fbx', 'game/characters/mh_src/male.fbx.import']) expect(fs.readFileSync(path.join(snap, f), 'utf8'), f).toBe(fs.readFileSync(path.join(main, f), 'utf8'));
     for (const f of ['data/pilot_centre/osm.json', 'data/ual/clips/walk.glb', 'data/loose.bin', 'harness/reports/map/lanes.json', 'harness/reports/map/zoning/summary.json', 'harness/reports/map/repairs.jsonl']) {
       expect(fs.readFileSync(path.join(snap, f), 'utf8'), f).toBe(fs.readFileSync(path.join(main, f), 'utf8'));
     }

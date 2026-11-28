@@ -37,6 +37,27 @@ static func aims(sk: Skeleton3D, man: Skeleton3D) -> Dictionary:
 	return {"q": q, "deg": deg}
 
 
+## The turn of each limb of skeleton `sk` onto a clip library's source skeleton (`off`: bone -> its rest offset from
+## its parent, in the shared profile frames, as mixamo_clips.json and cmu_clips.json record it), and the degrees:
+## {q: {bone: Quaternion}, deg: {bone: float}} (Mixamo P2-072, CMU P2-727).
+static func source_aims(sk: Skeleton3D, off: Dictionary) -> Dictionary:
+	var q := {}
+	var deg := {}
+	for pair in AIMED:
+		var b := sk.find_bone(pair[0])
+		var c := sk.find_bone(pair[1])
+		if b < 0 or c < 0 or not off.has(pair[1]):
+			continue
+		var o: Array = off[pair[1]]
+		var d_src := Vector3(o[0], o[1], o[2]).normalized()
+		var d_lead := sk.get_bone_rest(c).origin.normalized()
+		if d_lead.angle_to(d_src) < 1e-4:
+			continue
+		q[pair[0]] = Quaternion(d_lead, d_src)
+		deg[pair[0]] = snappedf(rad_to_deg(d_lead.angle_to(d_src)), 0.1)
+	return {"q": q, "deg": deg}
+
+
 ## (P2-701) The turn of each hand (bone name -> Quaternion in its rest frame) that lays the model's hand as the
 ## mannequin's lies: the finger direction (hand to the middle finger's root) and the palm (across the knuckles, index
 ## to little) both, not only one direction; and each finger joint aimed at the mannequin's like a limb. A MakeHuman hand rests bent forward at the wrist with the palm turned down

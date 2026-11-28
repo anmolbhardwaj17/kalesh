@@ -91,6 +91,148 @@
           "tags": [
             "squat"
           ]
+        },
+        "cmu_walk": {
+          "src": "cmu:walk",
+          "kind": "walk",
+          "fps": 30,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "cmu_walk_relaxed": {
+          "src": "cmu:walk_relaxed",
+          "kind": "walk",
+          "fps": 30,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "cmu_idle": {
+          "src": "cmu:idle",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ],
+          "from": 0
+        },
+        "cmu_look": {
+          "src": "cmu:look",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ],
+          "from": 0
+        },
+        "cmu_jog": {
+          "src": "cmu:jog",
+          "kind": "walk",
+          "fps": 30,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "cmu_sit": {
+          "src": "cmu:sit",
+          "kind": "sit",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ],
+          "from": 0
+        },
+        "cmu_talk": {
+          "src": "cmu:talk",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ],
+          "from": 0
+        },
+        "cmu_wave": {
+          "src": "cmu:wave",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ],
+          "from": 0
+        },
+        "cmu_carry": {
+          "src": "cmu:carry",
+          "kind": "walk",
+          "fps": 30,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "cmu_fight": {
+          "src": "cmu:fight",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ],
+          "from": 0
+        },
+        "ual_walk": {
+          "src": "ual:Walk",
+          "kind": "walk",
+          "fps": 30,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "ual_idle": {
+          "src": "ual:Idle",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "ual_drive": {
+          "src": "ual:Driving",
+          "kind": "sit",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "mx_jog": {
+          "src": "mx:jogging",
+          "kind": "walk",
+          "fps": 30,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "mx_look": {
+          "src": "mx:looking_around",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "mx_punch": {
+          "src": "mx:cross_punch",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ]
+        },
+        "mx_carry": {
+          "src": "mx:carrying_turn",
+          "kind": "stand",
+          "fps": 15,
+          "tags": [
+            "motion_test"
+          ]
         }
       },
       "aimHands": true

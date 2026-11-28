@@ -53,6 +53,8 @@ game/characters/ual_src/
 # the owner's lead models while tools/characters/lead_build.mjs imports them (removed after the build)
 game/characters/lead_src/
 game/characters/mh_src/
+# the CMU clips converted by tools/characters/motion/cmu_build.mjs while Godot imports them (P2-727)
+game/characters/cmu_src/
 harness/design/reference/owner/**/*.jp*g
 harness/design/reference/owner/**/*.webp
 harness/design/reference/owner/**/*.avif

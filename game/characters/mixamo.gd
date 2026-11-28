@@ -71,22 +71,7 @@ static func clip(name: String) -> Animation:
 ## The turn of each limb of skeleton `sk` onto the source skeleton's direction (lead_retarget.gd's limbs), and the
 ## degrees: {q: {bone: Quaternion}, deg: {bone: float}}.
 static func aims(sk: Skeleton3D) -> Dictionary:
-	var off: Dictionary = index().get("source", {}).get("offsets", {})
-	var q := {}
-	var deg := {}
-	for pair in Retarget.AIMED:
-		var b := sk.find_bone(pair[0])
-		var c := sk.find_bone(pair[1])
-		if b < 0 or c < 0 or not off.has(pair[1]):
-			continue
-		var o: Array = off[pair[1]]
-		var d_src := Vector3(o[0], o[1], o[2]).normalized()
-		var d_lead := sk.get_bone_rest(c).origin.normalized()
-		if d_lead.angle_to(d_src) < 1e-4:
-			continue
-		q[pair[0]] = Quaternion(d_lead, d_src)
-		deg[pair[0]] = snappedf(rad_to_deg(d_lead.angle_to(d_src)), 0.1)
-	return {"q": q, "deg": deg}
+	return Retarget.source_aims(sk, index().get("source", {}).get("offsets", {}))
 
 
 ## A library of clips for a lead's skeleton: the limbs aimed (aims()) and the hips' travel scaled from hip heights to
