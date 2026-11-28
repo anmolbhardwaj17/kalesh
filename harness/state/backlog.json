@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-11-28T21:40:32.884Z",
+  "updated": "2026-11-28T21:40:36.307Z",
   "phases": [
     {
       "id": "P0",
@@ -27690,7 +27690,7 @@
       "id": "P2-730",
       "phase": "P2",
       "title": "Crowd playback life: stroll speed, varied idles, softer blends, head and gaze layer",
-      "desc": "From P2-727, why the people read robotic beyond the clips: one 0.35 s linear fade for every clip change (BLEND_S); walkers march at about 1.7 m/s (rate is speed over the clip's own speed, clamped 0.75 to 1.7) instead of a 1.1 to 1.3 m/s stroll; each person keeps one idle for life; no head, gaze or upper body layer; idle starts after 0.5 s standing still. Fix these in the crowd and on-foot playback for whichever library the owner picks.",
+      "desc": "From P2-727, why the people read robotic beyond the clips: one 0.35 s linear fade for every clip change (BLEND_S); walkers march at about 1.7 m/s (rate is speed over the clip's own speed, clamped 0.75 to 1.7) instead of a 1.1 to 1.3 m/s stroll; each person keeps one idle for life; no head, gaze or upper body layer; idle starts after 0.5 s standing still. Fix these in the crowd and on-foot playback for whichever library the owner picks.  Owner 2026-11-29: Mixamo is the one library ('mixamo seems best'). Play every crowd and on-foot action from Mixamo; where a Quaternius (UAL) clip is still used and Mixamo has the action, switch it; list any action Mixamo lacks.",
       "accept": [
         "Crowd walking speeds spread over 1.0 to 1.4 m/s with the walk rate within 0.9 to 1.15 of the clip (printed)",
         "Each person cycles 2 or more idles; blends use eased curves with per-transition times (printed)",
@@ -27698,7 +27698,8 @@
         "A before and after video of the same street at the same time, read",
         "typecheck, npm test and verify --quick green, 0 console errors",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
-        "Unit tests cover the pure logic (state machines, maths, data validation) and pass"
+        "Unit tests cover the pure logic (state machines, maths, data validation) and pass",
+        "Every crowd action plays a Mixamo clip, or the gap is listed with how it is filled"
       ],
       "deps": [
         "P2-727"
