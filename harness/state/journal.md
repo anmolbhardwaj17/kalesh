@@ -1467,3 +1467,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 22:30 mentor message mmx0npgbr handled (triage answer): Listed in the terminal: P2-699, then P2-700 to P2-708.
 - 2026-11-28 22:33 replan RP-143 from note mmx0nt4jd: applied: Scope set by the owner: P2-700..P2-708 then P2-721..P2-724; P2-709..P2-720 and the rest of the queue wait
 - 2026-11-28 22:33 mentor message mmx0nt4jd handled (triage direction): Goal prompt written in the terminal. Scope: P2-725 finishes, then P2-700 to P2-708 and P2-721 to P2-724 only.
+- 2026-11-28 22:35 [P2-712] deps now: P2-708
