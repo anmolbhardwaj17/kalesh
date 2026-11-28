@@ -846,6 +846,8 @@ ST-02 is the place `st02` of `gb_road_ajmeri_gate.json`; ST-03 and ST-05 are pla
 ## 2026-11-28 Power lines and telecom towers (P2-658)
 Pylons and masts are placed at run time from a small committed data file (game/data/power_telecom.json, from the OSM extract through the warp onto the composite tiles), not baked. A pylon or mast gets a beacon only when its top is 45 m or more and no lamp site lies within 500 m (the owner limit, buildings included).
 
+## 2026-11-28 City at night (P2-664, P2-663)
+Roof albedo dims with kit_night on shell tops only, a cheap stand-in for sky occlusion instead of changing the night ambient the eye-level checks are tuned on. Lit-window share by building use and hour (homes about half at 22:00, offices about a fifth), mixed colour temperatures, office blinds and tinted glass, home curtains muted with gaps. Lamp pools are wide cones that fade with camera height. Why: owner notes mmwzoeeh1, mmwzog4yl, mmwzocnc7.
 ## 2026-11-28 PD-02 e-rickshaw stands (P2-659)
 The PD-02 ends for e-rickshaw stands are the east end (bollard line bar_2) and the H.C. Sen Marg motor mouth; the west edge has no motor road or bollard line (the Fatehpuri stand belongs to PD-03).
 ## 2026-11-28 The Maroota Rangeela, the owner's Range Rover Sport (P2-569)

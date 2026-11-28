@@ -160,19 +160,33 @@ static func flicker(t: float, id: int) -> float:
 ## The pool a decal draws (P2-075): a soft falloff, brightest in the middle, white in the emission (the decal's modulate
 ## carries the colour). Stretched to the pool's size by the Decal.
 static func pool_texture(n: int) -> ImageTexture:
-	# x runs along the road (the decal's X), y across it. A hot core under the head and a long, narrow throw along the
-	# carriageway (round 2: a round falloff read as a soft blob at mid distance), nothing at the rim.
+	# x runs along the road (the decal's X), y across it. P2-663 (owner 2026-11-28, from 94 m: "oval glowing blobs on
+	# the road under each lamp"): the footprint of a lamp's cone, not a smear: the light of a head about 8 m up falls off
+	# as the cube of the cosine from straight under it (the core is not hot), over the road, the kerb, the walk and the
+	# verge alike, and stops at the optic's cut-off in a soft but defined edge (from 0.72 to 0.97 of the radius).
 	var img := Image.create(n, n, true, Image.FORMAT_RGBA8)
 	for y in n:
 		for x in n:
 			var p := Vector2((x + 0.5) / n - 0.5, (y + 0.5) / n - 0.5) * 2.0
-			var core := exp(-(p.x * p.x * 9.0 + p.y * p.y * 4.5))
-			var throw := exp(-(p.x * p.x * 1.6 + p.y * p.y * 7.0))
-			var rim := smoothstep(1.0, 0.72, maxf(absf(p.x), absf(p.y))) * smoothstep(1.0, 0.8, p.length() / 1.25)
-			var a := clampf((core * 0.55 + throw * 0.55) * rim, 0.0, 1.0)
+			var r := p.length()
+			var cone := pow(1.0 / (1.0 + 3.0 * r * r), 1.5)
+			var edge := smoothstep(0.97, 0.72, r)
+			var a := clampf(cone * edge, 0.0, 1.0)
 			img.set_pixel(x, y, Color(a, a, a, a))
 	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
+
+
+## (P2-663) A pool decal is light on the ground seen from the street; from high up a full strength emission decal reads
+## as a sticker: from HIGH_FROM to HIGH_TO metres of camera height over the pool's ground it falls to HIGH_GAIN of its
+## strength (eye level and a first floor keep it whole).
+const HIGH_FROM := 12.0
+const HIGH_TO := 70.0
+const HIGH_GAIN := 0.55
+
+
+static func high_fade(over_ground: float) -> float:
+	return lerpf(1.0, HIGH_GAIN, smoothstep(HIGH_FROM, HIGH_TO, over_ground))
 
 
 ## (P2-430) The visual layer the trees draw on (vegetation.gd TREE_LAYER): the lamps' lights and pool decals leave it
