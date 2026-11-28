@@ -1435,3 +1435,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 19:00 [P2-684] unblocked: Paused by the owner's one-builder rule 2026-11-28; work kept uncommitted in its worktree, resumes in queue order
 - 2026-11-28 19:00 [P2-613] unblocked: Paused by the owner's one-builder rule 2026-11-28; work kept uncommitted in its worktree, resumes in queue order
 - 2026-11-28 19:31 [P2-698] added: auto_top flake: 10 headless mesh RID errors (landmark builds on worker threads) (type bug)
+- 2026-11-28 19:51 [P2-697] start (attempt 1): Plan the crowd on the owner's MakeHuman bodies: skin, eyes, hair, beards, clothes, accessories, who wears what
