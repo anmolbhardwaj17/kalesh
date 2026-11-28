@@ -1493,3 +1493,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-29 01:54 replan RP-147 from note mmx0uzxqr: applied: Progress shots extended: every MakeHuman, motion and test model task keeps 1 or 2 shots in progress/
 - 2026-11-29 01:54 mentor message mmx0uzxqr handled (triage direction): Yes. Every character and test model task now keeps one or two shots in the progress album, starting with the 17 body lineup and the first body's poses.
 - 2026-11-29 01:56 [P2-727] edited: desc+, accept+
+- 2026-11-29 01:56 replan RP-148 from note mmx0v1tpu: applied: P2-727 changed: compare whole libraries, owner picks one library for crowd and leads; no per-motion mixing
+- 2026-11-29 01:56 mentor message mmx0v1tpu handled (triage direction): Agreed: one library for everyone. P2-727 now compares whole libraries on the same actions, with what each covers and its gaps, and you pick one.

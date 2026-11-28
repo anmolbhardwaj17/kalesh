@@ -1823,6 +1823,18 @@
         "by": "orchestrator",
         "note": "Progress shots extended: every MakeHuman, motion and test model task keeps 1 or 2 shots in progress/"
       }
+    },
+    {
+      "id": "RP-148",
+      "msg": "mmx0v1tpu",
+      "text": "bro i feel we should use from a dingle place so they are consistent not difeerent for each becaseu i have concern people will figure out that its mixed and weird",
+      "at": "2026-11-28T20:26:26.998Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T20:26:26.998Z",
+        "by": "orchestrator",
+        "note": "P2-727 changed: compare whole libraries, owner picks one library for crowd and leads; no per-motion mixing"
+      }
     }
   ]
 }
