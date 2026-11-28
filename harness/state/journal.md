@@ -1459,3 +1459,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 22:28 replan RP-140 from note mmx0nmskk: applied: Pause lifted; queue order P2-699, P2-700..P2-724, P2-375, then the owner's list; P2-725 on request
 - 2026-11-28 22:28 mentor message mmx0nmskk handled (triage direction): Resumed. P2-699 starts now, then the MakeHuman crowd P2-700 to P2-724, then P2-375 and your order. One builder at a time, each checked by a verifier. P2-725 waits for your word.
 - 2026-11-28 22:28 [P2-699] start (attempt 1): enter_exit_vehicle load timeout and a boot hang under parallel runs
+- 2026-11-28 22:29 replan RP-141 from note mmx0noapv: applied: All work paused; P2-699 stopped mid run, resumes from its branch
+- 2026-11-28 22:29 mentor message mmx0noapv handled (triage direction): Paused. I stopped the P2-699 builder a few minutes in. Its branch is kept, and nothing else starts until you say.

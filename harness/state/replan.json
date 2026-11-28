@@ -1739,6 +1739,18 @@
         "by": "orchestrator",
         "note": "Pause lifted; queue order P2-699, P2-700..P2-724, P2-375, then the owner's list; P2-725 on request"
       }
+    },
+    {
+      "id": "RP-141",
+      "msg": "mmx0noapv",
+      "text": "ok we can pause work now",
+      "at": "2026-11-28T16:59:55.214Z",
+      "status": "done",
+      "done": {
+        "at": "2026-11-28T16:59:55.214Z",
+        "by": "orchestrator",
+        "note": "All work paused; P2-699 stopped mid run, resumes from its branch"
+      }
     }
   ]
 }
