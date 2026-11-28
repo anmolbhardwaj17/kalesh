@@ -1352,3 +1352,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-11-28 09:30 [P2-682] tagged: lane reel, look auto
 - 2026-11-28 09:31 [P2-678] tagged: lane map, look auto
 - 2026-11-28 09:31 [P2-681] tagged: lane main, look auto
+- 2026-11-28 09:31 [P2-677] start (attempt 1): Far landmarks vanish in the street view at 2.3 to 2.6 km (landmark_street_haze fails)
